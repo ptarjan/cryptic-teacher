@@ -12,7 +12,7 @@ among its unparsed values, read before the cutoff."""
 from fix_reasons import Reason
 
 TEXT = "Independent on Sunday page whose clue lists stood in two columns under its grid, read from the columns under it since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-28T22:36:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
