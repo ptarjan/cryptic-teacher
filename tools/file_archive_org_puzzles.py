@@ -15970,10 +15970,10 @@ def ios_fitted(gpath, grid, texts):
     return rows if rows and rows != grid else None
 
 
-def indy_sunday_beside(paper, d, gbox):
+def indy_sunday_beside(paper, d, gbox, kind=None):
     """Whether Gale Independent on Sunday page `d` (grid box `gbox`) is a 1990s Beelzebub with room left of the grid
-    for the clue columns (a crop a grid's width and 60px wide)."""
-    return paper.key == "galeindysunday" and d.name[:4] <= INDY_SUNDAY_BARRED_END \
+    for the clue columns (a crop a grid's width and 60px wide). Never in the "iosunder" window (IOS_UNDER)."""
+    return paper.key == "galeindysunday" and d.name[:4] <= INDY_SUNDAY_BARRED_END and kind != "iosunder" \
         and gbox[0] - (gbox[2] - gbox[0]) - 60 >= 0
 
 
@@ -17444,7 +17444,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     if headed is not None:
         gbox, headed = headed
         gw, gh = gbox[2] - gbox[0], gbox[3] - gbox[1]
-    beside =side == "left" or indy_sunday_beside(paper, d, gbox)
+    beside = side == "left" or indy_sunday_beside(paper, d, gbox, kind)
     # The clues read from a crop left of the grid: two columns a grid's
     # width wide (beside), or the one column left_column() finds.
     column = left_column(lines, gbox) if side == "below" and top is None and not paper.four else None
@@ -17495,12 +17495,19 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     # the grid 2060-2784), 1.5 grids tall: left_bottom's 0.3 cut every clue past the 18th.
     # The lists run on in a third column under the grid (x 985-1330): the crop reaches its end, the grid blanked
     # (rapid_lines' three-number crop).
-    crop = (gbox[0] - (gbox[2] - gbox[0]) - 60, img.height, ios_third_right(gbox)) if beside and indy_sunday_beside(paper, d, gbox) \
+    crop = (gbox[0] - (gbox[2] - gbox[0]) - 60, img.height, ios_third_right(gbox)) if beside and indy_sunday_beside(paper, d, gbox, kind) \
         else (gbox[0] - (gbox[2] - gbox[0]) - 60, img.height if sunday_times_beside(paper, side) else left_bottom(gbox)) if beside \
         else sides and above_crop(sides, gbox) or column and (getattr(column, "crop", None) or column[::2])
     # A page before 1995-07-23 sets its lists in four columns left of the grid, or two right of it (ios_columns): the
     # read reaches wide, the columns are fitted to its words below.
-    four = ios_columns.four_layout(paper.key, d.name, side, gbox, img.width) if d.name[:4] <= INDY_SUNDAY_BARRED_END else None
+    four = ios_columns.four_layout(paper.key, d.name, side, gbox, img.width) \
+        if d.name[:4] <= INDY_SUNDAY_BARRED_END and kind != "iosunder" else None
+    # IOS_UNDER: a page of the years before 2001 laid out with its clue lists in two print columns under the grid (the
+    # prize page with its story left of the grid), where the layout above reads the story: the window after the layout's, the
+    # default under-grid columns, kept only if _read_best scores it better. The page's own evidence: room under the grid.
+    if alts is not None and kind is None and paper.key == "galeindysunday" and d.name[:4] <= INDY_SUNDAY_BARRED_END \
+            and side == "below" and gbox is not None and img.height >= left_bottom(gbox) and (four or beside):
+        alts.append(("iosunder", None))
     if four:
         beside = True
         crop = ios_columns.crop_of(four, gbox, img.height, img.width)
@@ -17526,8 +17533,11 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     may_right = clues_may_be_right(paper, d)
     right_page = side == "below" and top is None \
         and not sides and not column and not paper.four and not third and kind not in ("plain", "lead") and not two_columns_only(paper, d)
-    right, over = right_or_over(img, gbox, may_right or kind == "farright", indy_rise(paper, d, kind == "rise") if paper.key == "galeindependent" else ft_rise(paper, gbox, hit["box"]),
-                                  paper.key == "galeindependent", faint=paper.key == "galeft") if right_page \
+    # IOS_UNDER: the "iosunder" window reads the page as the Independent's: one clue column right of the grid, the lists' first two
+    # under it (indy_under), the strip right of the grid its roomy span.
+    indy_like = paper.key == "galeindependent" or kind == "iosunder"
+    right, over = right_or_over(img, gbox, may_right or kind == "farright", indy_rise(paper, d, kind == "rise") if indy_like else ft_rise(paper, gbox, hit["box"]),
+                                  indy_like, faint=paper.key == "galeft") if right_page \
         else (None, None)
     far_right = not may_right and alts is not None and kind is None and right_page and paper.key == "gale" \
         and right_or_over(img, gbox, True, ft_rise(paper, gbox, hit["box"]))[0] is not None
@@ -17666,7 +17676,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     if right:
         was = right
         right, rapid = right_foreign(rapid, gbox, right)
-        if paper.key == "galeindependent":
+        if indy_like:
             rapid = lead_foreign(rapid, gbox, right)
             right, rapid = indy_band_cut(rapid, right)
         # A window whose edge runs through its own clue column (no other print past it: the
@@ -17681,7 +17691,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             rapid = {which: rapid_lines(img, gbox, which, CROPS / "rapid" / f"{key}.{reader_key(which)}.json",
                                         None, m, top, crop, lead, x0, right) for which in READERS}
             right, rapid = right_foreign(rapid, gbox, right)
-            if paper.key == "galeindependent":
+            if indy_like:
                 rapid = lead_foreign(rapid, gbox, right)
                 right, rapid = indy_band_cut(rapid, right)
     # The scan's grid, read before the clues: the 1930 Times prints no
@@ -17726,7 +17736,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         fitted_left = ios_fit_left(every, gbox, four, hit["box"], img) if four else None
         if fitted_left:
             left = fitted_left
-        elif indy_sunday_beside(paper, d, gbox):
+        elif indy_sunday_beside(paper, d, gbox, kind):
             left = with_under(left, gbox, img.height)
     elif sides:
         left = sides
@@ -17755,7 +17765,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
                 if three is not right and alts is not None:
                     alts.insert(0, ("threecols", None))
                 right, rapid = ft_third_column(img, gbox, right, rapid, key)
-        elif paper.key == "galeindependent":
+        elif indy_like:
             right = indy_columns(every, gbox, right)
             if not third_of(right) and not third:
                 # INDY_UNDER: one clue column right of the grid, the first two under it.
@@ -17890,10 +17900,10 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     if paper.key == "galeindependent":
         texts = {k: banner_cut(t) for k, t in texts.items()}
     # A Beelzebub's bars read from the lists too: the bar set whose lights lie on the listed numbers and lengths.
-    if four or indy_sunday_beside(paper, d, gbox) or paper.key == "galeindysunday":
+    if four or indy_sunday_beside(paper, d, gbox, kind) or paper.key == "galeindysunday":
         # "(12, 2 words)": the count of words, in a digit, is the print's (clue_text.WORDS_COUNT's "two words").
         texts = {k: IOS_WORDS_COUNT.sub(r"(\1)", t) for k, t in texts.items()}
-    if g and (four or indy_sunday_beside(paper, d, gbox)):
+    if g and (four or indy_sunday_beside(paper, d, gbox, kind)):
         fitted = ios_fitted(gpath, g, texts)
         if fitted:
             g = image = fitted
