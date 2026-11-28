@@ -14,7 +14,7 @@ Due: a Gale Independent daily row with 4+ lights "no reading laid a clue on it",
 from fix_reasons import Reason
 
 TEXT = "Independent page whose Down list's third column stood lower under the grid than the plain window's band looked at, read from a window with it since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-28T18:55:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
