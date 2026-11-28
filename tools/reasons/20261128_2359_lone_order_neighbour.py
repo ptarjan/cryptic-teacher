@@ -13,7 +13,7 @@ not renamed here."""
 from fix_reasons import Reason
 
 TEXT = "page refused out of date order with a lone misfiled neighbour, placed among the steady neighbours since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-28T20:05:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
