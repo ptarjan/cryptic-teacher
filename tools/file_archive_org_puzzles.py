@@ -4963,6 +4963,8 @@ def overhang(img, grid):
 #: INDY_DEEP_OVER: how far under the grid (a share of its width) the band for a third clue column is looked at when the
 #: band beside the grid's foot is blank (a solution box or white space stands there, the column starting under it).
 OVER_DEEP = 1.0
+#: INDY_PLAIN_DEEP: the "plain" window (read after a poor layout read) finds a deeper third column too, as the deepover window does.
+INDY_PLAIN_DEEP = True
 
 
 def overhang_deep(img, grid):
@@ -17402,7 +17404,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             and not column and not third and not paper.four and not two_columns_only(paper, d) \
             and not indy_wide_lead(paper, d, gbox, hit["box"], alt_x == "flat") \
             and not (alt_x == "flat" and indy_indent_lead(paper, gbox, hit["box"], img)):
-        over = overhang(img, gbox)
+        over = overhang(img, gbox) or (INDY_PLAIN_DEEP and overhang_deep(img, gbox)) or None
     # INDY_DEEP_OVER: the third column under a grid whose foot has a blank band beside it, the window after the layout's
     # (kept only if _read_best scores it better), so a page that files is untouched.
     if paper.key == "galeindependent" and side == "below" and top is None and not sides and not column and not third \
