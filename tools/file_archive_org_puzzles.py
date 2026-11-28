@@ -17398,6 +17398,15 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         if raised is not None and raised < top:
             top = raised
             verdict["clueTop"] = "its heading over the clue columns"
+        # TELE_HEAD_WIDE: a window still mid-list is tried from the heading found without TELE_HEAD_RISE's cap (_read_best
+        # reads it only when this window is poor and keeps it only if it scores better).
+        if kind == "heading":
+            top = min(top, alt_x)
+            verdict["clueTop"] = "its heading over the clue columns, measured"
+        elif alts is not None and kind is None:
+            wide = tele_head_top(d, img, hit, found, gbox, True)
+            if wide is not None and wide < top:
+                alts.append(("heading", wide))
     sunday =paper.key == "galesundaytelegraph" and d.name[:4] < SUNDAY_SIDES_END
     quickie = sunday and d.name[:10] < SUNDAY_QUICKIE_END
     x0 = gbox[0] - m if over_top is not None else clues_left(gbox, hit["box"], m) if top is not None \
@@ -23188,20 +23197,23 @@ def tele_head_due(row):
     return False
 
 
-def tele_head_top(d, img, hit, found, gbox):
+def tele_head_top(d, img, hit, found, gbox, loose=False):
     """The top (y) for the clue columns of Gale Telegraph page `d` (1990-2000) whose title box `hit` lies mid-list: the
     cryptic's heading row over it (telegraph_over_title), at least TELE_HEAD_RISE[0] over the box's top and within
     TELE_HEAD_RISE[1] of the grid's width, its left within the grid's left edge less its width; else None."""
     early = TELE_EARLY_YEARS[0] <= d.name[:4] <= TELE_EARLY_YEARS[1]
     if gbox is None or not (early or TELE_HEAD_YEARS[0] <= d.name[:4] <= TELE_HEAD_YEARS[1]):
         return None
-    over = tele_early_heading(d, img, hit, found) if early else telegraph_over_title(d, img, hit, found, TELE_HEAD_YEARS)
+    if loose and not early:
+        return None
+    over = tele_early_heading(d, img, hit, found, loose) if early else telegraph_over_title(d, img, hit, found, TELE_HEAD_YEARS)
     if over is None:
         return None
     k, gw = img.width / SCAN_WIDTH, gbox[2] - gbox[0]
     rise = hit["box"][1] - over[1]
     limit = TELE_EARLY_RISE if early else TELE_HEAD_RISE
-    if rise < limit[0] * k or rise > limit[1] * gw or over[0] < gbox[0] - gw:
+    # TELE_HEAD_WIDE: the 1970s lists stand over the Quick's block, ~950 px tall, twice the grid's width: no share of it caps the rise.
+    if rise < limit[0] * k or (rise > limit[1] * gw and not loose) or over[0] < gbox[0] - gw:
         return None
     return max(0, over[1] - 10)
 
@@ -23224,11 +23236,13 @@ TELE_EARLY_REACH, TELE_EARLY_WIDTH = 1600, 1300
 TELE_EARLY_RISE = (100, 1.6)
 
 
-def tele_early_heading(d, img, hit, found):
+def tele_early_heading(d, img, hit, found, loose=False):
     """The box of the cryptic's ACROSS/DOWN heading row on Gale Telegraph page `d` (1975-89), read from the strip over the
     page's one SOLUTION heading, left of TELE_EARLY_WIDTH: the one lone DOWN word whose row is not the Quick's (the band ends
     over the SOLUTION heading), its ACROSS word TELE_OVER_PAIR left of it, or, none on its row, placed where that stands.
-    None unless one reader finds exactly one such DOWN."""
+    None unless one reader finds exactly one such DOWN. `loose` (TELE_HEAD_WIDE): the DOWNs under a Quick caption are the
+    Quick's and not counted, and the ACROSS is the one word left of the DOWN on its row, whatever its distance (the 1970s
+    columns stand 436-494 px apart, the 1980s' 372-381)."""
     sols = [s["box"] for s in (found or {}).get("solutions") or () if s.get("leaf") == hit.get("leaf") and s.get("box")]
     if len(sols) != 1:
         return None
@@ -23242,6 +23256,10 @@ def tele_early_heading(d, img, hit, found):
         lines = printed_lines(words)
         across = [w for ws in lines for w in ws if ACROSS_LINE.match(w[4])]
         downs = [w for ws in lines for w in ws if _TELE_DOWN.match(w[4])]
+        if loose:
+            caps = quick_captions(lines)
+            if caps:
+                downs = [w for w in downs if w[1] < min(c[1] for c in caps)]
         # A page whose cryptic heading row is "No. 15,250 ACROSS" with no DOWN heading of its own (the down column starts at its
         # first clue under it, 1975-01-03; the lone DOWN word is the Quick's): the one row naming a puzzle number before ACROSS.
         heads = [ws for ws in lines if TELE_NUMBERED_ACROSS.search(" ".join(w[4] for w in ws))]
@@ -23250,7 +23268,8 @@ def tele_early_heading(d, img, hit, found):
         if len(downs) != 1:
             continue
         dn = downs[0]
-        mates = [a for a in across if abs(a[1] - dn[1]) <= 40 * k and TELE_OVER_PAIR[0] * k <= dn[0] - a[0] <= TELE_OVER_PAIR[1] * k]
+        mates = [a for a in across if abs(a[1] - dn[1]) <= 40 * k and (0 < dn[0] - a[0] if loose
+                                                                     else TELE_OVER_PAIR[0] * k <= dn[0] - a[0] <= TELE_OVER_PAIR[1] * k)]
         if len(mates) == 1:
             return tuple(mates[0][:4])
         if not [a for a in across if abs(a[1] - dn[1]) <= 40 * k]:
