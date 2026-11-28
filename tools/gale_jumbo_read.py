@@ -133,11 +133,33 @@ def read_done(row):
         return False  # refused before the number reading was mended (NUMBER_FIX)
     if row and str(row.get("refused") or "").startswith(GRID_UNREAD) and row.get("gridded") != GRID_FIX:
         return False  # refused before the grid reading was mended (GRID_FIX)
+    if row and row.get("opensFix", 0) < OPENS_FIX and not row.get("whole") and not row.get("refused") \
+            and row.get("file") in opens_fix_names():
+        return False  # read before the lines opening on a bare clue number were taken for the clue columns' (OPENS_FIX)
     if row and row.get("vlmColumns") and not row.get("whole") and row.get("printedFix") != PRINTED_FIX \
             and not row.get("refused"):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX)
     return bool(row) and row.get("version") == VERSION and not (
         row.get("failed") and row.get("attempts", 1) < CRASH_LIMIT)
+
+
+#: Bumped when a page left with blank lights is read again with the clue-column finder widened to the Jumbo's own
+#: numbering (opens_retry). Only the pages in tools/data/jumbo_opens_fix.json (a committed list nothing writes: the
+#: pages whose reading the retry mends, found by reading every open page with the retry off and on) are read again.
+OPENS_FIX = 1
+OPENS_FIX_FILE = ROOT / "tools" / "data" / "jumbo_opens_fix.json"
+_OPENS_FIX_NAMES = None
+
+
+def opens_fix_names():
+    """The bare GALE_*.pdf names OPENS_FIX is due on (OPENS_FIX_FILE; none when it is missing)."""
+    global _OPENS_FIX_NAMES
+    if _OPENS_FIX_NAMES is None:
+        try:
+            _OPENS_FIX_NAMES = frozenset(json.loads(OPENS_FIX_FILE.read_text()))
+        except (OSError, ValueError):
+            _OPENS_FIX_NAMES = frozenset()
+    return _OPENS_FIX_NAMES
 
 
 def plan_pages(saved=SAVED, store=STORE):
@@ -972,6 +994,38 @@ def layout_retry(img, key, gl, grid, lengths, blocks, read, laid, score=None):
     return read, {**{k: v for k, v in laid2.items() if k in lengths}, **laid}, None
 
 
+#: A line the Listener's column finder (gale_listener.OPENS) takes for a clue's opening has a stop after its number
+#: ("12." or "12,"); the Jumbo prints none ("12 River runs into shelter (5)"), so a line-level reading (RapidOCR's
+#: lines, ch and en5) of a page with no stopped number finds no clue column and the readers' lists are left to the
+#: one word-level reading. The widenings tried, in turn: a number then a word, and that or a number alone in its box.
+OPENS_FORMS = (
+    re.compile(r"^[^\w(]{0,2}\d{1,2}(?:[.,:](?![\d.])|\s+[A-Za-z\"'(\u2018\u201c])"),
+    re.compile(r"^[^\w(]{0,2}\d{1,2}(?:[.,:](?![\d.])|\s+[A-Za-z\"'(\u2018\u201c]|$)"),
+)
+
+
+def opens_retry(gl, lengths, blocks, read, laid, score):
+    """(read, laid, form index or None): the reading of `blocks` as it stands, or the one made with the column finder
+    set to an OPENS_FORMS form where that leaves fewer lights blank (`score`: lower is better). A page the
+    default reading left no blank light is not read again: a filed page never reads worse."""
+    if laid is not None and score(read, laid)[0] <= 0:
+        return read, laid, None
+    best = None
+    was = gl.OPENS
+    try:
+        for i, form in enumerate(OPENS_FORMS):
+            gl.OPENS = form
+            again, laid2 = gl.times_read(blocks, lengths)
+            if laid2 is None:
+                continue
+            got = score(again, laid2)
+            if (laid is None or got < score(read, laid)) and (best is None or got < best[0]):
+                best = (got, again, laid2, i)
+    finally:
+        gl.OPENS = was
+    return (best[1], best[2], best[3]) if best else (read, laid, None)
+
+
 def read_page(path, store=STORE, asker=None):
     """(verdict, puzzle or None) of one saved page. `asker` stands in for the VLM (vlm_mended)."""
     import gale_listener as gl
@@ -1050,6 +1104,10 @@ def read_page(path, store=STORE, asker=None):
     if kept:
         blocks = kept
         verdict["cut"] = "layout"
+    read, laid, form = opens_retry(gl, lengths, blocks, read, laid, score)
+    if form is not None:
+        verdict["opens"] = form
+    verdict["opensFix"] = OPENS_FIX
     verdict.update({k: v for k, v in read.items() if k in ("agreed", "clues", "refused")})
     if laid is None:
         return verdict, None

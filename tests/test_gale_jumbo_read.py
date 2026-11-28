@@ -253,5 +253,40 @@ check("a not-whole row the VLM was asked is due once", False, gj.read_done(old))
 check("stamped, it is done", True, gj.read_done({**old, "printedFix": gj.PRINTED_FIX}))
 check("a row the VLM never saw is done", True, gj.read_done({**old, "vlmColumns": None}))
 
+# --- OPENS_FIX: a page left blank is read again with the column finder widened to the Jumbo's bare numbers
+import gale_listener as _gl
+check("the Listener's finder wants a stop after the number", None, _gl.OPENS.match("12 River runs into shelter (5)"))
+check("the first widening takes a number then a word", True, bool(gj.OPENS_FORMS[0].match("12 River runs into shelter (5)")))
+check("it leaves a number alone in its box", None, gj.OPENS_FORMS[0].match("12"))
+check("the second takes it", True, bool(gj.OPENS_FORMS[1].match("12")))
+check("neither takes a count's figures", None, gj.OPENS_FORMS[1].match("(12) Tender"))
+
+
+class _FakeGL:
+    OPENS = _gl.OPENS
+
+    def times_read(self, blocks, lengths):
+        # reads better only while the finder is the second widening
+        return ({"agreed": 9 if self.OPENS is gj.OPENS_FORMS[1] else 2}, {"1-across": ("x", "3", None)})
+
+
+def _score(read, laid):
+    return (10 - read["agreed"], -read["agreed"])
+
+
+fake = _FakeGL()
+was_opens = fake.OPENS
+got = gj.opens_retry(fake, {}, [], {"agreed": 2}, {"1-across": ("x", "3", None)}, _score)
+check("the better widening is kept", (9, 1), (got[0]["agreed"], got[2]))
+check("the finder is put back", True, fake.OPENS is was_opens)
+got = gj.opens_retry(fake, {}, [], {"agreed": 10}, {"1-across": ("x", "3", None)}, _score)
+check("a page with no blank light is not read again", (10, None), (got[0]["agreed"], got[2]))
+gj._OPENS_FIX_NAMES = frozenset({"x.pdf"})
+row = {"file": "x.pdf", "version": gj.VERSION, "whole": False}
+check("a listed not-whole row is due once", False, gj.read_done(row))
+check("stamped, it is done", True, gj.read_done({**row, "opensFix": gj.OPENS_FIX}))
+check("an unlisted row is done", True, gj.read_done({**row, "file": "y.pdf"}))
+gj._OPENS_FIX_NAMES = None
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
