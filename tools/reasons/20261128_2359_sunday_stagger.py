@@ -11,7 +11,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale Sunday Times page whose clue columns stand under its banner left of its grid with a second puzzle under the grid, read to that puzzle's ACROSS heading since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-28T20:55:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
