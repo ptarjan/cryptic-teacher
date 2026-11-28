@@ -18,7 +18,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "Gale FT page whose numberless ACROSS list held one uncounted line too many, the counted clues laid on the lights since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-28T19:40:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
