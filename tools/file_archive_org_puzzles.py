@@ -15247,6 +15247,14 @@ def read_page(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     return linked_read(d, found, hit, solutions, verdict, puzzle)
 
 
+def verdict_refused_blank(verdict, puzzle):
+    """Whether the layout's own window `verdict` parsed nothing ("no reading parses", no puzzle): the page has no reading of
+    that window to keep, so a window that parsed (poor as it is) is the page's reading, and the one the VLM is shown first
+    (ALT_PARSED: 2003-07-03's plain window read 19 clues of 38 lights while the layout's window refused; the VLM pass read
+    the layout's again and the page stayed refused)."""
+    return puzzle is None and verdict.get("cause") == "no-reading-parses"
+
+
 def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     """read_page's windows read and the best chosen: `vlm_for` False asks the VLM nothing; None
     asks it every column; a list of lights, the columns holding them.
@@ -15290,7 +15298,8 @@ def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
         return verdict, puzzle
     best = (crop_window.score(verdict, puzzle), verdict, puzzle)
     bestalt = None
-    if first == SUB_HALVES and crop_window.score(v, p) > best[0]:
+    if (first == SUB_HALVES or (first is not None and verdict_refused_blank(verdict, puzzle))) \
+            and crop_window.score(v, p) > best[0]:
         # SUB_REFUSED: the sub-column window the readers found best, though poor, is the page's reading too: the
         # VLM's windows are capped (VLM_WINDOWS) and the layout's, "lead" and "block" came first.
         best, bestalt = (crop_window.score(v, p), v, p), first
@@ -15352,7 +15361,8 @@ def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     # readers disagree with the grid), for the VLM pass to try first.
     if vlm_for is False and settled is not None:
         best[1]["_alt"] = settled
-    elif vlm_for is False and bestalt == SUB_HALVES and best[2] is not None:
+    elif vlm_for is False and best[2] is not None and bestalt is not None \
+            and (bestalt == SUB_HALVES or verdict_refused_blank(verdict, puzzle)):
         best[1]["_alt"] = bestalt
     if gone:
         best[1]["_dead"] = gone
