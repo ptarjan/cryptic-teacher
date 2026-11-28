@@ -15,7 +15,7 @@ no reading laid a clue on."""
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph 1970-89 page whose clue columns stood mid-list under the Quick crossword's heading, the cryptic's own heading row tried as the columns' top since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-28T22:10:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
