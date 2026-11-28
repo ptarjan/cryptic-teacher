@@ -15578,6 +15578,47 @@ def title_grid(img, title, over=0, top_gap=2, straddle=False):
     return box
 
 
+#: INDY_NEAR_GRID (r318, ~25 Gale Independent 1994-2001 pages refused "no reading parses" / "no ACROSS and DOWN lists"): a page whose
+#: title spans the live grid AND the two clue columns set right of it (title x 212-1382, grid x 214-960 from the title's foot,
+#: columns at x 984 and 1326) has locate_grid's "largest ink under the title" fused with print and other grids: it gave a grid
+#: lying far under the title (x 194-1012, y 4240, the title's foot at 2987) and every window was cut from it, none from the
+#: columns. Rule: the grid a title heads stands against its foot; when the located grid starts more than its own height
+#: under the title's foot, the lattice (box_lattice) between them, found with the crop's right edge cut at each blank
+#: gutter of the band, is the live grid. Tried as the window ("neargrid") after a poor default read, kept only if it scores better.
+INDY_NEAR_GRID = "Independent page whose live grid stood against its title, beside its clue columns, read from that grid since"
+
+
+def indy_near_grid(img, title, gbox):
+    """The lattice grid in the band between `title`'s foot and `gbox` (the located grid), when `gbox` starts more than its own
+    height under that foot; else None. The band's right edge is cut at each ink gutter (columns of the band with next to no
+    ink, GUTTER_INK) so print beside the grid does not fuse with it; the first cut (from the left) holding a lattice is it."""
+    import numpy as np
+    if gbox is None or not title or gbox[1] - title[3] <= gbox[3] - gbox[1]:
+        return None
+    x0, y1 = max(0, title[0] - 120), title[3]
+    x1 = min(img.width, title[2] + 120)
+    if gbox[1] - y1 < 2 or x1 - x0 < 2:
+        return None
+    ink = np.asarray(img.crop((x0, y1, x1, gbox[1])).convert("L")) < 128
+    blank = ink.mean(axis=0) < GUTTER_INK
+    cuts, i = [], 0
+    while i < len(blank):
+        if blank[i]:
+            j = i
+            while j < len(blank) and blank[j]:
+                j += 1
+            if j - i >= GUTTER_MIN and i > 0:
+                cuts.append(x0 + i)
+            i = j
+        else:
+            i += 1
+    for cut in cuts + [x1]:
+        box = footed(img, ink_in(img, (x0, y1, cut, gbox[1]), ("top",)))
+        if box is not None and box[3] - box[1] >= 0.5 * (gbox[3] - gbox[1]) and shaped_on(img, box) and box_lattice(img, box):
+            return box
+    return None
+
+
 def indy_title_grid(img, title):
     """A Gale Independent page's title_grid: ink from the title's foot."""
     return title_grid(img, title)
@@ -16941,6 +16982,12 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             hit = dict(hit, box=block)
             verdict["titleBox"] = "its heading over the clue block"
     gbox, side = (grid_under_clues(img, hit["box"]), "below") if paper.clues_above else located_grid(d, leaf, img, hit["box"], paper.key in GRID_RIGHT)
+    if paper.key == "galeindependent" and side == "below" and gbox is not None and kind in (None, "neargrid"):
+        near = indy_near_grid(img, hit["box"], gbox)
+        if near is not None and kind == "neargrid":
+            gbox = near
+        elif near is not None and alts is not None:
+            alts.append(("neargrid", None))
     if paper.key == "galesundaytelegraph":
         gbox = sunday_foot(img, hit["box"], gbox, side)
     # A Gale Sunday Times grid right of its title a row short at the foot (sunday_tall): grown on the 1985-89 pages as
