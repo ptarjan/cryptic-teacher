@@ -4253,6 +4253,76 @@ def ft_three_columns(lines, grid, right):
     return indy_columns(lines, grid, right)
 
 
+#: FT_LEFT_HANG: a Gale FT window of two print columns set in from its left edge (the gutter edge_candidates() found is the gap
+#: between the first column's hanging numbers and its text: 2003-05-05 No 11211, window from x 290, text at 295, the second
+#: column's numbers at 656 over its text at 695) holds the first column with no number on any clue line, so its ACROSS clues
+#: lay on no light ("across clue [] names no light"). The hang is the second column's number-to-text distance, measured on its
+#: own lines; the window is tried again that far further left, kept only if _read_best scores it better.
+FT_LEFT_HANG = True
+FT_HANG_LINES = 3
+FT_HANG_BIN = 10
+_FT_NUMBERED = re.compile(r"\d{1,2}\s+[A-Za-z\"'(]")
+_FT_PLAIN = re.compile(r"[A-Za-z\"'(]")
+
+
+def ft_hang(words):
+    """The px by which a window's clue numbers hang left of their text when its first print column shows no number (the window's
+    left edge cut them), else None. `words`: (x0, y0, x1, y1, text) line boxes of the window. The numbered starts' modal x
+    (INDY_COLUMN_MIN of them) is the second column's; the plain starts left of it (the first column's) have no numbered start
+    within half the pitch, and plain starts just right of it (under half the pitch) are the text the numbers hang from."""
+    def modes(xs):
+        bins = {}
+        for x in xs:
+            bins.setdefault(x // FT_HANG_BIN, []).append(x)
+        near = []
+        for b in sorted(bins):
+            group = bins[b] + bins.get(b + 1, [])
+            if len(group) >= INDY_COLUMN_MIN and (not near or sum(group) / len(group) - near[-1][0] > FT_HANG_BIN):
+                near.append((sum(group) / len(group), len(group)))
+        return near
+    numbered = [w[0] for w in words if _FT_NUMBERED.match(w[4])]
+    plain = [w[0] for w in words if len(w[4]) >= 8 and _FT_PLAIN.match(w[4])]
+    nums, plains = modes(numbered), modes(plain)
+    if not nums or not plains:
+        return None
+    xn = max(nums, key=lambda m: m[1])[0]
+    left = [m[0] for m in plains if m[0] < xn - 2 * FT_HANG_BIN]
+    right = [m[0] for m in plains if m[0] > xn + FT_HANG_BIN]
+    if not left or not right:
+        return None
+    first, text = min(left), min(right)
+    pitch, hang = xn - first, text - xn
+    # Two digits and their space: a hang past three line heights is a column's own indent, not a cut number.
+    heights = sorted(w[3] - w[1] for w in words)
+    if hang >= pitch / 2 or hang > FT_HANG_LINES * heights[len(heights) // 2] or any(x < xn - pitch / 2 for x, _ in nums):
+        return None
+    return int(round(hang))
+
+
+def ft_hang_edge(d, hit, x0):
+    """The left edge of the window read from `x0` (a lead's x) moved left by its words' ft_hang(), from the cached reads of the
+    page's puzzle (the windows whose box starts within one hang of x0), or None."""
+    import glob
+    n = hit.get("number")
+    for f in sorted(glob.glob(str(CROPS / "rapid" / f"{d.name}_{n}.*.json"))):
+        if f.endswith(".third.json") or ".times" in f:
+            continue
+        try:
+            held = json.loads(Path(f).read_text())
+        except (OSError, ValueError):
+            continue
+        for win in [held] + list(held.get("more") or ()):
+            try:
+                if abs(win["box"][0] - x0) > 60:
+                    continue
+                hang = ft_hang([tuple(w) for w in win["words"]])
+            except (KeyError, IndexError, TypeError):
+                continue
+            if hang:
+                return max(0, int(x0 - hang))
+    return None
+
+
 def ft_rise(paper, grid, title):
     """The `rise` of right_columns for a page of `paper` with its title box `title`: the Gale FT's reach to
     FT_RISE_PAD over the title (FT_RISE_MAX at most, RIGHT_RISE at least), RIGHT_RISE for every other paper."""
@@ -15334,6 +15404,11 @@ def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
         if vlm.unanswered() != waiting:
             break  # this window's asks are spooled: the read defers; the windows after it wait
         judged += 1
+        if FT_LEFT_HANG and alt[0] == "lead" and weak(v) and paper_of(d).key == "galeft":
+            # FT_LEFT_HANG: this lead window's first column lost its hanging numbers; the window further left is read next.
+            wider = ft_hang_edge(d, hit, alt[1])
+            if wider is not None and ("lead", wider) not in alts:
+                alts.insert(i + 1, ("lead", wider))
         if vlm_for is False and not (v.get("agreed") or 0) and d is not None and paper_of(d).key == "ft":
             gone.append(alt)
         if crop_window.score(v, p) > best[0]:
