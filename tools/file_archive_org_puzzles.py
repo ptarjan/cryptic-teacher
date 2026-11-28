@@ -16499,6 +16499,55 @@ def sunday_times_pair(img, gbox, title, key, paper, late=False):
     return out
 
 
+#: SUNDAY_STAGGER: a Gale Sunday Times page whose cryptic grid stands right of its title banner with the two clue columns left of the
+#: grid under the banner (1983-04-03: banner x 1794-2483 y 447-554, grid x 2508-3228 from y 447, ACROSS numbers at x ~1762 from y 553,
+#: DOWN numbers at x ~2140 from y 481, its heading inside the banner band) and a second puzzle (Mephisto) stacked under it, its own
+#: ACROSS heading under the grid's foot over its own lists (y 1513). sunday_times_pair found that heading and no numbers left of it;
+#: the lead window began at the banner's foot (losing the DOWN clues the banner band holds) and ran 1.8 grids' widths on through
+#: Mephisto's lists ("16 of 54 counted clues lie on the grid"). The columns are the two groups of numbered lines left of the grid,
+#: from the banner's top down to the next ACROSS heading under the grid's foot.
+SUNDAY_STAGGER_BELOW = 0.05
+
+
+def sunday_times_stagger(img, gbox, title, key, paper):
+    """The PairLeft of a Gale Sunday Times page (SUNDAY_STAGGER) whose two numbered clue columns stand left of `gbox` from `title`'s
+    top to an ACROSS heading under the grid's foot, or None: no such heading, or fewer than SUNDAY_PAIR_LINES numbered lines in
+    either column, or the columns less than 0.2 grids' widths apart."""
+    gx0, gy0, gx1, gy1 = gbox
+    gw = gx1 - gx0
+    top = max(0, title[1] - 10)
+    crop = BandCrop((max(0, gx0 - gw - 60), min(img.height, int(gy1 + 0.9 * gw)), gx0))
+    crop.top = top
+    probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.stagger.json", None, paper.margin, None,
+                        crop, None, None, None)
+    words = [w for ws in probe for w in ws]
+    stops = [w[1] for w in words if w[1] > gy1 + SUNDAY_STAGGER_BELOW * gw and re.match(r"\W*ACR[O0U]SS\W*$", w[4], re.I)
+             and w[0] < gx0 - 0.5 * gw]
+    if not stops:
+        return None
+    stop = min(stops) - 5
+    xs = sorted(w[0] for w in words if top <= w[1] < stop and w[0] < gx0 - 0.3 * gw
+                and re.match(r"[^\w(\[]{0,2}\d{1,2}(?!\d)", w[4]))
+    groups = []
+    for x in xs:
+        if groups and x - groups[-1][-1] <= SUNDAY_BAND_GAP:
+            groups[-1].append(x)
+        else:
+            groups.append([x])
+    big = sorted((g for g in groups if len(g) >= SUNDAY_PAIR_LINES), key=lambda g: g[0])
+    if len(big) < 2:
+        return None
+    c1, c2 = big[0][len(big[0]) // 2], big[1][len(big[1]) // 2]
+    if c2 - c1 < 0.2 * gw:
+        return None
+    final = BandCrop((crop[0], stop, gx0))
+    final.top = top
+    out = PairLeft((max(0, c1 - SUNDAY_BAND_PAD), None, stop))
+    out.edges = (out[0], c2 - 8, gx0 - 3)
+    out.top, out.crop = top, final
+    return out
+
+
 #: The Gale Sunday Times pages of 1987-12 to 1989-08 print the puzzle's grid at the right of the page, its heavy ink
 #: touching the title over it, the cryptic lists in ONE column left of it, ACROSS over DOWN, among other print columns
 #: (1988-01-24: the title x 2088-3067 to y 2681, the grid x 2374-3094 from y 2681, ACROSS at (2149, 2680) over numbers
@@ -17200,6 +17249,13 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             if right_column is not None:
                 side = "below"
                 verdict["gridBox"] = "right of its title, its two clue columns left of it"
+        # SUNDAY_STAGGER: the same page with the DOWN column's head in the banner and a second puzzle stacked under the grid.
+        if side == "right" and gbox is not None and over_top is None and right_column is None and open_grid() \
+                and shaped_on(img, gbox) and gbox[1] <= hit["box"][3] + TITLE_OVERLAP:
+            right_column = sunday_times_stagger(img, gbox, hit["box"], f"{d.name}_{n}", paper)
+            if right_column is not None:
+                side = "below"
+                verdict["gridBox"] = "right of its title, its two clue columns under the banner"
         # A 1968-76 Gale Sunday Times page whose title stands under its grid, the clue columns over it (sunday_times_over).
         # (A grid found "above" is the winners-caption page's before 1976; later it is the page's own, read as found.)
         if tried(SUNDAY_OVER_FIRST_YEARS) and over_top is None and right_column is None \
