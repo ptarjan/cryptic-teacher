@@ -5659,6 +5659,13 @@ def parse(text, ones=True):
     return copy.deepcopy(held[0])
 
 
+#: A count with no words before it, first in a list ("ACROSS" then "4)": the tail of a clue whose words lie in the
+#: column before, cut off here), which counts_mended reads as "(?)", a clue's unread count: nothing precedes it to
+#: close, so the list stopped "cannot find a clue number at: '(?) 10 Alternative'" (Gale Sunday Times 1980-11-16, read
+#: ok with 19 clues when the count was dropped). Dropped from the head of a list; the clues after it parse as before.
+ORPHAN_COUNT_HEAD = re.compile(r"\A\s*\(\?\)[ \t]*\n?")
+
+
 def parse_text(text, ones=True):
     """parse() made afresh."""
     secs = ftp.sections(tidy(text, ones))
@@ -5666,7 +5673,7 @@ def parse_text(text, ones=True):
         return None, "no ACROSS and DOWN lists under the grid"
     parsed = {}
     for direction, t in secs.items():
-        parsed[direction], why = ftp.clues(t, see=ones, tails=ones)
+        parsed[direction], why = ftp.clues(ORPHAN_COUNT_HEAD.sub("", t, count=1), see=ones, tails=ones)
         if why:
             return None, f"{direction} clues do not parse: {why}"
     return clue_repair.split_run_on(parsed)[0], None
