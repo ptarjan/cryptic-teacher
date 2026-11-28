@@ -12,7 +12,7 @@ Due: a row with a verdict not complete, unfiled, a light blank "starts mid-clue"
 from fix_reasons import Reason
 
 TEXT = "page with a clue blank 'starts mid-clue' whose head a reading printed with its number lost, laid from it since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-28T20:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
