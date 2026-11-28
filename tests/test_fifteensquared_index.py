@@ -42,13 +42,13 @@ try:
 
     f.POSTS.mkdir(parents=True)
     opened = []
-    real_read = pathlib.Path.read_text
+    real_open = pathlib.Path.open
 
-    def spy(self, *a, **k):
+    def spy(self, *a, **k):  # read_text and a streamed manifest both open through here
         opened.append(self.name)
-        return real_read(self, *a, **k)
+        return real_open(self, *a, **k)
 
-    pathlib.Path.read_text = spy
+    pathlib.Path.open = spy
     try:
         for i, cats in ((1, [6]), (2, [4]), (3, [6, 4])):
             store({"id": i, "categories": cats})
@@ -59,7 +59,7 @@ try:
         store({"id": 5, "categories": [6]})
         topped = f"{[p.name for p in f.category_post_files(6)]} {sorted(opened)}"
     finally:
-        pathlib.Path.read_text = real_read
+        pathlib.Path.open = real_open
     check("a category's posts read off the manifest, opening no post",
           "['1.json', '3.json'] ['posts-fifteensquared.jsonl']", first)
     check("a post stored later joins off its manifest row",

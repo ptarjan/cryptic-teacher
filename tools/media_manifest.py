@@ -383,7 +383,7 @@ def each_row(name):
     that keeps a field of each (gale-editions is ~20 MB of text, several
     times that as rows). Raises SystemExit like rows, before any row."""
     try:
-        f = open(path(name), encoding="utf-8")
+        f = path(name).open(encoding="utf-8")
     except FileNotFoundError:
         raise SystemExit(f"{path(name)} is missing: build it once (`python3 tools/media_manifest.py build {name}`, "
                          "or `python3 tools/gale_inbox.py build-manifest`; it walks the media disk, nothing scheduled may)") from None
