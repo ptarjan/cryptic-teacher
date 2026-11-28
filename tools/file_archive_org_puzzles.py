@@ -1293,7 +1293,61 @@ def head_grid(d, img, title, box):
     for square in squares:
         if square[0] >= 0 and square[1] >= title[1] and shaped_on(img, square):
             return square
-    return box
+    return lattice_left_grid(img, right, title, side) or box
+
+
+#: A grid's black cells print every other cell, so its dark rows and columns (over LATTICE_DARK of a window's width) come as
+#: a run of equal cells at twice the cell's pitch; LATTICE_RUNS the fewest such runs of a 13-15 cell grid.
+LATTICE_DARK, LATTICE_RUNS = 0.3, 5
+
+
+def lattice_runs(profile, dark=LATTICE_DARK):
+    """[(start, end)] of the runs of `profile` at or over `dark`."""
+    out, start = [], None
+    for i, v in enumerate(list(profile) + [0]):
+        if v >= dark and start is None:
+            start = i
+        elif v < dark and start is not None:
+            out.append((start, i - 1))
+            start = None
+    return out
+
+
+def lattice_left_grid(img, right, title, side):
+    """The grid whose right edge is `right` (left of a weekday Gale Telegraph page's "Across" heading `title`), measured from
+    its own lattice where the square head_grid cut at the Quick's width found no grid: the dark rows and columns in the
+    window left of the heading, from a grid's width over the heading's top to 1.5 widths under it, give the cell's size
+    (a run's width) and so the grid's edges (a cell outside the first and last run). The grid's top may lie over the
+    heading. None unless it is grid-shaped (grid_shaped), ends within 25 px of `right`, and both lists hold LATTICE_RUNS
+    equal runs."""
+    import numpy as np
+    k = img.width / SCAN_WIDTH
+    left, top, foot = max(0, int(right - 1.4 * side)), max(0, int(title[1] - 0.5 * side)), min(img.height, int(title[1] + 1.5 * side))
+    ink = np.asarray(img.crop((left, top, right + 10, foot)).convert("L"), dtype=np.uint8)
+    ink = ink < trove_grid.otsu(ink)
+    cols = lattice_runs(ink.mean(axis=0))
+    rows = lattice_runs(ink.mean(axis=1))
+    def cells(runs):
+        # runs of a 2-cell pitch: equal width, equal step
+        for i in range(len(runs)):
+            w = runs[i][1] - runs[i][0] + 1
+            chain = [runs[i]]
+            for r in runs[i + 1:]:
+                if abs((r[1] - r[0] + 1) - w) <= 0.25 * w and abs((r[0] - chain[-1][0]) - 2 * w) <= 0.25 * w:
+                    chain.append(r)
+            if len(chain) >= LATTICE_RUNS:
+                return w, chain
+        return None
+    c, r = cells(cols), cells(rows)
+    if c is None or r is None:
+        return None
+    (cw, cc), (rw, rr) = c, r
+    x0, x1 = left + cc[0][0] - cw, left + cc[-1][1] + cw
+    y0 = top + rr[0][0] - rw
+    square = (x0, y0, x1, y0 + (x1 - x0))
+    if abs(x1 - right) > 25 or square[0] < 0 or not grid_shaped(tuple(v / k for v in square)) or not shaped_on(img, square):
+        return None
+    return square
 
 
 def faint_edge_grid(img, crop):
