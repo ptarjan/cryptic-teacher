@@ -5874,6 +5874,9 @@ LOOSE_SHARE = 0.8
 RUN_ON = re.compile(r"\(\s*\d|[?!.,;)]\s+\d{1,2}\s+[A-Z]")
 
 
+LOOSE_UNCOUNTED = True
+
+
 def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False):
     """({light: (text, enumeration, group)}, [clues not laid]): each clue laid
     alone on the light its number names in its list's direction, when its
@@ -5956,6 +5959,14 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False):
                            and f"{n}-{d}" not in out and (f"{n}-{d}" not in taken or every))
                     for every in (False, True)]
             free = next((f for f in free if len(f) == len(between)), None)
+            if free is None and LOOSE_UNCOUNTED and not plain:
+                # LOOSE_UNCOUNTED: in a print whose clues end in counts, a line with no count (a stray figure, a price
+                # under the list: 2003-08-25's "2.53" after the last across clue) is no clue; the counted clues alone
+                # are laid when they are as many as the free lights (each count still has to fill its light).
+                between = [j for j in between if clues[j]["enums"]]
+                free = next((f for f in [sorted(n for (n, d) in lights if d == direction and lo < n < hi
+                                                and f"{n}-{d}" not in out and (f"{n}-{d}" not in taken or every))
+                                         for every in (False, True)] if f and len(f) == len(between)), None)
             if free is None:
                 continue
             fits = [[e for e in clues[j]["enums"] if ftp.count(e) == len(lights[(n, direction)])]

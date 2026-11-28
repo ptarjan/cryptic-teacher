@@ -4610,6 +4610,17 @@ check("an out-of-order numberless clue takes the one free light of its length on
       (["1-across", "7-across", "8-across", "9-across"], ["1-across", "4-across", "7-across", "8-across", "9-across"]),
       (_got(set()), _got(set(), fits_alone=True)))
 
+# LOOSE_UNCOUNTED: a numberless list with one uncounted stray line (a price) lays its counted clues in order on the free
+# lights, each count filling its light; a miscounted clue still lays nothing.
+g = ["...#...", ".......", "...#..."]
+_nl = lambda text, enums: {"tokens": [set()], "text": text, "enums": enums, "see": None}
+_run = [_nl("Top", {"3"}), _nl("Lost", {"3"}), _nl("Middle", {"7"}), _nl("Low", {"3"}), _nl("End", {"3"})]
+_got = lambda clues: sorted(k_ for k_ in f.lay_loose({"across": clues, "down": []}, g, set())[0])
+check("an uncounted stray line after a numberless list is no clue: the five counted clues take the five across lights; "
+      "a clue whose count fills no light still lays nothing",
+      (["1-across", "4-across", "7-across", "8-across", "9-across"], ["1-across", "4-across", "7-across", "8-across", "9-across"], []),
+      (_got(_run), _got(_run + [_nl("2.53", set())]), _got(_run[:2] + [_nl("Bad", {"5"})] + _run[3:] + [_nl("2.53", set())])))
+
 # NUMBERLESS_EARLY: fits_alone serves the Gale Times pages of 1930-39; the 1930-34 rows read before its fix are due.
 _gt = lambda y, n: f.numberless_fit_on(f.paper_of(Path(f"GaleTimes{y}UKEnglish/{y}-{n}")), Path(f"GaleTimes{y}UKEnglish/{y}-{n}"))
 _row = lambda rel, at: {"edition": rel, "readAt": at, "verdicts": [{"id": "times-1", "number": 1, "unfiled": 3,
