@@ -16,7 +16,7 @@ values, read before the cutoff, that the INDY_SIDE_HEAD and stray-starts rereads
 from fix_reasons import Reason, registered
 
 TEXT = "Independent page whose layout window parsed nothing, the best alternate window that did parse read first by the VLM since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-28T21:46:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
