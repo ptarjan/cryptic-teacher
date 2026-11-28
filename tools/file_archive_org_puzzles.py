@@ -4029,6 +4029,29 @@ def left_column(lines, grid, margin=60, heading=HEADING_ALONE):
     return max(0, min(w[0] for w in heads) - margin), None, gy1 + COLUMN_DROP * gh
 
 
+#: INDY_HEAD_LEFT: a Gale Independent page whose ACROSS and DOWN headings each stand left of the grid, level with its top,
+#: the title over the grid's own column (1994-11-26 No 2529: grid x 982-1710, ACROSS x 341 and DOWN x 736, the clue columns
+#: from x 204 and 612). indented_column() finds no lead column there (the grid's left edge is the title's), so the plain window
+#: read the strip under the grid. The headings are read from a RapidOCR strip as wide as the grid left of it (left_columns'
+#: reach), and tried as a window of its own once the default read is poor (kept only if _read_best scores it better).
+def indy_head_left(img, grid, key, margin):
+    """The left_columns tuple (x0, gutter, bottom) of the two clue columns left of `grid` when an ACROSS heading and a DOWN
+    heading right of it both stand alone on their lines left of the grid within a grid's width of it, from LEFT_RISE over
+    the grid's top to its foot; else None."""
+    gx0, gy0, gx1, gy1 = grid
+    box = (gx0 - (gx1 - gx0) - 60, left_bottom(grid))
+    if box[0] < 0 or gx0 - box[0] < 0.5 * (gx1 - gx0):
+        return None
+    probe = rapid_lines(img, grid, "ch", CROPS / "rapid" / f"{key}.headleft.json", None, margin, None, box, None, None, None)
+    heads = [ws[0] for ws in probe if len(ws) == 1 and gx0 - (gx1 - gx0) <= ws[0][0] and ws[0][2] < gx0
+             and gy0 - LEFT_RISE <= ws[0][1] < gy1]
+    across = [w for w in heads if PROBE_HEADING.match(w[4]) and "ACROSS" in w[4].upper()]
+    down = [w for w in heads if PROBE_HEADING.match(w[4]) and "DOWN" in w[4].upper()]
+    if not across or not down or max(w[0] for w in down) <= min(w[0] for w in across):
+        return None
+    return left_columns(probe, grid)
+
+
 #: The 2014 Times pages (Gale, from about 2014-02): the grid at the page's
 #: foot with the two clue columns right of it, the second ending
 #: RIGHT_SPAN of the grid's width from its right edge (a rule and the
@@ -4215,9 +4238,13 @@ INDY_SIDE_FIRST_YEARS = ("2000", "2004")
 
 def indy_side_right(paper, d, gbox, title, kind=None):
     """Whether the Independent page `d` (grid `gbox`, title box `title`) has its clue columns right of a grid left of its title.
-    The years only ORDER it: the page's own years' layout is read so, the others' as the "sideright" window after it."""
+    The years only ORDER it: the page's own years' layout is read so, the others' as the "sideright" window after it.
+    The title's width (a wide title heading the columns) is the evidence only the layout's own read asks for: the "sideright"
+    window, kept only once it scores better than a poor default read (_read_best), needs just a title standing right of the
+    grid (2006-03-17: a 370 px title right of a 722 px grid, its clue columns from x 3074 right beside the grid)."""
     return paper.key == "galeindependent" and (kind == "sideright" or year_in(INDY_SIDE_FIRST_YEARS, d.name)) \
-        and gbox is not None and bool(title) and title[0] >= gbox[2] - 40 and title[2] - title[0] >= 0.6 * (gbox[2] - gbox[0])
+        and gbox is not None and bool(title) and title[0] >= gbox[2] - 40 \
+        and (kind == "sideright" or title[2] - title[0] >= 0.6 * (gbox[2] - gbox[0]))
 
 
 def right_columns(img, grid, span=RIGHT_SPAN, rise=RIGHT_RISE, roomy=False, ink_cut=128):
@@ -17255,6 +17282,10 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.probe.json", None, m, None,
                             (gbox[0] - (gbox[2] - gbox[0]) - 60, left_bottom(gbox)), None, None, None)
         column = left_column(probe, gbox, heading=PROBE_HEADING)
+    # INDY_HEAD_LEFT: the Independent page's two columns under their headings left of the grid, the window after the layout's.
+    if kind == "headleft" and column is None and paper.key == "galeindependent" and top is None and not paper.four \
+            and side in ("below", None) and gbox is not None:
+        column = indy_head_left(img, gbox, key, m)
     # The Gale Sunday Times column readers, each accepted by the page's own evidence (the numbered lines it finds left of
     # or over the grid); the years only order them, the page's own first and the others after.
     for late in (False, True):
@@ -17393,11 +17424,12 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             beside, crop = False, None
             if alts is not None:
                 alts.append(("plain", None))
-        elif alts is not None and kind is None and indy_side_right(paper, d, gbox, hit["box"], "sideright") \
-                and not year_in(INDY_SIDE_FIRST_YEARS, d.name):
-            # The other years' page with its grid left of a wide title: the clue columns right of the grid, read as the
-            # window after the layout's (INDY_SIDE_RIGHT's, the page's evidence its title standing right of the grid).
-            alts.append(("sideright", None))
+    # The page the layout above did not take (the other years', or a title narrower than INDY_SIDE_RIGHT's): its clue columns
+    # right of the grid, read as the window after the layout's (the page's evidence its title standing right of the grid), kept
+    # only if _read_best scores it better than the layout's own read, so a page that files is untouched.
+    if alts is not None and kind is None and side == "left" and not right and not paper.four and not third \
+            and indy_side_right(paper, d, gbox, hit["box"], "sideright") and not indy_side_right(paper, d, gbox, hit["box"]):
+        alts.append(("sideright", None))
     # The year gate below is KEPT (round 5 audit): title_left() measures the ink left of the title, which no cached OCR/box file
     # holds, so what a 1968+ Times page would do without it cannot be compared offline.
     lead = lead_column(hit["box"], gbox, m) if side == "right" else \
@@ -17407,6 +17439,12 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         and not over and not paper.four and not four else None
     if wide_read:
         lead = None
+    # INDY_HEAD_LEFT: no lead column (the grid's left edge is the title's) and the headings left of the grid: the page's two
+    # columns left of the grid, the window after the layout's.
+    if alts is not None and kind is None and paper.key == "galeindependent" and side in ("below", None) and top is None \
+            and not lead and not column and not sides and not third and not paper.four and not four \
+            and gbox is not None and indy_head_left(img, gbox, key, m):
+        alts.append(("headleft", None))
     # CLUE_BLOCK: the clue block's own crop, no lead column: the crop is read at its own size (read_words' 2x).
     block_read = kind in ("block", "halves") and paper.key == "gale"
     # WINDOWS_BY_MEASURE: the "block" and "halves" windows are tried by what the page measures (block_try).
