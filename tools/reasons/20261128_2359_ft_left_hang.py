@@ -17,7 +17,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "Gale FT page whose first clue column's hanging numbers were cut by the window's left edge, read with the edge moved left since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-28T23:25:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def _edges(d, number):
