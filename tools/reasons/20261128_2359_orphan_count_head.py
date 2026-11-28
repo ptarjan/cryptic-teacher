@@ -12,7 +12,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "list whose first line was a lone count, read as an unread count with no clue before it, dropped so the clues parse"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-28T21:20:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
