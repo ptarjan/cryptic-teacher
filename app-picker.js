@@ -1078,8 +1078,7 @@
     // A phone raises its number pad for a numerical puzzle, its letters otherwise.
     $("kbd").setAttribute("inputmode", P.numeric ? "numeric" : "text");
     meta = BY_ID[id] || { annotated: false };
-    jigsaw = isJigsaw(meta);
-    gridNumbers = !(meta.tags || []).includes("jigsaw");
+    rowFlags();
     pick = null;
     store.set("ct:last", id);
     if (chosen) pointUrlAtPuzzle(id);
@@ -1120,6 +1119,37 @@
     // The day spelled out in full here, where there is room for it, and where a
     // solver about to start wants to know whether they picked a Monday or a
     // Saturday prize before they wonder why it is fighting back.
+    drawHeading(id);
+    renderGrid();
+    renderClues();
+    refreshAll();
+    // A link that named a clue came for its hints: on a phone the panel is below
+    // the grid, so bring it up with the rungs in reach.
+    const panel = asked && tag(first) === asked ? $("hint-panel") : null;
+    if (panel && isTouchPrimary()) movePage(panel, { block: "center", smooth: false });
+  }
+
+  // What the open puzzle's index row sets for the grid.
+  function rowFlags() {
+    jigsaw = isJigsaw(meta);
+    gridNumbers = !(meta.tags || []).includes("jigsaw");
+  }
+
+  // The open puzzle's index row arrived after the puzzle was drawn (from its
+  // own file, before the shards): take it and redraw what the row feeds. The
+  // solver's cell, direction and letters are not touched.
+  function adoptRow(row) {
+    if (!row || row === meta) return;
+    const grid = [jigsaw, gridNumbers];
+    meta = row;
+    rowFlags();
+    drawHeading(row.id);
+    if (jigsaw !== grid[0] || gridNumbers !== grid[1]) renderGrid();
+  }
+
+  // Everything on screen that reads `meta`: the title line and its badges, the
+  // style note and the reprint line.
+  function drawHeading(id) {
     const when = puzzleDate(meta);
     const setter = P.setter || "";
     const heading = headingParts(P.name, meta);
@@ -1144,13 +1174,6 @@
     const reprinted = reprintNote(id);
     $("puzzle-reprint").textContent = reprinted;
     $("puzzle-reprint").classList.toggle("hidden", !reprinted);
-    renderGrid();
-    renderClues();
-    refreshAll();
-    // A link that named a clue came for its hints: on a phone the panel is below
-    // the grid, so bring it up with the rungs in reach.
-    const panel = asked && tag(first) === asked ? $("hint-panel") : null;
-    if (panel && isTouchPrimary()) movePage(panel, { block: "center", smooth: false });
   }
 
   // Finishing a puzzle is celebrated, not just a scorebar number going from 27 to 28.

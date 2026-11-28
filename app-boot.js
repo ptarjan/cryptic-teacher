@@ -508,11 +508,9 @@
       }
       if (fast.id === want) {
         // Already on screen from its own file, with a row made from that file.
-        // The real row may know more (tags, style): draw again only then.
-        const real = BY_ID[want];
-        const differs = !!real && metaKey(real) !== metaKey(meta);
+        // The real row may know more (tags, style): adoptRow redraws what it feeds.
         if (asked) pointUrlAtPuzzle(want);
-        if (differs) openPuzzle(want, false); else if (real) meta = real;
+        adoptRow(BY_ID[want]);
       } else {
         openPuzzle(want, !!asked);
       }
