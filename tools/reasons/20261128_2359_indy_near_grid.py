@@ -7,7 +7,7 @@ if it scores better. Due: a Gale Independent row refused "no reading parses" who
 from fix_reasons import Reason
 
 TEXT = "Independent page whose live grid stood against its title, beside its clue columns, read from that grid since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-28T17:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
