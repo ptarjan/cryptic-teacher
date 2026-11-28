@@ -375,12 +375,27 @@ def rows(name):
     was never built (build). A line of NULs is skipped and NULs around a line
     are stripped: a machine that powers off mid-append leaves the line's blocks
     allocated but never written (or a run of NULs before valid JSON)."""
+    return list(each_row(name))
+
+
+def each_row(name):
+    """rows(), parsed a line at a time and held by nothing here: for a pass
+    that keeps a field of each (gale-editions is ~20 MB of text, several
+    times that as rows). Raises SystemExit like rows, before any row."""
     try:
-        text = path(name).read_text()
+        f = open(path(name), encoding="utf-8")
     except FileNotFoundError:
         raise SystemExit(f"{path(name)} is missing: build it once (`python3 tools/media_manifest.py build {name}`, "
                          "or `python3 tools/gale_inbox.py build-manifest`; it walks the media disk, nothing scheduled may)") from None
-    return [json.loads(ln.strip("\x00 \t\r")) for ln in text.splitlines() if ln.strip("\x00 \t\r")]
+    return _lines(f)
+
+
+def _lines(f):
+    with f:
+        for ln in f:
+            ln = ln.strip("\x00 \t\r\n")
+            if ln:
+                yield json.loads(ln)
 
 
 def latest(name, key):

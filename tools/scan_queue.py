@@ -559,6 +559,25 @@ def jsonl_rows(path):
     return list(_parsed(path))
 
 
+def each_row(path):
+    """A jsonl file's rows, in order, parsed a line at a time and held by
+    nothing here: for a one-off pass that keeps a little of each row. jsonl_rows
+    reads the whole file and _parsed keeps every row of it for the process
+    (a filer ledger is ~100 MB of text, ~1 GB of rows). None when it is
+    missing; a final line still being appended (no newline yet) is not a row."""
+    try:
+        f = open(path, "rb")
+    except FileNotFoundError:
+        return
+    name = Path(path).name
+    with f:
+        for n, line in enumerate(f, 1):
+            if not line.endswith(b"\n"):
+                return
+            if line.strip():
+                yield from parse_line(line, (name, n))
+
+
 def sources():
     """{puzzle id: (filer, source key, ledger row)} for every puzzle a scan
     filer's ledger says it read: an archive.org edition's verdicts, a Trove

@@ -84,8 +84,9 @@ def _editions(cache):
     if not media_manifest.on_media(cache):
         yield from _editions_listed(cache)
         return
-    eds = (set(media_manifest.latest(media_manifest.ARCHIVE_EDITIONS, "edition"))
-           | set(media_manifest.latest(media_manifest.GALE_EDITIONS, "edition")))
+    # Only the names, streamed: gale-editions' whole rows run to ~20 MB of text.
+    eds = {r["edition"] for name in (media_manifest.ARCHIVE_EDITIONS, media_manifest.GALE_EDITIONS)
+           for r in media_manifest.each_row(name)}
     for rel in sorted(eds):
         item, _, ed = rel.partition("/")
         paper = fa.filer_of(item)
@@ -109,7 +110,8 @@ def archive_counts(cache=downloads.ARCHIVE_ORG):
     copies; {series: by_day()} of them, the puzzles)."""
     read = set()
     for key in {fa.ledger_of(cache, p) for p in fa.FILERS.values()}:
-        read.update(r["edition"] for r in scan_queue.jsonl_rows(key) if "inputs" in r and "edition" in r)
+        # Streamed: the filer ledgers are ~200 MB of text, and jsonl_rows kept every row (~1 GB).
+        read.update(r["edition"] for r in scan_queue.each_row(key) if "inputs" in r and "edition" in r)
     out, rows = {}, []
     for key, item, ed in _editions(cache):
         unread = f"{item}/{ed}" not in read
@@ -130,9 +132,13 @@ def read_not_filed(rows):
     for series, ed, read in rows:
         k = (series, edition_day(ed))
         state[k] = state.get(k, False) or bool(read)
-    out = {}
+    out, filed = {}, {}
     for (series, day), read in state.items():
-        if read and day not in archive_coverage.corpus(series)[0]:
+        if not read:
+            continue
+        if series not in filed:  # once a series: corpus globs every year folder
+            filed[series] = archive_coverage.corpus(series)[0]
+        if day not in filed[series]:
             out[series] = out.get(series, 0) + 1
     return out
 
