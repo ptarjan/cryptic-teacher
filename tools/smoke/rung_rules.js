@@ -146,6 +146,12 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
       if (clueText(e).indexOf(defs[0]) === 0) continue;
       if (EDGE.indexOf(bare(w[w.length - 1])) < 0) continue;
       if (EDGE.indexOf(bare(w[0])) >= 0) continue;   // the near-miss must be a real one
+      // The words below are counted as the app's chips, and the app splits a
+      // dashed compound in two wherever any fragment of the annotation, at any
+      // depth of its wordplay, starts or ends at the dash. No dash up to the
+      // definition's end means no chip before or inside it can be split, so the
+      // definition's chip numbers follow from the words alone.
+      if (/[-‐-―]/.test(clueText(e).slice(0, at + defs[0].length))) continue;
       found = { id, e };
       break;
     }
@@ -174,23 +180,15 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
   // words. A wrong Lock in marks nothing, so the step's own highlight of the
   // definition is asserted separately below instead.
   // Numbered by the app's own clueTokens (the chips are its tokens, a spaced dash
-  // included), over the definition's character span in the clue.
+  // included), over the definition's character span in the clue. It is passed no
+  // fragment edges: they only ever split a dashed compound, and the clue was
+  // picked with no dash up to the definition's end, so the chips that matter are
+  // numbered the same with or without them.
   const tokens = (() => {
     const src = require("../app_src").read(ROOT);
     const from = src.indexOf("function clueTokens");
     const to = src.indexOf("\n  }\n", from) + 4;
-    // The app also passes clueCuts (the edges of every fragment it can light), and a
-    // bare "——?" splits in two there, shifting every later word by one: pass the
-    // same edges, from the annotation's own texts.
-    const text = clueText(found.e), a = found.e.annotation, cuts = [];
-    const w = a.wordplay || {};
-    const frags = defTexts(a).concat((w.indicators || []).map((x) => x.text),
-      (w.parts || []).map((x) => x.words));
-    for (const f of frags) {
-      const i = f ? text.indexOf(f) : -1;
-      if (i >= 0) cuts.push(i, i + f.length);
-    }
-    return new Function(src.slice(from, to) + "\nreturn clueTokens;")()(text, cuts);
+    return new Function(src.slice(from, to) + "\nreturn clueTokens;")()(clueText(found.e), []);
   })();
   const defStart = clueText(found.e).indexOf(defTexts(found.e.annotation)[0]);
   const defEnd = defStart + defTexts(found.e.annotation)[0].length;
