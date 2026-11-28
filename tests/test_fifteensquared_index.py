@@ -44,9 +44,10 @@ try:
     opened = []
     real_open = pathlib.Path.open
 
-    def spy(self, *a, **k):  # read_text and a streamed manifest both open through here
-        opened.append(self.name)
-        return real_open(self, *a, **k)
+    def spy(self, mode="r", *a, **k):  # read_text and a streamed manifest both open through here
+        if "r" in mode:  # a read; store's own temp-file writes are not
+            opened.append(self.name)
+        return real_open(self, mode, *a, **k)
 
     pathlib.Path.open = spy
     try:
