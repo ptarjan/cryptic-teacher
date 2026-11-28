@@ -10392,6 +10392,17 @@ class Held(dict):
                 if before and after and abs(off[i] - before[len(before) // 2]) > 20 \
                         and abs(off[i] - after[len(after) // 2]) > 20:
                     continue
+                # r320: the same spike at the scale of the run it sits in. The Telegraph's offsets hold within a few
+                # numbers a month, so 18237 filed 1984-09-26 (off -17 where the filed either side are +3) and 17834 on
+                # 1983-06-10 (-14 against +5..+6) stayed "steady" inside the 20, and each stranded the 20-odd titles
+                # between its neighbours as out of date order. A lone number is off both flanks' medians by more than
+                # the range the flanks' own offsets cover (the 4 filed either side, 2+ each): what the run's own
+                # scatter cannot explain, not a step (a step puts the number on one flank's side).
+                if len(before) >= 2 and len(after) >= 2:
+                    flank = sorted(before + after)
+                    if min(abs(off[i] - before[len(before) // 2]), abs(off[i] - after[len(after) // 2])) \
+                            > 2 * (flank[-1] - flank[0]) + 2:
+                        continue
                 keep[m] = d
             memo[expected] = Held(keep) if len(keep) < len(self) else self
         return memo[expected]
