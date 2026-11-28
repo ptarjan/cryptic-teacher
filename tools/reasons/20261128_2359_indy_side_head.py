@@ -11,7 +11,7 @@ poor default read when a RapidOCR strip left of the grid reads both headings alo
 Both are alternates kept only if _read_best scores them better: a page that files is untouched.
 Due: a Gale Independent daily row refused "no reading parses" with a reader's "no ACROSS and DOWN lists" among its unparsed
 values, read before the cutoff."""
-from fix_reasons import Reason
+from fix_reasons import Reason, registered
 
 TEXT = "Independent page whose clue columns stood right of its grid or under headings left of it, read from those windows since"
 REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
@@ -26,6 +26,8 @@ def due(row):
                and any(str(u).startswith("no ACROSS and DOWN lists") for u in (v.get("unparsed") or {}).values())
                for v in row.get("verdicts") or ()):
         return False
+    if registered()["20261128_2359_indy_stray_starts"].due(row):
+        return False  # the stray-starts split rereads it first; a page it leaves refused comes here after
     return fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)) and not fa.specific_fix_reason(row)
 
 
