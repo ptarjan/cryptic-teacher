@@ -4221,6 +4221,38 @@ def ft_third_column(img, grid, right, rapid, key):
     return (*right, Third(edge)), {which: ws + [[w] for w in read[which]] for which, ws in rapid.items()}
 
 
+#: FT_THREE_COLUMNS: a Gale FT page whose clue columns are narrower than right_columns' window (2004-12-15 No 11713: the grid 720 px
+#: wide, print columns at x 1029, 1427 and 1812, pitch 385-398, the window to x 2180) holds THREE print columns whose numbers stand
+#: evenly pitched, and right_gutter's one gutter (x 1411) left the second window two columns, their rows read across ("27 Cream that's
+#: low in food" / "20 Besmirched celebrity with" on one row, the neighbour's lines spliced into the list): 2-down and 20-26 down laid
+#: by no reading ("no reading laid a clue on it"), and ft_third_column found no room past the window. The gutters go between the
+#: print columns the clue numbers' left edges mark (indy_columns, whose measures are line- and pitch-relative), the third column read
+#: as a window of its own (Third). Tried only where the window holds three evenly pitched columns and the third lies whole in it
+#: (FT_THREE_FIT of a pitch past its head): a page of two print columns, of an odd count, or with the third cut by the window's
+#: edge, is untouched.
+FT_THREE_COLUMNS = True
+FT_THREE_FIT = 0.75
+
+
+def ft_three_columns(lines, grid, right):
+    """`right` (right_gutter's) with its gutters between the three evenly pitched print columns of clue numbers the Gale FT
+    window holds and the third column's far edge (Third), or `right` itself when it holds no such three."""
+    if not FT_THREE_COLUMNS or third_of(right):
+        return right
+    x1, _, bottom, *_ = right
+    kept = [g for g in indy_starts([w for ws in lines for w in ws], grid[2] + 5, x1, grid[1] - rise_of(right), bottom)
+            if len(g) >= INDY_COLUMN_MIN]
+    if len(kept) > 3:
+        big = sorted(len(g) for g in kept)[-3]
+        kept = [g for g in kept if len(g) >= INDY_COLUMN_THIN * big]
+    heads = [g[len(g) // 2] for g in kept]
+    # The third column lies whole in the window (FT_THREE_FIT of a pitch past its head at least): a window that cuts it
+    # (2004-09-22: the third head 71 px from the edge) leaves it to ft_third_column's read past the edge.
+    if len(heads) != 3 or x1 - heads[2] < FT_THREE_FIT * (heads[2] - heads[1]):
+        return right
+    return indy_columns(lines, grid, right)
+
+
 def ft_rise(paper, grid, title):
     """The `rise` of right_columns for a page of `paper` with its title box `title`: the Gale FT's reach to
     FT_RISE_PAD over the title (FT_RISE_MAX at most, RIGHT_RISE at least), RIGHT_RISE for every other paper."""
@@ -17572,7 +17604,15 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     if right:
         right = right_gutter(every, gbox, right)
         if paper.key == "galeft":
-            right, rapid = ft_third_column(img, gbox, right, rapid, key)
+            # FT_THREE_COLUMNS: the layout's read stands; the three-column gutters are the window after it, kept only
+            # if _read_best scores it better (the default read poor), so a page that files is untouched.
+            three = ft_three_columns(every, gbox, right) if kind in (None, "threecols") else right
+            if three is not right and kind == "threecols":
+                right = three
+            else:
+                if three is not right and alts is not None:
+                    alts.insert(0, ("threecols", None))
+                right, rapid = ft_third_column(img, gbox, right, rapid, key)
         elif paper.key == "galeindependent":
             right = indy_columns(every, gbox, right)
             if not third_of(right) and not third:
