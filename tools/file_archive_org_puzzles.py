@@ -15368,6 +15368,11 @@ def lend_laid(laid, blank, lent, uncounted=False):
     return laid, blank, got
 
 
+def ocr_letters(text):
+    """The lower-case letters of a clue's text, its words' shape and spacing aside."""
+    return re.sub(r"[^a-z]", "", ocr_clues.clean(text or "").lower())
+
+
 def mid_other(read, laid, blank, parse, lengths):
     """(laid, blank) with each light the vote left blank "starts mid-clue" laid from the one reading that printed its
     clue whole, when another reading's clue for the light is only that clue's tail (a reader lost the clue's first line
@@ -15386,7 +15391,38 @@ def mid_other(read, laid, blank, parse, lengths):
         cells = lengths[lid]
         own = {k: next((c for c in (p or {}).get(direction, ()) if c["tokens"] and int(n) in c["tokens"][0]
                         and len(c["tokens"]) == 1 and c["see"] is None), None) for k, p in parsed.items()}
+        lower = r"[^A-Za-z\"'(]*[a-z]"
+        fit = lambda c: any(clue_text.count_total(e) == cells for e in c.get("enums") or ())
+        # A tail: the lower-case clue a reading prints for the light (its number read), or one no number heads whose
+        # count fills it ("told (6)" between 23 and 25).
+        tails = {ocr_letters(c["text"]) for c in own.values() if c is not None and ocr_letters(c["text"])
+                 and re.match(lower, ocr_clues.clean(c["text"]))}
+        numberless = [(k, c) for k, p in parsed.items() for c in (p or {}).get(direction, ())
+                      if not (c["tokens"] and c["tokens"][0]) and c["see"] is None and ocr_clues.tokens(c["text"])]
+        tails |= {ocr_letters(c["text"]) for k, c in numberless if fit(c) and re.match(lower, ocr_clues.clean(c["text"]))
+                  and ocr_letters(c["text"])}
         own = {k: c for k, c in own.items() if c is not None and ocr_clues.tokens(c["text"])}
+        # The light after's clue as the readings print it: a reading that lost the count between two clues printed
+        # them as one ("Bring out criminal when told American volume ...").
+        later = sorted(int(k.split("-")[0]) for k in lengths if k.endswith("-" + direction) and int(k.split("-")[0]) > int(n))[:1]
+        after = {ocr_letters(c["text"]) for p in parsed.values() for c in (p or {}).get(direction, ())
+                 if later and c["tokens"] and c["tokens"][0] and len(c["tokens"]) == 1 and later[0] in c["tokens"][0]}
+        # MID_NUMBERLESS: a reading that lost the clue's number printed its head: the one numberless clue (no
+        # number, no See) whose words end in the tail the other readings hold, cut off the clue after it.
+        loose = {}
+        for k, c in numberless:
+            if not tails or not fit(c):
+                continue
+            words = ocr_clues.clean(c["text"]).split()
+            for cut in range(len(words), 0, -1):
+                head = ocr_letters(" ".join(words[:cut]))
+                rest = ocr_letters(" ".join(words[cut:]))
+                if any(head.endswith(t) and len(head) > len(t) for t in tails) \
+                        and (cut == len(words) or any(len(a) >= 6 and rest.startswith(a[:6]) for a in after)):
+                    loose[f"{k}#"] = dict(c, text=" ".join(words[:cut]))
+                    break
+        if len(loose) == 1:
+            own.update(loose)
         for k, clue in sorted(own.items()):
             whole = ocr_clues.clean(clue["text"])
             fill = sorted(ocr_clues.shape(e) for e in clue.get("enums") or () if clue_text.count_total(e) == cells)
@@ -17899,8 +17935,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     # A clue the vote left blank, laid again from each reading that printed
     # it whole (the reprint's among them) and put to the rest.
     laid, blank = ocr_clues.relaid(read, laid, blank, parse, lengths)
-    if paper.key in ("galesundaytelegraph", "galetelegraph", "gale"):
-        laid, blank = mid_other(read, laid, blank, parse, lengths)
+    laid, blank = mid_other(read, laid, blank, parse, lengths)
     if paper.key == "galesundaytelegraph":
         laid, blank = vote_other(read, laid, blank, parse, lengths)
     # A light the readings print as only "See N" is that clue, not a blank to ask the VLM for.
