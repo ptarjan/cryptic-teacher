@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+# Does the shim's `annotated` stamp equal the index row's `annotated`?
+#
+#     python3 tests/test_shim_annotated_stamp.py
+#
+# The browser draws a puzzle from its own file before the index has its row
+# (app-boot.js fastOpen) and reads this stamp instead of working the verdict out
+# again, so the two must come from the one rule, fetch_puzzle.puzzle_is_annotated.
+import sys
+from pathlib import Path
+
+import _path  # puts tools/ on sys.path
+import fetch_puzzle as fp
+
+STRIDE = 25
+
+
+def main():
+    files = sorted(fp.puzzle_files())[::STRIDE]
+    bad = []
+    seen = {True: 0, False: 0}
+    for f in files:
+        stamp = fp.browser_puzzle(fp.read_puzzle_file(f)).get("annotated")
+        row = fp.corpus_row(f)[1]
+        seen[row] += 1
+        if stamp is not row:
+            bad.append(f"{Path(f).name}: shim says {stamp!r}, index row says {row!r}")
+    if bad:
+        sys.exit("shim annotated stamp disagrees with the index:\n" + "\n".join(bad))
+    print(f"ok: {len(files)} puzzles, {seen[True]} annotated, {seen[False]} not")
+
+
+if __name__ == "__main__":
+    main()

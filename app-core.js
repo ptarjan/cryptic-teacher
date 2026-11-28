@@ -990,8 +990,14 @@
     if (Object.keys(idxManifest()).every((k) => idxHave.has(k))) INDEX.partial = false;
     idxRefresh();
   }
+  // What the open puzzle's screen is drawn from its index row.
+  const metaKey = (m) => JSON.stringify([m.annotated, m.tags, m.style, m.solutionsUnofficial, m.unlisted]);
   function idxRefresh() {
     buildTables();
+    // The row the open puzzle was drawn from may have been made from its own
+    // file (fastOpen) before the real one arrived: draw again if they differ.
+    const open = meta && P && BY_ID[meta.id];
+    if (open && open !== meta && metaKey(open) !== metaKey(meta)) openPuzzle(meta.id, false);
     resetListCaches();
     migrateSavedIds();
     const panel = $("picker-panel");

@@ -509,8 +509,8 @@
       if (fast.id === want) {
         // Already on screen from its own file, with a row made from that file.
         // The real row may know more (tags, style): draw again only then.
-        const real = BY_ID[want], key = (m) => JSON.stringify([m.annotated, m.tags, m.style, m.solutionsUnofficial, m.unlisted]);
-        const differs = !!real && key(real) !== key(meta);
+        const real = BY_ID[want];
+        const differs = !!real && metaKey(real) !== metaKey(meta);
         if (asked) pointUrlAtPuzzle(want);
         if (differs) openPuzzle(want, false); else if (real) meta = real;
       } else {
@@ -550,11 +550,11 @@
         new Function("window", text)(window);
         const puz = window.CRYPTIC_PUZZLES[raw];
         if (!puz) return;
-        const all = puz.entries || [];
         BY_ID[raw] = { id: raw, number: puz.number, series: puz.series, name: puz.name, file: raw + ".js",
           ...(puz.setter ? { setter: puz.setter } : {}),
           ...(puz.date ? { date: puz.date } : {}), ...(puz.year ? { year: puz.year } : {}),
-          annotated: all.length > 0 && all.every((e) => e.annotation), unlisted: false };
+          // The build's own verdict (fetch_puzzle.puzzle_is_annotated), never re-derived here.
+          annotated: puz.annotated === true, unlisted: false };
         fast.id = raw;
         openPuzzle(raw, false);
       })

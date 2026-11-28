@@ -881,6 +881,9 @@ def browser_puzzle(puzzle):
     tests/test_shim_format.py holds a puzzle's shim to that view."""
     import annotation
     out = {k: v for k, v in with_blog_facts(annotation.view_puzzle(puzzle)).items() if k not in SHIM_DROP}
+    # The index row's `annotated`, stamped so the browser never re-derives it
+    # (app-boot fastOpen draws from this file before the index has the row).
+    out["annotated"] = puzzle_is_annotated(puzzle)
     def holder(h):
         return ({**h, "annotation": browser_annotation(h["annotation"])}
                 if isinstance(h.get("annotation"), dict) else h)
