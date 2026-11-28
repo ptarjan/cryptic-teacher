@@ -824,6 +824,11 @@ def read_done(row, done=None):
         # Read with a clue under the wrong list's heading left off the light of its number in the other direction
         # (SWAP_DIR 1): only the pages the fix changes (tools/data/mephisto_swap_dir.json).
         return False
+    if row and row.get("regroupFix", 0) < REGROUP and row.get("version") == VERSION and not row.get("whole") \
+            and not row.get("refused") and not row.get("failed") and row.get("file") in regroup_names():
+        # Read before a clue line under the wrong list's heading was moved to the list of its number's light (REGROUP 1):
+        # only the pages the fix changes (tools/data/mephisto_regroup.json).
+        return False
     if row and row.get("riseFix", 0) < RISE_FIX and row.get("version") == VERSION and not row.get("whole") \
             and not row.get("refused") and not row.get("failed") and "1960" <= (row.get("date") or "9") < "1980" \
             and len(row.get("blank") or ()) >= 2 and "no clue read for it" in (row.get("why") or {}).values():
@@ -3231,6 +3236,71 @@ def swapped_lights(laid, lengths):
     return out
 
 
+#: REGROUP 1: a clue line numbered with no light of the list it was read under (the Across list's second column read
+#: under the Down heading the block's tail strip stands over) while the grid has the other direction's light of that
+#: number goes to that list, with the continuation lines under it, before the readings are voted (regrouped_columns): a
+#: page left 4+ blank is read again so and kept only where fewer lights stay blank. Only the pages in
+#: tools/data/mephisto_regroup.json (found by reading every open 4+ blank page's block with the fix off and on, cut
+#: only) are read again for it.
+REGROUP = 1
+REGROUP_FILE = ROOT / "tools" / "data" / "mephisto_regroup.json"
+_REGROUP_NAMES = None
+#: Set by a hand run to try the fix on every page (building the list).
+REGROUP_ALL = False
+CLUE_NUMBER = re.compile(r"\s*(\d{1,2})\b")
+
+
+def regroup_names():
+    """The bare GALE_*.pdf names whose lists REGROUP changes."""
+    global _REGROUP_NAMES
+    if _REGROUP_NAMES is None:
+        try:
+            _REGROUP_NAMES = frozenset(json.loads(REGROUP_FILE.read_text()))
+        except (OSError, ValueError):
+            _REGROUP_NAMES = frozenset()
+    return _REGROUP_NAMES
+
+
+def regrouped_columns(columns, lengths):
+    """page_columns' [across lines, down lines] with each numbered line, and the unnumbered lines after it, moved to the
+    other list when its number is no light of the list it stands in and is one of the other (`lengths`' keys)."""
+    def regroup(words):
+        cols = columns(words)
+        if not cols or len(cols) != 2:
+            return cols
+        out, moved = ([], []), False
+        for side, lst in enumerate(cols):
+            here = side
+            for line in lst:
+                m = CLUE_NUMBER.match(line[4])
+                if m:
+                    mine, other = (f"{int(m.group(1))}-{d}" for d in (("across", "down") if here == 0 else ("down", "across")))
+                    if mine not in lengths and other in lengths:
+                        here, moved = 1 - here, True
+                out[here].append(line)
+        return [out[0], out[1]] if moved and out[0] and out[1] else cols
+    return regroup
+
+
+def regrouped_read(blocks, lengths, g, gl, gj, aj):
+    """(laid, blank, read, voted) of the blocks read with regrouped_columns, or None."""
+    was, gl.page_columns = gl.page_columns, regrouped_columns(gl.page_columns, lengths)
+    try:
+        read, laid = gl.times_read(blocks, lengths)
+    finally:
+        gl.page_columns = was
+    if laid is None:
+        return None
+    voted = dict(laid)
+    laid, blank = aj.lay_on(dict(laid), g)
+    blank = {**(read.get("blank") or {}), **blank}
+    tails = {t for _, _, group in laid.values() for t in (group or [])[1:]}
+    for lid, (text, _, _) in laid.items():
+        if lid not in tails and not (text or "").strip():
+            blank.setdefault(lid, gj.UNLAID)
+    return laid, blank, read, voted
+
+
 def listed(img, key, words, found, gl):
     """wanted_of the clue lists under the grid at `found`, read without the grid's lengths ([] when none read)."""
     block = lists_block(img, key, words, beside_cut(words, found["box"]) or (ABOVE_FIX and above_cut(words, found["box"])) or under_cut(words, found["box"]), gl)
@@ -3394,6 +3464,12 @@ def page_read(path, store=STORE, asker=None, _grid=None):
     for lid, (text, _, _) in laid.items():
         if lid not in tails and not (text or "").strip():
             blank.setdefault(lid, gj.UNLAID)
+    if REGROUP and len(blank) >= 4 and (REGROUP_ALL or path.name in regroup_names()):
+        again = regrouped_read(blocks, lengths, g, gl, gj, aj)
+        if again and len(again[1]) < len(blank):
+            laid, blank, read, voted = again
+            verdict.update({k: v for k, v in read.items() if k in ("agreed", "clues", "refused")})
+            verdict["regroup"] = True
     heard = []
     if VLM_GRID and not _grid and (VLM_GRID_ALL or path.name in vlm_grid_names()) and asker is None and len(blank) >= 4:
         import file_archive_org_puzzles as fa_
@@ -3471,7 +3547,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID}, store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP}, store)
     print(json.dumps(verdict))
     return "read"
 
