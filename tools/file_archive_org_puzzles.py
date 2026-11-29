@@ -4922,6 +4922,34 @@ def indy_under_columns(lines, grid, split, margin):
     return (heads[1] - INDY_UNDER_GAP, heads[2] - INDY_UNDER_GAP, min(split[2], int(heads[2] + INDY_UNDER_END * pitch[1])))
 
 
+#: INDY_NUMBER_GUTTER (r327: ~60 Gale Independent 2000-05 rows, one DOWN light blank "no reading laid a clue on it", its neighbour across
+#: holding "5 English coasta"; 2004-12-21 No 5672's 5 down): three print columns under the grid whose clue numbers are boxes of
+#: their own (x 1418, 1787, 2158, words from 1460, 1831, 2200). over_gutters() put the first gutter at 1822, right of the second
+#: column's numbers (1787-1802) and left of their words, so each number joined the first column's row ("19 See zebra shivering at 5")
+#: and its clue was read without one. The window left of the second gutter holds two print columns of number starts (a text
+#: line opening on a digit makes a stray group of a few starts, under half the larger's); the first gutter is cut just left of
+#: the second column's numbers when it lies right of them and the three, first number x, that cut and the second gutter, are
+#: evenly pitched (pitch_even): the second gutter is where over_gutters() put it, a pitch on. The default window's verdict (two
+#: blank lights of 29) is not poor, so no later window is tried: the cut is the window's own.
+
+
+def indy_under_numbers(lines, grid, split, margin):
+    """`split` (over_gutters') with its first gutter cut just left of the second print column's clue numbers when it lies
+    right of them (INDY_NUMBER_GUTTER), or `split` as it was."""
+    if not isinstance(split, tuple) or len(split) != 3:
+        return split
+    gx0, _, gx1, gy1 = grid
+    groups = indy_starts([w for ws in lines for w in ws], gx0 - margin, split[1], gy1, gy1 + 1.8 * (gx1 - gx0))
+    groups = [g for g in groups if len(g) >= INDY_COLUMN_MIN]
+    if not groups:
+        return split
+    heads = [g[len(g) // 2] for g in groups if 2 * len(g) >= max(len(h) for h in groups)]
+    cut = heads[1] - INDY_UNDER_GAP if len(heads) == 2 else None
+    if cut is None or not cut < split[0] or not heads[1] < split[0] or not pitch_even([heads[0], cut, split[1]]):
+        return split
+    return (cut, split[1], split[2])
+
+
 #: INDY_PAIR (r303: ~25 Gale Independent 2010-11 rows, 1, 5, 9, 10, 12-14 across blank "no reading laid a clue on it"): the print
 #: sets TWO clue columns under the grid (numbers at x 614 and 918 under a grid from 161 to 881 on 2011-10-10 No 7795, pitch
 #: 304, nothing left of them) and a chess box right of them (x 1256); overhang() took the box for a third clue column and
@@ -18029,6 +18057,8 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
                 # The other years' page whose headings pair the columns under the grid: that split, read as the window
                 # after the layout's (the page's evidence its pair of heads).
                 alts.append(("pair", None))
+            # INDY_NUMBER_GUTTER: the gutter cut at the second column's numbers when it lies right of them.
+            split = indy_under_numbers(every, gbox, split, m)
         if wide_read:
             split = beside_split(every, gbox, wide)
         if split is not None and not over and not isinstance(split, tuple):
