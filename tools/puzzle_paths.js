@@ -41,6 +41,9 @@ function dirs(d) {
 
 // Every puzzle source file, absolute, sorted by id.
 function puzzleFiles(dir = PUZZLE_DIR) {
+  // A checkout without puzzles/ (the fast test tier's) is an error, not an empty
+  // corpus: a sweep of nothing would pass without having swept anything.
+  if (dir === PUZZLE_DIR && !fs.existsSync(dir)) throw new Error(`${dir} does not exist: this checkout has no puzzle corpus`);
   const out = [];
   for (const series of dirs(dir)) {
     for (const year of dirs(path.join(dir, series))) {

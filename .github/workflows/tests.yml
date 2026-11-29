@@ -97,9 +97,10 @@ permissions:
 # One run and one pending per ref: a burst of code pushes is covered by the
 # newest, and a running suite is never killed (cancel-in-progress false). A
 # superseded pending run shows as cancelled; the run that replaced it tests
-# the newer code.
+# the newer code. A hand-started run (the tier probe, a confirming run) has a
+# group of its own: a push must not replace it, and it must not replace a push.
 concurrency:
-  group: tests-${{ github.ref }}
+  group: ${{ github.event_name == 'workflow_dispatch' && format('tests-dispatch-{0}', github.run_id) || format('tests-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
@@ -459,9 +460,12 @@ jobs:
           SHARD: ${{ matrix.shard }}
           SHARDS: ${{ strategy.job-total }}
         run: |
+          # What tests/fast_tier.txt lists runs in the fast job, not here.
+          fast=$(grep -v '^#' tests/fast_tier.txt | grep . || true)
           all=()
           for t in tests/test_*.sh tests/test_*.js tests/test_*.py tools/*_test.sh tools/*_test.js; do
             [ -e "$t" ] || continue
+            if grep -qxF "$t" <<<"$fast"; then continue; fi
             all+=("$t")
           done
           printf '%s\n' "${all[@]}" | node tools/ci_shards.js "$SHARD" "$SHARDS" > "$RUNNER_TEMP/mine"

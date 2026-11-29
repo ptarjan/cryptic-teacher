@@ -29,7 +29,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { shards, items, CORES, slots } = require("../tools/ci_shards.js");
+const { shards, items, CORES, slots, PAGES } = require("../tools/ci_shards.js");
 const ROOT = path.join(__dirname, "..");
 const WORKFLOWS = path.join(ROOT, ".github/workflows");
 
@@ -53,7 +53,7 @@ const grouped = (f) => /^\s*concurrency\s*:/m.test(undecorated(read(f)));
    pushes is one running and one pending, and a newer pending run replaces an
    older one (it shows cancelled; the newer run tests the newer code). */
 const testsBody = undecorated(read("tests.yml"));
-assert(/^concurrency:\s*\n\s+group:\s*tests-\$\{\{ github\.ref \}\}\s*\n\s+cancel-in-progress:\s*false\s*$/m.test(testsBody),
+assert(/^concurrency:\s*\n\s+group:\s*\$\{\{[^\n]*format\('tests-\{0\}', github\.ref\)\s*\}\}\s*\n\s+cancel-in-progress:\s*false\s*$/m.test(testsBody),
   "tests.yml has one workflow-level group per ref and says cancel-in-progress: false");
 assert(!/cancel-in-progress:\s*true/.test(testsBody),
   "no group cancels a running suite, so pushes cannot starve it");
@@ -106,6 +106,21 @@ assert(/case\s+"\$t"\s+in\s+\*\.sh\)\s*run=bash/.test(body) && /\*\.py\)\s*run=p
   /run=node/.test(body),
   "the loop picks its interpreter from the extension, so every spelling runs");
 
+/* --- the fast tier is a list that names real, fixture-only scripts --- */
+// tests/fast_tier.txt is the one place a script is declared fast. The `fast`
+// job runs exactly these in a checkout without the corpus; every other entry
+// point is the corpus tier's, below. A page reader or the smoke test can never
+// be fast, and a name that is not a test (a typo, a deleted file) would run nothing.
+const fastTier = fs.readFileSync(path.join(ROOT, "tests/fast_tier.txt"), "utf8")
+  .split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+const fastSeen = new Set();
+fastTier.forEach((f) => {
+  assert(entryPoints.includes(f), `tests/fast_tier.txt names ${f}, which is not a test entry point`);
+  assert(!PAGES.has(f), `${f} reads the built pages, so it cannot be in the fast tier`);
+  assert(!fastSeen.has(f), `tests/fast_tier.txt lists ${f} twice`);
+  fastSeen.add(f);
+});
+
 /* --- the shards partition what the globs matched --- */
 // Asserting the splitter is only worth anything while the workflow is the thing
 // calling it.
@@ -124,7 +139,8 @@ assert(shardIds.join(",") === shardIds.map((_, i) => String(i)).join(","),
   `index alongside strategy.job-total: ${shardIds.join(",")}`);
 
 if (shardIds.length >= 2) {
-  const files = entryPoints;
+  // The corpus tier: every entry point the fast tier does not run.
+  const files = entryPoints.filter((f) => !fastSeen.has(f));
   const split = shards(files, shardIds.length);
   split.forEach((s, i) => assert(s.length > 0,
     `shard ${i} of ${shardIds.length} is handed no tests — drop a shard rather ` +

@@ -208,6 +208,12 @@ def _all_puzzle_files():
     would be (pathlib's glob and its Path comparisons were 12s of a cover-first
     plan that listed the corpus twice)."""
     found = []
+    # A checkout without puzzles/ (the fast test tier's) is an error, not an
+    # empty corpus: a listing of nothing would let a script that sweeps the
+    # corpus pass without having swept anything. A PUZZLE_DIR pointed
+    # elsewhere (a fixture tree) may still be absent.
+    if PUZZLE_DIR == ROOT / "puzzles" and not PUZZLE_DIR.is_dir():
+        raise FileNotFoundError(f"{PUZZLE_DIR} does not exist: this checkout has no puzzle corpus")
     try:
         for folder in os.scandir(PUZZLE_DIR):
             if not folder.is_dir():
