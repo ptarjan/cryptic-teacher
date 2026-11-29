@@ -15502,6 +15502,15 @@ def verdict_refused_blank(verdict, puzzle):
     return puzzle is None and verdict.get("cause") == "no-reading-parses"
 
 
+def first_clue_cut(verdict, d):
+    """Whether Gale Telegraph verdict `verdict` left a list's first clue (1-across or 1-down) "no reading laid a clue on it": the
+    window's top stood under the lists' first line (TELE_HEAD_RISE), so the window from the page's heading is read too."""
+    if d is None or paper_of(d).key != "galetelegraph":
+        return False
+    return any(k in ("1-across", "1-down") and str(why).startswith("no reading laid a clue on it")
+               for k, why in (verdict.get("blank") or {}).items())
+
+
 def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     """read_page's windows read and the best chosen: `vlm_for` False asks the VLM nothing; None
     asks it every column; a list of lights, the columns holding them.
@@ -15521,7 +15530,7 @@ def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
 
     def weak(v):
         # QUARTER_PLAIN: a 1930-33 page with a light still blank has its four columns tried too.
-        return crop_window.poor(v, image_ok=vlm_for is not False) or quarter_plain_short(v, d)
+        return crop_window.poor(v, image_ok=vlm_for is not False) or quarter_plain_short(v, d) or first_clue_cut(v, d)
     # A window that left an ask for the VLM's drainer (vlm_reader.unanswered) is judged by
     # blanks that are only unanswered: another window is not read (each costs a full page of
     # asks, spooled in this same pass), and the read, deferred, runs again once the drainer has
@@ -23496,7 +23505,10 @@ def tele_head_top(d, img, hit, found, gbox, loose=False):
     rise = hit["box"][1] - over[1]
     limit = TELE_EARLY_RISE if early else TELE_HEAD_RISE
     # TELE_HEAD_WIDE: the 1970s lists stand over the Quick's block, ~950 px tall, twice the grid's width: no share of it caps the rise.
-    if rise < limit[0] * k or (rise > limit[1] * gw and not loose) or over[0] < gbox[0] - gw:
+    # TELE_HEAD_RISE_BOX: the measured read (loose) asks only that the heading stand over the box by more than the box's own height
+    # (1978-09-07: heading 70 px over a 40 px box lying on clue 1's second line, under TELE_EARLY_RISE's 100 px).
+    least = max(1, hit["box"][3] - hit["box"][1]) if loose else limit[0] * k
+    if rise < least or (rise > limit[1] * gw and not loose) or over[0] < gbox[0] - gw:
         return None
     return max(0, over[1] - 10)
 
