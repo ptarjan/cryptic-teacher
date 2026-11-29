@@ -1087,8 +1087,8 @@
     store.set("ct:last", id);
     if (chosen) pointUrlAtPuzzle(id);
     buildModel();
-    hintsShown = {}; hintsEarned = {}; rungsMissed.clear(); hintLevels = {}; revealsUsed = {}; blocksAt = {}; piecesPicked = {}; piecesPaid = {};
-    solvedWith = {}; timing = {};
+    loadHints(null);
+    timing = {};
     // Forget the last puzzle's completeness, so the first render of this one
     // only records where it stands. Opening a puzzle you finished last week is
     // not something to celebrate.
@@ -1235,11 +1235,11 @@
   // "Your hints by clue type": the hints in the tally line, grouped by the
   // device of the clue they were spent on, each linked to its lesson section,
   // so the finish names what to go and read. Derived from the saved ladder
-  // state (hintsShown, hintsEarned, revealsUsed in ct:<id>), so it is there on
+  // ledger (hintsShown, hintsEarned, lettersRevealed, … in ct:<id>), so it is there on
   // a reopened finished puzzle and on every synced device without storing
   // anything new. A clue counts once, under its most specific device (a charade
-  // that also has a container counts as the container), so the hints add up to
-  // the tally's hint total and the clues to its clues-with-help figure.
+  // that also has a container counts as the container), so the clues add up to
+  // the tally's clues-with-help figure.
   function recapCounts() {
     const used = {}, seen = {};
     entries.forEach((e) => {
@@ -1247,13 +1247,15 @@
       if (seen[key]) return;
       seen[key] = true;
       const ann = annOf(e);
-      const hints = hintsCharged(e);
-      if (!ann || !(hints > 0 || revealsUsed[key] > 0)) return;
+      // A letter revealed in a crossing square helped both its clues, so it
+      // counts under each.
+      const hints = hintsCharged(e) + clueLetters(e);
+      if (!ann || !(hints > 0)) return;
       const ts = (ann.type || []).filter((t) => DEVICE_RULES[t]);
       const t = ts.find((x) => x !== "charade") || ts[0];
       if (!t) return;
       used[t] = used[t] || { hints: 0, clues: 0 };
-      used[t].hints += hints + (revealsUsed[key] || 0);
+      used[t].hints += hints;
       used[t].clues++;
     });
     return Object.entries(used).sort((a, b) => b[1].hints - a[1].hints || b[1].clues - a[1].clues || a[0].localeCompare(b[0]));
@@ -1282,16 +1284,15 @@
     tallyDrawn = true;
     const total = entries.filter((e) => !leaderOf[entryId(e)]).length;
     const counted = {};
-    let noHints = 0, helped = 0, levels = 0;
+    let noHints = 0, helped = 0;
     entries.forEach((e) => {
       const key = entryKey(e);
       if (counted[key]) return;
       counted[key] = true;
-      const rungs = hintsCharged(e);
-      levels += rungs + (revealsUsed[key] || 0);
-      if (!rungs && !(revealsUsed[key] > 0)) noHints++;
+      if (cleanSolve(hintsCharged(e), clueLetters(e))) noHints++;
       else helped++;
     });
+    const levels = hintTotal();
     const mins = Math.round((timing.solvedMs || timing.activeMs || 0) / 60000);
     const bits = [`<strong>${total}</strong> clues`];
     if (noHints) bits.push(`<strong>${noHints}</strong> with no hint at all`);

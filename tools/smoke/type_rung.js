@@ -99,8 +99,9 @@ const { isAsking, CLUE_TYPES, ROOT, TYPE_FAMILY, assert, clueText, entryId, fs, 
   };
   const verdicts = graded();
 
-  // Wrong is never a dead end: it opens nothing, the same question stays up, and
-  // Just tell me then opens the rung and is charged for.
+  // Wrong is never a dead end: it opens nothing and the same question stays up.
+  // It counts as asking, so the step is charged now, and Just tell me then opens
+  // it for nothing more.
   const paid = open();
   const wrong = Object.keys(verdicts).find((k) => !verdicts[k]);
   const beforeWrong = registry["scorebar"].innerHTML;
@@ -111,12 +112,13 @@ const { isAsking, CLUE_TYPES, ROOT, TYPE_FAMILY, assert, clueText, entryId, fs, 
     "and no \"Not X\" line: " + html);
   assert(isAsking(registry["hint-body"]) && /step-result miss">Not quite/.test(html),
     "the same question stays up with one plain Not quite line: " + html);
-  assert(registry["scorebar"].innerHTML === beforeWrong, "and nothing is charged yet: " + registry["scorebar"].innerHTML);
+  const missed = registry["scorebar"].innerHTML;
+  assert(missed !== beforeWrong, "and the miss is charged at once: " + missed);
   registry["guess-tell"].onclick();
   html = registry["hint-body"].innerHTML;
   assert(html.includes(">" + right + "<"), "Just tell me opens the rung, naming it: " + html);
-  assert(registry["scorebar"].innerHTML !== paid,
-    "being told costs what it has always cost: " + registry["scorebar"].innerHTML);
+  assert(registry["scorebar"].innerHTML !== paid && registry["scorebar"].innerHTML === missed,
+    "being told after the miss adds nothing to it: " + registry["scorebar"].innerHTML);
 
   // Right costs nothing. That is the whole reason to have a go.
   // The rung names the real family, which for a rare one (rebus, reverse clue)

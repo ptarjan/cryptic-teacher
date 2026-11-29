@@ -287,6 +287,9 @@
     // none on sale (every piece out, or only the one held for the Solution)
     // Pieces opens on its shape, free. A solved clue shows every piece already.
     const sold = rung === "blocks" && !groupSolved(on) && pieceSold(on, at);
+    // A step that opens without a price here is on the screen already (the
+    // Clue type once Pieces names it): the ledger records it as given.
+    if (!rungCosts(on, rung, false, at)) giveStep(on, rung);
     showHint(on, rung);
     if (sold) {
       payPiece(on, at);
@@ -611,8 +614,6 @@
     // A report is about the clue it was started on, and moving on abandons it —
     // the same rule the guess follows, for the same reason.
     if (report && report.key !== key) report = null;
-    const reveals = revealsUsed[key] || 0;
-    const hintWord = (n) => `${n} hint${n === 1 ? "" : "s"}`;
     // The meter sentence is gone: the track shows which steps are open and
     // worked out, and the score bar carries the hint count. What was a hint
     // in this clue's own words (a revealed letter, a charged step) is summed
@@ -1087,20 +1088,19 @@
       return;
     }
     const total = entries.filter((e) => !leaderOf[entryId(e)]).length;
-    let solved = 0, noHints = 0, levelsUsed = 0;
+    let solved = 0, noHints = 0;
     const counted = {};
     entries.forEach((e) => {
       const key = entryKey(e);
       if (counted[key]) return;
       counted[key] = true;
-      const rungs = hintsCharged(e);
       if (groupSolved(e)) {
         solved++;
-        if (cleanSolve(rungs, revealsUsed[key])) noHints++;
+        if (cleanSolve(hintsCharged(e), clueLetters(e))) noHints++;
       }
-      // A revealed letter is a hint like any other: one figure, not two.
-      levelsUsed += rungs + (revealsUsed[key] || 0);
     });
+    // A revealed letter is a hint like any other: one figure, not two.
+    const levelsUsed = hintTotal();
     $("scorebar").innerHTML =
       `Solved <strong>${solved}/${total}</strong> clues · <strong>${noHints}</strong> with no hints · <strong>${levelsUsed}</strong> hint${levelsUsed === 1 ? "" : "s"}`;
     drawScoreExtras();
@@ -1162,7 +1162,7 @@
           return;
         }
         const hints = frozenCharge(s.solvedWith || {}, legs[key].map(entryId));
-        const reveals = (s.revealsUsed || {})[key] || 0;
+        const reveals = lettersCharged(s.lettersRevealed || {}, (s.revealsUsed || {})[key], legs[key]);
         const t = s.timing || {};
         clues.push({ id, key, at: at || t.solvedAt || t.lastAt || s.updated || 0, cost: hints + reveals, types,
                      clean: cleanSolve(hints, reveals) });

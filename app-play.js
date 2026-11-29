@@ -743,7 +743,7 @@
   //
   // Solved with no hints and no letter reveals gets the gold ("clean") tier
   // instead of the green one — same duration, same easing, colour only.
-  // noHintsSolve() reads solvedWith/revealsUsed, both persisted for scoring, so
+  // noHintsSolve() reads the ledger (solvedWith, lettersRevealed), persisted for scoring, so
   // the distinction needs no extra storage and survives a reload the same way
   // the score does.
   const REDUCED_TINT_MS = 450;
@@ -782,12 +782,12 @@
 
   // True once an entry is solved for the price of nothing: no rung was charged
   // against it (hintsCharged, frozen in solvedWith the moment it solved) and no
-  // letter was revealed on it (revealsUsed, the escape hatch). Both are the
+  // letter was revealed in its squares (clueLetters, the escape hatch). Both are the
   // exact figures the scorebar's own "n with no hints" tally already reads
   // (renderScore below), put through the one rule, cleanSolve.
   function noHintsSolve(e) {
     if (!isEntrySolved(e)) return false;
-    return cleanSolve(hintsCharged(e), revealsUsed[entryKey(e)]);
+    return cleanSolve(hintsCharged(e), clueLetters(e));
   }
   function entryCells(e) {
     const out = [];
@@ -805,7 +805,10 @@
     if (light && canCheck()) {
       const cSel = cells[cur.y][cur.x];
       const target = cSel.letter !== cSel.sol ? cSel : light.find((c) => c.letter !== c.sol);
-      if (target) revealCell(target);
+      if (target) {
+        revealCell(target);
+        chargeLetter(target.x + "," + target.y);
+      }
       refreshAll(); saveState();
       return;
     }
@@ -816,8 +819,7 @@
       if (i < 0) return;
       e.typed = e.solution.slice(0, i + 1) + e.typed.slice(i + 1);
       e.revealed = true;
-      const key = entryKey(e);
-      revealsUsed[key] = (revealsUsed[key] || 0) + 1;
+      chargeLetter(entryId(e) + "#" + i);
       checkSolvedEntries(); refreshAll(); saveState();
       return;
     }
@@ -828,8 +830,7 @@
     if (!target) target = cs.find((c) => c.letter !== c.sol) || null;
     if (target) {
       revealCell(target);
-      const key = entryKey(e);
-      revealsUsed[key] = (revealsUsed[key] || 0) + 1;
+      chargeLetter(target.x + "," + target.y);
     }
     checkSolvedEntries(); refreshAll(); saveState();
   }
@@ -839,6 +840,8 @@
     const e = currentEntry();
     if (!e || !canCheck()) return;
     focusHint(ANSWER_RUNG);
+    // Free once the Solution is up (fillCosts): the ledger records it as given.
+    if (!fillCosts(e)) giveStep(e, ANSWER_RUNG);
     showHint(e, ANSWER_RUNG);
     entryCells(e).forEach(revealCell);
     if (e.offGrid) { e.typed = e.solution; e.revealed = true; }
@@ -1560,18 +1563,95 @@
   // answer go through this one rule and the one confirmBlock helper below.
   function rungCosts(e, rung, tell, at) {
     if (!e || groupSolved(e)) return false;
-    if (rung === "blocks") return pieceSold(e, at || 0);
+    if (rung === "blocks") return pieceSold(e, at || 0) && !pieceCharged(e, at || 0);
+    if (stepCharged(e, rung)) return false;
     if (!isShown(e, rung)) return !(rung === "type" && typeOnScreen(e));
     return !!tell && earnedRungs(e).indexOf(rung) >= 0;
   }
-  // What an unsolved clue has cost so far: every step shown and not earned by
-  // pointing, except Pieces, which charges by the piece (piecesPaid) rather
-  // than for being open. The score, the solve's frozen snapshot and the stats
-  // all read this one count.
+
+  // ---------- the hint ledger ----------
+  //
+  // The one record of what each clue has cost (docs/APP.md, "Hint costs").
+  // A unit is one step (Definition, Indicators, Clue type, Solution, the
+  // revealed answer), one piece, or one grid letter, and each costs one hint at
+  // most, once. Every price label (rungCosts, fillCosts' arming) and every
+  // figure (the score bar, the solve's frozen snapshot, the finish tally, the
+  // recap, the stats page) is read off these functions, so a label and the
+  // score cannot disagree and no surface keeps a count of its own.
+  //
+  // A step is charged when it was missed (a wrong proof counts as asking, and
+  // a miss stands even if another device later worked it out), or when it is
+  // on screen without having been worked out (hintsEarned) or given because
+  // its content was already showing (hintsGiven). Pieces charges by the piece:
+  // piecesPaid, bought or missed.
+  function missedRungs(e) {
+    const key = entryKey(e);
+    return hintsMissed[key] || (hintsMissed[key] = []);
+  }
+  function givenRungs(e) {
+    const key = entryKey(e);
+    return hintsGiven[key] || (hintsGiven[key] = []);
+  }
+  function stepCharged(e, rung) {
+    if (rung === "blocks") return false;
+    if (missedRungs(e).indexOf(rung) >= 0) return true;
+    return isShown(e, rung) && earnedRungs(e).indexOf(rung) < 0 && givenRungs(e).indexOf(rung) < 0;
+  }
+  const pieceCharged = (e, i) => paidPieces(e).indexOf(i) >= 0;
+  // Whether a wrong answer was already charged on this step (or this piece).
+  const unitMissed = (e, rung, at) => (rung === "blocks" ? pieceCharged(e, at) : missedRungs(e).indexOf(rung) >= 0);
+  // A wrong answer: the unit is charged now, once. A piece that is not on sale
+  // (the one held back for the Solution) is never sold, so missing it charges
+  // nothing.
+  function chargeMiss(e, rung, at) {
+    if (groupSolved(e)) return;
+    if (rung === "blocks") {
+      if (pieceSold(e, at)) payPiece(e, at);
+    } else if (missedRungs(e).indexOf(rung) < 0) {
+      missedRungs(e).push(rung);
+    }
+    saveState();
+  }
+  // A step opened at no cost because its content is already on the screen.
+  // Recorded so the ledger knows it was not asked for.
+  function giveStep(e, rung) {
+    if (rung === "blocks" || groupSolved(e) || stepCharged(e, rung) || isShown(e, rung)) return;
+    givenRungs(e).push(rung);
+  }
+  // The steps and pieces an unsolved clue has been charged so far. The solve's
+  // frozen snapshot (solvedWith) is this figure at the moment it fell.
   function chargedNow(e) {
-    const steps = shownRungs(e).filter((r) => r !== "blocks").length
-      - earnedRungs(e).filter((r) => r !== "blocks").length;
-    return Math.max(0, steps) + paidPieces(e).length;
+    const rungs = shownRungs(e).concat(missedRungs(e).filter((r) => !isShown(e, r)));
+    return rungs.filter((r) => stepCharged(e, r)).length + paidPieces(e).length;
+  }
+  // The letters charged to a clue: every revealed square in any of its legs,
+  // plus the per-clue count older saves kept. Takes the map and the legs so the
+  // stats page prices a clue in any save exactly as the score bar does.
+  function squaresOf(e) {
+    const out = [];
+    for (let i = 0; i < e.length; i++) out.push(e.offGrid ? entryId(e) + "#" + i : squareOf(e, i));
+    return out;
+  }
+  const lettersCharged = (revealed, legacy, legs) =>
+    (legacy || 0) + legs.reduce((n, g) => n + squaresOf(g).filter((k) => k in revealed).length, 0);
+  const legsOf = (e) => entries.filter((g) => entryKey(g) === entryKey(e));
+  const clueLetters = (e) => lettersCharged(lettersRevealed, revealsUsed[entryKey(e)], legsOf(e));
+  // Records a revealed square. The square is one unit: a second reveal of it
+  // (after it was typed over) is free.
+  function chargeLetter(square) { lettersRevealed[square] = 1; }
+  // Everything the puzzle has been charged: each clue's steps and pieces
+  // (frozen at its solve), each revealed square once, and the old per-clue
+  // letter counts.
+  function hintTotal() {
+    const counted = {};
+    let n = Object.keys(lettersRevealed).length;
+    entries.forEach((e) => {
+      const key = entryKey(e);
+      if (counted[key]) return;
+      counted[key] = true;
+      n += hintsCharged(e) + (revealsUsed[key] || 0);
+    });
+    return n;
   }
   // Filling the answer in is the paid way to the answer; once the walkthrough
   // or the answer itself is up there is nothing left to protect.

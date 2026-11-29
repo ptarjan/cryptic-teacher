@@ -1323,7 +1323,25 @@
   // me" or "Just tell me"), the one record of what Pieces charged. A list, not
   // a mask, so no piece number is too big to record; a sync merge unions them.
   let piecesPaid = {};
-  let revealsUsed = {};  // entryKey -> number of letters revealed (escape hatch)
+  // entryKey -> the steps a wrong answer was given on ("definition", "type", …).
+  // A wrong proof counts as asking: the step is charged once, from the miss on,
+  // and a right answer or "Just tell me" afterwards adds nothing. Saved, so a
+  // reload or a sync cannot turn the miss back into a free retry. A missed
+  // piece is recorded in piecesPaid instead, the one record of Pieces' charges.
+  let hintsMissed = {};
+  // entryKey -> the steps opened free because another step had already put
+  // their content on the screen (the Clue type once Pieces names the
+  // mechanism). Shown but neither asked for nor worked out, so they cost nothing.
+  let hintsGiven = {};
+  // The squares a letter was revealed in, as keys set to 1: "x,y" for a grid
+  // square, "<entry id>#<n>" for a box off the grid. One key per square, so a
+  // revealed letter is one hint in the total (an unclued light's too), it
+  // counts against every clue through its square, and revealing it again
+  // after typing over it charges nothing more.
+  let lettersRevealed = {};
+  // entryKey -> letters revealed on it, from saves made before lettersRevealed
+  // recorded the square. Read as letters charged to that clue; never written.
+  let revealsUsed = {};
   let solvedWith = {};   // entryKey -> how many rungs were up when first solved
   // { startedAt, lastAt, activeMs, solvedAt, solvedMs } — see sync/merge.js.
   // The page reads only the dates (solvedAt, lastAt), for the stats ledger and
@@ -1339,6 +1357,25 @@
   // enough to be one sitting are added up. Long is deliberate — staring at a
   // clue for four minutes IS solving it.
   const IDLE_MS = 5 * 60 * 1000;
+  // The hint ledger as it is saved: one place that names its fields, so a
+  // field cannot be written without being read back or emptied by a reset.
+  // hintLevels is read for old saves (shownRungs migrates it) and never written.
+  const hintSave = () => ({ hintsShown, hintsEarned, hintsMissed, hintsGiven, lettersRevealed, revealsUsed,
+                            blocksAt, piecesPicked, piecesPaid, solvedWith });
+  function loadHints(s) {
+    s = s || {};
+    hintsShown = s.hintsShown || {};
+    hintsEarned = s.hintsEarned || {};
+    hintsMissed = s.hintsMissed || {};
+    hintsGiven = s.hintsGiven || {};
+    lettersRevealed = s.lettersRevealed || {};
+    hintLevels = s.hintLevels || {};
+    revealsUsed = s.revealsUsed || {};
+    blocksAt = s.blocksAt || {};
+    piecesPicked = s.piecesPicked || {};
+    piecesPaid = s.piecesPaid || {};
+    solvedWith = s.solvedWith || {};
+  }
   let saveTimer = null;
   let touchAnchor = null; // touchstart position, to distinguish taps from scrolls
 

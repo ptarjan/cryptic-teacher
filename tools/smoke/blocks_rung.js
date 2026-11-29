@@ -191,8 +191,8 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
     "the same question stays up with one plain Not quite line, never a gate to the answer: " + html);
   assert(!/id="hint-note-definition"/.test(html),
     "and the step is not opened by a wrong answer: " + html);
-  assert(/\b0<\/strong> hints?\b/.test(registry["scorebar"].innerHTML),
-    "a wrong Lock in costs nothing: Just tell me is what pays: " + registry["scorebar"].innerHTML);
+  assert(/\b1<\/strong> hints?\b/.test(registry["scorebar"].innerHTML),
+    "a wrong Lock in counts as asking: the step costs its one hint now: " + registry["scorebar"].innerHTML);
   // The words just tried stay picked, so the button still reads Lock in: taking
   // the picks off makes it Just tell me again.
   assert(/id="guess-tell"[^>]*aria-label="Lock in /.test(registry["hint-body"].innerHTML),
@@ -202,12 +202,14 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
   for (let i = 0; i < words; i++) registry["gw-" + i].onclick();
   assert(/id="guess-tell"[^>]*aria-label="Just tell me: /.test(registry["hint-body"].innerHTML),
     "with the picks taken off the button is Just tell me: " + registry["hint-body"].innerHTML);
+  assert(!/id="guess-tell"[^>]*>[^<]*1 hint/.test(registry["hint-body"].innerHTML),
+    "and it carries no price, the miss having paid the step: " + registry["hint-body"].innerHTML);
   assert(/step-miss[^>]*>Not quite[^<]*try again, or tap/.test(registry["hint-body"].innerHTML),
     "and the miss line then says to tap Just tell me: " + registry["hint-body"].innerHTML);
   registry["guess-tell"].onclick();
   assert(registry["hint-body"].innerHTML.includes("hint-step"), "Just tell me then opens the step it asked about");
   assert(/\b1<\/strong> hints?\b/.test(registry["scorebar"].innerHTML),
-    "for 1 hint, the same as Show me: " + registry["scorebar"].innerHTML);
+    "adding nothing to the miss: the step is 1 hint in all, the same as Show me: " + registry["scorebar"].innerHTML);
   html = panelHTML();
   assert(registry["hint-clue"].innerHTML.includes('mark class="def"'),
     "its words are highlighted in the clue as the step's own highlights");

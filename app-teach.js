@@ -1617,11 +1617,9 @@
 
 
   // A guess in progress, and the verdict on the one just made. Neither is
-  // persisted: what survives a reload is hintsEarned, because that is the part
-  // that changed the score. A half-made guess is not progress.
+  // persisted: what survives a reload is what changed the score, a step worked
+  // out (hintsEarned) or missed (hintsMissed). A half-made guess is not progress.
   let guessing = null;   // { key, rung, step, picked: [], chose? (the family chip a wrong try left chosen) }
-  // "<clue>|<rung>" for every step a wrong answer was given on: it cannot be earned afterwards.
-  const rungsMissed = new Set();
   let lastGuess = null;  // { key, rung, tokens, known, mk: <verdict> }
   // Which block of the panel the last tap on the ladder produced: a rung key
   // for a rung that opened, "guess" for a question that was asked. The panel
@@ -2109,9 +2107,9 @@
     // table, with the picks (or the family chip) just locked in still chosen, so
     // one word can be changed and tried again, and one plain "Not quite" line
     // over it (carriedResultHTML) that goes as soon as a pick changes, so the tab in front, its content and every button
-    // all still belong to THIS step. "Just tell me" is the way to see it. The
-    // step stays unearned: rungsMissed outlives the retry (even one reached again from the tabs), because a step that is
-    // guessed again until it is right was not worked out. "Show me" (no
+    // all still belong to THIS step. A wrong answer counts as asking: the
+    // ledger charges the step (or the piece) its one hint now (chargeMiss), and
+    // being right afterwards or "Just tell me" adds nothing. "Show me" (no
     // verdict) opens the step as handed over, and has no line.
     const right = !!(verdict && verdict.right);
     const rung = guessing.rung;
@@ -2123,28 +2121,27 @@
     // after that does not put it back: the first lock-in on a step is the one
     // that can earn it, and a later piece can only keep it. One rung, one price.
     const won = earnedRungs(e).indexOf(rung);
-    // Pieces is missed piece by piece: a miss on one piece makes that piece
-    // the one that charges, not the ones after it.
-    const missKey = guessing.key + "|" + rung + (rung === "blocks" ? "|" + guessing.step : "");
+    // Pieces is missed piece by piece: a miss on one piece charges that piece,
+    // not the ones after it.
     if (verdict && !right) {
       if (won >= 0) earnedRungs(e).splice(won, 1);
-      rungsMissed.add(missKey);
+      chargeMiss(e, rung, guessing.step);
       guessing = { key: guessing.key, rung, step: guessing.step, picked: guessing.picked.slice(),
                    chose: verdict.choice };
       focusHint("guess");
       refreshAll();
       return;
     }
-    const missed = rungsMissed.has(missKey);
+    const missed = unitMissed(e, rung, guessing.step);
     if (right && !missed && won < 0 && !isShown(e, rung)) earnedRungs(e).push(rung);
     else if (!verdict && won >= 0) earnedRungs(e).splice(won, 1);
     // The piece just settled goes up, and only that one (blocksAt holds how many
-    // are out). Told ("Just tell me"), or right only after a miss, it was not
-    // worked out, so it is one hint, like any step guessed until right.
+    // are out). Told ("Just tell me"), it is one hint; right after a miss, the
+    // miss already paid it.
     // Whether to go on to the next piece is the solver's call, and the rung is
     // theirs either way: a question is never a dead end.
     if (rung === "blocks") {
-      if (!groupSolved(e) && pieceSold(e, guessing.step) && (!verdict || missed)) payPiece(e, guessing.step);
+      if (!groupSolved(e) && pieceSold(e, guessing.step) && !verdict) payPiece(e, guessing.step);
       settlePiece(e, guessing.step);
     }
     const guessing_rung = rung, guessing_choice = verdict && verdict.choice;

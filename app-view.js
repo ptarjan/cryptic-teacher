@@ -50,9 +50,8 @@
       timing.solvedAt = now;
       timing.solvedMs = timing.activeMs || 0;
     }
-    store.set(stateKey(), { grid: gridPrint(P), letters, letterAt, hintsShown, hintsEarned, revealsUsed,
-                            blocksAt, piecesPicked, piecesPaid, solvedWith, timing,
-                            clearedAt: prev.clearedAt || 0, updated: now });
+    store.set(stateKey(), Object.assign({ grid: gridPrint(P), letters, letterAt }, hintSave(),
+                                        { timing, clearedAt: prev.clearedAt || 0, updated: now }));
     syncPushSoon();
   }
   // Time only counts while the puzzle is in front of you. The gap between two
@@ -84,19 +83,10 @@
     // clearedAt is what stops a sync merge handing its letters back.
     if (!fitsGrid(s, P)) {
       const now = Date.now();
-      s = { grid: gridPrint(P), letters: {}, letterAt: {}, hintsShown: {}, hintsEarned: {}, blocksAt: {},
-            piecesPicked: {}, piecesPaid: {}, revealsUsed: {}, solvedWith: {}, timing: {}, clearedAt: now, updated: now };
+      s = { grid: gridPrint(P), letters: {}, letterAt: {}, timing: {}, clearedAt: now, updated: now };
       store.set(stateKey(), s);
     }
-    hintsShown = (s && s.hintsShown) || {};
-    hintsEarned = (s && s.hintsEarned) || {};
-    rungsMissed.clear();
-    hintLevels = (s && s.hintLevels) || {};
-    revealsUsed = (s && s.revealsUsed) || {};
-    blocksAt = (s && s.blocksAt) || {};
-    piecesPicked = (s && s.piecesPicked) || {};
-    piecesPaid = (s && s.piecesPaid) || {};
-    solvedWith = (s && s.solvedWith) || {};
+    loadHints(s);
     timing = (s && s.timing) || {};
     // The save is the whole truth about the grid, so wipe it first. A merge can
     // decide a letter was deleted on another device; if that square is only ever

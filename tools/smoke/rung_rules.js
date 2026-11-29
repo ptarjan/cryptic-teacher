@@ -404,9 +404,9 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
     }
   }
 
-  // A wrong piece, then the right one for the same piece: the rung stays paid.
-  // The wrong lock-in opens nothing and costs nothing; the right retry must not
-  // count as worked out.
+  // A wrong piece, then the right one for the same piece: the piece is paid once.
+  // The wrong lock-in opens nothing and charges the piece; the right retry adds
+  // nothing and does not count as worked out.
   //
   // Driven as the screen is: the clue's words are boxes in #hint-clue, and the
   // next piece is asked by tapping its blank chip in the Pieces formula (there
@@ -454,9 +454,10 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
         const cold = registry["scorebar"].innerHTML;
         registry["gw-" + wrongPick].onclick();
         registry["guess-tell"].onclick();
-        // A wrong piece opens nothing and costs nothing: the same piece is asked again.
+        // A wrong piece opens nothing and counts as asking: the piece costs its
+        // one hint now, and the same piece is asked again.
         const missed = { still: asking(), score: registry["scorebar"].innerHTML };
-        if (!missed.still || missed.score !== cold) continue;
+        if (!missed.still) continue;
         // The wrong pick stays picked after a wrong lock-in: take it off first.
         registry["gw-" + wrongPick].onclick();
         first.forEach((i) => registry["gw-" + i].onclick());
@@ -469,9 +470,11 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
     }
     if (shape("a two-piece clue asked piece by piece", walked)) {
       assert(walked.right, `${walked.id} ${entryId(walked.e)}: the second piece's own words are graded right`);
-      assert(walked.after !== walked.cold,
-        `${walked.id} ${entryId(walked.e)}: a right piece after a wrong one is not worked out, `
-          + `so Pieces is paid: ${walked.cold} then ${walked.after}`);
+      assert(walked.missed.score !== walked.cold,
+        `${walked.id} ${entryId(walked.e)}: a wrong piece is charged at once: ${walked.cold} then ${walked.missed.score}`);
+      assert(walked.after === walked.missed.score,
+        `${walked.id} ${entryId(walked.e)}: a right piece after the miss adds nothing: `
+          + `${walked.missed.score} then ${walked.after}`);
     }
   }
 }

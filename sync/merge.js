@@ -182,6 +182,23 @@
     const be = liveB && isObj(b.hintsEarned) ? b.hintsEarned : {};
     const hintsEarned = eachKey(ae, be, (k) => unionRungs(ae[k], be[k]));
 
+    // Steps a wrong answer was given on, and steps opened free because their
+    // content was already on screen (app-core.js hintsMissed, hintsGiven):
+    // unions, like the two above. A miss stands even if the other device
+    // worked the step out, so a sync never turns a charged miss into a free one.
+    const am = liveA && isObj(a.hintsMissed) ? a.hintsMissed : {};
+    const bm = liveB && isObj(b.hintsMissed) ? b.hintsMissed : {};
+    const hintsMissed = eachKey(am, bm, (k) => unionRungs(am[k], bm[k]));
+    const ag = liveA && isObj(a.hintsGiven) ? a.hintsGiven : {};
+    const bg = liveB && isObj(b.hintsGiven) ? b.hintsGiven : {};
+    const hintsGiven = eachKey(ag, bg, (k) => unionRungs(ag[k], bg[k]));
+
+    // The squares a letter was revealed in (app-core.js lettersRevealed): a
+    // set, so the union. A letter revealed on either device was spent.
+    const alr = liveA && isObj(a.lettersRevealed) ? a.lettersRevealed : {};
+    const blr = liveB && isObj(b.lettersRevealed) ? b.lettersRevealed : {};
+    const lettersRevealed = eachKey(alr, blr, () => 1);
+
     // Reveals are spent, not earned: if one device burned three letters on this
     // clue that happened, and the merge must not hand them back.
     const ar = liveA && isObj(a.revealsUsed) ? a.revealsUsed : {};
@@ -225,7 +242,8 @@
 
     const timing = mergeTiming(liveA ? a.timing : {}, liveB ? b.timing : {});
 
-    const out = { letters, letterAt, hintsShown, hintsEarned, revealsUsed, blocksAt, piecesPicked, piecesPaid, solvedWith,
+    const out = { letters, letterAt, hintsShown, hintsEarned, hintsMissed, hintsGiven, lettersRevealed, revealsUsed,
+             blocksAt, piecesPicked, piecesPaid, solvedWith,
              timing, clearedAt, updated: Math.max(at, bt) };
     if (grid) out.grid = String(grid);
     return out;
