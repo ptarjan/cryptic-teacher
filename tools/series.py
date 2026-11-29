@@ -112,6 +112,23 @@ SERIES = {
         "kind": "Cryptic",
         "publisher": "Independent",
         "bylined": True,
+        # The paper's cryptic ended with No 12,501; its setters moved to the
+        # i Paper ("ipaper"), which numbers them in its own sequence.
+        "lastIssue": 12501,
+    },
+    # The i Paper's cryptic, set by the Independent's former team: Monday to
+    # Saturday, in the i's own numbering. The feed (tools/fetch_ipaper.py)
+    # prints no number and no setter: the number is counted from knownIssue,
+    # and fifteensquared's post title names both and wins where it exists.
+    "ipaper": {
+        "kind": "Cryptic",
+        "publisher": "The i Paper",
+        "badge": "i paper",
+        "issuesPerWeek": 6,
+        "knownIssue": [4934, "2026-11-28"],
+        # The first original puzzle; the i's earlier numbers were reprints
+        # of old Independent ones, held under "independent".
+        "firstIssue": 4934,
     },
     "metro": {
         # Supplied to Metro by Puzzler Digital and printed with no byline at
@@ -875,6 +892,26 @@ def day_count_number(series, day):
     return (day - datetime.date.fromisoformat(first)).days + 1
 
 
+def counted_issue(series, day):
+    """The number an issuesPerWeek series is due to print on `day`, counted
+    from its knownIssue, or None: for any other series, and on a day it does
+    not print. Six a week is Monday to Saturday, seven every day, one the
+    weekday of the known issue. A count, not the paper's word: a source that
+    prints the number wins over it."""
+    m = meta(series)
+    if "issuesPerWeek" not in m or "knownIssue" not in m:
+        return None
+    known, on = m["knownIssue"][0], datetime.date.fromisoformat(m["knownIssue"][1])
+    per_week = m["issuesPerWeek"]
+    prints = {7: lambda d: True, 6: lambda d: d.weekday() != 6,
+              1: lambda d: d.weekday() == on.weekday()}[per_week]
+    if not prints(day):
+        return None
+    lo, hi = sorted((on, day))
+    between = sum(prints(lo + datetime.timedelta(days=i)) for i in range((hi - lo).days))
+    return known + between if day >= on else known - between
+
+
 def day_count_date(series, number):
     """The day a numberIsDayCount number was printed on, else None: the
     inverse of day_count_number()."""
@@ -1020,6 +1057,7 @@ def puzzle_name(series, number):
 NAME_LEADS = {
     "cryptic": "Cryptic crossword", "quiptic": "Quiptic crossword", "everyman": "Everyman crossword",
     "independent": "Independent cryptic crossword", "metro": "Metro cryptic crossword",
+    "ipaper": "The i Paper cryptic crossword",
     "cyclops": "Private Eye Cyclops crossword", "nation": "The Nation cryptic crossword No {n}",
     "nationmag": "The Nation crossword No {n}",
     "authored": "Cryptic Teacher No {n}",

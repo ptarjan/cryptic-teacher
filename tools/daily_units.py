@@ -69,7 +69,7 @@ FETCHERS = []
 #: The hourly fetchers GitHub Actions runs (.github/workflows/fetch-puzzles.yml,
 #: 2026-10-29): `--latest` needs only the network and the tracked puzzles. Never
 #: planned here, so a fetch is never run in both places.
-CI_FETCHERS = ["fetch_puzzle", "fetch_independent", "fetch_observer", "fetch_globeandmail", "fetch_metro",
+CI_FETCHERS = ["fetch_puzzle", "fetch_independent", "fetch_ipaper", "fetch_observer", "fetch_globeandmail", "fetch_metro",
                "fetch_privateeye"]
 #: Fortnightly series, on their own slower cadence in PHASES: none local since
 #: 2026-11-15, when the TLS's --latest moved to .github/workflows/tls-backfill.yml

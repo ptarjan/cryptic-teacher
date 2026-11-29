@@ -218,6 +218,9 @@ ACQUIRED_BY = {
         "what": "observer.co.uk, where the Everyman moved in 2025"},
     "tools/fetch_metro.py": {
         "channel": "publisher", "what": "metro.co.uk's live puzzle page"},
+    "tools/fetch_ipaper.py": {
+        "channel": "publisher",
+        "what": "the i Paper's puzzle API, the JSON its inews.co.uk player reads"},
     "tools/fetch_nation.py": {
         "channel": "publisher", "what": "thenation.com's puzzle article pages"},
     "tools/fetch_metro.py --wayback": {
@@ -387,6 +390,7 @@ ACQUISITION_BY_SOURCE = {
     ("everyman", "observer.co.uk"): ("tools/fetch_observer.py",),
     ("independent", "puzzles.independent.co.uk"): ("tools/fetch_independent.py",),
     ("indysunday", "puzzles.independent.co.uk"): ("tools/fetch_independent.py",),
+    ("ipaper", "inews.co.uk"): ("tools/fetch_ipaper.py",),
     # Before the feed began (No 8,978) the only clue lists are fifteensquared's.
     ("independent", "fifteensquared.net"): ("tools/indy_puzzles.py",),
     ("indysunday", "fifteensquared.net"): ("tools/indy_puzzles.py",),
