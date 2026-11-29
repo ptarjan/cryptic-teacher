@@ -20,7 +20,13 @@
       piece is the Solution's, not charged separately, and Reveal adds just
       the Solution.
 
-   3 to 6 call the ledger's own functions through a hook appended to a copy of
+   7. lastLetter: Reveal letter is not offered when one blank square is left;
+      that letter is the Solution's.
+   8. crossingFree: a letter fixed by a complete crossing light is free: not
+      offered, not charged, not counted.
+   9. pieceFree: likewise a letter fixed by a piece already out.
+
+   3 to 9 call the ledger's own functions through a hook appended to a copy of
    the app source (the app is one closed scope), so a state the buttons cannot
    reach in one move (pieces unpaid with no question up) can be set and priced. */
 "use strict";
@@ -88,33 +94,37 @@ const squareOf = (e, i) => (e.position.x + (e.direction === "across" ? i : 0)) +
   for (const a of all.filter((e) => e.direction === "across")) {
     for (const dn of all.filter((e) => e.direction === "down")) {
       for (let i = 0; i < a.length && !pair; i++) {
-        for (let j = 0; j < dn.length; j++) if (squareOf(a, i) === squareOf(dn, j)) { pair = { a, dn, sq: squareOf(a, i) }; break; }
+        for (let j = 0; j < dn.length - 1; j++) if (squareOf(a, i) === squareOf(dn, j)) { pair = { a, dn, sq: squareOf(a, i), j }; break; }
       }
       if (pair) break;
     }
     if (pair) break;
   }
   if (check(pair, "crossingLetter: the puzzle has two clues sharing a square")) {
-    // Both clues right except the shared square.
+    // Both clues right except the shared square, and the down clue's last
+    // square (the Solution's, so Reveal letter leaves it alone).
     const letters = {};
     [pair.a, pair.dn].forEach((e) => { for (let i = 0; i < e.length; i++) letters[squareOf(e, i)] = e.solution[i]; });
     delete letters[pair.sq];
+    delete letters[squareOf(pair.dn, pair.dn.length - 1)];
     const t = open({ [KEY]: JSON.stringify({ letters, letterAt: {}, timing: {}, clearedAt: 0, updated: 1 }) });
-    t.reg["clue-" + entryId(pair.a)].listeners.click[0]();
+    t.reg["clue-" + entryId(pair.dn)].listeners.click[0]();
     t.reg["hx-letter"].onclick();
-    check(/Solved <strong>2\//.test(t.score()), "crossingLetter: the reveal finishes both clues: " + t.score());
+    check(/Solved <strong>1\//.test(t.score()), "crossingLetter: the reveal finishes the across clue: " + t.score());
     check(t.hints() === 1, "crossingLetter: one revealed letter is one hint in the total: " + t.score());
     check(/<strong>0<\/strong> with no hints/.test(t.score()),
-      "crossingLetter: and it counts against both clues, so neither is clean: " + t.score());
+      "crossingLetter: and it counts against the clue it finished: " + t.score());
     const sv = t.save();
     check(sv.lettersRevealed && pair.sq in sv.lettersRevealed && Object.keys(sv.lettersRevealed).length === 1,
       "crossingLetter: the save records the square once: " + JSON.stringify(sv.lettersRevealed));
+    check(!/id="hx-letter"/.test(t.reg["hint-escape"].innerHTML),
+      "crossingLetter: one blank left in the down clue, so Reveal letter is not offered");
   }
 }
 
 // --- 3 to 6: Reveal answer's price ---
 const HOOK = `window.__ledger = { byId, entryKey, plan: revealPlan, fillHTML, fillAnswer, showHint, earnedRungs,
-  payPiece, settlePiece, ladderFor, blockPieces, pieceFree, pieceTaken, lastPiece, refreshAll, saveState };\n`;
+  payPiece, settlePiece, ladderFor, letterTargets, letterOffered, squareFixed, revealLetter, blockPieces, pieceFree, pieceTaken, lastPiece, refreshAll, saveState };\n`;
 const hooked = path.join(os.tmpdir(), "ct-ledger-app-" + process.pid + ".js");
 fs.writeFileSync(hooked, appSrc.read(path.join(__dirname, "..")).replace(/\}\)\(\);\n$/, HOOK + "})();\n"));
 process.on("exit", () => { try { fs.unlinkSync(hooked); } catch (_) { /* gone */ } });
@@ -246,6 +256,73 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     "revealHeldMiss: Reveal is just the Solution: " + t.label(c));
   t.L.fillAnswer();
   check(t.hints() === 2, "revealHeldMiss: CHI and the Solution: " + t.score());
+}
+
+// --- 7: lastLetter ---
+{
+  const c0 = openHooked().entry("CHILDISH");
+  const fill = (n) => { const l = {}; for (let i = 0; i < c0.e.length; i++) if (i !== n) l[squareOf(c0.e, i)] = c0.e.solution[i]; return l; };
+  const start = (letters) => openHooked({ [KEY]: JSON.stringify({ letters, letterAt: {}, timing: {}, clearedAt: 0, updated: 1 }) });
+  const one = start(fill(4));
+  const c1 = one.entry("CHILDISH");
+  one.select(c1);
+  check(!one.L.letterOffered(c1.ent) && one.L.letterTargets(c1.ent).length === 0,
+    "lastLetter: one blank square left, so Reveal letter is not offered (it is the Solution's)");
+  one.L.revealLetter();
+  check(one.hints() === 0, "lastLetter: and a stray call charges nothing: " + one.score());
+  const l = fill(4); delete l[squareOf(c0.e, 6)];
+  const two = start(l);
+  const c2 = two.entry("CHILDISH");
+  two.select(c2);
+  check(two.L.letterOffered(c2.ent), "lastLetter: two blanks, Reveal letter is offered");
+  two.L.revealLetter();
+  check(two.hints() === 1 && !two.L.letterOffered(c2.ent), "lastLetter: one hint, then the last blank is the Solution's: " + two.score());
+}
+
+// --- 8: crossingFree ---
+{
+  const t0 = openHooked();
+  const c0 = t0.entry("CHILDISH");
+  let g = null, at = -1;
+  for (const o of t0.puz.entries) {
+    if (!o.solution || o === c0.e || o.direction === c0.e.direction) continue;
+    for (let i = 0; i < c0.e.length; i++) for (let j = 0; j < o.length; j++) if (!g && squareOf(c0.e, i) === squareOf(o, j)) { g = o; at = i; }
+  }
+  if (check(g, "crossingFree: CHILDISH has a crossing light")) {
+    const letters = {};
+    for (let i = 0; i < g.length; i++) letters[squareOf(g, i)] = g.solution[i];
+    const t = openHooked({ [KEY]: JSON.stringify({ letters, letterAt: {}, timing: {}, clearedAt: 0, updated: 1 }) });
+    const c = t.entry("CHILDISH");
+    t.select(c);
+    const sq = squareOf(c.e, at);
+    check(t.L.squareFixed(c.ent, at), "crossingFree: a letter fixed by a complete crossing light is free");
+    check(!t.L.letterTargets(c.ent).includes(at), "crossingFree: Reveal letter never offers it");
+    check(!t.L.plan(c.ent).squares.includes(sq), "crossingFree: Reveal answer's letter count leaves it out");
+    let n = 0;
+    while (t.L.letterOffered(c.ent) && n++ < 20) t.L.revealLetter();
+    const sv = t.save();
+    check(!(sq in (sv.lettersRevealed || {})) && t.hints() === Object.keys(sv.lettersRevealed || {}).length && t.hints() === c.e.length - 2,
+      `crossingFree: only the other letters but the last are charged, not the shared one (${t.hints()}): ` + JSON.stringify(sv.lettersRevealed));
+  }
+}
+
+// --- 9: pieceFree ---
+{
+  const t = openHooked();
+  const c = t.entry("CHILDISH");
+  t.select(c);
+  t.L.payPiece(c.ent, 0); t.L.settlePiece(c.ent, 0);
+  t.L.refreshAll();
+  check([0, 1, 2].every((i) => t.L.squareFixed(c.ent, i)) && !t.L.squareFixed(c.ent, 3),
+    "pieceFree: the letters of a piece already out (CHI) are fixed, the rest are not");
+  const targets = t.L.letterTargets(c.ent);
+  check(targets.length === c.e.length - 3 && targets.every((i) => i >= 3),
+    "pieceFree: Reveal letter offers only the other squares: " + JSON.stringify(targets));
+  check(t.L.plan(c.ent).squares.length === c.e.length - 3, "pieceFree: Reveal answer's cap counts only those");
+  t.L.revealLetter();
+  const sv = t.save();
+  check(!(squareOf(c.e, 0) in (sv.lettersRevealed || {})) && t.hints() === 2,
+    "pieceFree: a revealed letter is charged once beside the piece: " + t.score());
 }
 
 console.log(failures ? `${failures} FAILURE(S)` : "all passed");

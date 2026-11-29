@@ -434,8 +434,10 @@ device is never handed back by another.
     letters still sync as usual.
   - `tests/test_paper_mode.js` asserts each signal hidden on paper and, as the
     mirror, present for the same keystrokes off paper.
-- **"Reveal letter"** is available at any time and hidden once the entry is
-  solved. It never advances the ladder but is one hint like any other (a grid
+- **"Reveal letter"** is available while two or more squares of the light are
+  wrong or empty (the last one is the Solution's) and hidden once the entry is
+  solved. It never offers, charges or counts a letter already fixed by a
+  complete crossing light or by a piece already out (`squareFixed`). It never advances the ladder but is one hint like any other (a grid
   letter unit, "Hint costs"): it counts once in the scorebar ("Solved 12/28 clues · 7 with no hints · 9 hints"),
   the finish tally and the by-clue-type recap, and there is no separate letters
   figure. The other paid words are "Just tell me" / "Show me" (a step's reveal) and "Reveal

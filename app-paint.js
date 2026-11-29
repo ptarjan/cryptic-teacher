@@ -510,11 +510,11 @@
     const moreOpen = helpMore === key || !!(report && report.key === key);
     const moreHTML = (helpT ? fill : "") + reportHTML() + blogLinkHTML(e, ann);
     const escapeHTML = (helpT ? "" : fill + (fill ? " " : ""))
-      + (canReveal ? letterBtnHTML(e) + " " : "")
+      + (canReveal && letterOffered(e) ? letterBtnHTML(e) + " " : "")
       + `<button id="hx-more" class="ghost small" aria-expanded="${moreOpen}" >${moreOpen ? "Less \u25B4" : "More \u25BE"}</button>`
       + `<div class="help-more"${moreOpen ? "" : " hidden"}>${moreHTML}</div>`;
     if (setHTML(escape, escapeHTML)) {
-      if (canReveal) $("hx-letter").onclick = letterTap;
+      if (canReveal && letterOffered(e)) $("hx-letter").onclick = letterTap;
       if (fill) $("hx-entry").onclick = fillTap;
       $("hx-more").onclick = () => {
         const on = currentEntry();
@@ -561,7 +561,7 @@
       setHTML($("hint-clue"), `<span class="entry-tag">Unclued</span>`);
       setButtons($("hint-track"), []);
       setButtons($("hint-next"), []);
-      const open = canCheck() && !paperHides() && light.some((c) => c.letter !== c.sol);
+      const open = canCheck() && !paperHides() && letterOffered(null);
       if (setHTML($("hint-escape"), open ? letterBtnHTML(null) : "") && open) {
         $("hx-letter").onclick = letterTap;
       }

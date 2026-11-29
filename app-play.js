@@ -798,11 +798,14 @@
   function revealCell(c) { c.letter = c.sol; c.wrong = false; c.revealed = true; }
 
   // Escape hatch, available at ANY hint level: reveal one letter. It doesn't
-  // advance the teaching ladder, but it does count against the score.
+  // advance the teaching ladder, but it does count against the score. Which
+  // letters it may reveal is letterTargets' (the ledger section), the same
+  // function that decides whether the button is offered at all.
   function revealLetter() {
     const e = currentEntry();
     const light = !e && currentLight();
     if (light && canCheck()) {
+      if (!letterOffered(null)) return;
       const cSel = cells[cur.y][cur.x];
       const target = cSel.letter !== cSel.sol ? cSel : light.find((c) => c.letter !== c.sol);
       if (target) {
@@ -812,26 +815,21 @@
       refreshAll(); saveState();
       return;
     }
-    if (!e || !canCheck()) return;
+    if (!e || !canCheck() || !letterOffered(e)) return;
+    const targets = letterTargets(e);
+    // prefer the selected cell if it may be revealed, else the first that may
+    const cSel = e.offGrid ? null : cells[cur.y][cur.x];
+    const i = targets.find((j) => cSel && cellAt(e, j) === cSel);
+    const at = i !== undefined ? i : targets[0];
     if (e.offGrid) {
-      // The first letter of the box that is missing or wrong.
-      const i = [...e.solution].findIndex((ch, j) => e.typed[j] !== ch);
-      if (i < 0) return;
-      e.typed = e.solution.slice(0, i + 1) + e.typed.slice(i + 1);
+      e.typed = e.solution.slice(0, at + 1) + e.typed.slice(at + 1);
       e.revealed = true;
-      chargeLetter(entryId(e) + "#" + i);
+      chargeLetter(entryId(e) + "#" + at);
       checkSolvedEntries(); refreshAll(); saveState();
       return;
     }
-    // prefer the selected cell if it's empty/wrong, else first empty/wrong cell
-    const cs = entryCells(e);
-    const cSel = cells[cur.y][cur.x];
-    let target = (cSel && cellInEntry(cSel.x, cSel.y, e) && cSel.letter !== cSel.sol) ? cSel : null;
-    if (!target) target = cs.find((c) => c.letter !== c.sol) || null;
-    if (target) {
-      revealCell(target);
-      chargeLetter(target.x + "," + target.y);
-    }
+    revealCell(cellAt(e, at));
+    chargeLetter(squareOf(e, at));
     checkSolvedEntries(); refreshAll(); saveState();
   }
 
@@ -1654,6 +1652,42 @@
     (legacy || 0) + legs.reduce((n, g) => n + squaresOf(g).filter((k) => k in revealed).length, 0);
   const legsOf = (e) => entries.filter((g) => entryKey(g) === entryKey(e));
   const clueLetters = (e) => lettersCharged(lettersRevealed, revealsUsed[entryKey(e)], legsOf(e));
+  // ---------- grid letters: which are the solver's to buy ----------
+  //
+  // A grid letter is a unit like any other, priced once, and only when it is
+  // not already fixed on screen: by a crossing light that is complete (typed or
+  // revealed) or by a piece that is out and names it. A fixed letter is free,
+  // so it is never offered, never charged and never counted. The last blank
+  // square of a light is the Solution's, never a hint's. Reveal letter's
+  // button, its target, its charge and Reveal answer's cap all read these.
+  const squareWrong = (e, i) => (e.offGrid ? e.typed[i] !== e.solution[i] : cellAt(e, i).letter !== e.solution[i]);
+  function squareFixed(e, i) {
+    if (!e.offGrid) {
+      const c = cellAt(e, i);
+      if (entries.some((g) => g !== e && !g.offGrid && cellInEntry(c.x, c.y, g) && isEntrySolved(g))) return true;
+    }
+    const ann = annOf(e), sol = wholeWord(e.solution);
+    if (!ann || !sol) return false;
+    return blockPieces(e).some((b, k) => {
+      if (!pieceOut(e, k)) return false;
+      const g = wholeWord(blockLetters(ann, b));
+      if (!g || g !== wholeWord(b.gives) || g === sol) return false;
+      const at = sol.indexOf(g);
+      return at >= 0 && at === sol.lastIndexOf(g) && i >= at && i < at + g.length;
+    });
+  }
+  // The squares of an entry still wrong or empty, and those of them Reveal
+  // letter may take: not fixed, and never the only one left.
+  const blankSquares = (e) => Array.from({ length: e.length }, (_, i) => i).filter((i) => squareWrong(e, i));
+  function letterTargets(e) {
+    const blank = blankSquares(e);
+    return blank.length < 2 ? [] : blank.filter((i) => !squareFixed(e, i));
+  }
+  function letterOffered(e) {
+    if (e) return letterTargets(e).length > 0;
+    const light = currentLight();
+    return !!light && light.filter((c) => c.letter !== c.sol).length >= 2;
+  }
   // Records a revealed square. The square is one unit: a second reveal of it
   // (after it was typed over) is free.
   function chargeLetter(square) { lettersRevealed[square] = 1; }
@@ -1715,8 +1749,7 @@
     const squares = [];
     for (let i = 0; i < e.length; i++) {
       const key = e.offGrid ? entryId(e) + "#" + i : squareOf(e, i);
-      const right = e.offGrid ? e.typed[i] === e.solution[i] : cellAt(e, i).letter === e.solution[i];
-      if (!right && !(key in lettersRevealed)) squares.push(key);
+      if (squareWrong(e, i) && !(key in lettersRevealed) && !squareFixed(e, i)) squares.push(key);
     }
     const byLetters = squares.length < ladder;
     return { price: byLetters ? squares.length : ladder, steps, pieces, squares, byLetters };
