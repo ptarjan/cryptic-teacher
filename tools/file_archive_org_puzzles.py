@@ -3297,6 +3297,13 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
                 # GUARDIAN_NOTICE: the Guardian's last column opens on the prize winners' notice, its lines kept as
                 # a clue's carried tail, and the gap to the first numbered clue ended the column there: no clue read.
                 kept, last = [], None
+            if FT_STRAY_HEAD and right and len(kept) == 1 and last is not None and line[0] - last > gap \
+                    and not clue_text.heading_of(kept[0][4]) and not stops(line[4]) and line[4] != NOTICE \
+                    and (clue_text.heading_of(line[4]) or NUMBERED_LINE.match(line[4])):
+                # FT_STRAY_HEAD: one line of other print (the page's folio, a scrap of masthead) opening a column right of the
+                # grid, then white space over the column's own first line: the gap ended the column at that scrap and the
+                # whole column's clues were lost. The scrap is dropped; the column opens on its own first line.
+                kept, last = [], None
             if kept and (stops(line[4]) or line[4] == NOTICE or line[0] - last > gap + heading_room(kept, line, last, height)) \
                     and not (closed and not stops(line[4]) and line[4] != NOTICE and last < closed[0]
                              and closed[1] < line[0] <= closed[1] + SOLUTION_GAP * gap):
@@ -3351,6 +3358,12 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             last = line[1]
         out.append(kept)
     return tail_spliced(out, left) if getattr(left, "full", None) else out
+
+
+#: FT_STRAY_HEAD (columns()): a column right of the grid opened by one scrap of other print, then white space, then its own
+#: first line (GaleFT 2004-10-21: "12420.814.0" at y 4338 over the DOWN column opening at 4482) kept that one line as the
+#: column: ACROSS 1-27 alone parsed ("no ACROSS and DOWN lists"). The scrap is dropped.
+FT_STRAY_HEAD = True
 
 
 def ft_stray_top(col, line, gap):
