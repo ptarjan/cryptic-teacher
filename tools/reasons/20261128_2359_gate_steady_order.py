@@ -12,7 +12,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "write refused for date order by a lone misnumbered stray file, now judged against the series' steady neighbours (Held.steady) as the filing is"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-29T10:05:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 #: The blockers Held.steady discards (r326 census, offline against the held puzzles).
 STRAYS = frozenset({"telegraph-13718", "telegraph-17834", "telegraph-18237"})

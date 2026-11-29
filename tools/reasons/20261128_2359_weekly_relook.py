@@ -16,7 +16,7 @@ current key, read before REREAD, a held puzzle in reach written after its readAt
 from fix_reasons import Reason
 
 TEXT = "archive.org Guardian Weekly page whose reprinted cryptic was filed after the page was looked at, looked at again since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-29T10:05:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 _MEMO = {}
 
