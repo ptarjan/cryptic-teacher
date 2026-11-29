@@ -33,8 +33,9 @@ def stamp(text):
 
 
 def read(path):
-    """({item: seconds} of the serial scripts, {job: seconds of its run step})."""
-    open_group, scripts, steps = {}, {}, {}
+    """({item: seconds} of the serial scripts, {job: seconds of its run step},
+    the jobs that ran a serial script)."""
+    open_group, scripts, steps, serial = {}, {}, {}, set()
     with open(path, errors="replace") as f:
         for raw in f:
             parts = raw.rstrip("\n").split("\t", 2)
@@ -53,7 +54,35 @@ def read(path):
                 item, began = open_group.pop(job)
                 if "smoke_test" not in item:
                     scripts[item] = (at - began).total_seconds()
-    return scripts, {job: (b - a).total_seconds() for job, (a, b) in steps.items()}
+                    serial.add(job)
+    return scripts, {job: (b - a).total_seconds() for job, (a, b) in steps.items()}, serial
+
+
+def smoke_seconds(steps, serial):
+    """One smoke slice's seconds, from the shards that ran nothing else: the
+    median of their run step. None when the run had no such shard."""
+    own = sorted(secs for job, secs in steps.items() if job not in serial)
+    return own[len(own) // 2] if own else None
+
+
+def write(path, scripts, smoke):
+    """Replace the COST table in ci_shards.js with this run's measurements, so
+    the splitter's one source of timings is regenerated, not edited by hand.
+    Scripts under MIN_SECONDS fall back to DEFAULT_COST; the smoke slice keeps
+    its entry (and the comment above it) unless the run measured it."""
+    import re
+    text = open(path, encoding="utf-8").read()
+    start = text.index("const COST = {")
+    end = text.index("\n};", start)
+    block = text[start:end]
+    smoke_line = re.search(r'^  "tools/smoke_test\.js": (\d+),$', block, re.M)
+    keep = block[: smoke_line.start()] if smoke_line else block + "\n"
+    cost = round(smoke) if smoke else int(smoke_line.group(1))
+    rows = [f'  "tools/smoke_test.js": {cost},']
+    rows += [f'  "{item}": {round(secs)},' for item, secs in sorted(scripts.items(), key=lambda kv: (-kv[1], kv[0]))
+             if secs >= MIN_SECONDS]
+    open(path, "w", encoding="utf-8").write(text[:start] + keep + "\n".join(rows) + text[end:])
+    print(f"ci_costs: {len(rows)} entries written to {path}, smoke slice {cost}s")
 
 
 def main():
@@ -61,12 +90,15 @@ def main():
     ap.add_argument("log")
     ap.add_argument("--top", type=int, help="print a table of the N slowest scripts instead")
     ap.add_argument("--shards", action="store_true", help="print each shard's run step seconds")
+    ap.add_argument("--write", metavar="CI_SHARDS_JS", help="rewrite that file's COST table from this run")
     args = ap.parse_args()
-    scripts, steps = read(args.log)
+    scripts, steps, serial = read(args.log)
     if not scripts:
         sys.exit(f"ci_costs: no script groups in {args.log}: pass `gh run view <id> --log` output")
     ranked = sorted(scripts.items(), key=lambda kv: (-kv[1], kv[0]))
-    if args.shards:
+    if args.write:
+        write(args.write, scripts, smoke_seconds(steps, serial))
+    elif args.shards:
         for job, secs in sorted(steps.items()):
             print(f"{job}: {secs:.0f}s")
     elif args.top:
