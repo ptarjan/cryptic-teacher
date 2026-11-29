@@ -23616,7 +23616,9 @@ def tele_head_top(d, img, hit, found, gbox, loose=False):
     """The top (y) for the clue columns of Gale Telegraph page `d` (1990-2000) whose title box `hit` lies mid-list: the
     cryptic's heading row over it (telegraph_over_title), at least TELE_HEAD_RISE[0] over the box's top and within
     TELE_HEAD_RISE[1] of the grid's width, its left within the grid's left edge less its width; else None."""
-    early = TELE_EARLY_YEARS[0] <= d.name[:4] <= TELE_EARLY_YEARS[1]
+    # TELE_HEAD_EARLIER: the early (1970-89) heading read serves the loose, measured read of any earlier page too (a 1969 page's
+    # lists stand over its title box the same way): it is tried only when the default read is poor, kept only if better.
+    early = d.name[:4] <= TELE_EARLY_YEARS[1] and (loose or TELE_EARLY_YEARS[0] <= d.name[:4])
     if gbox is None or not (early or TELE_HEAD_YEARS[0] <= d.name[:4] <= TELE_HEAD_YEARS[1]):
         return None
     if loose and not early:
