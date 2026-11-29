@@ -15458,7 +15458,7 @@ def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
         if vlm.unanswered() != waiting:
             break  # this window's asks are spooled: the read defers; the windows after it wait
         judged += 1
-        if FT_LEFT_HANG and alt[0] == "lead" and weak(v) and paper_of(d).key == "galeft":
+        if FT_LEFT_HANG and alt[0] == "lead" and weak(v) and d is not None and paper_of(d).key == "galeft":
             # FT_LEFT_HANG: this lead window's first column lost its hanging numbers; the window further left is read next.
             wider = ft_hang_edge(d, hit, alt[1])
             if wider is not None and ("lead", wider) not in alts:
