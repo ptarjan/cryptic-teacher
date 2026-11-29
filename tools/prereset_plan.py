@@ -1339,7 +1339,7 @@ def why_width(w, need, mem, cpu, busy, held, night, detail=None):
         return f"waiting for memory: {free}"
     if cpu is not None and cpu <= w:
         return "waiting for idle cores on the machine"
-    if night is not None and night[0] <= w and (need is None or need <= night[0]):
+    if night is not None and night[0] <= w and (need is None or night[0] <= need):
         return ("holding back so the other rooms alone can't use up the weekly quota "
                 f"before the owner wakes ({abt(night[1])})")
     if need is not None and need <= w:

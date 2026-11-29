@@ -232,8 +232,8 @@ check "the tree is synced mid-pool with runs in flight, and runs still start aft
 check "a failed run is judged at a checkpoint of its own" 1 "$(get failure_checkpoint)"
 check "each checkpoint logs a measured average in flight, within the width" \
   "0 concurrent=1" "$(get avg)"
-check "at width 0 the pool naps with nothing in flight" 1 \
-  "$(printf '%s\n' "$out" | grep -cm1 '^--- pool of 0: napping')"
+check "at width 0 the pool says why it is paused, with nothing in flight" 1 \
+  "$(printf '%s\n' "$out" | grep -cm1 '^--- paused: ')"
 check "the pool logs its width for the planner" 1 \
   "$(printf '%s\n' "$out" | grep -cm1 '^--- pool of [0-9][0-9]*: ')"
 # One run solves and annotates; its fill is applied again from the committed
