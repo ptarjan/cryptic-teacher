@@ -15,7 +15,8 @@ for i in range(-30, 31):
 assert 18256 in held and held[18256] == datetime.date(1984, 9, 25), held.get(18256)
 
 why = fa.telegraph_number_off(18237, day, fa.Held(held))
-assert why and "18237" in why and "1984-09-26" in why and "18256" in why, why
+# with neighbours filed on both sides it is out of date order (below 18238 of 09-04) before any count is taken
+assert why and "18237" in why and "1984-09-26" in why and "telegraph-18238" in why, why
 assert fa.telegraph_number_off(18257, day, fa.Held(held)) is None
 # the same stray with its neighbours filed above it only, in date order, is still refused for the count
 above = {n: d for n, d in held.items() if d > day}
