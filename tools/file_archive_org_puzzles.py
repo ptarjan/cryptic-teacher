@@ -17573,6 +17573,11 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     # Clues over the grid: from the title line down, split where the fewest
     # words of any reading cross.
     top = hit["box"][1] - 10 if paper.clues_above else over_top
+    # CLUES_OVER_SPAN: clues over the grid start above its top. A start at or under the grid's top (the title box low in a grid
+    # taken wider than the title's own, 1970-01-09: top 4302 under a grid from 4234) is no span to crop (PIL: "lower" less
+    # than "upper", every such page "crashed"): there are no clues over this grid, and it is read as one without.
+    if top is not None and top >= gbox[1]:
+        top = None
     # A 1990-2000 Gale Telegraph page whose title box lies mid-list: the columns start at the cryptic's heading (TELE_HEAD).
     if paper.key == "galetelegraph" and paper.clues_above and top is not None:
         raised = tele_head_top(d, img, hit, found, gbox)
