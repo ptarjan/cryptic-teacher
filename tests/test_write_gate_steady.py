@@ -6,7 +6,7 @@ import json
 import tempfile
 from pathlib import Path
 
-import _path  # noqa: F401
+import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as fa
 import puzzle_integrity as pi
 import puzzle_paths
