@@ -11155,6 +11155,44 @@ def indy_count_off(n, day, held):
     return None
 
 
+#: How many days either side a filed Telegraph counts its number from, and how many numbers a title may stand off what
+#: that count gives (telegraph_number_off): the Telegraph's filed puzzles keep step with six issues a week to within
+#: a holiday's skipped numbers (of 14,000 consecutive filed pairs within 60 days, none is more than 7 off).
+TELEGRAPH_COUNT_DAYS = 60
+TELEGRAPH_COUNT_TOLERANCE = 10
+
+
+def telegraph_number_off(n, day, held, paper=None):
+    """Why No `n` cannot be the Telegraph of `day`, or None: the one check every number a Telegraph title settles on
+    passes (filed_number). It must lie within the paper's slack of the number the date implies; sit in date order
+    among the steady filed numbers (puzzle_integrity.order_flags, the rule the DATE check and the write gate hold);
+    and keep step with the nearest steady filed puzzle within TELEGRAPH_COUNT_DAYS either side, to within
+    TELEGRAPH_COUNT_TOLERANCE (18237 on 1984-09-26 for 18257, 20 under the 18256 of 09-25 and in order only because
+    no neighbour was filed above it). A refused title is left unfiled for a re-read, not guessed."""
+    import puzzle_integrity  # imported here as in the write path: it imports this module back
+    paper = paper or GALE_TELEGRAPH
+    want = paper.expected(day)
+    if abs(n - want) > paper.slack:
+        return f"No {n} on {day} is not within {paper.slack} of the {want} the date implies: a misread title"
+    steady = Held.of(held).steady(paper.expected)
+    below = max((m for m in steady.numbers if m < n), default=None)
+    above = min((m for m in steady.numbers if m > n), default=None)
+    flags = puzzle_integrity.order_flags(
+        day, f"{paper.series}-{n}",
+        None if below is None else (below, steady[below], f"{paper.series}-{below}"),
+        None if above is None else (above, steady[above], f"{paper.series}-{above}"))
+    if flags:
+        return f"No {n} on {day} (the date implies {want}) is {flags[0][2]}: a misread title"
+    for near in neighbours(day, steady):
+        if not near or near[1] == n or abs((near[0] - day).days) > TELEGRAPH_COUNT_DAYS:
+            continue
+        count = near[1] + (issues_between(near[0], day) if near[0] < day else -issues_between(day, near[0]))
+        if abs(n - count) > TELEGRAPH_COUNT_TOLERANCE:
+            return (f"No {n} on {day} (the date implies {want}) is {abs(n - count)} from the {count} the filed "
+                    f"No {near[1]} of {near[0]} counts to: a misread title")
+    return None
+
+
 #: How many days either side a filed Gale FT counts its number from (ft_count_off).
 FT_COUNT_DAYS = 60
 
@@ -11471,6 +11509,9 @@ def filed_number(d, found, hit):
         # numbers they are filed under, a run the anchors' offsets do not hold); any other number must keep inside them.
         if not why and number != gale_cited_number(d, day, paper):
             why = sunday_offset_off(number, day)
+        number = None if why else number
+    if number is not None and paper.series == "telegraph":
+        why = telegraph_number_off(number, day, held, paper)
         number = None if why else number
     if number is not None:
         why = same_scan(number, page_url(d, found, hit["leaf"]), day, filing_series(paper))

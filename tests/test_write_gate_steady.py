@@ -54,7 +54,7 @@ raw_below, raw_above = pi.filed_neighbours(mk(neighbour, nd))
 assert raw_below and raw_below[0] == stray_n, raw_below  # the raw gate's nearest number below is the stray
 steady = pi.steady_numbers(mk(neighbour, nd))
 assert stray_n not in steady and len(steady) > 20, steady
-assert pi._order_flags(nd, "x", raw_below, raw_above), "the raw order check refuses it"
+assert pi.order_flags(nd, "x", raw_below, raw_above), "the raw order check refuses it"
 assert verdict(mk(neighbour, nd)) == "allowed"
 # a genuinely misordered write (dated well before its steady lower neighbour) is still refused
 assert verdict(mk(sorted(real)[20] + 0, days[2])) == "refused"

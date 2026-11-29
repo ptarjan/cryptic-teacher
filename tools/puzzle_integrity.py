@@ -1767,7 +1767,10 @@ def filed_neighbours(puzzle, steady=None):
     return nearest(below[::-1]), nearest(above)
 
 
-def _order_flags(day, pid, below, above):
+def order_flags(day, pid, below, above):
+    """[("DATE", pid, finding)] for a puzzle `pid` dated `day` whose nearest filed numbers below and above it
+    (each (number, day, id) or None) do not put it after the one and before the other: the rule the DATE check, the
+    write gate and a filer's title placement (file_archive_org_puzzles.telegraph_number_off) share."""
     flags = []
     if below and day <= below[1]:
         finding = f"dated {day}, not after {below[2]}'s {below[1]}"
@@ -1803,13 +1806,13 @@ def check_new_date(old, new, flags):
         flags.append(("DATE", pid, f"would move {pid} from {was} to {day}: a later issue "
                       "printing it again is not its date"))
     below, above = filed_neighbours(new)
-    found = _order_flags(day, pid, below, above)
+    found = order_flags(day, pid, below, above)
     if found:
         # a lone stray that Held.steady discards (a misnumbered file far off both flanks' offsets) blocks no neighbour;
         # the stray itself is neither rewritten nor removed here
         steady = steady_numbers(new)
         if steady is not None:
-            found = _order_flags(day, pid, *filed_neighbours(new, steady))
+            found = order_flags(day, pid, *filed_neighbours(new, steady))
     flags.extend(found)
 
 
