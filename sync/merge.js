@@ -192,6 +192,10 @@
     const ag = liveA && isObj(a.hintsGiven) ? a.hintsGiven : {};
     const bg = liveB && isObj(b.hintsGiven) ? b.hintsGiven : {};
     const hintsGiven = eachKey(ag, bg, (k) => unionRungs(ag[k], bg[k]));
+    // Steps Reveal answer paid for (app-core.js hintsBought): a union too.
+    const abo = liveA && isObj(a.hintsBought) ? a.hintsBought : {};
+    const bbo = liveB && isObj(b.hintsBought) ? b.hintsBought : {};
+    const hintsBought = eachKey(abo, bbo, (k) => unionRungs(abo[k], bbo[k]));
 
     // The squares a letter was revealed in (app-core.js lettersRevealed): a
     // set, so the union. A letter revealed on either device was spent.
@@ -242,7 +246,7 @@
 
     const timing = mergeTiming(liveA ? a.timing : {}, liveB ? b.timing : {});
 
-    const out = { letters, letterAt, hintsShown, hintsEarned, hintsMissed, hintsGiven, lettersRevealed, revealsUsed,
+    const out = { letters, letterAt, hintsShown, hintsEarned, hintsMissed, hintsGiven, hintsBought, lettersRevealed, revealsUsed,
              blocksAt, piecesPicked, piecesPaid, solvedWith,
              timing, clearedAt, updated: Math.max(at, bt) };
     if (grid) out.grid = String(grid);

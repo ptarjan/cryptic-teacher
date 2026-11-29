@@ -329,7 +329,7 @@
   }
   function fillTap(ev) {
     const on = currentEntry();
-    if (fillCosts(on) && !confirmBlock(on, "fill", ev)) return;
+    if (revealPrice(on) > 0 && !confirmBlock(on, "fill", ev)) return;
     fillAnswer();
   }
 

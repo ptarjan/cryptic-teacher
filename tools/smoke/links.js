@@ -172,7 +172,7 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
       // "often flags the playful kind" is not a leak of FLAG.
       "rule", "More in the lesson",
       // The help buttons' fixed words ("Just tell me" and "Show me" sit in the question and the step's card).
-      "Show me", "Just tell me", "Lock in", "1 hint", "Reveal letter", "Reveal answer", "Letters", "Tap again · 1 hint", "worked out",
+      "Show me", "Just tell me", "Lock in", "1 hint", "hints", "Reveal letter", "Reveal answer", "Letters", "Tap again · 1 hint", "worked out",
       // The Pieces step's line for the piece held back for the Solution
       // (app-paint.js): "Last piece" reads as PIECE on any clue.
       "Last piece: that's the Solution.",

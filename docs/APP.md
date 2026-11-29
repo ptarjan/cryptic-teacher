@@ -170,6 +170,9 @@ The rules, one per line:
    Pieces names the mechanism; Reveal answer once the Solution is up) costs
    nothing.
 5. One hint never completes the answer: the last piece is the Solution's.
+   Reveal answer costs the Solution plus every step the solver has not paid
+   for or proved, capped at what the empty squares would cost one letter at a
+   time, and its button shows that price before the tap.
 6. Free tools never deal what has not been shown.
 
 **One ledger.** The charges live in the save (`hintSave`/`loadHints`,
@@ -191,6 +194,15 @@ app-core.js) and are read through one set of functions in app-play.js:
   solve; `clueLetters`/`lettersCharged` (its letters); `hintTotal` (the
   puzzle's figure). The score bar, the clean star (`cleanSolve`), the finish
   tally, the recap and the stats page all read these.
+- `hintsBought`: the steps Reveal answer paid for without opening them.
+- `revealPlan` is the one price of Reveal answer: the Solution (1), plus each
+  step not on screen and not already charged (the Clue type is free when
+  Pieces or both spotting steps open it), plus each piece on sale that is not
+  yet paid, bar the piece held for the Solution; the squares not yet right
+  and not already revealed cap it (`byLetters`: the squares are then the
+  charge and the answer is free). A piece paid by a miss that ends up as the
+  held last piece is the Solution's and is not counted again (`chargedNow`).
+  The button label, its two taps and `fillAnswer` all read the plan.
 - `rungCosts` is the price label: a unit already charged opens for nothing,
   so "Just tell me" after a miss carries no price.
 

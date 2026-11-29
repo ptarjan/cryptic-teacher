@@ -8,9 +8,27 @@
       adds nothing.
    2. crossingLetter: a letter revealed in a square two clues share is one hint
       in the total and counts against both clues: with both clues then solved,
-      neither is "with no hints". */
+      neither is "with no hints".
+   3. revealCold: Reveal answer from cold costs the Solution plus every step
+      and piece the climb to the Solution would buy; the label shows it, the tap
+      charges exactly it, and a reload keeps it.
+   4. revealPartly: steps already paid for or proved are not charged again, so
+      paying one first leaves the total where it was.
+   5. revealCap: with two squares left the price is two, however much ladder
+      is unbought, and the squares are the charge.
+   6. revealHeldMiss: a piece paid by a miss that ends up as the held last
+      piece is the Solution's, not charged separately, and Reveal adds just
+      the Solution.
+
+   3 to 6 call the ledger's own functions through a hook appended to a copy of
+   the app source (the app is one closed scope), so a state the buttons cannot
+   reach in one move (pieces unpaid with no question up) can be set and priced. */
 "use strict";
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
 const { boot } = require("../tools/fake_dom.js");
+const appSrc = require("../tools/app_src");
 
 const ID = "timesquick-3468";
 const KEY = "ct:" + ID;
@@ -92,6 +110,142 @@ const squareOf = (e, i) => (e.position.x + (e.direction === "across" ? i : 0)) +
     check(sv.lettersRevealed && pair.sq in sv.lettersRevealed && Object.keys(sv.lettersRevealed).length === 1,
       "crossingLetter: the save records the square once: " + JSON.stringify(sv.lettersRevealed));
   }
+}
+
+// --- 3 to 6: Reveal answer's price ---
+const HOOK = `window.__ledger = { byId, entryKey, plan: revealPlan, fillHTML, fillAnswer, showHint, earnedRungs,
+  payPiece, settlePiece, ladderFor, blockPieces, pieceFree, pieceTaken, lastPiece, refreshAll, saveState };\n`;
+const hooked = path.join(os.tmpdir(), "ct-ledger-app-" + process.pid + ".js");
+fs.writeFileSync(hooked, appSrc.read(path.join(__dirname, "..")).replace(/\}\)\(\);\n$/, HOOK + "})();\n"));
+process.on("exit", () => { try { fs.unlinkSync(hooked); } catch (_) { /* gone */ } });
+
+function openHooked(storage) {
+  const d = boot({ query: "?p=" + ID, storage: Object.assign({ "ct:nux": "9" }, storage || {}), appPath: hooked });
+  const puz = global.window.CRYPTIC_PUZZLES[ID];
+  const L = global.window.__ledger;
+  const score = () => d.registry["scorebar"].innerHTML;
+  const hints = () => Number((/<strong>(\d+)<\/strong> hints?\b/.exec(score()) || [])[1]);
+  const save = () => { global.flushTimers(1000); return JSON.parse(d.storage[KEY] || "{}"); };
+  const entry = (answer) => { const e = find({ puz }, answer); return { e, key: entryId(e), ent: L.byId[entryId(e)] }; };
+  // The clue is the one worked on, as it is when its buttons are tapped.
+  const select = (c) => d.registry["clue-" + c.key].listeners.click[0]();
+  const label = (c) => (/<button id="hx-entry"[^>]*>([^<]*)<\/button>/.exec(L.fillHTML(c.ent)) || [])[1];
+  return { d, L, puz, score, hints, save, entry, select, label };
+}
+// The bill for the climb to the Solution from nothing, worked out from the
+// clue's own ladder and pieces rather than from the ledger under test: one per
+// step but the Solution (the Clue type is on screen once Pieces or a spotting
+// step is open), one per piece with a question but the one held back, plus the
+// Solution.
+function climbBill(t, c) {
+  const keys = t.L.ladderFor(c.ent).map((s) => s.key);
+  const steps = keys.filter((k) => k !== "walkthrough" && k !== "blocks"
+    && !(k === "type" && keys.some((o) => o === "blocks" || o === "definition" || o === "indicators")));
+  const asks = t.L.blockPieces(c.ent).filter((_, i) => !t.L.pieceFree(c.ent, i)).length;
+  return { keys, steps, asks, price: 1 + steps.length + Math.max(0, asks - 1) };
+}
+const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
+
+// --- 3: revealCold ---
+{
+  const t = openHooked();
+  const c = t.entry("CHILDISH");
+  const bill = climbBill(t, c);
+  check(bill.asks === 3, "revealCold: CHILDISH sells CHI, L and DISH, one held back: " + bill.asks);
+  t.select(c);
+  const plan = t.L.plan(c.ent);
+  check(plan.price === bill.price && !plan.byLetters,
+    `revealCold: the price is the climb's bill, ${bill.price}: ${plan.price}`);
+  check(t.label(c) === "Reveal answer \u00b7 " + hintWord(bill.price), "revealCold: the button shows it before the tap: " + t.label(c));
+  check(t.hints() === 0, "revealCold: nothing charged before the tap: " + t.score());
+  t.L.fillAnswer();
+  check(t.hints() === bill.price, `revealCold: the tap charges exactly the price (${bill.price}): ${t.score()}`);
+  const sv = t.save();
+  check((sv.piecesPaid[t.L.entryKey(c.ent)] || []).length === bill.asks - 1,
+    "revealCold: the pieces on sale are paid in the save: " + JSON.stringify(sv.piecesPaid));
+  const r = openHooked({ [KEY]: JSON.stringify(sv) });
+  check(r.hints() === bill.price, "revealCold: after a reload the price is still charged, once: " + r.score());
+  check(t.L.plan(c.ent).price === 0 && /^Reveal answer$/.test(t.label(c)),
+    "revealCold: a revealed clue offers it free: " + t.label(c));
+}
+
+// --- 4: revealPartly ---
+{
+  const t = openHooked();
+  const c = t.entry("CHILDISH");
+  const bill = climbBill(t, c);
+  t.select(c);
+  const first = bill.steps[0];
+  // The first step paid for: on screen and not worked out.
+  t.L.showHint(c.ent, first);
+  t.L.refreshAll();
+  check(t.hints() === 1, "revealPartly: a step shown unproved is one hint: " + t.score());
+  check(t.L.plan(c.ent).price === bill.price - 1,
+    `revealPartly: Reveal no longer charges it (${bill.price} -> ${t.L.plan(c.ent).price})`);
+  // A second step worked out: proved, so free whatever else.
+  const second = bill.steps.find((k) => k !== first && k !== "type");
+  if (second) {
+    t.L.showHint(c.ent, second);
+    t.L.earnedRungs(c.ent).push(second);
+    t.L.refreshAll();
+    check(t.hints() === 1, "revealPartly: a step worked out costs nothing: " + t.score());
+    check(t.L.plan(c.ent).price === bill.price - 2,
+      `revealPartly: and Reveal does not charge it either (${t.L.plan(c.ent).price})`);
+  }
+  const before = t.hints(), price = t.L.plan(c.ent).price;
+  t.L.fillAnswer();
+  const proved = second ? 1 : 0;
+  check(t.hints() === before + price && t.hints() === bill.price - proved,
+    `revealPartly: each unit is paid once between the steps and the tap, a proved one not at all (${t.hints()} of ${bill.price})`);
+}
+
+// --- 5: revealCap ---
+{
+  const c0 = openHooked().entry("CHILDISH");
+  const letters = {};
+  for (let i = 0; i < c0.e.length - 2; i++) letters[squareOf(c0.e, i)] = c0.e.solution[i];
+  const blanks = [c0.e.length - 2, c0.e.length - 1].map((i) => squareOf(c0.e, i));
+  const t = openHooked({ [KEY]: JSON.stringify({ letters, letterAt: {}, timing: {}, clearedAt: 0, updated: 1 }) });
+  const c = t.entry("CHILDISH");
+  const bill = climbBill(t, c);
+  t.select(c);
+  const plan = t.L.plan(c.ent);
+  check(bill.price > 2 && plan.price === 2 && plan.byLetters,
+    `revealCap: two empty squares cap a ${bill.price}-hint reveal at 2: ${plan.price}`);
+  check(t.label(c) === "Reveal answer \u00b7 2 hints", "revealCap: the button shows the capped price: " + t.label(c));
+  t.L.fillAnswer();
+  check(t.hints() === 2, "revealCap: the tap charges the two squares: " + t.score());
+  const sv = t.save();
+  check(JSON.stringify(Object.keys(sv.lettersRevealed || {}).sort()) === JSON.stringify(blanks.slice().sort()),
+    "revealCap: the squares revealed are the charge: " + JSON.stringify(sv.lettersRevealed));
+  check(!Object.values(sv.piecesPaid || {}).some((l) => l.length) && !Object.values(sv.hintsBought || {}).some((l) => l.length),
+    "revealCap: no step or piece is charged on top");
+  const r = openHooked({ [KEY]: JSON.stringify(sv) });
+  check(r.hints() === 2, "revealCap: after a reload it is still two: " + r.score());
+}
+
+// --- 6: revealHeldMiss ---
+{
+  const t = openHooked();
+  const c = t.entry("CHILDISH");
+  t.select(c);
+  const bill = climbBill(t, c);
+  // Every step proved, so the pieces are all that is left to price.
+  bill.keys.filter((k) => k !== "walkthrough" && k !== "blocks").forEach((k) => {
+    t.L.showHint(c.ent, k); t.L.earnedRungs(c.ent).push(k);
+  });
+  // CHI told (paid, taken); L missed (paid, not taken); DISH taken free by
+  // pointing. L is then the one piece left, so it is the Solution's.
+  t.L.payPiece(c.ent, 0); t.L.settlePiece(c.ent, 0);
+  t.L.payPiece(c.ent, 1);
+  t.L.settlePiece(c.ent, 2);
+  t.L.refreshAll();
+  check(t.L.lastPiece(c.ent) === 1, "revealHeldMiss: L is the piece held for the Solution: " + t.L.lastPiece(c.ent));
+  check(t.hints() === 1, "revealHeldMiss: its miss is not charged separately (only CHI): " + t.score());
+  check(t.L.plan(c.ent).price === 1 && t.label(c) === "Reveal answer \u00b7 1 hint",
+    "revealHeldMiss: Reveal is just the Solution: " + t.label(c));
+  t.L.fillAnswer();
+  check(t.hints() === 2, "revealHeldMiss: CHI and the Solution: " + t.score());
 }
 
 console.log(failures ? `${failures} FAILURE(S)` : "all passed");

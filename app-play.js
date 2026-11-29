@@ -835,13 +835,23 @@
     checkSolvedEntries(); refreshAll(); saveState();
   }
 
-  // Past the last rung: write the whole answer into the grid.
+  // Past the last rung: write the whole answer into the grid, charging exactly
+  // what revealPlan priced (the label on the button).
   function fillAnswer() {
     const e = currentEntry();
     if (!e || !canCheck()) return;
     focusHint(ANSWER_RUNG);
+    const plan = revealPlan(e);
     // Free once the Solution is up (fillCosts): the ledger records it as given.
-    if (!fillCosts(e)) giveStep(e, ANSWER_RUNG);
+    // By letters (the cap) the squares are the charge and the answer is not
+    // charged on top.
+    if (!fillCosts(e) || plan.byLetters) giveStep(e, ANSWER_RUNG);
+    if (plan.byLetters) {
+      plan.squares.forEach(chargeLetter);
+    } else {
+      plan.steps.forEach((r) => boughtRungs(e).push(r));
+      plan.pieces.forEach((i) => { if (!pieceCharged(e, i)) payPiece(e, i); settlePiece(e, i); });
+    }
     showHint(e, ANSWER_RUNG);
     entryCells(e).forEach(revealCell);
     if (e.offGrid) { e.typed = e.solution; e.revealed = true; }
@@ -1592,9 +1602,13 @@
     const key = entryKey(e);
     return hintsGiven[key] || (hintsGiven[key] = []);
   }
+  function boughtRungs(e) {
+    const key = entryKey(e);
+    return hintsBought[key] || (hintsBought[key] = []);
+  }
   function stepCharged(e, rung) {
     if (rung === "blocks") return false;
-    if (missedRungs(e).indexOf(rung) >= 0) return true;
+    if (missedRungs(e).indexOf(rung) >= 0 || boughtRungs(e).indexOf(rung) >= 0) return true;
     return isShown(e, rung) && earnedRungs(e).indexOf(rung) < 0 && givenRungs(e).indexOf(rung) < 0;
   }
   const pieceCharged = (e, i) => paidPieces(e).indexOf(i) >= 0;
@@ -1621,8 +1635,12 @@
   // The steps and pieces an unsolved clue has been charged so far. The solve's
   // frozen snapshot (solvedWith) is this figure at the moment it fell.
   function chargedNow(e) {
-    const rungs = shownRungs(e).concat(missedRungs(e).filter((r) => !isShown(e, r)));
-    return rungs.filter((r) => stepCharged(e, r)).length + paidPieces(e).length;
+    const rungs = shownRungs(e).concat(missedRungs(e).concat(boughtRungs(e)).filter((r) => !isShown(e, r)));
+    const charged = rungs.filter((r, i) => rungs.indexOf(r) === i && stepCharged(e, r)).length;
+    // The piece held for the Solution is the Solution's, not charged twice,
+    // whether or not a miss on it was paid.
+    const held = lastPiece(e);
+    return charged + paidPieces(e).filter((i) => i !== held).length;
   }
   // The letters charged to a clue: every revealed square in any of its legs,
   // plus the per-clue count older saves kept. Takes the map and the legs so the
@@ -1657,12 +1675,62 @@
   // or the answer itself is up there is nothing left to protect.
   const fillCosts = (e) => !!e && !groupSolved(e) && !isShown(e, "walkthrough") && !isShown(e, ANSWER_RUNG);
 
+  // ---------- what Reveal answer costs ----------
+  //
+  // Reveal answer is the Solution (one hint) plus every step of the ladder the
+  // solver has not paid for or proved on the way: the same bill as climbing to
+  // the Solution one step at a time, so it is never the cheap way round. It is
+  // capped at what the empty squares would cost revealed one letter at a time.
+  // This is the only place the price is worked out: the button's label, its two
+  // taps and what fillAnswer charges all read the plan it returns.
+  //
+  // What the climb would buy from here:
+  // - a step not on screen and not already charged; the Clue type is not one
+  //   when the ladder has Pieces or both spotting steps, because opening them
+  //   puts the mechanism on screen (spentBy, typeOnScreen);
+  // - the pieces on sale, bar the one held for the Solution. With no piece held
+  //   yet, the held one is the last not yet paid, so a piece paid by a miss
+  //   stays paid and nothing is charged twice. When every piece with a
+  //   question is already paid, the last of them becomes the Solution's and
+  //   its charge is absorbed into the Solution's hint.
+  function revealPlan(e) {
+    const free = { price: 0, steps: [], pieces: [], squares: [], byLetters: false };
+    if (!fillCosts(e)) return free;
+    const keys = ladderFor(e).map((s) => s.key);
+    const spotting = keys.some((k) => SPOTTING.indexOf(k) >= 0);
+    const steps = keys.filter((k) => k !== "walkthrough" && k !== "blocks" && !isShown(e, k)
+      && !stepCharged(e, k) && !(k === "type" && (spotting || keys.indexOf("blocks") >= 0)));
+    const pieces = [];
+    let absorbed = 0;
+    const ann = annOf(e);
+    if (ann && lastPiece(e) < 0) {
+      const asks = blockPieces(e).map((_, i) => i).filter((i) => !pieceTaken(e, i) && !pieceFree(e, i));
+      const unpaid = asks.filter((i) => !pieceCharged(e, i));
+      const held = ann.fromBlog ? -1 : unpaid.length ? unpaid[unpaid.length - 1] : asks[asks.length - 1];
+      asks.forEach((i) => { if (i !== held) pieces.push(i); });
+      if (held >= 0 && pieceCharged(e, held)) absorbed = 1;
+    }
+    const buy = pieces.filter((i) => !pieceCharged(e, i)).length;
+    const ladder = Math.max(0, 1 + steps.length + buy - absorbed);
+    const squares = [];
+    for (let i = 0; i < e.length; i++) {
+      const key = e.offGrid ? entryId(e) + "#" + i : squareOf(e, i);
+      const right = e.offGrid ? e.typed[i] === e.solution[i] : cellAt(e, i).letter === e.solution[i];
+      if (!right && !(key in lettersRevealed)) squares.push(key);
+    }
+    const byLetters = squares.length < ladder;
+    return { price: byLetters ? squares.length : ladder, steps, pieces, squares, byLetters };
+  }
+  const revealPrice = (e) => revealPlan(e).price;
+
   const ARM_MS = 4000;
   // The button specs/markup for the paid buttons outside the rung row.
   function fillSpec(e, text) {
-    if (!fillCosts(e)) return { fill: true, text };
+    const price = revealPrice(e);
+    if (!price) return { fill: true, text };
     const armed = armedFor(e, "fill");
-    return { fill: true, arm: "fill", cls: armed ? "arm-cost" : "", text: armed ? ARMED_TEXT : text };
+    return { fill: true, arm: "fill", cls: armed ? "arm-cost" : "",
+             text: armed ? armedText(price) : text + " \u00b7 " + hintsOf(price) };
   }
   function letterBtnHTML(e) {
     const armed = armedFor(e, "letter");
@@ -1673,7 +1741,9 @@
     if (!confirmBlock(currentEntry(), "letter", ev)) return;
     revealLetter();
   }
-  const ARMED_TEXT = "Tap again · 1 hint";
+  const hintsOf = (n) => n + (n === 1 ? " hint" : " hints");
+  const armedText = (n) => "Tap again \u00b7 " + hintsOf(n);
+  const ARMED_TEXT = armedText(1);
   let blockArm = null;   // { key, id, timer }
   // A light with no clue has no entry; it still arms, under a key of its own.
   const armKey = (e) => (e ? entryKey(e) : "light");

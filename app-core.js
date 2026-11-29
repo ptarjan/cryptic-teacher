@@ -1333,6 +1333,10 @@
   // their content on the screen (the Clue type once Pieces names the
   // mechanism). Shown but neither asked for nor worked out, so they cost nothing.
   let hintsGiven = {};
+  // entryKey -> the steps Reveal answer paid for without opening them: the ones
+  // the solver had neither worked out nor been shown. Charged like any step the
+  // solver is on, from the reveal on.
+  let hintsBought = {};
   // The squares a letter was revealed in, as keys set to 1: "x,y" for a grid
   // square, "<entry id>#<n>" for a box off the grid. One key per square, so a
   // revealed letter is one hint in the total (an unclued light's too), it
@@ -1360,7 +1364,7 @@
   // The hint ledger as it is saved: one place that names its fields, so a
   // field cannot be written without being read back or emptied by a reset.
   // hintLevels is read for old saves (shownRungs migrates it) and never written.
-  const hintSave = () => ({ hintsShown, hintsEarned, hintsMissed, hintsGiven, lettersRevealed, revealsUsed,
+  const hintSave = () => ({ hintsShown, hintsEarned, hintsMissed, hintsGiven, hintsBought, lettersRevealed, revealsUsed,
                             blocksAt, piecesPicked, piecesPaid, solvedWith });
   function loadHints(s) {
     s = s || {};
@@ -1368,6 +1372,7 @@
     hintsEarned = s.hintsEarned || {};
     hintsMissed = s.hintsMissed || {};
     hintsGiven = s.hintsGiven || {};
+    hintsBought = s.hintsBought || {};
     lettersRevealed = s.lettersRevealed || {};
     hintLevels = s.hintLevels || {};
     revealsUsed = s.revealsUsed || {};
