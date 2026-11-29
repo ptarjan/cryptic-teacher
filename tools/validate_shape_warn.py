@@ -16,7 +16,7 @@ from validate_shape_base import _walk, _clue_words, CONNECTIVE_WORDS, _accounted
 from validate_shape_ops import (
     CHARADE_IN_CHARADE, NO_INDICATOR, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
     REPEATED_SELECTION, SINGLE_LEAF, BARE_IN_CHARADE, ANAGRAM_OF_CONTAINER, ARITY_INS, ARITY_OTHER,
-    DEL_SINGLE, IND_IN_LEAF, SCRAMBLED_LEAF, NEEDS_INDICATOR, charade_in_charade, unindicated_ops,
+    DEL_SINGLE, IND_IN_LEAF, SCRAMBLED_LEAF, NEEDS_INDICATOR, charade_in_charade, unindicated_ops, preamble_ops,
     cdef_repeats, bad_arity, span_overlaps, span_overlap_text, in_definition, leaf_folds,
     repeated_selections, single_leaf, bare_in_charade, anagram_of_container, arity_ins, arity_other,
     del_single, ind_in_leaf, scrambled_leaves,
@@ -234,9 +234,10 @@ def shape_warnings(tag, ann, clue=None, answer=None):
     out = []
     if k := charade_in_charade(tree):
         out.append(f"{tag}: {k} {CHARADE_IN_CHARADE}: join the pieces in one charade")
-    if k := unindicated_ops(tree):
+    if k := unindicated_ops(tree, ann):
+        signed = preamble_ops(tree, ann)
         bare = sorted({n.get("op") for n in _walk(tree) if n.get("op") in NEEDS_INDICATOR
-                       and not n.get("unchecked") and not n.get("indicators")})
+                       and not n.get("unchecked") and not n.get("indicators") and id(n) not in signed})
         out.append(f"{tag}: {k} {NO_INDICATOR}(s) ({', '.join(bare)}): name the indicator word on the op, "
                    f"or the op is not in the clue")
     if k := cdef_repeats(tree):
@@ -328,7 +329,7 @@ def shape_warnings(tag, ann, clue=None, answer=None):
     if k := container_inside_component(tree, answer):
         out.append(f"{tag}: {k} {CONTAINER_INSIDE}: the indicator acts on the one piece it sits by, "
                    f"ins(piece, letters) inside the charade, not ins over the whole charade")
-    if k := unindicated_uncovered(tree):
+    if k := unindicated_uncovered(tree, ann):
         out.append(f"{tag}: {k} {UNINDICATED_BARE}: give each op its own indicator word from the clue; "
                    f"one indicator covers one op (a pair of first/last/middle picks may share one)")
     if k := shared_indicators(tree, clue):

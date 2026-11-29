@@ -187,7 +187,7 @@ from validate_shape_base import (
     CONNECTIVE_WORDS, _accounted_words,
 )
 from validate_shape_ops import (
-    UNCHECKED_STEP, ANAGRAM_CHARADE, _stand_in_piece, _pulled_edges, anagram_edge_pieces, anagram_charades,
+    preamble_ops, UNCHECKED_STEP, ANAGRAM_CHARADE, _stand_in_piece, _pulled_edges, anagram_edge_pieces, anagram_charades,
     CHARADE_IN_CHARADE, NO_INDICATOR, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
     REPEATED_SELECTION, SINGLE_LEAF, BARE_IN_CHARADE, ANAGRAM_OF_CONTAINER, ARITY_INS, ARITY_OTHER,
     DEL_SINGLE, IND_IN_LEAF, SCRAMBLED_LEAF, NEEDS_INDICATOR, SHAPE_GRACE_UNTIL, SHAPE_GRACE_FIELDS,

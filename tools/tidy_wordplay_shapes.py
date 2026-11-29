@@ -43,7 +43,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 #: ratchet field -> how many findings one annotation has.
 FIELDS = {
     "wordplay.charadeInCharade": lambda ann: V.charade_in_charade(ann.get("wordplay")),
-    "wordplay.noIndicator": lambda ann: V.unindicated_ops(ann.get("wordplay")),
+    "wordplay.noIndicator": lambda ann: V.unindicated_ops(ann.get("wordplay"), ann),
     "wordplay.cdefRepeat": lambda ann: V.cdef_repeats(ann.get("wordplay")),
     "wordplay.arity": lambda ann: V.bad_arity(ann.get("wordplay")),
     "wordplay.spanOverlap": lambda ann: V.span_overlaps(ann.get("wordplay")),

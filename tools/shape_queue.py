@@ -503,7 +503,7 @@ def _validator_rules():
             "wrongRole": lambda t, a, c: V.wrong_role_indicators(t),
             "deletionInside": lambda t, a, c: V.deletion_inside_component(t, c, a.get("_answer") or None),
             "containerInside": lambda t, a, c: V.container_inside_component(t, a.get("_answer") or None),
-            "unindicatedBare": lambda t, a, c: V.unindicated_uncovered(t),
+            "unindicatedBare": lambda t, a, c: V.unindicated_uncovered(t, a),
             "sharedIndicator": lambda t, a, c: V.shared_indicators(t, c),
             "halfLeaf": lambda t, a, c: V.half_leaves(t),
             "deletionScattered": lambda t, a, c: V.deletion_scattered(t),

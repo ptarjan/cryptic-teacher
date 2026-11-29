@@ -53,6 +53,21 @@ check("a Spoonerism's own sound needs no indicator of its own", 0, v.unindicated
 check("a homophone elsewhere still does", 1, v.unindicated_ops(
     {"op": "charade", "parts": [spoon["parts"][0], {"words": "y"}]}))
 check("and a Spoonerism with no indicator is still counted", 1, v.unindicated_ops({**spoon, "indicators": []}))
+# The preamble is the indicator of the deletion that takes a clue's hiddenLetter extra letter
+# (listener-3999 15a DIAL, 28a RAIL): an extra-letter puzzle's every clue would be over its allowance.
+dial = tree("del(hid<recognised in>([Icelandic album]DICAL), C)", "Face recognised in Icelandic album")
+extra_c = {"wordplay": dial, "hiddenLetter": {"kind": "extra", "letter": "C"}}
+check("the deletion of the clue's extra letter needs no clue word", (0, 0),
+      (v.unindicated_ops(dial, extra_c), v.unindicated_uncovered(dial, extra_c)))
+check("without the hiddenLetter it is an op with no indicator", (1, 1),
+      (v.unindicated_ops(dial), v.unindicated_uncovered(dial)))
+check("nor when it takes some other letter", 1,
+      v.unindicated_ops(dial, {"hiddenLetter": {"kind": "extra", "letter": "D"}}))
+rail = tree("del(del<headless>([Follows]TRAIL, T) + [Follows]S, S)", "Follows headless bird")
+check("only the one deletion of the extra letter is the preamble's", 1, v.unindicated_ops(
+    {"op": "charade", "parts": [rail, copy.deepcopy(rail)]}, {"hiddenLetter": {"kind": "extra", "letter": "S"}}))
+check("the noIndicator ratchet reads the annotation", 0, T.FIELDS["wordplay.noIndicator"](
+    {"wordplay": rail, "hiddenLetter": {"kind": "extra", "letter": "S"}}))
 same = {"op": "charade", "parts": [{"words": "Pieces", "at": 0, "gives": "BIT"}, {"words": "Pieces", "at": 0, "gives": "PART"}]}
 check("one word on two leaves (a word doing two jobs) is not claimed twice", 0, v.span_overlaps(same))
 check("but a leaf inside another leaf's span still is", 1, v.span_overlaps(

@@ -426,7 +426,28 @@ def _substituting_containers(tree):
             and _SUBSTITUTE_WORD.search(" ".join(str(i.get("text") or "") for i in kids[0].get("indicators") or []))}
 
 
-def unindicated_ops(tree):
+def preamble_ops(tree, ann=None):
+    """ids of the ops in `tree` that the puzzle's preamble signals rather than a clue word: the one
+    deletion with no indicator that takes off exactly the clue's `hiddenLetter` extra letter (the
+    preamble's "the wordplay gives the answer with an extra letter" is its instruction). Such an op
+    has its indicator, so the rules that want one per op (noIndicator, unindicatedBare,
+    nestedSameOp) count it as indicated, as bare_in_charade lets the device's letter stand bare."""
+    hl = ann.get("hiddenLetter") if isinstance(ann, dict) else None
+    if not isinstance(hl, dict) or hl.get("kind") != "extra" or not isinstance(tree, dict):
+        return set()
+    letter = wordplay.letters(hl.get("letter") or "")
+    if len(letter) != 1:
+        return set()
+    for n in _walk(tree):
+        parts = n.get("parts") or []
+        if n.get("op") == "deletion" and not n.get("unchecked") and not n.get("indicators") and len(parts) == 2 \
+                and isinstance(parts[1], dict) and "op" not in parts[1] and not parts[1].get("words") \
+                and wordplay.letters(parts[1].get("gives") or "") == letter:
+            return {id(n)}
+    return set()
+
+
+def unindicated_ops(tree, ann=None):
     """How many checked ops that need an indicator word have none.
 
     Not a sound under a Spoonerism: an older tree may still file
@@ -435,10 +456,12 @@ def unindicated_ops(tree):
     indicator ("Spooner's ...") is the Spoonerism's, so a sound under it has no
     word of its own to name. Counting it made indysunday-1910 16A and cryptic-30133 17A
     (both Spoonerisms with a flagged hint) impossible to clear: no tree passed
-    both this rule and the one that wants the sound written (10-17)."""
+    both this rule and the one that wants the sound written (10-17).
+
+    Not the op the preamble signals (preamble_ops, given the annotation `ann`)."""
     spoken = {id(p) for s in _walk(tree) if s.get("op") == "spoonerism"
               for p in s.get("parts") or [] if isinstance(p, dict) and p.get("op") == "homophone"}
-    copies = _repeated_copies(tree)
+    copies = _repeated_copies(tree) | preamble_ops(tree, ann)
     return sum(1 for n in _walk(tree) if n.get("op") in NEEDS_INDICATOR
                and not n.get("unchecked") and not n.get("indicators") and id(n) not in spoken
                and id(n) not in copies)

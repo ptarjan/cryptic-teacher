@@ -120,7 +120,7 @@ def _counters():
     """{rule: fn(tree, annotation with _answer, clue) -> hits}: the detectors, then the shape
     queue's validator rules, then the counts the first check reads differently."""
     table = {**_DETECTOR_RULES, **shape_queue._validator_rules()}
-    table["unindicatedBare"] = lambda t, a, c: V.unindicated_ops(t)
+    table["unindicatedBare"] = lambda t, a, c: V.unindicated_ops(t, a)
     table["trimAsSelection"] = lambda t, a, c: V.trims_as_selection(t, a.get("_answer"))
     table["repeatedSelection"] = lambda t, a, c: V.repeated_selections(t)
     table["spanOverlap"] = lambda t, a, c: _span_overlaps(t, c)
@@ -339,7 +339,8 @@ def _rule_mend(name, no_new_pool_gap=False):
     and (`no_new_pool_gap`) no poolGap opens."""
     def transform(tree, clue, answer, a):
         rule = RULES[name]
-        before = rule.count(tree, {"_answer": answer}, clue)
+        full = {**(a if isinstance(a, dict) else {}), "_answer": answer}  # hiddenLetter: preamble_ops
+        before = rule.count(tree, full, clue)
         if not before:
             return None
         fixed, used = repair_tree(tree, clue, answer, fixers(name))
@@ -347,7 +348,7 @@ def _rule_mend(name, no_new_pool_gap=False):
             return None
         fixed = W.normalize(fixed, clue, answer)[0]
         W.evaluate(copy.deepcopy(fixed), answer)
-        if rule.count(fixed, {"_answer": answer}, clue) >= before:
+        if rule.count(fixed, full, clue) >= before:
             return None
         if no_new_pool_gap and V.pool_gaps(fixed, clue) > V.pool_gaps(tree, clue):
             return None
