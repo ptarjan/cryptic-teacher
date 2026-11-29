@@ -33,3 +33,23 @@ unset CLAUDECODE CLAUDE_PID CLAUDE_EFFORT CLAUDE_MODEL CLAUDE_AGENT_SDK_VERSION 
 # load-average cost of every burn, and no job here reads it. Verified: with
 # this set, no git child appears during a run.
 export CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS=1
+
+# Report every run's API requests to the bridge's usage books. A run with
+# `--setting-sources project` never reads the login's settings, which carry the
+# telemetry variables, and a `--no-session-persistence` run writes no
+# transcript, so without these its spend is in no book. household's
+# settings/otlpenv.py is the one list of them; a caller's own value wins. The
+# household checkout is found as tools/alert.sh finds it. Where there is none
+# (a machine with no bridge) nothing is set.
+_ct_hh=""
+[ -z "${HOUSEHOLD_LIVE_CHECKOUT:-}" ] || _ct_hh="${HOUSEHOLD_CHECKOUT:-/app}"
+if [ -z "$_ct_hh" ]; then
+  _ct_git="$(dirname "${BASH_SOURCE[0]}")"
+  _ct_hh="$(dirname "$(dirname "$(git -C "$_ct_git" rev-parse --path-format=absolute \
+    --git-common-dir 2>/dev/null || echo "$_ct_git/../.git")")")/household"
+  unset _ct_git
+fi
+if [ -f "$_ct_hh/settings/otlpenv.py" ]; then
+  eval "$(python3 "$_ct_hh/settings/otlpenv.py" 2>/dev/null)" || true
+fi
+unset _ct_hh
