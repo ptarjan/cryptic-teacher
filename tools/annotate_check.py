@@ -107,6 +107,7 @@ import sharded_table
 from validate_annotations import letters
 from find_answer_leaks import leaks, light_solutions, names, pieces_of, unname
 from find_renarration import scan
+import hint_leaks
 
 yield_cpu.yield_autogroup()  # idempotent; the import already did it
 TOOLS = Path(__file__).resolve().parent
@@ -1411,6 +1412,56 @@ def unname_block_notes(path, pending):
     return sorted(set(changed), key=changed.index)
 
 
+def unleak_indicator_notes(path, pending):
+    """Rewrite each indicator note that names the word it acts on, what that word
+    means or a piece's letters, where hint_leaks.unleak can do it without
+    judgement (the phrase becomes "the word"); the entry ids changed. What it
+    cannot mend is left for hint_leak_report to send back."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+        entries = read_puzzle_file(path)["entries"]
+    except (ValueError, OSError, KeyError):
+        return []
+    by_id = {entry_id(e): e for e in entries}
+    changed = []
+    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
+        if not (annotation.is_model(a) and isinstance(a.get("notes"), dict) and eid in by_id):
+            continue
+        try:
+            seen = seen_as(a, by_id[eid], entries)
+        except (ValueError, KeyError, TypeError):
+            continue
+        for ind in seen.get("indicators") or []:
+            note = ind.get("note") if isinstance(ind, dict) else None
+            key = next((k for k, v in a["notes"].items() if v == note), None)
+            new = hint_leaks.unleak(seen, ind.get("text") or "", note) if key and note else None
+            if new:
+                a["notes"][key] = new
+                changed.append(eid)
+    if changed:
+        write_pending(pending, ann)
+    return sorted(set(changed), key=changed.index)
+
+
+def hint_leak_report(path, pending):
+    """[(entry id, answer, [leak, ...])] for the clues this run wrote whose hint
+    notes give a later unit away (hint_leaks.leaks_in), bar the answer, which the
+    answer checks report. Stored annotations the run did not write are the
+    corpus's, not this run's to redo."""
+    try:
+        wrote = {k for k, v in json.loads(pending.read_text(encoding="utf-8")).items() if v}
+        view = fetch_puzzle.read_puzzle_view(path)
+    except (ValueError, OSError, KeyError, AttributeError):
+        return []
+    out = []
+    for e in view.get("entries", []):
+        if entry_id(e) in wrote and isinstance(e.get("annotation"), dict):
+            found = [l for l in hint_leaks.leaks_in(e["annotation"]) if l["shape"] != "answer"]
+            if found:
+                out.append((entry_id(e), e["annotation"].get("answer"), found))
+    return out
+
+
 BLANK_LINE = re.compile(r"^(\d+[AD](?:,\d+[AD])*): no annotation\. Every clue")
 
 
@@ -1703,6 +1754,11 @@ def main(argv):
         if unnamed:
             print(f"block notes that named the answer, rewritten without it in "
                   f"{pending.name}: {', '.join(unnamed)}\n")
+        unleaked = unleak_indicator_notes(path, pending)
+        if unleaked:
+            print(f"indicator notes that named the word they act on, what it means or a piece's "
+                  f"letters, the phrase made \"the word\" in {pending.name}: "
+                  f"{', '.join(unleaked)}\n")
         cim = mend_charade_indicators(pending)
         if cim:
             print(f"charade order words the parser refuses, moved to the join they name in "
@@ -1781,6 +1837,18 @@ def main(argv):
         print("\nthe missing block notes as one --patch file (fill each \"<why ...>\" "
               "with the sentence, Write it, add `--patch <file>`):")
         print(skeleton)
+
+    given = hint_leak_report(path, pending) if pending.exists() else []
+    if given:
+        print("\nhint notes that give a later hint away (one hint buys one unit: an earlier "
+              "step never names, defines or hints at a later one):")
+        for eid, answer, found_here in given:
+            print(f"  {eid} ({answer})")
+            for l in found_here:
+                print(f"      {l['step']} note on {l['at']!r} names {l['names']!r} "
+                      f"({hint_leaks.SHAPES[l['shape']]}): {l['note']}")
+        print(hint_leaks.REDO)
+        issues.append(f"{sum(len(f) for _, _, f in given)} hint note(s) giving a later hint away")
 
     found = list(leaks([stem]))
     if found:

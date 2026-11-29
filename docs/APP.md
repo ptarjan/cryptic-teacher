@@ -40,6 +40,15 @@ Terms used below:
     definition to find);
   - naming the definition hands over half the clue;
   - the family is usually already given away once you have both (`spentBy`).
+- **One hint buys one unit; a note never hands over a later one.** A unit is an
+  indicator, the definition, the type, one piece, one grid letter or the
+  Solution. An indicator's note says what the words do ("take a word as it
+  sounds") and never which clue word they act on, what that word means or what
+  letters it gives; a piece's note never names another piece's letters.
+  `tools/hint_leaks.py` defines the faults (`python3 tools/hint_leaks.py` counts
+  them over the corpus). `tools/annotate_check.py` mends the plain ones in the
+  run's own file (the named phrase becomes "the word") and sends back the rest
+  for a redo; stored annotations are not held to it.
 - **The ladder is tiered** (`RUNG_TIER` in `app.js`). Within a tier you choose
   freely; across tiers you cannot.
   - Tier 0 is what the clue asks you to spot: indicators, definition, type. Take

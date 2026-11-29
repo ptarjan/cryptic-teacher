@@ -249,9 +249,17 @@ Four first runs in ten fail, mostly on these:
   already prints "definition → ANSWER:" before your sentence, so never begin with
   "definition -> ANSWER:" yourself.
 - An indicator's note needs 25+ characters and words beyond the indicator's own: why
-  these words signal that operation in this clue, not what the device does in general.
-  It comes before the pieces, so it never names a piece's letters or the answer:
-  `"returning means the word rats is read backwards"`, not `"returning means RATS becomes STAR"`.
+  these words signal that operation, in the word's own sense. One hint buys one unit, so
+  an earlier step never names, defines or hints at a later one: the indicator step comes
+  before the definition and the pieces, so its note says what the words DO, and never
+  which clue word they act on, what that word means, or what letters it gives.
+  `"returning means going back, so what it points at is read backwards"`, not
+  `"returning means the word rats is read backwards"` (names the clue word) or
+  `"returning means the shop word is read backwards"` (names its meaning).
+  `"reportedly means a word is taken as it sounds, not as it is spelt"`, not
+  `"reportedly means the school's name is said aloud"`. A piece's note is about its own
+  clue words and never names another piece's letters. annotate_check sends back a note
+  that breaks this.
 - No note may contain the answer, nor the solution of a linked light, as a word or as a run
   of words (the validator reads "under-taker", "S and Y", "get set" as the answer).
   Write about the clue words, never about the answer. This is the commonest first-check

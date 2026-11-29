@@ -463,11 +463,12 @@ def check_clue_rows_held(puzzle, errors):
 
 # The indicators rung is a tier below the building blocks, and a note written as
 # the operation happens hands the blocks over: "returning means RATS becomes
-# STAR" solves the clue before the solver has found a piece. A note may point at
-# a block's clue words ("returning means the word rats is read backwards"),
-# since the solver can read those in the clue, but never at its letters: a
-# block's `gives` where that is not just its clue words, or the answer. Every
-# note in the corpus is held to it, so the app renders a note as written.
+# STAR" solves the clue before the solver has found a piece. A note never names
+# a block's letters (its `gives` where that is not just its clue words) or the
+# answer, and this check holds every note in the corpus to that, so the app
+# renders a note as written. Naming the clue word a piece comes from, or what it
+# means, is the same fault one unit later: tools/hint_leaks.py finds it, and
+# tools/annotate_check.py sends a run's new notes back for it.
 def letters_given_in(note, ann):
     """The capitalised words of `note` that spell a block's letters, where those
     are not just its own clue words, or the answer or one of its words."""
@@ -492,9 +493,9 @@ def check_indicator_notes_name_no_block(tag, ann, errors):
                 f"{tag}: note on indicator {ind.get('text')!r} gives away the "
                 f"letters {', '.join(dict.fromkeys(named))} — {ind.get('note')!r}. "
                 f"The indicators rung comes before the blocks, so say what these "
-                f"words mean and what they do; a block's clue words may be named, "
-                f"never its letters or the answer: \"returning means the word rats "
-                f"is read backwards\", not \"returning means RATS becomes STAR\"")
+                f"words do; never a block's letters, its clue words or the answer: "
+                f"\"returning means going back, so what it points at is read "
+                f"backwards\", not \"returning means RATS becomes STAR\"")
 
 
 # "the two end letters of touchy" reads as the last two letters, HY, beside a
