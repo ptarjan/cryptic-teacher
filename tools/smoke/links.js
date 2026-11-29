@@ -182,6 +182,10 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
       // label is covered at once.
       ...[...appSrc.slice(appSrc.indexOf("const cutWords = "), appSrc.indexOf("const chipless = "))
         .matchAll(/"([^"$]*)"|`([^`$]*)/g)].map(m => m[1] || m[2]),
+      // The chips' role names (role() in formulaOf: "selection", "synonym", ...)
+      // are fixed words too: SELECT sits inside "selection" whatever the clue.
+      ...[...appSrc.slice(appSrc.indexOf("const role = "), appSrc.indexOf("const chips = ", appSrc.indexOf("const role = ")))
+        .matchAll(/return "([^"]*)"/g)].map(m => m[1]),
       "minus", "inside", "with", "for", "moved", "made from", "letter", "letters", "definition", "answer"]
       .map(t => (t || "").replace(/[^A-Za-z]/g, "").toUpperCase()).filter(Boolean)
       // Longest first: a short piece ("definition", from the word list above)
