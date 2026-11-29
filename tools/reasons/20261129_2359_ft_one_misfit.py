@@ -16,7 +16,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "Gale FT page whose numberless clue list had one count that fit no light, the other clues laid on theirs since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-29T13:47:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
