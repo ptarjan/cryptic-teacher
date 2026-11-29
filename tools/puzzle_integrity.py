@@ -1695,37 +1695,89 @@ def _numbering(series, number):
     return bool(restart and number < restart)
 
 
-def filed_neighbours(puzzle):
-    """((number, day, id) or None, same): the nearest puzzles filed under
-    puzzle_paths.PUZZLE_DIR below and above `puzzle`'s number, in its
-    numbering run, that carry a date. Names only are listed; two files read."""
+def _filed_numbers(puzzle):
+    """(series, number, {n: path} of the series' files in `puzzle`'s numbering run), or None."""
     try:
         series, number = series_meta.parse_id(puzzle.get("id"))
     except (AssertionError, ValueError):
-        return None, None
+        return None
     folder = puzzle_paths.PUZZLE_DIR / str(series)
     if not series or series_meta.is_book(series) or not folder.is_dir():
-        return None, None
+        return None
     run, prefix = _numbering(series, number), f"{series}-"
-    below, above = [], []
+    paths = {}
     for year in folder.iterdir():
         if not year.is_dir():
             continue
         for name in os.listdir(year):
             tail = name[len(prefix):-5] if name.startswith(prefix) and name.endswith(".json") else ""
             if tail.isdigit() and (n := int(tail)) != number and _numbering(series, n) == run:
-                (below if n < number else above).append((n, year / name))
+                paths[n] = year / name
+    return series, number, paths
+
+
+def _day_of_file(path):
+    try:
+        return date_of(json.loads(path.read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        return None
+
+
+def steady_numbers(puzzle, paths=None):
+    """The filed numbers of `puzzle`'s series that Held.steady keeps (the set write-time order is judged against, the
+    same function filed_number orders titles against: file_archive_org_puzzles.steady_held), or None for a series
+    with no count to judge by. Reads the dates of the files within 2*STEADY_REACH numbers of `puzzle`'s (the
+    medians of every neighbour nearer than that see their whole window); only worked out when an order check would
+    refuse."""
+    found = _filed_numbers(puzzle) if paths is None else paths
+    if not found:
+        return None
+    series, number, paths = found
+    import file_archive_org_puzzles as fa
+    paper = fa.paper_of_series(series)
+    if paper is None:
+        return None
+    reach = 2 * fa.STEADY_REACH
+    held = {}
+    for n, path in paths.items():
+        if abs(n - number) <= reach and (day := _day_of_file(path)) is not None:
+            held[n] = day
+    return set(fa.steady_held(fa.Held(held), paper))
+
+
+def filed_neighbours(puzzle, steady=None):
+    """((number, day, id) or None, same): the nearest puzzles filed under
+    puzzle_paths.PUZZLE_DIR below and above `puzzle`'s number, in its
+    numbering run, that carry a date. Names only are listed; two files read.
+    `steady` (steady_numbers): only those numbers count; a stray the series'
+    own order check discards is not a neighbour."""
+    found = _filed_numbers(puzzle)
+    if not found:
+        return None, None
+    series, number, paths = found
+    below = sorted((n, p) for n, p in paths.items() if n < number and (steady is None or n in steady))
+    above = sorted((n, p) for n, p in paths.items() if n > number and (steady is None or n in steady))
 
     def nearest(candidates):
         for n, path in candidates:
-            try:
-                day = date_of(json.loads(path.read_text(encoding="utf-8")))
-            except (OSError, ValueError):
-                continue
+            day = _day_of_file(path)
             if day is not None:
                 return n, day, f"{series}-{n}"
         return None
-    return nearest(sorted(below, reverse=True)), nearest(sorted(above))
+    return nearest(below[::-1]), nearest(above)
+
+
+def _order_flags(day, pid, below, above):
+    flags = []
+    if below and day <= below[1]:
+        finding = f"dated {day}, not after {below[2]}'s {below[1]}"
+        if (pid, finding) not in PUBLISHED_WRONG:
+            flags.append(("DATE", pid, finding))
+    if above and day >= above[1]:
+        finding = f"dated {day}, not before {above[2]}'s {above[1]}"
+        if (pid, finding) not in PUBLISHED_WRONG:
+            flags.append(("DATE", pid, finding))
+    return flags
 
 
 def check_new_date(old, new, flags):
@@ -1751,14 +1803,14 @@ def check_new_date(old, new, flags):
         flags.append(("DATE", pid, f"would move {pid} from {was} to {day}: a later issue "
                       "printing it again is not its date"))
     below, above = filed_neighbours(new)
-    if below and day <= below[1]:
-        finding = f"dated {day}, not after {below[2]}'s {below[1]}"
-        if (pid, finding) not in PUBLISHED_WRONG:
-            flags.append(("DATE", pid, finding))
-    if above and day >= above[1]:
-        finding = f"dated {day}, not before {above[2]}'s {above[1]}"
-        if (pid, finding) not in PUBLISHED_WRONG:
-            flags.append(("DATE", pid, finding))
+    found = _order_flags(day, pid, below, above)
+    if found:
+        # a lone stray that Held.steady discards (a misnumbered file far off both flanks' offsets) blocks no neighbour;
+        # the stray itself is neither rewritten nor removed here
+        steady = steady_numbers(new)
+        if steady is not None:
+            found = _order_flags(day, pid, *filed_neighbours(new, steady))
+    flags.extend(found)
 
 
 def refuse_misdated_write(puzzle, old=None):

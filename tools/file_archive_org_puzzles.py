@@ -10149,6 +10149,22 @@ def filing_series(paper):
     """The series `paper`'s puzzles file as: held, looked up and written under (FILED_AS, else its own)."""
     return FILED_AS.get(paper.key, paper.series)
 
+def steady_held(held, paper):
+    """The Held of `held`'s puzzles that keep step with their neighbours' offsets from `paper`'s count (Held.steady):
+    what filed_number orders a title against, and what puzzle_integrity's write gate (check_new_date) orders a write
+    against, so a lone misnumbered stray (telegraph-18237 filed 1984-09-26 for the page's 18257) that the first discards
+    does not refuse the second's neighbours."""
+    return Held.of(held).steady(paper.expected)
+
+
+def paper_of_series(series):
+    """The Paper whose puzzles file as `series` (the first of FILERS and ALSO's), or None for a series with no count."""
+    for q in (*FILERS.values(), *(x for v in ALSO.values() for x in v)):
+        if filing_series(q) == series:
+            return q
+    return None
+
+
 #: Every Gale paper but the Times files its puzzles under the document's
 #: link.gale.com permalink, so each needs provenance's row for that host: one
 #: added without it would file puzzles the validator flags, so it fails here.
@@ -11382,7 +11398,7 @@ def filed_number(d, found, hit):
     if number is None and (paper in (FT, GALE_FT) or paper is GALE_TELEGRAPH or paper is GALE_INDEPENDENT) \
             and ("out of date order" in (why or "") or "already filed for" in (why or "")) \
             and abs(n - paper.expected(day)) <= paper.slack:
-        steady = Held.of(held).steady(paper.expected)
+        steady = steady_held(held, paper)
         if len(steady) < len(held):
             number, why = placed(n, day, steady, vouched)
     if number is not None and paper is GALE_INDEPENDENT:
