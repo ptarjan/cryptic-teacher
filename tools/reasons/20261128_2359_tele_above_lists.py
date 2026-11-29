@@ -11,7 +11,7 @@ Due: a Gale Telegraph 1970-89 row read before the cutoff with an unfinished verd
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph 1970-89 page whose cryptic clue lists stood over its grid under the Quick's, those lists read as a window of their own since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-29T08:20:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

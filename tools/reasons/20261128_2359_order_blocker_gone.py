@@ -14,7 +14,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "page refused out of date order at write with a filed neighbour since renumbered, read again"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-29T08:20:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 NAMED = re.compile(r"dated \d{4}-\d\d-\d\d, not (?:after|before) ([a-z]+)-(\d+)'s (\d{4}-\d\d-\d\d)")
 

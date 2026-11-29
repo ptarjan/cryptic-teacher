@@ -6,7 +6,7 @@ Due: a Gale Telegraph row with a crashed verdict of that message, read before th
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page crashed on a clues-over crop under the grid's top, read without those clues since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-29T08:20:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
