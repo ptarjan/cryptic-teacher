@@ -302,6 +302,12 @@ gm.append_row({"file": "GALE_FP2.pdf", "failed": "crashed: X", "attempts": 1, "v
 check("a crashed page stays due", ["mephisto:GALE_FP2.pdf"], [u["rel"] for u in gm.plan(saved, store)])
 gm.append_row({"file": "GALE_FP1.pdf", "version": gm.VERSION - 1}, store)
 check("an older version is read again", 2, len(gm.plan(saved, store)))
+check("never-read and older-version pages plan as never read", ["never read (Gale fetch)"] * 2,
+      [u["reason"] for u in gm.plan(saved, store)])
+check("a page read at VERSION that a fix stamp re-dues plans as a fix reread", gm.STAMP_REREAD,
+      gm.due_reason({"file": "GALE_FP1.pdf", "version": gm.VERSION, "blank": [1, 2]}))
+check("a crashed page at VERSION plans as never read", "never read (Gale fetch)",
+      gm.due_reason({"file": "GALE_FP1.pdf", "version": gm.VERSION, "failed": "crashed: X"}))
 refused = {"file": "GALE_FP1.pdf", "version": gm.VERSION, "refused": "grid unread: the bars are 0.10 symmetric"}
 check("a grid refusal before the comb search is due", False, gm.read_done(refused))
 check("a grid refusal at GRID_FIX stands", True, gm.read_done({**refused, "gridFix": gm.GRID_FIX}))

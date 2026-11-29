@@ -940,10 +940,25 @@ def plan(saved=SAVED, store=STORE):
     """One unit per saved page not read at VERSION (or whose last attempt crashed), newest first. The folder is
     listed each call: the fetch is still adding pages."""
     done = load_ledger(store)
-    reason = "never read (Gale fetch)"
     todo = [p for p in page_files(saved) if not read_done(done.get(p.name), done)]
     todo.sort(key=lambda p: p.stat().st_mtime, reverse=True)
-    return [{"rel": PREFIX + p.name, "rank": fa.RANKS[reason], "reason": reason, "needs": []} for p in todo]
+    return [{"rel": PREFIX + p.name, "rank": fa.RANKS[r], "reason": r, "needs": []}
+            for p in todo for r in (due_reason(done.get(p.name)),)]
+
+
+#: The reason a page read at VERSION is planned under when a fix's stamp (FALL_FIX, REGROUP, ...) re-dues it: the
+#: Listener pool's fix-reread reason (gale_listener.SHORT). Under "never read (Gale fetch)" such pages fell under
+#: edition_queue.LOW_YIELD, which starts none while the VLM has a backlog: 11-28 17:18 to 11-29 12:40 local no
+#: Mephisto page started, so no stamped fix was ever read again.
+STAMP_REREAD = "refused clues-short before its fix"
+
+
+def due_reason(row):
+    """Why plan reads a page: "never read (Gale fetch)" for one with no ledger row, an older VERSION's or a crash's
+    (the whole page unread at present code); STAMP_REREAD for one read at VERSION that a fix stamp re-dues."""
+    if row and row.get("version") == VERSION and not row.get("failed"):
+        return STAMP_REREAD
+    return "never read (Gale fetch)"
 
 
 # ------------------------------------------------------------ the grid
