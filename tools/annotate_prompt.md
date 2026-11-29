@@ -192,6 +192,11 @@ clue itself, with `"at"`). Beside the entry ids, give the phrase: `"messages":
 "placement": "belowGrid"}]` (`direction` only when one direction spells it, `placement`
 only when the preamble says where).
 When the letters the preamble reads together are the ones its alterations move (each across drops one, each down gains one), no clue gets a `hiddenLetter`: give only `"messages": [{"text": "TRANSFER", "kind": "alteration", "order": "unordered"}]`; the checker reads each entry's `alteration` against its solution.
+Where things are: examples of a correct `hiddenLetter` are `puzzles/genius/2018/genius-178.json` and
+`puzzles/azed/2018/azed-2397.json`. Schema: `tools/data/puzzle.schema.json` `$defs/entry` property `alteration` (with `steps`),
+`alterationOp`, `hiddenLetterKind`, `annotation`; `messages` is a top-level property. Step ops:
+`ALTERATION_OPS` in `tools/puzzle_integrity.py`. Your shape becomes the stored one via
+`annotate_check.in_notation` (tools/annotate_check.py). In `python3 -c` use single quotes around code containing `$`.
 A clue's notes and explanation explain that clue: say a letter is omitted or spare, and which, but never print the message, name the theme, or say which other clue pairs with it (no "(7 + 24 = 31)"): the solver finds those.
 
 ## Taste
