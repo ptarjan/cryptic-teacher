@@ -6353,6 +6353,8 @@ def scan_anywhere(d):
     found = ft_right_titled(d, found)
     # Still none: the same bands' reads through ft_tolerant_lines (a misread number line, FT_TOLERANT).
     found = ft_tolerant_titled(d, found)
+    # Still none on a Gale FT page: the day before's solution heading in its cached whole-page reads (FT_SOL_LOOKED).
+    found = ft_sol_titled(d, found)
     # Read whole and no title found (grid_first_scan reads such a page whole): a GF_TITLE rescan is done.
     if not found.get("failed") and not any(not p.get("fromSolutions") for p in found["puzzles"]):
         found = {**found, WHOLE_UNTITLED: True}
@@ -7676,6 +7678,77 @@ def ft_tolerant_titled(d, found):
                         return {**stamped, "puzzles": [{"number": n, "leaf": leaf, "box": box, "titleReadBy": votes[n],
                                                         **({"setterRead": setter} if setter else {})}],
                                 "solutions": [s for s in found.get("solutions") or () if s["number"] != n]}
+    return stamped
+
+
+#: The key of a Gale FT scan (scan_anywhere's) no title was read on whose cached whole-page reads were looked over by
+#: ft_sol_titled, titled by them or not: its FT_SOL rescan is done.
+FT_SOL_LOOKED = "ftSolLooked"
+#: A Gale FT page's solution heading as the readers print it ("Solution to Puzzle No.6,498", "Selutlen to Puzzle No.6,437",
+#: "Solution co Puzzle No.6.515"): the number is the day before's puzzle's.
+FT_SOL_HEAD = re.compile(r"[se]\w?[l1]ut[il1]\w?n.{0,6}puzzle\W*n[o0a]\W{0,3}\s*(\d)[,.\s]?(\d{3})(?![\d,])", re.IGNORECASE)
+#: The weekdays (Monday 0) whose solution heading is the day before's puzzle's (measured on the filed 1980-89 Gale FT pages
+#: holding one title and a heading: puzzle minus heading is 1 on 662 of 664 Tuesday to Friday pages; a Saturday page also
+#: prints the prize puzzle's solution (15 of 211 are 6), a Monday's heading is the Saturday's: neither is read).
+FT_SOL_DAYS = (1, 2, 3, 4)
+
+
+def ft_sol_titled(d, found):
+    """Scan `found` of edition directory `d` with its puzzle titled from the whole-page reads its scan left in the crop
+    cache (never made here) where it is a Gale FT page of a weekday in FT_SOL_DAYS scan() found no title on: a page of clue
+    lists (at least TELE_SOL_CLUES counts in each read) on which the page readers (PAGE_READERS: one or both, none giving another) give one number for the day
+    before's solution heading (FT_SOL_HEAD; the puzzle is one more), within the paper's slack of the date's, the box the
+    topmost ACROSS word standing alone in its line, widened to FT_GRID_SPAN about its middle (locate_grid then finds the grid
+    over it, whose ink the print's clue column joins to its neighbours so that grids_on takes it for none: 1987-12-04). Two
+    numbers read, or no such ACROSS, titles nothing. Stamped FT_SOL_LOOKED. Outside scan(), whose key a change here would
+    move: it titles only pages scan() titled none on."""
+    if found.get("failed") or any(not p.get("fromSolutions") for p in found.get("puzzles") or ()) \
+            or paper_of(d) is not GALE_FT:
+        return found
+    try:
+        day = datetime.date.fromisoformat(found["date"])
+        leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())})
+    except (OSError, ValueError, KeyError, TypeError):
+        return found
+    stamped = {**found, FT_SOL_LOOKED: True}
+    if day.weekday() not in FT_SOL_DAYS:
+        return stamped
+    want = GALE_FT.expected(day)
+    for leaf in leaves:
+        key = f"{d.parent.name}_{d.name}_{leaf}"
+        reads = []
+        for which in PAGE_READERS:
+            for tail in ("", ".gf"):
+                try:
+                    words = json.loads((CROPS / "titles" / f"{key}_page.{reader_key(which)}{tail}.json").read_text())["words"]
+                except (OSError, ValueError, KeyError, TypeError):
+                    continue
+                reads.append([(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5])
+                break
+        if len(reads) < len(PAGE_READERS):
+            continue
+        votes, across, counts = {}, [], []
+        for ri, words in enumerate(reads):
+            counts.append(sum(1 for w in words if CLUE_COUNT_WORD.search(w[4])))
+            for ws in printed_lines(words):
+                if len(ws) == 1 and ACROSS_LINE.match(ws[0][4]):
+                    across.append(tuple(ws[0][:4]))
+                for k in range(len(ws)):
+                    m = FT_SOL_HEAD.search(" ".join(w[4] for w in ws[k:]))
+                    if m:
+                        n = int(m.group(1) + m.group(2)) + 1
+                        if abs(n - want) <= GALE_FT.slack:
+                            votes.setdefault(n, set()).add(ri)
+                        break
+        agreed = [n for n, v in votes.items() if len(v) >= 1]
+        # (a Christmas page prints its own, unnumbered puzzle: never numbered from a heading)
+        if len(agreed) != 1 or len(votes) != 1 or min(counts) < TELE_SOL_CLUES or not across \
+                or any(re.search(r"christm", w[4], re.IGNORECASE) for words in reads for w in words):
+            continue
+        top = min(across, key=lambda b: b[1])
+        return {**stamped, "puzzles": [{"number": agreed[0], "leaf": leaf, "box": centred(top, FT_GRID_SPAN),
+                                        "titleReadBy": ["solution"]}],
+                "solutions": [s for s in found.get("solutions") or () if s["number"] != agreed[0]]}
     return stamped
 
 
