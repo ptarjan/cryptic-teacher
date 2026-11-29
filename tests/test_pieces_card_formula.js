@@ -2,8 +2,9 @@
    isn't any pieces to pick"): once the indicator and the definition are named,
    the lone piece ("regretting" gives RUING) is all the clue has left, so it has
    no question to ask and the Pieces step is drawn as its "Show me" card. That
-   card still carries the formula, its blank chip a button that picks the piece,
-   exactly as the question would have.
+   card still carries the formula. The lone piece is the one that would complete
+   the answer, so it is never sold on Pieces: its chip is held blank, not a
+   button, and the card's "Show me" opens the shape for free.
 
      node tests/test_pieces_card_formula.js */
 "use strict";
@@ -57,7 +58,9 @@ for (let guard = 0; guard < 6 && asking(); guard++) {
 
 check(!asking(), "with the indicator and definition named, the lone piece has no question");
 check(/Show me/.test(body()), "the Pieces step is offered as its Show me card");
-check(/<button type="button" class="formula-chip[^"]*" data-piece="0">/.test(body()),
-  "the Pieces card carries the formula with the piece as a chip to pick");
+check(/<span class="formula-chip last"[^>]*>/.test(body()) && !/data-piece="0"/.test(body()),
+  "the Pieces card carries the formula with the lone piece held blank for the Solution");
+check(!/aria-label="Show me: Pieces"[^>]*>[^<]*1 hint/.test(body()) && !/>Show me \u00b7 1 hint</.test(body()),
+  "and its Show me is free: it opens the shape alone");
 
 process.exit(failures ? 1 : 0);
