@@ -57,15 +57,18 @@ const { assert, clueText, confirmArmed, entryId, isAsking, panelHTML, pickerRowF
 //
 // Booted fresh, and late in the file: boot() replaces the globals every earlier
 // test is still holding.
-{
+panelQuiet: {
   const d = require("../fake_dom.js").boot({ query: "?p=cryptic-30066" });
   const reg = d.registry;
   const el = (id) => reg[id];
   const kd = d.docListeners["keydown"][0];
   const key = (k) => kd({ key: k, preventDefault() {}, shiftKey: false, target: reg["kbd"] });
   const puz = (global.window.CRYPTIC_PUZZLES || {})["cryptic-30066"];
+  // A puzzle that did not load is a named failure, not a crash that ends the
+  // slice before it reports the rest.
+  if (!assert(puz, "cryptic-30066 loads for the panel check")) break panelQuiet;
   const entry = (puz.entries || []).find((e) => e.solution && e.annotation && e.length >= 5);
-  assert(entry, "an annotated clue with a published answer to type into");
+  if (!assert(entry, "an annotated clue with a published answer to type into")) break panelQuiet;
   reg["clue-" + entryId(entry)].listeners.click[0]();
   assert(el("hint-rungs").children.length, "the clue opens with rungs to take");
 
