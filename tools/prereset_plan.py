@@ -64,6 +64,7 @@ then every cold or clues-only one (the formerly pinned in pin order, then the
 rest in round-robin order). The cover and the shape tier never reorder that tail.
 
     tools/prereset_plan.py [--may-pause] --width [CURRENT]  # runs to keep in flight
+    tools/prereset_plan.py --why  # the cap that set the last width, in words
     tools/prereset_plan.py --backlog "ANNOTATE_BLOCKED" "SOLVE_BLOCKED"  # the queue
     tools/prereset_plan.py --unsolved ID      # exit 0 when ID lacks any answer
     ids | tools/prereset_plan.py --cover-first "PINNED"   # the queue, cover first
@@ -1325,12 +1326,35 @@ def set_natural_only(arg):
     return 0
 
 
-def publish(path, need, mem, cpu, w):
+def why_width(w, need, mem, cpu, busy, held, night, detail=None):
+    """The cap that set width `w`, in plain words (the first of these that is at or
+    under `w`: memory pressure, a busy machine, memory, cpu, the overnight cap, the
+    quota pace), or None when none binds. `night` is night_guard's (runs, wake epoch)."""
+    if held is not None and held <= w:
+        return "memory pressure on the machine"
+    if busy is not None and busy <= w:
+        return "the machine is busy"
+    if mem is not None and mem <= w:
+        free = detail.replace("memory ", "", 1) if detail else "not enough"
+        return f"waiting for memory: {free}"
+    if cpu is not None and cpu <= w:
+        return "waiting for idle cores on the machine"
+    if night is not None and night[0] <= w and (need is None or need <= night[0]):
+        return ("holding back so the other rooms alone can't use up the weekly quota "
+                f"before the owner wakes ({abt(night[1])})")
+    if need is not None and need <= w:
+        return "on pace: the weekly quota is on track without more runs"
+    return None
+
+
+def publish(path, need, mem, cpu, w, why=None):
     """The plan for the OCR queues' burn-first gate (mem_gate.burn_starved),
-    replaced whole so a reader never sees half of it."""
+    replaced whole so a reader never sees half of it. `why` is the cap that set
+    the width (why_width), which the burn's shell shows when it pauses."""
     tmp = path.with_name(path.name + ".tmp")
     try:
-        tmp.write_text(json.dumps({"need": need, "mem": mem, "cpu": cpu, "width": w}) + "\n")
+        tmp.write_text(json.dumps({"need": need, "mem": mem, "cpu": cpu, "width": w,
+                                   "why": why}) + "\n")
         tmp.replace(path)
     except OSError as exc:
         print(f"width: {path} not written: {exc}", file=sys.stderr)
@@ -1413,7 +1437,10 @@ def width(arg=None, floor=1):
     held, pressure = mem_pressure.cap(home / PRESSURE_STATE, len(rss))
     if held is not None and w > held:
         w = held
-    publish(home / mem_gate.BURN_STATE, runs_needed, mem, cpu, w)
+    detail = mem_detail(meminfo, rss)
+    why = ("the weekly meter could not be read" if pct is None and w == 0 else
+           why_width(w, runs_needed, mem, cpu, busy, held, night, detail))
+    publish(home / mem_gate.BURN_STATE, runs_needed, mem, cpu, w, why)
     shown = (f"{bridge:.1f} pts/h" if bridge is not None else "unread")
     if proj is not None and proj != bridge:
         shown += f" (projected at {proj:.1f} pts/h)"
@@ -1439,7 +1466,6 @@ def width(arg=None, floor=1):
     # The rush decision rides in the caps (";" inside, so the ", " split there
     # keeps it whole), so a change prints the line again and burn_log.py says it.
     plan_words = f", reset plan {choice}" if choice else ""
-    detail = mem_detail(meminfo, rss)
     print(f"width {w} (cap: memory {dash(mem)}, cpu {dash(cpu)}, load {dash(busy)}, "
           f"{f'pressure {held}, ' if held is not None and held <= w else ''}"
           f"quota pace {pace}{plan_words}) · weekly {at}{aim}; bridge {shown}; {cores}; "
@@ -1639,6 +1665,21 @@ CPU_RUNS_CASES = [
 ]
 
 
+GB_KB = 1048576
+WHY_CASES = [
+    # (w, need, mem, cpu, busy, held, night, detail) -> reason
+    ((0, 5, 4, 3, None, None, (0, 1_700_000_000), None),
+     "holding back so the other rooms alone can't use up the weekly quota before the owner wakes ("
+     + abt(1_700_000_000) + ")"),
+    ((0, 5, 0, None, None, None, None, "memory 1.1 GB available less 2 GB kept free"),
+     "waiting for memory: 1.1 GB available less 2 GB kept free"),
+    ((0, 5, 4, None, None, 0, None, None), "memory pressure on the machine"),
+    ((0, 5, 4, None, 0, None, None, None), "the machine is busy"),
+    ((0, 0, 4, None, None, None, None, None), "on pace: the weekly quota is on track without more runs"),
+    ((3, 9, 4, None, None, None, None, None), None),
+]
+
+
 def width_self_test():
     """The cases above, the rate and current width read off the log, and a
     failed read still giving a positive width."""
@@ -1653,7 +1694,8 @@ def width_self_test():
               + [(rush_active, (st, h, n), w) for st, h, n, w in RUSH_CASES]
               + [(rush_disarmed, (st, h, n), w) for st, h, n, w in RUSH_OFF_CASES]
               + [(ceiling, (r,), w) for r, w in [(True, 100.0), (False, EXHAUSTED)]]
-              + [(meter_rise, (t, a, b), w) for t, a, b, w in METER_CASES])
+              + [(meter_rise, (t, a, b), w) for t, a, b, w in METER_CASES]
+              + [(why_width, a, w) for a, w in WHY_CASES])
     for fn, args, want in checks:
         if fn(*args) != want:
             print(f"FAIL {fn.__name__}{args} = {fn(*args)} (want {want})", file=sys.stderr)
@@ -3624,6 +3666,13 @@ def main():
         return print_backlog(args[0], args[1])
     if "--unsolved" in sys.argv:
         return 0 if unsolved(sys.argv[sys.argv.index("--unsolved") + 1]) else 1
+    if "--why" in sys.argv:  # the cap behind the last width, for the burn's pause line
+        try:
+            home = Path(os.environ.get("CT_MAIN_CHECKOUT") or REPO)
+            print(json.loads((home / mem_gate.BURN_STATE).read_text()).get("why") or "")
+        except (OSError, ValueError):
+            print("")
+        return 0
     if "--width" in sys.argv:
         at = sys.argv.index("--width")
         print(width(sys.argv[at + 1] if at + 1 < len(sys.argv) else None,

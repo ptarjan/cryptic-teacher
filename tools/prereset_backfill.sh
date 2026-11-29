@@ -452,7 +452,7 @@ PRERESET_LOG="${PRERESET_LOG:-}"
 PRERESET_LOG="${PRERESET_LOG/#\~/$HOME}"  # the plugin's env is not ~-expanded
 if [ -n "${HOUSEHOLD_ROOM:-}" ] && [ -x "$TRACK_JOB" ]; then
   "$TRACK_JOB" ${PRERESET_LOG:+--log "$PRERESET_LOG"} "$HOUSEHOLD_ROOM" "$$" "Hint burn" \
-    "grep -E '^(committed|rejected|--- pool)' '$RUN_LOG' | tail -1 | sed -e 's/^--- //' -e 's/ ---\$//' -e 's/, next .*//'" >/dev/null 2>&1 \
+    "grep -E '^(committed|rejected|--- (pool|paused))' '$RUN_LOG' | tail -1 | sed -e 's/^--- //' -e 's/ ---\$//' -e 's/, next .*//'" >/dev/null 2>&1 \
     || echo "track-job.sh failed (rc=$?); the burn runs without a status lane"
 fi
 
@@ -638,7 +638,8 @@ SYNC_STALL_SECS="${SYNC_STALL_SECS:-7200}"
 SYNC_OK_US=${EPOCHREALTIME/[.,]/}  # when the tree last reached origin/master
 SYNC_BEHIND=0                      # syncs in a row that left the tree behind
 SYNC_BEHIND_MAX="${SYNC_BEHIND_MAX:-3}"  # past this many, sync_wave prints an ALERT line
-NAP_SAID=0             # the "napping" line was logged for this stretch of width 0
+NAP_SAID=0             # the "paused" line was logged for this stretch of width 0
+NAP_WHY=               # the reason that line gave
 declare -A POOL_RUNS=()  # pid -> puzzle id, every run in flight
 declare -A POOL_SOLVING=()  # pid -> 1 for each of those that solves its puzzle first
 declare -A POOL_ADOPTED=()  # pid -> 1 for each of those the shell before a re-exec started
@@ -1243,8 +1244,11 @@ run_pool() {
       # Width 0 with nothing left to checkpoint: nap, then ask for the width again.
       if [ "$stop" = 0 ] && [ "$wide" = 0 ] && [ "$POOL_DONE" = 0 ] &&
          [ "$at" -lt "${#queue[@]}" ]; then
-        [ "$NAP_SAID" = 1 ] || echo "--- pool of 0: napping, checking width every ${POOL_CHECK_SECS}s ---"
+        nap_why=$(python3 tools/prereset_plan.py --why)
+        [ "$NAP_SAID" = 1 ] && [ "$nap_why" = "$NAP_WHY" ] ||
+          echo "--- paused: ${nap_why:-no run fits right now}; looks again every $(( POOL_CHECK_SECS / 60 )) min ---"
         NAP_SAID=1
+        NAP_WHY=$nap_why
         sleep "$POOL_CHECK_SECS"
         wide=$(wave_width)
         if [ "$wide" != 0 ]; then
