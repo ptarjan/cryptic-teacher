@@ -6034,6 +6034,10 @@ RUN_ON = re.compile(r"\(\s*\d|[?!.,;)]\s+\d{1,2}\s+[A-Z]")
 
 
 LOOSE_UNCOUNTED = True
+#: ONE_MISFIT (lay_loose): a numberless run as long as its free lights, every count fitting its light but one, lays the
+#: fitting clues and leaves the misfit's light blank (the run laid nothing before: one misread or misprinted count
+#: blocked it whole).
+ONE_MISFIT = True
 
 
 def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False):
@@ -6137,6 +6141,11 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False):
             if all(len(f) == 1 for f in fits):
                 for j, n, f in zip(between, free, fits):
                     out[f"{n}-{direction}"] = (clues[j]["text"], f[0], None)
+            elif ONE_MISFIT and not plain and len(between) >= 4 and sum(not f for f in fits) == 1 \
+                    and all(len(f) == 1 for f in fits if f):
+                for j, n, f in zip(between, free, fits):
+                    if f:
+                        out[f"{n}-{direction}"] = (clues[j]["text"], f[0], None)
         if fits_alone:
             # NUMBERLESS_FIT: a clue still numberless (its number lost, so no neighbour pair holds it in order) takes
             # the one free light its count fills when no other free light in the direction has that length and no
