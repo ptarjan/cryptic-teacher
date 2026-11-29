@@ -15,7 +15,7 @@ Due: a Gale Independent daily 2000-05 row read before the cutoff with a verdict 
 from fix_reasons import Reason, registered
 
 TEXT = "Independent page whose second clue column's numbers stood right of the first gutter, the gutter cut at them since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-29T10:51:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
