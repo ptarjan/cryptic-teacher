@@ -249,13 +249,18 @@
   function nextCardHTML(e, t, front) {
     const steps = ladderFor(e);
     const at = steps.findIndex((s) => s.key === t.rung);
+    // The Pieces step not yet open: its card is where its formula is, as the
+    // question would carry it (renderHintPanel's formulaAsks), so its pieces
+    // can be picked even when none of them has a question to ask.
+    const fm = t.rung === "blocks" && at >= 0 && steps[at].formula && !isShown(e, "blocks") && !groupSolved(e)
+      ? formulaHTML(e, steps[at].formula, true) : "";
     // A right answer that led here (a step with no question to ask) still says
     // so, as it does over a question.
     const carried = front && carriedFor(e, lastGuess, null)
       ? carriedResultHTML(lastGuess, STEP_NAMES[lastGuess.rung] || lastGuess.rung) : "";
     return `<div class="${front ? "hint-step guess" : "help-next"}" data-nonask>${carried}${
       at >= 0 ? `<span class="step-label">${at + 1} \u00b7 ${esc(steps[at].label)}</span>` : ""}
-      ${tellSlotHTML(e, t)}</div>`;
+      ${tellSlotHTML(e, t)}${fm}</div>`;
   }
   function repaintTell() {
     const e = currentEntry();
@@ -684,9 +689,14 @@
       // The blocks rung as much of it as has been handed over. A solved clue
       // gets the lot: its score is settled, and the rest of the ladder is free
       // from that moment, so there is nothing left for the pacing to protect.
-      // Before the Pieces step is open its question carries the formula itself
-      // (one copy: the type step's picture gives way to it).
-      const formulaAsks = !!(ask && guessing.rung === "blocks" && !isShown(e, "blocks"));
+      // Before the Pieces step is open, the card that leads to it carries the
+      // formula itself, its blank chips the pieces to pick (one copy: the type
+      // step's picture gives way to it). Whatever that card is: the question,
+      // or, when no piece has a question to ask (the lone piece is all the
+      // clue has left, so pointing at it is no question), the step's "Show
+      // me" card. The pieces are there to pick either way.
+      const frontRung = finished ? null : ask ? guessing.rung : (helpTarget(e) || {}).rung;
+      const formulaAsks = frontRung === "blocks" && !isShown(e, "blocks");
       const paced = (s) => {
         // Each fact once: with the blocks listed above, the walkthrough keeps only
         // how they join.
