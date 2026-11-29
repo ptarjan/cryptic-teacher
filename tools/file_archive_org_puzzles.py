@@ -16195,6 +16195,33 @@ def lattice_whole(img, box):
     return min(holds, key=lambda g: (g[2] - g[0]) * (g[3] - g[1])) if holds else None
 
 
+#: LATTICE_HOLD: the ink grid_under_clues takes under a Gale Telegraph title is a PIECE of a grid, not the grid, where the title
+#: stands level with the grid's upper rows (the Quick crossword's ACROSS beside the cryptic's grid: the crop starts at the
+#: title's foot, under the grid's top) or the grid starts further under the title than the crop's span reaches, and the
+#: piece is no grid by shape, size or lattice nor the whole-ink LATTICE_WHOLE finds (that wants the piece's left AND foot
+#: shared with the whole). The page's own evidence stands for the grid: a square ink on the page showing a crossword's lattice
+#: (box_lattice) that HOLDS the piece (within LATTICE_WHOLE_EDGE of its width) and is larger than it; the smallest such.
+#: Tried only where the page would be refused "not a grid", so a page that reads is never moved.
+LATTICE_HOLD = "Gale Telegraph page refused 'not a grid' for a piece of its grid, the larger lattice grid holding that ink read since"
+LATTICE_HOLD_WIDTH = (0.1, 0.4)
+
+
+def lattice_holding(img, box):
+    """The smallest square ink on page `img`, a share LATTICE_HOLD_WIDTH of the page's width, showing a crossword's lattice
+    (box_lattice) that holds `box` (a piece of ink, slack LATTICE_WHOLE_EDGE of its own width) and is larger than it, else
+    None."""
+    if box is None:
+        return None
+    slack = LATTICE_WHOLE_EDGE * (box[2] - box[0])
+    area = (box[2] - box[0]) * (box[3] - box[1])
+    holds = [g for g in grids_on(img, shaped=lambda b: squared(b[2] - b[0], b[3] - b[1])
+                                 and LATTICE_HOLD_WIDTH[0] * img.width <= b[2] - b[0] <= LATTICE_HOLD_WIDTH[1] * img.width)
+             if g[0] <= box[0] + slack and g[1] <= box[1] + slack and g[2] >= box[2] - slack and g[3] >= box[3] - slack
+             and (g[2] - g[0]) * (g[3] - g[1]) > area]
+    holds = [g for g in holds if box_lattice(img, g)]
+    return min(holds, key=lambda g: (g[2] - g[0]) * (g[3] - g[1])) if holds else None
+
+
 #: Papers whose page prints its puzzle's solution nowhere the scan reads: the Gale Sunday Telegraph's (1961-2000)
 #: pages hold the puzzle and "COMPETITION No. 1676 WINNERS & SOLUTION" for the week before's, as a text list
 #: ("ACROSS: 1 Depth charge, 7 Aloofness ...") beside the Quickie's, in a column no solution heading or grid
@@ -17771,10 +17798,17 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         elif touched is None:
             # SUNDAY_NEAR: only a page refused here, so no page that reads is moved.
             near = sunday_near_grid(img, hit["box"], f"{d.name}_{n}", paper) if paper.key == "galesundaytimes" else None
-            if near is None:
+            # LATTICE_HOLD: only a page refused here, so no page that reads is moved.
+            held = lattice_holding(img, gbox) if near is None and paper.key == "galetelegraph" and paper.clues_above \
+                and side == "below" else None
+            if near is None and held is None:
                 return refuse(verdict, "not-a-grid", f"the ink under the title is {gw}x{gh}, not a grid"), None
-            gbox, side, over_top, caption = near[0], "below", near[1], near[2]
-            verdict["gridBox"] = near[3]
+            if near is None:
+                gbox = held
+                verdict["gridBox"] = "under its clues, the larger lattice grid holding the ink"
+            else:
+                gbox, side, over_top, caption = near[0], "below", near[1], near[2]
+                verdict["gridBox"] = near[3]
         else:
             gbox, side, backsolve = touched, "below", True
             verdict["gridBox"] = "touching its title"
