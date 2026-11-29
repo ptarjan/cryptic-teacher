@@ -53,6 +53,13 @@
     });
     return out.sort();
   }
+  // The same for a list of piece numbers, sorted as numbers.
+  function unionPieces(a, b) {
+    const seen = Object.create(null);
+    return [].concat(Array.isArray(a) ? a : [], Array.isArray(b) ? b : [])
+      .filter((n) => Number.isInteger(n) && n >= 0 && (seen[n] ? false : (seen[n] = 1)))
+      .sort((x, y) => x - y);
+  }
 
   // A letter is "A", or "A!" if it was revealed rather than worked out.
   //
@@ -199,6 +206,12 @@
     const apb = liveB && isObj(b.piecesPicked) ? b.piecesPicked : {};
     const piecesPicked = eachKey(apa, apb, (k) => num(apa[k]) | num(apb[k]));
 
+    // Pieces bought outright (app.js piecesPaid): a list of piece numbers per
+    // clue, and the union of the two, since a hint spent on one device was spent.
+    const ppa = liveA && isObj(a.piecesPaid) ? a.piecesPaid : {};
+    const ppb = liveB && isObj(b.piecesPaid) ? b.piecesPaid : {};
+    const piecesPaid = eachKey(ppa, ppb, (k) => unionPieces(ppa[k], ppb[k]));
+
     // How many rungs were up when the clue first fell. "First" has no meaning
     // across two clocks, so take the better score. It is the answer you would
     // get if you had done all of this on one machine and solved it on the try
@@ -212,7 +225,7 @@
 
     const timing = mergeTiming(liveA ? a.timing : {}, liveB ? b.timing : {});
 
-    const out = { letters, letterAt, hintsShown, hintsEarned, revealsUsed, blocksAt, piecesPicked, solvedWith,
+    const out = { letters, letterAt, hintsShown, hintsEarned, revealsUsed, blocksAt, piecesPicked, piecesPaid, solvedWith,
              timing, clearedAt, updated: Math.max(at, bt) };
     if (grid) out.grid = String(grid);
     return out;

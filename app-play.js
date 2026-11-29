@@ -878,7 +878,7 @@
     let typedOne = false;
     entries.forEach((e) => {
       if (isEntrySolved(e) && solvedWith[entryId(e)] === undefined) {
-        solvedWith[entryId(e)] = Math.max(0, shownRungs(e).length - earnedRungs(e).length);
+        solvedWith[entryId(e)] = chargedNow(e);
         // You were being quizzed on a rung of this clue and then you solved it
         // from the grid. The question comes down: it asks you to go on hunting
         // for the definition in a clue you have already beaten.
@@ -1339,39 +1339,77 @@
     }
     return blocksAt[key];
   }
-  // A piece is out when the count has reached it or the formula took it out of
-  // turn. At most 30 pieces can be taken that way (the mask is a 32-bit int);
+  // A piece is taken when the count has reached it or the formula took it out
+  // of turn. At most 30 pieces can be taken that way (the mask is a 32-bit int);
   // the formula is not offered for a clue with more.
   const PICKABLE = 30;
   const pickedBit = (e, i) => i < PICKABLE && (((piecesPicked[entryKey(e)] || 0) >> i) & 1) === 1;
-  const pieceOut = (e, i) => i < piecesShown(e) || pickedBit(e, i);
+  const pieceTaken = (e, i) => i < piecesShown(e) || pickedBit(e, i);
+
+  // ---------- what Pieces sells: one hint, one piece ----------
+  //
+  // Paul: the Pieces tab "sometimes gives away the answer a lot and other times
+  // costs me a hint". So one rule, the same on every clue: the shape (each
+  // piece's role and letter count) is free, pointing at a piece's words is free
+  // and a right pointing earns it, and each "Show me" or "Just tell me" hands
+  // over exactly one piece for exactly one hint. The piece that would complete
+  // the answer is never sold here: it is the Solution's, so a clue of one piece
+  // shows its shape and nothing more.
+  //
+  // A piece with no question in it ever (nothing to point at, or letters the
+  // clue prints as they are) is shown free, as part of the shape, rather than
+  // folded into the next paid piece: folding would make that one hint buy two
+  // pieces, and such a piece has nothing to win and, mostly, nothing the
+  // solver cannot already see. A fact about the piece alone, so whether it is
+  // free never depends on how the solver got to it.
+  function pieceFree(e, i) {
+    const ann = annOf(e), b = blockPieces(e)[i];
+    if (!ann || !b) return false;
+    if (!blockAskAt(e, i)) return true;
+    return !blockLetters(ann, b) && wholeWord(b.gives) !== wholeWord(ann.answer);
+  }
+  // The piece held back for the Solution, or -1 while two or more pieces with
+  // a question are still to come. It is the one such piece not taken; when
+  // only free pieces are left untaken, the last of them is held instead, so
+  // the shape alone never completes the answer either. Whichever piece the
+  // solver leaves to last is the held one: the pieces come in any order.
+  function lastPiece(e) {
+    const left = blockPieces(e).map((_, i) => i).filter((i) => !pieceTaken(e, i));
+    const asks = left.filter((i) => !pieceFree(e, i));
+    return asks.length === 1 ? asks[0] : !asks.length && left.length ? left[left.length - 1] : -1;
+  }
+  // A piece is out when it is taken, or free and not the one held back.
+  const pieceOut = (e, i) => pieceTaken(e, i) || (pieceFree(e, i) && i !== lastPiece(e));
+  // Pieces not on screen, the held one included: the Solution still has
+  // something to add while any is left.
   const piecesLeft = (e) => blockPieces(e).filter((_, i) => !pieceOut(e, i)).length;
-  // The piece the "next" button is for: the first one not out yet.
-  const nextPiece = (e) => blockPieces(e).findIndex((_, i) => !pieceOut(e, i));
-  // The piece the question is for: the first one not out yet that can be asked
-  // about (a wordless piece, or one with nothing to point at, cannot lead), else
-  // the first one not out.
+  // A piece Pieces can still hand over: not out, and not the held one.
+  const pieceSold = (e, i) => i >= 0 && i < blockPieces(e).length && !pieceOut(e, i) && i !== lastPiece(e);
+  // How many of those are left. None means Pieces is done and the help button
+  // goes on to the Solution.
+  const piecesToSell = (e) => blockPieces(e).filter((_, i) => pieceSold(e, i)).length;
+  // The first piece Pieces can still hand over, or -1.
+  const nextPiece = (e) => blockPieces(e).findIndex((_, i) => pieceSold(e, i));
+  // The piece the question is for: the first one on sale that can be asked
+  // about (one whose words are all the clue has left cannot lead), else the
+  // first one on sale.
   const leadPiece = (e) => {
     const pieces = blockPieces(e);
-    const ask = pieces.findIndex((_, i) => !pieceOut(e, i) && guessAsk(e, "blocks", i));
+    const ask = pieces.findIndex((_, i) => pieceSold(e, i) && guessAsk(e, "blocks", i));
     return ask >= 0 ? ask : nextPiece(e);
   };
-  // Forwards only, and it is the reveal that moves it — both routes in, being
-  // told and pointing at the right words, land here.
-  //
-  // A piece with no question in it is not a step. Pacing exists so the rung asks
-  // before it tells, and a piece that cannot ask has nothing to hold back: the
-  // click that fetches it hands it over the instant it lands, which is a tap
-  // charged for nothing. So those
-  // ride out with the piece before them, and "Next piece" is only ever offered
-  // for one that is going to ask something.
-  function revealPiece(e, at) {
-    const pieces = blockPieces(e);
-    let n = Math.max(piecesShown(e), (at || 0) + 1);
-    // A piece already taken from the formula has nothing left to ask either.
-    while (n < pieces.length && (pickedBit(e, n) || !guessAsk(e, "blocks", n))) n++;
-    blocksAt[entryKey(e)] = n;
-    saveState();
+  // The pieces bought outright: the one record of what Pieces charged.
+  function paidPieces(e) {
+    const key = entryKey(e);
+    return piecesPaid[key] || (piecesPaid[key] = []);
+  }
+  // Records piece `at` as bought. It was not pointed at, so Pieces is no longer
+  // worked out (its star) either.
+  function payPiece(e, at) {
+    const paid = paidPieces(e);
+    if (paid.indexOf(at) < 0) paid.push(at);
+    const won = earnedRungs(e).indexOf("blocks");
+    if (won >= 0) earnedRungs(e).splice(won, 1);
   }
 
   // ---------- the formula in the blocks rung ----------
@@ -1382,16 +1420,18 @@
   // for that chip alone. Which pieces are out is pieceOut's, whichever way they
   // came, so a piece cannot be charged for twice or shown twice.
   //
-  // Settles piece `at`. In turn it moves the count; out of turn the count must
-  // not jump over the pieces before it, so the piece is marked taken instead.
+  // Settles piece `at`, and only that one: both routes in, being told and
+  // pointing at the right words, land here. With every piece before it out it
+  // moves the count; otherwise the count must not jump over a piece still to
+  // come, so the piece is marked taken instead.
   function settlePiece(e, at) {
-    if (at > leadPiece(e)) {
-      const key = entryKey(e);
-      piecesPicked[key] = (piecesPicked[key] || 0) | (1 << at);
-      saveState();
+    const key = entryKey(e);
+    if (blockPieces(e).slice(0, at).every((_, i) => pieceOut(e, i))) {
+      blocksAt[key] = Math.max(piecesShown(e), at + 1);
     } else {
-      revealPiece(e, at);
+      piecesPicked[key] = (piecesPicked[key] || 0) | (1 << at);
     }
+    saveState();
   }
 
   // Tiers, not a chain, and not a free-for-all either. Inside a tier the order
@@ -1484,6 +1524,8 @@
       if (!interactive) return `<span class="formula-chip">${label}</span>`;
       // A solved clue lists every piece (paced), so its chips are all filled too.
       if (groupSolved(e) || pieceOut(e, i)) return `<span class="formula-chip got">${esc(f.fills[i])}</span>`;
+      // The piece held back for the Solution: never filled, never a button.
+      if (i === lastPiece(e)) return `<span class="formula-chip last" title="Last piece: the Solution shows it">${label}</span>`;
       return `<button type="button" class="formula-chip${i === cur ? " cur" : ""}" data-piece="${i}">${label}</button>`;
     };
     // A word told once its chips are out (formulaOf's `when`): the letters a
@@ -1496,43 +1538,37 @@
       f.after ? ` <span class="formula-word">${esc(f.after)}</span>` : ""}</div>`;
   }
 
-  // ---------- a building block that costs takes two taps ----------
+  // ---------- a step that costs takes two taps ----------
   //
   // Paul: "If a building blocks can't be free it should make me click twice to
-  // confirm I want it." Most ways onto the blocks rung cost nothing — it asks a
-  // question first, and pointing at the right words is free; it has already been
-  // paid for, so the next piece rides on that; or the clue is solved, so nothing
-  // charges any more. What is left is a tap that adds a hint to the clue on the
-  // spot. That tap only arms the button, and its label says so; the same button
-  // again within a few seconds takes the hint, and a tap anywhere else, focus
-  // moving away, or the time running out puts it back.
+  // confirm I want it." Pointing at the right words is free, and a solved clue
+  // charges nothing any more. What is left is a tap that adds a hint to the
+  // clue on the spot. That tap only arms the button, and its label says so; the
+  // same button again within a few seconds takes the hint, and a tap anywhere
+  // else, focus moving away, or the time running out puts it back.
   //
-  // The price is hintsCharged's: rungs shown less rungs earned, frozen once the
-  // group is solved. So a tap charges exactly when the group is unsolved and it
-  // either opens the blocks rung, or — "Show me" on a blocks question —
-  // takes back a blocks rung earned by an earlier piece.
-  // A piece handed over unasked (guessAsk is null: the last unlit words, or its
-  // own letters) whose letters are all printed in the words it names tells the
-  // solver nothing they cannot see, so opening the rung on it is not a purchase.
-  // Anagram fodder qualifies; a synonym's letters are not in the clue and cost.
-  function blocksFree(e, at) {
-    if (!e || guessAsk(e, "blocks", at || 0)) return false;
-    const b = blockAskAt(e, at || 0);
-    if (!b) return false;
-    const have = {};
-    wholeWord(b.clueFragment).split("").forEach((c) => { have[c] = (have[c] || 0) + 1; });
-    return wholeWord(b.gives).split("").every((c) => have[c]-- > 0);
-  }
-
+  // The price is chargedNow's. On Pieces a tap charges exactly when it hands
+  // over a piece on sale (pieceSold): one hint, one piece, whichever way the
+  // pieces before it came out. Opening Pieces on its shape alone is free.
+  //
   // Paul: "Anything that immediately costs needs two." Every step (not only the
   // blocks), "Show me", Reveal one letter and the first reveal of the
   // answer go through this one rule and the one confirmBlock helper below.
   function rungCosts(e, rung, tell, at) {
     if (!e || groupSolved(e)) return false;
-    if (!isShown(e, rung)) return rung === "blocks" ? !blocksFree(e, at || 0) : !(rung === "type" && typeOnScreen(e));
+    if (rung === "blocks") return pieceSold(e, at || 0);
+    if (!isShown(e, rung)) return !(rung === "type" && typeOnScreen(e));
     return !!tell && earnedRungs(e).indexOf(rung) >= 0;
   }
-  const blocksCost = (e, tell) => rungCosts(e, "blocks", tell);
+  // What an unsolved clue has cost so far: every step shown and not earned by
+  // pointing, except Pieces, which charges by the piece (piecesPaid) rather
+  // than for being open. The score, the solve's frozen snapshot and the stats
+  // all read this one count.
+  function chargedNow(e) {
+    const steps = shownRungs(e).filter((r) => r !== "blocks").length
+      - earnedRungs(e).filter((r) => r !== "blocks").length;
+    return Math.max(0, steps) + paidPieces(e).length;
+  }
   // Filling the answer in is the paid way to the answer; once the walkthrough
   // or the answer itself is up there is nothing left to protect.
   const fillCosts = (e) => !!e && !groupSolved(e) && !isShown(e, "walkthrough") && !isShown(e, ANSWER_RUNG);

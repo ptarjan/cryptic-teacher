@@ -7,11 +7,12 @@ const src = require("../tools/app_src").read(__dirname + "/..");
 let failures = 0;
 const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
 
-const a = src.indexOf("  const nextPiece"), b = src.indexOf("  // Forwards only, and it is the reveal");
+const a = src.indexOf("  const nextPiece"), b = src.indexOf("  // The pieces bought outright");
 const code = src.slice(a, b);
 function lead(pieces, askable, out) {
   return new Function("pieces", "askable", "out", `
     const blockPieces = () => pieces, pieceOut = (e, i) => out.includes(i),
+      pieceSold = (e, i) => i >= 0 && i < pieces.length && !out.includes(i),
       guessAsk = (e, r, i) => (askable.includes(i) ? {} : null);
     ${code}
     return leadPiece({});`)(pieces, askable, out);
@@ -28,8 +29,7 @@ check(/else if \(!verdict\) advanceLadder\(e\)/.test(fg), "a told step (Just tel
 const sm = src.slice(src.indexOf("  function showMeTap"), src.indexOf("  function fillHTML"));
 check(/openStep\(on, t\.rung, t\.step\);\s*advanceLadder\(on\)/.test(sm), "Show me on an unopened step puts the next question up");
 for (const [name, text] of [["nextQuestion", src.slice(src.indexOf("  function nextQuestion"), src.indexOf("  function advanceLadder"))],
-  ["helpTarget", src.slice(src.indexOf("  function helpTarget"), src.indexOf("  function chosenStep"))],
-  ["settlePiece", src.slice(src.indexOf("  function settlePiece"), src.indexOf("  // Tiers, not a chain"))]]) {
+  ["helpTarget", src.slice(src.indexOf("  function helpTarget"), src.indexOf("  function chosenStep"))]]) {
   check(/leadPiece\(e\)/.test(text) && !/nextPiece\(e\)/.test(text), name + " uses leadPiece");
 }
 // Paul 11-27 "Why can't I guess the pieces": the panel never draws the step in

@@ -15,10 +15,11 @@
    2. onlyInBlocks: no chip is tappable until the Pieces step is the question;
       its track button (or Show me on the step before) is how it opens.
    3. chipAsksFirst / fillsIn: in the blocks rung a chip with a question asks it
-      (free, or a plain take that adds no hint beyond the rung's own); a chip
+      (pointing is free, Show me is one hint for one piece); a chip
       taken fills in with its piece's letters, in any order.
    4. noRepeat: a piece taken by chip is not asked again by "next building
-      block", and the rung lists every piece once finished.
+      block", and the last piece is never sold: its chip stays blank and the
+      step says it is the Solution's.
    5. saved / merged: the pick survives a reload, and a sync merge ORs two
       devices' picks together. */
 "use strict";
@@ -147,41 +148,45 @@ for (const e of candidates.slice(0, 80)) {
   t.reg["clue-" + entryId(e)].listeners.click[0]();
   const h1 = t.hints();
   const g0 = t.chipsGot();
-  check(g0 === 1 && t.chipsLeft() === n - 1,
-    `fillsIn (${id}): one piece out fills one chip, the rest are still buttons (${g0} got, ${t.chipsLeft()} left of ${n})`);
-  if (g0 !== 1) continue;
+  // A piece with no question in it is out free, as part of the shape, so
+  // more than the one chip may be filled.
+  check(g0 >= 1 && g0 + t.chipsLeft() + (t.formula().match(/formula-chip last"/g) || []).length === n,
+    `fillsIn (${id}): the pieces out fill their chips, the rest are still buttons (${g0} got, ${t.chipsLeft()} left of ${n})`);
+  // The walk below needs two chips on sale, the last one among them.
+  if (g0 < 1 || t.chipsLeft() < 2 || !t.formula().includes(`data-piece="${n - 1}"`)) continue;
 
-  // 3: the LAST piece first, out of order.
+  // 3: the LAST chip first, out of order. One hint, one piece: each Show me
+  // fills exactly one chip and adds exactly one hint, whichever way the
+  // pieces before it came out.
+  const held = () => (t.formula().match(/formula-chip last"/g) || []).length;
   t.tapChip(n - 1);
   check(t.hints() === h1 && t.chipsGot() === g0,
     `chipAsksFirst (${id}): tapping a chip only makes it current and charges nothing`);
   t.showMe();
-  check(t.chipsGot() === g0 + 1 && t.hints() === h1,
-    `fillsIn (${id}): the last chip is taken, adding no hint beyond the rung: ${h1} -> ${t.hints()}`);
+  check(t.chipsGot() === g0 + 1 && t.hints() === h1 + 1,
+    `fillsIn (${id}): the last chip is taken for one hint: ${h1} -> ${t.hints()}`);
   const got = (t.formula().match(/formula-chip got">([^<]*)</) || [])[1] || "";
   check(got && !/^(synonym|as written|abbreviation|selection|anagram|sound) \d+$/.test(got) && t.formula().match(/formula-chip got">[^<]+</g).length === g0 + 1,
     `fillsIn (${id}): a taken chip reads as its piece's text, not its blank (${got})`);
-  t.tapChip(g0);
-  t.showMe();
-  // Show me on a piece that asks takes back a blocks rung the solver had earned
-  // (rungCosts tell): it armed and charged what it warned, so at most one hint,
-  // once, over the rung's own. A piece settled in turn moves the count, and the
-  // pieces after it with no question ride out with it (revealPiece), so the
-  // tapped chip is out but more than one chip may have filled.
-  check(t.chipsGot() >= g0 + 2 && !t.formula().includes(`data-piece="${g0}"`),
-    `fillsIn (${id}): a second chip, in the middle, comes out (${t.chipsGot()} got of ${n}, chip ${g0} ${t.formula().includes(`data-piece="${g0}"`) ? "still blank" : "out"})`);
-  check(t.hints() <= h1 + 1,
-    `fillsIn (${id}): a second chip, in the middle, adds at most the take-back of an earned rung: ${h1} -> ${t.hints()}`);
   check(!t.row().some((b) => /^Next building block/.test(b.textContent || "")),
     `noRepeat (${id}): there is no Next building block button`);
 
-  // The rest by Show me on the current chip: still no new hint.
-  for (let g = 0; g < n + 2 && t.chipsLeft(); g++) t.showMe();
-  check(t.hints() <= h1 + 1 && t.chipsLeft() === 0 && t.chipsGot() === n,
-    `noRepeat (${id}): every piece out by either road, at most the one take-back over the rung's own hint: ${h1} -> ${t.hints()}`);
+  // The rest by Show me on the current chip: one hint each, until only the
+  // piece that would complete the answer is left. That one is never sold here.
+  for (let g = 0; g < n + 2 && t.chipsLeft(); g++) {
+    const [c0, h0] = [t.chipsGot(), t.hints()];
+    t.showMe();
+    check(t.chipsGot() === c0 + 1 && t.hints() === h0 + 1,
+      `oneHintOnePiece (${id}): Show me fills one chip for one hint (${c0} -> ${t.chipsGot()} chips, ${h0} -> ${t.hints()} hints)`);
+  }
+  check(t.chipsLeft() === 0 && held() === 1 && t.chipsGot() === n - 1,
+    `lastPiece (${id}): every piece but one out, the last chip held blank (${t.chipsGot()} got, ${held()} held, of ${n})`);
+  check(/Last piece: that’s the Solution\.|Last piece: that's the Solution\./.test(t.body()),
+    `lastPiece (${id}): the Pieces step says the last piece is the Solution's`);
+  check(!/id="guess-tell"[^>]*aria-label="Show me: Pieces"/.test(t.body()),
+    `lastPiece (${id}): no paid button is left on Pieces`);
   const listed = (t.body().match(/<li>/g) || []).length;
-  check(listed >= n, `noRepeat (${id}): the blocks rung lists the pieces (${listed} items for ${n} pieces)`);
-
+  check(listed >= n - 1, `noRepeat (${id}): the blocks rung lists the pieces out (${listed} items for ${n - 1} pieces)`);
   // 5
   flushTimers(5000);
   const saved = Object.keys(t.d.storage).filter((k) => /^ct:/.test(k) && /piecesPicked/.test(t.d.storage[k]));

@@ -1557,7 +1557,9 @@
       prompt = "Which words tell you what to do with the rest?";
     } else if (rung === "blocks") {
       const b = blockAskAt(e, at);
-      if (!b) return null;
+      // The piece held back for the Solution is not asked either: a right
+      // answer would put it on the Pieces tab.
+      if (!b || at === lastPiece(e)) return null;
       const n = blockPieces(e).length;
       const of = n > 1 ? ` <span class="muted">(${at + 1} of ${n})</span>` : "";
       // What a piece may show is decided in ONE place, and the question in
@@ -2064,7 +2066,7 @@
     if (!e || groupSolved(e) || guessing) return null;
     const ann = annOf(e);
     if (!ann) return null;
-    if (isShown(e, "blocks") && piecesLeft(e)) {
+    if (isShown(e, "blocks") && piecesToSell(e)) {
       const at = leadPiece(e);
       return guessAsk(e, "blocks", at) ? { rung: "blocks", step: at } : null;
     }
@@ -2120,21 +2122,30 @@
     // after that does not put it back: the first lock-in on a step is the one
     // that can earn it, and a later piece can only keep it. One rung, one price.
     const won = earnedRungs(e).indexOf(rung);
+    // Pieces is missed piece by piece: a miss on one piece makes that piece
+    // the one that charges, not the ones after it.
+    const missKey = guessing.key + "|" + rung + (rung === "blocks" ? "|" + guessing.step : "");
     if (verdict && !right) {
       if (won >= 0) earnedRungs(e).splice(won, 1);
-      rungsMissed.add(guessing.key + "|" + rung);
+      rungsMissed.add(missKey);
       guessing = { key: guessing.key, rung, step: guessing.step, picked: guessing.picked.slice(),
                    chose: verdict.choice };
       focusHint("guess");
       refreshAll();
       return;
     }
-    if (right && !rungsMissed.has(guessing.key + "|" + rung) && won < 0 && !isShown(e, rung)) earnedRungs(e).push(rung);
+    const missed = rungsMissed.has(missKey);
+    if (right && !missed && won < 0 && !isShown(e, rung)) earnedRungs(e).push(rung);
     else if (!verdict && won >= 0) earnedRungs(e).splice(won, 1);
     // The piece just settled goes up, and only that one (blocksAt holds how many
-    // are out). Whether to go on to the next piece is the solver's call, and the
-    // rung is theirs either way: a question is never a dead end.
-    if (rung === "blocks") settlePiece(e, guessing.step);
+    // are out). Told ("Just tell me"), or right only after a miss, it was not
+    // worked out, so it is one hint, like any step guessed until right.
+    // Whether to go on to the next piece is the solver's call, and the rung is
+    // theirs either way: a question is never a dead end.
+    if (rung === "blocks") {
+      if (!groupSolved(e) && pieceSold(e, guessing.step) && (!verdict || missed)) payPiece(e, guessing.step);
+      settlePiece(e, guessing.step);
+    }
     const guessing_rung = rung, guessing_choice = verdict && verdict.choice;
     focusHint(rung);
     showHint(e, rung);

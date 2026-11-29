@@ -253,7 +253,7 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
 // every piece at once is not a hint, it is the answer — and 78% of annotated
 // clues are built from more than one piece. Each piece is its own question and
 // its own reveal, and whether to go on to the next one is the solver's call.
-// One rung, one price, however many pieces are taken.
+// One hint, one piece, however the pieces before it came out.
 //
 // And, same screen: opening a new hint must not delete the previous verdict or
 // empty the rung buttons, or the panel collapses under the solver at the moment

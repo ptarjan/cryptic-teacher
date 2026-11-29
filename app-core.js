@@ -510,7 +510,7 @@
     const steps = ladderFor(e);
     if (!steps.length) return false;
     // A rung taken in pieces is not finished until its last piece is out.
-    if (isShown(e, "blocks") && piecesLeft(e)) return false;
+    if (isShown(e, "blocks") && piecesToSell(e)) return false;
     // Not before they have been taught anything: a clue with no askable rung at
     // all would otherwise open the walk by demanding the answer.
     if (!shownRungs(e).some((r) => r !== ANSWER_RUNG)) return false;
@@ -1319,6 +1319,10 @@
   // count and cannot say "piece 3 but not 1 and 2", so those pieces live here.
   // A mask, not a list, so a sync merge can OR two devices' picks together.
   let piecesPicked = {};
+  // entryKey -> the indices of the blocks rung's pieces bought outright ("Show
+  // me" or "Just tell me"), the one record of what Pieces charged. A list, not
+  // a mask, so no piece number is too big to record; a sync merge unions them.
+  let piecesPaid = {};
   let revealsUsed = {};  // entryKey -> number of letters revealed (escape hatch)
   let solvedWith = {};   // entryKey -> how many rungs were up when first solved
   // { startedAt, lastAt, activeMs, solvedAt, solvedMs } — see sync/merge.js.

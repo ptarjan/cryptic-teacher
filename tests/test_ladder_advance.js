@@ -14,7 +14,7 @@ function next(w) {
   const f = new Function("w", `
     let guessing = w.guessing || null;
     const groupSolved = () => !!w.solved, annOf = () => ({}), isShown = (e, k) => w.shown.includes(k),
-      piecesLeft = () => w.left || 0, nextPiece = () => w.piece || 0, leadPiece = () => w.piece || 0, ladderSteps = () => w.steps.map((key) => ({ key })), ladderFor = ladderSteps,
+      piecesLeft = () => w.left || 0, piecesToSell = () => w.left || 0, nextPiece = () => w.piece || 0, leadPiece = () => w.piece || 0, ladderSteps = () => w.steps.map((key) => ({ key })), ladderFor = ladderSteps,
       clueText = () => "", GUESSABLE = { type: 1, definition: 1, indicators: 1, blocks: 1 },
       rungAvailable = (e, s, k) => !w.locked.includes(k), guessAsk = (e, r) => (w.asks.includes(r) ? {} : null),
       entryKey = () => "k";
@@ -41,10 +41,10 @@ check(/ring\.dealt && ring\.letters\.length/.test(src), "a fully crossed-off whe
 // Paul 11-27: after a wrong answer the tab in front, its content and every button
 // must belong to one step. A wrong answer opens nothing and keeps the question.
 const fg = src.slice(src.indexOf("  function finishGuess"), src.indexOf("  function earnedRungs"));
-const missPath = fg.slice(fg.indexOf("if (verdict && !right) {"), fg.indexOf("if (right && !rungsMissed"));
+const missPath = fg.slice(fg.indexOf("if (verdict && !right) {"), fg.indexOf("const missed = rungsMissed.has"));
 check(/guessing = \{ key: guessing\.key, rung, step: guessing\.step, picked: guessing\.picked\.slice\(\)/.test(missPath) && /return;/.test(missPath),
   "a wrong answer keeps the same question on the table with the picks kept");
 check(!/showHint|settlePiece|goOn/.test(missPath), "a wrong answer opens no step and goes on to nothing");
-check(/rungsMissed\.add/.test(missPath) && /!rungsMissed\.has/.test(fg), "a step that was missed can never be marked worked out");
+check(/rungsMissed\.add\(missKey\)/.test(missPath) && /const missed = rungsMissed\.has\(missKey\)/.test(fg) && /right && !missed/.test(fg), "a step that was missed can never be marked worked out");
 check(/Not quite[^`]*try again/.test(src), "the wrong-answer line tells the solver to try again");
 process.exit(failures ? 1 : 0);

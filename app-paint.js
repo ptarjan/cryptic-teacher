@@ -188,10 +188,10 @@
     const solved = groupSolved(e);
     const steps = ladderFor(e);
     const has = (r) => steps.some((s) => s.key === r);
-    const piecesOpen = !solved && isShown(e, "blocks") && piecesLeft(e) > 0;
+    const piecesOpen = !solved && isShown(e, "blocks") && piecesToSell(e) > 0;
     if (helpOn && helpOn.key === key && has(helpOn.rung)) {
       const r = helpOn.rung;
-      if (r === "blocks" ? (!isShown(e, r) ? rungAvailable(e, steps, r) : piecesOpen && !pieceOut(e, helpOn.step))
+      if (r === "blocks" ? (!isShown(e, r) ? rungAvailable(e, steps, r) : piecesOpen && pieceSold(e, helpOn.step))
           : !isShown(e, r) && rungAvailable(e, steps, r)) return { rung: r, step: helpOn.step };
     }
     if (piecesOpen) return { rung: "blocks", step: leadPiece(e) };
@@ -283,14 +283,15 @@
     guessing = null;
     helpOn = null;
     focusHint(rung);
-    // Free by elimination: shown and earned, so the count does not move.
-    if (rung === "blocks" && !isShown(on, "blocks") && !groupSolved(on) && blocksFree(on, at)
-        && earnedRungs(on).indexOf("blocks") < 0) earnedRungs(on).push("blocks");
+    // One piece on sale is handed over and charged, and only that one. With
+    // none on sale (every piece out, or only the one held for the Solution)
+    // Pieces opens on its shape, free. A solved clue shows every piece already.
+    const sold = rung === "blocks" && !groupSolved(on) && pieceSold(on, at);
     showHint(on, rung);
-    // A piece with no question in it — no fragment to point at, or no
-    // letters to point at it with — is simply handed over. The rung still
-    // moves forward by exactly one. A solved clue shows every piece already.
-    if (rung === "blocks" && !groupSolved(on)) settlePiece(on, at);
+    if (sold) {
+      payPiece(on, at);
+      settlePiece(on, at);
+    }
   }
   // Never a dead end: being told is a legitimate answer to "do you know this
   // yet?", and it costs what the step has always cost. Reads the entry, the
@@ -658,7 +659,7 @@
       if (guessing && guessing.key !== key) guessing = null;
       if (lastGuess && lastGuess.key !== key) lastGuess = null;
       arriveAt(e);
-      // The wheel and a question never share the clue's words. Every piece out
+      // The wheel and a question never share the clue's words. Every piece Pieces sells out
       // and the whole answer an anagram: the wheel opens holding the fodder,
       // once per clue, and the question or chosen step gives way. Otherwise a
       // question (a step, a formula chip, the next question once the dealt
@@ -666,7 +667,7 @@
       // open puts the wheel away, since that step's card carries the help
       // button and the wheel would hide it; the Letters tab bringing the
       // wheel to the front puts both away (lettersTap).
-      if (!solved && isShown(e, "blocks") && !piecesLeft(e) && !wheelDealt.has(key) && dealWheel(e, ann)) {
+      if (!solved && isShown(e, "blocks") && !piecesToSell(e) && !wheelDealt.has(key) && dealWheel(e, ann)) {
         guessing = null;
         helpOn = null;
       } else if (wheelOn === key && ((guessing && guessing.key === key) || chosenStep(e))) wheelOn = null;
@@ -715,6 +716,9 @@
         // The pieces that are out, in clue order, however they came out: the
         // count reaching them, or a chip in the formula taking them early.
         const out = s.pieces.filter((_, k) => finished || pieceOut(e, k));
+        // The piece held back is the Solution's: a line says so, in its place.
+        const held = finished ? -1 : lastPiece(e);
+        if (held >= 0) out.push(`<li class="muted last-piece">Last piece: that's the Solution.</li>`);
         // The type rung already named and explained the mechanism when it is open.
         const lead = isShown(e, "type") && !s.leadAlways ? "" : s.lead;
         return { ...s, html: lead + `<ul>${out.join("")}</ul>`,
@@ -771,7 +775,7 @@
       const open = togo.filter(({ s }) => rungAvailable(e, steps, s.key));
       // The rest of the Pieces step is not a button: the blank chips in its
       // formula are, and "Show me" fills the current one (helpTarget).
-      const left = !finished && isShown(e, "blocks") ? piecesLeft(e) : 0;
+      const left = !finished && isShown(e, "blocks") ? piecesToSell(e) : 0;
       // The track: every step this clue has, in step order. Open steps are
       // filled (starred when the solver worked them out), available ones are
       // outlined, later tiers are dim. The current step, the one "Show me"
@@ -1034,7 +1038,7 @@
     // Rungs that were earned by naming the words don't count. They are on the
     // screen because the solver asked to see whether they were right, not
     // because they needed telling.
-    if (!groupSolved(e)) return Math.max(0, shownRungs(e).length - earnedRungs(e).length);
+    if (!groupSolved(e)) return chargedNow(e);
     const key = entryKey(e);
     return frozenCharge(solvedWith, entries.filter((g) => entryKey(g) === key).map(entryId));
   }

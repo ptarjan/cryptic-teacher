@@ -51,7 +51,7 @@
       timing.solvedMs = timing.activeMs || 0;
     }
     store.set(stateKey(), { grid: gridPrint(P), letters, letterAt, hintsShown, hintsEarned, revealsUsed,
-                            blocksAt, piecesPicked, solvedWith, timing,
+                            blocksAt, piecesPicked, piecesPaid, solvedWith, timing,
                             clearedAt: prev.clearedAt || 0, updated: now });
     syncPushSoon();
   }
@@ -85,7 +85,7 @@
     if (!fitsGrid(s, P)) {
       const now = Date.now();
       s = { grid: gridPrint(P), letters: {}, letterAt: {}, hintsShown: {}, hintsEarned: {}, blocksAt: {},
-            piecesPicked: {}, revealsUsed: {}, solvedWith: {}, timing: {}, clearedAt: now, updated: now };
+            piecesPicked: {}, piecesPaid: {}, revealsUsed: {}, solvedWith: {}, timing: {}, clearedAt: now, updated: now };
       store.set(stateKey(), s);
     }
     hintsShown = (s && s.hintsShown) || {};
@@ -95,6 +95,7 @@
     revealsUsed = (s && s.revealsUsed) || {};
     blocksAt = (s && s.blocksAt) || {};
     piecesPicked = (s && s.piecesPicked) || {};
+    piecesPaid = (s && s.piecesPaid) || {};
     solvedWith = (s && s.solvedWith) || {};
     timing = (s && s.timing) || {};
     // The save is the whole truth about the grid, so wipe it first. A merge can

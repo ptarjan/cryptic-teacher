@@ -285,12 +285,12 @@
       // fresh attempt, and an attempt that starts on a grid you have already
       // solved once is not a time anything should be averaging.
       store.set(stateKey(), { grid: gridPrint(P), letters: {}, letterAt: {}, hintsShown: {}, hintsEarned: {},
-                              blocksAt: {}, piecesPicked: {}, revealsUsed: {}, solvedWith: {}, timing: {},
+                              blocksAt: {}, piecesPicked: {}, piecesPaid: {}, revealsUsed: {}, solvedWith: {}, timing: {},
                               clearedAt: now, updated: now });
       forEachCell((c) => { c.letter = ""; c.wrong = false; c.revealed = false; });
       entries.forEach((e) => { if (e.offGrid) { e.typed = ""; e.revealed = false; } });
       applyPrinted();
-      hintsShown = {}; hintsEarned = {}; rungsMissed.clear(); hintLevels = {}; revealsUsed = {}; blocksAt = {}; piecesPicked = {};
+      hintsShown = {}; hintsEarned = {}; rungsMissed.clear(); hintLevels = {}; revealsUsed = {}; blocksAt = {}; piecesPicked = {}; piecesPaid = {};
       solvedWith = {}; timing = {};
       // The wheel is dealt once per clue per attempt: a fresh attempt starts
       // every clue's letters over and deals them again.

@@ -31,12 +31,12 @@ const check = (ok, msg) => {
 
 // formulaHTML, with the panel state it reads stubbed: which pieces are out.
 const from = SRC.indexOf("  function formulaHTML");
-const to = SRC.indexOf("\n  // ---------- a building block that costs", from);
+const to = SRC.indexOf("\n  // ---------- a step that costs", from);
 if (from < 0 || to < 0) throw new Error("app.js no longer holds formulaHTML");
 let out = new Set();
-const formulaHTML = new Function("esc", "groupSolved", "pieceOut", "armedFor", "ARMED_TEXT", "piecesLeft", "helpTarget",
+const formulaHTML = new Function("esc", "groupSolved", "pieceOut", "armedFor", "ARMED_TEXT", "piecesLeft", "helpTarget", "lastPiece",
   SRC.slice(from, to) + "\nreturn formulaHTML;")(
-  (s) => String(s), () => false, (e, i) => out.has(i), () => false, "armed", () => 1, () => null);
+  (s) => String(s), () => false, (e, i) => out.has(i), () => false, "armed", () => 1, () => null, () => -1);
 // Strip until nothing changes, so a tag left over by one removal (CodeQL
 // js/incomplete-multi-character-sanitization) cannot survive.
 const strip = (html) => {

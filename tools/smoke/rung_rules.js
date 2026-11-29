@@ -386,7 +386,7 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
     const b = climbToBlocks();
     if (assert(b, `${ana.id} ${entryId(ana.e)}: the building blocks are reachable`)) {
       b.onclick();
-      assert(!questioned(), `${ana.id} ${entryId(ana.e)}: "${clueText(ana.e)}" hands its fodder over unasked: `
+      assert(!questioned(), `${ana.id} ${entryId(ana.e)}: "${clueText(ana.e)}" asks nothing about its fodder: `
         + registry["hint-body"].innerHTML);
     }
   }

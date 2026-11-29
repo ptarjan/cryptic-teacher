@@ -23,16 +23,24 @@ the site offers.
   only what the button offers (change the picks, or take them off to tap “Just tell me”), so the tab in front, its content and its
   button all belong to the one step; "Just tell me" is the paid way to see it.
   No miss marks, no red, no "Not X" line for a wrong clue family. A step that
-  was missed once is never marked worked out, however it is answered after. A wrong piece followed by a
-  right one keeps Pieces paid. A rung you worked out is scored separately from
+  was missed once is never marked worked out, however it is answered after. A piece answered right
+  after a wrong try costs its hint. A rung you worked out is scored separately from
   one you bought.
-- **A piece with only one possible answer is handed over, not asked.** If the
-  other rungs have already claimed every other word of the clue, tapping the
-  rest would be a question with one answer.
+- **Pieces: one hint, one piece.** The shape is free: each piece's role and
+  letter count ("definition (4) = sounds like [sound 4]"). Pointing at a
+  piece's words is free, and a right pointing earns that piece. Each "Show me"
+  or "Just tell me" on Pieces shows exactly one piece (its clue words, its
+  letters and its note) for one hint, however the pieces before it came out.
+  A piece with nothing to ask (no words to point at, or letters the clue
+  prints as they are) is shown free as part of the shape. The piece that would
+  complete the answer is never sold on Pieces: its chip stays blank and a line
+  says "Last piece: that's the Solution", so a one-piece clue such as a
+  homophone shows only its shape. A piece answered right after a wrong try
+  costs its hint.
 - **The ladder is tiers, not a chain.** The three spotting rungs (indicators,
   definition, type) can be taken in any order. The building blocks and the
   walkthrough stay locked until the spotting rungs are up. The hint buttons are a step track of chips (Indicator, Definition, Clue type, Pieces, Solution): open, worked out (star), available or dim.
-  Tapping a chip only chooses the step; the same button, reading "Show me · 1 hint" in that step's own card when it has no question (Solution, a piece handed over), is what reveals it. In Pieces, the formula line is the question: tap a blank chip to make it current, tap clue words and Lock in, or Just tell me fills just that chip.
+  Tapping a chip only chooses the step; the same button, reading "Show me · 1 hint" in that step's own card when it has no question (Solution, a piece with nothing to point at), is what reveals it. In Pieces, the formula line is the question: tap a blank chip to make it current, tap clue words and Lock in, or Just tell me fills just that chip.
 - **One clue on the phone.** On a phone the selected clue is pinned to the top of the screen above the grid, so it stays in view and tappable (its words are the picker) while you scroll the grid and hints, and with the keyboard up. Tapping it never raises or drops the keyboard. Wider screens keep the clue in the hint panel.
 - **One letter wheel per clue.** A "Letters" toggle beside the answer boxes opens one wheel on any unsolved clue, whatever its type, and is never a hint. It opens empty from the toggle, or dealt with the fodder on its own when Pieces shows a whole-answer anagram (a part-anagram deals nothing), and it replaces the question at the end of the hint body. While it is open the clue's own words are its picker. Crossing off every tile of a dealt wheel finishes Pieces.
 - **Solving the clue unlocks every rung for free.** Every step stays on the tab bar;

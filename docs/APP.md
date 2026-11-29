@@ -110,7 +110,8 @@ Terms used below:
   tell clears it) and the next step's panel, a question or a no-question card
   (`nextCardHTML`), opens with "✓ <Step>: right", because a right answer moves
   straight on and its verdict goes behind its tab. The first lock-in on a step is the one that
-  can earn it: a wrong piece then a right one keeps Pieces paid
+  can earn it: on Pieces misses are per piece (`rungsMissed` keys
+  `<clue>|blocks|<n>`), and a piece right after a miss is paid
   (`tools/smoke/rung_rules.js`). "More" (always in the markup, `hidden` until
   tapped) holds Reveal answer, Report a bad hint and the blog link; Reveal
   answer moves into the bar row when no step is left to show.
@@ -121,13 +122,11 @@ Terms used below:
   skipped.
 - **A building block that costs a hint takes two taps.** Paul: "If a building
   blocks can't be free it should make me click twice to confirm I want it."
-  `blocksCost` in `app.js` decides: the group is unsolved, and the tap either
-  opens the blocks rung outright (no question to answer first) or is "Show
-  me" on a blocks question that opens the rung or takes back one already
-  earned. The first such tap relabels the help button "Tap again · 1 hint" in
+  `rungCosts` decides: the group is unsolved, and the tap hands over one
+  piece on sale (`pieceSold`), by "Show me" or "Just tell me". The first such tap relabels the help button "Tap again · 1 hint" in
   red (every paid button says the same); the same button again reveals. A click elsewhere, focus
   moving away, or 4 seconds puts it back. Free taps (a question to answer, a
-  rung already paid for, a solved clue) stay one tap.
+  Pieces opened on its shape alone, a solved clue) stay one tap.
   `tests/test_block_confirm.js` covers it.
 - **Revealed rungs are a set, not a count.** `hintsShown` maps entryKey to rung
   keys. An integer can only say "the first N", which would force every lower
@@ -240,10 +239,8 @@ Terms used below:
   sounded form.
 - **A question with one answer is not asked.** If a piece of the blocks rung is
   made of all the words the clue has left (after the definition, indicators,
-  link words and earlier pieces are lit), it is handed over together with the
-  piece before it. This removes the fodder question from a pure anagram whose
-  fodder is the rest of the clue, and the last question from a charade whose
-  every word is claimed. It does not apply to the definition rung: nothing is
+  link words and earlier pieces are lit), it has no question: "Show me" hands
+  it over for its one hint. It does not apply to the definition rung: nothing is
   settled yet there, and spotting that the whole clue defines is the skill
   being tested.
 - **Never offer information that is useless given what the solver already
@@ -878,5 +875,5 @@ The two jobs are `tools/daily_update.sh` and `tools/prereset_backfill.sh` (see
 - The same "look it up" rule applies to data: `tools/series.py` is the only
   source of truth for what a series is.
 
-- **Pieces is the formula.** One blank chip in the formula is current; tapping a different blank chip makes it current and never spends. The solver taps clue words and uses the one help button (Lock in “<picks>” free while words are picked, "Just tell me" two-tap when none), which fills that one chip. A wrong Lock in opens the piece showing the right words and counts 1 hint, nothing red. There is no matching form and no paying by tapping a chip. A piece whose letters are printed in the clue stays free.
+- **Pieces is the formula.** One blank chip in the formula is current; tapping a different blank chip makes it current and never spends. The solver taps clue words and uses the one help button (Lock in “<picks>” free while words are picked, "Just tell me" two-tap when none), which fills that one chip. A wrong Lock in opens the piece showing the right words and counts 1 hint, nothing red. There is no matching form and no paying by tapping a chip. One hint is one piece (`rungCosts` is `pieceSold` for blocks; `payPiece` records it in `piecesPaid`, a saved list per clue that the sync merge unions; `chargedNow` counts shown steps other than Pieces less earned ones, plus paid pieces). A piece with nothing to ask (`pieceFree`: no words or no letters to point at, or letters printed as they are) is out free as part of the shape. The piece that would complete the answer (`lastPiece`) is never asked, sold or filled: its chip is a plain `span.formula-chip.last` and the step lists "Last piece: that's the Solution." Once nothing is on sale (`piecesToSell`) the help button goes on to the Solution. `tests/test_pieces_economy.js` walks THAI and CHILDISH.
 - **One letter wheel per clue, behind the Letters tab.** The step track carries a "Letters" tab (after Clue type, before Pieces) once the clue is known to be an anagram, whole or in part: its type includes the anagram family and the Clue type or Pieces step is open (`lettersTab`). It is free, never a hint, and gone once the clue is solved. Tapping it (`lettersTap`) makes the wheel the front panel, putting away any question or chosen step. The wheel is one `ring` state per clue, kept in memory (`rings`; `wheelOn` names the open clue; `wheelDealt` is memory only). It opens empty from the tab, or dealt with the fodder (`wheelFodder`: whole-answer anagram of 4+ letters, never a part-anagram) after a right Anagram pick in Clue type or when Pieces shows a full anagram. While it is in front the clue's own words are its picker (`<button class="gw" data-aw>`). Crossing off every tile of a dealt wheel finishes Pieces.

@@ -3,9 +3,9 @@
      node tests/test_block_confirm.js
 
    Paul: "If a building blocks can't be free it should make me click twice to
-   confirm I want it." app.js blocksCost says when a tap on the blocks rung
-   charges: the group is unsolved and the tap opens the rung outright, or "Show
-   me" on a blocks question opens it or takes back one already earned.
+   confirm I want it." app.js rungCosts says when a tap on the blocks rung
+   charges: the group is unsolved and the tap hands over one piece on sale,
+   one hint for one piece, by "Show me" or by "Just tell me".
 
    1. firstTapArms: that tap relabels "Just tell me" (in the question) "Tap again · 1 hint" and
       charges nothing; the second tap reveals and charges one.
@@ -97,7 +97,7 @@ for (const e of blocky) {
       `firstTapArms (${id}): the second tap reveals the blocks and charges one: ${before} -> ${t.hints()}`);
   } else {
     // No question to pose. A piece whose letters are all printed in the clue (anagram fodder)
-    // opens on the rung's tap, unarmed and free (blocksFree). Any other piece makes the rung the
+    // opens on the rung's tap, unarmed and free (pieceFree). Any other piece makes the rung the
     // help target: the card's "Show me" carries the price and is the tap that arms.
     if (t.blocksOpen() && t.hints() === before) continue;
     if (!/id="guess-tell"/.test(t.tell())) continue;
