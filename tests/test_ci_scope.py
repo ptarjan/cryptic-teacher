@@ -169,13 +169,14 @@ class PagesPushScope(unittest.TestCase):
         self.assertEqual(re.findall(r'- "([^"]+)"', trigger[trigger.index("paths-ignore:"):]), check_paths)
         self.assertNotIn("workflow run pages.yml", check)
 
-    def test_the_burn_goes_live_on_a_tick_that_a_gate_can_skip(self):
+    def test_the_burn_goes_live_by_dispatch_not_by_cron(self):
         pages = (self.WF / "pages.yml").read_text(encoding="utf-8")
-        self.assertIn('- cron: "*/10 * * * *"', pages)
-        # The gate runs on the tick only; every job after it waits for it and runs
-        # unless it said go=false, so a push or the daily tick has nothing in front.
-        self.assertIn("github.event.schedule != '41 9 * * *'", pages)
-        self.assertEqual(pages.count("needs.gate.outputs.go != 'false'"), 3)
+        check = (self.WF / "check.yml").read_text(encoding="utf-8")
+        # check.yml asks for a run on each burn push, and a run that shipped asks
+        # again when it ends; the only cron left is the daily full one.
+        self.assertIn("tools/dispatch_pages.py", check)
+        self.assertIn("tools/dispatch_pages.py", pages)
+        self.assertEqual(re.findall(r'- cron: "([^"]+)"', pages), ["41 9 * * *"])
 
     def test_pages_jobs_fold_in_their_own_groups(self):
         pages = (self.WF / "pages.yml").read_text(encoding="utf-8")

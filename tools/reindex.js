@@ -104,8 +104,12 @@ function staleReason() {
 
     const manifest = JSON.parse(fs.readFileSync(path.join(PUZZLES, "index.json"), "utf8"));
     if (!Array.isArray(manifest.puzzles)) return "the manifest lists no puzzles";
-    if (manifest.puzzles.length !== src.ids.length)
-      return `the manifest lists ${manifest.puzzles.length} puzzles and ${src.ids.length} sources exist`;
+    // Every source is in the manifest, listed or "unlisted" (a puzzle the
+    // reader does not browse to), so both count: with only the listed ones
+    // the tree never reads as current and every boot rebuilt it.
+    const listed = manifest.puzzles.length + (manifest.unlisted || []).length;
+    if (listed !== src.ids.length)
+      return `the manifest holds ${listed} puzzles and ${src.ids.length} sources exist`;
     return null;
   } catch (e) { return `unreadable (${e.message})`; }   // anything unreadable is a tree to rebuild
 }
@@ -118,7 +122,9 @@ function reindex() {
   const why = staleReason();
   if (why === null) return;
   // Said where the test output is: a rebuild is ~25s of every boot that pays it.
-  console.error(`reindex: rebuilding: ${why}`);
+  // (Written to the stream, not console.error: a test that counts console errors
+  // must not read a rebuild as one.)
+  process.stderr.write(`reindex: rebuilding: ${why}\n`);
   // stdout swallowed (one "indexed N puzzle(s)" line nobody reads), stderr kept:
   // a python that is missing or a rebuild that fails must say so where the test
   // output is, not silently leave a stale index behind.

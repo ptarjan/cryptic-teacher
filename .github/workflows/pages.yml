@@ -14,16 +14,17 @@ name: Build and deploy the site
 
 # A push to master starts this workflow unless it changes only the burn's
 # puzzle data ("Annotate", "File", "Update", every few minutes): those paths
-# are ignored below, as in tests.yml, and the schedule ships them instead. A
-# tick builds master when it is ahead of the live commit (the gate job,
-# tools/tick_gate.py) and validate checks every puzzle changed since that
-# commit, so a burst of puzzle pushes is one build, started on a cadence a
-# build finishes within. Starting a run per push meant each build outlasted
-# the gap to the next push, so every pending run was replaced before it took
-# a runner and showed as cancelled having done nothing.
-# A tick yields while another run is unfinished, so a long build (a code
-# change redraws every page) is never queued behind. A code push starts at
-# once: no gate job runs in front of it.
+# are ignored below, as in tests.yml, and puzzles reach the site by dispatch
+# (tools/dispatch_pages.py). The burn's check workflow (check.yml) calls it
+# on each push, and this workflow's last job calls it when it ends: it starts
+# a run only when master is ahead of the live commit and no run of this
+# workflow is unfinished. So a burst of puzzle pushes is one build of the newest
+# master, then one more for whatever landed meanwhile, and never a queue of
+# runs each replaced (and shown cancelled) by the next before it took a
+# runner. validate checks every puzzle changed since the live commit, however
+# many pushes that spans. A code push starts a run at once. GitHub's own cron
+# is no cadence to lean on here: this repository's scheduled runs arrive hours
+# late, so the one tick left is the daily full run.
 
 # One build at a time and, separately, one deploy at a time: the build job is
 # in the concurrency group "pages" and the deploy job in "pages-deploy". With
@@ -42,8 +43,7 @@ name: Build and deploy the site
 # one group every push waited for it twice: once behind the deploy in front
 # of it, once for its own.
 #
-# The */10 tick ships the burn's puzzles. The 09:41 tick is the daily full
-# check and build, and the backstop; it is never gated.
+# The 09:41 tick is the daily full check and build, and the backstop.
 on:
   push:
     branches: [master]
@@ -61,7 +61,6 @@ on:
       - "tools/data/blog_facts/inputs.sha256"
       - "tools/data/corroboration_ledger.json"
   schedule:
-    - cron: "*/10 * * * *"
     - cron: "41 9 * * *"
   workflow_dispatch:
     inputs:
@@ -79,39 +78,8 @@ permissions:
   id-token: write
 
 jobs:
-  # The scheduled tick's question: is there anything to ship? Skipped on every
-  # other event (a skipped job does not hold up the jobs that need it), so a
-  # push, a dispatch and the daily tick start the build with no job in front.
-  # When it says go=false the build, validate and everything after them are
-  # skipped, and the run is green and over in seconds.
-  gate:
-    name: gate
-    if: ${{ github.event_name == 'schedule' && github.event.schedule != '41 9 * * *' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      go: ${{ steps.tick.outputs.go }}
-    permissions:
-      contents: read
-      actions: read
-      deployments: read  # tools/last_deploy.py
-    steps:
-      - name: Check out
-        uses: actions/checkout@v5
-        with:
-          sparse-checkout: tools
-      - name: Decide
-        id: tick
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          RUN_ID: ${{ github.run_id }}
-        run: python3 tools/tick_gate.py "$REPO" "$RUN_ID"
-
   build:
     name: build
-    needs: gate
-    if: ${{ !cancelled() && needs.gate.outputs.go != 'false' }}
     runs-on: ubuntu-latest
     concurrency:
       group: pages
@@ -789,6 +757,32 @@ jobs:
         if: ${{ steps.built.outputs.ready == 'true' }}
         run: python3 tools/indexnow.py ping indexnow-urls.txt
 
+  # The burn's pushes that landed while this run was building have started no
+  # run of their own (dispatch_pages.py sees this one unfinished), so the
+  # last word of a run that shipped is to ask for the next. Only after a deploy
+  # that succeeded: a run that failed must not start itself again.
+  chain:
+    name: chain
+    needs: [build, deploy]
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write  # starts the next run
+      deployments: read  # tools/last_deploy.py
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools
+      - name: Dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: python3 tools/dispatch_pages.py "$REPO" "$RUN_ID"
+
   # Every step's time against its budget in tools/data/deploy_budgets.json,
   # read off the jobs API. A job of its own, after the build: a failure in
   # the build job after Deploy to Pages marks the github-pages deployment
@@ -801,8 +795,8 @@ jobs:
   # check-run, so this job's own steps are not timed.
   budgets:
     name: budgets
-    needs: [gate, build, deploy]
-    if: ${{ !cancelled() && needs.gate.outputs.go != 'false' }}
+    needs: [build, deploy]
+    if: ${{ (!cancelled()) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -857,8 +851,6 @@ jobs:
   # Skipped on an idle scheduled tick: a skipped job is not a success, so the
   # diff base lookup below never picks a tick that checked nothing.
   validate:
-    needs: gate
-    if: ${{ !cancelled() && needs.gate.outputs.go != 'false' }}
     runs-on: ubuntu-latest
     # The checks fold like the builds: with no workflow-wide group (the build
     # and the deploy have one each) nothing else stops every dispatch running

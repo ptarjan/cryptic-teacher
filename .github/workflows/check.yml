@@ -7,9 +7,11 @@
 #
 # tests.yml ignores these paths, so it does not start on a burn push; a `full`
 # verdict on a push of only these paths dispatches it, once the check is green.
-# pages.yml starts on the push itself, which is how the puzzles go live: its
-# validate job runs the annotation check on every puzzle changed since the
-# live commit, and its deploy ships nothing unless that passes. The schema and
+# pages.yml ignores these paths. The puzzles go live through the `ship` job
+# below, which starts pages.yml when master is ahead of the live commit and no
+# run of it is unfinished (tools/dispatch_pages.py): its validate job runs the
+# annotation check on every puzzle changed since the live commit, and its
+# deploy ships nothing unless that passes. The schema and
 # integrity checks here (which the burn's pre-push hook has already run on the
 # file) do not gate the build: they turn this workflow red only.
 #
@@ -37,6 +39,25 @@ permissions:
   contents: read
 
 jobs:
+  # Its own job and no `needs`, so the ship is not behind the check below.
+  ship:
+    name: ship
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write  # starts pages.yml
+      deployments: read  # tools/last_deploy.py
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools
+      - name: Start the deploy when it is due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: python3 tools/dispatch_pages.py "$REPO"
+
   check:
     name: check
     runs-on: ubuntu-latest
