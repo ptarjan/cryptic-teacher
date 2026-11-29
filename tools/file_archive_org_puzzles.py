@@ -16204,21 +16204,26 @@ def lattice_whole(img, box):
 #: Tried only where the page would be refused "not a grid", so a page that reads is never moved.
 LATTICE_HOLD = "Gale Telegraph page refused 'not a grid' for a piece of its grid, the larger lattice grid holding that ink read since"
 LATTICE_HOLD_WIDTH = (0.1, 0.4)
+#: The cryptic's grid is the page's biggest lattice square (the Quick crossword's, printed beside or under it, is ~0.8 of its
+#: width): a holder narrower than this share of the widest lattice square on the page is the Quick's, not taken.
+LATTICE_HOLD_BIGGEST = 0.9
 
 
 def lattice_holding(img, box):
     """The smallest square ink on page `img`, a share LATTICE_HOLD_WIDTH of the page's width, showing a crossword's lattice
-    (box_lattice) that holds `box` (a piece of ink, slack LATTICE_WHOLE_EDGE of its own width) and is larger than it, else
-    None."""
+    (box_lattice) that holds `box` (a piece of ink, slack LATTICE_WHOLE_EDGE of its own width), is larger than it and at least
+    LATTICE_HOLD_BIGGEST of the widest such lattice square on the page, else None."""
     if box is None:
         return None
     slack = LATTICE_WHOLE_EDGE * (box[2] - box[0])
     area = (box[2] - box[0]) * (box[3] - box[1])
-    holds = [g for g in grids_on(img, shaped=lambda b: squared(b[2] - b[0], b[3] - b[1])
-                                 and LATTICE_HOLD_WIDTH[0] * img.width <= b[2] - b[0] <= LATTICE_HOLD_WIDTH[1] * img.width)
+    squares = [g for g in grids_on(img, shaped=lambda b: squared(b[2] - b[0], b[3] - b[1])
+                                   and LATTICE_HOLD_WIDTH[0] * img.width <= b[2] - b[0] <= LATTICE_HOLD_WIDTH[1] * img.width)
+               if box_lattice(img, g)]
+    widest = max([g[2] - g[0] for g in squares] + [0])
+    holds = [g for g in squares
              if g[0] <= box[0] + slack and g[1] <= box[1] + slack and g[2] >= box[2] - slack and g[3] >= box[3] - slack
-             and (g[2] - g[0]) * (g[3] - g[1]) > area]
-    holds = [g for g in holds if box_lattice(img, g)]
+             and (g[2] - g[0]) * (g[3] - g[1]) > area and g[2] - g[0] >= LATTICE_HOLD_BIGGEST * widest]
     return min(holds, key=lambda g: (g[2] - g[0]) * (g[3] - g[1])) if holds else None
 
 
