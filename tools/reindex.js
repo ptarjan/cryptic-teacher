@@ -84,31 +84,41 @@ function newest(dir, keep) {
    which is a rebuild that cannot fix what it is reacting to. A checkout with
    the manifest but not the shims cannot load a puzzle, and that is what this
    catches. */
-function current() {
+function staleReason() {
   const out = ["index.json", "idx/head-live.json"].map((f) => {
     try { return fs.statSync(path.join(PUZZLES, f)).mtimeMs; } catch (e) { return 0; }
   });
   const builtAt = Math.min(out[0], out[1]);
-  if (!builtAt) return false;
+  if (!builtAt) return "puzzles/index.json or puzzles/idx/head-live.json is missing";
 
   try {
     const src = scanPuzzles();
-    if (src.at > builtAt || !src.shimmed) return false;
+    if (src.at > builtAt) return `a puzzle source is newer than the index by ${((src.at - builtAt) / 1000).toFixed(1)}s`;
+    if (!src.shimmed) return "a puzzle has no shim";
 
     for (const [dir, keep] of [[path.join(ROOT, "tools"), (f) => f.endsWith(".py")],
                                [path.join(ROOT, "tools", "data"), () => true]]) {
-      if (newest(dir, keep) > builtAt) return false;
+      const at = newest(dir, keep);
+      if (at > builtAt) return `a file in ${path.relative(ROOT, dir)} is newer than the index by ${((at - builtAt) / 1000).toFixed(1)}s`;
     }
 
     const manifest = JSON.parse(fs.readFileSync(path.join(PUZZLES, "index.json"), "utf8"));
-    return Array.isArray(manifest.puzzles) && manifest.puzzles.length === src.ids.length;
-  } catch (e) { return false; }   // anything unreadable is a tree to rebuild
+    if (!Array.isArray(manifest.puzzles)) return "the manifest lists no puzzles";
+    if (manifest.puzzles.length !== src.ids.length)
+      return `the manifest lists ${manifest.puzzles.length} puzzles and ${src.ids.length} sources exist`;
+    return null;
+  } catch (e) { return `unreadable (${e.message})`; }   // anything unreadable is a tree to rebuild
 }
+
+const current = () => staleReason() === null;
 
 function reindex() {
   if (built) return;
   built = true;
-  if (current()) return;
+  const why = staleReason();
+  if (why === null) return;
+  // Said where the test output is: a rebuild is ~25s of every boot that pays it.
+  console.error(`reindex: rebuilding: ${why}`);
   // stdout swallowed (one "indexed N puzzle(s)" line nobody reads), stderr kept:
   // a python that is missing or a rebuild that fails must say so where the test
   // output is, not silently leave a stale index behind.
