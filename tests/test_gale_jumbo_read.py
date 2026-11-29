@@ -288,5 +288,20 @@ check("stamped, it is done", True, gj.read_done({**row, "opensFix": gj.OPENS_FIX
 check("an unlisted row is done", True, gj.read_done({**row, "file": "y.pdf"}))
 gj._OPENS_FIX_NAMES = None
 
+# --- VLM_ALL_FIX: a page whose lists were found has its blank columns asked whatever the count of blank lights
+check("lists found: the cap is the lights", 76, gj.vlm_cap(40, 76))
+check("lists found at the half: the cap is the lights", 76, gj.vlm_cap(38, 76))
+check("lists lost: the cap stays", gj.VLM_BLANKS, gj.vlm_cap(37, 76))
+check("no lights: the cap stays", gj.VLM_BLANKS, gj.vlm_cap(0, 0))
+gj._VLM_ALL_NAMES = frozenset({"x.pdf"})
+row = {"file": "x.pdf", "version": gj.VERSION, "whole": False, "opensFix": gj.OPENS_FIX}
+check("a listed not-whole row is due once for the VLM", False, gj.read_done(row))
+check("stamped, it is done", True, gj.read_done({**row, "vlmAllFix": gj.VLM_ALL_FIX}))
+check("an unlisted row is done", True, gj.read_done({**row, "file": "y.pdf"}))
+check("a stamp re-due is planned under the fix reread reason", gj.STAMP_REREAD, gj.due_reason(row))
+check("a page never read keeps its reason", "never read (Gale fetch)", gj.due_reason(None))
+check("the fix reread reason is ranked", True, gj.STAMP_REREAD in gj.fa.RANKS)
+gj._VLM_ALL_NAMES = None
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

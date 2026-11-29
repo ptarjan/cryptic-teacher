@@ -136,6 +136,9 @@ def read_done(row):
     if row and row.get("opensFix", 0) < OPENS_FIX and not row.get("whole") and not row.get("refused") \
             and row.get("file") in opens_fix_names():
         return False  # read before the lines opening on a bare clue number were taken for the clue columns' (OPENS_FIX)
+    if row and row.get("vlmAllFix", 0) < VLM_ALL_FIX and not row.get("whole") and not row.get("refused") \
+            and row.get("file") in vlm_all_names():
+        return False  # read with more blank lights than the VLM's cap, so its columns were never asked (VLM_ALL_FIX)
     if row and row.get("vlmColumns") and not row.get("whole") and row.get("printedFix") != PRINTED_FIX \
             and not row.get("refused"):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX)
@@ -162,13 +165,57 @@ def opens_fix_names():
     return _OPENS_FIX_NAMES
 
 
+#: VLM_ALL_FIX 1: the VLM is asked the clue columns holding a blank light of a page whose lists were found (the OCR
+#: laid a clue on at least half the lights) whatever the count of blank lights: the cap of VLM_BLANKS left 87 pages
+#: with 17+ blank lights (count-short, run-on, lost-number lights beside a mostly read list) unasked, though the
+#: ask is a strip per column, not per light, and vlm_laid lays only a clue its count fills the light of and the
+#: page's own OCR spells. Only the pages in tools/data/jumbo_vlm_all.json (a committed list nothing writes: the
+#: ledger's unfiled rows read with that many blank lights, no VLM ask and lists found) are read again.
+VLM_ALL_FIX = 1
+VLM_ALL_FILE = ROOT / "tools" / "data" / "jumbo_vlm_all.json"
+_VLM_ALL_NAMES = None
+#: The share of a page's lights the OCR laid a clue on at which its lists count as found.
+LISTS_FOUND = 0.5
+
+
+def vlm_all_names():
+    """The bare GALE_*.pdf names VLM_ALL_FIX is due on (VLM_ALL_FILE; none when it is missing)."""
+    global _VLM_ALL_NAMES
+    if _VLM_ALL_NAMES is None:
+        try:
+            _VLM_ALL_NAMES = frozenset(json.loads(VLM_ALL_FILE.read_text()))
+        except (OSError, ValueError):
+            _VLM_ALL_NAMES = frozenset()
+    return _VLM_ALL_NAMES
+
+
+def vlm_cap(agreed, lights):
+    """The most blank lights the VLM is asked a page's columns for: VLM_BLANKS, or any count where the OCR laid a
+    clue on LISTS_FOUND of the lights (the lists are found: the blanks are single clues' faults, not lost lists)."""
+    return max(lights, VLM_BLANKS) if lights and agreed >= LISTS_FOUND * lights else VLM_BLANKS
+
+
+#: The reason plan_pages gives a page read at VERSION that a fix stamp (OPENS_FIX, VLM_ALL_FIX) re-dues: the
+#: Listener pool's fix-reread reason (gale_listener.SHORT). Under "never read (Gale fetch)" such pages fell under
+#: edition_queue.LOW_YIELD, which starts none while the VLM has a backlog (as gale_mephisto_read.STAMP_REREAD).
+STAMP_REREAD = "refused clues-short before its fix"
+
+
+def due_reason(row):
+    """Why plan_pages reads a page: "never read (Gale fetch)" for one with no ledger row, an older VERSION's or a
+    crash's; STAMP_REREAD for one read at VERSION that a fix stamp re-dues."""
+    if row and row.get("version") == VERSION and not row.get("failed"):
+        return STAMP_REREAD
+    return "never read (Gale fetch)"
+
+
 def plan_pages(saved=SAVED, store=STORE):
     """One unit per saved page not read at VERSION (or whose last attempt crashed), newest first."""
     done = load_ledger(store)
-    reason = "never read (Gale fetch)"
     todo = [p for p in page_files(saved) if not read_done(done.get(p.name))]
     todo.sort(key=lambda p: p.stat().st_mtime, reverse=True)
-    return [{"rel": PREFIX + p.name, "rank": fa.RANKS[reason], "reason": reason, "needs": []} for p in todo]
+    return [{"rel": PREFIX + p.name, "rank": fa.RANKS[r], "reason": r, "needs": []}
+            for p in todo for r in (due_reason(done.get(p.name)),)]
 
 
 def plan(saved=SAVED, store=STORE, solutions=SOLUTIONS, docs=DOCS):
@@ -1122,7 +1169,9 @@ def read_page(path, store=STORE, asker=None):
         if lid not in tails and not (text or "").strip():
             blank.setdefault(lid, UNLAID)
     kept_words = {}
-    laid, blank, asked = vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words)
+    laid, blank, asked = vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words,
+                                    cap=vlm_cap(verdict.get("agreed", 0), len(lengths)))
+    verdict["vlmAllFix"] = VLM_ALL_FIX
     verdict["printedFix"] = PRINTED_FIX
     if asked:
         verdict["vlmColumns"] = asked
