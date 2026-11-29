@@ -29,7 +29,7 @@ row = {"edition": str(d), "readAt": "2026-11-18T15:36:45+00:00", "inputs": "x",
                      "unparsed": {"ch": "no ACROSS and DOWN lists under the grid"}}]}
 fa.specific_fix_reason = lambda r: None  # an older reason may claim a row read before the placeholder cutoff
 check("a refused row is due", bool(reason.due(row)))
-check("a row read after the push is not due", not reason.due(dict(row, readAt="2999-01-01T00:00:00+00:00"))  # any time after the push stamps REREAD)
+check("a row read after the push is not due", not reason.due(dict(row, readAt="2999-01-01T00:00:00+00:00")))  # any time after the push stamps REREAD
 check("a 2001 row is not due", not reason.due(dict(row, edition="GaleIndependentSunday2001UKEnglish/2001-10-01")))
 check("all unfiled-first reasons are ranked", all(r in fa.RANKS for r in edition_queue.UNFILED_FIRST))
 raise SystemExit(1 if fails else 0)
