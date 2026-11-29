@@ -243,6 +243,8 @@ def r_deletion_inside(node, parent, ctx):
     comps = holder.get("parts") or []
     if len(comps) < 2:
         return None
+    if not V.scoping_indicators(node):
+        return None  # nothing in the clue places the cut on one piece: the deletion keeps its written scope
     cands = []
     for k, c in enumerate(comps):
         inner = {x: y for x, y in node.items() if x not in ("parts", "gives")}

@@ -200,77 +200,97 @@ def deletion_inside_component(tree, clue=None, answer=None):
     With `answer`, a deletion that is the whole tree is also read on only the readings that
     leave the answer (round 7: INSPIRATION, IN+SPIN+RATION less N "before its conclusion":
     the N that makes the answer is SPIN's, but the other Ns made the letters ambiguous).
+    A deletion with no indicator word is not counted: the scope comes from where the
+    indicator sits, and with none there is nothing in the clue to narrow it, so the scope
+    stays as written. A puzzle device that takes an extra letter off the whole wordplay
+    (the preamble is its instruction) is such a deletion: del(ARAB + NEA, B) is not
+    del(ARAB, B) + NEA, though both spell ARANEA.
     Needs the clue text; with none it counts nothing."""
     if not clue:
         return 0
-    n = 0
     want_all = wordplay.letters(answer) if answer else None
     fodder = {id(p) for a in _walk(tree) if a.get("op") == "anagram" for p in a.get("parts") or [] if isinstance(p, dict)}
-    for node in _walk(tree):
-        parts = node.get("parts") or []
-        if node.get("op") != "deletion" or len(parts) < 2 or node.get("unchecked") \
-                or not all(isinstance(p, dict) for p in parts) or parts[0].get("op") != "charade":
-            continue
-        text = " ".join(str(i.get("text") or "") for i in node.get("indicators") or [])
-        comps = parts[0].get("parts") or []
-        if len(comps) < 2 or not all(isinstance(c, dict) for c in comps):
-            continue
-        try:
-            cvals = [sorted(wordplay.values(c)) for c in comps]
-            cuts = [sorted(wordplay.values(p)) for p in parts[1:]]
-        except Exception:
-            continue
-        if any(not v for v in cvals) or any(not v for v in cuts):
-            continue
-        heart, half = bool(_DEL_HEART.search(text)), bool(_DEL_HALF.search(text))
-        named = bool(_DEL_END.search(text) or _DEL_HEAD.search(text) or (_DEL_MIDDLE.search(text) and not heart))
-        for want in ((None, want_all) if want_all and node is tree else (None,)):
-            seen, in_piece, whole_pieces = 0, True, True
-            end_piece, any_piece, seam, in_function, all_centred = True, False, False, True, True
-            for combo in itertools.product(*cvals):
-                f = "".join(combo)
-                bounds = [0]
-                for c in combo:
-                    bounds.append(bounds[-1] + len(c))
-                for rs in itertools.product(*cuts):
-                    for r in {"".join(rs), "".join(reversed(rs))}:
-                        if not r:
+    return sum(deletion_inside_node(node, clue, want_all if node is tree else None, id(node) in fodder)
+               for node in _walk(tree))
+
+
+def scoping_indicators(node):
+    """The indicator words of op `node` that the clue prints. Where they sit is the only evidence that
+    narrows an op to one piece of what it is written over; an op with none keeps the scope it is
+    written with, whatever piece its letters happen to fit."""
+    return [i for i in node.get("indicators") or [] if isinstance(i, dict) and str(i.get("text") or "").strip()]
+
+
+def deletion_inside_node(node, clue, want=None, in_fodder=False):
+    """Whether deletion_inside_component counts `node` itself (not its subtree): the one judgment the
+    deletionInside detector and every repair that moves a deletion into a piece share. `want`: the
+    answer's letters, when `node` is the whole tree; `in_fodder`: `node` is anagram fodder."""
+    parts = node.get("parts") or []
+    if not clue or node.get("op") != "deletion" or len(parts) < 2 or node.get("unchecked") \
+            or not all(isinstance(p, dict) for p in parts) or parts[0].get("op") != "charade":
+        return False
+    inds = scoping_indicators(node)
+    if not inds:
+        return False
+    text = " ".join(str(i.get("text") or "") for i in inds)
+    comps = parts[0].get("parts") or []
+    if len(comps) < 2 or not all(isinstance(c, dict) for c in comps):
+        return False
+    try:
+        cvals = [sorted(wordplay.values(c)) for c in comps]
+        cuts = [sorted(wordplay.values(p)) for p in parts[1:]]
+    except Exception:
+        return False
+    if any(not v for v in cvals) or any(not v for v in cuts):
+        return False
+    heart, half = bool(_DEL_HEART.search(text)), bool(_DEL_HALF.search(text))
+    named = bool(_DEL_END.search(text) or _DEL_HEAD.search(text) or (_DEL_MIDDLE.search(text) and not heart))
+    for reading in ((None, want) if want else (None,)):
+        seen, in_piece, whole_pieces = 0, True, True
+        end_piece, any_piece, seam, in_function, all_centred = True, False, False, True, True
+        for combo in itertools.product(*cvals):
+            f = "".join(combo)
+            bounds = [0]
+            for c in combo:
+                bounds.append(bounds[-1] + len(c))
+            for rs in itertools.product(*cuts):
+                for r in {"".join(rs), "".join(reversed(rs))}:
+                    if not r:
+                        continue
+                    for m in re.finditer("(?=" + re.escape(r) + ")", f):
+                        s, e = m.start(), m.start() + len(r)
+                        if reading and f[:s] + f[e:] != reading:
                             continue
-                        for m in re.finditer("(?=" + re.escape(r) + ")", f):
-                            s, e = m.start(), m.start() + len(r)
-                            if want and f[:s] + f[e:] != want:
-                                continue
-                            seen += 1
-                            one = any(a <= s and e <= b for a, b in zip(bounds, bounds[1:]))
-                            is_piece = any(a == s and b == e for a, b in zip(bounds, bounds[1:]))
-                            # a doubled letter at the end (CAL[L], MIT[T]) leaves the same word cut either way
-                            edge = s == 0 or e == len(f) or f[:s] + f[e:] in (f[len(r):], f[:-len(r)])
-                            centred = abs(s - (len(f) - len(r)) / 2) <= HEART_SLACK
-                            # a letter doubled across a seam (HOPS+SCOTCH less S) is the seam's, not one piece's
-                            seam = seam or (e in bounds[1:-1] and f[e:e + len(r)] == r) \
-                                or (s in bounds[1:-1] and s >= len(r) and f[s - len(r):s] == r)
-                            # letters out of a bare function word ("the" in THE+ROW less E, "saving
-                            # energy") are the phrase's: the cut takes them from the whole phrase
-                            in_function = in_function and any(
-                                a <= s and e <= b and "op" not in c and wordplay.letters(c.get("words")) in FUNCTION_PIECES
-                                for (a, b), c in zip(zip(bounds, bounds[1:]), comps))
-                            whole_pieces = whole_pieces and s in bounds and e in bounds
-                            all_centred = all_centred and centred  # BROOCH+URE less O: one O is off-centre
-                            in_piece = in_piece and one and not is_piece and (not edge or half)
-                            end_piece = end_piece and one and not is_piece and edge
-                            any_piece = any_piece or is_piece
-            # anagram fodder whose cut letters sit in one piece only (BORSTAL: Bolts+are less E,
-            # "endlessly"; round 9, 5 of 5 sampled fine): the indicator is by that piece and the
-            # scramble hides the seam, so the inner deletion would say nothing more; not for "not half": the half
-            # is one piece's (azed-2517 31a SEAMANLIKE, round 12)
-            # round 18: also when the letters occur in several pieces (TAKE+RECEIPT less E, HEADWAY+SURRENDER
-            # less E; 5 of 6 judged fine): a scramble hides every seam, so only a piece the charade added counts
-            lone = id(node) in fodder and not half
-            if seen and ((not named and in_piece and not seam and not in_function and not (heart and all_centred)
-                          and not lone) or whole_pieces or (end_piece and not lone) or any_piece):
-                n += 1
-                break
-    return n
+                        seen += 1
+                        one = any(a <= s and e <= b for a, b in zip(bounds, bounds[1:]))
+                        is_piece = any(a == s and b == e for a, b in zip(bounds, bounds[1:]))
+                        # a doubled letter at the end (CAL[L], MIT[T]) leaves the same word cut either way
+                        edge = s == 0 or e == len(f) or f[:s] + f[e:] in (f[len(r):], f[:-len(r)])
+                        centred = abs(s - (len(f) - len(r)) / 2) <= HEART_SLACK
+                        # a letter doubled across a seam (HOPS+SCOTCH less S) is the seam's, not one piece's
+                        seam = seam or (e in bounds[1:-1] and f[e:e + len(r)] == r) \
+                            or (s in bounds[1:-1] and s >= len(r) and f[s - len(r):s] == r)
+                        # letters out of a bare function word ("the" in THE+ROW less E, "saving
+                        # energy") are the phrase's: the cut takes them from the whole phrase
+                        in_function = in_function and any(
+                            a <= s and e <= b and "op" not in c and wordplay.letters(c.get("words")) in FUNCTION_PIECES
+                            for (a, b), c in zip(zip(bounds, bounds[1:]), comps))
+                        whole_pieces = whole_pieces and s in bounds and e in bounds
+                        all_centred = all_centred and centred  # BROOCH+URE less O: one O is off-centre
+                        in_piece = in_piece and one and not is_piece and (not edge or half)
+                        end_piece = end_piece and one and not is_piece and edge
+                        any_piece = any_piece or is_piece
+        # anagram fodder whose cut letters sit in one piece only (BORSTAL: Bolts+are less E,
+        # "endlessly"; round 9, 5 of 5 sampled fine): the indicator is by that piece and the
+        # scramble hides the seam, so the inner deletion would say nothing more; not for "not half": the half
+        # is one piece's (azed-2517 31a SEAMANLIKE, round 12)
+        # round 18: also when the letters occur in several pieces (TAKE+RECEIPT less E, HEADWAY+SURRENDER
+        # less E; 5 of 6 judged fine): a scramble hides every seam, so only a piece the charade added counts
+        lone = in_fodder and not half
+        if seen and ((not named and in_piece and not seam and not in_function and not (heart and all_centred)
+                      and not lone) or whole_pieces or (end_piece and not lone) or any_piece):
+            return True
+    return False
 
 
 def container_inside_component(tree, answer=None):

@@ -13,7 +13,7 @@ from validate_shape_base import (
 )
 from validate_shape_ops import _stand_in_piece, anagram_edge_pieces, lone_abbreviation
 from validate_shape_folds import _lexicon_letters
-from validate_shape_inside import _SHARED_OK, _pair_adjacent
+from validate_shape_inside import _SHARED_OK, _pair_adjacent, scoping_indicators
 from validate_shape_order import moved_letters, _ind_adjacent, _own_word, _subtree_spans, pool_gaps
 
 ANA_SELECT_EDGE = "anagram holds a first/last-letter pick at the edge of its fodder that the answer shows outside the scramble"
@@ -807,12 +807,13 @@ def middle_sibling_leaf(tree):
 def del_one_piece(tree):
     """Deletions of a bare cut piece from a charade of 2+ plain leaves where the cut letters lie inside exactly
     one piece (r40 FN MELODRAMA del<no end>(MELODY + RAM, Y), AGAIN del<not entirely>(A + GANG, G); Paul ruling 1):
-    the deletion acts on that piece, del(MELODY, Y), inside the charade."""
+    the deletion acts on that piece, del(MELODY, Y), inside the charade. Not a deletion with no indicator word:
+    nothing in the clue puts its cut on one piece (scoping_indicators)."""
     n = 0
     for node in _walk(tree):
         ps = [p for p in node.get("parts") or [] if isinstance(p, dict)]
         if node.get("op") != "deletion" or node.get("unchecked") or len(ps) != 2 or ps[0].get("op") != "charade" \
-                or "op" in ps[1] or ps[1].get("words") or not ps[1].get("gives"):
+                or "op" in ps[1] or ps[1].get("words") or not ps[1].get("gives") or not scoping_indicators(node):
             continue
         pcs = [p for p in ps[0].get("parts") or [] if isinstance(p, dict)]
         if len(pcs) < 2 or any("op" in p or p.get("unchecked") for p in pcs):
@@ -1016,7 +1017,7 @@ def del_wraps_charade(tree, clue=None):
         if node.get("op") != "deletion" or node.get("unchecked") or len(ps) != 2 or ps[0].get("op") != "charade":
             continue
         pcs = [p for p in ps[0].get("parts") or [] if isinstance(p, dict)]
-        inds = [i for i in node.get("indicators") or [] if isinstance(i, dict) and str(i.get("text") or "")]
+        inds = scoping_indicators(node)
         if len(pcs) < 2 or len(inds) != 1 or any("op" in p or p.get("unchecked") for p in pcs):
             continue
         gs = [wordplay.letters(p.get("gives") or p.get("words")) for p in pcs]

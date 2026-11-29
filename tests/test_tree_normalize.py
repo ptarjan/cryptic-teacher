@@ -136,6 +136,35 @@ class TreeNormalize(unittest.TestCase):
             {"op": "reversal", "parts": [leaf("public transport", "TRAM")]}]}
         self.assertEqual(T.merge_reversals(tree, "MINIMART")[1], 0)
 
+    def test_a_deletion_with_no_indicator_keeps_its_written_scope(self):
+        # An extra-letter device takes its letter off the whole wordplay, the preamble its only
+        # instruction: nothing in the clue places the cut on one piece, so no rule moves it there,
+        # though the letters would fit either way (listener-3999 11a ARANEA, 28a RAIL).
+        clue, ans = "Horse close to endless spiders", "ARANEA"
+        tree = {"op": "deletion", "parts": [
+            {"op": "charade", "parts": [
+                leaf("Horse", "ARAB"),
+                {"op": "deletion", "indicators": [{"text": "endless"}], "parts": [leaf("close", "NEAR"), {"gives": "R"}]}]},
+            {"gives": "B"}]}
+        self.assertEqual(V.deletion_inside_component(tree, clue, ans), 0)
+        self.assertEqual(T.normalize(tree, clue, ans), (tree, []))
+        got = wordplay.translate({"wp": "del([Horse]ARAB + del<endless>([close]NEAR, R), B)"}, clue, ans)
+        self.assertEqual(cs.compact(got), "del(([Horse]ARAB + del<endless>([close]NEAR, R)), B)")
+        plain = {"op": "deletion", "parts": [{"op": "charade", "parts": [leaf("Horse", "ARAB"), leaf("close", "NEA")]},
+                                             {"gives": "B"}]}
+        self.assertEqual(V.del_one_piece(plain), 0)
+        self.assertEqual(V.deletion_inside_component(plain, clue, ans), 0)
+        rail = {"op": "deletion", "parts": [
+            {"op": "charade", "parts": [
+                {"op": "deletion", "indicators": [{"text": "headless"}], "parts": [leaf("Follows", "TRAIL"), {"gives": "T"}]},
+                {"gives": "S"}]},
+            {"gives": "S"}]}
+        self.assertEqual(V.deletion_inside_component(rail, "Follows headless bird", "RAIL"), 0)
+        # the same cut with an indicator word still sinks onto the piece it sits by
+        said = copy.deepcopy(plain)
+        said["indicators"] = [{"text": "endless"}]
+        self.assertEqual(V.del_one_piece(said), 1)
+
     def test_no_rewrite_may_leave_a_one_part_charade(self):
         # telegraph-30789 9d TSETSE, times-29357 11a DOORKNOB: wordplay.arity wants 2+ parts in a charade
         tree = {"op": "charade", "indicators": [{"text": "twice"}], "parts": [

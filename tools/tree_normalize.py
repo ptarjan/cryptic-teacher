@@ -192,11 +192,16 @@ def sink_deletion(tree, clue, answer):
 
 
 def _sink_once(tree, clue, answer):
-    """The tree with one flagged deletion sunk into a piece, or None when none can be."""
+    """The tree with one flagged deletion sunk into a piece, or None when none can be. Only a deletion
+    the validator's deletionInside counts itself moves: the rest keep the scope they are written with."""
+    fodder = {id(p) for a, _ in _walk(tree) if a.get("op") == "anagram" for p in a.get("parts") or []}
     for node, _parent in list(_walk(tree)):
         parts = node.get("parts") or []
         if node.get("op") != "deletion" or node.get("unchecked") or len(parts) < 2 \
                 or not all(isinstance(p, dict) for p in parts) or not _sinkable_charade(parts[0]):
+            continue
+        whole = wordplay.letters(answer) if answer and node is tree else None
+        if not V.deletion_inside_node(node, clue, whole, id(node) in fodder):
             continue
         comps, cuts = parts[0]["parts"], parts[1:]
         before = V.deletion_inside_component(tree, clue, answer)
