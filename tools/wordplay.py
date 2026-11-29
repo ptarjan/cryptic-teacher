@@ -2272,7 +2272,9 @@ def _check_ops(node, got):
 
 
 def _fold(text):
-    return " ".join(re.findall(r"\w+", text.lower()))
+    """Words only, lower case, accents off: 'T-shirts' -> 't shirts', 'ciné' -> 'cine'."""
+    plain = "".join(c for c in unicodedata.normalize("NFKD", text.lower()) if not unicodedata.combining(c))
+    return " ".join(re.findall(r"\w+", plain))
 
 
 def _rekey(notes, tree):
@@ -2280,7 +2282,8 @@ def _rekey(notes, tree):
     note's key apart from case, punctuation and spacing, or (when exactly one
     span qualifies) contain it or are contained in it. Those keys name the span
     plainly and the run was only sent back to retype them (172 of the
-    'name no span' refusals in 48h). Anything ambiguous stays refused."""
+    'name no span' refusals in 48h). A key that is one span's letters run together
+    ('TSHIRTS' for [T-shirts]) lands on it too. Anything ambiguous stays refused."""
     for key in list(notes):
         want = _fold(re.sub(r"#\d+$", "", key))
         if not want:
@@ -2291,6 +2294,9 @@ def _rekey(notes, tree):
                 or (len(_fold(x[0][x[1]]).split()) > 1 and f" {_fold(x[0][x[1]])} " in f" {want} ")]
         if len(same) == 1 or (not same and len(near) == 1):
             (same or near)[0][0]["note"] = notes.pop(key)
+        elif not same and not near and len(squashed := [x for x in free if _fold(x[0][x[1]]).replace(" ", "")
+                                                        == want.replace(" ", "")]) == 1:
+            squashed[0][0]["note"] = notes.pop(key)  # 'TSHIRTS' for [T-shirts]: its letters run together
         elif not same:  # no one span names it: spans that together spell it may
             _rekey_parts(notes, key, want, free)
             if key in notes:

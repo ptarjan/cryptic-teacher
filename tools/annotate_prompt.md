@@ -136,6 +136,7 @@ note is the commonest first-check failure. Only a leaf that is its own letters (
 goes without, and a pick under first/last/alt/hid needs a note on its indicator only. A
 definition gets one only where it disagrees with the answer in number or part of speech;
 in a double definition each definition's note says what that sense means.
+A note keyed by a word `wp` does not write (a joining "with", "by", "company") is refused, and the leaf it was meant for is left with no note: write the note under that leaf's own words.
 
 **Special clue kinds.**
 - **Double definition**: two `def`s and no `wp`.

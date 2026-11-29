@@ -285,6 +285,12 @@ got, left = rekeyed("[cheer]CHEER + [leader]LEADER + [cheer#2]X", "cheer leader 
 check("a run-together key with a repeated span stays refused", left == ["cheerleader"], got)
 got, left = rekeyed("[to replace]X + [lost in]Y", "to replace lost in", {"to replace ... lost in": "n"})
 check("an ellipsis key naming two free spans lands on both", not left and [n for _, n in got] == ["n", "n"], got)
+got, left = rekeyed("[T-shirts]T + [x]X", "T-shirts x", {"TSHIRTS": "n"})
+check("a key that is one span's letters run together lands on it", got[0] == ("T-shirts", "n") and not left, got)
+got, left = rekeyed("[it ciné art]X + [y]Y", "it ciné art y", {"ITCINEART": "n"})
+check("a run-together key ignores accents", got[0] == ("it ciné art", "n") and not left, got)
+got, left = rekeyed("[a b]X + [a-b]Y", "a b a-b", {"AB": "n"})
+check("a run-together key matching two spans stays refused", left == ["AB"], got)
 tree = w.parse("[low]MOO + last<end of>([candle]) + [morning]AM", "low end of candle morning")
 check("a pick's leaf is owed no note", [s[k] for s, k in w._spans_owed_a_note(tree)] == ["low", "end of", "morning"],
       w._spans_owed_a_note(tree))
