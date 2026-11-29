@@ -1096,16 +1096,17 @@
       // it names a single type, so pairing its words with operations would guess.
       const ops = ann.fromBlog ? [] : indicatorOps(t, ann.blocks || []);
       const marks = inds.map((i) => `<mark class="ind">${escClue(i.text)}</mark>`).join(LIST_SEP);
-      // What is only true of THIS clue comes first: an indicator's `note` says
-      // why these words signal their mechanism here, and failing that its `for`
-      // names the operation it asks for. Where every indicator has one of the
-      // two, the rung is that list and nothing else. The type-derived sentences
-      // below are the same on every clue of a type and describe the type, not
-      // the indicators, so they are said only when the indicators themselves
-      // cannot be.
+      // The rung says what each indicator DOES, from its `for` (the operation it
+      // asks for) and nothing the model wrote. An indicator's own `note` explains
+      // why these words signal it by naming the word it acts on or what that word
+      // means, and one hint buys one unit: that is the pieces' to give. It is
+      // shown with the step-by-step (wordplaySteps), once the pieces are out. The
+      // type-derived sentences below are the same on every clue of a type, so they
+      // are said only when an indicator has no operation of its own.
       const said = (i) => {
         const op = INDICATOR_OPS.find(([o]) => o === i.for);
-        return i.note || (op ? `tells you to ${op[1]}` : "");
+        return op ? `tells you to ${op[1]}`
+          : i.for === "charade" ? "tells you how the pieces join, and in which order" : "";
       };
       const written = inds.filter(said);
       const noteList = `<ul class="ind-notes">${written.map((i) =>

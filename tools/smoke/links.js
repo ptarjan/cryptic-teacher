@@ -732,12 +732,11 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
       extra.map(([n, where]) => `${JSON.stringify(n)} — ${where}`).join("; "));
   }
 
-  // --- the indicator rung says why THAT word indicates ---
-  // Without it the rung names the words and then gives the sentence it gives
-  // every anagram in the corpus. An indicator's `note` is the part that is
-  // only true of this clue, so it has to be on the screen the moment it
-  // exists in the file; a field that is written and never rendered is worse than
-  // no field, because the backlog says the work is done.
+  // --- the indicator rung says what the words do, never which word they act on ---
+  // An indicator's `note` says why these words signal their operation here, and
+  // names the word it acts on or what that word means: a later hint's unit. The
+  // rung is built from the indicator's `for` alone; the note waits for the
+  // step-by-step, where the pieces are already out.
   {
     const noted = [];
     for (const id of Object.keys(puzzles).sort()) {
@@ -757,9 +756,9 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
       takeRung(btn);
       const html = registry["hint-body"].innerHTML;
       for (const { text: ind, note } of s.n) {
-        assert(html.includes(note.replace(/&/g, "&amp;").replace(/'/g, "&#39;")),
-          `${s.id} ${entryId(s.e)}: the note for ${JSON.stringify(ind)} never reaches the ` +
-          `indicators rung: ` + html);
+        assert(!html.includes(note.replace(/&/g, "&amp;").replace(/'/g, "&#39;")),
+          `${s.id} ${entryId(s.e)}: the note for ${JSON.stringify(ind)} reached the ` +
+          `indicators rung, which says what the words do and not which word they act on: ` + html);
       }
       // And when every indicator is explained, the explanations are the whole
       // rung. Structural rather than a list of banned phrases, so a new piece of
@@ -771,7 +770,7 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
       // solver takes to the next clue. It adds no text until tapped, and a tap
       // on it opens the rule with its lesson link.
       const inds = (s.e.annotation.indicators || []);
-      if (inds.length && inds.every((i) => i.note)) {
+      if (inds.length && inds.every((i) => i.for && i.for !== "reverse_clue")) {
         const rungOf = (h) => (h.split(/<div [^>]*class="hint-step"[^>]*>/)
           .find((sec) => sec.includes("Spot the indicator words")) || "")
           .replace(/<\/div>[\s\S]*$/, "");
@@ -797,8 +796,8 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
         const rest = rung
           .replace(/<span class="step-label">[^<]*<\/span>/, "")
           .replace(/<ul class="ind-notes">[\s\S]*?<\/ul>/, "").trim();
-        assert(!rest, `${s.id} ${entryId(s.e)}: every indicator has a note, so the rung ` +
-          `should be those notes and nothing else — also found: ` + rest);
+        assert(!rest, `${s.id} ${entryId(s.e)}: every indicator has an operation, so the rung ` +
+          `should be those sentences and nothing else — also found: ` + rest);
       }
     }
   }
