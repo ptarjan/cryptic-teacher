@@ -320,9 +320,8 @@
     });
     // mobile soft keyboards often only fire `input`
     $("kbd").addEventListener("input", (ev) => {
-      const v = squareChars(ev.target.value);
-      if (v) typeLetter(v[v.length - 1]);
-      ev.target.value = "";
+      // Value is deliberately kept (see softKeyInput in app-play.js).
+      softKeyInput(ev, (c) => { const v = squareChars(c); if (v) typeLetter(v[v.length - 1]); }, backspace);
     });
 
     // The anagram ring's own hidden input, wired once here rather than inside
@@ -339,9 +338,7 @@
     // Same mobile fallback as #kbd: some on-screen keyboards report every key
     // as "Unidentified" and only the resulting `input` event is trustworthy.
     $("ana-kbd").addEventListener("input", (ev) => {
-      const v = letterOf(ev.target.value);
-      if (v) addRingLetter(v[v.length - 1]);
-      ev.target.value = "";
+      softKeyInput(ev, (c) => { const v = letterOf(c); if (v) addRingLetter(v[v.length - 1]); }, ringBackspace);
     });
     // Losing focus has to redraw too, or the outline wheelHTML() drew off
     // activeElement would sit there until some unrelated render happened to

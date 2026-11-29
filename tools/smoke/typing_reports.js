@@ -37,9 +37,11 @@ const { assert, clueText, confirmArmed, entryId, isAsking, panelHTML, pickerRowF
       `typing ${first.solution} solves ${entryId(first)}: digits go into the grid`);
     // A soft keyboard that only fires `input`: digits kept, a letter dropped.
     reg["clue-" + entryId(second)].listeners.click[0]();
+    // The value is never cleared, so it accumulates as a real keyboard's does.
+    reg["kbd"].value = "";
     second.solution.split("").forEach((c) => {
-      reg["kbd"].value = "x" + c;
-      reg["kbd"].listeners.input[0]({ target: reg["kbd"] });
+      reg["kbd"].value += "x" + c;
+      reg["kbd"].listeners.input[0]({ target: reg["kbd"], inputType: "insertText", data: "x" + c });
     });
     assert(cellsOf(second).every((c) => c.classList.contains("solved-flash")),
       `the soft keyboard's digits solve ${entryId(second)}`);

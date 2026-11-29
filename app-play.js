@@ -507,9 +507,23 @@
   }
 
   function focusKbd() {
-    const kbd = $("kbd");
-    kbd.value = "";
-    focusHidden(kbd);
+    focusHidden($("kbd"));
+  }
+  // WHY THE HIDDEN INPUTS' VALUE IS NEVER CLEARED WHILE THEY HAVE FOCUS: iOS
+  // applies autocapitalize="characters" only until a script writes to the value
+  // of a focused input (WebKit bug 220430); after that the soft keyboard falls
+  // back to lowercase. So the inputs keep what was typed, and each `input`
+  // event is read as the change since the last one (softKeyInput). The value
+  // is reset only when focus is given, where nothing is being typed yet.
+  const softSeen = new WeakMap();
+  function softKeyInput(ev, onChar, onBackspace) {
+    const el = ev.target, v = el.value, seen = softSeen.get(el) || "";
+    softSeen.set(el, v);
+    if ((ev.inputType || "").startsWith("delete")) { onBackspace(); return; }
+    // Appended text is the new letters; anything else (autocorrect rewriting
+    // the value) is whatever the event says was inserted.
+    const added = v.length > seen.length && v.startsWith(seen) ? v.slice(seen.length) : (ev.data || v);
+    Array.from(added).forEach(onChar);
   }
   // The hidden inputs are focused at the top of the band you can see, because
   // iOS scrolls the focused element clear of the keyboard as the keys come up,
@@ -520,6 +534,7 @@
   function focusHidden(el) {
     const vv = window.visualViewport;
     el.style.top = ((vv && vv.offsetTop) || 0) + "px";
+    if (document.activeElement !== el) { el.value = ""; softSeen.set(el, ""); }
     el.focus({ preventScroll: true });
   }
 
