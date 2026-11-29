@@ -3,7 +3,7 @@ import importlib.util
 import unittest
 from pathlib import Path
 
-import _path  # noqa: F401  (puzzles tools/ on sys.path)
+import _path  # puts tools/ on sys.path
 
 PATH = Path(__file__).resolve().parent.parent / "tools" / "reasons" / "20261128_2359_order_blocker_gone.py"
 spec = importlib.util.spec_from_file_location("order_blocker_gone", PATH)
