@@ -111,7 +111,9 @@ assert(/case\s+"\$t"\s+in\s+\*\.sh\)\s*run=bash/.test(body) && /\*\.py\)\s*run=p
 // calling it.
 assert(/node\s+tools\/ci_shards\.js/.test(body),
   "tests.yml still pipes its glob list through tools/ci_shards.js to pick a shard");
-const shardList = body.match(/^\s*shard:\s*\[([^\]]*)\]/m);
+// The corpus tier's matrix: the `test` job, not the fast or pages jobs' own.
+const testJob = body.slice(body.search(/^ {2}test:$/m));
+const shardList = testJob.match(/^\s*shard:\s*\[([^\]]*)\]/m);
 assert(shardList, "tests.yml still declares its shards as `shard: [0, 1, ...]` in the test job's matrix");
 const shardIds = shardList ? shardList[1].split(",").map((s) => s.trim()).filter(Boolean) : [];
 assert(shardIds.length >= 2,

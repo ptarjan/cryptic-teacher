@@ -1,0 +1,7 @@
+# The fast tier: scripts that run on fixtures alone, with no puzzles/ in the
+# checkout (tests.yml's `fast` job). One path per line. A script listed here
+# that needs the corpus, the index or the pages fails that job; a script not
+# listed runs in the corpus tier. Find candidates with the workflow's
+# tier_probe input, which runs every script without the corpus and lists the
+# ones that pass.
+tests/test_first_issue.sh
