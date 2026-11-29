@@ -768,17 +768,44 @@
      }
     ],
     "wordplay": {
-     "op": "cryptic",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in tells us one piece sits inside the other, the part placed within the rearranged letters"
+      }
+     ],
      "parts": [
       {
-       "words": "Who'd have role in alternative energy?",
-       "at": 0,
-       "note": "a political group campaigning for renewable power would want a hand in such policy"
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "alternative",
+         "at": 19,
+         "note": "alternative suggests a different version, so the letters of energy are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "energy",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "role",
+       "at": 11,
+       "gives": "PART",
+       "note": "a role is a part an actor plays"
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "definitionFit": "This environmentalist political party champions renewables, so it would want a role in alternative energy."
+     "surface": "A question about who would want a hand in renewable power.",
+     "walkthrough": "'Who'd have' looks like a mere question opener; read whole, the clue also describes the party, since a green group would want a say in renewable power.",
+     "definitionFit": "This environmentalist political party campaigns for renewable power, so it is the group that would want a hand in such policy."
     },
     "features": {
      "answerInScene": true,
