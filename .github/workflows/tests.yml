@@ -380,9 +380,9 @@ jobs:
       # next push supersedes it. The wall clock is what is optimised here, not
       # spare runners; the shard splitter balances the shards by measured cost
       # so that they finish together.
-      max-parallel: 10
+      max-parallel: 8
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     # A run that stops making progress otherwise sits on GitHub's 6h default,
     # holding a red check over every commit behind it. A shard is setup and
     # the index (~2 minutes), the page build when it holds a page reader
