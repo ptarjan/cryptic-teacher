@@ -238,8 +238,9 @@ jobs:
           fi
           node tools/ci_shards.js "$SHARD" "$SHARDS" < "$RUNNER_TEMP/list" > "$RUNNER_TEMP/mine"
           # A manifest shorter than the shard count leaves some shards nothing
-          # to run; that is said, not passed over in silence.
-          if [ ! -s "$RUNNER_TEMP/mine" ] && [ "$(wc -l < "$RUNNER_TEMP/list")" -lt "$SHARDS" ]; then
+          # to run (the splitter prints an empty line for such a shard, so the test is for
+          # a script, not for a non-empty file); that is said, not passed over in silence.
+          if ! grep -q . "$RUNNER_TEMP/mine" && [ "$(grep -c . "$RUNNER_TEMP/list")" -lt "$SHARDS" ]; then
             echo "tests/fast_tier.txt lists fewer scripts than there are fast shards: shard $SHARD has none"
             exit 0
           fi
