@@ -24,7 +24,7 @@ before the cutoff. Its scan is stale: scanned again once, then read."""
 from fix_reasons import Reason
 
 TEXT = "Gale FT page with no title found, the day before's solution heading in its whole-page reads numbering the puzzle since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-29T13:25:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def rescan(row):
