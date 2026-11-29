@@ -374,8 +374,16 @@ def tree_extra(ann, entry):
     tree's outermost step is a deletion of one letter from a built word, and
     what is left is the answer. Evaluating the tree (not counting the blocks)
     keeps a substitution's swapped-out piece, itself a block, from reading as
-    a letter the answer lacks."""
+    a letter the answer lacks. An anagram that is the whole tree scrambles
+    the letters a deletion leaves, and a letter comes off a scramble the same
+    as off its fodder, so a deletion that is its one fodder counts as
+    outermost, its letters read in any order: ana(del(POLOIA, I)) is PAOLO
+    with the extra I."""
     tree = ann.get("wordplay")
+    scrambled = False
+    if isinstance(tree, dict) and tree.get("op") == "anagram" and not tree.get("unchecked"):
+        fodder = tree.get("parts") or []
+        tree, scrambled = (fodder[0] if len(fodder) == 1 else None), True
     if not isinstance(tree, dict) or tree.get("op") != "deletion":
         return None
     import wordplay
@@ -389,6 +397,11 @@ def tree_extra(ann, entry):
     except (wordplay.WordplayError, wordplay._NeedTarget):
         return None
     gone = next(iter(removed))
+    if scrambled:
+        left = sorted(want)
+        if any(len(b) == len(want) + 1 and gone in b and sorted(b.replace(gone, "", 1)) == left for b in built):
+            return "extra", gone
+        return None
     if any(len(b) == len(want) + 1 and want in {b[:k] + b[k + 1:] for k in range(len(b))}
            for b in built):
         return "extra", gone

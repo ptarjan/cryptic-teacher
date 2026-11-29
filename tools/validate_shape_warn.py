@@ -404,7 +404,7 @@ def shape_warnings(tag, ann, clue=None, answer=None):
             (lambda: initials_in_leaf(tree), INITIALS_IN_LEAF, "the pick is first<indicator> over those words"),
             (lambda: half_in_leaf(tree), HALF_IN_LEAF, "keep half the word with a halving selection"),
             (lambda: select_ind_ends_leaf(tree), SELECT_IND_ENDS_LEAF, "the leaf holds only the words that give its letters"),
-            (lambda: nested_same_op(tree), NESTED_SAME_OP, "one indicator, one multi-part op"),
+            (lambda: nested_same_op(tree, ann), NESTED_SAME_OP, "one indicator, one multi-part op"),
             (lambda: middle_sibling_leaf(tree), MIDDLE_SIBLING_LEAF, "one middle indicator over the list is one multi-part op"),
             (lambda: del_one_piece(tree), DEL_ONE_PIECE, "put the deletion on the piece it cuts, inside the charade"),
             (lambda: ana_is_move(tree, answer), ANA_IS_MOVE, "write move<indicator>(fodder, MOVED)"),

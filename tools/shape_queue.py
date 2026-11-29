@@ -542,7 +542,7 @@ def _validator_rules():
             "hiddenIndAbove": lambda t, a, c: V.hidden_ind_above(t),
             "deletionNoCut": lambda t, a, c: V.deletion_no_cut(t),
             "initialsInLeaf": lambda t, a, c: V.initials_in_leaf(t),
-            "nestedSameOp": lambda t, a, c: V.nested_same_op(t),
+            "nestedSameOp": lambda t, a, c: V.nested_same_op(t, a),
             "middleSiblingLeaf": lambda t, a, c: V.middle_sibling_leaf(t),
             "delOnePiece": lambda t, a, c: V.del_one_piece(t),
             "anaIsMove": lambda t, a, c: V.ana_is_move(t, a),

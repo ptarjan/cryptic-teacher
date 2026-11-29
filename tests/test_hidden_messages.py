@@ -120,6 +120,24 @@ trestle = entry(6, "down", "Struggled time for women's support", "TRESTLE",
                 {"kind": "extra", "letter": "D"})
 check("substitution then extra letter dropped", False, hm.letter_problems(seen(trestle), trestle))
 check("trestle reads as extra D", True, hm.entry_letter(seen(trestle), trestle) == ("extra", "D") or [])
+# listener-3999 26d PAOLO: the extra I comes off the letters an anagram scrambles, a deletion under it
+# beside the clue's own N cut; the anagram does not hide it, and the two cuts stay two ops.
+paolo_tree = {"op": "anagram", "indicators": [{"text": "Arrangement"}], "parts": [
+    {"op": "deletion", "parts": [
+        {"op": "deletion", "indicators": [{"text": "after striking"}],
+         "parts": [{"words": "Polonia", "gives": "POLONIA"}, {"words": "new", "gives": "N"}]},
+        {"gives": "I"}]}]}
+paolo = entry(7, "down", "Arrangement for Polonia after striking new coin", "PAOLO", paolo_tree,
+              {"kind": "extra", "letter": "I"})
+check("an extra letter cut under an anagram reads as extra I", True,
+      hm.tree_extra(paolo["annotation"], paolo) == ("extra", "I") or [])
+check("the preamble's cut is no second half of the N cut", True,
+      (v.nested_same_op(paolo_tree), v.nested_same_op(paolo_tree, paolo["annotation"])) == (1, 0) or [])
+check("nor an op with no indicator", False, v.unindicated_ops(paolo_tree, paolo["annotation"]))
+unscrambled = copy.deepcopy(paolo)
+unscrambled["annotation"]["wordplay"] = paolo_tree["parts"][0]["parts"][0]
+check("a deletion that leaves no anagram of the answer gives no extra letter", False,
+      hm.tree_extra(unscrambled["annotation"], unscrambled))
 check("schema refuses an unknown kind", True,
       puzzle_schema.validate(puzzle_schema.order(puzzle(entries(), [{**MSG[0], "kind": "swapped"}]))))
 

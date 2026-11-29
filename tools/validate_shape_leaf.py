@@ -11,7 +11,7 @@ import wordplay
 from validate_shape_base import (
     _walk, _OP_LEXICON, indicator_role_key, _role_counts, _known_pair, _owner_type, CUT_WORDS,
 )
-from validate_shape_ops import _stand_in_piece, anagram_edge_pieces, lone_abbreviation
+from validate_shape_ops import _stand_in_piece, anagram_edge_pieces, lone_abbreviation, preamble_ops
 from validate_shape_folds import _lexicon_letters
 from validate_shape_inside import _SHARED_OK, _pair_adjacent, scoping_indicators
 from validate_shape_order import moved_letters, _ind_adjacent, _own_word, _subtree_spans, pool_gaps
@@ -767,17 +767,23 @@ _MOVE_IND = re.compile(r"\b(?:mov\w*|up|down|forwards?|backwards?|back|rais\w*|l
 _NEST_KINDS = frozenset({"deletion", "container", "reversal", "first", "last", "middle", "outer"})
 
 
-def nested_same_op(tree):
+def nested_same_op(tree, ann=None):
     """Deletions, containers, reversals or picks directly inside an op of the same kind where one of the two has
     no indicator (r40 FN: del<>(del<lacking>(UNRECOGNISABLE, GLOBE), BLE), container<kept in>(container<>(FILE, D+D), D)):
-    one indicator is one op, so the two are one multi-part op."""
+    one indicator is one op, so the two are one multi-part op. The op the preamble signals (preamble_ops, given
+    the annotation `ann`) has its indicator: an extra-letter deletion around a clue's own deletion is two ops."""
+    signed = preamble_ops(tree, ann)
+
+    def said(x):
+        return bool(x.get("indicators")) or id(x) in signed
+
     n = 0
     for node in _walk(tree):
         if node.get("op") not in _NEST_KINDS or node.get("unchecked"):
             continue
         for p in node.get("parts") or []:
             if isinstance(p, dict) and p.get("op") == node["op"] and not p.get("unchecked") \
-                    and bool(p.get("indicators")) != bool(node.get("indicators")):
+                    and said(p) != said(node):
                 n += 1
     return n
 
