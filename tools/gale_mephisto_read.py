@@ -290,7 +290,7 @@ ANCHOR_FIX = 2
 #: 1974 Sundays (01-13, 01-27, 02-10: -117 to -120), 1978-03-26 and 04-02 (-128/-130), the strike's 50 (1978-12-03 to
 #: 1979-11-11: -130 to -180, so 1979-11-18 is 1012 + 1 = 1013). NOT bridged, for want of one count: 1976-02-01 to
 #: 1978-01-08 (eight Sundays missing, seven falls: which one is only a gap in the list is unknown, 89 pages print no
-#: number; ANCHOR_FIX 2: 1977-02-13..06-19 at -126, the stretch whose first, middle and last own titles ("MEPHISTO No. 923 Across", 930, 941) three readers each
+#: number; FALL_FIX 1 (fall_number): 1977-06-26..12-11 (-126: no Sunday missing, the two missing after it carry the two falls to -128) and 1979-12-30..1980-03-16 (-180 at both ends) are numbered from the anchors either side; ANCHOR_FIX 2: 1977-02-13..06-19 at -126, the stretch whose first, middle and last own titles ("MEPHISTO No. 923 Across", 930, 941) three readers each
 #: (the page-sized OCR and the title line cut out at 3x by the fine-tuned and the stock model) spell at -126, no page in it (or before the next fall) printing
 #: a number above that offset, and no Sunday missing from the list inside it), 1979-12-23 to 1980-03-23 (-180 or -181: the page of 1980-03-23 and the pages after it disagree by one). ANSWERS_FIX: 1980-03-23's -180 holds to 1981-04-19 (34 pages' entry forms "Solutions addressed to Mephisto Crossword N" give -180, one -181; the -181 was each page's title over LAST week's answers), the offset falling over the Sunday 1981-04-26 the list lacks.
 ANCHOR_BRIDGES = (
@@ -345,6 +345,98 @@ def bracket_number(day, anchors=None):
     if run_offset(day) not in (None, before[0][1]):
         return None
     return week(day) + before[0][1]
+
+
+#: Bumped when fall_number numbers pages: tools/data/mephisto_falls.json names the refused pages it now numbers,
+#: read again once (a committed list nothing writes: the pages fall_number gives a number with the fix on).
+FALL_FIX = 1
+FALL_FILE = ROOT / "tools" / "data" / "mephisto_falls.json"
+_FALL = {}
+
+
+def fall_names():
+    """The bare GALE_*.pdf names whose number FALL_FIX gives (a committed list nothing writes)."""
+    if "names" not in _FALL:
+        try:
+            _FALL["names"] = frozenset(json.loads(FALL_FILE.read_text()))
+        except (OSError, ValueError):
+            _FALL["names"] = frozenset()
+    return _FALL["names"]
+
+
+def sunday_anchors():
+    """[(Sunday, offset)] sorted: the OFFSET_RUNS, RUN_BRIDGES and ANCHOR_BRIDGES ends (a first date moved on to the
+    next Sunday, a last date back to the one before: the Sundays the offset is measured at) and the filed series'
+    anchors (ANCHORS_FILE)."""
+    if "sundays" not in _FALL:
+        out = {}
+        for a, b, o in (*OFFSET_RUNS, *RUN_BRIDGES, *ANCHOR_BRIDGES):
+            first = datetime.date.fromisoformat(a)
+            last = datetime.date.fromisoformat(b)
+            first += datetime.timedelta(days=(6 - first.weekday()) % 7)
+            last -= datetime.timedelta(days=(last.weekday() + 1) % 7)
+            for d in (first, last):
+                if d.weekday() == 6 and out.setdefault(d, o) != o:
+                    out[d] = None
+        try:
+            for a, o in json.loads(ANCHORS_FILE.read_text()):
+                d = datetime.date.fromisoformat(a)
+                if out.setdefault(d, o) != o:
+                    out[d] = None
+        except (OSError, ValueError):
+            pass
+        _FALL["sundays"] = sorted((d, o) for d, o in out.items() if o is not None)
+    return _FALL["sundays"]
+
+
+def fall_number(day, anchors=None, listed=None):
+    """The number of the Sunday `day` from the anchors either side of it when the Gale list's missing Sundays between
+    them account for every fall of the offset. The offset (number less the week count) only falls, and only over a
+    Sunday with no Mephisto, which the list then lacks (a list that lacks one more is a gap in it). So when the
+    nearest anchor before `day` and the nearest after it hold one offset none fell between them, and when they differ
+    by exactly as many as the list lacks Sundays between them every missing Sunday is a fall: `day` is the weekly count
+    at the anchor's offset less the Sundays missing between the anchor and it. A stretch with more missing Sundays than
+    falls (1976-02..1977-02: six missing, five falls) says nothing of where the extra one is a gap: None. Not given
+    for a Sunday an offset run holds at another offset, or one the list itself lacks."""
+    if anchors is None:
+        anchors = sunday_anchors()
+    if listed is None:
+        listed = frozenset(docs_index()[0].values())
+    if day in anchors_days(anchors) or not anchors or day.weekday() != 6:
+        return None
+    before = [a for a in anchors if a[0] < day][-1:]
+    after = [a for a in anchors if a[0] > day][:1]
+    if not before or not after:
+        return None
+    (d0, o0), (d1, o1) = before[0], after[0]
+    if o0 < o1:
+        return None
+    missing = [d0 + datetime.timedelta(weeks=k) for k in range(1, (d1 - d0).days // 7)]
+    missing = [m for m in missing if m not in listed]
+    if o0 - o1 not in (0, len(missing)):
+        return None
+    o = o0 - sum(1 for m in missing if m < day) if o0 != o1 else o0
+    if day not in listed or run_offset(day) not in (None, o):
+        return None
+    return week(day) + o
+
+
+def fall_checked(day, text):
+    """fall_number of `day` when the page's printed numbers (any inside RUN_RANGE) all sit at its offset or one or two
+    below it (as run_number asks of a run's page), else None."""
+    n = fall_number(day)
+    if n is None:
+        return None
+    o = n - week(day)
+    seen = {m - week(day) for m in printed_numbers(text)}
+    seen = {x for x in seen if RUN_RANGE[0] <= x <= RUN_RANGE[1]}
+    if seen and (not any(x - o in RUN_NEAR for x in seen) or any(abs(x - o) <= RUN_AMBIGUOUS and x - o not in RUN_NEAR for x in seen)):
+        return None
+    return n
+
+
+def anchors_days(anchors):
+    return {a[0] for a in anchors}
 
 
 def run_offset(day):
@@ -521,7 +613,10 @@ def number_of(cited, text, doc=None, near=()):
         if n:
             return n, "offset run"
         n = bracket_number(day)
-        return (n, "filed bracket") if n else (None, None)
+        if not n:
+            n = fall_checked(day, text)
+            return (n, "missing Sundays") if n else (None, None)
+        return n, "filed bracket"
     if checked(cited[0], day):
         return cited[0], "citation"
     for m in TITLE_NUMBER.finditer(text or ""):
@@ -810,6 +905,9 @@ def read_done(row, done=None):
         return False
     if row and row.get("bracketFix", 0) < BRACKET_FIX and row.get("file") in bracket_names():
         # Refused for want of a number the filed series' bracket gives (BRACKET_FIX 1): only the pages it numbers.
+        return False
+    if row and row.get("fallFix", 0) < FALL_FIX and row.get("file") in fall_names():
+        # Refused for want of a number the missing Sundays between two anchors give (FALL_FIX 1): only the pages it numbers.
         return False
     if row and row.get("wideRefit", 0) < WIDE_REFIT and row.get("file") in wide_refit_names():
         # Refused "grid unread" with the lattice a cell or two off along the page (WIDE_REFIT 1): only the pages the fix reads.
@@ -3386,7 +3484,8 @@ def page_read(path, store=STORE, asker=None, _grid=None):
     when = dates.get(docid.group(0)) if docid else None
     own = next((n for d, n in titled if d == when), None) if when else None
     doc = (when, own) if when else None
-    if day < COUNT_FROM and not (doc and docs_number(*doc, titled)) and not offset_bounds(day, titled):
+    if day < COUNT_FROM and not (doc and docs_number(*doc, titled)) and not offset_bounds(day, titled) \
+            and not fall_number(day):
         # Before 1995 a titled neighbour sets the number, or the page's own printed one inside the neighbours'
         # offsets: with no titled page on one side there is nothing to check a printed number against.
         verdict.update(refused=UNNUMBERED, date=day.isoformat())
@@ -3547,7 +3646,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP}, store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP}, store)
     print(json.dumps(verdict))
     return "read"
 

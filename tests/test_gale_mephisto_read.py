@@ -433,5 +433,17 @@ check("a bracket page read at BRACKET_FIX is not due again", True,
       gm.read_done({"file": sorted(gm.bracket_names())[0], "refused": gm.UNNUMBERED, "version": gm.VERSION, "numberFix": gm.NUMBER_FIX,
                     "bracketFix": gm.BRACKET_FIX, "date": "1976-02-22"}))
 
+_fa = [(D(1977, 6, 19), -126), (D(1978, 1, 1), -128)]
+_fl = frozenset(D(1977, 6, 19) + datetime.timedelta(weeks=k) for k in range(0, 28)) - {D(1977, 12, 18), D(1977, 12, 25)}
+check("falls equal to the Sundays missing between two anchors number the weeks before the first missing one", gm.week(D(1977, 7, 3)) - 126,
+      gm.fall_number(D(1977, 7, 3), _fa, _fl))
+check("a gap with more Sundays missing than falls numbers nothing", None, gm.fall_number(D(1977, 7, 3), _fa, _fl - {D(1977, 8, 14)}))
+check("a Sunday the list lacks is not numbered", None, gm.fall_number(D(1977, 12, 18), _fa, _fl))
+check("anchors at one offset number the Sundays between whatever is missing", gm.week(D(1980, 1, 13)) - 180,
+      gm.fall_number(D(1980, 1, 13), [(D(1979, 12, 16), -180), (D(1980, 3, 23), -180)], frozenset({D(1980, 1, 13)})))
+check("every fall name is a page the falls number", True, all(gm.fall_names()) and len(gm.fall_names()) == len(json.loads(gm.FALL_FILE.read_text())))
+check("a fall page read before FALL_FIX is due", False,
+      gm.read_done({"file": sorted(gm.fall_names())[0], "refused": gm.UNNUMBERED, "version": gm.VERSION, "numberFix": gm.NUMBER_FIX}))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
