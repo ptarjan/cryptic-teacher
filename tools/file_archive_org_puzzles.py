@@ -3298,7 +3298,7 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
                 # a clue's carried tail, and the gap to the first numbered clue ended the column there: no clue read.
                 kept, last = [], None
             if FT_STRAY_HEAD and right and len(kept) == 1 and last is not None and line[0] - last > gap \
-                    and not clue_text.heading_of(kept[0][4]) and not stops(line[4]) and line[4] != NOTICE \
+                    and not clue_text.heading_of(kept[0][4]) and not NUMBERED_LINE.match(kept[0][4]) and not stops(line[4]) and line[4] != NOTICE \
                     and (clue_text.heading_of(line[4]) or NUMBERED_LINE.match(line[4])):
                 # FT_STRAY_HEAD: one line of other print (the page's folio, a scrap of masthead) opening a column right of the
                 # grid, then white space over the column's own first line: the gap ended the column at that scrap and the
