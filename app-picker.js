@@ -98,6 +98,10 @@
       grid turn up often. About as hard as the Guardian, with a regular team
       of named setters — Phi, Quince, Eccles, Hippogryph — so if you like one,
       their habits are worth learning.`],
+    ipaper: ["i paper", `The i Paper's daily cryptic, Monday to Saturday, set by
+      the Independent's former team of setters after that paper's cryptic ended.
+      The same adventurous streak: themes and messages hidden in the grid turn up
+      often, and it is about as hard.`],
     cyclops: ["cyclops", `Cyclops — Private Eye's cryptic, every two weeks, and the
       only one here that swears. The wordplay is strictly fair, but the clues read
       as jokes about whoever is in the news, so solving leans on the last two
