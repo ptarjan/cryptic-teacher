@@ -15,7 +15,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "Gale FT page whose clue column opened on a scrap of other print, the column read from its own first line since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-29T17:36:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

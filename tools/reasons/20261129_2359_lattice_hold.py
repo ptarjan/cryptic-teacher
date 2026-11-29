@@ -15,7 +15,7 @@ reason."""
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page refused 'not a grid' for a piece of its grid, the larger lattice grid holding that ink read since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-29T17:36:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
