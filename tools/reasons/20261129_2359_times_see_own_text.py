@@ -16,7 +16,7 @@ read before REREAD; a row an older, specific reason makes due keeps it."""
 from fix_reasons import Reason
 
 TEXT = "Gale Times page refused no reading parses at a clue number, its See clue's specks or own words, or a clue tail at a list's head, read since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-29T15:06:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
