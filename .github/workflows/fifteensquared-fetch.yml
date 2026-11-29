@@ -10,12 +10,16 @@
 # for comments, stays manual; the derived azed/ ft/ independent/ folders are the local
 # filers' and never come here):
 #   * restored from actions/cache; when that is empty (first run, or evicted) it is seeded
-#     from the draft release asset fifteensquared-seed.tgz of ci-cache-seeds (made once from the media
-#     copy; a draft is not public, and raw cache contents never go in the repo);
+#     from the draft release asset fifteensquared-seed.tgz of ci-cache-seeds (first made from
+#     the media copy; a draft is not public, and raw cache contents never go in the repo),
+#     and a run that seeded brings that asset up to its cache (tools/refresh_seed.py), so
+#     the next eviction does not refetch and re-upload everything since an old seed;
 #   * saved again when the run fetched anything (older saves are deleted);
-#   * each run's NEW files go up as the artifact cache-fifteensquared-<run id>, kept 90
-#     days, which the home server's cache-sync unit (tools/cache_sync.py) lands on the media
-#     disk, recording each post in the SSD manifest the local readers use, and then deletes.
+#   * each run's new files, and the recent posts it fetched again because their blogger
+#     edited them, go up as the artifact cache-fifteensquared-<run id>, kept 90 days, which
+#     the home server's cache-sync unit (tools/cache_sync.py) lands on the media disk
+#     (an edited post as a version beside the disk's copy), recording each post in the SSD
+#     manifest the local readers use, and then deletes.
 # The runner has no manifest (tools/media_manifest.py), so it builds one from the restored
 # posts before it fetches; the build reads local files only.
 # The job fails (red) when the fetch fails, after the posts it did get are uploaded; a site
@@ -60,7 +64,7 @@ jobs:
         shell: bash
         run: |
           id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq \
-            '[.[] | select(.tag_name=="ci-cache-seeds")][0].assets[] | select(.name=="fifteensquared-seed.tgz") | .id')
+            '[[.[] | select(.tag_name=="ci-cache-seeds")][0].assets[] | select(.name=="fifteensquared-seed.tgz" or .name=="next-fifteensquared-seed.tgz")] | sort_by(.name != "fifteensquared-seed.tgz") | .[0].id // empty')
           [ -n "$id" ] || { echo "::warning::no seed asset; starting from an empty cache"; exit 0; }
           mkdir -p "$CACHE_DIR"
           gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > /tmp/seed.tgz
@@ -68,11 +72,11 @@ jobs:
           rm /tmp/seed.tgz
           echo "seeded $(find "$CACHE_DIR" -type f | wc -l) files"
           echo "seeded=1" >> "$GITHUB_OUTPUT"
-      - name: List the cache before, and build the runner's manifest
+      - name: Checksum the cache before, and build the runner's manifest
         shell: bash
         run: |
           mkdir -p "$CACHE_DIR/posts"
-          (cd "$CACHE_DIR" && find . -type f | sort) > /tmp/cache-before.txt
+          (cd "$CACHE_DIR" && find . -type f -exec md5sum {} + | LC_ALL=C sort) > /tmp/cache-before.txt
           wc -l < /tmp/cache-before.txt
           python3 tools/media_manifest.py build posts-fifteensquared
       - name: Fetch the FT, Azed and Genius posts
@@ -82,18 +86,18 @@ jobs:
           PYTHONUNBUFFERED=1 python3 tools/fetch_fifteensquared.py --posts-only \
             --category FT --category Azed --category "Guardian Genius" || rc=$?
           echo "fetch_rc=$rc" >> "$GITHUB_ENV"
-      - name: Stage the new cache files
+      - name: Stage the new and changed cache files
         id: new
         shell: bash
         run: |
-          (cd "$CACHE_DIR" && find . -type f | sort) > /tmp/cache-after.txt
+          (cd "$CACHE_DIR" && find . -type f -exec md5sum {} + | LC_ALL=C sort) > /tmp/cache-after.txt
           mkdir -p /tmp/cache-new
-          comm -13 /tmp/cache-before.txt /tmp/cache-after.txt | while read -r f; do
+          comm -13 /tmp/cache-before.txt /tmp/cache-after.txt | sed 's/^[0-9a-f]*  //' | while read -r f; do
             mkdir -p "/tmp/cache-new/$(dirname "$f")"
             cp "$CACHE_DIR/$f" "/tmp/cache-new/$f"
           done
           n=$(find /tmp/cache-new -type f | wc -l)
-          echo "new cache files: $n"
+          echo "new or changed cache files: $n"
           echo "count=$n" >> "$GITHUB_OUTPUT"
       - name: Upload the new cache files
         if: steps.new.outputs.count != '0'
@@ -109,6 +113,10 @@ jobs:
         with:
           path: /tmp/cryptic-downloads/fifteensquared
           key: fifteensquared-${{ github.run_id }}
+      - name: Bring the seed asset up to the cache
+        if: steps.seed.outputs.seeded == '1'
+        shell: bash
+        run: python3 tools/refresh_seed.py fifteensquared-seed.tgz "$CACHE_DIR"
       - name: Delete the older saves of the cache
         if: steps.new.outputs.count != '0' || steps.seed.outputs.seeded == '1'
         shell: bash
