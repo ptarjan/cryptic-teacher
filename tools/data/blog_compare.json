@@ -1,14 +1,14 @@
 {
  "_why": "Our annotations against the blogs' marked facts (tools/blog_compare.py). Rates are disagreements per clue where both sides mark that fact; `due` is each puzzle's clues still disagreeing, unfiled in blog_disagree, which tools/prereset_backfill.sh re-checks. A disagreement is a prompt to check, not an overwrite.",
  "coverage": {
-  "blog_hinted_clues": 10486,
+  "blog_hinted_clues": 10376,
   "blog_hinted_partial_puzzles": 178,
   "blog_hinted_puzzles": 441,
-  "blog_marked_clues": 10350,
-  "clues": 2946022,
-  "puzzles": 97990,
-  "unhinted_clues": 1117199,
-  "unhinted_puzzles": 35791
+  "blog_marked_clues": 10240,
+  "clues": 2947561,
+  "puzzles": 98041,
+  "unhinted_clues": 1118471,
+  "unhinted_puzzles": 35833
  },
  "summary": {
   "azed": {
@@ -65,7 +65,7 @@
    "clues": 117631,
    "definition_compared": 109610,
    "definition_kept": 167,
-   "type_compared": 78566,
+   "type_compared": 78565,
    "type_kept": 680,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -89,12 +89,11 @@
    "clues": 115148,
    "definition_compared": 93508,
    "definition_kept": 182,
-   "type_compared": 63561,
-   "type_disagree": 7,
-   "type_kept": 449,
+   "type_compared": 63558,
+   "type_kept": 452,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
-   "type_rate": 0.01
+   "type_rate": 0.0
   },
   "indysunday": {
    "blocks_compared": 9510,
@@ -135,8 +134,8 @@
   "sundaytel": {
    "blocks_compared": 14715,
    "blocks_kept": 4,
-   "clues": 23425,
-   "definition_compared": 19257,
+   "clues": 23416,
+   "definition_compared": 19251,
    "definition_kept": 23,
    "type_compared": 10351,
    "type_kept": 72,
@@ -168,10 +167,10 @@
   "telegraph": {
    "blocks_compared": 52319,
    "blocks_kept": 29,
-   "clues": 136697,
-   "definition_compared": 103707,
+   "clues": 136689,
+   "definition_compared": 103701,
    "definition_kept": 87,
-   "type_compared": 39009,
+   "type_compared": 39008,
    "type_kept": 354,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -180,8 +179,8 @@
   "times": {
    "blocks_compared": 57236,
    "blocks_kept": 48,
-   "clues": 93701,
-   "definition_compared": 91663,
+   "clues": 93700,
+   "definition_compared": 91662,
    "definition_kept": 111,
    "type_compared": 54641,
    "type_kept": 252,
@@ -192,10 +191,10 @@
   "timesclub": {
    "blocks_compared": 2779,
    "blocks_kept": 2,
-   "clues": 3900,
-   "definition_compared": 3790,
+   "clues": 3895,
+   "definition_compared": 3785,
    "definition_kept": 2,
-   "type_compared": 1522,
+   "type_compared": 1521,
    "type_kept": 11,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -204,8 +203,8 @@
   "timesjumbo": {
    "blocks_compared": 22295,
    "blocks_kept": 2,
-   "clues": 32221,
-   "definition_compared": 31773,
+   "clues": 32219,
+   "definition_compared": 31771,
    "definition_kept": 22,
    "type_compared": 20420,
    "type_kept": 75,
@@ -228,8 +227,8 @@
   "tls": {
    "blocks_compared": 600,
    "blocks_kept": 2,
-   "clues": 1188,
-   "definition_compared": 1086,
+   "clues": 1183,
+   "definition_compared": 1081,
    "definition_kept": 7,
    "type_compared": 291,
    "type_kept": 1,
@@ -240,11 +239,11 @@
   "toughie": {
    "blocks_compared": 28598,
    "blocks_kept": 44,
-   "clues": 93873,
-   "definition_compared": 79199,
+   "clues": 93830,
+   "definition_compared": 79186,
    "definition_kept": 116,
-   "type_compared": 16754,
-   "type_kept": 306,
+   "type_compared": 16747,
+   "type_kept": 305,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.0
@@ -252,112 +251,16 @@
   "ALL": {
    "blocks_compared": 530014,
    "blocks_kept": 521,
-   "clues": 944438,
-   "definition_compared": 836150,
+   "clues": 944365,
+   "definition_compared": 836112,
    "definition_kept": 1034,
-   "type_compared": 483751,
-   "type_disagree": 7,
-   "type_kept": 3446,
+   "type_compared": 483738,
+   "type_kept": 3448,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.0
   }
  },
- "examples": {
-  "type": [
-   {
-    "puzzle": "independent-9033",
-    "entry": "14-across",
-    "clue": "Where in Victoria perhaps, man's keeping ewe and tup finally?",
-    "answer": "SHEEPSTATION",
-    "warning": "typed 'charade', but Fifteensquared parses it as 'cryptic definition' (https://fifteensquared.net/2015/10/03/independent-9033-by-klingsor-saturday-prize-puzzle-26-september-2015/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "independent-9069",
-    "entry": "17-across",
-    "clue": "London landlord's introduction to 20",
-    "answer": "CAPITALLETTER",
-    "warning": "typed 'charade', but Fifteensquared parses it as 'cryptic definition' (https://fifteensquared.net/2015/11/14/independent-crossword-9069-by-anax-07-11-2015/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "independent-9075",
-    "entry": "12-down",
-    "clue": "Who'd have role in alternative energy?",
-    "answer": "GREENPARTY",
-    "warning": "typed cryptic definition, but Fifteensquared parses it as 'anagram + container' (https://fifteensquared.net/2015/11/21/independent-9075-nestor-sat-14-nov-2015/). If the anagram is there, annotate it. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "independent-9099",
-    "entry": "1-down",
-    "clue": "Pop article in with large cups",
-    "answer": "DAD",
-    "warning": "typed 'container', but Fifteensquared parses it as 'double definition' (https://fifteensquared.net/2015/12/19/independent-crossword-9099-by-bannsider-12-12-2015/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "independent-9105",
-    "entry": "9-down",
-    "clue": "Bond character filling out note in conference?",
-    "answer": "PADDINGTONBEAR",
-    "warning": "typed cryptic definition, but Fifteensquared parses it as 'charade + container' (https://fifteensquared.net/2016/01/04/independent-9105-anax-sat-19-dec-2015/). If the container is there, annotate it. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "independent-9116",
-    "entry": "11-across",
-    "clue": "Oversexed chap has lead, then every third in stray cycling",
-    "answer": "SATYR",
-    "warning": "typed 'letter selection', but Fifteensquared parses it as 'anagram' (https://fifteensquared.net/2016/01/09/independent-saturday-prize-puzzle-9116-nestor/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "independent-9182",
-    "entry": "4-down",
-    "clue": "Say Anfield Rap is industry's problem",
-    "answer": "REDTAPE",
-    "warning": "typed 'double definition', but Fifteensquared parses it as 'homophone' (https://fifteensquared.net/2016/03/26/independent-9182-by-donk-last-ever-saturday-prize-puzzle-rip-19-march-2016/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   }
-  ]
- },
- "due": {
-  "independent-9033": [
-   [
-    "14-across",
-    "type"
-   ]
-  ],
-  "independent-9069": [
-   [
-    "17-across",
-    "type"
-   ]
-  ],
-  "independent-9075": [
-   [
-    "12-down",
-    "type"
-   ]
-  ],
-  "independent-9099": [
-   [
-    "1-down",
-    "type"
-   ]
-  ],
-  "independent-9105": [
-   [
-    "9-down",
-    "type"
-   ]
-  ],
-  "independent-9116": [
-   [
-    "11-across",
-    "type"
-   ]
-  ],
-  "independent-9182": [
-   [
-    "4-down",
-    "type"
-   ]
-  ]
- }
+ "examples": {},
+ "due": {}
 }
