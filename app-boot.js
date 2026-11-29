@@ -666,17 +666,28 @@
     return n;
   }
 
-  function offlineNote(msg) {
+  // `flash` marks the answer to a tap: the line pulses even when its words are
+  // the same as before, so a second tap that changes nothing still shows it ran.
+  function offlineNote(msg, flash) {
     const el = $("offline-status");
-    if (el) el.textContent = msg;
+    if (!el) return;
+    el.textContent = msg;
+    if (!flash) return;
+    el.classList.remove("flash");
+    void el.offsetWidth;   // restart the animation if it is already showing
+    el.classList.add("flash");
   }
 
   const readyText = (n) => (n ? `${n} puzzle${n > 1 ? "s" : ""} ready offline` : "No puzzles saved offline yet");
   let offlineBusy = false;
-  // The Save now button is its own progress display: disabled while a save runs.
+  // The Save now button is its own progress display: while any save runs, the
+  // automatic one included, it reads "saving…" and takes no taps. A disabled
+  // button that still said "save now" looked live and swallowed taps silently.
   function offlineBtn(busy) {
     const b = $("btn-offline");
-    if (b) b.disabled = !!busy;
+    if (!b) return;
+    b.disabled = !!busy;
+    b.textContent = busy ? "saving…" : "save now";
   }
   function renderOfflineBox() {
     const box = $("offline-box");
@@ -700,13 +711,22 @@
   }
 
   function saveOffline(quiet, listed) {
-    if (isOffline()) { offlineNote("You’re offline. Connect to wifi and try again."); return; }
+    if (isOffline()) { offlineNote("You’re offline. Connect to wifi and try again.", !quiet); return; }
     // Offline search and the Library need every row, so the list is completed
     // first (once: a list that cannot be completed saves what it has).
     // Only the installed app does that on its own (it needs everything offline);
     // the automatic save in a browser tab saves what the page already has and
     // fetches no shard it was not asked for. Save now always completes the list.
-    if (!listed && !listFull() && (!quiet || isAppMode())) { loadShards(null, () => saveOffline(quiet, true)); return; }
+    if (!listed && !listFull() && (!quiet || isAppMode())) {
+      // Fetching the list takes a while on a slow line: the tap is answered now,
+      // and the button is held so it cannot start a second fetch.
+      if (offlineBusy) return;
+      offlineBusy = true;
+      offlineBtn(true);
+      if (!quiet) offlineNote("Getting the full puzzle list…");
+      loadShards(null, () => { offlineBusy = false; saveOffline(quiet, true); });
+      return;
+    }
     const more = !quiet;
     const rows = offlineBatch(more);
     if (offlineBusy) return;
@@ -748,11 +768,12 @@
     const files = rows.concat(owed);
     if (!files.length && !drop.length) {
       const n = offlineCount();
+      offlineBtn(false);
       offlineNote(more && n >= OFFLINE_CAP ? `${n} puzzles ready offline, the most this device keeps`
-        : more ? `Nothing new to save${n ? " — " + readyText(n) : ""}` : readyText(n));
+        : more ? `Nothing new to save${n ? " — " + readyText(n) : ""}` : readyText(n), more);
       return;
     }
-    if (!navigator.serviceWorker) { offlineNote("Offline saving isn’t available in this browser."); return; }
+    if (!navigator.serviceWorker) { offlineBtn(false); offlineNote("Offline saving isn’t available in this browser.", more); return; }
     offlineBusy = true;
     offlineBtn(true);
     offlineNote(files.length ? `Saving 0 of ${files.length}…` : "Tidying saved puzzles…");
@@ -762,7 +783,7 @@
       offlineBusy = false;
       offlineBtn(false);
       offlineRefresh(() => {
-        offlineNote(msg(offlineCount()));
+        offlineNote(msg(offlineCount()), more);
         if (!$("picker-panel").classList.contains("hidden")) renderPicker();
       }, true);
     };

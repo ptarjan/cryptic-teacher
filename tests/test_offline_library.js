@@ -70,7 +70,7 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
     await ev(`(() => {
       const el = document.getElementById('offline-status'), btn = document.getElementById('btn-offline');
       window.__seen = [];
-      new MutationObserver(() => window.__seen.push({ t: el.textContent, off: btn.disabled })).observe(el, { childList: true, characterData: true, subtree: true });
+      new MutationObserver(() => window.__seen.push({ t: el.textContent, off: btn.disabled, label: btn.textContent })).observe(el, { childList: true, characterData: true, subtree: true });
     })()`);
     await ev("document.getElementById('btn-offline').click()");
     const more = await until(`/^Saved \\d+ puzzles? — \\d+ puzzles ready offline$/.test(${status}) && ${status}`, 120000);
@@ -79,6 +79,12 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
     const prog = seen.filter((x) => /^Saving \d+ of \d+…$/.test(x.t));
     assert(prog.length > 0, "Save now shows progress while saving: " + JSON.stringify(seen));
     assert(prog.every((x) => x.off), "the button is disabled while saving");
+    // A disabled button that still read "save now" looked live, so taps on it
+    // seemed to do nothing (Paul 11-28: "Clicking save now doesn't give any
+    // feedback it worked and I keep clicking it").
+    assert(prog.every((x) => x.label === "saving…"), "the button says it is saving: " + JSON.stringify(seen));
+    assert(await ev("document.getElementById('btn-offline').textContent === 'save now'"), "the button reads save now again afterwards");
+    assert(await ev("document.getElementById('offline-status').classList.contains('flash')"), "the result line pulses, so a repeat tap shows it ran");
     assert(await ev("!document.getElementById('btn-offline').disabled"), "the button is usable again afterwards");
     const second = await ev(held);
     assert(second > first, `Save now adds puzzles: ${first} -> ${second}`);

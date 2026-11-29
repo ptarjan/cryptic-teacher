@@ -275,6 +275,9 @@ button:disabled:hover { border-color: var(--line); }
 #picker-list li.no-offline button { opacity: .45; }
 #offline-box { margin: .6rem 0 0; }
 #btn-offline { background: none; border: 0; padding: 0 0 0 .5em; color: var(--muted); text-decoration: underline; font-size: inherit; cursor: pointer; }
+#btn-offline:disabled { text-decoration: none; cursor: default; opacity: .7; }
+#offline-status.flash { animation: offline-flash 1.2s ease-out; }
+@keyframes offline-flash { from { background: var(--accent-soft); } to { background: transparent; } }
 /* Not a badge, so it is exempt from the one-colour-per-axis rule below: it is
    the only green in the row, and green already means "right" everywhere else
    in the app (a checked letter, a solved clue in the list). */
