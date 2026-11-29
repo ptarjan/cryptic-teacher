@@ -17589,6 +17589,10 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         if kind == "heading":
             top = min(top, alt_x)
             verdict["clueTop"] = "its heading over the clue columns, measured"
+        elif kind == "above":
+            # TELE_ABOVE_LISTS: the window's top is that heading, over the sides columns' cut.
+            top = alt_x
+            verdict["clueTop"] = "its heading over the clue columns, measured"
         elif alts is not None and kind is None:
             wide = tele_head_top(d, img, hit, found, gbox, True)
             if wide is not None and wide < top:
@@ -17603,7 +17607,14 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     # (A 2000 weekday page sets both clue columns right of its grid, but the Quick crossword's list runs on
     # under it and read as the cryptic Down: no right_of cut for galetelegraph until it ends at the gap.)
     sides = sides_columns(img, gbox, hit["box"], x0, paper, sunday) \
-        if top is not None or sunday else None
+        if (top is not None or sunday) and kind != "above" else None
+    # TELE_ABOVE_LISTS: the cryptic's clue lists stand over the grid (their heading far over the sides columns' own cut, a grid's
+    # LEFT_RISE over the grid), the print beside the grid the Quick crossword's: the sides window reads that print as the
+    # cryptic's lists, so the lists over the grid are tried as the window after it (_read_best keeps it only if it scores better).
+    if sides and alts is not None and kind is None and paper.key == "galetelegraph" and paper.clues_above and not sunday:
+        lifted = tele_head_top(d, img, hit, found, gbox, True)
+        if lifted is not None and lifted < gbox[1] - LEFT_RISE:
+            alts.append(("above", lifted))
     # A Sunday Telegraph page whose ACROSS list starts far over the grid's title (sunday_above): the heading found over
     # the grid decides, whatever the page's year (SUNDAY_ABOVE_ANY: 1990-94 pages read the same).
     above_top = sunday_above(img, gbox, sides[0], key) if sunday and sides and sides[0] > 0 else None
@@ -17612,14 +17623,14 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         sides.top = above_top
     # A Saturday prize page whose title stands over its grid (not over the across column): that column's
     # ACROSS heading, read left of the grid, gives its left edge (across_left).
-    if sides is None and top is not None and not sunday:
+    if sides is None and top is not None and not sunday and kind != "above":
         probed = across_left(img, gbox, hit["box"], paper, CROPS / "rapid" / f"{key}.across.json")
         sides = sides_columns(img, gbox, hit["box"], probed, paper) if probed is not None else None
         if sides:
             x0 = probed
     # A 1999-2000 weekday page with its grid at the left edge under the title, both clue columns right of it: read to
     # WEEKDAY_RIGHT_DROP grids' widths under the grid, where the Quick crossword's Down clues begin (WEEKDAY_RIGHT).
-    if sides is None and top is not None and not sunday and paper.key == "galetelegraph" \
+    if sides is None and top is not None and not sunday and paper.key == "galetelegraph" and kind != "above" \
             and datetime.date.fromisoformat(d.name[:10]).weekday() != 5 \
             and WEEKDAY_RIGHT_DAYS[0] <= datetime.date.fromisoformat(d.name[:10]) <= WEEKDAY_RIGHT_DAYS[1]:
         sides = sides_columns(img, gbox, hit["box"], x0, paper, True, WEEKDAY_RIGHT_DROP)
