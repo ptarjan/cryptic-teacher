@@ -41,10 +41,13 @@ check(/ring\.dealt && ring\.letters\.length/.test(src), "a fully crossed-off whe
 // Paul 11-27: after a wrong answer the tab in front, its content and every button
 // must belong to one step. A wrong answer opens nothing and keeps the question.
 const fg = src.slice(src.indexOf("  function finishGuess"), src.indexOf("  function earnedRungs"));
-const missPath = fg.slice(fg.indexOf("if (verdict && !right) {"), fg.indexOf("const missed = rungsMissed.has"));
+const missPath = fg.slice(fg.indexOf("if (verdict && !right) {"), fg.indexOf("const missed = unitMissed("));
 check(/guessing = \{ key: guessing\.key, rung, step: guessing\.step, picked: guessing\.picked\.slice\(\)/.test(missPath) && /return;/.test(missPath),
   "a wrong answer keeps the same question on the table with the picks kept");
-check(!/showHint|settlePiece|goOn/.test(missPath), "a wrong answer opens no step and goes on to nothing");
-check(/rungsMissed\.add\(missKey\)/.test(missPath) && /const missed = rungsMissed\.has\(missKey\)/.test(fg) && /right && !missed/.test(fg), "a step that was missed can never be marked worked out");
+check(!/showHint|settlePiece|goOn/.test(missPath), "a wrong answer opens no step and goes on to nothing (it is charged, not shown)");
+// Hint rule 3: a wrong proof counts as asking. The miss is charged on the
+// saved ledger at once (chargeMiss), and a right answer after it is not worked out.
+check(/chargeMiss\(e, rung, guessing\.step\)/.test(missPath), "a wrong answer charges its unit on the ledger at once");
+check(/const missed = unitMissed\(e, rung, guessing\.step\)/.test(fg) && /right && !missed/.test(fg), "a step that was missed can never be marked worked out");
 check(/Not quite[^`]*try again/.test(src), "the wrong-answer line tells the solver to try again");
 process.exit(failures ? 1 : 0);
