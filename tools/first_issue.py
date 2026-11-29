@@ -46,6 +46,9 @@ SOURCES = {
                     "the Independent feed's c_861007.xml (launch day, 1986-10-07)"),
     "indysunday": (["python3", "tools/fetch_independent.py", "900128"],
                    "the Independent feed's c_900128.xml (launch day, 1990-01-28)"),
+    # The i Paper's feed is keyed by day too; its No 4,934 printed on 2026-11-28.
+    "ipaper": (["python3", "tools/fetch_ipaper.py", "2026-11-28"],
+               "api.mailplus.co.uk/puzzles/theipaper/data/2026-11-28/bundle.json (No 4,934's day)"),
     "beelzebub": (None, "Gale's Independent on Sunday pages (tools/file_archive_org_puzzles.py) from No 1 "
                         "on 1990-01-28; the feed and the blog file the Prize Crossword, not the Beelzebub"),
     "cyclops": (["python3", "tools/fetch_privateeye.py", "{n}"],
