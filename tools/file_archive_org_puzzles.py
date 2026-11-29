@@ -11648,6 +11648,58 @@ def see_settled(read, lid, parse, lengths):
     return best[0][0] if best and best[0][1] >= OCR_CONFIRM else None
 
 
+#: COUNTLESS_TAIL: a clue line printed (or read) with no count closing it, the last of its list before the next heading.
+COUNTLESS_HEAD = re.compile(r"^\s*(?:across|down|own|acro\w*)\b", re.I)
+COUNTLESS_OPEN = re.compile(r"^\s*(\d{1,2})\s*([A-Za-z'\"][^\n]*)$")
+COUNTLESS_LETTERS = 8
+
+
+def countless_tail(read, laid, blank, lengths):
+    """(laid, blank) with a blank light laid from the clue line that opens on its number and ends at the next clue
+    number or heading with no count (the last clue of a list, its count lost), when the light is the only one of its
+    direction still unlaid, two readings spell the same words, and no laid light holds them. A lenient pass: it is
+    tried only for a light the strict votes left blank, and takes its count from the grid's light length."""
+    laid, blank = dict(laid), dict(blank)
+    for lid in sorted(blank):
+        n, dirn = lid.split("-")
+        if lid not in lengths or (laid.get(lid) or ("",))[0].strip() or (int(n), "down" if dirn == "across" else "across") in {
+                (int(o.split("-")[0]), o.split("-")[1]) for o in lengths} \
+                or any(o != lid and o.endswith("-" + dirn) and (o in blank or not (laid.get(o) or ("",))[0].strip())
+                       for o in lengths):
+            continue
+        keys = collections.Counter()
+        words = {}
+        for k, text in read.items():
+            lines = (text or "").splitlines()
+            for i, ln in enumerate(lines):
+                m = COUNTLESS_OPEN.match(ln)
+                if not m or m.group(1) != n:
+                    continue
+                got = [m.group(2)]
+                for nxt in lines[i + 1:i + 5]:
+                    if COUNTLESS_HEAD.match(nxt) or COUNTLESS_OPEN.match(nxt) and not nxt.lstrip()[:1].islower():
+                        break
+                    got.append(nxt)
+                joined = " ".join(g.strip() for g in got)
+                if re.search(r"\(\s*\d|\d\s*\)", joined):
+                    break  # it has a count: the strict parse's, not this pass's
+                key = "".join(ch for ch in joined.lower() if ch.isalpha())
+                if len(key) >= COUNTLESS_LETTERS:
+                    keys[key] += 1
+                    words.setdefault(key, joined)
+                break
+        if not keys:
+            continue
+        key, votes = keys.most_common(1)[0]
+        if votes < 2 or sum(1 for v in keys.values() if v >= 2) != 1:
+            continue
+        if any(key in "".join(ch for ch in (t or "").lower() if ch.isalpha()) for o, (t, _, _) in laid.items() if o != lid):
+            continue
+        laid[lid] = (words[key], str(lengths[lid]), None)
+        del blank[lid]
+    return laid, blank
+
+
 def see_laid(read, laid, blank, lengths, parse):
     """(laid, blank) with each blank light laid as "See N", the filed form of a linked clue's
     tail, when OCR_CONFIRM readings print it as only a cross-reference ("12 See 5 across"):
@@ -18163,6 +18215,9 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     laid, blank = see_laid(read, laid, blank, lengths, parse)
     def tail(laid, blank):
         """(laid, blank, alike) after the steps that follow the VLM's pick."""
+        # The lenient count-less tail pass runs on what the pick left blank (COUNTLESS_TAIL).
+        if paper.key in ("times", "gale") and not paper.four:
+            laid, blank = countless_tail(read, laid, blank, lengths)
         # A light no reading laid and the VLM's pick left blank, laid from the
         # readers that agree on its clue.
         laid, blank = ocr_clues.relaid(read, laid, blank, parse, lengths, bare=bare)
