@@ -7442,6 +7442,46 @@ def _pairs(text):
     return list(zip(words, words[1:]))
 
 
+def weekly_pairs(text):
+    """The word pairs of the lines `text` ({leaf: lines}, leaf_lines') of a Guardian page's crossword leaves."""
+    page = set()
+    for lines in text.values():
+        page.update(_pairs(" ".join(" ".join(w[4] for w in ws) for ws in lines)))
+    return page
+
+
+def weekly_on(day, page, numbers=None):
+    """The ids of the held Guardian puzzles dated within WEEKLY_REACH of `day` whose clues the word pairs `page` print
+    (WEEKLY_COVER of the pairs of WEEKLY_CLUES clues, WEEKLY_SHARE of the long ones); only those of `numbers` when given."""
+    lo, hi = (day + datetime.timedelta(days=n) for n in WEEKLY_REACH)
+    on = []
+    for n, when in held_dates(GUARDIAN.series).items():
+        if not lo <= when <= hi or numbers is not None and n not in numbers:
+            continue
+        old = held_file(GUARDIAN.series, n)
+        long = [_pairs(((e.get("clue") or {}).get("text") or "")) for e in (old or {}).get("entries") or ()]
+        long = [ps for ps in long if len(ps) >= WEEKLY_PAIRS]
+        seen = sum(1 for ps in long if sum(p in page for p in ps) >= WEEKLY_COVER * len(ps))
+        if long and seen >= WEEKLY_CLUES and seen >= WEEKLY_SHARE * len(long):
+            on.append((old or {}).get("id") or f"cryptic-{n}")
+    return on
+
+
+def weekly_fresh(day, since):
+    """The numbers of the held Guardian puzzles dated within WEEKLY_REACH of `day` whose file was written after the epoch
+    second `since` (a Weekly page looked at before them could not have matched them)."""
+    lo, hi = (day + datetime.timedelta(days=n) for n in WEEKLY_REACH)
+    fresh = set()
+    for n, when in held_dates(GUARDIAN.series).items():
+        if lo <= when <= hi:
+            try:
+                if os.stat(_HELD_PATH.get((GUARDIAN.series, n)) or filer_path(("held", n), GUARDIAN.series, None)).st_mtime > since:
+                    fresh.add(n)
+            except OSError:
+                pass
+    return fresh
+
+
 def weekly_reprint(d, found):
     """Scan `found` of edition directory `d` stamped WEEKLY_LOOKED, and REPRINT_OF [held ids] where it is an archive.org
     Guardian edition read with no puzzle and no failure whose crossword leaves print the clues of held Guardian puzzles
@@ -7463,20 +7503,7 @@ def weekly_reprint(d, found):
         return stamped
     if not text:
         return stamped
-    page = set()
-    for lines in text.values():
-        page.update(_pairs(" ".join(" ".join(w[4] for w in ws) for ws in lines)))
-    lo, hi = (day + datetime.timedelta(days=n) for n in WEEKLY_REACH)
-    on = []
-    for n, when in held_dates(GUARDIAN.series).items():
-        if not lo <= when <= hi:
-            continue
-        old = held_file(GUARDIAN.series, n)
-        long = [_pairs(((e.get("clue") or {}).get("text") or "")) for e in (old or {}).get("entries") or ()]
-        long = [ps for ps in long if len(ps) >= WEEKLY_PAIRS]
-        seen = sum(1 for ps in long if sum(p in page for p in ps) >= WEEKLY_COVER * len(ps))
-        if long and seen >= WEEKLY_CLUES and seen >= WEEKLY_SHARE * len(long):
-            on.append((old or {}).get("id") or f"cryptic-{n}")
+    on = weekly_on(day, weekly_pairs(text))
     return {**stamped, **({REPRINT_OF: sorted(on)} if on else {})}
 
 
