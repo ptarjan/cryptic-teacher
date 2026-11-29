@@ -1374,6 +1374,10 @@
   // the shape alone never completes the answer either. Whichever piece the
   // solver leaves to last is the held one: the pieces come in any order.
   function lastPiece(e) {
+    // A blog's ladder has no Solution step to hold a piece for (ladderSteps
+    // adds none), so there Pieces is the last word and sells every piece.
+    const ann = annOf(e);
+    if (!ann || ann.fromBlog) return -1;
     const left = blockPieces(e).map((_, i) => i).filter((i) => !pieceTaken(e, i));
     const asks = left.filter((i) => !pieceFree(e, i));
     return asks.length === 1 ? asks[0] : !asks.length && left.length ? left[left.length - 1] : -1;

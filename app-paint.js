@@ -700,9 +700,15 @@
       const formulaAsks = frontRung === "blocks" && !isShown(e, "blocks");
       const paced = (s) => {
         // Each fact once: with the blocks listed above, the walkthrough keeps only
-        // how they join.
-        if (s.key === "walkthrough" && s.afterBlocks && isShown(e, "blocks") && (finished || !piecesLeft(e))) {
-          return { ...s, html: s.afterBlocks };
+        // how they join, after the pieces Pieces has not shown (the one held
+        // back for the Solution, and any not bought), so every piece is told
+        // somewhere and none twice.
+        if (s.key === "walkthrough" && s.afterBlocks && isShown(e, "blocks")) {
+          const bs = steps.find((x) => x.key === "blocks");
+          const rest = finished || !bs || !bs.pieces ? [] : bs.pieces.filter((_, k) => !pieceOut(e, k));
+          const head = rest.length === 1 ? "Last piece" : "Pieces not shown yet";
+          return { ...s, html: (rest.length ? `<div class="wt-pieces"><b class="wt-part">${head}</b><ul>${rest.join("")}</ul></div>` : "")
+            + s.afterBlocks };
         }
         if (s.key === "type" && s.formula) {
           // After the rung's own line and its rule chip, not inside them.

@@ -142,6 +142,9 @@ for (const e of candidates.slice(0, 80)) {
   const sv = JSON.parse(t.d.storage[sk]);
   Object.keys(sv.blocksAt).forEach((k) => { sv.blocksAt[k] = 1; });
   sv.piecesPicked = {};
+  // The pieces wound back were never bought either, or buying them again
+  // would find them already paid for.
+  Object.keys(sv.piecesPaid || {}).forEach((k) => { sv.piecesPaid[k] = sv.piecesPaid[k].filter((i) => i < 1); });
   const seed = Object.assign({}, t.d.storage);
   seed[sk] = JSON.stringify(sv);
   t = open(seed);
