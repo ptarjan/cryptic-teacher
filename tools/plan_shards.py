@@ -5,12 +5,14 @@
                                           # writes shards=N and pages=P to $GITHUB_OUTPUT
 
 pages.yml renders the puzzle pages in steps of `--shard i/N`, one step per
-shard, because a step has a time budget (tools/data/deploy_budgets.json, 90s).
-A cold render costs about PAGE_SECONDS a page counting each shard's startup,
-so PAGES_PER_SHARD pages keep a shard well under the budget, and N is
-ceil(pages / PAGES_PER_SHARD): the corpus can grow and the shard count follows
-it. The workflow lists MAX_SHARDS shard steps, each running only when its
-number is below N; a corpus past MAX_SHARDS * PAGES_PER_SHARD fails here,
+shard, so that no one step is long enough to hide a slowdown: each has a time
+budget (tools/data/deploy_budgets.json). Every shard pays a startup (the puzzle
+list, the page fingerprint, the page store's load: STARTUP_SECONDS) before it
+renders a page at PAGE_SECONDS, so a shard is also a cost, and the count is the
+fewest that keep a shard under its budget with HEADROOM to spare:
+N = ceil(pages / PAGES_PER_SHARD). The corpus can grow and the shard count
+follows it. The workflow lists MAX_SHARDS shard steps, each running only when
+its number is below N; a corpus past MAX_SHARDS * PAGES_PER_SHARD fails here,
 naming the cap and the page count, and is fixed by adding steps to pages.yml
 and raising MAX_SHARDS together.
 
@@ -25,14 +27,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-#: Seconds a cold render takes a page, startup included (about 12ms measured).
-PAGE_SECONDS = 0.012
+#: Seconds a cold render takes a page, in a shard's worker pool (about 7.7ms measured).
+PAGE_SECONDS = 0.0077
+#: What a shard spends before its first page (about 25s measured).
+STARTUP_SECONDS = 25
 #: The step budget a shard has (deploy_budgets.json) and the room kept under it.
-STEP_BUDGET_SECONDS = 90
+STEP_BUDGET_SECONDS = 300
 HEADROOM = 1.35
-PAGES_PER_SHARD = int(STEP_BUDGET_SECONDS / PAGE_SECONDS / HEADROOM)
+PAGES_PER_SHARD = int((STEP_BUDGET_SECONDS - STARTUP_SECONDS) / PAGE_SECONDS / HEADROOM)
 #: Shard steps pages.yml lists.
-MAX_SHARDS = 24
+MAX_SHARDS = 8
 
 
 def shards_for(pages):

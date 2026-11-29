@@ -12,14 +12,18 @@
 # pages built the same way, and a broken test must never block a deploy.
 name: Build and deploy the site
 
-# Every push to master starts this workflow, the burn's puzzle-data pushes
-# ("Annotate", "File", "Update") included: validate checks the puzzles changed
-# since the live commit, and the deploy ships nothing unless that passes.
-# There is no paths-ignore and no hop through check.yml. The repository's
-# runners are shared by every job (the free plan runs about twenty at once)
-# and tests.yml and the nightly smoke keep most of them busy, so a job that
-# only dispatched this workflow waited minutes for a runner before the build
-# had even been asked for. tests.yml still ignores the burn paths.
+# A push to master starts this workflow unless it changes only the burn's
+# puzzle data ("Annotate", "File", "Update", every few minutes): those paths
+# are ignored below, as in tests.yml, and the schedule ships them instead. A
+# tick builds master when it is ahead of the live commit (the gate job,
+# tools/tick_gate.py) and validate checks every puzzle changed since that
+# commit, so a burst of puzzle pushes is one build, started on a cadence a
+# build finishes within. Starting a run per push meant each build outlasted
+# the gap to the next push, so every pending run was replaced before it took
+# a runner and showed as cancelled having done nothing.
+# A tick yields while another run is unfinished, so a long build (a code
+# change redraws every page) is never queued behind. A code push starts at
+# once: no gate job runs in front of it.
 
 # One build at a time and, separately, one deploy at a time: the build job is
 # in the concurrency group "pages" and the deploy job in "pages-deploy". With
@@ -38,11 +42,26 @@ name: Build and deploy the site
 # one group every push waited for it twice: once behind the deploy in front
 # of it, once for its own.
 #
-# The 09:41 tick is the daily full check and build, and the backstop.
+# The */10 tick ships the burn's puzzles. The 09:41 tick is the daily full
+# check and build, and the backstop; it is never gated.
 on:
   push:
     branches: [master]
+    # Keep in step with check.yml's paths and tests.yml's paths-ignore.
+    paths-ignore:
+      - "puzzles/**/*.json"
+      - "puzzles/**/*.blog"
+      - "tools/data/source_clue_wrong/*.json"
+      - "tools/data/source_answer_wrong.json"
+      - "tools/data/setter_error.json"
+      - "tools/data/blog_disagree/*.json"
+      - "tools/data/shape_reannotate.json"
+      - "tools/annotation_backlog.json"
+      - "tools/data/blog_compare.json"
+      - "tools/data/blog_facts/inputs.sha256"
+      - "tools/data/corroboration_ledger.json"
   schedule:
+    - cron: "*/10 * * * *"
     - cron: "41 9 * * *"
   workflow_dispatch:
     inputs:
@@ -60,8 +79,39 @@ permissions:
   id-token: write
 
 jobs:
+  # The scheduled tick's question: is there anything to ship? Skipped on every
+  # other event (a skipped job does not hold up the jobs that need it), so a
+  # push, a dispatch and the daily tick start the build with no job in front.
+  # When it says go=false the build, validate and everything after them are
+  # skipped, and the run is green and over in seconds.
+  gate:
+    name: gate
+    if: ${{ github.event_name == 'schedule' && github.event.schedule != '41 9 * * *' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.tick.outputs.go }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read  # tools/last_deploy.py
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools
+      - name: Decide
+        id: tick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: python3 tools/tick_gate.py "$REPO" "$RUN_ID"
+
   build:
     name: build
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.go != 'false' }}
     runs-on: ubuntu-latest
     concurrency:
       group: pages
@@ -400,9 +450,9 @@ jobs:
       # A cold render costs about 12ms a page counting each shard's startup,
       # and the corpus only grows, so the shard count is derived, not kept: Plan
       # the shards (tools/plan_shards.py) counts the pages and writes
-      # N = ceil(pages / PAGES_PER_SHARD) to its outputs, and the 24 shard
+      # N = ceil(pages / PAGES_PER_SHARD) to its outputs, and the 8 shard
       # steps below each run only when their number is under N (`--shard i/N`:
-      # pages whose id hashes to i). More than 24 fails Plan the shards by
+      # pages whose id hashes to i). More than 8 fails Plan the shards by
       # name, never quietly. A page-code change makes every build cold. The step
       # after them (`--assemble N`) checks every page was rendered by exactly
       # one shard, then writes the hub, listings and sitemaps from what the
@@ -436,54 +486,6 @@ jobs:
       - name: Generate the crawlable pages, shard 8
         if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 7
         run: python3 tools/build_seo_pages.py --shard 7/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 9
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 8
-        run: python3 tools/build_seo_pages.py --shard 8/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 10
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 9
-        run: python3 tools/build_seo_pages.py --shard 9/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 11
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 10
-        run: python3 tools/build_seo_pages.py --shard 10/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 12
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 11
-        run: python3 tools/build_seo_pages.py --shard 11/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 13
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 12
-        run: python3 tools/build_seo_pages.py --shard 12/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 14
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 13
-        run: python3 tools/build_seo_pages.py --shard 13/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 15
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 14
-        run: python3 tools/build_seo_pages.py --shard 14/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 16
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 15
-        run: python3 tools/build_seo_pages.py --shard 15/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 17
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 16
-        run: python3 tools/build_seo_pages.py --shard 16/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 18
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 17
-        run: python3 tools/build_seo_pages.py --shard 17/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 19
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 18
-        run: python3 tools/build_seo_pages.py --shard 18/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 20
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 19
-        run: python3 tools/build_seo_pages.py --shard 19/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 21
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 20
-        run: python3 tools/build_seo_pages.py --shard 20/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 22
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 21
-        run: python3 tools/build_seo_pages.py --shard 21/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 23
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 22
-        run: python3 tools/build_seo_pages.py --shard 22/${{ steps.plan.outputs.shards }}
-      - name: Generate the crawlable pages, shard 24
-        if: steps.scope.outputs.fast != 'true' && fromJSON(steps.plan.outputs.shards) > 23
-        run: python3 tools/build_seo_pages.py --shard 23/${{ steps.plan.outputs.shards }}
       - name: Assemble the crawlable pages
         id: pages
         if: steps.scope.outputs.fast != 'true'
@@ -799,8 +801,8 @@ jobs:
   # check-run, so this job's own steps are not timed.
   budgets:
     name: budgets
-    needs: [build, deploy]
-    if: ${{ (!cancelled()) }}
+    needs: [gate, build, deploy]
+    if: ${{ !cancelled() && needs.gate.outputs.go != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -855,6 +857,8 @@ jobs:
   # Skipped on an idle scheduled tick: a skipped job is not a success, so the
   # diff base lookup below never picks a tick that checked nothing.
   validate:
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.go != 'false' }}
     runs-on: ubuntu-latest
     # The checks fold like the builds: with no workflow-wide group (the build
     # and the deploy have one each) nothing else stops every dispatch running

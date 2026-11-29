@@ -147,7 +147,7 @@ class Wiring(unittest.TestCase):
 
 
 class PagesPushScope(unittest.TestCase):
-    """pages.yml starts on every push; tests.yml skips the burn paths check.yml runs on."""
+    """pages.yml and tests.yml skip the burn paths check.yml runs on; pages.yml ships them on a tick."""
 
     WF = ROOT / ".github/workflows"
 
@@ -160,19 +160,28 @@ class PagesPushScope(unittest.TestCase):
         self.assertTrue(check_paths)
         self.assertEqual(re.findall(r'- "([^"]+)"', block), check_paths)
 
-    def test_pages_starts_on_every_push_and_nothing_dispatches_it(self):
+    def test_pages_ignores_the_burn_paths_and_nothing_dispatches_it(self):
         pages = (self.WF / "pages.yml").read_text(encoding="utf-8")
         trigger = pages[pages.index("\non:\n"):pages.index("\n  schedule:")]
-        self.assertNotIn("paths", trigger)
         check = (self.WF / "check.yml").read_text(encoding="utf-8")
+        check_paths = re.findall(r'- "([^"]+)"', check[check.index("paths:"):check.index("permissions:")])
+        self.assertTrue(check_paths)
+        self.assertEqual(re.findall(r'- "([^"]+)"', trigger[trigger.index("paths-ignore:"):]), check_paths)
         self.assertNotIn("workflow run pages.yml", check)
+
+    def test_the_burn_goes_live_on_a_tick_that_a_gate_can_skip(self):
+        pages = (self.WF / "pages.yml").read_text(encoding="utf-8")
+        self.assertIn('- cron: "*/10 * * * *"', pages)
+        # The gate runs on the tick only; every job after it waits for it and runs
+        # unless it said go=false, so a push or the daily tick has nothing in front.
+        self.assertIn("github.event.schedule != '41 9 * * *'", pages)
+        self.assertEqual(pages.count("needs.gate.outputs.go != 'false'"), 3)
 
     def test_pages_jobs_fold_in_their_own_groups(self):
         pages = (self.WF / "pages.yml").read_text(encoding="utf-8")
         for group in ("pages", "pages-deploy", "pages-check"):
             self.assertRegex(pages, rf"(?m)^    concurrency:\n      group: {group}\n      cancel-in-progress: false$")
         self.assertNotIn("needs.scope", pages)
-        self.assertNotIn("*/15", pages)
 
     def test_code_since_the_deploy_is_full_even_when_the_last_push_is_puzzles(self):
         since_deploy = [("M", "tools/ci_scope.py"), ("M", P)]
