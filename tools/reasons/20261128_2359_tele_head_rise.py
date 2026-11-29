@@ -13,7 +13,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph 1970-89 page whose title box lay on a clue line just under its heading row, the first clues cut off, the heading tried as the columns' top since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-29T11:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

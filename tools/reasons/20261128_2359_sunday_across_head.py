@@ -14,7 +14,7 @@ the 1962-85 rows with 4-8 blank ACROSS lights under a quarter of the lights not)
 from fix_reasons import Reason
 
 TEXT = "Gale Sunday Telegraph page whose ACROSS list was left unread (the DOWN list read) reread with its ACROSS heading sought over the grid since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-29T11:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 ABOVE_ANY = "2026-11-28T10:22:00+00:00"  # SUNDAY_ABOVE_ANY's push minute: a row read after it has had the window
 
 
