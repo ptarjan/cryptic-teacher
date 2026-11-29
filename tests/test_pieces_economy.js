@@ -19,7 +19,7 @@ const { boot } = require("../tools/fake_dom.js");
 const ID = "timesquick-3468";
 const entryId = (e) => e.number + "-" + e.direction;
 let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; return !!ok; };
 
 function open() {
   const d = boot({ query: "?p=" + ID, storage: { "ct:nux": "9" }, twoTap: true });
