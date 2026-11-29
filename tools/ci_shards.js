@@ -156,13 +156,14 @@ const used = (bin) => bin.files.reduce((n, f) => n + slots(f), 0);
 
 // The scripts that read what tools/build_seo_pages.py writes.
 const PAGES = new Set(["tools/smoke_test.js", "tests/test_og_tags.js"]);
-// Runner seconds to restore, unpack and build them, charged once to a shard
-// that holds a reader. Warm (the deploy's page store and social cards, which
-// a page's key includes, both restored) that is the two restores, the unpack
-// and ~1 minute of fingerprinting and re-rendering what moved; cold it was
-// 223-351 s. Measured as the gap between a page shard's start-to-scripts time
-// and a pageless shard's (both from the run's job step timings), warm: 137 s.
-const PAGE_BUILD = 140;
+// A reader of the pages goes only to one of the first PAGE_SHARDS shards:
+// tests.yml renders the pages in its own jobs, and only those shards wait for
+// them and download them (the rest start their scripts at once).
+const PAGE_SHARDS = 6;
+// Runner seconds a shard that holds a reader spends, beyond the setup every
+// shard does, before its scripts start: the wait for the render jobs'
+// artifacts, their download and unpack, and the assemble step.
+const PAGE_BUILD = 300;
 
 const fileOf = (item) => item.split(" ")[0];
 
@@ -216,7 +217,8 @@ function shards(files, count) {
       const nPar = (bin) => bin.files.filter((f) => PARALLEL.has(fileOf(f))).length;
       const fits = (bin) => used(bin) + need <= CORES && (!par || nPar(bin) < PARALLEL_PER_SHARD);
       const roomy = need > 0 && bins.some(fits);
-      const ok = (bin) => !roomy || fits(bin);
+      const ok = (bin) => (!roomy || fits(bin)) &&
+        (!PAGES.has(fileOf(item)) || bins.indexOf(bin) < PAGE_SHARDS);
       // The run's wall clock is the slowest shard, so a shard is judged first
       // by the slowest shard it leaves; among those that leave it the same, a
       // page reader goes where the pages are already built rather than make a

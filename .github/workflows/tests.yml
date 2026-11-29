@@ -177,9 +177,122 @@ jobs:
           path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
           key: integrity-rows-g-${{ github.sha }}
 
+  # The site's puzzle pages, rendered once for the whole run. The scripts that
+  # read them (ci_shards.js's PAGES) sit in the first PAGE_SHARDS test shards,
+  # and each of those used to render all of them: a page-code change makes
+  # every page miss the stored copy, so six shards each spent ~10 minutes on
+  # the same ~72k pages. Here shard i of PAGE_RENDERS renders the pages whose
+  # id hashes to i (`--shard i/n`, as pages.yml's build does) and uploads them;
+  # a test shard downloads all of them over its restored page store and runs
+  # `--assemble n`, which checks every page was rendered by exactly one shard
+  # and writes the hub, listings and sitemaps. Same files, byte for byte, as
+  # one process makes alone. The shards that read pages do not `need` this
+  # job: they start their own setup now and wait for the artifacts in a step
+  # (tools/wait_for_pages.py), so the render overlaps their setup. Keep
+  # `shard` here and the 6 in the shard job's assemble step the same number.
+  pages:
+    name: ${{ format('pages {0}', matrix.shard) }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash .github/offline.sh {0}
+    steps:
+      # The same setup as a test shard's (comments there): the stores the
+      # render reads, restored and unpacked.
+      - name: Free disk space
+        shell: bash
+        run: |
+          df -h / | tail -n 1
+          sudo nohup rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL >/dev/null 2>&1 &
+      - name: Restore the git store
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            .git/objects
+            .git/shallow
+            .git/refs/ct
+          key: git-store-${{ github.sha }}
+          restore-keys: git-store-
+      - name: Check out
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -d .git/objects ] && [ "$(du -sm .git/objects | cut -f1)" -gt 1500 ]; then
+            echo "git store over 1500MB: fetching from scratch"; rm -rf .git
+          fi
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          auth=$(printf 'x-access-token:%s' "${TOKEN:-}" | base64 -w0)
+          git -c protocol.version=2 -c "http.extraheader=AUTHORIZATION: basic $auth" \
+            fetch --no-tags --no-recurse-submodules --depth=1 origin "+$GITHUB_SHA:refs/remotes/origin/master"
+          git checkout -q --force -B master refs/remotes/origin/master
+      - uses: ./.github/actions/setup
+        with:
+          node-version: "20"
+          pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml
+      - name: Restore the row cache
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            .git/ct-rows.sqlite*
+            ~/.cache/cryptic-teacher/code_reach
+          key: row-cache-${{ github.sha }}
+          restore-keys: row-cache-
+      - name: Restore the puzzle shims
+        uses: actions/cache/restore@v5
+        with:
+          path: .shim-cache.tar
+          key: puzzle-shims-${{ github.sha }}
+          restore-keys: puzzle-shims-
+      - name: Unpack the puzzle shims
+        run: bash tools/cache_tar.sh unpack .shim-cache.tar
+      - name: Build the index the pages read
+        env:
+          CT_ROW_TIMES: "1"
+        run: |
+          python3 tools/build_abbreviations.py
+          python3 tools/fetch_puzzle.py --reindex
+          python3 tools/prune_shims.py
+      - name: Restore the social cards
+        uses: actions/cache/restore@v5
+        with:
+          path: og
+          key: og-cards-${{ github.sha }}
+          restore-keys: og-cards-
+      - name: Restore the puzzle pages
+        uses: actions/cache/restore@v5
+        with:
+          path: .page-cache.tar
+          key: seo-pages-${{ github.sha }}
+          restore-keys: seo-pages-
+      - name: Unpack the puzzle pages
+        run: bash tools/cache_tar.sh unpack .page-cache.tar
+      - name: Render this shard's pages
+        run: python3 tools/build_seo_pages.py --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+      - name: Pack this shard's pages
+        run: python3 tools/page_shard_pack.py ${{ matrix.shard }} ${{ strategy.job-total }} "$RUNNER_TEMP/pages-${{ matrix.shard }}.tar.zst"
+      # Already zstd: the artifact's own zip would only spend time on it.
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pages-${{ matrix.shard }}
+          path: ${{ runner.temp }}/pages-${{ matrix.shard }}.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
   test:
     name: ${{ format('tests {0}', matrix.shard) }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read  # tools/wait_for_pages.py reads this run's artifacts and jobs
     strategy:
       # Every shard runs to the end. A red shard must not hide a second one.
       fail-fast: false
@@ -350,6 +463,7 @@ jobs:
           key: og-cards-${{ github.sha }}
           restore-keys: og-cards-
       - name: Restore the puzzle pages
+        id: pagecache
         if: ${{ (steps.pick.outputs.pages == 'true') }}
         uses: actions/cache/restore@v5
         with:
@@ -361,9 +475,50 @@ jobs:
         run: |
           bash tools/cache_tar.sh unpack .page-cache.tar
           df -h / | tail -n 1
+      # The pages come from the `pages` jobs above, not from a render of
+      # their own. This step's network is not cut: it only reads the run's
+      # artifact list.
+      - name: Wait for the rendered pages
+        if: ${{ (steps.pick.outputs.pages == 'true') }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/wait_for_pages.py "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" 6
+      - name: Download the rendered pages
+        if: ${{ (steps.pick.outputs.pages == 'true') }}
+        uses: actions/download-artifact@v7
+        with:
+          pattern: pages-*
+          path: ${{ runner.temp }}/rendered
+          merge-multiple: true
       - name: Build the pages the tests read
         if: ${{ (steps.pick.outputs.pages == 'true') }}
-        run: python3 tools/build_seo_pages.py
+        run: |
+          for t in "$RUNNER_TEMP"/rendered/pages-*.tar.zst; do tar -xf "$t"; done
+          python3 tools/build_seo_pages.py --assemble 6
+      # The page store the deploy restores, saved from here too: the deploy's
+      # own save comes after a ~30-minute build that a newer push may replace,
+      # and then no run has the pages for this code. Only when the store this
+      # run restored was made by other code (its key lacks this checkout's
+      # page fingerprint), from one shard, on master.
+      - name: Name the puzzle pages' key
+        id: pagefp
+        if: ${{ (steps.pick.outputs.pages == 'true' && matrix.shard == 0 && github.event_name == 'push' && github.ref == 'refs/heads/master') }}
+        env:
+          MATCHED: ${{ steps.pagecache.outputs.cache-matched-key }}
+        run: |
+          fp=$(python3 tools/cache_warmth.py --fingerprint)
+          case "$MATCHED" in *"$fp"*) echo "cold=false" >> "$GITHUB_OUTPUT" ;; *) echo "cold=true" >> "$GITHUB_OUTPUT" ;; esac
+          echo "key=seo-pages-$fp-$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+      - name: Pack the puzzle pages
+        if: ${{ (steps.pagefp.outputs.cold == 'true') }}
+        run: bash tools/cache_tar.sh pack pages .page-cache.tar
+      - name: Save the puzzle pages
+        if: ${{ (steps.pagefp.outputs.cold == 'true') }}
+        uses: actions/cache/save@v5
+        with:
+          path: .page-cache.tar
+          key: ${{ steps.pagefp.outputs.key }}
       - name: Run this shard of the test scripts
         env:
           SHARD: ${{ matrix.shard }}
@@ -532,7 +687,7 @@ jobs:
   tests-passed:
     name: tests-passed
     runs-on: ubuntu-latest
-    needs: [generated, test, cache]
+    needs: [generated, pages, test, cache]
     if: always()
     timeout-minutes: 5
     steps:
