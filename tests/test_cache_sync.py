@@ -17,7 +17,7 @@ REPO = Path(__file__).resolve().parent.parent
 TMP = tempfile.mkdtemp()
 os.environ["CT_DOWNLOADS"] = TMP
 os.chdir(REPO)
-import _path  # noqa: F401  puts tools/ on sys.path
+import _path  # puts tools/ on sys.path
 import cache_sync as cs
 
 
