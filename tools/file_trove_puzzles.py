@@ -541,6 +541,47 @@ def see_runs_on(rest, tail):
     return bool(SEE_RUN_ON.match(rest, tail.end()))
 
 
+#: What OCR sets between a "See N" clue's number and the next clue's: a stray bracket or stop ("2 See 24). 3 One has",
+#: "13 See 12 . 14 Who loves", "29 See 6: : 30 Fresh"). A tail followed by such specks and then a clue number is the
+#: bare See clue the specks follow, the number after them the next clue's.
+SEE_SPECKS = re.compile(r"(?:\s*[)\]}.,;:'\"~|*\u2022_\-])+(?=\s)")
+#: The most characters a "See N" clue's own words may run, after its number, to the count that closes them.
+SEE_OWN_TEXT = 100
+
+
+def see_own_text(text, pos, start, tails=False, prev=0):
+    """Whether the text at `pos`, after a "See N" tail the list's parse found no clue number behind, is that clue's own
+    words and count ("27 See 1 across (two words) (4, 3)", "26 See 8; there is likewise a nominal association with 1
+    down (4)", "27 See 144 (anag.) (8)": a See clue the Times prints with its own count): words closed within
+    SEE_OWN_TEXT characters by a count that the next clue's number, or the list's end, follows. Only where the list
+    would otherwise stop "cannot find a clue number" (no number, no clue tail lost_opening takes, no number glued
+    to its first word): a list that parses without it parses as it did."""
+    if not text[pos:].strip() or start.match(text, pos) or lost_opening(text, pos, start, spaced=tails) \
+            or clue_text.glued_number(text[pos:], prev):
+        return False
+    for e in BRACKET.finditer(text, pos, pos + SEE_OWN_TEXT):
+        if not enum_readings(next(g for g in e.groups() if g is not None)):
+            continue
+        return not text[e.end():].strip() or bool(start.match(text, e.end()))
+    return False
+
+
+#: The most characters of a list's head a clue tail may run before the first clue number.
+HEAD_TAIL = 60
+
+
+def head_tail_end(text, start):
+    """Where the first clue number stands after the clue tail heading list `text` ("7) 2 Make extravagant", "6). 7 One
+    of the things", "10, 5). 18 It goes", "memory of Major- 11 Apathetic": the end of a clue whose words lie in the
+    column before, cut off here, its count's opening bracket lost or no count at all), or None: the tail has no open
+    bracket (a clue's own words carry one) and the number is a clue number (`start`) after a space, within HEAD_TAIL
+    characters. Only a list whose first token no number or clue tail takes: it stopped "cannot find a clue number"."""
+    for m in re.finditer(r"(?<=\s)\d{1,2}(?=\s)", text[:HEAD_TAIL + 3]):
+        if m.start() and start.match(text, m.start()):
+            return None if "(" in text[:m.start()] else m.start()
+    return None
+
+
 def clues(text, see=True, tails=False):
     """The clues of one list in printed order: [{"tokens": [number readings
     of each light it names], "text", "enums": {readings}, "see": n}].
@@ -583,6 +624,10 @@ def clues(text, see=True, tails=False):
                 if glued:
                     text = text[:pos] + f" {glued[0]} " + text[pos + glued[1]:]
                     continue
+                cut = None if out or pos else head_tail_end(text, start)
+                if cut:
+                    text = text[cut:]
+                    continue
                 return None, f"cannot find a clue number at: {text[pos:pos + 40]!r}"
             out.append(lost[0])
             pos = lost[1]
@@ -599,16 +644,25 @@ def clues(text, see=True, tails=False):
         see_ref = SEE_RE.match(rest)
         tail = see_ref and re.match(r"s[ec]e\s+(?:[lI]\d|\d[lI]|\d+)(?:\s*(?:across|down|ac|dn)\b)?" + SEE_LINKED + r"\.?",
                                 rest, re.IGNORECASE)
-        if see_ref and not (see and see_runs_on(rest, tail)):
+        see_pos = body_from + tail.end() if see_ref else 0
+        see_count = see_ref and re.compile(r"\s*\(\d{1,2}(?:[,\-]\s?\d{1,2})*\)\s*\.?(?=\s|$)").match(text, see_pos)
+        see_specks = see_ref and not see_count and SEE_SPECKS.match(text, see_pos)
+        if see_specks and not start.match(text, see_specks.end()):
+            see_specks = None
+        if see_ref and not (see and see_runs_on(rest, tail)) \
+                and not (see and not see_count and not see_specks and see_own_text(
+                    text, see_pos, start, tails, max(out[-1]["tokens"][0], default=0) if out and out[-1]["tokens"] else 0)):
             # "See 12" (and maybe "Across."), then the next clue's number.
             out.append({"tokens": tokens, "text": tail.group(0).rstrip("."),
                         "enums": set(), "see": see_number(see_ref.group(1))})
-            pos = body_from + tail.end()
+            pos = see_pos
             # The 1950s Times prints a count after its See ("3 See 27 (4)."): not the
-            # next clue's number, so it is passed over (the list then stopped there).
-            count = re.compile(r"\s*\(\d{1,2}(?:[,\-]\s?\d{1,2})*\)\s*\.?(?=\s|$)").match(text, pos)
-            if count:
-                pos = count.end()
+            # next clue's number, so it is passed over (the list then stopped there); so are the
+            # specks between it and the next clue's number.
+            if see_count:
+                pos = see_count.end()
+            elif see_specks:
+                pos = see_specks.end()
             continue
         # "See Preamble" prints no count and names no number (Cyclops 199's
         # 1/29/40/78/58/60): it ends where the next clue's number starts, as
