@@ -10,6 +10,7 @@ import sys
 
 import _path  # puts tools/ on sys.path
 import annotation
+import wordplay
 
 fails = 0
 
@@ -57,8 +58,6 @@ same("a leaf naming its own pick picks from its words", annotation.pick_source(n
 # A pick from a step records the step's reading it is taken from, so what the
 # pick is said to come from starts (ends) with it: AN is half of ANAN (the
 # middle of BANANA), never of NA, its one-pair default.
-import wordplay  # noqa: E402
-
 tree = wordplay.parse("first<half of>(middle<peeled>([banana]))")
 got = wordplay.evaluate(tree, "AN")
 same("a pick from a step reads the step as it is picked from", got.get(id(tree["parts"][0])), "ANAN")
