@@ -32,7 +32,8 @@
   11. typeShown: once indicators (or Pieces) are up the Clue type is free.
 
   12. wheelFodder: the Letters wheel opens empty; the right fodder entered is
-      confirmed free and proves the anagram's piece.
+      confirmed free and proves the pieces the anagram is made from (its
+      fodder's blocks, named by the tree), and only those.
 
   13. promptNoLetters: the Pieces question names the piece's length, never
       its letters.
@@ -427,32 +428,54 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     check(!L.fodderRight(whole), "wheelFodder: a wrong set is not confirmed, and costs nothing: " + t.hints());
   }
   // A part-anagram's piece: the right fodder on the wheel proves it, free.
+  // The pieces an anagram is made from are the ones its `blocks` name (the
+  // tree's blocks under it), so the piece is the fodder, never the shuffle.
   // Only a piece on sale can show it. One whose fodder the clue prints is free
   // already (BLOWFISH's BLOW, from "bowl"), and the piece that would complete
-  // the answer is never sold, so this half is asked of cryptic-25749, whose
-  // SUPER-DUPER is S + UPER + D + UPER: the clue's "likewise" repeats the
-  // shuffle of "pure", UPER is a block of its own that is neither free (the
-  // clue does not print its fodder) nor the last piece, and three pieces ask a
-  // question, so it is on sale from the start.
-  const L2 = openHooked({}, "cryptic-25749").L;
-  const all2 = Object.keys(L2.byId).map((k) => L2.byId[k]);
-  ((L) => {
-  const all = all2;
-  const part = all.find((x) => {
+  // the answer is never sold, so this is asked of timesquick-3233, whose GAMUT
+  // is G + A + MUT, MUT the shuffle of TUM ("stomach"): TUM is not printed,
+  // and G and TUM both ask a question, so TUM is on sale from the start. Its
+  // letters are not MUT's, so a match on letters would never prove it.
+  const fodderPiece = (L, x) => {
     const a = L.annOf(x), g = a && L.ringAnagram(a);
-    return g && L.blockPieces(x).some((b, k) => bare(b.gives) === bare(g.gives) && L.pieceSold(x, k));
-  });
-  if (check(part, "wheelFodder: some clue sells its anagram piece")) {
-    const g = L.ringAnagram(L.annOf(part));
-    const k = L.blockPieces(part).findIndex((b, i) => bare(b.gives) === bare(g.gives) && L.pieceSold(part, i));
-    check(!L.pieceProved(part, k) && L.rungCosts(part, "blocks", false, k), "wheelFodder: with nothing on the wheel the piece is a hint");
-    L.rings[L.entryKey(part)] = { key: L.entryKey(part), letters: bare(g.fodder).split(""), forbidden: [], order: [], struck: {} };
-    check(L.ringProves(part, k) && !L.rungCosts(part, "blocks", false, k),
-      "wheelFodder: the right fodder on the wheel proves the piece: it opens free");
-    L.payPiece(part, k);
-    check(L.paidPieces(part).length === 0, "wheelFodder: recorded shown, not paid");
-  }
-  })(L2);
+    return g ? L.blockPieces(x).findIndex((b, k) => (g.blocks || []).some((i) => a.blocks[i] === b) && L.pieceSold(x, k)) : -1;
+  };
+  ((L) => {
+    const all = Object.keys(L.byId).map((k) => L.byId[k]);
+    const part = all.find((x) => x.solution === "GAMUT");
+    const k = part ? fodderPiece(L, part) : -1;
+    if (check(k >= 0, "wheelFodder: GAMUT sells its anagram's piece")) {
+      const g = L.ringAnagram(L.annOf(part)), b = L.blockPieces(part)[k];
+      check(bare(b.gives) === bare(g.fodder) && bare(b.gives) !== bare(g.gives),
+        "wheelFodder: the piece is the fodder (" + b.gives + "), not the shuffle (" + g.gives + ")");
+      check(!L.pieceProved(part, k) && L.rungCosts(part, "blocks", false, k), "wheelFodder: with nothing on the wheel the piece is a hint");
+      L.rings[L.entryKey(part)] = { key: L.entryKey(part), letters: bare(g.fodder).split("").reverse(), forbidden: [], order: [], struck: {} };
+      check(L.ringProves(part, k) && !L.rungCosts(part, "blocks", false, k),
+        "wheelFodder: the right fodder on the wheel proves the piece: it opens free");
+      L.payPiece(part, k);
+      check(L.paidPieces(part).length === 0, "wheelFodder: recorded shown, not paid");
+    }
+  })(openHooked({}, "timesquick-3233").L);
+  // cryptic-25749's SUPER-DUPER is S + UPER + D + UPER: "pure" shuffled, and
+  // "likewise" a block of its own that gives the same UPER. The anagram is made
+  // from "pure", which the clue prints, so that piece is free already; the
+  // "likewise" piece has the shuffle's letters but is no fodder of it, so the
+  // wheel holding PURE does not prove it and it stays a hint.
+  ((L) => {
+    const all = Object.keys(L.byId).map((k) => L.byId[k]);
+    const sd = all.find((x) => bare(x.solution) === "SUPERDUPER");
+    if (check(sd, "wheelFodder: cryptic-25749 has SUPER-DUPER")) {
+      const a = L.annOf(sd), g = L.ringAnagram(a), pieces = L.blockPieces(sd);
+      const feeds = pieces.map((b, k) => k).filter((k) => (g.blocks || []).some((i) => a.blocks[i] === pieces[k]));
+      check(feeds.length === 1 && bare(pieces[feeds[0]].gives) === "PURE" && L.pieceFree(sd, feeds[0]),
+        "wheelFodder: SUPER-DUPER's anagram is made from the printed PURE, free already");
+      const like = pieces.findIndex((b) => /likewise/i.test(b.clueFragment || ""));
+      L.rings[L.entryKey(sd)] = { key: L.entryKey(sd), letters: "PURE".split(""), forbidden: [], order: [], struck: {} };
+      check(like >= 0 && L.fodderRight(sd) && !L.ringProves(sd, like) && L.pieceSold(sd, like)
+        && L.rungCosts(sd, "blocks", false, like),
+        "wheelFodder: the 'likewise' UPER is no fodder: PURE on the wheel leaves it a hint");
+    }
+  })(openHooked({}, "cryptic-25749").L);
 }
 
 // --- 13: promptNoLetters ---

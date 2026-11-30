@@ -1714,10 +1714,14 @@
   // the piece is proved and its Pieces hint opens free. Typed, not given: a
   // revealed square proves nothing. A wrong typed piece is no proof and costs
   // nothing by itself.
-  // The anagram's piece is proved too when the wheel holds its right fodder.
+  // A piece the wheel's anagram is made from is proved too when the wheel
+  // holds its right fodder: the solver has supplied that piece's letters.
+  // Which pieces those are is the tree's to say (the anagram's `blocks`, the
+  // indexes of the blocks under it), never a match on letters: a piece is the
+  // fodder (GAMUT's TUM), not the shuffle it becomes (MUT).
   function ringProves(e, k) {
-    const b = blockPieces(e)[k], a = ringAnagram(annOf(e));
-    return !!(b && a && bareLetters(b.gives) === bareLetters(a.gives) && fodderRight(e));
+    const ann = annOf(e), b = blockPieces(e)[k], a = ringAnagram(ann);
+    return !!(b && a && (a.blocks || []).some((i) => (ann.blocks || [])[i] === b) && fodderRight(e));
   }
   function pieceProved(e, k) {
     if (ringProves(e, k)) return true;

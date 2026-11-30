@@ -443,11 +443,27 @@ def letters_only(s):
     return re.sub(r"[^A-Za-z]", "", s or "")
 
 
+#: The private mark _blocks leaves on a block under an anagram: the ids of the
+#: anagram nodes it is fodder for, innermost first. view() turns it into each
+#: listed anagram's `blocks` and takes it off again.
+_FODDER_OF = "_fodderOf"
+
+
 def _blocks(node, got):
     """The app's blocks: one per run of clue words (or supplied letters), in
     tree order, `gives` the letters before any op joins them to others; a
     selection or homophone of one leaf is one block with `select` or
-    `soundsLike`."""
+    `soundsLike`. Every block an anagram's subtree gives is that anagram's
+    fodder, and carries the mark _FODDER_OF says."""
+    out = _node_blocks(node, got)
+    if node.get("op") == "anagram":
+        for b in out or ():
+            b.setdefault(_FODDER_OF, []).append(id(node))
+    return out
+
+
+def _node_blocks(node, got):
+    """_blocks for one node, before an anagram marks its fodder."""
     import wordplay
     op = node.get("op")
     if op is None:
@@ -674,7 +690,11 @@ def _slip_size(fodder, gives):
     return sum(((a - b) + (b - a)).values())
 
 
-def _assembly(tree, got):
+def _assembly(tree, got, fodder_of=()):
+    """Pieces, anagrams and reversals. `fodder_of` is, per view block, the ids
+    of the anagram nodes it is fodder for (_FODDER_OF); each anagram lists the
+    indexes of its fodder's blocks as `blocks`, so a reader tells which blocks
+    feed it from the tree and never from their letters."""
     if tree.get("op") in ("cryptic", "rebus", "reverse"):
         return {}
     out = {}
@@ -688,10 +708,16 @@ def _assembly(tree, got):
     # Further out it is a structure the tree does not hold (cryptic-22514
     # 13A: a linked answer's 17 letters of fodder filed against one light's
     # SLEEPING), and listing it would misstate it.
-    anas = [{"fodder": _fodder(n, got) or "".join(sorted(got[id(n)])), "gives": got[id(n)]}
-            for n, _ in _walk(tree) if n.get("op") == "anagram" and id(n) in got
-            and (not n.get("unchecked") or (len(_parts(n)) == 1 and id(_parts(n)[0]) in got
-                                            and _slip_size(got[id(_parts(n)[0])], got[id(n)]) <= SLIP_LETTERS))]
+    listed = [n for n, _ in _walk(tree) if n.get("op") == "anagram" and id(n) in got
+              and (not n.get("unchecked") or (len(_parts(n)) == 1 and id(_parts(n)[0]) in got
+                                              and _slip_size(got[id(_parts(n)[0])], got[id(n)]) <= SLIP_LETTERS))]
+    anas = []
+    for n in listed:
+        ana = {"fodder": _fodder(n, got) or "".join(sorted(got[id(n)])), "gives": got[id(n)]}
+        feeds = [i for i, of in enumerate(fodder_of) if id(n) in of]
+        if feeds:
+            ana["blocks"] = feeds
+        anas.append(ana)
     revs = [{"from": got[id(_parts(n)[0])], "to": got[id(n)]}
             for n, _ in _walk(tree) if n.get("op") == "reversal" and id(_parts(n)[0]) in got
             and not n.get("unchecked")
@@ -782,11 +808,14 @@ def view(ann, entry, puzzle=None):
     dd_blocks = [_block(clueFragment=d["text"], note=d.get("meaning")) for d in defs]
     # A tree that gives no block (a palindrome of the whole answer) leaves a
     # double definition its definitions' blocks.
-    out["blocks"] = (_blocks(tree, got) or (dd_blocks if len(defs) > 1 else [])) if tree else dd_blocks
+    tree_blocks = _blocks(tree, got) if tree else []
+    # Taken off before anything copies the blocks; the copies keep the order.
+    fodder_of = [b.pop(_FODDER_OF, []) for b in tree_blocks or ()]
+    out["blocks"] = (tree_blocks or (dd_blocks if len(defs) > 1 else [])) if tree else dd_blocks
     out["blocks"] = name_repeated_pieces(out["blocks"])
     out["blocks"] = unname_derived_block_text(out["blocks"], tree, answer)
     name_clue_words_in_indicator_notes(out)
-    if tree and (asm := _assembly(tree, got)):
+    if tree and (asm := _assembly(tree, got, fodder_of)):
         out["assembly"] = asm
     if tree:
         # The located tree itself: the walkthrough rung steps through it (app.js wordplaySteps).

@@ -57,7 +57,7 @@ check("leaving none to count", 0, v.anagram_charades(new["wordplay"]))
 def shown(a):  # view() also echoes the raw wordplay tree, which is what the migration rewrites
     return {k: v for k, v in annotation.view(a, entry).items() if k != "wordplay"}
 check("view() shows the same before and after", shown(old), shown(new))
-check("the ring deals the clue's fodder", [{"fodder": "SLAYACUT", "gives": "CASUALTY"}],
+check("the ring deals the clue's fodder", [{"fodder": "SLAYACUT", "gives": "CASUALTY", "blocks": [0, 1, 2]}],
       annotation.view(new, entry)["assembly"]["anagrams"])
 again = copy.deepcopy(new)
 check("a second run changes nothing", (0, new), (F.flatten_tree(again["wordplay"]), again))

@@ -335,7 +335,9 @@ tree.
   - `pieces` must concatenate to the answer.
   - Each of `anagrams` is `{fodder, gives}` with `fodder` a rearrangement of
     `gives`; when the whole answer is an anagram, one item's `gives` is the
-    answer.
+    answer. The view adds `blocks`, the indexes of the blocks the tree puts
+    under that anagram (its fodder's pieces), so the app knows which pieces
+    the Letters wheel's fodder proves without matching letters.
   - Each of `reversals` is `{from, to}` with `to` equal to `from` backwards.
   - A hidden answer must appear inside the clue's letters.
 - Linked answers (one answer over several lights, "See 21"): the leader, the
