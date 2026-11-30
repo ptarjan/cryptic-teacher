@@ -378,8 +378,10 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
 
   // One piece at a time, the formula line is the question: its blank chips are
   // buttons, nothing is matched, and a right pick settles that piece for free.
+  // The current chip is the first piece not already out, so it is not piece 0
+  // when the clue hands that piece over in its own words (a lone "A", "I").
   let html = panelHTML();
-  assert(/data-piece="0"/.test(html) && !/gm-slot|gm-chip/.test(html),
+  assert(/class="formula-chip cur" data-piece="\d+"/.test(html) && !/gm-slot|gm-chip/.test(html),
     "the Pieces question is the formula's blank chips, with no matching form: " + html);
   {
     const bar = registry["hint-body"].innerHTML;
