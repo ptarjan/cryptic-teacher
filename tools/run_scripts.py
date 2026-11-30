@@ -23,12 +23,14 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNNERS = {".sh": ["bash"], ".py": ["python3", "-u"], ".js": ["node"]}
 TIMEOUT_SECONDS = 600
+RUNNING, RUNNING_LOCK = set(), threading.Lock()
 
 
 def run(item):
@@ -39,6 +41,8 @@ def run(item):
     if " " in item:
         env["CI_SLICE"] = item.split(" ", 1)[1]
     began = time.monotonic()
+    with RUNNING_LOCK:
+        RUNNING.add(script)
     with tempfile.TemporaryDirectory(prefix="fast-") as scratch:
         env["TMPDIR"] = scratch
         try:
@@ -48,13 +52,13 @@ def run(item):
         except subprocess.TimeoutExpired as err:
             status = 124
             out = f"timed out after {TIMEOUT_SECONDS}s\n{(err.stdout or b'').decode(errors='replace')}"
+    with RUNNING_LOCK:
+        RUNNING.discard(script)
     return item, status, time.monotonic() - began, out
 
 
 def tree_state():
-    """git status, less the placeholder this runner puts where the corpus would be."""
-    out = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout
-    return "".join(line + "\n" for line in out.splitlines() if line != "?? puzzles")
+    return subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout
 
 
 def main():
@@ -66,25 +70,35 @@ def main():
     if not items:
         sys.exit("run_scripts: no scripts on stdin: a job that runs nothing would pass for nothing")
     corpus = ROOT / "puzzles"
-    # Where the corpus would be there is a file, so a script that wants a
-    # puzzles/ directory (reads it, or makes one) fails in its own log, by its
-    # own name, instead of finding an empty directory a neighbour made and
-    # reading no puzzles. It is removed before the tree is checked.
-    placeholder = not corpus.exists()
-    if placeholder:
-        corpus.write_text("no puzzle corpus in this checkout (the fast test tier)\n", encoding="utf-8")
+    had_corpus = corpus.exists()
     before = tree_state()
     failed, passed = [], []
-    try:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            for item, status, secs, out in pool.map(run, items):
-                print(f"::group::{item} ({secs:.0f}s, exit {status})")
-                print(out.rstrip()[-20000:])
-                print("::endgroup::", flush=True)
-                (passed if status == 0 else failed).append(item)
-    finally:
-        if placeholder and corpus.is_file():
-            corpus.unlink()
+    # A script that makes a puzzles/ directory in a checkout that has none lets
+    # every script after it read an empty corpus and pass. Which one did it
+    # is not knowable from the directory, so a watcher notes who was running
+    # when it first appeared.
+    stop, seen = threading.Event(), []
+
+    def watch():
+        while not stop.is_set():
+            if not had_corpus and corpus.exists() and not seen:
+                with RUNNING_LOCK:
+                    seen.extend(sorted(RUNNING))
+            stop.wait(0.02)
+
+    watcher = threading.Thread(target=watch, daemon=True)
+    watcher.start()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        for item, status, secs, out in pool.map(run, items):
+            print(f"::group::{item} ({secs:.0f}s, exit {status})")
+            print(out.rstrip()[-20000:])
+            print("::endgroup::", flush=True)
+            (passed if status == 0 else failed).append(item)
+    stop.set()
+    if not args.probe and not had_corpus and corpus.exists():
+        print("puzzles/ appeared in a checkout that has none, so later scripts read an empty corpus. "
+              f"Running when it appeared: {', '.join(seen) or 'unknown'}")
+        failed.append(f"(puzzles/ was created by one of: {', '.join(seen) or 'unknown'})")
     if args.probe:
         Path(args.probe).write_text("".join(f"{i}\n" for i in passed), encoding="utf-8")
         print(f"probe: {len(passed)} script(s) pass without the corpus, {len(failed)} need it:")
