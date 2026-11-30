@@ -709,12 +709,15 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
             .sort((a, b) => a.n - b.n);
           const where = `${id} ${entryId(e)} (${e.annotation.type})`;
           const shownAs = () => numbered.map((r) => `${r.n} ${r.label}`).join(" | ");
+          // One number per step kind: the indicator units share theirs.
+          const kinds = numbered.filter((r, i) => !i || numbered[i - 1].label !== r.label);
           assert(numbered.every((r) => r.n >= 1 && r.n <= LADDER.length)
-            && new Set(numbered.map((r) => r.n)).size === numbered.length,
-            `${where}: every rung wears its own number in 1..${LADDER.length}: ` + shownAs());
+            && new Set(kinds.map((r) => r.n)).size === kinds.length
+            && new Set(kinds.map((r) => r.label)).size === kinds.length,
+            `${where}: every kind of rung wears its own number in 1..${LADDER.length}: ` + shownAs());
           // Climbing by number and climbing by app.js's order are the same walk.
           let at = -1;
-          const inOrder = numbered.every((r) => {
+          const inOrder = kinds.every((r) => {
             at = LADDER.findIndex((x, j) => j > at && x.label === r.label);
             return at >= 0;
           });

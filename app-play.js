@@ -1466,6 +1466,15 @@
   // other (shown, earned, missed, bought and charged by its own key); the base
   // name is what the tiers, the labels and the questions are written for.
   const rungBase = (key) => String(key).replace(/\d+$/, "");
+  // A step's number on screen is its KIND's place in the ladder, so every
+  // indicator unit reads "1 · Spot the indicator words": numbering each unit
+  // apart would show a gap where a hidden indicator waits, and say how many
+  // there are.
+  function stepNumber(steps, key) {
+    const kinds = [];
+    steps.forEach((s) => { if (kinds.indexOf(rungBase(s.key)) < 0) kinds.push(rungBase(s.key)); });
+    return kinds.indexOf(rungBase(key)) + 1;
+  }
   const indicatorKey = (i) => (i ? "indicators" + (i + 1) : "indicators");
   const indicatorKeys = (ann) => ((ann && ann.indicators) || []).map((_, i) => indicatorKey(i));
   const indicatorUnit = (key) => (key === "indicators" ? 0 : +String(key).slice(10) - 1);

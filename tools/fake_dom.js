@@ -654,7 +654,7 @@ function bootApp(opts) {
   // taken rung left the row; the order is the old one: Next building block, the
   // available steps, the locked ones, then Reveal answer. The track's chips are
   // short nouns ("Indicator"); each is wrapped so its textContent reads "N ·
-  // <the step's question>" as before, N being its place in the track. The
+  // <the step's question>" as before, N being its kind's place in the track. The
   // wrapper is cached so the same chip is the same object between reads, and
   // inherits from the chip, so onclick/disabled/className are the chip's own.
   // Armed ("Tap again · 1 hint") text passes through unchanged. Read-only, and
@@ -688,8 +688,19 @@ function bootApp(opts) {
   Object.defineProperty(registry, "hint-rungs", { enumerable: false, get() {
     const next = registry["hint-next"].children;
     const track = registry["hint-track"].children;
-    const at = (re) => track.map((c, k) => [c, k + 1]).filter(([c]) => re.test(c.className || ""))
-      .map(([c, n]) => asRung(c, n));
+    // N is the step's kind's place, as the app numbers its notes (stepNumber):
+    // the Letters tab is no step, and neighbouring chips with one question
+    // (the indicator units) share one number.
+    let n = 0, prev = null;
+    const nums = track.map((c) => {
+      if (/\bletters\b/.test(c.className || "")) return null;
+      const label = c.getAttribute("aria-label") || c.textContent;
+      if (label !== prev) n++;
+      prev = label;
+      return n;
+    });
+    const at = (re) => track.map((c, k) => [c, nums[k]]).filter(([c]) => re.test(c.className || ""))
+      .map(([c, k]) => asRung(c, k));
     const children = [
       ...next.map((b) => asRung(b, null)), ...at(/\bavail\b/), ...at(/\blocked\b/)];
     // Reveal answer lives in the help bar now; markup-only ids linger in the registry.

@@ -260,7 +260,7 @@
     const carried = front && carriedFor(e, lastGuess, null)
       ? carriedResultHTML(lastGuess, stepName(lastGuess.rung)) : "";
     return `<div class="${front ? "hint-step guess" : "help-next"}" data-nonask>${carried}${
-      at >= 0 ? `<span class="step-label">${at + 1} \u00b7 ${esc(steps[at].label)}</span>` : ""}
+      at >= 0 ? `<span class="step-label">${stepNumber(steps, t.rung)} \u00b7 ${esc(steps[at].label)}</span>` : ""}
       ${tellSlotHTML(e, t)}${fm}</div>`;
   }
   function repaintTell() {
@@ -739,7 +739,7 @@
         return { ...s, html: lead + `<ul>${out.join("")}</ul>`,
                  after: formula };
       };
-      steps.forEach((s, i) => {
+      steps.forEach((s) => {
         if (!isShown(e, s.key)) return;
         // The verdict reads above the rung it judged: you find out whether you
         // were right, and then you are told, in that order. It keeps the marked
@@ -748,7 +748,7 @@
         let chunk = "";
         const verdict = lastGuess && lastGuess.rung === s.key ? verdictHTML(lastGuess, tapping) : "";
         const fold = { hidden: pendingFront || s.key !== selectedStep(e), verdict };
-        chunk += hintStepHTML(paced(s), i + 1, earnedRungs(e).indexOf(s.key) >= 0,
+        chunk += hintStepHTML(paced(s), stepNumber(steps, s.key), earnedRungs(e).indexOf(s.key) >= 0,
           rulesOpen.has(entryKey(e) + "|" + s.key), fold);
         // The verdict travels with the rung it judged, so the anchor goes round
         // both: you were told whether you were right, and then told why.
@@ -765,7 +765,7 @@
         // now the one in front (carriedResultHTML).
         const carried = carriedFor(e, lastGuess, guessing) ? carriedResultHTML(lastGuess,
           lastGuess.rung === "blocks" ? "That piece" : stepName(lastGuess.rung)) : "";
-        const q = carried + guessHTML(ask, at + 1, steps[at].label, holder === e, fm,
+        const q = carried + guessHTML(ask, stepNumber(steps, guessing.rung), steps[at].label, holder === e, fm,
           tellSlotHTML(e, helpTarget(e)));
         pendingHTML += hintFocus === "guess" ? `<div id="hint-focus">${q}</div>` : q;
       }
