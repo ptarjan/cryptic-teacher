@@ -109,7 +109,7 @@
         // re-asked question or a chosen step does not change) keeps its note in
         // front and the tap seems to do nothing.
         tabPick.delete(tabKeyOf(on));
-        const asked = GUESSABLE[b.rung] && !groupSolved(on) && guessAsk(on, b.rung, at);
+        const asked = GUESSABLE[rungBase(b.rung)] && !groupSolved(on) && guessAsk(on, b.rung, at);
         if (asked) {
           helpOn = null;
           guessing = { key: entryKey(on), rung: b.rung, step: at, picked: [] };
@@ -175,6 +175,7 @@
   const STEP_NAMES = { indicators: "Indicator", definition: "Definition",
                        type: "Clue type", blocks: "Pieces", walkthrough: "Solution" };
   // A question on a step that is already open has been answered some other way.
+  const stepName = (rung) => STEP_NAMES[rungBase(rung)] || rung;
   function staleAsk(e) {
     return !!guessing && guessing.rung !== "blocks" && isShown(e, guessing.rung);
   }
@@ -223,7 +224,7 @@
     return words.length > LOCK_WORDS_MAX ? words.slice(0, LOCK_WORDS_MAX - 1).trimEnd() + "\u2026" : words;
   }
   function tellHTML(e, t) {
-    const name = esc(STEP_NAMES[t.rung] || t.rung);
+    const name = esc(stepName(t.rung));
     const a = t.asked ? currentAsk() : null;
     // Free, so it never arms and carries no data-arm: a free control never warns.
     if (lockReady(a)) {
@@ -257,7 +258,7 @@
     // A right answer that led here (a step with no question to ask) still says
     // so, as it does over a question.
     const carried = front && carriedFor(e, lastGuess, null)
-      ? carriedResultHTML(lastGuess, STEP_NAMES[lastGuess.rung] || lastGuess.rung) : "";
+      ? carriedResultHTML(lastGuess, stepName(lastGuess.rung)) : "";
     return `<div class="${front ? "hint-step guess" : "help-next"}" data-nonask>${carried}${
       at >= 0 ? `<span class="step-label">${at + 1} \u00b7 ${esc(steps[at].label)}</span>` : ""}
       ${tellSlotHTML(e, t)}${fm}</div>`;
@@ -480,7 +481,7 @@
     if (!e || guessing || groupSolved(e) || tourHoldsQuestions()) return null;
     if (wheelOn === entryKey(e)) return null;
     const t = helpTarget(e);
-    if (!t || t.asked || !GUESSABLE[t.rung]) return null;
+    if (!t || t.asked || !GUESSABLE[rungBase(t.rung)]) return null;
     return guessAsk(e, t.rung, t.step) ? { rung: t.rung, step: t.step } : null;
   }
 
@@ -763,7 +764,7 @@
         // How the last lock-in went heads the next question, whose panel is
         // now the one in front (carriedResultHTML).
         const carried = carriedFor(e, lastGuess, guessing) ? carriedResultHTML(lastGuess,
-          lastGuess.rung === "blocks" ? "That piece" : STEP_NAMES[lastGuess.rung] || lastGuess.rung) : "";
+          lastGuess.rung === "blocks" ? "That piece" : stepName(lastGuess.rung)) : "";
         const q = carried + guessHTML(ask, at + 1, steps[at].label, holder === e, fm,
           tellSlotHTML(e, helpTarget(e)));
         pendingHTML += hintFocus === "guess" ? `<div id="hint-focus">${q}</div>` : q;
@@ -813,8 +814,13 @@
         title: "Free: shuffle the letters on a wheel", text: "Letters" } : null;
       steps.forEach((s) => {
         if (letters && (s.key === "blocks" || s.key === "walkthrough")) { trackSpec.push(letters); letters = null; }
-        const name = trackNames[s.key] || s.label;
-        const tint = hue[s.key] ? " " + hue[s.key] : "";
+        // The next indicator's button waits until the one before it is open, so
+        // the row never says how many indicators there are.
+        const k = indicatorUnit(s.key);
+        if (rungBase(s.key) === "indicators" && k > 0 && !finished && !isShown(e, s.key)
+            && !isShown(e, indicatorKey(k - 1))) return;
+        const name = trackNames[rungBase(s.key)] || s.label;
+        const tint = hue[rungBase(s.key)] ? " " + hue[rungBase(s.key)] : "";
         if (isShown(e, s.key)) {
           const worked = earnedRungs(e).indexOf(s.key) >= 0;
           const tab = true, sel = !pendingFront && s.key === selectedStep(e);

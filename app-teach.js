@@ -1101,11 +1101,12 @@
     }
 
     // Indicators only exist for some clue types — no rung that says "none".
+    // Each indicator is a unit of its own (indicatorKey): one step, one hint,
+    // opened free by a right Lock in on its own words.
     if (inds.length) {
       // A blog marks its indicators and credits them to a mechanism only when
       // it names a single type, so pairing its words with operations would guess.
       const ops = ann.fromBlog ? [] : indicatorOps(t, ann.blocks || []);
-      const marks = inds.map((i) => `<mark class="ind">${escClue(i.text)}</mark>`).join(LIST_SEP);
       // The rung says what each indicator DOES, from its `for` (the operation it
       // asks for) and nothing the model wrote. An indicator's own `note` explains
       // why these words signal it by naming the word it acts on or what that word
@@ -1118,36 +1119,42 @@
         return op ? `tells you to ${op[1]}`
           : i.for === "charade" ? "tells you how the pieces join, and in which order" : "";
       };
-      const written = inds.filter(said);
-      const noteList = `<ul class="ind-notes">${written.map((i) =>
-        `<li><mark class="ind">${escClue(i.text)}</mark> — ${esc(said(i))}</li>`).join("")}</ul>`;
-      let html;
-      if (written.length === inds.length) {
-        html = noteList;
-      } else if (ops.length === 1) {
-        html = `<p>${marks} — ${inds.length > 1 ? "they tell" : "it tells"} you to
-          ${ops[0][1]}.</p>`;
-      } else if (ops.length > 1) {
-        // A compound type has more than one operation and usually more than one
-        // indicator. The list is counted off the ops rather than written into
-        // the sentence, so the number always matches what is printed.
-        const HOWMANY = ["no", "one", "two", "three", "four", "five", "six"];
-        html = `<p>${marks} — this clue does ${HOWMANY[ops.length] || ops.length} things, and
-          the indicators are what tell them apart:</p><ul>${ops.map(([, op]) => `<li>${op}</li>`).join("")}</ul>
-          <p class="muted">Your job here is to work out which word asks for which.</p>`;
-      } else {
-        html = `<p>${marks} — ${inds.length > 1 ? "these tell" : "this tells"} you
-          what to do with the rest of the wordplay.</p>`;
-      }
-      // Where only some indicators can be explained, the generic wording carries
-      // the rest and the explained ones are listed under it.
-      if (written.length && written.length !== inds.length) html += noteList;
-      steps.push({
-        key: "indicators",
-        label: LABELS.indicators,
-        html,
-        // The rule that outlives this clue, behind a chip (withRuleChip).
-        rule: indicatorRulesHTML(ann, clue, ops)
+      const unitsOf = inds.length > 1 ? inds.map((i) => [i]) : [inds];
+      unitsOf.forEach((list, unit) => {
+        const marks = list.map((i) => `<mark class="ind">${escClue(i.text)}</mark>`).join(LIST_SEP);
+        const written = list.filter(said);
+        const noteList = `<ul class="ind-notes">${written.map((i) =>
+          `<li><mark class="ind">${escClue(i.text)}</mark> — ${esc(said(i))}</li>`).join("")}</ul>`;
+        let html;
+        if (written.length === list.length) {
+          html = noteList;
+        } else if (ops.length === 1) {
+          html = `<p>${marks} — ${list.length > 1 ? "they tell" : "it tells"} you to
+            ${ops[0][1]}.</p>`;
+        } else if (ops.length > 1 && unitsOf.length === 1) {
+          // A compound type has more than one operation and usually more than one
+          // indicator. The list is counted off the ops rather than written into
+          // the sentence, so the number always matches what is printed.
+          const HOWMANY = ["no", "one", "two", "three", "four", "five", "six"];
+          html = `<p>${marks} — this clue does ${HOWMANY[ops.length] || ops.length} things, and
+            the indicators are what tell them apart:</p><ul>${ops.map(([, op]) => `<li>${op}</li>`).join("")}</ul>
+            <p class="muted">Your job here is to work out which word asks for which.</p>`;
+        } else {
+          // One indicator of several: the list of every operation would be the
+          // other indicators' hint, so it says only what this one is for.
+          html = `<p>${marks} — ${list.length > 1 ? "these tell" : "this tells"} you
+            what to do with the rest of the wordplay.</p>`;
+        }
+        // Where only some indicators can be explained, the generic wording carries
+        // the rest and the explained ones are listed under it.
+        if (written.length && written.length !== list.length) html += noteList;
+        steps.push({
+          key: indicatorKey(unit),
+          label: LABELS.indicators,
+          html,
+          // The rule that outlives this clue, behind a chip (withRuleChip).
+          rule: indicatorRulesHTML({ ...ann, indicators: list }, clue, ops)
+        });
       });
     }
 
@@ -1332,7 +1339,7 @@
       if (wt) steps.push({ key: "walkthrough", label: wt.label,
         html: `<p class="redo-note"><b class="wt-part">Being rewritten</b>This hint is being rewritten. The step-by-step for this clue was flagged by our checker, so we are not showing it until it is fixed.</p>` });
     }
-    steps.sort((a, b) => RUNG_ORDER.indexOf(a.key) - RUNG_ORDER.indexOf(b.key));
+    steps.sort((a, b) => RUNG_ORDER.indexOf(rungBase(a.key)) - RUNG_ORDER.indexOf(rungBase(b.key)));
     return steps;
   }
 
@@ -1440,9 +1447,12 @@
       });
       if (span.length) spans.push({ text: t, tokens: span });
     };
-    const kinds = { definition: ["def", "def2"], indicators: ["ind"], link: ["link"] }[rung];
+    // An indicator's step names that indicator's words and no other's.
+    const base = rungBase(rung);
+    const kinds = { definition: ["def", "def2"], indicators: ["ind"], link: ["link"] }[base];
     if (kinds) {
-      placedFragments(e).filter((f) => kinds.includes(f.kind)).forEach((f) => add(f.text, f.i));
+      placedFragments(e).filter((f) => kinds.includes(f.kind) && (base !== "indicators" || f.unit === indicatorUnit(rung)))
+        .forEach((f) => add(f.text, f.i));
     } else if (rung === "blocks") {
       const b = blockAskAt(e, step);
       const i = b && b.clueFragment ? bestOccurrence(clueText(e), b.clueFragment, []) : -1;
@@ -1492,7 +1502,7 @@
   // of a double definition + homophone — inherits the same latitude.
   function rungEdges(e, rung, step) {
     const ann = annOf(e);
-    if (!ann || rung === "indicators") return [];
+    if (!ann || rungBase(rung) === "indicators") return [];
     const defs = (ann.definitions || []).map((d) => d.text);
     const tokens = tokensOfClue(e);
     return rungSpans(e, rung, step)
@@ -1559,12 +1569,17 @@
     if (at && rung !== "blocks") return null;
     if (rung === "type") return typeOnScreen(e) ? null : familyAsk(ann);
     const tokens = tokensOfClue(e);
-    const target = rungTokens(e, rung, at);
+    // The indicators are asked together: the question is every indicator not
+    // yet shown, and the words pointed at prove whichever of them they name
+    // (gradeGuess), each as its own unit.
+    const asking = rungBase(rung) === "indicators" ? indicatorKeys(ann).filter((k) => !isShown(e, k)) : [rung];
+    const askSpans = asking.reduce((a, k) => a.concat(rungSpans(e, k, at).map((s) => ({ tokens: s.tokens, key: k }))), []);
+    const target = askSpans.reduce((a, s) => a.concat(s.tokens), []);
     if (!target.length) return null;
     let prompt = "", gives = "";
     if (rung === "definition") {
       prompt = "Which words define the answer?";
-    } else if (rung === "indicators") {
+    } else if (rungBase(rung) === "indicators") {
       prompt = "Which words tell you what to do with the rest?";
     } else if (rung === "blocks") {
       const b = blockAskAt(e, at);
@@ -1599,7 +1614,7 @@
     }
     // Everything already named and not part of this answer: the tier-0 rungs
     // that are up, plus the pieces of this charade already placed.
-    const named = SPOTTING.filter((k) => k !== rung && isShown(e, k))
+    const named = shownRungs(e).filter((k) => SPOTTING.indexOf(rungBase(k)) >= 0 && asking.indexOf(k) < 0)
       .reduce((a, k) => a.concat(rungTokens(e, k)), []);
     for (let n = 0; n < at; n++) named.push.apply(named, rungTokens(e, rung, n));
     const known = named.filter((n) => target.indexOf(n) < 0);
@@ -1625,7 +1640,7 @@
     return { prompt, target, tokens, known, gives, step: at,
              edge: rungEdges(e, rung, at),
              free: rung === "definition" ? rungTokens(e, "link").filter((n) => target.indexOf(n) < 0) : [],
-             spans: rungSpans(e, rung, at).map((s) => s.tokens) };
+             spans: askSpans.map((s) => s.tokens), units: askSpans.map((s) => s.key) };
   }
 
 
@@ -1677,7 +1692,7 @@
     // KIND of word wears everywhere else on the site: green for a definition,
     // pink for an indicator, so the solver does not learn one colour for
     // "I chose this" and another for the thing they correctly chose.
-    return `<p class="guess-clue ${mk ? "mk" : "ask"} pick-${rung || "indicators"}">${
+    return `<p class="guess-clue ${mk ? "mk" : "ask"} pick-${rungBase(rung || "indicators")}">${
       words.join(" ")}</p>`;
   }
 
@@ -1733,7 +1748,7 @@
             nuxPointsWord(ask, i, picked) ? " walk-point" : ""}">${inner}</button>`);
       at = t.i + t.text.length;
     });
-    return `<span class="guess-clue ${ask || wheel ? "ask" : "still"} pick-${rung || (wheel ? "letters" : "indicators")}">${
+    return `<span class="guess-clue ${ask || wheel ? "ask" : "still"} pick-${rungBase(rung || (wheel ? "letters" : "indicators"))}">${
       out + slice(at, clueText(e).length) + enumHTML(e)}</span>`;
   }
 
@@ -1951,7 +1966,7 @@
     const n = target.length;
     const v = { hit, spare, missed };
     if (hit.length === n && !spare.length) {
-      return { ...v, right: true, said: "Yes — that’s exactly it." };
+      return { ...v, right: true, units: ask.units, said: "Yes — that’s exactly it." };
     }
     // Short by nothing but the optional ends of a definition: right, and the
     // whole span is painted so the line the annotation drew is still shown.
@@ -1978,17 +1993,16 @@
     // not the lesson: "according to Spooner", "for Spooner" and "Spooner" all
     // point at the same thing, and marking a solver down for the linking words
     // teaches them nothing except that the app is fussy.
-    // Finding every indicator and pointing at nothing else is the whole of what
-    // the rung asks, so that is what it marks, and then says the phrase in full.
-    // Every span still needs a word of its own: "in" is often an entire
-    // indicator, and a rule that let a phrase be dropped altogether would hand
-    // the rung over for pointing at one of two.
-    if (guessing.rung === "indicators" && !spare.length && ask.spans
-        && ask.spans.every((sp) => sp.some((x) => picked.indexOf(x) >= 0))) {
-      const said = ask.spans.map((sp) => sp.map((x) => ask.tokens[x].text).join(" "));
-      return { hit: target, spare, missed: [], right: true,
-               said: missed.length
-                 ? `Yes — in full it’s “${said.join("” and “")}”.`
+    // Pointing at nothing but indicators' words is right, and proves each
+    // indicator it touches, as its own unit: a word of its own is all it takes
+    // ("in" is often an entire indicator). The ones not touched stay to find.
+    if (rungBase(guessing.rung) === "indicators" && !spare.length && picked.length && ask.spans && ask.units) {
+      const proved = ask.spans.map((sp, k) => k).filter((k) => ask.spans[k].some((x) => picked.indexOf(x) >= 0));
+      const words = proved.map((k) => ask.spans[k].map((x) => ask.tokens[x].text).join(" "));
+      const whole = proved.reduce((a, k) => a.concat(ask.spans[k]), []);
+      return { hit: whole, spare, missed: [], right: true, units: proved.map((k) => ask.units[k]),
+               said: whole.some((x) => picked.indexOf(x) < 0)
+                 ? `Yes — in full it’s “${words.join("” and “")}”.`
                  : "Yes — that’s exactly it." };
     }
     return { ...v, right: false };
@@ -2083,7 +2097,7 @@
       return guessAsk(e, "blocks", at) ? { rung: "blocks", step: at } : null;
     }
     const steps = ladderFor(e);
-    const s = steps.find((x) => !isShown(e, x.key) && GUESSABLE[x.key]
+    const s = steps.find((x) => !isShown(e, x.key) && GUESSABLE[rungBase(x.key)]
       && rungAvailable(e, steps, x.key) && guessAsk(e, x.key, x.key === "blocks" ? Math.max(0, leadPiece(e)) : 0));
     return s ? { rung: s.key, step: s.key === "blocks" ? Math.max(0, leadPiece(e)) : 0 } : null;
   }
@@ -2126,7 +2140,10 @@
     // verdict) opens the step as handed over, and has no line.
     const right = !!(verdict && verdict.right);
     const rung = guessing.rung;
-    lastGuess = verdict ? { key: guessing.key, rung, step: guessing.step, fresh: true,
+    // The units a right answer proves: the indicators it pointed at, each its
+    // own step (gradeGuess); everywhere else, the step asked.
+    const proved = right && verdict.units && verdict.units.length ? verdict.units : [rung];
+    lastGuess = verdict ? { key: guessing.key, rung: right ? proved[0] : rung, step: guessing.step, fresh: true,
                             tokens: ask.tokens, known: ask.known, mk: verdict } : null;
     // Earned means every piece taken was pointed at correctly. A rung asked in
     // pieces must not turn into three chances to have already won it, so a
@@ -2145,9 +2162,10 @@
       refreshAll();
       return;
     }
-    const missed = unitMissed(e, rung, guessing.step);
-    if (right && !missed && won < 0 && !isShown(e, rung)) earnedRungs(e).push(rung);
-    else if (!verdict && won >= 0) earnedRungs(e).splice(won, 1);
+    proved.forEach((u) => {
+      if (right && !unitMissed(e, u, guessing.step) && earnedRungs(e).indexOf(u) < 0 && !isShown(e, u)) earnedRungs(e).push(u);
+    });
+    if (!verdict && won >= 0) earnedRungs(e).splice(won, 1);
     // The piece just settled goes up, and only that one (blocksAt holds how many
     // are out). Told ("Just tell me"), it is one hint; right after a miss, the
     // miss already paid it.
@@ -2158,8 +2176,8 @@
       settlePiece(e, guessing.step);
     }
     const guessing_rung = rung, guessing_choice = verdict && verdict.choice;
-    focusHint(rung);
-    showHint(e, rung);
+    focusHint(proved[0]);
+    proved.forEach((u) => showHint(e, u));
     guessing = null;
     // A right answer finishes the rung well, and every step goes on the same way.
     if (right) goOn(e, guessing_rung, guessing_choice);

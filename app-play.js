@@ -1460,6 +1460,15 @@
   // which isn't a ladder at all. So: pick freely among the things the clue
   // asks you to SPOT, then assemble, then be told.
   const RUNG_TIER = { type: 0, definition: 0, indicators: 0, blocks: 1, walkthrough: 2 };
+  // Each indicator is a unit of its own (Hint costs: one hint, one unit), so a
+  // clue with several has one step per indicator: "indicators" for the first,
+  // "indicators2" for the second, and so on. Every step is a rung like any
+  // other (shown, earned, missed, bought and charged by its own key); the base
+  // name is what the tiers, the labels and the questions are written for.
+  const rungBase = (key) => String(key).replace(/\d+$/, "");
+  const indicatorKey = (i) => (i ? "indicators" + (i + 1) : "indicators");
+  const indicatorKeys = (ann) => ((ann && ann.indicators) || []).map((_, i) => indicatorKey(i));
+  const indicatorUnit = (key) => (key === "indicators" ? 0 : +String(key).slice(10) - 1);
   // The rungs that answer "which words", derived rather than listed again: the
   // tier-0 rungs apart from the one that names no words at all. Two things read
   // it — the type-rung skip, and the greying-out of words a rung has settled —
@@ -1476,8 +1485,8 @@
     // the one thing this site is for. Reading it afterwards is free — see
     // hintsCharged.
     if (groupSolved(e)) return true;
-    const tier = RUNG_TIER[key] || 0;
-    return steps.every((s) => (RUNG_TIER[s.key] || 0) >= tier ||
+    const tier = RUNG_TIER[rungBase(key)] || 0;
+    return steps.every((s) => (RUNG_TIER[rungBase(s.key)] || 0) >= tier ||
                               isShown(e, s.key) || spentBy(e, steps, s.key));
   }
 
@@ -1494,7 +1503,7 @@
   // cannot open the gate on the strength of a rung it never had.
   function spentBy(e, steps, key) {
     if (key !== "type") return false;
-    const spotting = steps.filter((s) => SPOTTING.indexOf(s.key) >= 0);
+    const spotting = steps.filter((s) => SPOTTING.indexOf(rungBase(s.key)) >= 0);
     return spotting.length > 0 && spotting.every((s) => isShown(e, s.key));
   }
 
@@ -1508,7 +1517,8 @@
   // the indicators (an anagram indicator IS an anagram), by the walkthrough, and
   // by the spotting steps taken together (spentBy). One predicate for the label,
   // the payment and Reveal answer's plan.
-  const typeOnScreen = (e) => ["blocks", "indicators", "walkthrough"].some((k) => isShown(e, k))
+  const typeOnScreen = (e) => ["blocks", "walkthrough"].some((k) => isShown(e, k))
+    || shownRungs(e).some((k) => rungBase(k) === "indicators")
     || spentBy(e, ladderFor(e), "type");
 
   function showHint(e, rung) {
@@ -1522,7 +1532,7 @@
     // to write, which is the only question a teaching site can act on. A depth
     // would answer nothing: the ladder is built per clue, and no number on that
     // scale appears anywhere a solver can see.
-    beacon("hint-" + rung);
+    beacon("hint-" + rungBase(rung));
     // Asked for and got: whatever line is up, the solver has just worked the
     // ladder, which is what all of them are asking for.
     nuxRungTaken(e);
@@ -1765,7 +1775,7 @@
     const free = { price: 0, steps: [], pieces: [], squares: [], byLetters: false };
     if (!fillCosts(e)) return free;
     const keys = ladderFor(e).map((s) => s.key);
-    const spotting = keys.some((k) => SPOTTING.indexOf(k) >= 0);
+    const spotting = keys.some((k) => SPOTTING.indexOf(rungBase(k)) >= 0);
     const steps = keys.filter((k) => k !== "walkthrough" && k !== "blocks" && !isShown(e, k)
       && !stepCharged(e, k) && !(k === "type" && (typeOnScreen(e) || spotting || keys.indexOf("blocks") >= 0)));
     const pieces = [];

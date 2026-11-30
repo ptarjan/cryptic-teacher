@@ -1190,9 +1190,9 @@
     const ann = annOf(e);
     if (!ann) return [];
     const frags = [];
-    const add = (text, kind, at) => { if (text) frags.push({ text, kind, n: frags.length, at }); };
+    const add = (text, kind, at, unit) => { if (text) frags.push({ text, kind, n: frags.length, at, unit }); };
     (ann.definitions || []).forEach((d, k) => add(d.text, k ? "def2" : "def", d.at));
-    (ann.indicators || []).forEach((t) => add(t.text, "ind"));
+    (ann.indicators || []).forEach((t, k) => add(t.text, "ind", undefined, k));
     (ann.linkWords || []).forEach((t) => add(t, "link"));
     // A definition's position is stored, so it claims that span before anything
     // searches; the rest are placed around it.
@@ -1238,9 +1238,10 @@
     // Link words ride with the definition rung: all they do is show where the
     // definition stops and the wordplay starts, which gives away where the
     // definition ends. They do not have a rung of their own.
-    const rungOf = { def: "definition", def2: "definition", link: "definition", ind: "indicators" };
+    const rungOf = { def: "definition", def2: "definition", link: "definition" };
+    // Each indicator is a unit of its own (indicatorKey): it is lit by its own step.
     const marks = placedFragments(e)
-      .filter((f) => isShown(e, rungOf[f.kind]))
+      .filter((f) => isShown(e, f.kind === "ind" ? indicatorKey(f.unit) : rungOf[f.kind]))
       .map((f) => ({ i: f.i, len: f.text.length, cls: f.kind }));
     // The pieces already on the table wear the Pieces colour, the same way the
     // other rungs' words wear theirs. A piece still to come stays plain.

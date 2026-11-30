@@ -178,6 +178,14 @@ The rules, one per line:
 **One ledger.** The charges live in the save (`hintSave`/`loadHints`,
 app-core.js) and are read through one set of functions in app-play.js:
 
+- **One indicator, one step.** A clue with several indicators has one step
+  per indicator (`indicators`, `indicators2`, ...; `indicatorKey`), each shown,
+  worked out, missed, bought and charged under its own key like any other step.
+  The question asks for the indicators not yet open and a right Lock in proves
+  whichever of them the words name, each as its own unit; a wrong one charges
+  the step asked for, once. The track shows the next indicator's button only
+  once the one before it is open, so the row never says how many there are.
+  Each step's note speaks of its own indicator only.
 - `hintsShown` (steps on screen), `hintsEarned` (worked out), `hintsMissed`
   (a wrong answer was given) and `hintsGiven` (opened free, already on screen),
   each a list of step keys per clue. `stepCharged` is the rule: missed, or

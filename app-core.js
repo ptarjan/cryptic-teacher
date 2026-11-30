@@ -497,7 +497,7 @@
   function nuxFreeRung(e, key, solved) {
     if (!nuxPointsAtRung()) return false;
     if (solved) return true;
-    return !!(GUESSABLE[key] && guessAsk(e, key, 0));
+    return !!(GUESSABLE[rungBase(key)] && guessAsk(e, key, 0));
   }
 
   // The last move of the walk. Once the pieces are on the table, the thing

@@ -37,7 +37,12 @@
   13. promptNoLetters: the Pieces question names the piece's length, never
       its letters.
 
-   3 to 13 call the ledger's own functions through a hook appended to a copy of
+  14. indicatorUnits: each indicator is a unit of its own: a right Lock in on
+      one indicator's words opens just that one free, a miss charges the unit
+      asked for once, Reveal answer prices each unopened one, and a reload
+      agrees.
+
+   3 to 14 call the ledger's own functions through a hook appended to a copy of
    the app source (the app is one closed scope), so a state the buttons cannot
    reach in one move (pieces unpaid with no question up) can be set and priced. */
 "use strict";
@@ -452,6 +457,59 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   });
   check(asked > 0 && leaked === 0,
     `promptNoLetters: no Pieces prompt spells its piece, only its shape (${asked} asked, ${leaked} leaking)`);
+}
+
+// --- 14: indicatorUnits ---
+{
+  // HEY: "Finally" (letter selection) and "raised" (reversal) are two indicators.
+  const t = openHooked();
+  const L = t.L;
+  const c = t.entry("HEY");
+  const unit = (key) => {
+    const a = L.guessAsk(c.ent, "indicators", 0);
+    const k = a ? a.units.indexOf(key) : -1;
+    return k >= 0 ? a.spans[k] : null;
+  };
+  const keys = L.ladderFor(c.ent).map((s) => s.key);
+  check(keys.includes("indicators") && keys.includes("indicators2") && keys.length === new Set(keys).size,
+    "indicatorUnits: two indicators are two steps: " + keys);
+  t.select(c);
+  const before = L.plan(c.ent);
+  check(before.steps.includes("indicators") && before.steps.includes("indicators2"),
+    "indicatorUnits: Reveal answer prices each indicator: " + before.steps);
+  const rungBtns = () => t.d.registry["hint-rungs"].children.filter((b) => /indicator/i.test(b.textContent || "") && b.onclick);
+  check(rungBtns().length === 1, "indicatorUnits: the row never says how many indicators there are: " + rungBtns().length);
+  const pick = (idx) => idx.forEach((x) => t.d.registry["gw-" + x].onclick());
+  rungBtns()[0].onclick();
+  const second = unit("indicators2");
+  if (check(second && unit("indicators"), "indicatorUnits: the question names both indicators' words")) {
+    pick(second);
+    t.d.registry["guess-tell"].onclick();
+    check(t.hints() === 0, "indicatorUnits: a right Lock in on one indicator is free: " + t.score());
+    const sv = t.save();
+    const key = L.entryKey(c.ent);
+    check((sv.hintsShown[key] || []).includes("indicators2") && !(sv.hintsShown[key] || []).includes("indicators"),
+      "indicatorUnits: only that indicator is open: " + JSON.stringify(sv.hintsShown[key]));
+    check((sv.hintsEarned[key] || []).includes("indicators2"), "indicatorUnits: and worked out");
+    const after = L.plan(c.ent);
+    check(!after.steps.includes("indicators2") && after.steps.includes("indicators") && after.price === before.price - 1,
+      `indicatorUnits: Reveal answer drops the opened one (${before.price} to ${after.price})`);
+    check(L.rungCosts(c.ent, "indicators", false, 0) && !L.rungCosts(c.ent, "indicators2", false, 0),
+      "indicatorUnits: the other indicator still shows its price, the opened one none");
+    // A wrong Lock in on the other one charges it once.
+    const a = L.guessAsk(c.ent, "indicators", 0);
+    const wrong = a.tokens.map((_, i) => i).find((i) => a.target.indexOf(i) < 0 && a.known.indexOf(i) < 0);
+    pick([wrong]);
+    t.d.registry["guess-tell"].onclick();
+    check(t.hints() === 1, "indicatorUnits: a wrong Lock in costs the unit's one hint: " + t.score());
+    const sv2 = t.save();
+    check((sv2.hintsMissed[key] || []).join() === "indicators", "indicatorUnits: the miss is the asked unit's: " + JSON.stringify(sv2.hintsMissed[key]));
+    const r = openHooked({ [KEY]: JSON.stringify(sv2) });
+    check(r.hints() === 1, "indicatorUnits: a reload agrees: " + r.score());
+    const rc = r.entry("HEY");
+    check(!r.L.rungCosts(rc.ent, "indicators", false, 0) && r.L.plan(rc.ent).steps.indexOf("indicators") < 0,
+      "indicatorUnits: the charged unit carries no price and Reveal does not charge it again");
+  }
 }
 
 console.log(failures ? `${failures} FAILURE(S)` : "all passed");
