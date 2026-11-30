@@ -8044,6 +8044,7 @@ def indy_titled(d, found):
                         votes.setdefault(n, set()).add(path.name.split(".")[1])
                         boxes.setdefault(n, (min(w[0] for w in line), min(w[1] for w in line),
                                              max(w[2] for w in line), max(w[3] for w in line)))
+        whole = set()
         if not votes:  # the heading on two lines: "THE INDEPENDENT Crossword" over "No. 2297 ... by Aelred" (INDY_TWO_LINE)
             for path in sorted((CROPS / "titles").glob(f"{key}_*.json")):
                 try:
@@ -8051,19 +8052,35 @@ def indy_titled(d, found):
                 except (OSError, ValueError, KeyError, TypeError):
                     continue
                 words = [(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5]
-                for n, box in indy_two_line(printed_lines(words), want):
+                for n, box in indy_two_line(printed_lines(words), want, whole):
                     votes.setdefault(n, set()).add(path.name.split(".")[1])
                     boxes.setdefault(n, box)
-            votes = {n: v for n, v in votes.items() if len(v) >= 2}
+            if not any(len(v) >= 2 or n in whole for n, v in votes.items()):
+                # The whole-page readers share the page's coordinates: the banner one dropped and the number and setter the other
+                # dropped stand together (a banner read by ch, "No. 2341" and "by Lucifer" by en5).
+                pooled = []
+                for path in sorted((CROPS / "titles").glob(f"{key}_*page.*.json")):
+                    try:
+                        pooled += printed_lines([(*w[:4], mend_misreads(w[4])) for w in json.loads(path.read_text())["words"]
+                                                 if len(w) == 5])
+                    except (OSError, ValueError, KeyError, TypeError):
+                        continue
+                for n, box in indy_two_line(pooled, want, whole):
+                    votes.setdefault(n, set()).add("pooled")
+                    boxes.setdefault(n, box)
+            votes = {n: v for n, v in votes.items() if len(v) >= 2 or n in whole}
         if votes:
             n = min(votes, key=lambda n: (-len(votes[n]), abs(n - want)))
             return {**found, "puzzles": [{"number": n, "leaf": leaf, "box": boxes[n], "titleReadBy": sorted(votes[n])}],
-                    INDY_TITLE_READ: True, INDY_TWO_LINE_LOOKED: True}
-    return {**found, INDY_LOOKED: True, INDY_TWO_LINE_LOOKED: True}
+                    INDY_TITLE_READ: True, INDY_TWO_LINE_LOOKED: True, INDY_HEAD_POOLED_LOOKED: True}
+    return {**found, INDY_LOOKED: True, INDY_TWO_LINE_LOOKED: True, INDY_HEAD_POOLED_LOOKED: True}
 
 
 #: The key of a Gale Independent scan indy_titled read after INDY_TWO_LINE's rule (titled or not): its rescan is done.
 INDY_TWO_LINE_LOOKED = "indyTwoLine"
+#: The key of a Gale Independent scan indy_titled read after INDY_HEAD_POOLED's rules (the banner's fuzzy spelling, one reader's whole
+#: heading, the page readers pooled): its rescan is done.
+INDY_HEAD_POOLED_LOOKED = "indyPooled"
 
 
 #: The Independent's 1993-94 heading, split over lines: "THE INDEPENDENT Crossword" in big capitals, and apart from it (under it,
@@ -8071,8 +8088,8 @@ INDY_TWO_LINE_LOOKED = "indyTwoLine"
 #: "No. 2297 ... by Aelred" (read "o.2297", "[o. 2297", "0. 2297"). No line carries both, so independent_headings found none, the
 #: readers also running the neighbouring column's words onto the banner's line (r314 11-27: 186 of 188 pages 1993-12..1994-12, a
 #: crossword on each). INDY_TWO_LINE_TITLE opens the banner, INDY_TWO_LINE_NUMBER the number line.
-INDY_TWO_LINE_TITLE = re.compile(r"INDEPENDENT\W{0,3}CR[O0]SSW[O0]R", re.IGNORECASE)
-INDY_TWO_LINE_NUMBER = re.compile(r"^\W{0,3}(?:[Nn]|\[|\()?[oO0]?[.,:;]?\s*(\d{4})(?!\d)(.*)$")
+INDY_TWO_LINE_TITLE = re.compile(r"INDEP", re.IGNORECASE)
+INDY_TWO_LINE_NUMBER = re.compile(r"^\W{0,3}(?:[Nn]|\[|\()?[A-Za-z0]?[.,:;]?\s*(\d{4})(?!\d)(.*)$")
 INDY_TWO_LINE_STRICT = re.compile(r"^\W{0,3}[Nn][oO0][.,:;]?\s*(\d{4})(?!\d)(.*)$")
 #: The setter's "by": a word of its own or glued to a capitalised name ("byPhi", the run-together reader).
 INDY_BY = re.compile(r"\W*[bB][yY](?:\b|(?=[A-Z]))")
@@ -8080,17 +8097,42 @@ INDY_BY = re.compile(r"\W*[bB][yY](?:\b|(?=[A-Z]))")
 INDY_TWO_LINE_REACH = 10
 
 
-def indy_two_line(lines, want):
+def indy_banner_text(line):
+    """Whether `line` holds "INDEPENDENT CROSSWORD" as the readers misspell it: after an INDEP... stem, within ten letters, a run of
+    nine letters at most two edits (substitutions, drops, additions) from CROSSWORD ("CROSSWDRD", "GROSSWORD", "Crossword")."""
+    u = re.sub(r"\W", "", line).upper()
+    for m in INDY_TWO_LINE_TITLE.finditer(u):
+        rest = u[m.end():m.end() + 17]
+        for k in range(0, 9):
+            for n in (8, 9, 10):
+                if k + n <= len(rest) and edit_distance_within(rest[k:k + n], "CROSSWORD", 2):
+                    return True
+    return False
+
+
+def edit_distance_within(a, b, limit):
+    """Whether the Levenshtein distance of `a` and `b` is at most `limit`."""
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1] <= limit
+
+
+def indy_two_line(lines, want, whole=None):
     """[(number, box)] of the split Independent headings in `lines`: a line opening "No. NNNN" (any misread of "No", or none),
     NNNN within the paper's slack of `want`, with "by <setter>" after it on the line or beside it on the same row, under a
     line holding INDEPENDENT CROSSWORD (INDY_TWO_LINE_TITLE: its top above the number line's, within INDY_TWO_LINE_REACH of its
-    heights, the number's left edge not right of the banner's right)."""
+    heights, the number's left edge not right of the banner's right). A set `whole` is added the numbers whose line opens with a
+    clean "No." (INDY_TWO_LINE_STRICT), the setter's "by" and the banner all present: a heading read whole by one reader."""
     def text(ws):
         return " ".join(str(w[4]) for w in ws)
 
     def box(ws):
         return (min(w[0] for w in ws), min(w[1] for w in ws), max(w[2] for w in ws), max(w[3] for w in ws))
-    banners = [box(ws) for ws in lines if INDY_TWO_LINE_TITLE.search(text(ws))]
+    banners = [box(ws) for ws in lines if indy_banner_text(text(ws))]
     found = []
     for ws in lines:
         for k in range(len(ws)):
@@ -8107,6 +8149,8 @@ def indy_two_line(lines, want):
             for bx0, by0, bx1, by1 in banners:
                 if by0 < ny0 and ny0 - by0 <= INDY_TWO_LINE_REACH * (by1 - by0) and nx0 <= bx1:
                     found.append((int(m[1]), (bx0, by0, max(bx1, nx1), ny1)))
+                    if whole is not None and k == 0 and INDY_TWO_LINE_STRICT.match(" ".join(str(w[4]) for w in ws[:3])):
+                        whole.add(int(m[1]))
                     break
             break
     return found

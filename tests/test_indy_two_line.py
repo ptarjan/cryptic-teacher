@@ -41,4 +41,22 @@ check("an untitled Independent row read before the push is rescanned", reason.re
 check("a scan with the INDY_TWO_LINE stamp is not", not reason.rescan(dict(row, scan=dict(row["scan"], **{fa.INDY_TWO_LINE_LOOKED: True}))))
 check("a row with a verdict is not", not reason.rescan(dict(row, verdicts=[{"number": 1}])))
 check("a Sunday row is not", not reason.rescan(dict(row, edition="GaleIndependentSunday1994UKEnglish/1994-11-20")))
+# INDY_HEAD_POOLED: the banner as the readers misspell it, "Ne." for "No.", one reader's whole heading, pooled page reads.
+bad = line(229, 3335, 1279, 3463, "THEINDEPENDENTCROSSWDRD Ande")
+check("a banner misspelt CROSSWDRD is one", fa.indy_banner_text("THEINDEPENDENTCROSSWDRD Speed plunged") and fa.indy_banner_text("THE INDEPENDENT GROSSWORD"))
+check("a sports line with Independent is not", not fa.indy_banner_text("no doubt about Independent") and not fa.indy_banner_text("Concise Crossword on Page 2"))
+ne = [line(190, 3448, 281, 3475, "Ne.2297"), under[1]]
+check("Ne. 2297 is read", [n for n, _ in fa.indy_two_line([bad, *ne], 2307)] == [2297])
+whole = set()
+fa.indy_two_line([banner, line(190, 3448, 281, 3475, "No. 2297"), under[1]], 2307, whole)
+check("a clean No. heading is whole", whole == {2297})
+whole = set()
+fa.indy_two_line([banner, *under], 2307, whole)
+check("a misread o.2297 heading is not whole", not whole)
+check("banner from one reader, number and setter from another, pooled", [n for n, _ in fa.indy_two_line(
+    [banner, line(190, 3448, 281, 3475, "No. 2297"), under[1]], 2307)] == [2297])
+reason2 = [r for r in fix_reasons.registered().values() if "pooled since" in r.text][0]
+row2 = dict(row, readAt="2026-11-10T23:28:24+00:00")
+check("an untitled Independent row read before the push is pooled-rescanned", reason2.rescan(row2))
+check("a scan with the INDY_HEAD_POOLED stamp is not", not reason2.rescan(dict(row2, scan=dict(row2["scan"], **{fa.INDY_HEAD_POOLED_LOOKED: True}))))
 raise SystemExit(1 if fails else 0)
