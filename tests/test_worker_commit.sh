@@ -11,6 +11,8 @@
 #    carry a reason, not end at its colon.
 # 4. git killed by SIGBUS (exit 135) is tried again and the commit lands.
 # 5. Three kills in a row: the alert comes only after the third try.
+# 6. A puzzle file master deleted that sits staged is never committed by a
+#    commit that does not name it (ftcryptic-2420, book-22150).
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 SCRIPT="$REPO/tools/puzzle_worker.sh"
@@ -104,6 +106,24 @@ case "$ALERTS" in
 esac
 [ "$(cat "$kills")" = 0 ] && ok "exactly three tries were made" || bad "kills left: $(cat "$kills")"
 unset -f git
+
+# 6. a puzzle file origin deleted, staged again by a stale tree, stays out
+mkdir -p puzzles/book/2001 puzzles/ftcryptic/2006
+echo old >puzzles/book/2001/book-22150.json
+echo mine >puzzles/ftcryptic/2006/ftcryptic-12071.json
+command git add puzzles
+command git commit -q -m "had it"
+command git rm -q puzzles/book/2001/book-22150.json
+command git commit -q -m "master deletes it"
+echo old >puzzles/book/2001/book-22150.json
+echo annotated >puzzles/ftcryptic/2006/ftcryptic-12071.json
+command git add puzzles
+worker_commit "Annotate ftcryptic-12071" puzzles/ftcryptic/2006/ftcryptic-12071.json 2>/dev/null
+files="$(command git show --name-only --format= HEAD | tr '\n' ' ')"
+[ "$files" = "puzzles/ftcryptic/2006/ftcryptic-12071.json " ] && ok "a deleted puzzle is not re-added by another's commit" ||
+  bad "commit held: $files"
+[ -z "$(command git diff --cached --name-only)" ] && ok "the stray is unstaged, not left for the next commit" ||
+  bad "still staged: $(command git diff --cached --name-only)"
 
 cd / || exit 1
 rm -rf "$tree"

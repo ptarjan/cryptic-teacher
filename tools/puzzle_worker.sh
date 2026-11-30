@@ -620,6 +620,19 @@ worker_commit() {   # subject paths...
   # which is what keeps a sibling's staging out of this index meanwhile.
   # A staged blob over the size limit and not allowlisted is unstaged, not committed
   # (tools/check_file_sizes.py says which and why on stderr).
+  # A puzzle file staged that this commit does not name is not this commit's:
+  # a file origin deleted or renamed that a tree held on disk (a sync around an
+  # in-flight run keeps such a file) and an unrelated add put back rode in an
+  # annotation commit and re-added ftcryptic-2420 and book-22150. It is
+  # unstaged, left on disk, and said on stderr.
+  local -a stray=()
+  mapfile -t stray < <(comm -23 \
+    <(git diff --cached --name-only --no-renames -- puzzles clues_only | sort) \
+    <(git diff --cached --name-only --no-renames -- "$@" | sort))
+  if [ "${#stray[@]}" -gt 0 ]; then
+    echo "worker: not committing ${#stray[@]} staged puzzle file(s) outside $subject: ${stray[*]:0:5}" >&2
+    git reset -q -- "${stray[@]}" >&2
+  fi
   python3 tools/check_file_sizes.py --staged --unstage >&2
   for try in 1 2 3 4 5; do
     out=$(git commit -q -m "$(printf '%s\n\n%s%s' "$subject" "${body:+$body$'\n\n'}" "$(python3 tools/provenance.py trailer)")" 2>&1) && { ok=1; break; }
