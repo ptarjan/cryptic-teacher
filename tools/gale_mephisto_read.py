@@ -937,6 +937,11 @@ def read_done(row, done=None):
         # Read with a cut feature (side_tail, numbered_cut) that left more lights blank than the page's earlier read
         # (READ_TRIAL 1): only the pages the trial changes (tools/data/mephisto_read_trial.json).
         return False
+    if row and row.get("alignedEdge", 0) < ALIGNED_EDGE and row.get("version") == VERSION and not row.get("whole") \
+            and not row.get("refused") and not row.get("failed") and row.get("file") in aligned_edge_names():
+        # Read with the Down strip stitched at the median of the numbers right of the Across column, stray digits pulling it
+        # off the column (ALIGNED_EDGE 1): only the pages the trial changes (tools/data/mephisto_aligned_edge.json).
+        return False
     if row and row.get("riseFix", 0) < RISE_FIX and row.get("version") == VERSION and not row.get("whole") \
             and not row.get("refused") and not row.get("failed") and "1960" <= (row.get("date") or "9") < "1980" \
             and len(row.get("blank") or ()) >= 2 and "no clue read for it" in (row.get("why") or {}).values():
@@ -2916,10 +2921,31 @@ def down_headed(block, gl):
 
 def right_edge(words, width, across_x):
     """The left edge of the clue lists' right-hand column on `words` (the median left end of the clue numbers
-    right of the Across column), or None."""
+    right of the Across column), or None. ALIGNED_EDGE: a block that holds number-like words in the clue text or the
+    solution's answers beside the column pulls the median off the column; the trial read (page_read) then takes the
+    left end most numbers share (aligned_edge)."""
     import statistics
     nums = [w for w in words if NUMBER_WORD.match(w[4]) and w[0] > across_x + 0.3 * width]
-    return statistics.median(w[0] for w in nums) if len(nums) >= 5 else None
+    if len(nums) < 5:
+        return None
+    median = statistics.median(w[0] for w in nums)
+    aligned = aligned_edge(nums)
+    if aligned is not None and abs(aligned - median) > 2 * statistics.median(w[3] - w[1] for w in nums):
+        _TRIED.add("aligned_edge")
+        if "aligned_edge" in _ON:
+            return aligned
+    return median
+
+
+def aligned_edge(nums):
+    """The left end the most clue numbers `nums` share (within a number's own height), the group's median, or None when
+    no five of them align: a column's numbers stand at one x, a clue's stray digits do not."""
+    import statistics
+    tol = statistics.median(w[3] - w[1] for w in nums)
+    xs = sorted(w[0] for w in nums)
+    best = max((x for x in xs), key=lambda x0: sum(1 for x in xs if x0 <= x <= x0 + tol))
+    group = [x for x in xs if best <= x <= best + tol]
+    return statistics.median(group) if len(group) >= 5 else None
 
 
 def tail_strip(words, cut, edge, gl):
@@ -3510,6 +3536,27 @@ def vlm_wanted(reply, laid, blank, lengths):
     return out + own, bad, len(blank)
 
 
+#: ALIGNED_EDGE 1: the Down strip stitched over the right column went on the median left end of the numbers right of the
+#: Across column, which clue text's and answers' stray digits pull off the column (No 2199: strip at 595, column at 513, its
+#: clues 2-7 read as a second column, blank). The trial read (page_read) puts it at the left end most numbers share
+#: (aligned_edge) when the two differ and keeps it when fewer lights stay blank. Only the pages the trial changes are read
+#: again (tools/data/mephisto_aligned_edge.json, a committed list nothing writes: a fix-off/on scan of the 4+ blank pages).
+ALIGNED_EDGE = 1
+ALIGNED_EDGE_FILE = ROOT / "tools" / "data" / "mephisto_aligned_edge.json"
+_ALIGNED_EDGE_NAMES = None
+
+
+def aligned_edge_names():
+    """The bare GALE_*.pdf names whose read ALIGNED_EDGE changes (a committed list nothing writes)."""
+    global _ALIGNED_EDGE_NAMES
+    if _ALIGNED_EDGE_NAMES is None:
+        try:
+            _ALIGNED_EDGE_NAMES = frozenset(json.loads(ALIGNED_EDGE_FILE.read_text()))
+        except (OSError, ValueError):
+            _ALIGNED_EDGE_NAMES = frozenset()
+    return _ALIGNED_EDGE_NAMES
+
+
 #: READ_TRIAL 1: the cut features that move a page's lists (side_tail, numbered_cut) were each applied to every page a
 #: later fix re-read, and a page they cut worse read worse (GALE_FP1802435651's Down strip took the Across list's tail and 12 more
 #: lights went blank). A page left 4+ blank with such a feature applied is read again with each applied feature off in
@@ -3519,6 +3566,8 @@ READ_TRIAL_FILE = ROOT / "tools" / "data" / "mephisto_read_trial.json"
 _READ_TRIAL_NAMES = None
 _OFF = set()   # features the trial read has off
 _USED = set()  # features the read in hand applied
+_ON = set()    # features the trial read has on that the first read leaves off (ALIGNED_EDGE)
+_TRIED = set()  # features the read in hand could have had on
 
 
 def read_trial_names():
@@ -3538,16 +3587,31 @@ def page_read(path, store=STORE, asker=None, _grid=None):
     if _grid is not None or not READ_TRIAL:
         return _page_read(path, store, asker, _grid)
     _USED.clear()
+    _TRIED.clear()
     best = _page_read(path, store, asker, _grid)
     used = sorted(_USED)
+    tried = sorted(_TRIED)
+    won = set()
     if len(best[0].get("blank") or ()) < 4:
         return best
+    for feature in tried if ALIGNED_EDGE else ():
+        _ON.add(feature)
+        try:
+            again = _page_read(path, store, asker, _grid)
+        finally:
+            _ON.discard(feature)
+        if len(again[0].get("blank") or ()) < len(best[0].get("blank") or ()):
+            again[0]["trial"] = f"{feature} on"
+            best = again
+            won.add(feature)
     for feature in used:
         _OFF.add(feature)
+        _ON.update(won)
         try:
             again = _page_read(path, store, asker, _grid)
         finally:
             _OFF.discard(feature)
+            _ON.difference_update(won)
         if len(again[0].get("blank") or ()) < len(best[0].get("blank") or ()):
             again[0]["trial"] = f"{feature} off"
             best = again
@@ -3738,7 +3802,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL}, store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE}, store)
     print(json.dumps(verdict))
     return "read"
 

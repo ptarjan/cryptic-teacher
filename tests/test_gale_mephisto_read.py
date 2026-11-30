@@ -475,5 +475,34 @@ check("every read-trial name is a page the trial rereads", True, len(gm.read_tri
 check("a read-trial page read before READ_TRIAL is due", False,
       gm.read_done({"file": sorted(gm.read_trial_names())[0], "version": gm.VERSION, "blank": ["1-across"] * 5}))
 
+# ALIGNED_EDGE: stray digits right of the column pull the median off it; the trial read takes the aligned left end
+_col = [(509 + i % 3, 40 * i, 520, 40 * i + 14, str(i + 1)) for i in range(8)]
+_stray = [(x, 20 * i, x + 8, 20 * i + 14, "5") for i, x in enumerate((590, 640, 700, 760, 820, 880, 930, 990, 640, 700, 760, 820))]
+check("stray digits pull the plain edge off the column", True, gm.right_edge(_col + _stray, 1000, 20) > 600)
+gm._ON.add("aligned_edge")
+try:
+    check("the trial read's edge is the column's", True, 505 < gm.right_edge(_col + _stray, 1000, 20) < 515)
+finally:
+    gm._ON.clear()
+    gm._TRIED.clear()
+check("no five numbers align: no aligned edge", None, gm.aligned_edge(_stray))
+_was = gm._page_read
+
+
+def _fake_on(path, store=None, asker=None, _grid=None):
+    gm._TRIED.add("aligned_edge")
+    return {"blank": ["1-across"] * (5 if "aligned_edge" in gm._ON else 9)}, None
+
+
+gm._page_read = _fake_on
+try:
+    _got = gm.page_read(Path("GALE_X.pdf"))
+    check("a page the aligned edge reads better stands on it", (5, "aligned_edge on"), (len(_got[0]["blank"]), _got[0].get("trial")))
+finally:
+    gm._page_read = _was
+    gm._ON.clear()
+    gm._TRIED.clear()
+check("every aligned-edge name is a page the trial rereads", True, len(gm.aligned_edge_names()) == len(json.loads(gm.ALIGNED_EDGE_FILE.read_text())))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
