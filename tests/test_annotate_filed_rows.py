@@ -179,8 +179,14 @@ try:
 
     # A filed row its OCR'd file does not hold fails validation, so a write
     # that never mended the clue (hints that did not land) cannot commit.
-    F.SOURCE_CLUE_WRONG[("times-18749", a)] = (shown, "Printed words", "test")
+    # The correction keeps every definition of the entry (set_clue_text refuses one
+    # that drops a definition), so it only adds a word outside them.
+    reprinted = shown + " (sic)"
+    F.SOURCE_CLUE_WRONG[("times-18749", a)] = (shown, reprinted, "test")
     held = F.read_puzzle_file(F.puzzle_paths.find("times-18749"))
+    held_a = next(e for e in held["entries"] if entry_id(e) == a)
+    kept = [d["text"] for d in held_a["annotation"]["definitions"]]
+    check("the corrected text still holds every definition", bool(kept) and all(t in reprinted for t in kept))
     errs = []
     V.check_clue_rows_held(held, errs)
     check("a row the file does not hold is an error", len(errs) == 1 and errs[0].startswith(f"{a}:"))
@@ -188,6 +194,19 @@ try:
     errs = []
     V.check_clue_rows_held(held, errs)
     check("and holding it is clean", errs == [])
+
+    # A row whose text drops a definition is refused, naming the puzzle and clue.
+    lossy = shown.replace(kept[0], "", 1).strip() or "?"
+    F.SOURCE_CLUE_WRONG[("times-18749", a)] = (shown, lossy, "test")
+    try:
+        A.mend_clues(F.read_puzzle_file(F.puzzle_paths.find("times-18749")))
+        err = ""
+    except ValueError as e:
+        err = str(e)
+    finally:
+        del F.SOURCE_CLUE_WRONG[("times-18749", a)]
+    check("a row that drops a definition is refused, naming the clue",
+          err.startswith("times-18749 " + a) and "breaks its annotation" in err)
 
     # A row that gives a blank OCR'd clue its words takes its missing mark off.
     blank = {"id": "times-18749", "entries": [
