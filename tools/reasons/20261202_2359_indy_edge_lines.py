@@ -15,7 +15,7 @@ the push, no specific fix due."""
 from fix_reasons import Reason
 
 TEXT = "Gale Independent page with lights left blank for clue lines the column cut dropped (third column over its top), read since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-30T22:36:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

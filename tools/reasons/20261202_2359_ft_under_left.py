@@ -14,7 +14,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "Gale FT page with its grid left of its title refused no reading parses, its columns under the grid read since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-30T22:36:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

@@ -17,7 +17,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "Gale Times page with one blank tail light of a linked clue whose comma was lost, laid as a linked run and its tail number cut from the words"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-30T22:36:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 MISS = re.compile(r"^\d+-(across|down): the enumeration reads as \[.*\], the grid holds \d+ letters")
 
