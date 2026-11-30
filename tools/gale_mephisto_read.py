@@ -896,6 +896,11 @@ def read_done(row, done=None):
         # Read with the Across heading put over the whole ragged left column's first number (HEADLESS_FIX 1): only the
         # pages the fix changes.
         return False
+    if row and row.get("listenerFix", 0) < LISTENER_FIX and row.get("version") == VERSION and not row.get("whole") \
+            and not row.get("refused") and not row.get("failed") and row.get("file") in listener_fix_names():
+        # Read before the Listener's readers laid a blank light the clue its own OCR line spells out in an uncounted list
+        # (LISTENER_FIX 1): only the pages the present readers leave fewer blank (tools/data/mephisto_listener_fix.json).
+        return False
     if row and row.get("numberedCut", 0) < NUMBERED_CUT and row.get("file") in numbered_cut_names():
         # Cut at the page's numbered columns, the old cut holding no clue-numbered line (NUMBERED_CUT 1): only the pages
         # the fix changes (tools/data/mephisto_numbered_cut.json).
@@ -1694,6 +1699,14 @@ FORM_FIX = 1
 #: the fix changes are read again (tools/data/mephisto_headless_fix.json).
 HEADLESS_FIX = 1
 HEADLESS_FIX_FILE = ROOT / "tools" / "data" / "mephisto_headless_fix.json"
+#: LISTENER_FIX 1: a page left 1-3 blank "no clue read for it" by the Listener's readers before they laid a blank light
+#: the clue its own OCR line spells out in a list printing no counts (OWN_FIX, BLOCK_FIX, ENUM_FIX, FILL_FIX, RULE_FIX of
+#: 11-26/27, shared code the Mephisto stamps never tracked): the ledger row is that older reading. Only the pages the
+#: present readers leave fewer lights blank are read again (tools/data/mephisto_listener_fix.json, a committed list
+#: nothing writes: found by reading each such page with the stamp ignored and comparing blank lights).
+LISTENER_FIX = 1
+LISTENER_FIX_FILE = ROOT / "tools" / "data" / "mephisto_listener_fix.json"
+_LISTENER_FIX_NAMES = None
 _HEADLESS_FIX_NAMES = None
 FORM_FIX_FILE = ROOT / "tools" / "data" / "mephisto_form_fix.json"
 _FORM_FIX_NAMES = None
@@ -1711,6 +1724,17 @@ def form_fix_names():
         except (OSError, ValueError):
             _FORM_FIX_NAMES = frozenset()
     return _FORM_FIX_NAMES
+
+
+def listener_fix_names():
+    """The bare GALE_*.pdf names the present Listener readers leave fewer lights blank (LISTENER_FIX)."""
+    global _LISTENER_FIX_NAMES
+    if _LISTENER_FIX_NAMES is None:
+        try:
+            _LISTENER_FIX_NAMES = frozenset(json.loads(LISTENER_FIX_FILE.read_text()))
+        except (OSError, ValueError):
+            _LISTENER_FIX_NAMES = frozenset()
+    return _LISTENER_FIX_NAMES
 
 
 def headless_fix_names():
@@ -3661,7 +3685,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP}, store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX}, store)
     print(json.dumps(verdict))
     return "read"
 
