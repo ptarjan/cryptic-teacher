@@ -164,18 +164,15 @@ panelQuiet: {
   assert(stale.puzzles["cryptic-30066"].hintsShown[entryId(entry)].indexOf("walkthrough") < 0,
     "the stale copy predates the walkthrough, which is the whole point of it");
 
-  // The panel prints the text HTML-escaped, so a walkthrough that opens on an
-  // apostrophe is on screen as &#39; -- compare what the reader sees, not the source.
-  const onScreen = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  // A step button only chooses the step; the card it brings up has the one help
-  // button, which opens it (and takes a second tap when the step costs a hint).
+  // The walkthrough's own panel, on screen: present and not the hidden one. Its
+  // prose is no longer printed verbatim (the steps say it, and "The trick" shows
+  // only for a clue with no steps), so the panel is what stands for the rung.
+  const walkOnScreen = () => /<div id="hint-note-walkthrough"(?![^>]*\bhidden\b)[^>]*>/.test(reg["hint-body"].innerHTML);
   walk.onclick();
   reg["guess-tell"].onclick();
   confirmArmed();
   const shown = reg["hint-body"].innerHTML;
-  assert(shown.includes(onScreen(entry.annotation.explanation.walkthrough.slice(0, 40))),
-    "the walkthrough is on screen after the click");
+  assert(walkOnScreen(), "the walkthrough is on screen after the click: " + shown.slice(0, 200));
 
   // The reply to a push that left before that click now lands.
   let pushed = null;
@@ -187,7 +184,7 @@ panelQuiet: {
   assert(pushed, "the click really did schedule a push");
   assert(pushed.puzzles["cryptic-30066"].hintsShown[entryId(entry)].indexOf("walkthrough") >= 0,
     "and what we pushed includes the rung — a save still in its debounce is flushed first");
-  assert(reg["hint-body"].innerHTML.includes(onScreen(entry.annotation.explanation.walkthrough.slice(0, 40))),
+  assert(walkOnScreen(),
     "the walkthrough survives the reply: " + reg["hint-body"].innerHTML.slice(0, 120));
   assert(save().hintsShown[entryId(entry)].indexOf("walkthrough") >= 0,
     "and it survives in the saved state, not just on the screen");

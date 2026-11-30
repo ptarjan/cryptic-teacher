@@ -853,9 +853,11 @@
           if (inds.shown.length && inds.left.length) more = " more";
         }
         if (letters && (s.key === "blocks" || s.key === "walkthrough")) { trackSpec.push(letters); letters = null; }
-        const name = trackNames[rungBase(s.key)] || s.label;
+        const name = (trackNames[rungBase(s.key)] || s.label) + (more ? " +" : "");
         const tint = (hue[rungBase(s.key)] ? " " + hue[rungBase(s.key)] : "") + more;
-        const label = more ? s.label + " (more to find)" : s.label;
+        // The accessible name is the rung's own, the same for every clue: only
+        // the visible "+" says more remain, and only once one is bought.
+        const label = s.label;
         // Open, however it opened (worked out or paid for): the same tick.
         if (isShown(e, s.key)) {
           const worked = earnedRungs(e).indexOf(s.key) >= 0;
