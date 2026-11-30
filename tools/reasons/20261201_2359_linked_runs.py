@@ -15,7 +15,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "Gale Times page whose numberless clue run held a linked clue (its comma lost) over two lights, now laid as one linked clue"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-30T21:06:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
