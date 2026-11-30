@@ -427,10 +427,14 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     check(!L.fodderRight(whole), "wheelFodder: a wrong set is not confirmed, and costs nothing: " + t.hints());
   }
   // A part-anagram's piece: the right fodder on the wheel proves it, free.
-  // Only a piece on sale can show it, and one whose fodder the clue prints is
-  // free already (BLOWFISH's BLOW, from "bowl"), so this half is asked of
-  // timesquick-3233, whose GAMUT takes MUT from TUM, a stomach.
-  const L2 = openHooked({}, "timesquick-3233").L;
+  // Only a piece on sale can show it. One whose fodder the clue prints is free
+  // already (BLOWFISH's BLOW, from "bowl"), and the piece that would complete
+  // the answer is never sold, so this half is asked of cryptic-25749, whose
+  // SUPER-DUPER is S + UPER + D + UPER: the clue's "likewise" repeats the
+  // shuffle of "pure", UPER is a block of its own that is neither free (the
+  // clue does not print its fodder) nor the last piece, and three pieces ask a
+  // question, so it is on sale from the start.
+  const L2 = openHooked({}, "cryptic-25749").L;
   const all2 = Object.keys(L2.byId).map((k) => L2.byId[k]);
   ((L) => {
   const all = all2;
