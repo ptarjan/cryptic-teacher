@@ -510,11 +510,17 @@
     const moreOpen = helpMore === key || !!(report && report.key === key);
     const moreHTML = (helpT ? fill : "") + reportHTML() + blogLinkHTML(e, ann);
     const escapeHTML = (helpT ? "" : fill + (fill ? " " : ""))
-      + (canReveal && letterOffered(e) ? letterBtnHTML(e) + " " : "")
+      + (canReveal ? letterBtnHTML(e) + " " : "")
       + `<button id="hx-more" class="ghost small" aria-expanded="${moreOpen}" >${moreOpen ? "Less \u25B4" : "More \u25BE"}</button>`
       + `<div class="help-more"${moreOpen ? "" : " hidden"}>${moreHTML}</div>`;
-    if (setHTML(escape, escapeHTML)) {
-      if (canReveal && letterOffered(e)) $("hx-letter").onclick = letterTap;
+    // Whether Reveal letter is offered changes with every letter typed. The
+    // button stays in the markup and is shown or hidden in place, so typing
+    // never rebuilds the escape row.
+    const toggleLetter = () => { if (canReveal) $("hx-letter").hidden = !letterOffered(e); };
+    const rebuilt = setHTML(escape, escapeHTML);
+    toggleLetter();
+    if (rebuilt) {
+      if (canReveal) $("hx-letter").onclick = letterTap;
       if (fill) $("hx-entry").onclick = fillTap;
       $("hx-more").onclick = () => {
         const on = currentEntry();
@@ -561,10 +567,11 @@
       setHTML($("hint-clue"), `<span class="entry-tag">Unclued</span>`);
       setButtons($("hint-track"), []);
       setButtons($("hint-next"), []);
-      const open = canCheck() && !paperHides() && letterOffered(null);
+      const open = canCheck() && !paperHides() && light.some((c) => c.letter !== c.sol);
       if (setHTML($("hint-escape"), open ? letterBtnHTML(null) : "") && open) {
         $("hx-letter").onclick = letterTap;
       }
+      if (open) $("hx-letter").hidden = !letterOffered(null);
       return;
     }
     panel.classList.remove("hidden");
