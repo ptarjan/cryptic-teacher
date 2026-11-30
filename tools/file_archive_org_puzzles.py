@@ -3239,12 +3239,6 @@ def heading_room(kept, line, last, height=None):
     return 0
 
 
-#: EDGE_SLACK (columns()): how far, as a share of the page's median line height, a line that STARTS inside a window may end
-#: past the window's right edge: the readers box one line a few px apart (2001-03-29: 5 down's box ends x 1286 of a window
-#: ending 1285, another reader's at 1283), and a line dropped for it left the bare number "5": a blank light.
-EDGE_SLACK = 0.5
-
-
 def columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
     """The clue columns under the grid (and with `third`, right of it; with
     `above`, over it; with `left`, left of it; with `lead`, first one left of
@@ -3262,7 +3256,6 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
     heights = sorted(w[3] - w[1] for ws in lines for w in ws)
     height = heights[len(heights) // 2] if heights else None
     gap, gutter = at_line(GAP, height), at_line(ACROSS_GUTTER, height)
-    slack = EDGE_SLACK * height if height else 0
     for ws in lines:
         # INDY_BANNER: the Independent's help-line banner under the clue columns, one box across them.
         if ws and INDY_BANNER_LINE.search(" ".join(str(w[4]) for w in ws)):
@@ -3284,7 +3277,7 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             # overhang.
             over = reach if (side >= (len(lead) - 2 if lead else 0) or not lead) and side < len(main) else None
             part = [w for w in ws if x0 <= w[0] < x1 and top <= w[1] <= foot and (
-                w[2] <= right + slack or over and w[2] <= over and w[0] < gx1 - gutter)]
+                w[2] <= right or over and w[2] <= over and w[0] < gx1 - gutter)]
             if part:
                 text = " ".join(w[4] for w in part)
                 if side + 1 < len(main) and min(w[0] for w in part) < x1 - gutter \
