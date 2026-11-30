@@ -122,5 +122,25 @@ for (const [name, c] of Object.entries(CLUES)) {
   check(full === "definition (11) = swap in ( RAN + DO + MIRROR )", `unchecked substitution: ${full}`);
 }
 
+// A first or last pick says how many letters it takes, read off what it gives:
+// Paul, on "( first letter of THIS → TH )": "That isn't the first letter".
+{
+  const pick = (op, words, gives, answer, rest) => {
+    const ann = { answer, type: ["letter_selection", "charade"], definitions: [{ text: "x" }],
+      blocks: [{ clueFragment: words, gives, select: op }, { clueFragment: rest, gives: rest.toUpperCase() }],
+      wordplay: { op: "charade", parts: [{ op, yields: gives, parts: [{ words }] }, { words: rest }] },
+      assembly: { pieces: [gives, rest.toUpperCase()] } };
+    const f = appFormula.formulaOf(ann, appFormula.buildingBlocks(ann));
+    return { full: render(f, [0, 1]), fault: mathFault(ann) };
+  };
+  const two = pick("first", "this", "TH", "THAN", "an");
+  check(two.full === "definition (4) = ( first 2 letters of THIS → TH ) + AN", `a two-letter first pick says 2: ${two.full}`);
+  check(!two.fault, "a counted pick still adds up");
+  const each = pick("first", "big cat", "BC", "BCAN", "an");
+  check(each.full.includes("( first letters of BIG CAT → BC )"), `one from each word says letters: ${each.full}`);
+  const one = pick("last", "dogs", "S", "SAN", "an");
+  check(one.full.includes("( last letter of DOGS → S )"), `a lone letter says letter: ${one.full}`);
+}
+
 console.log(failures ? `${failures} failed` : "all ok");
 process.exit(failures ? 1 : 0);

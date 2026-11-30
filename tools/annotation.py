@@ -422,9 +422,18 @@ SELECT_NOTE = {"first": "first {letter}", "last": "last {letter}",
 HIDDEN_NOTE = "hidden inside these words"
 
 
-def select_note(op, n, gives):
-    """The note a one-leaf letter selection gets: what it keeps, from its op."""
-    letter = "letter" if len(letters_only(gives)) == 1 else "letters"
+def select_note(op, n, gives, words=None):
+    """The note a one-leaf letter selection gets: what it keeps, from its op.
+    A first or last pick says how many it keeps, read off what it gives and the
+    words it picks from: "first letter", "first letter of each word" (one from
+    each), "first 2 letters" (a stretch: TH from "this")."""
+    g = letters_only(gives)
+    letter = "letter" if len(g) == 1 else "letters"
+    if op in ("first", "last") and len(g) > 1:
+        ws = [letters_only(w) for w in re.split(r"[\s\-–—/]+", words or "")]
+        ws = [w for w in ws if w]
+        each = "".join(w[0] if op == "first" else w[-1] for w in ws)
+        return f"{op} letter of each word" if len(ws) > 1 and each.lower() == g.lower() else f"{op} {len(g)} letters"
     if op == "nth":
         return f"letter number {n} of each word" if isinstance(n, int) else f"the nth {letter} of each word"
     text = SELECT_NOTE.get(op)
@@ -493,7 +502,7 @@ def _node_blocks(node, got):
         b = _blocks(parts[0], got)[0]
         gives = got.get(id(node)) or min(wordplay.values(node), key=lambda v: (len(v), v), default=None)
         return [_block(**{**b, "gives": gives, "select": node["n"] if op == "nth" else op,
-                          "note": b.get("note") or select_note(op, node.get("n"), gives)})]
+                          "note": b.get("note") or select_note(op, node.get("n"), gives, b.get("clueFragment"))})]
     if OP_TYPE[op] == "letter_selection" and len(parts) > 1 \
             and all("op" not in p and "words" in p for p in parts):
         # one selection over a list: a block per leaf, each with its own pick
@@ -518,7 +527,7 @@ def _node_blocks(node, got):
         for p, pick in zip(parts, picks):
             b = _blocks(p, got)[0]
             out.append(_block(**{**b, "gives": pick, "select": node["n"] if op == "nth" else op,
-                                 "note": b.get("note") or select_note(op, node.get("n"), pick)}))
+                                 "note": b.get("note") or select_note(op, node.get("n"), pick, b.get("clueFragment"))}))
         return out
     if op == "hidden" and one:
         b = _blocks(parts[0], got)[0]

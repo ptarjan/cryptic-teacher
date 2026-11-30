@@ -543,6 +543,21 @@
     nth: "regularly spaced letters of" };
   const wpLetters = (s) => String(s || "").normalize("NFD").replace(/[^A-Za-z]/g, "").toUpperCase();
   const wpSorted = (s) => s.split("").sort().join("");
+  // What a pick takes, said with its count when it is a first or last pick: a
+  // stretch of one word is "the first 2 letters of" (TH from THIS), one from
+  // each word "the first letters of", a lone letter "the first letter of".
+  // The count is read off the letters it gives and the words it picks from;
+  // with those unknown, or for any other pick, its fixed words.
+  function wpPickWords(op, parts, gives) {
+    const g = wpLetters(gives);
+    if ((op !== "first" && op !== "last") || !g) return WP_PICK[op] || null;
+    if (g.length === 1) return `the ${op} letter of`;
+    // Each word of a plain leaf can give its own letter; a leaf with letters of its own gives one source.
+    const srcs = [].concat(...(parts || []).map((p) => (p && !p.op && typeof p.gives !== "string" && "words" in p
+      ? String(p.words).split(/[\s\-–—/]+/).map(wpLetters).filter(Boolean) : [wpKnown(p || {}) || ""])));
+    const each = srcs.map((s) => (op === "first" ? s.slice(0, 1) : s.slice(-1))).join("");
+    return srcs.length > 1 && each === g ? `the ${op} letters of` : `the ${op} ${g.length} letters of`;
+  }
 
   // The letters a node gives from its own parts alone, or null.
   function wpKnown(n) {
@@ -695,7 +710,9 @@
         case "cycling": what = `move letters round from one end of ${P[0]} to the other`; break;
         case "move": what = `move ${P[1]} to another place in ${P[0]}`; break;
         case "palindrome": what = P.length ? `check that ${P[0]} reads the same both ways` : "check that the answer reads the same both ways"; break;
-        default: spelled = !!WP_PICK[n.op]; what = WP_PICK[n.op] ? `take ${WP_PICK[n.op]} ${P.length > 1 ? P.slice(0, -1).join(", ") + " and " + P[P.length - 1] : P[0]}` : `apply ${esc(n.op)} to ${joined(n.parts, " + ")}`;
+        default: { const pick = wpPickWords(n.op, n.parts, top ? answer : results.get(n) != null ? results.get(n) : wpKnown(n));
+          spelled = !!pick;
+          what = pick ? `take ${pick} ${P.length > 1 ? P.slice(0, -1).join(", ") + " and " + P[P.length - 1] : P[0]}` : `apply ${esc(n.op)} to ${joined(n.parts, " + ")}`; }
       }
       const inds = n.indicators || [];
       const marks = inds.map((i) => `<mark class="ind">${escClue(i.text)}</mark>`).join(LIST_SEP);
@@ -820,6 +837,9 @@
       first: "first letter of", last: "last letter of", middle: "middle of", outer: "outer letters of",
       alternate: "alternate letters of", regular: "regular letters of", nth: "regular letters of",
       spoonerism: "spoonerism of", substitution: "swap in", cycling: "cycled", move: "moved letters of", palindrome: "palindrome of" };
+    // A first or last pick says how many letters it takes (wpPickWords): "first letter of" over THIS → TH misled.
+    const opWord = (node) => (["first", "last"].includes(node.op) && (wpPickWords(node.op, node.parts, val(node)) || "").replace(/^the /, ""))
+      || OP_WORDS[node.op] || `${node.op.replace(/_/g, " ")} of`;
     // A whole-clue op has no fodder to name: the chip already labels it, and "cryptic of" is no prose.
     const WHOLE_CLUE = ["cryptic", "rebus", "reverse"];
     const chipless = (p) => p && !p.op && !p.words && val(p) != null;
@@ -875,7 +895,7 @@
       // A step filed unchecked has parts whose roles were never proven (which
       // piece is cut from which, what swaps for what): only its op word is told.
       if (node.unchecked && op !== "charade") {
-        toks = [OP_WORDS[op] || `${op.replace(/_/g, " ")} of`].concat(operand(kids));
+        toks = [opWord(node)].concat(operand(kids));
         kind = "prefix";
       } else if (op === "deletion" && kids.length > 1 && node.parts.slice(1).every(chipless)) {
         // The letters dropped have no clue words: told by where they come off
@@ -896,7 +916,7 @@
         toks = plus(kids);
         kind = kids.length === 1 ? kids[0].kind : "sum";
       } else {
-        toks = [OP_WORDS[op] || `${op.replace(/_/g, " ")} of`].concat(operand(kids));
+        toks = [opWord(node)].concat(operand(kids));
         kind = "prefix";
       }
       // A result that is a word of the answer would only print as "…" (maskAnswer): left unsaid.

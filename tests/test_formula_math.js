@@ -51,8 +51,10 @@ const built = (ann) => (ann.alteration && ann.alteration.from) || ann.answer;
 const INF = Infinity;
 // What an operation word does to the letter count [lo, hi] of what follows it.
 const KEEP = new Set(["anagram of", "reversal of", "cycled", "moved letters of", "palindrome of"]);
-const PICK = new Set(["hidden in", "first letter of", "last letter of", "middle of", "outer letters of",
+const PICK_WORDS = new Set(["hidden in", "middle of", "outer letters of",
   "alternate letters of", "regular letters of", "selection from"]);
+// A first or last pick says its count: "first letter of", "first letters of", "last 2 letters of".
+const PICK = { has: (w) => PICK_WORDS.has(w) || /^(?:first|last)(?: \d+)? letters? of$/.test(w) };
 const opRange = (word, [lo, hi]) => {
   if (KEEP.has(word)) return [lo, hi];
   if (PICK.has(word)) return [Math.min(1, lo), hi];
