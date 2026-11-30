@@ -8,6 +8,11 @@ const { EVENTS, ROOT, openId, assert, beacons, btnNames, docListeners, document,
 // --- walk the hint ladder: the ladder is per-clue, so click until it runs out ---
 const hintMark = beacons.length;
 let rungs = 0, clicks = 0;
+// Each indicator is a rung of its own, so the ladder's length is its four
+// other kinds plus one per indicator; the report names a rung by its kind, so
+// the names to expect are the distinct questions climbed.
+const climbedLabels = new Set();
+const indicatorCount = (((currentEntry() || {}).annotation || {}).indicators || []).length;
 // The lead button, unless it is the way OUT of the clue. fillAnswer() solves the
 // entry outright, so a climb that presses it stops climbing and starts asserting
 // about a finished clue.
@@ -21,6 +26,7 @@ while (leadRung() && clicks < 12) {
   // a rung of its own — it is the rest of one already bought, and counting it
   // would make the ladder look longer than it is.
   const isRung = /^\d+ · /.test(leadRung().textContent || "");
+  if (isRung) climbedLabels.add(leadRung().textContent.replace(/^\d+ · /, ""));
   takeRung(leadRung());
   clicks++;
   if (!isRung) continue;
@@ -74,7 +80,8 @@ while (leadRung() && clicks < 12) {
   assert(registry["hint-escape"].innerHTML.includes("Reveal letter") || registry["hint-track"].children.every((b) => !/\bavail\b/.test(b.className || "")) || /clue-done/.test(registry["hint-clue"].innerHTML),
     "escape hatch still available at level " + rungs);
 }
-assert(rungs >= 2 && rungs <= 5, "ladder has a sane number of rungs, got " + rungs);
+assert(rungs >= 2 && rungs <= 4 + Math.max(1, indicatorCount),
+  `ladder has a sane number of rungs for ${indicatorCount} indicator(s), got ` + rungs);
 // ...and having taught the site, the site shuts up. The cursor is past the last
 // line, the slot is empty, and nothing in the app moves it back: a newcomer gets
 // three sentences in their life, not a banner that returns every session.
@@ -94,7 +101,7 @@ assert(storage["ct:nux"] === "2",
 {
   const climbed = reported(hintMark).filter((n) => /^hint/.test(n));
   const everyRung = new Set(reported(0).filter((n) => /^hint/.test(n)));
-  assert(climbed.length >= 1 && everyRung.size >= rungs,
+  assert(climbed.length >= 1 && everyRung.size >= climbedLabels.size,
     `climbing ${rungs} rungs reports which ones were revealed, got: ` + [...everyRung].join(","));
   assert(climbed.every((n) => /^hint-[a-z]+$/.test(n) && EVENTS.indexOf(n) >= 0),
     "every rung reports its own name off the shared list: " + climbed.join(","));

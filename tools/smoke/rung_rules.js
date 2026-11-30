@@ -534,6 +534,8 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
   // clue name the whole target (a wrong Lock in marks nothing itself). A second
   // copy of guessAsk's span arithmetic in the test would only ever prove the
   // copy right.
+  // How many steps a spotting question has: one per indicator, else one.
+  const units = (re) => (re.test("indicator") ? Math.max(1, (found.e.annotation.indicators || []).length) : 1);
   const targetOf = (re, cls) => {
     open();
     const b = rung(re);
@@ -543,6 +545,12 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
     // With nothing picked the button is Just tell me: it opens the step, and the
     // step's own highlights name the target. (A wrong pick opens nothing now.)
     registry["guess-tell"].onclick();
+    // Each indicator is a step of its own, offered once the one before is
+    // open: tell them all, so the target is every indicator's words.
+    for (let k = 1; k < units(re) && rung(re); k++) {
+      rung(re).onclick();
+      registry["guess-tell"].onclick();
+    }
     // Each word's box, and whether the step has highlighted it (the pieces up to
     // the next box are that word and the gap after it).
     const lit = registry["hint-clue"].innerHTML;
@@ -692,13 +700,19 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
   const shut = locked();
   assert(shut.length === 2, "cold, assembly and walkthrough are both locked: " + offered());
 
-  // Take the two spotting rungs, either by pointing at the words or by asking to
-  // be told, and report what the ladder looks like afterwards.
+  // Take every spotting step (the definition, and each indicator), either by
+  // pointing at the words or by asking to be told, and report what the ladder
+  // looks like afterwards. One Lock in on every indicator's words proves them
+  // all; asking is one step, and one hint, per indicator.
+  let told = 0;
   const bothSpotted = (earn) => {
     open();
+    told = 0;
     for (const k of spot) {
-      rung(new RegExp(k.slice(0, 9), "i")).onclick();
-      if (!earn) { registry["guess-tell"].onclick(); continue; }
+      const re = new RegExp(k.slice(0, 9), "i");
+      for (let u = 0; u < units(re) && rung(re); u++) {
+      rung(re).onclick();
+      if (!earn) { registry["guess-tell"].onclick(); told++; continue; }
       for (const i of want[k]) registry["gw-" + i].onclick();
       registry["guess-tell"].onclick();
       // The verdict is read while the next question stands beside it; then that
@@ -706,6 +720,7 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
       assert(registry["hint-body"].innerHTML.includes("guess-verdict right"),
         `the ${k} rung is earned, not bought: ` + registry["hint-body"].innerHTML);
       dismissNext();
+      }
     }
     return { locked: locked(), offered: offeredN(), score: registry["scorebar"].innerHTML,
              text: offered() };
@@ -721,7 +736,7 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
         + r.text);
     assert(r.offered.indexOf(r.locked[0]) >= 0 && r.offered.length - r.locked.length === 2,
       `${how}: the assembly rung and the type rung are both takeable: ` + r.text);
-    assert(new RegExp(`\\b${earn ? 0 : 2}</strong> hints?\\b`).test(r.score),
+    assert(new RegExp(`\\b${earn ? 0 : told}</strong> hints?\\b`).test(r.score),
       `${how}: skipping the type rung is free, and changes nothing else's price: `
         + r.score);
   }

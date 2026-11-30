@@ -427,7 +427,7 @@ const { EVENTS, ROOT, assert, beacons, clueText, defTexts, entryId, ev, fs, isAs
   // with no name on the list is a hint the Worker drops on the floor; a name on
   // the list with no rung behind it is a column that reads zero forever, and
   // neither is an error anywhere else.
-  assert(/beacon\("hint-" \+ rung\)/.test(app),
+  assert(/beacon\("hint-" \+ rungBase\(rung\)\)/.test(app),
     "app.js reports a hint rung by its name");
   const tiers = app.match(/const RUNG_TIER = \{([^}]*)\}/);
   assert(tiers, "app.js still declares RUNG_TIER");

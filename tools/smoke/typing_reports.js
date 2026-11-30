@@ -373,17 +373,22 @@ panelQuiet: {
     assert(html.includes("in full it’s"),
       "and the whole phrase is what comes back: " + html);
 
-    // The other half of the rule: a phrase with no word picked at all is not
-    // found, however many of the others are. Many clues have "in" as an entire
-    // indicator, and a rung that let a solver skip one would be free.
+    // The other half of the rule: each indicator is a unit of its own, so
+    // pointing at all but one proves those, free, and the one with nothing
+    // pointed at it is not found: it is still asked for. Many clues have "in"
+    // as an entire indicator, and a step that let a solver skip one would be
+    // free.
     if (found.spans.length > 1) {
       openClue(found.id, found.e);
       rung(/indicator/i).onclick();
       if (assert(asking(), "the indicators rung asks again on a fresh clue")) {
         found.spans.slice(0, -1).forEach((s) => registry["gw-" + s[0]].onclick());
         registry["guess-tell"].onclick();
-        assert(!panelHTML().includes("guess-verdict"),
-          "an indicator with nothing pointed at it is not found, and says nothing either way: " + panelHTML());
+        const html = panelHTML();
+        assert(html.includes("guess-verdict right") && /\b0<\/strong> hints\b/.test(registry["scorebar"].innerHTML),
+          "the indicators pointed at are proved, free: " + registry["scorebar"].innerHTML + " " + html);
+        assert(html.includes(`data-arm="indicators${found.spans.length}-tell"`),
+          "an indicator with nothing pointed at it is not found: it is still asked for: " + html);
       }
     }
   }
