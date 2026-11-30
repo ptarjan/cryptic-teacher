@@ -125,19 +125,37 @@ for (const [name, c] of Object.entries(CLUES)) {
 // A first or last pick says how many letters it takes, read off what it gives:
 // Paul, on "( first letter of THIS → TH )": "That isn't the first letter".
 {
-  const pick = (op, words, gives, answer, rest) => {
+  const pick = (op, words, gives, answer, rest, leafGives) => {
+    const leaf = leafGives ? { words, gives: leafGives } : { words };
     const ann = { answer, type: ["letter_selection", "charade"], definitions: [{ text: "x" }],
       blocks: [{ clueFragment: words, gives, select: op }, { clueFragment: rest, gives: rest.toUpperCase() }],
-      wordplay: { op: "charade", parts: [{ op, yields: gives, parts: [{ words }] }, { words: rest }] },
+      wordplay: { op: "charade", parts: [{ op, yields: gives, parts: [leaf] }, { words: rest }] },
       assembly: { pieces: [gives, rest.toUpperCase()] } };
     const f = appFormula.formulaOf(ann, appFormula.buildingBlocks(ann));
     return { full: render(f, [0, 1]), fault: mathFault(ann) };
   };
+  // Half the letters, by count alone (the clue's "half" is not read): TH of THIS, BES of BESIDE.
   const two = pick("first", "this", "TH", "THAN", "an");
-  check(two.full === "definition (4) = ( first 2 letters of THIS → TH ) + AN", `a two-letter first pick says 2: ${two.full}`);
-  check(!two.fault, "a counted pick still adds up");
+  check(two.full === "definition (4) = ( first half of THIS → TH ) + AN", `two of four letters is the first half: ${two.full}`);
+  check(!two.fault, "a halved pick still adds up");
+  const odd = pick("last", "water ice", "BET", "BETAN", "an", "SORBET");
+  check(odd.full.includes("( last half of SORBET → BET )"), `a synonym is halved, not the clue words: ${odd.full}`);
+  const three = pick("first", "jumbo", "JUM", "JUMAN", "an");
+  check(three.full.includes("( first half of JUMBO → JUM )"), `an odd length halves rounding up: ${three.full}`);
+  const stretch = pick("first", "truro", "TR", "TRAN", "an");
+  check(stretch.full.includes("( first half of TRURO → TR )"), `or down: ${stretch.full}`);
+  const k = pick("first", "teachers", "TEA", "TEAAN", "an");
+  check(k.full.includes("( first 3 letters of TEACHERS → TEA )"), `a stretch short of half says its count: ${k.full}`);
+  check(!k.fault, "a counted pick still adds up");
+  // Letters that are no opening stretch of what they come from get no count: "first 3
+  // letters of NEARBY → BES" would be false.
+  const off = pick("first", "nearby", "BES", "BESAN", "an");
+  check(off.full.includes("( some letters of NEARBY → BES )"), `an underivable pick claims no count: ${off.full}`);
+  check(!off.fault, "an uncounted pick still adds up");
   const each = pick("first", "big cat", "BC", "BCAN", "an");
   check(/\( first letters of BIG ?CAT → BC \)/.test(each.full), `one from each word says letters: ${each.full}`);
+  const some = pick("first", "coins and tenners", "CT", "CTAN", "an");
+  check(/\( first letters of [A-Z ]+ → CT \)/.test(some.full), `one from each of some words says letters: ${some.full}`);
   const one = pick("last", "dogs", "S", "SAN", "an");
   check(one.full.includes("( last letter of DOGS → S )"), `a lone letter says letter: ${one.full}`);
 }

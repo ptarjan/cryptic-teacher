@@ -1447,6 +1447,16 @@ def match(node, want, got=None):
                 _fill(parts_of(node)[0], got)
         elif ok and op == "substitution" and _match_parts(node, want, got):
             pass
+        elif ok and op in SELECT and len(parts_of(node)) == 1 and "op" in parts_of(node)[0]:
+            # A pick from a step: the step's reading the pick is taken from, not its default
+            # (first<half of>(middle<peeled>([banana]))) is AN of ANAN, never of NA)
+            child = parts_of(node)[0]
+            v = next((v for v in sorted(values(child), key=lambda v: (len(v), v))
+                      if want in values({**node, "parts": [{"gives": v, "unchecked": True}]})), None)
+            if v is None:
+                _fill(child, got)
+            else:
+                match(child, v, got)
         elif ok:
             for p in parts_of(node):
                 if op == "hidden":

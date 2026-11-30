@@ -544,19 +544,46 @@
   const wpLetters = (s) => String(s || "").normalize("NFD").replace(/[^A-Za-z]/g, "").toUpperCase();
   const wpSorted = (s) => s.split("").sort().join("");
   // What a pick takes, said with its count when it is a first or last pick: a
-  // stretch of one word is "the first 2 letters of" (TH from THIS), one from
-  // each word "the first letters of", a lone letter "the first letter of".
-  // The count is read off the letters it gives and the words it picks from;
-  // with those unknown, or for any other pick, its fixed words.
-  function wpPickWords(op, parts, gives) {
+  // lone letter is "the first letter of", one from each word (or each of some
+  // of them, in order) "the first letters of", half the letters "the first half of" (TH from THIS, BES from
+  // BESIDE; an odd length rounds either way), another stretch "the first 3
+  // letters of". The count is read off the letters it gives and what it picks
+  // from (`known(part)`, the letters a part gives; a plain leaf's own words),
+  // as annotation.py pick_count does. Letters that are no opening (closing)
+  // stretch of what they come from get no count, only "some letters of": a
+  // count there would be false. With the letters unknown, or for any other
+  // pick, its fixed words.
+  function wpPickWords(op, parts, gives, known) {
     const g = wpLetters(gives);
     if ((op !== "first" && op !== "last") || !g) return WP_PICK[op] || null;
     if (g.length === 1) return `the ${op} letter of`;
-    // Each word of a plain leaf can give its own letter; a leaf with letters of its own gives one source.
-    const srcs = [].concat(...(parts || []).map((p) => (p && !p.op && typeof p.gives !== "string" && "words" in p
-      ? String(p.words).split(/[\s\-–—/]+/).map(wpLetters).filter(Boolean) : [wpKnown(p || {}) || ""])));
-    const each = srcs.map((s) => (op === "first" ? s.slice(0, 1) : s.slice(-1))).join("");
-    return srcs.length > 1 && each === g ? `the ${op} letters of` : `the ${op} ${g.length} letters of`;
+    const kn = known || wpKnown;
+    // A plain leaf, or one naming its own pick, picks from its clue words, each of which
+    // can give its own letter; any other part picks from the letters it gives.
+    const words = (p) => p && !p.op && "words" in p && (typeof p.gives !== "string" || p.select
+      || wpLetters(p.gives) === wpLetters(p.words));
+    const srcs = [].concat(...(parts || []).map((p) => (words(p)
+      ? String(p.words).split(/[\s\-–—/]+/).map(wpLetters).filter(Boolean) : [(p && kn(p)) || ""])));
+    const ends = srcs.map((s) => (op === "first" ? s.slice(0, 1) : s.slice(-1)));
+    if (srcs.length > 1 && ends.join("") === g) return `the ${op} letters of`;
+    // One from each of some of the words, in order (a link word skipped: CT from "coins and tenners").
+    let at = 0;
+    if (g.length < srcs.length && [...g].every((c) => { at = ends.indexOf(c, at) + 1; return at > 0; })) {
+      return `the ${op} letters of`;
+    }
+    if (parts && parts.length === 1 && srcs.some((s) => !s)) return `the ${op} ${g.length} letters of`;
+    const whole = srcs.join("");
+    // The words without, then with, a possessive 's, as tools/wordplay.py reads them.
+    const bare = words((parts || [])[0]) && parts.length === 1
+      ? wpLetters(String(parts[0].words).split(/[\s\-–—/]+/).map((w) => w.replace(/['’]s$/, "")).join(""))
+      : whole;
+    for (const s of [bare, whole]) {
+      if (s !== g && (op === "first" ? s.startsWith(g) : s.endsWith(g))) {
+        const half = [Math.floor(s.length / 2), Math.ceil(s.length / 2)].includes(g.length);
+        return half ? `the ${op} half of` : `the ${op} ${g.length} letters of`;
+      }
+    }
+    return "some letters of";
   }
 
   // The letters a node gives from its own parts alone, or null.
@@ -710,7 +737,8 @@
         case "cycling": what = `move letters round from one end of ${P[0]} to the other`; break;
         case "move": what = `move ${P[1]} to another place in ${P[0]}`; break;
         case "palindrome": what = P.length ? `check that ${P[0]} reads the same both ways` : "check that the answer reads the same both ways"; break;
-        default: { const pick = wpPickWords(n.op, n.parts, top ? answer : results.get(n) != null ? results.get(n) : wpKnown(n));
+        default: { const pick = wpPickWords(n.op, n.parts, top ? answer : results.get(n) != null ? results.get(n) : wpKnown(n),
+            (p) => (results.get(p) != null ? results.get(p) : wpKnown(p)));
           spelled = !!pick;
           what = pick ? `take ${pick} ${P.length > 1 ? P.slice(0, -1).join(", ") + " and " + P[P.length - 1] : P[0]}` : `apply ${esc(n.op)} to ${joined(n.parts, " + ")}`; }
       }
@@ -838,7 +866,7 @@
       alternate: "alternate letters of", regular: "regular letters of", nth: "regular letters of",
       spoonerism: "spoonerism of", substitution: "swap in", cycling: "cycled", move: "moved letters of", palindrome: "palindrome of" };
     // A first or last pick says how many letters it takes (wpPickWords): "first letter of" over THIS → TH misled.
-    const opWord = (node) => (["first", "last"].includes(node.op) && (wpPickWords(node.op, node.parts, val(node)) || "").replace(/^the /, ""))
+    const opWord = (node) => (["first", "last"].includes(node.op) && (wpPickWords(node.op, node.parts, val(node), val) || "").replace(/^the /, ""))
       || OP_WORDS[node.op] || `${node.op.replace(/_/g, " ")} of`;
     // A whole-clue op has no fodder to name: the chip already labels it, and "cryptic of" is no prose.
     const WHOLE_CLUE = ["cryptic", "rebus", "reverse"];

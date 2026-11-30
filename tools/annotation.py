@@ -422,18 +422,61 @@ SELECT_NOTE = {"first": "first {letter}", "last": "last {letter}",
 HIDDEN_NOTE = "hidden inside these words"
 
 
-def select_note(op, n, gives, words=None):
+def pick_count(op, gives, words=None, source=None):
+    """How a first or last pick of more than one letter is said, read off the
+    letters it gives and what it picks from (`source`, the letters a synonym
+    leaf gives; else the clue `words`), never off a "half" in the clue:
+    ("each",) one from each word, ("some words",) one from each of some of
+    them in order (a link word skipped: CT from "coins and tenners"), ("half",)
+    half the letters (TH of THIS, BES of BESIDE; an odd length rounds either
+    way), ("n", k) a stretch of k, or None when the letters are none of those
+    readings of what they come from, so no count can be said truthfully."""
+    g = letters_only(gives).upper()
+    raw = re.split(r"[\s\-–—/]+", words or "")
+    if source is None:
+        ws = [w for w in (letters_only(w).upper() for w in raw) if w]
+        ends = [w[0] if op == "first" else w[-1] for w in ws]
+        if len(ws) > 1 and "".join(ends) == g:
+            return ("each",)
+        if 1 < len(g) < len(ws) and _in_order(g, ends):
+            return ("some words",)
+        # The words without, then with, a possessive 's, as wordplay.values reads them.
+        srcs = [letters_only("".join(re.sub(r"['’]s$", "", w) for w in raw)).upper(), "".join(ws)]
+    else:
+        srcs = [letters_only(source).upper()]
+    for s in srcs:
+        if s != g and (s.startswith(g) if op == "first" else s.endswith(g)):
+            return ("half",) if len(g) in (len(s) // 2, (len(s) + 1) // 2) else ("n", len(g))
+    return None
+
+
+def _in_order(g, ends):
+    """Whether the letters of `g` are each one of `ends`, in order, none twice."""
+    it = iter(ends)
+    return all(c in it for c in g)
+
+
+def pick_source(leaf):
+    """The letters a pick over `leaf` picks from when they are not its clue
+    words: what a synonym leaf gives ("nearby" giving BESIDE). None for bare
+    words, or a leaf naming its own pick (select), which picks from its words."""
+    own = letters_only(leaf.get("gives")).upper()
+    return leaf["gives"] if own and not leaf.get("select") \
+        and own != letters_only(leaf.get("words")).upper() else None
+
+
+def select_note(op, n, gives, words=None, source=None):
     """The note a one-leaf letter selection gets: what it keeps, from its op.
-    A first or last pick says how many it keeps, read off what it gives and the
-    words it picks from: "first letter", "first letter of each word" (one from
-    each), "first 2 letters" (a stretch: TH from "this")."""
+    A first or last pick says how many it keeps (pick_count): "first letter",
+    "first letter of each word", "first letters" (of some of the words),
+    "first half" (TH from "this"), "first 3 letters", or only "some letters"
+    when what it gives is no such reading of what it picks from."""
     g = letters_only(gives)
     letter = "letter" if len(g) == 1 else "letters"
     if op in ("first", "last") and len(g) > 1:
-        ws = [letters_only(w) for w in re.split(r"[\s\-–—/]+", words or "")]
-        ws = [w for w in ws if w]
-        each = "".join(w[0] if op == "first" else w[-1] for w in ws)
-        return f"{op} letter of each word" if len(ws) > 1 and each.lower() == g.lower() else f"{op} {len(g)} letters"
+        c = pick_count(op, gives, words, source)
+        return (f"{op} letter of each word" if c == ("each",) else f"{op} letters" if c == ("some words",)
+                else f"{op} half" if c == ("half",) else f"{op} {c[1]} letters" if c else "some letters")
     if op == "nth":
         return f"letter number {n} of each word" if isinstance(n, int) else f"the nth {letter} of each word"
     text = SELECT_NOTE.get(op)
@@ -502,7 +545,8 @@ def _node_blocks(node, got):
         b = _blocks(parts[0], got)[0]
         gives = got.get(id(node)) or min(wordplay.values(node), key=lambda v: (len(v), v), default=None)
         return [_block(**{**b, "gives": gives, "select": node["n"] if op == "nth" else op,
-                          "note": b.get("note") or select_note(op, node.get("n"), gives, b.get("clueFragment"))})]
+                          "note": b.get("note") or select_note(op, node.get("n"), gives, b.get("clueFragment"),
+                                                               pick_source(parts[0]))})]
     if OP_TYPE[op] == "letter_selection" and len(parts) > 1 \
             and all("op" not in p and "words" in p for p in parts):
         # one selection over a list: a block per leaf, each with its own pick
@@ -527,7 +571,8 @@ def _node_blocks(node, got):
         for p, pick in zip(parts, picks):
             b = _blocks(p, got)[0]
             out.append(_block(**{**b, "gives": pick, "select": node["n"] if op == "nth" else op,
-                                 "note": b.get("note") or select_note(op, node.get("n"), pick, b.get("clueFragment"))}))
+                                 "note": b.get("note") or select_note(op, node.get("n"), pick, b.get("clueFragment"),
+                                                                      pick_source(p))}))
         return out
     if op == "hidden" and one:
         b = _blocks(parts[0], got)[0]
