@@ -26,7 +26,10 @@
       offered, not charged, not counted.
    9. pieceFree: likewise a letter fixed by a piece already out.
 
-   3 to 9 call the ledger's own functions through a hook appended to a copy of
+  10. pieceTyped: a piece typed in place is proved, so its hint opens free
+      (label, ledger, Reveal answer); a wrong typed piece costs nothing.
+
+   3 to 10 call the ledger's own functions through a hook appended to a copy of
    the app source (the app is one closed scope), so a state the buttons cannot
    reach in one move (pieces unpaid with no question up) can be set and priced. */
 "use strict";
@@ -124,7 +127,7 @@ const squareOf = (e, i) => (e.position.x + (e.direction === "across" ? i : 0)) +
 
 // --- 3 to 6: Reveal answer's price ---
 const HOOK = `window.__ledger = { byId, entryKey, plan: revealPlan, fillHTML, fillAnswer, showHint, earnedRungs,
-  payPiece, settlePiece, ladderFor, letterTargets, letterOffered, squareFixed, revealLetter, blockPieces, pieceFree, pieceTaken, lastPiece, refreshAll, saveState };\n`;
+  payPiece, settlePiece, ladderFor, pieceProved, rungCosts, paidPieces, letterTargets, letterOffered, squareFixed, revealLetter, blockPieces, pieceFree, pieceTaken, lastPiece, refreshAll, saveState };\n`;
 const hooked = path.join(os.tmpdir(), "ct-ledger-app-" + process.pid + ".js");
 fs.writeFileSync(hooked, appSrc.read(path.join(__dirname, "..")).replace(/\}\)\(\);\n$/, HOOK + "})();\n"));
 process.on("exit", () => { try { fs.unlinkSync(hooked); } catch (_) { /* gone */ } });
@@ -323,6 +326,42 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   const sv = t.save();
   check(!(squareOf(c.e, 0) in (sv.lettersRevealed || {})) && t.hints() === 2,
     "pieceFree: a revealed letter is charged once beside the piece: " + t.score());
+}
+
+// --- 10: pieceTyped ---
+{
+  const c0 = openHooked().entry("CHILDISH");
+  const typed = (word) => {
+    const l = {};
+    word.split("").forEach((ch, i) => { l[squareOf(c0.e, i)] = ch; });
+    return openHooked({ [KEY]: JSON.stringify({ letters: l, letterAt: {}, timing: {}, clearedAt: 0, updated: 1 }) });
+  };
+  const cold = openHooked();
+  const cc = cold.entry("CHILDISH");
+  cold.select(cc);
+  check(!cold.L.pieceProved(cc.ent, 0) && cold.L.rungCosts(cc.ent, "blocks", false, 0),
+    "pieceTyped: with nothing typed, piece CHI is a hint");
+  const coldPrice = cold.L.plan(cc.ent).price;
+
+  const t = typed("CHI");
+  const c = t.entry("CHILDISH");
+  t.select(c);
+  check(t.L.pieceProved(c.ent, 0) && !t.L.rungCosts(c.ent, "blocks", false, 0),
+    "pieceTyped: CHI typed in place proves the piece, so its Pieces hint is free");
+  check(t.L.plan(c.ent).price === coldPrice - 1,
+    `pieceTyped: and Reveal answer does not charge it (${coldPrice} -> ${t.L.plan(c.ent).price})`);
+  t.L.payPiece(c.ent, 0); t.L.settlePiece(c.ent, 0);
+  t.L.refreshAll();
+  check(t.L.paidPieces(c.ent).length === 0 && t.hints() === 0,
+    "pieceTyped: opening it records it as shown, not paid: " + t.score());
+  const sv = t.save();
+  check(openHooked({ [KEY]: JSON.stringify(sv) }).hints() === 0, "pieceTyped: after a reload it is still free");
+
+  const w = typed("CHX");
+  const cw = w.entry("CHILDISH");
+  w.select(cw);
+  check(!w.L.pieceProved(cw.ent, 0) && w.L.rungCosts(cw.ent, "blocks", false, 0) && w.hints() === 0,
+    "pieceTyped: a wrong typed piece is no proof and costs nothing by itself: " + w.score());
 }
 
 console.log(failures ? `${failures} FAILURE(S)` : "all passed");

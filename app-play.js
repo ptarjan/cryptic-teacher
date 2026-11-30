@@ -1421,6 +1421,8 @@
   // Records piece `at` as bought. It was not pointed at, so Pieces is no longer
   // worked out (its star) either.
   function payPiece(e, at) {
+    // A piece the solver has typed in place is proved: shown, never paid.
+    if (pieceProved(e, at)) return;
     const paid = paidPieces(e);
     if (paid.indexOf(at) < 0) paid.push(at);
     const won = earnedRungs(e).indexOf("blocks");
@@ -1571,7 +1573,7 @@
   // answer go through this one rule and the one confirmBlock helper below.
   function rungCosts(e, rung, tell, at) {
     if (!e || groupSolved(e)) return false;
-    if (rung === "blocks") return pieceSold(e, at || 0) && !pieceCharged(e, at || 0);
+    if (rung === "blocks") return pieceSold(e, at || 0) && !pieceCharged(e, at || 0) && !pieceProved(e, at || 0);
     if (stepCharged(e, rung)) return false;
     if (!isShown(e, rung)) return !(rung === "type" && typeOnScreen(e));
     return !!tell && earnedRungs(e).indexOf(rung) >= 0;
@@ -1666,15 +1668,36 @@
       const c = cellAt(e, i);
       if (entries.some((g) => g !== e && !g.offGrid && cellInEntry(c.x, c.y, g) && isEntrySolved(g))) return true;
     }
-    const ann = annOf(e), sol = wholeWord(e.solution);
-    if (!ann || !sol) return false;
     return blockPieces(e).some((b, k) => {
       if (!pieceOut(e, k)) return false;
-      const g = wholeWord(blockLetters(ann, b));
-      if (!g || g !== wholeWord(b.gives) || g === sol) return false;
-      const at = sol.indexOf(g);
-      return at >= 0 && at === sol.lastIndexOf(g) && i >= at && i < at + g.length;
+      const ann = annOf(e), g = wholeWord(blockLetters(ann, b));
+      if (!g || g !== wholeWord(b.gives)) return false;
+      const sp = pieceSpan(e, k);
+      return !!sp && i >= sp[0] && i < sp[1];
     });
+  }
+  // Where piece k sits in the answer, as [from, to), when its letters occur
+  // exactly once there (so it is unambiguous); null otherwise and for a piece
+  // that is the whole answer.
+  function pieceSpan(e, k) {
+    const b = blockPieces(e)[k], sol = wholeWord(e.solution);
+    const g = b ? wholeWord(b.gives) : "";
+    if (!g || !sol || g === sol) return null;
+    const at = sol.indexOf(g);
+    return at >= 0 && at === sol.lastIndexOf(g) ? [at, at + g.length] : null;
+  }
+  // Rule 2 for pieces: the solver has typed the piece's letters in place, so
+  // the piece is proved and its Pieces hint opens free. Typed, not given: a
+  // revealed square proves nothing. A wrong typed piece is no proof and costs
+  // nothing by itself.
+  function pieceProved(e, k) {
+    const sp = e.offGrid ? null : pieceSpan(e, k);
+    if (!sp) return false;
+    for (let i = sp[0]; i < sp[1]; i++) {
+      const c = cellAt(e, i);
+      if (c.letter !== e.solution[i] || c.revealed || squareOf(e, i) in lettersRevealed) return false;
+    }
+    return true;
   }
   // The squares of an entry still wrong or empty, and those of them Reveal
   // letter may take: not fixed, and never the only one left.
@@ -1739,12 +1762,12 @@
     const ann = annOf(e);
     if (ann && lastPiece(e) < 0) {
       const asks = blockPieces(e).map((_, i) => i).filter((i) => !pieceTaken(e, i) && !pieceFree(e, i));
-      const unpaid = asks.filter((i) => !pieceCharged(e, i));
+      const unpaid = asks.filter((i) => !pieceCharged(e, i) && !pieceProved(e, i));
       const held = ann.fromBlog ? -1 : unpaid.length ? unpaid[unpaid.length - 1] : asks[asks.length - 1];
       asks.forEach((i) => { if (i !== held) pieces.push(i); });
       if (held >= 0 && pieceCharged(e, held)) absorbed = 1;
     }
-    const buy = pieces.filter((i) => !pieceCharged(e, i)).length;
+    const buy = pieces.filter((i) => !pieceCharged(e, i) && !pieceProved(e, i)).length;
     const ladder = Math.max(0, 1 + steps.length + buy - absorbed);
     const squares = [];
     for (let i = 0; i < e.length; i++) {
