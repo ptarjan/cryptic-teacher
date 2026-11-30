@@ -14,7 +14,7 @@ specific reason."""
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page whose clue lists stand over its grid, the window from the cryptic's heading read as an alternate since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-30T20:45:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
