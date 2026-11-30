@@ -18057,6 +18057,10 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         if lifted is not None and lifted < gbox[1] - LEFT_RISE:
             alts.append(("above", lifted))
     beside = side == "left" or indy_sunday_beside(paper, d, gbox, kind)
+    # FT_UNDER_LEFT: the "underleft" window reads a Gale FT page whose grid stands left of its title as the page's ordinary layout, the two
+    # clue columns under the grid, not the columns left of it (the window after the layout's, _read_best keeps it only if it scores better).
+    if kind == "underleft":
+        beside = False
     # The clues read from a crop left of the grid: two columns a grid's
     # width wide (beside), or the one column left_column() finds.
     column = left_column(lines, gbox) if side == "below" and top is None and not paper.four else None
@@ -18209,7 +18213,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             and not paper.four and not third:
         right = right_columns(img, gbox, SUNDAY_TOP_SPAN if sunday_top else RIGHT_SPAN_LEFT,
                               ft_rise(paper, gbox, hit["box"]),
-                              paper.key in ("galesundaytelegraph", "galesundaytimes")) if kind != "plain" else None
+                              paper.key in ("galesundaytelegraph", "galesundaytimes")) if kind not in ("plain", "underleft") else None
         if right and paper.key == "galeft":
             right = ft_foot(img, gbox, right)
         elif right and paper.key == "galesundaytelegraph":
@@ -18220,6 +18224,12 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             beside, crop = False, None
             if alts is not None:
                 alts.append(("plain", None))
+    # FT_UNDER_LEFT (r336, 1970s Gale FT, ~16 "no reading parses" pages): the grid at the page's left edge (x 160-300, a third of its
+    # own width), the title right of it, the clue lists in narrow columns UNDER the grid: the layout's window is the columns left of
+    # the grid (x 0-255 of 1974-12-17, no print there) or right of it (an advert, none found). Any page whose grid stands left of its
+    # title and whose layout found no columns right of it also reads the columns under the grid, after the layout's.
+    if alts is not None and kind is None and side == "left" and paper.key == "galeft" and not right and not paper.four and not third:
+        alts.append(("underleft", None))
     # The page the layout above did not take (the other years', or a title narrower than INDY_SIDE_RIGHT's): its clue columns
     # right of the grid, read as the window after the layout's (the page's evidence its title standing right of the grid), kept
     # only if _read_best scores it better than the layout's own read, so a page that files is untouched.
