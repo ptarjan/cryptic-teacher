@@ -364,7 +364,9 @@ def should_wake(rows, since_commit, state, now, no_lever=None):
     wall_s, wall_rate, wall_share = cause_wall(rows, key)
     timed = wall_s > 0
     saving_h = wall_s * left * SUCCESS_RATE / 3600
-    facts = {"cur": cur, "best": best, "rate": rate, "saving": saving, "left": left,
+    seen, all_sessions, n_rows = cause_evidence(rows, key)
+    facts = {"seen": seen, "all_sessions": all_sessions, "n_rows": n_rows,
+             "thin": seen < MIN_CAUSE_SESSIONS, "cur": cur, "best": best, "rate": rate, "saving": saving, "left": left,
              "per_clue": per_clue, "key": key, "fix_cost": fix_cost,
              "investigated": investigated(rec), "timed": timed, "cur_wall": cur_wall,
              "best_wall": best_wall, "wall_s": wall_s, "wall_rate": wall_rate,
@@ -381,8 +383,7 @@ def should_wake(rows, since_commit, state, now, no_lever=None):
         pay = (f"top cause `{key}` (${per_clue:.4f}/clue after check, ${rate:.2f}/h): "
                f"est. saving ${saving:.0f} over the next ~{left:,.0f} clues vs ~${fix_cost:.0f} fix cost")
         pays = saving > fix_cost
-    seen = cause_sessions(rows, key)
-    if pays and seen < MIN_CAUSE_SESSIONS:
+    if pays and facts["thin"]:
         pay += f" - seen in only {seen} session(s), under {MIN_CAUSE_SESSIONS}: too thin to project"
     elif pays:
         if muted(rec, per_clue, now, wall_s if timed else None):
@@ -473,6 +474,13 @@ def cause_sessions(rows, key):
                for c in r.get("top_causes") or [] if c.get("key") == key)
 
 
+def cause_evidence(rows, key):
+    """(sessions that hit the cause, all sessions, rows) over the last RATE_ROWS rows: the
+    window every cause share and payback figure is computed on."""
+    recent = rows[-RATE_ROWS:]
+    return (cause_sessions(rows, key), sum(r.get("sessions") or 0 for r in recent), len(recent))
+
+
 def cause_per_clue(rows, key):
     """(the cause's $/clue after the check, mean clues per puzzle), over the last RATE_ROWS
     rows: cost over the clues of the rows that list the cause; 0 when none does."""
@@ -539,17 +547,25 @@ def work_order(reason, facts, rows, commit):
     top = (last[-1].get("top_causes") or [None])[0]
     saving = facts.get("saving")
     timed = bool(facts.get("timed"))
-    if top:
+    thin = bool(facts.get("thin"))
+    if top and thin:
+        lines.append(f"No recurring cause: the top first-check failure ({top['label']}) hit "
+                     f"{facts['seen']} of {facts['all_sessions']} sessions over the last {facts['n_rows']} runs, "
+                     f"under {MIN_CAUSE_SESSIONS}, so no payback is projected from it.")
+    elif top:
         pc = facts.get("per_clue")
         usd = f"${pc:.4f}/clue" if pc is not None else f"${top['cost_after_check']:.2f} total"
         if timed:
-            lines.append(f"Top cause: {top['label']} - {facts['wall_share']:.0%} of sessions, "
+            lines.append(f"Top cause: {top['label']} - {facts['wall_share']:.0%} of sessions "
+                         f"({facts['seen']} of {facts['all_sessions']} over the last {facts['n_rows']} runs), "
                          f"{facts['wall_s']:.1f} s/clue and {facts['wall_rate']:.1f} min per burn hour "
                          f"spent after the check ({usd}).")
         else:
             lines.append(f"Top cause: {top['label']} - {top['sessions']} sessions, {usd} spent after the check"
                          + (f", ${facts['rate']:.2f}/h." if facts.get("rate") is not None else "."))
-    if timed:
+    if thin:
+        worth = False
+    elif timed:
         worth = facts["saving_h"] * 60 > facts["fix_min"]
         lines.append(f"Payback: saves ~{facts['saving_h']:.1f} burn hours over the next ~{facts['left']:,.0f} clues "
                      f"vs ~{facts['fix_min']:.0f} agent-min to fix - {'worth fixing' if worth else 'not worth a fix'}.")
@@ -561,7 +577,7 @@ def work_order(reason, facts, rows, commit):
     else:
         worth = True
         lines.append(f"Why: {reason}.")
-    if facts.get("investigated") and (timed or saving is not None):
+    if facts.get("investigated") and not thin and (timed or saving is not None):
         lines.append(f"This cause: {facts['investigated']}.")
     lines.append("Next: find a fix already landed for this cause; if none, have one Sonnet worker fix it."
                  if worth else "Next: nothing to fix for this cause; check what changed in the last code commit.")

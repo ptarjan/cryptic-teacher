@@ -267,5 +267,15 @@ check(all(s in text for s in ("Annotate wall time: 60.0 s/clue", "burn hours", "
       "the work order headlines wall time, pays back in time, and tells the agent to acknowledge")
 check("$81" in text or "vs ~$6" in text, False, "the dollar payback framing is gone")
 
+# a cause seen in one session is not named or projected; a named one states its window
+one = [dict(r, top_causes=[dict(r["top_causes"][0], key="rule:b", label="rule:b", sessions=1)]) if i == 5 else r
+       for i, r in enumerate(wflat)]
+_, f1 = L.should_wake(one, None, quiet, now)
+check((f1["thin"], f1["seen"]), (True, 1), "a cause in 1 session is thin")
+t1 = L.work_order("why", f1, one, ("abc123", "x", "Annotate fix"))
+check(("No recurring cause" in t1, "1 of" in t1, "Payback:" in t1, "Top cause:" in t1), (True, True, False, False),
+      "thin cause: no Top cause, no Payback line, counts stated")
+check("of sessions (" in text and "runs)" in text, True, "a named cause states its window and counts")
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
