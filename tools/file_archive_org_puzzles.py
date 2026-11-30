@@ -18702,6 +18702,12 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         if len(blank_now) != len(blank):
             verdict["soloVlm"] = sorted(blank.keys() - blank_now.keys())
         blank = blank_now
+    if blank and not paper.four and not backsolve and (d is None or not plain_print(paper, d)):
+        # CROP_LAID: a light of a counted print whose clue line every reader found and numbered but read as punctuation.
+        laid, blank_now = crop_laid(img, cols, laid, blank, lengths)
+        if len(blank_now) != len(blank):
+            verdict["cropLaid"] = sorted(blank.keys() - blank_now.keys())
+        blank = blank_now
     if vlm_on or (blocks and kind != "halves"):
         verdict["_laid"] = {lid: v for lid, v in laid.items() if (v[0] or "").strip() and lid not in blank}
     laid, blank, alike = tail(laid, blank)
@@ -19121,6 +19127,53 @@ def solo_vlm_laid(img, cols, texts, laid, blank, lengths, plain, verdict):
         if got:
             laid[lid] = (got[0], got[1], None)
             del blank[lid]
+    return laid, blank
+
+
+#: CROP_LAID (r334: 197 Gale FT rows 1980-89 and 2000-09, mostly 1-3 DOWN lights "no reading laid a clue on it"; 2003-09-20's 18
+#: down, its line found and numbered by ch and en5 and read ". ." by both, "" by the third, so every reading of it had no
+#: words and the light stood blank while the page's other punctuation-only lines were laid from a better reading).
+#: A blank light's clue line is read again from its crop alone, by Tesseract at several scales and binarisations
+#: (ocr_retry.read_line): a line is taken when two variants print it alike. The clue is laid only when the lines' text
+#: has words, ends in a count that fills the light, and passes ocr_clues.unfit. Only a print whose laid clues mostly
+#: carry counts is read so, and only a light still blank after every other step, so a filed page cannot read worse.
+CROP_COUNTED = 0.5
+CROP_END = re.compile(r"\(\s*(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*\)\W*$")
+
+
+def crop_laid(img, cols, laid, blank, lengths):
+    """(laid, blank) with each blank light a counted print's readers numbered but gave no words laid from a re-read
+    of its clue lines' crop (CROP_LAID)."""
+    todo = [lid for lid, why in sorted(blank.items()) if str(why).startswith("no reading laid a clue on it")
+            and lengths.get(lid) and not (laid.get(lid) or ("", None, None))[2]]
+    if not todo or img is None or not hasattr(img, "crop"):
+        return laid, blank
+    counted = sum(1 for t, e, _ in laid.values() if t and e)
+    if counted < CROP_COUNTED * len(lengths):
+        return laid, blank
+    laid, blank = dict(laid), dict(blank)
+    for lid in todo:
+        lines, _ = ocr_retry.clue_lines(cols, lid)
+        if not lines:
+            continue
+        try:
+            outs = [ocr_retry.read_line(img, line) for line in lines]
+        except Exception:  # a crop that cannot be read lays nothing
+            continue
+        parts = [ocr_retry.vote_line(o, first=i == 0, last=i == len(outs) - 1) for i, o in enumerate(outs)]
+        if any(p is None for p in parts):
+            continue
+        text = ocr_retry.head_off(" ".join(parts)).strip()
+        m = CROP_END.search(text)
+        if not m or ftp.count(m.group(1)) != lengths[lid]:
+            continue
+        body = ocr_clues.trimmed(ocr_clues.clean(text[:m.start()]), lid)
+        enum = ocr_clues.shape(m.group(1))
+        if len(ocr_retry.words_of(body)) < ocr_retry.MIN_LETTERS or len(ocr_clues.tokens(body)) < 2 \
+                or ocr_clues.merged(body) or ocr_clues.unfit(body, enum, lengths[lid]):
+            continue
+        laid[lid] = (body, enum, None)
+        del blank[lid]
     return laid, blank
 
 
