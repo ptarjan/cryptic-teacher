@@ -451,5 +451,29 @@ check("every fall name is a page the falls number", True, all(gm.fall_names()) a
 check("a fall page read before FALL_FIX is due", False,
       gm.read_done({"file": sorted(gm.fall_names())[0], "refused": gm.UNNUMBERED, "version": gm.VERSION, "numberFix": gm.NUMBER_FIX}))
 
+_was = gm._page_read
+_calls = []
+
+
+def _fake(path, store=None, asker=None, _grid=None):
+    _calls.append(set(gm._OFF))
+    if "side_tail" in gm._OFF:
+        return {"blank": ["1-across"] * 5}, None
+    gm._USED.add("side_tail")
+    return {"blank": ["1-across"] * 9}, None
+
+
+gm._page_read = _fake
+try:
+    _got = gm.page_read(Path("GALE_X.pdf"))
+    check("a page read worse with a cut feature applied is read again with it off and the fewer-blank read stands",
+          (5, "side_tail off", [set(), {"side_tail"}]), (len(_got[0]["blank"]), _got[0].get("trial"), _calls))
+finally:
+    gm._page_read = _was
+    gm._OFF.clear()
+check("every read-trial name is a page the trial rereads", True, len(gm.read_trial_names()) == len(json.loads(gm.READ_TRIAL_FILE.read_text())))
+check("a read-trial page read before READ_TRIAL is due", False,
+      gm.read_done({"file": sorted(gm.read_trial_names())[0], "version": gm.VERSION, "blank": ["1-across"] * 5}))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

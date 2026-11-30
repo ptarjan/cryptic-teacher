@@ -932,6 +932,11 @@ def read_done(row, done=None):
         # Read before a clue line under the wrong list's heading was moved to the list of its number's light (REGROUP 1):
         # only the pages the fix changes (tools/data/mephisto_regroup.json).
         return False
+    if row and row.get("readTrial", 0) < READ_TRIAL and row.get("version") == VERSION and not row.get("whole") \
+            and not row.get("refused") and not row.get("failed") and row.get("file") in read_trial_names():
+        # Read with a cut feature (side_tail, numbered_cut) that left more lights blank than the page's earlier read
+        # (READ_TRIAL 1): only the pages the trial changes (tools/data/mephisto_read_trial.json).
+        return False
     if row and row.get("riseFix", 0) < RISE_FIX and row.get("version") == VERSION and not row.get("whole") \
             and not row.get("refused") and not row.get("failed") and "1960" <= (row.get("date") or "9") < "1980" \
             and len(row.get("blank") or ()) >= 2 and "no clue read for it" in (row.get("why") or {}).values():
@@ -3052,9 +3057,10 @@ def side_strip(words, box, cut, gl):
     if stops:
         bottom = min(bottom, min(stops) - 4)
     top = int(head[1]) - 6
-    tail = side_tail(words, head, x1, lh) if SIDE_TAIL else None
+    tail = side_tail(words, head, x1, lh) if SIDE_TAIL and "side_tail" not in _OFF else None
     if tail is not None:
         top = tail
+        _USED.add("side_tail")
     return (int(head[0]) - 12, top, int(x1), int(bottom))
 
 
@@ -3504,7 +3510,51 @@ def vlm_wanted(reply, laid, blank, lengths):
     return out + own, bad, len(blank)
 
 
+#: READ_TRIAL 1: the cut features that move a page's lists (side_tail, numbered_cut) were each applied to every page a
+#: later fix re-read, and a page they cut worse read worse (GALE_FP1802435651's Down strip took the Across list's tail and 12 more
+#: lights went blank). A page left 4+ blank with such a feature applied is read again with each applied feature off in
+#: turn, and the read leaving the fewest lights blank stands (the default on a tie): a page cannot read worse for it.
+READ_TRIAL = 1
+READ_TRIAL_FILE = ROOT / "tools" / "data" / "mephisto_read_trial.json"
+_READ_TRIAL_NAMES = None
+_OFF = set()   # features the trial read has off
+_USED = set()  # features the read in hand applied
+
+
+def read_trial_names():
+    """The bare GALE_*.pdf names whose read READ_TRIAL changes (a committed list nothing writes)."""
+    global _READ_TRIAL_NAMES
+    if _READ_TRIAL_NAMES is None:
+        try:
+            _READ_TRIAL_NAMES = frozenset(json.loads(READ_TRIAL_FILE.read_text()))
+        except (OSError, ValueError):
+            _READ_TRIAL_NAMES = frozenset()
+    return _READ_TRIAL_NAMES
+
+
 def page_read(path, store=STORE, asker=None, _grid=None):
+    """(verdict, puzzle or None) of one saved page, read again with each cut feature it applied off when 4+ lights stay
+    blank and the read is better without (READ_TRIAL)."""
+    if _grid is not None or not READ_TRIAL:
+        return _page_read(path, store, asker, _grid)
+    _USED.clear()
+    best = _page_read(path, store, asker, _grid)
+    used = sorted(_USED)
+    if len(best[0].get("blank") or ()) < 4:
+        return best
+    for feature in used:
+        _OFF.add(feature)
+        try:
+            again = _page_read(path, store, asker, _grid)
+        finally:
+            _OFF.discard(feature)
+        if len(again[0].get("blank") or ()) < len(best[0].get("blank") or ()):
+            again[0]["trial"] = f"{feature} off"
+            best = again
+    return best
+
+
+def _page_read(path, store=STORE, asker=None, _grid=None):
     """(verdict, puzzle or None) of one saved page. `asker` stands in for the VLM (gale_jumbo_read.vlm_mended)."""
     import numpy as np
     import gale_listener as gl
@@ -3566,8 +3616,11 @@ def page_read(path, store=STORE, asker=None, _grid=None):
     lefted = None if cut or wrapped else left_cut(words, found["box"])
     plain = not (cut or wrapped or lefted)
     cut = cut or wrapped or under_cut(words, found["box"])
-    if NUMBERED_CUT and plain:
-        cut = numbered_cut(words, found["box"], cut) or cut
+    if NUMBERED_CUT and plain and "numbered_cut" not in _OFF:
+        numbered = numbered_cut(words, found["box"], cut)
+        if numbered:
+            _USED.add("numbered_cut")
+        cut = numbered or cut
     sided = SIDE_FIX and plain and side_strip(words, found["box"], cut, gl)
     if sided:
         block = side_block(img, key, words, cut, sided, gl) or lists_block(img, key, words, cut, gl)
@@ -3685,7 +3738,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX}, store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL}, store)
     print(json.dumps(verdict))
     return "read"
 
