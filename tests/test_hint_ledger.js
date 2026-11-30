@@ -145,9 +145,9 @@ const hooked = path.join(os.tmpdir(), "ct-ledger-app-" + process.pid + ".js");
 fs.writeFileSync(hooked, appSrc.read(path.join(__dirname, "..")).replace(/\}\)\(\);\n$/, HOOK + "})();\n"));
 process.on("exit", () => { try { fs.unlinkSync(hooked); } catch (_) { /* gone */ } });
 
-function openHooked(storage) {
-  const d = boot({ query: "?p=" + ID, storage: Object.assign({ "ct:nux": "9" }, storage || {}), appPath: hooked });
-  const puz = global.window.CRYPTIC_PUZZLES[ID];
+function openHooked(storage, id) {
+  const d = boot({ query: "?p=" + (id || ID), storage: Object.assign({ "ct:nux": "9" }, storage || {}), appPath: hooked });
+  const puz = global.window.CRYPTIC_PUZZLES[id || ID];
   const L = global.window.__ledger;
   const score = () => d.registry["scorebar"].innerHTML;
   const hints = () => Number((/<strong>(\d+)<\/strong> hints?\b/.exec(score()) || [])[1]);
@@ -228,9 +228,12 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
 // --- 5: revealCap ---
 {
   const c0 = openHooked().entry("CHILDISH");
+  // The first and last squares blank: a piece typed in place is proved and
+  // costs nothing, so leaving CHI and DISH unfinished keeps the climb dearer
+  // than the two squares.
   const letters = {};
-  for (let i = 0; i < c0.e.length - 2; i++) letters[squareOf(c0.e, i)] = c0.e.solution[i];
-  const blanks = [c0.e.length - 2, c0.e.length - 1].map((i) => squareOf(c0.e, i));
+  for (let i = 1; i < c0.e.length - 1; i++) letters[squareOf(c0.e, i)] = c0.e.solution[i];
+  const blanks = [0, c0.e.length - 1].map((i) => squareOf(c0.e, i));
   const t = openHooked({ [KEY]: JSON.stringify({ letters, letterAt: {}, timing: {}, clearedAt: 0, updated: 1 }) });
   const c = t.entry("CHILDISH");
   const bill = climbBill(t, c);
@@ -424,6 +427,13 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     check(!L.fodderRight(whole), "wheelFodder: a wrong set is not confirmed, and costs nothing: " + t.hints());
   }
   // A part-anagram's piece: the right fodder on the wheel proves it, free.
+  // Only a piece on sale can show it, and one whose fodder the clue prints is
+  // free already (BLOWFISH's BLOW, from "bowl"), so this half is asked of
+  // timesquick-3233, whose GAMUT takes MUT from TUM, a stomach.
+  const L2 = openHooked({}, "timesquick-3233").L;
+  const all2 = Object.keys(L2.byId).map((k) => L2.byId[k]);
+  ((L) => {
+  const all = all2;
   const part = all.find((x) => {
     const a = L.annOf(x), g = a && L.ringAnagram(a);
     return g && L.blockPieces(x).some((b, k) => bare(b.gives) === bare(g.gives) && L.pieceSold(x, k));
@@ -438,6 +448,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     L.payPiece(part, k);
     check(L.paidPieces(part).length === 0, "wheelFodder: recorded shown, not paid");
   }
+  })(L2);
 }
 
 // --- 13: promptNoLetters ---
@@ -492,8 +503,12 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
       "indicatorUnits: only that indicator is open: " + JSON.stringify(sv.hintsShown[key]));
     check((sv.hintsEarned[key] || []).includes("indicators2"), "indicatorUnits: and worked out");
     const after = L.plan(c.ent);
-    check(!after.steps.includes("indicators2") && after.steps.includes("indicators") && after.price === before.price - 1,
-      `indicatorUnits: Reveal answer drops the opened one (${before.price} to ${after.price})`);
+    // Rule 5: the Solution plus every unit left, capped at the blanks.
+    const unitsLeft = 1 + after.steps.length + after.pieces.filter((i) => !L.pieceProved(c.ent, i)
+      && L.paidPieces(c.ent).indexOf(i) < 0).length;
+    check(!after.steps.includes("indicators2") && after.steps.includes("indicators")
+      && after.steps.length === before.steps.length - 1 && after.price === Math.min(after.squares.length, unitsLeft),
+      `indicatorUnits: Reveal answer drops the opened one (${before.price} to ${after.price}, min of ${after.squares.length} blanks and ${unitsLeft})`);
     check(L.rungCosts(c.ent, "indicators", false, 0) && !L.rungCosts(c.ent, "indicators2", false, 0),
       "indicatorUnits: the other indicator still shows its price, the opened one none");
     // A wrong Lock in on the other one charges it once.
