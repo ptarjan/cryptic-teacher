@@ -12,7 +12,7 @@ left a light no reading laid a clue on with more than a third of its lights blan
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page whose clues-over start lay inside its grid, the heading row over the clue columns tried before that start was dropped since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-30T16:50:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 GUARD = "2026-11-29T08:20:00+00:00"  # CLUES_OVER_SPAN's landing (tele_crop_crash)
 
 
