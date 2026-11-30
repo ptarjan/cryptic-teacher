@@ -963,6 +963,18 @@ def file_rows(path, pending, data=DATA):
     return [f"{field} {eid}" for field, eid, _ in wants], None
 
 
+def mend_stale_definition_offsets(path):
+    """([mended], [refused]) stale definition offsets in the puzzle file at `path`:
+    definitions.mend_stale_offsets, with the file rewritten when any was mended.
+    The nightly smoke test fails a clue whose `at` points elsewhere; this fails it
+    at the check."""
+    puzzle = read_puzzle_file(path)
+    mended, refused = definitions.mend_stale_offsets(puzzle)
+    if mended:
+        fetch_puzzle.write_puzzle_file(path, puzzle)
+    return mended, refused
+
+
 def mend_json(pending):
     """Mend stray closing braces or brackets in `pending`; what was done, or None.
 
@@ -1784,6 +1796,17 @@ def main(argv):
     else:
         print(f"no {pending.name}, so nothing to apply — checking "
               f"{shown} as it stands")
+
+    stale, stuck = mend_stale_definition_offsets(path)
+    if stale:
+        print(f"\ndefinition `at` offsets that did not point at their text, set to the one "
+              f"place it occurs in {shown}: {', '.join(stale)}")
+    if stuck:
+        print("\ndefinition `at` offsets that do not point at their text, and the text does "
+              "not occur exactly once, so none is chosen (set `at` to the right offset):")
+        for line in stuck:
+            print(f"  {line}")
+        issues.append(f"{len(stuck)} definition offset(s) not at their text")
 
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):

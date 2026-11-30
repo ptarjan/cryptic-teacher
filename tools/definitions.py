@@ -484,12 +484,12 @@ def place(definitions, clue):
     return sorted(defs, key=lambda d: d["at"])
 
 
-def place_puzzle(puzzle):
-    """`puzzle` with every annotation's definitions placed; raises ValueError,
-    naming the entry, for one `place` cannot place."""
-    # Each clue holder: an entry, and each further answer it starts (alsoLeads).
+def held_clues(puzzle):
+    """(entry id, holder) for each clue of `puzzle` that carries an annotation of
+    definitions: an entry, each further answer it starts (alsoLeads), and each
+    clue entered off the grid."""
     held = [(entry_id(e), h) for e in puzzle.get("entries", []) for h in [e] + list(e.get("alsoLeads") or [])]
-    held += groups.off_grid(puzzle)   # and each clue entered off the grid
+    held += groups.off_grid(puzzle)
     for eid, h in held:
         ann = h.get("annotation")
         if not isinstance(ann, dict) or not isinstance(ann.get("definitions"), list):
@@ -498,11 +498,41 @@ def place_puzzle(puzzle):
             continue
         if not (h["clue"].get("text") or "").strip():
             continue   # a blank clue (an OCR read left it empty) has no words to place a definition in
+        yield eid, h
+
+
+def place_puzzle(puzzle):
+    """`puzzle` with every annotation's definitions placed; raises ValueError,
+    naming the entry, for one `place` cannot place."""
+    for eid, h in held_clues(puzzle):
+        ann = h["annotation"]
         try:
             ann["definitions"] = place(ann["definitions"], h["clue"].get("text", ""))
         except ValueError as err:
             raise ValueError(f"{puzzle.get('id')} {eid}: {err}") from None
     return puzzle
+
+
+def mend_stale_offsets(puzzle):
+    """([clues mended], [clues refused]) for the definitions of `puzzle` whose
+    `at` does not point at their text (span_ok). A text that occurs exactly once
+    in its clue has its `at` set to that place, in `puzzle`; one that occurs
+    several times (or not at all) is refused and left, for a person to say which."""
+    mended, refused = [], []
+    for eid, h in held_clues(puzzle):
+        clue = h["clue"].get("text", "")
+        for d in h["annotation"]["definitions"]:
+            text = d.get("text")
+            if not isinstance(text, str) or not text or span_ok(d, clue):
+                continue
+            found = _found(text, clue)
+            if len(found) == 1:
+                d["at"] = found[0]
+                mended.append(f"{eid} {text!r} at {found[0]}")
+            else:
+                refused.append(f"{eid} {text!r} is not at {d.get('at')!r} in {clue!r}; it occurs "
+                               + (f"at {', '.join(map(str, found))}" if found else "nowhere in it"))
+    return mended, refused
 
 
 def set_clue_text(holder, text, label=""):
