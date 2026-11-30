@@ -116,9 +116,17 @@ function staleReason() {
 
 const current = () => staleReason() === null;
 
+// A checkout with no puzzles/ at all (the fast test tier's) has no corpus to
+// index. Rebuilding would make one that lists nothing, and every harness that
+// booted on it would pass against an empty site; say so instead.
+function requireCorpus() {
+  if (!fs.existsSync(PUZZLES)) throw new Error(`${PUZZLES} does not exist: this checkout has no puzzle corpus`);
+}
+
 function reindex() {
   if (built) return;
   built = true;
+  requireCorpus();
   const why = staleReason();
   if (why === null) return;
   // Said where the test output is: a rebuild is ~25s of every boot that pays it.
@@ -149,6 +157,7 @@ function reindex() {
 // loaded".
 function scoped(ids) {
   built = true;
+  requireCorpus();
   if (current()) return;
   execFileSync("python3", [path.join(ROOT, "tools", "fetch_puzzle.py"), "--reindex"],
     { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
