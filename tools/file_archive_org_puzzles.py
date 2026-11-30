@@ -17953,13 +17953,6 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     # under it and read as the cryptic Down: no right_of cut for galetelegraph until it ends at the gap.)
     sides = sides_columns(img, gbox, hit["box"], x0, paper, sunday) \
         if (top is not None or sunday) and kind != "above" else None
-    # TELE_ABOVE_LISTS: the cryptic's clue lists stand over the grid (their heading far over the sides columns' own cut, a grid's
-    # LEFT_RISE over the grid), the print beside the grid the Quick crossword's: the sides window reads that print as the
-    # cryptic's lists, so the lists over the grid are tried as the window after it (_read_best keeps it only if it scores better).
-    if sides and alts is not None and kind is None and paper.key == "galetelegraph" and paper.clues_above and not sunday:
-        lifted = tele_head_top(d, img, hit, found, gbox, True)
-        if lifted is not None and lifted < gbox[1] - LEFT_RISE:
-            alts.append(("above", lifted))
     # A Sunday Telegraph page whose ACROSS list starts far over the grid's title (sunday_above): the heading found over
     # the grid decides, whatever the page's year (SUNDAY_ABOVE_ANY: 1990-94 pages read the same).
     above_top = sunday_above(img, gbox, sides[0], key) if sunday and sides and sides[0] > 0 else None
@@ -17986,6 +17979,15 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     if headed is not None:
         gbox, headed = headed
         gw, gh = gbox[2] - gbox[0], gbox[3] - gbox[1]
+    # TELE_ABOVE_LISTS: the cryptic's clue lists stand over the grid (their heading far over the sides columns' own cut, a grid's
+    # LEFT_RISE over the grid), the print beside the grid the Quick crossword's: the sides window reads that print as the
+    # cryptic's lists, so the lists over the grid are tried as the window after it (_read_best keeps it only if it scores better).
+    # TELE_LISTS_OVER: tried whatever window the default read took (sides_columns, across_left, heading_sides, the title's left, or no
+    # crop top at all), decided after those, not only for sides_columns' (1969-12-31: top None, the lists 830 px over the grid never read).
+    if alts is not None and kind is None and paper.key == "galetelegraph" and paper.clues_above and not sunday:
+        lifted = tele_head_top(d, img, hit, found, gbox, True)
+        if lifted is not None and lifted < gbox[1] - LEFT_RISE:
+            alts.append(("above", lifted))
     beside = side == "left" or indy_sunday_beside(paper, d, gbox, kind)
     # The clues read from a crop left of the grid: two columns a grid's
     # width wide (beside), or the one column left_column() finds.
