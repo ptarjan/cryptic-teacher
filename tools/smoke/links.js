@@ -337,6 +337,11 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
   // It also must never deal the answer itself: a shuffle that happens to land on
   // the solve gives the clue away by luck, a rung before the walkthrough.
   let ringSample = null;  // first clue seen with a drawn ring, reused below to test typing
+  // The wheel opens empty (rule 6): the solver supplies the letters.
+  const typeInRing = (f) => {
+    const kd = registry["ana-kbd"].listeners.keydown[0];
+    f.split("").forEach((ch) => kd({ key: ch, preventDefault() {} }));
+  };
   {
     const bare = (s) => (s || "").replace(/[^A-Za-z]/g, "").toUpperCase();
     const anas = [];
@@ -368,11 +373,15 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
         }
         if (!html.includes("anagram-ring")) break;  // no blocks rung on this clue
         if (!ringSample) ringSample = r;
-        const tiles = [...html.matchAll(/data-ana="\d+"[^>]*>([A-Z])</g)].map((m) => m[1]);
-        assert(tiles.slice().sort().join("") === r.f.split("").sort().join(""),
-          `${r.id} ${entryId(r.e)}: the ring holds the fodder (${tiles.join("")} vs ${r.f})`);
-        assert(tiles.join("") !== r.ans || new Set(r.f).size < 2,
-          `${r.id} ${entryId(r.e)}: the ring dealt the answer itself`);
+        const tilesNow = () => [...registry["hint-body"].innerHTML.matchAll(/data-ana="\d+"[^>]*>([A-Z])</g)].map((m) => m[1]);
+        assert(tilesNow().length === 0,
+          `${r.id} ${entryId(r.e)}: the wheel starts empty, no letters pre-filled (${tilesNow().join("")})`);
+        assert(!registry["hint-body"].innerHTML.includes("ana-ok"), `${r.id} ${entryId(r.e)}: nothing confirmed on an empty wheel`);
+        typeInRing(r.f);
+        assert(tilesNow().slice().sort().join("") === r.f.split("").sort().join(""),
+          `${r.id} ${entryId(r.e)}: the typed letters are the ring (${tilesNow().join("")} vs ${r.f})`);
+        assert(registry["hint-body"].innerHTML.includes("ana-ok"),
+          `${r.id} ${entryId(r.e)}: the right fodder is confirmed`);
         drawn++;
         break;
       }
@@ -397,7 +406,7 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
         const fod = bareFod(whole && whole.fodder);
         const words = String(a.answer || "").toUpperCase().split(/[^A-Z]+/).filter(Boolean);
         if (fod.length >= 4 && words.length > 1
-            && words.join("").length === fod.length) multi.push({ id, e, words });
+            && words.join("").length === fod.length) multi.push({ id, e, words, f: fod });
       }
     }
     assert(enough(multi.length, 50), "the corpus has multi-word anagram answers: " + multi.length);
@@ -413,6 +422,8 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
         if (html.includes("anagram-ring")) break;
       }
       if (!html.includes("anagram-ring")) continue;   // no blocks rung on this clue
+      typeInRing(m.f);
+      html = registry["hint-body"].innerHTML;
       // One ring, whatever the answer's shape.
       const discs = (html.match(/class="ana-disc[ "]/g) || []).length;
       assert(discs === 1,
@@ -483,8 +494,10 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
     }
     const tilesOf = () =>
       [...registry["hint-body"].innerHTML.matchAll(/data-ana="\d+"[^>]*>([A-Z])</g)].map((m) => m[1]);
+    assert(tilesOf().length === 0, "the ring sample starts empty");
+    typeInRing(ringSample.f);
     const before = tilesOf();
-    assert(before.length >= 4, "ring sample has tiles before any typing: " + before.join(""));
+    assert(before.length >= 4, "ring sample has the typed fodder: " + before.join(""));
 
     // Not checked here: a struck tile keeping its POSITION across a shuffle.
     // The tiles and the Shuffle button are written as
@@ -515,7 +528,7 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
     assert(afterBackspace.length === before.length,
       `Backspace removes the last tile (${afterAdd.length} -> ${afterBackspace.length}): ${afterBackspace.join("")}`);
     assert(afterBackspace.slice().sort().join("") === before.slice().sort().join(""),
-      "Backspace removed exactly the typed letter, leaving the original fodder: " + afterBackspace.join(""));
+      "Backspace removed exactly the typed letter, leaving the fodder: " + afterBackspace.join(""));
 
     // Backspace past empty must not throw or go negative.
     for (let i = 0; i < before.length + 2; i++) kd(keyEv("Backspace"));

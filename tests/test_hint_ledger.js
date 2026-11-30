@@ -31,7 +31,10 @@
 
   11. typeShown: once indicators (or Pieces) are up the Clue type is free.
 
-   3 to 11 call the ledger's own functions through a hook appended to a copy of
+  12. wheelFodder: the Letters wheel opens empty; the right fodder entered is
+      confirmed free and proves the anagram's piece.
+
+   3 to 12 call the ledger's own functions through a hook appended to a copy of
    the app source (the app is one closed scope), so a state the buttons cannot
    reach in one move (pieces unpaid with no question up) can be set and priced. */
 "use strict";
@@ -129,7 +132,7 @@ const squareOf = (e, i) => (e.position.x + (e.direction === "across" ? i : 0)) +
 
 // --- 3 to 6: Reveal answer's price ---
 const HOOK = `window.__ledger = { byId, entryKey, plan: revealPlan, fillHTML, fillAnswer, showHint, earnedRungs,
-  payPiece, settlePiece, ladderFor, pieceProved, typeOnScreen, giveStep, rungCosts, paidPieces, letterTargets, letterOffered, squareFixed, revealLetter, blockPieces, pieceFree, pieceTaken, lastPiece, refreshAll, saveState };\n`;
+  payPiece, settlePiece, ladderFor, pieceProved, ringProves, fodderRight, dealWheel, rings, annOf, wheelFodder, pieceSold, ringAnagram, typeOnScreen, giveStep, rungCosts, paidPieces, letterTargets, letterOffered, squareFixed, revealLetter, blockPieces, pieceFree, pieceTaken, lastPiece, refreshAll, saveState };\n`;
 const hooked = path.join(os.tmpdir(), "ct-ledger-app-" + process.pid + ".js");
 fs.writeFileSync(hooked, appSrc.read(path.join(__dirname, "..")).replace(/\}\)\(\);\n$/, HOOK + "})();\n"));
 process.on("exit", () => { try { fs.unlinkSync(hooked); } catch (_) { /* gone */ } });
@@ -390,6 +393,42 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     const sv = t.save();
     check(openHooked({ [KEY]: JSON.stringify(sv) }).hints() === 0, "typeShown: and a reload agrees");
     check(before >= 1, "typeShown: sanity, Reveal had a price before");
+  }
+}
+
+// --- 12: wheelFodder ---
+{
+  const t = openHooked();
+  const L = t.L;
+  const bare = (x) => String(x || "").toUpperCase().replace(/[^A-Z]/g, "");
+  const all = Object.keys(L.byId).map((k) => L.byId[k]);
+  const whole = all.find((x) => x.solution && L.wheelFodder(L.annOf(x)));
+  if (check(whole, "wheelFodder: some clue is a whole-answer anagram with a wheel")) {
+    L.dealWheel(whole, L.annOf(whole));
+    const r = L.rings[L.entryKey(whole)];
+    check(r && r.letters.length === 0 && r.order.length === 0, "wheelFodder: the wheel opens empty, nothing dealt");
+    const fodder = bare(L.ringAnagram(L.annOf(whole)).fodder);
+    r.letters = fodder.slice(0, -1).split("");
+    check(!L.fodderRight(whole), "wheelFodder: part of the fodder is not confirmed");
+    r.letters = fodder.split("").reverse();
+    check(L.fodderRight(whole), "wheelFodder: the right fodder, in any order, is confirmed");
+    r.letters = (fodder.slice(0, -1) + (fodder.slice(-1) === "Z" ? "Q" : "Z")).split("");
+    check(!L.fodderRight(whole), "wheelFodder: a wrong set is not confirmed, and costs nothing: " + t.hints());
+  }
+  // A part-anagram's piece: the right fodder on the wheel proves it, free.
+  const part = all.find((x) => {
+    const a = L.annOf(x), g = a && L.ringAnagram(a);
+    return g && L.blockPieces(x).some((b, k) => bare(b.gives) === bare(g.gives) && L.pieceSold(x, k));
+  });
+  if (check(part, "wheelFodder: some clue sells its anagram piece")) {
+    const g = L.ringAnagram(L.annOf(part));
+    const k = L.blockPieces(part).findIndex((b, i) => bare(b.gives) === bare(g.gives) && L.pieceSold(part, i));
+    check(!L.pieceProved(part, k) && L.rungCosts(part, "blocks", false, k), "wheelFodder: with nothing on the wheel the piece is a hint");
+    L.rings[L.entryKey(part)] = { key: L.entryKey(part), letters: bare(g.fodder).split(""), forbidden: [], order: [], struck: {} };
+    check(L.ringProves(part, k) && !L.rungCosts(part, "blocks", false, k),
+      "wheelFodder: the right fodder on the wheel proves the piece: it opens free");
+    L.payPiece(part, k);
+    check(L.paidPieces(part).length === 0, "wheelFodder: recorded shown, not paid");
   }
 }
 

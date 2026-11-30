@@ -149,19 +149,28 @@
     return fodder.length < 4 ? "" : fodder;
   }
 
-  // Opens the wheel on this clue holding the fodder, dealt so it spells
-  // neither the fodder as written nor the answer.
+  // Opens the wheel on this clue, once, EMPTY: the solver supplies the fodder
+  // (typing, or the clue's words) and nothing is dealt for them. It opens only
+  // where a wheel is help (wheelFodder: a whole-answer anagram of four letters
+  // or more). `dealt` marks it as the Pieces step's workbench.
   function dealWheel(e, ann) {
-    const fodder = wheelFodder(ann);
     const key = entryKey(e);
     wheelDealt.add(key);
-    if (!fodder) return false;
-    if (rings[key] && rings[key].letters.length) { ring = rings[key]; wheelOn = key; return true; }
-    const letters = fodder.split("");
-    const forbidden = [fodder, ann.answer, (ringAnagram(ann) || {}).gives];
-    ring = rings[key] = { key, letters, forbidden, order: dealRing(letters, forbidden), struck: {}, dealt: true };
+    if (!wheelFodder(ann)) return false;
+    ring = rings[key] || (rings[key] = { key, letters: [], forbidden: [], order: [], struck: {} });
+    ring.dealt = true;
     wheelOn = key;
     return true;
+  }
+
+  // Rule 6: the letters the solver has put on the wheel are the right fodder.
+  // Free to confirm: it is derived from the wheel, charges nothing, and is what
+  // lets the ledger open the anagram's piece (ringProves) without a hint.
+  function fodderRight(e) {
+    const ann = annOf(e), r = rings[entryKey(e)], a = ringAnagram(ann);
+    if (!r || !a || !r.letters.length) return false;
+    const want = bareLetters(a.fodder).split("").sort().join("");
+    return !!want && r.letters.slice().sort().join("") === want;
   }
 
   // Whether this clue has the Letters tab (see the top of this file): unsolved,
@@ -183,7 +192,8 @@
     if (!ring || ring.key !== key) {
       ring = rings[key] || (rings[key] = { key, letters: [], forbidden: [], order: [], struck: {} });
     }
-    return ringDraw(ann, key);
+    const drawn = ringDraw(ann, key);
+    return fodderRight(e) ? drawn + `<p class="ana-ok muted">Those are the right letters.</p>` : drawn;
   }
 
   // The clue's own words, already on screen in #hint-clue, are the wheel's

@@ -45,6 +45,9 @@ function openRing(id, words) {
     btn.onclick();
     if (reg["hint-body"].innerHTML.includes('class="hint-step guess"')) reg["guess-tell"].onclick();
   }
+  // The wheel opens empty: the solver supplies the fodder.
+  const a = e.annotation.assembly.anagrams.find((x) => bare(x.gives) === bare(e.annotation.answer));
+  bare(a.fodder).split("").forEach((ch) => reg["ana-kbd"].listeners.keydown[0]({ key: ch, preventDefault() {} }));
   const tiles = () => [...reg["hint-body"].innerHTML.matchAll(
     /<button type="button" class="ana-tile([^"]*)"[^>]*data-word="(\d+)"[\s\S]*?left:calc\(50% \+ (-?\d+)px\);\s*top:calc\(50% \+ (-?\d+)px\)[^>]*>([A-Z])</g)]
     .map((m) => ({ fixed: / fixed/.test(m[1]), word: +m[2], x: +m[3], y: +m[4], ch: m[5] }));

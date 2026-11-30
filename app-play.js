@@ -1695,7 +1695,13 @@
   // the piece is proved and its Pieces hint opens free. Typed, not given: a
   // revealed square proves nothing. A wrong typed piece is no proof and costs
   // nothing by itself.
+  // The anagram's piece is proved too when the wheel holds its right fodder.
+  function ringProves(e, k) {
+    const b = blockPieces(e)[k], a = ringAnagram(annOf(e));
+    return !!(b && a && bareLetters(b.gives) === bareLetters(a.gives) && fodderRight(e));
+  }
   function pieceProved(e, k) {
+    if (ringProves(e, k)) return true;
     const sp = e.offGrid ? null : pieceSpan(e, k);
     if (!sp) return false;
     for (let i = sp[0]; i < sp[1]; i++) {
