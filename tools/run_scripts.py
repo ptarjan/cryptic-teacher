@@ -20,7 +20,6 @@ here needs something this checkout lacks (the corpus, the index, the pages).
 import argparse
 import concurrent.futures
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -53,7 +52,9 @@ def run(item):
 
 
 def tree_state():
-    return subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout
+    """git status, less the placeholder this runner puts where the corpus would be."""
+    out = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout
+    return "".join(line + "\n" for line in out.splitlines() if line != "?? puzzles")
 
 
 def main():
@@ -64,27 +65,26 @@ def main():
     items = [line.strip() for line in sys.stdin if line.strip()]
     if not items:
         sys.exit("run_scripts: no scripts on stdin: a job that runs nothing would pass for nothing")
-    before = tree_state()
     corpus = ROOT / "puzzles"
-    had_corpus = corpus.exists()
+    # Where the corpus would be there is a file, so a script that wants a
+    # puzzles/ directory (reads it, or makes one) fails in its own log, by its
+    # own name, instead of finding an empty directory a neighbour made and
+    # reading no puzzles. It is removed before the tree is checked.
+    placeholder = not corpus.exists()
+    if placeholder:
+        corpus.write_text("no puzzle corpus in this checkout (the fast test tier)\n", encoding="utf-8")
+    before = tree_state()
     failed, passed = [], []
-    # A probe runs one script at a time and clears what the last one made: a
-    # script that creates an empty puzzles/ would otherwise make every later
-    # one look as if it ran with a corpus directory, and pass without a corpus.
-    jobs = 1 if args.probe else args.jobs
-    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
-        for item, status, secs, out in pool.map(run, items):
-            print(f"::group::{item} ({secs:.0f}s, exit {status})")
-            print(out.rstrip()[-20000:])
-            print("::endgroup::", flush=True)
-            if args.probe and not had_corpus and corpus.exists():
-                print(f"{item} created puzzles/ in the checkout; removed")
-                shutil.rmtree(corpus)
-                status = 1
-            (passed if status == 0 else failed).append(item)
-    if not args.probe and not had_corpus and corpus.exists():
-        print("a script created puzzles/ in a checkout that has none: its neighbours' result is not to be trusted")
-        failed.append("(a script created puzzles/)")
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            for item, status, secs, out in pool.map(run, items):
+                print(f"::group::{item} ({secs:.0f}s, exit {status})")
+                print(out.rstrip()[-20000:])
+                print("::endgroup::", flush=True)
+                (passed if status == 0 else failed).append(item)
+    finally:
+        if placeholder and corpus.is_file():
+            corpus.unlink()
     if args.probe:
         Path(args.probe).write_text("".join(f"{i}\n" for i in passed), encoding="utf-8")
         print(f"probe: {len(passed)} script(s) pass without the corpus, {len(failed)} need it:")

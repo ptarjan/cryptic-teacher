@@ -1,0 +1,127 @@
+# The fast tier: every script tests/fast_tier.txt lists, run side by side in a
+# checkout with no corpus. It is a workflow of its own so that its verdict does
+# not wait for the corpus tier (tests.yml): a push's run here starts at once and a
+# newer push cancels an older run still going, which tests.yml's group never does
+# (its suite is long, and a run that is always cancelled never finishes). A
+# script that reads the corpus fails here for want of it, which keeps the
+# manifest honest; find new members with the tier_probe input.
+name: Run the fast test scripts
+
+on:
+  push:
+    # The burn's puzzle-only pushes change nothing a fast script reads; keep in
+    # step with tests.yml's paths-ignore.
+    paths-ignore:
+      - "puzzles/**/*.json"
+      - "puzzles/**/*.blog"
+      - "tools/data/source_clue_wrong/*.json"
+      - "tools/data/source_answer_wrong.json"
+      - "tools/data/setter_error.json"
+      - "tools/data/blog_disagree/*.json"
+      - "tools/data/shape_reannotate.json"
+      - "tools/annotation_backlog.json"
+      - "tools/data/blog_compare.json"
+      - "tools/data/blog_facts/inputs.sha256"
+      - "tools/data/corroboration_ledger.json"
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      # Runs every script in the fast tier's corpus-less checkout and lists
+      # the ones that pass, which is how a script is found that can join
+      # tests/fast_tier.txt.
+      tier_probe:
+        description: "Probe which scripts pass without the corpus (nothing fails the run)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'workflow_dispatch' && format('fast-dispatch-{0}', github.run_id) || format('fast-{0}', github.ref) }}
+  cancel-in-progress: true
+
+jobs:
+  # The fast tier: scripts that run on fixtures alone (tests/fast_tier.txt),
+  # in a checkout that has no puzzles/ at all and none of the corpus setup the
+  # tier below pays (cache restores, the index over every puzzle, the pages).
+  # A script that reads the corpus fails here for want of it, which is what
+  # keeps the manifest honest. Each runner runs its scripts side by side
+  # (tools/run_scripts.py), and the scripts are spread over `fast` jobs as the
+  # corpus tier's are (tools/ci_shards.js), so the verdict on the cheap
+  # scripts is in a couple of minutes while the corpus tier is still setting
+  # up. The verdict is `fast-passed`.
+  fast:
+    name: ${{ format('fast {0}', matrix.shard) }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash .github/offline.sh {0}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/puzzles/
+            !/clues_only/
+      - uses: ./.github/actions/setup
+        with:
+          node-version: "20"
+          pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml ruff
+      - name: Run this shard's scripts side by side
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+          PROBE: ${{ inputs.tier_probe }}
+        run: |
+          if [ "$PROBE" = true ]; then
+            # Everything the globs match but the two page readers, which need the pages.
+            all=()
+            for t in tests/test_*.sh tests/test_*.js tests/test_*.py tools/*_test.sh tools/*_test.js; do
+              [ -e "$t" ] || continue
+              case "$t" in tools/smoke_test.js|tests/test_og_tags.js) continue ;; esac
+              all+=("$t")
+            done
+            printf '%s\n' "${all[@]}" > "$RUNNER_TEMP/list"
+          else
+            grep -v '^#' tests/fast_tier.txt | grep . > "$RUNNER_TEMP/list"
+          fi
+          node tools/ci_shards.js "$SHARD" "$SHARDS" < "$RUNNER_TEMP/list" > "$RUNNER_TEMP/mine"
+          # A manifest shorter than the shard count leaves some shards nothing
+          # to run (the splitter prints an empty line for such a shard, so the test is for
+          # a script, not for a non-empty file); that is said, not passed over in silence.
+          if ! grep -q . "$RUNNER_TEMP/mine" && [ "$(grep -c . "$RUNNER_TEMP/list")" -lt "$SHARDS" ]; then
+            echo "tests/fast_tier.txt lists fewer scripts than there are fast shards: shard $SHARD has none"
+            exit 0
+          fi
+          if [ "$PROBE" = true ]; then
+            python3 tools/run_scripts.py --probe "$RUNNER_TEMP/passed-$SHARD" < "$RUNNER_TEMP/mine"
+          else
+            python3 tools/run_scripts.py < "$RUNNER_TEMP/mine"
+          fi
+      - uses: actions/upload-artifact@v6
+        if: ${{ inputs.tier_probe }}
+        with:
+          name: tier-probe-${{ matrix.shard }}
+          path: ${{ runner.temp }}/passed-${{ matrix.shard }}
+          retention-days: 1
+
+  # The one check that means the fast tier is green.
+  fast-passed:
+    name: fast-passed
+    runs-on: ubuntu-latest
+    needs: [fast]
+    if: always()
+    timeout-minutes: 5
+    steps:
+      - env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          echo "$NEEDS" | jq -e 'all(.[]; .result == "success")' > /dev/null || { echo "the fast tier is not green: open the red job above"; exit 1; }
