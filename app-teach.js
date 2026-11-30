@@ -1580,7 +1580,10 @@
       // the clues where a piece IS the answer that prompt is the whole solve.
       gives = blockLetters(annOf(e), b);
       if (gives) {
-        prompt = `Which words give <span class="gives">${esc(gives)}</span>?${of}`;
+        // Its shape, never its letters: a prompt that spells the piece sells it
+        // unpaid. The letters come with the piece, once proved or paid.
+        const n = letterCount(b.gives);
+        prompt = `Which words give the ${n}-letter piece?${of}`;
       } else if (wholeWord(b.gives) === wholeWord(ann.answer)) {
         // Held back letters are not a missing question. Which words carry the
         // whole answer is still a real thing to point at, and on a hidden word

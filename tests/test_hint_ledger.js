@@ -34,7 +34,10 @@
   12. wheelFodder: the Letters wheel opens empty; the right fodder entered is
       confirmed free and proves the anagram's piece.
 
-   3 to 12 call the ledger's own functions through a hook appended to a copy of
+  13. promptNoLetters: the Pieces question names the piece's length, never
+      its letters.
+
+   3 to 13 call the ledger's own functions through a hook appended to a copy of
    the app source (the app is one closed scope), so a state the buttons cannot
    reach in one move (pieces unpaid with no question up) can be set and priced. */
 "use strict";
@@ -132,7 +135,7 @@ const squareOf = (e, i) => (e.position.x + (e.direction === "across" ? i : 0)) +
 
 // --- 3 to 6: Reveal answer's price ---
 const HOOK = `window.__ledger = { byId, entryKey, plan: revealPlan, fillHTML, fillAnswer, showHint, earnedRungs,
-  payPiece, settlePiece, ladderFor, pieceProved, ringProves, fodderRight, dealWheel, rings, annOf, wheelFodder, pieceSold, ringAnagram, typeOnScreen, giveStep, rungCosts, paidPieces, letterTargets, letterOffered, squareFixed, revealLetter, blockPieces, pieceFree, pieceTaken, lastPiece, refreshAll, saveState };\n`;
+  payPiece, settlePiece, ladderFor, guessAsk, pieceProved, ringProves, fodderRight, dealWheel, rings, annOf, wheelFodder, pieceSold, ringAnagram, typeOnScreen, giveStep, rungCosts, paidPieces, letterTargets, letterOffered, squareFixed, revealLetter, blockPieces, pieceFree, pieceTaken, lastPiece, refreshAll, saveState };\n`;
 const hooked = path.join(os.tmpdir(), "ct-ledger-app-" + process.pid + ".js");
 fs.writeFileSync(hooked, appSrc.read(path.join(__dirname, "..")).replace(/\}\)\(\);\n$/, HOOK + "})();\n"));
 process.on("exit", () => { try { fs.unlinkSync(hooked); } catch (_) { /* gone */ } });
@@ -430,6 +433,25 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     L.payPiece(part, k);
     check(L.paidPieces(part).length === 0, "wheelFodder: recorded shown, not paid");
   }
+}
+
+// --- 13: promptNoLetters ---
+{
+  const t = openHooked();
+  const L = t.L;
+  let asked = 0, leaked = 0;
+  Object.keys(L.byId).forEach((k) => {
+    const e = L.byId[k];
+    L.blockPieces(e).forEach((b, i) => {
+      if (!L.pieceSold(e, i)) return;
+      const a = L.guessAsk(e, "blocks", i);
+      if (!a) return;
+      asked++;
+      if (/class="gives"/.test(a.prompt) || !/\d+-letter piece/.test(a.prompt)) leaked++;
+    });
+  });
+  check(asked > 0 && leaked === 0,
+    `promptNoLetters: no Pieces prompt spells its piece, only its shape (${asked} asked, ${leaked} leaking)`);
 }
 
 console.log(failures ? `${failures} FAILURE(S)` : "all passed");

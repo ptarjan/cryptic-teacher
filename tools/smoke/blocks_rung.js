@@ -511,7 +511,7 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
       registry["clue-" + entryId(e)].listeners.click[0]();
       const html = registry["hint-body"].innerHTML;
       // The question standing on the first piece names its own letters in its
-      // prompt ("Which words give X?"): that is the ask, not a piece handed
+      // prompt ("Which words give the N-letter piece?"): that is the ask, not a piece handed
       // over. Nothing else on the panel may carry a piece.
       const rest = html.replace(/(class="hint-step guess"><span class="step-label">[^<]*<\/span>\s*)<p>[\s\S]*?<\/p>/, "$1");
       assert(!/class="gives"/.test(rest),
