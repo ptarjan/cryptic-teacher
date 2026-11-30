@@ -82,10 +82,9 @@ const find = (t, answer) => t.puz.entries.find((e) => String(e.solution).replace
     t.tell();
     check(t.hints() === h0 + 1 && t.got() === 1 && /class="gives">CHI</.test(t.body()),
       `charade: Just tell me shows CHI and only CHI for one hint (${h0} -> ${t.hints()}, ${t.got()} chips)`);
-    // The next question names the letters it asks for ("Which words give L?"),
-    // so the notes are read without it.
-    const notes = t.body().replace(/<div class="hint-pending"[\s\S]*$/, "");
-    check(!/class="gives">L</.test(notes) && !/class="gives">DISH</.test(t.body()),
+    // The next question names only the piece's length ("Which words give the
+    // 1-letter piece?"), so nothing on the whole panel may spell L or DISH.
+    check(!/class="gives">L</.test(t.body()) && !/class="gives">DISH</.test(t.body()),
       "charade: nothing comes along with CHI");
     // The next piece, "left" -> L, pointed at: free.
     check(t.asking(), "charade: the next piece is asked");

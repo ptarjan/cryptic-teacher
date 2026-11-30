@@ -1,6 +1,7 @@
 /* Walking genius-273 13A ("At that point, crux of lemma leads to proposition",
    THEOREM) through its questions: Indicator, Definition, Clue type, and then
-   the pieces step asking "Which words give ...".
+   the pieces step asking "Which words give the N-letter piece?" (its
+   length, never its letters).
 
      node tests/test_pieces_walk.js
 
@@ -82,6 +83,7 @@ for (let guard = 0; guard < 8 && asking() && !/Which words give/.test(prompt());
 check(defTested, "the Definition question was asked");
 check(asking(), "a question is up after Indicator, Definition and Clue type");
 check(body().includes('class="hint-step guess"'), "hint-body holds the question step");
-check(body().includes("Which words give"), "the pieces question asks \"Which words give\"");
+check(/Which words give the \d+-letter piece\?/.test(body()) && !/Which words give [A-Z]+\?/.test(body()),
+  "the pieces question names the piece's length, never its letters: " + prompt());
 
 process.exit(failures ? 1 : 0);
