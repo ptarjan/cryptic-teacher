@@ -11243,8 +11243,9 @@ def indy_count_off(n, day, held):
     for near in neighbours(day, steady):
         if not near or abs((near[0] - day).days) > INDY_COUNT_DAYS:
             continue
-        want = near[1] + (issues_between(near[0], day) if near[0] < day else -issues_between(day, near[0]))
-        if abs(n - want) > STEADY_TOLERANCE:
+        gap = issues_between(near[0], day) if near[0] < day else issues_between(day, near[0])
+        want = near[1] + (gap if near[0] < day else -gap)
+        if abs(n - want) > count_tolerance(gap):
             return (f"No {n} on {day} is {abs(n - want)} from the {want} the filed No {near[1]} of {near[0]} "
                     f"counts to: a misread title")
     return None
@@ -11290,10 +11291,21 @@ def telegraph_number_off(n, day, held, paper=None):
 
 #: How many days either side a filed Gale FT counts its number from (ft_count_off).
 FT_COUNT_DAYS = 60
+#: How many numbers a Gale FT title may sit from what a filed neighbour counts to, by the issues between them:
+#: FT_COUNT_BASE + issues // FT_COUNT_PER (a skipped holiday or two), never more than STEADY_TOLERANCE. A flat
+#: 60 let ftcryptic-2420 file for 1974-03-16 (11-27), 5 under the 2425 that 2419 of 03-08 counts to, six
+#: issues on: its true number was 2426.
+FT_COUNT_BASE = 3
+FT_COUNT_PER = 8
+
+
+def count_tolerance(issues):
+    """How far a title may lie from the number a neighbour `issues` issues away counts to (ft_count_off)."""
+    return min(STEADY_TOLERANCE, FT_COUNT_BASE + issues // FT_COUNT_PER)
 
 
 def ft_count_off(n, day, held):
-    """Why No `n` cannot be the FT (six issues a week) of `day`: more than STEADY_TOLERANCE off what the nearest steady
+    """Why No `n` cannot be the FT (six issues a week) of `day`: more than count_tolerance off what the nearest steady
     filed puzzle within FT_COUNT_DAYS either side counts to (10998 on 2002-11-16, 72 under the 11070 that 11069 on
     11-15 counts to, in date order between 10996 and 11072: the page's 11070 misread); None when it keeps step or
     has no neighbour near enough. The same count as indy_count_off, for the Gale FT."""
@@ -11301,8 +11313,9 @@ def ft_count_off(n, day, held):
     for near in neighbours(day, steady):
         if not near or abs((near[0] - day).days) > FT_COUNT_DAYS:
             continue
-        want = near[1] + (issues_between(near[0], day) if near[0] < day else -issues_between(day, near[0]))
-        if abs(n - want) > STEADY_TOLERANCE:
+        gap = issues_between(near[0], day) if near[0] < day else issues_between(day, near[0])
+        want = near[1] + (gap if near[0] < day else -gap)
+        if abs(n - want) > count_tolerance(gap):
             return (f"No {n} on {day} is {abs(n - want)} from the {want} the filed No {near[1]} of {near[0]} "
                     f"counts to: a misread title")
     return None
