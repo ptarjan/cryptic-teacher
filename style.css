@@ -2115,7 +2115,8 @@ html.standalone #btn-picker-close, html.standalone #btn-stats-close { display: n
 html.ct-nopush #btn-notify { display: none; }
 
 /* The step track: one chip per step this clue has. Open steps are filled in
-   the colour their highlight wears in the clue (starred when worked out),
+   the colour their highlight wears in the clue (ticked once open, worked out
+   or paid for; the indicators share one chip),
    available ones are outlined, later tiers are dim. */
 .hint-track { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 .hint-track:empty { display: none; }
@@ -2128,6 +2129,11 @@ html.ct-nopush #btn-notify { display: none; }
 .hint-track button.step.locked, .hint-track button.step.locked:hover { border-color: transparent;
   background: var(--line); color: var(--muted); opacity: .6; cursor: not-allowed; }
 .hint-track button.step.arm-cost { border-color: var(--bad, #b3261e); color: var(--bad, #b3261e); }
+/* The one Indicator chip while some indicators are open and more are left:
+   a mark that there is more to find, never how much. */
+.hint-track button.step.more::after { content: " +"; font-weight: 700; opacity: .75; }
+/* The indicators found so far, above the question that asks for the rest. */
+.ind-found { margin: 4px 0 6px; }
 
 /* The answer boxes take the panel's whole width, each box shrinking to fit,
    and a word never breaks inside itself. */

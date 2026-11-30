@@ -1950,13 +1950,15 @@
   // step ("Just tell me" and its price); see helpTarget in app-paint.js. And
   // there is no "Skip for now", because a question is not a dialog: picking
   // another step, typing, or ignoring it is the skip.
-  function guessHTML(ask, position, label, inClue, formula, tell) {
+  // `found` is what the step already holds (the indicators open so far), read
+  // under its heading before the question asks for the rest.
+  function guessHTML(ask, position, label, inClue, formula, tell, found) {
     const answer = ask.choices
       ? guessChoicesHTML(ask)
       : inClue ? ""
       : guessWordsHTML(ask.tokens, null, guessing.picked, ask.known, guessing.rung, ask.target);
     return `<div class="hint-step guess"><span class="step-label">${position} · ${esc(label)}</span>
-      <p>${ask.prompt}</p>
+      ${found || ""}<p>${ask.prompt}</p>
       ${tell || ""}${formula || ""}${answer}</div>`;
   }
 

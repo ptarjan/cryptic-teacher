@@ -143,7 +143,7 @@ check(asked + outright > 0, `found a clue whose blocks can cost (asked ${asked},
     pieces.onclick();
     check(!t.armedBtn() && t.blocksOpen() && t.hints() === before,
       `freeIsOneTap (${entryId(e)}): one tap on the tab opens it, unarmed, no charge (armed ${!!t.armedBtn()}, blocksOpen ${t.blocksOpen()}, hints ${before} -> ${t.hints()})`);
-    check(tabs().some((b) => b.textContent === "Pieces" && /\bopen\b/.test(b.className || "") && /\bsel\b/.test(b.className || "")),
+    check(tabs().some((b) => b.textContent === "\u2713 Pieces" && /\bopen\b/.test(b.className || "") && /\bsel\b/.test(b.className || "")),
       `freeIsOneTap (${entryId(e)}): and its tab is now the open, selected one: ${tabs().map((b) => b.className).join("|")}`);
     done = true;
     break;

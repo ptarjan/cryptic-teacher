@@ -261,7 +261,25 @@
       ? carriedResultHTML(lastGuess, stepName(lastGuess.rung)) : "";
     return `<div class="${front ? "hint-step guess" : "help-next"}" data-nonask>${carried}${
       at >= 0 ? `<span class="step-label">${stepNumber(steps, t.rung)} \u00b7 ${esc(steps[at].label)}</span>` : ""}
-      ${tellSlotHTML(e, t)}${fm}</div>`;
+      ${front ? foundIndicatorsHTML(e, steps, t.rung) : ""}${tellSlotHTML(e, t)}${fm}</div>`;
+  }
+  // Each indicator is a unit of its own on the ledger (indicatorKey), but one
+  // chip and one panel on screen: the panel lists every indicator open so far
+  // under the step's one heading, and while any is left the chip asks for the
+  // next one, with what was found above the question.
+  function indicatorGroup(e, steps) {
+    const units = steps.filter((s) => rungBase(s.key) === "indicators");
+    return { units, shown: units.filter((s) => isShown(e, s.key)), left: units.filter((s) => !isShown(e, s.key)) };
+  }
+  function indicatorsStep(e, steps) {
+    const { shown } = indicatorGroup(e, steps);
+    if (!shown.length) return null;
+    const rules = [...new Set(shown.map((s) => s.rule).filter(Boolean))];
+    return { ...shown[0], html: shown.map((s) => s.html).join(""), rule: rules.join("") || undefined };
+  }
+  function foundIndicatorsHTML(e, steps, rung) {
+    const m = rungBase(rung) === "indicators" && indicatorsStep(e, steps);
+    return m ? `<div class="ind-found">${m.html}</div>` : "";
   }
   function repaintTell() {
     const e = currentEntry();
@@ -739,20 +757,27 @@
         return { ...s, html: lead + `<ul>${out.join("")}</ul>`,
                  after: formula };
       };
-      steps.forEach((s) => {
-        if (!isShown(e, s.key)) return;
+      steps.forEach((step) => {
+        if (!isShown(e, step.key)) return;
+        // The indicators open so far are one panel, drawn at the first of them.
+        let s = step, keys = [step.key];
+        if (rungBase(step.key) === "indicators") {
+          s = indicatorsStep(e, steps);
+          if (s.key !== step.key) return;
+          keys = indicatorGroup(e, steps).shown.map((x) => x.key);
+        }
         // The verdict reads above the rung it judged: you find out whether you
         // were right, and then you are told, in that order. It keeps the marked
         // clue with it, so what you pointed at and what was actually there can
         // be read side by side against the explanation, for as long as you like.
         let chunk = "";
-        const verdict = lastGuess && lastGuess.rung === s.key ? verdictHTML(lastGuess, tapping) : "";
-        const fold = { hidden: pendingFront || s.key !== selectedStep(e), verdict };
-        chunk += hintStepHTML(paced(s), stepNumber(steps, s.key), earnedRungs(e).indexOf(s.key) >= 0,
+        const verdict = lastGuess && keys.includes(lastGuess.rung) ? verdictHTML(lastGuess, tapping) : "";
+        const fold = { hidden: pendingFront || !keys.includes(selectedStep(e)), verdict };
+        chunk += hintStepHTML(paced(s), stepNumber(steps, s.key), keys.every((k) => earnedRungs(e).indexOf(k) >= 0),
           rulesOpen.has(entryKey(e) + "|" + s.key), fold);
         // The verdict travels with the rung it judged, so the anchor goes round
         // both: you were told whether you were right, and then told why.
-        bodyHTML += hintFocus === s.key ? `<div id="hint-focus">${chunk}</div>` : chunk;
+        bodyHTML += keys.includes(hintFocus) ? `<div id="hint-focus">${chunk}</div>` : chunk;
       });
       // A rung that has been asked for but not yet handed over: the solver is
       // being asked to point at the words first. It goes last in the body, under
@@ -766,7 +791,7 @@
         const carried = carriedFor(e, lastGuess, guessing) ? carriedResultHTML(lastGuess,
           lastGuess.rung === "blocks" ? "That piece" : stepName(lastGuess.rung)) : "";
         const q = carried + guessHTML(ask, stepNumber(steps, guessing.rung), steps[at].label, holder === e, fm,
-          tellSlotHTML(e, helpTarget(e)));
+          tellSlotHTML(e, helpTarget(e)), foundIndicatorsHTML(e, steps, guessing.rung));
         pendingHTML += hintFocus === "guess" ? `<div id="hint-focus">${q}</div>` : q;
       }
 
@@ -812,20 +837,31 @@
         label: "Letters: shuffle the clue's letters on a wheel, free",
         cls: "step letters ltr" + (lettersSel ? " sel" : ""),
         title: "Free: shuffle the letters on a wheel", text: "Letters" } : null;
-      steps.forEach((s) => {
+      // Every indicator unit is one chip (indicatorGroup): it stands for the
+      // unit asked or chosen, else the first still shut, until all are open,
+      // and then for the panel that lists them.
+      const same = (a, b) => a === b || (!!a && !!b && rungBase(a) === "indicators" && rungBase(b) === "indicators");
+      const inds = indicatorGroup(e, steps);
+      steps.forEach((step) => {
+        let s = step, more = "";
+        if (rungBase(step.key) === "indicators") {
+          if (step.key !== inds.units[0].key) return;
+          const busy = [ask && guessing.rung, chosen && chosen.key, target && target.rung]
+            .find((r) => same(r, "indicators") && !isShown(e, r));
+          s = inds.left.find((x) => x.key === busy) || inds.left[0] || inds.shown[0];
+          // Some open and some left: the chip says more remain, never how many.
+          if (inds.shown.length && inds.left.length) more = " more";
+        }
         if (letters && (s.key === "blocks" || s.key === "walkthrough")) { trackSpec.push(letters); letters = null; }
-        // The next indicator's button waits until the one before it is open, so
-        // the row never says how many indicators there are.
-        const k = indicatorUnit(s.key);
-        if (rungBase(s.key) === "indicators" && k > 0 && !finished && !isShown(e, s.key)
-            && !isShown(e, indicatorKey(k - 1))) return;
         const name = trackNames[rungBase(s.key)] || s.label;
-        const tint = hue[rungBase(s.key)] ? " " + hue[rungBase(s.key)] : "";
+        const tint = (hue[rungBase(s.key)] ? " " + hue[rungBase(s.key)] : "") + more;
+        const label = more ? s.label + " (more to find)" : s.label;
+        // Open, however it opened (worked out or paid for): the same tick.
         if (isShown(e, s.key)) {
           const worked = earnedRungs(e).indexOf(s.key) >= 0;
           const tab = true, sel = !pendingFront && s.key === selectedStep(e);
           trackSpec.push({ note: s.key, tab, sel, label: s.label, cls: "step open" + (worked ? " worked" : "") + (sel ? " sel" : "") + tint,
-            text: worked ? "★ " + name : name,
+            text: "\u2713 " + name,
             title: worked ? "Worked out: tap to see its note" : "Open: tap to see its note" });
           return;
         }
@@ -833,20 +869,20 @@
         // beside it. Tapping it opens the step and shows it (openStep: a
         // solved clue's count is frozen, so nothing arms and nothing is asked).
         if (finished) {
-          trackSpec.push({ rung: s.key, label: s.label, tab: true, sel: false,
+          trackSpec.push({ rung: s.key, label, tab: true, sel: false,
             cls: "step avail" + tint, text: name, title: "Free now: tap to see this step" });
           return;
         }
         if (open.some((o) => o.s.key === s.key)) {
-          trackSpec.push({ rung: s.key, label: s.label, tab: true,
+          trackSpec.push({ rung: s.key, label, tab: true,
             sel: pendingFront && (ask ? guessing.rung === s.key : !!chosen && chosen.key === s.key),
-            cls: "step avail" + tint + (s.key === lead && !left ? " lead" : "")
-              + (target && target.rung === s.key ? " cur" + (pendingFront && (ask ? guessing.rung === s.key : chosen && chosen.key === s.key) ? " sel" : "") : "")
-              + (s.key === lead && !left && nuxFreeRung(e, s.key, finished) ? " rung-point" : ""),
+            cls: "step avail" + tint + (same(s.key, lead) && !left ? " lead" : "")
+              + (target && same(target.rung, s.key) ? " cur" + (pendingFront && (ask ? guessing.rung === s.key : chosen && chosen.key === s.key) ? " sel" : "") : "")
+              + (same(s.key, lead) && !left && nuxFreeRung(e, s.key, finished) ? " rung-point" : ""),
             text: name });
           return;
         }
-        trackSpec.push({ label: s.label, cls: "step locked" + tint, disabled: true, text: "– " + name,
+        trackSpec.push({ label, cls: "step locked" + tint, disabled: true, text: "– " + name,
           title: "Open the hints above first — this one would give them away" });
       });
       if (letters) trackSpec.push(letters);

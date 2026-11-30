@@ -64,8 +64,8 @@ Terms used below:
   step order, named Indicator, Definition, Clue type, Pieces, Solution: open
   (outlined; tapping selects it as a tab and scrolls to its note; the selected
   tab, or the current step before any is open, is filled in its colour with a
-  3px bottom bar, and its note carries a left accent in that colour), worked out
-  (filled with a star), available (outlined; tapping only CHOOSES the step: it
+  3px bottom bar, and its note carries a left accent in that colour, and its
+  name carries a tick whether it was worked out or paid for), available (outlined; tapping only CHOOSES the step: it
   opens its question, opens at once when that is free, or becomes the current
   step, heavier outline) or locked (dim, "– Name"). `#hint-meter` now holds
   only the blog badge. `#hint-next` is empty (no Next building block button): the Pieces formula's blank chips are the question. Tests read
@@ -183,9 +183,14 @@ app-core.js) and are read through one set of functions in app-play.js:
   worked out, missed, bought and charged under its own key like any other step.
   The question asks for the indicators not yet open and a right Lock in proves
   whichever of them the words name, each as its own unit; a wrong one charges
-  the step asked for, once. The track shows the next indicator's button only
-  once the one before it is open, so the row never says how many there are.
-  Each step's note speaks of its own indicator only.
+  the step asked for, once. On screen the units are one step: one Indicator
+  chip and one panel (`indicatorGroup`, app-paint.js). While any is shut the
+  chip asks for the next (the unit asked or chosen, else the first shut one),
+  and the question lists the indicators found so far above it; with some open
+  and some left the chip carries a "+" (more to find, never how many). Once
+  all are open the chip is a tab for the panel, which lists every indicator
+  under "Spot the indicator words". Each unit's note speaks of its own
+  indicator only.
 - `hintsShown` (steps on screen), `hintsEarned` (worked out), `hintsMissed`
   (a wrong answer was given) and `hintsGiven` (opened free, already on screen),
   each a list of step keys per clue. `stepCharged` is the rule: missed, or

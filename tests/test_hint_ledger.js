@@ -529,6 +529,15 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     check((sv.hintsShown[key] || []).includes("indicators2") && !(sv.hintsShown[key] || []).includes("indicators"),
       "indicatorUnits: only that indicator is open: " + JSON.stringify(sv.hintsShown[key]));
     check((sv.hintsEarned[key] || []).includes("indicators2"), "indicatorUnits: and worked out");
+    // One chip however many indicators: it asks for the next, marked as having
+    // more to find, and the question lists the one found above it.
+    const indChips = () => t.d.registry["hint-track"].children.filter((b) => /indicator/i.test(b.textContent || ""));
+    const chip = indChips();
+    check(chip.length === 1 && /\bavail\b/.test(chip[0].className) && /\bmore\b/.test(chip[0].className)
+      && !/\u2713/.test(chip[0].textContent),
+      "indicatorUnits: one Indicator chip, asking for the next: " + chip.map((b) => b.className + "|" + b.textContent));
+    check(/class="ind-found"/.test(t.d.registry["hint-body"].innerHTML),
+      "indicatorUnits: the next indicator's question lists the one found");
     const after = L.plan(c.ent);
     // Rule 5: the Solution plus every unit left, capped at the blanks.
     const unitsLeft = 1 + after.steps.length + after.pieces.filter((i) => !L.pieceProved(c.ent, i)
@@ -548,6 +557,16 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     check((sv2.hintsMissed[key] || []).join() === "indicators", "indicatorUnits: the miss is the asked unit's: " + JSON.stringify(sv2.hintsMissed[key]));
     const r = openHooked({ [KEY]: JSON.stringify(sv2) });
     check(r.hints() === 1, "indicatorUnits: a reload agrees: " + r.score());
+    // All open, one paid and one proved: still one chip, ticked the same, and
+    // one panel listing both. The save keeps its per-unit keys.
+    if ((sv2.hintsShown[key] || []).includes("indicators")) {
+      const done = indChips();
+      check(done.length === 1 && /\bopen\b/.test(done[0].className) && done[0].textContent === "\u2713 Indicator",
+        "indicatorUnits: once all are open the one chip is ticked: " + done.map((b) => b.className + "|" + b.textContent));
+      const body = t.d.registry["hint-body"].innerHTML;
+      check((body.match(/id="hint-note-indicators/g) || []).length === 1,
+        "indicatorUnits: the indicators open so far are one panel");
+    }
     const rc = r.entry("HEY");
     check(!r.L.rungCosts(rc.ent, "indicators", false, 0) && r.L.plan(rc.ent).steps.indexOf("indicators") < 0,
       "indicatorUnits: the charged unit carries no price and Reveal does not charge it again");

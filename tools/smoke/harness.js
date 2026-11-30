@@ -110,8 +110,8 @@ const dismissNext = () => {
   const open = registry["hint-track"].children.filter((b) => b.onclick && /\bopen\b/.test(b.className || "")
     && b.getAttribute("aria-selected") !== "true");
   const judged = /id="hint-note-(\w+)"[^>]*>\s*<div class="guess-result/.exec(body);
-  const name = judged && STEP_TABS[judged[1]];
-  const tab = open.find((b) => name && (b.textContent || "").replace(/^\u2605 /, "") === name) || open[open.length - 1];
+  const name = judged && STEP_TABS[judged[1].replace(/\d+$/, "")];
+  const tab = open.find((b) => name && (b.textContent || "").replace(/^\u2713 /, "") === name) || open[open.length - 1];
   if (tab) tab.onclick();
 };
 // What the page reported since a mark, in order. Sliced rather than read whole:
