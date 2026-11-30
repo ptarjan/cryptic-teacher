@@ -61,6 +61,7 @@ from pathlib import Path
 import provenance
 import puzzle_integrity
 import shape_queue
+import definitions
 import groups  # linked answers
 from groups import entry_id
 import lesson_checks
@@ -344,7 +345,7 @@ def mend_clues(puzzle):
         text = entry["clue"].get("text")
         printed = source_clue(puzzle["id"], entry_id(entry), text)
         if printed != text:
-            entry["clue"]["text"] = printed
+            definitions.set_clue_text(entry, printed, f"{puzzle['id']} {entry_id(entry)}")
             # asPrinted keeps the misprinted spelling of words in the text it
             # was filed against (an OCR's 'ior', a glued run of words); a
             # corrected clue no longer holds those tokens, and the validator

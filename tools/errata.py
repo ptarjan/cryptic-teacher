@@ -32,6 +32,7 @@ import difflib
 import re
 import unicodedata
 
+import definitions
 import enumeration
 from groups import entry_id
 
@@ -176,17 +177,7 @@ def _set_text(puzzle, entry, text, enum, reworded):
     old = clue.get("text", "")
     if fold(old) != fold(text):
         reworded.add(entry_id(entry))
-    if text != old:
-        italics = []
-        for r in clue.get("italics", []):
-            span = old[r["at"]:r["at"] + r["length"]]
-            at = text.find(span)
-            if span and at >= 0:
-                italics.append({"at": at, "length": len(span)})
-        clue["text"] = text
-        clue["italics"] = italics
-        if not italics:
-            del clue["italics"]
+    definitions.set_clue_text(entry, text, f"{puzzle.get('id')} {entry_id(entry)}")
     if enum and enum != clue.get("enumeration"):
         clue["enumeration"] = enum
         if not entry.get("group") and entry.get("length"):
@@ -330,7 +321,8 @@ def _confirmed(puzzle, sentence, unresolved):
     hit = [(e, t) for e, t in texts if old and old.rstrip(".").strip() in t]
     if len(hit) == 1:
         e, t = hit[0]
-        e["clue"]["text"] = t.replace(old.rstrip(".").strip(), new, 1)
+        definitions.set_clue_text(e, t.replace(old.rstrip(".").strip(), new, 1),
+                                  f"{puzzle.get('id')} {entry_id(e)}")
         return
     unresolved.append(sentence)
 

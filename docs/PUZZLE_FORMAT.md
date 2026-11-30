@@ -311,7 +311,11 @@ tree.
   and an optional `note`. Writers give `text` and `tools/definitions.py` fills
   `at`; where the text occurs twice it takes the whole-word occurrence clear
   of the other definition, at the clue's start or end, and refuses to guess
-  past that.
+  past that. A stored clue's text changes only through
+  `definitions.set_clue_text`, which places every `at` again (and moves italics)
+  or refuses naming the clue; to correct a typo run
+  `tools/fix_clue_text.py <puzzle> <clue-id> <text> <evidence>`, which also
+  files the `source_clue_wrong` row.
 - `indicators` holds one object per indicator phrase: `text`, `for` (the one
   type from the annotation's own `type` that the words signal) and `note` (why
   they signal it in this clue). New annotations need `for` and `note`; older

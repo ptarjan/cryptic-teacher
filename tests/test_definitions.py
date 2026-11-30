@@ -56,6 +56,28 @@ blank = {"id": "times-1", "entries": [{"number": 22, "direction": "down", "clue"
 check("place_puzzle: a blank clue's definitions are left as they are", [{"text": "x"}],
       D.place_puzzle(blank)["entries"][0]["annotation"]["definitions"])
 
+# set_clue_text: the one way a stored clue's text changes; offsets follow it.
+def held(text, *defs, italics=None):
+    clue = {"text": text, "enumeration": "4"}
+    if italics:
+        clue["italics"] = italics
+    return {"clue": clue, "annotation": {"definitions": [dict(d) for d in defs]}}
+
+h = held("Beforedance, cat", {"text": "cat", "at": 13}, {"text": "dance", "at": 6}, italics=[{"at": 13, "length": 3}])
+check("set_clue_text: reports a change", True, D.set_clue_text(h, "Before dance, cat", "t-1 1-across"))
+check("set_clue_text: the text is set", "Before dance, cat", h["clue"]["text"])
+check("set_clue_text: every `at` is placed again, in clue order", [7, 14], [d["at"] for d in h["annotation"]["definitions"]])
+check("set_clue_text: italics follow their words", [{"at": 14, "length": 3}], h["clue"]["italics"])
+check("set_clue_text: the same text changes nothing", False, D.set_clue_text(h, "Before dance, cat"))
+h = held("Big cat", {"text": "cat", "at": 4})
+try:
+    D.set_clue_text(h, "Big dog", "t-1 2-down")
+    err = ""
+except ValueError as e:
+    err = str(e)
+check("set_clue_text: a lost definition is refused, naming the clue", True, err.startswith("t-1 2-down:") and "not in the clue" in err)
+check("set_clue_text: nothing changed after a refusal", ("Big cat", 4), (h["clue"]["text"], h["annotation"]["definitions"][0]["at"]))
+
 def errors(defs):
     puzzle = {"id": "t-1", "entries": [{"number": 1, "direction": "across",
               "clue": {"text": "Changes colour", "enumeration": "9"}, "solution": "TURNSTONE",

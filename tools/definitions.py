@@ -505,6 +505,41 @@ def place_puzzle(puzzle):
     return puzzle
 
 
+def set_clue_text(holder, text, label=""):
+    """Give `holder` (an entry, or an alsoLeads item: the dict carrying a clue and
+    its annotation) the clue `text`, and move everything that points into the
+    text with it: each italic span follows its words (dropped when the new text
+    lacks them), and every definition `at` is placed again by `place`. The one
+    way a stored clue's text changes, so no offset outlives the words it indexes.
+    Whether the text changed. Raises ValueError naming `label` (the clue) when a
+    definition no longer occurs exactly once; nothing is changed then."""
+    clue = holder["clue"]
+    old = clue.get("text") or ""
+    if text == old:
+        return False
+    ann = holder.get("annotation")
+    placed = None
+    if (isinstance(ann, dict) and isinstance(ann.get("definitions"), list)
+            and all(isinstance(d, dict) for d in ann["definitions"]) and text.strip()):
+        try:
+            placed = place(ann["definitions"], text)
+        except ValueError as err:
+            raise ValueError(f"{label or 'clue'}: new clue text {text!r} breaks its annotation: {err}") from None
+    italics = []
+    for r in clue.get("italics") or []:
+        span = old[r["at"]:r["at"] + r["length"]]
+        at = text.find(span) if span else -1
+        if at >= 0:
+            italics.append({**r, "at": at, "length": len(span)})
+    clue["text"] = text
+    clue.pop("italics", None)
+    if italics:
+        clue["italics"] = italics
+    if placed is not None:
+        ann["definitions"] = placed
+    return True
+
+
 def texts(ann):
     """The definition texts of an annotation, in clue order."""
     return [d["text"] for d in (ann or {}).get("definitions") or [] if d.get("text")]
