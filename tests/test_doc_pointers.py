@@ -71,9 +71,14 @@ def resolve(tok, doc):
 
 
 def ignored(tok, doc):
+    # A directory pattern (`/puzzles/idx/`) matches a path named with its
+    # trailing slash whether or not the directory is on disk; without the slash
+    # git needs the directory to exist, which would make this answer depend on
+    # whether the build had made it (a checkout without the corpus has no puzzles/).
     for c in candidates(tok, doc):
-        if subprocess.run(["git", "check-ignore", "-q", "--no-index", c]).returncode == 0:
-            return True
+        for name in (c, c + "/"):
+            if subprocess.run(["git", "check-ignore", "-q", "--no-index", name]).returncode == 0:
+                return True
     return False
 
 
