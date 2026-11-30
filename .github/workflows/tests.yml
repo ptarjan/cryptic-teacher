@@ -180,16 +180,19 @@ jobs:
 
   # The site's puzzle pages, rendered once for the whole run. The scripts that
   # read them (ci_shards.js's PAGES) sit in the first PAGE_SHARDS test shards,
-  # and each of those used to render all of them: a page-code change makes
+  # and each of those would render all of them: a page-code change makes
   # every page miss the stored copy, so six shards each spent ~10 minutes on
   # the same ~72k pages. Here shard i of PAGE_RENDERS renders the pages whose
   # id hashes to i (`--shard i/n`, as pages.yml's build does) and uploads them;
   # a test shard downloads all of them over its restored page store and runs
   # `--assemble n`, which checks every page was rendered by exactly one shard
   # and writes the hub, listings and sitemaps. Same files, byte for byte, as
-  # one process makes alone. The shards that read pages do not `need` this
-  # job: they start their own setup now and wait for the artifacts in a step
-  # (tools/wait_for_pages.py), so the render overlaps their setup. Keep
+  # one process makes alone. The `test` job `needs` this one, so the renders
+  # always get their runners first. The account's cap on concurrent jobs is
+  # shared by every job of every run: test shards that started beside the
+  # renders and waited for their artifacts could fill the cap, leave a render
+  # queued with no runner, and wait out their timeout for it (a deadlock the
+  # waiter cannot tell from a slow render). Keep
   # `shard` here and the 6 in the shard job's assemble step the same number.
   pages:
     name: ${{ format('pages {0}', matrix.shard) }}
@@ -291,6 +294,12 @@ jobs:
   test:
     name: ${{ format('tests {0}', matrix.shard) }}
     runs-on: ubuntu-latest
+    # After the renders, never beside them (see `pages`). A failed render
+    # must not hide the shards that read no pages, so this runs unless the
+    # run was cancelled; a shard that does read them fails in "Check the
+    # rendered pages", naming the render job.
+    needs: pages
+    if: ${{ !cancelled() }}
     permissions:
       contents: read
       actions: read  # tools/wait_for_pages.py reads this run's artifacts and jobs
@@ -482,7 +491,7 @@ jobs:
       # The pages come from the `pages` jobs above, not from a render of
       # their own. This step's network is not cut: it only reads the run's
       # artifact list.
-      - name: Wait for the rendered pages
+      - name: Check the rendered pages
         if: ${{ (steps.pick.outputs.pages == 'true') }}
         shell: bash
         env:
