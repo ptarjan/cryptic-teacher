@@ -679,7 +679,8 @@
       }
       const P = (n.parts || []).map(piece);
       const res = top ? g(answer) : results.get(n) != null ? g(results.get(n)) : "";
-      let what;
+      // `spelled` is false only for an op the line has no wording of its own for.
+      let what, spelled = true;
       switch (n.op) {
         case "charade": what = `join ${joined(n.parts, " + ")} in order`; break;
         case "anagram": what = `rearrange the letters of ${joined(n.parts, " + ")}`; break;
@@ -694,11 +695,20 @@
         case "cycling": what = `move letters round from one end of ${P[0]} to the other`; break;
         case "move": what = `move ${P[1]} to another place in ${P[0]}`; break;
         case "palindrome": what = P.length ? `check that ${P[0]} reads the same both ways` : "check that the answer reads the same both ways"; break;
-        default: what = WP_PICK[n.op] ? `take ${WP_PICK[n.op]} ${P.length > 1 ? P.slice(0, -1).join(", ") + " and " + P[P.length - 1] : P[0]}` : `apply ${esc(n.op)} to ${joined(n.parts, " + ")}`;
+        default: spelled = !!WP_PICK[n.op]; what = WP_PICK[n.op] ? `take ${WP_PICK[n.op]} ${P.length > 1 ? P.slice(0, -1).join(", ") + " and " + P[P.length - 1] : P[0]}` : `apply ${esc(n.op)} to ${joined(n.parts, " + ")}`;
       }
       const inds = n.indicators || [];
       const marks = inds.map((i) => `<mark class="ind">${escClue(i.text)}</mark>`).join(LIST_SEP);
-      const why = inds.filter((i) => i.note).map((i) => i.note).join("; ");
+      // An indicator's note says why its words ask for this operation on these
+      // pieces. A line that prints the indicator, the operation in words, every
+      // piece and the letters it makes has already said all of that, and the
+      // note would read it out a second time; so the note is shown only where
+      // the line is short of it: the step's letters cannot be told, or its
+      // operation has no wording here. Decided by the step's structure, never
+      // by what the note says. A leaf's note (why "sailor" is AB) is not this
+      // rule's: its line shows the swap and not the reason, so it always shows.
+      const complete = spelled && !!res;
+      const why = complete ? "" : inds.filter((i) => i.note).map((i) => i.note).join("; ");
       const li = `<li>${marks ? marks + " — " : ""}${what}${res ? ` → ${res}` : ""}` +
         `${why ? ` <span class="muted">— ${esc(why)}</span>` : ""}</li>`;
       lines.push(li);
@@ -1010,14 +1020,21 @@
     // family is "Definitions only", whose blurb offers BOTH arms — "either two
     // plain definitions sit side by side, or one sly one describes the answer
     // the long way round" — and never says which arm this clue is, so the family
-    // label has not named the type. They get the NAME, which is the missing
-    // word; they do not get the generic blurb, which on these two types would
-    // only re-say the definition rung ("no separable wordplay" twice over) and no
-    // rung may restate an earlier one.
+    // label has not named the type. The name is the missing word.
+    //
+    // One line of names and nothing else. What each type IS is the same
+    // paragraph on every clue of that type, so printed here it would be the
+    // tallest thing on the step and the one a returning solver has read most
+    // often; each name links to its section of the lesson instead, one tap away
+    // for whoever wants it (DEVICE_RULES' `learn`, which the smoke test proves
+    // exists). A type with no lesson section is named without a link.
     // A blog's blocks can come without a type it named or spelled out, and a
     // mechanism line with no mechanism in it says nothing.
-    const mechanics = !t.length ? "" : `<p class="mechanism">Mechanism: <strong>${esc(maskAnswer(typeLabels(t), ann.answer))}</strong>.
-      ${isDD || isCD ? "" : esc(maskAnswer(typeBlurb(t), ann.answer))}</p>`;
+    const typeName = (k) => {
+      const name = `<strong>${esc(maskAnswer(TYPES[k] ? TYPES[k].label : k, ann.answer))}</strong>`;
+      return DEVICE_RULES[k] ? `<a class="learn-link" href="${learnHref(DEVICE_RULES[k].learn)}">${name}</a>` : name;
+    };
+    const mechanics = !t.length ? "" : `<p class="mechanism">Mechanism: ${t.map(typeName).join(" + ")}.</p>`;
 
     // Where the definition lives. For a double definition the news is not "there
     // are two" — the family rung says that, and says it later — it is WHERE the
@@ -1110,8 +1127,8 @@
       // The rung says what each indicator DOES, from its `for` (the operation it
       // asks for) and nothing the model wrote. An indicator's own `note` explains
       // why these words signal it by naming the word it acts on or what that word
-      // means, and one hint buys one unit: that is the pieces' to give. It is
-      // shown with the step-by-step (wordplaySteps), once the pieces are out. The
+      // means, and one hint buys one unit: that is the pieces' to give. Only
+      // the Solution's step-by-step may show it (wordplaySteps decides when). The
       // type-derived sentences below are the same on every clue of a type, so they
       // are said only when an indicator has no operation of its own.
       const said = (i) => {
@@ -1264,7 +1281,18 @@
       prose.definitionFit = prose.definitionFit.replace(
         new RegExp(`^[^:]{0,160}?\\s*(?:->|→|=>)\\s*${ans}\\s*:\\s*`, "i"), "");
     }
-    const fit = prose.definitionFit && ann.definedByPreamble
+    // An &lit's definition is the whole clue, so its straight reading is the
+    // surface reading: one sentence, printed once under "What it seems to say"
+    // (the surface when the annotation has one, else the fit, which is the same
+    // reading), and the fit line becomes a single sentence naming the answer.
+    // Printing the clue again as a highlighted definition would be its third
+    // appearance on the screen.
+    const andLit = isLit && !ann.definedByPreamble;
+    if (andLit && !prose.surface && prose.definitionFit) prose.surface = prose.definitionFit;
+    const fit = andLit
+      ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>The whole clue is the definition too:
+        read straight, it describes <span class="gives">${esc(ann.answer)}</span>.</p>`
+      : prose.definitionFit && ann.definedByPreamble
       ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>the preamble → <span class="gives">${esc(ann.answer)}</span>: ${esc(prose.definitionFit)}</p>`
       : prose.definitionFit
       ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>${(ann.definitions || []).map((d, k) =>
@@ -1299,8 +1327,15 @@
     const olHTML = (ls) => ls.length ? `<div class="wp-steps"><b class="wt-part">Step by step</b><ol>${ls.join("")}</ol></div>` : "";
     const wpHTML = olHTML(wp.lines) + libHTML;
     const hasBlocks = steps.some((s) => s.key === "blocks");
-    const wtBody = (wpPart, mech) => mech + joke + wpPart +
-      (prose.walkthrough ? `<p><b class="wt-part">${wpPart ? "Why" : "The trick"}</b>${esc(prose.walkthrough)}</p>` : "") + fit + note +
+    // The model's walkthrough sentence is the same derivation in prose. Where
+    // the tree gives numbered steps, they have said it, so the sentence is
+    // dropped rather than shown as a second telling under "Why"; it is the
+    // explanation only where there are no steps (a cryptic definition, a rebus,
+    // a clue with no tree), as "The trick". Decided on wp.lines, not on the
+    // part shown, so the version after the Pieces step agrees with the other.
+    const trick = prose.walkthrough && !wp.lines.length
+      ? `<p><b class="wt-part">The trick</b>${esc(prose.walkthrough)}</p>` : "";
+    const wtBody = (wpPart, mech) => mech + joke + wpPart + trick + fit + note +
       // The fit line above already names the answer; print it once.
       (fit ? "" : `<p>Answer: <span class="gives">${esc(ann.answer)}</span></p>`) + enteredHTML(ann);
     if (!ann.fromBlog) steps.push({

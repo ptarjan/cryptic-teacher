@@ -884,7 +884,10 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
         const a = e.annotation;
         // the indicator has to literally occur in the clue or there is nothing
         // to mark
-        if (a && (a.indicators || []).some((s) => clueText(e).includes(s.text))) return { id, e };
+        // and not an &lit, whose fit line is one sentence about the whole clue
+        // rather than a highlighted definition joined to the answer
+        if (a && !(a.type || []).includes("and_lit")
+          && (a.indicators || []).some((s) => clueText(e).includes(s.text))) return { id, e };
       }
     }
     return null;

@@ -74,10 +74,6 @@ def indicator_ops(ann):
     return [ops[k] for k in keys if k in ops]
 
 
-def type_blurb(types):
-    return " ".join(clue_types.TYPES[t]["blurb"] for t in types or ())
-
-
 def def_place(clue, d):
     # Simplified: app.js's version also names the flanking fragments; here we
     # only need the length of the connective clause, which is fixed regardless.
@@ -135,10 +131,8 @@ def ladder_steps(ann, clue_text):
     fam = clue_types.family_of(t)
     steps.append(("type", f"{fam['label']}. {fam['blurb']}"))
 
-    # Named on every type; the blurb is held back on the two whose definition
-    # rung already says it, as in app.js.
-    mechanics = f"Mechanism: {clue_types.labels(t)}." + (
-        "" if (is_dd or is_cd) else f" {type_blurb(t)}")
+    # Names only, as in app.js: what each type is lives in the lesson.
+    mechanics = f"Mechanism: {clue_types.labels(t)}."
 
     defs = ann.get("definitions") or [{}]
     definition = defs[0].get("text") or ""
@@ -197,7 +191,10 @@ def ladder_steps(ann, clue_text):
 
     fit = ""
     prose = ann.get("explanation") or {}
-    if prose.get("definitionFit"):
+    if is_lit:
+        fit = (" The whole clue is the definition too: read straight, it describes "
+               f"{ann.get('answer', '')}.")
+    elif prose.get("definitionFit"):
         fit = " " + " and ".join(d.get("text") or "" for d in defs)
         fit += f" -> {ann.get('answer', '')}: {prose['definitionFit']}"
     note = "".join(f" {d['note']}" for d in defs if d.get("note"))
