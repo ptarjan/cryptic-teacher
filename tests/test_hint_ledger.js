@@ -117,7 +117,7 @@ const squareOf = (e, i) => (e.position.x + (e.direction === "across" ? i : 0)) +
     const sv = t.save();
     check(sv.lettersRevealed && pair.sq in sv.lettersRevealed && Object.keys(sv.lettersRevealed).length === 1,
       "crossingLetter: the save records the square once: " + JSON.stringify(sv.lettersRevealed));
-    check(!/id="hx-letter"/.test(t.reg["hint-escape"].innerHTML),
+    check(t.reg["hx-letter"].hidden === true,
       "crossingLetter: one blank left in the down clue, so Reveal letter is not offered");
   }
 }
