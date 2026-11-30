@@ -30,7 +30,7 @@ const tag = (e) => e.number + (e.direction === "across" ? "A" : "D");
 const ID = "quiptic-1396";
 const Y = 2345;
 
-const storage = { "ct:nux": "9", "ct:last": ID };
+const storage = { "ct:nux": "9", "ct:last": JSON.stringify(ID) };
 const session = {};
 const active = (d, e) => d.registry["clue-" + entryId(e)].classList.contains("active");
 
