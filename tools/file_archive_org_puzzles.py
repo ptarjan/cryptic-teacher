@@ -2288,6 +2288,12 @@ INDY_THIRD_NEAR = 150
 INDY_THIRD_LATE, INDY_THIRD_LATE_GAP, INDY_THIRD_LATE_REACH = ("2010", "2013"), 110, 900
 
 
+def indy_third_default(d):
+    """Whether the edition folder `d`'s page reads its third column's top by default (INDY_THIRD_TOP, INDY_THIRD_LATE's years);
+    the other years are offered it as the "thirdtop" window after a poor read."""
+    return d is not None and (d.name[:4] == "2004" or INDY_THIRD_LATE[0] <= d.name[:4] <= INDY_THIRD_LATE[1])
+
+
 def indy_third_top(words, x0, gy1, gap=INDY_THIRD_GAP, reach=INDY_THIRD_REACH):
     """The y a third clue column beside a grid whose foot is `gy1` begins at, over the foot's own window: the top of the
     chain of lower-case-worded lines of `words` ((x0, y0, x1, y1, text)) starting at or right of `x0`, each within
@@ -3233,6 +3239,12 @@ def heading_room(kept, line, last, height=None):
     return 0
 
 
+#: EDGE_SLACK (columns()): how far, as a share of the page's median line height, a line that STARTS inside a window may end
+#: past the window's right edge: the readers box one line a few px apart (2001-03-29: 5 down's box ends x 1286 of a window
+#: ending 1285, another reader's at 1283), and a line dropped for it left the bare number "5": a blank light.
+EDGE_SLACK = 0.5
+
+
 def columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
     """The clue columns under the grid (and with `third`, right of it; with
     `above`, over it; with `left`, left of it; with `lead`, first one left of
@@ -3250,6 +3262,7 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
     heights = sorted(w[3] - w[1] for ws in lines for w in ws)
     height = heights[len(heights) // 2] if heights else None
     gap, gutter = at_line(GAP, height), at_line(ACROSS_GUTTER, height)
+    slack = EDGE_SLACK * height if height else 0
     for ws in lines:
         # INDY_BANNER: the Independent's help-line banner under the clue columns, one box across them.
         if ws and INDY_BANNER_LINE.search(" ".join(str(w[4]) for w in ws)):
@@ -3271,7 +3284,7 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             # overhang.
             over = reach if (side >= (len(lead) - 2 if lead else 0) or not lead) and side < len(main) else None
             part = [w for w in ws if x0 <= w[0] < x1 and top <= w[1] <= foot and (
-                w[2] <= right or over and w[2] <= over and w[0] < gx1 - gutter)]
+                w[2] <= right + slack or over and w[2] <= over and w[0] < gx1 - gutter)]
             if part:
                 text = " ".join(w[4] for w in part)
                 if side + 1 < len(main) and min(w[0] for w in part) < x1 - gutter \
@@ -15802,6 +15815,15 @@ def first_clue_cut(verdict, d):
                for k, why in (verdict.get("blank") or {}).items())
 
 
+def indy_blank_clue(verdict, d):
+    """Whether Gale Independent verdict `verdict` left a light "no reading laid a clue on it" (INDY_EDGE_LINES): a few lights
+    blank is not a poor read (crop_window.poor), but a clue line the window cut off is no other window's loss: the windows
+    after it are read too, and kept only if they score better (_read_best). Read-time; `d` may be None."""
+    if d is None or paper_of(d).key != "galeindependent":
+        return False
+    return any(str(why).startswith("no reading laid a clue on it") for why in (verdict.get("blank") or {}).values())
+
+
 def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     """read_page's windows read and the best chosen: `vlm_for` False asks the VLM nothing; None
     asks it every column; a list of lights, the columns holding them.
@@ -15821,7 +15843,7 @@ def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
 
     def weak(v):
         # QUARTER_PLAIN: a 1930-33 page with a light still blank has its four columns tried too.
-        return crop_window.poor(v, image_ok=vlm_for is not False) or quarter_plain_short(v, d) or first_clue_cut(v, d)
+        return crop_window.poor(v, image_ok=vlm_for is not False) or quarter_plain_short(v, d) or first_clue_cut(v, d) or indy_blank_clue(v, d)
     # A window that left an ask for the VLM's drainer (vlm_reader.unanswered) is judged by
     # blanks that are only unanswered: another window is not read (each costs a full page of
     # asks, spooled in this same pass), and the read, deferred, runs again once the drainer has
@@ -18148,7 +18170,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     # layout's is poor, taken only if it scores better (_read_best): a page that files is untouched.
     may_right = clues_may_be_right(paper, d)
     right_page = side == "below" and top is None \
-        and not sides and not column and not paper.four and not third and kind not in ("plain", "lead") and not two_columns_only(paper, d)
+        and not sides and not column and not paper.four and not third and kind not in ("plain", "lead", "thirdtop") and not two_columns_only(paper, d)
     # IOS_UNDER: the "iosunder" window reads the page as the Independent's: one clue column right of the grid, the lists' first two
     # under it (indy_under), the strip right of the grid its roomy span.
     indy_like = paper.key == "galeindependent" or kind == "iosunder"
@@ -18166,7 +18188,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     # overhangs the grid (x 2170-2600 of a grid ending 2150), ACROSS running into the second and DOWN over the
     # second and third. right_columns() took the strip over the solution box (no reading parses) and the plain
     # window's two columns cut the third off at the gutter: every down clue past the 5th stood blank (INDY_OVER_PLAIN).
-    if kind == "plain" and paper.key == "galeindependent" and side == "below" and top is None and not sides \
+    if kind in ("plain", "thirdtop") and paper.key == "galeindependent" and side == "below" and top is None and not sides \
             and not column and not third and not paper.four and not two_columns_only(paper, d) \
             and not indy_wide_lead(paper, d, gbox, hit["box"], alt_x == "flat") \
             and not (alt_x == "flat" and indy_indent_lead(paper, gbox, hit["box"], img)):
@@ -18184,6 +18206,13 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         right = ft_foot(img, gbox, right)
     if (right or over) and alts is not None:
         alts.append(("plain", None))
+    # INDY_THIRD_ALT: a third column beginning beside the grid, over its foot, in any year: the plain window's third
+    # window reaching up its chain of lines (indy_third_window), tried after a poor read and kept only if it scores better
+    # (_read_best). The years INDY_THIRD_TOP reads by default are not offered it again.
+    if alts is not None and kind is None and paper.key == "galeindependent" and right_page and not third \
+            and not indy_third_default(d) \
+            and not two_columns_only(paper, d) and overhang(img, gbox):
+        alts.append(("thirdtop", None))
     # The other years' wide-title pages: the plain window again without the third column's overhang (INDY_WIDE_LEAD's read).
     if alts is not None and kind is None and paper.key == "galeindependent" and side == "below" and top is None and not sides \
             and not column and not third and not paper.four and not two_columns_only(paper, d) \
@@ -18447,11 +18476,11 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             # untouched. (1950-52: the decade's window put the gutter at 0.40-0.45 of the grid where the page's
             # columns split at its middle, 30 words crossed against 1.)
             alts.append(("plainunder", None))
-        if over and paper.key == "galeindependent" and (d.name[:4] == "2004" or INDY_THIRD_LATE[0] <= d.name[:4] <= INDY_THIRD_LATE[1]) \
+        if over and paper.key == "galeindependent" and (kind == "thirdtop" or indy_third_default(d)) \
                 and isinstance(split, tuple) \
                 and not isinstance(split, Beside) and not right and not third and not wide:
             # INDY_THIRD_TOP: the third column starts beside the grid, over its foot (the plain window's top).
-            split, rapid = indy_third_window(img, gbox, split, over, rapid, key, d.name[:4] != "2004")
+            split, rapid = indy_third_window(img, gbox, split, over, rapid, key, d.name[:4] != "2004" and kind != "thirdtop")
         # The 1945-49 Times' last clues in a strip between title and grid.
         strip = strip_over(img, gbox, hit["box"], d.name[:4]) if paper.key == "gale" and top is None else None
         cols = {"djvu": columns(lines, gbox, third, m, above, left, split, lead, right, strip)}
