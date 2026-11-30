@@ -6086,6 +6086,17 @@ def linked_runs(clues, candidates, lights, way):
     return None
 
 
+def linked_tail_numbers(text, tails):
+    """`text` of a linked clue without the clue numbers of its tail lights `tails` that open it ("14 Alfred's company
+    ..." over lights 12 and 14: the 14 is the print's number for the run's second light), in order, each once."""
+    rest = text
+    for n in tails:
+        m = re.match(rf"\s*{n}\s+(?=\S)", rest)
+        if m:
+            rest = rest[m.end():]
+    return rest
+
+
 def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False):
     """({light: (text, enumeration, group)}, [clues not laid]): each clue laid
     alone on the light its number names in its list's direction, when its
@@ -6192,7 +6203,11 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False):
                     if len(ns) == 1:
                         out[ids[0]] = (clues[j]["text"], fit[0], None)
                     else:
-                        out[ids[0]] = (clues[j]["text"], fit[0], ids)
+                        # LINKED_TAIL_NUMBERS: "12 14 Alfred's company ..." read its head's number as the clue's and kept
+                        # the tail's ("14") as the first word: the numbers that name the run's own tail lights, opening
+                        # the text, are the print's clue numbers, not words.
+                        text = linked_tail_numbers(clues[j]["text"], ns[1:])
+                        out[ids[0]] = (text, fit[0], ids)
                         for tail in ids[1:]:
                             out[tail] = (f"See {ns[0]}", None, None)
                 continue
