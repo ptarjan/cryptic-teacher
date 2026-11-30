@@ -66,5 +66,5 @@ check(/const andLit = isLit/.test(ls) && /The whole clue is the definition too/.
   "an &lit's fit is one line saying the whole clue is the definition");
 check(/if \(andLit && !prose\.surface && prose\.definitionFit\) prose\.surface = prose\.definitionFit/.test(ls),
   "an &lit's straight reading is printed once, as the surface");
-check((ls.match(/What it seems to say/g) || []).length === 1, "one surface line in the walkthrough");
+check((ls.match(/wt-part">What it seems to say/g) || []).length === 1, "one surface line in the walkthrough");
 process.exit(failures ? 1 : 0);

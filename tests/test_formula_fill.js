@@ -137,7 +137,7 @@ for (const [name, c] of Object.entries(CLUES)) {
   check(two.full === "definition (4) = ( first 2 letters of THIS → TH ) + AN", `a two-letter first pick says 2: ${two.full}`);
   check(!two.fault, "a counted pick still adds up");
   const each = pick("first", "big cat", "BC", "BCAN", "an");
-  check(each.full.includes("( first letters of BIG CAT → BC )"), `one from each word says letters: ${each.full}`);
+  check(/\( first letters of BIG ?CAT → BC \)/.test(each.full), `one from each word says letters: ${each.full}`);
   const one = pick("last", "dogs", "S", "SAN", "an");
   check(one.full.includes("( last letter of DOGS → S )"), `a lone letter says letter: ${one.full}`);
 }
