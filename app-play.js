@@ -1504,7 +1504,12 @@
   // a printed answer, putting it in front as the next step is a detour, and
   // charging for it sells what was given. One predicate, read by guessAsk,
   // rungCosts and helpTarget, so the three cannot disagree.
-  const typeOnScreen = (e) => isShown(e, "blocks");
+  // Rule 4: nothing on screen is charged twice. The family is also named by
+  // the indicators (an anagram indicator IS an anagram), by the walkthrough, and
+  // by the spotting steps taken together (spentBy). One predicate for the label,
+  // the payment and Reveal answer's plan.
+  const typeOnScreen = (e) => ["blocks", "indicators", "walkthrough"].some((k) => isShown(e, k))
+    || spentBy(e, ladderFor(e), "type");
 
   function showHint(e, rung) {
     if (isShown(e, rung)) return;
@@ -1756,7 +1761,7 @@
     const keys = ladderFor(e).map((s) => s.key);
     const spotting = keys.some((k) => SPOTTING.indexOf(k) >= 0);
     const steps = keys.filter((k) => k !== "walkthrough" && k !== "blocks" && !isShown(e, k)
-      && !stepCharged(e, k) && !(k === "type" && (spotting || keys.indexOf("blocks") >= 0)));
+      && !stepCharged(e, k) && !(k === "type" && (typeOnScreen(e) || spotting || keys.indexOf("blocks") >= 0)));
     const pieces = [];
     let absorbed = 0;
     const ann = annOf(e);

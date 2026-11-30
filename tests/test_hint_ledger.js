@@ -29,7 +29,9 @@
   10. pieceTyped: a piece typed in place is proved, so its hint opens free
       (label, ledger, Reveal answer); a wrong typed piece costs nothing.
 
-   3 to 10 call the ledger's own functions through a hook appended to a copy of
+  11. typeShown: once indicators (or Pieces) are up the Clue type is free.
+
+   3 to 11 call the ledger's own functions through a hook appended to a copy of
    the app source (the app is one closed scope), so a state the buttons cannot
    reach in one move (pieces unpaid with no question up) can be set and priced. */
 "use strict";
@@ -127,7 +129,7 @@ const squareOf = (e, i) => (e.position.x + (e.direction === "across" ? i : 0)) +
 
 // --- 3 to 6: Reveal answer's price ---
 const HOOK = `window.__ledger = { byId, entryKey, plan: revealPlan, fillHTML, fillAnswer, showHint, earnedRungs,
-  payPiece, settlePiece, ladderFor, pieceProved, rungCosts, paidPieces, letterTargets, letterOffered, squareFixed, revealLetter, blockPieces, pieceFree, pieceTaken, lastPiece, refreshAll, saveState };\n`;
+  payPiece, settlePiece, ladderFor, pieceProved, typeOnScreen, giveStep, rungCosts, paidPieces, letterTargets, letterOffered, squareFixed, revealLetter, blockPieces, pieceFree, pieceTaken, lastPiece, refreshAll, saveState };\n`;
 const hooked = path.join(os.tmpdir(), "ct-ledger-app-" + process.pid + ".js");
 fs.writeFileSync(hooked, appSrc.read(path.join(__dirname, "..")).replace(/\}\)\(\);\n$/, HOOK + "})();\n"));
 process.on("exit", () => { try { fs.unlinkSync(hooked); } catch (_) { /* gone */ } });
@@ -362,6 +364,33 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   w.select(cw);
   check(!w.L.pieceProved(cw.ent, 0) && w.L.rungCosts(cw.ent, "blocks", false, 0) && w.hints() === 0,
     "pieceTyped: a wrong typed piece is no proof and costs nothing by itself: " + w.score());
+}
+
+// --- 11: typeShown ---
+{
+  const t = openHooked();
+  const ent = Object.keys(t.L.byId).map((k) => t.L.byId[k])
+    .find((x) => { const k = t.L.ladderFor(x).map((s) => s.key); return k.includes("indicators") && k.includes("type"); });
+  if (check(ent, "typeShown: some clue has an indicators step and a type step")) {
+    const c = { ent, key: entryId(ent) };
+    t.select(c);
+    check(t.L.rungCosts(ent, "type", false) && !t.L.typeOnScreen(ent), "typeShown: cold, the Clue type is a hint");
+    const before = t.L.plan(ent).price;
+    t.L.showHint(ent, "indicators");
+    t.L.earnedRungs(ent).push("indicators");
+    t.L.refreshAll();
+    check(t.hints() === 0 && t.L.typeOnScreen(ent), "typeShown: indicators worked out put the family on screen, free: " + t.score());
+    check(!t.L.rungCosts(ent, "type", false) && !t.L.rungCosts(ent, "type", true),
+      "typeShown: so the Clue type opens free (label)");
+    check(!t.L.plan(ent).steps.includes("type"), "typeShown: and Reveal answer does not charge it");
+    t.L.giveStep(ent, "type");
+    t.L.showHint(ent, "type");
+    t.L.refreshAll();
+    check(t.hints() === 0, "typeShown: opening it adds nothing (recorded shown, not paid): " + t.score());
+    const sv = t.save();
+    check(openHooked({ [KEY]: JSON.stringify(sv) }).hints() === 0, "typeShown: and a reload agrees");
+    check(before >= 1, "typeShown: sanity, Reveal had a price before");
+  }
 }
 
 console.log(failures ? `${failures} FAILURE(S)` : "all passed");
