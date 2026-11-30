@@ -28,6 +28,7 @@ same("an odd length halves rounding down", N("first", None, "TR", "Truro"), "fir
 same("three of four is no half", N("last", None, "OGS", "dogs"), "last 3 letters")
 same("rounding up", N("last", None, "URO", "Truro"), "last half")
 same("a stretch short of half", N("first", None, "TEA", "teachers"), "first 3 letters")
+same("accents fold, as the checker reads them", N("last", None, "TE", "pâté"), "last half")
 same("a possessive is read without its 's", N("first", None, "DO", "Doha's"), "first half")
 # A synonym leaf is picked from as the letters it gives, not as its clue words.
 same("half a synonym", N("first", None, "BES", "nearby", "BESIDE"), "first half")

@@ -422,6 +422,11 @@ SELECT_NOTE = {"first": "first {letter}", "last": "last {letter}",
 HIDDEN_NOTE = "hidden inside these words"
 
 
+def _folded(s):
+    """A-Z with accents folded (PLATANOS from plátanos), as wordplay.letters reads them."""
+    return letters_only(unicodedata.normalize("NFD", s or ""))
+
+
 def pick_count(op, gives, words=None, source=None):
     """How a first or last pick of more than one letter is said, read off the
     letters it gives and what it picks from (`source`, the letters a synonym
@@ -431,19 +436,19 @@ def pick_count(op, gives, words=None, source=None):
     half the letters (TH of THIS, BES of BESIDE; an odd length rounds either
     way), ("n", k) a stretch of k, or None when the letters are none of those
     readings of what they come from, so no count can be said truthfully."""
-    g = letters_only(gives).upper()
+    g = _folded(gives).upper()
     raw = re.split(r"[\s\-–—/]+", words or "")
     if source is None:
-        ws = [w for w in (letters_only(w).upper() for w in raw) if w]
+        ws = [w for w in (_folded(w).upper() for w in raw) if w]
         ends = [w[0] if op == "first" else w[-1] for w in ws]
         if len(ws) > 1 and "".join(ends) == g:
             return ("each",)
         if 1 < len(g) < len(ws) and _in_order(g, ends):
             return ("some words",)
         # The words without, then with, a possessive 's, as wordplay.values reads them.
-        srcs = [letters_only("".join(re.sub(r"['’]s$", "", w) for w in raw)).upper(), "".join(ws)]
+        srcs = [_folded("".join(re.sub(r"['’]s$", "", w) for w in raw)).upper(), "".join(ws)]
     else:
-        srcs = [letters_only(source).upper()]
+        srcs = [_folded(source).upper()]
     for s in srcs:
         if s != g and (s.startswith(g) if op == "first" else s.endswith(g)):
             return ("half",) if len(g) in (len(s) // 2, (len(s) + 1) // 2) else ("n", len(g))
