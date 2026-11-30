@@ -807,7 +807,8 @@
      a new sw.js and fetches the home HTML with cache "no-store" (sw.js lets that
      request through to the network). The page's stamped assets (?v=<hash>) are
      compared with the ones fetched; a new one means a deploy.
-     Progress is in localStorage and sync, so a reload loses nothing, but a
+     Progress is in localStorage and sync, and the view (puzzle, clue, scroll)
+     comes back from keepView, so a reload loses nothing, but a
      solver mid-word should not see the grid vanish: if there was any input in
      the last 20s the reload waits for the app to be hidden and shown again, and
      a small "Updated — tap to reload" pill is shown meanwhile. The reload first

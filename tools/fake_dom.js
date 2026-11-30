@@ -546,7 +546,9 @@ function bootApp(opts) {
   Object.defineProperty(global, "navigator",
     { value: navigator, writable: true, configurable: true });
   global.localStorage = global.window.localStorage;
-  const session = {};
+  // options.session, like options.storage, is the object behind it, so a test
+  // can boot again on what the last boot left: the tab's own reload.
+  const session = options.session || {};
   global.sessionStorage = {
     getItem: (k) => (k in session ? session[k] : null),
     setItem: (k, v) => { session[k] = String(v); },

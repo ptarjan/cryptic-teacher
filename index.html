@@ -59,6 +59,10 @@ document.documentElement.classList.add("ct-boot");
 if (!(navigator.serviceWorker && window.PushManager && typeof Notification !== "undefined"))
   document.documentElement.classList.add("ct-nopush");
 setTimeout(function () { document.documentElement.classList.remove("ct-boot"); }, 15000);
+/* A reloaded page boots as this placeholder, a screen tall, and the browser's
+   scroll restoration would clamp the old offset to its bottom. The app puts
+   its own place back once the puzzle is drawn (keepView in app-picker.js). */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 </script>
 <!-- Not deferred: app.js reports its milestones through gtag, and a deferred
      script runs after the parser-blocking one at the end of the body, so the

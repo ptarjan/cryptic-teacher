@@ -249,10 +249,11 @@
   }
   // The page is going away (tab hidden, closed, or reloading): every write
   // still waiting on a debounce timer goes now, local store first and then the
-  // server. Resolves when the push settles, or after `ms` — whichever is first.
+  // server, and the view on screen is kept for the page that comes back
+  // (keepView). Resolves when the push settles, or after `ms` — whichever is first.
   function pageLeaving(ms) {
     let done;
-    try { flushState(); done = syncFlush(); } catch (e) { done = Promise.resolve(); }
+    try { flushState(); done = syncFlush(); keepView(); } catch (e) { done = done || Promise.resolve(); }
     return Promise.race([done, new Promise((r) => setTimeout(r, ms || 3000))]);
   }
   function syncFailed(retry) {

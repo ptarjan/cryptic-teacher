@@ -1116,9 +1116,12 @@
     // link that has outlived its puzzle should still open the puzzle.
     const asked = linkedClueSpent ? "" : linkedClue;
     linkedClueSpent = true;
+    // The view this tab left on this puzzle (keptView) comes back as it was,
+    // unless the link that opened the page names another clue.
+    const kept = keptView(id, asked);
     const first = entries.find((e) => tag(e) === asked) || entries[0];
-    cur = { x: first.position.x, y: first.position.y, dir: first.direction };
-    leadPick = null;
+    cur = kept ? kept.cur : { x: first.position.x, y: first.position.y, dir: first.direction };
+    leadPick = kept ? kept.lead : null;
     showApp();
     // The day spelled out in full here, where there is room for it, and where a
     // solver about to start wants to know whether they picked a Monday or a
@@ -1130,7 +1133,42 @@
     // A link that named a clue came for its hints: on a phone the panel is below
     // the grid, so bring it up with the rungs in reach.
     const panel = asked && tag(first) === asked ? $("hint-panel") : null;
-    if (panel && isTouchPrimary()) movePage(panel, { block: "center", smooth: false });
+    if (kept) movePage(kept.y, { smooth: false });
+    else if (panel && isTouchPrimary()) movePage(panel, { block: "center", smooth: false });
+  }
+
+  /* The view a tab leaves: which puzzle, the cell and direction under the
+     cursor, and how far down the page it was. A reload (the self-update's, or
+     iOS bringing back a Home Screen app whose page it dropped while away)
+     boots the page again from the top, and the address may not say the clue:
+     the app opened from the Home Screen keeps the site root in the bar.
+     The browser's own scroll restoration cannot do this job. It puts the
+     old offset back while the page is still the boot placeholder, a screen
+     tall, so the offset is clamped to the bottom of that short page; index.html
+     therefore turns it off (history.scrollRestoration = "manual") and this
+     record is the one place a returning page gets its place from.
+     Written to sessionStorage, which belongs to the tab and outlives its
+     reloads, every time the page may be going away (pageLeaving). Read once,
+     by the first puzzle the page opens: the same puzzle comes back where it
+     was left; a link to a different puzzle, or one naming a different clue,
+     is a request for that instead and wins. */
+  const VIEW_KEY = "ct:view";
+  function keepView() {
+    if (!P || !P.id) return;
+    store.session.set(VIEW_KEY, { id: String(P.id), cur: { x: cur.x, y: cur.y, dir: cur.dir },
+                                  lead: leadPick || null, y: Math.round(window.pageYOffset || 0) });
+  }
+  let viewSpent = false;
+  function keptView(id, asked) {
+    if (viewSpent) return null;
+    viewSpent = true;
+    const v = store.session.get(VIEW_KEY, null);
+    if (!v || v.id !== String(id) || !v.cur) return null;
+    const c = cells[v.cur.y] && cells[v.cur.y][v.cur.x];
+    const e = c && (v.cur.dir === "across" || v.cur.dir === "down") ? byId[c[v.cur.dir]] : null;
+    if (!e || (asked && tag(e) !== asked)) return null;
+    const lead = v.lead && byId[v.lead] && byId[v.lead].base === c[v.cur.dir] ? v.lead : null;
+    return { cur: { x: v.cur.x, y: v.cur.y, dir: v.cur.dir }, lead, y: Math.max(0, Number(v.y) || 0) };
   }
 
   // What the open puzzle's index row sets for the grid.

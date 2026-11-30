@@ -785,6 +785,13 @@ existing annotation:
     choice, and a site root that rewrote itself would declare a puzzle as the
     homepage's canonical. That is why `openPuzzle(id, chosen)` takes the flag
     rather than inferring it.
+  - **A reload comes back where it was left**, whatever the bar says (the app
+    opened from the Home Screen keeps the site root). `pageLeaving` keeps the
+    view (puzzle, cursor cell, scroll offset) in `sessionStorage`
+    (`keepView`), and the first puzzle the next page opens takes it back if it
+    is the same puzzle and no link names another clue. The browser's own
+    scroll restoration is off (`index.html`): it would restore the offset onto
+    the boot placeholder and clamp it to the page's bottom.
   - Every URL the app builds is resolved against the canonical homepage
     (`at()` in `app.js`), never against the address bar, because the address
     bar may be `/puzzles/<id>/`.
