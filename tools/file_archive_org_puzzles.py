@@ -6053,6 +6053,39 @@ LOOSE_UNCOUNTED = True
 ONE_MISFIT = True
 
 
+#: LINKED_RUNS (lay_loose): a numberless run of clues with more free lights than clues, where the clues' counts fill the
+#: free lights in order, a clue taking one light or several neighbouring ones (a linked clue whose "1, 5" lost its
+#: comma and read as no number: 1947-11-22's "1 5 Did it indicate ... (9, 5)" over 1 and 5 across, 9 + 5 letters).
+LINKED_RUNS = True
+
+
+def linked_runs(clues, candidates, lights, way):
+    """[[light numbers] each clue takes] when the clues (each with counts) fill one candidate list of free lights
+    exactly, in order, one way only, with at least one clue taking two or more lights; else None."""
+    for free in candidates:
+        if not free or len(free) <= len(clues) or not all(c["enums"] for c in clues):
+            continue
+        size = [len(lights[(n, way)]) for n in free]
+        found = []
+
+        def go(j, at, taken_runs):
+            if len(found) > 1:
+                return
+            if j == len(clues):
+                if at == len(free):
+                    found.append(list(taken_runs))
+                return
+            for r in range(1, len(free) - at - (len(clues) - j - 1) + 1):
+                cells = sum(size[at:at + r])
+                if any(ftp.count(e) == cells for e in clues[j]["enums"]):
+                    go(j + 1, at + r, taken_runs + [free[at:at + r]])
+
+        go(0, 0, [])
+        if len(found) == 1:
+            return found[0]
+    return None
+
+
 def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False):
     """({light: (text, enumeration, group)}, [clues not laid]): each clue laid
     alone on the light its number names in its list's direction, when its
@@ -6143,6 +6176,26 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False):
                 free = next((f for f in [sorted(n for (n, d) in lights if d == direction and lo < n < hi
                                                 and f"{n}-{d}" not in out and (f"{n}-{d}" not in taken or every))
                                          for every in (False, True)] if f and len(f) == len(between)), None)
+            runs = None
+            if free is None and LINKED_RUNS and not plain:
+                runs = linked_runs([clues[j] for j in between],
+                                   [sorted(n for (n, d) in lights if d == direction and lo < n < hi
+                                           and f"{n}-{d}" not in out and (f"{n}-{d}" not in taken or every))
+                                    for every in (False, True)], lights, direction)
+            if runs:
+                # LINKED_RUNS: a numberless run with more free lights than clues, one clue's count the length of
+                # two or more neighbouring free lights: its head is the first of them, the rest read "See <head>".
+                for j, ns in zip(between, runs):
+                    cells = sum(len(lights[(n, direction)]) for n in ns)
+                    fit = [e for e in clues[j]["enums"] if ftp.count(e) == cells]
+                    ids = [f"{n}-{direction}" for n in ns]
+                    if len(ns) == 1:
+                        out[ids[0]] = (clues[j]["text"], fit[0], None)
+                    else:
+                        out[ids[0]] = (clues[j]["text"], fit[0], ids)
+                        for tail in ids[1:]:
+                            out[tail] = (f"See {ns[0]}", None, None)
+                continue
             if free is None:
                 continue
             fits = [[e for e in clues[j]["enums"] if ftp.count(e) == len(lights[(n, direction)])]
