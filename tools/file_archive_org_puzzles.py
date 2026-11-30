@@ -6684,7 +6684,7 @@ def tele_sol_titled(d, found):
         top = min(across, key=lambda b: b[1])
         return {**stamped, "puzzles": [{"number": agreed[0], "leaf": leaf, "box": top, "titleReadBy": ["solution"]}],
                 "solutions": [s for s in found.get("solutions") or () if s["number"] != agreed[0]]}
-    return tele_head_titled(d, {**stamped, TELE_HEAD_LOOKED: True}, leaves)
+    return tele_head_titled(d, {**stamped, TELE_HEAD_LOOKED: True, TELE_NEAR_LOOKED: True}, leaves)
 
 
 #: The key of a Gale Telegraph scan tele_head_titled looked the cached whole-page reads of over (after tele_sol_titled's).
@@ -6695,6 +6695,23 @@ TELE_HEAD_SOLUTION = re.compile(r"^\W*s\w?[l1]ut[il1]on\s*n\w{0,2}\W{0,3}\s*" + 
 #: A line that is a number alone ("19,153", "No.19,153") or a themed title's end ("ALL SAINTS DAY CROSSWORD-No.17,668").
 TELE_HEAD_TITLE = re.compile(r"^\W*(?:n\w{0,2}\W{0,3}\s*)?" + TELE_HEAD_NUMBER + r"\W*$|cr[o0]ssw[o0]rd\W{0,4}(?:n\w{0,2}\W{0,3}\s*)?"
                              + TELE_HEAD_NUMBER + r"\W*$", re.IGNORECASE)
+
+
+#: The least clue counts a page needs when its heading figure is exactly the number its filed neighbours imply (tele_near_number),
+#: that agreement being the proof it is the cryptic's page: any clue list read at all (1970's weekday pages read 3-5 counts).
+TELE_NEAR_CLUES = 1
+#: The key of a Gale Telegraph scan tele_head_titled looked over with tele_near_number's number allowed (tele_near_stale).
+TELE_NEAR_LOOKED = "teleNearLooked"
+
+
+def tele_near_number(day):
+    """The number the Gale Telegraph's filed neighbours either side of `day` imply for it (implied: they run unbroken, one number
+    an issue), when no other date holds it; else None. telegraph_expected_number runs six a week from two anchors 1985 and 2009
+    and lies 40-70 under the paper's own numbers in 1970-75 (1970-01-07: 13,646 for 13,716), so a heading read right there stood
+    outside its slack."""
+    held = held_dates(GALE_TELEGRAPH.series)
+    number = implied(day, held)
+    return number if number is not None and held.get(number, day) == day else None
 
 
 def tele_head_titled(d, stamped, leaves):
@@ -6709,6 +6726,7 @@ def tele_head_titled(d, stamped, leaves):
     except ValueError:
         return stamped
     want = telegraph_expected_number(day)
+    near = tele_near_number(day)
     for leaf in leaves:
         key = f"{d.parent.name}_{d.name}_{leaf}"
         reads = []
@@ -6742,9 +6760,10 @@ def tele_head_titled(d, stamped, leaves):
                         break
                 for digits, plus in heads:
                     figures = clue_text.number_figures(digits)
-                    if figures.isdigit() and abs(int(figures) + plus - want) <= GALE_TELEGRAPH.slack:
+                    if figures.isdigit() and (abs(int(figures) + plus - want) <= GALE_TELEGRAPH.slack or int(figures) + plus == near):
                         votes.setdefault(int(figures) + plus, []).append(ri)
-        if len(votes) != 1 or not (across or blocks) or not counts or max(counts) < TELE_SOL_CLUES:
+        if len(votes) != 1 or not (across or blocks) or not counts \
+                or max(counts) < (TELE_NEAR_CLUES if next(iter(votes)) == near else TELE_SOL_CLUES):
             continue
         number, seen = next(iter(votes.items()))
         if len(seen) < 2:
@@ -6793,6 +6812,17 @@ def tele_head_stale(row):
     (no TELE_HEAD_LOOKED), and tele_head_titled would title it off the cached page reads: scanned again once."""
     scan = (row or {}).get("scan") or {}
     return bool(scan.get(WHOLE_UNTITLED)) and bool(scan.get(TELE_SOL_LOOKED)) and not scan.get(TELE_HEAD_LOOKED) \
+        and not scan.get("failed") and "inputs" in row and not row.get("verdicts") \
+        and not any(not p.get("fromSolutions") for p in scan.get("puzzles") or ()) \
+        and str(scan.get("item", "")).startswith("GaleTelegraph") and row.get("scanKey") in current_keys(GALE_TELEGRAPH) \
+        and tele_head_would_title(row)
+
+
+def tele_near_stale(row):
+    """Whether Gale Telegraph ledger `row` is tele_head_stale's shape looked over by tele_head_titled before it took the number
+    the filed neighbours imply (TELE_HEAD_LOOKED, no TELE_NEAR_LOOKED), and tele_head_titled would title it now: scanned again once."""
+    scan = (row or {}).get("scan") or {}
+    return bool(scan.get(WHOLE_UNTITLED)) and bool(scan.get(TELE_HEAD_LOOKED)) and not scan.get(TELE_NEAR_LOOKED) \
         and not scan.get("failed") and "inputs" in row and not row.get("verdicts") \
         and not any(not p.get("fromSolutions") for p in scan.get("puzzles") or ()) \
         and str(scan.get("item", "")).startswith("GaleTelegraph") and row.get("scanKey") in current_keys(GALE_TELEGRAPH) \
