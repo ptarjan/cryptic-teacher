@@ -16,7 +16,7 @@ INDY_HEAD_POOLED_LOOKED, read before the push, no specific fix due."""
 from fix_reasons import Reason
 
 TEXT = "Gale Independent page whose two-line heading was found for one reader only (banner misspelt, number line dropped by the other), read whole or pooled since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-30T18:05:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def rescan(row):

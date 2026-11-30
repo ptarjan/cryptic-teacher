@@ -23,7 +23,7 @@ tele_head_titled without TELE_NEAR_LOOKED, and which tele_head_titled would now 
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page with no title found, a heading figure the filed neighbours' number confirms titling it since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-11-30T18:05:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def rescan(row):
