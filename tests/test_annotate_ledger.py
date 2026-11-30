@@ -270,6 +270,7 @@ check("$81" in text or "vs ~$6" in text, False, "the dollar payback framing is g
 # a cause seen in one session is not named or projected; a named one states its window
 one = [dict(r, top_causes=[dict(r["top_causes"][0], key="rule:b", label="rule:b", sessions=1)]) if i == 5 else r
        for i, r in enumerate(wflat)]
+one[5]["wall_min"] = 200.0   # a thin cause never wakes on its own payback: the wall regression does
 _, f1 = L.should_wake(one, None, quiet, now)
 check((f1["thin"], f1["seen"]), (True, 1), "a cause in 1 session is thin")
 t1 = L.work_order("why", f1, one, ("abc123", "x", "Annotate fix"))

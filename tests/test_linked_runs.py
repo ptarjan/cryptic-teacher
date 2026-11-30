@@ -1,10 +1,9 @@
 """LINKED_RUNS (file_archive_org_puzzles.lay_loose): a numberless clue whose count is the length of two free lights lays as
 a linked clue (1947-11-22: "1 5 Did it indicate ... (9, 5)" over 1 and 5 across); a run the old rule laid is unchanged."""
-import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-import file_archive_org_puzzles as fa  # noqa: E402
+import _path  # puts tools/ on sys.path
+import file_archive_org_puzzles as fa
 
 fails = 0
 
