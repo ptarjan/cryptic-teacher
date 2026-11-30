@@ -2,7 +2,7 @@
 import importlib.util
 import os
 
-import _path  # noqa: F401
+import _path  # puts tools/ on sys.path
 
 spec = importlib.util.spec_from_file_location(
     "ft_parse_stale", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "reasons", "20261130_2359_ft_parse_stale.py"))

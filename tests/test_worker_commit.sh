@@ -115,6 +115,7 @@ command git add puzzles
 command git commit -q -m "had it"
 command git rm -q puzzles/book/2001/book-22150.json
 command git commit -q -m "master deletes it"
+mkdir -p puzzles/book/2001
 echo old >puzzles/book/2001/book-22150.json
 echo annotated >puzzles/ftcryptic/2006/ftcryptic-12071.json
 command git add puzzles
