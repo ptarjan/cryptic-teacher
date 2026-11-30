@@ -17843,9 +17843,10 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     top = hit["box"][1] - 10 if paper.clues_above else over_top
     # CLUES_OVER_SPAN: clues over the grid start above its top. A start at or under the grid's top (the title box low in a grid
     # taken wider than the title's own, 1970-01-09: top 4302 under a grid from 4234) is no span to crop (PIL: "lower" less
-    # than "upper", every such page "crashed"): there are no clues over this grid, and it is read as one without.
-    if top is not None and top >= gbox[1]:
-        top = None
+    # than "upper", every such page "crashed"): there are no clues over this grid, and it is read as one without. TELE_HEAD_FIRST: a
+    # Gale Telegraph page's heading row is looked for first (below), its top raised over the grid before this check drops a title-box
+    # top that stands inside a grid taken wider than the title's own (1971-10-27: top 4103, grid from 4036, heading well over both).
+    # A top still not over the grid's is dropped after the heading reads.
     # A 1990-2000 Gale Telegraph page whose title box lies mid-list: the columns start at the cryptic's heading (TELE_HEAD).
     if paper.key == "galetelegraph" and paper.clues_above and top is not None:
         raised = tele_head_top(d, img, hit, found, gbox)
@@ -17865,6 +17866,8 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             wide = tele_head_top(d, img, hit, found, gbox, True)
             if wide is not None and wide < top:
                 alts.append(("heading", wide))
+    if top is not None and top >= gbox[1]:
+        top = None
     sunday =paper.key == "galesundaytelegraph" and d.name[:4] < SUNDAY_SIDES_END
     quickie = sunday and d.name[:10] < SUNDAY_QUICKIE_END
     x0 = gbox[0] - m if over_top is not None else clues_left(gbox, hit["box"], m) if top is not None \
