@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +39,30 @@
      }
     ]
    },
-   "solution": "PLAINFOOD"
+   "solution": "PLAINFOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simple diet",
+      "at": 0,
+      "meaning": "unfussy everyday meals with no rich sauces"
+     },
+     {
+      "text": "what the prairie yields?",
+      "at": 15,
+      "meaning": "a prairie is a stretch of flat grassland, so whatever it produces to eat is fare from the flatland"
+     }
+    ],
+    "explanation": {
+     "surface": "A question about what plain, wholesome meals the open grasslands provide.",
+     "definitionFit": "Unelaborate cooking is called plain fare; read literally the phrase is produce of the plains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -50,7 +76,32 @@
     "text": "To have a bit of fun with 23 could be a bloomer",
     "enumeration": "4"
    },
-   "solution": "LARK"
+   "solution": "LARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To have a bit of fun",
+      "at": 0,
+      "meaning": "to fool about or play pranks"
+     },
+     {
+      "text": "with 23 could be a bloomer",
+      "at": 21,
+      "meaning": "joined to the answer at 23 it names a flowering garden plant, the larkspur"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone enjoying a joke risks making a blunder.",
+     "walkthrough": "'Bloomer' looks like a mistake but is a flower: put this answer before 23 (SPUR) and you get LARKSPUR.",
+     "definitionFit": "Messing about for amusement is a frolic; the garden delphinium is the larkspur."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
+   }
   },
   {
    "number": 3,
@@ -61,7 +112,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Oneisn'toutofplaceto turn up, wouldn't you agree?",
+    "text": "One isn't out of place to turn up, wouldn't you agree?",
     "enumeration": "2,2,3",
     "separators": [
      {
@@ -74,7 +125,68 @@
      }
     ]
    },
-   "solution": "ISITNOT"
+   "solution": "ISITNOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wouldn't you agree?",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "one is the Roman numeral I"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out of place",
+         "at": 10,
+         "note": "things out of place are disarranged, so these letters are shuffled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "isn't",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 26,
+         "note": "to turn something up is to flip it over, so in a down clue the letters read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 23,
+         "gives": "TO"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agreeing that it is quite fitting to arrive.",
+     "walkthrough": "'out of place' scrambles I plus ISNT into ISITN; 'turn up' sends TO upwards to give OT.",
+     "definitionFit": "A tag question seeking agreement, the same as asking whether something is so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -88,7 +200,29 @@
     "text": "Worked things out, as illustrated",
     "enumeration": "7"
    },
-   "solution": "FIGURED"
+   "solution": "FIGURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worked things out",
+      "at": 0,
+      "meaning": "calculated or reasoned"
+     },
+     {
+      "text": "as illustrated",
+      "at": 19,
+      "meaning": "furnished with drawings or diagrams, as a book with pictures"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone who solved a problem by drawing it out.",
+     "definitionFit": "To reckon is to compute sums; a text with pictures is decorated with diagrams."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -102,7 +236,48 @@
     "text": "It be making music if two rounds be ordered",
     "enumeration": "4"
    },
-   "solution": "OBOE"
+   "solution": "OBOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It be making music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 36,
+       "note": "putting things in order rearranges them, so these letters are sorted anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two rounds",
+       "at": 22,
+       "gives": "OO",
+       "note": "a round is a ring shape, the letter O, so two of them give OO"
+      },
+      {
+       "words": "be",
+       "at": 33,
+       "gives": "BE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dialect speech about music made when two rounds are called for.",
+     "walkthrough": "'ordered' rearranges OO and BE; 'rounds' pretends to be drinks bought at the bar.",
+     "definitionFit": "A double-reed woodwind instrument, the thing that would be playing music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rounds"
+    }
+   }
   },
   {
    "number": 6,
@@ -122,7 +297,30 @@
      }
     ]
    },
-   "solution": "SKELETONSTAFF"
+   "solution": "SKELETONSTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minimum workforce",
+      "at": 0,
+      "meaning": "the fewest workers needed to keep going"
+     },
+     {
+      "text": "coping with the bare bones of the business?",
+      "at": 18,
+      "meaning": "read literally, employees handling a set of bones"
+     }
+    ],
+    "explanation": {
+     "surface": "A small crew keeping the essentials of a firm running.",
+     "definitionFit": "A reduced crew is a bare-bones team; literally it suggests workers tending a skeleton."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -146,7 +344,30 @@
      }
     ]
    },
-   "solution": "BRINGINTOPLAY"
+   "solution": "BRINGINTOPLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Use what facility you have",
+      "at": 0,
+      "meaning": "to employ the means available"
+     },
+     {
+      "text": "write a part for 15",
+      "at": 31,
+      "meaning": "15 is ACTOR, so this means create a role for a performer"
+     }
+    ],
+    "explanation": {
+     "surface": "Advice to a playwright to use their skill and create a role.",
+     "definitionFit": "To employ a resource is to activate it; giving a performer a role puts them on stage in a play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -166,7 +387,30 @@
      }
     ]
    },
-   "solution": "SKIRTINGBOARD"
+   "solution": "SKIRTINGBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edging round the room",
+      "at": 0,
+      "meaning": "the strip of wood along the foot of interior walls"
+     },
+     {
+      "text": "providing seat-warmers for the female directorate?",
+      "at": 22,
+      "meaning": "read literally, supplying women's garments to a governing panel to sit in"
+     }
+    ],
+    "explanation": {
+     "surface": "Interior decoration mixed with an image of a board of women seated in their dresses.",
+     "definitionFit": "The wooden baseboard along walls; literally a panel of directors dressed in skirts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +430,35 @@
      }
     ]
    },
-   "solution": "RIGHTSIDE"
+   "solution": "RIGHTSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But if you're looking for the seamy this is the wrong area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But if you're looking for the seamy this is the wrong area",
+       "at": 0,
+       "note": "fabric has a face and a reverse where stitching shows; the seamy one is the reverse, so this is the opposite face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning to someone seeking sleaze that they are in a respectable district.",
+     "definitionFit": "The outer face of cloth, opposite the seamy reverse where stitching shows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "seamy"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +478,29 @@
      }
     ]
    },
-   "solution": "ATLEISURE"
+   "solution": "ATLEISURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not occupied?",
+      "at": 0,
+      "meaning": "free, with nothing to do"
+     },
+     {
+      "text": "There's no hurry",
+      "at": 14,
+      "meaning": "take your time, whenever convenient"
+     }
+    ],
+    "explanation": {
+     "surface": "A free person told to take their time.",
+     "definitionFit": "Both senses come from leisure, free time: being idle, and doing things at one's convenience."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +514,42 @@
     "text": "Forty-nine pounds of troubles",
     "enumeration": "4"
    },
-   "solution": "ILLS"
+   "solution": "ILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "troubles",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Forty-nine",
+       "at": 0,
+       "gives": "IL",
+       "note": "49 in Roman numerals is IL, the crossword spelling"
+      },
+      {
+       "words": "pounds",
+       "at": 11,
+       "gives": "LS",
+       "note": "L is the abbreviation for pound, so two pounds are L's, LS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money worries summed up as a sum of forty-nine pounds.",
+     "walkthrough": "IL for 49 is a crossword convention rather than strict Roman practice (XLIX).",
+     "definitionFit": "Ills are misfortunes or ailments, synonyms for problems."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pounds"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +563,31 @@
     "text": "A gin, for example, could make one's side drum!",
     "enumeration": "5"
    },
-   "solution": "SNARE"
+   "solution": "SNARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A gin, for example",
+      "at": 0,
+      "meaning": "a gin is a trap for catching animals"
+     },
+     {
+      "text": "could make one's side drum!",
+      "at": 20,
+      "meaning": "a side drum is the drum with wires across its underside"
+     }
+    ],
+    "explanation": {
+     "surface": "A drink of gin making someone's ribs thump.",
+     "definitionFit": "A gin is a type of trap; the side drum is the military drum with rattling wires."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gin"
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +601,40 @@
     "text": "A blood-sucker in foreign attire",
     "enumeration": "4"
    },
-   "solution": "GNAT"
+   "solution": "GNAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A blood-sucker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "the letters sit inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "foreign attire",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vampire dressed in clothes from abroad.",
+     "definitionFit": "A small biting fly that feeds on blood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blood-sucker"
+    }
+   }
   },
   {
    "number": 14,
@@ -262,7 +648,43 @@
     "text": "Plenty of space but sounds coldish",
     "enumeration": "5"
    },
-   "solution": "ROOMY"
+   "solution": "ROOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plenty of space",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ROOMY",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 20,
+       "note": "a word heard rather than read, so take the pronunciation"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coldish",
+       "at": 27,
+       "gives": "RHEUMY",
+       "note": "rheumy means watery-eyed and runny-nosed, as with a cold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spacious place that also sounds a bit chilly.",
+     "definitionFit": "Spacious, having lots of room inside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coldish"
+    }
+   }
   },
   {
    "number": 15,
@@ -276,7 +698,60 @@
     "text": "Pretender king found lurking behind turncoat",
     "enumeration": "5"
    },
-   "solution": "ACTOR"
+   "solution": "ACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretender",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "lurking behind",
+       "at": 21,
+       "note": "something lurking behind sits after, so this piece comes last"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 36,
+         "note": "to turn is to change round, so these letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coat",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "words": "king",
+       "at": 10,
+       "gives": "R",
+       "note": "R is the abbreviation for king, from Latin rex"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An imposter to the throne hiding behind a traitor.",
+     "walkthrough": "'turncoat' splits: 'turn' rearranges COAT into ACTO, and R goes after it.",
+     "definitionFit": "A performer pretends to be someone else on stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pretender"
+    }
+   }
   },
   {
    "number": 16,
@@ -290,7 +765,40 @@
     "text": "Dislocation of tooth in overeager haste?",
     "enumeration": "7"
    },
-   "solution": "HOTFOOT"
+   "solution": "HOTFOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in overeager haste",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Dislocation",
+       "at": 0,
+       "note": "a dislocation puts things out of position, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of tooth",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dental injury described as arising from rushing.",
+     "definitionFit": "Rushing speedily, eagerly at speed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dislocation"
+    }
+   }
   },
   {
    "number": 17,
@@ -304,7 +812,29 @@
     "text": "Say \"no\" when confronting the downward slope",
     "enumeration": "7"
    },
-   "solution": "DECLINE"
+   "solution": "DECLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Say \"no\"",
+      "at": 0,
+      "meaning": "to refuse politely"
+     },
+     {
+      "text": "the downward slope",
+      "at": 26,
+      "meaning": "a descent or falling-off"
+     }
+    ],
+    "explanation": {
+     "surface": "Refusing someone while facing a hill.",
+     "definitionFit": "To refuse an offer; also a gradual descent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +848,30 @@
     "text": "A frozen roadworker calling for tots at bedtime",
     "enumeration": "7"
    },
-   "solution": "SANDMAN"
+   "solution": "SANDMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A frozen roadworker",
+      "at": 0,
+      "meaning": "a man who spreads grit on icy roads"
+     },
+     {
+      "text": "calling for tots at bedtime",
+      "at": 20,
+      "meaning": "the folklore figure who visits children to sprinkle sleep in their eyes"
+     }
+    ],
+    "explanation": {
+     "surface": "An icy council worker summoning young children to bed.",
+     "definitionFit": "Literally a man who sands roads; the bedtime story figure brings sleep to children."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +885,35 @@
     "text": "An austere home for poor sisters in retirement",
     "enumeration": "7"
    },
-   "solution": "NUNNERY"
+   "solution": "NUNNERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An austere home for poor sisters in retirement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An austere home for poor sisters in retirement",
+       "at": 0,
+       "note": "read as a care home for elderly siblings, it is really a house for religious women who withdraw from the world"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spartan residence for impoverished elderly siblings.",
+     "definitionFit": "A convent where women under vows of poverty withdraw from the world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sisters"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +927,63 @@
     "text": "Novel workers who put training system on test endlessly",
     "enumeration": "7"
    },
-   "solution": "BRONTES"
+   "solution": "BRONTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel workers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "training system",
+       "at": 22,
+       "gives": "BR",
+       "note": "BR is British Rail, the old train network"
+      },
+      {
+       "words": "on",
+       "at": 38,
+       "gives": "ON"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 46,
+         "note": "without its end, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "test",
+         "at": 41,
+         "gives": "TEST",
+         "note": "taken as written before trimming"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Staff who test a training scheme repeatedly.",
+     "walkthrough": "'endlessly' cuts TEST to TES. 'Novel' means fiction, not new: the Bronte sisters wrote novels.",
+     "definitionFit": "The Bronte sisters, Charlotte, Emily and Anne, were writers of fiction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Novel"
+    }
+   }
   },
   {
    "number": 20,
@@ -366,7 +1003,31 @@
      }
     ]
    },
-   "solution": "BADMARK"
+   "solution": "BADMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sign of undesirable behaviour",
+      "at": 0,
+      "meaning": "a black mark on one's record"
+     },
+     {
+      "text": "with which one may get taken to the cleaners",
+      "at": 32,
+      "meaning": "a stain that sends clothes to the dry cleaner"
+     }
+    ],
+    "explanation": {
+     "surface": "Misbehaviour that ends with someone being fleeced.",
+     "definitionFit": "A demerit on a record; also a nasty stain needing professional cleaning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cleaners"
+    }
+   }
   },
   {
    "number": 21,
@@ -380,7 +1041,41 @@
     "text": "Do note how soppy lovers act",
     "enumeration": "4"
    },
-   "solution": "DOTE"
+   "solution": "DOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how soppy lovers act",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Do",
+       "at": 0,
+       "gives": "DO",
+       "note": "taken as written"
+      },
+      {
+       "words": "note",
+       "at": 3,
+       "gives": "TE",
+       "note": "te is the seventh note in the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to observe how lovesick couples behave.",
+     "definitionFit": "To be excessively fond, as infatuated lovers are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 22,
@@ -394,7 +1089,46 @@
     "text": "Slyly derogatory number slipped into the team",
     "enumeration": "5"
    },
-   "solution": "SNIDE"
+   "solution": "SNIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slyly derogatory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "slipped into",
+       "at": 24,
+       "note": "something slipped into another is put inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "team",
+       "at": 41,
+       "gives": "SIDE",
+       "note": "a side is a sports team"
+      },
+      {
+       "words": "number",
+       "at": 17,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sneering remark from a newcomer brought into the squad.",
+     "definitionFit": "Sneering, mean and spiteful in an underhand way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -408,7 +1142,58 @@
     "text": "An inciter turning up in Southern Region",
     "enumeration": "4"
    },
-   "solution": "SPUR"
+   "solution": "SPUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An inciter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Southern Region",
+       "at": 25,
+       "gives": "SR",
+       "note": "SR, the abbreviation for the old Southern Region of British Railways"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 11,
+         "note": "turning round means reading backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 19,
+         "gives": "UP"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An agitator appearing in the south of the country.",
+     "definitionFit": "A spur is a goad, something that prompts action."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1207,51 @@
     "text": "Wake up! Sit straight! Right?",
     "enumeration": "4"
    },
-   "solution": "STIR"
+   "solution": "STIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wake up!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "straight",
+         "at": 13,
+         "note": "to set something straight is to put it in order, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sit",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "Right",
+       "at": 23,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Orders shouted at a sleepy pupil to sit up properly.",
+     "walkthrough": "'straight' rearranges SIT to STI, then R follows.",
+     "definitionFit": "To rouse or stop sleeping, as in 'stir yourself'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "straight"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1265,40 @@
     "text": "The surgeon's contribution to 23",
     "enumeration": "4"
    },
-   "solution": "URGE"
+   "solution": "URGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "23",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "contribution to",
+       "at": 14,
+       "note": "the letters form part of the word given, a part it contributes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "surgeon's",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surgeon's input to the region.",
+     "walkthrough": "The definition is 23, SPUR, in its verb sense of drive on.",
+     "definitionFit": "To spur someone is to press or impel them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1322,30 @@
      }
     ]
    },
-   "solution": "OFFTHEFAIRWAY"
+   "solution": "OFFTHEFAIRWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a pretty rough place",
+      "at": 0,
+      "meaning": "in trouble, astray"
+     },
+     {
+      "text": "after a disappointing drive",
+      "at": 24,
+      "meaning": "in golf, a poor tee shot lands outside the mown strip, in the rough"
+     }
+    ],
+    "explanation": {
+     "surface": "A golfer in long grass after a bad tee shot.",
+     "definitionFit": "Off course in life; in golf, a stray drive lands away from the mown strip."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,7 +1365,31 @@
      }
     ]
    },
-   "solution": "GREYSKIES"
+   "solution": "GREYSKIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavy overheads",
+      "at": 0,
+      "meaning": "thick dark clouds hanging above"
+     },
+     {
+      "text": "marring the outlook for holidaymakers",
+      "at": 16,
+      "meaning": "dull weather that spoils the forecast for people on vacation"
+     }
+    ],
+    "explanation": {
+     "surface": "High business costs spoiling prospects for the tourist trade.",
+     "definitionFit": "Overcast weather with dull clouds that spoils a holiday."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "overheads"
+    }
+   }
   }
  ]
 }
