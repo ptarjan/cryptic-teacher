@@ -367,8 +367,11 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
         takeRung(btn);
         const html = registry["hint-body"].innerHTML;
         if (!bought) {
-          assert(!html.includes("anagram-ring"),
-            `${r.id} ${entryId(r.e)}: the ring is on screen before the building blocks are bought`);
+          // The wheel may be on screen once the Clue type is up (rule 6), but
+          // only empty: nothing is dealt or confirmed before Pieces is bought.
+          const dealt = [...html.matchAll(/data-ana="\d+"[^>]*>([A-Z])</g)].length;
+          assert(dealt === 0 && !html.includes("ana-ok"),
+            `${r.id} ${entryId(r.e)}: the ring holds letters before the building blocks are bought`);
           continue;
         }
         if (!html.includes("anagram-ring")) break;  // no blocks rung on this clue
