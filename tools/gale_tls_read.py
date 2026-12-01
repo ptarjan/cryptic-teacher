@@ -145,14 +145,23 @@ def cite_due(row):
     return str(row.get("refused", "")).startswith("no TLS number") and row.get("citeFix") != CITE_FIX
 
 
+def due_reason(row):
+    """Why plan reads a page: "never read (Gale fetch)" for one with no ledger row, an older VERSION's or a crash's;
+    jr.STAMP_REREAD for one read at VERSION that a fix stamp re-dues (under "never read" it fell under
+    edition_queue.LOW_YIELD, which starts none while the VLM has a backlog)."""
+    if row and row.get("version") == VERSION and not row.get("failed"):
+        return jr.STAMP_REREAD
+    return "never read (Gale fetch)"
+
+
 def plan(saved=SAVED, store=STORE):
     """One unit per saved page not read at VERSION (or whose last attempt crashed), newest first; then
     the solution units (plan_solutions)."""
     done = load_ledger(store)
-    reason = "never read (Gale fetch)"
     todo = [p for p in page_files(saved) if not read_done(done.get(p.name))]
     todo.sort(key=lambda p: p.stat().st_mtime, reverse=True)
-    out = [{"rel": PREFIX + p.name, "rank": fa.RANKS[reason], "reason": reason, "needs": []} for p in todo]
+    out = [{"rel": PREFIX + p.name, "rank": fa.RANKS[r], "reason": r, "needs": []}
+           for p in todo for r in (due_reason(done.get(p.name)),)]
     return plan_solutions(store, saved) + out
 
 
