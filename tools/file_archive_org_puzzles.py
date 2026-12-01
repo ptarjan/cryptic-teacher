@@ -15928,6 +15928,25 @@ def indy_blank_clue(verdict, d):
 
 
 def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
+    """_read_best_windows' best reading, read again with each reader's glued words parted at another reader's word breaks
+    (GLUED_ALIKE: split_glued) when it left a light blank, and kept only if that reads better (crop_window.score: more
+    lights filled, fewer blank). A reading no line of which was split is the first read, untouched; a page that filed
+    cannot read worse. The re-read runs only where the first left the VLM no ask outstanding."""
+    verdict, puzzle = _read_best_windows(d, found, hit, solutions, vlm_for, first, dead)
+    if _UNGLUE["on"] or puzzle is None or verdict.get("refused") or not verdict.get("blank") or verdict.get("_deferred"):
+        return verdict, puzzle
+    waiting = vlm.unanswered()
+    with ungluing() as state:
+        more, more_puzzle = _read_best_windows(d, found, hit, solutions, vlm_for, first, dead)
+        split = state["n"]
+    if not split or vlm.unanswered() != waiting or more_puzzle is None or more.get("refused") \
+            or crop_window.score(more, more_puzzle) <= crop_window.score(verdict, puzzle):
+        return verdict, puzzle
+    more["ungluedLines"] = split
+    return more, more_puzzle
+
+
+def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     """read_page's windows read and the best chosen: `vlm_for` False asks the VLM nothing; None
     asks it every column; a list of lights, the columns holding them.
 
@@ -16141,6 +16160,108 @@ def mid_other(read, laid, blank, parse, lengths):
             del blank[lid]
             break
     return laid, blank
+
+
+#: How alike (ratio of the lower-case letters alone) two readers' lines must be for split_glued() to part one's glued
+#: words at the other's word breaks.
+GLUED_ALIKE = 0.85
+#: The fewest letters in a run that is no word for it to be taken for words run together.
+GLUED_RUN = 12
+GLUED_TOKEN = re.compile(r"[A-Za-z']+")
+#: Read-time switch of the glued-word split (ungluing()); `n` counts the lines the current read split.
+_UNGLUE = {"on": False, "n": 0}
+
+
+def _letter_breaks(line):
+    """(letters, breaks): the lower-case letters of `line` and the letter indexes where a word of it starts."""
+    letters, breaks, prior = [], [], False
+    for ch in line:
+        if "a" <= ch.lower() <= "z":
+            if not prior:
+                breaks.append(len(letters))
+            letters.append(ch.lower())
+            prior = True
+        elif ch not in "'’":
+            prior = False
+    return "".join(letters), breaks
+
+
+def split_glued_line(line, other):
+    """`line` with each word of it run together (a letter run of GLUED_RUN or more that is no word) parted at the word breaks
+    of `other`, another reader's line of the same print (GLUED_ALIKE alike by letters): the breaks `other` has are mapped
+    onto `line`'s letters through the aligned blocks, and a space goes only inside a glued run, before a letter. A line
+    with no glued run, or no break to map, comes back as it was. It reads the two lines alone, whatever the paper."""
+    runs = [m for m in GLUED_TOKEN.finditer(line)
+            if len(re.sub(r"[^A-Za-z]", "", m.group())) >= GLUED_RUN and not ocr_clues.is_word(m.group().lower())]
+    if not runs:
+        return line
+    a, _ = _letter_breaks(line)
+    b, breaks = _letter_breaks(other)
+    sm = SequenceMatcher(None, a, b, autojunk=False)
+    if sm.ratio() < GLUED_ALIKE:
+        return line
+    to_a = {}  # b's letter index -> a's
+    for tag, a1, a2, b1, b2 in sm.get_opcodes():
+        for j in range(b1, b2):
+            if tag == "equal":
+                to_a[j] = a1 + (j - b1)
+            elif tag == "replace" and a2 > a1:
+                to_a[j] = a1 + min(a2 - a1 - 1, int((j - b1) * (a2 - a1) / (b2 - b1)))
+            else:
+                to_a[j] = a1
+    cut = {to_a[j] for j in breaks if j in to_a and 0 < to_a[j] < len(a)}
+    spans = [(m.start(), m.end()) for m in runs]
+    out, i = [], 0
+    for pos, ch in enumerate(line):
+        if "a" <= ch.lower() <= "z":
+            if i in cut and out and out[-1].isalpha() and any(s < pos < e for s, e in spans):
+                out.append(" ")
+            i += 1
+        out.append(ch)
+    return "".join(out)
+
+
+def split_glued(texts):
+    """(texts, n): each reader's lines with its glued words parted at the word breaks of the best-like line of another reader
+    (split_glued_line); n lines changed. A line with no glued word is left alone, so a page no reader ran words together
+    on reads as it did."""
+    lines = {k: t.splitlines() for k, t in texts.items() if t.strip()}
+    out, n = dict(texts), 0
+    for k, mine in lines.items():
+        new = []
+        for ln in mine:
+            fixed = ln
+            if re.search(r"[A-Za-z']{%d,}" % GLUED_RUN, ln):
+                best = (GLUED_ALIKE, None)
+                a = _letter_breaks(ln)[0]
+                for k2, theirs in lines.items():
+                    if k2 == k:
+                        continue
+                    for other in theirs:
+                        b = _letter_breaks(other)[0]
+                        if not b or abs(len(a) - len(b)) > 0.15 * len(a) + 2:
+                            continue
+                        m = SequenceMatcher(None, a, b, autojunk=False)
+                        if m.real_quick_ratio() >= best[0] and m.quick_ratio() >= best[0]:
+                            r = m.ratio()
+                            if r > best[0] or (r == best[0] and best[1] is None):
+                                best = (r, other)
+                if best[1] is not None:
+                    fixed = split_glued_line(ln, best[1])
+            n += fixed != ln
+            new.append(fixed)
+        out[k] = "\n".join(new)
+    return out, n
+
+
+@contextlib.contextmanager
+def ungluing():
+    """Reads inside it part each reader's glued words at another reader's breaks (split_glued) before voting."""
+    was, _UNGLUE["on"], _UNGLUE["n"] = _UNGLUE["on"], True, 0
+    try:
+        yield _UNGLUE
+    finally:
+        _UNGLUE["on"] = was
 
 
 #: How like another reading's clue for a light must be (ocr_clues.similar of the lower-case text) for vote_other() to count
@@ -18656,6 +18777,9 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         texts = {k: first_clue_set(t) for k, t in texts.items()}
     texts = {k: t if k == "vlm" else ocr_clues.unworn(t) for k, t in texts.items()}
     texts.update(reprints)
+    if _UNGLUE["on"]:
+        texts, split = split_glued(texts)
+        _UNGLUE["n"] += split
     if paper.key == "galesundaytimes":
         texts = {k: sunday_footer_cut(t) for k, t in texts.items()}
     if paper.key == "galeindependent":
