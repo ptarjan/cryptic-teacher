@@ -26607,8 +26607,10 @@ REREAD_NUMBERLESS_FIT = "2026-11-17T11:19:00+00:00"  # the push minute: a row re
 
 
 def numberless_fit_on(paper, d):
-    """Whether edition dir `d` of `paper` is a Gale Times page of 1935-39 (the pages lay_loose's `fits_alone` serves)."""
-    return paper.key == "gale" and "GaleTimes" in d.parent.name and "1930" <= d.name[:4] <= "1939"
+    """Whether `paper` is a Gale daily or Sunday cryptic paper (the pages lay_loose's `fits_alone` serves; `d` may be None).
+    NUMBERLESS_ANY: the rule (a lost-number clue takes the one free light its count alone fills) reads only the clues' own
+    counts and the grid's lights, so it serves every Gale paper, not the 1930-39 Times it was found on."""
+    return paper.key in ALT_WINDOW_PAPERS
 
 
 #: NUMBERLESS_EARLY: the same second pass for the Gale Times pages of 1930-34 (r147 clusters 8 and 17, 69 rows: lights "no
