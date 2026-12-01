@@ -15,7 +15,7 @@ Due: a Gale Independent daily row whose last verdict refused "no reading parses"
 from fix_reasons import Reason
 
 TEXT = "Independent page whose clue columns stood under a grid left of its title, read from the columns under the grid since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T06:41:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
