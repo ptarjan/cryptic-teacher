@@ -16,7 +16,7 @@ laid a clue on it", no specific fix due."""
 from fix_reasons import Reason
 
 TEXT = "Gale page unfiled with a light no reading laid a clue on, its clue set across a column break (head at the foot of one column, tail at the top of the next) read again, for every Gale paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T23:27:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 MOST = 3
 
 

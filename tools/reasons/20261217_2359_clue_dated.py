@@ -23,7 +23,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "archive.org FT, Guardian or Telegraph page with no title, its one clue block numbered by its date since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T23:27:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 LISTED = frozenset(json.loads((Path(__file__).resolve().parents[1] / "data" / "clue_dated.json").read_text()))  # editions clue_block found one block in (r350, cached text)
 
 
