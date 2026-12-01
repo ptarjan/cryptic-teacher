@@ -286,13 +286,67 @@ def name_number(name):
     return None
 
 
+#: Tesseract dies on a signal (SIGFPE, -8) over an image whose line segmentation yields a sliver ("Image too small to
+#: scale!! (2x48 vs min width of 3)"): ocr_clues.tesseract_words raises RuntimeError "tesseract failed (-N)" and the
+#: whole Jumbo/TLS page crashed again at every attempt. TESS_BAND is the height of the overlapping bands the page is
+#: read in when its whole-image read is killed (a band's segmentation differs, and a band that still dies is skipped).
+TESS_BAND = 1600
+TESS_BAND_OVERLAP = 120
+
+
+def tess_killed(err):
+    """True for the RuntimeError tesseract_words raises when tesseract was killed by a signal (negative status)."""
+    return isinstance(err, RuntimeError) and "tesseract failed (-" in str(err)
+
+
+def tesseract_safe(img, model=None, psm=4, strict=True):
+    """ocr_clues.tesseract_words that survives a signal-killed tesseract: the read is tried again at the other page
+    segmentation modes, then band by band (a band tesseract kills reads nothing; words cut at a band's edge are
+    kept only from the band whose middle they sit in); `strict`: a read nothing survived re-raises the first error
+    (a page that cannot be read at all still fails), else it is []. Any reader's call may use it."""
+    try:
+        return ocr_clues.tesseract_words(img, model, psm=psm)
+    except RuntimeError as first:
+        if not tess_killed(first):
+            raise
+        err = first
+    if img.width < 3 or img.height < 3:
+        return []  # a sliver tesseract cannot scale: no line in it
+    for other in (6, 3, 11):
+        if other == psm:
+            continue
+        try:
+            return ocr_clues.tesseract_words(img, model, psm=other)
+        except RuntimeError as e:
+            if not tess_killed(e):
+                raise
+    found, read, y = [], 0, 0
+    while y < img.height:
+        y1 = min(img.height, y + TESS_BAND)
+        try:
+            for x0, y0, x1, yy1, t in ocr_clues.tesseract_words(img.crop((0, y, img.width, y1)), model, psm=psm):
+                mid = y + (y0 + yy1) / 2
+                if (y == 0 or mid >= y + TESS_BAND_OVERLAP / 2) and (y1 == img.height or mid < y1 - TESS_BAND_OVERLAP / 2):
+                    found.append((x0, y0 + y, x1, yy1 + y, t))
+            read += 1
+        except RuntimeError as e:
+            if not tess_killed(e):
+                raise
+        if y1 == img.height:
+            break
+        y = y1 - TESS_BAND_OVERLAP
+    if not read and strict:
+        raise err
+    return found
+
+
 def page_words(img, key):
     """[(x0, y0, x1, y1, text)] the fine-tuned Tesseract reads over the
     whole page at its own size, to find the title and the clue lists; cached."""
     path = OCR_CACHE / f"{key}.page.{ocr_clues.reader_key('times')}.json"
     if path.exists():
         return [tuple(w) for w in json.loads(path.read_text())]
-    words = ocr_clues.tesseract_words(img.convert("RGB"), ocr_clues.TESS_MODELS["times"])
+    words = tesseract_safe(img.convert("RGB"), ocr_clues.TESS_MODELS["times"])
     path.parent.mkdir(parents=True, exist_ok=True)
     write_whole(path, json.dumps(words))
     return words
@@ -2254,7 +2308,7 @@ def greek_box(img, key, box):
         return []  # a box with no area (1607's, a word's box clipped off the page): nothing to read
     crop = crop.resize((crop.width * GREEK_UPSCALE, crop.height * GREEK_UPSCALE))
     got = [(x0 // GREEK_UPSCALE + box[0], y0 // GREEK_UPSCALE + box[1], x1 // GREEK_UPSCALE + box[0],
-            y1 // GREEK_UPSCALE + box[1], t) for x0, y0, x1, y1, t in ocr_clues.tesseract_words(crop, greek_model(), psm=7)]
+            y1 // GREEK_UPSCALE + box[1], t) for x0, y0, x1, y1, t in tesseract_safe(crop, greek_model(), psm=7, strict=False)]
     path.parent.mkdir(parents=True, exist_ok=True)
     write_whole(path, json.dumps(got))
     return got

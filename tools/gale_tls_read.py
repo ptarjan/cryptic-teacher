@@ -29,6 +29,7 @@ from pathlib import Path
 import clue_text
 import downloads
 import gale_inbox as gi
+import gale_listener
 import file_archive_org_puzzles as fa
 import gale_jumbo_read as jr
 
@@ -315,7 +316,7 @@ def caption_number(path, index, box, store=STORE):
     found = []
     for scale in (2, 3, 1):  # one scale may garble a digit (1023 read 1231 at 2x)
         scaled = band.resize((band.width * scale, band.height * scale))
-        text = " ".join(x[4] for x in ocr_clues.tesseract_words(scaled, ocr_clues.TESS_MODELS["times"]))
+        text = " ".join(x[4] for x in gale_listener.tesseract_safe(scaled, ocr_clues.TESS_MODELS["times"], strict=False))
         m = CAPTION.search(text)
         if m:
             found.append(gl.num(m.group(1)))

@@ -1482,5 +1482,27 @@ try:
 finally:
     g.read_page = kept_read
 
+# a tesseract killed by a signal (SIGFPE -8) is read again at other modes, then by bands; a sliver reads nothing
+_kept_tw = g.ocr_clues.tesseract_words
+_calls = []
+
+
+def _fake_tw(img, model=None, psm=4):
+    _calls.append((psm, img.height))
+    if psm == 4 and img.height > 100:
+        raise RuntimeError("tesseract failed (-8): Image too small to scale!! (2x48 vs min width of 3)")
+    return [(1, 2, 3, 4, "w")]
+
+
+g.ocr_clues.tesseract_words = _fake_tw
+try:
+    from PIL import Image as _I
+    check("a killed whole-page read is read again at another mode", [(1, 2, 3, 4, "w")],
+          g.tesseract_safe(_I.new("RGB", (50, 200)), None, psm=4))
+    check("a sliver killed by tesseract reads nothing", [], g.tesseract_safe(_I.new("RGB", (2, 48)), None, psm=4, strict=False)
+          if False else g.tesseract_safe(_I.new("RGB", (2, 200)), None, psm=4))
+finally:
+    g.ocr_clues.tesseract_words = _kept_tw
+
 print(f"FAILS {fails}")
 sys.exit(1 if fails else 0)
