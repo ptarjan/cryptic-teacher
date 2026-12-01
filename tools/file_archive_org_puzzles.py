@@ -6680,6 +6680,8 @@ def scan_anywhere(d):
     found = ft_right_titled(d, found)
     # Still none: the same bands' reads through ft_tolerant_lines (a misread number line, FT_TOLERANT).
     found = ft_tolerant_titled(d, found)
+    # Still none on an archive.org FT, Guardian or Telegraph daily: one clue block in its text, numbered by its date (CLUE_DATED).
+    found = clue_dated_titled(d, found)
     # Still none on a Gale FT page: the day before's solution heading in its cached whole-page reads (FT_SOL_LOOKED).
     found = ft_sol_titled(d, found)
     # Still none on a page of a Gale paper: the title bands round each ruled lattice block (LATTICE_READ; a Gale FT's through ft_tolerant_lines).
@@ -8205,6 +8207,67 @@ def ft_tolerant_titled(d, found):
                                                         **({"setterRead": setter} if setter else {})}],
                                 "solutions": [s for s in found.get("solutions") or () if s["number"] != n]}
     return stamped
+
+
+#: The key of a scan (scan_anywhere's) of an archive.org daily (FT, Guardian, Telegraph) no title was read on whose leaves were
+#: looked over for a clue block with no title (clue_dated_titled), numbered by its date or not: its CLUE_DATED rescan is done.
+CLUE_DATED_READ = "clueDatedRead"
+#: The papers whose number runs one an issue (six a week), the number a date implies when its filed neighbours run unbroken.
+CLUE_DATED_PAPERS = (FT, GUARDIAN, TELEGRAPH)
+#: A clue block: at least this many enumerations in a leaf's text (the page detector's own measure), a lone ACROSS and a lone DOWN line,
+#: and clues running (median) this many words or more before their enumeration: a cryptic's surface runs to a sentence, a Quick's or
+#: Concise's to two or three words (market tables print enumerations too, but never ACROSS and DOWN).
+CLUE_BLOCK_ENUMS, CLUE_BLOCK_WORDS = 12, 4
+_CLUE_ENUM = re.compile(r"[(（]\s*\d[\d,.\-\s]*[)）]")
+_DOWN_LINE = re.compile(r"^\W*d[o0]wn\W*$", re.IGNORECASE)
+
+
+def clue_block(lines):
+    """The box of the topmost lone ACROSS line of a leaf's `lines` when they print one clue block (CLUE_BLOCK_*), else None. A
+    leaf naming another puzzle (a Christmas page prints its own, unnumbered puzzle) or a Quick or Concise is none."""
+    texts = [" ".join(w[4] for w in ws) for ws in lines if ws]
+    across = [box_of(ws) for ws in lines if len(ws) == 1 and ACROSS_LINE.match(ws[0][4])]
+    down = [ws for ws in lines if len(ws) == 1 and _DOWN_LINE.match(ws[0][4])]
+    whole = " ".join(texts)
+    if len(across) != 1 or not down or re.search(r"(?i)christm|(?:quick|concise)\W{0,3}cross", whole):
+        return None
+    clues = _CLUE_ENUM.split(whole)[:-1]
+    if len(clues) < CLUE_BLOCK_ENUMS:
+        return None
+    words = sorted(len(re.sub(r"^\W*\d{1,2}\b", "", c).split()) for c in clues)
+    return across[0] if words[len(words) // 2] >= CLUE_BLOCK_WORDS else None
+
+
+def clue_dated_titled(d, found):
+    """Scan `found` of edition directory `d` with its puzzle numbered by its date, where it is an archive.org FT, Guardian or
+    Telegraph edition of Monday to Saturday with no title read and no failure, stamped CLUE_DATED_READ: the page's text (djvu)
+    prints one clue block (clue_block) whose title no reader found. The number is the one its date implies (implied: the filed
+    neighbours either side run unbroken, one an issue), within the paper's slack of the date's, filed for no other day. The
+    box is the ACROSS line widened to FT_GRID_SPAN (locate_grid then finds the grid over it). Two blocks, or none, number
+    nothing; the page is kept only when it reads better than before (it had no puzzle). Outside scan(), whose key a change here
+    would move."""
+    paper = paper_of(d)
+    if found.get("failed") or any(not p.get("fromSolutions") for p in found.get("puzzles") or ()) \
+            or paper not in CLUE_DATED_PAPERS or not str(found.get("item", "")).startswith(
+                ("FinancialTimes", "TheGuardian", "TheDailyTelegraph")):
+        return found
+    try:
+        day = datetime.date.fromisoformat(found["date"])
+        leaves = {p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())}
+        text = leaf_lines(d / "djvu.xml.gz", leaves)
+    except (OSError, ValueError, KeyError, TypeError):
+        return found
+    stamped = {**found, CLUE_DATED_READ: True}
+    if day.weekday() == 6 or not text:
+        return stamped
+    blocks = [(leaf, box) for leaf, lines in sorted(text.items()) for box in [clue_block(lines)] if box]
+    held = held_dates(paper.series)
+    n = implied(day, held)
+    if len(blocks) != 1 or n is None or abs(n - paper.expected(day)) > paper.slack or held.get(n, day) != day:
+        return stamped
+    leaf, box = blocks[0]
+    return {**stamped, "puzzles": [{"number": n, "leaf": leaf, "box": centred(box, FT_GRID_SPAN), "titleReadBy": ["dated"]}],
+            "solutions": [s for s in found.get("solutions") or () if s["number"] != n]}
 
 
 #: The key of a Gale FT scan (scan_anywhere's) no title was read on whose cached whole-page reads were looked over by
