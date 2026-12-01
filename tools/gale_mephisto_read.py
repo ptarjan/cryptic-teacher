@@ -962,6 +962,11 @@ def read_done(row, done=None):
         # Read before a clue laid under an id the grid has no light for was laid on the free light its neighbours bound
         # (RENUMBER 1): only the pages the trial changes (tools/data/mephisto_renumber.json).
         return False
+    if row and row.get("renumberGap", 0) < RENUMBER_GAP and row.get("version") == VERSION and not row.get("whole") \
+            and not row.get("refused") and not row.get("failed") and row.get("file") in renumber_gap_names():
+        # Read before a run of misnumbered clues was laid on the free lights between its neighbours when the run and the lights
+        # differ in length (RENUMBER_GAP 1): only the pages named in tools/data/mephisto_renumber_gap.json.
+        return False
     if row and row.get("riseFix", 0) < RISE_FIX and row.get("version") == VERSION and not row.get("whole") \
             and not row.get("refused") and not row.get("failed") and "1960" <= (row.get("date") or "9") < "1980" \
             and len(row.get("blank") or ()) >= 2 and "no clue read for it" in (row.get("why") or {}).values():
@@ -3586,6 +3591,27 @@ RENUMBER_FILE = ROOT / "tools" / "data" / "mephisto_renumber.json"
 _RENUMBER_NAMES = None
 #: Set by a hand run to read with it on from the start (building the list).
 RENUMBER_ALL = False
+#: RENUMBER_GAP 1: the run of misnumbered clues need not be as long as the free lights between its neighbours (RENUMBER wanted
+#: exactly as many). Lights left over by a clue line the readings lost take the clues by the one order-keeping choice the counts
+#: fill (gapped_align); clues left over by a split or stray line are the one order-keeping choice the lights' lengths fill
+#: (one_fit). r344: the 121 open 1955-64 pages with 4+ lights blank "no clue read for it" all carry RENUMBER's stamp, the ledger
+#: rows reading 2 to 50 clues for 24-46 lights (scattered blanks in both lists; 25 read almost no clue at all). Pages whose row
+#: was read before it are read again (tools/data/mephisto_renumber_gap.json, a committed list nothing writes: every page whose
+#: last row left 4+ lights blank, one of them "no clue read for it", with a clue count unlike its light count and at least half as many clues as lights), the trial keeping the read only when fewer lights stay blank.
+RENUMBER_GAP = 1
+RENUMBER_GAP_FILE = ROOT / "tools" / "data" / "mephisto_renumber_gap.json"
+_RENUMBER_GAP_NAMES = None
+
+
+def renumber_gap_names():
+    """The bare GALE_*.pdf names whose read RENUMBER_GAP changes (a committed list nothing writes)."""
+    global _RENUMBER_GAP_NAMES
+    if _RENUMBER_GAP_NAMES is None:
+        try:
+            _RENUMBER_GAP_NAMES = frozenset(json.loads(RENUMBER_GAP_FILE.read_text()))
+        except (OSError, ValueError):
+            _RENUMBER_GAP_NAMES = frozenset()
+    return _RENUMBER_GAP_NAMES
 
 
 def renumber_names():
@@ -3621,14 +3647,50 @@ def renumbered_lay(parsed, out, lengths):
             after = next((int(ids[p].split("-")[0]) for p in range(j, len(clues_)) if ids[p] in lengths), 10 ** 6)
             free = [n for n in numbers if before < n < after and f"{n}{suffix}" not in out]
             enums = [sorted(c["enums"]) for c in run]
-            if len(free) == len(run) and all(any(ftp.count(e) == lengths[f"{n}{suffix}"] for e in es)
-                                              for n, es in zip(free, enums)):
-                for k, n in enumerate(free):
-                    if ids[i + k] in out:
-                        del out[ids[i + k]]
-                    out[f"{n}{suffix}"] = (run[k]["text"], enums[k][0] if len(enums[k]) == 1 else None, None)
+            sizes = [lengths[f"{n}{suffix}"] for n in free]
+            if len(free) == len(run):
+                pairs = list(enumerate(range(len(free)))) if all(
+                    any(ftp.count(e) == size for e in es) for size, es in zip(sizes, enums)) else None
+            elif RENUMBER_GAP and len(free) > len(run):
+                # Lights outnumber the clues (a clue line the readings lost): the one order-keeping choice of lights the
+                # counts fill, as NUMBERLESS lays its runs.
+                pairs = list(enumerate(fa.gapped_align(enums, sizes) or ())) or None
+            elif RENUMBER_GAP and free:
+                # Clues outnumber the lights (a clue line split in two, a stray line): the one order-keeping choice of
+                # clues the lights' lengths fill.
+                chosen = one_fit([[any(ftp.count(e) == size for e in es) for es in enums] for size in sizes])
+                pairs = [(c, k) for k, c in enumerate(chosen)] if chosen else None
+            else:
+                pairs = None
+            for k, at in pairs or ():
+                if ids[i + k] in out:
+                    del out[ids[i + k]]
+                out[f"{free[at]}{suffix}"] = (run[k]["text"], enums[k][0] if len(enums[k]) == 1 else None, None)
             i = j
     return out
+
+
+def one_fit(ok):
+    """The indices (one per row of `ok`, a rows x columns matrix of bools, in order) of the one order-keeping choice of columns
+    each row's cell fills, or None when there is none or several (the fits alone do not say which column a row is)."""
+    k, m = len(ok), len(ok[0]) if ok else 0
+    if not k or m < k:
+        return None
+    ways = [[0] * (m + 1) for _ in range(k + 1)]
+    for i in range(m + 1):
+        ways[k][i] = 1
+    for j in range(k - 1, -1, -1):
+        for i in range(m - 1, -1, -1):
+            ways[j][i] = ways[j][i + 1] + (ways[j + 1][i + 1] if ok[j][i] else 0)
+    if ways[0][0] != 1:
+        return None
+    pick, i = [], 0
+    for j in range(k):
+        while not (ok[j][i] and ways[j + 1][i + 1]):
+            i += 1
+        pick.append(i)
+        i += 1
+    return pick
 
 
 def read_page(path, store=STORE, asker=None):
@@ -3792,7 +3854,7 @@ def trial_floor(name):
         return 1
     # A page re-due for RENUMBER (tools/data/mephisto_renumber.json) is tried from its first blank light too: its row laid
     # more clues than the lights it filled, so a run of clues sits under ids the grid lacks whatever the blank count.
-    return 1 if RENUMBER and name in renumber_names() else TRIAL_FLOOR
+    return 1 if RENUMBER and (name in renumber_names() or RENUMBER_GAP and name in renumber_gap_names()) else TRIAL_FLOOR
 
 
 def page_read(path, store=STORE, asker=None, _grid=None):
@@ -4077,7 +4139,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "keepBest": KEEP_BEST}, store), store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST}, store), store)
     print(json.dumps(verdict))
     return "read"
 
