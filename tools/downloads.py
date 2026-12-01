@@ -110,15 +110,17 @@ def local_sqlite_copy(src, name=None):
     SQLite is never opened on the share (its locking is unsafe over SMB); the share holds
     the file as plain bytes only. The copy is refreshed (tmp file, atomic rename) when the
     share's is newer. Returns None when `src` does not exist; a media disk that is not
-    there raises MediaMissing (or the share's own OSError, which media_down() defers)."""
+    there leaves the last local copy standing (or None before there was one): readers of a
+    reference database degrade, they do not stop -- annotate_check reads georgeho through this,
+    and raising here deferred every annotation run on a machine without the share."""
     src = Path(src)
+    dst = LOCAL_SQLITE / (name or src.name)
     if on_media(src) and disk_missing():
-        raise MediaMissing(src)
+        return dst if dst.exists() else None
     try:
         want = src.stat()
     except FileNotFoundError:
         return None
-    dst = LOCAL_SQLITE / (name or src.name)
     try:
         have = dst.stat()
         if have.st_mtime >= want.st_mtime and have.st_size == want.st_size:
