@@ -537,6 +537,29 @@ import fetch_archive_org_editions as fetch_ao
 import fetch_trove
 import fix_reasons
 import file_archive_org_puzzles as fa
+
+
+def _memo_text(fn):
+    """`fn` with its str arguments' answers kept. fa.paper_of(row["edition"]) re-parses a Path per call: hundreds of
+    registered reasons ask it of every ledger row, tens of millions of Path parses a Gale plan (10efdec221a's
+    profile: ~half the plan). Rebound here, not edited in fa, so no scan key (code_reach) moves; a Path or other
+    argument goes to `fn` as before and the answers are the same."""
+    kept = {}
+
+    def memoed(d):
+        if type(d) is str:
+            hit = kept.get(d)
+            if hit is None:
+                hit = kept[d] = fn(d)
+            return hit
+        return fn(d)
+    memoed.__doc__ = fn.__doc__
+    return memoed
+
+
+if not getattr(fa.paper_of, "memoed_text", False):
+    fa.paper_of = _memo_text(fa.paper_of)
+    fa.paper_of.memoed_text = True
 import file_trove_puzzles as ftp
 import gale_jumbo_read
 import gale_mephisto_read
