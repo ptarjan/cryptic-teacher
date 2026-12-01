@@ -4440,6 +4440,19 @@ check("fix reread: three reads gaining nothing demote that reason only", (True, 
       (_by4.reason_demoted(_fx), _by4.reason_demoted(_fx2), _by4.reason_demoted(_gen)))
 _by4.noted(_fx, 1, 1, 0)
 check("fix reread: a write (answers gained) lifts the reason", False, _by4.reason_demoted(_fx))
+_fxt = dict(_fx, paper="times", rel="GaleTimes1943UKEnglish/1943-08-04")
+for _ in range(3):
+    _by4.noted(_fxt, 0, 0, 0)
+check("fix reread: a Times fix reason gaining nothing is demoted too", True, _by4.reason_demoted(_fxt))
+_rp = Path(tempfile.mkdtemp()) / "reason_yield.json"
+_byp = eq.BandYield(run=99, hours=2, clock=lambda: 0.0, paper_run=3, paper_hours=1, reason_path=lambda: _rp)
+for _ in range(2):
+    _byp.noted(_fx, 0, 0, 0)
+_byq = eq.BandYield(run=99, hours=2, clock=lambda: 0.0, paper_run=3, paper_hours=1, reason_path=lambda: _rp)
+_byq.noted(_fx, 0, 0, 0)
+check("fix reread: a reason's run of empty reads carries over a restart", True, _byq.reason_demoted(_fx))
+_byr = eq.BandYield(run=99, hours=2, clock=lambda: 0.0, paper_run=3, paper_hours=1, reason_path=lambda: _rp)
+check("fix reread: a demoted reason stays demoted after a restart", True, _byr.reason_demoted(_fx))
 _by5 = eq.BandYield(run=99, hours=2, clock=lambda: 0.0, paper_run=3, paper_hours=1)
 eq.BANDS = _by5
 for _ in range(3):

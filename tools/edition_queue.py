@@ -1921,28 +1921,32 @@ class BandYield:
     found no puzzle and filed nothing, and the bands demoted for it (demoted())."""
 
     def __init__(self, run=BAND_RUN, hours=BAND_HOURS, clock=time.monotonic, paper_run=PAPER_RUN,
-                 paper_hours=PAPER_HOURS):
+                 paper_hours=PAPER_HOURS, reason_path=None):
         self.run, self.span, self.clock = run, hours * 3600, clock
         self.paper_run, self.paper_span = paper_run, paper_hours * 3600
         self.zero, self.since = {}, {}
         self.paper_zero, self.paper_since = {}, {}
         self.reason_zero, self.reason_since = {}, {}
+        self.reason_path, self.reason_loaded = reason_path, False
         self.lock = threading.Lock()
 
     def noted(self, unit, puzzles, filed, whole=None):
         """A completed unit of `unit`'s band found `puzzles` puzzles and filed or updated `filed`, `whole` of
         them complete (unset: all of them)."""
+        if is_fix_reread(unit):
+            # Paul 11-14: fixes go first. A fix reread is demoted per reason (reason_noted), never by its
+            # paper or band: 37 SIDES_HEADED reads sat ~10 h behind the Telegraph's demotion. 12-01: this ran
+            # after the Times early return below, so Times fix rereads never demoted: three reasons read 122
+            # Gale Times pages in 6 h (CPU-only, ~40 min each, every slot) and wrote none.
+            if unit.get("kind") == "read":
+                with self.lock:
+                    self.reason_noted(unit, whole if whole is not None else filed, filed)
+            return
         band = band_of(unit)
         if band is None or unit.get("paper") == "times":
             return
         with self.lock:
             self.paper_noted(unit, filed if whole is None else whole)
-            if is_fix_reread(unit):
-                # Paul 11-14: fixes go first. A fix reread is demoted per reason (reason_noted), never by
-                # its paper or band: 37 SIDES_HEADED reads sat ~10 h behind the Telegraph's demotion.
-                if unit.get("kind") == "read":
-                    self.reason_noted(unit, whole if whole is not None else filed, filed)
-                return
             if filed:
                 self.zero[band] = 0
                 if self.since.pop(band, None) is not None:
@@ -1978,16 +1982,57 @@ class BandYield:
         write, even unfiled, gains answers; the lock is held). A reason whose last PAPER_RUN reads in a row
         filed none whole and wrote none goes behind the other work for PAPER_HOURS, or until a read gains."""
         key = (unit.get("paper"), unit.get("reason"))
+        self.reason_load()
         if whole or wrote:
             self.reason_zero[key] = 0
             if self.reason_since.pop(key, None) is not None:
                 log(f"{key[0]}: fix reason gained answers; back in the usual order")
+            self.reason_save()
             return
         self.reason_zero[key] = self.reason_zero.get(key, 0) + 1
         if self.reason_zero[key] >= self.paper_run and key not in self.reason_since:
             self.reason_since[key] = self.clock()
             log(f"{key[0]}: last {self.paper_run} reads for '{str(key[1])[-60:]}' gained no answers; "
                 "moved behind other work")
+        self.reason_save()
+
+    def reason_load(self):
+        """The reason runs (reason_zero/reason_since) as the last process left them (reason_path), read once.
+        12-01: the queue reloads about hourly and started each reason's count from 0, so a reason reading
+        about 10 pages an hour never reached PAPER_RUN in a row and never demoted."""
+        if self.reason_path is None or self.reason_loaded:
+            return
+        self.reason_loaded = True
+        try:
+            rows = json.loads(Path(self.reason_path()).read_text())
+        except (OSError, ValueError):
+            return
+        now, wall = self.clock(), time.time()
+        for row in rows if isinstance(rows, list) else []:
+            try:
+                key = (row["paper"], row["reason"])
+                self.reason_zero.setdefault(key, int(row.get("zero") or 0))
+                if row.get("since") is not None and key not in self.reason_since:
+                    self.reason_since[key] = now - max(0.0, wall - float(row["since"]))
+            except (KeyError, TypeError, ValueError):
+                continue
+
+    def reason_save(self):
+        """Write the reason runs to reason_path (since as wall-clock seconds), best effort."""
+        if self.reason_path is None:
+            return
+        now, wall = self.clock(), time.time()
+        rows = [{"paper": k[0], "reason": k[1], "zero": self.reason_zero.get(k, 0),
+                 "since": (wall - (now - self.reason_since[k])) if k in self.reason_since else None}
+                for k in set(self.reason_zero) | set(self.reason_since)]
+        try:
+            path = Path(self.reason_path())
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
+            tmp.write_text(json.dumps(rows))
+            os.replace(tmp, path)
+        except OSError:
+            pass
 
     def reason_demoted(self, unit):
         """Whether a fix reread's reason is behind other work now; past the span it is lifted (logged)."""
@@ -1995,6 +2040,7 @@ class BandYield:
             return False
         key = (unit.get("paper"), unit.get("reason"))
         with self.lock:
+            self.reason_load()
             if key not in self.reason_since:
                 return False
             if self.clock() - self.reason_since[key] < self.paper_span:
@@ -2046,7 +2092,11 @@ class BandYield:
         self.noted(unit, got.get("puzzles", 0), got.get("filed", 0), got.get("whole"))
 
 
-BANDS = BandYield()
+def reason_yield_path():
+    return Path(os.environ.get("HOME") or "/tmp") / ".cache" / "corpus_queue" / "reason_yield.json"
+
+
+BANDS = BandYield(reason_path=reason_yield_path)
 
 
 def demote_bands(units):
