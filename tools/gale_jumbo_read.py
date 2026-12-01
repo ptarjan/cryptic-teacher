@@ -142,6 +142,8 @@ def read_done(row):
     if row and row.get("vlmColumns") and not row.get("whole") and row.get("printedFix") != PRINTED_FIX \
             and not row.get("refused"):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX)
+    if lost_due(row):
+        return False  # read before a lost or suspect clue was read again in its own band (LOST_FIX)
     if resume_due(row):
         return False  # read with fewer clues than lights before a column's text between clues was stepped over (RESUME_FIX)
     if row and row.get("headsFix", 0) < CRYPTIC_HEADS_FIX and row.get("refused") == CONCISE_REFUSAL \
@@ -163,6 +165,86 @@ def resume_due(row):
     """Whether a ledger row is a read RESUME_FIX is due on (see RESUME_FIX)."""
     return bool(row and row.get("resumeFix", 0) < RESUME_FIX and not row.get("whole") and not row.get("refused")
                 and row.get("blank") and not row.get("failed") and row.get("clues", 0) < row.get("lights", 0))
+
+
+#: LOST_FIX 1 (r344; Gale TLS 1995-2014 pages unfiled with one light blank "no clue read for it" / "no reading laid a
+#: clue on it" (42 of 80) or one clue suspect (49 of 106 unfit), the Jumbo's readers share the layout): a clue the page's
+#: readers lost whole (its number's line missing from the list: a gap between the neighbours' lines) or kept wordless,
+#: and a laid clue ocr_clues.suspect flags, are read again in their own band of the page by every Tesseract variant of
+#: ocr_retry (fa.lost_line_band / lost_line_text, the rule Gale's daily papers already use as LOST_LINE), kept only
+#: when two variants print it alike, it opens on the light's number, closes on a count that fills the light and no
+#: word of it is suspect. A light the band does not settle stays as it was, so no page reads worse.
+#: Due: a page read to a verdict that is no refusal and not whole, with 1-3 blank lights of those reasons (or, with
+#: no blank light, 1-3 suspect clues in the verdict's `unfit`), not yet read since LOST_FIX.
+LOST_FIX = 1
+LOST_WHYS = ("no reading laid a clue on it", "no clue read for it")
+LOST_MOST = 3
+
+
+def lost_due(row):
+    """Whether a ledger row is a read LOST_FIX is due on (see LOST_FIX)."""
+    if not row or row.get("lostFix", 0) >= LOST_FIX or row.get("whole") or row.get("refused") or row.get("failed"):
+        return False
+    if row.get("version") is None:
+        return False
+    blank = row.get("blank") or []
+    why = row.get("why") or {}
+    if blank:
+        return len(blank) <= LOST_MOST and all(str(why.get(lid, "")).startswith(LOST_WHYS) for lid in blank)
+    return 1 <= len((row.get("unfit") or {}).get("suspect") or {}) <= LOST_MOST
+
+
+def lost_columns(blocks, gl):
+    """[(image, {"times": [[heading line, *across lines], [heading line, *down lines]]})] of each block's clue lists
+    (gale_listener.page_columns), each opened by a heading line so ocr_retry.clue_lines knows its direction."""
+    out = []
+    for bimg, bkey in blocks:
+        try:
+            lists = gl.page_columns(gl.page_words(bimg, bkey))
+        except (OSError, RuntimeError, ValueError):
+            lists = None
+        if not lists or len(lists) != 2 or not all(lists):
+            continue
+        cols = []
+        for name, lines in zip(("ACROSS", "DOWN"), lists):
+            first = lines[0]
+            cols.append([(first[0] - 1, first[0], first[2], first[3], name), *lines])
+        out.append((bimg, {"times": cols}))
+    return out
+
+
+def lost_filled(blocks, laid, blank, lengths, gl):
+    """(laid, blank, {light}) with each blank light of LOST_WHYS, and each laid clue ocr_clues.suspect flags (at most
+    LOST_MOST of either kind), read again in its own band (LOST_FIX); a light not settled stays as it was."""
+    import subprocess
+    todo = sorted(lid for lid, why in blank.items() if str(why).startswith(LOST_WHYS) and lid in lengths)
+    weak = sorted(lid for lid, (text, _, _) in laid.items()
+                  if text and lid in lengths and lid not in blank and fa.ocr_clues.suspect(text))
+    if not (todo or weak) or len(todo) > LOST_MOST or len(weak) > LOST_MOST:
+        return laid, blank, set()
+    laid, blank, got = dict(laid), dict(blank), set()
+    columns = lost_columns(blocks, gl)
+    for lid in [*todo, *weak]:
+        for bimg, cols in columns:
+            try:
+                if lid in blank:
+                    band = fa.lost_line_band(cols, lid, lengths)
+                else:
+                    lines, _ = fa.ocr_retry.clue_lines(cols, lid)
+                    col = next((c for c in cols["times"] if lines and lines[0] in c), None)
+                    band = (min(l[0] for l in lines), max(l[1] for l in lines), min(l[2] for l in col),
+                            max(l[3] for l in col)) if lines and col else None
+                    if band and (band[3] - band[2] < fa.MIN_TILE or band[1] - band[0] < fa.MIN_TILE / 2):
+                        band = None
+                read = fa.lost_line_text(bimg, band, lid, lengths[lid]) if band else None
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
+                read = None
+            if read:
+                laid[lid] = (read[0], read[1], (laid.get(lid) or (None, None, None))[2])
+                blank.pop(lid, None)
+                got.add(lid)
+                break
+    return laid, blank, got
 
 
 #: Bumped when a page left with blank lights is read again with the clue-column finder widened to the Jumbo's own
@@ -1267,6 +1349,10 @@ def read_page(path, store=STORE, asker=None, supplied=False):
         if lid not in tails and not (text or "").strip():
             blank.setdefault(lid, UNLAID)
     kept_words = {}
+    laid, blank, lost = lost_filled(blocks, laid, blank, lengths, gl)
+    verdict["lostFix"] = LOST_FIX
+    if lost:
+        verdict["lostLine"] = sorted(lost)
     laid, blank, asked = vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words,
                                     cap=vlm_cap(verdict.get("agreed", 0), len(lengths)))
     verdict["vlmAllFix"] = VLM_ALL_FIX

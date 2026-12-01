@@ -89,4 +89,18 @@ row = [(330, 835, 345, 860, "S"), (354, 835, 380, 860, "Il"), (393, 835, 410, 86
        (537, 905, 590, 925, "Twist"), (516, 940, 531, 960, "7"), (537, 940, 590, 960, "Then")]
 assert [w[4] for w in t.specks_before_number(row)] == ["5", "Four", "4", "Language", "6", "Twist", "7", "Then"]
 assert [w[0] for w in t.aligned_numbers(t.specks_before_number(row)) if w[4] == "5"] == [516]
+# LOST_FIX (r344): a page unfiled on one lost or suspect clue is read once more, then stands
+import gale_jumbo_read as jr
+row = {"file": "x.pdf", "version": t.VERSION, "blank": ["24-down"], "why": {"24-down": "no clue read for it"}, "whole": False,
+       "vlmFix": t.VLM_FIX, "citeFix": t.CITE_FIX, "glueFix": t.GLUE_FIX, "namesFix": t.NAMES_FIX, "dashFix": t.DASH_FIX,
+       "resumeFix": jr.RESUME_FIX, "unfit": {"blank": ["24-down"]}}
+assert jr.lost_due(row) and not t.read_done(row)
+assert not jr.lost_due({**row, "lostFix": jr.LOST_FIX}) and t.read_done({**row, "lostFix": jr.LOST_FIX})
+assert not jr.lost_due({**row, "why": {"24-down": "both read 'GG', not a word"}})
+assert not jr.lost_due({**row, "whole": True}) and not jr.lost_due({**row, "refused": "grid unread: x"})
+sus = {**row, "blank": [], "why": {}, "unfit": {"suspect": {"5-down": "Like It)"}}}
+assert jr.lost_due(sus) and not jr.lost_due({**sus, "unfit": {"suspect": {"a": "x", "b": "y", "c": "z", "d": "w"}}})
+# a block with no lists settles nothing, and a page with no light to read again is returned as it was
+assert jr.lost_filled([], {"1-down": ("a clue", "4", None)}, {}, {"1-down": 4}, None)[2] == set()
+assert jr.lost_filled([], {}, {"1-down": "no clue read for it"}, {"1-down": 4}, None)[1] == {"1-down": "no clue read for it"}
 print("ok")

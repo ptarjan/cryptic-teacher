@@ -123,7 +123,7 @@ def read_done(row):
     return bool(row) and row.get("version") == VERSION and not (
         row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX)) \
         and not vlm_due(row) and not cite_due(row) and not glue_due(row) and not names_due(row) \
-        and not dash_due(row) and not jr.resume_due(row)
+        and not dash_due(row) and not jr.resume_due(row) and not jr.lost_due(row)
 
 
 #: r22: the 81 pages of Nos 1-89 (1982-10-22..1991-03-01) were refused "no TLS number: no numbered page on both
@@ -1466,6 +1466,11 @@ def read_page(path, store=STORE, asker=None, known=None):
     for lid, (text, _, _) in laid.items():
         if lid not in tails and not (text or "").strip():
             blank.setdefault(lid, jr.UNLAID)
+    # LOST_FIX: a clue the readers lost whole, or left suspect, read again in its own band (before the VLM is asked)
+    laid, blank, lost = jr.lost_filled(blocks, laid, blank, lengths, gl)
+    verdict["lostFix"] = jr.LOST_FIX
+    if lost:
+        verdict["lostLine"] = sorted(lost)
     laid, blank, asked = jr.vlm_mended(blocks, laid, blank, lengths, gl, asker, voted)
     if asked:
         verdict["vlmColumns"] = asked
