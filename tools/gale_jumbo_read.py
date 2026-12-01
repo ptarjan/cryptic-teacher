@@ -142,6 +142,9 @@ def read_done(row):
     if row and row.get("vlmColumns") and not row.get("whole") and row.get("printedFix") != PRINTED_FIX \
             and not row.get("refused"):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX)
+    if row and row.get("headsFix", 0) < CRYPTIC_HEADS_FIX and row.get("refused") == CONCISE_REFUSAL \
+            and row.get("file") in cryptic_heads_names():
+        return False  # refused as the Concise's before a "Cryptic clues" title's lost headings were supplied (CRYPTIC_HEADS_FIX)
     return bool(row) and row.get("version") == VERSION and not (
         row.get("failed") and row.get("attempts", 1) < CRASH_LIMIT)
 
@@ -662,6 +665,59 @@ def cryptic_titles(words):
     return out
 
 
+#: A "Cryptic clues" title's ACROSS and DOWN headings stand within this many line heights under it.
+HEADS_REACH = 8
+#: CRYPTIC_HEADS_FIX 1: a page whose lists were read as the Concise's (refused CONCISE_REFUSAL) though it prints a
+#: "Cryptic clues" title is read again with that title's missing ACROSS/DOWN headings supplied (cryptic_heads).
+#: Only the pages in CRYPTIC_HEADS_FILE (a committed list nothing writes: the ledger's concise-refused pages with
+#: such a title whose reading it mends) are read again.
+CRYPTIC_HEADS_FIX = 1
+CRYPTIC_HEADS_FILE = ROOT / "tools" / "data" / "jumbo_cryptic_heads.json"
+_CRYPTIC_HEADS_NAMES = None
+
+
+def cryptic_heads_names():
+    """The bare GALE_*.pdf names CRYPTIC_HEADS_FIX is due on (CRYPTIC_HEADS_FILE; none when it is missing)."""
+    global _CRYPTIC_HEADS_NAMES
+    if _CRYPTIC_HEADS_NAMES is None:
+        try:
+            _CRYPTIC_HEADS_NAMES = frozenset(json.loads(CRYPTIC_HEADS_FILE.read_text()))
+        except (OSError, ValueError):
+            _CRYPTIC_HEADS_NAMES = frozenset()
+    return _CRYPTIC_HEADS_NAMES
+
+
+def headless_titles(words, gl, heads_of=None):
+    """The "Cryptic clues" titles (cryptic_titles) of `words` with no ACROSS or no DOWN heading
+    (gale_listener.times_heads) within HEADS_REACH line heights under them: [(title box, [missing heading])]."""
+    lh = gl.line_height(words)
+    heads = (heads_of or gl.times_heads)(words, lh)
+    out = []
+    for title in cryptic_titles(words):
+        near = [w for w in heads if title[3] <= w[1] <= title[3] + HEADS_REACH * lh]
+        missing = [name for name in ("ACROSS", "DOWN")
+                   if not any((gl.times_heading(w[4]) or "") == name for w in near)]
+        if missing:
+            out.append((title, missing))
+    return out
+
+
+def cryptic_heads(heads_of, gl):
+    """gale_listener.times_heads as a wrapper: a "Cryptic clues" title whose headings the OCR lost (set in a
+    reversed-out bar, read "es") gets them supplied just under it, at its left edge, so that the cut under that
+    title is the cryptic lists' and not the next ACROSS/DOWN pair on the page, the T2 Jumbo's concise lists
+    printed further down."""
+    def wrapped(words, lh):
+        out = list(heads_of(words, lh))
+        for title, missing in headless_titles(words, gl, heads_of):
+            for i, name in enumerate(("ACROSS", "DOWN")):
+                if name in missing:
+                    y = title[3] + lh * (0.5 + i * 1.5)
+                    out.append((title[0], y, title[0] + lh, y + lh, name))
+        return out
+    return wrapped
+
+
 def with_fallback_title(titles, width):
     """gale_listener.times_titles' boxes, then a title-less one across the page's top: a page whose title
     is set in a graphic (read "Christmas . Jumbo" or not at all) still has its headings. A page with a
@@ -1073,8 +1129,10 @@ def opens_retry(gl, lengths, blocks, read, laid, score):
     return (best[1], best[2], best[3]) if best else (read, laid, None)
 
 
-def read_page(path, store=STORE, asker=None):
-    """(verdict, puzzle or None) of one saved page. `asker` stands in for the VLM (vlm_mended)."""
+def read_page(path, store=STORE, asker=None, supplied=False):
+    """(verdict, puzzle or None) of one saved page. `asker` stands in for the VLM (vlm_mended). `supplied`: the
+    page is read with its "Cryptic clues" title's lost headings supplied (cryptic_heads), as read_page asks of
+    itself for a page it first refuses as the Concise's."""
     import gale_listener as gl
     import archive_org_jumbo as aj
     import trove_grid
@@ -1117,8 +1175,10 @@ def read_page(path, store=STORE, asker=None):
         verdict.update(refused=f"{GRID_UNREAD}: {why}", gridded=GRID_FIX)
         return verdict, None
     def cut_blocks(reach):
-        old, old_titles, old_cuts = gl.TITLE_WORD, gl.times_titles, gl.times_cuts
+        old, old_titles, old_cuts, old_heads = gl.TITLE_WORD, gl.times_titles, gl.times_cuts, gl.times_heads
         gl.TITLE_WORD = TITLE_WORD
+        if supplied:
+            gl.times_heads = cryptic_heads(old_heads, gl)
         gl.times_titles = with_fallback_title(old_titles, img.width)
         gl.times_cuts = widest_cuts(old_cuts, gl)
         if reach:
@@ -1126,7 +1186,7 @@ def read_page(path, store=STORE, asker=None):
         try:
             return gl.times_blocks(img, key)
         finally:
-            gl.TITLE_WORD, gl.times_titles, gl.times_cuts = old, old_titles, old_cuts
+            gl.TITLE_WORD, gl.times_titles, gl.times_cuts, gl.times_heads = old, old_titles, old_cuts, old_heads
 
     blocks = cut_blocks(True)
     if not blocks:
@@ -1183,6 +1243,14 @@ def read_page(path, store=STORE, asker=None):
     puzzle = fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"Times jumbo cryptic crossword No {n:,}",
                       url=url, printed={**(read.get("asPrinted") or {}), **kept_words} or None)
     if concise_set(puzzle):
+        if not supplied and headless_titles(words, gl):
+            # The cut found no cryptic lists under the "Cryptic clues" title (its headings lost): the Concise's
+            # were read. Read again with the headings supplied; kept only if that reading is not the Concise's.
+            again, got = read_page(path, store, asker, supplied=True)
+            if got is not None and not again.get("refused"):
+                again["headsFix"] = CRYPTIC_HEADS_FIX
+                return again, got
+            verdict["headsFix"] = CRYPTIC_HEADS_FIX
         verdict["refused"] = CONCISE_REFUSAL
         return verdict, None
     verdict["whole"] = bool(fa.complete(puzzle))
