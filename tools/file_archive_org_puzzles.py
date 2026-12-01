@@ -4017,12 +4017,13 @@ def left_bottom(grid):
     return grid[3] + LEFT_DROP * (grid[3] - grid[1])
 
 
-def left_columns(lines, grid):
+def left_columns(lines, grid, x0=None):
     """(x0, gutter, bottom) of the two clue columns left of the grid (the
-    FT's Monday Prize): from a grid's width left of it, split where the
-    fewest words (`lines`, every reading's) cross."""
+    FT's Monday Prize): from a grid's width left of it (or from `x0`, the
+    columns' measured edge), split where the fewest words (`lines`, every
+    reading's) cross."""
     gx0, gy0, gx1, _ = grid
-    x0 = max(0, gx0 - (gx1 - gx0) - 60)
+    x0 = max(0, gx0 - (gx1 - gx0) - 60) if x0 is None else max(0, int(x0))
     floor = left_bottom(grid)
     lo, hi = x0 + 0.3 * (gx0 - x0), x0 + 0.7 * (gx0 - x0)
     return x0, gutter(lines, (lo, floor, hi, floor), gy0 - LEFT_RISE, lo, hi), floor
@@ -4107,22 +4108,38 @@ def left_column(lines, grid, margin=60, heading=HEADING_ALONE):
 #: from x 204 and 612). indented_column() finds no lead column there (the grid's left edge is the title's), so the plain window
 #: read the strip under the grid. The headings are read from a RapidOCR strip as wide as the grid left of it (left_columns'
 #: reach), and tried as a window of its own once the default read is poor (kept only if _read_best scores it better).
-def indy_head_left(img, grid, key, margin):
+def indy_head_left(img, grid, key, margin, wide=False):
     """The left_columns tuple (x0, gutter, bottom) of the two clue columns left of `grid` when an ACROSS heading and a DOWN
     heading right of it both stand alone on their lines left of the grid within a grid's width of it, from LEFT_RISE over
-    the grid's top to its foot; else None."""
+    the grid's top to its foot; else None. `wide` (INDY_HEAD_WIDE): the headings may stand up to HEAD_WIDE_REACH grid widths
+    left of it, the columns' left edge measured from the lines under the headings (the print's own, one column pitch
+    left of the ACROSS heading at most) instead of a grid's width and 60 px left of the grid."""
     gx0, gy0, gx1, gy1 = grid
-    box = (gx0 - (gx1 - gx0) - 60, left_bottom(grid))
-    if box[0] < 0 or gx0 - box[0] < 0.5 * (gx1 - gx0):
+    gw = gx1 - gx0
+    reach = HEAD_WIDE_REACH * gw if wide else gw
+    box = (max(0, gx0 - reach - 60) if wide else gx0 - reach - 60, left_bottom(grid))
+    if box[0] < 0 or gx0 - box[0] < 0.5 * gw:
         return None
     probe = rapid_lines(img, grid, "ch", CROPS / "rapid" / f"{key}.headleft.json", None, margin, None, box, None, None, None)
-    heads = [ws[0] for ws in probe if len(ws) == 1 and gx0 - (gx1 - gx0) <= ws[0][0] and ws[0][2] < gx0
+    heads = [ws[0] for ws in probe if len(ws) == 1 and gx0 - reach <= ws[0][0] and ws[0][2] < gx0
              and gy0 - LEFT_RISE <= ws[0][1] < gy1]
     across = [w for w in heads if PROBE_HEADING.match(w[4]) and "ACROSS" in w[4].upper()]
     down = [w for w in heads if PROBE_HEADING.match(w[4]) and "DOWN" in w[4].upper()]
     if not across or not down or max(w[0] for w in down) <= min(w[0] for w in across):
         return None
-    return left_columns(probe, grid)
+    if not wide:
+        return left_columns(probe, grid)
+    a, d = min(across, key=lambda w: w[0]), max(down, key=lambda w: w[0])
+    pitch = d[0] - a[0]
+    under = [ws[0][0] for ws in probe if a[3] <= ws[0][1] < left_bottom(grid) and a[0] - pitch <= ws[0][0] < d[0]
+             and ws[0][2] < gx0]
+    if len(under) < HEAD_WIDE_LINES:
+        return None
+    return left_columns(probe, grid, min(under) - margin / 2)
+
+
+#: INDY_HEAD_WIDE: how many grid widths left of the grid the headings may stand, and the least words under them.
+HEAD_WIDE_REACH, HEAD_WIDE_LINES = 2.0, 12
 
 
 #: The 2014 Times pages (Gale, from about 2014-02): the grid at the page's
@@ -18476,9 +18493,9 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
                             (gbox[0] - (gbox[2] - gbox[0]) - 60, left_bottom(gbox)), None, None, None)
         column = left_column(probe, gbox, heading=PROBE_HEADING)
     # INDY_HEAD_LEFT: the Independent page's two columns under their headings left of the grid, the window after the layout's.
-    if kind == "headleft" and column is None and paper.key == "galeindependent" and top is None and not paper.four \
+    if kind in ("headleft", "headwide") and column is None and paper.key == "galeindependent" and top is None and not paper.four \
             and side in ("below", None) and gbox is not None:
-        column = indy_head_left(img, gbox, key, m)
+        column = indy_head_left(img, gbox, key, m, wide=kind == "headwide")
     # The Gale Sunday Times column readers, each accepted by the page's own evidence (the numbered lines it finds left of
     # or over the grid); the years only order them, the page's own first and the others after.
     for late in (False, True):
@@ -18659,8 +18676,12 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     # columns left of the grid, the window after the layout's.
     if alts is not None and kind is None and paper.key == "galeindependent" and side in ("below", None) and top is None \
             and not lead and not column and not sides and not third and not paper.four and not four \
-            and gbox is not None and indy_head_left(img, gbox, key, m):
-        alts.append(("headleft", None))
+            and gbox is not None:
+        # INDY_HEAD_WIDE: headings further left of the grid than its width, the columns' edge measured, the window after it.
+        if indy_head_left(img, gbox, key, m):
+            alts.append(("headleft", None))
+        elif indy_head_left(img, gbox, key, m, wide=True):
+            alts.append(("headwide", None))
     # CLUE_BLOCK: the clue block's own crop, no lead column: the crop is read at its own size (read_words' 2x).
     block_read = kind in ("block", "halves") and paper.key == "gale"
     # WINDOWS_BY_MEASURE: the "block" and "halves" windows are tried by what the page measures (block_try).
