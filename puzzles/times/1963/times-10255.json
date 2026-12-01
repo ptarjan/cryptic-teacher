@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,27 @@
     "text": "Worry an animal",
     "enumeration": "6"
    },
-   "solution": "BADGER"
+   "solution": "BADGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worry",
+      "at": 0
+     },
+     {
+      "text": "an animal",
+      "at": 6
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to harass a creature.",
+     "definitionFit": "To badger is to pester persistently, and the badger is also a burrowing black-and-white mammal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +67,85 @@
     "text": "Bachelors hold, almost the reverse of. an objection to washing facilities",
     "enumeration": "8"
    },
-   "solution": "BATHTUBS"
+   "solution": "BATHTUBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "washing facilities",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hold",
+       "at": 10,
+       "note": "to hold something is to keep it inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bachelors",
+       "at": 0,
+       "gives": "BAS",
+       "note": "BA is a Bachelor of Arts, so bachelors are BAs"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "almost",
+           "at": 16,
+           "note": "almost means nearly all of it, so the final letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "the",
+           "at": 23
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "reverse of",
+           "at": 27,
+           "note": "the reverse of something is it turned round, so these letters are read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "an objection",
+           "at": 39,
+           "gives": "BUT",
+           "note": "a 'but' is an objection, as in 'no ifs or buts'"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Single men raise an odd complaint about where they wash.",
+     "walkthrough": "The plural of the degree abbreviation BA serves for 'Bachelors'; the full stop after 'of' is a print flaw, and 'washing facilities' is the definition at the end.",
+     "definitionFit": "Tubs for bathing are the fixtures people wash themselves in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "objection"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +159,48 @@
     "text": "Considers the value in a composer",
     "enumeration": "11"
    },
-   "solution": "DELIBERATES"
+   "solution": "DELIBERATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Considers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means placed inside, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a composer",
+       "at": 23,
+       "gives": "DELIBES",
+       "note": "Léo Delibes was a French composer, of the ballet Coppélia"
+      },
+      {
+       "words": "the value",
+       "at": 10,
+       "gives": "RATE",
+       "note": "a rate is a value or price set on something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone assesses how highly a composer is worth rating.",
+     "definitionFit": "To deliberate is to weigh something up carefully, which is to consider it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "value"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +214,27 @@
     "text": "River of Paradise",
     "enumeration": "4"
    },
-   "solution": "EDEN"
+   "solution": "EDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     },
+     {
+      "text": "Paradise",
+      "at": 9
+     }
+    ],
+    "explanation": {
+     "surface": "A waterway flowing through heaven.",
+     "definitionFit": "The Eden is a river in Cumbria, northern England, and the Garden of Eden is the biblical paradise."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +248,35 @@
     "text": "Heavy production of a beginner in pastry ?",
     "enumeration": "8"
    },
-   "solution": "FLATIRON"
+   "solution": "FLATIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavy production of a beginner in pastry ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heavy production of a beginner in pastry",
+       "at": 0,
+       "note": "a novice's pastry that fails to rise comes out heavy and flat, and a heavy old pressing tool fits the same words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice baker turns out leaden pastry.",
+     "definitionFit": "An old-fashioned heavy smoothing iron, heated on the stove, was a solid lump of metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pastry"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +290,39 @@
     "text": "The lad never scattered flowers",
     "enumeration": "8"
    },
-   "solution": "LAVENDER"
+   "solution": "LAVENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flowers",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scattered",
+       "at": 14,
+       "note": "scattered means strewn about, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lad never",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy who has never strewn blooms.",
+     "definitionFit": "Lavender is a shrub with fragrant purple blooms."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +336,34 @@
     "text": "Quadruped verse ?",
     "enumeration": "10"
    },
-   "solution": "TETRAMETER"
+   "solution": "TETRAMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quadruped verse ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quadruped verse",
+       "at": 0,
+       "note": "a four-footed creature in poetry: metrical lines are measured in feet, and this line has four of them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A line of poetry with four metrical feet is named from Greek for four measures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Quadruped"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +377,45 @@
     "text": "The old bird's almost stony!",
     "enumeration": "3"
    },
-   "solution": "ROC"
+   "solution": "ROC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 15,
+       "note": "almost means not quite all, so the word is cut short at its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stony",
+       "at": 22,
+       "gives": "ROCKY",
+       "note": "stony ground is rocky"
+      },
+      {
+       "gives": "KY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark that the elderly bird is nearly as hard as stone.",
+     "walkthrough": "'almost' trims ROCKY to ROC; the bird is the legendary giant of the Arabian Nights, hence 'old'.",
+     "definitionFit": "The roc is a gigantic mythical bird of Arabian legend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +429,11 @@
     "text": "Immaturity of a man on a general degree course",
     "enumeration": "6"
    },
-   "solution": "NONAGE"
+   "solution": "NONAGE",
+   "annotationWithheld": {
+    "why": "Immaturity of a man on a general degree course: no parse found for the wordplay part giving NON+AGE; possibly a cryptic reading that cannot be confirmed",
+    "clue": "Immaturity of a man on a general degree course"
+   }
   },
   {
    "number": 9,
@@ -157,7 +448,49 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "STING"
+   "solution": "STING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the painful experience",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "would make",
+       "at": 3,
+       "note": "adding a piece would make a longer word, so here the longer word less that piece is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a beating",
+       "at": 42,
+       "gives": "PASTING",
+       "note": "a pasting is a thrashing or heavy defeat"
+      },
+      {
+       "words": "Pa",
+       "at": 0,
+       "gives": "PA",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father would turn a sharp pain into a thrashing.",
+     "walkthrough": "The clue works in reverse: PA added to the answer makes PASTING, a beating, so PASTING less PA leaves the answer.",
+     "definitionFit": "A sting is a sharp smarting pain, as from a wasp."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pa"
+    }
+   }
   },
   {
    "number": 10,
@@ -171,7 +504,48 @@
     "text": "The biggest have an examination about everything",
     "enumeration": "7"
    },
-   "solution": "TALLEST"
+   "solution": "TALLEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The biggest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 32,
+       "note": "about means surrounding, so one piece wraps the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an examination",
+       "at": 17,
+       "gives": "TEST",
+       "note": "a test is an examination"
+      },
+      {
+       "words": "everything",
+       "at": 38,
+       "gives": "ALL",
+       "note": "all means everything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The largest pupils sit a comprehensive exam.",
+     "definitionFit": "The superlative of tall describes those of greatest height."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "examination"
+    }
+   }
   },
   {
    "number": 11,
@@ -185,7 +559,58 @@
     "text": "I am between two vessels in the city",
     "enumeration": "7"
    },
-   "solution": "VATICAN"
+   "solution": "VATICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the city",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "am between",
+       "at": 2,
+       "note": "to be between two things is to sit inside the pair, so a piece goes in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "two vessels",
+         "at": 13,
+         "gives": "VAT",
+         "note": "a vat is a large tub for liquids"
+        },
+        {
+         "words": "two vessels",
+         "at": 13,
+         "gives": "CAN",
+         "note": "a can is a metal container"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stands between two containers in a town.",
+     "definitionFit": "Vatican City is the papal city-state within Rome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessels"
+    }
+   }
   },
   {
    "number": 12,
@@ -199,7 +624,53 @@
     "text": "An objection. returned instrumentally",
     "enumeration": "4"
    },
-   "solution": "TUBA"
+   "solution": "TUBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "instrumentally",
+      "at": 23,
+      "note": "the adverb stands for the noun naming a musical instrument"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 14,
+       "note": "returned means sent back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "An",
+         "at": 0,
+         "gives": "A"
+        },
+        {
+         "words": "objection",
+         "at": 3,
+         "gives": "BUT",
+         "note": "a 'but' is an objection"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A complaint comes back through the band.",
+     "definitionFit": "A tuba is a large low brass instrument, so in instrumental terms it is the word wanted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "instrumentally"
+    }
+   }
   },
   {
    "number": 13,
@@ -213,7 +684,47 @@
     "text": "With me a votary is making an assignment : overwhelming !",
     "enumeration": "10"
    },
-   "solution": "INUNDATING"
+   "solution": "INUNDATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overwhelming",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "me",
+       "at": 5,
+       "gives": "I",
+       "note": "the setter speaking of themself gives I"
+      },
+      {
+       "words": "a votary",
+       "at": 8,
+       "gives": "NUN",
+       "note": "a votary is one bound by vows, such as a nun"
+      },
+      {
+       "words": "making an assignment",
+       "at": 20,
+       "gives": "DATING",
+       "note": "an assignment here is a lover's appointment, so making one is dating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A devout person arranges a meeting with the speaker, and it is overpowering.",
+     "definitionFit": "Inundating means flooding, figuratively swamping with too much."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "assignment"
+    }
+   }
   },
   {
    "number": 14,
@@ -233,7 +744,34 @@
      }
     ]
    },
-   "solution": "INNERCIRCLE"
+   "solution": "INNERCIRCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top people underground ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Top people underground",
+       "at": 0,
+       "note": "an elite group of insiders, and also a line on the London Underground railway that ran in a loop"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The influential core of an organisation was also the name of a London Tube line circling the centre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "underground"
+    }
+   }
   },
   {
    "number": 15,
@@ -247,7 +785,40 @@
     "text": "Self — restraint in fashion allowance",
     "enumeration": "10"
    },
-   "solution": "MODERATION"
+   "solution": "MODERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Self — restraint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fashion",
+       "at": 20,
+       "gives": "MODE",
+       "note": "a mode is a fashion or style"
+      },
+      {
+       "words": "allowance",
+       "at": 28,
+       "gives": "RATION",
+       "note": "a ration is a fixed allowance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keeping control of oneself when spending on clothes.",
+     "definitionFit": "Self-restraint is the avoidance of excess, keeping within reasonable limits."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -261,7 +832,27 @@
     "text": "The author has to get books from the lending library",
     "enumeration": "6"
    },
-   "solution": "BORROW"
+   "solution": "BORROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The author",
+      "at": 0
+     },
+     {
+      "text": "to get books from the lending library",
+      "at": 15
+     }
+    ],
+    "explanation": {
+     "surface": "A writer has to take out books from the library.",
+     "definitionFit": "George Borrow was the Victorian author of Lavengro, and to borrow is to take on loan, as from a library."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -275,7 +866,48 @@
     "text": "Lowers me among 'parsons",
     "enumeration": "7"
    },
-   "solution": "DEMEANS"
+   "solution": "DEMEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lowers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 10,
+       "note": "among means placed amid, so one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parsons",
+       "at": 17,
+       "gives": "DEANS",
+       "note": "deans are senior clergy"
+      },
+      {
+       "words": "me",
+       "at": 7,
+       "gives": "ME",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is humbled among the clergy.",
+     "definitionFit": "To demean is to degrade or debase, lowering one's dignity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lowers"
+    }
+   }
   },
   {
    "number": 18,
@@ -289,7 +921,33 @@
     "text": "Makes an impression",
     "enumeration": "8"
    },
-   "solution": "IMPRINTS"
+   "solution": "IMPRINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes an impression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Makes an impression",
+       "at": 0,
+       "note": "read literally, presses a mark into a surface; read loosely, has a lasting effect"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To stamp a mark on a surface is to press a lasting pattern into it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "impression"
+    }
+   }
   },
   {
    "number": 19,
@@ -303,7 +961,39 @@
     "text": "The supporter is there and changed",
     "enumeration": "8"
    },
-   "solution": "ADHERENT"
+   "solution": "ADHERENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The supporter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 27,
+       "note": "changed means altered, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "there and",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The backer is present and has changed sides.",
+     "definitionFit": "An adherent is a follower or loyal backer of a cause."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -317,7 +1007,40 @@
     "text": "Scholastic sets have different masters",
     "enumeration": "7"
    },
-   "solution": "STREAMS"
+   "solution": "STREAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scholastic sets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different",
+       "at": 21,
+       "note": "different means made other than it was, so the letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "masters",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "School groups are taught by various teachers.",
+     "definitionFit": "Pupils grouped by ability in British schools are placed in classes of that name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "masters"
+    }
+   }
   },
   {
    "number": 21,
@@ -331,7 +1054,48 @@
     "text": "Alarmed, travelled about the east",
     "enumeration": "6"
    },
-   "solution": "FEARED"
+   "solution": "FEARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alarmed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about means around, so one piece wraps the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "travelled",
+       "at": 9,
+       "gives": "FARED",
+       "note": "to fare is to travel, an old sense"
+      },
+      {
+       "words": "the east",
+       "at": 25,
+       "gives": "E",
+       "note": "E is the abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frightened traveller journeyed round the Orient.",
+     "definitionFit": "Feared, as an adjective, means frightened, filled with fear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "travelled"
+    }
+   }
   },
   {
    "number": 22,
@@ -345,7 +1109,60 @@
     "text": "Extracted a foreign nobleman from the rising river",
     "enumeration": "6"
    },
-   "solution": "EDUCED"
+   "solution": "EDUCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extracted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 29,
+       "note": "the nobleman emerges from within the river, so one piece sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 38,
+         "note": "in a down clue rising means going up, so the letters are read bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 45,
+         "gives": "DEE",
+         "note": "the Dee is a river in Wales, England and Scotland"
+        }
+       ]
+      },
+      {
+       "words": "a foreign nobleman",
+       "at": 10,
+       "gives": "DUC",
+       "note": "duc is French for duke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French aristocrat is pulled out of a swelling river.",
+     "walkthrough": "In a down clue 'rising' reads the river from the bottom up; the Dee is a British river, and 'duc' is the French title, hence 'foreign'.",
+     "definitionFit": "To educe is to draw out or elicit, so educed means drawn out."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -359,7 +1176,42 @@
     "text": "Turns up or cuts",
     "enumeration": "5"
    },
-   "solution": "SNIPS"
+   "solution": "SNIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cuts",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 6,
+       "note": "in a down clue up means read from the bottom, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Turns",
+       "at": 0,
+       "gives": "SPINS",
+       "note": "spins are turns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone twirls or trims.",
+     "definitionFit": "A snip is a small cut, as with scissors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Turns"
+    }
+   }
   },
   {
    "number": 24,
@@ -373,7 +1225,48 @@
     "text": "Anxious to get round Dad, but: hopeless",
     "enumeration": "10"
    },
-   "solution": "DESPAIRING"
+   "solution": "DESPAIRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hopeless",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to get round",
+       "at": 8,
+       "note": "to get round something is to encircle it, so one piece wraps the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anxious",
+       "at": 0,
+       "gives": "DESIRING",
+       "note": "anxious to do something is eager or desiring it"
+      },
+      {
+       "words": "Dad",
+       "at": 21,
+       "gives": "PA",
+       "note": "Pa is a word for father"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eager to win over father, though there is no hope.",
+     "definitionFit": "Despairing means having lost all hope."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Anxious"
+    }
+   }
   },
   {
    "number": 25,
@@ -387,7 +1280,42 @@
     "text": "Something to eat when the river is frozen ?",
     "enumeration": "4"
    },
-   "solution": "RICE"
+   "solution": "RICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something to eat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the river",
+       "at": 22,
+       "gives": "R",
+       "note": "R is the abbreviation for river"
+      },
+      {
+       "words": "is frozen",
+       "at": 32,
+       "gives": "ICE",
+       "note": "frozen water is ice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about what to dine on when the river freezes over.",
+     "definitionFit": "Rice is a cereal grain staple food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "frozen"
+    }
+   }
   },
   {
    "number": 26,
@@ -401,7 +1329,27 @@
     "text": "Go slow island",
     "enumeration": "4"
    },
-   "solution": "INCH"
+   "solution": "INCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go slow",
+      "at": 0
+     },
+     {
+      "text": "island",
+      "at": 8
+     }
+    ],
+    "explanation": {
+     "surface": "Slow down at the island.",
+     "definitionFit": "To inch is to move forward very gradually, and an inch is a Scottish word for a small isle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -415,7 +1363,34 @@
     "text": "What a to-do in the crow's nest !",
     "enumeration": "7"
    },
-   "solution": "CARRION"
+   "solution": "CARRION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a to-do in the crow's nest !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a to-do in the crow's nest",
+       "at": 0,
+       "note": "a fuss or commotion sounds like a name for one kind of crow, and dead flesh is what that bird brings home"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Decaying flesh is food for scavengers such as the crow named after it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nest"
+    }
+   }
   },
   {
    "number": 28,
@@ -429,7 +1404,33 @@
     "text": "Baba's island ?",
     "enumeration": "3"
    },
-   "solution": "RUM"
+   "solution": "RUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Baba's island ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Baba's island",
+       "at": 0,
+       "note": "a small Scottish isle shares its name with the spirit that soaks a well-known sponge cake"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rum is an island of the Inner Hebrides and the liquor in a rum baba cake."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 29,
@@ -443,7 +1444,41 @@
     "text": ":Display of universal anguish ?",
     "enumeration": "7"
    },
-   "solution": "PANACHE"
+   "solution": "PANACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Display",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "universal",
+       "at": 12,
+       "gives": "PAN",
+       "note": "pan- is a Greek prefix meaning all or universal"
+      },
+      {
+       "words": "anguish",
+       "at": 22,
+       "gives": "ACHE",
+       "note": "an ache is a pain, an anguish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A show of everyone's suffering.",
+     "definitionFit": "Panache is flamboyant style, a showy flourish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Display"
+    }
+   }
   },
   {
    "number": 30,
@@ -457,7 +1492,40 @@
     "text": "Tom dines with the devil",
     "enumeration": "8"
    },
-   "solution": "DEMONIST"
+   "solution": "DEMONIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tom dines with the devil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "with the devil",
+       "at": 10,
+       "note": "something done with the devil in it is mischievous, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tom dines",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man takes supper with Satan.",
+     "definitionFit": "A demonist is a believer in or worshipper of demons, the sort who would sup with Satan."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -471,7 +1539,48 @@
     "text": ":It is a menace when it is hot during an outing",
     "enumeration": "6"
    },
-   "solution": "THREAT"
+   "solution": "THREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a menace",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 31,
+       "note": "during means in the course of, so one piece sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an outing",
+       "at": 38,
+       "gives": "TREAT",
+       "note": "a treat is a special trip or outing"
+      },
+      {
+       "words": "hot",
+       "at": 27,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on taps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Heat on a day trip is dangerous.",
+     "definitionFit": "A threat is a source of danger, a looming peril."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outing"
+    }
+   }
   }
  ]
 }
