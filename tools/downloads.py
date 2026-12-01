@@ -13,6 +13,7 @@ they stay on the media disk, under its "Gale crosswords" folder
 """
 import errno
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -99,6 +100,40 @@ def require_disk(path=None):
     writing into one that already exists calls this first."""
     if (path is None or on_media(path)) and disk_missing():
         raise MediaMissing(ROOT if path is None else path)
+
+
+LOCAL_SQLITE = Path.home() / ".cache" / "cryptic-teacher" / "share-sqlite"
+
+
+def local_sqlite_copy(src, name=None):
+    """A local-disk copy of a SQLite file kept on the media share, for SQLite to open.
+    SQLite is never opened on the share (its locking is unsafe over SMB); the share holds
+    the file as plain bytes only. The copy is refreshed (tmp file, atomic rename) when the
+    share's is newer. Returns None when `src` does not exist; a media disk that is not
+    there raises MediaMissing (or the share's own OSError, which media_down() defers)."""
+    src = Path(src)
+    if on_media(src) and disk_missing():
+        raise MediaMissing(src)
+    try:
+        want = src.stat()
+    except FileNotFoundError:
+        return None
+    dst = LOCAL_SQLITE / (name or src.name)
+    try:
+        have = dst.stat()
+        if have.st_mtime >= want.st_mtime and have.st_size == want.st_size:
+            return dst
+    except FileNotFoundError:
+        pass
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_name(dst.name + f".{os.getpid()}.tmp")
+    try:
+        shutil.copyfile(src, tmp)
+        os.utime(tmp, (want.st_atime, want.st_mtime))
+        os.replace(tmp, dst)
+    finally:
+        tmp.unlink(missing_ok=True)
+    return dst
 
 
 def deferrable(main, *args):

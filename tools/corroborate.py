@@ -79,7 +79,8 @@ GEORGEHO_URL = "https://cryptics.georgeho.org/data.db"
 # The version names the index's shape and title tables (GEORGEHO_SOURCES): a
 # table that learns a series bumps it, so no reader takes the old index for it.
 GEORGEHO_INDEX_VERSION = 2
-GEORGEHO_INDEX = DATA / "georgeho" / f"ours-v{GEORGEHO_INDEX_VERSION}.db"
+# Built on the local disk: SQLite is never opened on the media share (downloads.local_sqlite_copy).
+GEORGEHO_INDEX = downloads.LOCAL_SQLITE / "georgeho" / f"ours-v{GEORGEHO_INDEX_VERSION}.db"
 FIFTEENSQUARED_POSTS = DATA / "fifteensquared" / "posts"
 LEDGER = TOOLS / "data" / "corroboration_ledger.json"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -251,6 +252,7 @@ def light_key(clue_number, direction=None):
 
 def download_georgeho():
     """Fetch georgeho's database into GEORGEHO. ~200 MB, once."""
+    downloads.require_disk(GEORGEHO)
     GEORGEHO.parent.mkdir(parents=True, exist_ok=True)
     part = GEORGEHO.with_suffix(".part")
     req = urllib.request.Request(GEORGEHO_URL, headers={"User-Agent": UA})
@@ -268,17 +270,24 @@ GEORGEHO_SOURCES = {
 }
 
 
+def georgeho_local():
+    """data.db's local copy for SQLite (None before it is downloaded)."""
+    return downloads.local_sqlite_copy(GEORGEHO, "georgeho/data.db")
+
+
 def _georgeho_index():
-    if not GEORGEHO.exists():
+    local = georgeho_local()
+    if local is None:
         return None
     if (not GEORGEHO_INDEX.exists()
-            or GEORGEHO_INDEX.stat().st_mtime < GEORGEHO.stat().st_mtime):
+            or GEORGEHO_INDEX.stat().st_mtime < local.stat().st_mtime):
+        GEORGEHO_INDEX.parent.mkdir(parents=True, exist_ok=True)
         tmp = GEORGEHO_INDEX.with_suffix(".tmp")
         tmp.unlink(missing_ok=True)
         out = sqlite3.connect(tmp)
         out.execute("create table clue (pid text, source text, url text, name text, "
                     "clue_number text, clue text, answer text)")
-        src = sqlite3.connect(f"file:{GEORGEHO}?mode=ro", uri=True)
+        src = sqlite3.connect(f"file:{local}?mode=ro", uri=True)
         ids = {}
         marks = ",".join("?" * len(GEORGEHO_SOURCES))
         rows = src.execute("select source, source_url, puzzle_name, clue_number, clue, answer "

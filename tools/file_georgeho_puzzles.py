@@ -238,7 +238,7 @@ def write_records():
     CACHE.mkdir(parents=True, exist_ok=True)
     left = collections.Counter()
     recs, here = [], only_here()
-    src = sqlite3.connect(f"file:{corroborate.GEORGEHO}?mode=ro", uri=True)
+    src = sqlite3.connect(f"file:{corroborate.georgeho_local()}?mode=ro", uri=True)
     urls = {row[1] for rows in here.values() for row in rows}
     posted = dict(src.execute("select distinct source_url, puzzle_date from clues "
                               "where source = 'times_xwd_times'"))
