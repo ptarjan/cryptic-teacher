@@ -451,6 +451,23 @@ check("every fall name is a page the falls number", True, all(gm.fall_names()) a
 check("a fall page read before FALL_FIX is due", False,
       gm.read_done({"file": sorted(gm.fall_names())[0], "refused": gm.UNNUMBERED, "version": gm.VERSION, "numberFix": gm.NUMBER_FIX}))
 
+check("every misread name is a refused page the fix is for", True, all(gm.misread_names()) and len(gm.misread_names()) == len(json.loads(gm.MISREAD_FILE.read_text())))
+check("an UNCONFIRMED page read before MISREAD_FIX is due", False,
+      gm.read_done({"file": sorted(gm.misread_names())[0], "refused": gm.UNCONFIRMED, "seen": -141, "version": gm.VERSION, "numberFix": gm.NUMBER_FIX}))
+check("an UNCONFIRMED page of another file stays done", True,
+      gm.read_done({"file": "GALE_FP0.pdf", "refused": gm.UNCONFIRMED, "seen": -141, "version": gm.VERSION, "numberFix": gm.NUMBER_FIX}))
+_fn = gm.fall_number
+gm.fall_number = lambda day, anchors=None, listed=None: gm.week(day) - 111
+_day = D(1966, 1, 16)
+_page = lambda n: "MEPHISTO CROSSWORD No %d Across" % n
+check("a lone printed number far off the anchored offset is a misread: the anchors number the page", gm.week(_day) - 111,
+      gm.fall_checked(_day, _page(gm.week(_day) - 141)))
+check("a lone printed number one or two off the offset above it still refuses", None, gm.fall_checked(_day, _page(gm.week(_day) - 109)))
+check("two printed numbers that differ still refuse a far one", None,
+      gm.fall_checked(_day, _page(gm.week(_day) - 141) + " Solution to Mephisto " + str(gm.week(_day) - 150)))
+check("a printed number at the offset numbers the page", gm.week(_day) - 111, gm.fall_checked(_day, _page(gm.week(_day) - 111)))
+gm.fall_number = _fn
+
 _was = gm._page_read
 _calls = []
 

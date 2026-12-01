@@ -350,6 +350,26 @@ def bracket_number(day, anchors=None):
 #: Bumped when fall_number numbers pages: tools/data/mephisto_falls.json names the refused pages it now numbers,
 #: read again once (a committed list nothing writes: the pages fall_number gives a number with the fix on).
 FALL_FIX = 1
+#: Bumped when fall_checked numbers a page whose lone printed number is a misread far off its anchored offset (see
+#: fall_checked), and refused UNCONFIRMED/UNNUMBERED rows are read again when a run, bridge or anchors now number them:
+#: tools/data/mephisto_misread.json names those pages (a committed list nothing writes). The runFix/anchorFix/bridgeFix
+#: re-dues of read_done only ever looked at UNNUMBERED rows, so an UNCONFIRMED page inside a run grown later (1979-11-25,
+#: -180 printed at -180) was never read again.
+MISREAD_FIX = 1
+MISREAD_FILE = ROOT / "tools" / "data" / "mephisto_misread.json"
+_MISREAD = {}
+
+
+def misread_names():
+    """The bare GALE_*.pdf names whose number MISREAD_FIX gives (a committed list nothing writes)."""
+    if "names" not in _MISREAD:
+        try:
+            _MISREAD["names"] = frozenset(json.loads(MISREAD_FILE.read_text()))
+        except (OSError, ValueError):
+            _MISREAD["names"] = frozenset()
+    return _MISREAD["names"]
+
+
 FALL_FILE = ROOT / "tools" / "data" / "mephisto_falls.json"
 _FALL = {}
 
@@ -430,6 +450,12 @@ def fall_checked(day, text):
     o = n - week(day)
     seen = {m - week(day) for m in printed_numbers(text)}
     seen = {x for x in seen if RUN_RANGE[0] <= x <= RUN_RANGE[1]}
+    if len(seen) == 1 and all(abs(x - o) > RUN_AMBIGUOUS for x in seen):
+        # MISREAD_FIX: one lone printed number further than RUN_AMBIGUOUS from an offset the anchors either side hold
+        # (a rise, or a fall of weeks the list's missing Sundays do not allow) is no reading of this page's title: a
+        # misread digit ("1283" for 1233). The anchors number the page; a number near the offset (a title over last
+        # week's answers, a second printed number) or two printed numbers that differ still refuse it.
+        return n
     if seen and (not any(x - o in RUN_NEAR for x in seen) or any(abs(x - o) <= RUN_AMBIGUOUS and x - o not in RUN_NEAR for x in seen)):
         return None
     return n
@@ -913,6 +939,10 @@ def read_done(row, done=None):
         return False
     if row and row.get("fallFix", 0) < FALL_FIX and row.get("file") in fall_names():
         # Refused for want of a number the missing Sundays between two anchors give (FALL_FIX 1): only the pages it numbers.
+        return False
+    if row and row.get("misreadFix", 0) < MISREAD_FIX and row.get("file") in misread_names():
+        # Refused UNCONFIRMED with a lone printed number the anchors, a run or a bridge now settle (MISREAD_FIX 1): only
+        # the pages it numbers.
         return False
     if row and row.get("wideRefit", 0) < WIDE_REFIT and row.get("file") in wide_refit_names():
         # Refused "grid unread" with the lattice a cell or two off along the page (WIDE_REFIT 1): only the pages the fix reads.
@@ -4231,7 +4261,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE}, store), store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE}, store), store)
     print(json.dumps(verdict))
     return "read"
 
