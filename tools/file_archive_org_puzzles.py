@@ -32073,15 +32073,34 @@ def fix_reason(row):
     whether its scan stands or not, so a stale scan never sinks it to the
     whole-corpus rank."""
     # A fix registered in tools/reasons/ (fix_reasons.py): the newest fixes, asked first.
-    registered = fix_reasons.due(row)
-    if registered:
-        return registered
-    return specific_fix_reason(row)
+    global _SPECIFIC_ASKED
+    _SPECIFIC_ASKED = [row, None, False]  # the registry's blanket reasons each ask specific_fix_reason of this row
+    try:
+        registered = fix_reasons.due(row)
+        if registered:
+            return registered
+        return specific_fix_reason(row)
+    finally:
+        _SPECIFIC_ASKED = None
+
+
+#: [row, answer, answered] while fix_reason(row) runs: specific_fix_reason is a pure chain of the row, and some
+#: hundred registered reasons each ask it (a dozen helpers deep) of the same row, so it is worked out once per row.
+_SPECIFIC_ASKED = None
 
 
 def specific_fix_reason(row):
     """fix_reason's own chain, without the registry: the older, specific reasons. A registered any-year blanket
     reason defers to a row this makes due, so the specific reason (its text, its rank) keeps the row."""
+    asked = _SPECIFIC_ASKED
+    if asked is not None and asked[0] is row:
+        if not asked[2]:
+            asked[1], asked[2] = _specific_fix_reason(row), True
+        return asked[1]
+    return _specific_fix_reason(row)
+
+
+def _specific_fix_reason(row):
     # Named puzzles Paul asked be fixed from the source: first, whatever else the row is due for.
     if clue_garbled_due(row):
         return CLUE_GARBLED
