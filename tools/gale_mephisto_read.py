@@ -1022,6 +1022,11 @@ def read_done(row, done=None):
             and len(row.get("blank") or ()) >= 2 and "no clue read for it" in (row.get("why") or {}).values():
         # Read with the wrapped lists' right column cut at the grid's top, its first Across clues above it lost (RISE_FIX 1).
         return False
+    if row and row.get("windowFix", 0) < WINDOW and row.get("version") == VERSION and not row.get("whole") \
+            and not row.get("refused") and not row.get("failed") and row.get("file") in window_names():
+        # Read before a page whose lists parsed to under half its lights' clues was tried with the lists looked for over
+        # the whole page outside the grid (WINDOW 1): only the pages named in tools/data/mephisto_window.json.
+        return False
     if printed_due(row):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX 1)
     return bool(row) and row.get("version") == VERSION and not (
@@ -4129,6 +4134,16 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
             lengths = {f"{k}-{d}": len(cells) for (k, d), cells in aj.rg.light_cells(g).items()}
             _LAY["lengths"] = lengths
             read, laid = gl.times_read(blocks, lengths)
+    if WINDOW and laid is not None and "window" not in _OFF and read.get("clues", 0) * WINDOW_SHARE < len(lengths):
+        # WINDOW: the lists parsed to fewer clues than half the grid's lights (a cut that took one column or a stretch of the
+        # lists): the page is tried with the lists read from the whole page outside the grid (see window_cut).
+        _TRIED.add("window")
+        if "window" in _ON or WINDOW_ALL:
+            wide = gl.times_block(img, key, window_cut(img, found["box"]), words)
+            if wide:
+                read2, laid2 = gl.times_read([wide], lengths)
+                if laid2 is not None and read2.get("clues", 0) > read.get("clues", 0):
+                    blocks, block, read, laid = [wide], wide, read2, laid2
     if fitted:
         verdict["barsFitted"] = True
     verdict.update({k: v for k, v in read.items() if k in ("agreed", "clues", "refused")})
@@ -4198,6 +4213,39 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
             f"{e['number']}-{e['direction']}: suspect" for e in puzzle["entries"]
             if fa.suspect((e.get("clue") or {}).get("text", ""), printed=(e.get("clue") or {}).get("asPrinted") or ())]
     return verdict, puzzle
+
+
+#: WINDOW 1: a page whose lists parsed to fewer clues than half its grid's lights (r348: 113 of the 115 pages left 4+ blank
+#: "no clue read for it" had under half their lights' clues parsed: the cut took one column or a stretch of the lists) is
+#: read again with the lists looked for over the whole page outside the grid (window_cut), the Listener's own
+#: heading/number-column finder (gale_listener.read_page) choosing the lists; page_read's trial keeps the read only when it
+#: leaves fewer lights blank. The rule is the page's measured clue count against its lights, not a paper or a year; any
+#: reader that shares this code path gets it. tools/data/mephisto_window.json names the pages whose ledger rows meet it
+#: (version 5, not whole, 4+ blank, clues x 2 < lights, "no clue read for it") to be read once.
+WINDOW = 1
+WINDOW_SHARE = 2
+WINDOW_FILE = ROOT / "tools" / "data" / "mephisto_window.json"
+_WINDOW_NAMES = None
+#: Set in a hand run to try the window on every page the rule measures.
+WINDOW_ALL = False
+
+
+def window_names():
+    """The bare GALE_*.pdf names whose read WINDOW changes (a committed list nothing writes)."""
+    global _WINDOW_NAMES
+    if _WINDOW_NAMES is None:
+        try:
+            _WINDOW_NAMES = frozenset(json.loads(WINDOW_FILE.read_text()))
+        except (OSError, ValueError):
+            _WINDOW_NAMES = frozenset()
+    return _WINDOW_NAMES
+
+
+def window_cut(img, box):
+    """(box, masks) of the whole page with the grid at `box` masked white: the lists wherever they stand (under, beside or
+    above the grid, in any number of columns). Needs no edition dir."""
+    x0, y0, x1, y1 = box
+    return (0, 0, img.width, img.height), [(x0 - 2, y0 - 2, x1 + 2, y1 + 2)]
 
 
 #: KEEP_BEST 1: a page's row is replaced by a read only when that read leaves no more lights blank than the best earlier
@@ -4293,7 +4341,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "printedFix": PRINTED_FIX}, store), store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "printedFix": PRINTED_FIX, "windowFix": WINDOW}, store), store)
     print(json.dumps(verdict))
     return "read"
 

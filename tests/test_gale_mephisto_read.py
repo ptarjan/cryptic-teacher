@@ -618,5 +618,14 @@ check("a page with a blank light is not due", False, gm.printed_due({**_pf, "bla
 check("a page whose fault is a bracket alone is not due", False, gm.printed_due({**_pf, "unfit": [["8-down", "holds a bracket it never pairs: 'x)'"]]}))
 check("a whole page is not due", False, gm.printed_due({**_pf, "whole": True}))
 
+# WINDOW: a page whose lists parsed to under half its lights' clues is tried with the lists read over the page outside the grid
+_wn = sorted(gm.window_names())
+_wr = {"file": _wn[0] if _wn else "x", "version": gm.VERSION, "whole": False, "lights": 36, "clues": 7, "blank": ["1-across"] * 4}
+check("every window name is a page the stamp rereads", True, len(_wn) == len(json.loads(gm.WINDOW_FILE.read_text())) and bool(_wn))
+check("a named page read before WINDOW is due", True, bool(_wn) and not gm.read_done(_wr))
+check("a named page stamped windowFix is done", True, bool(_wn) and bool(gm.read_done({**_wr, "windowFix": gm.WINDOW})))
+check("an unnamed page is no more due than a stamped one", bool(gm.read_done({**_wr, "windowFix": gm.WINDOW})), bool(gm.read_done({**_wr, "file": "GALE_FP0.pdf"})))
+check("the window masks the grid and takes the whole page", ((0, 0, 300, 400), [(8, 18, 102, 122)]), gm.window_cut(_Image.new("L", (300, 400)), (10, 20, 100, 120)))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
