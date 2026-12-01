@@ -310,3 +310,13 @@ gj._VLM_ALL_NAMES = None
 
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
+
+
+# --- CRYPTIC_HEADS_FIX: a page refused as the Concise's is read again once, if its file is on the committed list
+gj._CRYPTIC_HEADS_NAMES = frozenset({"x.pdf"})
+row = {"file": "x.pdf", "version": gj.VERSION, "refused": gj.CONCISE_REFUSAL}
+check("concise-refused, listed, unstamped: due", False, gj.read_done(row))
+check("stamped, it is done", True, gj.read_done({**row, "headsFix": gj.CRYPTIC_HEADS_FIX}))
+check("unlisted, it is done", True, gj.read_done({**row, "file": "y.pdf"}))
+gj._CRYPTIC_HEADS_NAMES = None
+check("committed list holds the 2004 pages", True, "GALE_IF0502876881.pdf" in gj.cryptic_heads_names())
