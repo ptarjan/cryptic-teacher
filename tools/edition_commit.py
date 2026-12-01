@@ -107,7 +107,8 @@ def strayed(puzzle, spaces=True):
     import punctuation
     from groups import entry_id
     return {entry_id(e) for e in puzzle.get("entries") or ()
-            if ocr_clues.stray((e.get("clue") or {}).get("text") or "")} | (
+            if any(raw not in (e.get("asPrinted") or (e.get("clue") or {}).get("asPrinted") or ())
+                   for raw, _ in ocr_clues.stray((e.get("clue") or {}).get("text") or ""))} | (
                 spaced(puzzle) | punctuation.faulted(puzzle) if spaces else set())
 
 

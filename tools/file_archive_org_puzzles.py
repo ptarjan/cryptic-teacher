@@ -19565,6 +19565,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         # print alike is the print's own ("ignis"): filed as its asPrinted.
         alike = {lid: got for lid, (t, _, _) in laid.items() if t and lid not in blank and (
             got := ocr_clues.printed_alike(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)])
+            + held_strays(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)])
             or (name_held(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)]) if lid in spaced else []))}
         laid, blank = unfit_blanked(laid, blank, lengths, alike)
         alike = {lid: got for lid, got in alike.items() if lid not in blank}
@@ -22260,6 +22261,42 @@ def tail_cut(laid, lengths):
     return out
 
 
+def held_strays(text, readings):
+    """The lone small letters of `text` that ocr_clues.strays flags and every reading that has the clue (two
+    at least) prints as the same token between the same two words (STRAY_HELD). A reader's speck stands at
+    a clue's edge (a column rule, a margin mark) or differs from reader to reader; a letter two readers set
+    alike inside the clue, with the same words on either side and the same stop or bracket on it, is the
+    print's own ("(b)", "e." , "a plan x if", a letter of the setter's algebra). Any paper."""
+    own = [r.split() for r in readings if r]
+    if len(own) < 2:
+        return []
+    raw = (text or "").split()
+    edge = ocr_clues.EDGE
+
+    def key(ws, i):
+        return tuple(w.strip(edge).lower() for w in (ws[i - 1], ws[i + 1])) + (ws[i],)
+    out = []
+    for k, why in ocr_clues.strays(text):
+        if why != "a stray letter" or not 0 < k < len(raw) - 1:
+            continue
+        want = key(raw, k)
+        if all(any(0 < i < len(ws) - 1 and key(ws, i) == want for i in range(len(ws))) for ws in own):
+            out.append(raw[k])
+    return out
+
+
+def unfit_held(text, enum, cells, printed=()):
+    """ocr_clues.unfit(), except that a lone letter the clue's `printed` tokens hold (held_strays) is no stray:
+    the clue's other flags, its count and its bleeding still refuse it."""
+    why = ocr_clues.unfit(text, enum, cells, printed)
+    if not why or not printed or not why.endswith(": a stray letter"):
+        return why
+    if why := ocr_clues.fault(text, enum, cells, printed):
+        return why
+    odd = [(raw, w) for raw, w in ocr_clues.suspect(text, printed=printed) if not (w == "a stray letter" and raw in printed)]
+    return f"{odd[0][0]!r}: {odd[0][1]}" if odd else None
+
+
 def unfit_blanked(laid, blank, lengths, printed=None):
     """(laid, blank) with each clue complete() would refuse filed blank and
     why in `blank`, so a puzzle with an empty `blank` is complete: a clue
@@ -22276,8 +22313,8 @@ def unfit_blanked(laid, blank, lengths, printed=None):
             blank.setdefault(lid, "no reading laid a clue on it")
     for lid, (text, enum, group) in list(laid.items()):
         cells = sum(lengths.get(i, 0) for i in group or [lid])
-        why = ocr_clues.unfit(text, enum, cells, printed.get(lid, ()))
-        if (cut := ocr_clues.footer_laid(text, cells)) and not ocr_clues.unfit(cut[0], cut[1], cells, printed.get(lid, ())):
+        why = unfit_held(text, enum, cells, printed.get(lid, ()))
+        if (cut := ocr_clues.footer_laid(text, cells)) and not unfit_held(cut[0], cut[1], cells, printed.get(lid, ())):
             # The solution-box footer the vote laid with the last clue, cut at its count: no
             # blank, so no pick is asked of the VLM for it. Cut too when unfit() passes the
             # text ("being sticky (5) 22,926 Solutic", no count laid: Gale 2005-03-17's 28
@@ -22309,18 +22346,21 @@ def shared_printed(laid, blank, read, parse):
             continue
         sus = ocr_clues.suspect(text)
         worded = any(why == "not a word" for _, why in sus)
+        theirs = [r for r, _ in ocr_clues.readings_for(read, lid, parse)]
+        # A lone letter every reading sets between the same words is the print's (STRAY_HELD).
+        if held := held_strays(text, theirs):
+            printed[lid] = held
         # A mark the print sets inside a word ("(under)world", "kissin'-cousin": ocr_clues.marked_word,
         # MARKED_WORD) is held as the print's the same way.
         if not worded and not any(why == "a stray mark inside a word" and ocr_clues.marked_word(raw)
                                   for raw, why in sus):
             continue
-        theirs = [r for r, _ in ocr_clues.readings_for(read, lid, parse)]
         apart = ocr_clues.run_apart(text, [t for t in theirs if t]) if worded else text
         if apart != text:
             laid[lid] = (apart, enum, group)
             text = apart
         if got := ocr_clues.printed_alike(text, theirs, every=True):
-            printed[lid] = got
+            printed[lid] = got + printed.get(lid, [])
     return laid, printed
 
 
