@@ -6103,7 +6103,37 @@ def linked_tail_numbers(text, tails):
     return rest
 
 
-def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False):
+#: GAPPED_ALIGN is on only inside _read_page's retry (see there).
+GAPPED_NOW = [False]
+
+
+def gapped_align(enums, lengths):
+    """The indices into `lengths` (light lengths, in list order) that clues with count readings `enums` (one list per
+    clue, in list order) take, when exactly one order-keeping choice of that many lights gives each clue a light one of
+    its counts fills; else None (no choice, or several: the counts alone do not say which light a clue is)."""
+    k, m = len(enums), len(lengths)
+    if not k or m <= k or any(not e for e in enums):
+        return None
+    ok = [[any(ftp.count(e) == lengths[i] for e in enums[j]) for i in range(m)] for j in range(k)]
+    # ways[j][i]: choices that lay clues j.. on lights i.. (clue j on a light >= i)
+    ways = [[0] * (m + 1) for _ in range(k + 1)]
+    for i in range(m + 1):
+        ways[k][i] = 1
+    for j in range(k - 1, -1, -1):
+        for i in range(m - 1, -1, -1):
+            ways[j][i] = ways[j][i + 1] + (ways[j + 1][i + 1] if ok[j][i] else 0)
+    if ways[0][0] != 1:
+        return None
+    pick, i = [], 0
+    for j in range(k):
+        while not (ok[j][i] and ways[j + 1][i + 1]):
+            i += 1
+        pick.append(i)
+        i += 1
+    return pick
+
+
+def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=False):
     """({light: (text, enumeration, group)}, [clues not laid]): each clue laid
     alone on the light its number names in its list's direction, when its
     number reads one way that names a light not yet taken and one of its
@@ -6216,6 +6246,20 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False):
                         out[ids[0]] = (text, fit[0], ids)
                         for tail in ids[1:]:
                             out[tail] = (f"See {ns[0]}", None, None)
+                continue
+            if free is None and gapped and not plain:
+                # GAPPED_ALIGN: more free lights than numberless clues (a clue lost whole between two laid
+                # neighbours): the clues take the free lights in order when exactly one order-keeping choice of
+                # lights gives every clue a light its count fills (gapped_align); more than one is no answer.
+                for every in (False, True):
+                    cand = sorted(n for (n, d) in lights if d == direction and lo < n < hi
+                                  and f"{n}-{d}" not in out and (f"{n}-{d}" not in taken or every))
+                    pick = gapped_align([clues[j]["enums"] for j in between], [len(lights[(n, direction)]) for n in cand])
+                    if pick:
+                        for j, i in zip(between, pick):
+                            n = cand[i]
+                            out[f"{n}-{direction}"] = (clues[j]["text"], next(e for e in clues[j]["enums"] if ftp.count(e) == len(lights[(n, direction)])), None)
+                        break
                 continue
             if free is None:
                 continue
@@ -12103,6 +12147,9 @@ def leaked_laid(read, laid, blank, parse):
     return laid, blank
 
 
+SEE_MANY = True
+
+
 def see_readings(read, lid, parse, lengths):
     """The "See N" texts ("See 5") the readings print for the light `lid`: each reading whose
     clue for it is only a cross-reference to another numbered light of the grid."""
@@ -12111,8 +12158,10 @@ def see_readings(read, lid, parse, lengths):
     for t in read.values():
         parsed, _ = parse(t) if t.strip() else (None, None)
         for c in (parsed or {}).get(direction, []):
-            if c["tokens"] and int(n) in c["tokens"][0]:
-                if (c["see"] is not None and len(c["tokens"]) == 1 and c["see"] != int(n)
+            # A "See N" clue naming several lights ("18 21 See 3") is that cross-reference on each of them
+            # (SEE_MANY): the light's number may be any of its tokens.
+            if c["tokens"] and (int(n) in c["tokens"][0] or (c["see"] is not None and any(int(n) in t for t in c["tokens"]))):
+                if (c["see"] is not None and (len(c["tokens"]) == 1 or SEE_MANY) and c["see"] != int(n)
                         and any(f"{c['see']}-{d}" in lengths for d in ("across", "down"))):
                     out.append(f"See {c['see']}")
                 break
@@ -15897,8 +15946,28 @@ VLM_WINDOWS = int(os.environ.get("CT_VLM_WINDOWS") or 3)
 def read_page(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     """read_puzzle's one read (_read_best), the chosen window's lights no reading laid then filled by the
     linked-clue mends (linked_read)."""
+    waiting = vlm.unanswered()
     verdict, puzzle = _read_best(d, found, hit, solutions, vlm_for, first, dead)
-    return linked_read(d, found, hit, solutions, verdict, puzzle)
+    mid = (verdict, puzzle)
+    verdict, puzzle = linked_read(d, found, hit, solutions, verdict, puzzle)
+
+    def gaps(v):
+        return sum(str(w).startswith("no reading laid a clue on it") for w in (v.get("blank") or {}).values())
+    if gaps(verdict) and vlm.unanswered() == waiting and not mid[0].get("_deferred"):
+        # GAPPED_ALIGN: the read again with lay_loose laying a numberless clue run on the lights its counts fit when
+        # only one order-keeping choice fits; kept only when it leaves fewer blanks than this read (a page that reads
+        # whole is never read twice, and the retry cannot leave a page worse).
+        GAPPED_NOW[0] = True
+        try:
+            v, p = _read_best(d, found, hit, solutions, vlm_for, first, dead)
+            v, p = linked_read(d, found, hit, solutions, v, p)
+        finally:
+            GAPPED_NOW[0] = False
+        if vlm.unanswered() == waiting and (p is not None or puzzle is None) \
+                and len(v.get("blank") or {}) < len(verdict.get("blank") or {}):
+            v["gappedAlign"] = True
+            verdict, puzzle = v, p
+    return verdict, puzzle
 
 
 def verdict_refused_blank(verdict, puzzle):
@@ -18868,7 +18937,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             # laid by number.
             by_number = set(loose)
             for o, p in group:
-                for lid, v in lay_loose(p, g, by_number, plain=plain, fits_alone=numberless_fit_on(paper, d))[0].items():
+                for lid, v in lay_loose(p, g, by_number, plain=plain, fits_alone=numberless_fit_on(paper, d), gapped=GAPPED_NOW[0])[0].items():
                     if lid not in loose:
                         loose[lid], src[lid] = v, o
         verdict["looseLaid"] = len(loose)
