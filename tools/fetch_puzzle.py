@@ -4485,6 +4485,13 @@ def main(argv):
               f" ({time.monotonic() - t0:.1f}s)")
         return 0
     if argv[0] == "--reindex-changed":
+        if not (puzzle_paths.PUZZLE_DIR / "index.json").exists():
+            # No local index: a full local scan is refused on this machine,
+            # so take the deploy's (which falls back to reindex_changed itself).
+            line = reindex_from_deploy_once()
+            print(line)
+            log_rebuild(argv[0], line)
+            return 0
         rebuilt = reindex_changed()
         line = "no index: full reindex" if rebuilt is None else f"re-read {rebuilt} changed puzzle file(s)"
         print(line)

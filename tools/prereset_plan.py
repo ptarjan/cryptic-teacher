@@ -3169,7 +3169,11 @@ def print_backlog(annotate_blocked, solve_blocked):
     import scan_queue
     began = time.time()
     prune_redo_list()
-    index = json.loads(INDEX.read_text(encoding="utf-8"))
+    try:
+        index = json.loads(INDEX.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise SystemExit(f"prereset_plan: {INDEX} is missing; run "
+                         "python3 tools/fetch_puzzle.py --reindex-from-deploy")
     _progress(f"index read, {len(index['puzzles'])} rows", began)
     rereads ={r["id"] for r in scan_queue.open_requests()}
     if rereads:

@@ -1807,7 +1807,12 @@ if [ -z "$REEXEC_STATE" ]; then
 # Incremental: only the files changed since the index was written (a full
 # reindex when it is missing). The final one below starts from the deploy's.
 echo "pre-wave: bringing the index up to date ($(date '+%H:%M'))"
-python3 tools/fetch_puzzle.py --reindex-changed >/dev/null
+# A fresh machine has no index and --reindex-changed refuses a local full scan:
+# fall back to the deploy's. Its stderr stays in the log.
+if [ ! -f puzzles/index.json ] || ! python3 tools/fetch_puzzle.py --reindex-changed >/dev/null; then
+  echo "pre-wave: --reindex-changed did not leave an index; trying --reindex-from-deploy"
+  python3 tools/fetch_puzzle.py --reindex-from-deploy >/dev/null || echo "pre-wave: --reindex-from-deploy failed" >&2
+fi
 
 # Top the queue up from the archives before reading it. A window spent with
 # nothing left to annotate wastes exactly as much as a window that stops early,

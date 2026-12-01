@@ -64,7 +64,11 @@ WINDOW_DAYS = 60
 
 def annotated_ids():
     """Every puzzle id that is already annotated, however it got that way."""
-    idx = json.load(open("puzzles/index.json"))["puzzles"]
+    try:
+        idx = json.load(open("puzzles/index.json"))["puzzles"]
+    except FileNotFoundError:
+        raise SystemExit("extend_archive: puzzles/index.json is missing; run "
+                         "python3 tools/fetch_puzzle.py --reindex-from-deploy")
     live = {p["id"] for p in idx if p.get("hasSolutions")}
     flagged = {p["id"] for p in idx if p["annotated"]}
     _, done = events(live, flagged)
