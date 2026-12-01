@@ -8213,7 +8213,7 @@ def ft_tolerant_titled(d, found):
 #: looked over for a clue block with no title (clue_dated_titled), numbered by its date or not: its CLUE_DATED rescan is done.
 CLUE_DATED_READ = "clueDatedRead"
 #: The papers whose number runs one an issue (six a week), the number a date implies when its filed neighbours run unbroken.
-CLUE_DATED_PAPERS = (FT, GUARDIAN, TELEGRAPH)
+CLUE_DATED_PAPERS = ("ft", "guardian", "telegraph")
 #: A clue block: at least this many enumerations in a leaf's text (the page detector's own measure), a lone ACROSS and a lone DOWN line,
 #: and clues running (median) this many words or more before their enumeration: a cryptic's surface runs to a sentence, a Quick's or
 #: Concise's to two or three words (market tables print enumerations too, but never ACROSS and DOWN).
@@ -8248,7 +8248,7 @@ def clue_dated_titled(d, found):
     would move."""
     paper = paper_of(d)
     if found.get("failed") or any(not p.get("fromSolutions") for p in found.get("puzzles") or ()) \
-            or paper not in CLUE_DATED_PAPERS or not str(found.get("item", "")).startswith(
+            or paper.key not in CLUE_DATED_PAPERS or not str(found.get("item", "")).startswith(
                 ("FinancialTimes", "TheGuardian", "TheDailyTelegraph")):
         return found
     try:

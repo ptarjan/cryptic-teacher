@@ -14,20 +14,24 @@ Rule (general, every archive.org daily numbered one an issue: FT, Guardian, Tele
 (a lone ACROSS and a lone DOWN line, 12+ enumerations, clues of median 4+ words, no Christmas/Quick/Concise heading) on a page no
 reader titled is numbered by its date (implied: the filed neighbours either side run unbroken), within the paper's slack, filed for
 no other day. Read once after the scan, kept only when it finds a puzzle (the page had none; filed pages cannot get worse).
-Due: an archive.org FT/Guardian/Telegraph row (Monday-Saturday) with no verdict, a stored scan (not failed) holding no puzzle, not
+Due (only the 42 editions of tools/data/clue_dated.json, where clue_block found exactly one block in the cached text): an archive.org FT/Guardian/Telegraph row (Monday-Saturday) with no verdict, a stored scan (not failed) holding no puzzle, not
 yet stamped clueDatedRead, a current key, read before REREAD, no specific fix due."""
 import datetime
+import json
 from pathlib import Path
 
 from fix_reasons import Reason
 
 TEXT = "archive.org FT, Guardian or Telegraph page with no title, its one clue block numbered by its date since"
 REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+LISTED = frozenset(json.loads((Path(__file__).resolve().parents[1] / "data" / "clue_dated.json").read_text()))  # editions clue_block found one block in (r350, cached text)
 
 
 def rescan(row):
     import file_archive_org_puzzles as fa
     scan = (row or {}).get("scan") or {}
+    if str((row or {}).get("edition") or "") not in LISTED:
+        return False
     rel = str((row or {}).get("edition") or "")
     if not (str(scan.get("item", "")).startswith(("FinancialTimes", "TheGuardian", "TheDailyTelegraph")) and "inputs" in row
             and not row.get("verdicts") and not scan.get("failed") and not scan.get("puzzles")
@@ -39,7 +43,7 @@ def rescan(row):
     except ValueError:
         return False
     paper = fa.paper_of(Path(rel))
-    return paper in fa.CLUE_DATED_PAPERS and row.get("scanKey") in fa.current_keys(paper) \
+    return paper.key in fa.CLUE_DATED_PAPERS and row.get("scanKey") in fa.current_keys(paper) \
         and fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD))
 
 
