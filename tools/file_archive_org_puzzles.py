@@ -18758,13 +18758,13 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     # it as read (backsolve: no scan grid stands, picks or screens).
     backsolve = False
     # A Gale Telegraph grid under its clues too small for grid_shaped but a square lattice (LATTICE_UNDER).
-    whole = lattice_whole(img, gbox) if paper.key == "galetelegraph" and paper.clues_above and side == "below" \
+    whole = lattice_whole(img, gbox) if paper.clues_above and side == "below" \
         and gbox is not None and not shaped_on(img, gbox) else None
     if whole is not None:
         gbox = whole
         gw, gh = gbox[2] - gbox[0], gbox[3] - gbox[1]
         verdict["gridBox"] = "under its clues, the whole grid ink"
-    elif paper.key == "galetelegraph" and paper.clues_above and gbox is not None and side == "below" \
+    elif paper.clues_above and gbox is not None and side == "below" \
             and not shaped_on(img, gbox) and lattice_square(img, gbox):
         verdict["gridBox"] = "under its clues, a small square lattice"
     elif side is None or not (wide_shaped(hit["box"]) if paper.key in GRID_RIGHT else loose_shaped if paper.key == "galeindependent"
@@ -18801,10 +18801,10 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             # SUNDAY_NEAR: only a page refused here, so no page that reads is moved.
             near = sunday_near_grid(img, hit["box"], f"{d.name}_{n}", paper) if paper.key == "galesundaytimes" else None
             # LATTICE_HOLD: only a page refused here, so no page that reads is moved.
-            held = lattice_holding(img, gbox) if near is None and paper.key == "galetelegraph" and paper.clues_above \
-                and side == "below" else None
-            # FT_LATTICE: only a page refused here, so no page that reads is moved: the ruled lattice block beside the title.
-            ruled = lattice_near_title(img, hit["box"]) if near is None and held is None and paper.key == "galeft" else None
+            held = lattice_holding(img, gbox) if near is None and paper.clues_above and side == "below" else None
+            # LATTICE_ANY (was FT_LATTICE, galeft only): only a page refused here, so no page that reads is moved: the ruled
+            # lattice block where locate_grid looks for the title's grid, on every paper that sets its clues beside or under it.
+            ruled = lattice_near_title(img, hit["box"]) if near is None and held is None and not paper.clues_above else None
             # LATTICE_WIDEST: only a page refused here, so no page that reads is moved.
             widest = lattice_widest(img) if near is None and held is None and paper.clues_above and side == "below" else None
             if near is None and held is None and ruled is None and widest is None:
