@@ -3783,7 +3783,11 @@ def low_trial_names():
 def trial_floor(name):
     """How many blank lights a page needs for the trial reads: 1 for a page LOW_TRIAL changes (or every page in a
     hand run), else TRIAL_FLOOR."""
-    return 1 if LOW_TRIAL and (LOW_TRIAL_ALL or name in low_trial_names()) else TRIAL_FLOOR
+    if LOW_TRIAL and (LOW_TRIAL_ALL or name in low_trial_names()):
+        return 1
+    # A page re-due for RENUMBER (tools/data/mephisto_renumber.json) is tried from its first blank light too: its row laid
+    # more clues than the lights it filled, so a run of clues sits under ids the grid lacks whatever the blank count.
+    return 1 if RENUMBER and name in renumber_names() else TRIAL_FLOOR
 
 
 def page_read(path, store=STORE, asker=None, _grid=None):
