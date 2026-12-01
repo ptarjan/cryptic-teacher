@@ -17,7 +17,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "Gale page with a light blank for a word run into the next over a mark, read since with the clean reader's word gaps"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T06:01:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 WHY = re.compile(r"'.+': (?:a stray mark inside a word|a digit inside a word|not a word)$", re.S)
 
 

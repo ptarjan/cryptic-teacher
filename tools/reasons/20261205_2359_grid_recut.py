@@ -13,7 +13,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "Gale page refused no reading parses, every reading off its grid, the lattice's other light and block splits read against the clue counts since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T06:01:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
