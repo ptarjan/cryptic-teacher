@@ -21,7 +21,7 @@ tele_loose_titled, which would title it off the cached reads: scanned again, the
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page with no title found, the solution heading every reader prints titling it since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T14:35:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def rescan(row):
