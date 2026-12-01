@@ -1,13 +1,13 @@
 {
  "_why": "Our annotations against the blogs' marked facts (tools/blog_compare.py). Rates are disagreements per clue where both sides mark that fact; `due` is each puzzle's clues still disagreeing, unfiled in blog_disagree, which tools/prereset_backfill.sh re-checks. A disagreement is a prompt to check, not an overwrite.",
  "coverage": {
-  "blog_hinted_clues": 10348,
+  "blog_hinted_clues": 10429,
   "blog_hinted_partial_puzzles": 178,
-  "blog_hinted_puzzles": 441,
-  "blog_marked_clues": 10212,
+  "blog_hinted_puzzles": 444,
+  "blog_marked_clues": 10292,
   "clues": 2978885,
   "puzzles": 99062,
-  "unhinted_clues": 1139535,
+  "unhinted_clues": 1139534,
   "unhinted_puzzles": 36508
  },
  "summary": {
@@ -86,7 +86,7 @@
   "independent": {
    "blocks_compared": 71377,
    "blocks_kept": 82,
-   "clues": 115147,
+   "clues": 115148,
    "definition_compared": 93508,
    "definition_kept": 182,
    "type_compared": 63558,
@@ -177,12 +177,12 @@
    "type_rate": 0.0
   },
   "times": {
-   "blocks_compared": 57236,
+   "blocks_compared": 57250,
    "blocks_kept": 48,
-   "clues": 93700,
-   "definition_compared": 91662,
+   "clues": 93730,
+   "definition_compared": 91692,
    "definition_kept": 111,
-   "type_compared": 54641,
+   "type_compared": 54660,
    "type_kept": 252,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -191,7 +191,7 @@
   "timesclub": {
    "blocks_compared": 2779,
    "blocks_kept": 2,
-   "clues": 3894,
+   "clues": 3895,
    "definition_compared": 3785,
    "definition_kept": 2,
    "type_compared": 1521,
@@ -213,12 +213,13 @@
    "type_rate": 0.0
   },
   "timesquick": {
-   "blocks_compared": 49196,
+   "blocks_compared": 49214,
    "blocks_kept": 25,
-   "clues": 73708,
-   "definition_compared": 72732,
+   "clues": 73732,
+   "definition_compared": 72756,
    "definition_kept": 47,
-   "type_compared": 48735,
+   "type_compared": 48752,
+   "type_disagree": 1,
    "type_kept": 231,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -249,18 +250,36 @@
    "type_rate": 0.0
   },
   "ALL": {
-   "blocks_compared": 530368,
+   "blocks_compared": 530400,
    "blocks_kept": 521,
-   "clues": 944826,
-   "definition_compared": 836554,
+   "clues": 944882,
+   "definition_compared": 836608,
    "definition_kept": 1035,
-   "type_compared": 484011,
+   "type_compared": 484047,
+   "type_disagree": 1,
    "type_kept": 3450,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.0
   }
  },
- "examples": {},
- "due": {}
+ "examples": {
+  "type": [
+   {
+    "puzzle": "timesquick-3472",
+    "entry": "11-across",
+    "clue": "Willing chaps initially add barley into beer",
+    "answer": "AMENABLE",
+    "warning": "typed 'letter selection + charade + container', but Times for the Times parses it as 'double definition' (https://timesforthetimes.co.uk/quick-cryptic-3472-by-trelawney). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   }
+  ]
+ },
+ "due": {
+  "timesquick-3472": [
+   [
+    "11-across",
+    "type"
+   ]
+  ]
+ }
 }
