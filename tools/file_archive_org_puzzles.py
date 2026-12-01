@@ -18655,7 +18655,12 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     # own width), the title right of it, the clue lists in narrow columns UNDER the grid: the layout's window is the columns left of
     # the grid (x 0-255 of 1974-12-17, no print there) or right of it (an advert, none found). Any page whose grid stands left of its
     # title and whose layout found no columns right of it also reads the columns under the grid, after the layout's.
-    if alts is not None and kind is None and side == "left" and paper.key == "galeft" and not right and not paper.four and not third:
+    # INDY_UNDER_LEFT (r340): the same window for a Gale Independent page whose grid stands left of a wide headline with its two clue
+    # columns UNDER the grid (ACROSS over DOWN stacked in the first, DOWN on in the second; 1994-02-17: grid x 202-920, columns from
+    # x 187 and 593, the "Yesterday's solution" box and an article right of x 1000): the layout reads the strip left of the grid (no
+    # print there). Tried after the layout's and the other windows' reads are poor, kept only if _read_best scores it better.
+    if alts is not None and kind is None and side == "left" and paper.key in ("galeft", "galeindependent") and not right \
+            and not paper.four and not third:
         alts.append(("underleft", None))
     # The page the layout above did not take (the other years', or a title narrower than INDY_SIDE_RIGHT's): its clue columns
     # right of the grid, read as the window after the layout's (the page's evidence its title standing right of the grid), kept
