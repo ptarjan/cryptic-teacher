@@ -1027,7 +1027,7 @@ def read_done(row, done=None):
         # Read before a page whose lists parsed to under half its lights' clues was tried with the lists looked for over
         # the whole page outside the grid (WINDOW 1): only the pages named in tools/data/mephisto_window.json.
         return False
-    if row and row.get("windowRead", 0) < WINDOW_READ and row.get("refused") == "no reading parses" and not row.get("failed"):
+    if row and row.get("windowRead", 0) < WINDOW_READ and __import__("gale_jumbo_read").window_refused(row.get("refused")) and not row.get("failed"):
         # Refused "no reading parses" before the lists were looked for over the whole page outside the grid (WINDOW_READ 1;
         # gale_jumbo_read.window_retry, shared with the Jumbo and TLS readers).
         return False

@@ -321,6 +321,11 @@ row = {"file": "x.pdf", "version": gj.VERSION, "refused": "no reading parses"}
 check("refused no parse: due", False, gj.read_done(row))
 check("stamped, it is done", True, gj.read_done({**row, "windowRead": gj.WINDOW_READ}))
 check("another refusal is not this stamp's", True, gj.read_done({**row, "refused": "no grid on the page"}))
+# r351: the refusal "no clue list on the page" (with or without a "see page" tail) takes the same window
+nolist = {"file": "x.pdf", "version": gj.VERSION, "refused": "no clue list on the page"}
+check("refused no clue list: due", False, gj.read_done(nolist))
+check("refused no clue list, see page tail: due", False, gj.read_done({**nolist, "refused": "no clue list on the page (see page 4)"}))
+check("no clue list stamped, it is done", True, gj.read_done({**nolist, "windowRead": gj.WINDOW_READ}))
 check("a laid reading is left as it stands", ({"clues": 3}, {"1-across": 1}, None),
       gj.window_retry(None, None, None, (0, 0, 1, 1), {}, {"clues": 3}, {"1-across": 1}))
 check("whole-page cut masks the grid", ((0, 0, 100, 200), [(8, 18, 32, 42)]),

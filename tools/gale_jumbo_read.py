@@ -183,11 +183,22 @@ def resume_due(row):
 #: "no reading parses" (Mephisto, Jumbo, TLS) takes it. Due: a row refused "no reading parses" not yet read with it.
 WINDOW_READ = 1
 NO_PARSE_REFUSAL = "no reading parses"
+#: r351 (Mephisto "no clue list on the page", 51 pages 1950-2009, all read before WINDOW_READ): the same window is tried for the
+#: other refusal that says the cut's block holds no list at all (no Across/Down heading and no numbered column in it, so the
+#: cut missed the lists, which stand elsewhere on the page). A refusal "no clue list on the page" (with or without the
+#: "see page" tail) is read again once with the whole-page window, kept only where it parses, so no page reads worse.
+NO_LIST_REFUSAL = "no clue list on the page"
+
+
+def window_refused(refused):
+    """Whether a refusal says the cut's block held no list the readers parse (NO_PARSE_REFUSAL, NO_LIST_REFUSAL)."""
+    refused = str(refused or "")
+    return refused == NO_PARSE_REFUSAL or refused.startswith(NO_LIST_REFUSAL)
 
 
 def window_read_due(row):
     """Whether a ledger row is a read WINDOW_READ is due on (see WINDOW_READ)."""
-    return bool(row and row.get("windowRead", 0) < WINDOW_READ and row.get("refused") == NO_PARSE_REFUSAL
+    return bool(row and row.get("windowRead", 0) < WINDOW_READ and window_refused(row.get("refused"))
                 and not row.get("failed"))
 
 
@@ -200,7 +211,7 @@ def whole_page_cut(img, box):
 def window_retry(gl, img, key, box, lengths, read, laid, times_read=None):
     """(read, laid, [block] or None): the reading as it stands when it laid lights, else (every reading refused "no
     reading parses") the reading of the lists found over the whole page outside the grid at `box` where that parses."""
-    if laid is not None or read.get("refused") != NO_PARSE_REFUSAL:
+    if laid is not None or not window_refused(read.get("refused")):
         return read, laid, None
     block = gl.times_block(img, key, whole_page_cut(img, box), gl.page_words(img, key))
     if not block:
