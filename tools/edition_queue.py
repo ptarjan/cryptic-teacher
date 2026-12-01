@@ -433,16 +433,12 @@ SELF_KILL_FACTOR = 1.25
 
 def self_deadline(limit):
     """In a unit's process: end it with SIGXCPU (the queue's reap notes that as an overrun) once it has run
-    SELF_KILL_FACTOR x `limit` s of wall time (a watchdog thread) or of CPU (RLIMIT_CPU). No parent-death
+    SELF_KILL_FACTOR x `limit` s of wall time (a watchdog thread; no CPU limit: OCR threads burn CPU several
+    times faster than the wall clock). No parent-death
     signal: units outlive a queue's re-exec and are adopted by the next."""
     if not limit:
         return
     end = math.ceil(limit * SELF_KILL_FACTOR)
-    try:
-        import resource
-        resource.setrlimit(resource.RLIMIT_CPU, (end, end + 60))
-    except (ImportError, ValueError, OSError):
-        pass
 
     def watch():
         time.sleep(end)
