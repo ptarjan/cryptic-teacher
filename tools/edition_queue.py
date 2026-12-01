@@ -813,6 +813,9 @@ class PlanDeferred(Exception):
 
 #: Seconds poll_plan waits after a PlanDeferred before the next fork.
 PLAN_DEFER_S = 30
+# How far past its slice a run goes on to let a plan in the making finish (the
+# wrapper's hard timeout allows the slice plus 1800 s).
+PLAN_FINISH_S = 1200
 
 
 def plan_forked(papers, cache=fa.CACHE, reread=None, out=None):
@@ -3993,7 +3996,14 @@ class _Poller:
         return sc, rd, self.plan_fetch_units(notes)
 
     def may_start(self):
-        return not self.stop and not self.reload and (self.seconds is None or time.monotonic() - self.begun < self.seconds)
+        if self.stop or self.reload or self.seconds is None:
+            return not self.stop and not self.reload
+        spent = time.monotonic() - self.begun
+        # A slice whose plan is still being made runs on until it lands (up to
+        # PLAN_FINISH_S over): a whole plan pass grew past one slice (about 62 min
+        # against 60), and each new slice threw the half-made plan away and began
+        # it again, so no plan ever finished and new reasons never entered it.
+        return spent < self.seconds or (self.planner is not None and spent < self.seconds + PLAN_FINISH_S)
 
     def reload_check(self):
         """A reload asked (SIGHUP, or the watcher saw code change on origin/master):
