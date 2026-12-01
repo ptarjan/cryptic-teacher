@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,59 @@
     "text": "Acting as go-between will involve a bit of cavalier treatment",
     "enumeration": "10"
    },
-   "solution": "MEDICATION"
+   "solution": "MEDICATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "treatment",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will involve",
+       "at": 21,
+       "note": "to involve something is to take it in, so one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Acting as go-between",
+       "at": 0,
+       "gives": "MEDIATION",
+       "note": "acting as a go-between between two parties is mediation"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 34,
+         "note": "a small bit of a word is just its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cavalier",
+         "at": 43
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brokering a deal ends up treating a swashbuckling cavalier rather casually.",
+     "walkthrough": "'a bit of' takes C from 'cavalier', and 'will involve' puts it inside MEDIATION.",
+     "definitionFit": "A course of drugs given by a doctor is a form of medical treatment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "treatment"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +100,46 @@
     "text": "Lots of fertiliser left out",
     "enumeration": "4"
    },
-   "solution": "MUCH"
+   "solution": "MUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 24,
+       "note": "out signals that a piece is removed from what precedes it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fertiliser",
+       "at": 8,
+       "gives": "MULCH",
+       "note": "mulch is organic matter spread on soil to feed it"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener complains that plenty of fertiliser has been left lying outside.",
+     "walkthrough": "'out' removes L from MULCH.",
+     "definitionFit": "Synonyms: a great quantity of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +153,42 @@
     "text": "Title conferred on English head",
     "enumeration": "4"
    },
-   "solution": "DOME"
+   "solution": "DOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "head",
+      "at": 27,
+      "note": "slang: the top of the skull"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Title",
+       "at": 0,
+       "gives": "DOM",
+       "note": "Dom is a title given to Benedictine monks and some Portuguese nobles"
+      },
+      {
+       "words": "English",
+       "at": 19,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Englishman at the top of an organisation is given an honour.",
+     "walkthrough": "'conferred on' only places the title beside the abbreviation.",
+     "definitionFit": "Slang for the skull, as in a bald pate shining like a rounded roof."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +202,60 @@
     "text": "Henry's entered flowers and fruit in competition",
     "enumeration": "12"
    },
-   "solution": "CHAMPIONSHIP"
+   "solution": "CHAMPIONSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "competition",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entered",
+         "at": 8,
+         "note": "to enter something is to go inside it, so one piece goes into another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "flowers",
+         "at": 16,
+         "gives": "CAMPIONS",
+         "note": "campions are wild flowers, such as red campion"
+        },
+        {
+         "words": "Henry's",
+         "at": 0,
+         "gives": "H",
+         "note": "H is the symbol for the henry, the unit of inductance"
+        }
+       ]
+      },
+      {
+       "words": "fruit",
+       "at": 28,
+       "gives": "HIP",
+       "note": "a hip is the fruit of the rose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Henry has put his flowers and fruit forward at a village show.",
+     "walkthrough": "The village-show picture makes 'flowers' and 'fruit' look like exhibits; 'entered' is the container signal, and 'Henry' is the unit of inductance.",
+     "definitionFit": "A tournament held to find an overall winner is a contest of that kind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "entered"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +269,64 @@
     "text": "Short lecture about fish of the sea",
     "enumeration": "5"
    },
-   "solution": "TIDAL"
+   "solution": "TIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the sea",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about means around, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Short",
+         "at": 0,
+         "note": "short means cut off before the end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lecture",
+         "at": 6,
+         "gives": "TALK",
+         "note": "a talk is an informal lecture"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      },
+      {
+       "words": "fish",
+       "at": 20,
+       "gives": "ID",
+       "note": "the id, also spelt ide, is a freshwater fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief talk is given on marine fish.",
+     "walkthrough": "'Short' drops the last letter of the lecture word; 'about' wraps it round the fish, using the Chambers variant spelling of ide.",
+     "definitionFit": "Tides are movements of the sea, so anything tidal belongs to the ocean's rise and fall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fish"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +340,52 @@
     "text": "Person sourly disposed in oppressive way",
     "enumeration": "9"
    },
-   "solution": "ONEROUSLY"
+   "solution": "ONEROUSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in oppressive way",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Person",
+       "at": 0,
+       "gives": "ONE",
+       "note": "one can stand for a person, as in 'one never knows'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disposed",
+         "at": 14,
+         "note": "disposed means arranged, so these letters are set out in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sourly",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grumpy individual behaves in a crushing manner.",
+     "walkthrough": "'disposed' looks like 'inclined', as in a sourly disposed person, but it is the anagram signal.",
+     "definitionFit": "Something onerous is burdensome, so acting this way weighs heavily on others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disposed"
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +399,43 @@
     "text": "House in Verona half demolished-complaint results",
     "enumeration": "4"
    },
-   "solution": "AGUE"
+   "solution": "AGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "complaint",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "half demolished",
+       "at": 16,
+       "note": "with half of it knocked down, only the other half of the word survives"
+      }
+     ],
+     "parts": [
+      {
+       "words": "House in Verona",
+       "at": 0,
+       "gives": "MONTAGUE",
+       "note": "the Montagues are Romeo's family in Shakespeare's Romeo and Juliet, set in Verona"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half a Veronese mansion is pulled down, and illness follows.",
+     "walkthrough": "The 'house' is not a building but a family: 'half demolished' takes the first four letters, MONT, from MONTAGUE.",
+     "definitionFit": "An old word for a malarial fever, an illness or ailment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "House"
+    }
+   }
   },
   {
    "number": 7,
@@ -129,7 +449,36 @@
     "text": "Bears out bed-and-breakfast guest?",
     "enumeration": "10"
    },
-   "solution": "GOLDILOCKS"
+   "solution": "GOLDILOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bears out bed-and-breakfast guest?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bears out bed-and-breakfast guest?",
+       "at": 0,
+       "note": "the fairy-tale girl who ate the porridge and slept in the beds of three bears while they were out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something confirms what a guesthouse lodger said.",
+     "walkthrough": "'Bears out' looks like 'confirms', but it means the bears were away from home when the uninvited visitor ate and slept there.",
+     "definitionFit": "She is the storybook intruder who used the bears' house as free lodging."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bears"
+    }
+   }
   },
   {
    "number": 8,
@@ -143,7 +492,36 @@
     "text": "A driver's ultimate destination",
     "enumeration": "10"
    },
-   "solution": "EIGHTEENTH"
+   "solution": "EIGHTEENTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A driver's ultimate destination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A driver's ultimate destination",
+       "at": 0,
+       "note": "a driver here is a golfer's club, and the last hole of a standard golf round is where the round ends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist's final stop on a journey.",
+     "walkthrough": "The 'driver' is a golf club, not a motorist; a round has eighteen holes.",
+     "definitionFit": "A full golf course has eighteen holes, so the last green reached is numbered that way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "driver's"
+    }
+   }
   },
   {
    "number": 9,
@@ -157,7 +535,59 @@
     "text": "Seize falsely named arrival outside",
     "enumeration": "10"
    },
-   "solution": "COMMANDEER"
+   "solution": "COMMANDEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seize",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 28,
+       "note": "outside means surrounding, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "arrival",
+       "at": 20,
+       "gives": "COMER",
+       "note": "a comer is one who arrives, as in 'all comers'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "falsely",
+         "at": 6,
+         "note": "falsely means wrongly, so these letters are put in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "named",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has just turned up under a false name grabs something.",
+     "walkthrough": "'falsely named' reads as using an alias, but 'falsely' is the anagram signal and 'outside' the container signal.",
+     "definitionFit": "To take possession of something by force, as an army takes vehicles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "arrival"
+    }
+   }
   },
   {
    "number": 10,
@@ -171,7 +601,28 @@
     "text": "Criticise waste product",
     "enumeration": "4"
    },
-   "solution": "SLAG"
+   "solution": "SLAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criticise",
+      "at": 0,
+      "meaning": "British slang for running someone down"
+     },
+     {
+      "text": "waste product",
+      "at": 10,
+      "meaning": "the glassy residue left after smelting metal ore"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One word covers both British slang for harsh attack and the dross left by smelting furnaces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -191,7 +642,36 @@
      }
     ]
    },
-   "solution": "POLEVAULTERS"
+   "solution": "POLEVAULTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They don't always reach Olympic heights",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They don't always reach Olympic heights",
+       "at": 0,
+       "note": "athletes in a jumping event using a long pole sometimes fail to clear the bar set high at the Games"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not every competitor reaches top standard.",
+     "walkthrough": "'Olympic heights' sounds like a figure of speech for excellence, but it is literal: the bar these athletes try to clear.",
+     "definitionFit": "These athletes try to clear a high bar with a pole and sometimes knock it off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heights"
+    }
+   }
   },
   {
    "number": 12,
@@ -205,7 +685,36 @@
     "text": "His work entails an underground line, perhaps",
     "enumeration": "12"
    },
-   "solution": "SPELEOLOGIST"
+   "solution": "SPELEOLOGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His work entails an underground line, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His work entails an underground line, perhaps",
+       "at": 0,
+       "note": "a scientist whose line of work involves going down into caves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone works on a subway route.",
+     "walkthrough": "The 'underground line' suggests a tube train route, but it is a line of work below ground.",
+     "definitionFit": "A cave scientist studies and explores underground passages."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 13,
@@ -219,7 +728,30 @@
     "text": "Perhaps 21d could be obliterated!",
     "enumeration": "10"
    },
-   "solution": "OVERSCORED"
+   "solution": "OVERSCORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps 21d",
+      "at": 0,
+      "meaning": "21 is one over a score (twenty), with d following, so it describes the number in words"
+     },
+     {
+      "text": "obliterated",
+      "at": 21,
+      "meaning": "crossed out with lines drawn over it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'21d' looks like a cross-reference, but 21 is over a score, and the D is written on after it.",
+     "definitionFit": "Text struck through with lines is deleted, and twenty-one exceeds twenty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "21d"
+    }
+   }
   },
   {
    "number": 14,
@@ -233,7 +765,49 @@
     "text": "Illegal form of cabal, I note",
     "enumeration": "10"
    },
-   "solution": "ACTIONABLE"
+   "solution": "ACTIONABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illegal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 8,
+       "note": "a form of something is a version of it in a different shape, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cabal",
+       "at": 16
+      },
+      {
+       "words": "I",
+       "at": 23
+      },
+      {
+       "words": "note",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secret clique's plan, written as a note, breaks the law.",
+     "walkthrough": "'form of' rearranges CABAL, I and NOTE.",
+     "definitionFit": "Conduct giving grounds for a lawsuit is open to legal challenge, so is against the law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 15,
@@ -247,7 +821,81 @@
     "text": "Wins against blues without one hint of chance",
     "enumeration": "9"
    },
-   "solution": "VICTORIES"
+   "solution": "VICTORIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 19,
+       "note": "without in its old sense of outside, so one piece is placed around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "against",
+         "at": 5,
+         "gives": "V",
+         "note": "V is short for versus, meaning against"
+        },
+        {
+         "words": "blues",
+         "at": 13,
+         "gives": "TORIES",
+         "note": "the Conservatives' colour is blue, so Tories are blues"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 27,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "hint of",
+           "at": 31,
+           "note": "a hint gives just the opening letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "chance",
+           "at": 39
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Triumphs over Conservatives came without any element of luck.",
+     "walkthrough": "'without' means outside here: V and TORIES go round I and C, the latter from 'hint of' acting on 'chance'.",
+     "definitionFit": "Successes in contests or elections are triumphs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 16,
@@ -261,7 +909,49 @@
     "text": "Rash and presumptuous, grabbing Rook",
     "enumeration": "9"
    },
-   "solution": "IMPRUDENT"
+   "solution": "IMPRUDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grabbing",
+       "at": 23,
+       "note": "to grab something is to hold it inside, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "presumptuous",
+       "at": 9,
+       "gives": "IMPUDENT",
+       "note": "impudent means cheeky or presumptuous"
+      },
+      {
+       "words": "Rook",
+       "at": 32,
+       "gives": "R",
+       "note": "R is the chess abbreviation for rook"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheeky chess player hastily snatches a rook.",
+     "walkthrough": "'grabbing' puts R inside IMPUDENT.",
+     "definitionFit": "Synonyms: acting without thinking of the consequences."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rook"
+    }
+   }
   },
   {
    "number": 17,
@@ -275,7 +965,49 @@
     "text": "Recall? Certainly, in time",
     "enumeration": "5"
    },
-   "solution": "EVOKE"
+   "solution": "EVOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 22,
+       "gives": "EVE",
+       "note": "eve is a poetic word for evening, a time of day"
+      },
+      {
+       "words": "Certainly",
+       "at": 8,
+       "gives": "OK",
+       "note": "OK means yes, certainly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked to remember something, someone agrees in good time.",
+     "walkthrough": "'in time' reads as 'eventually', but 'in' is the container signal and 'time' is a poetic word for evening.",
+     "definitionFit": "To call up a memory or feeling is to bring it back to mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Recall?"
+    }
+   }
   },
   {
    "number": 18,
@@ -289,7 +1021,29 @@
     "text": "Fulminates against supporters",
     "enumeration": "5"
    },
-   "solution": "RAILS"
+   "solution": "RAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fulminates against",
+      "at": 0,
+      "meaning": "to rail is to complain bitterly and angrily"
+     },
+     {
+      "text": "supporters",
+      "at": 19,
+      "meaning": "bars that hold things up, such as banisters or towel holders"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The verb means to protest loudly, the noun means bars that hold or guide things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "supporters"
+    }
+   }
   },
   {
    "number": 19,
@@ -309,7 +1063,35 @@
      }
     ]
    },
-   "solution": "PAYPACKET"
+   "solution": "PAYPACKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bread-wrapper?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bread-wrapper?",
+       "at": 0,
+       "note": "bread is slang for money, and wages were once handed over in an envelope"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bread' is slang for money, so the wrapper is the envelope holding wages.",
+     "definitionFit": "A wage envelope holds an employee's cash for the week."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bread-wrapper"
+    }
+   }
   },
   {
    "number": 20,
@@ -323,7 +1105,34 @@
     "text": "Forever carrying on?",
     "enumeration": "12"
    },
-   "solution": "CONTINUOUSLY"
+   "solution": "CONTINUOUSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forever carrying on?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Forever carrying on?",
+       "at": 0,
+       "note": "doing something without stopping, always going on with it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'carrying on' could mean misbehaving, but here it means keeping going.",
+     "definitionFit": "Without any break or pause, endlessly persisting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "carrying"
+    }
+   }
   },
   {
    "number": 21,
@@ -337,7 +1146,42 @@
     "text": "Open a local cask of beer",
     "enumeration": "5"
    },
-   "solution": "UNPIN"
+   "solution": "UNPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Open",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a local",
+       "at": 5,
+       "gives": "UN",
+       "note": "'un is dialect for one, as in 'a good 'un'"
+      },
+      {
+       "words": "cask of beer",
+       "at": 13,
+       "gives": "PIN",
+       "note": "a pin is a small beer cask holding four and a half gallons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone opens a small barrel at the neighbourhood pub.",
+     "walkthrough": "'local' suggests a pub, but here it marks a regional word: 'un for one.",
+     "definitionFit": "To release something by removing its fastening pin is to unfasten it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "local"
+    }
+   }
   },
   {
    "number": 22,
@@ -351,7 +1195,41 @@
     "text": "A case of private tuition",
     "enumeration": "4"
    },
-   "solution": "ETUI"
+   "solution": "ETUI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 7,
+       "note": "of here means taken out of, so the letters are found within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "private tuition",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An example of one-to-one teaching.",
+     "walkthrough": "'A case' seems to mean an example, but it is the definition, and 'of' draws the letters from 'privatE TUItion'.",
+     "definitionFit": "A small ornamental container for needles and other sewing items."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 23,
@@ -365,7 +1243,44 @@
     "text": "Sounds vain, this pop figure",
     "enumeration": "4"
    },
-   "solution": "IDOL"
+   "solution": "IDOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this pop figure",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "IDOL",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "sounds means the word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vain",
+       "at": 7,
+       "gives": "IDLE",
+       "note": "vain in the sense of futile is idle, as in idle threats"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conceited pop star is described.",
+     "walkthrough": "'vain' looks like conceited, the pop star's fault, but it means pointless.",
+     "definitionFit": "A celebrated singer is someone fans worship."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "vain"
+    }
+   }
   },
   {
    "number": 24,
@@ -379,7 +1294,41 @@
     "text": "Appropriate English symbol of office",
     "enumeration": "4"
    },
-   "solution": "ROBE"
+   "solution": "ROBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "symbol of office",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Appropriate",
+       "at": 0,
+       "gives": "ROB",
+       "note": "to appropriate is to take for oneself, to steal"
+      },
+      {
+       "words": "English",
+       "at": 12,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official badge suits an English officeholder.",
+     "walkthrough": "'Appropriate' reads as an adjective but is the verb, to steal.",
+     "definitionFit": "Judges and mayors wear a formal gown showing their official position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Appropriate"
+    }
+   }
   },
   {
    "number": 25,
@@ -399,7 +1348,42 @@
      }
     ]
    },
-   "solution": "DEEPSEATED"
+   "solution": "DEEPSEATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "far from shallow",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mid-ocean",
+       "at": 0,
+       "gives": "DEEPSEA",
+       "note": "the deep sea is the open ocean far from land"
+      },
+      {
+       "words": "Edward",
+       "at": 11,
+       "gives": "TED",
+       "note": "Ted is a short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edward, out in the middle of the ocean, is in deep water.",
+     "walkthrough": "'is' links the wordplay to the definition.",
+     "definitionFit": "A feeling or cause firmly entrenched is profound rather than superficial."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shallow"
+    }
+   }
   },
   {
    "number": 26,
@@ -413,7 +1397,57 @@
     "text": "Almost consider diamond contract",
     "enumeration": "4"
    },
-   "solution": "DEED"
+   "solution": "DEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contract",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "almost means not quite all, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "consider",
+         "at": 7,
+         "gives": "DEEM",
+         "note": "to deem is to consider or judge"
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      },
+      {
+       "words": "diamond",
+       "at": 16,
+       "gives": "D",
+       "note": "D is the card abbreviation for diamonds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone nearly agrees to a deal over a gem.",
+     "walkthrough": "'Almost' drops the final letter; 'diamond' is the suit in cards, not a gem.",
+     "definitionFit": "A signed legal document transferring property is a formal agreement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "diamond"
+    }
+   }
   },
   {
    "number": 27,
@@ -427,7 +1461,42 @@
     "text": "Stages work stoppage",
     "enumeration": "10"
    },
-   "solution": "STANDSTILL"
+   "solution": "STANDSTILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stoppage",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stages",
+       "at": 0,
+       "gives": "STANDS",
+       "note": "stands are raised platforms, a kind of stage"
+      },
+      {
+       "words": "work",
+       "at": 7,
+       "gives": "TILL",
+       "note": "to till is to work the soil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theatre productions grind to a halt because of a strike.",
+     "walkthrough": "'Stages' and 'work' look like theatre and labour, but give STANDS and TILL.",
+     "definitionFit": "A halt where all movement or progress ceases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
+   }
   }
  ]
 }
