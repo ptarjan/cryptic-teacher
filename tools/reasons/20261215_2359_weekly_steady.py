@@ -19,7 +19,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale weekly page refused as out of date order / already filed / off the weekly run against one stray filed neighbour, placed among the steady filed puzzles"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T21:16:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 WEEKLY = ("galesundaytimes", "galesundaytelegraph", "galeindysunday")
 SHAPES = (" breaks the weekly run ", " is out of date order with ", " is already filed for ")
 

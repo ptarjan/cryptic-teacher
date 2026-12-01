@@ -13,7 +13,7 @@ no specific fix due."""
 from fix_reasons import Reason
 
 TEXT = "Gale page unfiled with a clue blank as a stray letter that is a word's piece a reader spaced apart, closed up where a reading prints the letters, for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T21:16:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 MOST = 3
 
 
