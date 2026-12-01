@@ -22325,6 +22325,41 @@ def unfit_held(text, enum, cells, printed=()):
     return f"{odd[0][0]!r}: {odd[0][1]}" if odd else None
 
 
+def clue_number_mended(text, enum, cells, lid, printed=()):
+    """(text, count) of a laid clue `text` that ocr_clues.unfit refuses as "holds a clue number and text", mended, or
+    None (NUMBER_CUT): a clue number opening a capitalised word inside it is a clue's number, never the clue's words,
+    and the grid's count tells which side of it is this clue's. (a) The number opens the text and is the light's own
+    (`lid`), the print's number read into the clue: dropped. (b) Another clue's number inside the text, the head
+    before it ending in a count that fills the light's `cells`: the head is the clue, the rest the next clue run on,
+    cut off. (c) Another number opening the text, what follows ending in a count that fills `cells`: the clue wore
+    a neighbour's number, dropped. The mended text must pass unfit_held() and hold no clue number any more. Any
+    paper."""
+    m = clue_text.NUMBERED_IN.search(text or "")
+    if not m:
+        return None
+    own = lid.split("-")[0]
+    at = m.start() + len(m.group()) - len(m.group().lstrip())
+    count = ocr_clues._COUNT_END
+    if text[:at].strip():
+        head = text[:at].rstrip()
+        c = count.search(head)
+        if not c or clue_text.count_total(c.group(1)) != cells or not head[:c.start()].strip():
+            return None
+        out, shown = head[:c.start()].strip(), ocr_clues.shape(c.group(1))
+    else:
+        rest = text[at:]
+        num = re.match(r"\d{1,2}", rest).group()
+        body = re.sub(r"^\d{1,2}\.?\s+", "", rest)
+        c = count.search(body)
+        if num != own and not (c and clue_text.count_total(c.group(1)) == cells):
+            return None
+        out, shown = (body[:c.start()].strip(), ocr_clues.shape(c.group(1))) if c and clue_text.count_total(
+            c.group(1)) == cells else (body, enum)
+    if not out or clue_text.NUMBERED_IN.search(out) or unfit_held(out, shown, cells, printed):
+        return None
+    return out, shown
+
+
 def unfit_blanked(laid, blank, lengths, printed=None):
     """(laid, blank) with each clue complete() would refuse filed blank and
     why in `blank`, so a puzzle with an empty `blank` is complete: a clue
@@ -22351,6 +22386,9 @@ def unfit_blanked(laid, blank, lengths, printed=None):
             continue
         if why and (mended := speck_mended(text, enum, cells, printed.get(lid, ()))):
             laid[lid] = (mended, enum, group)
+            continue
+        if why and why.startswith("holds a clue number") and (cut := clue_number_mended(text, enum, cells, lid, printed.get(lid, ()))):
+            laid[lid] = (cut[0], cut[1], group)
             continue
         if why:
             laid[lid] = ("", None if why.startswith("its count") else enum, group)
