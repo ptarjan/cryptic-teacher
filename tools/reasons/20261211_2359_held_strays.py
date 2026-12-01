@@ -13,7 +13,7 @@ Due: a Gale row read before the cutoff whose last verdict is unfiled with 1-3 bl
 from fix_reasons import Reason
 
 TEXT = "Gale page unfiled with a clue blank as a stray letter that every reading prints between the same words, held as printed, for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T16:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 MOST = 3
 
 

@@ -18,7 +18,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale page with its first clue column's hanging numbers cut off by the window's left edge, read with the edge moved left since, for every Gale paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T16:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
