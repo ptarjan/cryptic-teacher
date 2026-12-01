@@ -123,13 +123,21 @@ def read_done(row):
     return bool(row) and row.get("version") == VERSION and not (
         row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX)) \
         and not vlm_due(row) and not cite_due(row) and not glue_due(row) and not names_due(row) \
-        and not dash_due(row) and not jr.resume_due(row) and not jr.lost_due(row) and not jr.lost_many_due(row)
+        and not dash_due(row) and not printed_due(row) and not jr.resume_due(row) and not jr.lost_due(row) and not jr.lost_many_due(row)
 
 
 #: r22: the 81 pages of Nos 1-89 (1982-10-22..1991-03-01) were refused "no TLS number: no numbered page on both
 #: sides": their citation prints the number ("TLS Crossword 88.") but cite_of held numbers to 90 and over, so
 #: no anchor stood before No 90. Those refusals are read again once (VERSION is left, not to read every page).
 CITE_FIX = 1
+
+
+def printed_due(row):
+    """Whether `row` (a verdict of this VERSION) is a page the VLM was asked, left not whole with no blank light and a
+    suspect clue (unfit "suspect"), read before PRINTED_FIX kept the VLM's agreeing spelling of a word the lexicon lacks."""
+    return row.get("version") == VERSION and row.get("printedFix", 0) < jr.PRINTED_FIX and not row.get("whole") \
+        and not row.get("refused") and not row.get("failed") and not row.get("blank") and bool(row.get("vlmColumns")) \
+        and isinstance(row.get("unfit"), dict) and bool(row["unfit"].get("suspect"))
 
 
 def cite_due(row):
@@ -1473,7 +1481,10 @@ def read_page(path, store=STORE, asker=None, known=None):
     verdict["lostShort"] = jr.LOST_SHORT
     if lost:
         verdict["lostLine"] = sorted(lost)
-    laid, blank, asked = jr.vlm_mended(blocks, laid, blank, lengths, gl, asker, voted)
+    kept_words = {}
+    laid, blank, asked = jr.vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words)
+    printed = {**printed, **kept_words}  # PRINTED_FIX: the VLM's agreeing spelling of a word the lexicon lacks, as printed
+    verdict["printedFix"] = jr.PRINTED_FIX
     if asked:
         verdict["vlmColumns"] = asked
     verdict["lights"] = len(laid)

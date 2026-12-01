@@ -1012,8 +1012,28 @@ def read_done(row, done=None):
             and len(row.get("blank") or ()) >= 2 and "no clue read for it" in (row.get("why") or {}).values():
         # Read with the wrapped lists' right column cut at the grid's top, its first Across clues above it lost (RISE_FIX 1).
         return False
+    if printed_due(row):
+        return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX 1)
     return bool(row) and row.get("version") == VERSION and not (
         row.get("failed") and row.get("attempts", 1) < CRASH_LIMIT)
+
+
+#: PRINTED_FIX 1 (gale_jumbo_read.PRINTED_FIX, which the Jumbo already has: the Mephisto and TLS readers never passed
+#: vlm_mended its `printed` dict, so the VLM's agreeing spelling of a word the lexicon lacks was dropped): a clue
+#: whose word ocr_clues.suspect refuses but the VLM's reply spells letter for letter as the vote does (the clue the VLM reads
+#: under the light's number, the page's own but for spelling, its count the light's) is kept as printed (`asPrinted`).
+#: A Mephisto prints rare words and names by design, so the lexicon lacks them most. Due again: a page the VLM was asked,
+#: left not whole with no blank light and a clue fa.suspect refuses (the row's `unfit` names "N-dir: suspect"), read before.
+PRINTED_FIX = 1
+
+
+def printed_due(row):
+    """Whether a ledger row is a page read before PRINTED_FIX whose one fault is a suspect word: not whole, no blank
+    light, the VLM asked its columns, an `unfit` entry naming a suspect clue."""
+    return bool(row) and row.get("version") == VERSION and row.get("printedFix", 0) < PRINTED_FIX \
+        and not row.get("whole") and not row.get("refused") and not row.get("failed") and not row.get("blank") \
+        and bool(row.get("vlmColumns")) \
+        and any(isinstance(e, str) and e.endswith(": suspect") for e in row.get("unfit") or ())
 
 
 def plan(saved=SAVED, store=STORE):
@@ -4135,7 +4155,9 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
             return heard[-1]
         if not fa_.vlm.wanted():
             asker = None
-    laid, blank, asked = gj.vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, lefts_of=column_lefts, cap=VLM_ALL, strip_ocr=True)
+    kept_words = {}
+    laid, blank, asked = gj.vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words, lefts_of=column_lefts,
+                                       cap=VLM_ALL, strip_ocr=True)
     if heard and len(blank) >= 4:
         want, bad, total = vlm_wanted("\n".join(heard), laid, blank, lengths)
         if bad >= VLM_GRID_SHARE * total:
@@ -4157,7 +4179,7 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
     doc = DOC_ID.search(path.name.upper())
     url = f"https://link.gale.com/apps/doc/{doc.group(0)}/STHA?sid=bookmark-STHA" if doc else None
     puzzle = fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"Sunday Times Mephisto No {n}",
-                      url=url, printed=read.get("asPrinted"))
+                      url=url, printed={**(read.get("asPrinted") or {}), **kept_words} or None)
     verdict["whole"] = bool(fa.complete(puzzle))
     if not verdict["whole"] and not blank:
         # Every clue has text, so what keeps the page from whole is a clue complete() refuses (a bracket it never
@@ -4261,7 +4283,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE}, store), store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "printedFix": PRINTED_FIX}, store), store)
     print(json.dumps(verdict))
     return "read"
 

@@ -599,5 +599,14 @@ check("a number a line opens on has no gap strip", [], gm.gap_crops(_blk, 3, _fa
 check("a number past the column's last has no gap strip", [], gm.gap_crops(_blk, 9, _fake, _gj))
 check("every gap-clue name is a page the stamp rereads", True, len(gm.gap_clue_names()) == len(json.loads(gm.GAP_CLUE_FILE.read_text())))
 
+# PRINTED_FIX: a page the VLM was asked, whole but for a suspect word, read before the VLM's agreeing spelling was kept
+_pf = {"file": "GALE_FP1.pdf", "version": gm.VERSION, "whole": False, "blank": [], "vlmColumns": 2, "unfit": ["8-down: suspect"]}
+check("a suspect-only page read before PRINTED_FIX is due", True, gm.printed_due(_pf) and not gm.read_done(_pf))
+check("a page stamped printedFix is done", False, gm.printed_due({**_pf, "printedFix": gm.PRINTED_FIX}))
+check("a page the VLM was never asked is not due", False, gm.printed_due({**_pf, "vlmColumns": None}))
+check("a page with a blank light is not due", False, gm.printed_due({**_pf, "blank": ["3-across"]}))
+check("a page whose fault is a bracket alone is not due", False, gm.printed_due({**_pf, "unfit": [["8-down", "holds a bracket it never pairs: 'x)'"]]}))
+check("a whole page is not due", False, gm.printed_due({**_pf, "whole": True}))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

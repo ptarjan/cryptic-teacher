@@ -103,4 +103,9 @@ assert jr.lost_due(sus) and not jr.lost_due({**sus, "unfit": {"suspect": {"a": "
 # a block with no lists settles nothing, and a page with no light to read again is returned as it was
 assert jr.lost_filled([], {"1-down": ("a clue", "4", None)}, {}, {"1-down": 4}, None)[2] == set()
 assert jr.lost_filled([], {}, {"1-down": "no clue read for it"}, {"1-down": 4}, None)[1] == {"1-down": "no clue read for it"}
+# PRINTED_FIX: a page the VLM was asked, whole but for a suspect word, read before the VLM's agreeing spelling was kept
+_pf = {"version": t.VERSION, "whole": False, "blank": [], "vlmColumns": 2, "unfit": {"suspect": {"5-down": "Like It)"}}}
+assert t.printed_due(_pf) and not t.read_done(_pf)
+assert not t.printed_due({**_pf, "printedFix": jr.PRINTED_FIX}) and not t.printed_due({**_pf, "vlmColumns": None})
+assert not t.printed_due({**_pf, "blank": ["3-across"]}) and not t.printed_due({**_pf, "unfit": {"faults": {"a": "b"}}})
 print("ok")
