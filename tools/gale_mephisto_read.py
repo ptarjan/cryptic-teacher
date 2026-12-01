@@ -942,6 +942,11 @@ def read_done(row, done=None):
         # Read with the Down strip stitched at the median of the numbers right of the Across column, stray digits pulling it
         # off the column (ALIGNED_EDGE 1): only the pages the trial changes (tools/data/mephisto_aligned_edge.json).
         return False
+    if row and row.get("numberless", 0) < NUMBERLESS and row.get("version") == VERSION and not row.get("whole") \
+            and not row.get("refused") and not row.get("failed") and row.get("file") in numberless_names():
+        # Read before a clue with no number was laid on the light its numbered neighbours leave it (NUMBERLESS 1): only the
+        # pages the trial changes (tools/data/mephisto_numberless.json).
+        return False
     if row and row.get("riseFix", 0) < RISE_FIX and row.get("version") == VERSION and not row.get("whole") \
             and not row.get("refused") and not row.get("failed") and "1960" <= (row.get("date") or "9") < "1980" \
             and len(row.get("blank") or ()) >= 2 and "no clue read for it" in (row.get("why") or {}).values():
@@ -3479,15 +3484,110 @@ def listed(img, key, words, found, gl):
     return wanted_of(laid or {})
 
 
+#: NUMBERLESS 1: a clue whose number no reading read (the number lost to the print: the parse leaves it "#" after the
+#: clue before's count) is laid on the light the page's grid leaves it: the lights between the nearest numbered clues
+#: either side of it, in the list's order, that no clue took. The clues of such a run take those lights in order when as
+#: many lights are left as clues and each count fills its light, else when exactly one order-keeping choice has every
+#: count fit (fa.gapped_align). A page left 4+ blank is read again with the clues laid so (page_read's trial) and the read
+#: stands only when fewer lights stay blank. Only the pages the trial changes are read again
+#: (tools/data/mephisto_numberless.json, a committed list nothing writes: a fix-off/on scan of the 4+ blank pages).
+NUMBERLESS = 1
+NUMBERLESS_FILE = ROOT / "tools" / "data" / "mephisto_numberless.json"
+_NUMBERLESS_NAMES = None
+#: Set by a hand run to read with it on from the start (building the list).
+NUMBERLESS_ALL = False
+_LAY = {}  # the page's lights ({light: cells}) the read in hand lays numberless clues by
+
+
+def numberless_names():
+    """The bare GALE_*.pdf names whose read NUMBERLESS changes (a committed list nothing writes)."""
+    global _NUMBERLESS_NAMES
+    if _NUMBERLESS_NAMES is None:
+        try:
+            _NUMBERLESS_NAMES = frozenset(json.loads(NUMBERLESS_FILE.read_text()))
+        except (OSError, ValueError):
+            _NUMBERLESS_NAMES = frozenset()
+    return _NUMBERLESS_NAMES
+
+
+def numberless_clues(text, orig):
+    """archive_org_listener.clues(text) with the clues that stand without a number kept (each with one count): the
+    original drops them, having no grid to place them by. A list that does not parse whole is read the original's way."""
+    import file_trove_puzzles as ftp
+    got, _ = ftp.clues(text) if text.strip() else ([], None)
+    if got is None:
+        return orig(text)
+    return [c for c in got if c["tokens"][0] or len(c["enums"]) == 1]
+
+
+def numberless_lay(parsed, guessed, orig, lengths):
+    """orig(parsed, guessed) with each run of numberless clues in `parsed` laid on the lights its numbered neighbours
+    leave it (NUMBERLESS)."""
+    import file_trove_puzzles as ftp
+    plain = {d: [c for c in cs if c["tokens"][0]] for d, cs in parsed.items()}
+    out = orig(plain, guessed)
+    for direction, clues_ in parsed.items():
+        if all(c["tokens"][0] for c in clues_):
+            continue
+        numbers = sorted(int(k.split("-")[0]) for k in lengths if k.endswith("-" + direction))
+
+        def number_of(c):
+            return next((int(k.split("-")[0]) for k, v in out.items() if k.endswith("-" + direction) and v[0] == c["text"]), None)
+        i = 0
+        while i < len(clues_):
+            if clues_[i]["tokens"][0]:
+                i += 1
+                continue
+            j = i
+            while j < len(clues_) and not clues_[j]["tokens"][0]:
+                j += 1
+            run = clues_[i:j]
+            before = next((n for c in reversed(clues_[:i]) if (n := number_of(c)) is not None), 0)
+            after = next((n for c in clues_[j:] if (n := number_of(c)) is not None), 10 ** 6)
+            free = [n for n in numbers if before < n < after and f"{n}-{direction}" not in out]
+            sizes = [lengths[f"{n}-{direction}"] for n in free]
+            enums = [sorted(c["enums"]) for c in run]
+            if len(free) == len(run):
+                fits = all(any(ftp.count(e) == sizes[k] for e in enums[k]) for k in range(len(run)))
+                pick = list(range(len(run))) if fits else None
+            else:
+                pick = fa.gapped_align(enums, sizes)
+            for k, at in enumerate(pick or ()):
+                out[f"{free[at]}-{direction}"] = (run[k]["text"], enums[k][0] if len(enums[k]) == 1 else None, None)
+            i = j
+    return out
+
+
 def read_page(path, store=STORE, asker=None):
     """(verdict, puzzle or None) of one saved page (page_read), the Listener's readers given bare_stops for the
-    pages' bare clue numbers while it is read."""
+    pages' bare clue numbers while it is read, and the parse and lay of a reading given its numberless clues
+    (NUMBERLESS)."""
     import gale_listener as gl
+    import archive_org_listener as al
     was, gl.WORD_FIX = gl.WORD_FIX, bare_stops
+    clues_was, lay_was = al.clues, al.lay
+
+    def clues(text):
+        plain = clues_was(text)
+        if not NUMBERLESS:
+            return plain
+        got = numberless_clues(text, clues_was)
+        if len(got) == len(plain):
+            return plain
+        _TRIED.add("numberless")
+        return got if "numberless" in _ON or NUMBERLESS_ALL else plain
+
+    def lay(parsed, guessed=None):
+        if not NUMBERLESS or not _LAY.get("lengths") or all(c["tokens"][0] for cs in parsed.values() for c in cs):
+            return lay_was(parsed, guessed)
+        return numberless_lay(parsed, guessed, lay_was, _LAY["lengths"])
+    al.clues, al.lay = clues, lay
     try:
         return page_read(path, store, asker)
     finally:
         gl.WORD_FIX = was
+        al.clues, al.lay = clues_was, lay_was
+        _LAY.clear()
 
 
 #: VLM_GRID 1: a page left 4+ blank whose VLM reply's counts disagree with the grid's light lengths on most of the
@@ -3697,6 +3797,7 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
         return verdict, None
     blocks = [block]
     lengths = {f"{k}-{d}": len(cells) for (k, d), cells in aj.rg.light_cells(g).items()}
+    _LAY["lengths"] = lengths
     read, laid = gl.times_read(blocks, lengths)
     if laid is None and not fitted:
         # The bars read symmetric but the lights do not fit the lists: the lists' counts set the bars again.
@@ -3704,6 +3805,7 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
         if again is not None and again != g:
             g, found, fitted = again, found2, True
             lengths = {f"{k}-{d}": len(cells) for (k, d), cells in aj.rg.light_cells(g).items()}
+            _LAY["lengths"] = lengths
             read, laid = gl.times_read(blocks, lengths)
     if fitted:
         verdict["barsFitted"] = True
@@ -3802,7 +3904,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE}, store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS}, store)
     print(json.dumps(verdict))
     return "read"
 

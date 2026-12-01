@@ -504,5 +504,24 @@ finally:
     gm._TRIED.clear()
 check("every aligned-edge name is a page the trial rereads", True, len(gm.aligned_edge_names()) == len(json.loads(gm.ALIGNED_EDGE_FILE.read_text())))
 
+# NUMBERLESS: a clue with no number is laid on the light its numbered neighbours leave it, its count filling the light
+import archive_org_listener as _al
+
+
+def _clue(nums, text, enum):
+    return {"tokens": [set(nums)], "text": text, "enums": {enum} if enum else set(), "see": None}
+
+
+_lights = {"1-across": 5, "4-across": 7, "6-across": 4, "9-across": 6, "1-down": 3}
+_parsed = {"across": [_clue([1], "First clue", "5"), _clue([], "Lost number clue", "7"), _clue([6], "Sixth clue", "4"),
+                      _clue([], "Another lost one", "6")], "down": [_clue([1], "Down one", "3")]}
+_got = gm.numberless_lay(_parsed, None, _al.lay, _lights)
+check("a numberless clue takes the one light between its neighbours its count fills",
+      ("Lost number clue", "7"), _got["4-across"][:2])
+check("a numberless clue after the last numbered one takes the light after it", "Another lost one", _got["9-across"][0])
+_parsed["across"][1] = _clue([], "Wrong count", "9")
+check("a count no light fills lays nothing", False, "4-across" in gm.numberless_lay(_parsed, None, _al.lay, _lights))
+check("every numberless name is a page the trial rereads", True, len(gm.numberless_names()) == len(json.loads(gm.NUMBERLESS_FILE.read_text())))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
