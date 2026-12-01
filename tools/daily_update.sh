@@ -774,7 +774,7 @@ unit_reports() {
   # runs this same unit with its token in the environment.
   if [ -z "${HOUSEHOLD_ROOM_TOKEN:-}" ] && [ -x "${HOUSEHOLD_WAKE:-/home/household/github/household/tools/wake.sh}" ]; then
     "${HOUSEHOLD_WAKE:-/home/household/github/household/tools/wake.sh}" -c cryptic-crosswords \
-      "Bad-hint queue check due (the tick has no vault token): run 'setsid tools/daily_update.sh unit reports' in cryptic-teacher in the background. It alerts on its own if reports remain or the read fails; report only then." ||
+      "Bad-hint queue check due (the tick has no vault token): run 'tools/daily_update.sh unit reports' in cryptic-teacher as a tracked job (household tools/track-job.sh; bare setsid is refused). It alerts on its own if reports remain or the read fails; report only then." ||
       alert "the bad-hint queue check could not wake #cryptic-crosswords to read the queue, so reports may be arriving unseen."
     return 0
   fi
