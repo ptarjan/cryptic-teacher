@@ -359,8 +359,10 @@ def main(argv):
     if mode == "full":
         print(f"full {what}")
     else:
-        print("files")
-        print("\n".join(what))
+        # No bare newline for an empty list: the workflow's `[ -s check.txt ]`
+        # would read it as a file and xargs would then run the check with no
+        # arguments, which is the whole corpus.
+        print("\n".join(["files", *what]))
     return 0
 
 
