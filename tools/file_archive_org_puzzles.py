@@ -6508,6 +6508,8 @@ def scan_anywhere(d):
     found = sunday_titled(d, found)
     # No title read on a Gale Sunday Telegraph page: its title line or bare COMPETITION No N heading off the cached page reads (SUNTEL_TITLE).
     found = suntel_titled(d, found)
+    # Still none on a Gale Sunday paper: the solution heading every page reader prints, the puzzle one more (WEEKLY_LOOSE_LOOKED).
+    found = weekly_loose_titled(d, found)
     # No title read on a Gale Independent on Sunday page: its heading off the cached page reads (IOS_LOOKED).
     found = ios_titled(d, found)
     # No title read on an archive.org Guardian weekday page: its title read through the glued words, or its "Set by" line.
@@ -6995,8 +6997,9 @@ def tele_loose_heading(ws):
     return None
 
 
-def tele_loose_titled(d, stamped, leaves):
-    """`stamped` (a Gale Telegraph scan tele_head_titled titled none of) with its puzzle titled by the cached whole-page reads
+def loose_titled(d, stamped, leaves, paper, fits=None):
+    """`stamped` (a scan of Gale `paper`'s page no title reader found, tele_head_titled's for the Telegraph; `fits(number, day)`
+    where given also bounds the number, as the weekly papers' filed run does) with its puzzle titled by the cached whole-page reads
     where EVERY page reader (PAGE_READERS) prints one solution heading (tele_loose_heading: the word like "solution" however it
     is torn, then No and a number) and they all give the same number, the puzzle one more, within the paper's slack of the one its
     date implies, the page holding at least TELE_NEAR_CLUES clue counts and a cryptic anchor under no Quick caption: the topmost
@@ -7004,10 +7007,10 @@ def tele_loose_titled(d, stamped, leaves):
     on the number, on a heading only the cryptic's page prints, stands for the clue counts tele_head_titled wants (the 1970s
     pages read 3-5) and for the lone ACROSS (1973-82 pages lose it into the column). Else the scan stands."""
     try:
-        day = datetime.date.fromisoformat(d.name)
+        day = datetime.date.fromisoformat(d.name[:10])
     except ValueError:
         return stamped
-    want = telegraph_expected_number(day)
+    want = paper.expected(day)
     for leaf in leaves:
         key = f"{d.parent.name}_{d.name}_{leaf}"
         reads = []
@@ -7038,12 +7041,76 @@ def tele_loose_titled(d, stamped, leaves):
                 or min(counts) < TELE_NEAR_CLUES:
             continue
         number = next(iter(numbers[0])) + 1
-        if abs(number - want) > GALE_TELEGRAPH.slack:
+        if abs(number - want) > paper.slack or fits is not None and not fits(number, day):
             continue
         top = min(anchors, key=lambda a: (a[0], a[1][1]))[1]
         return {**stamped, "puzzles": [{"number": number, "leaf": leaf, "box": top, "titleReadBy": ["solution"]}],
                 "solutions": [s for s in stamped.get("solutions") or () if s["number"] != number]}
     return stamped
+
+
+def tele_loose_titled(d, stamped, leaves):
+    """loose_titled for a Gale Telegraph page (see it): the day-before heading's number, one more, within the paper's slack."""
+    return loose_titled(d, stamped, leaves, GALE_TELEGRAPH)
+
+
+#: The key of a Gale Sunday Times / Sunday Telegraph scan weekly_loose_titled looked the cached whole-page reads of over, titled by it or not.
+WEEKLY_LOOSE_LOOKED = "weeklyLooseLooked"
+
+
+def weekly_fits(paper, number, day, held):
+    """Whether `number` is one the filed weekly run of `paper` (GALE_SUNDAY_TIMES: sunday_implied's unbroken run; GALE_SUNDAY_TELEGRAPH:
+    suntel_run_fits' bounds) allows for a page of `day`. Where the run has no neighbour either side (or the Sunday Times' is broken) the
+    paper's slack around its date's number (the Sunday Times': tools/data/sunday_times_anchors.json) alone bounds it."""
+    if paper is GALE_SUNDAY_TIMES:
+        implied = sunday_implied(day, held)
+        return implied is None or number == implied
+    before, after = neighbours(day, held)
+    return not (before and after) or suntel_run_fits(number, day, held)
+
+
+def weekly_loose_titled(d, found):
+    """`found` (a Gale Sunday Times or Sunday Telegraph scan) with its puzzle titled by loose_titled where scan() and the paper's
+    own title readers (sunday_titled, suntel_titled) found none: the solution heading every page reader prints, the puzzle one more,
+    inside the paper's slack and its filed weekly run (weekly_fits). Stamped WEEKLY_LOOSE_LOOKED. Outside scan(): no scan key moves."""
+    paper = paper_of(d)
+    if found.get("failed") or any(not p.get("fromSolutions") for p in found.get("puzzles") or ()) \
+            or paper not in (GALE_SUNDAY_TIMES, GALE_SUNDAY_TELEGRAPH):
+        return found
+    stamped = {**found, WEEKLY_LOOSE_LOOKED: True}
+    try:
+        leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())})
+        held = held_dates(paper.series)
+    except (OSError, ValueError, KeyError, TypeError):
+        return stamped
+    return loose_titled(d, stamped, leaves, paper, lambda n, day: weekly_fits(paper, n, day, held))
+
+
+_WEEKLY_LOOSE_WOULD = {}
+
+
+def weekly_loose_would_title(row):
+    """Whether weekly_loose_titled would title Gale Sunday Times / Sunday Telegraph ledger `row`'s page off the cached reads (memoized)."""
+    rel = (row or {}).get("edition") or ""
+    if rel not in _WEEKLY_LOOSE_WOULD:
+        scan = (row or {}).get("scan") or {}
+        try:
+            found = weekly_loose_titled(CACHE / rel, {k: v for k, v in scan.items() if k != "puzzles"})
+        except (OSError, ValueError, KeyError, TypeError):
+            return False
+        _WEEKLY_LOOSE_WOULD[rel] = bool(found.get("puzzles"))
+    return _WEEKLY_LOOSE_WOULD[rel]
+
+
+def weekly_loose_stale(row):
+    """Whether Gale Sunday Times / Sunday Telegraph ledger `row` holds a scan (current key, read whole, no title, no verdict) not
+    looked over by weekly_loose_titled, which would title it off the cached page reads: scanned again once."""
+    scan = (row or {}).get("scan") or {}
+    item = str(scan.get("item", ""))
+    paper = GALE_SUNDAY_TIMES if item.startswith("GaleSundayTimes") else GALE_SUNDAY_TELEGRAPH if item.startswith("GaleSundayTelegraph") else None
+    return paper is not None and bool(scan.get(WHOLE_UNTITLED)) and not scan.get(WEEKLY_LOOSE_LOOKED) and not scan.get("failed") \
+        and "inputs" in row and not row.get("verdicts") and not any(not p.get("fromSolutions") for p in scan.get("puzzles") or ()) \
+        and row.get("scanKey") in current_keys(paper) and weekly_loose_would_title(row)
 
 
 _TELE_LOOSE_WOULD = {}
