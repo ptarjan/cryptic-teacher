@@ -16323,6 +16323,79 @@ def split_glued(texts):
     return out, n
 
 
+#: The most tokens of another reader's line that one flagged token of a line may stand for (respace_flagged()).
+RESPACE_TOKENS = 8
+#: The fewest letters and figures a flagged token holds for respace_flagged() to part it on one confirmed neighbour: a
+#: shorter one needs both its neighbours (the words either side) confirmed.
+RESPACE_SHORT = 5
+
+
+def _alnum(text):
+    """The lower-case letters and figures of `text` alone."""
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def _flagged(text):
+    """The words of `text` ocr_clues.suspect() flags, bracket faults (a fragment's own) apart."""
+    return [f for f in ocr_clues.suspect(text) if "bracket" not in f[1]]
+
+
+def respace_flagged(texts):
+    """(texts, n): each reader's line with each token ocr_clues.suspect() flags (a word run into the next over a mark,
+    "land:a", "least),oneof", "mostof", "of1") put as another reader prints it: where a run of two to RESPACE_TOKENS tokens of
+    another reader's lines holds the same letters and figures, in the same order, as the flagged token, and suspect() flags
+    nothing in that run, and the words either side of the token are the run's (one side at least; both for a token of fewer than
+    RESPACE_SHORT letters and figures), the token is replaced by that run. The letters and figures stay the reader's own (they
+    are equal); only the gaps and marks come from the other reader, so the two readers agree on every letter of the word. A
+    token no other reader prints so, and a line with no flagged token, stay as read. It reads the lines alone, whatever the
+    paper."""
+    toks = {k: [ln.split() for ln in t.splitlines()] for k, t in texts.items() if t.strip()}
+    out, n = dict(texts), 0
+    for k, lines in toks.items():
+        new = []
+        for ws in lines:
+            res, i = [], 0
+            while i < len(ws):
+                w = ws[i]
+                run = None
+                mine = _alnum(w)
+                if mine and _flagged(w):
+                    left = _alnum(ws[i - 1]) if i else ""
+                    right = _alnum(ws[i + 1]) if i + 1 < len(ws) else ""
+                    for k2, theirs in toks.items():
+                        if k2 == k or run:
+                            continue
+                        for ts in theirs:
+                            for a in range(len(ts)):
+                                joined = ""
+                                for b in range(a, min(len(ts), a + RESPACE_TOKENS)):
+                                    joined += _alnum(ts[b])
+                                    if len(joined) > len(mine) or not mine.startswith(joined):
+                                        break
+                                    if joined != mine or b == a:
+                                        continue
+                                    before = _alnum(ts[a - 1]) if a else ""
+                                    after = _alnum(ts[b + 1]) if b + 1 < len(ts) else ""
+                                    sides = (bool(left) and left == before) + (bool(right) and right == after)
+                                    if (sides >= 2 or (sides and len(mine) >= RESPACE_SHORT)) \
+                                            and not _flagged(" ".join(ts[a:b + 1])):
+                                        run = ts[a:b + 1]
+                                    break
+                                if run:
+                                    break
+                            if run:
+                                break
+                if run:
+                    res += run
+                    n += 1
+                else:
+                    res.append(w)
+                i += 1
+            new.append(" ".join(res) if res != ws else None)
+        out[k] = "\n".join(nw if nw is not None else ln for nw, ln in zip(new, texts[k].splitlines()))
+    return out, n
+
+
 @contextlib.contextmanager
 def ungluing():
     """Reads inside it part each reader's glued words at another reader's breaks (split_glued) before voting."""
@@ -18862,7 +18935,8 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     texts.update(reprints)
     if _UNGLUE["on"]:
         texts, split = split_glued(texts)
-        _UNGLUE["n"] += split
+        texts, spaced = respace_flagged(texts)
+        _UNGLUE["n"] += split + spaced
     if paper.key == "galesundaytimes":
         texts = {k: sunday_footer_cut(t) for k, t in texts.items()}
     if paper.key == "galeindependent":
