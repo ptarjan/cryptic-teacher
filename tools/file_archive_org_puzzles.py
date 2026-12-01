@@ -12591,7 +12591,7 @@ def lost_line_band(cols, lid, lengths):
     return None
 
 
-def lost_line_text(img, band, lid, cells):
+def lost_line_text(img, band, lid, cells, tail=""):
     """The clue the variants read in `band` of `img` for light `lid` of `cells` squares, with its enumeration, or None:
     one text that LOST_LINE_ALIKE-alike another variant's prints, led by the number, its words held as a pick's are
     (ocr_clues.held), closed on a count that fills the light."""
@@ -12606,7 +12606,7 @@ def lost_line_text(img, band, lid, cells):
             best = (alike, t)
     if best is None:
         return None
-    text = re.sub(r"\s+", " ", best[1]).strip()
+    text = re.sub(r"\s+", " ", (best[1] + " " + tail).strip()).strip()
     if not re.match(rf"\W{{0,3}}0?{lid.split('-')[0]}\b", text):
         return None
     count = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", text)
@@ -12621,6 +12621,59 @@ def lost_line_text(img, band, lid, cells):
     return body, re.sub(r"\s", "", count.group(1))
 
 
+#: COLUMN_BREAK (LOST_LINE's band for a clue set across two columns): the light's clue head stands at the foot of the column
+#: of the clue before it and its tail (the line(s) closing on a count, no number) at the top of the column of the clue after it,
+#: where lost_line_band wants both in one column. LOST_BREAK_TAIL lines at most are taken as the tail.
+LOST_BREAK_TAIL = 3
+
+
+def lost_line_split(cols, lid, lengths):
+    """((y0, y1, x0, x1), tail) of the head of clue `lid` set across a column break, or None: the clue before it ends on a
+    count in one column of a reader, the clue after it opens another column of that reader whose lines above its number
+    (no number of their own, at most LOST_BREAK_TAIL, each within 1.6 line heights of the next) close on a count; the head
+    band is the room under the last line of the clue before it (to the next line of its column, else LOST_EDGE_LINES lines)."""
+    n, direction = lid.split("-")
+    names = sorted(int(k.split("-")[0]) for k in lengths if k.endswith("-" + direction))
+    before = [m for m in names if m < int(n)][-1:]
+    after = [m for m in names if m > int(n)][:1]
+    if not before or not after:
+        return None
+    for reader in ("ch", "en5", "times", "djvu"):
+        if reader not in cols:
+            continue
+        one = {reader: cols[reader]}
+        a_lines, _ = ocr_retry.clue_lines(one, f"{before[0]}-{direction}")
+        b_lines, _ = ocr_retry.clue_lines(one, f"{after[0]}-{direction}")
+        if not a_lines or not b_lines or not re.search(r"\)\W*$", str(a_lines[-1][4])):
+            continue
+        a, b = a_lines[-1], b_lines[0]
+        col_a = next((c for c in cols[reader] if a in c), None)
+        col_b = next((c for c in cols[reader] if b in c), None)
+        if col_a is None or col_b is None or col_a is col_b:
+            continue
+        above = sorted((l for l in col_b if l[1] <= b[0] + 1 and l is not b), key=lambda l: l[0])
+        height = sorted(l[1] - l[0] for l in b_lines)[len(b_lines) // 2]
+        tail, edge = [], b
+        for line in reversed(above):
+            if len(tail) >= LOST_BREAK_TAIL or re.match(r"\W{0,2}\d", str(line[4])) or edge[0] - line[1] > 0.6 * height:
+                break
+            tail.insert(0, line)
+            edge = line
+        if not tail or not re.search(r"\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\)\W{0,3}$", str(tail[-1][4])):
+            continue
+        if height <= 0 or any(l in b_lines for l in tail):
+            continue
+        later = sorted((l for l in col_a if l is not a and l[0] >= a[1]), key=lambda l: l[0])
+        top = a[1]
+        bottom = later[0][0] if later else a[1] + LOST_EDGE_LINES * height
+        if not LOST_LINE_LEAST * height <= bottom - top <= LOST_LINE_MOST_LINES * 1.3 * height:
+            continue
+        x0, x1 = min(l[2] for l in col_a), max(l[3] for l in col_a)
+        if x1 - x0 >= MIN_TILE and bottom - top >= MIN_TILE / 2:
+            return (top, bottom, x0, x1), " ".join(str(l[4]).strip() for l in tail)
+    return None
+
+
 def lost_lines(img, cols, laid, blank, lengths):
     """(laid, blank, {light}) with each blank light no reading laid a clue on (LOST_LINE) filled from its own band's
     read. A light whose band is not found, or not read as a clue its light fills, stays blank as it was."""
@@ -12632,6 +12685,10 @@ def lost_lines(img, cols, laid, blank, lengths):
         try:
             band = lost_line_band(cols, lid, lengths)
             read = lost_line_text(img, band, lid, lengths[lid]) if band else None
+            if not read:
+                # COLUMN_BREAK: the clue's head at the foot of one column, its tail at the top of the next
+                split = lost_line_split(cols, lid, lengths)
+                read = lost_line_text(img, split[0], lid, lengths[lid], tail=split[1]) if split else None
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
             read = None
         if read:
