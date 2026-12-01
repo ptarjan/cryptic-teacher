@@ -4434,7 +4434,8 @@ def indy_side_right(paper, d, gbox, title, kind=None):
     The title's width (a wide title heading the columns) is the evidence only the layout's own read asks for: the "sideright"
     window, kept only once it scores better than a poor default read (_read_best), needs just a title standing right of the
     grid (2006-03-17: a 370 px title right of a 722 px grid, its clue columns from x 3074 right beside the grid)."""
-    return paper.key == "galeindependent" and (kind == "sideright" or year_in(INDY_SIDE_FIRST_YEARS, d.name)) \
+    return (kind == "sideright" and alt_window_paper(paper)
+            or paper.key == "galeindependent" and year_in(INDY_SIDE_FIRST_YEARS, d.name)) \
         and gbox is not None and bool(title) and title[0] >= gbox[2] - 40 \
         and (kind == "sideright" or title[2] - title[0] >= 0.6 * (gbox[2] - gbox[0]))
 
@@ -16681,6 +16682,19 @@ def title_grid(img, title, over=0, top_gap=2, straddle=False):
 INDY_NEAR_GRID = "Independent page whose live grid stood against its title, beside its clue columns, read from that grid since"
 
 
+#: ALT_WINDOW_PAPERS: the Gale daily and Sunday cryptic papers (the Mephisto, Listener, Jumbo and TLS readers are their own).
+#: An alternate clue window (underleft, neargrid, deepover, thirdtop, headleft/headwide, sideright) is offered to each of them
+#: whose page MEASURES the layout it reads (grid side, overhang, gutter, heading position), tried only after a poor default
+#: read and kept only if _read_best scores it better, so no paper's filed page can get worse: the paper is not the evidence.
+ALT_WINDOW_PAPERS = frozenset({"gale", "galeft", "galeindependent", "galetelegraph", "galesundaytelegraph", "galesundaytimes",
+                               "galeindysunday"})
+
+
+def alt_window_paper(paper):
+    """Whether `paper` is offered the alternate windows its page's measured layout calls for (ALT_WINDOW_PAPERS)."""
+    return paper.key in ALT_WINDOW_PAPERS
+
+
 def indy_near_grid(img, title, gbox):
     """The lattice grid in the band between `title`'s foot and `gbox` (the located grid), when `gbox` starts more than its own
     height under that foot; else None. The band's right edge is cut at each ink gutter (columns of the band with next to no
@@ -18178,7 +18192,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             hit = dict(hit, box=block)
             verdict["titleBox"] = "its heading over the clue block"
     gbox, side = (grid_under_clues(img, hit["box"]), "below") if paper.clues_above else located_grid(d, leaf, img, hit["box"], paper.key in GRID_RIGHT)
-    if paper.key == "galeindependent" and side == "below" and gbox is not None and kind in (None, "neargrid"):
+    if alt_window_paper(paper) and side == "below" and gbox is not None and kind in (None, "neargrid"):
         near = indy_near_grid(img, hit["box"], gbox)
         if near is not None and kind == "neargrid":
             gbox = near
@@ -18519,7 +18533,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
                             (gbox[0] - (gbox[2] - gbox[0]) - 60, left_bottom(gbox)), None, None, None)
         column = left_column(probe, gbox, heading=PROBE_HEADING)
     # INDY_HEAD_LEFT: the Independent page's two columns under their headings left of the grid, the window after the layout's.
-    if kind in ("headleft", "headwide") and column is None and paper.key == "galeindependent" and top is None and not paper.four \
+    if kind in ("headleft", "headwide") and column is None and alt_window_paper(paper) and top is None and not paper.four \
             and side in ("below", None) and gbox is not None:
         column = indy_head_left(img, gbox, key, m, wide=kind == "headwide")
     # The Gale Sunday Times column readers, each accepted by the page's own evidence (the numbered lines it finds left of
@@ -18612,14 +18626,14 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     # overhangs the grid (x 2170-2600 of a grid ending 2150), ACROSS running into the second and DOWN over the
     # second and third. right_columns() took the strip over the solution box (no reading parses) and the plain
     # window's two columns cut the third off at the gutter: every down clue past the 5th stood blank (INDY_OVER_PLAIN).
-    if kind in ("plain", "thirdtop") and paper.key == "galeindependent" and side == "below" and top is None and not sides \
+    if (kind == "plain" and paper.key == "galeindependent" or kind == "thirdtop" and alt_window_paper(paper)) and side == "below" and top is None and not sides \
             and not column and not third and not paper.four and not two_columns_only(paper, d) \
             and not indy_wide_lead(paper, d, gbox, hit["box"], alt_x == "flat") \
             and not (alt_x == "flat" and indy_indent_lead(paper, gbox, hit["box"], img)):
         over = overhang(img, gbox) or (INDY_PLAIN_DEEP and overhang_deep(img, gbox)) or None
     # INDY_DEEP_OVER: the third column under a grid whose foot has a blank band beside it, the window after the layout's
     # (kept only if _read_best scores it better), so a page that files is untouched.
-    if paper.key == "galeindependent" and side == "below" and top is None and not sides and not column and not third \
+    if alt_window_paper(paper) and side == "below" and top is None and not sides and not column and not third \
             and not paper.four and not two_columns_only(paper, d) and not right and not over \
             and kind in (None, "deepover") and right_page:
         if kind == "deepover":
@@ -18633,8 +18647,8 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     # INDY_THIRD_ALT: a third column beginning beside the grid, over its foot, in any year: the plain window's third
     # window reaching up its chain of lines (indy_third_window), tried after a poor read and kept only if it scores better
     # (_read_best). The years INDY_THIRD_TOP reads by default are not offered it again.
-    if alts is not None and kind is None and paper.key == "galeindependent" and right_page and not third \
-            and not indy_third_default(d) \
+    if alts is not None and kind is None and alt_window_paper(paper) and right_page and not third \
+            and not (paper.key == "galeindependent" and indy_third_default(d)) \
             and not two_columns_only(paper, d) and overhang(img, gbox):
         alts.append(("thirdtop", None))
     # The other years' wide-title pages: the plain window again without the third column's overhang (INDY_WIDE_LEAD's read).
@@ -18685,7 +18699,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     # columns UNDER the grid (ACROSS over DOWN stacked in the first, DOWN on in the second; 1994-02-17: grid x 202-920, columns from
     # x 187 and 593, the "Yesterday's solution" box and an article right of x 1000): the layout reads the strip left of the grid (no
     # print there). Tried after the layout's and the other windows' reads are poor, kept only if _read_best scores it better.
-    if alts is not None and kind is None and side == "left" and paper.key in ("galeft", "galeindependent") and not right \
+    if alts is not None and kind is None and side == "left" and alt_window_paper(paper) and not right \
             and not paper.four and not third:
         alts.append(("underleft", None))
     # The page the layout above did not take (the other years', or a title narrower than INDY_SIDE_RIGHT's): its clue columns
@@ -18705,7 +18719,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         lead = None
     # INDY_HEAD_LEFT: no lead column (the grid's left edge is the title's) and the headings left of the grid: the page's two
     # columns left of the grid, the window after the layout's.
-    if alts is not None and kind is None and paper.key == "galeindependent" and side in ("below", None) and top is None \
+    if alts is not None and kind is None and alt_window_paper(paper) and side in ("below", None) and top is None \
             and not lead and not column and not sides and not third and not paper.four and not four \
             and gbox is not None:
         # INDY_HEAD_WIDE: headings further left of the grid than its width, the columns' edge measured, the window after it.
@@ -18913,7 +18927,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             # untouched. (1950-52: the decade's window put the gutter at 0.40-0.45 of the grid where the page's
             # columns split at its middle, 30 words crossed against 1.)
             alts.append(("plainunder", None))
-        if over and paper.key == "galeindependent" and (kind == "thirdtop" or indy_third_default(d)) \
+        if over and (kind == "thirdtop" and alt_window_paper(paper) or paper.key == "galeindependent" and indy_third_default(d)) \
                 and isinstance(split, tuple) \
                 and not isinstance(split, Beside) and not right and not third and not wide:
             # INDY_THIRD_TOP: the third column starts beside the grid, over its foot (the plain window's top).
