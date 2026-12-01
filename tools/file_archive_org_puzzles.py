@@ -5632,6 +5632,36 @@ ALONE_REST = 3
 ALONE_OPENING = re.compile(r"\W{0,3}(\d{1,2}(?:\s?,\s?\d{1,2})*)")
 
 
+#: CENTRED_WORDS: a word whose centre stands in a clue column's window but whose box overhangs the window's edge by at most
+#: one median line height (the head number of a clue 5 px left of its gutter, a head line's box ending past the column's
+#: right edge) is cut to the window's edge: columns() takes words by their left edge and drops those ending past the right
+#: edge, so the head fell to the neighbouring window and was dropped there, and the clue read "starts mid-clue".
+def centred_lines(lines, wins):
+    """`lines` (rows of (x0, y0, x1, y1, text)) with each word's box cut to the edges of the window of `wins`
+    ((x0, x1, right, top[, foot]) each) holding its centre, when it overhangs them by at most the median line height;
+    the same list when no word does."""
+    heights = sorted(w[3] - w[1] for ws in lines for w in ws)
+    if not heights:
+        return lines
+    reach = heights[len(heights) // 2]
+    out, changed = [], False
+    for ws in lines:
+        row = []
+        for w in ws:
+            mid = (w[0] + w[2]) / 2
+            for win in wins:
+                x0, x1, edge = win[0], win[1], win[2]
+                if x0 <= mid < x1:
+                    lo = x0 if 0 < x0 - w[0] <= reach else w[0]
+                    hi = edge if 0 < w[2] - edge <= reach and edge > lo else w[2]
+                    if (lo, hi) != (w[0], w[2]):
+                        w, changed = (lo, w[1], hi, *w[3:]), True
+                    break
+            row.append(w)
+        out.append(row)
+    return out if changed else lines
+
+
 def unread_numbers(grid, cols):
     """The light numbers of `grid` (a read grid's rows) no reading of `cols` ({reader: [[(y0, y1,
     x0, x1, text)] per column]}, columns()) opens a clue line on, nor reads as a clue's number
@@ -18496,6 +18526,10 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     is filled with the other windows near the one used, for read_page to
     try."""
     kind, alt_x = alt or (None, None)
+    # CENTRED_WORDS: the layout's own window, its words assigned to the clue columns by their centres (centred_lines).
+    centred = kind == "centred"
+    if centred:
+        kind = None
     n, leaf = hit["number"], hit["leaf"]
     paper = paper_of(d)
     vlm_on = vlm_for is not False and not hostless_sunday_tel(paper, solutions, n)
@@ -19275,6 +19309,17 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             split, rapid = indy_third_window(img, gbox, split, over, rapid, key, d.name[:4] != "2004" and kind != "thirdtop")
         # The 1945-49 Times' last clues in a strip between title and grid.
         strip = strip_over(img, gbox, hit["box"], d.name[:4]) if paper.key == "gale" and top is None else None
+        # CENTRED_WORDS: the words a column's edge cut (a head number a few pixels left of its gutter, a head line's
+        # box a few pixels past the right edge) assigned to the column holding their centre, read after a poor default
+        # read (alt "centred"), kept only if _read_best scores it better.
+        if centred or alts is not None and kind is None and alt_window_paper(paper):
+            edges = windows(gbox, third, m, above, left, split, lead, right, strip)
+            was = [lines, *(rapid[w] for w in READERS)]
+            moved = [centred_lines(r, edges) for r in was]
+            if centred:
+                lines, rapid = moved[0], dict(zip(READERS, moved[1:]))
+            elif any(x is not y for x, y in zip(moved, was)):
+                alts.append(("centred", None))
         cols = {"djvu": columns(lines, gbox, third, m, above, left, split, lead, right, strip)}
         for which in READERS:
             cols[which] = columns(rapid[which], gbox, third, m, above, left, split, lead, right, strip)
