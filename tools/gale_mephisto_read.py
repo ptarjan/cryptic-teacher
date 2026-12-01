@@ -952,6 +952,11 @@ def read_done(row, done=None):
         # Read before a clue with no number was laid on the light its numbered neighbours leave it (NUMBERLESS 1): only the
         # pages the trial changes (tools/data/mephisto_numberless.json).
         return False
+    if row and row.get("keepBest", 0) < KEEP_BEST and row.get("version") == VERSION and not row.get("whole") \
+            and not row.get("refused") and not row.get("failed") and row.get("file") in keep_best_names():
+        # Last read left more lights blank than an earlier read of the same grid (KEEP_BEST 1): only the pages named in
+        # tools/data/mephisto_keep_best.json; the read now keeps the earlier row when it still beats the new one.
+        return False
     if row and row.get("renumber", 0) < RENUMBER and row.get("version") == VERSION and not row.get("whole") \
             and not row.get("refused") and not row.get("failed") and row.get("file") in renumber_names():
         # Read before a clue laid under an id the grid has no light for was laid on the free light its neighbours bound
@@ -3979,6 +3984,64 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
     return verdict, puzzle
 
 
+#: KEEP_BEST 1: a page's row is replaced by a read only when that read leaves no more lights blank than the best earlier
+#: row of the same grid (same number and light count). A feature added later (RENUMBER, LOW_TRIAL, NUMBERLESS, ...) can
+#: change a page's default read for the worse (r343: 65 pages whose last row left more blank than an earlier one, 6 of
+#: the 82 newly counted "no clue read for it" pages); the earlier row's read stands, the new stamps are put on it so the
+#: page is not due again. Pages whose last row is worse than an earlier one are read again once
+#: (tools/data/mephisto_keep_best.json, a committed list nothing writes: built from the ledger).
+KEEP_BEST = 1
+KEEP_BEST_FILE = ROOT / "tools" / "data" / "mephisto_keep_best.json"
+_KEEP_BEST_NAMES = None
+
+
+def keep_best_names():
+    """The bare GALE_*.pdf names whose last row is worse than an earlier read of the same grid."""
+    global _KEEP_BEST_NAMES
+    if _KEEP_BEST_NAMES is None:
+        try:
+            _KEEP_BEST_NAMES = frozenset(json.loads(KEEP_BEST_FILE.read_text()))
+        except (OSError, ValueError):
+            _KEEP_BEST_NAMES = frozenset()
+    return _KEEP_BEST_NAMES
+
+
+def best_row(name, verdict, store=STORE):
+    """The earlier ledger row of page `name` read from the same grid (number, light count) as `verdict` that leaves the
+    fewest lights blank (the latest on a tie), or None."""
+    path = Path(store) / LEDGER
+    best = None
+    try:
+        lines = path.read_text().splitlines()
+    except OSError:
+        return None
+    for line in lines:
+        if f'"{name}"' not in line:
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if row.get("file") != name or row.get("refused") or row.get("failed") or not isinstance(row.get("blank"), list):
+            continue
+        if row.get("number") != verdict.get("number") or row.get("lights") != verdict.get("lights"):
+            continue
+        if best is None or len(row["blank"]) <= len(best["blank"]):
+            best = row
+    return best
+
+
+def keep_best(verdict, stamps, store=STORE):
+    """The ledger row for `verdict` (a read's result) with the fix `stamps`: the best earlier row of the same grid, stamped,
+    when the new read leaves more lights blank than it."""
+    if verdict.get("refused") or verdict.get("failed") or verdict.get("whole") or not isinstance(verdict.get("blank"), list):
+        return {**verdict, **stamps}
+    best = best_row(verdict.get("file"), verdict, store)
+    if best is not None and len(best["blank"]) < len(verdict["blank"]):
+        return {**best, **stamps, "kept": f"{len(verdict['blank'])} blank read, {len(best['blank'])} kept"}
+    return {**verdict, **stamps}
+
+
 def read_unit(rel, saved=SAVED, store=STORE):
     """Read one saved page (a unit's rel, "mephisto:NAME" or NAME), file its puzzle when whole and no file holds
     the number; the ledger row appended. Returns "read", "current" or "failed"."""
@@ -4006,7 +4069,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             scan_queue.file_puzzle(write_puzzle_file, TOOL, target, puzzle, verdict)
-    append_row({**verdict, "version": VERSION, "gridFix": GRID_FIX, "numberFix": NUMBER_FIX,
+    append_row(keep_best(verdict, {"version": VERSION, "gridFix": GRID_FIX, "numberFix": NUMBER_FIX,
                 "tailFix": TAIL_FIX, "runFix": RUN_FIX, "countFix": COUNT_FIX, "bridgeFix": BRIDGE_FIX, "anchorFix": ANCHOR_FIX, "columnFix": COLUMN_FIX,
                 "bareFix": BARE_FIX, "listsFix": LISTS_FIX, "wrapFix": WRAP_FIX,
                 "leftFix": LEFT_FIX, "midFix": MID_FIX, "headFix": HEAD_FIX,
@@ -4014,7 +4077,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER}, store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "keepBest": KEEP_BEST}, store), store)
     print(json.dumps(verdict))
     return "read"
 

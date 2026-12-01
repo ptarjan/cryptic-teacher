@@ -533,5 +533,16 @@ _parsed["across"][1] = _clue([3], "Wrong count", "9")
 check("a count no free light fills moves nothing", False, "4-across" in gm.renumbered_lay(_parsed, _al.lay(_parsed, None), _lights))
 check("every renumber name is a page the trial rereads", True, len(gm.renumber_names()) == len(json.loads(gm.RENUMBER_FILE.read_text())))
 
+# KEEP_BEST: a read leaving more lights blank than an earlier row of the same grid keeps the earlier row, new stamps on it
+_kb = tempfile.mkdtemp()
+_row = lambda n, blank, **kw: {"file": "GALE_X.pdf", "number": 5, "lights": 30, "blank": blank, **kw}
+(Path(_kb) / gm.LEDGER).write_text(json.dumps(_row(0, ["1-across"])) + "\n" + json.dumps(_row(0, ["1-across", "2-down", "3-down"])) + "\n")
+_got = gm.keep_best(_row(0, ["1-across", "2-down", "3-down", "4-down"]), {"keepBest": 1}, _kb)
+check("a worse read keeps the best earlier row", 1, len(_got["blank"]))
+check("the kept row takes the new stamps", 1, _got["keepBest"])
+check("a read leaving fewer blank stands", 0, len(gm.keep_best(_row(0, []), {"keepBest": 1}, _kb)["blank"]))
+check("another grid's row is not kept", 4, len(gm.keep_best({**_row(0, ["a", "b", "c", "d"]), "lights": 31}, {}, _kb)["blank"]))
+check("every keep-best name is a page the stamp rereads", True, len(gm.keep_best_names()) == len(json.loads(gm.KEEP_BEST_FILE.read_text())))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
