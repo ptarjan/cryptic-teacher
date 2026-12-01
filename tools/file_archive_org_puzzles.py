@@ -12432,6 +12432,9 @@ def retry_weak(img, key, cols, read, laid, blank, lengths, tail):
 #: must measure LOST_LINE_LEAST to LOST_LINE_MOST_LINES of its neighbours' line heights, the variants must agree
 #: (LOST_LINE_ALIKE, two of them), and the text must close on a count that fills the light.
 LOST_LINE_MOST, LOST_LINE_LEAST, LOST_LINE_MOST_LINES, LOST_LINE_ALIKE = 3, 0.8, 5.0, 0.92
+#: LOST_EDGE (LOST_LINE's band for a direction's first or last light): the room a last clue's line is looked for in when nothing
+#: stands under it, in lines of the column's own height.
+LOST_EDGE_LINES = 3
 
 
 def lost_line_band(cols, lid, lengths):
@@ -12456,17 +12459,37 @@ def lost_line_band(cols, lid, lengths):
                 continue
             band = (min(l[0] for l in own), max(l[1] for l in own))
         else:
-            if not before or not after:
+            if not before and not after:
                 continue
-            a_lines, _ = ocr_retry.clue_lines(one, f"{before[0]}-{direction}")
-            b_lines, _ = ocr_retry.clue_lines(one, f"{after[0]}-{direction}")
-            if not a_lines or not b_lines or not re.search(r"\)\W*$", str(a_lines[-1][4])):
+            a = b = found = None
+            a_lines = b_lines = []
+            if before:
+                a_lines, _ = ocr_retry.clue_lines(one, f"{before[0]}-{direction}")
+                if not a_lines or not re.search(r"\)\W*$", str(a_lines[-1][4])):
+                    continue
+                a = a_lines[-1]
+                found = next((c for c in cols[reader] if a in c), None)
+            if after:
+                b_lines, _ = ocr_retry.clue_lines(one, f"{after[0]}-{direction}")
+                if not b_lines:
+                    continue
+                b = b_lines[0]
+                found = found if a is not None else next((c for c in cols[reader] if b in c), None)
+            if found is None or (b is not None and b not in found) or (a is not None and b is not None and not a[1] < b[0]):
                 continue
-            a, b = a_lines[-1], b_lines[0]
-            found = next((c for c in cols[reader] if a in c), None)
-            if found is None or b not in found or not a[1] < b[0]:
-                continue
+            if a is None:
+                # LOST_EDGE: the direction's first clue: its band opens under the column's own heading line
+                heads = [l for l in found if l[1] <= b[0] and re.match(rf"\W*{direction}\W*$", str(l[4]), re.I)]
+                if not heads:
+                    continue
+                a = heads[-1]
+                a_lines = b_lines
             height = sorted(l[1] - l[0] for l in a_lines)[len(a_lines) // 2]
+            if b is None:
+                # LOST_EDGE: the direction's last clue: its band runs to the next line of the column under the last clue
+                # (an advert, a footer) else the room of LOST_EDGE_LINES lines of that height
+                later = sorted((l for l in found if l is not a and l[0] >= a[1]), key=lambda l: l[0])
+                b = later[0] if later else (a[1] + LOST_EDGE_LINES * height, a[1] + LOST_EDGE_LINES * height, a[2], a[3], "")
             gap = b[0] - a[1]
             if height <= 0 or not LOST_LINE_LEAST * height <= gap <= LOST_LINE_MOST_LINES * 1.3 * height:
                 continue
