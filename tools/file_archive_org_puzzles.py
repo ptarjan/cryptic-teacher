@@ -10933,9 +10933,39 @@ ALSO = {TIMES.key: (TIMES_1930,), TELEGRAPH.key: (GALE_TELEGRAPH,), FT.key: (GAL
 FILED_AS = {"galeindysunday": "beelzebub"}
 
 
+#: IOS_PRIZE_ROUTE: whether the Gale Independent on Sunday page being read (per thread) is one whose heading is the Prize
+#: Crossword's and whose number no held indysunday file holds: its puzzle files as the Prize (`indysunday`, the paper's own
+#: series), not as the Beelzebub the other Gale pages hold.
+_PRIZE_ROUTE = threading.local()
+
+
 def filing_series(paper):
-    """The series `paper`'s puzzles file as: held, looked up and written under (FILED_AS, else its own)."""
+    """The series `paper`'s puzzles file as: held, looked up and written under (FILED_AS, else its own). A Gale
+    Independent on Sunday page read under prize_route() files as the Prize Crossword (the paper's own series)."""
+    if paper.key == GALE_INDY_SUNDAY.key and getattr(_PRIZE_ROUTE, "on", False):
+        return paper.series
     return FILED_AS.get(paper.key, paper.series)
+
+
+def ios_prize_route(d, hit):
+    """True when `hit` (a scan() title) of Gale Independent on Sunday edition directory `d` is printed under the Prize
+    Crossword's heading (ios_heading_kind) and no indysunday file of its number is held: the blog's and the feed's copy
+    of a held Prize outranks the scan's, so only the Prize no other source holds is filed from the page."""
+    if d is None or not hit or paper_of(d).key != GALE_INDY_SUNDAY.key or ios_heading_kind(d, hit) != "prize":
+        return False
+    return hit.get("number") not in {n for n, _ in held_files(GALE_INDY_SUNDAY.series)}
+
+
+@contextlib.contextmanager
+def prize_route(d, hit):
+    """Within it filing_series(the Gale Independent on Sunday) is the Prize's series where the page `hit` of `d` is a
+    Prize Crossword no held file holds (ios_prize_route); the state before is back after."""
+    was = getattr(_PRIZE_ROUTE, "on", False)
+    _PRIZE_ROUTE.on = ios_prize_route(d, hit)
+    try:
+        yield
+    finally:
+        _PRIZE_ROUTE.on = was
 
 def steady_held(held, paper):
     """The Held of `held`'s puzzles that keep step with their neighbours' offsets from `paper`'s count (Held.steady):
@@ -12201,7 +12231,13 @@ def gale_cited_number(d, day, paper):
 
 def filed_number(d, found, hit):
     """(number, day, None) that a title files as, or (None, day, why) it is
-    refused."""
+    refused. A Gale Independent on Sunday Prize Crossword no held file holds is placed among the Prizes held
+    (prize_route), its printed number kept as the Prize's own."""
+    with prize_route(d, hit):
+        return _filed_number(d, found, hit)
+
+
+def _filed_number(d, found, hit):
     n = hit["number"]
     paper = paper_of(d)
     edition = datetime.date.fromisoformat(found["date"])
@@ -14431,6 +14467,11 @@ def rival_own(word, rival, cells, probs):
 
 
 def answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
+    with prize_route(d, hit):
+        return _answers_only_routed(d, found, hit, solutions, ask_vlm, crossed)
+
+
+def _answers_only_routed(d, found, hit, solutions, ask_vlm=True, crossed=True):
     """_answers_only of the linked heading; for a Times puzzle whose reading leaves a light blank that the held
     file does too and the same day's other copy of the paper prints the solution (SOLUTION_COPIES: the Gale
     and archive.org scans of one Times issue), that copy's grid read too, no VLM asked, and the reading
@@ -16436,6 +16477,11 @@ VLM_WINDOWS = int(os.environ.get("CT_VLM_WINDOWS") or 3)
 
 
 def read_page(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
+    with prize_route(d, hit):
+        return _read_page_routed(d, found, hit, solutions, vlm_for, first, dead)
+
+
+def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     """read_puzzle's one read (_read_best), the chosen window's lights no reading laid then filled by the
     linked-clue mends (linked_read)."""
     waiting = vlm.unanswered()
@@ -18659,6 +18705,11 @@ def sunday_times_beside(paper, side):
 
 
 def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=False):
+    with prize_route(d, hit):
+        return _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent, defer)
+
+
+def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=False):
     """_read_page's one read from a window: `alt` is (kind, x) and moves the
     window edge of that kind ("lead": a lead column's left edge; "right": the
     right clue columns' far edge; "over": the third column's; "under": the
@@ -19601,8 +19652,9 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             verdict["heading"] = heading
         if heading == "concise":
             return refuse(verdict, "quick-set", "the page's heading is the Concise Crossword's, not the cryptic's"), None
-        # The Gale pages file the Beelzebub (FILED_AS); the Prize Crossword files as indysunday from the blog and feed.
-        if heading == "prize":
+        # The Gale pages file the Beelzebub (FILED_AS); the Prize Crossword files as indysunday from the blog and feed:
+        # from the page only where no held indysunday file has its number (prize_route), else the held copy wins.
+        if heading == "prize" and filing_series(paper) != GALE_INDY_SUNDAY.series:
             return refuse(verdict, "prize-heading", "the page's heading is the Prize Crossword's, not the Beelzebub's"), None
     if (sunday and quick_set(parsed)) or concise_gale(paper, parsed):
         return refuse(verdict, "quick-set", "the clue list is the straightforward (Quickie) set, not the cryptic"), None
