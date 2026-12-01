@@ -6829,7 +6829,10 @@ def tele_sol_titled(d, found):
         top = min(across, key=lambda b: b[1])
         return {**stamped, "puzzles": [{"number": agreed[0], "leaf": leaf, "box": top, "titleReadBy": ["solution"]}],
                 "solutions": [s for s in found.get("solutions") or () if s["number"] != agreed[0]]}
-    return tele_head_titled(d, {**stamped, TELE_HEAD_LOOKED: True, TELE_NEAR_LOOKED: True}, leaves)
+    found = tele_head_titled(d, {**stamped, TELE_HEAD_LOOKED: True, TELE_NEAR_LOOKED: True}, leaves)
+    if found.get("puzzles"):
+        return found
+    return tele_loose_titled(d, {**found, TELE_LOOSE_LOOKED: True}, leaves)
 
 
 #: The key of a Gale Telegraph scan tele_head_titled looked the cached whole-page reads of over (after tele_sol_titled's).
@@ -6972,6 +6975,105 @@ def tele_near_stale(row):
         and not any(not p.get("fromSolutions") for p in scan.get("puzzles") or ()) \
         and str(scan.get("item", "")).startswith("GaleTelegraph") and row.get("scanKey") in current_keys(GALE_TELEGRAPH) \
         and tele_head_would_title(row)
+
+
+#: The key of a Gale Telegraph scan tele_loose_titled looked over, titled by it or not (tele_loose_stale).
+TELE_LOOSE_LOOKED = "teleLooseLooked"
+#: A solution heading as a reader tore it: any 4-9 letter word, then "No", then the number ("SOLTONNO.18,115", "SOLUTTON No, 16,453");
+#: the word must also read like "solution" (SUNDAY_HEAD_LIKE), so "Sunday No." or a name stands for nothing.
+TELE_LOOSE_SOLUTION = re.compile(r"^\W*([a-z0-9]{4,9}?)\s*n[o0c]\W{0,3}\s*" + TELE_HEAD_NUMBER, re.IGNORECASE)
+
+
+def tele_loose_heading(ws):
+    """The number a solution heading in printed line `ws` prints (the day before's puzzle), else None."""
+    for k in range(len(ws)):
+        m = TELE_LOOSE_SOLUTION.match(" ".join(w[4] for w in ws[k:]))
+        if m and SequenceMatcher(None, m.group(1).lower(), "solution").ratio() >= SUNDAY_HEAD_LIKE:
+            figures = clue_text.number_figures(m.group(2))
+            if figures.isdigit():
+                return int(figures)
+    return None
+
+
+def tele_loose_titled(d, stamped, leaves):
+    """`stamped` (a Gale Telegraph scan tele_head_titled titled none of) with its puzzle titled by the cached whole-page reads
+    where EVERY page reader (PAGE_READERS) prints one solution heading (tele_loose_heading: the word like "solution" however it
+    is torn, then No and a number) and they all give the same number, the puzzle one more, within the paper's slack of the one its
+    date implies, the page holding at least TELE_NEAR_CLUES clue counts and a cryptic anchor under no Quick caption: the topmost
+    ACROSS word alone in its line, else a word alone in its line like "crossword" (the section's title). Every reader agreeing
+    on the number, on a heading only the cryptic's page prints, stands for the clue counts tele_head_titled wants (the 1970s
+    pages read 3-5) and for the lone ACROSS (1973-82 pages lose it into the column). Else the scan stands."""
+    try:
+        day = datetime.date.fromisoformat(d.name)
+    except ValueError:
+        return stamped
+    want = telegraph_expected_number(day)
+    for leaf in leaves:
+        key = f"{d.parent.name}_{d.name}_{leaf}"
+        reads = []
+        for which in PAGE_READERS:
+            for tail in ("", ".gf"):
+                try:
+                    words = json.loads((CROPS / "titles" / f"{key}_page.{reader_key(which)}{tail}.json").read_text())["words"]
+                except (OSError, ValueError, KeyError, TypeError):
+                    continue
+                reads.append([(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5])
+                break
+        if len(reads) < len(PAGE_READERS):
+            continue
+        numbers, anchors, counts = [], [], []
+        for words in reads:
+            lines = printed_lines(words)
+            quick = quick_captions(lines)
+            counts.append(sum(1 for w in words if CLUE_COUNT_WORD.search(w[4])))
+            numbers.append({n for n in (tele_loose_heading(ws) for ws in lines) if n is not None})
+            for ws in lines:
+                box = tuple(ws[0][:4])
+                if len(ws) != 1 or under_quick(box, quick) or any(c[1] < box[1] for c in quick):
+                    continue
+                word = ws[0][4].lower()
+                if ACROSS_LINE.match(ws[0][4]) or len(word) >= 5 and SequenceMatcher(None, word, "crossword").ratio() >= SUNDAY_HEAD_LIKE:
+                    anchors.append((not ACROSS_LINE.match(ws[0][4]), box))
+        if any(len(n) != 1 for n in numbers) or len({next(iter(n)) for n in numbers}) != 1 or not anchors \
+                or min(counts) < TELE_NEAR_CLUES:
+            continue
+        number = next(iter(numbers[0])) + 1
+        if abs(number - want) > GALE_TELEGRAPH.slack:
+            continue
+        top = min(anchors, key=lambda a: (a[0], a[1][1]))[1]
+        return {**stamped, "puzzles": [{"number": number, "leaf": leaf, "box": top, "titleReadBy": ["solution"]}],
+                "solutions": [s for s in stamped.get("solutions") or () if s["number"] != number]}
+    return stamped
+
+
+_TELE_LOOSE_WOULD = {}
+
+
+def tele_loose_would_title(row):
+    """Whether tele_loose_titled would title Gale Telegraph ledger `row`'s page off the cached page reads (memoized by edition)."""
+    rel = (row or {}).get("edition") or ""
+    if rel in _TELE_LOOSE_WOULD:
+        return _TELE_LOOSE_WOULD[rel]
+    d = CACHE / rel
+    try:
+        leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())})
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    scan = (row or {}).get("scan") or {}
+    found = tele_loose_titled(d, {k: v for k, v in scan.items() if k != "puzzles"}, leaves)
+    _TELE_LOOSE_WOULD[rel] = bool(found.get("puzzles"))
+    return _TELE_LOOSE_WOULD[rel]
+
+
+def tele_loose_stale(row):
+    """Whether Gale Telegraph ledger `row` holds a scan (current key, read whole, no title, no verdict) looked over by
+    tele_sol_titled but not by tele_loose_titled, which would title it off the cached page reads: scanned again once."""
+    scan = (row or {}).get("scan") or {}
+    return bool(scan.get(WHOLE_UNTITLED)) and bool(scan.get(TELE_SOL_LOOKED)) and not scan.get(TELE_LOOSE_LOOKED) \
+        and not scan.get("failed") and "inputs" in row and not row.get("verdicts") \
+        and not any(not p.get("fromSolutions") for p in scan.get("puzzles") or ()) \
+        and str(scan.get("item", "")).startswith("GaleTelegraph") and row.get("scanKey") in current_keys(GALE_TELEGRAPH) \
+        and tele_loose_would_title(row)
 
 
 #: The key of a Gale Sunday Times scan (scan_anywhere's) sunday_titled looked the cached whole-page reads of over, titled
