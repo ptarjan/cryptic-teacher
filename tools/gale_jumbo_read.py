@@ -142,11 +142,27 @@ def read_done(row):
     if row and row.get("vlmColumns") and not row.get("whole") and row.get("printedFix") != PRINTED_FIX \
             and not row.get("refused"):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX)
+    if resume_due(row):
+        return False  # read with fewer clues than lights before a column's text between clues was stepped over (RESUME_FIX)
     if row and row.get("headsFix", 0) < CRYPTIC_HEADS_FIX and row.get("refused") == CONCISE_REFUSAL \
             and row.get("file") in cryptic_heads_names():
         return False  # refused as the Concise's before a "Cryptic clues" title's lost headings were supplied (CRYPTIC_HEADS_FIX)
     return bool(row) and row.get("version") == VERSION and not (
         row.get("failed") and row.get("attempts", 1) < CRASH_LIMIT)
+
+
+#: RESUME_FIX 1: a page whose columns are interrupted by text between clues (a prize box, an advert: a gap or a
+#: notice's words ended the column there, the clues under it never read) is read again with gale_listener.RESUME_LISTS
+#: (resume_retry), kept only where it leaves fewer lights blank. Due: a page read to a verdict that is no refusal
+#: and not whole, left blank lights, with fewer clues read than the grid has lights (the measured sign of
+#: clues lost, not of count-short or misread ones), not yet read with the retry.
+RESUME_FIX = 1
+
+
+def resume_due(row):
+    """Whether a ledger row is a read RESUME_FIX is due on (see RESUME_FIX)."""
+    return bool(row and row.get("resumeFix", 0) < RESUME_FIX and not row.get("whole") and not row.get("refused")
+                and row.get("blank") and not row.get("failed") and row.get("clues", 0) < row.get("lights", 0))
 
 
 #: Bumped when a page left with blank lights is read again with the clue-column finder widened to the Jumbo's own
@@ -1129,6 +1145,24 @@ def opens_retry(gl, lengths, blocks, read, laid, score):
     return (best[1], best[2], best[3]) if best else (read, laid, None)
 
 
+def resume_retry(gl, lengths, blocks, read, laid, score, reader=None):
+    """(read, laid, whether the retry's reading was kept): the reading of `blocks` as it stands, or the one made with
+    gale_listener.RESUME_LISTS set (a column goes on under the gap or notice text that interrupts it where its clue
+    numbers do) where that leaves fewer lights blank (`score`: lower is better). `reader` (blocks, lengths) ->
+    (read, laid) stands in for gl.times_read. A page the default reading left no blank light is not read again."""
+    if laid is not None and score(read, laid)[0] <= 0:
+        return read, laid, False
+    was = gl.RESUME_LISTS
+    gl.RESUME_LISTS = True
+    try:
+        again, laid2 = (reader or gl.times_read)(blocks, lengths)
+    finally:
+        gl.RESUME_LISTS = was
+    if laid2 is not None and (laid is None or score(again, laid2) < score(read, laid)):
+        return again, laid2, True
+    return read, laid, False
+
+
 def read_page(path, store=STORE, asker=None, supplied=False):
     """(verdict, puzzle or None) of one saved page. `asker` stands in for the VLM (vlm_mended). `supplied`: the
     page is read with its "Cryptic clues" title's lost headings supplied (cryptic_heads), as read_page asks of
@@ -1215,6 +1249,10 @@ def read_page(path, store=STORE, asker=None, supplied=False):
     if form is not None:
         verdict["opens"] = form
     verdict["opensFix"] = OPENS_FIX
+    read, laid, resumed = resume_retry(gl, lengths, blocks, read, laid, score)
+    verdict["resumeFix"] = RESUME_FIX
+    if resumed:
+        verdict["resumed"] = True
     verdict.update({k: v for k, v in read.items() if k in ("agreed", "clues", "refused")})
     if laid is None:
         return verdict, None

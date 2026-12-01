@@ -1160,6 +1160,27 @@ def headed_columns(words):
     return [lines["ACROSS"], lines["DOWN"]] if lines["ACROSS"] and lines["DOWN"] else None
 
 
+#: Set (by a reader's retry, kept only where the page reads better) so a column that a gap or a notice's text
+#: (a prize box, an advert) interrupts goes on under it where its clue numbers do (resumed), not ends there.
+RESUME_LISTS = False
+
+
+def resumed(rows, k, taken):
+    """The index of the row a column's lists go on at when the gap or notice at row `k` interrupts them, else 0:
+    the first row from `k` opening on a clue number past the last of `taken` (the lines the list holds), with no
+    heading or end-of-lists line before it, when that row and the numbered lines under it are at least COLUMN_MIN
+    numbers climbing: the measured property is the numbers continuing below the interruption."""
+    last = max([int(m.group(1)) for line in taken if (m := al.LINE_CLUE.match(line[4]))] or [0])
+    for j in range(k, len(rows)):
+        if heading(rows[j][4]) or al.END.match(rows[j][4]):
+            return 0
+        m = al.LINE_CLUE.match(rows[j][4])
+        if m and int(m.group(1)) > last:
+            run = [int(n.group(1)) for r in rows[j:] if (n := al.LINE_CLUE.match(r[4]))]
+            return j if len(run) >= COLUMN_MIN and run == sorted(set(run)) else 0
+    return 0
+
+
 def list_lines(words, across, down, reach):
     """{"ACROSS": lines, "DOWN": lines} read from the column the ACROSS
     heading is in, its clue numbers up to reach left of it."""
@@ -1201,8 +1222,17 @@ def list_lines(words, across, down, reach):
             break
         last = None
         notice = cuts[i]
-        for line in rows:
-            if last is not None and line[0] - last > 2 * fa.GAP or al.END.match(line[4]) or (
+        resume = 0
+        for k, line in enumerate(rows):
+            if k < resume:
+                continue
+            if RESUME_LISTS and not al.END.match(line[4]) and (
+                    last is not None and line[0] - last > 2 * fa.GAP or notice is not None and line[0] >= notice) \
+                    and (resume := resumed(rows, k, lines[side])):
+                last, notice = None, None  # the text between is no clue's: the column's numbers go on under it
+                if resume > k:
+                    continue
+            elif last is not None and line[0] - last > 2 * fa.GAP or al.END.match(line[4]) or (
                     notice is not None and line[0] >= notice):
                 break
             last = line[1]

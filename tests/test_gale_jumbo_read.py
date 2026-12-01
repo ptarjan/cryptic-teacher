@@ -308,6 +308,26 @@ check("a page never read keeps its reason", "never read (Gale fetch)", gj.due_re
 check("the fix reread reason is ranked", True, gj.STAMP_REREAD in gj.fa.RANKS)
 gj._VLM_ALL_NAMES = None
 
+# --- RESUME_FIX: a page read with fewer clues than lights (clues lost, not misread) is read again once
+row = {"file": "x.pdf", "version": gj.VERSION, "blank": ["5-down"], "clues": 70, "lights": 76}
+check("blank, clues short of lights: due", False, gj.read_done(row))
+check("stamped, it is done", True, gj.read_done({**row, "resumeFix": gj.RESUME_FIX}))
+check("clues as many as lights: done", True, gj.read_done({**row, "clues": 76}))
+check("a whole page is done", True, gj.read_done({**row, "whole": True}))
+check("a refused page is not this stamp's", True, gj.read_done({**row, "refused": "no grid on the page"}))
+import gale_listener as _gl
+_rows = [(0, 20, 0, 90, "1 Opens the list (5)"), (30, 50, 0, 90, "2 Next clue (4)"),
+         (400, 420, 0, 90, "Prize of five pounds"), (440, 460, 0, 90, "9 After the box (6)"),
+         (470, 490, 0, 90, "10 And on (3)"), (500, 520, 0, 90, "11 And more (7)")]
+check("the numbers climbing under the text resume the column", 3, _gl.resumed(_rows, 2, _rows[:2]))
+check("a heading before them ends it", 0, _gl.resumed(_rows[:2] + [(400, 420, 0, 90, "DOWN")] + _rows[3:], 2, _rows[:2]))
+check("fewer than three numbers under it end it", 0, _gl.resumed(_rows[:5], 2, _rows[:2]))
+check("resuming is off by default", False, _gl.RESUME_LISTS)
+check("the retry keeps a reading with fewer blank lights", True,
+      gj.resume_retry(_gl, {}, [], {}, {"a": 1}, lambda r, lid: (1,) if lid == {"a": 1} else (0,),
+                      lambda b, ln: ({}, {"b": 2}))[2])
+check("the retry is off again after", False, _gl.RESUME_LISTS)
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
 
