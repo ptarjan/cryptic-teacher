@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,74 @@
     "text": "Piece of writing fellow found in Figaro initially translated wrongly",
     "enumeration": "8"
    },
-   "solution": "GRAFFITO"
+   "solution": "GRAFFITO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piece of writing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 24,
+       "note": "something found in another sits inside it, so one piece goes into the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrongly",
+         "at": 61,
+         "note": "done wrongly, the letters come out in the wrong order and must be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Figaro",
+         "at": 33
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 40,
+           "note": "initially means at the start, so only the opening letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "translated",
+           "at": 50
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "fellow",
+       "at": 17,
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone writing about Mozart's Figaro has made a mess of the translation.",
+     "walkthrough": "'wrongly' rearranges FIGARO plus T (the first letter of 'translated') into GRAFITO, and 'found in' puts F inside it.",
+     "definitionFit": "A graffito is the singular of graffiti, a single scrawled inscription on a wall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Figaro"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +115,11 @@
     "text": "Free love enthrals upper class general at first",
     "enumeration": "8"
    },
-   "solution": "GENEROUS"
+   "solution": "GENEROUS",
+   "annotationWithheld": {
+    "why": "Free love enthrals upper class general at first (8) for GENEROUS: O (love) and U (upper class) leave GENER_S, and 'general at first' gives neither G alone nor GENERS; a word seems cut or misread in the OCR, and no print found gives the rest",
+    "clue": "Free love enthrals upper class general at first"
+   }
   },
   {
    "number": 2,
@@ -59,7 +133,67 @@
     "text": "Heartlessly married off daughter, thought highly of",
     "enumeration": "7"
    },
-   "solution": "ADMIRED"
+   "solution": "ADMIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thought highly of",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 20,
+         "note": "off here means gone wrong or out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "Heartlessly",
+           "at": 0,
+           "note": "heartlessly means with the heart, the central letter, taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "married",
+           "at": 12
+          },
+          {
+           "gives": "R"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "daughter",
+       "at": 24,
+       "gives": "D",
+       "note": "D is the usual abbreviation for daughter in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father callously marries off his daughter.",
+     "walkthrough": "'Heartlessly' takes the middle R out of MARRIED, leaving MARIED, which 'off' rearranges before D is added.",
+     "definitionFit": "To admire someone is to hold them in high regard, so admired is the past tense of that respect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +207,48 @@
     "text": "Wild time in Liechtenstein",
     "enumeration": "5"
    },
-   "solution": "FERAL"
+   "solution": "FERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Liechtenstein",
+       "at": 13,
+       "gives": "FL",
+       "note": "FL is the international vehicle registration code for Liechtenstein"
+      },
+      {
+       "words": "time",
+       "at": 5,
+       "gives": "ERA",
+       "note": "an era is a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recalls a wild spell spent in the tiny Alpine principality.",
+     "definitionFit": "Feral describes an animal living untamed in nature, a synonym of wild."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 4,
@@ -93,7 +268,34 @@
      }
     ]
    },
-   "solution": "TALENTSCOUT"
+   "solution": "TALENTSCOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One on the lookout for a suitable gift?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One on the lookout for a suitable gift?",
+       "at": 0,
+       "note": "reads like a shopper hunting for a present, but the gift is a natural ability and the searcher recruits people who have it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person who seeks out gifted performers or players for clubs and agencies watches for natural ability, which is a gift."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gift"
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +309,48 @@
     "text": "Greek characters recruited by sergeant-major's division",
     "enumeration": "6"
    },
-   "solution": "SCHISM"
+   "solution": "SCHISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "division",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "recruited by",
+       "at": 17,
+       "note": "a recruit is taken into a body, so one piece is put inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sergeant-major's",
+       "at": 30,
+       "gives": "SM",
+       "note": "SM is the abbreviation for sergeant-major"
+      },
+      {
+       "words": "Greek characters",
+       "at": 0,
+       "gives": "CHIS",
+       "note": "chi is a letter of the Greek alphabet, and CHIS is the plural"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some Greeks are drafted into a unit commanded by a sergeant-major.",
+     "definitionFit": "A schism is a split within a group, especially a church, so it is a division."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "division"
+    }
+   }
   },
   {
    "number": 6,
@@ -127,7 +370,34 @@
      }
     ]
    },
-   "solution": "CHAINSAWS"
+   "solution": "CHAINSAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means of effecting power cuts?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Means of effecting power cuts?",
+       "at": 0,
+       "note": "reads as how the electricity supply gets switched off, but means motor-driven tools that do the cutting"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are motorised saws with teeth on a moving loop, so they are powered tools for cutting wood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "power"
+    }
+   }
   },
   {
    "number": 7,
@@ -141,7 +411,30 @@
     "text": "Encourage to take the air?",
     "enumeration": "7"
    },
-   "solution": "INSPIRE"
+   "solution": "INSPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Encourage",
+      "at": 0,
+      "meaning": "to fill someone with the urge or ability to act"
+     },
+     {
+      "text": "to take the air?",
+      "at": 10,
+      "meaning": "in its old physical sense the word means to breathe in"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To motivate someone is one sense; the Latin root means breathing in, so inhaling is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 8,
@@ -155,7 +448,45 @@
     "text": "Self-sacrificing soul married aesthetic Rector",
     "enumeration": "6"
    },
-   "solution": "MARTYR"
+   "solution": "MARTYR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Self-sacrificing soul",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "married",
+       "at": 22,
+       "gives": "M"
+      },
+      {
+       "words": "aesthetic",
+       "at": 30,
+       "gives": "ARTY",
+       "note": "arty means having artistic or aesthetic pretensions"
+      },
+      {
+       "words": "Rector",
+       "at": 40,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A selfless person weds an artistic clergyman.",
+     "definitionFit": "A person who suffers or dies for a cause gives themselves up for it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "married"
+    }
+   }
   },
   {
    "number": 9,
@@ -169,7 +500,34 @@
     "text": "CD from Rome",
     "enumeration": "8"
    },
-   "solution": "NUMERALS"
+   "solution": "NUMERALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "CD from Rome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "CD from Rome",
+       "at": 0,
+       "note": "looks like a compact disc from Italy, but the two letters are how the Romans wrote four hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Roman figures are letters used as number symbols, and CD is one such figure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "CD"
+    }
+   }
   },
   {
    "number": 10,
@@ -183,7 +541,40 @@
     "text": "Cable from washer malfunctioning",
     "enumeration": "6"
    },
-   "solution": "HAWSER"
+   "solution": "HAWSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "malfunctioning",
+       "at": 18,
+       "note": "a machine malfunctioning is not working properly, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "washer",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cable comes out of a broken washing machine.",
+     "definitionFit": "A hawser is a thick rope or steel cable used for mooring or towing ships."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "washer"
+    }
+   }
   },
   {
    "number": 11,
@@ -197,7 +588,65 @@
     "text": "Country, South American one painter left, giving up training course",
     "enumeration": "5"
    },
-   "solution": "RURAL"
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "giving up",
+         "at": 42,
+         "note": "giving something up means letting it go, so those letters are removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "South American one",
+         "at": 9,
+         "gives": "PERU",
+         "note": "Peru is one South American country"
+        },
+        {
+         "words": "training course",
+         "at": 52,
+         "gives": "PE",
+         "note": "PE, physical education, is training given at school"
+        }
+       ]
+      },
+      {
+       "words": "painter",
+       "at": 28,
+       "gives": "RA",
+       "note": "RA, Royal Academician, stands for a painter"
+      },
+      {
+       "words": "left",
+       "at": 36,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A South American gives up a course in painting.",
+     "walkthrough": "'Country' looks like a noun pointing to PERU, but it is the adjective meaning rustic, and Peru is the 'South American one'; 'giving up' drops PE from PERU to leave RU.",
+     "definitionFit": "Country used as an adjective means of the countryside, as in country life, so it means rustic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Country"
+    }
+   }
   },
   {
    "number": 12,
@@ -211,7 +660,44 @@
     "text": "Tinny note someone's played? Nobody",
     "enumeration": "9"
    },
-   "solution": "NONENTITY"
+   "solution": "NONENTITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobody",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "played",
+       "at": 21,
+       "note": "a piece played is performed in a new form, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tinny",
+       "at": 0
+      },
+      {
+       "words": "note",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone plays a tinny note and is dismissed as a nobody.",
+     "definitionFit": "A nonentity is a person of no importance, so calling someone a nobody is the same insult."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "played"
+    }
+   }
   },
   {
    "number": 13,
@@ -231,7 +717,34 @@
      }
     ]
    },
-   "solution": "NAILVARNISH"
+   "solution": "NAILVARNISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brilliant digital application",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brilliant digital application",
+       "at": 0,
+       "note": "reads like a clever phone app, but digital refers to fingers and the application is a shiny coat painted on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is a glossy cosmetic lacquer brushed on to fingernails, a shining coat applied to the fingers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "digital"
+    }
+   }
   },
   {
    "number": 14,
@@ -245,7 +758,34 @@
     "text": "Guess that's written down?",
     "enumeration": "13"
    },
-   "solution": "UNDERESTIMATE"
+   "solution": "UNDERESTIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guess that's written down?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Guess that's written down?",
+       "at": 0,
+       "note": "seems to describe a guess noted on paper, but read as a guess pitched too low, a figure set under the truth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To guess a quantity as smaller than it really is means judging it too low."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "written"
+    }
+   }
   },
   {
    "number": 15,
@@ -259,7 +799,55 @@
     "text": "Race after game, one leading to downfall",
     "enumeration": "9"
    },
-   "solution": "RUINATION"
+   "solution": "RUINATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "downfall",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 5,
+       "note": "after means coming later, so the piece before it in the clue is placed second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "game",
+       "at": 11,
+       "gives": "RU",
+       "note": "RU is rugby union, a game"
+      },
+      {
+       "words": "one",
+       "at": 17,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "Race",
+       "at": 0,
+       "gives": "NATION",
+       "note": "a nation is a people or race"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A people's passion for a sport brings about its collapse.",
+     "walkthrough": "'Race' reads as a contest, but it means a people; 'after' puts it last, and 'leading to' is a link.",
+     "definitionFit": "Ruination is complete ruin, a fall from prosperity, so it is a downfall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Race"
+    }
+   }
   },
   {
    "number": 16,
@@ -279,7 +867,48 @@
      }
     ]
    },
-   "solution": "BRICKRED"
+   "solution": "BRICKRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like injudicious sunbather",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 11,
+       "note": "one piece takes the other in, so the second goes inside the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Brought up",
+       "at": 0,
+       "gives": "BRED",
+       "note": "to be bred is to be raised or brought up"
+      },
+      {
+       "words": "strain",
+       "at": 19,
+       "gives": "RICK",
+       "note": "a rick is a sprain or strain of a joint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone raised to endure strain ends up sunburnt after too long on the beach.",
+     "definitionFit": "A sunbather who stays out too long burns to a reddish-brown shade like a fired clay block."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "strain"
+    }
+   }
   },
   {
    "number": 17,
@@ -299,7 +928,34 @@
      }
     ]
    },
-   "solution": "PRISONVISITOR"
+   "solution": "PRISONVISITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those he calls on are unlikely to be out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those he calls on are unlikely to be out",
+       "at": 0,
+       "note": "sounds like a visitor who finds people at home, but the people visited are locked up and cannot go out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A volunteer who goes to see inmates in jail visits people who are held behind bars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,7 +969,58 @@
     "text": "Roman magistrate repeating a form of pronunciation that's accepted over here",
     "enumeration": "7"
    },
-   "solution": "PRAETOR"
+   "solution": "PRAETOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roman magistrate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 67,
+       "note": "turned over, the whole string is read from its end back to its start"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "repeating",
+         "at": 17,
+         "gives": "ROTE",
+         "note": "rote is learning by mechanical repetition"
+        },
+        {
+         "words": "a",
+         "at": 27
+        },
+        {
+         "words": "form of pronunciation that's accepted",
+         "at": 29,
+         "gives": "RP",
+         "note": "RP, Received Pronunciation, is the accent accepted as standard in Britain"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman official keeps repeating words in a British accent.",
+     "walkthrough": "'over' reverses the whole run, giving PR+A+ETOR; 'here' points to Britain, where Received Pronunciation is the accepted standard.",
+     "definitionFit": "A praetor was an elected official in ancient Rome who administered justice, ranking just below a consul."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "repeating"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +1034,61 @@
     "text": "Preposterously fat nationalist's gripped by disease",
     "enumeration": "7"
    },
-   "solution": "TETANUS"
+   "solution": "TETANUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disease",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Preposterously",
+       "at": 0,
+       "note": "preposterous literally means with the back in front, so the result is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "gripped by",
+         "at": 33,
+         "note": "something gripped by another is held inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fat",
+         "at": 15,
+         "gives": "SUET",
+         "note": "suet is hard animal fat used in cooking"
+        },
+        {
+         "words": "nationalist's",
+         "at": 19,
+         "gives": "NAT",
+         "note": "NAT is the abbreviation for nationalist"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An absurdly fat nationalist is seized by illness.",
+     "walkthrough": "'gripped by' makes SUNATET, and 'Preposterously', which literally means back to front, turns it round.",
+     "definitionFit": "Tetanus is a bacterial infection causing muscle spasms, a serious illness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Preposterously"
+    }
+   }
   },
   {
    "number": 19,
@@ -341,7 +1102,48 @@
     "text": "Plain girl's embracing old man",
     "enumeration": "6"
    },
-   "solution": "PAMPAS"
+   "solution": "PAMPAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 13,
+       "note": "to embrace is to hold in the arms, so one piece wraps round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl's",
+       "at": 6,
+       "gives": "PAMS",
+       "note": "Pam is a girl's name, and the possessive gives PAMS"
+      },
+      {
+       "words": "old man",
+       "at": 23,
+       "gives": "PA",
+       "note": "pa is an informal word for father, one's old man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl hugs her father.",
+     "definitionFit": "The pampas are vast treeless grassy plains of South America, so the word names a plain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plain"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,7 +1157,59 @@
     "text": "Mineral research centre involved in a bloomer",
     "enumeration": "9"
    },
-   "solution": "ALABASTER"
+   "solution": "ALABASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mineral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 24,
+       "note": "to be involved in something is to be caught up inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 36
+        },
+        {
+         "words": "bloomer",
+         "at": 38,
+         "gives": "ASTER",
+         "note": "an aster is a flowering plant, something that blooms"
+        }
+       ]
+      },
+      {
+       "words": "research centre",
+       "at": 8,
+       "gives": "LAB",
+       "note": "a lab, laboratory, is a centre for research"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mineral from a research laboratory is tied up in a botanical blunder.",
+     "walkthrough": "'bloomer' suggests a blunder, but here it is a flower, and 'involved in' sets the laboratory inside it.",
+     "definitionFit": "Alabaster is a fine translucent form of gypsum, a mineral carved into ornaments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
+   }
   },
   {
    "number": 21,
@@ -369,7 +1223,30 @@
     "text": "Greek not to be found in bungalow?",
     "enumeration": "5"
    },
-   "solution": "ATTIC"
+   "solution": "ATTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek",
+      "at": 0,
+      "meaning": "relating to Athens and its region, and its ancient dialect"
+     },
+     {
+      "text": "not to be found in bungalow?",
+      "at": 6,
+      "meaning": "a room in the roof space, which a single-storey house lacks"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Attica is the Athenian region, so its adjective means Greek; a loft room under the roof is what a one-storey home has none of."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bungalow"
+    }
+   }
   },
   {
    "number": 21,
@@ -383,7 +1260,52 @@
     "text": "Psychiatrist treated lad with little hesitation",
     "enumeration": "5"
    },
-   "solution": "ADLER"
+   "solution": "ADLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Psychiatrist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "treated",
+         "at": 13,
+         "note": "something treated has been processed into a new form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lad",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "little hesitation",
+       "at": 30,
+       "gives": "ER",
+       "note": "er is the short sound made while hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A psychiatrist treats a boy who hesitates slightly.",
+     "walkthrough": "'treated' turns the boy's three letters into ADL; Alfred Adler is the psychiatrist meant.",
+     "definitionFit": "Alfred Adler was an Austrian psychotherapist who founded individual psychology."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "treated"
+    }
+   }
   },
   {
    "number": 22,
@@ -397,7 +1319,63 @@
     "text": "Dialect around Ohio is apt to confuse",
     "enumeration": "6"
    },
-   "solution": "PATOIS"
+   "solution": "PATOIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dialect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 8,
+       "note": "one piece sits around the other, so the second goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to confuse",
+         "at": 27,
+         "note": "confusing letters mixes up their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 20
+        },
+        {
+         "words": "apt",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "Ohio",
+       "at": 15,
+       "gives": "O",
+       "note": "O is an abbreviation for the US state of Ohio"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ohio's regional speech is liable to bewilder outsiders.",
+     "walkthrough": "'to confuse' makes PATIS, and 'around' wraps it round the state's single-letter abbreviation.",
+     "definitionFit": "A patois is a regional variety of speech, usually non-standard, so it is a dialect."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Ohio"
+    }
+   }
   },
   {
    "number": 23,
@@ -411,7 +1389,43 @@
     "text": "Appearance produced by cosmetic requiring a certain craft?",
     "enumeration": "8"
    },
-   "solution": "AIRLINER"
+   "solution": "AIRLINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a certain craft?",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Appearance",
+       "at": 0,
+       "gives": "AIR",
+       "note": "an air is a manner or appearance"
+      },
+      {
+       "words": "cosmetic",
+       "at": 23,
+       "gives": "LINER",
+       "note": "liner, as in eyeliner, is a cosmetic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's look comes from make-up that takes real skill to apply.",
+     "walkthrough": "'craft' suggests skill to go with the make-up, but it means an aircraft.",
+     "definitionFit": "A passenger aeroplane is a type of aircraft, and craft is a general word for vessels of the air or sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 24,
@@ -425,7 +1439,29 @@
     "text": "Train a number of horses",
     "enumeration": "6"
    },
-   "solution": "STRING"
+   "solution": "STRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Train",
+      "at": 0,
+      "meaning": "a series or line of things following one another"
+     },
+     {
+      "text": "a number of horses",
+      "at": 6,
+      "meaning": "the horses kept by a particular stable or owner"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A train is a series, like a line of things; a racing stable's group of horses is also called by that name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Train"
+    }
+   }
   },
   {
    "number": 25,
@@ -439,7 +1475,49 @@
     "text": "Sang according to custom in simultaneous notes of different pitch",
     "enumeration": "8"
    },
-   "solution": "CHORUSED"
+   "solution": "CHORUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sang",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one piece is placed in the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "simultaneous notes of different pitch",
+       "at": 28,
+       "gives": "CHORD",
+       "note": "a chord is several notes of different pitch sounded together"
+      },
+      {
+       "words": "custom",
+       "at": 18,
+       "gives": "USE",
+       "note": "use is custom or habitual practice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Singers follow tradition by harmonising in chords.",
+     "walkthrough": "'according to' is only a link; the chord, notes sounded together, is the outer piece.",
+     "definitionFit": "To chorus is to sing or say together, so chorused is a past tense of singing in unison."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "custom"
+    }
+   }
   }
  ]
 }
