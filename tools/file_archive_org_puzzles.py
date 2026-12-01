@@ -16713,6 +16713,9 @@ def mid_other(read, laid, blank, parse, lengths):
 GLUED_ALIKE = 0.85
 #: The fewest letters in a run that is no word for it to be taken for words run together.
 GLUED_RUN = 12
+#: The fewest letters in a run that is no word for split_glued_line() to part it when every part it makes is a listed word
+#: (a shorter run than GLUED_RUN: "totheland", "earntfrom", "ofdrinks"); the other reader's breaks still say where.
+GLUED_SHORT = 6
 GLUED_TOKEN = re.compile(r"[A-Za-z']+")
 #: Read-time switch of the glued-word split (ungluing()); `n` counts the lines the current read split.
 _UNGLUE = {"on": False, "n": 0}
@@ -16738,9 +16741,13 @@ def split_glued_line(line, other):
     onto `line`'s letters through the aligned blocks, and a space goes only inside a glued run, before a letter. A line
     with no glued run, or no break to map, comes back as it was. It reads the two lines alone, whatever the paper."""
     runs = [m for m in GLUED_TOKEN.finditer(line)
-            if len(re.sub(r"[^A-Za-z]", "", m.group())) >= GLUED_RUN and not ocr_clues.is_word(m.group().lower())]
+            if len(re.sub(r"[^A-Za-z]", "", m.group())) >= GLUED_SHORT and not ocr_clues.is_word(m.group().lower())]
     if not runs:
         return line
+    starts, seen = {}, 0  # the letter index each short run starts at (GLUED_SHORT), for its parts' check below
+    for pos, ch in enumerate(line):
+        starts[pos] = seen
+        seen += "a" <= ch.lower() <= "z"
     a, _ = _letter_breaks(line)
     b, breaks = _letter_breaks(other)
     sm = SequenceMatcher(None, a, b, autojunk=False)
@@ -16756,6 +16763,22 @@ def split_glued_line(line, other):
             else:
                 to_a[j] = a1
     cut = {to_a[j] for j in breaks if j in to_a and 0 < to_a[j] < len(a)}
+    for m in runs:
+        letters = re.sub(r"[^A-Za-z]", "", m.group())
+        if len(letters) >= GLUED_RUN:
+            continue
+        # A shorter run is parted only where every part is a listed word of two letters or more: the other reader's breaks
+        # alone are not proof for a run that may be one rare word.
+        lo = starts[m.start()]
+        inside = sorted(c - lo for c in cut if lo < c < lo + len(letters))
+        edges = [0] + inside + [len(letters)]
+        parts = [letters[x:y].lower() for x, y in zip(edges, edges[1:])]
+        if not inside or any(len(x) < 2 or not ocr_clues.is_word(x) for x in parts):
+            cut -= {lo + c for c in inside}
+    runs = [m for m in runs if len(re.sub(r"[^A-Za-z]", "", m.group())) >= GLUED_RUN
+            or any(starts[m.start()] < c < starts[m.start()] + len(re.sub(r"[^A-Za-z]", "", m.group())) for c in cut)]
+    if not runs:
+        return line
     spans = [(m.start(), m.end()) for m in runs]
     out, i = [], 0
     for pos, ch in enumerate(line):
@@ -16777,7 +16800,7 @@ def split_glued(texts):
         new = []
         for ln in mine:
             fixed = ln
-            if re.search(r"[A-Za-z']{%d,}" % GLUED_RUN, ln):
+            if re.search(r"[A-Za-z']{%d,}" % GLUED_SHORT, ln):
                 best = (GLUED_ALIKE, None)
                 a = _letter_breaks(ln)[0]
                 for k2, theirs in lines.items():
@@ -22467,6 +22490,36 @@ def unfit_blanked(laid, blank, lengths, printed=None):
     return laid, blank
 
 
+def capital_term(token):
+    """Whether `token`'s capital inside it reads as a term's own spelling, not OCR's: every piece parted before a capital that
+    follows a small letter ("pH", "PhD", "MiG", "ChildLine") is a listed word when it holds three letters or more, so a glued
+    run ("TheycloseMadejskiStadium") or a noise capital ("pAroduction") is not one."""
+    core = str(token or "").strip(ocr_clues.EDGE)
+    if not re.fullmatch(r"[A-Za-z]{2,}", core):
+        return False
+    pieces = re.split(r"(?<=[a-z])(?=[A-Z])", core)
+    return len(pieces) > 1 and all(len(x) < 3 or ocr_clues.is_word(x.lower()) for x in pieces)
+
+
+def capital_held(text, theirs):
+    """The tokens of `text` suspect() flags only as "a capital inside a word" that are a term's own spelling
+    (capital_term) and that every reading holding the clue (two at least, `theirs`) prints with the very same capitals
+    (CAPITAL_HELD: "pH", "PhD", "MoD", "ChildLine"): two readers agreeing on a letter's case is the 2-reader rule's own
+    word, where an OCR capital is noise one reader alone makes."""
+    own = [t for t in theirs if t]
+    if len(own) < 2:
+        return []
+    out = []
+    for raw, why in ocr_clues.suspect(text):
+        if why != "a capital inside a word" or not capital_term(raw):
+            continue
+        core = raw.strip(ocr_clues.EDGE)
+        seen = re.compile(r"(?<![A-Za-z])" + re.escape(core) + r"(?![A-Za-z])")
+        if all(seen.search(t) for t in own):
+            out.append(raw)
+    return out
+
+
 def shared_printed(laid, blank, read, parse):
     """(laid, printed) for the vote's own unfit_blanked(): each laid clue
     with a word suspect() finds no word has the word gaps put back where a
@@ -22487,6 +22540,9 @@ def shared_printed(laid, blank, read, parse):
         # A lone letter every reading sets between the same words is the print's (STRAY_HELD).
         if held := held_strays(text, theirs):
             printed[lid] = held
+        # A term's capitals both readers print alike are the print's (CAPITAL_HELD).
+        if kept := capital_held(text, theirs):
+            printed[lid] = kept + printed.get(lid, [])
         # A mark the print sets inside a word ("(under)world", "kissin'-cousin": ocr_clues.marked_word,
         # MARKED_WORD) is held as the print's the same way.
         if not worded and not any(why == "a stray mark inside a word" and ocr_clues.marked_word(raw)
