@@ -557,5 +557,17 @@ check("a read leaving fewer blank stands", 0, len(gm.keep_best(_row(0, []), {"ke
 check("another grid's row is not kept", 4, len(gm.keep_best({**_row(0, ["a", "b", "c", "d"]), "lights": 31}, {}, _kb)["blank"]))
 check("every keep-best name is a page the stamp rereads", True, len(gm.keep_best_names()) == len(json.loads(gm.KEEP_BEST_FILE.read_text())))
 
+# LOST_MANY: a page with its lists found and blank lights no reading laid is read again in their bands
+import gale_jumbo_read as _gj
+_lm = {"file": "GALE_L.pdf", "version": gm.VERSION, "lights": 32, "agreed": 24, "blank": ["1-down", "2-down", "5-down", "9-across"],
+       "why": {k: _gj.UNLAID for k in ("1-down", "2-down", "5-down", "9-across")}, "whole": False}
+check("lost-many is due on 4 blank lights of a found-lists page", True, _gj.lost_many_due(_lm))
+check("not once stamped", False, _gj.lost_many_due({**_lm, "lostMany": _gj.LOST_MANY}))
+check("not with the lists unfound", False, _gj.lost_many_due({**_lm, "agreed": 10}))
+check("not when LOST_FIX already tried the 1-3 blank lights", False, _gj.lost_many_due({**_lm, "blank": ["1-down"], "lostFix": 1}))
+check("cap is every light on a found page", 32, _gj.lost_most(24, 32))
+check("cap is LOST_MOST on an unfound page", _gj.LOST_MOST, _gj.lost_most(10, 32))
+check("every lost-many name is a page the stamp rereads", True, len(gm.lost_many_names()) == len(json.loads(gm.LOST_MANY_FILE.read_text())))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

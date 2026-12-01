@@ -967,6 +967,11 @@ def read_done(row, done=None):
         # Read before a run of misnumbered clues was laid on the free lights between its neighbours when the run and the lights
         # differ in length (RENUMBER_GAP 1): only the pages named in tools/data/mephisto_renumber_gap.json.
         return False
+    if row and row.get("lostMany", 0) < LOST_MANY and row.get("version") == VERSION and not row.get("whole") \
+            and not row.get("refused") and not row.get("failed") and row.get("file") in lost_many_names():
+        # Read before a blank light of a page with its lists found was read again in its own band (LOST_MANY 1): only the
+        # pages the fix changes (tools/data/mephisto_lost_many.json).
+        return False
     if row and row.get("riseFix", 0) < RISE_FIX and row.get("version") == VERSION and not row.get("whole") \
             and not row.get("refused") and not row.get("failed") and "1960" <= (row.get("date") or "9") < "1980" \
             and len(row.get("blank") or ()) >= 2 and "no clue read for it" in (row.get("why") or {}).values():
@@ -3693,6 +3698,27 @@ def one_fit(ok):
     return pick
 
 
+#: LOST_MANY 1 (gale_jumbo_read.LOST_MANY, the rule shared with the Jumbo and the TLS: r344 census, 153 open pages blank in
+#: 2+ lights "no reading laid a clue on it", the Mephisto's lists found): a blank light of those reasons on a page whose
+#: lists were found is read again in its own band, the clue kept when two Tesseract variants print it alike, open on
+#: the light's number and close on a count that fills it. Only the pages tools/data/mephisto_lost_many.json names (a
+#: committed list nothing writes: the ledger's last rows gale_jumbo_read.lost_many_due holds) are read again.
+LOST_MANY = 1
+LOST_MANY_FILE = ROOT / "tools" / "data" / "mephisto_lost_many.json"
+_LOST_MANY_NAMES = None
+
+
+def lost_many_names():
+    """The bare GALE_*.pdf names whose read LOST_MANY changes (a committed list nothing writes)."""
+    global _LOST_MANY_NAMES
+    if _LOST_MANY_NAMES is None:
+        try:
+            _LOST_MANY_NAMES = frozenset(json.loads(LOST_MANY_FILE.read_text()))
+        except (OSError, ValueError):
+            _LOST_MANY_NAMES = frozenset()
+    return _LOST_MANY_NAMES
+
+
 def read_page(path, store=STORE, asker=None):
     """(verdict, puzzle or None) of one saved page (page_read), the Listener's readers given bare_stops for the
     pages' bare clue numbers while it is read, and the parse and lay of a reading given its numberless clues
@@ -4004,6 +4030,12 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
             laid, blank, read, voted = again
             verdict.update({k: v for k, v in read.items() if k in ("agreed", "clues", "refused")})
             verdict["regroup"] = True
+    if LOST_MANY and blank:
+        # LOST_MANY: a blank light of a page whose lists were found, read again in its own band (gale_jumbo_read.lost_filled)
+        verdict["lostMany"] = LOST_MANY
+        laid, blank, lost = gj.lost_filled(blocks, laid, blank, lengths, gl, gj.lost_most(verdict.get("agreed", 0), len(lengths)))
+        if lost:
+            verdict["lostLine"] = sorted(lost)
     heard = []
     if VLM_GRID and not _grid and (VLM_GRID_ALL or path.name in vlm_grid_names()) and asker is None and len(blank) >= 4:
         import file_archive_org_puzzles as fa_
@@ -4139,7 +4171,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST}, store), store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY}, store), store)
     print(json.dumps(verdict))
     return "read"
 

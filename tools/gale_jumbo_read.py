@@ -142,6 +142,8 @@ def read_done(row):
     if row and row.get("vlmColumns") and not row.get("whole") and row.get("printedFix") != PRINTED_FIX \
             and not row.get("refused"):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX)
+    if lost_many_due(row):
+        return False  # read before every blank light of a page with its lists found was read again in its band (LOST_MANY)
     if lost_due(row):
         return False  # read before a lost or suspect clue was read again in its own band (LOST_FIX)
     if resume_due(row):
@@ -179,6 +181,36 @@ def resume_due(row):
 LOST_FIX = 1
 LOST_WHYS = ("no reading laid a clue on it", "no clue read for it")
 LOST_MOST = 3
+#: LOST_MANY 1 (r344; Mephisto 4+ blank pages (102) and 2-3 blank pages (51) "no reading laid a clue on it", Jumbo 4+ (30)):
+#: the band re-read of LOST_FIX is capped at LOST_MOST lights, but a page whose lists were found (the readers laid a clue
+#: on LISTS_FOUND of its lights) and still has blank lights of LOST_WHYS has single clues the vote dropped (two readings
+#: never spelt one alike, its number's line lost), not lost lists: each is read again in its own band, however many,
+#: the same two-variants-alike test as LOST_FIX settling it, so a light the band does not settle stays blank and the page
+#: never reads worse. Every paper whose reader lays lights on a grid and counts lights found (Mephisto, Jumbo, TLS) takes it.
+LOST_MANY = 1
+
+
+def lost_found(agreed, lights):
+    """Whether a page's lists count as found: the readers laid a clue on LISTS_FOUND of its lights."""
+    return bool(lights) and (agreed or 0) >= LISTS_FOUND * lights
+
+
+def lost_most(agreed, lights):
+    """The most blank lights of LOST_WHYS read again in their bands: LOST_MOST, or every light where the lists are found."""
+    return lights if lost_found(agreed, lights) else LOST_MOST
+
+
+def lost_many_due(row):
+    """Whether a ledger row is a read LOST_MANY is due on: not whole, no refusal, lists found, with a blank light of
+    LOST_WHYS the LOST_FIX read (at most LOST_MOST blank lights, all of those reasons) did not already try."""
+    if not row or row.get("lostMany", 0) >= LOST_MANY or row.get("whole") or row.get("refused") or row.get("failed"):
+        return False
+    blank, why = row.get("blank"), row.get("why")
+    if row.get("version") is None or not isinstance(blank, list) or not isinstance(why, dict) or not lost_found(
+            row.get("agreed"), row.get("lights")):
+        return False
+    lost = [lid for lid in blank if str(why.get(lid, "")).startswith(LOST_WHYS)]
+    return bool(lost) and not (row.get("lostFix", 0) >= LOST_FIX and len(blank) <= LOST_MOST and len(lost) == len(blank))
 
 
 def lost_due(row):
@@ -213,14 +245,15 @@ def lost_columns(blocks, gl):
     return out
 
 
-def lost_filled(blocks, laid, blank, lengths, gl):
-    """(laid, blank, {light}) with each blank light of LOST_WHYS, and each laid clue ocr_clues.suspect flags (at most
-    LOST_MOST of either kind), read again in its own band (LOST_FIX); a light not settled stays as it was."""
+def lost_filled(blocks, laid, blank, lengths, gl, most=LOST_MOST):
+    """(laid, blank, {light}) with each blank light of LOST_WHYS (at most `most`: lost_most), and each laid clue
+    ocr_clues.suspect flags (at most LOST_MOST), read again in its own band (LOST_FIX, LOST_MANY); a light not settled
+    stays as it was."""
     import subprocess
     todo = sorted(lid for lid, why in blank.items() if str(why).startswith(LOST_WHYS) and lid in lengths)
     weak = sorted(lid for lid, (text, _, _) in laid.items()
                   if text and lid in lengths and lid not in blank and fa.ocr_clues.suspect(text))
-    if not (todo or weak) or len(todo) > LOST_MOST or len(weak) > LOST_MOST:
+    if not (todo or weak) or len(todo) > most or len(weak) > LOST_MOST:
         return laid, blank, set()
     laid, blank, got = dict(laid), dict(blank), set()
     columns = lost_columns(blocks, gl)
@@ -1349,8 +1382,9 @@ def read_page(path, store=STORE, asker=None, supplied=False):
         if lid not in tails and not (text or "").strip():
             blank.setdefault(lid, UNLAID)
     kept_words = {}
-    laid, blank, lost = lost_filled(blocks, laid, blank, lengths, gl)
+    laid, blank, lost = lost_filled(blocks, laid, blank, lengths, gl, lost_most(verdict.get("agreed", 0), len(lengths)))
     verdict["lostFix"] = LOST_FIX
+    verdict["lostMany"] = LOST_MANY
     if lost:
         verdict["lostLine"] = sorted(lost)
     laid, blank, asked = vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words,
