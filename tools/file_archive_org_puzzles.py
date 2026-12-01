@@ -11792,6 +11792,10 @@ def indy_sunday_run_number(n, day, held):
     return fixed
 
 
+#: The weekly Gale papers, whose filed puzzles run one number a week (sunday_implied).
+WEEKLY_GALE = (GALE_SUNDAY_TIMES, GALE_SUNDAY_TELEGRAPH, GALE_INDY_SUNDAY)
+
+
 def weekly_prior_week_number(n, day, held):
     """The number a weekly paper's page of `day`, whose title read `n`, really is, or None. A page prints the solution of the puzzle
     a week back ("Solution No N" over last week's grid), and a reader that takes that heading for the title reads the number filed
@@ -11799,8 +11803,12 @@ def weekly_prior_week_number(n, day, held):
     it and the filed run agrees: a neighbour after it keeps n + 1 below its number by 1 to the weeks until it (a weekly run skips a
     number now and then, never runs faster than a week). One rule for every weekly paper; the count checks that follow
     (sunday_count_off, sunday_offset_off) still judge the number."""
-    if held.get(n) != day - datetime.timedelta(days=7) or n + 1 in held:
+    if n + 1 in held:
         return None
+    if held.get(n) != day - datetime.timedelta(days=7):
+        # WEEKLY_RUN_BELOW: the week before's puzzle not filed itself (a chain of pages each reading the last's heading), the unbroken
+        # filed run either side still leaves the date n + 1: a title one under the only number the run allows is that heading.
+        return n + 1 if n not in held and sunday_implied(day, held) == n + 1 else None
     after = neighbours(day, held)[1]
     if after and not 0 < after[1] - (n + 1) <= (after[0] - day).days // 7:
         return None
@@ -12210,7 +12218,15 @@ def filed_number(d, found, hit):
         n = next((m for m in sols if abs(m - paper.expected(day)) <= paper.slack), n)
     if abs(n - paper.expected(day)) > paper.slack:
         n = mended_digit(n, day, paper.expected(day), held, lost=paper is FT) or n
-    if abs(n - paper.expected(day)) > paper.slack:
+    # WEEKLY_RUN_FIXED: a weekly paper's title no reading can place (a far number: the Concise box "No 356" beside the puzzle, a
+    # truncated "2", "12111" for 2111) where the filed puzzles either side run unbroken, one number a week, leaves the date one number
+    # (sunday_implied): the page is that number. The title only located the puzzle on the page; the count checks still judge it.
+    run_fixed = False
+    if abs(n - paper.expected(day)) > paper.slack and paper in WEEKLY_GALE:
+        implied = sunday_implied(day, held)
+        if implied is not None and implied not in held:
+            n, run_fixed = implied, True
+    if abs(n - paper.expected(day)) > paper.slack and not run_fixed:
         return None, day, (f"No {n} is not near the {paper.expected(day)} the date "
                            f"{day} implies: the item's date is wrong")
     # The title as read, and the page's heading of the issue before's solution
@@ -12222,8 +12238,7 @@ def filed_number(d, found, hit):
         vouched = vouched and n == hit["number"]
     # WEEKLY_PRIOR_WEEK: a weekly paper's title that is the number filed a week back is the page's solution heading read for the
     # title (unless the page's own heading agrees with it: vouched): the page is the next number the filed run allows.
-    run_fixed = False
-    if paper in (GALE_SUNDAY_TIMES, GALE_SUNDAY_TELEGRAPH, GALE_INDY_SUNDAY) and not vouched:
+    if paper in WEEKLY_GALE and not vouched and not run_fixed:
         moved = weekly_prior_week_number(n, day, held)
         run_fixed = moved is not None
         n = moved or n

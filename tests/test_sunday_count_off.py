@@ -33,3 +33,20 @@ def test_prior_week_title_refused_when_run_disagrees_or_taken():
     assert fa.weekly_prior_week_number(2947, D(1982, 10, 10), {2947: D(1982, 10, 3), 2948: D(1982, 10, 17)}) is None
     assert fa.weekly_prior_week_number(2947, D(1982, 10, 10), {2947: D(1982, 10, 3), 2948: D(1982, 10, 24)}) is None
     assert fa.weekly_prior_week_number(2947, D(1982, 10, 10), {2947: D(1982, 9, 26)}) is None
+
+
+def test_run_below_title_takes_next_number():
+    # the week before is not filed: the unbroken run (2705 on 01-09, 2716 on 03-27) leaves 2707 for 01-23; a title 2706 is last week's heading
+    h = {2705: D(1977, 1, 9), 2716: D(1977, 3, 27)}
+    assert fa.weekly_prior_week_number(2706, D(1977, 1, 23), h) == 2707
+    assert fa.weekly_prior_week_number(2710, D(1977, 1, 23), h) is None
+    assert fa.weekly_prior_week_number(2706, D(1977, 1, 23), {2705: D(1977, 1, 9)}) is None
+
+
+def test_weekly_run_fixed_reason_shapes():
+    import fix_reasons
+    reason = fix_reasons.registered()["20261213_2359_weekly_run_fixed"]
+    row = {"edition": "GaleTimes1999UKEnglish/1999-09-19", "inputs": "x", "readAt": "2026-11-07T21:38:17+00:00",
+           "verdicts": [{"number": 601, "cause": "number-date-mismatch", "refused": "No 601 is not near the 3837 the date 1999-09-19 implies"}]}
+    assert fa.sunday_implied(D(1999, 9, 19), {3825: D(1999, 9, 5), 3827: D(1999, 9, 26)}) == 3826
+    assert not reason.due(row)
