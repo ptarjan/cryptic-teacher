@@ -16848,9 +16848,10 @@ INDY_SUNDAY_BARRED_END = "2000"
 IOS_WORDS_COUNT = re.compile(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*[,.]\s*\d\s+w[a-z]{3,4}\s*\)")
 
 
-def ios_fitted(gpath, grid, texts):
+def ios_fitted(gpath, grid, texts, frame=False):
     """The Beelzebub grid at `gpath` with its unsure bars decided by the clue lists of `texts` (the reading that
-    lists the most clues, ios_barred.fit_rows), when that moves `grid`; else None."""
+    lists the most clues, ios_barred.fit_rows), when that moves `grid`; else None. `frame`: the crop is the grid's
+    own frame (IOS_FRAME), read evenly over it."""
     import ios_barred
     best = []
     for k, t in texts.items():
@@ -16863,7 +16864,7 @@ def ios_fitted(gpath, grid, texts):
     if not best:
         return None
     try:
-        rows, _ = ios_barred.read_grid(gpath, best)
+        rows, _ = ios_barred.read_frame(gpath, best) if frame else ios_barred.read_grid(gpath, best)
     except OSError:
         return None
     return rows if rows and rows != grid else None
@@ -18072,6 +18073,15 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             gbox = near
         elif near is not None and alts is not None:
             alts.append(("neargrid", None))
+    # IOS_FRAME: a Beelzebub box a row or column short is read again as the square of rules it is a part of, after the
+    # default read is poor (the window "iosframe", kept only if _read_best scores it better).
+    if paper.key == "galeindysunday" and gbox is not None and kind in (None, "iosframe"):
+        import ios_barred
+        framed = ios_barred.frame_box(img, gbox)
+        if framed is not None and kind == "iosframe":
+            gbox = framed
+        elif framed is not None and alts is not None:
+            alts.append(("iosframe", None))
     if paper.key == "galesundaytelegraph":
         gbox = sunday_foot(img, hit["box"], gbox, side)
     # A Gale Sunday Times grid right of its title a row short at the foot (sunday_tall): grown on the 1985-89 pages as
@@ -18650,6 +18660,10 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     # Cut afresh on every read, so the crop is always of this grid box.
     img.crop((gbox[0] - 6, gbox[1] - 6, gbox[2] + 6, gbox[3] + 6)).save(gpath)
     image, why = scaled_grid(gpath)
+    if not image and kind == "iosframe":
+        # IOS_FRAME: the crop is the grid's own frame: its 12 x 12 cells read evenly over it, the bars the second reader.
+        import ios_barred
+        image, _ = ios_barred.read_frame(gpath)
     g = image
     if not g:
         verdict["imageUnread"] = why
@@ -18857,8 +18871,8 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     if four or indy_sunday_beside(paper, d, gbox, kind) or paper.key == "galeindysunday":
         # "(12, 2 words)": the count of words, in a digit, is the print's (clue_text.WORDS_COUNT's "two words").
         texts = {k: IOS_WORDS_COUNT.sub(r"(\1)", t) for k, t in texts.items()}
-    if g and (four or indy_sunday_beside(paper, d, gbox, kind)):
-        fitted = ios_fitted(gpath, g, texts)
+    if g and (four or indy_sunday_beside(paper, d, gbox, kind) or kind == "iosframe"):
+        fitted = ios_fitted(gpath, g, texts, kind == "iosframe")
         if fitted:
             g = image = fitted
             verdict["barsFitted"] = True

@@ -168,6 +168,90 @@ def evened(gray, g):
             "lattice": ([y + y0 for y in ry], [x + x0 for x in rx])}
 
 
+#: FRAME_BOX (Independent on Sunday Beelzebub pages whose located box was a row or column short, 1990-94: 44 of 61 open
+#: rows): the grid is a square of 12 cells on a lattice of thin rules a pitch apart, so a located box that is not square is
+#: a clipped one (the title's foot cutting the top row of a grid that stands beside the title, a footed() trim at the grid's
+#: last row). Its rules (a pixel row or column of the band that FRAME_RULE of it is inked) give the pitch (the median gap
+#: between neighbouring rules) and the lattice: the 13 lines a pitch apart that most lie on a rule, the 12 pitches
+#: covering the located box. A frame needs FRAME_HITS of the 13 lines on a rule on one axis (the other stands on the
+#: box's own span, centred); None when the box already is that frame.
+FRAME_RULE = 0.5
+FRAME_HITS = 10
+FRAME_TOL = 4
+FRAME_PITCH = (30, 200)
+FRAME_SAME = 6
+
+
+def _rule_starts(profile, offset):
+    """The page positions (the middle of each run of rows or columns) where `profile` (a share of ink) tops FRAME_RULE."""
+    runs = []
+    for i in np.flatnonzero(profile > FRAME_RULE):
+        if runs and i - runs[-1][-1] <= 3:
+            runs[-1].append(i)
+        else:
+            runs.append([i])
+    return [offset + sum(r) / len(r) for r in runs]
+
+
+def _lattice_start(rules, lo, hi, pitch):
+    """(lines on a rule, start) of the 13-line lattice of `pitch` most of whose lines lie on a rule of `rules` and whose
+    12 pitches cover [lo, hi] to half a pitch, or None."""
+    best = None
+    for r in rules:
+        for k in range(CELLS + 1):
+            s = r - k * pitch
+            if s > lo + pitch / 2 or s + CELLS * pitch < hi - pitch / 2:
+                continue
+            hits = sum(any(abs(x - (s + j * pitch)) <= FRAME_TOL for x in rules) for j in range(CELLS + 1))
+            key = (hits, -abs(s + CELLS * pitch / 2 - (lo + hi) / 2))
+            if best is None or key > best[0]:
+                best = (key, s)
+    return (best[0][0], best[1]) if best else None
+
+
+def frame_box(img, box):
+    """The 12 x 12 square of rules `box` (x0, y0, x1, y1, on PIL page `img`) is a part of, or None when the rules do not
+    show one (FRAME_HITS) or `box` already is it (to FRAME_SAME px a side). The band searched is a quarter of the box's
+    longer side wider than it all round."""
+    pad = int(0.25 * max(box[2] - box[0], box[3] - box[1]))
+    x0, y0 = max(0, box[0] - pad), max(0, box[1] - pad)
+    x1, y1 = min(img.width, box[2] + pad), min(img.height, box[3] + pad)
+    gray = np.asarray(img.crop((x0, y0, x1, y1)).convert("L"), dtype=np.uint8)
+    ink = gray < max(lg.trove_grid.otsu(gray), 1)
+    xs = _rule_starts(ink[box[1] - y0:box[3] - y0, :].mean(axis=0), x0)
+    ys = _rule_starts(ink[:, box[0] - x0:box[2] - x0].mean(axis=1), y0)
+    gaps = [b - a for rules in (xs, ys) for a, b in zip(rules, rules[1:]) if FRAME_PITCH[0] <= b - a <= FRAME_PITCH[1]]
+    if len(gaps) < 6:
+        return None
+    first = float(np.median(gaps))
+    pitch = float(np.median([g for g in gaps if 0.85 * first <= g <= 1.15 * first]))
+    longer = max(box[2] - box[0], box[3] - box[1])
+    if not 0.9 * longer <= CELLS * pitch <= 1.2 * longer:
+        return None
+    spans = ((box[0], box[2]), (box[1], box[3]))
+    fits = [_lattice_start(rules, lo, hi, pitch) for rules, (lo, hi) in zip((xs, ys), spans)]
+    if not any(f and f[0] >= FRAME_HITS for f in fits):
+        return None
+    starts = [f[1] if f and f[0] >= FRAME_HITS else (lo + hi) / 2 - CELLS * pitch / 2 for f, (lo, hi) in zip(fits, spans)]
+    out = (int(round(starts[0])), int(round(starts[1])),
+           int(round(starts[0] + CELLS * pitch)), int(round(starts[1] + CELLS * pitch)))
+    if all(abs(a - b) <= FRAME_SAME for a, b in zip(out, box)) or min(out) < 0 or out[2] > img.width or out[3] > img.height:
+        return None
+    return out
+
+
+def read_frame(path, wanted=None, margin=6):
+    """(rows, None) or (None, why) for the crop at `path` cut `margin` px round a grid's frame (frame_box): the 12 x 12
+    cells read evenly over it, with read_found's checks (no blocks, bars 180-degree symmetric)."""
+    with Image.open(path) as im:
+        gray = np.asarray(im.convert("L"), dtype=np.uint8)
+    h, w = gray.shape
+    found = evened(gray, {"box": (margin, margin, w - margin, h - margin)})
+    if found is None:
+        return None, "the frame is no square"
+    return read_found(found, wanted)
+
+
 #: {(path, size, mtime_ns): the 12x12 grid listener_grid finds in the crop (or its why)}: the clue fit reads the
 #: crop again for the lattice's sides after scaled_grid did.
 _FOUND = {}
