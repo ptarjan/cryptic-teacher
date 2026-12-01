@@ -59,6 +59,9 @@ SENTENCE_OPENERS = set("""the a an then it he she they we you i this that these 
     for with as is was do does did let just still yet""".split())
 
 GLUED_STOP = re.compile(r"(?<![\w.'@/])([A-Za-z]{2,})\.([A-Za-z][a-z]*)\b(?![.@/]\w)")
+#: The two-letter-stop abbreviations ("e.g.", "i.e.") as (the letter before the stop, the letters after it): a word the
+#: readers ran one of into ("withe.g", "frome.g", "Artiste.g", "thati.e").
+LOST_SPACE_ABBR = {("e", "g"), ("i", "e")}
 TWO_APOSTROPHES = re.compile(r"''")
 TWO_MARKS = re.compile(r"[,;:][,;:]|[,;:]\.(?!\.)|(?<![\w.])([A-Za-z]{2,})\.(?=[,;:])")
 SPACED_COMMA = re.compile(r"(?<=[A-Za-z]) ,(?=[ A-Za-z]|$)")
@@ -192,6 +195,11 @@ def _edits(text):
         if not _glued(m):
             continue
         dot = m.start() + len(m[1])
+        if (m[1][-1:].lower(), m[2]) in LOST_SPACE_ABBR and len(m[1]) > 2 and ocr_clues.is_word(m[1][:-1].lower()):
+            # "withe.g." is "with e.g.": the print sets the abbreviation after a thin space the readers lose, so the
+            # run's last letter is the abbreviation's own and the space goes before it (any paper's clue).
+            out.append((dot - 1, dot - 1, " "))
+            continue
         if not m[2].islower():
             # A capital after the stop may open a sentence ("Bull.The"),
             # save after a title ("Mr.Quiverful": a space after the stop),

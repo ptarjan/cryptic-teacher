@@ -68,6 +68,11 @@ for was, want in [("Caught by.clever message", "Caught by clever message"),
                   ("In the Middle East,.it makes", "In the Middle East, it makes"),
                   ("Made up song,, got tea", "Made up song, got tea"),
                   ("Good shot., Monsieur Noah", "Good shot, Monsieur Noah"),
+                  # The space the readers lose before "e.g." / "i.e." (Gale Independent 1999-11-06, FT 1989-05-31, Telegraph).
+                  ("Frenchman associated withe.g. Caribbean joint", "Frenchman associated with e.g. Caribbean joint"),
+                  ("Military unite.g. replaced one in old clothing", "Military unit e.g. replaced one in old clothing"),
+                  ("Dessert frome.g. can served up in bar", "Dessert from e.g. can served up in bar"),
+                  ("Fine thati.e. is to say", "Fine that i.e. is to say"),
                   # A comma read with a speck beside it after a word is the comma (10-28: times-17277 25A,
                   # times-20543 22A, times-13557 12A).
                   ("Sweden;, say", "Sweden, say"),
