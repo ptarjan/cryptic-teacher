@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,29 @@
     "text": "Discord in army unit",
     "enumeration": "8"
    },
-   "solution": "DIVISION"
+   "solution": "DIVISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discord",
+      "at": 0,
+      "meaning": "a split or disagreement between people"
+     },
+     {
+      "text": "army unit",
+      "at": 11,
+      "meaning": "a large formation of an army, made up of several brigades"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both senses share the idea of parting: a quarrel separates people, and an army is separated into large formations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Discord"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +70,80 @@
     "text": "Describe end of good cup-tie excitedly, United going out",
     "enumeration": "6"
    },
-   "solution": "DEPICT"
+   "solution": "DEPICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 9,
+         "note": "the end of a word is its final letter, so only that one is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "good",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "excitedly",
+         "at": 29,
+         "note": "excited things are stirred up and jumbled, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "going out",
+           "at": 47,
+           "note": "something going out leaves, so these letters are removed from the rest"
+          }
+         ],
+         "parts": [
+          {
+           "words": "cup-tie",
+           "at": 21
+          },
+          {
+           "words": "United",
+           "at": 40,
+           "gives": "U",
+           "note": "U is the usual abbreviation for United in football team names"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports writer is asked to report on a thrilling cup match after one team is knocked out.",
+     "walkthrough": "'going out' and 'excitedly' both act on the cup-tie: the United letter leaves first, then the remaining letters are rearranged; 'end of' takes only the last letter of 'good'.",
+     "definitionFit": "To depict something is to portray or represent it in words or pictures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "United"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +157,42 @@
     "text": "See signal, clear",
     "enumeration": "9"
    },
-   "solution": "VINDICATE"
+   "solution": "VINDICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clear",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "V",
+       "note": "V stands for the Latin vide, meaning see, as used in reference books"
+      },
+      {
+       "words": "signal",
+       "at": 4,
+       "gives": "INDICATE",
+       "note": "to signal is to indicate, as a driver does before turning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to watch for a sign that the way ahead is clear.",
+     "walkthrough": "V, short for Latin vide ('see'), is a crossword convention taken from footnotes and cross-references.",
+     "definitionFit": "To clear someone's name is to show they were in the right, which is to vindicate them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +206,69 @@
     "text": "Sheep initially bit round a vegetable",
     "enumeration": "7"
    },
-   "solution": "SPINACH"
+   "solution": "SPINACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vegetable",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 6,
+         "note": "initially means at the start, so only the first letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sheep",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 20,
+         "note": "something placed round another encloses it, so one piece goes around the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bit",
+         "at": 16,
+         "gives": "PINCH",
+         "note": "a pinch is a small bit, as of salt"
+        },
+        {
+         "words": "a",
+         "at": 26,
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sheep has nibbled at a leafy vegetable in the garden.",
+     "walkthrough": "'round' sets PINCH around A, giving PINACH after the S from 'Sheep'.",
+     "definitionFit": "Spinach is a leafy green plant eaten as a vegetable."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +282,63 @@
     "text": "Fertile area, very large, covering most of continent",
     "enumeration": "5"
    },
-   "solution": "OASIS"
+   "solution": "OASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fertile area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covering",
+       "at": 26,
+       "note": "one piece covering another wraps around it, so it is placed outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very large",
+       "at": 14,
+       "gives": "OS",
+       "note": "OS is the clothing-size abbreviation for outsize, meaning very large"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 35,
+         "note": "most of a word is all of it but the last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "continent",
+         "at": 43,
+         "gives": "ASIA",
+         "note": "Asia is the largest continent"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fertile region is described as huge, stretching over most of a continent.",
+     "walkthrough": "'most of' drops the final letter of the continent, and 'covering' wraps the clothing-size abbreviation around what is left.",
+     "definitionFit": "An oasis is a fertile spot in a desert where water reaches the surface."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -102,7 +353,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "BRUTUS"
+   "solution": "BRUTUS",
+   "annotationWithheld": {
+    "why": "Clue as held, 'Conspirator's far from', is cut short: only the definition and part of the wordplay survive (likely BRUT + US), and no scan or reprint gives the rest.",
+    "clue": "Conspirator's far from"
+   }
   },
   {
    "number": 6,
@@ -116,7 +371,43 @@
     "text": "Traveller with food for parrots?",
     "enumeration": "7"
    },
-   "solution": "REPEATS"
+   "solution": "REPEATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "parrots?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Traveller",
+       "at": 0,
+       "gives": "REP",
+       "note": "a rep is a travelling salesman, a commercial traveller"
+      },
+      {
+       "words": "food",
+       "at": 15,
+       "gives": "EATS",
+       "note": "eats is informal for food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A salesman on the road carries seed to sell for pet birds.",
+     "walkthrough": "'parrots' looks like birds needing food, but it is a verb: someone who parrots says something again word for word.",
+     "definitionFit": "To parrot words is to say them over again mechanically, without thought."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "parrots"
+    }
+   }
   },
   {
    "number": 7,
@@ -130,7 +421,29 @@
     "text": "Exciting future, maybe",
     "enumeration": "5"
    },
-   "solution": "TENSE"
+   "solution": "TENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exciting",
+      "at": 0,
+      "meaning": "... describes a situation full of suspense, like a thriller's climax"
+     },
+     {
+      "text": "future, maybe",
+      "at": 9,
+      "meaning": "in grammar the future is one example of a verb form indicating time"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A gripping moment is tense; and grammar's past, present and future are each a tense of the verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "future"
+    }
+   }
   },
   {
    "number": 8,
@@ -144,7 +457,61 @@
     "text": "Plan to have swine, say suitably accommodated?",
     "enumeration": "8"
    },
-   "solution": "STRATEGY"
+   "solution": "STRATEGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accommodated",
+       "at": 33,
+       "note": "something accommodated is given room inside, so these letters go within another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "suitably",
+       "at": 24,
+       "gives": "STY",
+       "note": "the suitable home for swine is a sty, the pen where pigs are kept"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "swine",
+         "at": 13,
+         "gives": "RAT",
+         "note": "a rat is a contemptible person, a swine"
+        },
+        {
+         "words": "say",
+         "at": 20,
+         "gives": "EG",
+         "note": "e.g. means for example, which is what say means here"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's scheme is to give a pig a proper home.",
+     "walkthrough": "'suitably' supplies the pigpen, since that is where swine are suitably housed, and the question mark admits the leap; 'accommodated' puts the animal and the example inside it.",
+     "definitionFit": "A strategy is a plan of action designed to reach a goal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "swine"
+    }
+   }
   },
   {
    "number": 9,
@@ -158,7 +525,60 @@
     "text": "Country pub, decayed and therefore done up",
     "enumeration": "8"
    },
-   "solution": "BARBADOS"
+   "solution": "BARBADOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pub",
+       "at": 8,
+       "gives": "BAR",
+       "note": "a bar is a place where drinks are served, a pub"
+      },
+      {
+       "words": "decayed",
+       "at": 13,
+       "gives": "BAD",
+       "note": "food that has decayed has gone bad"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "done up",
+         "at": 35,
+         "note": "in a down clue, done up means written upwards, so these letters are turned around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "therefore",
+         "at": 25,
+         "gives": "SO",
+         "note": "so means therefore, as in 'I think, so I am'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rural pub has fallen into ruin and so needs renovating.",
+     "walkthrough": "'Country pub' reads as a village inn, but 'Country' is the definition. 'done up' turns SO into OS, read upward in this down light.",
+     "definitionFit": "Barbados is an island nation in the Caribbean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Country"
+    }
+   }
   },
   {
    "number": 10,
@@ -178,7 +598,35 @@
      }
     ]
    },
-   "solution": "PENCILSHARPENER"
+   "solution": "PENCILSHARPENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Device enabling the writer to make a point?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Device enabling the writer to make a point?",
+       "at": 0,
+       "note": "making a point sounds like arguing, but here it is putting a sharp tip back on a writing stick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gadget that helps an author argue a case.",
+     "definitionFit": "A small bladed tool shaves wood away so the graphite comes to a sharp tip again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 11,
@@ -192,7 +640,60 @@
     "text": "Wretch, foolish sort without one piece of armour",
     "enumeration": "7"
    },
-   "solution": "CUIRASS"
+   "solution": "CUIRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "piece of armour",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 21,
+         "note": "without in its old sense means outside, so one piece goes around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wretch",
+         "at": 0,
+         "gives": "CUR",
+         "note": "a cur is a worthless, contemptible person or dog"
+        },
+        {
+         "words": "one",
+         "at": 29,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "foolish sort",
+       "at": 8,
+       "gives": "ASS",
+       "note": "an ass is a foolish person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miserable, silly person goes without even one piece of armour.",
+     "walkthrough": "'without' has its old sense of outside here, not lacking, so the Roman one sits within the wretch.",
+     "definitionFit": "A cuirass is a breastplate and backplate worn together as body armour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 12,
@@ -206,7 +707,42 @@
     "text": "Most daring combination of underwear",
     "enumeration": "7"
    },
-   "solution": "BRAVEST"
+   "solution": "BRAVEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most daring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "combination of underwear",
+       "at": 12,
+       "gives": "BRA",
+       "note": "two undergarments put together: first a bra"
+      },
+      {
+       "words": "combination of underwear",
+       "at": 12,
+       "gives": "VEST",
+       "note": "and then a vest, the British word for an undershirt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wears the boldest possible pairing of undergarments.",
+     "walkthrough": "In British English a VEST is a sleeveless undershirt, not a waistcoat.",
+     "definitionFit": "The bravest person is the one showing the greatest courage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "combination"
+    }
+   }
   },
   {
    "number": 13,
@@ -220,7 +756,47 @@
     "text": "Firearm male revolutionary assembled",
     "enumeration": "8"
    },
-   "solution": "GATHERED"
+   "solution": "GATHERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "assembled",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Firearm",
+       "at": 0,
+       "gives": "GAT",
+       "note": "gat is old American slang for a gun"
+      },
+      {
+       "words": "male",
+       "at": 8,
+       "gives": "HE",
+       "note": "he is the male pronoun"
+      },
+      {
+       "words": "revolutionary",
+       "at": 13,
+       "gives": "RED",
+       "note": "a red is a communist revolutionary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An armed male rebel joined a crowd that had gathered.",
+     "definitionFit": "Things assembled have been brought together into one place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "revolutionary"
+    }
+   }
   },
   {
    "number": 14,
@@ -234,7 +810,41 @@
     "text": "Maturity abandoned in sprees",
     "enumeration": "8"
    },
-   "solution": "RIPENESS"
+   "solution": "RIPENESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maturity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "abandoned",
+       "at": 9,
+       "note": "abandoned means wild and unrestrained, so these letters are rearranged freely"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in sprees",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grown-up behaviour is given up during wild binges.",
+     "walkthrough": "'abandoned' looks like 'given up' but means unrestrained, signalling that IN SPREES is rearranged.",
+     "definitionFit": "Ripeness is the state of being fully developed, as fruit is when ready to eat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "abandoned"
+    }
+   }
   },
   {
    "number": 15,
@@ -248,7 +858,48 @@
     "text": "Refuse to accept new jargon",
     "enumeration": "5"
    },
-   "solution": "SLANG"
+   "solution": "SLANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jargon",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 7,
+       "note": "to accept something is to take it in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Refuse",
+       "at": 0,
+       "gives": "SLAG",
+       "note": "slag is the waste left over from smelting ore, a kind of refuse"
+      },
+      {
+       "words": "new",
+       "at": 17,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone declines to adopt fashionable new buzzwords.",
+     "walkthrough": "'Refuse' reads as the verb 'decline' but is the noun, waste matter.",
+     "definitionFit": "Slang is informal vocabulary used within a particular group, much like jargon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Refuse"
+    }
+   }
   },
   {
    "number": 16,
@@ -262,7 +913,59 @@
     "text": "Boiling oil's a requisite around cut off citadel",
     "enumeration": "9"
    },
-   "solution": "ACROPOLIS"
+   "solution": "ACROPOLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "citadel",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 26,
+       "note": "one piece placed around another encloses it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Boiling",
+         "at": 0,
+         "note": "boiling liquid churns about, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oil's a",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "cut off",
+       "at": 33,
+       "gives": "CROP",
+       "note": "to crop is to cut off, as with hair or a photo"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boiling oil was the essential defence for a besieged fortress.",
+     "walkthrough": "'Boiling' rearranges OIL'S A, whose letters split around the cutting word under 'around'; 'requisite' serves the surface only.",
+     "definitionFit": "An acropolis is the fortified high part of an ancient Greek city."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Boiling"
+    }
+   }
   },
   {
    "number": 17,
@@ -276,7 +979,47 @@
     "text": "Traitor, needing a job, knocked back?",
     "enumeration": "8"
    },
-   "solution": "APOSTATE"
+   "solution": "APOSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traitor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 17,
+       "gives": "A"
+      },
+      {
+       "words": "job",
+       "at": 19,
+       "gives": "POST",
+       "note": "a post is a job or position"
+      },
+      {
+       "words": "knocked back",
+       "at": 24,
+       "gives": "ATE",
+       "note": "to knock back food or drink is to consume it quickly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A turncoat who needs work is turned down.",
+     "walkthrough": "'knocked back' looks like a rejection, but means swallowed, as one knocks back a drink.",
+     "definitionFit": "An apostate abandons a faith or cause, betraying former allies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "knocked"
+    }
+   }
   },
   {
    "number": 18,
@@ -290,7 +1033,41 @@
     "text": "Work of art showing Greek characters",
     "enumeration": "5"
    },
-   "solution": "PIETA"
+   "solution": "PIETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work of art",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Greek characters",
+       "at": 20,
+       "gives": "PI",
+       "note": "two letters of the Greek alphabet: first pi"
+      },
+      {
+       "words": "Greek characters",
+       "at": 20,
+       "gives": "ETA",
+       "note": "and then eta, the seventh letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painting displays lettering from the Greek alphabet.",
+     "definitionFit": "A pieta is a painting or sculpture of the Virgin Mary holding the dead Christ."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 19,
@@ -304,7 +1081,59 @@
     "text": "Sailor on journey keeping in good trim",
     "enumeration": "7"
    },
-   "solution": "ABRIDGE"
+   "solution": "ABRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trim",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB, able-bodied seaman, is a sailor"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "keeping in",
+         "at": 18,
+         "note": "keeping something in holds it inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "journey",
+         "at": 10,
+         "gives": "RIDE",
+         "note": "a ride is a journey on a horse or vehicle"
+        },
+        {
+         "words": "good",
+         "at": 29,
+         "gives": "G"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor stays fit while travelling.",
+     "walkthrough": "'in good trim' reads as 'fit', but 'trim' alone is the definition, a verb.",
+     "definitionFit": "To abridge a text is to shorten it by cutting parts out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trim"
+    }
+   }
   },
   {
    "number": 20,
@@ -318,7 +1147,35 @@
     "text": "What can get one into a state?",
     "enumeration": "8"
    },
-   "solution": "PASSPORT"
+   "solution": "PASSPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What can get one into a state?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What can get one into a state?",
+       "at": 0,
+       "note": "getting into a state sounds like becoming agitated, but here it is being allowed entry into a country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What sends a person into a fluster?",
+     "definitionFit": "Travellers show this official document at a border to be admitted to a nation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 21,
@@ -332,7 +1189,29 @@
     "text": "Jug man positioned on plate",
     "enumeration": "7"
    },
-   "solution": "PITCHER"
+   "solution": "PITCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jug",
+      "at": 0,
+      "meaning": "a large jug for pouring"
+     },
+     {
+      "text": "man positioned on plate",
+      "at": 4,
+      "meaning": "in baseball the player who throws stands on the rubber slab called the ... plate"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is a pouring vessel; the other is the baseball thrower, whose spot on the mound is marked by a slab called the plate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plate"
+    }
+   }
   },
   {
    "number": 22,
@@ -346,7 +1225,41 @@
     "text": "Port of Rhodes, say",
     "enumeration": "6"
    },
-   "solution": "ODESSA"
+   "solution": "ODESSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 5,
+       "note": "part of means coming from within, so the answer lies inside the next words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rhodes, say",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harbour on the Greek island of Rhodes, for example.",
+     "walkthrough": "Rhodes itself has a famous port, which tempts a solver to name it, but the answer runs through 'Rhodes, say'.",
+     "definitionFit": "Odessa is a major seaport on the Black Sea in Ukraine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rhodes"
+    }
+   }
   },
   {
    "number": 23,
@@ -360,7 +1273,40 @@
     "text": "Arrange for fans to provide colour",
     "enumeration": "7"
    },
-   "solution": "SAFFRON"
+   "solution": "SAFFRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "colour",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Arrange",
+       "at": 0,
+       "note": "to arrange is to put in a new order, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for fans",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Organise fans to bring some colour to the stands.",
+     "definitionFit": "Saffron is a deep orange-yellow, named after the spice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fans"
+    }
+   }
   },
   {
    "number": 24,
@@ -374,7 +1320,49 @@
     "text": "Nothing impressed in boring launch",
     "enumeration": "5"
    },
-   "solution": "FLOAT"
+   "solution": "FLOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "launch",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "impressed in",
+       "at": 8,
+       "note": "something impressed in another is pressed into it, so it goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boring",
+       "at": 21,
+       "gives": "FLAT",
+       "note": "flat means dull and lifeless, boring"
+      },
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O, the figure zero, means nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull product launch made no impression at all.",
+     "walkthrough": "'launch' looks like a noun for an event, but it is a verb: to float a company or idea.",
+     "definitionFit": "To float a company is to launch it by offering shares for sale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "launch"
+    }
+   }
   },
   {
    "number": 25,
@@ -388,7 +1376,71 @@
     "text": "Jotter's scrappy and filled with poet's reworking",
     "enumeration": "7"
    },
-   "solution": "NOTEPAD"
+   "solution": "NOTEPAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jotter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "filled with",
+       "at": 21,
+       "note": "something filled with another holds it inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "scrappy",
+         "at": 9,
+         "note": "something scrappy is disorganised and bitty, so these letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reworking",
+         "at": 40,
+         "note": "reworking means redoing in a new form, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poet's",
+         "at": 33,
+         "gives": "POET",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer's notebook is messy and full of a poet's revisions.",
+     "walkthrough": "Two anagram signals work on separate words: 'scrappy' on 'and' and 'reworking' on the poet; 'filled with' puts the second inside the first.",
+     "definitionFit": "A notepad is a small block of paper for jotting things down."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "scrappy"
+    }
+   }
   },
   {
    "number": 25,
@@ -402,7 +1454,41 @@
     "text": "Bad human being brought to book",
     "enumeration": "5"
    },
-   "solution": "NAHUM"
+   "solution": "NAHUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "book",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Bad",
+       "at": 0,
+       "note": "bad here means spoiled or out of order, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "human",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wicked person is finally made to face justice.",
+     "walkthrough": "'brought to book' means punished, but 'book' alone is the definition: a book of the Old Testament.",
+     "definitionFit": "Nahum is one of the minor prophetic books of the Old Testament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 26,
@@ -434,7 +1520,35 @@
      }
     ]
    },
-   "solution": "ASOLDASTHEHILLS"
+   "solution": "ASOLDASTHEHILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thanks to lots of experience, suggesting heaps?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thanks to lots of experience, suggesting heaps?",
+       "at": 0,
+       "note": "a phrase for being very ancient, read here as having the age of mounds of earth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone vastly experienced is compared to great piles of something.",
+     "definitionFit": "The saying means extremely old, comparing someone's age to that of the landscape's slopes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heaps"
+    }
+   }
   },
   {
    "number": 27,
@@ -448,7 +1562,64 @@
     "text": "Prize satisfies first of entrants to get back",
     "enumeration": "6"
    },
-   "solution": "ESTEEM"
+   "solution": "ESTEEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prize",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to get back",
+       "at": 34,
+       "note": "getting back means going in reverse, so these letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "satisfies",
+         "at": 6,
+         "gives": "MEETS",
+         "note": "to meet a need is to satisfy it"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first of",
+           "at": 16,
+           "note": "the first of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "entrants",
+           "at": 25
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An award meets the needs of whoever enters first, and they collect it on return.",
+     "walkthrough": "'to get back' turns MEETS plus E (first of 'entrants') around, MEETSE read backwards.",
+     "definitionFit": "To prize someone is to hold them in high regard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Prize"
+    }
+   }
   },
   {
    "number": 28,
@@ -462,7 +1633,35 @@
     "text": "First-class fare?",
     "enumeration": "8"
    },
-   "solution": "AMBROSIA"
+   "solution": "AMBROSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First-class fare?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First-class fare?",
+       "at": 0,
+       "note": "sounds like a ticket price on a train, but means food fit for the highest beings of all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The price of a top-class ticket.",
+     "definitionFit": "In Greek myth this was the food of the gods on Olympus, so the finest food imaginable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fare"
+    }
+   }
   }
  ]
 }
