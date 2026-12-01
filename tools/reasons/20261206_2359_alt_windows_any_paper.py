@@ -12,7 +12,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale page refused or left blank, read again with the alternate clue windows its measured layout calls for, offered to every Gale paper since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T07:03:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 REFUSALS = ("no reading parses", "no ACROSS and DOWN lists")
 BLANK_LIGHTS = 4
 

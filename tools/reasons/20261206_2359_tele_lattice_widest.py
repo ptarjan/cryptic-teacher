@@ -11,7 +11,7 @@ Due: a Gale Telegraph row read before the cutoff, refused "not a grid" (no speci
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page refused not a grid under a stray title box, the page's widest lattice square read as its grid since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T07:03:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
