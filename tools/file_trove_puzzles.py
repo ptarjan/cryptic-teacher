@@ -922,14 +922,9 @@ def mirrored(options):
     return out
 
 
-def rebuild(parsed, image=None):
-    """The one grid the clue list's numbers and lengths allow, or (None, why).
-    What the OCR leaves uncertain goes in unknown: a number read several
-    ways, an enumeration read several ways, and each light of a linked clue,
-    whose count is their sum. The across lengths are read with their mirrors
-    (mirrored()). The grid is the scan's side (SIDES), else SIDE. Several
-    grids are settled by the scan (`image`, the grid read off it even where
-    it disagrees with the clues)."""
+def clue_spec(parsed):
+    """[(number or None, direction, length or None)] for the parsed clue list: what the backsolve's search is given
+    (rebuild). What the OCR leaves uncertain is None."""
     spec = []
     for direction in ("across", "down"):
         options = [{count(e) for e in clue["enums"]} or None
@@ -940,10 +935,53 @@ def rebuild(parsed, image=None):
         for clue, length in zip(parsed[direction], lengths):
             tokens = clue["tokens"][0]
             spec.append((next(iter(tokens)) if len(tokens) == 1 else None, direction, length))
-    side = len(image) if image and len(image) == len(image[0]) and len(image) in SIDES else SIDE
+    return spec
+
+
+def rebuild(parsed, image=None, side=None):
+    """The one grid the clue list's numbers and lengths allow, or (None, why).
+    What the OCR leaves uncertain goes in unknown: a number read several
+    ways, an enumeration read several ways, and each light of a linked clue,
+    whose count is their sum. The across lengths are read with their mirrors
+    (mirrored()). The grid is `side`, else the scan's side (SIDES), else SIDE. Several
+    grids are settled by the scan (`image`, the grid read off it even where
+    it disagrees with the clues)."""
+    spec = clue_spec(parsed)
+    side = side or (len(image) if image and len(image) == len(image[0]) and len(image) in SIDES else SIDE)
     import ocr_remote  # the search, on the desktop when it answers
     return rg.unique_grid(spec, cols=side, rows=side, max_nodes=REBUILD_NODES,
                           pick=closest(image), search=ocr_remote.reconstruct)
+
+
+#: SIDE_LADDER: the other sides a backsolve tries when the grid picture is unread and SIDE's search finished with no grid
+#: (the clue list's lengths cannot fill a 15x15). Every Gale paper's crossword is a square of an odd side (trove_grid.SIZES),
+#: and a page whose lattice cannot be measured says nothing of which. A side can hold the list only when each direction's known
+#: light lengths fit its cells and its longest light fits a row; the sides that can are tried nearest SIDE first.
+SIDE_LADDER = (13, 17, 11, 19, 21, 9)
+
+
+def ladder_sides(parsed):
+    """The sides of SIDE_LADDER a clue list `parsed` can fill, in the order to try."""
+    spec = clue_spec(parsed)
+    longest = max((n or 0 for _, _, n in spec), default=0)
+    totals = {d: sum(n or 0 for _, dd, n in spec if dd == d) for d in ("across", "down")}
+    return [n for n in SIDE_LADDER if n >= longest and max(totals.values(), default=0) <= n * n]
+
+
+def rebuild_sides(parsed, image=None):
+    """rebuild(parsed, image), and where the picture is unread and the SIDE search finished empty, the grid of the first side of
+    ladder_sides(parsed) whose search finds exactly one (the search's own refusal, "the search found no grid", of the first
+    side otherwise): a search that ran out of budget, or found several grids, is not an empty side and ends the ladder."""
+    got = rebuild(parsed, image)
+    if got[0] is not None or image or got[1] != "the search found no grid":
+        return got
+    for side in ladder_sides(parsed):
+        grid, why = rebuild(parsed, None, side=side)
+        if grid is not None:
+            return grid, None
+        if why != "the search found no grid":
+            return got
+    return got
 
 
 def counts_off(parsed, image):

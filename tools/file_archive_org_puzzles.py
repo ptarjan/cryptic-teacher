@@ -19525,7 +19525,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             stream = [{lid: t for lid, o in src.items() if k != o[0]}
                       for k, t in texts.items() if t.strip()]
     if grid is None:
-        g, why = ftp.rebuild(parsed, None if backsolve else image)
+        g, why = ftp.rebuild_sides(parsed, None if backsolve else image)
         if g is None and image and not backsolve:
             # No grid fits the clues, so the misreads are the clues': the
             # scan's grid stands, its unlaid lights blank for the clue
