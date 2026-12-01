@@ -496,7 +496,7 @@ def stale(prod, e):
     return prod == "TTDA" and not (crossword(prod, [e["title"]]) == 0 and TIMES_CRYPTIC.search(e["title"]))
 
 
-KIND = re.compile(r"[cg]ross-? ?(word|ward|number)", re.IGNORECASE)
+KIND = re.compile(r"[cg]ross-? ?(word|ward|world|number)", re.IGNORECASE)
 ACROSS = re.compile(r"^\W*no\.? ?\d{1,2},?\d{3} across\W*$", re.IGNORECASE)
 
 
