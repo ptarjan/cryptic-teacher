@@ -16787,6 +16787,27 @@ def lattice_holding(img, box):
     return min(holds, key=lambda g: (g[2] - g[0]) * (g[3] - g[1])) if holds else None
 
 
+#: LATTICE_WIDEST: a clues-above Gale daily page (any paper whose layout sets its clues over the grid) whose title box (the Quick crossword's ACROSS, a stray box, a line) has no grid under it
+#: that LATTICE_HOLD or LATTICE_WHOLE can hold: the cryptic's grid is the page's own widest square ink showing a crossword's
+#: lattice (the Quick's, printed beside or under it, is the narrower), read grid-first, its clue window set by the page's own
+#: cryptic heading (tele_early_heading) where that is found over it. Tried only where the page would be refused "not a grid"
+#: and only when the widest lattice square is alone at that width (no other within LATTICE_WIDEST_ALONE of it): a page that
+#: reads is never moved.
+LATTICE_WIDEST = "Gale Telegraph page refused 'not a grid' under a stray title box, the page's widest lattice square read as its grid since"
+LATTICE_WIDEST_ALONE = 0.9
+
+
+def lattice_widest(img):
+    """The widest square ink on page `img`, a share LATTICE_HOLD_WIDTH of its width, showing a crossword's lattice (box_lattice),
+    when no other such square on the page is as wide as LATTICE_WIDEST_ALONE of it; else None."""
+    squares = sorted((g for g in grids_on(img, shaped=lambda b: squared(b[2] - b[0], b[3] - b[1])
+                                          and LATTICE_HOLD_WIDTH[0] * img.width <= b[2] - b[0] <= LATTICE_HOLD_WIDTH[1] * img.width)
+                      if box_lattice(img, g)), key=lambda g: g[0] - g[2])
+    if not squares or len(squares) > 1 and squares[1][2] - squares[1][0] >= LATTICE_WIDEST_ALONE * (squares[0][2] - squares[0][0]):
+        return None
+    return squares[0]
+
+
 #: Papers whose page prints its puzzle's solution nowhere the scan reads: the Gale Sunday Telegraph's (1961-2000)
 #: pages hold the puzzle and "COMPETITION No. 1676 WINNERS & SOLUTION" for the week before's, as a text list
 #: ("ACROSS: 1 Depth charge, 7 Aloofness ...") beside the Quickie's, in a column no solution heading or grid
@@ -18378,11 +18399,16 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
                 and side == "below" else None
             # FT_LATTICE: only a page refused here, so no page that reads is moved: the ruled lattice block beside the title.
             ruled = lattice_near_title(img, hit["box"]) if near is None and held is None and paper.key == "galeft" else None
-            if near is None and held is None and ruled is None:
+            # LATTICE_WIDEST: only a page refused here, so no page that reads is moved.
+            widest = lattice_widest(img) if near is None and held is None and paper.clues_above and side == "below" else None
+            if near is None and held is None and ruled is None and widest is None:
                 return refuse(verdict, "not-a-grid", f"the ink under the title is {gw}x{gh}, not a grid"), None
             if ruled is not None:
                 gbox, side = ruled
                 verdict["gridBox"] = "a ruled lattice block beside its title"
+            elif widest is not None:
+                gbox = widest
+                verdict["gridBox"] = "the page's widest lattice square"
             elif near is None:
                 gbox = held
                 verdict["gridBox"] = "under its clues, the larger lattice grid holding the ink"
