@@ -461,6 +461,21 @@ check("every fall name is a page the falls number", True, all(gm.fall_names()) a
 check("a fall page read before FALL_FIX is due", False,
       gm.read_done({"file": sorted(gm.fall_names())[0], "refused": gm.UNNUMBERED, "version": gm.VERSION, "numberFix": gm.NUMBER_FIX}))
 
+# A refused page the anchors and the list's missing Sundays now number is read again once (a computed list, FALL_FIX).
+_fn_was = gm.fall_number
+gm.fall_number = lambda day, anchors=None, listed=None: gm.week(day) - 180 if day == D(1980, 12, 21) else None
+check("a refused page fall_number now numbers is due", False,
+      gm.read_done({"file": "GALE_X.pdf", "refused": gm.UNNUMBERED, "date": "1980-12-21", "version": gm.VERSION, "numberFix": gm.NUMBER_FIX}))
+check("a refused page fall_number numbers, read at FALL_FIX, is not due again", True,
+      gm.read_done({"file": "GALE_X.pdf", "refused": gm.UNNUMBERED, "date": "1980-12-21", "version": gm.VERSION, "numberFix": gm.NUMBER_FIX,
+                    "fallFix": gm.FALL_FIX}))
+check("a refused page fall_number leaves None stays done (1976: six Sundays missing, five falls)", True,
+      gm.read_done({"file": "GALE_X.pdf", "refused": gm.UNNUMBERED, "date": "1976-03-14", "version": gm.VERSION, "numberFix": gm.NUMBER_FIX}))
+gm.fall_number = lambda day, anchors=None, listed=None: gm.week(day) - 189 if day == D(1995, 1, 1) else None
+check("a Sunday before the weekly count's first (1995-01-01) is numbered from the anchors and the missing Sundays",
+      (gm.week(D(1995, 1, 1)) - 189, "missing Sundays"), gm.number_of((None, D(1995, 1, 1)), "nothing here"))
+gm.fall_number = _fn_was
+
 check("every misread name is a refused page the fix is for", True, all(gm.misread_names()) and len(gm.misread_names()) == len(json.loads(gm.MISREAD_FILE.read_text())))
 check("an UNCONFIRMED page read before MISREAD_FIX is due", False,
       gm.read_done({"file": sorted(gm.misread_names())[0], "refused": gm.UNCONFIRMED, "seen": -141, "version": gm.VERSION, "numberFix": gm.NUMBER_FIX}))

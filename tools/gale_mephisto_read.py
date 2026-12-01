@@ -668,7 +668,12 @@ def number_of(cited, text, doc=None, near=()):
     if COUNTED[0] <= day <= COUNTED[1]:
         return estimate(day), "weekly count"
     n = bracket_number(day)
-    return (n, "filed bracket") if n else (None, None)
+    if n:
+        return n, "filed bracket"
+    # The anchors either side and the Sundays the list lacks between them (fall_checked) number a Sunday the weekly count
+    # does not reach (COUNTED starts 1995-01-08: the offset fell to -189 over the two Sundays before 1995-01-01).
+    n = fall_checked(day, text)
+    return (n, "missing Sundays") if n else (None, None)
 
 
 def page_files(saved=SAVED):
@@ -949,6 +954,12 @@ def read_done(row, done=None):
         return False
     if row and row.get("fallFix", 0) < FALL_FIX and row.get("file") in fall_names():
         # Refused for want of a number the missing Sundays between two anchors give (FALL_FIX 1): only the pages it numbers.
+        return False
+    if row and row.get("fallFix", 0) < FALL_FIX and str(row.get("refused") or "").startswith("no Mephisto number:") \
+            and row.get("date") and fall_number(datetime.date.fromisoformat(row["date"])) is not None:
+        # Refused for want of a number the anchors either side and the Sundays the list lacks between them now give, read
+        # before FALL_FIX or before the anchors grew (a computed list, so it follows them: no committed names to rebuild).
+        # Pages whose missing Sundays outnumber the falls (1976-02-22..12-12) stay None in fall_number, so stay refused.
         return False
     if row and row.get("misreadFix", 0) < MISREAD_FIX and row.get("file") in misread_names():
         # Refused UNCONFIRMED with a lone printed number the anchors, a run or a bridge now settle (MISREAD_FIX 1): only
