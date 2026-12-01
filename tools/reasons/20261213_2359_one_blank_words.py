@@ -25,7 +25,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "Gale page with a light blank for a term's capitals or a short run of words, both read since with a second reader's agreement"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T18:04:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def _token(why):
