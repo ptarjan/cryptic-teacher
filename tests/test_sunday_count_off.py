@@ -22,3 +22,14 @@ def test_right_number_kept():
 def test_skipped_number_run_not_forced():
     h = {3267: D(1988, 12, 18), 3270: D(1989, 1, 15)}
     assert fa.sunday_count_off(3269, D(1989, 1, 1), h) is None
+
+
+def test_prior_week_title_takes_next_number():
+    h = {2947: D(1982, 10, 3), 2949: D(1982, 10, 17)}
+    assert fa.weekly_prior_week_number(2947, D(1982, 10, 10), h) == 2948
+
+
+def test_prior_week_title_refused_when_run_disagrees_or_taken():
+    assert fa.weekly_prior_week_number(2947, D(1982, 10, 10), {2947: D(1982, 10, 3), 2948: D(1982, 10, 17)}) is None
+    assert fa.weekly_prior_week_number(2947, D(1982, 10, 10), {2947: D(1982, 10, 3), 2948: D(1982, 10, 24)}) is None
+    assert fa.weekly_prior_week_number(2947, D(1982, 10, 10), {2947: D(1982, 9, 26)}) is None

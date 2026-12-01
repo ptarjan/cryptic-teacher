@@ -11663,6 +11663,21 @@ def indy_sunday_run_number(n, day, held):
     return fixed
 
 
+def weekly_prior_week_number(n, day, held):
+    """The number a weekly paper's page of `day`, whose title read `n`, really is, or None. A page prints the solution of the puzzle
+    a week back ("Solution No N" over last week's grid), and a reader that takes that heading for the title reads the number filed
+    for the week before: `n` is held on exactly `day` less seven days, so the page is the next number, n + 1, when no puzzle holds
+    it and the filed run agrees: a neighbour after it keeps n + 1 below its number by 1 to the weeks until it (a weekly run skips a
+    number now and then, never runs faster than a week). One rule for every weekly paper; the count checks that follow
+    (sunday_count_off, sunday_offset_off) still judge the number."""
+    if held.get(n) != day - datetime.timedelta(days=7) or n + 1 in held:
+        return None
+    after = neighbours(day, held)[1]
+    if after and not 0 < after[1] - (n + 1) <= (after[0] - day).days // 7:
+        return None
+    return n + 1
+
+
 #: Sunday Times numbers read off the Gale pages (tools/data/sunday_times_anchors.json), and the weekly count they are offset from.
 SUNDAY_COUNT_DAY, SUNDAY_COUNT_NUMBER = datetime.date(1976, 1, 4), 2653
 
@@ -12076,6 +12091,13 @@ def filed_number(d, found, hit):
     if paper is GALE_INDY_SUNDAY and n in held and held[n] != day:
         n = indy_sunday_run_number(n, day, held) or n
         vouched = vouched and n == hit["number"]
+    # WEEKLY_PRIOR_WEEK: a weekly paper's title that is the number filed a week back is the page's solution heading read for the
+    # title (unless the page's own heading agrees with it: vouched): the page is the next number the filed run allows.
+    run_fixed = False
+    if paper in (GALE_SUNDAY_TIMES, GALE_SUNDAY_TELEGRAPH, GALE_INDY_SUNDAY) and not vouched:
+        moved = weekly_prior_week_number(n, day, held)
+        run_fixed = moved is not None
+        n = moved or n
     number, why = placed(n, day, held, vouched)
     # A filed number far off its date (10,825 on 2002-02-02 for 10,925: a misread filed) is a neighbour no title is
     # in order with: the title is placed among the filed numbers near their dates alone (ft_stray).
@@ -12107,7 +12129,7 @@ def filed_number(d, found, hit):
     if number is not None and paper is GALE_SUNDAY_TIMES:
         # The page's own title and solution heading agreeing (vouched) outweigh the citation, which on some
         # 1976 pages names the solution heading's number (1976-08-01: title 2683, "Solution" 2682, cited 2682).
-        number = number if vouched else gale_cited_number(d, day, paper) or number
+        number = number if vouched or run_fixed else gale_cited_number(d, day, paper) or number
         why = sunday_count_off(number, day, held)
         # SUNDAY_OFFSET_BOUNDS: Gale's own citation of this very number outranks the anchors' bounds (1972-73 pages cite the
         # numbers they are filed under, a run the anchors' offsets do not hold); any other number must keep inside them.
