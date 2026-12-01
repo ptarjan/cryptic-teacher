@@ -287,6 +287,11 @@ check("a listed not-whole row is due once", False, gj.read_done(row))
 check("stamped, it is done", True, gj.read_done({**row, "opensFix": gj.OPENS_FIX}))
 check("an unlisted row is done", True, gj.read_done({**row, "file": "y.pdf"}))
 gj._OPENS_FIX_NAMES = None
+# the committed list covers the pages read before OPENS_FIX that were left with 4+ blank lights (r337 census, 36 pages)
+check("the committed opens list holds the pre-fix blank pages", True,
+      {"GALE_IF0501489171.pdf", "GALE_IF0502271379.pdf", "GALE_IF0501034960.pdf"} <= gj.opens_fix_names())
+check("an old row of a listed page is due", False,
+      gj.read_done({"file": "GALE_IF0502271379.pdf", "version": gj.VERSION, "whole": False}))
 
 # --- VLM_ALL_FIX: a page whose lists were found has its blank columns asked whatever the count of blank lights
 check("lists found: the cap is the lights", 76, gj.vlm_cap(40, 76))
