@@ -12218,15 +12218,8 @@ def filed_number(d, found, hit):
         n = next((m for m in sols if abs(m - paper.expected(day)) <= paper.slack), n)
     if abs(n - paper.expected(day)) > paper.slack:
         n = mended_digit(n, day, paper.expected(day), held, lost=paper is FT) or n
-    # WEEKLY_RUN_FIXED: a weekly paper's title no reading can place (a far number: the Concise box "No 356" beside the puzzle, a
-    # truncated "2", "12111" for 2111) where the filed puzzles either side run unbroken, one number a week, leaves the date one number
-    # (sunday_implied): the page is that number. The title only located the puzzle on the page; the count checks still judge it.
     run_fixed = False
-    if abs(n - paper.expected(day)) > paper.slack and paper in WEEKLY_GALE:
-        implied = sunday_implied(day, held)
-        if implied is not None and implied not in held:
-            n, run_fixed = implied, True
-    if abs(n - paper.expected(day)) > paper.slack and not run_fixed:
+    if abs(n - paper.expected(day)) > paper.slack:
         return None, day, (f"No {n} is not near the {paper.expected(day)} the date "
                            f"{day} implies: the item's date is wrong")
     # The title as read, and the page's heading of the issue before's solution
