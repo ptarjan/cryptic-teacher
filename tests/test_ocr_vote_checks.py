@@ -307,6 +307,17 @@ check("(mirror) readings printing two words there, or the letter itself, leave t
       [oc.unstrayed("Where chopper descends n entrance to Hades?",
                     ["Where chopper descends as entrance", "Where chopper descends at entramrce"]),
        oc.unstrayed("He should have no difficulty solving x and y", ["He should have no difficulty solving x and y"])])
+# A word a reader spaced apart is closed up where a reading prints the very letters (RESPACED): the VLM's
+# "coo l" for the print's "cool" (Times 1964-11-16), its "T r i m t w o - striper" for "Trim tWo-striper".
+check("a letter spaced from its word's front is closed up where a reading prints it whole",
+      '" And the whispering sound of the cool',
+      oc.unstrayed('" And the whispering sound of the coo l', ['" And the whispering sound of the co01', '" And the whispering sound of the cool']))
+check("a spaced pair of words takes the reading's own spacing", "Trim tWo-striper",
+      oc.unstrayed("T r i m t w o - striper", ["T r im Iwostriper", "Trim tWo-striper"]))
+check("(mirror) no reading with those letters leaves the flag", "Name t 's out",
+      oc.unstrayed("Name t 's out", ["Name t i's out", "Name t 's out"]))
+check("(mirror) a reading whose neighbour differs leaves the flag", "Whispering sound of coo l now",
+      oc.unstrayed("Whispering sound of coo l now", ["Whispering sound of cool then"]))
 # A lone underscore touching a word is a speck read as one (times-17246's
 # "love,_emperor", 280 held clues off scans): read without it, flagged where
 # held so the edition is read again; a run of them, or one between spaces,

@@ -4201,6 +4201,44 @@ def stray(text):
     return [(raw[k], why) for k, why in strays(text)]
 
 
+#: The widest stretch of a clue's tokens respaced() closes up and reparts (a spaced pair of short words, "T r i m t w o - striper").
+RESPACED_WIDEST = 10
+
+
+def respaced(raw, k, theirs):
+    """(a, b, tokens) when the clue's whitespace tokens `raw`, from a to b (k inside), are the very characters, letters and
+    digits in order whatever their case, marks or spaces, of another run of tokens that a reading in `theirs` prints between the same
+    neighbours (each side's word before and after the stretch alike, or both at the clue's edge), the reading's run in
+    fewer tokens and holding no stray letter: a reader spaced a word's letters apart ("coo l" for "cool", the VLM's
+    "T r i m t w o - striper" for the print's "Trim tWo-striper"). The shortest stretch with a reading's wording; else
+    None. The letters are the reading's own, only the spacing and marks differ, so no letter is guessed."""
+    def norm(token):
+        return re.sub(r"[^a-z0-9]", "", token.lower())
+    own = [t.split() for t in theirs if t]
+    for width in range(2, RESPACED_WIDEST + 1):
+        for a in range(max(0, k - width + 1), k + 1):
+            b = a + width
+            if b > len(raw):
+                continue
+            want = norm("".join(raw[a:b]))
+            if not want:
+                continue
+            for ws in own:
+                for c in range(len(ws)):
+                    if (c == 0) != (a == 0) or c and norm(ws[c - 1]) != norm(raw[a - 1]):
+                        continue
+                    got = ""
+                    for d in range(c, min(len(ws), c + width - 1)):
+                        got += norm(ws[d])
+                        if got != want:
+                            continue
+                        end = d + 1
+                        if (end == len(ws)) == (b == len(raw)) and (end == len(ws) or norm(ws[end]) == norm(raw[b])) \
+                                and not strays(" ".join(ws[c:end])):
+                            return a, b, ws[c:end]
+    return None
+
+
 def unstrayed(text, theirs):
     """`text` with each token strays() flags mended from the readings
     `theirs` (each one's text for the clue): taken out where a reading
@@ -4247,6 +4285,11 @@ def unstrayed(text, theirs):
                 break
             if why == "a stray letter" and printed(left, [word.upper()], right, case=True):
                 mended = raw[:k] + [raw[k].replace(word, word.upper(), 1)] + raw[k + 1:]
+                break
+            # The letter is a piece of words a reader spaced apart ("coo l", "T r i m t w o - striper") that a reading
+            # prints closed up or spaced elsewhere with the very same letters between the same neighbours (RESPACED).
+            if why == "a stray letter" and (fit := respaced(raw, k, theirs)):
+                mended = raw[:fit[0]] + fit[2] + raw[fit[1]:]
                 break
             # The letter is a short word misread ("throws d sprightly" where a reading has "throws a sprightly").
             words = {w for w in between(left, right) if w.lower() != word.lower() and known(w.lower())} \
