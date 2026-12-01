@@ -6166,6 +6166,7 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=Fa
     out, bad = {}, []
     for direction in ("across", "down"):
         at = {}  # the clue's place in its list -> the light number it took
+        misfit = set()  # MISFIT_ALONE: clues whose number names no free light, or none their count fills
         for k, clue in enumerate(parsed[direction]):
             if len(clue["tokens"]) > 1 and clue["see"] is None:
                 # A linked clue ("9 & 12"): each number names one free light
@@ -6197,6 +6198,8 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=Fa
                      if (n, direction) in lights and f"{n}-{direction}" not in out]
             if len(clue["tokens"]) != 1 or clue["see"] is not None or len(names) != 1:
                 bad.append(f"{direction} {sorted(clue['tokens'][0])}")
+                if len(clue["tokens"]) == 1 and clue["see"] is None and clue["tokens"][0] and not names:
+                    misfit.add(k)
                 continue
             lid = f"{names[0]}-{direction}"
             fits = [e for e in clue["enums"] if ftp.count(e) == len(lights[(names[0], direction)])]
@@ -6208,6 +6211,8 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=Fa
                 continue
             if len(fits) != 1:
                 bad.append(lid)
+                if not fits:
+                    misfit.add(k)
                 continue
             out[lid] = (clue["text"], fits[0], None)
             at[k] = names[0]
@@ -6299,10 +6304,12 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=Fa
             # NUMBERLESS_FIT: a clue still numberless (its number lost, so no neighbour pair holds it in order) takes
             # the one free light its count fills when no other free light in the direction has that length and no
             # other numberless clue wants it: a clue's own words only (a capital opens them; a tail begins lower case).
+            # MISFIT_ALONE: a clue whose number names no free light its count fills (the number misread: "24" read "14", a
+            # duplicate of the clue that does fit, or the light's length off) is read as numberless: its count alone chooses.
             free = [n for (n, d) in sorted(lights) if d == direction and f"{n}-{d}" not in out and f"{n}-{d}" not in taken]
             wants = []
             for j, clue in enumerate(clues):
-                if j in at or len(clue["tokens"]) != 1 or clue["tokens"][0] or clue["see"] is not None \
+                if j in at or len(clue["tokens"]) != 1 or (clue["tokens"][0] and j not in misfit) or clue["see"] is not None \
                         or RUN_ON.search(clue["text"]) or not clue["text"][:1].isupper():
                     continue
                 cand = [(n, e) for n in free for e in clue["enums"] if ftp.count(e) == len(lights[(n, direction)])]
