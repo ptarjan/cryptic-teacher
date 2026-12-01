@@ -1027,6 +1027,10 @@ def read_done(row, done=None):
         # Read before a page whose lists parsed to under half its lights' clues was tried with the lists looked for over
         # the whole page outside the grid (WINDOW 1): only the pages named in tools/data/mephisto_window.json.
         return False
+    if row and row.get("windowRead", 0) < WINDOW_READ and row.get("refused") == "no reading parses" and not row.get("failed"):
+        # Refused "no reading parses" before the lists were looked for over the whole page outside the grid (WINDOW_READ 1;
+        # gale_jumbo_read.window_retry, shared with the Jumbo and TLS readers).
+        return False
     if printed_due(row):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX 1)
     return bool(row) and row.get("version") == VERSION and not (
@@ -4134,6 +4138,13 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
             lengths = {f"{k}-{d}": len(cells) for (k, d), cells in aj.rg.light_cells(g).items()}
             _LAY["lengths"] = lengths
             read, laid = gl.times_read(blocks, lengths)
+    if WINDOW_READ:
+        # WINDOW_READ: every reading refused "no reading parses" (the cut's block holds no list the readers parse): the lists
+        # are looked for over the whole page outside the grid, kept only where that parses (gale_jumbo_read.window_retry).
+        read, laid, wide = gj.window_retry(gl, img, key, found["box"], lengths, read, laid)
+        verdict["windowRead"] = WINDOW_READ
+        if wide:
+            blocks, block = wide, wide[0]
     if WINDOW and laid is not None and "window" not in _OFF and read.get("clues", 0) * WINDOW_SHARE < len(lengths):
         # WINDOW: the lists parsed to fewer clues than half the grid's lights (a cut that took one column or a stretch of the
         # lists): the page is tried with the lists read from the whole page outside the grid (see window_cut).
@@ -4224,6 +4235,8 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
 #: (version 5, not whole, 4+ blank, clues x 2 < lights, "no clue read for it") to be read once.
 WINDOW = 1
 WINDOW_SHARE = 2
+#: WINDOW_READ 1: see gale_jumbo_read.WINDOW_READ (a page refused "no reading parses" is read with the whole-page window).
+WINDOW_READ = 1
 WINDOW_FILE = ROOT / "tools" / "data" / "mephisto_window.json"
 _WINDOW_NAMES = None
 #: Set in a hand run to try the window on every page the rule measures.
@@ -4341,7 +4354,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "printedFix": PRINTED_FIX, "windowFix": WINDOW}, store), store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "printedFix": PRINTED_FIX, "windowFix": WINDOW, "windowRead": WINDOW_READ}, store), store)
     print(json.dumps(verdict))
     return "read"
 

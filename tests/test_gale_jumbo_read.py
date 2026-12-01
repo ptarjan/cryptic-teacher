@@ -315,6 +315,16 @@ check("stamped, it is done", True, gj.read_done({**row, "resumeFix": gj.RESUME_F
 check("clues as many as lights: done", True, gj.read_done({**row, "clues": 76}))
 check("a whole page is done", True, gj.read_done({**row, "whole": True}))
 check("a refused page is not this stamp's", True, gj.read_done({**row, "refused": "no grid on the page"}))
+
+# --- WINDOW_READ: a page refused "no reading parses" is read again once with the whole-page window
+row = {"file": "x.pdf", "version": gj.VERSION, "refused": "no reading parses"}
+check("refused no parse: due", False, gj.read_done(row))
+check("stamped, it is done", True, gj.read_done({**row, "windowRead": gj.WINDOW_READ}))
+check("another refusal is not this stamp's", True, gj.read_done({**row, "refused": "no grid on the page"}))
+check("a laid reading is left as it stands", ({"clues": 3}, {"1-across": 1}, None),
+      gj.window_retry(None, None, None, (0, 0, 1, 1), {}, {"clues": 3}, {"1-across": 1}))
+check("whole-page cut masks the grid", ((0, 0, 100, 200), [(8, 18, 32, 42)]),
+      gj.whole_page_cut(type("I", (), {"width": 100, "height": 200})(), (10, 20, 30, 40)))
 import gale_listener as _gl
 _rows = [(0, 20, 0, 90, "1 Opens the list (5)"), (30, 50, 0, 90, "2 Next clue (4)"),
          (400, 420, 0, 90, "Prize of five pounds"), (440, 460, 0, 90, "9 After the box (6)"),

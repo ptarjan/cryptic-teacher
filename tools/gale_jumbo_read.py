@@ -148,6 +148,8 @@ def read_done(row):
         return False  # read before every blank light of a page with its lists found was read again in its band (LOST_MANY)
     if lost_due(row):
         return False  # read before a lost or suspect clue was read again in its own band (LOST_FIX)
+    if window_read_due(row):
+        return False  # refused "no reading parses" before the lists were looked for over the whole page (WINDOW_READ)
     if resume_due(row):
         return False  # read with fewer clues than lights before a column's text between clues was stepped over (RESUME_FIX)
     if row and row.get("headsFix", 0) < CRYPTIC_HEADS_FIX and row.get("refused") == CONCISE_REFUSAL \
@@ -169,6 +171,44 @@ def resume_due(row):
     """Whether a ledger row is a read RESUME_FIX is due on (see RESUME_FIX)."""
     return bool(row and row.get("resumeFix", 0) < RESUME_FIX and not row.get("whole") and not row.get("refused")
                 and row.get("blank") and not row.get("failed") and row.get("clues", 0) < row.get("lights", 0))
+
+
+#: WINDOW_READ 1 (r350; Mephisto "refused: no reading parses", 172 pages 1960-99: the cut's block held no ACROSS/DOWN pair
+#: or numbered column the readers could parse, an advert or rules block taken for the lists, so every reading was "no words"
+#: and no light was ever laid; a refused page never reached WINDOW, whose trial runs only on a laid page). A page whose
+#: every reading failed to parse is read again with the lists looked for over the whole page outside the grid
+#: (gale_listener.times_block over whole_page_cut: the Listener's own heading / number-column finder picks the lists
+#: wherever they stand), kept only when that reading parses where the cut's did not, so a page never reads worse. The rule
+#: is the measured refusal, not a paper or a year: every Gale reader that cuts its lists around a read grid and refuses
+#: "no reading parses" (Mephisto, Jumbo, TLS) takes it. Due: a row refused "no reading parses" not yet read with it.
+WINDOW_READ = 1
+NO_PARSE_REFUSAL = "no reading parses"
+
+
+def window_read_due(row):
+    """Whether a ledger row is a read WINDOW_READ is due on (see WINDOW_READ)."""
+    return bool(row and row.get("windowRead", 0) < WINDOW_READ and row.get("refused") == NO_PARSE_REFUSAL
+                and not row.get("failed"))
+
+
+def whole_page_cut(img, box):
+    """(box, masks) of the whole page with the grid at `box` masked white: the lists wherever they stand. Needs no edition dir."""
+    x0, y0, x1, y1 = box
+    return (0, 0, img.width, img.height), [(x0 - 2, y0 - 2, x1 + 2, y1 + 2)]
+
+
+def window_retry(gl, img, key, box, lengths, read, laid, times_read=None):
+    """(read, laid, [block] or None): the reading as it stands when it laid lights, else (every reading refused "no
+    reading parses") the reading of the lists found over the whole page outside the grid at `box` where that parses."""
+    if laid is not None or read.get("refused") != NO_PARSE_REFUSAL:
+        return read, laid, None
+    block = gl.times_block(img, key, whole_page_cut(img, box), gl.page_words(img, key))
+    if not block:
+        return read, laid, None
+    again, laid2 = (times_read or gl.times_read)([block], lengths)
+    if laid2 is None:
+        return read, laid, None
+    return again, laid2, [block]
 
 
 #: LOST_FIX 1 (r344; Gale TLS 1995-2014 pages unfiled with one light blank "no clue read for it" / "no reading laid a
@@ -1435,6 +1475,11 @@ def read_page(path, store=STORE, asker=None, supplied=False):
     if kept:
         blocks = kept
         verdict["cut"] = "layout"
+    read, laid, wide = window_retry(gl, img, key, box, lengths, read, laid)
+    verdict["windowRead"] = WINDOW_READ
+    if wide:
+        blocks = wide
+        verdict["cut"] = "window"
     read, laid, form = opens_retry(gl, lengths, blocks, read, laid, score)
     if form is not None:
         verdict["opens"] = form

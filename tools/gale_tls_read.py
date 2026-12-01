@@ -124,7 +124,7 @@ def read_done(row):
     return bool(row) and row.get("version") == VERSION and not (
         row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX)) \
         and not vlm_due(row) and not cite_due(row) and not glue_due(row) and not names_due(row) \
-        and not dash_due(row) and not printed_due(row) and not jr.resume_due(row) and not jr.lost_due(row) and not jr.lost_many_due(row)
+        and not dash_due(row) and not printed_due(row) and not jr.resume_due(row) and not jr.window_read_due(row) and not jr.lost_due(row) and not jr.lost_many_due(row)
 
 
 #: r22: the 81 pages of Nos 1-89 (1982-10-22..1991-03-01) were refused "no TLS number: no numbered page on both
@@ -1466,6 +1466,11 @@ def read_page(path, store=STORE, asker=None, known=None):
                 # a light only the other reading laid is taken from it (1992-10-02's 24-down stands in a
                 # column the title's cut stops short of, 1993-06-25's 2-down in one the layout does)
                 laid = {**{k: v for k, v in laid2.items() if k in lengths}, **laid}
+    read, laid, wide = jr.window_retry(gl, img, key, box, lengths, read, laid, lambda b, ln: lending(gl.times_read, b, ln))
+    verdict["windowRead"] = jr.WINDOW_READ
+    if wide:
+        blocks = wide
+        verdict["cut"] = "window"
     read, laid, resumed = jr.resume_retry(gl, lengths, blocks, read, laid, lambda r, lid: jr.blank_score(aj, g, lengths, r, lid),
                                           lambda b, ln: lending(gl.times_read, b, ln))
     verdict["resumeFix"] = jr.RESUME_FIX
