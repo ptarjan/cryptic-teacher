@@ -66,23 +66,54 @@ def media_down(e):
     return False
 
 
-def _unmounted():
-    """Whether ROOT is the empty folder an unmounted disk leaves. A share that does not answer
-    (media_down's errnos) is no boot-disk folder: nothing can be written there either."""
+class MediaMissing(OSError):
+    """A write under the media root while the media disk is not mounted. An EHOSTDOWN on
+    a path under ROOT, so media_down() defers the unit like an outage of the share."""
+
+    def __init__(self, path):
+        super().__init__(errno.EHOSTDOWN, f"{ROOT}/.on-media-disk is missing: the media disk is not mounted", os.fspath(path))
+
+
+def disk_missing():
+    """Whether the media disk is not there: ROOT has no `.on-media-disk` (Media unmounted, or a
+    box with no media disk at all, where the path is an empty folder Docker made or absent).
+    A share that does not answer (media_down's errnos) is no boot-disk folder: nothing can be
+    written there either. CT_DOWNLOADS (a test's own root) is never missing."""
+    if os.environ.get("CT_DOWNLOADS"):
+        return False
     try:
-        return ROOT.exists() and not (ROOT / ".on-media-disk").exists()
+        return not (ROOT / ".on-media-disk").exists()
     except OSError as e:
         if e.errno in MEDIA_DOWN_ERRNOS:
             return False
         raise
 
 
-# Only the real disk holds this file: with Media unmounted the path is an empty
-# folder (Docker makes one for the mount), and filling it would fill the boot disk.
-# Where the path is absent (CI, the site build) nothing can be written there,
-# so importing stays harmless.
-if not os.environ.get("CT_DOWNLOADS") and _unmounted():
-    raise SystemExit(f"{ROOT}/.on-media-disk is missing: the media disk is not mounted")
+def require_disk(path=None):
+    """Raise MediaMissing before a write under ROOT/MEDIA_ROOT (`path`, or ROOT) while the
+    disk is missing. Only writes are guarded, never the import: a tool that reads the
+    manifest or does not touch the disk runs on a box with no media disk, and what it reads
+    off a stray folder fills nothing. The guard's purpose stands: a missing disk must never
+    fill the boot disk, so no folder under it is created (os.mkdir below) and a writer
+    writing into one that already exists calls this first."""
+    if (path is None or on_media(path)) and disk_missing():
+        raise MediaMissing(ROOT if path is None else path)
+
+
+_os_mkdir = os.mkdir
+
+
+def _guarded_mkdir(path, *args, **kw):
+    # os.makedirs and Path.mkdir both land here: no writer can create a folder under the
+    # media root, the root itself included, while the disk is missing.
+    if on_media(path):
+        require_disk(path)
+    return _os_mkdir(path, *args, **kw)
+
+
+if os.mkdir is not _guarded_mkdir and not getattr(os.mkdir, "_media_guard", False):
+    _guarded_mkdir._media_guard = True
+    os.mkdir = _guarded_mkdir
 
 # archive.org newspaper scans, <item>/<date>_<issue>/, and the filer's ledger
 # (tools/fetch_archive_org_editions.py, tools/file_archive_org_puzzles.py).

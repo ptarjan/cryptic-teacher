@@ -152,6 +152,7 @@ def load(pid):
 
 
 def _miss(pid, today):
+    downloads.require_disk(DIR)
     DIR.mkdir(parents=True, exist_ok=True)
     misses = _misses()
     misses[pid] = today.isoformat()
@@ -178,6 +179,7 @@ def prefetch(puzzle, get=_get, today=None):
             _miss(pid, today)
             return "miss"
         host, post, comments = got
+        downloads.require_disk(DIR)
         DIR.mkdir(parents=True, exist_ok=True)
         tmp = _path(pid).with_suffix(".part")
         tmp.write_text(json.dumps({"name": HOSTS[host][1], "url": post["link"], "post": post,
