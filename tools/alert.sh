@@ -75,6 +75,8 @@ alert_run_failures() {
   hits=$(grep -nE '^Traceback \(most recent call last\)|^[a-zA-Z_./]+\.py: error:|^usage: [a-zA-Z_]+\.py|: command not found|^VALIDATION FAILED|rejected — nothing written|^refresh .* failed:|^ERROR: |^[a-zA-Z_./]+: line [0-9]+: ' "$log" |
     while IFS= read -r line; do
       grep -qxF -- "${line#*:}" "$claimed" && continue
+      # A step deferred for want of the media disk is no failure (downloads.py's excepthook).
+      case "${line#*:}" in "deferred: media disk not mounted"*) continue ;; esac
       # An alert quotes a traceback's tail, so its header is claimed by the
       # exception line that ends it: the first unindented line after it. A
       # chained traceback ("During handling of the above exception ...") ends
@@ -86,6 +88,8 @@ alert_run_failures() {
           { if (exc != "") exit; exc = $0 }
           END { print exc }' | cut -c1-200)
         [ -n "$exc" ] && grep -qxF -- "$exc" "$claimed" && continue
+        # A traceback that ends in MediaMissing is the same deferral, however it was printed.
+        case "$exc" in *MediaMissing*) continue ;; esac
       fi
       printf '%s\n' "$line"
       # A bare header says nothing: quote the last frame (the line that

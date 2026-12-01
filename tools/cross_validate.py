@@ -1351,10 +1351,21 @@ def witness(theirs):
     return corroborate.known_wrong(theirs)
 
 
+def reports_dir():
+    """Make the reports folder; False (said once, in a line) while the media disk is not there:
+    the comparison is the work, its report an extra a run does without."""
+    try:
+        REPORTS.mkdir(parents=True, exist_ok=True)
+        return True
+    except downloads.MediaMissing as e:
+        print(f"no reports this run: {e.filename} (media disk not mounted)", file=sys.stderr)
+        return False
+
+
 def run(adapter, only=None):
     keys = adapter.ids()
     disk = held(adapter)
-    REPORTS.mkdir(parents=True, exist_ok=True)
+    reports = reports_dir()
     report = REPORTS / f"{adapter.name}.jsonl"
     tally, puzzles, skipped = Counter(), Counter(), Counter()
     rows = []
@@ -1394,7 +1405,7 @@ def run(adapter, only=None):
             for cls in {m["class"] for m in found}:
                 puzzles[cls] += 1
             tally.update(m["class"] for m in found)
-    if not only:
+    if not only and reports:
         report.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),
                           encoding="utf-8")
         print(f"report: {report}")
@@ -2013,8 +2024,7 @@ def corroborate_all(series=None, limit=None, only=None, new=False, write=False, 
             print(json.dumps({"id": pid, "copies": [a.name for a, _ in held_copies],
                               "verdicts": [{k: v[k] for k in v if k not in ("at", "entry")}
                                            for v in verdicts]}, ensure_ascii=False, indent=1))
-    if not only:
-        REPORTS.mkdir(parents=True, exist_ok=True)
+    if not only and reports_dir():
         kept = {}
         if LEADS.exists():
             for line in LEADS.read_text(encoding="utf-8").splitlines():

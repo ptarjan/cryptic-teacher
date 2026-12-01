@@ -114,6 +114,31 @@ def deferrable(main, *args):
         return 75
 
 
+DEFERRED_RC = 75
+
+
+def _defer_on_media_missing(prev):
+    """A sys.excepthook that ends an uncaught MediaMissing (or media_down) as one quiet line and
+    exit 75, the "never began" of daily_update.sh: no traceback for its alert scan to find.
+    Any other exception goes to the hook it replaced."""
+    def hook(etype, value, tb):
+        if isinstance(value, MediaMissing) or (isinstance(value, OSError) and media_down(value)):
+            where = getattr(value, "filename", None) or ROOT
+            print(f"deferred: media disk not mounted ({where})", file=sys.stderr, flush=True)
+            try:
+                sys.stdout.flush()
+            except Exception:
+                pass
+            os._exit(DEFERRED_RC)
+        prev(etype, value, tb)
+    hook._media_hook = True
+    return hook
+
+
+if not getattr(sys.excepthook, "_media_hook", False):
+    sys.excepthook = _defer_on_media_missing(sys.excepthook)
+
+
 _os_mkdir = os.mkdir
 
 

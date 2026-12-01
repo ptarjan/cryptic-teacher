@@ -208,6 +208,12 @@ ANNOTATE_EFFORT="${ANNOTATE_EFFORT:-medium}"
 # and it is recorded against the puzzle like any other failure.
 ANNOTATE_MAX_MINUTES="${ANNOTATE_MAX_MINUTES:-90}"
 
+# A step or unit that exits 75 never began: the media disk is not there (downloads.py ends an
+# uncaught MediaMissing with "deferred: media disk not mounted (<path>)" and 75; a unit may
+# also wait for another reason). No alert, nothing to commit, retried at the next tick.
+DEFERRED_RC=75
+deferred_rc() { [ "${1:-}" = "$DEFERRED_RC" ]; }
+
 # blog_chain <paper> <step>...: each step is a tools/ script and its arguments; a failed
 # step alerts. unit_commit's cross_validate step still runs through it.
 blog_chain() {
@@ -222,6 +228,10 @@ blog_chain() {
     cat "$out"
     echo "$step: rc=$step_rc in $((SECONDS - step_start))s"
     [ $step_rc -eq 0 ] && continue
+    if deferred_rc $step_rc; then
+      rm -f "$out"
+      return $step_rc
+    fi
     case "$step" in
       fetch_*)
         alert "the $paper fetch \`$step\` failed (rc=$step_rc), so the $paper puzzles are filed and dated from what is already cached:"$'\n'"\`\`\`"$'\n'"$(tail -8 "$out" | cut -c1-200)"$'\n'"\`\`\`" ;;
@@ -318,10 +328,9 @@ unit_ft() {
   OCR_REMOTE="${OCR_REMOTE-$(python3 "$(dirname "$0")/desktop_hosts.py" remote)}" PYTHONUNBUFFERED=1 \
     python3 tools/ft_puzzles.py --budget-seconds "$FT_GRID_SECONDS" 2>&1 | tee "$ft_out"
   step_rc=${PIPESTATUS[0]}
-  # 75: the media disk is not there (downloads.deferrable); deferred, quiet, retried next tick.
-  if [ $step_rc -eq 75 ]; then
+  if deferred_rc $step_rc; then
     rm -f "$ft_out"
-    return 75
+    return $step_rc
   fi
   if [ $step_rc -ne 0 ]; then
     rc=1
@@ -440,6 +449,10 @@ unit_solutions() {
   local refreshed graded
   with_deadline
   refreshed=$( { solutions_step cross_validate.py all --model --apply; } 2>&1 | tee /dev/stderr)
+  # A step that never began (the media disk is not there): quiet, retried next tick.
+  if printf %s "$refreshed" | grep -qE "^solutions step .*: rc=$DEFERRED_RC in "; then
+    return $DEFERRED_RC
+  fi
   graded=$(printf %s "$refreshed" | grep -E "^BLIND SOLVE GRADED|^  miss ")
   # A clean sweep and a bad night are not the same message. Both are worth
   # sending — the grade is the only measurement of derived answers and it
@@ -836,7 +849,9 @@ unit_commit() {  # subject
   local st
   st=$(ut_status)
   if printf '%s\n' "$st" | grep -E '^.. "?puzzles/|-> "?puzzles/' >/dev/null; then
-    blog_chain Corroboration "cross_validate.py all --new --apply"
+    local chain_rc=0
+    blog_chain Corroboration "cross_validate.py all --new --apply" || chain_rc=$?
+    deferred_rc $chain_rc && return $chain_rc
     st=$(ut_status)
   fi
   # The annotation payloads apply_annotations.py consumed. Gitignored (tools/_*),
@@ -1014,8 +1029,11 @@ if [ "${1:-}" = unit ]; then
   # One line per unit in .update.log: name, wall-clock seconds, exit code.
   echo "unit-time $key ${SECONDS}s rc=$unit_rc"
   # A unit that never began (75) has nothing to commit.
-  [ "$unit_rc" = 75 ] && exit 75
-  unit_commit "$key" || unit_rc=1
+  deferred_rc "$unit_rc" && exit "$unit_rc"
+  unit_commit "$key"
+  commit_rc=$?
+  deferred_rc "$commit_rc" && exit "$commit_rc"
+  [ "$commit_rc" = 0 ] || unit_rc=1
   exit "$unit_rc"
 fi
 
