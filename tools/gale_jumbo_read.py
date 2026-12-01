@@ -142,6 +142,8 @@ def read_done(row):
     if row and row.get("vlmColumns") and not row.get("whole") and row.get("printedFix") != PRINTED_FIX \
             and not row.get("refused"):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX)
+    if lost_short_due(row):
+        return False  # read before a count-short light's clue was read again with its count's wrapped tail (LOST_SHORT)
     if lost_many_due(row):
         return False  # read before every blank light of a page with its lists found was read again in its band (LOST_MANY)
     if lost_due(row):
@@ -213,6 +215,74 @@ def lost_many_due(row):
     return bool(lost) and not (row.get("lostFix", 0) >= LOST_FIX and len(blank) <= LOST_MOST and len(lost) == len(blank))
 
 
+#: LOST_SHORT 1 (r345; Jumbo 1995-2009 pages unfiled with "its count (5) is short of the light's 13", 16 with 4+ blank
+#: lights and 9 with 1-3): a clue whose count wraps onto a second printed line ("... (5," over "8)") was cut where the
+#: second line opens on figures, the column finder taking "8)" for the next clue's number, so the clue kept the count's
+#: head and the light stood short. Every Tesseract page reader that numbers clue lines by their opening figures does
+#: the same (Jumbo, TLS and the Mephisto share lost_filled). The rule: a line opening on figures closed by ")" before
+#: any letter is the tail of the count above, not a clue's number, so the light's band (short_band) takes the lines
+#: down to the one closing the count and is read again by the Tesseract variants (lost_line_text: two variants alike,
+#: opening on the light's number, a count filling the light); a light the band does not settle stays blank, so no page
+#: reads worse. Jumbo pages are due via tools/data/jumbo_lost_short.json (the ledger's unfiled pages with lists found
+#: and a count-short light); a page of any paper read from now on takes the rule in lost_filled.
+LOST_SHORT = 1
+LOST_SHORT_FILE = ROOT / "tools" / "data" / "jumbo_lost_short.json"
+_LOST_SHORT_NAMES = None
+SHORT_RE = re.compile(r"^its count \(.*\) is short of the light's \d+$")
+#: A line opening on a count's tail: figures (with "," or "-") closed by ")" before any letter.
+COUNT_TAIL = re.compile(r"^\W{0,2}\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\)")
+SHORT_LINES = 6
+
+
+def lost_short_names():
+    """The bare GALE_*.pdf names LOST_SHORT is due on (LOST_SHORT_FILE; none when it is missing)."""
+    global _LOST_SHORT_NAMES
+    if _LOST_SHORT_NAMES is None:
+        try:
+            _LOST_SHORT_NAMES = frozenset(json.loads(LOST_SHORT_FILE.read_text()))
+        except (OSError, ValueError):
+            _LOST_SHORT_NAMES = frozenset()
+    return _LOST_SHORT_NAMES
+
+
+def lost_short_due(row):
+    """Whether a ledger row is a read LOST_SHORT is due on: a page of LOST_SHORT_FILE not read since, not whole or refused."""
+    return bool(row and row.get("lostShort", 0) < LOST_SHORT and not row.get("whole") and not row.get("refused")
+                and not row.get("failed") and row.get("file") in lost_short_names())
+
+
+def short_band(cols, lid, lengths):
+    """(y0, y1, x0, x1) of the printed lines of the count-short light `lid` in `cols` ({reader: [column: [line]]}),
+    or None: from the line opening on its number down to the line closing a count that fills the light, over lines
+    opening on a count's tail (COUNT_TAIL) and none opening on another clue's number or a heading (SHORT_LINES at most)."""
+    n, direction = lid.split("-")
+    cells = lengths.get(lid)
+    for reader in ("ch", "en5", "times", "djvu"):
+        for col in cols.get(reader) or ():
+            seen, got = None, []
+            for line in col:
+                text = str(line[4])
+                head = re.match(r"\W*(across|down)\b", text, re.I)
+                if head:
+                    seen = head.group(1).lower()
+                if not got:
+                    if seen == direction and re.match(rf"\W*0?{n}\b", text):
+                        got.append(line)
+                    continue
+                if head or (re.match(r"\W*\d{1,2}\b", text) and not COUNT_TAIL.match(text)) or len(got) >= SHORT_LINES:
+                    break
+                got.append(line)
+                found = re.findall(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)", " ".join(str(l[4]) for l in got))
+                if found and fa.clue_text.count_total(found[-1]) == cells:
+                    break
+            if len(got) > 1 and any(COUNT_TAIL.match(str(l[4])) for l in got[1:]):
+                x0, x1 = min(l[2] for l in col), max(l[3] for l in col)
+                band = (min(l[0] for l in got), max(l[1] for l in got), x0, x1)
+                if x1 - x0 >= fa.MIN_TILE and band[1] - band[0] >= fa.MIN_TILE / 2:
+                    return band
+    return None
+
+
 def lost_due(row):
     """Whether a ledger row is a read LOST_FIX is due on (see LOST_FIX)."""
     if not row or row.get("lostFix", 0) >= LOST_FIX or row.get("whole") or row.get("refused") or row.get("failed"):
@@ -251,16 +321,21 @@ def lost_filled(blocks, laid, blank, lengths, gl, most=LOST_MOST):
     stays as it was."""
     import subprocess
     todo = sorted(lid for lid, why in blank.items() if str(why).startswith(LOST_WHYS) and lid in lengths)
+    short = sorted(lid for lid, why in blank.items() if SHORT_RE.match(str(why)) and lid in lengths)
+    if short and len(todo) + len(short) <= max(most, LOST_MOST):
+        todo = sorted([*todo, *short])  # LOST_SHORT: count-short lights ride along where no more than `most` lights are read
     weak = sorted(lid for lid, (text, _, _) in laid.items()
                   if text and lid in lengths and lid not in blank and fa.ocr_clues.suspect(text))
-    if not (todo or weak) or len(todo) > most or len(weak) > LOST_MOST:
+    if not (todo or weak) or len(todo) > max(most, LOST_MOST if short else 0) or len(weak) > LOST_MOST:
         return laid, blank, set()
     laid, blank, got = dict(laid), dict(blank), set()
     columns = lost_columns(blocks, gl)
     for lid in [*todo, *weak]:
         for bimg, cols in columns:
             try:
-                if lid in blank:
+                if lid in blank and lid in short:
+                    band = short_band(cols, lid, lengths)
+                elif lid in blank:
                     band = fa.lost_line_band(cols, lid, lengths)
                 else:
                     lines, _ = fa.ocr_retry.clue_lines(cols, lid)
@@ -1385,6 +1460,7 @@ def read_page(path, store=STORE, asker=None, supplied=False):
     laid, blank, lost = lost_filled(blocks, laid, blank, lengths, gl, lost_most(verdict.get("agreed", 0), len(lengths)))
     verdict["lostFix"] = LOST_FIX
     verdict["lostMany"] = LOST_MANY
+    verdict["lostShort"] = LOST_SHORT
     if lost:
         verdict["lostLine"] = sorted(lost)
     laid, blank, asked = vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words,

@@ -340,3 +340,16 @@ check("stamped, it is done", True, gj.read_done({**row, "headsFix": gj.CRYPTIC_H
 check("unlisted, it is done", True, gj.read_done({**row, "file": "y.pdf"}))
 gj._CRYPTIC_HEADS_NAMES = None
 check("committed list holds the 2004 pages", True, "GALE_IF0502876881.pdf" in gj.cryptic_heads_names())
+
+
+# LOST_SHORT: a line opening on a count's tail continues the clue above; a count-short light is read again from its band.
+_cols = {"times": [[(0, 20, 10, 400, "ACROSS"), (30, 50, 10, 400, "12 Slow to start the crossword (5,"),
+                    (55, 75, 10, 400, "8)"), (80, 100, 10, 400, "13 Another clue (4)")]]}
+check("band takes the count's wrapped tail", (30, 75, 10, 400), gj.short_band(_cols, "12-across", {"12-across": 13}))
+check("a clue with no wrapped tail has no band", None, gj.short_band(_cols, "13-across", {"13-across": 4}))
+check("short-count reason", True, bool(gj.SHORT_RE.match("its count (5) is short of the light's 13")))
+check("lost reason is no short count", False, bool(gj.SHORT_RE.match("no clue read for it")))
+check("unlisted page not due", False, gj.lost_short_due({"file": "x", "lostShort": 0}))
+_f = next(iter(gj.lost_short_names()))
+check("listed page due", True, gj.lost_short_due({"file": _f, "lostShort": 0}))
+check("stamped page not due", False, gj.lost_short_due({"file": _f, "lostShort": gj.LOST_SHORT}))

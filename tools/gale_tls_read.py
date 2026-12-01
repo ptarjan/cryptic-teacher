@@ -1470,6 +1470,7 @@ def read_page(path, store=STORE, asker=None, known=None):
     laid, blank, lost = jr.lost_filled(blocks, laid, blank, lengths, gl, jr.lost_most(verdict.get("agreed", 0), len(lengths)))
     verdict["lostFix"] = jr.LOST_FIX
     verdict["lostMany"] = jr.LOST_MANY
+    verdict["lostShort"] = jr.LOST_SHORT
     if lost:
         verdict["lostLine"] = sorted(lost)
     laid, blank, asked = jr.vlm_mended(blocks, laid, blank, lengths, gl, asker, voted)
