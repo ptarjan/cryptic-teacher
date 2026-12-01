@@ -18,7 +18,7 @@ Due: a Gale Sunday Telegraph row read before the cutoff whose last verdict is no
 from fix_reasons import Reason
 
 TEXT = "Gale Sunday Telegraph page with lights blank for a reader's glued words, parted at another reader's word breaks and read since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T02:12:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

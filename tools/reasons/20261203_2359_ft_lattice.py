@@ -24,7 +24,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "Gale FT page whose crossword is a small ruled block, its title and grid found by the block's lattice since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T02:12:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def _gale_ft_row(row):
