@@ -1,6 +1,9 @@
 about    = "Re-render the Times progress page (tools/gale_fetch.py's downloads) and start the full pass when an edition gale_fetch laid out waits and none runs"
 room     = "cryptic-crosswords"
 carry    = ["~/github/cryptic-teacher", "~/.cryptic-teacher/media-manifest", "~/.cache/gale_inbox", "~/.cache/gale_listener", "~/.cache/gale_page_hashes.json", "~/.cache/corpus_queue", "~/.cache/archive_org_crops", "~/.cache/ocr_words", "~/.cache/ocr_remote", "~/.cache/vlm_reader", "~/.local/state/cryptic-teacher", "~/github/cryptic-teacher/.gale_inbox.log"]
+# The archive.org page crops (~19 GB) and the Gale downloads (~3 GB) are
+# costly to rebuild, so a room move carries them over the bundle cap.
+carry_gb = 22
 # Every minute, so a page tools/gale_fetch.py laid out while no full pass
 # runs is read within minutes (kick). A tick that finds nothing new is a
 # worktree reset; it re-renders the Times progress page when
