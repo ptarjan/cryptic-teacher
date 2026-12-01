@@ -492,7 +492,7 @@ def clamp_ceiling_start(start=None, log=None, running=0, avail=None):
         return None
     new = start_ceiling(stored, start, running)
     if avail is None:
-        avail = bound_avail(available(), room_headroom())[0]
+        avail = available()
     if avail is not None:
         # Units that fit what is free over FLOOR, each at the measured steady size, on top of those running.
         try:
@@ -628,9 +628,9 @@ class CeilingController:
         # Every probe measures the reserve's inputs, whether or not it steps: how MemAvailable moves at a
         # standing ceiling, and what each running unit holds now.
         at = unit_ceiling()
-        vm_avail = available()
-        headroom = room_headroom()  # (the cgroup files are read once a tick)
-        avail, room_bound = bound_avail(vm_avail, headroom)
+        limits = room_limits()  # (the cgroup files are read once a tick, again after a cache drop's settle)
+        headroom = None if limits is None else limits[0] - limits[1]
+        avail, room_bound = bound_avail(vm_available(), headroom)
         note_avail(self.seen, time.monotonic(), avail, at,
                    full=self.running is None or self.running >= at - IDLE_SLACK)
         for p, r in (tree_rss(list(self.kinds)) if self.kinds else {}).items():
@@ -651,15 +651,29 @@ class CeilingController:
             again = _win_free(self.host)
             self.lines.append(f"ceiling: win free {free} MB -> dropped cache -> {again} MB")
             free = again if again is not None else free
+            limits = room_limits()
+            headroom = None if limits is None else limits[0] - limits[1]
+            avail, room_bound = bound_avail(vm_available(), headroom)
         if free is None:
             return
         env = os.environ.get
         cur = unit_ceiling()
-        new = ceiling_step(cur, free, cpu, int(env("CT_CEILING_LO") or 8), int(env("CT_CEILING_HI") or CEILING_HI),
+        lo = int(env("CT_CEILING_LO") or 8)
+        if limits is not None:
+            # The forced floor is no more units than the room holds: its limit, less FLOOR and what is not a
+            # unit (the queue, its plan child: memory.current less the units' own), at the steady size each.
+            units = sum(tree_rss(list(self.kinds)).values()) if self.kinds else 0
+            nonunit = max(0, limits[1] - units)
+            try:
+                each = steady_size(None) or UNIT
+            except ZeroDivisionError:
+                each = UNIT
+            lo = min(lo, max(1, (limits[0] - FLOOR - nonunit) // each))
+        new = ceiling_step(cur, free, cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
                            int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), swap,
                            faults, low, self.running)
         if avail is not None and avail < FLOOR and new >= cur:
-            new = max(int(env("CT_CEILING_LO") or 8), cur - 2)  # under the floor: a step down, as for Windows' low free RAM
+            new = max(lo, cur - 2)  # under the floor: a step down, as for Windows' low free RAM
         now = time.monotonic()
         was = self.cool_until
         self.cool_until = cool_after(cur, new, swap, now, self.cool_until)
@@ -671,7 +685,7 @@ class CeilingController:
             reserve = up_reserve([(self.kinds.get(p, ""), r) for p, r in sizes.items()], fill_slots(cur, new, len(sizes)))
         held = step_up_held(cur, new, now, self.cool_until, avail, reserve)
         if held is None and new == cur and swap and swap > SWAP_HOLD_MB and ceiling_step(
-                cur, free, cpu, int(env("CT_CEILING_LO") or 8), int(env("CT_CEILING_HI") or CEILING_HI),
+                cur, free, cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
                 int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), 0, faults, low, self.running) > cur:
             held = f"VM swap traffic {swap} MB/min, over {SWAP_HOLD_MB}"
         bound = f", room headroom {headroom >> 20} MB" if room_bound else ""
@@ -733,7 +747,20 @@ def calm(reader=None):
     return now is None or now <= psi_max()
 
 
+_ROOM_CACHE = [0.0, None]
+ROOM_CACHE_S = 1.0
+
+
 def available():
+    """MemAvailable (vm_available) bounded by the room's cgroup headroom (room_headroom, cached
+    ROOM_CACHE_S seconds so a start walk reads the files once, not once a unit)."""
+    now = time.monotonic()
+    if now - _ROOM_CACHE[0] >= ROOM_CACHE_S:
+        _ROOM_CACHE[:] = [now, room_headroom()]
+    return bound_avail(vm_available(), _ROOM_CACHE[1])[0]
+
+
+def vm_available():
     try:
         with open(os.environ.get("CT_MEMINFO") or "/proc/meminfo") as f:
             for line in f:
@@ -748,7 +775,13 @@ def available():
 
 
 def room_headroom(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
-    """Bytes this process's own cgroup (v2) can still grow before the kernel throttles it, or None: its
+    """Bytes this room can still grow (room_limits): limit less current, or None."""
+    lim = room_limits(root, proc_cgroup)
+    return None if lim is None else lim[0] - lim[1]
+
+
+def room_limits(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
+    """(limit, current) bytes of this process's cgroup, or None. Headroom is limit - current: bytes this process's own cgroup (v2) can still grow before the kernel throttles it, or None: its
     memory.high (memory.max when high is "max") less memory.current. The group is the one /proc/self/cgroup
     names, under `root`; when that path does not exist, `root` itself. None when no finite limit is found
     (then the VM's MemAvailable is the only figure). The host puts each room in a group, and the VM's
@@ -782,7 +815,7 @@ def room_headroom(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
     current = read("memory.current")
     if limit is None or current is None:
         return None
-    return limit - current
+    return limit, current
 
 
 def bound_avail(vm, headroom):
