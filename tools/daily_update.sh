@@ -318,6 +318,11 @@ unit_ft() {
   OCR_REMOTE="${OCR_REMOTE-$(python3 "$(dirname "$0")/desktop_hosts.py" remote)}" PYTHONUNBUFFERED=1 \
     python3 tools/ft_puzzles.py --budget-seconds "$FT_GRID_SECONDS" 2>&1 | tee "$ft_out"
   step_rc=${PIPESTATUS[0]}
+  # 75: the media disk is not there (downloads.deferrable); deferred, quiet, retried next tick.
+  if [ $step_rc -eq 75 ]; then
+    rm -f "$ft_out"
+    return 75
+  fi
   if [ $step_rc -ne 0 ]; then
     rc=1
     alert "tools/ft_puzzles.py failed (rc=$step_rc), so no new FT puzzle is filed until it is fixed:"$'\n'"\`\`\`"$'\n'"$(tail -12 "$ft_out" | cut -c1-200)"$'\n'"\`\`\`"

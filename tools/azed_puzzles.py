@@ -23,6 +23,7 @@ import html
 import json
 import re
 import sys
+import downloads
 import fetch_fifteensquared as fsq
 import media_manifest
 import file_blog_puzzles
@@ -206,4 +207,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(downloads.deferrable(main))

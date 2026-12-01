@@ -104,6 +104,7 @@ def get(url):
 
 def cached_ids(blog):
     """The ids cached, off the SSD manifest fetch_category appends to."""
+    downloads.require_disk(blog.posts)
     return media_manifest.post_ids(blog.posts)
 
 

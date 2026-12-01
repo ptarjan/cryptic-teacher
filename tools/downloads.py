@@ -13,6 +13,7 @@ they stay on the media disk, under its "Gale crosswords" folder
 """
 import errno
 import os
+import sys
 from pathlib import Path
 
 import local_config
@@ -98,6 +99,19 @@ def require_disk(path=None):
     writing into one that already exists calls this first."""
     if (path is None or on_media(path)) and disk_missing():
         raise MediaMissing(ROOT if path is None else path)
+
+
+def deferrable(main, *args):
+    """Run a filer's main(): the media disk or share not answering (media_down) is not a bug
+    but a deferral. Say so in one quiet line and return 75, which daily_update.sh's units
+    take as "never began": no alert, nothing to commit, retried at the next tick."""
+    try:
+        return main(*args)
+    except OSError as e:
+        if not media_down(e):
+            raise
+        print(f"deferred, the media disk is not there ({type(e).__name__}: {e})", file=sys.stderr, flush=True)
+        return 75
 
 
 _os_mkdir = os.mkdir

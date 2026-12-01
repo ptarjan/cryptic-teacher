@@ -111,18 +111,24 @@ def resolve_categories():
 
 def cached_categories():
     """Category name -> id as the last fetch resolved it."""
-    return json.loads((CACHE / "categories.json").read_text(encoding="utf-8"))
+    downloads.require_disk(CACHE)
+    f = CACHE / "categories.json"
+    if not f.exists():
+        return resolve_categories()
+    return json.loads(f.read_text(encoding="utf-8"))
 
 
 def cached_post_ids():
     """The ids cached, off the SSD manifest fetch_posts appends to
     (tools/media_manifest.py): no listing of the media disk's 20k+ posts."""
+    downloads.require_disk(POSTS)
     return media_manifest.post_ids(POSTS)
 
 
 def post_categories():
     """{post id: its categories} for every cached post, off the same manifest.
     A cached post is never refetched, so an entry never goes stale."""
+    downloads.require_disk(POSTS)
     return {i: r["categories"] for i, r in media_manifest.posts(POSTS).items()}
 
 
@@ -134,6 +140,7 @@ def category_post_files(cat_id):
 
 def cached_comment_ids():
     """The posts whose comments are cached, off the manifest fetch_comments appends to."""
+    downloads.require_disk(COMMENTS)
     return {int(k) for k in media_manifest.comment_keys(COMMENTS)}
 
 
