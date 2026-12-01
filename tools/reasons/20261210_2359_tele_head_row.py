@@ -13,7 +13,7 @@ Due: a row read before the cutoff, refused "no reading parses" with every unpars
 from fix_reasons import Reason
 
 TEXT = "page refused no reading parses with its ACROSS and DOWN headings on one far-apart row, the grid between those columns read since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T15:38:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

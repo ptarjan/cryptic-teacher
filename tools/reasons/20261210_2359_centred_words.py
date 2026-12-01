@@ -16,7 +16,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale page unfiled with a light blank starts mid-clue, its words read again by the column holding their centre, for every Gale paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T15:38:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 MOST = 3
 
 

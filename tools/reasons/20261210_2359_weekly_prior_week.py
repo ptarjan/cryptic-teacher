@@ -15,7 +15,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale weekly page refused for a title filed a week back, the solution heading read for the title, the next number of the filed run since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T15:38:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 WEEKLY = ("galesundaytimes", "galesundaytelegraph", "galeindysunday")
 TAKEN = re.compile(r"already filed for (\d{4}-\d\d-\d\d), not (\d{4}-\d\d-\d\d)")
 
