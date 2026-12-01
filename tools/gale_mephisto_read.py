@@ -952,6 +952,11 @@ def read_done(row, done=None):
         # Read before a clue with no number was laid on the light its numbered neighbours leave it (NUMBERLESS 1): only the
         # pages the trial changes (tools/data/mephisto_numberless.json).
         return False
+    if row and row.get("renumber", 0) < RENUMBER and row.get("version") == VERSION and not row.get("whole") \
+            and not row.get("refused") and not row.get("failed") and row.get("file") in renumber_names():
+        # Read before a clue laid under an id the grid has no light for was laid on the free light its neighbours bound
+        # (RENUMBER 1): only the pages the trial changes (tools/data/mephisto_renumber.json).
+        return False
     if row and row.get("riseFix", 0) < RISE_FIX and row.get("version") == VERSION and not row.get("whole") \
             and not row.get("refused") and not row.get("failed") and "1960" <= (row.get("date") or "9") < "1980" \
             and len(row.get("blank") or ()) >= 2 and "no clue read for it" in (row.get("why") or {}).values():
@@ -3563,6 +3568,64 @@ def numberless_lay(parsed, guessed, orig, lengths):
     return out
 
 
+#: RENUMBER 1: a clue whose number the readings misread (a figure lost or read as another: "17" for 11) is laid under an id
+#: no light of the page's grid carries, so the light of its true number stays blank "no clue read for it" (705 of the 976 open
+#: 4+ blank pages of census r341 lay clues under more ids than the grid has lights left). The clues of a run, in the list's
+#: order, that took no light of the grid are laid on the lights between the nearest clues either side that did take one
+#: (their numbers bound the run), when as many lights are free there as clues and each clue's count fills its light.
+#: Read as NUMBERLESS is: tried when a page is left 4+ blank, the read standing only when fewer lights stay blank. Only the
+#: pages the trial rereads are read again (tools/data/mephisto_renumber.json, a committed list nothing writes: the open
+#: 4+ blank pages whose ledger row laid at least two ids the grid has no light for).
+RENUMBER = 1
+RENUMBER_FILE = ROOT / "tools" / "data" / "mephisto_renumber.json"
+_RENUMBER_NAMES = None
+#: Set by a hand run to read with it on from the start (building the list).
+RENUMBER_ALL = False
+
+
+def renumber_names():
+    """The bare GALE_*.pdf names whose read RENUMBER changes (a committed list nothing writes)."""
+    global _RENUMBER_NAMES
+    if _RENUMBER_NAMES is None:
+        try:
+            _RENUMBER_NAMES = frozenset(json.loads(RENUMBER_FILE.read_text()))
+        except (OSError, ValueError):
+            _RENUMBER_NAMES = frozenset()
+    return _RENUMBER_NAMES
+
+
+def renumbered_lay(parsed, out, lengths):
+    """`out` (a lay of `parsed`, {light: (text, count, group)}) with each run of clues laid under an id the grid has no
+    light for put on the free lights between its neighbours' (RENUMBER)."""
+    import file_trove_puzzles as ftp
+    out = dict(out)
+    for direction, clues_ in parsed.items():
+        suffix = "-" + direction
+        numbers = sorted(int(k.split("-")[0]) for k in lengths if k.endswith(suffix))
+        ids = [next((k for k, v in out.items() if k.endswith(suffix) and v[0] == c["text"]), None) for c in clues_]
+        i = 0
+        while i < len(clues_):
+            if ids[i] in lengths:
+                i += 1
+                continue
+            j = i
+            while j < len(clues_) and ids[j] not in lengths:
+                j += 1
+            run = clues_[i:j]
+            before = next((int(ids[p].split("-")[0]) for p in range(i - 1, -1, -1) if ids[p] in lengths), 0)
+            after = next((int(ids[p].split("-")[0]) for p in range(j, len(clues_)) if ids[p] in lengths), 10 ** 6)
+            free = [n for n in numbers if before < n < after and f"{n}{suffix}" not in out]
+            enums = [sorted(c["enums"]) for c in run]
+            if len(free) == len(run) and all(any(ftp.count(e) == lengths[f"{n}{suffix}"] for e in es)
+                                              for n, es in zip(free, enums)):
+                for k, n in enumerate(free):
+                    if ids[i + k] in out:
+                        del out[ids[i + k]]
+                    out[f"{n}{suffix}"] = (run[k]["text"], enums[k][0] if len(enums[k]) == 1 else None, None)
+            i = j
+    return out
+
+
 def read_page(path, store=STORE, asker=None):
     """(verdict, puzzle or None) of one saved page (page_read), the Listener's readers given bare_stops for the
     pages' bare clue numbers while it is read, and the parse and lay of a reading given its numberless clues
@@ -3584,8 +3647,14 @@ def read_page(path, store=STORE, asker=None):
 
     def lay(parsed, guessed=None):
         if not NUMBERLESS or not _LAY.get("lengths") or all(c["tokens"][0] for cs in parsed.values() for c in cs):
-            return lay_was(parsed, guessed)
-        return numberless_lay(parsed, guessed, lay_was, _LAY["lengths"])
+            out = lay_was(parsed, guessed)
+        else:
+            out = numberless_lay(parsed, guessed, lay_was, _LAY["lengths"])
+        if RENUMBER and _LAY.get("lengths") and (fixed := renumbered_lay(parsed, out, _LAY["lengths"])) != out:
+            _TRIED.add("renumber")
+            if "renumber" in _ON or RENUMBER_ALL:
+                return fixed
+        return out
     al.clues, al.lay = clues, lay
     try:
         return page_read(path, store, asker)
@@ -3941,7 +4010,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL}, store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER}, store)
     print(json.dumps(verdict))
     return "read"
 

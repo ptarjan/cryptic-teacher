@@ -523,5 +523,15 @@ _parsed["across"][1] = _clue([], "Wrong count", "9")
 check("a count no light fills lays nothing", False, "4-across" in gm.numberless_lay(_parsed, None, _al.lay, _lights))
 check("every numberless name is a page the trial rereads", True, len(gm.numberless_names()) == len(json.loads(gm.NUMBERLESS_FILE.read_text())))
 
+# RENUMBER: a clue laid under an id the grid has no light for takes the free light its neighbours bound, its count filling it
+_parsed = {"across": [_clue([1], "First clue", "5"), _clue([3], "Misread number clue", "7"), _clue([6], "Sixth clue", "4")]}
+_out = _al.lay(_parsed, None)
+_got = gm.renumbered_lay(_parsed, _out, _lights)
+check("a clue under an id no light has takes the free light between its neighbours", ("Misread number clue", "7"), _got["4-across"][:2])
+check("the id no light has is dropped", False, "3-across" in _got)
+_parsed["across"][1] = _clue([3], "Wrong count", "9")
+check("a count no free light fills moves nothing", False, "4-across" in gm.renumbered_lay(_parsed, _al.lay(_parsed, None), _lights))
+check("every renumber name is a page the trial rereads", True, len(gm.renumber_names()) == len(json.loads(gm.RENUMBER_FILE.read_text())))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
