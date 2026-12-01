@@ -211,6 +211,9 @@ def _causes():
     out[("book", "not-split")] = Cause(
         "tools/parse_penguin_book.py", "past the last puzzle the reader split: the estimate runs high, "
         "or the splitter missed leaves", True, False)
+    out[("book", "media-down")] = Cause(
+        "tools/acquire_book.py", "report.json lives on the media disk and it is not mounted: deferred, "
+        "not a missing row; reads again once Media is back", True, False)
     out[("book", "read-no-report")] = Cause(
         "tools/acquire_book.py", "book_reads.json records a read under the reader in force and no report.json "
         "row says why this position is unfiled", True, True)
@@ -811,10 +814,14 @@ def books():
         i, ident = b["book_index"], b["identifier"]
         got = filed.get(i, set())
         led.filed |= {f"{i}:{p}" for p in got}
+        report_path = acquire_book.DEFAULT_OUT / ident / "report.json"
         try:
-            report = json.loads((acquire_book.DEFAULT_OUT / ident / "report.json").read_text())
+            report = json.loads(report_path.read_text())
+            report_deferred = False
         except (OSError, ValueError):
             report = {}
+            # No report because the disk holding it is not mounted says nothing about the book.
+            report_deferred = media_manifest.on_media(report_path) and downloads.disk_missing()
         rows = {r.get("book_number"): r for r in report.get("puzzles", [])}
         split = (reads.get(ident) or {}).get("found") or 0
         # The positions an estimate, a read or a filed puzzle proves exist, at least.
@@ -842,6 +849,8 @@ def books():
                 cause = book_status(rows[p])
             elif split and p > split:
                 cause = "not-split"
+            elif report_deferred:
+                cause = "media-down"
             else:
                 cause = "read-no-report"
             led.claim(f"{i}:{p}", "book", cause)
