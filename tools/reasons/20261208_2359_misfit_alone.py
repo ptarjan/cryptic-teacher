@@ -16,7 +16,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale page unfiled with a light no reading laid a clue on beside a clue whose count its light does not fill, the clue laid on the one free light its count fills since, for every Gale paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T14:14:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
