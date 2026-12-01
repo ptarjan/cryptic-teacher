@@ -12273,6 +12273,109 @@ def retry_weak(img, key, cols, read, laid, blank, lengths, tail):
     return laid, blank, voted
 
 
+#: LOST_LINE (read-time; any paper whose page has its columns' lines): a light no reading laid a clue on, whose clue's
+#: line the readers lost whole (no reader's column has its number: the print's gap between the clues either side of it) or
+#: kept as a number and a count with no words between ("13 (6,5)."), is read again in its own band: the page's pixels
+#: between the previous clue's last line and the next clue's first line (the clue's own line when the readers kept it
+#: wordless), the column's width, by each Tesseract variant of ocr_retry. At most LOST_LINE_MOST lights a page; the band
+#: must measure LOST_LINE_LEAST to LOST_LINE_MOST_LINES of its neighbours' line heights, the variants must agree
+#: (LOST_LINE_ALIKE, two of them), and the text must close on a count that fills the light.
+LOST_LINE_MOST, LOST_LINE_LEAST, LOST_LINE_MOST_LINES, LOST_LINE_ALIKE = 3, 0.8, 5.0, 0.92
+
+
+def lost_line_band(cols, lid, lengths):
+    """(y0, y1, x0, x1) of the page where clue `lid`'s line stands unread, or None: its own line when a reader opens it
+    on its number and count alone, else the gap between the last line of the clue of the light before it (its direction,
+    ocr_retry.clue_lines: one that ends on a count) and the first line of the one after it, in one column of one reader."""
+    n, direction = lid.split("-")
+    names = sorted(int(k.split("-")[0]) for k in lengths if k.endswith("-" + direction))
+    before = [m for m in names if m < int(n)][-1:]
+    after = [m for m in names if m > int(n)][:1]
+    for reader in ("ch", "en5", "times", "djvu"):
+        if reader not in cols:
+            continue
+        one = {reader: cols[reader]}
+        own, _ = ocr_retry.clue_lines(one, lid)
+        found = None
+        for col in cols[reader]:
+            if own and any(line in col for line in own):
+                found = col
+        if own:
+            if len(re.findall(r"[A-Za-z]", " ".join(str(l[4]) for l in own))) >= 3 or not found:
+                continue
+            band = (min(l[0] for l in own), max(l[1] for l in own))
+        else:
+            if not before or not after:
+                continue
+            a_lines, _ = ocr_retry.clue_lines(one, f"{before[0]}-{direction}")
+            b_lines, _ = ocr_retry.clue_lines(one, f"{after[0]}-{direction}")
+            if not a_lines or not b_lines or not re.search(r"\)\W*$", str(a_lines[-1][4])):
+                continue
+            a, b = a_lines[-1], b_lines[0]
+            found = next((c for c in cols[reader] if a in c), None)
+            if found is None or b not in found or not a[1] < b[0]:
+                continue
+            height = sorted(l[1] - l[0] for l in a_lines)[len(a_lines) // 2]
+            gap = b[0] - a[1]
+            if height <= 0 or not LOST_LINE_LEAST * height <= gap <= LOST_LINE_MOST_LINES * 1.3 * height:
+                continue
+            band = (a[1], b[0])
+        x0, x1 = min(l[2] for l in found), max(l[3] for l in found)
+        if x1 - x0 >= MIN_TILE and band[1] - band[0] >= MIN_TILE / 2:
+            return (band[0], band[1], x0, x1)
+    return None
+
+
+def lost_line_text(img, band, lid, cells):
+    """The clue the variants read in `band` of `img` for light `lid` of `cells` squares, with its enumeration, or None:
+    one text that LOST_LINE_ALIKE-alike another variant's prints, led by the number, its words held as a pick's are
+    (ocr_clues.held), closed on a count that fills the light."""
+    outs = ocr_retry.read_line(img, (*band, ""))
+    texts = [t for t in outs.values() if t.strip()]
+    best = None
+    for i, t in enumerate(texts):
+        mine = ocr_retry.words_of(t)
+        alike = sum(SequenceMatcher(None, mine, ocr_retry.words_of(o)).ratio() >= LOST_LINE_ALIKE
+                    for j, o in enumerate(texts) if j != i)
+        if mine and alike and (best is None or alike > best[0]):
+            best = (alike, t)
+    if best is None:
+        return None
+    text = re.sub(r"\s+", " ", best[1]).strip()
+    if not re.match(rf"\W{{0,3}}0?{lid.split('-')[0]}\b", text):
+        return None
+    count = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", text)
+    if not count or clue_text.count_total(count.group(1)) != cells:
+        return None
+    body = ocr_clues.clean(ocr_clues.strip_count(clue_text.head_off(text)))
+    if len(re.findall(r"[A-Za-z]{2,}", body)) < 2 or re.search(r"(?<![\w(,\-])\d{1,2}\s+[A-Za-z]", body):
+        return None
+    body = ocr_clues.held(body, [])
+    if not body or not ocr_clues.tokens(body) or ocr_clues.merged(body):
+        return None
+    return body, re.sub(r"\s", "", count.group(1))
+
+
+def lost_lines(img, cols, laid, blank, lengths):
+    """(laid, blank, {light}) with each blank light no reading laid a clue on (LOST_LINE) filled from its own band's
+    read. A light whose band is not found, or not read as a clue its light fills, stays blank as it was."""
+    todo = sorted(lid for lid, why in blank.items() if str(why).startswith("no reading laid a clue on it") and lid in lengths)
+    if not todo or len(todo) > LOST_LINE_MOST:
+        return laid, blank, set()
+    laid, blank, got = dict(laid), dict(blank), set()
+    for lid in todo:
+        try:
+            band = lost_line_band(cols, lid, lengths)
+            read = lost_line_text(img, band, lid, lengths[lid]) if band else None
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
+            read = None
+        if read:
+            laid[lid] = (read[0], read[1], (laid.get(lid) or (None, None, None))[2])
+            del blank[lid]
+            got.add(lid)
+    return laid, blank, got
+
+
 def log_vlm_corpus(key, cols, read, lengths, parse, laid):
     """Append a corpus row (ocr_retry.record) for each light the VLM's column reading answered
     that fewer than OCR_CONFIRM of the scan's own readers printed alike: the OCR's readings next to
@@ -19390,6 +19493,11 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         laid, blank, retried = retry_weak(img, key, cols, read, laid, blank, lengths, tail)
         if retried:
             verdict["retried"] = sorted(retried)
+        # LOST_LINE: a light no reading laid a clue on, its line lost whole or left wordless, read in its own band.
+        if blank and img is not None:
+            laid, blank, found_lost = lost_lines(img, cols, laid, blank, lengths)
+            if found_lost:
+                verdict["lostLine"] = sorted(found_lost)
     # SUB_COLUMNS: the sub-column window's clean lines fill the blanks of the best window's read, not replace it: the
     # window reads from the best window's laid clues, and lends them to its own blanks (it then holds the union).
     if lent and blank and kind == "halves" and block_read:
