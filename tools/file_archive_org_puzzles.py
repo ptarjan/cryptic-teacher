@@ -4442,6 +4442,28 @@ def ft_hang_edge(d, hit, x0):
     return None
 
 
+def hang_alts(d, hit):
+    """HANG_ANY: [("lead", x)] for each left edge of the page's cached windows moved left by ft_hang_edge()'s measure (the
+    hang of the numbers the window's edge cut off its first print column), for any Gale paper; [] when no cached window shows a cut."""
+    import glob
+    n = hit.get("number")
+    edges = set()
+    for f in sorted(glob.glob(str(CROPS / "rapid" / f"{d.name}_{n}.*.json"))):
+        if f.endswith(".third.json") or ".times" in f:
+            continue
+        try:
+            held = json.loads(Path(f).read_text())
+            edges.update(int(w["box"][0]) for w in [held] + list(held.get("more") or ()))
+        except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError):
+            continue
+    out = []
+    for x in sorted(edges):
+        wider = ft_hang_edge(d, hit, x)
+        if wider is not None and ("lead", wider) not in out:
+            out.append(("lead", wider))
+    return out
+
+
 def ft_rise(paper, grid, title):
     """The `rise` of right_columns for a page of `paper` with its title box `title`: the Gale FT's reach to
     FT_RISE_PAD over the title (FT_RISE_MAX at most, RIGHT_RISE at least), RIGHT_RISE for every other paper."""
@@ -16444,6 +16466,12 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     settled = None
     gone = []
     judged = 1 + (first is not None)  # windows the VLM has been shown (and found poor) so far
+    # HANG_ANY: FT_LEFT_HANG's measure for every Gale paper: a poor default read whose cached window shows its first print column
+    # with no number (cut off by the window's left edge) is read next with that edge moved left by the hang.
+    if d is not None and alt_window_paper(paper_of(d)):
+        for a in reversed(hang_alts(d, hit)):
+            if a not in alts:
+                alts.insert(0, a)
     for i, alt in enumerate(alts):
         if alt == first:
             continue
@@ -16472,7 +16500,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         if vlm.unanswered() != waiting:
             break  # this window's asks are spooled: the read defers; the windows after it wait
         judged += 1
-        if FT_LEFT_HANG and alt[0] == "lead" and weak(v) and d is not None and paper_of(d).key == "galeft":
+        if FT_LEFT_HANG and alt[0] == "lead" and weak(v) and d is not None and alt_window_paper(paper_of(d)):
             # FT_LEFT_HANG: this lead window's first column lost its hanging numbers; the window further left is read next.
             wider = ft_hang_edge(d, hit, alt[1])
             if wider is not None and ("lead", wider) not in alts:
