@@ -19,7 +19,7 @@ makes due."""
 from fix_reasons import Reason
 
 TEXT = "Independent on Sunday Beelzebub page whose grid box was a row or column short, read again from the lattice's 12 x 12 square since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T04:25:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

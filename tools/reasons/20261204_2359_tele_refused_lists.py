@@ -16,7 +16,7 @@ Due: such rows, no specific reason. 24 of the 70 file on re-read offline (lose n
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page refused no reading parses for no clue lists in its window, read again with the clue-list window fixes since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T04:25:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
