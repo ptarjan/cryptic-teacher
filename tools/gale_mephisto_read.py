@@ -1007,6 +1007,10 @@ def read_done(row, done=None):
         # Read before a run of misnumbered clues was laid on the free lights between its neighbours when the run and the lights
         # differ in length (RENUMBER_GAP 1): only the pages named in tools/data/mephisto_renumber_gap.json.
         return False
+    import gale_jumbo_read as gj
+    if row and row.get("version") == VERSION and gj.dispute_due(row):
+        # Read before a disputed word's clue was read again in its own band (gale_jumbo_read.DISPUTE_FIX 1), as TLS and Jumbo are.
+        return False
     if row and row.get("lostMany", 0) < LOST_MANY and row.get("version") == VERSION and not row.get("whole") \
             and not row.get("refused") and not row.get("failed") and row.get("file") in lost_many_names():
         # Read before a blank light of a page with its lists found was read again in its own band (LOST_MANY 1): only the
@@ -4179,6 +4183,7 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
     if LOST_MANY and blank:
         # LOST_MANY: a blank light of a page whose lists were found, read again in its own band (gale_jumbo_read.lost_filled)
         verdict["lostMany"] = LOST_MANY
+        verdict["disputeFix"] = gj.DISPUTE_FIX
         laid, blank, lost = gj.lost_filled(blocks, laid, blank, lengths, gl, gj.lost_most(verdict.get("agreed", 0), len(lengths)))
         if lost:
             verdict["lostLine"] = sorted(lost)

@@ -144,6 +144,8 @@ def read_done(row):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX)
     if lost_short_due(row):
         return False  # read before a count-short light's clue was read again with its count's wrapped tail (LOST_SHORT)
+    if dispute_due(row):
+        return False  # read before a disputed word's clue, or a lists-found page's suspect clues, was read again in its band (DISPUTE_FIX)
     if lost_many_due(row):
         return False  # read before every blank light of a page with its lists found was read again in its band (LOST_MANY)
     if lost_due(row):
@@ -334,6 +336,38 @@ def short_band(cols, lid, lengths):
     return None
 
 
+#: DISPUTE_FIX 1 (r351; Gale TLS pages 1991-2014 unfiled with ONE blank light, 44 of 45 for a word the readers disputed
+#: in a clue they DID read: "both read 'bk', not a word" 8, "no other reading has 'say'" 8, "readings differ: Bronte /
+#: Bront" 6, "its count (4) is short of the light's 10" 6, "the clue's end/start is lost" 6, "a quotation it never closes"
+#: 3; none lost its line, so the lost-line rule of LOST_FIX never read them; and Jumbo pages 1997-2005 unfiled "other",
+#: every light laid and no blank light (27), whole false because fa.complete found a suspect word: a page whose lists were
+#: found kept only LOST_MOST suspect clues read again in their band). The rule, for every reader that shares lost_filled
+#: (TLS, Jumbo, Mephisto): a blank light whose reason is a disputed word (DISPUTE_WHYS) is read again in the band of its
+#: own clue lines by every Tesseract variant (as a suspect clue is), and where the page's lists are found (lost_found) the
+#: suspect clues read again are every one of the page's, not LOST_MOST; kept only when two variants print the clue alike,
+#: it opens on the light's number, closes on a count that fills the light and no word of it is suspect, so a light the
+#: band does not settle stays as it was and no page reads worse.
+#: Due: a page not whole, not refused, not read since DISPUTE_FIX, whose blank lights (1-3, or any number where the lists
+#: are found) include a disputed word, or with no blank light and its lists found.
+DISPUTE_FIX = 1
+DISPUTE_WHYS = ("both read ", "readings differ", "no other reading has", "the clue's end is lost", "the clue's start is lost",
+                "a quotation it never closes", "a capital inside a word", "runs on into the next clue")
+
+
+def dispute_due(row):
+    """Whether a ledger row is a read DISPUTE_FIX is due on (see DISPUTE_FIX)."""
+    if not row or row.get("disputeFix", 0) >= DISPUTE_FIX or row.get("whole") or row.get("refused") or row.get("failed"):
+        return False
+    blank, why = row.get("blank"), row.get("why")
+    if row.get("version") is None or not isinstance(blank, list) or not isinstance(why, dict):
+        return False
+    if not blank:
+        return lost_found(row.get("agreed"), row.get("lights"))
+    if len(blank) > lost_most(row.get("agreed"), row.get("lights")):
+        return False
+    return any(str(why.get(lid, "")).startswith(DISPUTE_WHYS) for lid in blank)
+
+
 def lost_due(row):
     """Whether a ledger row is a read LOST_FIX is due on (see LOST_FIX)."""
     if not row or row.get("lostFix", 0) >= LOST_FIX or row.get("whole") or row.get("refused") or row.get("failed"):
@@ -377,7 +411,10 @@ def lost_filled(blocks, laid, blank, lengths, gl, most=LOST_MOST):
         todo = sorted([*todo, *short])  # LOST_SHORT: count-short lights ride along where no more than `most` lights are read
     weak = sorted(lid for lid, (text, _, _) in laid.items()
                   if text and lid in lengths and lid not in blank and fa.ocr_clues.suspect(text))
-    if not (todo or weak) or len(todo) > max(most, LOST_MOST if short else 0) or len(weak) > LOST_MOST:
+    disputed = sorted(lid for lid, why in blank.items() if str(why).startswith(DISPUTE_WHYS) and lid in lengths)
+    if disputed and len(todo) + len(disputed) <= max(most, LOST_MOST):
+        todo = sorted([*todo, *disputed])  # DISPUTE_FIX: a disputed word's clue is read again in its own lines' band
+    if not (todo or weak) or len(todo) > max(most, LOST_MOST if short else 0) or len(weak) > max(most, LOST_MOST):
         return laid, blank, set()
     laid, blank, got = dict(laid), dict(blank), set()
     columns = lost_columns(blocks, gl)
@@ -386,7 +423,7 @@ def lost_filled(blocks, laid, blank, lengths, gl, most=LOST_MOST):
             try:
                 if lid in blank and lid in short:
                     band = short_band(cols, lid, lengths)
-                elif lid in blank:
+                elif lid in blank and lid not in disputed:
                     band = fa.lost_line_band(cols, lid, lengths)
                 else:
                     lines, _ = fa.ocr_retry.clue_lines(cols, lid)
@@ -1516,6 +1553,7 @@ def read_page(path, store=STORE, asker=None, supplied=False):
     laid, blank, lost = lost_filled(blocks, laid, blank, lengths, gl, lost_most(verdict.get("agreed", 0), len(lengths)))
     verdict["lostFix"] = LOST_FIX
     verdict["lostMany"] = LOST_MANY
+    verdict["disputeFix"] = DISPUTE_FIX
     verdict["lostShort"] = LOST_SHORT
     if lost:
         verdict["lostLine"] = sorted(lost)

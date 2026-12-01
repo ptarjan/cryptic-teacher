@@ -344,6 +344,16 @@ check("the retry keeps a reading with fewer blank lights", True,
 check("the retry is off again after", False, _gl.RESUME_LISTS)
 
 print("FAILED" if fails else "all ok")
+# DISPUTE_FIX: a disputed word's blank light, or a lists-found page with no blank light, is read again once
+_d = {"file": "x", "version": 1, "agreed": 29, "lights": 30, "whole": False, "blank": ["5-down"],
+      "why": {"5-down": "both read 'bk', not a word"}}
+check("disputed word due", True, gj.dispute_due(_d))
+check("stamped page not due", False, gj.dispute_due({**_d, "disputeFix": gj.DISPUTE_FIX}))
+check("whole page not due", False, gj.dispute_due({**_d, "whole": True}))
+check("count-short light is no dispute", False, gj.dispute_due({**_d, "why": {"5-down": "no count read"}}))
+check("lists-found page with no blank light due", True, gj.dispute_due({**_d, "blank": [], "why": {}}))
+check("lists-not-found page with no blank light not due", False, gj.dispute_due({**_d, "blank": [], "why": {}, "agreed": 3}))
+
 sys.exit(1 if fails else 0)
 
 
