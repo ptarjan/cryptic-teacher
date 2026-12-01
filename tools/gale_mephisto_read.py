@@ -927,6 +927,11 @@ def read_done(row, done=None):
         # Read with a clue under the wrong list's heading left off the light of its number in the other direction
         # (SWAP_DIR 1): only the pages the fix changes (tools/data/mephisto_swap_dir.json).
         return False
+    if row and row.get("lowTrial", 0) < LOW_TRIAL and row.get("version") == VERSION and not row.get("whole") \
+            and not row.get("refused") and not row.get("failed") and row.get("file") in low_trial_names():
+        # Read before the trial reads were tried on a page left 1-3 blank (LOW_TRIAL 1): only the pages the trial
+        # changes (tools/data/mephisto_low_trial.json).
+        return False
     if row and row.get("regroupFix", 0) < REGROUP and row.get("version") == VERSION and not row.get("whole") \
             and not row.get("refused") and not row.get("failed") and row.get("file") in regroup_names():
         # Read before a clue line under the wrong list's heading was moved to the list of its number's light (REGROUP 1):
@@ -3681,6 +3686,37 @@ def read_trial_names():
     return _READ_TRIAL_NAMES
 
 
+#: LOW_TRIAL 1: the trial reads (READ_TRIAL's cut features off, NUMBERLESS and ALIGNED_EDGE on, REGROUP) were tried only on
+#: a page left 4+ blank. A page left 1-3 blank is as much a page whose lists were cut or laid wrongly (a clue line with no
+#: number read, the Across list's second column under the Down heading), and its read cannot get worse for the trial: a trial
+#: read stands only when it leaves fewer lights blank. So the page is tried from the first blank light (TRIAL_FLOOR 1)
+#: where the trial finds a better read; only the pages it changes are read again (tools/data/mephisto_low_trial.json, a
+#: committed list nothing writes: a baseline-vs-fix scan of the open 1-3 blank pages).
+LOW_TRIAL = 1
+LOW_TRIAL_FILE = ROOT / "tools" / "data" / "mephisto_low_trial.json"
+_LOW_TRIAL_NAMES = None
+#: Set by a hand run to try the fix on every page (building the list).
+LOW_TRIAL_ALL = False
+TRIAL_FLOOR = 4
+
+
+def low_trial_names():
+    """The bare GALE_*.pdf names whose read LOW_TRIAL changes (a committed list nothing writes)."""
+    global _LOW_TRIAL_NAMES
+    if _LOW_TRIAL_NAMES is None:
+        try:
+            _LOW_TRIAL_NAMES = frozenset(json.loads(LOW_TRIAL_FILE.read_text()))
+        except (OSError, ValueError):
+            _LOW_TRIAL_NAMES = frozenset()
+    return _LOW_TRIAL_NAMES
+
+
+def trial_floor(name):
+    """How many blank lights a page needs for the trial reads: 1 for a page LOW_TRIAL changes (or every page in a
+    hand run), else TRIAL_FLOOR."""
+    return 1 if LOW_TRIAL and (LOW_TRIAL_ALL or name in low_trial_names()) else TRIAL_FLOOR
+
+
 def page_read(path, store=STORE, asker=None, _grid=None):
     """(verdict, puzzle or None) of one saved page, read again with each cut feature it applied off when 4+ lights stay
     blank and the read is better without (READ_TRIAL)."""
@@ -3692,7 +3728,7 @@ def page_read(path, store=STORE, asker=None, _grid=None):
     used = sorted(_USED)
     tried = sorted(_TRIED)
     won = set()
-    if len(best[0].get("blank") or ()) < 4:
+    if len(best[0].get("blank") or ()) < trial_floor(path.name):
         return best
     for feature in tried if ALIGNED_EDGE else ():
         _ON.add(feature)
@@ -3821,7 +3857,8 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
     for lid, (text, _, _) in laid.items():
         if lid not in tails and not (text or "").strip():
             blank.setdefault(lid, gj.UNLAID)
-    if REGROUP and len(blank) >= 4 and (REGROUP_ALL or path.name in regroup_names()):
+    if REGROUP and len(blank) >= trial_floor(path.name) and (REGROUP_ALL or path.name in regroup_names() or (
+            len(blank) < 4 and trial_floor(path.name) == 1)):
         again = regrouped_read(blocks, lengths, g, gl, gj, aj)
         if again and len(again[1]) < len(blank):
             laid, blank, read, voted = again
@@ -3904,7 +3941,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS}, store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL}, store)
     print(json.dumps(verdict))
     return "read"
 
