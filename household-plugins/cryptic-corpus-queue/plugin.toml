@@ -1,6 +1,6 @@
 about    = "Keep the standing corpus OCR job (tools/ocr_full_pass.sh) running: start it whenever no corpus job runs, resume one a restart killed, wake on a stall"
 room     = "cryptic-crosswords"
-carry    = ["~/github/cryptic-teacher", "~/.cryptic-teacher/media-manifest", "~/.cache/corpus_queue", "~/.cache/archive_org_crops", "~/.cache/ocr_words", "~/.cache/ocr_remote", "~/.cache/vlm_reader", "~/.local/state/cryptic-teacher"]
+carry    = ["~/github/cryptic-teacher", "~/.cryptic-teacher/media-manifest", "~/.cache/corpus_queue", "~/.cache/archive_org_crops", "~/.cache/ocr_words", "~/.cache/ocr_remote", "~/.cache/vlm_reader", "~/.local/state/cryptic-teacher", "~/github/cryptic-teacher/.corpus_queue.log"]
 # Hourly: the 04:30 container restart kills a running job, and this is what
 # resumes it. A tick costs a worktree reset and a few file reads; the job it
 # starts runs detached in its own session, so this returns in seconds.
