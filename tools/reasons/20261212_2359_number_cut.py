@@ -14,7 +14,7 @@ Due: a row read before the cutoff, last verdict unfiled, 1-3 blank clues one of 
 from fix_reasons import Reason
 
 TEXT = "page unfiled with a clue refused for a clue number inside it, cut at its count or at the light's own number, for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T17:09:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 MOST = 3
 
 

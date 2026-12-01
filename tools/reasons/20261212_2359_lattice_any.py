@@ -17,7 +17,7 @@ Due: a Gale or archive.org row read before the cutoff whose verdict was refused 
 from fix_reasons import Reason
 
 TEXT = "page of any paper refused not a grid, the lattice square or ruled lattice block its own page measures read as its grid since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T17:09:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
