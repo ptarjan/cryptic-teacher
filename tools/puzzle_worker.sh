@@ -703,6 +703,19 @@ worker_reopen() {   # id run-file-copy entry...
   echo "  [$id] $out; to be solved again"
 }
 
+# What failed in validation log $1: its ERROR lines, or, when a validator that
+# failed printed none (it died before checking, e.g. an import that exits), the
+# last of what it did print, so no failure goes unsaid.
+worker_validate_errors() {   # vlog
+  if grep -qE '^  ERROR' "$1"; then
+    grep -E '^  ERROR' "$1"
+  else
+    printf '  ERROR: validate_annotations.py failed without naming a clue; its output ends: %s\n' \
+      "$(grep -v '^[[:space:]]*$' "$1" | tail -3 | tr '\n' ' ' | cut -c1-400)"
+    [ -s "$1" ] || printf '  ERROR: (it printed nothing at all)\n'
+  fi
+}
+
 # Whether puzzle $1's validation ($2, its log) failed only for clues left
 # blank (check_every_clue_is_annotated's one line), with a hint elsewhere to
 # ship, and the file passes the deploy's rules, which the commit hooks apply:
@@ -1022,9 +1035,20 @@ _worker_finish() {
       WORKER_RETURNED=1
       return 1
     fi
+    # The validator died before checking any clue (no ERROR line: its output is
+    # all there is): no fix run can mend that and the puzzle is not at fault, so
+    # the file goes back as committed and the puzzle stays due, said out loud.
+    if ! grep -qE '^  ERROR' "$vlog"; then
+      echo "  [$id] the validator failed without naming a clue — file put back, it stays due"
+      alert "$what $id: validate_annotations.py failed before checking it, so its file was put back and it stays due:"$'\n'"\`\`\`"$'\n'"$(worker_validate_errors "$vlog" | head -5)"$'\n'"\`\`\`"
+      discard_puzzle "$id"
+      rm -f "$vlog"
+      WORKER_RETURNED=1
+      return 1
+    fi
     echo "  [$id] did not validate — handing the errors back rather than discarding the puzzle"
     local fix
-    fix=$(printf '%s\n\n%s\n\n%s\n' "$file does not validate:" "$(grep -E '^  ERROR' "$vlog")" \
+    fix=$(printf '%s\n\n%s\n\n%s\n' "$file does not validate:" "$(worker_validate_errors "$vlog")" \
       "Fix those clues in $file and nothing else, following tools/annotate_prompt.md, then run python3 tools/annotate_check.py $id until it reports clean. Do not commit. If they cannot be fixed honestly, run python3 tools/annotate_check.py $id --withdraw \"<why>\" instead and stop: the puzzle file is put back for you.")
     # Even a fix run the limit cuts off may have landed its edit, so the second
     # validation runs either way and decides on what is on disk.
@@ -1137,14 +1161,14 @@ _worker_finish() {
       # its inputs change, which only a person mending the clue or answer does,
       # so this is said out loud. Quoting the failure line verbatim marks it
       # claimed for alert.sh.
-      [ "$verdict" = alert ] && alert "$what $id was discarded — it did not validate, so that puzzle stays unannotated:"$'\n'"VALIDATION FAILED after $what $id — discarding that puzzle's changes"$'\n'"\`\`\`"$'\n'"$(grep -E '^  ERROR' "$vlog" | head -5)"$'\n'"\`\`\`"
+      [ "$verdict" = alert ] && alert "$what $id was discarded — it did not validate, so that puzzle stays unannotated:"$'\n'"VALIDATION FAILED after $what $id — discarding that puzzle's changes"$'\n'"\`\`\`"$'\n'"$(worker_validate_errors "$vlog" | head -5)"$'\n'"\`\`\`"
       # Recorded against the puzzle's inputs: this run finished and was rejected,
       # the one failure that says something about the grid. A misread clue on an
       # OCR'd puzzle is the scan's to read again instead (annotate_check.py
       # --reread; once per reading of its clues).
       python3 tools/annotate_check.py --reread "$id" ||
         python3 tools/failed_inputs.py record annotate "$id" --judged \
-          --reason "$(grep -E '^  ERROR' "$vlog" | head -1 | cut -c1-200)" || true
+          --reason "$(worker_validate_errors "$vlog" | head -1 | cut -c1-200)" || true
       discard_puzzle "$id"
       rm -f "$vlog"
       return 1

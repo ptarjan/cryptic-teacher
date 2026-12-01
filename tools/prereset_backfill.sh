@@ -1914,7 +1914,7 @@ p = clue_bag.pickable_ids(); print(" ".join(n for n in sys.argv[1:] if n in p))'
   echo "$field backlog: ${nums:-none}"
   name="\`$field\`"
   # CT_BACKFILL_FIELD: annotate_check.field_due, the clues a bag of this field's pool writes.
-  unset CT_BACKFILL_FIELD
+  unset CT_BACKFILL_FIELD; MSG_COST=""
   [[ $BAG_FIELDS == *" $field "* ]] && export CT_BACKFILL_FIELD=$field
   case "$field" in
     explanation.definitionFit) what="ONE sentence saying why the answer means the definition; it renders last in the walkthrough" ;;
@@ -1925,7 +1925,8 @@ p = clue_bag.pickable_ids(); print(" ".join(n for n in sys.argv[1:] if n in p))'
     explanation.surface) what="ONE sentence, 25 words max, of the picture the clue pretends to paint — never its mechanics" ;;
     indicators.for) name="\`for\` on each indicator object"
       what="the one name from the clue's own \`type\` whose operation those words signal" ;;
-    messages) name="\`hiddenLetter\` on each clue the preamble's hidden-letter device touches, and the puzzle's \`messages\` (the _ann file's \"messages\" key),"
+    messages) MSG_COST=" Work from the output of python3 tools/annotate_check.py --view @ and the grammar in tools/annotate_prompt.md alone: do not Read the puzzle JSON (50 KB+), tools/hidden_messages.py, annotate_check.py, apply_annotations.py, annotation.py or wordplay.py, and do not read tools/ code to find out how a check works (84 turns of that cost 400k tokens on genius-211, 12-01). Only the clues the preamble's device touches change: write each in the _ann file with its hiddenLetter, plus the \"messages\" key, in one edit, then run annotate_check.py until clean. A bare letter the preamble supplies is a piece with no clue words (\`ins<in>(X, [two]I + T)\`: the T has no brackets); an extra letter is \`del(<part>, L)\` with no indicator. If the check still refuses after two edits, run python3 tools/annotate_check.py @ --withdraw \"<the check's own words>\" and stop: do not debug the tooling."
+      name="\`hiddenLetter\` on each clue the preamble's hidden-letter device touches, and the puzzle's \`messages\` (the _ann file's \"messages\" key),"
       what="the letter the clue's wordplay adds, omits or misprints, and the phrase those letters spell, as tools/annotate_prompt.md describes; an omitted letter is written in the wordplay as the prompt's grammar says" ;;
     # indicators.for and assembly.anagrams are derived (the op names the type;
     # the evaluator works the shuffle out) and refused if written, so a puzzle
@@ -1943,7 +1944,7 @@ p = clue_bag.pickable_ids(); print(" ".join(n for n in sys.argv[1:] if n in p))'
     *) what="the field as tools/annotate_prompt.md describes it" ;;
   esac
   FIELD_WHAT="$name, $what"
-  prompt="In this repo, add the missing $name to every annotated clue in @PATH@ that lacks one. It is $what. tools/annotate_prompt.md (appended to your system prompt) and docs/STYLE.md set the voice, and read an existing puzzle that already has the field so yours match. This is ADDITIVE: change nothing else, do not rewrite existing hints, types, indicator texts or assembly. Run python3 tools/annotate_check.py @ until it reports clean. Do not commit — the calling script commits.$SHAPE_EXCEPTION"
+  prompt="In this repo, add the missing $name to every annotated clue in @PATH@ that lacks one. It is $what. tools/annotate_prompt.md (appended to your system prompt) and docs/STYLE.md set the voice, and read an existing puzzle that already has the field so yours match. This is ADDITIVE: change nothing else, do not rewrite existing hints, types, indicator texts or assembly. Run python3 tools/annotate_check.py @ until it reports clean. Do not commit — the calling script commits.$SHAPE_EXCEPTION$MSG_COST"
   # "Add the missing wordplay.anaStandIn" read as a field to add, and runs said
   # there was none and stopped (7 of 27 no-change runs had a clue listed).
   [[ $field == wordplay.* ]] &&
