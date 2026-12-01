@@ -6651,8 +6651,8 @@ def scan_anywhere(d):
     found = ft_tolerant_titled(d, found)
     # Still none on a Gale FT page: the day before's solution heading in its cached whole-page reads (FT_SOL_LOOKED).
     found = ft_sol_titled(d, found)
-    # Still none on a Gale FT page: the title bands round each ruled lattice block, through ft_tolerant_lines (FT_LATTICE_READ).
-    found = ft_lattice_titled(d, found)
+    # Still none on a page of a Gale paper: the title bands round each ruled lattice block (LATTICE_READ; a Gale FT's through ft_tolerant_lines).
+    found = lattice_titled(d, found)
     # Read whole and no title found (grid_first_scan reads such a page whole): a GF_TITLE rescan is done.
     if not found.get("failed") and not any(not p.get("fromSolutions") for p in found["puzzles"]):
         found = {**found, WHOLE_UNTITLED: True}
@@ -8313,14 +8313,26 @@ def lattice_near_title(img, title):
     return None
 
 
-def ft_lattice_titled(d, found):
+#: LATTICE_READ: the stamp FT_LATTICE_READ names, on a page of any Gale paper lattice_titled looked over.
+LATTICE_READ = FT_LATTICE_READ
+
+
+def lattice_paper(paper):
+    """Whether `paper` is one lattice_titled looks over: a Gale paper (its pages are whole newspaper pages a small crossword block
+    can stand on) other than the Times, whose pages scan_anywhere's own rescans (SMALL_TITLE, FOOTER_TITLE, ...) already go over."""
+    return paper.item.pattern.startswith("Gale") and paper is not GALE
+
+
+def lattice_titled(d, found):
     """Scan `found` of edition directory `d` with its puzzle titled by the title bands over, under and left of each lattice block
-    (lattice_blocks; title_bands, as ocr_titles reads round a grid grids_on found) read through ft_tolerant_lines, where it is a
-    Gale FT page with no title read and no failure, stamped FT_LATTICE_READ. As ocr_titles, the title stands when at least half of
-    READERS read the same number in one band and it is within the paper's slack of the date's. Outside scan(), whose key a change
-    here would move: it titles only pages scan() titled none on."""
+    (lattice_blocks; title_bands, as ocr_titles reads round a grid grids_on found), where it is a page of a Gale paper
+    (lattice_paper) with no title read and no failure, stamped LATTICE_READ. The bands are read as the paper reads its titles
+    (paper.headings, title_heights, slack), a Gale FT's through ft_tolerant_lines. As ocr_titles, the title stands when at least
+    half of READERS read the same number in one band and it is within the paper's slack of the date's. Outside scan(), whose key
+    a change here would move: it titles only pages scan() titled none on."""
+    paper = paper_of(d)
     if found.get("failed") or any(not p.get("fromSolutions") for p in found.get("puzzles") or ()) \
-            or paper_of(d) is not GALE_FT:
+            or not lattice_paper(paper):
         return found
     try:
         day = datetime.date.fromisoformat(found["date"])
@@ -8328,18 +8340,19 @@ def ft_lattice_titled(d, found):
                          if (d / f"leaf_{p['leaf']:04d}.jpg").exists()})
     except (OSError, ValueError, KeyError, TypeError):
         return found
-    stamped = {**found, FT_LATTICE_READ: True}
-    want = GALE_FT.expected(day)
+    stamped = {**found, LATTICE_READ: True}
+    want = paper.expected(day)
     for leaf in leaves:
         img = page(d, leaf)
         key = f"{d.parent.name}_{d.name}_{leaf}"
         for g in lattice_blocks(img):
-            for band in title_bands(img, g, False, GALE_FT.title_heights):
+            for band in title_bands(img, g, False, paper.title_heights):
                 reads = {}
                 for which in READERS:
                     path = CROPS / "titles" / f"{key}_{'_'.join(map(str, band))}.{reader_key(which)}.json"
-                    titles = GALE_FT.headings(ft_tolerant_lines(printed_lines(band_words(img, band, which, path)), want))[0]
-                    titles = [t for t in titles if abs(t[0] - want) <= GALE_FT.slack]
+                    lines = printed_lines(band_words(img, band, which, path))
+                    titles = paper.headings(ft_tolerant_lines(lines, want) if paper is GALE_FT else lines)[0]
+                    titles = [t for t in titles if abs(t[0] - want) <= paper.slack]
                     if titles:
                         reads[which] = titles[0]
                 votes = {}
