@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,7 +32,11 @@
    "clue": {
     "text": "Dance, having returned bag carrying jewel Again appoint nincompoop during period in control"
    },
-   "solution": "CSARDAS"
+   "solution": "CSARDAS",
+   "annotationWithheld": {
+    "why": "The feed runs two clues together: 'Dance, having returned bag carrying jewel' (rev SAC around SARD) and 'Again appoint nincompoop during period in control', which is 5-across's clue; mending it needs more than a misread",
+    "clue": "Dance, having returned bag carrying jewel Again appoint nincompoop during period in control"
+   }
   },
   {
    "number": 1,
@@ -43,7 +50,28 @@
     "text": "Occasional worker displaying lack of commitment",
     "enumeration": "6"
    },
-   "solution": "CASUAL"
+   "solution": "CASUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Occasional worker",
+      "at": 0,
+      "meaning": "someone employed only now and then"
+     },
+     {
+      "text": "displaying lack of commitment",
+      "at": 18,
+      "meaning": "a ... attitude is offhand and uncommitted"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word is both a noun for a temporary employee and an adjective for being offhand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -57,7 +85,58 @@
     "text": "Dawn's subtle emanation enveloping centre of port (8)",
     "enumeration": "6"
    },
-   "solution": "AURORA"
+   "solution": "AURORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dawn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enveloping",
+       "at": 24,
+       "note": "enveloping means wrapping round, so one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "subtle emanation",
+       "at": 7,
+       "gives": "AURA",
+       "note": "an aura is a subtle glow or atmosphere given off"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre of",
+         "at": 35,
+         "note": "centre of means the middle letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "port",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dawn's soft glow wrapping round a harbour.",
+     "walkthrough": "The middle letters of 'port' sit inside AURA.",
+     "definitionFit": "Aurora is the Latin word for the dawn, and the Roman goddess of it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -71,7 +150,66 @@
     "text": "Frumpish nature of daughter surrounded by drink in bed",
     "enumeration": "9"
    },
-   "solution": "DOWDINESS"
+   "solution": "DOWDINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frumpish nature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 48,
+       "note": "in means placed inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 51,
+       "gives": "DOSS",
+       "note": "doss is British slang for a bed or a sleep"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "surrounded by",
+         "at": 28,
+         "note": "surrounded by means enclosed, so one piece is put within the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 42,
+         "gives": "WINE",
+         "note": "wine is a drink"
+        },
+        {
+         "words": "daughter",
+         "at": 19,
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drowsy daughter, drink in hand, lying frumpily in bed.",
+     "walkthrough": "D goes inside WINE, and the result goes inside DOSS, British slang for a rough place to sleep.",
+     "definitionFit": "Dowdiness is the quality of being dull and unfashionable in dress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +223,40 @@
     "text": "Instrument used for listening to poe's chest, possibly?",
     "enumeration": "11"
    },
-   "solution": "STETHOSCOPE"
+   "solution": "STETHOSCOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument used for listening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 46,
+       "note": "possibly signals the letters could be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to poe's chest",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor listening to someone's chest.",
+     "walkthrough": "'possibly' rearranges TO POES CHEST; the apostrophe adds no letter here but the S does.",
+     "definitionFit": "A doctor's listening device for heart and lung sounds is a stethoscope."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -99,7 +270,11 @@
     "text": "Managing board member",
     "enumeration": "8"
    },
-   "solution": "REASSIGN"
+   "solution": "REASSIGN",
+   "annotationWithheld": {
+    "why": "Held clue 'Managing board member' is from a different (concise) puzzle; the real clue sits at the end of 1-across's text and cannot be moved there as an OCR misread",
+    "clue": "Managing board member"
+   }
   },
   {
    "number": 5,
@@ -113,7 +288,28 @@
     "text": "Not common like Ben Jonson, Jack Young thought",
     "enumeration": "4"
    },
-   "solution": "RARE"
+   "solution": "RARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not common",
+      "at": 0,
+      "meaning": "... means uncommon"
+     },
+     {
+      "text": "like Ben Jonson, Jack Young thought",
+      "at": 11,
+      "meaning": "Jonson's tomb in Westminster Abbey bears 'O ... Ben Jonson', cut at the cost of Jack Young"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word means uncommon, and is the epithet on Ben Jonson's gravestone, paid for by Jack Young."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -127,7 +323,11 @@
     "text": "Climb over river wave, having characteristics of",
     "enumeration": "11"
    },
-   "solution": "ARBORESCENT"
+   "solution": "ARBORESCENT",
+   "annotationWithheld": {
+    "why": "Held clue 'Climb over river wave, having characteristics of' is cut short: the wordplay (ASCENT around R BORE) works, but the definition lacks its object (a tree), a word too long to add as a misread",
+    "clue": "Climb over river wave, having characteristics of"
+   }
   },
   {
    "number": 7,
@@ -141,7 +341,57 @@
     "text": "Mad professor who abandoned south once, resistant to downfall",
     "enumeration": "11"
    },
-   "solution": "SHOWERPROOF"
+   "solution": "SHOWERPROOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "resistant to downfall",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mad",
+       "at": 0,
+       "note": "mad means crazy, so the letters go wild and rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "abandoned",
+         "at": 18,
+         "note": "abandoned means left behind, so a letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "professor who",
+         "at": 4
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eccentric professor who left the south long ago.",
+     "walkthrough": "One S is dropped from PROFESSOR WHO ('once' says just one), and 'Mad' rearranges the rest. 'downfall' here is rain.",
+     "definitionFit": "Showerproof cloth keeps out light rain, so it resists a fall of water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "downfall"
+    }
+   }
   },
   {
    "number": 8,
@@ -155,7 +405,59 @@
     "text": "On ship, I longed to see reformed religion",
     "enumeration": "9"
    },
-   "solution": "GODLINESS"
+   "solution": "GODLINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "religion",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "On",
+       "at": 0,
+       "note": "in a down clue, on means placed above, so one piece comes before the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reformed",
+         "at": 25,
+         "note": "reformed means formed again, so these letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I longed",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "ship",
+       "at": 3,
+       "gives": "SS",
+       "note": "SS stands for steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor aboard ship longs to find a reformed faith.",
+     "walkthrough": "'reformed' rearranges I LONGED into GODLINE, which sits on top of SS.",
+     "definitionFit": "Godliness is devout piety, the practice of religious faith."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "reformed"
+    }
+   }
   },
   {
    "number": 9,
@@ -169,7 +471,11 @@
     "text": "Channel port",
     "enumeration": "6"
    },
-   "solution": "GLOBES"
+   "solution": "GLOBES",
+   "annotationWithheld": {
+    "why": "Held clue 'Channel port' belongs to a different (concise) puzzle and cannot give GLOBES; the cryptic clue is missing",
+    "clue": "Channel port"
+   }
   },
   {
    "number": 10,
@@ -183,7 +489,58 @@
     "text": "Momentous event Luke initiated, as well as his predecessor",
     "enumeration": "8"
    },
-   "solution": "LANDMARK"
+   "solution": "LANDMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Momentous event",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initiated",
+         "at": 21,
+         "note": "initiated means begun, so the first letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Luke",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "as well as",
+       "at": 32,
+       "gives": "AND",
+       "note": "and means as well as"
+      },
+      {
+       "words": "his predecessor",
+       "at": 43,
+       "gives": "MARK",
+       "note": "Mark's gospel comes just before Luke's in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Luke began a historic event, and so did the gospel writer before him.",
+     "walkthrough": "In the New Testament the gospels run Matthew, Mark, Luke, John, so Mark comes before Luke.",
+     "definitionFit": "A landmark is a turning point or milestone in history."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "predecessor"
+    }
+   }
   },
   {
    "number": 11,
@@ -203,7 +560,42 @@
      }
     ]
    },
-   "solution": "BUTTONHOLESTITCH"
+   "solution": "BUTTONHOLESTITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loop of thread",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Detains",
+       "at": 0,
+       "gives": "BUTTONHOLES",
+       "note": "to buttonhole someone is to detain them in conversation"
+      },
+      {
+       "words": "small person",
+       "at": 8,
+       "gives": "TITCH",
+       "note": "titch is British slang for a small person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny person is stopped and made to sew a stitch.",
+     "walkthrough": "TITCH is a British nickname for someone small.",
+     "definitionFit": "A buttonhole stitch is a looped stitch that edges a buttonhole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Detains"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +615,50 @@
      }
     ]
    },
-   "solution": "SHAKEUP"
+   "solution": "SHAKEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jolt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in means placed inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 5,
+       "gives": "SUP",
+       "note": "to sup is to drink"
+      },
+      {
+       "words": "something fishy",
+       "at": 13,
+       "gives": "HAKE",
+       "note": "a hake is a fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drink with something suspicious in it gives a shock.",
+     "walkthrough": "'something fishy' sounds like suspicion but is just a fish.",
+     "definitionFit": "A shake-up is a sudden upheaval, a jolt to a system."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fishy"
+    }
+   }
   },
   {
    "number": 13,
@@ -243,7 +678,11 @@
      }
     ]
    },
-   "solution": "STRAWBERRYBLONDE"
+   "solution": "STRAWBERRYBLONDE",
+   "annotationWithheld": {
+    "why": "Held clue 'Long-running soap' is a concise clue for another answer (10,6) and cannot give STRAWBERRY BLONDE; the cryptic clue is missing",
+    "clue": "Long-running soap"
+   }
   },
   {
    "number": 14,
@@ -257,7 +696,11 @@
     "text": "Insect; dice game",
     "enumeration": "6"
    },
-   "solution": "ANATTA"
+   "solution": "ANATTA",
+   "annotationWithheld": {
+    "why": "Held clue 'Insect; dice game' belongs to a different puzzle and cannot give ANATTA; the cryptic clue is missing",
+    "clue": "Insect; dice game"
+   }
   },
   {
    "number": 15,
@@ -271,7 +714,49 @@
     "text": "Human dynamo is in Berlin following late part of play",
     "enumeration": "8"
    },
-   "solution": "ACTIVIST"
+   "solution": "ACTIVIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Human dynamo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 26,
+       "note": "following means coming after, so one piece is placed behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "late part of play",
+       "at": 36,
+       "gives": "ACTIV",
+       "note": "Act IV is near the end of a five-act play"
+      },
+      {
+       "words": "is in Berlin",
+       "at": 13,
+       "gives": "IST",
+       "note": "ist is German for is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An energetic person in Berlin after the fourth act of a play.",
+     "walkthrough": "IST follows ACT IV.",
+     "definitionFit": "An activist is an energetic campaigner for a cause, a person full of drive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dynamo"
+    }
+   }
   },
   {
    "number": 16,
@@ -285,7 +770,11 @@
     "text": "Indiscriminate slaughter",
     "enumeration": "8"
    },
-   "solution": "AIRTIGHT"
+   "solution": "AIRTIGHT",
+   "annotationWithheld": {
+    "why": "Held clue 'Indiscriminate slaughter' belongs to a different puzzle and cannot give AIRTIGHT; the cryptic clue is missing",
+    "clue": "Indiscriminate slaughter"
+   }
   },
   {
    "number": 17,
@@ -299,7 +788,11 @@
     "text": "Assistant",
     "enumeration": "4"
    },
-   "solution": "TREE"
+   "solution": "TREE",
+   "annotationWithheld": {
+    "why": "Held clue 'Assistant' belongs to a different puzzle and cannot give TREE; the cryptic clue is missing",
+    "clue": "Assistant"
+   }
   },
   {
    "number": 18,
@@ -313,7 +806,11 @@
     "text": "Preparedness",
     "enumeration": "9"
    },
-   "solution": "INCOMMODE"
+   "solution": "INCOMMODE",
+   "annotationWithheld": {
+    "why": "Held clue 'Preparedness' belongs to a different puzzle and cannot give INCOMMODE; the cryptic clue is missing",
+    "clue": "Preparedness"
+   }
   },
   {
    "number": 19,
@@ -327,7 +824,59 @@
     "text": "Romeo was one initially unsurpassed in Eisenstein's technique",
     "enumeration": "8"
    },
-   "solution": "MONTAGUE"
+   "solution": "MONTAGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Romeo was one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in means placed inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eisenstein's technique",
+       "at": 39,
+       "gives": "MONTAGE",
+       "note": "the Soviet director Sergei Eisenstein pioneered film montage"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 14,
+         "note": "initially means at the start, so the first letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unsurpassed",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A film critic praising Romeo as shot in Eisenstein's style.",
+     "walkthrough": "U from 'unsurpassed' goes inside MONTAGE.",
+     "definitionFit": "In Shakespeare, Romeo belongs to the Montague family, rivals of the Capulets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "technique"
+    }
+   }
   },
   {
    "number": 20,
@@ -341,7 +890,11 @@
     "text": "Sub-atomic particle",
     "enumeration": "8"
    },
-   "solution": "PENSIONS"
+   "solution": "PENSIONS",
+   "annotationWithheld": {
+    "why": "Held clue 'Sub-atomic particle' belongs to a different puzzle and cannot give PENSIONS; the cryptic clue is missing",
+    "clue": "Sub-atomic particle"
+   }
   },
   {
    "number": 21,
@@ -355,7 +908,11 @@
     "text": "Catcher of leaves",
     "enumeration": "11"
    },
-   "solution": "PREMIERSHIP"
+   "solution": "PREMIERSHIP",
+   "annotationWithheld": {
+    "why": "Held clue 'Catcher of leaves' belongs to a different puzzle and cannot give PREMIERSHIP; the cryptic clue is missing",
+    "clue": "Catcher of leaves"
+   }
   },
   {
    "number": 22,
@@ -370,7 +927,48 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "POPPADOM"
+   "solution": "POPPADOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spiced bread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two fathers",
+       "at": 13,
+       "gives": "POP",
+       "note": "pop is a word for father"
+      },
+      {
+       "words": "two fathers",
+       "at": 13,
+       "gives": "PA",
+       "note": "pa is another word for father"
+      },
+      {
+       "words": "monk",
+       "at": 39,
+       "gives": "DOM",
+       "note": "Dom is a title given to some monks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two fathers sitting a monk down to some spiced bread.",
+     "walkthrough": "'two fathers' gives two words, POP and PA.",
+     "definitionFit": "A poppadom is a thin, crisp, spiced Indian flatbread."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "placed"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,7 +988,61 @@
      }
     ]
    },
-   "solution": "GRANDFATHERCLOCK"
+   "solution": "GRANDFATHERCLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Striker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 21,
+       "note": "containing means holding inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "smashing",
+         "at": 8,
+         "gives": "GRAND",
+         "note": "grand and smashing both mean excellent"
+        },
+        {
+         "words": "mug",
+         "at": 17,
+         "gives": "CLOCK",
+         "note": "clock and mug are both slang for the face"
+        }
+       ]
+      },
+      {
+       "words": "pop",
+       "at": 32,
+       "gives": "FATHER",
+       "note": "pop is a word for father"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A footballer breaking a mug that holds a fizzy drink.",
+     "walkthrough": "'Striker' looks like a footballer, but it is a clock that strikes the hours.",
+     "definitionFit": "A tall pendulum clock chimes or strikes the hour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Striker"
+    }
+   }
   },
   {
    "number": 24,
@@ -410,7 +1062,11 @@
      }
     ]
    },
-   "solution": "ORRISROOT"
+   "solution": "ORRISROOT",
+   "annotationWithheld": {
+    "why": "Held clue 'Sudden clever idea' belongs to a different puzzle and cannot give ORRIS ROOT; the cryptic clue is missing",
+    "clue": "Sudden clever idea"
+   }
   },
   {
    "number": 25,
@@ -424,7 +1080,11 @@
     "text": "Source of annoyance",
     "enumeration": "8"
    },
-   "solution": "EGOISTIC"
+   "solution": "EGOISTIC",
+   "annotationWithheld": {
+    "why": "Held clue 'Source of annoyance' belongs to a different puzzle and cannot give EGOISTIC; the cryptic clue is missing",
+    "clue": "Source of annoyance"
+   }
   },
   {
    "number": 26,
@@ -438,7 +1098,11 @@
     "text": "Deep resonant sound",
     "enumeration": "4"
    },
-   "solution": "PLOT"
+   "solution": "PLOT",
+   "annotationWithheld": {
+    "why": "Held clue 'Deep resonant sound' belongs to a different puzzle and cannot give PLOT; the cryptic clue is missing",
+    "clue": "Deep resonant sound"
+   }
   },
   {
    "number": 27,
@@ -452,7 +1116,48 @@
     "text": "Vexatiously affected with prickling sensation when crossing railway",
     "enumeration": "8"
    },
-   "solution": "TRYINGLY"
+   "solution": "TRYINGLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vexatiously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "crossing",
+       "at": 51,
+       "note": "crossing means going across, so one piece straddles the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "affected with prickling sensation",
+       "at": 12,
+       "gives": "TINGLY",
+       "note": "tingly means prickling"
+      },
+      {
+       "words": "railway",
+       "at": 60,
+       "gives": "RY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with pins and needles while walking over a railway track.",
+     "walkthrough": "TINGLY straddles RY.",
+     "definitionFit": "Doing something in an annoying, testing way is doing it vexatiously."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crossing"
+    }
+   }
   },
   {
    "number": 28,
@@ -466,7 +1171,42 @@
     "text": "It shines up-river",
     "enumeration": "4"
    },
-   "solution": "NOVA"
+   "solution": "NOVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It shines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 10,
+       "note": "in a down clue, up means read from bottom to top, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 13,
+       "gives": "AVON",
+       "note": "the Avon is a British river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something gleaming further up the river.",
+     "walkthrough": "The Avon is a river in England, and 'up' turns it round in a down clue.",
+     "definitionFit": "A nova is a star that suddenly brightens, shining far more than usual."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -480,7 +1220,47 @@
     "text": "Unit for measuring very little girl with crew?",
     "enumeration": "11"
    },
-   "solution": "PENNYWEIGHT"
+   "solution": "PENNYWEIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unit for measuring very little",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "girl",
+       "at": 31,
+       "gives": "PENNY",
+       "note": "Penny is a girl's name"
+      },
+      {
+       "words": "with",
+       "at": 36,
+       "gives": "W"
+      },
+      {
+       "words": "crew",
+       "at": 41,
+       "gives": "EIGHT",
+       "note": "a rowing eight is a crew of eight oarsmen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about how to measure a tiny girl in a boat crew.",
+     "walkthrough": "'very little' seems to describe the girl, but it belongs to the definition: a tiny unit of weight.",
+     "definitionFit": "A pennyweight is a troy weight of 24 grains, a very small measure used for precious metals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crew"
+    }
+   }
   },
   {
    "number": 30,
@@ -494,7 +1274,48 @@
     "text": "Idle talk about new tug",
     "enumeration": "4"
    },
-   "solution": "YANK"
+   "solution": "YANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tug",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about means going round, so one piece encloses the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Idle talk",
+       "at": 0,
+       "gives": "YAK",
+       "note": "yak is chatter"
+      },
+      {
+       "words": "new",
+       "at": 16,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip about a new tugboat.",
+     "walkthrough": "YAK goes round N.",
+     "definitionFit": "To yank is to give a quick hard pull."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tug"
+    }
+   }
   },
   {
    "number": 31,
@@ -508,7 +1329,11 @@
     "text": "Atomic weapons site",
     "enumeration": "11"
    },
-   "solution": "FACETIOUSLY"
+   "solution": "FACETIOUSLY",
+   "annotationWithheld": {
+    "why": "Held clue 'Atomic weapons site' belongs to a different puzzle and cannot give FACETIOUSLY; the cryptic clue is missing",
+    "clue": "Atomic weapons site"
+   }
   },
   {
    "number": 32,
@@ -522,7 +1347,49 @@
     "text": "Shield quickly placed under vehicle",
     "enumeration": "8"
    },
-   "solution": "CARAPACE"
+   "solution": "CARAPACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shield",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "placed under",
+       "at": 15,
+       "note": "in a down clue, placed under means set below, so that piece comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 28,
+       "gives": "CAR",
+       "note": "a car is a vehicle"
+      },
+      {
+       "words": "quickly",
+       "at": 7,
+       "gives": "APACE",
+       "note": "apace means quickly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shield hastily put beneath a vehicle.",
+     "walkthrough": "APACE sits below CAR.",
+     "definitionFit": "A carapace is the hard upper shell of a turtle or crab, which protects it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shield"
+    }
+   }
   },
   {
    "number": 33,
@@ -536,7 +1403,11 @@
     "text": "Lettuce-based dish",
     "enumeration": "11"
    },
-   "solution": "DEFENCELESS"
+   "solution": "DEFENCELESS",
+   "annotationWithheld": {
+    "why": "Held clue 'Lettuce-based dish' belongs to a different puzzle and cannot give DEFENCELESS; the cryptic clue is missing",
+    "clue": "Lettuce-based dish"
+   }
   },
   {
    "number": 34,
@@ -550,7 +1421,33 @@
     "text": "Generally its participants make one cross",
     "enumeration": "8"
    },
-   "solution": "ELECTION"
+   "solution": "ELECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Generally its participants make one cross",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Generally its participants make one cross",
+       "at": 0,
+       "note": "'Generally' points to a general poll, in which voters each mark a cross on a ballot paper"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In a national vote, citizens mark their choice with an X."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 35,
@@ -570,7 +1467,60 @@
      }
     ]
    },
-   "solution": "STARCROSSED"
+   "solution": "STARCROSSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ill-fated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covered by",
+       "at": 16,
+       "note": "covered by means enclosed, so one piece sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "leading",
+         "at": 27,
+         "gives": "STAR",
+         "note": "star means principal or leading"
+        },
+        {
+         "words": "journalist",
+         "at": 35,
+         "gives": "ED",
+         "note": "ED is short for editor"
+        }
+       ]
+      },
+      {
+       "words": "trial",
+       "at": 10,
+       "gives": "CROSS",
+       "note": "a cross is a trial or affliction to bear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doomed court trial reported by a top journalist.",
+     "walkthrough": "'trial' suggests a court case, but here it is a burden to bear.",
+     "definitionFit": "Star-crossed means thwarted by fate, as Shakespeare called Romeo and Juliet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
+   }
   },
   {
    "number": 36,
@@ -585,7 +1535,43 @@
     "enumeration": "11",
     "countFrom": "grid"
    },
-   "solution": "CORPORATION"
+   "solution": "CORPORATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stomach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "NCO's",
+       "at": 8,
+       "gives": "CORP",
+       "note": "a corporal, abbreviated Corp, is a non-commissioned officer"
+      },
+      {
+       "words": "speech",
+       "at": 14,
+       "gives": "ORATION",
+       "note": "an oration is a formal speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A complaint about a corporal's address to the troops.",
+     "walkthrough": "'Stomach' looks like a verb (to put up with), but it is a noun: a large paunch.",
+     "definitionFit": "Corporation is an old humorous word for a big pot belly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Stomach"
+    }
+   }
   },
   {
    "number": 36,
@@ -599,7 +1585,41 @@
     "text": "Provide post? He made do with a mushroom",
     "enumeration": "11"
    },
-   "solution": "CATERPILLAR"
+   "solution": "CATERPILLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He made do with a mushroom",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Provide",
+       "at": 0,
+       "gives": "CATER",
+       "note": "to cater is to provide food"
+      },
+      {
+       "words": "post",
+       "at": 8,
+       "gives": "PILLAR",
+       "note": "a pillar is an upright post"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asking about supplying a post office box, and someone with only a mushroom.",
+     "walkthrough": "In Alice's Adventures in Wonderland, the hookah-smoking caterpillar sits on a mushroom.",
+     "definitionFit": "Lewis Carroll's larva character sits on top of a mushroom when Alice meets him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 37,
@@ -613,7 +1633,11 @@
     "text": "Producing bracing air in Australia, in oppressive surroundings",
     "enumeration": "11"
    },
-   "solution": "OZONIFEROUS"
+   "solution": "OZONIFEROUS",
+   "annotationWithheld": {
+    "why": "Held clue 'Producing bracing air in Australia, in oppressive surroundings': OZ + ONEROUS round IF fits, but no clue word gives IF; a word seems lost",
+    "clue": "Producing bracing air in Australia, in oppressive surroundings"
+   }
   },
   {
    "number": 38,
@@ -627,7 +1651,44 @@
     "text": "Traditional story girl read out with lisp?",
     "enumeration": "4"
    },
-   "solution": "MYTH"
+   "solution": "MYTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traditional story",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MYTH",
+     "indicators": [
+      {
+       "text": "read out with lisp",
+       "at": 23,
+       "note": "spoken with a lisp, an S comes out as TH, so the word is heard with that change"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 18,
+       "gives": "MISS",
+       "note": "miss is a word for a young girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child reading a fairy tale aloud with a lisp.",
+     "walkthrough": "Lisped, the word for a girl comes out as 'mith', which sounds like the legend word.",
+     "definitionFit": "A myth is an old traditional tale, often about gods or heroes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 39,
@@ -641,7 +1702,60 @@
     "text": "Antonio, for one, aimed to captivate Catholic hearts",
     "enumeration": "8"
    },
-   "solution": "MERCHANT"
+   "solution": "MERCHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Antonio, for one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to captivate",
+       "at": 24,
+       "note": "to captivate is to hold captive, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "aimed",
+       "at": 18,
+       "gives": "MEANT",
+       "note": "meant means intended or aimed"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Catholic",
+         "at": 37,
+         "gives": "RC",
+         "note": "RC is short for Roman Catholic"
+        },
+        {
+         "words": "hearts",
+         "at": 46,
+         "gives": "H",
+         "note": "H is the card-game abbreviation for hearts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Antonio set out to win over Catholic hearts.",
+     "walkthrough": "Antonio is the title character of Shakespeare's The Merchant of Venice.",
+     "definitionFit": "Shakespeare's Antonio is a trader of Venice, an example of the title occupation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hearts"
+    }
+   }
   },
   {
    "number": 40,
@@ -655,7 +1769,54 @@
     "text": "Judge our vehicle can go over crossroads",
     "enumeration": "9"
    },
-   "solution": "CARREFOUR"
+   "solution": "CARREFOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crossroads",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "can go over",
+       "at": 18,
+       "note": "in a down clue, going over means placed above, so that piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 10,
+       "gives": "CAR",
+       "note": "a car is a vehicle"
+      },
+      {
+       "words": "Judge",
+       "at": 0,
+       "gives": "REF",
+       "note": "a ref, short for referee, judges a game"
+      },
+      {
+       "words": "our",
+       "at": 6,
+       "gives": "OUR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge says our car can drive over the junction.",
+     "walkthrough": "CAR sits above REF and OUR; carrefour is the French word for a crossroads.",
+     "definitionFit": "Carrefour, borrowed from French, is a crossroads or public square."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Judge"
+    }
+   }
   },
   {
    "number": 41,
@@ -669,7 +1830,42 @@
     "text": "Established state's dialect",
     "enumeration": "9"
    },
-   "solution": "PROVENCAL"
+   "solution": "PROVENCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dialect",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Established",
+       "at": 0,
+       "gives": "PROVEN",
+       "note": "proven means established as true"
+      },
+      {
+       "words": "state",
+       "at": 12,
+       "gives": "CAL",
+       "note": "Cal is an abbreviation for California, a US state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark that a state's local speech is long established.",
+     "walkthrough": "The answer is the language of Provence, in southern France.",
+     "definitionFit": "Provencal is the Romance speech of Provence, a regional form of Occitan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 42,
@@ -683,7 +1879,67 @@
     "text": "Caught giving directions on degree course in jazz",
     "enumeration": "9"
    },
-   "solution": "ENTRAPPED"
+   "solution": "ENTRAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caught",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 25,
+       "note": "in a down clue, on means placed above, so that piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "directions",
+       "at": 14,
+       "gives": "EN",
+       "note": "E and N are the compass points east and north"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 42,
+         "note": "in means placed inside, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "jazz",
+         "at": 45,
+         "gives": "TRAD",
+         "note": "trad is traditional jazz"
+        },
+        {
+         "words": "degree course",
+         "at": 28,
+         "gives": "PPE",
+         "note": "PPE is Philosophy, Politics and Economics, an Oxford degree"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trapped while following directions on a jazz course.",
+     "walkthrough": "PPE goes inside TRAD, with E and N on top.",
+     "definitionFit": "Entrapped means caught in a trap, snared."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Caught"
+    }
+   }
   },
   {
    "number": 43,
@@ -698,7 +1954,59 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "NICOTIAN"
+   "solution": "NICOTIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of tobacco",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "defending",
+       "at": 21,
+       "note": "defending means guarding on all sides, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Northern Ireland",
+         "at": 0,
+         "gives": "NI"
+        },
+        {
+         "words": "man",
+         "at": 17,
+         "gives": "IAN",
+         "note": "Ian is a man's name"
+        }
+       ]
+      },
+      {
+       "words": "function",
+       "at": 31,
+       "gives": "COT",
+       "note": "cot is the cotangent, a trigonometric function"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Ulsterman standing up for tobacco.",
+     "walkthrough": "NI and IAN together go round COT.",
+     "definitionFit": "Nicotian means relating to tobacco, from the plant genus Nicotiana."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "function"
+    }
+   }
   },
   {
    "number": 44,
@@ -712,7 +2020,40 @@
     "text": "Primeval ostrich ripe for reconstruction",
     "enumeration": "11"
    },
-   "solution": "PREHISTORIC"
+   "solution": "PREHISTORIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Primeval",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for reconstruction",
+       "at": 22,
+       "note": "something set for reconstruction is to be rebuilt in a new form, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ostrich ripe",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ostrich ready to be rebuilt, like an ancient creature.",
+     "walkthrough": "'for reconstruction' rearranges OSTRICH RIPE.",
+     "definitionFit": "Prehistoric means from before written records, so extremely ancient."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 44,
@@ -727,7 +2068,59 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "POMFRET"
+   "solution": "POMFRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "feeding",
+       "at": 10,
+       "note": "feeding means going into, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "favourite",
+       "at": 18,
+       "gives": "PET",
+       "note": "a pet is a favourite"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Free",
+         "at": 0,
+         "note": "free means loose, so these letters are set loose and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "from",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Freshly free from feeding on a favourite fish.",
+     "walkthrough": "'Free' rearranges FROM into OMFR, which goes inside PET.",
+     "definitionFit": "The pomfret is a name for several edible sea fish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Free"
+    }
+   }
   },
   {
    "number": 45,
@@ -741,7 +2134,28 @@
     "text": "Cooking instructions once providing income",
     "enumeration": "8"
    },
-   "solution": "RECEIPTS"
+   "solution": "RECEIPTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cooking instructions once",
+      "at": 0,
+      "meaning": "receipt was an old word for a recipe"
+     },
+     {
+      "text": "income",
+      "at": 36,
+      "meaning": "the money taken in by a business"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word once meant a recipe for a dish, and today means sums of money received."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 46,
@@ -756,7 +2170,42 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "RADIAL"
+   "solution": "RADIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of rays",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Artist",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, an artist"
+      },
+      {
+       "words": "select a number",
+       "at": 14,
+       "gives": "DIAL",
+       "note": "to dial is to select a phone number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist picking a number of rays to paint.",
+     "walkthrough": "'a number of rays' looks like a phrase, but 'of rays' alone is the definition.",
+     "definitionFit": "Radial describes lines arranged like spokes or beams spreading from a centre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 47,
@@ -771,7 +2220,42 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "VENEER"
+   "solution": "VENEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "false front",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Anglican cleric",
+       "at": 0,
+       "gives": "VEN",
+       "note": "Ven, the Venerable, is the title of an Anglican archdeacon"
+      },
+      {
+       "words": "always",
+       "at": 16,
+       "gives": "EER",
+       "note": "e'er is a poetic form of ever"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman who always puts on a show.",
+     "walkthrough": "An archdeacon is styled the Venerable, abbreviated Ven.",
+     "definitionFit": "A veneer is a thin surface layer, so an outward show hiding what lies beneath."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 48,
@@ -785,7 +2269,59 @@
     "text": "Old woman on motorway kept to tiny gap",
     "enumeration": "9"
    },
-   "solution": "MICROTONE"
+   "solution": "MICROTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tiny gap",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "motorway",
+       "at": 13,
+       "gives": "MI",
+       "note": "M1 is Britain's main north-south motorway"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "kept",
+         "at": 22,
+         "note": "something kept is held inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Old woman",
+         "at": 0,
+         "gives": "CRONE",
+         "note": "a crone is an old woman"
+        },
+        {
+         "words": "to",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old woman driving on the motorway sticks to a narrow space.",
+     "walkthrough": "'on' puts the old woman after the motorway; M1 is the London to Leeds motorway in Britain.",
+     "definitionFit": "A microtone is a musical interval smaller than a semitone, a very small step in pitch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gap"
+    }
+   }
   },
   {
    "number": 49,
@@ -799,7 +2335,52 @@
     "text": "Roman poet — one vaguely \"influencing Dante initially",
     "enumeration": "4"
    },
-   "solution": "OVID"
+   "solution": "OVID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roman poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "initially",
+       "at": 44,
+       "note": "initially means at the start, so the opening letter of each word is taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 13
+      },
+      {
+       "words": "vaguely",
+       "at": 17
+      },
+      {
+       "words": "influencing",
+       "at": 26
+      },
+      {
+       "words": "Dante",
+       "at": 38
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman poet with a slight influence on Dante.",
+     "walkthrough": "The first letters of the four words before 'initially' spell it.",
+     "definitionFit": "Ovid was a Latin poet of Augustus's time, author of the Metamorphoses."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 50,
@@ -813,7 +2394,11 @@
     "text": "State was first to withdraw notes about conflict",
     "enumeration": "8"
    },
-   "solution": "DELAWARE"
+   "solution": "DELAWARE",
+   "annotationWithheld": {
+    "why": "Held clue 'State was first to withdraw notes about conflict': no parse found that accounts for every word (WAR inside notes gives LA-WAR-E, but DE and 'was first to withdraw' are unexplained)",
+    "clue": "State was first to withdraw notes about conflict"
+   }
   },
   {
    "number": 51,
@@ -828,7 +2413,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "STUN"
+   "solution": "STUN",
+   "annotationWithheld": {
+    "why": "Held clue 'Dumbfound acrobat finally' is cut short: STUN would be STUNT with acrobat's last letter removed, but the word for STUNT and the removal signal are missing",
+    "clue": "Dumbfound acrobat finally"
+   }
   },
   {
    "number": 52,
@@ -842,7 +2431,62 @@
     "text": "New recruit initiated in exercise by castle",
     "enumeration": "6"
    },
-   "solution": "ROOKIE"
+   "solution": "ROOKIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "New recruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 34,
+       "note": "by means beside, so one piece stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "castle",
+       "at": 37,
+       "gives": "ROOK",
+       "note": "in chess the castle is also called a rook"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initiated",
+         "at": 12,
+         "note": "initiated means started, so the first letter of each word is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 22
+        },
+        {
+         "words": "exercise",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recruit is drilled in exercises beside a castle.",
+     "walkthrough": "The rook stands first; then I and E, the first letters of 'in exercise'.",
+     "definitionFit": "A rookie is a newcomer or raw recruit, especially in the army or sport."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 53,
@@ -862,7 +2506,32 @@
      }
     ]
    },
-   "solution": "CONSOLATIONPRIZE"
+   "solution": "CONSOLATIONPRIZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One just failed to win this award",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One just failed to win this award",
+       "at": 0,
+       "note": "the whole clue describes the prize given to someone who narrowly missed winning"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A runner-up award goes to someone who came close but did not take first place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 54,
@@ -876,7 +2545,42 @@
     "text": "Attractive expression of thanks to top man",
     "enumeration": "6"
    },
-   "solution": "TAKING"
+   "solution": "TAKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attractive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "expression of thanks",
+       "at": 11,
+       "gives": "TA",
+       "note": "ta is British informal for thank you"
+      },
+      {
+       "words": "top man",
+       "at": 35,
+       "gives": "KING",
+       "note": "a king is the man at the top of a realm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Saying thank you to the boss is an appealing gesture.",
+     "walkthrough": "TA is everyday British slang for thanks.",
+     "definitionFit": "Taking as an adjective means charming or attractive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Attractive"
+    }
+   }
   },
   {
    "number": 55,
@@ -891,7 +2595,60 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "GRIDIRON"
+   "solution": "GRIDIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cooking utensil",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepts",
+         "at": 29,
+         "note": "to accept is to take in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "banking facility",
+         "at": 12,
+         "gives": "GIRO",
+         "note": "giro is a British bank-transfer system"
+        },
+        {
+         "words": "free",
+         "at": 37,
+         "gives": "RID",
+         "note": "to rid is to free"
+        }
+       ]
+      },
+      {
+       "words": "Knight",
+       "at": 0,
+       "gives": "N",
+       "note": "N is the chess abbreviation for knight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knight with a bank account takes in a free pan.",
+     "walkthrough": "The knight follows the giro; GIRO is a UK system for paying money straight into bank accounts.",
+     "definitionFit": "A gridiron is a metal grid for broiling food over a fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Knight"
+    }
+   }
   },
   {
    "number": 56,
@@ -905,7 +2662,58 @@
     "text": "Leather-worker's son and daughter visiting psychiatrist",
     "enumeration": "7"
    },
-   "solution": "SADDLER"
+   "solution": "SADDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leather-worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "son",
+       "at": 17,
+       "gives": "S"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "visiting",
+         "at": 34,
+         "note": "a visitor is inside the place visited, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "psychiatrist",
+         "at": 43,
+         "gives": "ADLER",
+         "note": "Alfred Adler was a famous Austrian psychiatrist"
+        },
+        {
+         "words": "daughter",
+         "at": 25,
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leather-worker's children go to see a psychiatrist.",
+     "walkthrough": "The son stands first; the daughter goes inside ADLER.",
+     "definitionFit": "A saddler makes and mends saddles and other leather goods for horses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "visiting"
+    }
+   }
   }
  ]
 }
