@@ -6403,6 +6403,54 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=Fa
     return out, bad
 
 
+#: ORDER_PLACED: the shortest clue words (letters and digits) two texts must share, one inside the other, to be the same clue.
+ORDER_PLACED_MIN = 6
+
+
+def order_placed(read, laid, fits, parse):
+    """The lights one_light_each may keep, besides `fits`: for each clue laid on two or more lights of one direction, the one
+    light the readings' own order puts it on. A list prints its clues in number order, so a reading that holds the clue's words
+    under a misread number ("1" for "7") still has it between its neighbours' numbers: the lights of the duplicate group
+    strictly between the nearest numbered clue before it and the nearest after it in that reading. When every reading
+    holding the words (two at least) names the same one light that way, and none a second, that light keeps the clue and the
+    others are filed blank as before. A group `fits` already settles is left to it."""
+    from fetch_puzzle import clue_words, duplicated_clues
+    entries = [{"number": int(lid.split("-")[0]), "direction": lid.split("-")[1], "clue": {"text": t}}
+               for lid, (t, _, _) in laid.items() if t]
+    placed = set()
+    for ids in duplicated_clues(entries, one_list=True):
+        if any(lid in fits for lid in ids):
+            continue
+        direction = ids[0].split("-")[1]
+        words = clue_words(laid[ids[0]][0])
+        if len(words) < ORDER_PLACED_MIN:
+            continue
+        votes = {}
+        for name, t in read.items():
+            parsed = parse(t)[0] if t.strip() else None
+            lst = (parsed or {}).get(direction) or []
+            for k, c in enumerate(lst):
+                mine = clue_words(c["text"])
+                if len(mine) < ORDER_PLACED_MIN or not (mine in words or words in mine):
+                    continue
+                def number(j):
+                    toks = lst[j]["tokens"]
+                    return next(iter(toks[0])) if len(toks) == 1 and len(toks[0]) == 1 and lst[j]["see"] is None else None
+                lo = next((number(j) for j in range(k - 1, -1, -1) if number(j) is not None), None)
+                hi = next((number(j) for j in range(k + 1, len(lst)) if number(j) is not None), None)
+                if lo is None or hi is None:
+                    break
+                inside = [lid for lid in ids if lo < int(lid.split("-")[0]) < hi]
+                if len(inside) == 1:
+                    votes.setdefault(inside[0], set()).add(name)
+                break
+        if len(votes) == 1:
+            lid, who = next(iter(votes.items()))
+            if len(who) >= 2:
+                placed.add(lid)
+    return placed
+
+
 # ------------------------------------------------------------ the puzzle
 
 def build(number, day, grid, how, laid, edition, leaf, series=SERIES, name=None, url=None, printed=None):
@@ -19576,7 +19624,7 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         # Each filed clue as the readings print it: its count's shape, each word's
         # capital, hyphen and spelling.
         laid, blank = ocr_clues.as_printed(texts, laid, blank, parse, lengths)
-        laid, blank = one_light_each(laid, blank, fits)
+        laid, blank = one_light_each(laid, blank, fits | order_placed(read, laid, fits, parse))
         # A clue read in ahead of another's, its count and all, is cut off it;
         # one no laid clue prints is left for bled() to refuse.
         laid = ocr_clues.runs_in_cut(laid)
