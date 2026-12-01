@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,29 @@
     "text": "Traffic jam broken? Or are we here for the night?",
     "enumeration": "8"
    },
-   "solution": "STOPOVER"
+   "solution": "STOPOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traffic jam broken?",
+      "at": 0,
+      "meaning": "read as two words, a stoppage that is finished, as when a jam clears"
+     },
+     {
+      "text": "are we here for the night?",
+      "at": 23,
+      "meaning": "a break in a journey where travellers stay overnight"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A traffic jam that has ended is a halt now finished, and a break in a journey spent somewhere overnight is the same compound noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +69,42 @@
     "text": "Drink the ruby and tawny in stays",
     "enumeration": "8"
    },
-   "solution": "SUPPORTS"
+   "solution": "SUPPORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stays",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "SUP",
+       "note": "to sup is to drink in sips"
+      },
+      {
+       "words": "the ruby and tawny",
+       "at": 6,
+       "gives": "PORTS",
+       "note": "ruby and tawny are the two main styles of fortified Portuguese wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker sips two kinds of port while wearing a corset.",
+     "walkthrough": "'stays' is a noun here: props or braces, not the verb of remaining.",
+     "definitionFit": "Stays are braces or props that hold something up, so they are synonyms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stays"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +118,28 @@
     "text": "Racing-boat project",
     "enumeration": "9"
    },
-   "solution": "OUTRIGGER"
+   "solution": "OUTRIGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racing-boat",
+      "at": 0,
+      "meaning": "a light racing craft with rowlocks on frames jutting beyond the sides"
+     },
+     {
+      "text": "project",
+      "at": 12,
+      "meaning": "a spar or frame that juts out from a boat's side"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The name covers both a light rowing boat built for racing and the beam that juts sideways from a hull to steady it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +153,40 @@
     "text": "In robes evidently a type acceptable to Caesar",
     "enumeration": "5"
    },
-   "solution": "OBESE"
+   "solution": "OBESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a type acceptable to Caesar",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "the letters sit inside the words that follow, running across the space between them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "robes evidently",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wearing a toga plainly marks out a Roman whom the emperor would welcome.",
+     "walkthrough": "In Shakespeare's Julius Caesar, Caesar says 'Let me have men about me that are fat', so a fat man is the type he trusts.",
+     "definitionFit": "Shakespeare's Caesar wants fat men around him, so a very fat person is his preferred type."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +200,34 @@
     "text": "Grave statement",
     "enumeration": "7"
    },
-   "solution": "EPITAPH"
+   "solution": "EPITAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grave statement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Grave statement",
+       "at": 0,
+       "note": "not a solemn announcement but words carved over a burial place"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Words inscribed on a tomb are literally a statement on a grave."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Grave"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +241,34 @@
     "text": "That's done it! And Di's in tears",
     "enumeration": "6"
    },
-   "solution": "SOLVED"
+   "solution": "SOLVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's done it! And Di's in tears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That's done it! And Di's in tears",
+       "at": 0,
+       "note": "the word means finished off, as a puzzle is; put Di's in front of it and the longer word means melted, as in tears"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The first sentence defines the word; the second shows that DI'S placed before it makes the familiar phrase for weeping helplessly.",
+     "definitionFit": "A puzzle that has been worked out is finished, so the cry on finishing it is that it has been worked out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +282,28 @@
     "text": "Error of deviationism",
     "enumeration": "9"
    },
-   "solution": "OBLIQUITY"
+   "solution": "OBLIQUITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Error",
+      "at": 0,
+      "meaning": "a moral or mental going astray"
+     },
+     {
+      "text": "deviationism",
+      "at": 9,
+      "meaning": "departure from a straight line or an accepted doctrine"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The noun means slanting away from straight, and figuratively moral wrongdoing or a departure from right conduct."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +317,49 @@
     "text": "Electrifying Italian moved to anger by M. Arouet",
     "enumeration": "5"
    },
-   "solution": "VOLTA"
+   "solution": "VOLTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Electrifying Italian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "moved",
+       "at": 21,
+       "note": "moved away means taken off, so these letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "M. Arouet",
+       "at": 39,
+       "gives": "VOLTAIRE",
+       "note": "Voltaire was the pen name of the French writer François-Marie Arouet"
+      },
+      {
+       "words": "anger",
+       "at": 30,
+       "gives": "IRE",
+       "note": "ire is a literary word for anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian physicist is driven to fury by a French writer.",
+     "walkthrough": "Taking IRE out of Voltaire leaves the name of Alessandro Volta, the Italian pioneer of electricity after whom the volt is named.",
+     "definitionFit": "Alessandro Volta invented the electric battery, so he is the Italian known for electricity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "moved"
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +373,41 @@
     "text": "Yes cod attracts ducks",
     "enumeration": "6"
    },
-   "solution": "DECOYS"
+   "solution": "DECOYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attracts",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ducks",
+       "at": 17,
+       "note": "to duck is to dodge and bob about, so these letters move into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yes cod",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish agrees that it lures wildfowl.",
+     "walkthrough": "'ducks' looks like the object of 'attracts' but is the anagram signal; 'attracts' is the definition, as a lure draws prey in.",
+     "definitionFit": "To lure someone in with a bait is to draw them in, which is what attracts means."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "ducks"
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +421,33 @@
     "text": "She was good to the Greeks",
     "enumeration": "6"
    },
-   "solution": "AGATHA"
+   "solution": "AGATHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She was good to the Greeks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She was good to the Greeks",
+       "at": 0,
+       "note": "a girl's name derived from the Greek word for good, agathos"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The woman's name comes from the Greek for good, so to a Greek it meant good."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -170,7 +461,34 @@
     "text": "China worker going slow ?",
     "enumeration": "9"
    },
-   "solution": "POTTERING"
+   "solution": "POTTERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "China worker going slow ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "China worker going slow ?",
+       "at": 0,
+       "note": "a craftsman in pottery, taken as working at his trade, gives a word for idling along slowly"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Moving about idly and unhurriedly is an informal verb sense that also reads as a craftsman in clay at work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "China"
+    }
+   }
   },
   {
    "number": 11,
@@ -184,7 +502,33 @@
     "text": "Time for the theatre",
     "enumeration": "5"
    },
-   "solution": "LILAC"
+   "solution": "LILAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time for the theatre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Time for the theatre",
+       "at": 0,
+       "note": "add Time after the flower's name and you have the title of a well-known 1922 operetta about Schubert"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The shrub's blossoming season names the stage operetta about Schubert, so 'time for the theatre' points to the flower."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Time"
+    }
+   }
   },
   {
    "number": 12,
@@ -198,7 +542,30 @@
     "text": "Think how 25 ac, might have apostrophized his fixation",
     "enumeration": "5"
    },
-   "solution": "OPINE"
+   "solution": "OPINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Think",
+      "at": 0,
+      "meaning": "to hold or voice a view"
+     },
+     {
+      "text": "how 25 ac, might have apostrophized his fixation",
+      "at": 6,
+      "meaning": "the spirit of 25 across was imprisoned in a cloven tree for twelve years and might have addressed it with an 'O'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In The Tempest the witch Sycorax shut the spirit in a cloven pine; addressing that tree in poetic style ('O ...!') spells the answer.",
+     "definitionFit": "Holding or voicing an opinion is the plain verb sense; the exclamation to a conifer is a pun on the spirit's prison."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -212,7 +579,33 @@
     "text": "Not of course the modern novel",
     "enumeration": "9"
    },
-   "solution": "ANTIQUARY"
+   "solution": "ANTIQUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not of course the modern novel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not of course the modern novel",
+       "at": 0,
+       "note": "a collector of old things is the opposite of modern, and it is also the title of a novel by Walter Scott"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A student or collector of old relics is the reverse of anything modern, and Scott's 1816 novel bears that title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 14,
@@ -226,7 +619,41 @@
     "text": "His grit is quite ferocious",
     "enumeration": "7"
    },
-   "solution": "TIGRISH"
+   "solution": "TIGRISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His grit is quite ferocious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ferocious",
+       "at": 18,
+       "note": "something ferocious is wild and violent, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "His grit",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man's courage amounts to plain savagery.",
+     "walkthrough": "The whole clue defines and builds the answer: HISGRIT rearranged, signalled by 'ferocious', gives a word for being like a tiger, which is ferocious.",
+     "definitionFit": "Being like a big striped cat means fierce and savage, which is what ferocious describes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -240,7 +667,40 @@
     "text": "The other way round in translation",
     "enumeration": "9"
    },
-   "solution": "INVERSION"
+   "solution": "INVERSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The other way round",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 20,
+       "gives": "IN"
+      },
+      {
+       "words": "translation",
+       "at": 23,
+       "gives": "VERSION",
+       "note": "a version is a rendering of a text into another language"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something comes out back to front when put into another language.",
+     "definitionFit": "Turning something upside down or back to front is putting it the other way round."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "translation"
+    }
+   }
   },
   {
    "number": 16,
@@ -254,7 +714,41 @@
     "text": "Baba junior has a girl",
     "enumeration": "6"
    },
-   "solution": "ALISON"
+   "solution": "ALISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a girl",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Baba",
+       "at": 0,
+       "gives": "ALI",
+       "note": "Ali Baba is the woodcutter of the Arabian Nights tale, so Baba stands for his first name"
+      },
+      {
+       "words": "junior",
+       "at": 5,
+       "gives": "SON",
+       "note": "a junior member of a family is a son"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The younger Baba has a daughter.",
+     "walkthrough": "'Baba' gives ALI by completing the name Ali Baba.",
+     "definitionFit": "The answer is a female first name, so it is a girl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -268,7 +762,42 @@
     "text": "Son, a Tibet mule is like this",
     "enumeration": "9"
    },
-   "solution": "OBSTINATE"
+   "solution": "OBSTINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Son, a Tibet mule is like this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mule",
+       "at": 13,
+       "note": "a mule is a hybrid, a mixture, so these letters are mixed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Son, a Tibet",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A young man and a Tibetan mule share a stubborn streak.",
+     "walkthrough": "The whole clue defines and builds the answer: SONATIBET mixed, signalled by 'mule', gives the quality mules are famous for.",
+     "definitionFit": "Mules are proverbially stubborn, so a mule is headstrong and unyielding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mule"
+    }
+   }
   },
   {
    "number": 18,
@@ -282,7 +811,42 @@
     "text": "Song — books for curers with a silent piano",
     "enumeration": "8"
    },
-   "solution": "PSALTERS"
+   "solution": "PSALTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song — books",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "piano",
+       "at": 38,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, softly"
+      },
+      {
+       "words": "curers",
+       "at": 17,
+       "gives": "SALTERS",
+       "note": "a salter is someone who cures meat or fish with salt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hymnals are meant for those who preserve food, with a quiet piano accompaniment.",
+     "walkthrough": "'silent' notes that the P is not sounded in the answer.",
+     "definitionFit": "Books of the Psalms set out for singing are books of sacred songs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "curers"
+    }
+   }
   },
   {
    "number": 19,
@@ -296,7 +860,28 @@
     "text": "Something for the fireside? How right!",
     "enumeration": "6"
    },
-   "solution": "TRIVET"
+   "solution": "TRIVET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something for the fireside?",
+      "at": 0,
+      "meaning": "a three-legged stand for a kettle or pot by the hearth"
+     },
+     {
+      "text": "How right!",
+      "at": 28,
+      "meaning": "from the idiom 'as right as a ...', meaning perfectly fine"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A metal stand set by the hearth for pots, and the stock simile 'right as a ...' meaning in perfect order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -310,7 +895,32 @@
     "text": "Philosopher of Miletus",
     "enumeration": "6"
    },
-   "solution": "THALES"
+   "solution": "THALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philosopher of Miletus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Philosopher of Miletus",
+       "at": 0,
+       "note": "the earliest Greek philosopher, from the Ionian city of Miletus, who held that everything is made of water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The sixth-century BC thinker from Miletus is traditionally called the first Greek philosopher."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -324,7 +934,32 @@
     "text": "Arnold's companion to the Signal- Elm",
     "enumeration": "7"
    },
-   "solution": "THYRSIS"
+   "solution": "THYRSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arnold's companion to the Signal- Elm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arnold's companion to the Signal- Elm",
+       "at": 0,
+       "note": "Matthew Arnold's elegy for his friend Clough gives Clough a shepherd's name and centres on a lone elm tree on a hill near Oxford"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Arnold's 1865 pastoral elegy names the dead friend with a classical shepherd's name, the poem in which the 'signal-elm' stands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -338,7 +973,33 @@
     "text": "How he raises the elbow!",
     "enumeration": "7"
    },
-   "solution": "TOSSPOT"
+   "solution": "TOSSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How he raises the elbow!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How he raises the elbow!",
+       "at": 0,
+       "note": "raising the elbow is lifting a glass; the drunkard throws his tankard back, the two words of the answer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An old word for a habitual drunkard, one who keeps lifting his drinking vessel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -352,7 +1013,34 @@
     "text": "Land of white elephants?",
     "enumeration": "6"
    },
-   "solution": "CUMBER"
+   "solution": "CUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land of white elephants?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Land of white elephants?",
+       "at": 0,
+       "note": "white elephants are burdens, and the word for a burden followed by Land makes an English county"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Cumberland was a county of north-west England; a white elephant is a costly, useless possession, an encumbrance.",
+     "definitionFit": "A white elephant is a burdensome possession, so it is a hindrance or encumbrance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -366,7 +1054,30 @@
     "text": "Did not even satisfy the examiner in a way of driving?",
     "enumeration": "9"
    },
-   "solution": "UNDERPASS"
+   "solution": "UNDERPASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did not even satisfy the examiner",
+      "at": 0,
+      "meaning": "read as two words, below a pass mark"
+     },
+     {
+      "text": "a way of driving?",
+      "at": 37,
+      "meaning": "a road passing beneath another road or railway"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Falling short of the pass mark is being beneath a pass, and a road tunnelling beneath another is that compound noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "driving"
+    }
+   }
   },
   {
    "number": 24,
@@ -380,7 +1091,34 @@
     "text": "Canvasser of disinflation?",
     "enumeration": "5"
    },
-   "solution": "DEGAS"
+   "solution": "DEGAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canvasser of disinflation?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Canvasser of disinflation?",
+       "at": 0,
+       "note": "a canvasser is a painter on canvas, and letting the air out of something is to remove its gas"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The French painter of ballet dancers worked on canvas, and his name read as a verb means let the air out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Canvasser"
+    }
+   }
   },
   {
    "number": 25,
@@ -394,7 +1132,11 @@
     "text": "I hearten the mad Lear in the tempest",
     "enumeration": "5"
    },
-   "solution": "ARIEL"
+   "solution": "ARIEL",
+   "annotationWithheld": {
+    "why": "Clue as held 'I hearten the mad Lear in the tempest': I + LEAR rearranged gives the Tempest spirit, but no reading accounts for 'hearten the', so the clue may be garbled in the OCR",
+    "clue": "I hearten the mad Lear in the tempest"
+   }
   },
   {
    "number": 25,
@@ -408,7 +1150,32 @@
     "text": "His swansong brought a dolphin alongside",
     "enumeration": "5"
    },
-   "solution": "ARION"
+   "solution": "ARION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His swansong brought a dolphin alongside",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His swansong brought a dolphin alongside",
+       "at": 0,
+       "note": "the Greek poet, about to be thrown overboard by sailors, sang a last song and a dolphin carried him to shore"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Herodotus the singer from Lesbos, robbed at sea, sang one final song and was rescued by a dolphin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -428,7 +1195,42 @@
      }
     ]
    },
-   "solution": "BAGSI"
+   "solution": "BAGSI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clamant youthful claimant",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pants",
+       "at": 0,
+       "gives": "BAGS",
+       "note": "bags is old slang for trousers"
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child's trousers make one loud demand.",
+     "walkthrough": "The answer is the British schoolchild's cry claiming first right to something, as in 'Bags I the front seat!'",
+     "definitionFit": "British children shout this phrase to stake a claim, so it is a noisy young person's claim."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pants"
+    }
+   }
   },
   {
    "number": 27,
@@ -442,7 +1244,82 @@
     "text": "One long-playing record turning beside a jazz-fiend. Throw them in the river! Clarify that",
     "enumeration": "9"
    },
-   "solution": "EXPLICATE"
+   "solution": "EXPLICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clarify",
+      "at": 78
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Throw them in",
+       "at": 53,
+       "note": "the pieces gathered so far are dropped into what follows, so they sit within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 67,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, a common crossword river"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "turning",
+           "at": 24,
+           "note": "turning round means facing the other way, so these letters are read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "op": "charade",
+           "parts": [
+            {
+             "words": "One",
+             "at": 0,
+             "gives": "I",
+             "note": "I is the Roman numeral for one"
+            },
+            {
+             "words": "long-playing record",
+             "at": 4,
+             "gives": "LP",
+             "note": "LP is the abbreviation for a long-playing record"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "words": "jazz-fiend",
+         "at": 41,
+         "gives": "CAT",
+         "note": "a cat is old slang for a jazz enthusiast"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long rambling instruction about records and a jazz fan, ending in an order to explain.",
+     "walkthrough": "The clue is one long instruction: 'turning' reads the record letters backwards (PLI), and 'Throw them in' drops everything built so far into the river. A cat was 1950s slang for a jazz fan.",
+     "definitionFit": "To explain in detail is to make a point clear, the plain sense of the verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -456,7 +1333,45 @@
     "text": "Right, then I am to contribute to the concert we are getting up",
     "enumeration": "6"
    },
-   "solution": "RISING"
+   "solution": "RISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "getting up",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "R"
+      },
+      {
+       "words": "I",
+       "at": 12,
+       "gives": "I"
+      },
+      {
+       "words": "contribute to the concert",
+       "at": 20,
+       "gives": "SING",
+       "note": "a performer adds to a concert by singing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone announces they will sing at the concert while the audience stands.",
+     "definitionFit": "Standing up from bed or a seat is the same as climbing to one's feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "concert"
+    }
+   }
   },
   {
    "number": 29,
@@ -470,7 +1385,33 @@
     "text": "They hardly cause a sensation though, do they ?",
     "enumeration": "8"
    },
-   "solution": "STUNNERS"
+   "solution": "STUNNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They hardly cause a sensation though, do they ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They hardly cause a sensation though, do they ?",
+       "at": 0,
+       "note": "a knockout beauty is a sensation, yet a blow that knocks you out leaves you feeling nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Striking beauties cause a stir, while blows that daze someone leave them senseless, the two senses of the noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
