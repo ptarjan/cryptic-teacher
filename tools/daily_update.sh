@@ -768,6 +768,16 @@ unit_annotate() {  # id [solve]
 # answers it hunting for a clue to fix that nobody reported.
 unit_reports() {
   local bad_hints attempted fixlog fix_task fix_sid sess=()
+  # The queue is read with a vault-held Cloudflare token (tools/kv.py), and
+  # the vault answers only a room's own session: a scheduled tick holds no
+  # room token, so it hands the unit to #cryptic-crosswords, whose session
+  # runs this same unit with its token in the environment.
+  if [ -z "${HOUSEHOLD_ROOM_TOKEN:-}" ] && [ -x "${HOUSEHOLD_WAKE:-/home/household/github/household/tools/wake.sh}" ]; then
+    "${HOUSEHOLD_WAKE:-/home/household/github/household/tools/wake.sh}" -c cryptic-crosswords \
+      "Bad-hint queue check due (the tick has no vault token): run 'setsid tools/daily_update.sh unit reports' in cryptic-teacher in the background. It alerts on its own if reports remain or the read fails; report only then." ||
+      alert "the bad-hint queue check could not wake #cryptic-crosswords to read the queue, so reports may be arriving unseen."
+    return 0
+  fi
   if bad_hints=$(python3 tools/reports.py --since 14 2>&1); then
     case "$bad_hints" in
       "no bad-hint reports"*|"") ;;
