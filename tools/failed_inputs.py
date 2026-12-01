@@ -80,6 +80,9 @@ TRANSIENT = re.compile(
     r"Connection error|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|fetch failed|"
     r"Request timed out|network|safeguards flagged", re.IGNORECASE)
 
+# The machine's, never the puzzle's: downloads.MediaMissing / the old import-time exit.
+MEDIA_DOWN = re.compile(r"\.on-media-disk is missing|media disk is not mounted", re.IGNORECASE)
+
 
 # Entry fields that are the puzzle and not our work on it, after the entry's id.
 # Annotations are left out because a failed run can leave half of one on disk.
@@ -364,6 +367,9 @@ def skipped(data, kind):
 
 
 def cmd_record(args):
+    if MEDIA_DOWN.search(args.reason or ""):   # even --judged: no media disk says nothing about the puzzle
+        print(f"not recording {args.id}: the media disk is missing, it stays due")
+        sys.exit(3)
     if not args.judged and TRANSIENT.search(args.reason or ""):
         print(f"not recording {args.id}: that failure was ours or the "
               "network's, not the item's — it retries next run")
