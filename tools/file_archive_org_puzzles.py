@@ -6451,6 +6451,8 @@ def scan_anywhere(d):
     found = ft_tolerant_titled(d, found)
     # Still none on a Gale FT page: the day before's solution heading in its cached whole-page reads (FT_SOL_LOOKED).
     found = ft_sol_titled(d, found)
+    # Still none on a Gale FT page: the title bands round each ruled lattice block, through ft_tolerant_lines (FT_LATTICE_READ).
+    found = ft_lattice_titled(d, found)
     # Read whole and no title found (grid_first_scan reads such a page whole): a GF_TITLE rescan is done.
     if not found.get("failed") and not any(not p.get("fromSolutions") for p in found["puzzles"]):
         found = {**found, WHOLE_UNTITLED: True}
@@ -7875,6 +7877,114 @@ def ft_sol_titled(d, found):
         return {**stamped, "puzzles": [{"number": agreed[0], "leaf": leaf, "box": centred(top, FT_GRID_SPAN),
                                         "titleReadBy": ["solution"]}],
                 "solutions": [s for s in found.get("solutions") or () if s["number"] != agreed[0]]}
+    return stamped
+
+
+#: FT_LATTICE: a Gale FT page printing its crossword as a small block among full newspaper columns (a Saturday's prize puzzle: 1984-09-08,
+#: the grid 21% of the page's width, TV listings beside it, an article over it) whose grid's ink the print round it joins, so grids_on finds
+#: no grid-shaped patch there (or finds the grid and the title's number line is misread: "PUZZLE No.S.512"), and locate_grid takes the
+#: ink under the title for no grid ("the ink under the title is 372x110, not a grid"). The page's own evidence stands for the grid: a
+#: block of RULED LINES (rules a cell long or more, no text: the opening of the ink by a line a cell long, LATTICE_RULE at SCAN_WIDTH),
+#: its gaps mended (LATTICE_JOIN: scan breaks in a rule), whose bounding box is a grid's shape (squared) a share LATTICE_SHARE of the
+#: page's width and shows a crossword's lattice (box_lattice).
+FT_LATTICE_READ = "ftLatticeRead"
+LATTICE_RULE = 36
+LATTICE_JOIN = (5, 11, 21, 31)
+LATTICE_SHARE = (0.08, 0.4)
+
+
+def lattice_blocks(img):
+    """[box] of each block of ruled lines on page `img` that is a crossword's lattice: a square (squared) a share LATTICE_SHARE of the
+    page's width, boxed at its rules' own ink. Each dilation of LATTICE_JOIN (at SCAN_WIDTH, the page's scale) joins the rules' broken
+    pieces; a block found at a smaller dilation stands once (a later one overlapping it is its looser box). Top-left first."""
+    import numpy as np
+    cv2 = ocr_clues.capped_cv2()
+    s = img.width / SCAN_WIDTH
+    gray = np.asarray(img.convert("L"), dtype=np.uint8)
+    ink = (gray < trove_grid.otsu(gray[::4, ::4])).astype(np.uint8)
+    rule = max(20, int(round(LATTICE_RULE * s)))
+    rules = cv2.morphologyEx(ink, cv2.MORPH_OPEN, np.ones((1, rule), np.uint8)) \
+        | cv2.morphologyEx(ink, cv2.MORPH_OPEN, np.ones((rule, 1), np.uint8))
+    out, tried = [], set()
+    for join in LATTICE_JOIN:
+        k = int(round(join * s)) | 1
+        n, lab, stats, _ = cv2.connectedComponentsWithStats(cv2.dilate(rules, np.ones((k, k), np.uint8)), connectivity=8)
+        for i, (x, y, w, h, _) in enumerate(stats.tolist()):
+            if i == 0 or not squared(w, h) or not LATTICE_SHARE[0] * img.width <= w <= LATTICE_SHARE[1] * img.width:
+                continue
+            if any(min(x + w, b[2]) - max(x, b[0]) > 0.5 * w and min(y + h, b[3]) - max(y, b[1]) > 0.5 * h for b in out):
+                continue
+            ys, xs = np.nonzero(rules[y:y + h, x:x + w] & (lab[y:y + h, x:x + w] == i))
+            if not len(xs):
+                continue
+            box = (x + int(xs.min()), y + int(ys.min()), x + int(xs.max()) + 1, y + int(ys.max()) + 1)
+            if box in tried:
+                continue
+            tried.add(box)
+            if squared(box[2] - box[0], box[3] - box[1]) and box_lattice(img, box):
+                out.append(box)
+    return sorted(out, key=lambda b: (b[1], b[0]))
+
+
+def lattice_near_title(img, title):
+    """(box, side) of the lattice block (lattice_blocks) standing where locate_grid looks for the grid of `title`: its centre in the
+    crop of each side in turn (under the title, over it, left of it, right of it, locate_grid's crops), the nearest to the title on
+    the first side holding one; None where there is none."""
+    x0, y0, x1, y1 = title
+    w = x1 - x0
+    span = int(1.3 * w) + 80
+    cx = (x0 + x1) / 2
+    blocks = lattice_blocks(img)
+    tries = (("below", (x0 - 120, y1 - TITLE_OVERLAP, x1 + 120, y1 + span), lambda g: g[1] - y1),
+             ("above", (x0 - 120, y0 - span, x1 + 120, y0 + ABOVE_GAP), lambda g: y0 - g[3]),
+             ("left", (x0 - span, y0 - 80, cx, y0 + span), lambda g: cx - g[2]),
+             ("right", (cx, y0 - 80, x1 + span, y0 + span), lambda g: g[0] - cx))
+    for side, (a, b, c, e), gap in tries:
+        held = [g for g in blocks if a <= (g[0] + g[2]) / 2 <= c and b <= (g[1] + g[3]) / 2 <= e]
+        if held:
+            return min(held, key=lambda g: abs(gap(g))), side
+    return None
+
+
+def ft_lattice_titled(d, found):
+    """Scan `found` of edition directory `d` with its puzzle titled by the title bands over, under and left of each lattice block
+    (lattice_blocks; title_bands, as ocr_titles reads round a grid grids_on found) read through ft_tolerant_lines, where it is a
+    Gale FT page with no title read and no failure, stamped FT_LATTICE_READ. As ocr_titles, the title stands when at least half of
+    READERS read the same number in one band and it is within the paper's slack of the date's. Outside scan(), whose key a change
+    here would move: it titles only pages scan() titled none on."""
+    if found.get("failed") or any(not p.get("fromSolutions") for p in found.get("puzzles") or ()) \
+            or paper_of(d) is not GALE_FT:
+        return found
+    try:
+        day = datetime.date.fromisoformat(found["date"])
+        leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())
+                         if (d / f"leaf_{p['leaf']:04d}.jpg").exists()})
+    except (OSError, ValueError, KeyError, TypeError):
+        return found
+    stamped = {**found, FT_LATTICE_READ: True}
+    want = GALE_FT.expected(day)
+    for leaf in leaves:
+        img = page(d, leaf)
+        key = f"{d.parent.name}_{d.name}_{leaf}"
+        for g in lattice_blocks(img):
+            for band in title_bands(img, g, False, GALE_FT.title_heights):
+                reads = {}
+                for which in READERS:
+                    path = CROPS / "titles" / f"{key}_{'_'.join(map(str, band))}.{reader_key(which)}.json"
+                    titles = GALE_FT.headings(ft_tolerant_lines(printed_lines(band_words(img, band, which, path)), want))[0]
+                    titles = [t for t in titles if abs(t[0] - want) <= GALE_FT.slack]
+                    if titles:
+                        reads[which] = titles[0]
+                votes = {}
+                for which, (n, _, _) in reads.items():
+                    votes.setdefault(n, []).append(which)
+                if votes:
+                    n = min(votes, key=lambda n: (-len(votes[n]), abs(n - want)))
+                    if len(votes[n]) >= len(READERS) / 2:
+                        _, box, setter = reads[votes[n][0]]
+                        return {**stamped, "puzzles": [{"number": n, "leaf": leaf, "box": box, "titleReadBy": votes[n],
+                                                        **({"setterRead": setter} if setter else {})}],
+                                "solutions": [s for s in found.get("solutions") or () if s["number"] != n]}
     return stamped
 
 
@@ -17976,9 +18086,14 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
             # LATTICE_HOLD: only a page refused here, so no page that reads is moved.
             held = lattice_holding(img, gbox) if near is None and paper.key == "galetelegraph" and paper.clues_above \
                 and side == "below" else None
-            if near is None and held is None:
+            # FT_LATTICE: only a page refused here, so no page that reads is moved: the ruled lattice block beside the title.
+            ruled = lattice_near_title(img, hit["box"]) if near is None and held is None and paper.key == "galeft" else None
+            if near is None and held is None and ruled is None:
                 return refuse(verdict, "not-a-grid", f"the ink under the title is {gw}x{gh}, not a grid"), None
-            if near is None:
+            if ruled is not None:
+                gbox, side = ruled
+                verdict["gridBox"] = "a ruled lattice block beside its title"
+            elif near is None:
                 gbox = held
                 verdict["gridBox"] = "under its clues, the larger lattice grid holding the ink"
             else:
