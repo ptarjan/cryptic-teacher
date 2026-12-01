@@ -108,6 +108,7 @@ import itertools
 import importlib
 import importlib.util
 import json
+import math
 import os
 import re
 import shlex
@@ -425,11 +426,38 @@ def run_unit(unit, cache, puzzles, reread):
                        also=unit.get("batch") or ())
 
 
+#: A unit ends itself at SELF_KILL_FACTOR x the limit its queue kills it at (spec["limit"]), the queue's own
+#: kill coming first: the queue is busy planning, or gone (12-01: seven units ran 1h45-2h30 unsupervised).
+SELF_KILL_FACTOR = 1.25
+
+
+def self_deadline(limit):
+    """In a unit's process: end it with SIGXCPU (the queue's reap notes that as an overrun) once it has run
+    SELF_KILL_FACTOR x `limit` s of wall time (a watchdog thread) or of CPU (RLIMIT_CPU). No parent-death
+    signal: units outlive a queue's re-exec and are adopted by the next."""
+    if not limit:
+        return
+    end = math.ceil(limit * SELF_KILL_FACTOR)
+    try:
+        import resource
+        resource.setrlimit(resource.RLIMIT_CPU, (end, end + 60))
+    except (ImportError, ValueError, OSError):
+        pass
+
+    def watch():
+        time.sleep(end)
+        os.kill(os.getpid(), signal.SIGXCPU)
+        time.sleep(30)
+        os.kill(os.getpid(), signal.SIGKILL)
+    threading.Thread(target=watch, daemon=True).start()
+
+
 def unit_main(spec):
     """In the unit's own process: run `spec` (CT_EDITION_UNIT: the unit and
     the queue's cache, puzzles and reread) and return its exit status
     (EXITS; 1 for an error, logged)."""
     import scan_queue
+    self_deadline(spec.get("limit"))
     unit = spec["unit"]
     return unit_status(unit, lambda: run_unit(unit, Path(spec["cache"]), spec["puzzles"] and Path(spec["puzzles"]),
                                               scan_queue.when(spec["reread"])))
@@ -4378,7 +4406,7 @@ class _Children:
             self.first.append({"kind": "scan", "paper": unit["paper"], "rel": unit["rel"], "rank": unit["rank"],
                           "reason": "its read's own scan is stale or missing"})
             return False
-        env = {**os.environ, "CT_EDITION_UNIT": json.dumps({**self.spec, "unit": unit, **({"brief": made} if made else {})}),
+        env = {**os.environ, "CT_EDITION_UNIT": json.dumps({**self.spec, "unit": unit, "limit": self.limit_of(unit), **({"brief": made} if made else {})}),
                # setproctitle then keeps /proc/<pid>/environ (the title fits
                # in its argv), so the room tag the bridge's watchdog reads stays.
                "SPT_NOENV": "1"}
@@ -4426,6 +4454,9 @@ class _Children:
             unit, t0 = self.running.pop(pid) if pid in self.running else self.adopted.pop(pid)
             self.ended(unit, t0)
             rc = os.waitstatus_to_exitcode(status)
+            if rc == -signal.SIGXCPU:  # the unit's own deadline (self_deadline): an overrun kill all the same
+                log(f"{unit['kind']} {unit['rel']}{batch_note(unit)} ended itself past its deadline (SIGXCPU)")
+                self.note_overrun(pid, unit)
             # TERMed or KILLed for a game (yield_stop): left for the next run, never a failure.
             parked = pid in self.yield_termed and rc in (-signal.SIGTERM, -signal.SIGKILL, 128 + signal.SIGTERM)
             self.yield_termed.discard(pid)
@@ -4529,18 +4560,25 @@ class _Children:
                     self.finished[k] = self.finished[key_of(unit)]
                 log(f"end {unit['kind']} {unit['rel']}: ended (taken over) in {time.monotonic() - t0:.0f}s")
 
+    def limit_of(self, unit):
+        """Seconds `unit` may run before the queue kills it."""
+        return (FETCHERS[unit["paper"]]["seconds"] if unit["kind"] == "fetch" else
+                LISTENER_SECONDS if unit["paper"] == "listener" else
+                unit_limit(unit, self.read_seconds) if unit["kind"] == "read" else self.scan_seconds)
+
+    def note_overrun(self, pid, unit):
+        if unit["kind"] in ("read", "scan") and unit["paper"] != "listener" and pid not in self.overrun_pids:
+            # (noted once a kill; read again first, so another queue's notes are kept)
+            self.overrun_pids.add(pid)
+            self.overruns = overrun_note({**self.overruns, **overruns_load()}, overrun_key(unit), time.time())
+            overruns_save(self.overruns)
+
     def overdue(self):
         for pid, (unit, t0) in self.units_running():
-            limit = (FETCHERS[unit["paper"]]["seconds"] if unit["kind"] == "fetch" else
-                     LISTENER_SECONDS if unit["paper"] == "listener" else
-                     unit_limit(unit, self.read_seconds) if unit["kind"] == "read" else self.scan_seconds)
+            limit = self.limit_of(unit)
             if time.monotonic() - t0 > limit:
                 log(f"{unit['kind']} {unit['rel']}{batch_note(unit)} ran past {limit}s; killed, left for the next run")
-                if unit["kind"] in ("read", "scan") and unit["paper"] != "listener" and pid not in self.overrun_pids:
-                    # (noted once a kill; read again first, so another queue's notes are kept)
-                    self.overrun_pids.add(pid)
-                    self.overruns = overrun_note({**self.overruns, **overruns_load()}, overrun_key(unit), time.time())
-                    overruns_save(self.overruns)
+                self.note_overrun(pid, unit)
                 try:
                     os.killpg(pid, signal.SIGKILL)
                 except ProcessLookupError:
