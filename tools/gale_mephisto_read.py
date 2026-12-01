@@ -972,6 +972,11 @@ def read_done(row, done=None):
         # Read before a blank light of a page with its lists found was read again in its own band (LOST_MANY 1): only the
         # pages the fix changes (tools/data/mephisto_lost_many.json).
         return False
+    if row and row.get("gapClue", 0) < GAP_CLUE and row.get("version") == VERSION and not row.get("whole") \
+            and not row.get("refused") and not row.get("failed") and row.get("file") in gap_clue_names():
+        # Read before a blank light whose number no line opens on was asked of the strip between its bounding numbers
+        # (GAP_CLUE 1): only the pages named in tools/data/mephisto_gap_clue.json.
+        return False
     if row and row.get("riseFix", 0) < RISE_FIX and row.get("version") == VERSION and not row.get("whole") \
             and not row.get("refused") and not row.get("failed") and "1960" <= (row.get("date") or "9") < "1980" \
             and len(row.get("blank") or ()) >= 2 and "no clue read for it" in (row.get("why") or {}).values():
@@ -3355,6 +3360,61 @@ def tight_crops(block, number, gl, gj):
     return out
 
 
+#: GAP_CLUE 1: a blank light whose number no line of the clue block opens on (the OCR lost the figure, so the parse never
+#: held its clue and tight_crops found nothing to crop) is asked of the strip between the two numbered lines of its column
+#: that bound it (the line of the clue before, the line of the clue after): the strip holds the clue before and the lost
+#: one, the reader labelling each with the number it sees, and the clue is laid only as every tight read is (the VLM's
+#: words mostly in the OCR's bag, its count the light's). Ledger evidence (r345, 231 open 1-3 blank pages): 180 of them read
+#: fewer clues than the grid has lights, the missing clue ones no reading had a number for. Any page, any year: the rule
+#: reads only the column's own numbers. Only the pages the fix changes are read again (tools/data/mephisto_gap_clue.json,
+#: a committed list nothing writes: the open 1-3 blank pages whose last row read fewer clues than lights).
+GAP_CLUE = 1
+GAP_CLUE_FILE = ROOT / "tools" / "data" / "mephisto_gap_clue.json"
+_GAP_CLUE_NAMES = None
+#: The strip bounded by two numbered lines is a clue's lines and the lost clue's: at least this many line heights tall.
+GAP_LINES = 2
+
+
+def gap_clue_names():
+    """The bare GALE_*.pdf names whose read GAP_CLUE changes (a committed list nothing writes)."""
+    global _GAP_CLUE_NAMES
+    if _GAP_CLUE_NAMES is None:
+        try:
+            _GAP_CLUE_NAMES = frozenset(json.loads(GAP_CLUE_FILE.read_text()))
+        except (OSError, ValueError):
+            _GAP_CLUE_NAMES = frozenset()
+    return _GAP_CLUE_NAMES
+
+
+def gap_crops(block, number, gl, gj):
+    """[image] of the strip of each clue column from the line of the numbered clue just below `number` to the line of the
+    one just above it, where no line of the block opens on `number` (GAP_CLUE): the column's two bounding numbers stand
+    on consecutive numbered lines, so the lost clue lies between them."""
+    bimg, bkey = block
+    located = gl.figures(gl.page_words(bimg, bkey))
+    if not located:
+        return []
+    heights = sorted(w[3] - w[1] for w in located)
+    line = 1.3 * heights[len(heights) // 2]
+    lefts = column_lefts(located, bimg.width)
+    if not lefts:
+        return []
+    nums = gj.numbers_of(located)
+    if any(gj.NUMBER_LINE.match(w[4]) and int(gj.NUMBER_LINE.match(w[4]).group(1)) == number
+           and any(x0 - 8 <= w[0] < x0 + TIGHT_LEFT for x0 in lefts) for w in nums):
+        return []
+    edges = lefts + [bimg.width]
+    out = []
+    for i, x0 in enumerate(lefts):
+        col = sorted((w for w in nums if x0 - 8 <= w[0] < x0 + TIGHT_LEFT), key=lambda w: w[1])
+        for a, b in zip(col, col[1:]):
+            va, vb = int(gj.NUMBER_LINE.match(a[4]).group(1)), int(gj.NUMBER_LINE.match(b[4]).group(1))
+            if va < number < vb and b[1] - a[1] >= GAP_LINES * line:
+                top = max(0, int(a[1]) - TIGHT_PAD)
+                out.append(bimg.crop((max(0, int(x0) - 4), top, min(bimg.width, int(edges[i + 1])), min(bimg.height, int(b[1]) - 2))))
+    return out
+
+
 def tight_mended(block, laid, blank, lengths, gl, asker=None):
     """(laid, blank, asked) with each blank light a tight per-clue crop lays: the crop read by the page OCR and by
     the VLM, the clue laid only when both spell it (gale_jumbo_read.vlm_laid: the VLM's words mostly in the OCR's
@@ -3380,7 +3440,7 @@ def tight_mended(block, laid, blank, lengths, gl, asker=None):
     asked = 0
     laid, left = dict(laid), dict(blank)
     for lid, (number, why) in sorted(todo.items()):
-        for crop in tight_crops(block, number, gl, gj):
+        for crop in tight_crops(block, number, gl, gj) or (gap_crops(block, number, gl, gj) if GAP_CLUE else ()):
             try:
                 reply = reader(crop, (0, 0, crop.width, crop.height))
             except RuntimeError:
@@ -4171,7 +4231,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY}, store), store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE}, store), store)
     print(json.dumps(verdict))
     return "read"
 

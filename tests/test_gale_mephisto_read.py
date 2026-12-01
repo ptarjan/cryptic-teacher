@@ -568,6 +568,19 @@ check("not when LOST_FIX already tried the 1-3 blank lights", False, _gj.lost_ma
 check("cap is every light on a found page", 32, _gj.lost_most(24, 32))
 check("cap is LOST_MOST on an unfound page", _gj.LOST_MOST, _gj.lost_most(10, 32))
 check("every lost-many name is a page the stamp rereads", True, len(gm.lost_many_names()) == len(json.loads(gm.LOST_MANY_FILE.read_text())))
+# GAP_CLUE: a number no line opens on is cropped between the column's two numbered lines that bound it
+from PIL import Image as _Image
+_ws = []
+for _i, _n in enumerate((1, 2, 3, 5, 6)):
+    _ws += [(20, 20 + 60 * _i, 36, 36 + 60 * _i, str(_n)), (44, 20 + 60 * _i, 120, 36 + 60 * _i, "Words here")]
+_fake = type("G", (), {"figures": staticmethod(lambda w: w), "page_words": staticmethod(lambda im, k: _ws)})
+_blk = (_Image.new("L", (300, 300), 255), "k")
+_crops = gm.gap_crops(_blk, 4, _fake, _gj)
+check("a lost number is cropped between the numbered lines that bound it", 1, len(_crops))
+check("the strip runs from the line before to the line after", (200 - 2) - (140 - 6), _crops[0].height if _crops else 0)
+check("a number a line opens on has no gap strip", [], gm.gap_crops(_blk, 3, _fake, _gj))
+check("a number past the column's last has no gap strip", [], gm.gap_crops(_blk, 9, _fake, _gj))
+check("every gap-clue name is a page the stamp rereads", True, len(gm.gap_clue_names()) == len(json.loads(gm.GAP_CLUE_FILE.read_text())))
 
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
