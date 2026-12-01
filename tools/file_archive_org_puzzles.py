@@ -5684,6 +5684,62 @@ def centred_lines(lines, wins):
     return out if changed else lines
 
 
+#: TIDIED_WORDS (read-time, tried after a poor read, kept only if _read_best scores it better; every paper offered the alternate
+#: windows): a clue column's lines the first read could not parse, because of two kinds of stray print the reader's boxes carry:
+#: (1) margin marks, the specks of the paper's edge, left of the column's numbers (Gale 1958-07-05: "f", "dd", "n", "s" at x 462-482
+#: beside numbers at 501, and "e : 20" read as one box, so the "20" light opened no line); (2) a box that opens a numbered clue
+#: in one column and runs on across the gutter into the next column's line (1959-04-17: "6 We are in contact . : accoutrements
+#: (5)." x 509-1021), which columns() reads as a notice printed across both columns and ends the column on, so every clue under it
+#: is lost. A mark is a box of at most two characters, or the leading specks of a box that reaches a clue number, lying left of the
+#: column's own number edge (the median left edge of its numbered lines) by TIDIED_OUTSIDE of a line height; the straddling box is
+#: cut at the gutter, its text at the same share of its width (snapped to a word break), each piece in its column.
+TIDIED_OUTSIDE, TIDIED_NUMBERED_MIN = 0.5, 3
+TIDIED_SPECKS = re.compile(r"(?:[A-Za-z]{1,2}\W*|\W+)(?:\s+(?:[A-Za-z]{1,2}\W*|\W+))*\s+(?=\d{1,2}\b)")
+
+
+def tidied_lines(lines, wins):
+    """`lines` (rows of (x0, y0, x1, y1, text)) with the margin marks left of each window's number edge dropped and a numbered
+    clue's box that runs across a window's right edge into the next window cut there (TIDIED_WORDS); the same list when no
+    word changed."""
+    heights = sorted(w[3] - w[1] for ws in lines for w in ws)
+    if not heights:
+        return lines
+    height = heights[len(heights) // 2]
+    edges = []
+    for win in wins:
+        starts = sorted(w[0] for ws in lines for w in ws if win[0] <= (w[0] + w[2]) / 2 < win[1]
+                        and re.match(r"\d{1,2}\s+\S", str(w[4])) and win[0] <= w[0] < win[1])
+        edges.append(starts[len(starts) // 2] if len(starts) >= TIDIED_NUMBERED_MIN else None)
+    out, changed = [], False
+    for ws in lines:
+        row = []
+        for w in ws:
+            text = str(w[4])
+            k = next((i for i, win in enumerate(wins) if win[0] <= (w[0] + w[2]) / 2 < win[1]), None)
+            if k is not None and edges[k] is not None:
+                edge = edges[k]
+                if w[2] <= edge - TIDIED_OUTSIDE * height and len(re.sub(r"\W", "", text)) <= 2:
+                    changed = True
+                    continue
+                if w[0] < edge - TIDIED_OUTSIDE * height and (m := TIDIED_SPECKS.match(text)):
+                    cut = w[0] + (w[2] - w[0]) * m.end() / max(len(text), 1)
+                    w, text, changed = (min(max(cut, w[0]), w[2] - 1), *w[1:4], text[m.end():], *w[5:]), text[m.end():], True
+            nxt = next((win for win in wins if win is not None and 0 <= win[0] - wins[k][1] <= 5), None) if k is not None else None
+            if nxt is not None and w[2] > wins[k][1] + height and w[0] < wins[k][1] - height and NUMBERED_LINE.match(text):
+                at = int(len(text) * (wins[k][1] - w[0]) / (w[2] - w[0]))
+                gaps = [i for i, c in enumerate(text) if c == " "]
+                if gaps:
+                    at = min(gaps, key=lambda i: abs(i - at))
+                    row.append((w[0], w[1], wins[k][1], w[3], text[:at].strip(), *w[5:]))
+                    row.append((nxt[0], w[1], w[2], w[3], text[at:].strip(), *w[5:]))
+                    changed = True
+                    continue
+            row.append(w)
+        if row:
+            out.append(row)
+    return out if changed else lines
+
+
 def unread_numbers(grid, cols):
     """The light numbers of `grid` (a read grid's rows) no reading of `cols` ({reader: [[(y0, y1,
     x0, x1, text)] per column]}, columns()) opens a clue line on, nor reads as a clue's number
@@ -18905,7 +18961,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     kind, alt_x = alt or (None, None)
     # CENTRED_WORDS: the layout's own window, its words assigned to the clue columns by their centres (centred_lines).
     centred = kind == "centred"
-    if centred:
+    tidied = kind == "tidied"
+    if centred or tidied:
         kind = None
     n, leaf = hit["number"], hit["leaf"]
     paper = paper_of(d)
@@ -19697,6 +19754,15 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 lines, rapid = moved[0], dict(zip(READERS, moved[1:]))
             elif any(x is not y for x, y in zip(moved, was)):
                 alts.append(("centred", None))
+        # TIDIED_WORDS: margin marks dropped and a clue's box across the gutter cut there (tidied_lines), after a poor read.
+        if tidied or alts is not None and kind is None and alt_window_paper(paper):
+            edges = windows(gbox, third, m, above, left, split, lead, right, strip)
+            was = [lines, *(rapid[w] for w in READERS)]
+            moved = [tidied_lines(r, edges) for r in was]
+            if tidied:
+                lines, rapid = moved[0], dict(zip(READERS, moved[1:]))
+            elif any(x is not y for x, y in zip(moved, was)):
+                alts.append(("tidied", None))
         cols = {"djvu": columns(lines, gbox, third, m, above, left, split, lead, right, strip)}
         for which in READERS:
             cols[which] = columns(rapid[which], gbox, third, m, above, left, split, lead, right, strip)
