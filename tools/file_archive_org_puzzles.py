@@ -6245,6 +6245,22 @@ def gapped_align(enums, lengths):
     return pick
 
 
+def misfit_duplicate(clue, laid_clues):
+    """MISFIT_DUPLICATE: whether a misfit clue (its number names no free light its count fills) only repeats a clue this list
+    already laid by its number: its words (letters and digits, six at least) lie inside a laid clue's or a laid clue's inside
+    its. Such a repeat is the same print read twice (a misread number beside the true one); taking a free light by count alone
+    would put one clue on two lights and blank both ("the same clue as N-down"), so it stays unlaid, as before MISFIT_ALONE."""
+    from fetch_puzzle import clue_words
+    mine = clue_words(clue["text"])
+    if len(mine) < ORDER_PLACED_MIN:
+        return False
+    for other in laid_clues:
+        words = clue_words(other["text"])
+        if len(words) >= ORDER_PLACED_MIN and (mine in words or words in mine):
+            return True
+    return False
+
+
 def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=False):
     """({light: (text, enumeration, group)}, [clues not laid]): each clue laid
     alone on the light its number names in its list's direction, when its
@@ -6405,6 +6421,8 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=Fa
             for j, clue in enumerate(clues):
                 if j in at or len(clue["tokens"]) != 1 or (clue["tokens"][0] and j not in misfit) or clue["see"] is not None \
                         or RUN_ON.search(clue["text"]) or not clue["text"][:1].isupper():
+                    continue
+                if j in misfit and misfit_duplicate(clue, [clues[k] for k in at]):
                     continue
                 cand = [(n, e) for n in free for e in clue["enums"] if ftp.count(e) == len(lights[(n, direction)])]
                 if len({n for n, _ in cand}) == 1 and sum(len(lights[(m, direction)]) == len(lights[(cand[0][0], direction)])
