@@ -6171,23 +6171,36 @@ def linked_runs(clues, candidates, lights, way):
         if not free or len(free) <= len(clues) or not all(c["enums"] for c in clues):
             continue
         size = [len(lights[(n, way)]) for n in free]
-        found = []
 
-        def go(j, at, taken_runs):
-            if len(found) > 1:
-                return
+        # ways(j, at): how many ways (counted to 2, "several") clues j.. fill free[at:] exactly; each (j, at) is solved once,
+        # so the search is clues x lights deep, not the compositions of the lights (a page of many numberless clues
+        # over many free lights ran for an hour as a bare recursion).
+        memo = {}
+
+        def ways(j, at):
             if j == len(clues):
-                if at == len(free):
-                    found.append(list(taken_runs))
-                return
-            for r in range(1, len(free) - at - (len(clues) - j - 1) + 1):
-                cells = sum(size[at:at + r])
-                if any(ftp.count(e) == cells for e in clues[j]["enums"]):
-                    go(j + 1, at + r, taken_runs + [free[at:at + r]])
+                return int(at == len(free))
+            if (j, at) not in memo:
+                total = 0
+                for r in range(1, len(free) - at - (len(clues) - j - 1) + 1):
+                    cells = sum(size[at:at + r])
+                    if any(ftp.count(e) == cells for e in clues[j]["enums"]):
+                        total = min(2, total + ways(j + 1, at + r))
+                        if total > 1:
+                            break
+                memo[(j, at)] = total
+            return memo[(j, at)]
 
-        go(0, 0, [])
-        if len(found) == 1:
-            return found[0]
+        if ways(0, 0) == 1:
+            at, taken_runs = 0, []
+            for j in range(len(clues)):
+                for r in range(1, len(free) - at - (len(clues) - j - 1) + 1):
+                    cells = sum(size[at:at + r])
+                    if any(ftp.count(e) == cells for e in clues[j]["enums"]) and ways(j + 1, at + r):
+                        taken_runs.append(free[at:at + r])
+                        at += r
+                        break
+            return taken_runs
     return None
 
 
@@ -16479,9 +16492,35 @@ def clues_may_be_right(paper, d):
 VLM_WINDOWS = int(os.environ.get("CT_VLM_WINDOWS") or 3)
 
 
+#: OPTIONAL_SHARE: the share of a unit's read limit (CT_READ_SECONDS, the queue's kill) one page read may spend before its
+#: optional keep-if-better retries (the other windows, the ungluing and gapped-align re-reads) stop being tried: the read
+#: returns its best so far rather than be killed with nothing. A read that finishes inside the share is untouched.
+OPTIONAL_SHARE = 0.5
+_BUDGET = threading.local()
+
+
+def optional_spent():
+    """Whether this page read has used its OPTIONAL_SHARE of the unit's limit (False outside read_page)."""
+    start = getattr(_BUDGET, "start", None)
+    if start is None:
+        return False
+    try:
+        limit = float(os.environ.get("CT_READ_SECONDS") or 1200)
+    except ValueError:
+        limit = 1200.0
+    return time.monotonic() - start > OPTIONAL_SHARE * limit
+
+
 def read_page(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
-    with prize_route(d, hit):
-        return _read_page_routed(d, found, hit, solutions, vlm_for, first, dead)
+    outer = getattr(_BUDGET, "start", None) is None
+    if outer:
+        _BUDGET.start = time.monotonic()
+    try:
+        with prize_route(d, hit):
+            return _read_page_routed(d, found, hit, solutions, vlm_for, first, dead)
+    finally:
+        if outer:
+            _BUDGET.start = None
 
 
 def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
@@ -16494,7 +16533,7 @@ def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=
 
     def gaps(v):
         return sum(str(w).startswith("no reading laid a clue on it") for w in (v.get("blank") or {}).values())
-    if gaps(verdict) and vlm.unanswered() == waiting and not mid[0].get("_deferred"):
+    if gaps(verdict) and vlm.unanswered() == waiting and not mid[0].get("_deferred") and not optional_spent():
         # GAPPED_ALIGN: the read again with lay_loose laying a numberless clue run on the lights its counts fit when
         # only one order-keeping choice fits; kept only when it leaves fewer blanks than this read (a page that reads
         # whole is never read twice, and the retry cannot leave a page worse).
@@ -16543,7 +16582,8 @@ def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     lights filled, fewer blank). A reading no line of which was split is the first read, untouched; a page that filed
     cannot read worse. The re-read runs only where the first left the VLM no ask outstanding."""
     verdict, puzzle = _read_best_windows(d, found, hit, solutions, vlm_for, first, dead)
-    if _UNGLUE["on"] or puzzle is None or verdict.get("refused") or not verdict.get("blank") or verdict.get("_deferred"):
+    if _UNGLUE["on"] or puzzle is None or verdict.get("refused") or not verdict.get("blank") or verdict.get("_deferred") \
+            or optional_spent():
         return verdict, puzzle
     waiting = vlm.unanswered()
     with ungluing() as state:
@@ -16616,6 +16656,8 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     for i, alt in enumerate(alts):
         if alt == first:
             continue
+        if optional_spent():
+            break  # the share of the unit's limit optional windows may use is gone: the best so far stands
         # A page whose first VLM_WINDOWS windows were all poor is not shown more of them: each costs a
         # full page of column reads (2-3 asks) and the next window of such a page has not filed it (the
         # 10-21 vlm_asks.log, 5.75h: 150 new filings, none from a page that took 7 or more column
