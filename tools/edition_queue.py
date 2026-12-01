@@ -5648,7 +5648,7 @@ def give_back_memory():
 
 def last_plan(path, key, loose=False):
     """(the plan keep_plan saved at `path` for these arguments, when it was
-    made, how long it took), if under PLAN_KEPT seconds old, else
+    made, how long it took), if under PLAN_KEPT seconds old (any age when `loose`), else
     (None, None, 0.0): its units may be done by now, and each says so as it
     starts (\"current\"). `loose` also takes a plan kept by other code or
     keys (all of key[4]: the files' digests, scan keys, solution key, ...)
@@ -5660,7 +5660,10 @@ def last_plan(path, key, loose=False):
         kept = json.loads(Path(path).read_text())
     except (FileNotFoundError, ValueError):
         return None, None, 0.0
-    if time.time() - kept.get("at", 0) > PLAN_KEPT:
+    if time.time() - kept.get("at", 0) > PLAN_KEPT and not loose:
+        # Loose takes a plan of any age: it is the newest there is, and each unit re-checks it is current as it
+        # starts. 12-01 15:04: plans took longer than a slice, so none was kept for two hours, the 12:56 plan
+        # aged past PLAN_KEPT and the run started nothing for over an hour while it planned.
         return None, None, 0.0
     key = json.loads(json.dumps(key))
     then = kept.get("key")
