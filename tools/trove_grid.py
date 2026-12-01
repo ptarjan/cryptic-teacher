@@ -265,8 +265,10 @@ def lattice(img, width=LATTICE_WIDTH):
     return False
 
 
-def read_grid(path):
-    """(rows, None) or (None, why): see the module docstring."""
+def read_grid(path, cuts=None):
+    """(rows, None) or (None, why): see the module docstring. `cuts`, a list, is given each other
+    grid the lattice's scores split into (every gap between pair scores, as the widest is the one read; a grid
+    the checks below pass, fewest blocks first, the read one left out), for a caller with a clue count to choose by."""
     got, why = white_cells(np.asarray(Image.open(path).convert("L"), dtype=np.uint8))
     if got is None:
         return None, why
@@ -391,21 +393,29 @@ def read_grid(path):
     i = int(np.argmax(np.diff(vals)))
     if vals[i + 1] - vals[i] < MIN_GAP:
         return None, f"no clear split between lights and blocks (widest gap {vals[i + 1] - vals[i]:.2f})"
-    cut_at = (vals[i] + vals[i + 1]) / 2
-    grid = ["".join("#" if pair[r, c] > cut_at else "." for c in range(n)) for r in range(n)]
-    for (area, cy, cx, hh, ww, top, lft), (r, c) in zip(patches, place):
-        if grid[r][c] == "#":
-            continue  # paper between a stipple's dots
-        ey, ex = centre(r, c)
-        # A stray mark across a light cuts its paper short, its centre off
-        # the cell's but its box still inside the cell's rules (give or take
-        # a pooled pixel).
-        inside = (ey - pitch / 2 - 1 <= top and top + hh <= ey + pitch / 2 + 1
-                  and ex - pitch / 2 - 1 <= lft and lft + ww <= ex + pitch / 2 + 1)
-        if (abs(cy - ey) > OFF_LATTICE * pitch or abs(cx - ex) > OFF_LATTICE * pitch) and not inside:
-            return None, f"the white patch at r{r + 1}c{c + 1} sits off the lattice"
-    why = unchecked(grid)
-    return (None, why) if why else (grid, None)
+    def finish(cut_at):
+        grid = ["".join("#" if pair[r, c] > cut_at else "." for c in range(n)) for r in range(n)]
+        for (area, cy, cx, hh, ww, top, lft), (r, c) in zip(patches, place):
+            if grid[r][c] == "#":
+                continue  # paper between a stipple's dots
+            ey, ex = centre(r, c)
+            # A stray mark across a light cuts its paper short, its centre off
+            # the cell's but its box still inside the cell's rules (give or take
+            # a pooled pixel).
+            inside = (ey - pitch / 2 - 1 <= top and top + hh <= ey + pitch / 2 + 1
+                      and ex - pitch / 2 - 1 <= lft and lft + ww <= ex + pitch / 2 + 1)
+            if (abs(cy - ey) > OFF_LATTICE * pitch or abs(cx - ex) > OFF_LATTICE * pitch) and not inside:
+                return None, f"the white patch at r{r + 1}c{c + 1} sits off the lattice"
+        why = unchecked(grid)
+        return (None, why) if why else (grid, None)
+
+    got = finish((vals[i] + vals[i + 1]) / 2)
+    if cuts is not None:
+        for k in range(len(vals) - 1):
+            if k != i and (other := finish((vals[k] + vals[k + 1]) / 2))[0] and other[0] != got[0] \
+                    and other[0] not in cuts:
+                cuts.append(other[0])
+    return got
 
 
 def unchecked(grid):

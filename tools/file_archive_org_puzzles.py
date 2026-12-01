@@ -18876,7 +18876,17 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
         if fitted:
             g = image = fitted
             verdict["barsFitted"] = True
+    every_text = texts
     texts, dropped = screened(texts, None if backsolve else g)
+    if not texts and not backsolve and g and image and any("lie on the grid" in why for why in dropped.values()):
+        # GRID_RECUT: every reading lay off the scanned grid, whose lattice was read: the split of its cells' scores
+        # between lights and blocks may be what is wrong, so each other split is read against the readings' counts and
+        # the one that leaves readings on the grid is the page's grid (read-time; a page that screens keeps its grid).
+        recut = recut_grid(gpath, every_text, image)
+        if recut:
+            g = image = recut["grid"]
+            texts, dropped = recut["texts"], recut["dropped"]
+            verdict["recut"] = recut["blocks"]
     if dropped:
         verdict["dropped"] = dropped
     # Each reading in turn is the list, repaired from the other: archive.org's
@@ -19188,6 +19198,34 @@ def numbered(parsed):
     return {(next(iter(c["tokens"][0])), d): (c["text"], c["enums"])
             for d in ("across", "down") for c in parsed[d]
             if len(c["tokens"]) == 1 and len(c["tokens"][0]) == 1 and c["see"] is None}
+
+
+def recut_grid(path, texts, read):
+    """{"grid", "texts", "dropped", "blocks"} for the split of the lattice at `path` (trove_grid.read_grid's other cuts
+    of its cells' scores than the widest gap `read`) on which screened() keeps the most of `texts`' readings, the most
+    of their clues on its lights and so the fewest blocks; None when no other split keeps a reading."""
+    others = []
+    try:
+        trove_grid.read_grid(path, cuts=others)
+    except Exception:
+        return None
+    best = None
+    for grid in others:
+        if grid == read:
+            continue
+        keep, dropped = screened(texts, grid)
+        if not keep:
+            continue
+        lights = rg.light_cells(grid)
+        fit = 0
+        for k in keep:
+            parsed = parse(keep[k])[0] if keep[k].strip() else None
+            fit += sum(1 for (n, d), (_, enums) in (numbered(parsed) if parsed else {}).items()
+                       if (n, d) in lights and any(ftp.count(e) == len(lights[(n, d)]) for e in enums or ()))
+        score = (len(keep), fit, -sum(r.count("#") for r in grid))
+        if best is None or score > best[0]:
+            best = (score, {"grid": grid, "texts": keep, "dropped": dropped, "blocks": sum(r.count("#") for r in grid)})
+    return best[1] if best else None
 
 
 def screened(texts, grid):
