@@ -12300,7 +12300,9 @@ def _filed_number(d, found, hit):
     # page's 3876, stranded 30 titles of 3845-3873).
     # FT_GALE_STEADY: the Gale FT too (2002-08..11, 61 pages "out of date order" with 10996 on 08-22 and 10998 on 11-16,
     # the page's 11070 read as 10998: a title in order between its neighbours, 72 under what they count to).
-    if number is None and (paper in (FT, GALE_FT) or paper is GALE_TELEGRAPH or paper is GALE_INDEPENDENT) \
+    # WEEKLY_STEADY: the weekly papers too (Sunday Times 1994-02..06: 3533 filed for 1994-06-19, the page's 3553, left 8 right
+    # titles "out of date order with 3532 and 3533"; 1974's stray 2557 likewise).
+    if number is None and (paper in (FT, GALE_FT) or paper is GALE_TELEGRAPH or paper is GALE_INDEPENDENT or paper in WEEKLY_GALE) \
             and ("out of date order" in (why or "") or "already filed for" in (why or "")) \
             and abs(n - paper.expected(day)) <= paper.slack:
         steady = steady_held(held, paper)
@@ -12316,7 +12318,8 @@ def _filed_number(d, found, hit):
         # The page's own title and solution heading agreeing (vouched) outweigh the citation, which on some
         # 1976 pages names the solution heading's number (1976-08-01: title 2683, "Solution" 2682, cited 2682).
         number = number if vouched or run_fixed else gale_cited_number(d, day, paper) or number
-        why = sunday_count_off(number, day, held)
+        # WEEKLY_STEADY: the run and its slack are counted from the filed puzzles that keep step with their neighbours alone.
+        why = sunday_count_off(number, day, steady_held(held, paper))
         # SUNDAY_OFFSET_BOUNDS: Gale's own citation of this very number outranks the anchors' bounds (1972-73 pages cite the
         # numbers they are filed under, a run the anchors' offsets do not hold); any other number must keep inside them.
         if not why and number != gale_cited_number(d, day, paper):
