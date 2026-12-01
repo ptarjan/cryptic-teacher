@@ -1,6 +1,6 @@
 about    = "Rank what the annotate runs spend turns on (failing checks, refused calls, cost trend); wake only on a new or worse top-3 item"
 room     = "cryptic-crosswords"
-carry    = ["~/github/cryptic-teacher", "~/.cryptic-teacher", "~/.cache/annotate_cost_ledger.jsonl", "~/.cache/ct-mtime"]
+carry    = ["~/github/cryptic-teacher", "~/.cache/annotate_cost_ledger.jsonl"]
 # Daily, 48h window against the 48h before. 07:15 is after the 04:45 nightly
 # corpus run, which takes about two hours, so the audit sees a finished night. Compute only (~30s of JSON parsing, no model call). Quiet unless a top
 # item is new or clearly worse: tools/annotate_audit.py keeps what it last told
