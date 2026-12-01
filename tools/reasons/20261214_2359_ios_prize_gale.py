@@ -14,7 +14,7 @@ held for any title number of the page, no specific fix due."""
 from fix_reasons import Reason
 
 TEXT = "Gale Independent on Sunday page refused as the Prize Crossword's, no held indysunday file of its number, filed as the Prize since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T19:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

@@ -17,7 +17,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page of a Gale paper with no title read, its crossword block found by the page's ruled lattice and titled round it since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T19:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def rescan(row):

@@ -16,7 +16,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale weekly page refused for a title one under its unbroken filed run, last week's heading, the next number since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T19:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 WEEKLY = ("galesundaytimes", "galesundaytelegraph", "galeindysunday")
 SHAPES = (" breaks the weekly run ", " is out of date order with ")
 

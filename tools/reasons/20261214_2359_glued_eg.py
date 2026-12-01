@@ -12,7 +12,7 @@ which the mends now clear (fa.punct_clean), its puzzle not held whole, no specif
 from fix_reasons import Reason
 
 TEXT = "Gale page whose write the gate refused over a clue's punctuation (an abbreviation run into its word, \"withe.g.\") that the mends now clear, for every Gale paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T19:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
