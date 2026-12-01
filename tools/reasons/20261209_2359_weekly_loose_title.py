@@ -14,7 +14,7 @@ tele_loose_title's (this reason never takes them)."""
 from fix_reasons import Reason
 
 TEXT = "Gale Sunday paper page with no title found, the solution heading every reader prints titling it since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-01T15:17:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def rescan(row):
