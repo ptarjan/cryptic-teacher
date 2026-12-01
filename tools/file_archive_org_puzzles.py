@@ -1633,8 +1633,8 @@ def heading_sides(img, grid, title, key, paper):
     """The HeadedLeft of a Gale Telegraph Saturday prize page whose ACROSS and DOWN headings stand a line under
     its title with the clue columns far apart (HEAD_BAND), else None: both headings read from a strip under the
     title, the ACROSS column cut where the middle column's lines start, the DOWN column from its heading."""
-    if paper.key != "galetelegraph":
-        return None
+    if not paper.clues_above:
+        return None  # (any clues-above paper: the layout is measured by the headings, not named by the paper)
     k = img.width / SCAN_WIDTH
     if grid[1] - title[3] <= SIDES_BAND * k:
         return None
@@ -1685,6 +1685,35 @@ def heading_sides(img, grid, title, key, paper):
     out.panes = [(x0, cut, cut + int(40 * k), top), (int(d[0] - HEAD_PAD * k), right, right, top)]
     out.top, out.crop = top, crop
     return gbox, out
+
+
+#: HEADROW (an alternate window, read-time, no scan key moves): a prize page whose ACROSS and DOWN headings stand on one row
+#: HEAD_DOWN or more apart (the cryptic's two clue columns with the grid and the prize rules between them: Gale Telegraph
+#: Saturdays 1999-2000, 2000-12-23: ACROSS x 232, DOWN x 1731, y 3979) while the title box the scan took lies elsewhere (a
+#: full-width line or a clue line mid-list, under the headings) and the grid it located is the SOLUTION's near the page's foot.
+#: heading_pair_row finds the page's one such pair (its cached page read); heading_sides, given that row as the title, finds the
+#: grid between the columns. Offered to any clues-above paper whose page measures the pair, tried only after a poor default
+#: read and kept only if it scores better (_read_best_windows), so no page that reads is moved.
+
+
+def heading_pair_row(d, leaf, img):
+    """The box of the ACROSS heading of the page's one ACROSS/DOWN pair on a single row (within 40 px at SCAN_WIDTH) at least
+    HEAD_DOWN px apart (the cryptic's two far-apart clue columns; the Quick's pair, a column's width apart, is nearer), read
+    from the cached page read (both readers, the first present); None when the page holds no such pair or more than one,
+    or `d` is None."""
+    if d is None:
+        return None
+    k, words = img.width / SCAN_WIDTH, []
+    for which in ("ch", "en5"):
+        try:
+            words = json.loads((CROPS / "titles" / f"{d.parent.name}_{d.name}_{leaf}_page.{which}.json").read_text()).get("words") or []
+        except (OSError, ValueError):
+            continue
+        break
+    across = [w for w in words if re.fullmatch(r"\W*ACR[O0U]SS\W*", str(w[4]), re.I)]
+    downs = [w for w in words if re.fullmatch(r"\W*D[O0]WN\W*", str(w[4]), re.I)]
+    pairs = [a for a in across if any(abs(w[1] - a[1]) <= 40 * k and w[0] - a[0] >= HEAD_DOWN * k for w in downs)]
+    return tuple(int(v) for v in pairs[0][:4]) if len(pairs) == 1 else None
 
 
 #: The Gale Sunday Telegraph's Two-in-One prize crossword (1987-05-10: every full read "no reading parses", its
@@ -18805,6 +18834,17 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     headed = heading_sides(img, gbox, hit["box"], key, paper) \
         if sides is None and top is not None and not sunday and datetime.date.fromisoformat(d.name[:10]).weekday() == 5 \
         else None
+    # HEADROW: the page's ACROSS/DOWN pair far apart on one row stands over the title box the scan took; the grid between its
+    # columns is read as the window after the default's (alts), kept only if it scores better.
+    if kind == "headrow" or (alts is not None and kind is None and headed is None and top is not None and not sunday):
+        row = heading_pair_row(d, leaf, img) if paper.clues_above and not sunday and top is not None else None
+        if kind == "headrow":
+            headed = heading_sides(img, gbox, row, key, paper) if row is not None else None
+            if headed is not None:
+                sides = None
+                verdict["gridBox"] = "between its headed columns"
+        elif row is not None:
+            alts.append(("headrow", None))
     if headed is not None:
         gbox, headed = headed
         gw, gh = gbox[2] - gbox[0], gbox[3] - gbox[1]
