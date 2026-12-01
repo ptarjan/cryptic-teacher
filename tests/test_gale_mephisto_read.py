@@ -443,7 +443,17 @@ _fa = [(D(1977, 6, 19), -126), (D(1978, 1, 1), -128)]
 _fl = frozenset(D(1977, 6, 19) + datetime.timedelta(weeks=k) for k in range(0, 28)) - {D(1977, 12, 18), D(1977, 12, 25)}
 check("falls equal to the Sundays missing between two anchors number the weeks before the first missing one", gm.week(D(1977, 7, 3)) - 126,
       gm.fall_number(D(1977, 7, 3), _fa, _fl))
-check("a gap with more Sundays missing than falls numbers nothing", None, gm.fall_number(D(1977, 7, 3), _fa, _fl - {D(1977, 8, 14)}))
+_fl3 = _fl - {D(1977, 8, 14)}
+check("a gap with more Sundays missing than falls numbers nothing between its first and last missing Sunday", None,
+      gm.fall_number(D(1977, 9, 4), _fa, _fl3))
+check("a gap with more Sundays missing than falls numbers the weeks before its first missing Sunday at the first anchor's offset",
+      gm.week(D(1977, 7, 3)) - 126, gm.fall_number(D(1977, 7, 3), _fa, _fl3))
+_fa2 = [(D(1977, 6, 19), -126), (D(1978, 3, 5), -128)]
+_fl2 = frozenset(D(1977, 6, 19) + datetime.timedelta(weeks=k) for k in range(0, 40)) - {D(1977, 8, 14), D(1977, 12, 18), D(1977, 12, 25)}
+check("a gap with more Sundays missing than falls numbers the weeks after its last missing Sunday at the second anchor's offset",
+      gm.week(D(1978, 1, 8)) - 128, gm.fall_number(D(1978, 1, 8), _fa2, _fl2))
+check("a gap with fewer Sundays missing than falls numbers nothing", None,
+      gm.fall_number(D(1978, 1, 8), [(D(1977, 6, 19), -126), (D(1978, 3, 5), -130)], _fl2))
 check("a Sunday the list lacks is not numbered", None, gm.fall_number(D(1977, 12, 18), _fa, _fl))
 check("anchors at one offset number the Sundays between whatever is missing", gm.week(D(1980, 1, 13)) - 180,
       gm.fall_number(D(1980, 1, 13), [(D(1979, 12, 16), -180), (D(1980, 3, 23), -180)], frozenset({D(1980, 1, 13)})))

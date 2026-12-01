@@ -416,7 +416,9 @@ def fall_number(day, anchors=None, listed=None):
     nearest anchor before `day` and the nearest after it hold one offset none fell between them, and when they differ
     by exactly as many as the list lacks Sundays between them every missing Sunday is a fall: `day` is the weekly count
     at the anchor's offset less the Sundays missing between the anchor and it. A stretch with more missing Sundays than
-    falls (1976-02..1977-02: six missing, five falls) says nothing of where the extra one is a gap: None. Not given
+    falls (1976-02..1977-02: six missing, five falls) says nothing of where the extra one is a gap, so only the pages
+    after its last missing Sunday (all falls behind them: the anchor after's offset) or before its first (none fallen:
+    the anchor before's) are numbered, the pages between are None. Not given
     for a Sunday an offset run holds at another offset, or one the list itself lacks."""
     if anchors is None:
         anchors = sunday_anchors()
@@ -433,9 +435,17 @@ def fall_number(day, anchors=None, listed=None):
         return None
     missing = [d0 + datetime.timedelta(weeks=k) for k in range(1, (d1 - d0).days // 7)]
     missing = [m for m in missing if m not in listed]
-    if o0 - o1 not in (0, len(missing)):
+    # FALL_FIX 1, general form: of the `o0 - o1` falls, those before `day` number at most the Sundays missing before it
+    # and at least the falls the Sundays missing after it cannot carry; when a list lacks more Sundays than the offset
+    # fell over (the extras are gaps in the list, which one is unknown) every page after the last missing Sunday still
+    # sits at o1 and every page before the first at o0: the bounds meet only there (and where they all agree).
+    falls = o0 - o1
+    before_n = sum(1 for m in missing if m < day)
+    after_n = len(missing) - before_n
+    low, high = max(0, falls - after_n), min(falls, before_n)
+    if falls > len(missing) or low != high:
         return None
-    o = o0 - sum(1 for m in missing if m < day) if o0 != o1 else o0
+    o = o0 - low
     if day not in listed or run_offset(day) not in (None, o):
         return None
     return week(day) + o
