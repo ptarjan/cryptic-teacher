@@ -394,6 +394,19 @@ def _quantile(values, q):
     return v[min(len(v) - 1, -int(-q * (len(v) - 1) // 1))]
 
 
+class Reserve(tuple):
+    """(bytes, parts text) as up_reserve returns it, plus `.swing` (the fall part, bytes): the VM's step-up
+    check wants all of it over FLOOR, the room's memory.high check only `bytes - swing`, its memory.max check
+    all of it."""
+    swing = 0
+
+
+def _reserve(total, parts, swing=0):
+    r = Reserve((total, parts))
+    r.swing = swing
+    return r
+
+
 def up_reserve(running, adding, peaks=None, drops=None, steady=None):
     """(reserve bytes, parts text) a step up of `adding` units needs the VM to have free over FLOOR.
 
@@ -417,7 +430,7 @@ def up_reserve(running, adding, peaks=None, drops=None, steady=None):
     drops = DROPS if drops is None else drops
     steady = STEADY if steady is None else steady
     if VM_UP_FIXED or not (any(peaks.values()) or any(steady.values()) or drops):
-        return VM_UP_UNITS * UNIT, f"fixed {VM_UP_UNITS} x {UNIT >> 20} MB units"
+        return _reserve(VM_UP_UNITS * UNIT, f"fixed {VM_UP_UNITS} x {UNIT >> 20} MB units")
     n, n_new = len(running), max(1, adding)
     each = steady_size(None, steady, peaks)
     young = max(0, sum(steady_size(k, steady, peaks) for k, _ in running) - sum(rss for _, rss in running))
@@ -425,10 +438,10 @@ def up_reserve(running, adding, peaks=None, drops=None, steady=None):
     swing = _quantile(drops, RESERVE_Q) if measured else DROP_DEFAULT
     swing = int(swing * min(2.0, (n + n_new) / n)) if n else swing
     total = n_new * each + young + swing
-    return total, (f"{total >> 20} MB reserve: {n_new} new x {each >> 20} MB steady + {young >> 20} MB the {n} running "
+    return _reserve(total, (f"{total >> 20} MB reserve: {n_new} new x {each >> 20} MB steady + {young >> 20} MB the {n} running "
                    f"are under their steady size + {swing >> 20} MB "
                    + (f"p{int(RESERVE_Q * 100)} fall in {DROP_SPAN} s of {len(drops)} measured" if measured
-                      else f"default fall ({len(drops)} of {DROP_MIN} measured)"))
+                      else f"default fall ({len(drops)} of {DROP_MIN} measured)")), swing)
 
 
 def fill_slots(cur, new, running):
@@ -438,11 +451,16 @@ def fill_slots(cur, new, running):
     return max(new - cur, new - running) if running else new - cur
 
 
-def step_up_held(cur, new, now, cool_until, vm_avail, reserve=None):
+def step_up_held(cur, new, now, cool_until, vm_avail, reserve=None, room=None):
     """Why a step up from `cur` to `new` is held, or None (not a step up, or nothing holds it): a swap
-    cool-down still running (now < cool_until), or the VM with under FLOOR + reserve available (vm_avail
-    bytes; None: no figure, no hold). `reserve` is (bytes, parts text) from up_reserve; None: the old
-    VM_UP_UNITS x UNIT."""
+    cool-down still running (now < cool_until), or a memory figure too small. `reserve` is (bytes, parts
+    text) from up_reserve; None: the old VM_UP_UNITS x UNIT. Each figure is held to its own line:
+      VM    vm_avail (MemAvailable bytes; None: no figure): FLOOR + the whole reserve. FLOOR keeps the VM's
+            kernel and other processes alive.
+      room  (headroom_high, headroom_max) bytes of this room's cgroup (either None: no such limit), `room`
+            None: no cgroup. Against memory.high, the throttle line where the steady pool must sit, the
+            reserve less its fall swing (new + young) and no FLOOR (FLOOR means nothing to a cgroup). Against
+            memory.max, the OOM line a 95% swing must still fit under, new + young + swing."""
     if new <= cur:
         return None
     if cool_until is not None and now < cool_until:
@@ -450,12 +468,19 @@ def step_up_held(cur, new, now, cool_until, vm_avail, reserve=None):
     size, parts = reserve if reserve is not None else (VM_UP_UNITS * UNIT, f"fixed {VM_UP_UNITS} x {UNIT >> 20} MB units")
     if vm_avail is not None and vm_avail < FLOOR + size:
         return f"VM has {vm_avail >> 20} MB available, under {(FLOOR + size) >> 20} MB (floor {FLOOR >> 20} MB + {parts})"
+    if room is not None:
+        swing = min(size, getattr(reserve, "swing", 0)) if reserve is not None else 0
+        high, mx = room
+        if high is not None and high < size - swing:
+            return f"room: {high >> 20} MB under high, needs {(size - swing) >> 20} MB ({parts})"
+        if mx is not None and mx < size:
+            return f"room: {mx >> 20} MB under max, needs {size >> 20} MB ({parts})"
     return None
 
 
-def hold_step_up(cur, new, now, cool_until, vm_avail, reserve=None):
+def hold_step_up(cur, new, now, cool_until, vm_avail, reserve=None, room=None):
     """`new` unless it is a step up that step_up_held() holds; then `cur`."""
-    return cur if step_up_held(cur, new, now, cool_until, vm_avail, reserve) else new
+    return cur if step_up_held(cur, new, now, cool_until, vm_avail, reserve, room) else new
 
 
 def cool_after(cur, new, swap_mb, now, cool_until):
@@ -628,9 +653,10 @@ class CeilingController:
         # Every probe measures the reserve's inputs, whether or not it steps: how MemAvailable moves at a
         # standing ceiling, and what each running unit holds now.
         at = unit_ceiling()
-        limits = room_limits()  # (the cgroup files are read once a tick, again after a cache drop's settle)
-        headroom = None if limits is None else limits[0] - limits[1]
-        avail, room_bound = bound_avail(vm_available(), headroom)
+        caps = room_caps()  # (the cgroup files are read once a tick, again after a cache drop's settle)
+        limits, room_hr = _room_view(caps)
+        vm = vm_available()
+        avail, room_bound = bound_avail(vm, None if limits is None else limits[0] - limits[1])
         note_avail(self.seen, time.monotonic(), avail, at,
                    full=self.running is None or self.running >= at - IDLE_SLACK)
         for p, r in (tree_rss(list(self.kinds)) if self.kinds else {}).items():
@@ -651,16 +677,18 @@ class CeilingController:
             again = _win_free(self.host)
             self.lines.append(f"ceiling: win free {free} MB -> dropped cache -> {again} MB")
             free = again if again is not None else free
-            limits = room_limits()
-            headroom = None if limits is None else limits[0] - limits[1]
-            avail, room_bound = bound_avail(vm_available(), headroom)
+            caps = room_caps()
+            limits, room_hr = _room_view(caps)
+            vm = vm_available()
+            avail, room_bound = bound_avail(vm, None if limits is None else limits[0] - limits[1])
         if free is None:
             return
         env = os.environ.get
         cur = unit_ceiling()
         lo = int(env("CT_CEILING_LO") or 8)
         if limits is not None:
-            # The forced floor is no more units than the room holds: its limit, less FLOOR and what is not a
+            # The forced floor is no more units than the room holds: memory.high (no FLOOR: that is the VM's
+            # figure, not a cgroup's), less what is not a
             # unit (the queue, its plan child: memory.current less the units' own), at the steady size each.
             units = sum(tree_rss(list(self.kinds)).values()) if self.kinds else 0
             nonunit = max(0, limits[1] - units)
@@ -668,12 +696,13 @@ class CeilingController:
                 each = steady_size(None) or UNIT
             except ZeroDivisionError:
                 each = UNIT
-            lo = min(lo, max(1, (limits[0] - FLOOR - nonunit) // each))
+            lo = min(lo, max(1, (limits[0] - nonunit) // each))
         new = ceiling_step(cur, free, cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
                            int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), swap,
                            faults, low, self.running)
-        if avail is not None and avail < FLOOR and new >= cur:
-            new = max(lo, cur - 2)  # under the floor: a step down, as for Windows' low free RAM
+        # Step down: the VM under FLOOR, or the room over memory.high (throttling). The room is not held to FLOOR.
+        if new >= cur and ((vm is not None and vm < FLOOR) or (room_hr is not None and room_hr[0] is not None and room_hr[0] < 0)):
+            new = max(lo, cur - 2)
         now = time.monotonic()
         was = self.cool_until
         self.cool_until = cool_after(cur, new, swap, now, self.cool_until)
@@ -687,19 +716,19 @@ class CeilingController:
             # A step the memory cannot hold whole is shortened to the largest one it can, not dropped: from a
             # low ceiling the first step fills every empty slot at once (1 -> 5 asked 4 units' room, 12-02
             # 00:03 UTC), so all-or-nothing held the queue at 1 unit with room for 3.
-            while new > cur + 1 and step_up_held(cur, new, now, self.cool_until, avail, reserve):
+            while new > cur + 1 and step_up_held(cur, new, now, self.cool_until, vm, reserve, room_hr):
                 new -= 1
                 reserve = up_reserve(rows, fill_slots(cur, new, len(sizes)))
-        held = step_up_held(cur, new, now, self.cool_until, avail, reserve)
+        held = step_up_held(cur, new, now, self.cool_until, vm, reserve, room_hr)
         if held is None and new == cur and swap and swap > SWAP_HOLD_MB and ceiling_step(
                 cur, free, cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
                 int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), 0, faults, low, self.running) > cur:
             held = f"VM swap traffic {swap} MB/min, over {SWAP_HOLD_MB}"
-        bound = f", room headroom {headroom >> 20} MB" if room_bound else ""
+        bound = f", room headroom {room_hr[0] >> 20} MB under high" if room_bound and room_hr and room_hr[0] is not None else ""
         if held:
             self.lines.append(f"ceiling: step up from {cur} held: {held}{bound} (win free {free} MB, cpu {cpu}%, "
                               f"swap {swap} MB/min, faults {faults}/s)")
-        new = hold_step_up(cur, new, now, self.cool_until, avail, reserve)
+        new = hold_step_up(cur, new, now, self.cool_until, vm, reserve, room_hr)
         if new != cur:
             path = os.path.expanduser(env("CT_UNIT_CEILING_FILE") or CEILING_FILE)
             try:
@@ -787,8 +816,27 @@ def room_headroom(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
     return None if lim is None else lim[0] - lim[1]
 
 
+def _room_view(caps):
+    """(limits, room) from room_caps' (high, max, current): `limits` is room_limits' (limit, current) or
+    None, `room` is step_up_held's (headroom_high, headroom_max) or None (no cgroup figures)."""
+    if caps is None:
+        return None, None
+    high, mx, cur = caps
+    limit = high if high is not None else mx
+    limits = None if limit is None else (limit, cur)
+    return limits, (None if high is None else high - cur, None if mx is None else mx - cur)
+
+
 def room_limits(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
-    """(limit, current) bytes of this process's cgroup, or None. Headroom is limit - current: bytes this process's own cgroup (v2) can still grow before the kernel throttles it, or None: its
+    """(limit, current) of room_caps with limit = memory.high, else memory.max; None when neither is finite."""
+    caps = room_caps(root, proc_cgroup)
+    return _room_view(caps)[0]
+
+
+def room_caps(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
+    """(high, max, current) bytes of this process's cgroup (None for a limit that is "max"/absent), or None
+    when memory.current is unreadable or no finite limit is found. memory.high is the throttle line, memory.max
+    the OOM line (no swap). (limit, current) bytes of this process's cgroup, or None. Headroom is limit - current: bytes this process's own cgroup (v2) can still grow before the kernel throttles it, or None: its
     memory.high (memory.max when high is "max") less memory.current. The group is the one /proc/self/cgroup
     names, under `root`; when that path does not exist, `root` itself. None when no finite limit is found
     (then the VM's MemAvailable is the only figure). The host puts each room in a group, and the VM's
@@ -817,13 +865,11 @@ def room_limits(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
         except (OSError, ValueError):
             return None
 
-    limit = read("memory.high")
-    if limit is None:
-        limit = read("memory.max")
+    high, mx = read("memory.high"), read("memory.max")
     current = read("memory.current")
-    if limit is None or current is None:
+    if (high is None and mx is None) or current is None:
         return None
-    return limit, max(0, current - reclaimable(path))
+    return high, mx, max(0, current - reclaimable(path))
 
 
 def reclaimable(path):
