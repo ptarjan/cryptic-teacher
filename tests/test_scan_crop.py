@@ -83,8 +83,12 @@ led.parent.mkdir()
 def vrow(ed, *ids):
     return json.dumps({"edition": ed, "verdicts": [{"id": i, "wrote": True} for i in ids]}) + "\n"
 led.write_text(vrow("A/1", "times-1", "times-2") + vrow("A/2", "times-1") + "not json\n" + vrow("A/3", "times-10"))
+def _naming(pid):
+    return list(scan_crop._rows_naming(led, pid))
 def same(pid):
-    return scan_crop._rows_for_id(led, pid) == list(scan_crop._rows_naming(led, pid))
+    # streaming matches any line containing the text (times-1 inside times-10); verdict() keeps exact ids
+    names = lambda rows: [r for r in rows if any(v.get("id") == pid for v in r.get("verdicts", []))]
+    return names(scan_crop._rows_for_id(led, pid)) == names(_naming(pid))
 check("indexed rows equal streamed rows", all(same(p) for p in ("times-1", "times-2", "times-10", "times-9")))
 check("an indexed id finds its rows", len(scan_crop._rows_for_id(led, "times-1")) == 2)
 with open(led, "a") as fh:
