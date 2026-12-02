@@ -3,7 +3,7 @@
 # over the REST API with the bearer token, with the HTTP layer mocked.
 #
 #     python3 tests/test_kv_reports_read.py
-import _path  # noqa: F401
+import _path  # puts tools/ on sys.path
 import io
 import json
 import unittest
