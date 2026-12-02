@@ -2131,8 +2131,9 @@ class BandYield:
             log(f"{band[0]} {band[1]}: {self.span / 3600:g} hours passed; back in the usual order")
             return False
 
-    def reaped(self, unit, pid):
-        """Take what the ended unit process `pid` left (YieldTee.save); none left is no news."""
+    def reaped(self, unit, pid, secs=None):
+        """Take what the ended unit process `pid` left (YieldTee.save); none left is no news. `secs`: how long
+        the unit ran (CLASS_YIELD's unit-hours)."""
         path = yield_dir() / f"{pid}.json"
         try:
             got = json.loads(path.read_text())
@@ -2140,6 +2141,8 @@ class BandYield:
         except (OSError, ValueError):
             return
         self.noted(unit, got.get("puzzles", 0), got.get("filed", 0), got.get("whole"))
+        if secs is not None:
+            CLASS_YIELD.note(unit, max(got.get("filed", 0) or 0, got.get("whole") or 0), secs)
 
 
 def reason_yield_path():
@@ -2147,6 +2150,109 @@ def reason_yield_path():
 
 
 BANDS = BandYield(reason_path=reason_yield_path)
+
+#: 12-02: ~9 slots all ran fix rereads of hard failed pages (Gale Times 1930-60s, 30-40 min CPU each, near
+#: zero writes) while ~13,800 never-read pages started none (never-read Gale pages file ~40/h): fix rereads
+#: sat ahead of every never-read row. Unit slots are now shared by measured yield: each class of read (a fix
+#: reread, or any other read) has the writes per unit-hour of its reads that ended in the last CLASS_HOURS,
+#: and fix rereads start only while their live count is under their share of the ceiling (fix_quota).
+CLASS_HOURS = 12
+#: A prior of one unit-hour at this many writes an hour in each class, so a class with no reads yet is neither
+#: starved nor handed every slot.
+CLASS_PRIOR_RATE = 1.0
+#: A fix reason's first reads (finished, in the window) start whatever the share: a new fix gets read quickly.
+FIRST_READS = 3
+
+
+def reads_class(unit):
+    """"fix" for a fix reread (is_fix_reread), "new" for any other read, None for scans and fetches."""
+    if unit.get("kind") != "read":
+        return None
+    return "fix" if is_fix_reread(unit) else "new"
+
+
+def class_rate(rows, cls, now, hours=CLASS_HOURS):
+    """Writes per unit-hour of `cls` reads among `rows` ([when, class, reason, wrote, secs]) ended in the
+    last `hours`, with the prior (CLASS_PRIOR_RATE for one unit-hour)."""
+    wrote, hrs = CLASS_PRIOR_RATE, 1.0
+    for when, c, _reason, w, secs in rows:
+        if c == cls and now - when <= hours * 3600:
+            wrote += w
+            hrs += secs / 3600.0
+    return wrote / hrs
+
+
+def fix_quota(fix_rate, new_rate, ceiling):
+    """Slots fix rereads may hold at once while never-read reads wait: the ceiling in proportion to the two
+    classes' writes per unit-hour, at least 1 and (with 2+ slots) at most ceiling - 1 so each class keeps one."""
+    if ceiling <= 1:
+        return max(ceiling, 0)
+    total = fix_rate + new_rate
+    share = fix_rate / total if total > 0 else 0.5
+    return min(ceiling - 1, max(1, int(round(ceiling * share))))
+
+
+def fix_capped(unit, fix_live, quota, reads_wait, first_reads_done):
+    """Whether fix reread `unit` waits for the share: never-read reads wait (`reads_wait`), fix rereads
+    already hold `quota` slots, and its reason has had its FIRST_READS (`first_reads_done`)."""
+    return (reads_class(unit) == "fix" and reads_wait and fix_live >= quota and first_reads_done)
+
+
+class ClassYield:
+    """The recent finished reads per class (reads_class): [when, class, reason, wrote, secs], kept in a file
+    so the hourly reload keeps them."""
+
+    def __init__(self, path=None, clock=time.time):
+        self.path, self.clock, self.rows, self.loaded = path, clock, [], False
+        self.lock = threading.Lock()
+
+    def load(self):
+        if self.loaded or self.path is None:
+            return
+        self.loaded = True
+        try:
+            rows = json.loads(Path(self.path()).read_text())
+            self.rows = [r for r in rows if isinstance(r, list) and len(r) == 5] + self.rows
+        except (OSError, ValueError):
+            pass
+
+    def note(self, unit, wrote, secs):
+        cls = reads_class(unit)
+        if cls is None:
+            return
+        with self.lock:
+            self.load()
+            now = self.clock()
+            self.rows.append([now, cls, unit.get("reason") or "", wrote, secs])
+            self.rows = [r for r in self.rows if now - r[0] <= CLASS_HOURS * 3600]
+            if self.path is not None:
+                try:
+                    path = Path(self.path())
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
+                    tmp.write_text(json.dumps(self.rows))
+                    os.replace(tmp, path)
+                except OSError:
+                    pass
+
+    def rates(self):
+        with self.lock:
+            self.load()
+            now = self.clock()
+            return class_rate(self.rows, "fix", now), class_rate(self.rows, "new", now)
+
+    def first_reads_done(self, unit):
+        with self.lock:
+            self.load()
+            reason = unit.get("reason") or ""
+            return sum(1 for r in self.rows if r[1] == "fix" and r[2] == reason) >= FIRST_READS
+
+
+def class_yield_path():
+    return Path(os.environ.get("HOME") or "/tmp") / ".cache" / "corpus_queue" / "class_yield.json"
+
+
+CLASS_YIELD = ClassYield(path=class_yield_path)
 
 
 def demote_bands(units):
@@ -4559,7 +4665,7 @@ class _Children:
                     EXITS["vlm"]: "deferred (spooled)" if rc == EXITS["vlm"] and spooled_end
                     else "deferred: VLM spool full" if rc == EXITS["vlm"] and full_end else "deferred (the VLM is down)"}.get(rc, f"failed (rc={rc})")
             if rc == 0 and unit["kind"] in ("scan", "read"):
-                BANDS.reaped(unit, pid)
+                BANDS.reaped(unit, pid, time.monotonic() - t0)
             if unit["kind"] == "fetch":
                 self.fetch_ended(unit, rc)
             self.outcomes[what.split(" ")[0]] = self.outcomes.get(what.split(" ")[0], 0) + 1
@@ -4744,8 +4850,10 @@ class _SlotBalancer:
         self.listener_wide = widen
         # Times first (Paul 10-24): while its work is due or running, the Listener keeps at most
         # LISTENER_BESIDE_TIMES units.
+        # 12-02: Times fix rereads (hard failed pages, ~0 writes) are not "Times work due": only its answer-fill
+        # and never-read work holds the other papers to NON_TIMES_BESIDE_TIMES (fix rereads share by yield).
         self.times_due = bool(self.times_keys - self.tried) or any(v["paper"] in self.times_papers and slot_of(v) in ("read", "scan")
-                                                    for _, (v, _) in self.units_running())
+                                                    and not is_fix_reread(v) for _, (v, _) in self.units_running())
         self.non_times_live = sum(1 for _, (v, _) in self.units_running() if non_times_unit(v, self.times_papers))
         self.non_times_capped = False
         if self.times_due:
@@ -4837,6 +4945,11 @@ class _SlotBalancer:
         self.cpu_live = sum(1 for _, (v, _at) in self.units_running() if cpu_only_unit(v)) if self.cpu_cap is not None else 0
         self.cpu_capped = False
         self.reason_other = {}  # reason -> whether a unit of another reason is queued and untried
+        # Fix rereads and never-read reads share the slots by measured writes per unit-hour (fix_quota).
+        self.fix_live = sum(1 for _, (v, _at) in self.units_running() if reads_class(v) == "fix")
+        self.fix_quota = fix_quota(*CLASS_YIELD.rates(), mem_gate.unit_ceiling())
+        self.reads_wait = None
+        self.fix_capped_n = 0
         self.reason_capped = []
 
     def log_walk_bounds(self):
@@ -4859,6 +4972,11 @@ class _SlotBalancer:
                     f"{NON_TIMES_BESIDE_TIMES} allowed (CT_NON_TIMES_BESIDE_TIMES) while Times work is due; "
                     f"the rest of the {mem_gate.unit_ceiling()} slots are for it")
             self.non_times_bound[0] = self.non_times_capped
+            if self.fix_capped_n and not self.fix_cap_logged[0]:
+                log(f"fix share: {self.fix_live} fix rereads running of {self.fix_quota} slots their yield earns "
+                    f"(writes per unit-hour: fix {CLASS_YIELD.rates()[0]:.2f}, never-read {CLASS_YIELD.rates()[1]:.2f}); "
+                    f"never-read reads take the rest")
+            self.fix_cap_logged[0] = bool(self.fix_capped_n)
             reason_hit = self.reason_capped[0] if self.reason_capped else None
             if reason_hit and reason_hit != self.reason_cap_logged[0]:
                 log(f"reason cap: {reason_hit[0]} running of '{reason_hit[1][:60]}' (cap {low_yield_cap(reason_hit[1], self.reason_cap, self.vlm_busy())}); other work starts")
@@ -4968,7 +5086,8 @@ class _RankPicker:
                              frozenset(k for u, k, sl in zip(q, self.qkeys, self.qslots) if sl != "listener" and not sl.startswith("fetch ")
                                        and (u["rank"] < fa.BLANKET or newest_first(u))),
                              frozenset(k for k, sl in zip(self.qkeys, self.qslots) if sl == "listener"),
-                             frozenset(k for u, k, sl in zip(q, self.qkeys, self.qslots) if sl in ("read", "scan") and u["paper"] in self.times_papers)]
+                             frozenset(k for u, k, sl in zip(q, self.qkeys, self.qslots) if sl in ("read", "scan") and u["paper"] in self.times_papers
+                                       and not is_fix_reread(u))]
         (_, self.queue, self.qkeys, self.qslots, self.last_of, self.urgent_cands, self.read_cands, _, self.urgent_keys, self.urgent_first,
          self.other_keys, self.listener_keys, self.times_keys) = self.queue_memo
 
@@ -5088,6 +5207,17 @@ class _RankPicker:
                 lambda v: non_times_held(v, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES))
         return self.reason_other[reason]
 
+    def new_reads_wait(self):
+        """Whether a never-read (not fix) read is queued, untried, with room in its pool and not held by the
+        non-Times cap (computed once a pass)."""
+        if self.reads_wait is None:
+            self.reads_wait = any(
+                reads_class(v) == "new" and k not in self.tried and k not in self.busy and self.free.get(slot, 0) > 0
+                and not non_times_held(v, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES)
+                and (v["rank"] < fa.BLANKET or newest_first(v))
+                for v, k, slot in zip(self.queue, self.qkeys, self.qslots))
+        return self.reads_wait
+
     def idle_key(self, gates):
         """What a walk of the queue (~12k units) that begins nothing
         depends on: the plan, the units running and tried, the gates it
@@ -5142,6 +5272,10 @@ class _RankPicker:
                     continue
             if non_times_held(u, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES):
                 self.non_times_capped = True  # Times first: the slots left are for its scans and reads
+                continue
+            if (reads_class(u) == "fix" and self.fix_live >= self.fix_quota and ukey not in self.fill_keys
+                    and fix_capped(u, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(u))):
+                self.fix_capped_n += 1  # the fix rereads hold their share of slots by yield; never-read reads start
                 continue
             if self.reserve and ukey not in self.fill_keys and not uslot.startswith("fetch ") and self.ceiling_left <= self.reserve:
                 self.reserve_hit = True  # the last slots are for reads that ask the VLM
@@ -5231,6 +5365,7 @@ class _RankPicker:
             self.live_scans += u["kind"] == "scan"
             self.cpu_live += cpu_only_unit(u)
             self.non_times_live += non_times_unit(u, self.times_papers)
+            self.fix_live += reads_class(u) == "fix"
             if self.reason_cap and u["kind"] != "fetch" and u.get("reason"):
                 self.reason_live[u["reason"]] = self.reason_live.get(u["reason"], 0) + 1
             self.charged += cost
@@ -5371,6 +5506,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
             self.defer_runs, self.defer_until = last_defers(self.defer_file)
         self.stage_seen = [None, float("-inf")]  # the "vlm stage" line's last (spooled, waiting) and when
         self.reason_cap_logged = [None]  # (running, reason) last logged by the per-reason cap
+        self.fix_cap_logged = [False]  # logged once each time the fix share holds fix rereads back
         self.non_times_bound = [False]  # logged once each time the non-Times cap holds a start back
         self.cpu_cap_bound = False  # logged once each time the CPU-only cap holds a start back
         self.reserve_bound = False  # logged once each time the VLM-fill slot reserve holds a start back
