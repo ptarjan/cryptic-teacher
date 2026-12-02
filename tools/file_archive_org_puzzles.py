@@ -12288,6 +12288,22 @@ def placed(n, day, held, vouched=False):
     return n, None
 
 
+def twin_claim(n, day, held):
+    """`n` when a page of `day` titled No `n` rightly claims it from a LATER day the series files it for, else None.
+    Two pages print the same No `n` (title and the solution heading of the issue before) when one is a repeat; the repeat
+    is the later one (check_new_date: a later issue carrying a puzzle again is not its date). So when the number is filed
+    for a later day, `day` is the earlier, and the count settles whose it is: with `n` out of the series, the filed
+    neighbours either side of `day` run unbroken to exactly `n` (implied), while the neighbours of the day it is filed for
+    run unbroken to a different number (a filed number one or two off its date's count, within every slack, is none of the
+    spikes Held.steady drops). A broken run on either side proves nothing, so neither is claimed."""
+    other = held.get(n)
+    if other is None or not other > day:
+        return None
+    rest = Held({m: d for m, d in Held.of(held).items() if m != n})
+    mine, theirs = implied(day, rest), implied(other, rest)
+    return n if mine == n and theirs is not None and theirs != n else None
+
+
 #: A Gale item, Gale<Paper><year>UKEnglish/<date> (gale_inbox, gale_fetch):
 #: each edition is one page of that day's paper, binding no other day.
 ONE_DAY_ITEM = re.compile(r"Gale[A-Za-z]+(?:19|20)\d\dUKEnglish$")
@@ -12553,6 +12569,11 @@ def _filed_number(d, found, hit):
         steady = steady_held(held, paper)
         if len(steady) < len(held):
             number, why = placed(n, day, steady, vouched)
+    # TWIN_CLAIM: a title filed for a LATER day's page, the count of the filed neighbours either side of this day running to
+    # it and the later day's to another number: the later page is the repeat (twin_claim); the number is this day's.
+    if number is None and "already filed for" in (why or "") and twin_claim(n, day, held) is not None:
+        number, why = n, None
+        held = Held({m: d for m, d in held.items() if m != n})
     if number is not None and paper is GALE_INDEPENDENT:
         why = indy_count_off(number, day, held)
         number = None if why else number
