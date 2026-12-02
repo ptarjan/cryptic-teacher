@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,50 @@
     "text": "American agency contains rotter who is a six footer",
     "enumeration": "6"
    },
-   "solution": "CICADA"
+   "solution": "CICADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "six footer",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "contains",
+       "at": 16,
+       "note": "to contain something is to hold it within, so one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American agency",
+       "at": 0,
+       "gives": "CIA",
+       "note": "the CIA is the US Central Intelligence Agency"
+      },
+      {
+       "words": "rotter",
+       "at": 25,
+       "gives": "CAD",
+       "note": "a cad is a dishonourable man, a rotter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A US intelligence agency is harbouring a scoundrel who happens to be very tall.",
+     "walkthrough": "'six footer' suggests a tall man, but here it means a creature with six feet: an insect.",
+     "definitionFit": "This insect has six legs like every insect, so it is literally a creature with six feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "footer"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +90,60 @@
     "text": "One killed by negligent type lacking training",
     "enumeration": "8"
    },
-   "solution": "CASUALTY"
+   "solution": "CASUALTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One killed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "negligent",
+       "at": 14,
+       "gives": "CASUAL",
+       "note": "casual means careless, negligent"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lacking",
+         "at": 29,
+         "note": "lacking means without, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "type",
+         "at": 24,
+         "gives": "TYPE",
+         "note": "taken as written"
+        },
+        {
+         "words": "training",
+         "at": 37,
+         "gives": "PE",
+         "note": "PE is physical education, training at school"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careless person without proper instruction is the one who ends up dead.",
+     "walkthrough": "'lacking' removes PE from TYPE, leaving TY.",
+     "definitionFit": "A person who dies in an accident or war is counted among the dead or injured."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +157,35 @@
     "text": "Becoming a bigger noise in the music world",
     "enumeration": "9"
    },
-   "solution": "CRESCENDO"
+   "solution": "CRESCENDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Becoming a bigger noise in the music world",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Becoming a bigger noise in the music world",
+       "at": 0,
+       "note": "reads like rising to fame in the industry, but describes a passage of music growing louder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone getting more famous in the music business.",
+     "definitionFit": "This term marks a gradual increase in loudness in a musical score."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "noise"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +199,44 @@
     "text": "Adam and Stan provide limitless information",
     "enumeration": "4"
    },
-   "solution": "DATA"
+   "solution": "DATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "information",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "middle",
+     "indicators": [
+      {
+       "text": "limitless",
+       "at": 22,
+       "note": "without limits means the first and last letters are removed, leaving the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Adam",
+       "at": 0
+      },
+      {
+       "words": "Stan",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two men supplying unlimited facts.",
+     "walkthrough": "'limitless' strips the outer letters of ADAM and STAN.",
+     "definitionFit": "Facts and figures collected for reference or analysis are information."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -83,10 +247,14 @@
    },
    "length": 8,
    "clue": {
-    "text": "Direct insight over skill",
+    "text": "Direct sight over skill",
     "enumeration": "8"
    },
-   "solution": "STRAIGHT"
+   "solution": "STRAIGHT",
+   "annotationWithheld": {
+    "why": "Clue held as 'Direct insight over skill': the parse reads 'insight' as 'in sight' (TRA, ART turned over, in SIGHT), so one word is both the container indicator and the fodder SIGHT, which the grammar cannot split",
+    "clue": "Direct sight over skill"
+   }
   },
   {
    "number": 5,
@@ -100,7 +268,49 @@
     "text": "Produced a suit at the end having nothing in diamonds or hearts",
     "enumeration": "8"
    },
-   "solution": "TAILORED"
+   "solution": "TAILORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Produced a suit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the end",
+       "at": 19,
+       "gives": "TAIL",
+       "note": "the tail is the end of something"
+      },
+      {
+       "words": "nothing",
+       "at": 34,
+       "gives": "O",
+       "note": "O looks like zero, nothing"
+      },
+      {
+       "words": "diamonds or hearts",
+       "at": 45,
+       "gives": "RED",
+       "note": "diamonds and hearts are the red suits of cards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player completes a suit late, holding none of the red cards.",
+     "walkthrough": "The card-game surface makes 'suit' look like cards, but it is clothing.",
+     "definitionFit": "A tailor cuts and sews clothes to measure, so a made-to-measure suit was produced this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +324,64 @@
     "text": "In a manner of speaking I'd taken a long chance",
     "enumeration": "10"
    },
-   "solution": "ACCIDENTAL"
+   "solution": "ACCIDENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chance",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "taken",
+         "at": 28,
+         "note": "taken in means received inside, so one piece is held within the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a manner of speaking",
+         "at": 3,
+         "gives": "ACCENT",
+         "note": "an accent is a way of speaking"
+        },
+        {
+         "words": "I'd",
+         "at": 24,
+         "gives": "ID",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 34,
+       "gives": "A"
+      },
+      {
+       "words": "long",
+       "at": 36,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler confesses he took a long shot.",
+     "walkthrough": "'In a manner of speaking' looks like a figure of speech, but it is ACCENT.",
+     "definitionFit": "A chance meeting is unplanned, happening by luck rather than design."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "speaking"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +395,69 @@
     "text": "Ray failed to finish match that was over before noon",
     "enumeration": "5"
    },
-   "solution": "GAMMA"
+   "solution": "GAMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "failed to finish",
+         "at": 4,
+         "note": "not finishing means the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "match",
+         "at": 21,
+         "gives": "GAME",
+         "note": "a game is a match"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "that was over",
+         "at": 27,
+         "note": "over can mean turned over, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "before noon",
+         "at": 41,
+         "gives": "AM",
+         "note": "a.m. means before noon"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Ray abandoned a match that had ended in the morning.",
+     "walkthrough": "GAME loses its last letter to give GAM; AM turned over is MA.",
+     "definitionFit": "Gamma rays are high-energy radiation, a kind of ray."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ray"
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +471,48 @@
     "text": "Angry words for weary publicity input",
     "enumeration": "6"
    },
-   "solution": "TIRADE"
+   "solution": "TIRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Angry words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "input",
+       "at": 32,
+       "note": "input is something put in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "weary",
+       "at": 16,
+       "gives": "TIRE",
+       "note": "tired means weary"
+      },
+      {
+       "words": "publicity",
+       "at": 22,
+       "gives": "AD",
+       "note": "an ad is publicity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rant from someone exhausted by having to supply promotion material.",
+     "walkthrough": "'input' puts AD inside TIRED.",
+     "definitionFit": "A long angry speech of criticism is a rant made of furious words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +526,54 @@
     "text": "Fed up with the queen being put off",
     "enumeration": "5"
    },
-   "solution": "DEFER"
+   "solution": "DEFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put off",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "in a down clue, up means reading upwards, so the letters go backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fed",
+         "at": 0,
+         "gives": "FED",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the queen",
+       "at": 12,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fed up with Her Majesty being postponed.",
+     "walkthrough": "'Fed up' reads as 'exasperated', but turns FED into DEF.",
+     "definitionFit": "To postpone something is to put it off until later."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fed"
+    }
+   }
   },
   {
    "number": 10,
@@ -170,7 +587,48 @@
     "text": "Woman with two articles to put in case",
     "enumeration": "7"
    },
-   "solution": "SHEATHE"
+   "solution": "SHEATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put in case",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Woman",
+       "at": 0,
+       "gives": "SHE",
+       "note": "she is the pronoun for a woman"
+      },
+      {
+       "words": "two articles",
+       "at": 11,
+       "gives": "A",
+       "note": "a is the indefinite article"
+      },
+      {
+       "words": "two articles",
+       "at": 11,
+       "gives": "THE",
+       "note": "the is the definite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman with a couple of items to pack into a suitcase.",
+     "walkthrough": "'two articles' gives both English articles, the indefinite and the definite.",
+     "definitionFit": "To put a blade into its scabbard or cover is to enclose it in a case."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 11,
@@ -184,7 +642,52 @@
     "text": "Wage war finally on immigrant",
     "enumeration": "7"
    },
-   "solution": "INCOMER"
+   "solution": "INCOMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "immigrant",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wage",
+       "at": 0,
+       "gives": "INCOME",
+       "note": "a wage is earnings, an income"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 9,
+         "note": "finally points to the last letter of the word it follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "war",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A call to fight on behalf of a newcomer.",
+     "walkthrough": "'Wage war' reads as a phrase, but 'Wage' is a noun giving INCOME and 'war finally' gives R.",
+     "definitionFit": "Someone who has moved into a place from elsewhere is a newcomer, a person who has come in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wage"
+    }
+   }
   },
   {
    "number": 12,
@@ -198,7 +701,41 @@
     "text": "Roguish section of \"Barchester Towers\"",
     "enumeration": "4"
    },
-   "solution": "ARCH"
+   "solution": "ARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roguish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "section of",
+       "at": 8,
+       "note": "a section is a part cut out, so the answer is a run of letters inside the title word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Barchester",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A request for a passage from Trollope's novel of cathedral life.",
+     "walkthrough": "Barchester Towers is a Victorian novel by Anthony Trollope; the answer lies within its first word.",
+     "definitionFit": "An arch look or smile is mischievous and knowing, just as a roguish one is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "section"
+    }
+   }
   },
   {
    "number": 13,
@@ -212,7 +749,28 @@
     "text": "Used part of the watch",
     "enumeration": "10"
    },
-   "solution": "SECONDHAND"
+   "solution": "SECONDHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used",
+      "at": 0
+     },
+     {
+      "text": "part of the watch",
+      "at": 5
+     }
+    ],
+    "explanation": {
+     "surface": "A pre-owned timepiece, or a component of one.",
+     "definitionFit": "Goods that are not new have had a previous owner; a watch face also has a hand counting the seconds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Used"
+    }
+   }
   },
   {
    "number": 14,
@@ -226,7 +784,66 @@
     "text": "First batsman, eleven not out, is well disposed",
     "enumeration": "10"
    },
-   "solution": "BENEVOLENT"
+   "solution": "BENEVOLENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well disposed",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "First",
+         "at": 0,
+         "note": "first means the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "batsman",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 26,
+         "note": "out means disordered, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eleven",
+         "at": 15
+        },
+        {
+         "words": "not",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening batsman, not out with eleven runs, is in a good mood.",
+     "walkthrough": "In cricket 'not out' means still batting, but here 'out' scrambles ELEVEN NOT.",
+     "definitionFit": "Someone kindly and wishing others well is well disposed towards them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "batsman"
+    }
+   }
   },
   {
    "number": 15,
@@ -240,7 +857,61 @@
     "text": "Encountered setback, and went inside one after the other",
     "enumeration": "6"
    },
-   "solution": "TANDEM"
+   "solution": "TANDEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one after the other",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "went inside",
+       "at": 25,
+       "note": "going inside means entering, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "setback",
+         "at": 12,
+         "note": "set back means turned backwards, so the letters run in reverse"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Encountered",
+         "at": 0,
+         "gives": "MET",
+         "note": "to encounter someone is to meet them; met is the past tense"
+        }
+       ]
+      },
+      {
+       "words": "and",
+       "at": 21,
+       "gives": "AND",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tale of meeting a reverse and then retreating indoors.",
+     "walkthrough": "'setback' looks like a noun meaning a reversal of fortune, but it turns MET into TEM, with AND inside.",
+     "definitionFit": "Arranged in single file, one behind another, like riders on a bicycle built for two."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "setback"
+    }
+   }
   },
   {
    "number": 16,
@@ -254,7 +925,45 @@
     "text": "One page about agricultural servitude",
     "enumeration": "7"
    },
-   "solution": "PEONAGE"
+   "solution": "PEONAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agricultural servitude",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean around or roughly, so the letters are turned around into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0
+      },
+      {
+       "words": "page",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single sheet of text on the history of farm labour bondage.",
+     "walkthrough": "'about' looks like 'concerning', but it rearranges ONE PAGE.",
+     "definitionFit": "The system in which a labourer is bound to work for a landowner, often to pay off debt, is a form of servitude."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 17,
@@ -268,7 +977,59 @@
     "text": "Everybody involved in dispersal of energy as a rule",
     "enumeration": "9"
    },
-   "solution": "GENERALLY"
+   "solution": "GENERALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as a rule",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 10,
+       "note": "being involved in something means being inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dispersal of",
+         "at": 22,
+         "note": "dispersal means scattering, so these letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "energy",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "words": "Everybody",
+       "at": 0,
+       "gives": "ALL",
+       "note": "all means everybody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone engaged in spreading out power, as a matter of policy.",
+     "walkthrough": "'dispersal of' scrambles ENERGY to GENERY, with ALL inside.",
+     "definitionFit": "Usually, in most cases, as a rule."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "energy"
+    }
+   }
   },
   {
    "number": 18,
@@ -282,7 +1043,69 @@
     "text": "Mournful fellow, not genuine about final outcome",
     "enumeration": "8"
    },
-   "solution": "FUNEREAL"
+   "solution": "FUNEREAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mournful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fellow",
+       "at": 9,
+       "gives": "F"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 29,
+         "note": "about means around, so one piece is placed around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not genuine",
+         "at": 17,
+         "gives": "UNREAL",
+         "note": "unreal means not genuine"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "final",
+           "at": 35,
+           "note": "final means the last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "outcome",
+           "at": 41
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sad man, false about how things ended.",
+     "walkthrough": "'final outcome' gives the last letter of OUTCOME, E, which goes inside UNREAL.",
+     "definitionFit": "Gloomy and sombre, as at a burial service, is mournful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outcome"
+    }
+   }
   },
   {
    "number": 19,
@@ -296,7 +1119,59 @@
     "text": "Form of tenure that might collapse around here, unfortunately",
     "enumeration": "8"
    },
-   "solution": "FREEHOLD"
+   "solution": "FREEHOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of tenure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 35,
+       "note": "around means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "collapse",
+       "at": 26,
+       "gives": "FOLD",
+       "note": "to fold is to collapse, as a business does"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unfortunately",
+         "at": 48,
+         "note": "unfortunately suggests things gone wrong, so letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "here",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A property arrangement that might fall apart here, sadly.",
+     "walkthrough": "'unfortunately' scrambles HERE to REEH, placed inside FOLD.",
+     "definitionFit": "Owning land outright with no time limit is a type of land tenure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "collapse"
+    }
+   }
   },
   {
    "number": 20,
@@ -310,7 +1185,63 @@
     "text": "Optimistic of help being distributed around the university",
     "enumeration": "7"
    },
-   "solution": "HOPEFUL"
+   "solution": "HOPEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Optimistic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 37,
+       "note": "one piece is wrapped around the other, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "being distributed",
+         "at": 19,
+         "note": "letters handed out and spread about land in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "of",
+         "at": 11
+        },
+        {
+         "words": "help",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "the university",
+       "at": 44,
+       "gives": "U",
+       "note": "U is the standard abbreviation for university"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hoping that assistance will be shared out across a college.",
+     "walkthrough": "'being distributed' scrambles OF HELP to HOPEFL, placed 'around' U.",
+     "definitionFit": "A person full of hope expects things to turn out well, which is being optimistic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "distributed"
+    }
+   }
   },
   {
    "number": 21,
@@ -324,7 +1255,29 @@
     "text": "Standard for one indulging in prohibitive action",
     "enumeration": "6"
    },
-   "solution": "BANNER"
+   "solution": "BANNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standard",
+      "at": 0
+     },
+     {
+      "text": "one indulging in prohibitive action",
+      "at": 13
+     }
+    ],
+    "explanation": {
+     "surface": "A flag, or a person fond of forbidding things.",
+     "definitionFit": "A standard is a flag carried on a pole; someone who bans things is literally one who bans."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Standard"
+    }
+   }
   },
   {
    "number": 22,
@@ -338,7 +1291,28 @@
     "text": "Thoroughfare in the West Country",
     "enumeration": "6"
    },
-   "solution": "STREET"
+   "solution": "STREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thoroughfare",
+      "at": 0
+     },
+     {
+      "text": "in the West Country",
+      "at": 13
+     }
+    ],
+    "explanation": {
+     "surface": "A road in south-west England.",
+     "walkthrough": "The West Country is south-west England; Street is a Somerset town, home of Clarks shoes.",
+     "definitionFit": "A road in a town is a thoroughfare; Street is also a Somerset place name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -352,7 +1326,54 @@
     "text": "In return, for example, the minister came to the brink",
     "enumeration": "5"
    },
-   "solution": "VERGE"
+   "solution": "VERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brink",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "In return",
+       "at": 0,
+       "note": "return means going back, so the letters read in reverse"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "for example",
+         "at": 11,
+         "gives": "EG",
+         "note": "eg stands for exempli gratia, for example"
+        },
+        {
+         "words": "the minister",
+         "at": 24,
+         "gives": "REV",
+         "note": "Rev is short for Reverend, a minister"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman, for example, reached the edge.",
+     "walkthrough": "'In return' reverses EG + REV to make VERGE; 'came to the' is a link.",
+     "definitionFit": "The edge or border of something is its brink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 24,
@@ -366,7 +1387,44 @@
     "text": "The car, to me, can provide a measurement of speed",
     "enumeration": "10"
    },
-   "solution": "TACHOMETER"
+   "solution": "TACHOMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a measurement of speed",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can provide",
+       "at": 16,
+       "note": "the letters given can be made to provide something new when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The car",
+       "at": 0
+      },
+      {
+       "words": "to me",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver says their car is capable of giving a speed reading.",
+     "walkthrough": "'can provide' signals that THE CAR TO ME is rearranged.",
+     "definitionFit": "This dial gives the engine's rate of revolution, a reading of speed of rotation."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -380,7 +1438,35 @@
     "text": "Provide grub in front of the pillar?",
     "enumeration": "5"
    },
-   "solution": "CATER"
+   "solution": "CATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provide grub in front of the pillar?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Provide grub in front of the pillar?",
+       "at": 0,
+       "note": "the word for supplying food, placed before the word pillar, makes a larva, a grub"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Serving food at the base of a column.",
+     "definitionFit": "To supply food for an event is to supply grub; joined to pillar it gives the larva of a butterfly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grub"
+    }
+   }
   },
   {
    "number": 26,
@@ -394,7 +1480,52 @@
     "text": "Certain leading Tories regret uniting with Europe",
     "enumeration": "4"
    },
-   "solution": "TRUE"
+   "solution": "TRUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leading",
+         "at": 8,
+         "note": "leading means at the front, so take the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tories",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "regret",
+       "at": 23,
+       "gives": "RUE",
+       "note": "to rue is to regret"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Senior Conservatives are sorry to be joining the European Union.",
+     "walkthrough": "'leading Tories' looks like senior party figures, but it gives only T.",
+     "definitionFit": "Certain and this word both mean accurate or sure, as in 'it is certain that'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leading"
+    }
+   }
   },
   {
    "number": 27,
@@ -408,7 +1539,41 @@
     "text": "Developer lost an opening",
     "enumeration": "4"
    },
-   "solution": "SLOT"
+   "solution": "SLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an opening",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Developer",
+       "at": 0,
+       "note": "a developer reworks things into something new, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lost",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A property developer has lost a vacant spot.",
+     "walkthrough": "'Developer' looks like the subject, but it rearranges LOST.",
+     "definitionFit": "A narrow opening, as for a coin, is a gap or slit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Developer"
+    }
+   }
   },
   {
    "number": 28,
@@ -422,7 +1587,34 @@
     "text": "Exceeding the limit",
     "enumeration": "7"
    },
-   "solution": "EXTREME"
+   "solution": "EXTREME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exceeding the limit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exceeding the limit",
+       "at": 0,
+       "note": "read as a description of something going beyond ordinary bounds, the furthest end of a range"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist going too fast.",
+     "definitionFit": "Something at the furthest point or beyond the usual bounds is excessive in degree."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "limit"
+    }
+   }
   },
   {
    "number": 29,
@@ -436,7 +1628,48 @@
     "text": "He looked to heaven to give the old girl a sign",
     "enumeration": "7"
    },
-   "solution": "GALILEO"
+   "solution": "GALILEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He looked to heaven",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old girl",
+       "at": 32,
+       "gives": "GAL",
+       "note": "gal is a dated word for a girl"
+      },
+      {
+       "words": "a",
+       "at": 41,
+       "gives": "I",
+       "note": "a means one, written as the Roman numeral I"
+      },
+      {
+       "words": "sign",
+       "at": 43,
+       "gives": "LEO",
+       "note": "Leo is a sign of the zodiac"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man gazes skyward to give a woman some signal.",
+     "walkthrough": "'looked to heaven' sounds like prayer, but means looking at the sky through a telescope.",
+     "definitionFit": "The Italian astronomer observed the moons of Jupiter by telescope, studying the skies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "heaven"
+    }
+   }
   },
   {
    "number": 30,
@@ -450,7 +1683,28 @@
     "text": "Valve to exclude air",
     "enumeration": "8"
    },
-   "solution": "THROTTLE"
+   "solution": "THROTTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Valve",
+      "at": 0
+     },
+     {
+      "text": "to exclude air",
+      "at": 6
+     }
+    ],
+    "explanation": {
+     "surface": "A device for cutting off the air supply.",
+     "definitionFit": "An engine's fuel valve bears this name; to choke someone by squeezing the windpipe shuts off their air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "exclude"
+    }
+   }
   },
   {
    "number": 31,
@@ -464,7 +1718,49 @@
     "text": "Agreed to follow a short way, so waited",
     "enumeration": "6"
    },
-   "solution": "STAYED"
+   "solution": "STAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "waited",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to follow",
+       "at": 7,
+       "note": "following means coming after, so this piece is placed second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a short way",
+       "at": 17,
+       "gives": "ST",
+       "note": "St is the short form of street, a way"
+      },
+      {
+       "words": "Agreed",
+       "at": 0,
+       "gives": "AYED",
+       "note": "to aye is to vote yes, so ayed means agreed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone accepted a brief route, so hung about.",
+     "walkthrough": "'a short way' means an abbreviated road name, not a short distance.",
+     "definitionFit": "To wait is to remain in one place, as a guest does when not leaving."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   }
  ]
 }
