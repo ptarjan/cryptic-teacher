@@ -812,6 +812,8 @@ def books():
     unmeasured, no_id = [], []
     for b in registry:
         i, ident = b["book_index"], b["identifier"]
+        if b.get("out_of_scope"):
+            continue  # not a cryptic book we collect: nothing in it is missing
         got = filed.get(i, set())
         led.filed |= {f"{i}:{p}" for p in got}
         report_path = acquire_book.DEFAULT_OUT / ident / "report.json"

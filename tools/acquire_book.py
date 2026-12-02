@@ -613,6 +613,7 @@ def stop_without_text(args, report_path, how, status):
     """Stage 1 found no text: write the report, say why, return the exit code."""
     report = {"identifier": args.identifier, "stage": "text",
               "status": status, "reason": how, "puzzles": []}
+    report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=1), encoding="utf-8")
     # The reason IS the message. Whoever reads this run is reading this
     # line, not a log somewhere, and the three stops want three different
@@ -849,8 +850,11 @@ def main(argv=None):
     ap = build_parser()
     args = ap.parse_args(argv)
 
+    # The folder is made only when something is written into it (the stop
+    # report below, or the report after stage 2). Made up front, a run that
+    # stopped at --text-only or found no puzzle region left an empty folder
+    # that looked like a failed download (bwb_W9-CSK-409, 2026-10-07).
     work = args.out / args.identifier
-    work.mkdir(parents=True, exist_ok=True)
     puzzle_dir = args.puzzle_dir or (work / "puzzles")
     report_path = work / "report.json"
 
@@ -877,6 +881,7 @@ def main(argv=None):
     if args.limit:
         puzzles = puzzles[:args.limit]
     print(f"split: {len(puzzles)} puzzles")
+    work.mkdir(parents=True, exist_ok=True)
     split_count = len(puzzles)
     puzzles, rows, held = select_unfiled(args, puzzles, puzzle_dir)
 

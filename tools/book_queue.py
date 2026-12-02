@@ -130,8 +130,20 @@ def not_lendable(identifier):
     return (reads().get(identifier) or {}).get("not_lendable")
 
 
+def out_of_scope(identifier):
+    """Why books.json rules identifier out of this corpus (it is not a cryptic
+    crossword book we collect), or None. Such a book is never borrowed,
+    re-read or counted as missing; its row keeps its book_index."""
+    books = json.loads((ROOT / "tools" / "data" / "books.json")
+                       .read_text(encoding="utf-8"))["books"]
+    return next((b.get("out_of_scope") for b in books
+                 if b["identifier"] == identifier), None)
+
+
 def due(identifier):
     """True when the reader in force has not read identifier yet."""
+    if out_of_scope(identifier):
+        return False
     return (reads().get(identifier) or {}).get("on", "") < REREAD_BEFORE
 
 

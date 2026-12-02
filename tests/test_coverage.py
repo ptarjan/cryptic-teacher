@@ -175,6 +175,38 @@ if real_dl[2] is not None:
     os.environ["CT_DOWNLOADS"] = real_dl[2]
 cov.ROOT = ROOT_REAL
 
+# A book books.json marks out_of_scope (an American NYT anthology, not a cryptic
+# book we collect) is never queued, re-read or counted as missing, however many
+# puzzles the candidates ranking estimates for it; and an acquire run that finds
+# no puzzle region leaves no empty folder behind (bwb_W9-CSK-409).
+oroot = tmp / "oos"
+(oroot / "tools" / "data").mkdir(parents=True)
+(oroot / "puzzles" / "book" / "2000").mkdir(parents=True)
+(oroot / "clues_only" / "book").mkdir(parents=True)
+(oroot / "tools" / "data" / "renamed_ids.json").write_text("{}")
+(oroot / "tools" / "data" / "books.json").write_text(json.dumps({"books": [
+    {"book_index": 1, "identifier": "nyt-anthology", "out_of_scope": "NYT, not cryptic"}]}))
+(oroot / "tools" / "data" / "book_candidates.json").write_text(json.dumps({"ranking": [
+    {"identifier": "nyt-anthology", "estimated_puzzle_count": 50}]}))
+oreads = oroot / "reads.json"
+oreads.write_text("{}")
+saved = (cov.ROOT, book_queue.ROOT, book_queue.READS)
+cov.ROOT, book_queue.ROOT, book_queue.READS = oroot, oroot, oreads
+assert book_queue.out_of_scope("nyt-anthology") and not book_queue.due("nyt-anthology")
+assert book_queue.queue() == [] and book_queue.rereads() == []
+assert cov.books().result()["missing"] == 0
+cov.ROOT, book_queue.ROOT, book_queue.READS = saved
+nopuzzles = tmp / "nopuzzles.txt"
+nopuzzles.write_text("nothing that looks like a crossword here\n")
+acq_out = tmp / "acq-out"
+real_rec = book_queue.record_no_puzzles
+book_queue.record_no_puzzles = lambda *a: None
+try:
+    acquire_book.main(["nyt-anthology", "--text", str(nopuzzles), "--out", str(acq_out)])
+finally:
+    book_queue.record_no_puzzles = real_rec
+assert not (acq_out / "nyt-anthology").exists(), "a run with no puzzle region left an empty folder"
+
 # One bucket per missing puzzle: recoverable beats not, unclaimed is no-source.
 led = cov.Ledger("x", "numbers")
 led.exists = {1, 2, 3, 4}
