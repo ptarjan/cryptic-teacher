@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,29 @@
     "text": "Bi element, rather pinkish?",
     "enumeration": "7"
    },
-   "solution": "BISMUTH"
+   "solution": "BISMUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bi element",
+      "at": 0,
+      "meaning": "Bi is the chemical symbol of a heavy metallic element, number 83"
+     },
+     {
+      "text": "rather pinkish?",
+      "at": 12,
+      "meaning": "that metal is silvery white with a faint pink tinge"
+     }
+    ],
+    "explanation": {
+     "surface": "A chemist describes an element's colour as faintly pink.",
+     "definitionFit": "The chemical symbol Bi belongs to this metal, whose crystals show a reddish-pink cast, so both halves describe it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +69,45 @@
     "text": "Calais people spurning hot fast food?",
     "enumeration": "7"
    },
-   "solution": "BURGERS"
+   "solution": "BURGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fast food?",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "spurning",
+       "at": 14,
+       "note": "spurning means rejecting, so a piece is thrown out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Calais people",
+       "at": 0,
+       "gives": "BURGHERS",
+       "note": "the Burghers of Calais are a famous Rodin sculpture of town citizens"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Citizens of Calais reject hot fast food.",
+     "definitionFit": "Hamburgers are classic fast food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Calais"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +121,49 @@
     "text": "Writer in communal housing became embittered",
     "enumeration": "9"
    },
-   "solution": "SHARPENED"
+   "solution": "SHARPENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "became embittered",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "housing",
+       "at": 19,
+       "note": "housing means holding inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "communal",
+       "at": 10,
+       "gives": "SHARED",
+       "note": "communal means shared"
+      },
+      {
+       "words": "Writer",
+       "at": 0,
+       "gives": "PEN",
+       "note": "a pen is a writing instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer living in shared housing grew bitter.",
+     "walkthrough": "'housing' looks like part of 'communal housing', but it is the container signal; 'in' is a link.",
+     "definitionFit": "To be sharpened in temper is to become acerbic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "housing"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +177,55 @@
     "text": "For starters, United's next cup fixture will be free",
     "enumeration": "5"
    },
-   "solution": "UNTIE"
+   "solution": "UNTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "free",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "For starters",
+         "at": 0,
+         "note": "for starters means taking opening letters of the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "United's",
+         "at": 14
+        },
+        {
+         "words": "next",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "cup fixture",
+       "at": 28,
+       "gives": "TIE",
+       "note": "a tie is a match in a cup competition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "United's next cup game will be free for fans to watch.",
+     "definitionFit": "To untie is to free something by loosening a knot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +239,34 @@
     "text": "Cold shower you'd have, if stoned?",
     "enumeration": "9"
    },
-   "solution": "HAILSTORM"
+   "solution": "HAILSTORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cold shower you'd have, if stoned?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cold shower you'd have, if stoned?",
+       "at": 0,
+       "note": "being stoned here is being pelted with icy pellets from the sky, not drugged"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Icy pellets falling from the sky form a cold shower that pelts like stones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stoned"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +280,47 @@
     "text": "Complaint by a graduate with specifically female job designation?",
     "enumeration": "7"
    },
-   "solution": "ABSCESS"
+   "solution": "ABSCESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 13,
+       "gives": "A"
+      },
+      {
+       "words": "graduate",
+       "at": 15,
+       "gives": "BSC",
+       "note": "a BSc is a Bachelor of Science, a graduate's degree"
+      },
+      {
+       "words": "specifically female job designation",
+       "at": 29,
+       "gives": "ESS",
+       "note": "-ess is the suffix that marks a female job title, as in actress or waitress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grumbles about a graduate given a job title marked as female.",
+     "walkthrough": "'Complaint' reads as a grievance about the job title, but here it is a medical complaint, a swelling full of pus.",
+     "definitionFit": "A complaint in the medical sense is an ailment, and a pus-filled swelling is one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Complaint"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,7 +334,48 @@
     "text": "Merit award accepted by servicewomen in very small units",
     "enumeration": "5"
    },
-   "solution": "ATOMS"
+   "solution": "ATOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very small units",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepted by",
+       "at": 12,
+       "note": "accepted by means taken in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "servicewomen",
+       "at": 24,
+       "gives": "ATS",
+       "note": "ATS was the Auxiliary Territorial Service, the British women's army in WWII"
+      },
+      {
+       "words": "Merit award",
+       "at": 0,
+       "gives": "OM",
+       "note": "OM is the Order of Merit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Servicewomen receive a merit award, in tiny units.",
+     "definitionFit": "Atoms are the minute building blocks of matter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "units"
+    }
+   }
   },
   {
    "number": 6,
@@ -134,7 +395,41 @@
      }
     ]
    },
-   "solution": "SHANGRILA"
+   "solution": "SHANGRILA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hilton's blissful environment",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 12,
+       "note": "upset means knocked over, so the letters are tumbled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl has an",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl gets upset in a Hilton hotel's luxurious setting.",
+     "walkthrough": "'Hilton' suggests the hotel chain, but it is James Hilton, author of Lost Horizon, which invented this paradise.",
+     "definitionFit": "The hidden Himalayan utopia in James Hilton's novel Lost Horizon is a byword for paradise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hilton's"
+    }
+   }
   },
   {
    "number": 7,
@@ -148,7 +443,53 @@
     "text": "Expatriate English side overcoming the French",
     "enumeration": "5"
    },
-   "solution": "EXILE"
+   "solution": "EXILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expatriate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "overcoming",
+       "at": 24,
+       "note": "in a down entry, overcoming means sitting above the next piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English",
+       "at": 11,
+       "gives": "E"
+      },
+      {
+       "words": "side",
+       "at": 19,
+       "gives": "XI",
+       "note": "XI is a team of eleven, a side"
+      },
+      {
+       "words": "the French",
+       "at": 35,
+       "gives": "LE",
+       "note": "le is French for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An English team beats the French side abroad.",
+     "definitionFit": "An expatriate living away from home is an exile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 8,
@@ -162,7 +503,41 @@
     "text": "Free from evasiveness, as religious education must be?",
     "enumeration": "7"
    },
-   "solution": "SINCERE"
+   "solution": "SINCERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free from evasiveness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 23,
+       "gives": "SINCE",
+       "note": "since and as both mean because"
+      },
+      {
+       "words": "religious education",
+       "at": 26,
+       "gives": "RE",
+       "note": "RE is Religious Education, a school subject"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Religious teaching ought to be honest.",
+     "definitionFit": "Being honest and genuine means free from evasion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "as"
+    }
+   }
   },
   {
    "number": 9,
@@ -176,7 +551,28 @@
     "text": "Severely criticize cook",
     "enumeration": "5"
    },
-   "solution": "ROAST"
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Severely criticize",
+      "at": 0,
+      "meaning": "to lay into someone with harsh criticism"
+     },
+     {
+      "text": "cook",
+      "at": 19,
+      "meaning": "to cook meat in an oven"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both senses are everyday verbs: harsh criticism of a performance, and oven cooking of meat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -190,7 +586,31 @@
     "text": "A detachment in quarantine?",
     "enumeration": "9"
    },
-   "solution": "ISOLATION"
+   "solution": "ISOLATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "detachment",
+      "at": 2,
+      "meaning": "the state of being separate or cut off from others"
+     },
+     {
+      "text": "quarantine?",
+      "at": 16,
+      "meaning": "someone in quarantine is kept apart from other people"
+     }
+    ],
+    "explanation": {
+     "surface": "A military detachment is put into quarantine.",
+     "walkthrough": "'A detachment' looks like a body of troops, but it means apartness; 'in quarantine' is the same state, so 'A' and 'in' are links.",
+     "definitionFit": "Being separated from others is the common sense, and medical quarantine keeps the sick apart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "detachment"
+    }
+   }
   },
   {
    "number": 11,
@@ -204,7 +624,42 @@
     "text": "Couches constructed from old irons",
     "enumeration": "9"
    },
-   "solution": "EXPRESSES"
+   "solution": "EXPRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Couches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old",
+       "at": 25,
+       "gives": "EX",
+       "note": "ex- means former, so old"
+      },
+      {
+       "words": "irons",
+       "at": 29,
+       "gives": "PRESSES",
+       "note": "to iron clothes is to press them, so irons are presses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sofas have been made out of old smoothing irons.",
+     "walkthrough": "'Couches' looks like a plural noun for sofas, but it is a verb: to couch an idea is to put it into words.",
+     "definitionFit": "To couch something in certain terms is to phrase it, that is, to put it into words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Couches"
+    }
+   }
   },
   {
    "number": 12,
@@ -218,7 +673,54 @@
     "text": "Former ecclesiastical land returned by the Belgians",
     "enumeration": "5"
    },
-   "solution": "GLEBE"
+   "solution": "GLEBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former ecclesiastical land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 27,
+       "note": "returned says the hidden letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "by",
+         "at": 36,
+         "note": "the clue word that says the letters sit inside the next words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Belgians",
+         "at": 39,
+         "gives": "EBELG",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old church land was given back by the Belgians.",
+     "definitionFit": "Glebe was a plot of land that supported a parish priest, a holding largely of the past."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
+   }
   },
   {
    "number": 13,
@@ -232,7 +734,40 @@
     "text": "Power exercised by ill-bred swine",
     "enumeration": "5"
    },
-   "solution": "SINEW"
+   "solution": "SINEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Power",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ill-bred",
+       "at": 19,
+       "note": "badly bred, so the letters are bred into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swine",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badly bred pig shows its strength.",
+     "definitionFit": "Sinew is a tendon, and figuratively means muscle or strength."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Power"
+    }
+   }
   },
   {
    "number": 14,
@@ -246,7 +781,67 @@
     "text": "One at the top almost bowed out, for instance, feeling miserable",
     "enumeration": "9"
    },
-   "solution": "WOEBEGONE"
+   "solution": "WOEBEGONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "feeling miserable",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 28,
+       "note": "out means not in the right order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 15,
+         "note": "almost means nearly all, so the last letter is cut"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bowed",
+         "at": 22,
+         "gives": "BOWED"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "for instance",
+       "at": 33,
+       "gives": "EG",
+       "note": "e.g. means for instance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leader nearly bowed out, feeling wretched.",
+     "walkthrough": "'almost' cuts BOWED to BOWE; 'out' rearranges ONE, BOWE and EG; 'at the top' is a link.",
+     "definitionFit": "Woebegone means looking sad and sorrowful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 15,
@@ -260,7 +855,58 @@
     "text": "Be let out? Unlikely, when one's in dungeon",
     "enumeration": "9"
    },
-   "solution": "OUBLIETTE"
+   "solution": "OUBLIETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dungeon",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in says one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Unlikely",
+         "at": 12,
+         "note": "something unlikely is out of the ordinary, so the letters are put in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Be let out",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "one's",
+       "at": 27,
+       "gives": "I",
+       "note": "one is the Roman numeral I; the 's is is, a link"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prisoner is unlikely to be released once inside the dungeon.",
+     "walkthrough": "'Unlikely' rearranges BELETOUT into OUBLETTE, and 'in' puts I (one) inside it.",
+     "definitionFit": "An oubliette is a secret dungeon reached only through a trapdoor in its ceiling."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +920,49 @@
     "text": "Green stuff formerly identified in brief record penned by botanist",
     "enumeration": "9"
    },
-   "solution": "BANKNOTES"
+   "solution": "BANKNOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Green stuff formerly identified",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "penned by",
+       "at": 48,
+       "note": "penned by means enclosed by, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "botanist",
+       "at": 58,
+       "gives": "BANKS",
+       "note": "Sir Joseph Banks was the botanist on Cook's voyage"
+      },
+      {
+       "words": "brief record",
+       "at": 35,
+       "gives": "NOTE",
+       "note": "a note is a brief written record"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A botanist's notes record a green specimen.",
+     "walkthrough": "'Green stuff' suggests plants, but means money; UK pound notes were once green.",
+     "definitionFit": "Paper money was formerly green in Britain's pound notes, and still is in US dollars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Green"
+    }
+   }
   },
   {
    "number": 17,
@@ -294,7 +982,41 @@
      }
     ]
    },
-   "solution": "TALLORDER"
+   "solution": "TALLORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's difficult to deal with?",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lofty",
+       "at": 0,
+       "gives": "TALL",
+       "note": "lofty means high or tall"
+      },
+      {
+       "words": "religious group",
+       "at": 6,
+       "gives": "ORDER",
+       "note": "a monastic order is a religious group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lofty religious community proves hard to handle.",
+     "definitionFit": "A task that is very demanding is a tall order, an idiom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lofty"
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +1036,43 @@
      }
     ]
    },
-   "solution": "LADIESMAN"
+   "solution": "LADIESMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glance and a smile from him?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Glance",
+       "at": 0,
+       "note": "to glance is to bounce off at an angle, so these letters are deflected into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and a smile",
+       "at": 7
+      }
+     ]
+    },
+    "spelling": "LADIES' MAN",
+    "andLit": true,
+    "explanation": {
+     "surface": "A womaniser is known for a sideways look and a smile.",
+     "walkthrough": "'Glance' deflects the letters of AND A SMILE; the whole clue also describes the charmer who gives the look and the smile.",
+     "definitionFit": "A man who charms women might win them over with a look and a grin."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Glance"
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +1086,47 @@
     "text": "Sparkling bachelor overwhelmed by sorrow",
     "enumeration": "7"
    },
-   "solution": "LAMBENT"
+   "solution": "LAMBENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sparkling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "overwhelmed by",
+       "at": 19,
+       "note": "overwhelmed by means engulfed, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sorrow",
+       "at": 34,
+       "gives": "LAMENT",
+       "note": "a lament is an expression of sorrow"
+      },
+      {
+       "words": "bachelor",
+       "at": 10,
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sparkling bachelor is overcome with grief.",
+     "definitionFit": "Lambent describes light flickering softly, so gleaming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sparkling"
+    }
+   }
   },
   {
    "number": 19,
@@ -342,7 +1140,40 @@
     "text": "Inside boat, last place to look for set of charts?",
     "enumeration": "5"
    },
-   "solution": "ATLAS"
+   "solution": "ATLAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "set of charts?",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Inside",
+       "at": 0,
+       "note": "inside says the letters sit within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boat, last",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On a boat, the last place you would look for the charts.",
+     "walkthrough": "'place to look for' is a link joining the wordplay to the definition.",
+     "definitionFit": "An atlas is a book of maps bound together."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +1187,59 @@
     "text": "Jolly astute to keep one's position",
     "enumeration": "7"
    },
-   "solution": "SITUATE"
+   "solution": "SITUATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "position",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to keep",
+       "at": 13,
+       "note": "to keep means to hold inside, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Jolly",
+         "at": 0,
+         "note": "jolly is used as merry, and merry letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "astute",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "one's",
+       "at": 21,
+       "gives": "I",
+       "note": "one is the Roman numeral I; 's is a link"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It's jolly clever to keep your place.",
+     "walkthrough": "'Jolly' rearranges ASTUTE to STUATE, which 'to keep' wraps round I.",
+     "definitionFit": "To situate something is to place it, to position it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jolly"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +1253,48 @@
     "text": "Confusing situation about one type of cereal",
     "enumeration": "5"
    },
-   "solution": "MAIZE"
+   "solution": "MAIZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type of cereal",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about means surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Confusing situation",
+       "at": 0,
+       "gives": "MAZE",
+       "note": "a maze is a confusing situation or network"
+      },
+      {
+       "words": "one",
+       "at": 26,
+       "gives": "I",
+       "note": "one is the Roman numeral I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is muddled by a choice of breakfast cereal.",
+     "definitionFit": "Maize is corn, a cereal crop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Confusing"
+    }
+   }
   },
   {
    "number": 22,
@@ -384,7 +1308,45 @@
     "text": "Bury missing start of season",
     "enumeration": "5"
    },
-   "solution": "INTER"
+   "solution": "INTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "missing start of",
+       "at": 5,
+       "note": "missing start of means the opening letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "season",
+       "at": 22,
+       "gives": "WINTER",
+       "note": "winter is a season"
+      },
+      {
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Missing the start of the season, someone is buried.",
+     "definitionFit": "To inter is to place a body in a grave."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bury"
+    }
+   }
   },
   {
    "number": 23,
@@ -404,7 +1366,34 @@
      }
     ]
    },
-   "solution": "CANALBOAT"
+   "solution": "CANALBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mode of transport which may have to be locked up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mode of transport which may have to be locked up?",
+       "at": 0,
+       "note": "a vehicle locked up sounds like one secured against theft, but this one is raised through locks on a waterway"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A narrow vessel on a waterway rises and falls through the locks along it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "locked"
+    }
+   }
   },
   {
    "number": 23,
@@ -418,7 +1407,41 @@
     "text": "Symbol many others will display",
     "enumeration": "5"
    },
-   "solution": "CREST"
+   "solution": "CREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Symbol",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 7,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, many"
+      },
+      {
+       "words": "others",
+       "at": 12,
+       "gives": "REST",
+       "note": "the rest means the others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many others will display the symbol.",
+     "definitionFit": "A crest is a heraldic emblem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
+   }
   },
   {
    "number": 24,
@@ -432,7 +1455,48 @@
     "text": "Aim to take pupils round the day before",
     "enumeration": "5"
    },
-   "solution": "LEVEL"
+   "solution": "LEVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 19,
+       "note": "round means surrounding, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pupils",
+       "at": 12,
+       "gives": "LL",
+       "note": "L is a learner, a pupil, so two are LL"
+      },
+      {
+       "words": "the day before",
+       "at": 25,
+       "gives": "EVE",
+       "note": "eve is the day before a festival"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aim to take the pupils around the day before.",
+     "definitionFit": "To level a gun is to aim it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pupils"
+    }
+   }
   },
   {
    "number": 25,
@@ -446,7 +1510,60 @@
     "text": "Sociable type once entering car in road race",
     "enumeration": "9"
    },
-   "solution": "EXTROVERT"
+   "solution": "EXTROVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sociable type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "once",
+       "at": 14,
+       "gives": "EX",
+       "note": "ex- means former, once"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 32,
+         "note": "in says one piece is placed inside the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "road race",
+         "at": 35,
+         "gives": "TT",
+         "note": "the TT is the Tourist Trophy motorcycle road race on the Isle of Man"
+        },
+        {
+         "words": "car",
+         "at": 28,
+         "gives": "ROVER",
+         "note": "a Rover is a make of British car"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former party-goer drives a car in a road race.",
+     "walkthrough": "'entering' is a link here; 'in' is the container signal. The TT is the Isle of Man motorcycle race, and Rover was a British car make.",
+     "definitionFit": "An outgoing, gregarious person is the opposite of an introvert."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sociable"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1577,58 @@
     "text": "Spirit, very old one found right across Denmark",
     "enumeration": "5"
    },
-   "solution": "VODKA"
+   "solution": "VODKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "found right across",
+       "at": 21,
+       "note": "found right across means placed on the right-hand side of the other piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very",
+       "at": 8,
+       "gives": "V"
+      },
+      {
+       "words": "old",
+       "at": 13,
+       "gives": "O"
+      },
+      {
+       "words": "Denmark",
+       "at": 40,
+       "gives": "DK",
+       "note": "DK is the international code for Denmark"
+      },
+      {
+       "words": "one",
+       "at": 17,
+       "gives": "A",
+       "note": "a is one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very old spirit is found right across Denmark.",
+     "definitionFit": "Vodka is a strong distilled drink, a spirit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1642,58 @@
     "text": "Downpour's nothing to bishop ensconced in pavilion",
     "enumeration": "7"
    },
-   "solution": "TORRENT"
+   "solution": "TORRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Downpour's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "ensconced in",
+       "at": 29,
+       "note": "ensconced in means settled inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pavilion",
+       "at": 42,
+       "gives": "TENT",
+       "note": "a pavilion can be a large tent"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 11,
+         "gives": "O",
+         "note": "O is the figure nought, nothing"
+        },
+        {
+         "words": "bishop",
+         "at": 22,
+         "gives": "RR",
+         "note": "RR, Right Reverend, is a bishop's title"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bishop sheltering in a pavilion finds the downpour is nothing to him.",
+     "definitionFit": "A torrent of rain is a heavy downpour."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -488,7 +1707,48 @@
     "text": "Sudden extravagance, investing money in euphorbia",
     "enumeration": "7"
    },
-   "solution": "SPLURGE"
+   "solution": "SPLURGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sudden extravagance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "in says one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "euphorbia",
+       "at": 40,
+       "gives": "SPURGE",
+       "note": "spurge is the common name for euphorbia plants"
+      },
+      {
+       "words": "money",
+       "at": 31,
+       "gives": "L",
+       "note": "L is the pound sign, money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener invests money in euphorbia plants.",
+     "definitionFit": "A splurge is a sudden spending spree."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "investing"
+    }
+   }
   }
  ]
 }
