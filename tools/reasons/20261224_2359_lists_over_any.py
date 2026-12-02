@@ -7,7 +7,7 @@ never offered it; fa.fix_reason gave None for all ten.
 Rule (general, any clues-above paper, no paper gate): after a poor default read, when the page's measured heading (tele_head_top, loose)
 stands more than LEFT_RISE over the grid, the window from that heading is tried; kept only if crop_window.score reads better, so a page
 that reads well is untouched.
-Due: a row (any paper but the Gale Telegraph, whose rows TELE_LISTS_OVER already covers) read before the cutoff, not complete, holding 5 or
+Due: a row of a clues-above paper (any but the Gale Telegraph, whose rows TELE_LISTS_OVER already covers) read before the cutoff, not complete, holding 5 or
 more lights "no reading laid a clue on it", no older specific reason."""
 from fix_reasons import Reason
 
@@ -21,6 +21,10 @@ def due(row):
     if not rel or rel.startswith("GaleTelegraph") or "inputs" not in row \
             or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)):
         return False
+    item = rel.split("/", 1)[0]
+    if not any(getattr(paper, "clues_above", False)
+               and paper.item.match(item) for paper in fa.FILERS.values()):
+        return False  # the window is offered only on clues-above pages: no other paper's row can gain
     if fa.specific_fix_reason(row):
         return False  # an older, specific reason makes the row due: it keeps the row and its rank
     for v in row.get("verdicts") or ():
