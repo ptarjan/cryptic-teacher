@@ -310,8 +310,16 @@ check("a crashed page at VERSION plans as never read", "never read (Gale fetch)"
       gm.due_reason({"file": "GALE_FP1.pdf", "version": gm.VERSION, "failed": "crashed: X"}))
 refused = {"file": "GALE_FP1.pdf", "version": gm.VERSION, "refused": "grid unread: the bars are 0.10 symmetric"}
 check("a grid refusal before the comb search is due", False, gm.read_done(refused))
+import numpy as _np
+_ink = _np.zeros((700, 800), bool)
+for _k in range(13):
+    _ink[100 + 40 * _k:103 + 40 * _k, 150:633] = True
+    _ink[100:583, 150 + 40 * _k:153 + 40 * _k] = True
+_box = gm.box_lattices(_ink)
+check("box_lattices finds the ruled block", True, bool(_box) and abs(_box[0][1][0] - 150) <= 2 and abs(_box[0][0][-1] - 582) <= 3)
 check("a grid refusal at GRID_FIX stands", True, gm.read_done({**refused, "gridFix": gm.GRID_FIX}))
 check("a grid refusal at GRID_FIX 3 is due", False, gm.read_done({**refused, "gridFix": 3}))
+check("a grid refusal at GRID_FIX 4 is due", False, gm.read_done({**refused, "gridFix": 4}))
 check("a grid refusal at GRID_FIX 2 is due", False, gm.read_done({**refused, "gridFix": 2}))
 _page = np.zeros((600, 600), bool)
 check("a page with no solid black area is left as it is", None, gm.unblobbed(_page))

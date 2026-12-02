@@ -42,7 +42,7 @@ LEDGER = "ledger.jsonl"
 #: Bumped when the reading changes, so every page is read again.
 VERSION = 5
 #: Bumped when only the grid finding changes: the pages refused "grid unread" are read again (not every page).
-GRID_FIX = 4
+GRID_FIX = 5
 #: Bumped when only the numbering changes: the pages refused for want of a number are read again (not every page).
 NUMBER_FIX = 3
 #: The Gale list of titles, beside the saved pages (downloads.GALE_CROSSWORDS, which the live units set through
@@ -1713,9 +1713,60 @@ def read_barred(gray, lattice=None, wanted=None):
                 rows, found, why = read_lattice(gray, ink, y2, x2, wanted)
                 if rows is not None and BAR_CELLS[0] <= sum(c != "." for r in rows for c in r) <= BAR_CELLS[1]:
                     return rows, found, None
+    if not lattice:
+        # GRID_FIX 5: no lattice of rules found reads as a grid (text-line lattices 150-430 px picked, the grid's own
+        # pitch a per cent off every lattice found): the grid is located as the page's near-square block of ruling and
+        # the 12x12 grid laid inside that box at the box's own pitch (box_lattices). As after WIDE_REFIT, a read stands
+        # only with a Mephisto's number of barred cells (and read_lattice's symmetric bars and lights).
+        for ys, xs in box_lattices(ink):
+            rows, found, why = read_lattice(gray, ink, ys, xs, wanted)
+            if rows is not None and BAR_CELLS[0] <= sum(c != "." for r in rows for c in r) <= BAR_CELLS[1]:
+                return rows, found, None
     if first is None:
         return None, None, "no 12x12 lattice of rules on the page"
     return None, first[0], first[1]
+
+
+BOX_RUN = 24
+BOX_JOIN = 21
+BOX_MIN_SIDE = 12 * 20
+BOX_ASPECT = (0.8, 1.25)
+BOX_KEEP = 3
+
+
+def box_lattices(ink, keep=BOX_KEEP):
+    """[(ys, xs)] of the 12x12 lattice laid inside each near-square block of ruling on `ink` (a boolean page): the
+    ruling is the ink in horizontal or vertical runs of BOX_RUN px (text has none that long, a grid's rules and bars
+    do), joined within BOX_JOIN px into blocks; a block at least BOX_MIN_SIDE px each way and BOX_ASPECT square is a
+    grid's box, the `keep` with the most ruling first. Each box gives its lattice at its own pitch, and that lattice
+    fitted again to the ink's line profiles (refit_lattices, within half a cell)."""
+    import numpy as np
+    import listener_grid as lg
+    import ocr_clues
+    cv2 = ocr_clues.capped_cv2()
+    rule = lg.runs_at_least(ink, BOX_RUN, 0) | lg.runs_at_least(ink, BOX_RUN, 1)
+    joined = cv2.dilate(rule.astype(np.uint8), np.ones((BOX_JOIN, BOX_JOIN), np.uint8))
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(joined, connectivity=8)
+    boxes = []
+    for i in range(1, n):
+        x, y, w, h = (int(v) for v in stats[i, :4])
+        if min(w, h) < BOX_MIN_SIDE or not BOX_ASPECT[0] <= w / h <= BOX_ASPECT[1]:
+            continue
+        inside = rule[y:y + h, x:x + w] & (labels[y:y + h, x:x + w] == i)
+        ys_, xs_ = np.flatnonzero(inside.any(1)), np.flatnonzero(inside.any(0))
+        if not len(ys_) or not len(xs_):
+            continue
+        y0, y1, x0, x1 = y + int(ys_[0]), y + int(ys_[-1]), x + int(xs_[0]), x + int(xs_[-1])
+        if y1 - y0 < BOX_MIN_SIDE or x1 - x0 < BOX_MIN_SIDE or not BOX_ASPECT[0] <= (x1 - x0) / (y1 - y0) <= BOX_ASPECT[1]:
+            continue
+        boxes.append((int(inside.sum()), x0, y0, x1, y1))
+    out = []
+    for _, x0, y0, x1, y1 in sorted(boxes, reverse=True)[:keep]:
+        ys = [y0 + (y1 - y0) * k / CELLS for k in range(CELLS + 1)]
+        xs = [x0 + (x1 - x0) * k / CELLS for k in range(CELLS + 1)]
+        out.append((ys, xs))
+        out.extend(refit_lattices(ink, ys, xs, keep=1, span=0.5))
+    return out
 
 
 def _comb_axis(prof, a0, pitch, span=1.5, pitches=(0.9, 1.1), keep=2):
