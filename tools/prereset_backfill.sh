@@ -404,7 +404,14 @@ weekly_read() {
   local w
   w=$(python3 tools/weekly_usage.py 2>/dev/null) || return 1
   [ -n "$w" ] || return 1
-  echo "$w $RESET_AT" > "$LANDING_FILE"
+  # Within one window the meter only rises, so the landing is the highest
+  # reading for this RESET_AT. A lower one is never recorded; that covers the
+  # last 2 min before the reset and after it, when the new week's 0% can leak in.
+  local old_w old_d
+  read -r old_w old_d < "$LANDING_FILE" 2>/dev/null || true
+  if [ "$old_d" != "$RESET_AT" ] || awk -v w="$w" -v o="${old_w:-0}" 'BEGIN{exit !(w >= o)}'; then
+    echo "$w $RESET_AT" > "$LANDING_FILE"
+  fi
   echo "$w"
 }
 if [ -z "$REEXEC_STATE" ] && [ -f "$LANDING_FILE" ]; then

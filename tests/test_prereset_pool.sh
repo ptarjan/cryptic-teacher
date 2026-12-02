@@ -474,6 +474,16 @@ check "every script that runs claude -p sources tools/claude_path.sh" "" \
   "$(cd "$REPO" && for f in $(grep -l 'claude -p' tools/*.sh | grep -v -e '/test_' -e '/puzzle_worker.sh$'); do
        grep -q 'claude_path.sh' "$f" || echo "$f"; done)"
 
+# The landing is the highest reading for one deadline; the new week's 0% never replaces it.
+RESET_AT=500; rm -f "$LANDING_FILE"
+METER_PCT=95 weekly_read >/dev/null; METER_PCT=0 weekly_read >/dev/null
+check "a lower reading for the same deadline does not replace the landing" "95 500" "$(cat "$LANDING_FILE")"
+METER_PCT=97 weekly_read >/dev/null
+check "a higher reading for the same deadline does" "97 500" "$(cat "$LANDING_FILE")"
+RESET_AT=900; METER_PCT=3 weekly_read >/dev/null
+check "a new deadline replaces the landing" "3 900" "$(cat "$LANDING_FILE")"
+RESET_AT=0
+
 if [ "$fails" -gt 0 ]; then
   echo "--- events"; cat "$EVENTS"; echo "--- output"; printf '%s\n' "$out"
   echo "$fails failed"; exit 1
