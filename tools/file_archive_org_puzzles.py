@@ -16944,6 +16944,9 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         return verdict, puzzle
     best = (crop_window.score(verdict, puzzle), verdict, puzzle)
     bestalt = None
+    # PICKS_OWED: the reads of this call whose picks were put off (a poor window, another to try), for the guard after the loop.
+    owed = [(x, y) for x, y in [(verdict, puzzle)] + ([(v, p)] if first is not None else [])
+            if x.get("_deferred") and y is not None]
     if (first == SUB_HALVES or (first is not None and verdict_refused_blank(verdict, puzzle))) \
             and crop_window.score(v, p) > best[0]:
         # SUB_REFUSED: the sub-column window the readers found best, though poor, is the page's reading too: the
@@ -16988,6 +16991,8 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         if vlm.unanswered() != waiting:
             break  # this window's asks are spooled: the read defers; the windows after it wait
         judged += 1
+        if v.get("_deferred") and p is not None:
+            owed.append((v, p))
         if FT_LEFT_HANG and alt[0] == "lead" and weak(v, False) and d is not None and alt_window_paper(paper_of(d)):
             # FT_LEFT_HANG: this lead window's first column lost its hanging numbers; the window further left is read next.
             wider = ft_hang_edge(d, hit, alt[1])
@@ -17000,6 +17005,23 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         if not weak(v, False):
             settled = alt
             break
+    # PICKS_OWED (1963-10-01, 12-01 12:45Z: 1 blank light became 3): a window whose picks were put off is scored before them,
+    # one read last (nothing after it to defer to) is scored after its own, so the picked one could win a page whose put-off
+    # window would have scored higher once picked. When the best read is a picked one and a put-off window could still beat
+    # it (its filled lights plus every blank filled), that window is picked too, and it is kept only if it scores better.
+    if best[1].get("_deferred") is None and best[2] is not None and vlm_for is not False and not optional_spent() \
+            and vlm.unanswered() == waiting:
+        rivals = [(v.get("agreed", 0) + len(v.get("blank") or ()), v, p) for v, p in owed if v is not best[1]]
+        rivals = [r for r in rivals if r[0] > best[0][1]]
+        if rivals:
+            _, rv, _ = max(rivals, key=lambda r: r[0])
+            owed_for = rv["_deferred"]
+            v, p = _read_page(d, found, hit, solutions, vlm_for, owed_for["alt"], None,
+                              **({"lent": owed_for["lent"]} if owed_for["lent"] else {}))
+            if vlm.unanswered() == waiting and p is not None and crop_window.score(v, p) > best[0]:
+                best, bestalt = (crop_window.score(v, p), v, p), owed_for["alt"]
+                if owed_for["alt"] is None:
+                    verdict = v
     chosen = best[1].pop("_deferred", None)
     if chosen is not None and vlm.unanswered() == waiting:
         # The window stands, its picks not yet asked: read it again (every column read is
