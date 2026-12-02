@@ -17,8 +17,23 @@ from pathlib import Path
 
 #: Where a child leaves its answer for the parent (a pipe would block the child once it fills).
 DIR = Path(os.path.expanduser("~/.cache/corpus_queue"))
-#: Seconds the parent waits for a child before it kills it and plans in-process (a cold plan is minutes).
-TIMEOUT = float(os.environ.get("CT_PLAN_FORK_TIMEOUT", "3600"))
+#: Seconds a child may go without using any CPU before the parent takes it for hung, kills it and plans
+#: in-process. A child still working is never cut off by wall time: 12-01/02 whole plan passes grew past a
+#: fixed 3600 s limit, so every fork was killed a few minutes short of its answer and the parent then spent
+#: another hour planning the same thing in-process (no plan landed for 6 h).
+TIMEOUT = float(os.environ.get("CT_PLAN_FORK_TIMEOUT", "600"))
+#: Wall-time backstop for a child that keeps burning CPU without ever finishing.
+CEILING = float(os.environ.get("CT_PLAN_FORK_CEILING", "14400"))
+
+
+def cpu_ticks(pid):
+    """utime+stime of a live process from /proc (None when unreadable)."""
+    try:
+        with open(f"/proc/{pid}/stat") as f:
+            tail = f.read().rsplit(")", 1)[1].split()
+        return int(tail[11]) + int(tail[12])
+    except (OSError, IndexError, ValueError):
+        return None
 
 
 def enabled():
@@ -78,6 +93,7 @@ def run(fn, locks=()):
         finally:
             os._exit(code)
     begun = time.monotonic()
+    ticks, moved = None, begun  # the child's last CPU reading and when it last went up
     ready = path + ".ready"
     gone = False  # the child reaped (by the parent's own waitpid(-1) reaper, which may take it first)
     try:
@@ -92,13 +108,22 @@ def run(fn, locks=()):
                     continue  # one more look for the answer it left
             else:
                 return "failed", "child ended with no answer"
-            if time.monotonic() - begun > TIMEOUT:
+            now = time.monotonic()
+            got = cpu_ticks(pid)
+            if got is None or got != ticks:
+                ticks, moved = got, now
+            why = None
+            if now - moved > TIMEOUT:
+                why = f"timed out: no CPU used for {TIMEOUT:.0f}s after {now - begun:.0f}s"
+            elif now - begun > CEILING:
+                why = f"timed out after {CEILING:.0f}s"
+            if why:
                 os.kill(pid, signal.SIGKILL)
                 try:
                     os.waitpid(pid, 0)
                 except ChildProcessError:
                     pass
-                return "failed", f"timed out after {TIMEOUT:.0f}s"
+                return "failed", why
             time.sleep(0.5)
         if not gone:
             try:
