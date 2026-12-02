@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,30 @@
     "text": "Leave and waste",
     "enumeration": "6"
    },
-   "solution": "DESERT"
+   "solution": "DESERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave",
+      "at": 0,
+      "meaning": "to abandon or walk out on them"
+     },
+     {
+      "text": "waste",
+      "at": 10,
+      "meaning": "a barren wilderness, a wasteland"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to go away and squander things, or to quit and let things rot.",
+     "definitionFit": "Two senses: to abandon (verb) and an arid barren tract of land (noun)."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "waste"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +71,32 @@
     "text": "A stone you have in your hand?",
     "enumeration": "7"
    },
-   "solution": "DIAMOND"
+   "solution": "DIAMOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stone",
+      "at": 0,
+      "meaning": "a precious gem, the hardest of all"
+     },
+     {
+      "text": "you have in your hand?",
+      "at": 8,
+      "meaning": "a card suit you might hold in a hand at bridge or whist"
+     }
+    ],
+    "explanation": {
+     "surface": "A riddle about some pebble you are clutching in your palm.",
+     "walkthrough": "'hand' is not the body part but the set of cards dealt to a player; one of the four suits is in it.",
+     "definitionFit": "The gem sense is a precious crystal; the card sense is one of the four suits held in a dealt hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +110,41 @@
     "text": "Run the water for the plant",
     "enumeration": "9"
    },
-   "solution": "SPEEDWELL"
+   "solution": "SPEEDWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the plant",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Run",
+       "at": 0,
+       "gives": "SPEED",
+       "note": "to speed is to run fast"
+      },
+      {
+       "words": "water",
+       "at": 8,
+       "gives": "WELL",
+       "note": "a well is a source of water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to turn on the tap for watering a houseplant.",
+     "definitionFit": "This is a small blue-flowered garden plant (veronica)."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +158,62 @@
     "text": "A no-good tenor finished off by the Scala debacle",
     "enumeration": "6"
    },
-   "solution": "RASCAL"
+   "solution": "RASCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A no-good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finished off",
+         "at": 16,
+         "note": "the finish of a word is its final letter, so only that letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tenor",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "debacle",
+         "at": 42,
+         "note": "a debacle is a shambles, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scala",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worthless singer's career is ended by a fiasco at La Scala, the Milan opera house.",
+     "walkthrough": "'finished off' takes R, the last letter of 'tenor'; 'debacle' rearranges SCALA into ASCAL.",
+     "definitionFit": "A scoundrel or rogue is a good-for-nothing, a person of no worth."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "tenor"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +227,35 @@
     "text": "You'd be mad to let them near your safe!",
     "enumeration": "8"
    },
-   "solution": "CRACKERS"
+   "solution": "CRACKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You'd be mad to let them near your safe!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You'd be mad to let them near your safe!",
+       "at": 0,
+       "note": "the word for 'mad' is also what safe-breakers are called, so letting them near a strongbox would be foolish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning to keep burglars away from your strongbox.",
+     "definitionFit": "The word is slang for insane and also names thieves who break open safes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "safe"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +269,30 @@
     "text": "Swim to music",
     "enumeration": "4"
    },
-   "solution": "REEL"
+   "solution": "REEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swim",
+      "at": 0,
+      "meaning": "when your head swims, it spins dizzily"
+     },
+     {
+      "text": "to music",
+      "at": 5,
+      "meaning": "a lively Scottish or Irish dance performed to music"
+     }
+    ],
+    "explanation": {
+     "surface": "A suggestion to go swimming in time with some music, like synchronised swimmers.",
+     "definitionFit": "To spin giddily matches a head that swims; a Scottish country dance is done to music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Swim"
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +306,41 @@
     "text": "Scant tea perhaps at Spanish dancing",
     "enumeration": "8"
    },
-   "solution": "CASTANET"
+   "solution": "CASTANET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at Spanish dancing",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 10,
+       "note": "perhaps suggests one possible form among many, so the letters may be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scant tea",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meagre cup of tea served at a flamenco evening.",
+     "walkthrough": "'perhaps' rearranges SCANT TEA into the eight letters of the answer.",
+     "definitionFit": "This clicking wooden percussion instrument is held in the hand and played by flamenco dancers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "tea"
+    }
+   }
   },
   {
    "number": 7,
@@ -129,7 +354,42 @@
     "text": "Be, from the first",
     "enumeration": "5"
    },
-   "solution": "EXIST"
+   "solution": "EXIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "from",
+       "at": 4,
+       "gives": "EX",
+       "note": "ex means from, as in 'ex works'"
+      },
+      {
+       "words": "the first",
+       "at": 9,
+       "gives": "IST",
+       "note": "first is written 1ST, the numeral read as the letter I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A philosophical remark that something has been so from the very beginning.",
+     "walkthrough": "The numeral 1 in '1st' is read as the letter I.",
+     "definitionFit": "To live or have being is simply to be."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 8,
@@ -143,7 +403,40 @@
     "text": "With which each runner is equipped, one at a time",
     "enumeration": "7"
    },
-   "solution": "SINGLET"
+   "solution": "SINGLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With which each runner is equipped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 36,
+       "gives": "SINGLE",
+       "note": "single means one"
+      },
+      {
+       "words": "time",
+       "at": 45,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Relay runners are kitted out one at a time before a race.",
+     "definitionFit": "This sleeveless vest is the standard top worn by athletes on the track."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "runner"
+    }
+   }
   },
   {
    "number": 9,
@@ -157,7 +450,71 @@
     "text": "Opposed to sending the priest back in a rough sea",
     "enumeration": "6"
    },
-   "solution": "AVERSE"
+   "solution": "AVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposed to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 40,
+         "note": "rough water is disturbed, so the letters are churned into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea",
+         "at": 46
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 30,
+         "note": "sending something back returns it the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the priest",
+         "at": 19,
+         "gives": "REV",
+         "note": "Rev, short for Reverend, is a priest's title"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to a clergyman being shipped home across stormy waters.",
+     "walkthrough": "'back' turns REV into VER, which goes 'in' ASE, the letters of SEA made 'rough'.",
+     "definitionFit": "Being disinclined or hostile to something is being against it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sending"
+    }
+   }
   },
   {
    "number": 10,
@@ -171,7 +528,52 @@
     "text": "Again give a wiggle of the ears; the signal",
     "enumeration": "8"
    },
-   "solution": "REASSIGN"
+   "solution": "REASSIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Again give",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a wiggle of",
+         "at": 11,
+         "note": "a wiggle jiggles something about, so the letters are moved into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ears",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "signal",
+       "at": 37,
+       "gives": "SIGN",
+       "note": "a sign is a signal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone twitches their ears as a cue, like a party trick.",
+     "walkthrough": "'a wiggle of' rearranges EARS into REAS.",
+     "definitionFit": "To allot or allocate once more is to hand over again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wiggle"
+    }
+   }
   },
   {
    "number": 11,
@@ -185,7 +587,30 @@
     "text": "Unknown? That's funny",
     "enumeration": "7"
    },
-   "solution": "STRANGE"
+   "solution": "STRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unknown?",
+      "at": 0,
+      "meaning": "unfamiliar, never seen before"
+     },
+     {
+      "text": "That's funny",
+      "at": 9,
+      "meaning": "funny in the sense of odd or peculiar"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone finds an unfamiliar thing amusing.",
+     "definitionFit": "Both senses: unfamiliar to one, and odd or peculiar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "funny"
+    }
+   }
   },
   {
    "number": 12,
@@ -205,7 +630,62 @@
      }
     ]
    },
-   "solution": "OLDSALTS"
+   "solution": "OLDSALTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the ex-seamen",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 5,
+         "note": "out can mean wrong or disordered, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sold",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "flogged",
+         "at": 18,
+         "note": "flogged means beaten, so these letters are knocked into a new shape"
+        }
+       ],
+       "parts": [
+        {
+         "words": "last",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Goods finally sold off cheaply to retired sailors.",
+     "walkthrough": "'out' rearranges SOLD into OLDS; 'flogged' rearranges LAST into ALTS.",
+     "definitionFit": "Veteran sailors who have spent long years at sea are known by this phrase."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "flogged"
+    }
+   }
   },
   {
    "number": 13,
@@ -219,7 +699,41 @@
     "text": "Drawing ahead of the Spanish",
     "enumeration": "6"
    },
-   "solution": "PASTEL"
+   "solution": "PASTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drawing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ahead",
+       "at": 8,
+       "gives": "PAST",
+       "note": "to go past is to get ahead of"
+      },
+      {
+       "words": "the Spanish",
+       "at": 17,
+       "gives": "EL",
+       "note": "el is Spanish for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sketch that comes before a Spanish one in a gallery.",
+     "definitionFit": "A picture made with soft coloured chalk crayons is called by the name of the medium."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drawing"
+    }
+   }
   },
   {
    "number": 14,
@@ -233,7 +747,61 @@
     "text": "Shuts up the pubs about half the season",
     "enumeration": "7"
    },
-   "solution": "INTERNS"
+   "solution": "INTERNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shuts up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about means around, so one piece goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pubs",
+       "at": 13,
+       "gives": "INNS",
+       "note": "inns are pubs"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 24,
+         "note": "only half of the word is kept, the other half removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the season",
+         "at": 29,
+         "gives": "WINTER",
+         "note": "winter is a season"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pubs close for part of the year.",
+     "walkthrough": "'half' keeps TER from WINTER; INNS goes 'about' it.",
+     "definitionFit": "To intern people is to confine or imprison them, especially in wartime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pubs"
+    }
+   }
   },
   {
    "number": 15,
@@ -247,7 +815,48 @@
     "text": "Certainly will drop in to see the act",
     "enumeration": "4"
    },
-   "solution": "DEED"
+   "solution": "DEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the act",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "will drop",
+       "at": 10,
+       "note": "dropping something leaves it out, so those letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Certainly",
+       "at": 0,
+       "gives": "INDEED",
+       "note": "indeed means certainly"
+      },
+      {
+       "words": "in",
+       "at": 20,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A promise that someone will definitely pop in to watch a show.",
+     "walkthrough": "'will drop' removes IN from INDEED.",
+     "definitionFit": "A deed is a thing done, an action."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
+   }
   },
   {
    "number": 16,
@@ -267,7 +876,35 @@
      }
     ]
    },
-   "solution": "VAINREGRET"
+   "solution": "VAINREGRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wishing one weren't quite so wonderful?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wishing one weren't quite so wonderful?",
+       "at": 0,
+       "note": "read as a pun on conceit: a remorse felt by someone too pleased with themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A modest person wishes they were less brilliant.",
+     "definitionFit": "A futile sorrow is called pointless in one sense, while the other sense of the first word means conceited."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wonderful"
+    }
+   }
   },
   {
    "number": 17,
@@ -287,7 +924,35 @@
      }
     ]
    },
-   "solution": "READMORSE"
+   "solution": "READMORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understand the dotty message?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Understand the dotty message?",
+       "at": 0,
+       "note": "dotty suggests crazy but here means made of dots, the dot-and-dash telegraph code"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to make sense of a crazy note.",
+     "definitionFit": "To decode the dot-and-dash telegraph code is to understand a message made of dots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dotty"
+    }
+   }
   },
   {
    "number": 18,
@@ -301,7 +966,30 @@
     "text": "Got ahead though it wasn't easy",
     "enumeration": "8"
    },
-   "solution": "ADVANCED"
+   "solution": "ADVANCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got ahead",
+      "at": 0,
+      "meaning": "moved forward, progressed"
+     },
+     {
+      "text": "it wasn't easy",
+      "at": 17,
+      "meaning": "describing a level of difficulty above beginner"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone made progress despite the hardship.",
+     "definitionFit": "Both senses: moved forward, and of a higher, harder level of study."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "easy"
+    }
+   }
   },
   {
    "number": 19,
@@ -321,7 +1009,35 @@
      }
     ]
    },
-   "solution": "GOLDDIGGER"
+   "solution": "GOLDDIGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her kisses get tender",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her kisses get tender",
+       "at": 0,
+       "note": "tender looks like gentleness but means money, legal tender, so her affection is bought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's kisses grow gentle and loving.",
+     "definitionFit": "A woman who courts rich men for their money is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tender"
+    }
+   }
   },
   {
    "number": 19,
@@ -335,7 +1051,58 @@
     "text": "Be bright, managing to change the title into Greek",
     "enumeration": "7"
    },
-   "solution": "GLITTER"
+   "solution": "GLITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be bright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 40,
+       "note": "one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greek",
+       "at": 45,
+       "gives": "GR"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "managing to change",
+         "at": 11,
+         "note": "changing something alters its form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "title",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A translator gets a title rendered into Greek, to shine.",
+     "walkthrough": "'managing to change' rearranges TITLE into LITTE, which goes 'into' GR.",
+     "definitionFit": "To sparkle or shine is to be bright."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Greek"
+    }
+   }
   },
   {
    "number": 20,
@@ -349,7 +1116,31 @@
     "text": "Just the stock market",
     "enumeration": "4"
    },
-   "solution": "PAIR"
+   "solution": "FAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just",
+      "at": 0,
+      "meaning": "just means equitable or even-handed"
+     },
+     {
+      "text": "the stock market",
+      "at": 5,
+      "meaning": "a livestock ... where cattle are bought and sold"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone praises a share-trading exchange as being equitable.",
+     "walkthrough": "'the stock market' is not the share exchange but a gathering where livestock are sold.",
+     "definitionFit": "Equitable or honest is one sense; a periodic gathering for selling cattle is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 21,
@@ -363,7 +1154,34 @@
     "text": "Back in the army",
     "enumeration": "7"
    },
-   "solution": "RETREAT"
+   "solution": "RETREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Back in the army",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Back in the army",
+       "at": 0,
+       "note": "looks like a return to service but describes a military withdrawal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has re-enlisted.",
+     "definitionFit": "A withdrawal of troops before an enemy is a military backward move."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1195,30 @@
     "text": "Takes pictures of fires",
     "enumeration": "6"
    },
-   "solution": "SHOOTS"
+   "solution": "SHOOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Takes pictures",
+      "at": 0,
+      "meaning": "to photograph or film"
+     },
+     {
+      "text": "fires",
+      "at": 18,
+      "meaning": "fires a gun"
+     }
+    ],
+    "explanation": {
+     "surface": "A photographer's work compared with blazes.",
+     "definitionFit": "Both senses: photographs or films, and discharges a gun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fires"
+    }
+   }
   },
   {
    "number": 23,
@@ -397,7 +1238,35 @@
      }
     ]
    },
-   "solution": "INTRAY"
+   "solution": "INTRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On which the work to be done arrives for the kitchen-hand?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On which the work to be done arrives for the kitchen-hand?",
+       "at": 0,
+       "note": "the office receptacle for incoming papers is read as a literal tray carrying dirty dishes into the kitchen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Describing how dirty plates reach the washer-up.",
+     "definitionFit": "An office receptacle for incoming papers holds tasks waiting to be handled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "kitchen-hand"
+    }
+   }
   },
   {
    "number": 24,
@@ -411,7 +1280,58 @@
     "text": "What one spoke about to the policeman who captured one",
     "enumeration": "5"
    },
-   "solution": "TOPIC"
+   "solution": "TOPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one spoke about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 21,
+       "gives": "TO"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "who captured",
+         "at": 38,
+         "note": "capturing someone holds them inside, so one piece goes within the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the policeman",
+         "at": 24,
+         "gives": "PC",
+         "note": "PC is a police constable"
+        },
+        {
+         "words": "one",
+         "at": 51,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells of talking to the officer who arrested them.",
+     "definitionFit": "A subject or theme is what a speaker talks about."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "captured"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1355,30 @@
      }
     ]
    },
-   "solution": "ONTHEMAT"
+   "solution": "ONTHEMAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to put the hot dish at table",
+      "at": 0,
+      "meaning": "a table mat protects the surface from a hot plate"
+     },
+     {
+      "text": "be reprimanded",
+      "at": 38,
+      "meaning": "a phrase for being hauled up for a telling-off, from the mat before a commanding officer"
+     }
+    ],
+    "explanation": {
+     "surface": "A dinner question mixed with a threat of a scolding.",
+     "definitionFit": "Literally the place on a heat-protecting pad, and idiomatically facing discipline."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dish"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1392,59 @@
     "text": "Wants to know if it's a book end the twit's holding",
     "enumeration": "4"
    },
-   "solution": "ASKS"
+   "solution": "ASKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wants to know",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 44,
+       "note": "holding something keeps it inside, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the twit's",
+       "at": 33,
+       "gives": "ASS",
+       "note": "an ass is a twit, a fool"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 29,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "book",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether the fool is clutching a bookend.",
+     "walkthrough": "'end' takes K from 'book', which the ASS is 'holding'.",
+     "definitionFit": "Someone who enquires or puts a question wants to know."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "twit's"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1458,41 @@
     "text": "There may be space yet for storing letters",
     "enumeration": "8"
    },
-   "solution": "TYPECASE"
+   "solution": "TYPECASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for storing letters",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 6,
+       "note": "may be suggests a possible form, so the letters can be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "space yet",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark that there is still room left for filing correspondence.",
+     "walkthrough": "'may be' rearranges SPACE YET; 'letters' are printer's type, not mail.",
+     "definitionFit": "A printer's tray of compartments holds pieces of metal type, the characters for printing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1506,30 @@
     "text": "Lessons needed if one's to play golf",
     "enumeration": "6"
    },
-   "solution": "COURSE"
+   "solution": "COURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lessons",
+      "at": 0,
+      "meaning": "a series of classes in a subject"
+     },
+     {
+      "text": "needed if one's to play golf",
+      "at": 8,
+      "meaning": "a golf links, where the game is played"
+     }
+    ],
+    "explanation": {
+     "surface": "You need lessons before you can play golf.",
+     "definitionFit": "Both senses: a programme of study, and the ground where golf is played."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lessons"
+    }
+   }
   },
   {
    "number": 29,
@@ -497,7 +1549,62 @@
      }
     ]
    },
-   "solution": "RICEDISH"
+   "solution": "RICEDISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the restaurant",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 6,
+         "note": "out signals disorder, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cried",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "consternation",
+         "at": 18,
+         "note": "consternation is agitated dismay, so these letters are thrown into disarray"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner shouted in dismay at the restaurant.",
+     "walkthrough": "'out' rearranges CRIED into RICED; 'consternation' rearranges HIS into ISH.",
+     "definitionFit": "Paella or risotto, grain-based plates, are typical restaurant fare."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cried"
+    }
+   }
   },
   {
    "number": 30,
@@ -511,7 +1618,49 @@
     "text": "Plus the point included in the agreement",
     "enumeration": "6"
    },
-   "solution": "ASSENT"
+   "solution": "ASSENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the agreement",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 15,
+       "note": "one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plus",
+       "at": 0,
+       "gives": "ASSET",
+       "note": "an asset is a plus, an advantage"
+      },
+      {
+       "words": "the point",
+       "at": 5,
+       "gives": "N",
+       "note": "N, north, is a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An extra clause and a further point are written into the contract.",
+     "walkthrough": "'Plus' is a noun here, an advantage, not 'and'.",
+     "definitionFit": "Consent or approval is the same as agreement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plus"
+    }
+   }
   }
  ]
 }
