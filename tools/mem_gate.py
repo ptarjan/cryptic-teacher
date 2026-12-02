@@ -682,7 +682,14 @@ class CeilingController:
         reserve = None
         if new > cur:
             sizes = tree_rss(list(self.kinds)) if self.kinds else {}  # (read again: a cache drop slept DROP_SETTLE)
-            reserve = up_reserve([(self.kinds.get(p, ""), r) for p, r in sizes.items()], fill_slots(cur, new, len(sizes)))
+            rows = [(self.kinds.get(p, ""), r) for p, r in sizes.items()]
+            reserve = up_reserve(rows, fill_slots(cur, new, len(sizes)))
+            # A step the memory cannot hold whole is shortened to the largest one it can, not dropped: from a
+            # low ceiling the first step fills every empty slot at once (1 -> 5 asked 4 units' room, 12-02
+            # 00:03 UTC), so all-or-nothing held the queue at 1 unit with room for 3.
+            while new > cur + 1 and step_up_held(cur, new, now, self.cool_until, avail, reserve):
+                new -= 1
+                reserve = up_reserve(rows, fill_slots(cur, new, len(sizes)))
         held = step_up_held(cur, new, now, self.cool_until, avail, reserve)
         if held is None and new == cur and swap and swap > SWAP_HOLD_MB and ceiling_step(
                 cur, free, cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
