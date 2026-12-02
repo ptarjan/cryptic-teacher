@@ -67,7 +67,9 @@ with tempfile.TemporaryDirectory() as d:
     check("other reason pending", cy.first_reads_done(dict(fix, reason="other")), False)
     cy2 = eq.ClassYield(path=lambda: path, clock=lambda: now)
     f2, n2 = cy2.rates()
-    check("reloaded", (f2 < 0.5, n2 > 2), (True, True))
+    # With the prior's one unit-hour at CLASS_PRIOR_RATE: fix (1+1)/(1+3*2000/3600) = 0.75,
+    # new (1+3)/(1+600/3600) = 24/7.
+    check("reloaded", (round(f2, 4), round(n2, 4)), (0.75, round(24 / 7, 4)))
     cy.note(scan, 9, 9.0)
     check("scan not noted", len(cy.rows), eq.FIRST_READS + 1)
 
