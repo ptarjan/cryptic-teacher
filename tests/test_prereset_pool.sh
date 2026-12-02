@@ -130,7 +130,9 @@ past_deadline() { false; }
 alert() { echo "ALERT $*" >>"$EVENTS"; }
 python3() {
   case "$1" in
-    tools/puzzle_paths.py) echo "puzzles/x/2026/$2.json" ;;
+    # A real file: pool_launch skips an id whose puzzle file is gone.
+    tools/puzzle_paths.py) mkdir -p "$tree/puzzles/x/2026"; : >>"$tree/puzzles/x/2026/$2.json"
+      echo "$tree/puzzles/x/2026/$2.json" ;;
     tools/weekly_usage.py) echo "${METER_PCT:-10}" ;;
     tools/prereset_plan.py)
       case "$2" in
@@ -424,7 +426,7 @@ worker_sweep_scratch() { :; }
 git() { echo abc1234; }
 python3() {
   case "$1" in
-    tools/puzzle_paths.py) echo "puzzles/x/$2.json" ;;
+    tools/puzzle_paths.py) mkdir -p "$tree/puzzles/x"; : >>"$tree/puzzles/x/$2.json"; echo "$tree/puzzles/x/$2.json" ;;
     tools/weekly_usage.py) echo 10 ;;
     tools/annotate_check.py) return 1 ;;   # --nothing-due: there is work
     *) echo "ALERT unexpected python3 $*" >>"$EVENTS"; return 1 ;;
