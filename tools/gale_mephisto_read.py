@@ -739,6 +739,8 @@ def read_done(row, done=None):
     holds too is read again."""
     if row and row.get("refused") == STALE_UNNUMBERED:
         return False
+    if __import__("gale_jumbo_read").down_row(row):
+        return False  # a VLM outage's row, not a verdict
     if row and row.get("refused") == UNNUMBERED and row.get("numberFix", 0) < NUMBER_FIX:
         # NUMBER_FIX 3 (run_number ignores a misread far off its run): only a page inside a run can read differently.
         if row.get("numberFix", 0) < 2 or (row.get("date") and run_offset(datetime.date.fromisoformat(row["date"])) is not None):
@@ -1093,7 +1095,8 @@ STAMP_REREAD = "refused clues-short before its fix"
 def due_reason(row):
     """Why plan reads a page: "never read (Gale fetch)" for one with no ledger row, an older VERSION's or a crash's
     (the whole page unread at present code); STAMP_REREAD for one read at VERSION that a fix stamp re-dues."""
-    if row and row.get("version") == VERSION and (not row.get("failed") or row.get("crashFix") != CRASH_FIX):
+    if row and row.get("version") == VERSION and (not row.get("failed") or row.get("crashFix") != CRASH_FIX
+                                                   or __import__("gale_jumbo_read").down_row(row)):
         return STAMP_REREAD
     return "never read (Gale fetch)"
 
@@ -4404,7 +4407,10 @@ def read_unit(rel, saved=SAVED, store=STORE):
     try:
         verdict, puzzle = read_page(path, store)
     except Exception as e:  # any raise: the page stays due (read_done) until CRASH_LIMIT attempts
-        attempts = (before or {}).get("attempts", 0) if (before or {}).get("crashFix") == CRASH_FIX else 0
+        if scan_queue.vlm_down(e):
+            raise  # the VLM is down: a deferral, nothing recorded
+        jr = __import__("gale_jumbo_read")
+        attempts = 0 if jr.down_row(before) else (before or {}).get("attempts", 0) if (before or {}).get("crashFix") == CRASH_FIX else 0
         attempts += 1
         verdict = {"file": name, "failed": f"crashed: {type(e).__name__}: {e}", "attempts": attempts}
         print(verdict["failed"], file=sys.stderr)

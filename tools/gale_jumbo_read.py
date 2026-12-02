@@ -132,14 +132,28 @@ CRASH_LIMIT = 3
 CRASH_FIX = 2
 
 
+#: A read the VLM's outage cut short is a deferral, never a crash: the page stays due, uncounted (rows written before
+#: the readers re-raised it read "crashed: Down: ...").
+DOWN_ROW = "crashed: Down:"
+
+
+def down_row(row):
+    return bool(row) and str(row.get("failed") or "").startswith(DOWN_ROW)
+
+
 def crash_attempts(row):
-    """The crashed attempts of `row` made at the current CRASH_FIX (older code's crashes count for nothing)."""
+    """The crashed attempts of `row` made at the current CRASH_FIX (older code's crashes and a VLM outage's row count
+    for nothing)."""
+    if down_row(row):
+        return 0
     return (row or {}).get("attempts", 0) if (row or {}).get("crashFix") == CRASH_FIX else 0
 
 
 def read_done(row):
     """Whether a ledger row is a verdict of this VERSION: a crashed attempt (a "failed" row, no
     version while under CRASH_LIMIT) is not, so the page comes back as due."""
+    if down_row(row):
+        return False
     if row and row.get("refused") == NO_NUMBER and row.get("numbered") != NUMBER_FIX:
         return False  # refused before the number reading was mended (NUMBER_FIX)
     if row and str(row.get("refused") or "").startswith(GRID_UNREAD) and row.get("gridded") != GRID_FIX:
@@ -521,7 +535,7 @@ STAMP_REREAD = "refused clues-short before its fix"
 def due_reason(row):
     """Why plan_pages reads a page: "never read (Gale fetch)" for one with no ledger row, an older VERSION's or a
     crash's; STAMP_REREAD for one read at VERSION that a fix stamp re-dues."""
-    if row and row.get("version") == VERSION and (not row.get("failed") or row.get("crashFix") != CRASH_FIX):
+    if row and row.get("version") == VERSION and (not row.get("failed") or row.get("crashFix") != CRASH_FIX or down_row(row)):
         return STAMP_REREAD
     return "never read (Gale fetch)"
 
@@ -1621,6 +1635,8 @@ def read_unit(rel, saved=SAVED, store=STORE):
     try:
         verdict, puzzle = read_page(path, store)
     except Exception as e:  # any raise: the page stays due (read_done) until CRASH_LIMIT attempts
+        if scan_queue.vlm_down(e):
+            raise  # the VLM is down: a deferral, nothing recorded
         attempts = crash_attempts(before) + 1
         verdict, puzzle = {"file": name, "failed": f"crashed: {type(e).__name__}: {e}", "attempts": attempts}, None
         print(verdict["failed"], file=sys.stderr)

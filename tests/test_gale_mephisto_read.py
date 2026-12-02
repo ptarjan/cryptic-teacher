@@ -652,5 +652,28 @@ check("a named page stamped windowFix is done", True, bool(_wn) and bool(gm.read
 check("an unnamed page is no more due than a stamped one", bool(gm.read_done({**_wr, "windowFix": gm.WINDOW})), bool(gm.read_done({**_wr, "file": "GALE_FP0.pdf"})))
 check("the window masks the grid and takes the whole page", ((0, 0, 300, 400), [(8, 18, 102, 122)]), gm.window_cut(_Image.new("L", (300, 400)), (10, 20, 100, 120)))
 
+# a VLM outage is a deferral: read_unit re-raises it, writes no row, and a "crashed: Down" row is due and uncounted
+import vlm_reader as _vr
+_td = Path(tempfile.mkdtemp())
+(_td / "saved").mkdir()
+(_td / "saved" / "p.pdf").write_bytes(b"x")
+_orig_rp = gm.read_page
+def _down(*a, **k):
+    raise _vr.Down("VLM is down (unreachable)")
+gm.read_page = _down
+_raised = False
+try:
+    gm.read_unit("p.pdf", _td / "saved", _td / "store")
+except _vr.Down:
+    _raised = True
+finally:
+    gm.read_page = _orig_rp
+check("a VLM outage from read_page re-raises", True, _raised)
+check("a VLM outage writes no ledger row", {}, gm.load_ledger(_td / "store"))
+_dr = {"file": "p.pdf", "failed": "crashed: Down: x", "attempts": 3, "version": gm.VERSION}
+check("a crashed Down row is due whatever its attempts", False, bool(gm.read_done(_dr)))
+check("a crashed Down row plans as a stamp reread", gm.STAMP_REREAD, gm.due_reason(_dr))
+check("a crashed Down row adds no attempts", 0, _gj.crash_attempts(_dr))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

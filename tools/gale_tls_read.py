@@ -121,7 +121,7 @@ def vlm_due(row):
 def read_done(row):
     """Whether a ledger row is a verdict of this VERSION (a crashed attempt under CRASH_LIMIT is not; nor one
     whose blank lights the VLM may still fill, vlm_due)."""
-    return bool(row) and row.get("version") == VERSION and not (
+    return bool(row) and not jr.down_row(row) and row.get("version") == VERSION and not (
         row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX)) \
         and not vlm_due(row) and not cite_due(row) and not glue_due(row) and not names_due(row) \
         and not dash_due(row) and not printed_due(row) and not jr.resume_due(row) and not jr.window_read_due(row) and not jr.lost_due(row) and not jr.lost_many_due(row) and not jr.dispute_due(row) and not jr.lost_short_due(row)
@@ -150,7 +150,7 @@ def due_reason(row):
     """Why plan reads a page: "never read (Gale fetch)" for one with no ledger row, an older VERSION's or a crash's;
     jr.STAMP_REREAD for one read at VERSION that a fix stamp re-dues (under "never read" it fell under
     edition_queue.LOW_YIELD, which starts none while the VLM has a backlog)."""
-    if row and row.get("version") == VERSION and not row.get("failed"):
+    if row and row.get("version") == VERSION and (not row.get("failed") or jr.down_row(row)):
         return jr.STAMP_REREAD
     return "never read (Gale fetch)"
 
@@ -1558,7 +1558,9 @@ def read_unit(rel, saved=SAVED, store=STORE):
     try:
         verdict, puzzle = read_page(path, store)
     except Exception as e:  # any raise: the page stays due (read_done) until CRASH_LIMIT attempts
-        attempts = (before or {}).get("attempts", 0) + 1
+        if scan_queue.vlm_down(e):
+            raise  # the VLM is down: a deferral, nothing recorded
+        attempts = jr.crash_attempts(before) + 1
         verdict, puzzle = {"file": name, "failed": f"crashed: {type(e).__name__}: {e}", "attempts": attempts}, None
         print(verdict["failed"], file=sys.stderr)
         append_row({**verdict, "crashFix": CRASH_FIX, "version": VERSION if attempts >= CRASH_LIMIT else None}, store)
@@ -1653,7 +1655,7 @@ def scaled_up(img, width=BACK_WIDTH):
 
 def back_done(row):
     """Whether a ledger row is a verdict of this BACK_VERSION (a crash under CRASH_LIMIT is not)."""
-    return bool(row) and row.get("version") == BACK_VERSION and not (
+    return bool(row) and not jr.down_row(row) and row.get("version") == BACK_VERSION and not (
         row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX))
 
 
@@ -1870,7 +1872,9 @@ def read_back_unit(rel, root=None, store=STORE):
     try:
         verdict, puzzle = read_back(n, root, store)
     except Exception as e:  # any raise: the issue stays due (back_done) until CRASH_LIMIT attempts
-        attempts = (before or {}).get("attempts", 0) + 1
+        if scan_queue.vlm_down(e):
+            raise  # the VLM is down: a deferral, nothing recorded
+        attempts = jr.crash_attempts(before) + 1
         verdict = {"file": back_key(n), "failed": f"crashed: {type(e).__name__}: {e}", "attempts": attempts}
         print(verdict["failed"], file=sys.stderr)
         append_row({**verdict, "crashFix": CRASH_FIX, "version": BACK_VERSION if attempts >= CRASH_LIMIT else None},
