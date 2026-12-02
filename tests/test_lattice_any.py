@@ -2,7 +2,7 @@
 import importlib.util
 from pathlib import Path
 
-import _path  # noqa: F401  (puts tools/ on sys.path)
+import _path  # (puts tools/ on sys.path)
 
 spec = importlib.util.spec_from_file_location("lattice_any", Path(__file__).parent.parent / "tools" / "reasons" / "20261212_2359_lattice_any.py")
 mod = importlib.util.module_from_spec(spec)

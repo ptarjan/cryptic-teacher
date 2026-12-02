@@ -476,6 +476,7 @@ check("a refused page fall_number now numbers is due", False,
       gm.read_done({"file": "GALE_X.pdf", "refused": gm.UNNUMBERED, "date": "1980-12-21", "version": gm.VERSION, "numberFix": gm.NUMBER_FIX}))
 check("a refused page fall_number numbers, read at FALL_FIX, is not due again", True,
       gm.read_done({"file": "GALE_X.pdf", "refused": gm.UNNUMBERED, "date": "1980-12-21", "version": gm.VERSION, "numberFix": gm.NUMBER_FIX,
+                    "runFix": gm.RUN_FIX, "countFix": gm.COUNT_FIX, "bridgeFix": gm.BRIDGE_FIX, "anchorFix": gm.ANCHOR_FIX,
                     "fallFix": gm.FALL_FIX}))
 check("a refused page fall_number leaves None stays done (1976: six Sundays missing, five falls)", True,
       gm.read_done({"file": "GALE_X.pdf", "refused": gm.UNNUMBERED, "date": "1976-03-14", "version": gm.VERSION, "numberFix": gm.NUMBER_FIX}))
@@ -575,6 +576,7 @@ check("every numberless name is a page the trial rereads", True, len(gm.numberle
 
 # RENUMBER: a clue laid under an id the grid has no light for takes the free light its neighbours bound, its count filling it
 _parsed = {"across": [_clue([1], "First clue", "5"), _clue([3], "Misread number clue", "7"), _clue([6], "Sixth clue", "4")]}
+_parsed = {**_parsed, "down": []}
 _out = _al.lay(_parsed, None)
 _got = gm.renumbered_lay(_parsed, _out, _lights)
 check("a clue under an id no light has takes the free light between its neighbours", ("Misread number clue", "7"), _got["4-across"][:2])

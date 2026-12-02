@@ -52,7 +52,7 @@ if __name__ == "__main__":
     for pid in sys.argv[1:]:
         print((glob.glob(f"puzzles/*/*/{pid}.json") or [f"puzzles/s/2026/{pid}.json"])[0])
 PY
-printf 'import glob, sys\nsys.exit("BROKEN" in open(glob.glob(f"puzzles/*/*/{sys.argv[1]}.json")[0]).read())\n' \
+printf 'import glob, sys\nif "BROKEN" in open(glob.glob(f"puzzles/*/*/{sys.argv[1]}.json")[0]).read():\n    print("  ERROR 1-across: broken")\n    sys.exit(1)\n' \
   >"$main/tools/validate_annotations.py"
 printf 'import sys\n' >"$main/tools/discard_clue_rows.py"
 printf '_*\n' >"$main/tools/.gitignore"
