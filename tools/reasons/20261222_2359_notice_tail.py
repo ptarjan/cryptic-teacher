@@ -18,7 +18,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page with lights no reading laid a clue on, whose clue column opened on a prize notice then the tail of a clue, read again from the line after the notice, for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T07:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 NOTICE_LINE = re.compile(r"28\s*days|winners|solut|competition|prize", re.IGNORECASE)
 
 

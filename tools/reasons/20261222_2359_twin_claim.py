@@ -19,7 +19,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "page refused as its number already filed for a later day, whose count gives the number to the earlier page, read again"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T07:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 REFUSED = re.compile(r"No (\d+) is already filed for (\d{4}-\d\d-\d\d), not (\d{4}-\d\d-\d\d)")
 

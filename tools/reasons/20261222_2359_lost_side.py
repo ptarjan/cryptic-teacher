@@ -16,7 +16,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale page unfiled with a light no reading laid a clue on, its line read again in each piece of its band the page's gutters part, for every Gale paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T07:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 MOST = 3
 
 
