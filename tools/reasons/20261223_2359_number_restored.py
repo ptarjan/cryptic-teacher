@@ -16,7 +16,7 @@ specific reason making it due."""
 from fix_reasons import Reason
 
 TEXT = "Gale page with a clue blank for a word only one reader has, whose clue-opening line another reader's number is put to and read since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T10:52:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

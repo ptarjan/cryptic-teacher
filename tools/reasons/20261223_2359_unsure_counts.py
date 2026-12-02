@@ -16,7 +16,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale page with its grid picture unread and no grid fitting its clue counts, the grid searched with one direction's counts left to the search since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T10:52:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
