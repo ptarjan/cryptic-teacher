@@ -1,5 +1,6 @@
 about    = "Tick of the nightly's unit queue: start each due fetch, filing, check and annotation unit (tools/daily_units.py) as its own detached process, under the usage gates; each commits and pushes its own work, CI builds and deploys"
 room     = "cryptic-crosswords"
+trees    = ["daily_unit"]
 carry    = ["~/github/cryptic-teacher", "~/.cryptic-teacher/media-manifest", "~/.cryptic-teacher/prereset.pause.daily.said", "~/.cache/cryptic-teacher", "~/.cache/annotate_cost_ledger.jsonl", "~/.cache/cut_short_clues.jsonl", "~/github/cryptic-teacher/.update.log", "~/github/cryptic-teacher/.solve_logs", "~/github/cryptic-teacher/.alert-state", "~/github/cryptic-teacher/.usage_cache.json", "~/github/cryptic-teacher/.failed_inputs.json", "~/github/cryptic-teacher/.ct-runs", "~/github/cryptic-teacher/tools/data/grading", "~/github/cryptic-teacher/tools/data/minutecryptic", "~/github/cryptic-teacher/scratch"]
 # Every ten minutes: a tick plans and starts what is due and returns in about a
 # minute; the units run detached, each with its own lock and time limit
