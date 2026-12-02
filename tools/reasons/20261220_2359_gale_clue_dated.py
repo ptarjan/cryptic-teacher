@@ -27,7 +27,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale FT or Telegraph page with no title found, its one clue block in the whole-page reads numbered by its date since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T02:35:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 LISTED = frozenset(json.loads((Path(__file__).resolve().parents[1] / "data" / "clue_dated_gale.json").read_text()))  # editions the rule numbered on the cached reads (r353)
 
 

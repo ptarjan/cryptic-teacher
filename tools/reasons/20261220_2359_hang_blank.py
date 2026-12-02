@@ -17,7 +17,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page with a light blank read again from the window moved left by the hang of numbers its first column lost, for every Gale paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T02:35:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
