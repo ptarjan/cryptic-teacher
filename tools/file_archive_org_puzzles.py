@@ -19639,7 +19639,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # A Gale page has no djvu text, so the 1987 Saturday prize's column
     # (left_column) found no heading and every such page was refused "no
     # reading parses": its heading is read from a RapidOCR strip left of the grid.
-    if column is None and not lines and paper.key == "gale" and "1980" <= d.name[:4] < "1990" \
+    if column is None and not lines and paper.key == "gale" and (kind == "leftcol" or "1980" <= d.name[:4] < "1990") \
             and side == "below" and top is None and not paper.four:
         probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.probe.json", None, m, None,
                             (gbox[0] - (gbox[2] - gbox[0]) - 60, left_bottom(gbox)), None, None, None)
@@ -19839,6 +19839,16 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             alts.append(("headleft", None))
         elif indy_head_left(img, gbox, key, m, wide=True):
             alts.append(("headwide", None))
+    # LEFT_COLUMN_ANY: the one column left of the grid (ACROSS over DOWN, running on under the grid's foot) is the window of
+    # any Gale page whose strip left of the grid shows an ACROSS or DOWN heading alone on its line (left_column on the probe
+    # strip), not only of the 1980s'; tried after the layout's read is poor, kept only if _read_best scores it better.
+    if alts is not None and kind is None and alt_window_paper(paper) and paper.key == "gale" and side == "below" and top is None \
+            and column is None and not lead and not sides and not third and not paper.four and not four and gbox is not None \
+            and ("leftcol", None) not in alts:
+        probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.probe.json", None, m, None,
+                            (gbox[0] - (gbox[2] - gbox[0]) - 60, left_bottom(gbox)), None, None, None)
+        if left_column(probe, gbox, heading=PROBE_HEADING) is not None:
+            alts.append(("leftcol", None))
     # CLUE_BLOCK: the clue block's own crop, no lead column: the crop is read at its own size (read_words' 2x).
     block_read = kind in ("block", "halves") and paper.key == "gale"
     # WINDOWS_BY_MEASURE: the "block" and "halves" windows are tried by what the page measures (block_try).
