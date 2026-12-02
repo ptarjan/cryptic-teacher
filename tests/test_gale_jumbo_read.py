@@ -83,11 +83,21 @@ for n in ("A.pdf", "B.pdf", "C.pdf", "D.pdf"):
     (saved / n).write_bytes(b"x")
 for row in ({"file": "A.pdf", "version": gj.VERSION, "refused": "no grid on the page"},
             {"file": "B.pdf", "failed": "crashed: NameError: x", "attempts": 1, "version": None},
-            {"file": "C.pdf", "failed": "crashed: NameError: x", "attempts": gj.CRASH_LIMIT, "version": gj.VERSION}):
+            {"file": "C.pdf", "failed": "crashed: NameError: x", "attempts": gj.CRASH_LIMIT, "version": gj.VERSION,
+             "crashFix": gj.CRASH_FIX}):
     gj.append_row(row, store)
 check("a verdict and a page crashed too often are read; a crash and a page with no row are due",
       ["jumbo:B.pdf", "jumbo:D.pdf"], sorted(u["rel"] for u in gj.plan_pages(saved, store)))
 check("the pages' reason is a never-read one", {"never read (Gale fetch)"}, {u["reason"] for u in gj.plan_pages(saved, store)})
+# a page crashed out before CRASH_FIX (tesseract_safe) is due again, under the stamp reason, with fresh attempts
+(saved / "E.pdf").write_bytes(b"x")
+old = {"file": "E.pdf", "failed": "crashed: RuntimeError: tesseract failed (-8)", "attempts": gj.CRASH_LIMIT, "version": gj.VERSION}
+check("a crash row of an older CRASH_FIX is due", False, gj.read_done(old))
+check("its reason is the stamp re-read", gj.STAMP_REREAD, gj.due_reason(old))
+check("a crash row of this CRASH_FIX at the limit is done", True,
+      gj.read_done({**old, "crashFix": gj.CRASH_FIX}))
+check("older crashes count for no attempts", 0, gj.crash_attempts(old))
+(saved / "E.pdf").unlink()
 
 # --- the number off the page's text
 check("the number after the entry address, a line apart", 139,

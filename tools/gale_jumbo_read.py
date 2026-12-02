@@ -124,6 +124,16 @@ def append_row(row, store=STORE):
 
 #: A page whose read crashed this many times is left as refused (a page that always raises).
 CRASH_LIMIT = 3
+#: CRASH_FIX 1: a crash row is a statement about the code that crashed. gale_listener.tesseract_safe (a tesseract killed
+#: by a signal, e.g. -8 SIGFPE on a thin sliver, is retried at other psm/bands) landed after pages hit CRASH_LIMIT, so a
+#: failed row without this stamp is due again (read_done) with a fresh CRASH_LIMIT of attempts (only rows stamped at
+#: the current CRASH_FIX count). Bump it when a crash is fixed.
+CRASH_FIX = 1
+
+
+def crash_attempts(row):
+    """The crashed attempts of `row` made at the current CRASH_FIX (older code's crashes count for nothing)."""
+    return (row or {}).get("attempts", 0) if (row or {}).get("crashFix") == CRASH_FIX else 0
 
 
 def read_done(row):
@@ -158,7 +168,7 @@ def read_done(row):
             and row.get("file") in cryptic_heads_names():
         return False  # refused as the Concise's before a "Cryptic clues" title's lost headings were supplied (CRYPTIC_HEADS_FIX)
     return bool(row) and row.get("version") == VERSION and not (
-        row.get("failed") and row.get("attempts", 1) < CRASH_LIMIT)
+        row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX))
 
 
 #: RESUME_FIX 1: a page whose columns are interrupted by text between clues (a prize box, an advert: a gap or a
@@ -510,7 +520,7 @@ STAMP_REREAD = "refused clues-short before its fix"
 def due_reason(row):
     """Why plan_pages reads a page: "never read (Gale fetch)" for one with no ledger row, an older VERSION's or a
     crash's; STAMP_REREAD for one read at VERSION that a fix stamp re-dues."""
-    if row and row.get("version") == VERSION and not row.get("failed"):
+    if row and row.get("version") == VERSION and (not row.get("failed") or row.get("crashFix") != CRASH_FIX):
         return STAMP_REREAD
     return "never read (Gale fetch)"
 
@@ -1610,10 +1620,10 @@ def read_unit(rel, saved=SAVED, store=STORE):
     try:
         verdict, puzzle = read_page(path, store)
     except Exception as e:  # any raise: the page stays due (read_done) until CRASH_LIMIT attempts
-        attempts = (before or {}).get("attempts", 0) + 1
+        attempts = crash_attempts(before) + 1
         verdict, puzzle = {"file": name, "failed": f"crashed: {type(e).__name__}: {e}", "attempts": attempts}, None
         print(verdict["failed"], file=sys.stderr)
-        append_row({**verdict, "version": VERSION if attempts >= CRASH_LIMIT else None}, store)
+        append_row({**verdict, "crashFix": CRASH_FIX, "version": VERSION if attempts >= CRASH_LIMIT else None}, store)
         return "failed"
     if puzzle is not None and verdict.get("whole"):
         target = puzzle_path(SERIES, verdict["number"])

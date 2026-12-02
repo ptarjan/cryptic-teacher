@@ -703,6 +703,9 @@ def append_row(row, store=STORE):
 
 #: A page whose read crashed this many times is left as refused (a page that always raises).
 CRASH_LIMIT = 3
+#: As gale_jumbo_read.CRASH_FIX (gale_listener.tesseract_safe landed after pages hit CRASH_LIMIT): a failed row of an
+#: older crash stamp is due again with a fresh CRASH_LIMIT of attempts.
+CRASH_FIX = __import__("gale_jumbo_read").CRASH_FIX
 
 
 #: What a page with no number the Gale list, its neighbours or its text give is refused with (from the docs-number
@@ -1049,7 +1052,7 @@ def read_done(row, done=None):
     if printed_due(row):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX 1)
     return bool(row) and row.get("version") == VERSION and not (
-        row.get("failed") and row.get("attempts", 1) < CRASH_LIMIT)
+        row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX))
 
 
 #: PRINTED_FIX 1 (gale_jumbo_read.PRINTED_FIX, which the Jumbo already has: the Mephisto and TLS readers never passed
@@ -1090,7 +1093,7 @@ STAMP_REREAD = "refused clues-short before its fix"
 def due_reason(row):
     """Why plan reads a page: "never read (Gale fetch)" for one with no ledger row, an older VERSION's or a crash's
     (the whole page unread at present code); STAMP_REREAD for one read at VERSION that a fix stamp re-dues."""
-    if row and row.get("version") == VERSION and not row.get("failed"):
+    if row and row.get("version") == VERSION and (not row.get("failed") or row.get("crashFix") != CRASH_FIX):
         return STAMP_REREAD
     return "never read (Gale fetch)"
 
@@ -4401,10 +4404,11 @@ def read_unit(rel, saved=SAVED, store=STORE):
     try:
         verdict, puzzle = read_page(path, store)
     except Exception as e:  # any raise: the page stays due (read_done) until CRASH_LIMIT attempts
-        attempts = (before or {}).get("attempts", 0) + 1
+        attempts = (before or {}).get("attempts", 0) if (before or {}).get("crashFix") == CRASH_FIX else 0
+        attempts += 1
         verdict = {"file": name, "failed": f"crashed: {type(e).__name__}: {e}", "attempts": attempts}
         print(verdict["failed"], file=sys.stderr)
-        append_row({**verdict, "version": VERSION if attempts >= CRASH_LIMIT else None}, store)
+        append_row({**verdict, "crashFix": CRASH_FIX, "version": VERSION if attempts >= CRASH_LIMIT else None}, store)
         return "failed"
     scan_queue.vlm_guard(f"{name} row")  # a read the VLM spooled or lost is deferred, not recorded (VLM_MISS_FIX)
     if puzzle is not None and verdict.get("whole"):
