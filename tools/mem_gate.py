@@ -786,7 +786,8 @@ def room_limits(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
     names, under `root`; when that path does not exist, `root` itself. None when no finite limit is found
     (then the VM's MemAvailable is the only figure). The host puts each room in a group, and the VM's
     MemAvailable reads ~10 GB free while the room is already at its memory.high: its whole process tree stalls
-    there (PSI 48%). memory.current already counts the queue, its units and the plan child."""
+    there (PSI 48%). memory.current already counts the queue, its units and the plan child; current here is
+    memory.current less reclaimable() cache."""
     rel = ""
     try:
         with open(proc_cgroup) as f:
@@ -815,7 +816,26 @@ def room_limits(root="/sys/fs/cgroup", proc_cgroup="/proc/self/cgroup"):
     current = read("memory.current")
     if limit is None or current is None:
         return None
-    return limit, current
+    return limit, max(0, current - reclaimable(path))
+
+
+def reclaimable(path):
+    """Bytes of the cgroup at `path` its own memory.high reclaim frees before it throttles: page cache and
+    reclaimable slab, less half the active page cache kept back as working set (re-reading it would cost disk).
+    memory.current counts that cache; it only grows while the queue reads ledgers and page images, so a
+    headroom of limit - current ratcheted the unit ceiling down to 1 with anon at 1.8 GB of a 10.5 GB high
+    (12-02: file 4.8 GB of current 7.0 GB). 0 when memory.stat is missing."""
+    stat = {}
+    try:
+        with open(os.path.join(path, "memory.stat")) as f:
+            for line in f:
+                key, _, value = line.partition(" ")
+                if value.strip().isdigit():
+                    stat[key] = int(value)
+    except OSError:
+        return 0
+    return (stat.get("inactive_file", 0) + stat.get("active_file", 0) // 2
+            + stat.get("slab_reclaimable", 0))
 
 
 def bound_avail(vm, headroom):
