@@ -1501,6 +1501,16 @@ try:
           g.tesseract_safe(_I.new("RGB", (50, 200)), None, psm=4))
     check("a sliver killed by tesseract reads nothing", [], g.tesseract_safe(_I.new("RGB", (2, 48)), None, psm=4, strict=False)
           if False else g.tesseract_safe(_I.new("RGB", (2, 200)), None, psm=4))
+    # read_words (the READERS loop, read_box) goes through read_words_safe: a killed tesseract read is made again
+    _kept_rw = g.ocr_clues.read_words
+    def _dying_rw(img, which):
+        raise RuntimeError("tesseract failed (-8): Image too small to scale!!")
+    g.ocr_clues.read_words = _dying_rw
+    try:
+        check("a tesseract-killed read_words is read again by tesseract_safe", [(0, 1, 1, 2, "w")],
+              g.read_words_safe(_I.new("RGB", (50, 50)), "times"))
+    finally:
+        g.ocr_clues.read_words = _kept_rw
 finally:
     g.ocr_clues.tesseract_words = _kept_tw
 

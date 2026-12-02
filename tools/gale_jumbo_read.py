@@ -127,8 +127,9 @@ CRASH_LIMIT = 3
 #: CRASH_FIX 1: a crash row is a statement about the code that crashed. gale_listener.tesseract_safe (a tesseract killed
 #: by a signal, e.g. -8 SIGFPE on a thin sliver, is retried at other psm/bands) landed after pages hit CRASH_LIMIT, so a
 #: failed row without this stamp is due again (read_done) with a fresh CRASH_LIMIT of attempts (only rows stamped at
-#: the current CRASH_FIX count). Bump it when a crash is fixed.
-CRASH_FIX = 1
+#: the current CRASH_FIX count). Bump it when a crash is fixed. 2: gale_listener.read_words_safe (the READERS loop and
+#: read_box read through ocr_clues.read_words, a path tesseract_safe never covered: pages re-crashed at CRASH_FIX 1).
+CRASH_FIX = 2
 
 
 def crash_attempts(row):

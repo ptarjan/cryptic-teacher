@@ -52,7 +52,7 @@ CITES = "cites2.json"  # r22: the cache holds the citation numbers (Nos 1-89 now
 SIZES = (15,)
 CRASH_LIMIT = jr.CRASH_LIMIT
 #: Bumped when a crash is fixed: a failed row of an older fix is due again (once more) whatever its attempts.
-CRASH_FIX = 1
+CRASH_FIX = jr.CRASH_FIX
 
 
 CITE_NUMBERS = range(1, 1400)

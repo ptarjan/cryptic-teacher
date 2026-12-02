@@ -340,6 +340,23 @@ def tesseract_safe(img, model=None, psm=4, strict=True):
     return found
 
 
+def read_words_safe(img, which):
+    """ocr_clues.read_words that survives a signal-killed tesseract (every Gale reader's column and band reads: the
+    READERS loop and read_box went straight to ocr_clues.read_words, which tesseract_safe never covered, so a Jumbo page
+    still crashed 'tesseract failed (-8)' there). A RapidOCR reader never raises that; a Tesseract one's killed read is
+    made again on the same upscaled image through tesseract_safe (other segmentation modes, then bands), in `img`'s own
+    pixels as read_words gives them. Nothing survived: the first error stands."""
+    try:
+        return ocr_clues.read_words(img, which)
+    except RuntimeError as e:
+        if not tess_killed(e) or which not in ocr_clues.TESS_MODELS:
+            raise
+    up = ocr_clues.UPSCALE
+    big = ocr_clues.planes_image(ocr_clues.upscaled_planes(img))
+    return [(int(x0 / up), int(y0 / up), int(x1 / up), int(y1 / up), t)
+            for x0, y0, x1, y1, t in tesseract_safe(big, ocr_clues.TESS_MODELS[which])]
+
+
 def page_words(img, key):
     """[(x0, y0, x1, y1, text)] the fine-tuned Tesseract reads over the
     whole page at its own size, to find the title and the clue lists; cached."""
@@ -2060,7 +2077,7 @@ def read_page(img, key, lengths=None, keep=None):
         got = []
         for b in bands(box, located):
             got += [(x0 + b[0], y0 + b[1], x1 + b[0], y1 + b[1], t)
-                    for x0, y0, x1, y1, t in ocr_clues.read_words(img.crop(b), which)]
+                    for x0, y0, x1, y1, t in read_words_safe(img.crop(b), which)]
         path.parent.mkdir(parents=True, exist_ok=True)
         write_whole(path, json.dumps(got))
         words[which] = figures(got)
@@ -2185,7 +2202,7 @@ def read_box(img, key, box, which):
     if path.exists():
         return [tuple(w) for w in json.loads(path.read_text())]
     got = [(x0 + box[0], y0 + box[1], x1 + box[0], y1 + box[1], t)
-           for x0, y0, x1, y1, t in ocr_clues.read_words(img.crop(box), which)]
+           for x0, y0, x1, y1, t in read_words_safe(img.crop(box), which)]
     path.parent.mkdir(parents=True, exist_ok=True)
     write_whole(path, json.dumps(got))
     return got
