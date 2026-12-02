@@ -1,6 +1,6 @@
 """GALE_CLUE_DATED: gale_clue_block finds one clue block on a whole-page read and nothing else; the registered reason is due only for a
 listed Monday-Saturday Gale row with no puzzle read before the push (plain script, no pytest)."""
-import _path  # noqa: F401
+import _path  # sets sys.path
 import file_archive_org_puzzles as fa
 import fix_reasons
 

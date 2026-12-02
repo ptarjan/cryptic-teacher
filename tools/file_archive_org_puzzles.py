@@ -8542,7 +8542,7 @@ GALE_CLUE_PAPERS = ("galeft", "galetelegraph")
 
 def gale_clue_block(reads):
     """The box of the clue block the whole-page reads `reads` (a list of word lists, one per page reader) print, or None. As
-    clue_block (CLUE_BLOCK_ENUMS enumerations, clues of median CLUE_BLOCK_WORDS words, a DOWN line, no Christmas or Quick/Concise
+    clue_block (CLUE_BLOCK_ENUMS enumerations, clues of median CLUE_BLOCK_WORDS words, a DOWN line, no Christmas, Quick/Concise or Prize Financial
     heading) but on a whole newspaper page's lines, whose readers tear the column's head: the box is the one lone ACROSS line
     when a read has one; a read with none (a Gale FT's "1 Firm support ACROSS", the heading and the first clue in a line) takes the
     ACROSS word of any line when it is the only one; a read with two lone ACROSS lines or two ACROSS words (two puzzles) is none. The first read giving a box wins."""
@@ -8551,7 +8551,7 @@ def gale_clue_block(reads):
         whole = " ".join(w[4] for ws in lines for w in ws)
         lone = [box_of(ws) for ws in lines if len(ws) == 1 and ACROSS_LINE.match(ws[0][4])]
         anywhere = [tuple(w[:4]) for ws in lines for w in ws if ACROSS_LINE.match(w[4])]
-        if len(lone) > 1 or not (lone or len(anywhere) == 1) or re.search(r"(?i)christm|(?:quick|concise)\W{0,3}cross", whole) \
+        if len(lone) > 1 or not (lone or len(anywhere) == 1) or re.search(r"(?i)christm|(?:quick|concise|financial)\W{0,3}cross", whole) \
                 or not any(_DOWN_LINE.match(w[4]) for ws in lines for w in ws):
             continue
         clues = _CLUE_ENUM.split(whole)[:-1]
