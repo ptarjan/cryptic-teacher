@@ -419,7 +419,8 @@ def shed_parent(freeze=False):
     """In the queue's parent around a plan fork: drop dir_cache's folded ledger accs (_READ: one acc per
     ledger per brief-pool thread, ~360 MB resident, refolded from the kept folds by the next brief or read)
     and the sister-row memos, trim the heap, and with `freeze` gc.freeze() so the plan child's collections
-    do not touch the inherited heap's pages (its copy-on-write copy stays shared). CT_PARENT_SHED=0 keeps all."""
+    do not touch the inherited heap's pages (its copy-on-write copy stays shared); the call after the plan lands
+    unfreezes. CT_PARENT_SHED=0 keeps all."""
     if _PLAN_CHILD[0] or os.environ.get("CT_PARENT_SHED", "1") in ("", "0"):
         return
     import gc
@@ -435,6 +436,8 @@ def shed_parent(freeze=False):
         pass
     if freeze:
         gc.freeze()
+    else:
+        gc.unfreeze()  # the parent's frozen heap rejoins collection once the child has it (no leak per plan)
 
 
 def run_unit(unit, cache, puzzles, reread):
