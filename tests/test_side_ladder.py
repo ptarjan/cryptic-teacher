@@ -13,7 +13,8 @@ def clue(n, length):
 
 
 # Lights too long for a 9 or 11 side are not tried there.
-parsed = {"across": [clue(1, 13), clue(5, 4)], "down": [clue(1, 4), clue(2, 3)]}
+# A symmetric grid's across lights mirror (clue_spec), so the long light has its twin.
+parsed = {"across": [clue(1, 13), clue(5, 4), clue(9, 13)], "down": [clue(1, 4), clue(2, 3)]}
 sides = ftp.ladder_sides(parsed)
 assert sides[0] == 13 and 9 not in sides and 11 not in sides, sides
 # An empty 15x15 goes on down the ladder to the first side that finds a grid; a scan's grid ends it.

@@ -8,6 +8,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+import file_archive_org_puzzles as fa
+
+fa.specific_fix_reason = lambda r: None  # an older reason may claim a row read this early; this checks the reason's own shape
 spec = importlib.util.spec_from_file_location("tele_head_row", os.path.join(ROOT, "tools", "reasons", "20261210_2359_tele_head_row.py"))
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)

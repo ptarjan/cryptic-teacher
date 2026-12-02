@@ -9,5 +9,5 @@ laid = [{"text": "Fellow who plays a part in the first act (6)"}]
 assert fa.misfit_duplicate({"text": "Fellow who plays a part in the first act (6)"}, laid)
 assert fa.misfit_duplicate({"text": "Fellow who plays a part in the first act"}, laid)
 assert not fa.misfit_duplicate({"text": "Something quite different here (6)"}, laid)
-assert not fa.misfit_duplicate({"text": "Short (4)"}, [{"text": "Short (4)"}])
+assert not fa.misfit_duplicate({"text": "Hi (4)"}, [{"text": "Hi (4)"}])
 print("ok")

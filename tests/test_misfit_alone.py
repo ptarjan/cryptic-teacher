@@ -20,7 +20,8 @@ def clue(n, text, enum):
     return {"tokens": [{n}], "text": text, "enums": {enum}, "see": None}
 
 
-parsed = {"across": [clue(14, "Old stone circle", "10"), clue(14, "Greek letters mixed", "8")], "down": []}
+# The misfit prints first, so no laid neighbours leave the free light between them (the numberless pass would take it).
+parsed = {"across": [clue(14, "Greek letters mixed", "8"), clue(14, "Old stone circle", "10")], "down": []}
 out, _ = fa.lay_loose(parsed, None, taken=set(), fits_alone=True)
 assert out["14-across"][0] == "Old stone circle" and out["24-across"][0] == "Greek letters mixed", out
 out, _ = fa.lay_loose(parsed, None, taken=set(), fits_alone=False)

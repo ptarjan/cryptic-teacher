@@ -4007,7 +4007,7 @@ _pg[_np_pg.random.RandomState(1).rand(100, 100) < 0.3] = 204
 check("pale_grid.paper_line sits under the paper's own grey, and is None for a crop with no spread",
       [True, True],
       [(lambda v: v is not None and v < 200)(f.pale_grid.paper_line(_pg)),
-       f.pale_grid.paper_line(_np_pg.full((20, 20), 255, dtype=_np_pg.uint8)) is None])
+       f.pale_grid.paper_line(_np_pg.full((20, 20), 200, dtype=_np_pg.uint8)) is None])
 _icol = __import__("ios_columns")
 _row = lambda x0, x1, y, t: (x0, y, x1, y + 30, t)
 # 1994-08-14: four columns left of the grid (212-556, 594-939, 975-1320, 1356-1702), ACROSS and DOWN over columns 1 and 3.

@@ -4,8 +4,8 @@ os.environ.setdefault("HOME", "/tmp")
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 import file_archive_org_puzzles as fa
 
-# The guard (a top at or under the grid's top is dropped) comes after the Telegraph heading read in _read_window.
-src = inspect.getsource(fa._read_window)
+# The guard (a top at or under the grid's top is dropped) comes after the Telegraph heading read in _read_window_routed (_read_window wraps it in prize_route).
+src = inspect.getsource(fa._read_window_routed)
 assert src.index("tele_head_top(d, img, hit, found, gbox)") < src.index("if top is not None and top >= gbox[1]:")
 assert src.count("if top is not None and top >= gbox[1]:") == 1
 
