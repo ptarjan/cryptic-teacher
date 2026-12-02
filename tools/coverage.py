@@ -178,8 +178,13 @@ def _causes():
             + ("; `ft_pdf_puzzles.py fetch` tries it again" if key == "transient" else "; exhausted"),
             key == "transient", False)
     out[("ft-pdf", "not-read")] = Cause("tools/ft_pdf_puzzles.py", "the PDF is fetched and never filed: run the filer", True, False)
+    for key, means in ft_pdf_puzzles.REFUSAL_CAUSES.items():
+        out[("ft-pdf", key)] = Cause(
+            "tools/ft_pdf_puzzles.py", f"attempts.jsonl `cause`: {means}",
+            key not in ("reprint", "wrong-number"), False)
     out[("ft-pdf", "refused-no-cause")] = Cause(
-        "tools/ft_pdf_puzzles.py", "attempts.jsonl says filed false with prose only: record a cause enum", True, True)
+        "tools/ft_pdf_puzzles.py", "attempts.jsonl says filed false with prose only: "
+        "`ft_pdf_puzzles.py file` rewrites its row with a `cause`", True, True)
     out[("trove", "not-read")] = Cause("tools/file_trove_puzzles.py", "fetched, never read: run the filer", True, False)
     for key, _outcome, _means, fix, recoverable, owner in file_trove_puzzles.CAUSES:
         out[("trove", key)] = Cause(owner, fix, recoverable, False)
@@ -383,7 +388,7 @@ def ft_pdf_rows():
     for n, meta in index.items():
         a = last.get(n)
         if a is not None:
-            cause = None if a.get("filed") else "refused-no-cause"
+            cause = None if a.get("filed") else a.get("cause") or "refused-no-cause"
         elif f"{n}.pdf" in pdfs:
             cause = "not-read"
         else:

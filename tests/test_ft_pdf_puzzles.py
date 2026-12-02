@@ -295,6 +295,67 @@ check('Genius: lights printed with a count and no clue',
 check('Genius: a clue opening on a bracketed cross-reference is one clue',
       line('GXREF'), '5=6:(2) What gets branch of police together? (6)')
 
+# A refusal carries its cause as data: assemble's reason is a Refusal, and
+# file() writes the key into attempts.jsonl beside the prose.
+import json
+import tempfile
+from pathlib import Path
+import file_blog_puzzles as FBP
+import puzzle_integrity as PI
+import reconstruct_grid as RG
+
+assert set(F.REFUSAL_CAUSES) >= {"undated", "wrong-number", "reprint", "unreadable", "write-refused"}
+URL = "https://media.ft.com/x.pdf"
+DAY = datetime.date(2010, 6, 15)
+check("a PDF of another number is refused wrong-number",
+      F.assemble(13413, pdf, None, DAY, URL, "live")[1].cause, "wrong-number")
+check("a puzzle with no date is refused undated, before it is built",
+      F.assemble(13412, pdf, None, None, URL, "live")[1].cause, "undated")
+real_backsolve, real_build = F.backsolve, FBP.build
+F.backsolve = lambda clues, answers: (None, RG.NoGrid("several-fit", "2 grids fit the clue list"))
+check("no vector grid and several backsolved fits: backsolve-several-fit",
+      F.assemble(13412, dict(pdf, grid=None), None, DAY, URL, "live")[1].cause, "backsolve-several-fit")
+F.backsolve = lambda c, a: (None, RG.NoGrid("budget", "the search ran out of budget"))
+check("a misread grid whose backsolve ran out of budget: backsolve-budget",
+      F.assemble(13412, dict(pdf, grid=["#...."] + GRID[1:]), None, DAY, URL, "live")[1].cause, "backsolve-budget")
+F.backsolve = real_backsolve
+FBP.build = lambda *a, **k: (None, FBP.CAUSES["answers-disagree"])
+check("a build refusal keeps its file_blog_puzzles key",
+      F.assemble(13412, pdf, None, DAY, URL, "live")[1].cause, "answers-disagree")
+FBP.build = real_build
+check("a write the gate refused takes its first finding's kind",
+      F.write_cause(PI.RefusedWrite("refusing", [("SHAPE", "x", "no date")])), "write-shape")
+check("a DATE finding is its own cause",
+      F.write_cause(PI.RefusedWrite("refusing", [("DATE", "x", "not after")])), "write-date")
+check("a plain ValueError is write-refused", F.write_cause(ValueError("x")), "write-refused")
+check("every flag kind the gate has is a cause",
+      all(f"write-{k.lower()}" in F.REFUSAL_CAUSES for k in PI.FLAGS), True)
+
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    (td / "pdf").mkdir()
+    for n in (99990001, 99990002):
+        (td / "pdf" / f"{n}.pdf").write_bytes(b"")
+    (td / "index.json").write_text(json.dumps({"puzzles": {
+        "99990001": {"date": None, "url": URL}, "99990002": {"date": "2010-06-15", "url": URL}}}))
+    saved = (F.INDEX, F.PDFS, F.LEDGER, F.blog_posts, F.fitted_dates, F.neighbour_date, F.read_pdf)
+    F.INDEX, F.PDFS, F.LEDGER = td / "index.json", td / "pdf", td / "attempts.jsonl"
+    F.blog_posts = lambda: {}
+    F.fitted_dates = lambda *a: {}
+    F.neighbour_date = lambda *a: None
+
+    def read_pdf(path):
+        if path.stem == "99990002":
+            raise ValueError("garbled")
+        return dict(pdf, number=99990001)
+    F.read_pdf = read_pdf
+    F.file(write=True, log=lambda *a: None)
+    F.INDEX, F.PDFS, F.LEDGER, F.blog_posts, F.fitted_dates, F.neighbour_date, F.read_pdf = saved
+    rows = {r["number"]: r for r in map(json.loads, (td / "attempts.jsonl").read_text().splitlines())}
+check("the ledger row of a refusal names its cause",
+      {n: (r["filed"], r["cause"]) for n, r in rows.items()},
+      {99990001: (False, "undated"), 99990002: (False, "unreadable")})
+
 if not fails:
     print("all passed")
 else:

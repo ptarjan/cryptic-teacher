@@ -63,6 +63,8 @@ import file_blog_puzzles, ft_pdf_puzzles
 for blog in ("timesforthetimes", "bigdave44"):
     assert {(blog, k) for k in [*file_blog_puzzles.CAUSES, "filed", "answers-only"]} <= set(cov.CAUSES), blog
 assert {("ft-pdf", k) for k in ft_pdf_puzzles.FETCH_CAUSES} <= set(cov.CAUSES)
+assert {("ft-pdf", k) for k in ft_pdf_puzzles.REFUSAL_CAUSES} <= set(cov.CAUSES)
+assert not cov.CAUSES[("ft-pdf", "undated")].unknown
 # Every Trove cause is a bucket; a pending or refused row lands in its
 # cause's; one read before causes lands in a no-cause bucket and is made due,
 # except a read that reached the vote with no clue columns cached; a row
@@ -432,6 +434,17 @@ print("coverage: ok")
 got = tools_py("import coverage as cov\nprint(sorted(cov.ft_pdf_rows()))", CT_DOWNLOADS=str(tmp / "dl"))
 if got != "[(1, '2020-01-01', 'not-read'), (2, '2020-01-02', 'not-fetched')]":
     fail(f"ft_pdf_rows off the manifest: {got}")
+# A refused attempt is bucketed by its `cause`; a row from before causes
+# (prose only) stays refused-no-cause; a filed one is no gap.
+(tmp / "dl" / "ft-pdf" / "index.json").write_text(
+    '{"puzzles": {"3": {"date": "2020-01-03"}, "4": {"date": "2020-01-04"}, "5": {"date": "2020-01-05"}}}\n')
+(tmp / "dl" / "ft-pdf" / "attempts.jsonl").write_text(
+    json.dumps({"number": 3, "filed": False, "why": "no print date", "cause": "undated"}) + "\n"
+    + json.dumps({"number": 4, "filed": False, "why": "PDF says No None"}) + "\n"
+    + json.dumps({"number": 5, "filed": True, "why": None}) + "\n")
+got = tools_py("import coverage as cov\nprint(sorted(cov.ft_pdf_rows()))", CT_DOWNLOADS=str(tmp / "dl"))
+if got != "[(3, '2020-01-03', 'undated'), (4, '2020-01-04', 'refused-no-cause')]":
+    fail(f"ft_pdf_rows refused causes: {got}")
 print("ft_pdf_rows: ok")
 
 # coverage.trove_articles lists the disk until trove-titles is complete, then

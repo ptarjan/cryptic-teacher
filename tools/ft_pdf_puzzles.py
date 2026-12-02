@@ -816,6 +816,44 @@ def read_pdf(path_or_bytes):
     return out
 
 
+#: Why a PDF that was read is not filed: attempts.jsonl's `cause` on a row with
+#: filed false (coverage.py buckets it by this key). Every refusal is made with
+#: refuse(), so the key travels with the words and nothing reads prose back.
+#: Old rows hold prose only, and stay "refused-no-cause" until a run files them again.
+BUILD_REFUSALS = ("unsplit-link", "answers-disagree", "lights-mismatch", "no-clue", "link-no-light",
+                  "no-enumeration", "enumeration-disagrees", "enumeration-uncountable",
+                  "word-breaks-misfit")
+REFUSAL_CAUSES = {
+    "unreadable": "the PDF would not read (a malformed file, or a bug in the reader)",
+    "wrong-number": "the PDF is another puzzle's, or names no number",
+    "undated": "no print date from the FT's page, its numbered neighbours or a fit",
+    "numbering-differs": "the grid's numbering differs from the clue list's",
+    "unenumerated": "a clue has no enumeration and is no \"See N\"",
+    "enumeration-vs-grid": "a clue's enumeration disagrees with its light in the grid",
+    "reprint": "the clues are another held puzzle's",
+    "write-refused": "the write path refused it, with no finding naming why",
+    **{f"backsolve-{k}": f"no vector grid the clue list fits, and backsolving it failed: {v}"
+       for k, v in rg.NO_GRID_CAUSES.items()},
+    **{k: file_blog_puzzles.CAUSES[k] for k in BUILD_REFUSALS},
+    **{f"write-{k.lower()}": f"the write path refused it: a {k} finding"
+       for k in (*puzzle_integrity.FLAGS, "SCHEMA")},
+}
+
+
+class Refusal(str):
+    """The prose of a refusal, with its REFUSAL_CAUSES key as `.cause`."""
+
+    def __new__(cls, cause, why):
+        assert cause in REFUSAL_CAUSES, cause
+        self = super().__new__(cls, why)
+        self.cause = cause
+        return self
+
+
+def refuse(cause, why):
+    return Refusal(cause, why)
+
+
 def grid_matches(grid, clues, forgiven=()):
     """None when the grid's numbering is the clue list's, lights and lengths;
     else why not. A linked clue's enumeration counts all its lights, except
@@ -827,15 +865,17 @@ def grid_matches(grid, clues, forgiven=()):
     if listed != set(lights):
         missing = sorted(set(lights) - set(listed))[:3]
         extra = sorted(set(listed) - set(lights))[:3]
-        return f"grid numbering differs from the clue list (unlisted {missing}, not in grid {extra})"
+        return refuse("numbering-differs", f"grid numbering differs from the clue list "
+                      f"(unlisted {missing}, not in grid {extra})")
     for c in clues:
         if c["enumeration"] is None:
             if pointer_target(c["clue"], counted=True) is None:
-                return f"{c['lights'][0][0]} {c['lights'][0][1]} has no enumeration"
+                return refuse("unenumerated", f"{c['lights'][0][0]} {c['lights'][0][1]} has no enumeration")
             continue
         want = clue_text.count_total(c["enumeration"])
         if c["lights"][0] not in forgiven and want != sum(len(lights[l]) for l in c["lights"]):
-            return f"{c['lights'][0][0]} {c['lights'][0][1]}'s enumeration disagrees with the grid"
+            return refuse("enumeration-vs-grid",
+                          f"{c['lights'][0][0]} {c['lights'][0][1]}'s enumeration disagrees with the grid")
     return None
 
 
@@ -966,9 +1006,14 @@ def backsolve(clues, answers):
 
 
 def assemble(number, pdf, post, date, pdf_url, how):
-    """(puzzle, None) or (None, why not)."""
+    """(puzzle, None) or (None, why not): a Refusal, its `.cause` a REFUSAL_CAUSES key.
+    Every paper puzzle has a day, so one with none is refused here rather than
+    built for the write's SHAPE finding to refuse."""
     if pdf["number"] != number:
-        return None, f"PDF says No {pdf['number']}"
+        return None, refuse("wrong-number", f"PDF says No {pdf['number']}")
+    if date is None:
+        return None, refuse("undated", "no print date: not on the FT's page, between dated "
+                            "neighbours, or in a fit")
     # Only the clues are mandatory: with no write-up, or one missing an
     # answer, the puzzle files unsolved and the nightly backfill solves it.
     answers = blog_answers(post["content"]["rendered"], pdf["clues"]) if post else {}
@@ -979,7 +1024,8 @@ def assemble(number, pdf, post, date, pdf_url, how):
         # counts rebuild the grid, filed only when exactly one fits.
         grid, rebuilt = backsolve(pdf["clues"], answers)
         if grid is None:
-            return None, f"{why}; backsolving the clue list: {rebuilt}"
+            return None, refuse(f"backsolve-{rebuilt.cause}",
+                                f"{why}; backsolving the clue list: {rebuilt}")
         backsolved = why
         why = grid_matches(grid, pdf["clues"])
         if why:
@@ -994,7 +1040,7 @@ def assemble(number, pdf, post, date, pdf_url, how):
     row = {"grid": grid, "number": number, "how": "the FT's PDF"}
     puzzle, why = file_blog_puzzles.build(rec, row, SERIES, date, pdf["setter"])
     if why:
-        return None, why
+        return None, refuse(file_blog_puzzles.CAUSE_OF[why], why)
     if pdf.get("preamble"):
         puzzle["preamble"] = pdf["preamble"]
     puzzle["source"] = {"url": pdf_url,
@@ -1009,6 +1055,13 @@ def assemble(number, pdf, post, date, pdf_url, how):
          "the clue list")
         + "; every fifteensquared answer written into it with each crossing agreeing")
     return puzzle, None
+
+
+def write_cause(e):
+    """The REFUSAL_CAUSES key of a write the gate refused: the kind of the first
+    finding a RefusedWrite carries (its flags are structured), else the plain one."""
+    flags = getattr(e, "flags", None)
+    return f"write-{flags[0][0].lower()}" if flags else "write-refused"
 
 
 def file(write=True, limit=None, numbers=None, log=print):
@@ -1038,13 +1091,13 @@ def file(write=True, limit=None, numbers=None, log=print):
             pdf = read_pdf(pdf_path(n))
             puzzle, why = assemble(n, pdf, posts.get(n), date, entry.get("url"), how)
         except Exception as e:                        # a malformed PDF is one puzzle
-            puzzle, why = None, f"unreadable: {type(e).__name__}: {e}"[:160]
+            puzzle, why = None, refuse("unreadable", f"unreadable: {type(e).__name__}: {e}"[:160])
         if puzzle is not None:
             if on_disk is None:
                 on_disk = ft_puzzles.held_by_content()
             key = puzzle_integrity.content_hash(puzzle)
             if key in on_disk:
-                puzzle, why = None, f"reprint of {on_disk[key]}"
+                puzzle, why = None, refuse("reprint", f"reprint of {on_disk[key]}")
         if puzzle is not None:
             # A dry run runs the write's own checks, so it cannot promise
             # what the write then refuses.
@@ -1054,7 +1107,8 @@ def file(write=True, limit=None, numbers=None, log=print):
                                   generator=GENERATOR if how == "live" else GENERATOR_WAYBACK,
                                   dry_run=not write)
             except ValueError as e:
-                puzzle, why = None, f"refused on write: {str(e).split(': ', 1)[-1][:120]}"
+                puzzle, why = None, refuse(write_cause(e),
+                                           f"refused on write: {str(e).split(': ', 1)[-1][:120]}")
         if puzzle is not None:
             on_disk[key] = puzzle["id"]
             filed.append(puzzle["id"])
@@ -1063,7 +1117,10 @@ def file(write=True, limit=None, numbers=None, log=print):
             skipped[re.sub(r"\d+[ad]\b.*|\(.*", "", why).strip()] += 1
             log(f"  {n}: {why}")
         if ledger:
-            ledger.write(json.dumps({"number": n, "filed": puzzle is not None, "why": why}) + "\n")
+            row = {"number": n, "filed": puzzle is not None, "why": why}
+            if puzzle is None:
+                row["cause"] = why.cause
+            ledger.write(json.dumps(row) + "\n")
     return filed, skipped
 
 

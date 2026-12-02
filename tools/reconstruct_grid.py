@@ -1102,6 +1102,26 @@ def reconstruct(spec, cols=15, rows=15, limit=DEFAULT_LIMIT, symmetry=True,
                    "truncated": loose.hit_cap or len(found) >= limit}
 
 
+#: The kinds of no-grid unique_grid answers, its `why` string's `.cause`.
+NO_GRID_CAUSES = {
+    "unusable-list": "the clue list cannot be a grid's (reconstruct refused it)",
+    "lost-numbers": "numbers are missing from the clue list",
+    "several-fit": "more than one grid fits the clue list",
+    "budget": "the search ran out of budget before it settled",
+    "none-fit": "the search finished and no grid fits the clue list",
+}
+
+
+class NoGrid(str):
+    """unique_grid's reason text, with the NO_GRID_CAUSES key as `.cause`."""
+
+    def __new__(cls, cause, why):
+        assert cause in NO_GRID_CAUSES, cause
+        self = super().__new__(cls, why)
+        self.cause = cause
+        return self
+
+
 def unique_grid(spec, cols=15, rows=15, words=None, max_nodes=DEFAULT_MAX_NODES,
                 max_black_run=None, pick=None, limit=DEFAULT_LIMIT, search=None,
                 groups=None, min_light=2, no_square=False, min_row_white=1):
@@ -1122,22 +1142,23 @@ def unique_grid(spec, cols=15, rows=15, words=None, max_nodes=DEFAULT_MAX_NODES,
                                   **({"min_row_white": min_row_white}
                                      if min_row_white != 1 else {}))
     except ValueError as e:
-        return None, f"clue list unusable: {e}"
+        return None, NoGrid("unusable-list", f"clue list unusable: {e}")
     if info.get("gaps"):
-        return None, f"numbers {info['gaps']} lost from the clue list"
+        return None, NoGrid("lost-numbers", f"numbers {info['gaps']} lost from the clue list")
     if len(found) == 1 and not info["truncated"]:
         return list(found[0]), None
     if found and not info["truncated"]:
         chosen = pick(list(found)) if pick else None
         if chosen is not None:
             return list(chosen), None
-        return None, f"{len(found)} grids fit the clue list"
+        return None, NoGrid("several-fit", f"{len(found)} grids fit the clue list")
     if len(found) >= (limit if pick else 2):
         # The grid limit stopped it, not the budget: the list is ambiguous.
-        return None, f"at least {len(found)} grids fit the clue list"
+        return None, NoGrid("several-fit", f"at least {len(found)} grids fit the clue list")
     if found:
-        return None, f"{len(found)} grids found before the search ran out of budget"
-    return None, "the search " + ("ran out of budget" if info["truncated"] else "found no grid")
+        return None, NoGrid("budget", f"{len(found)} grids found before the search ran out of budget")
+    return None, NoGrid("budget" if info["truncated"] else "none-fit",
+                        "the search " + ("ran out of budget" if info["truncated"] else "found no grid"))
 
 
 def lights_of(puzzle, numbered=True):
