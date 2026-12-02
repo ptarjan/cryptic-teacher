@@ -36,6 +36,7 @@ A cache joins by a row in CACHES and a workflow that uploads cache-<name>-<run i
 (timesforthetimes and bigdave44: blog-fetch.yml).
 """
 import argparse
+import errno
 import functools
 import hashlib
 import json
@@ -173,6 +174,21 @@ def put(target, data):
         os.link(tmp, target)  # fails if a file appeared meanwhile: never replaces
     except FileExistsError:
         return "a file appeared there meanwhile"
+    except OSError as e:
+        # An SMB/CIFS share (the laptop mounts the Media share that way) has no hard
+        # links: create the file exclusively instead, which still never replaces one.
+        if e.errno not in (errno.EOPNOTSUPP, errno.EPERM, errno.ENOSYS, errno.EXDEV):
+            raise
+        try:
+            fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+        except FileExistsError:
+            return "a file appeared there meanwhile"
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(data)
+        except BaseException:
+            target.unlink(missing_ok=True)
+            raise
     finally:
         tmp.unlink()
     if target.read_bytes() != data:
