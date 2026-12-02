@@ -902,6 +902,7 @@ def plan_forked(papers, cache=fa.CACHE, reread=None, out=None):
     notes = [] if out is not None else None
 
     def work():
+        _PLAN_CHILD[0] = True
         made = plan(papers, cache, reread, notes)
         return made, notes, dict(fa._PLANNED_DIRS), _DIR_SAVED[0]
     status, got = plan_fork.run(work, [(dir_cache, "_THREADS_LOCK"), (scan_queue, "_KEPT_LOCK"), (vlm_reader, "_DRAINING_LOCK"),
@@ -988,12 +989,45 @@ def _ask_detail(req):
     return f"puzzle {req.get('id')}: {', '.join(req.get('why') or ())}"[:200]
 
 
+#: Whether this process is a plan fork's child (plan_forked's work): it exits with its plan, so what one step
+#: of the plan loaded and no later step reads is dropped as it goes (shed_sources).
+_PLAN_CHILD = [False]
+
+
+def shed_sources():
+    """In a plan fork's child, once _asked has its answer: drop scan_queue's kept ledger rows (sources():
+    the last row of every puzzle of three ledgers, 461 MB resident on 12-02 and the plan's first step) and
+    hand the pages back. Nothing else in a plan reads them (all_open_requests is their one reader here);
+    the next reader loads them again. CT_PLAN_SHED=0 keeps them."""
+    if not _PLAN_CHILD[0] or os.environ.get("CT_PLAN_SHED", "1") in ("", "0"):
+        return
+    with scan_queue._KEPT_LOCK:
+        scan_queue._KEPT.clear()
+    scan_queue._SOURCES_MEMO[0] = None
+    scan_queue._DERIVED_MEMO[0] = None
+    # The memos keyed on the rows' own strings (each row's readAt, its blank reasons): pure, worked out again.
+    for memo in (scan_queue._parse_when, scan_queue._mended_at):
+        memo.cache_clear()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):
+        pass
+
+
 def _asked():
     """{paper key: {source}} the annotation asked to have read again."""
+    asked = _asked_now()
+    shed_sources()
+    return asked
+
+
+def _asked_now():
     asked = {}
     why = {}
     try:
         for req in scan_queue.all_open_requests():
+            # A source of its own, not the ledger row's string: one string kept of a row keeps the row's page.
+            req = {**req, "source": req["source"].encode().decode()}
             if req["filer"] == "archive":
                 p = fa.filer_of(req["source"])
                 if p is not None:
