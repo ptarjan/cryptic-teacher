@@ -39,39 +39,6 @@ def _run(args, timeout):
                                            f"wrangler timed out after {timeout} s")
 
 
-READ_SCRIPT = ROOT / "tools" / "kv_reports_read.py"
-READ_OP = "Read the bad-hint report queue from the crossword KV namespace with its scoped Cloudflare token"
-
-
-def read_reports(timeout=180):
-    """The bad-hint queue as {"keys": [...], "values": {key: text}}.
-
-    Runs tools/kv_reports_read.py, one fixed argv, under `secret.py run`, so
-    the vault's standing grant (pinned to that file's sha256 and this argv)
-    needs no card per call. Same retry as list_keys."""
-    cmd = ["python3", SECRET_PY, "run", VAULT_ITEM,
-           "--env", "CLOUDFLARE_API_TOKEN=api_token",
-           "--env", "CLOUDFLARE_ACCOUNT_ID=account_id",
-           "--op", READ_OP, "--", "python3", str(READ_SCRIPT)]
-    out = None
-    for _ in range(2):
-        try:
-            out = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
-                                 stdin=subprocess.DEVNULL, timeout=timeout)
-        except subprocess.TimeoutExpired:
-            out = subprocess.CompletedProcess(cmd, 124, "", f"timed out after {timeout} s")
-        if out.returncode == 0:
-            break
-    if out.returncode != 0:
-        raise SystemExit("KV report read failed: "
-                         + ((out.stderr or out.stdout).strip()[-500:] or "no output"))
-    try:
-        return json.loads(out.stdout)
-    except ValueError as e:
-        raise SystemExit(f"KV report read did not parse ({e}): "
-                         + (out.stdout.strip()[-500:] or "no output"))
-
-
 def list_keys(prefix=None, timeout=180):
     """Every key name in the namespace, as wrangler's own list of dicts.
 
