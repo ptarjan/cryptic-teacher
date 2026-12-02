@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,41 @@
     "text": "Force player with bribe",
     "enumeration": "8"
    },
-   "solution": "KICKBACK"
+   "solution": "KICKBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bribe",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Force",
+       "at": 0,
+       "gives": "KICK",
+       "note": "kick means force or punch, as in a drink with a kick"
+      },
+      {
+       "words": "player",
+       "at": 6,
+       "gives": "BACK",
+       "note": "a back is a defensive player in football or rugby"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone coerces a sports player by paying them off.",
+     "definitionFit": "A kickback is an illicit payment returned to someone for arranging a deal, a type of bribe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "player"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +81,29 @@
     "text": "Future of the musical",
     "enumeration": "6"
    },
-   "solution": "KISMET"
+   "solution": "KISMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Future",
+      "at": 0,
+      "meaning": "the word means fate or destiny, what the future holds"
+     },
+     {
+      "text": "the musical",
+      "at": 10,
+      "meaning": "it is also the title of a 1953 Broadway musical set in Baghdad"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Destiny or fate is what lies ahead, and the same word names a famous stage musical."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Future"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +117,58 @@
     "text": "Hunt out tune specially composed for singer",
     "enumeration": "9"
    },
-   "solution": "CHANTEUSE"
+   "solution": "CHANTEUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "singer",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 5,
+       "note": "here out means outside, so one piece stands around the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hunt",
+       "at": 0,
+       "gives": "CHASE",
+       "note": "to hunt is to chase"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "specially composed",
+         "at": 14,
+         "note": "composed specially means freshly arranged, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tune",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone searches for a melody written expressly for a vocalist.",
+     "walkthrough": "'Hunt out' looks like a single phrasal verb, but 'out' is the container signal: the hunting word goes outside the rearranged melody word.",
+     "definitionFit": "A chanteuse is a female nightclub or cabaret vocalist, from the French."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +182,32 @@
     "text": "Shortest route taken by workers",
     "enumeration": "7"
    },
-   "solution": "BEELINE"
+   "solution": "BEELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shortest route taken by workers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shortest route taken by workers",
+       "at": 0,
+       "note": "worker bees are said to fly straight home to the hive, so the direct path is named after them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The phrase means a straight direct course, from the belief that bees fly directly back to the hive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +221,33 @@
     "text": "Dog Latin ?",
     "enumeration": "5"
    },
-   "solution": "CANIS"
+   "solution": "CANIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog Latin ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dog Latin ?",
+       "at": 0,
+       "note": "dog Latin means mock Latin, but read as the Latin word for dog"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Romans' word for a hound, now the genus name for dogs and wolves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +261,11 @@
     "text": "Bring up barrel of fish",
     "enumeration": "6"
    },
-   "solution": "BROACH"
+   "solution": "BROACH",
+   "annotationWithheld": {
+    "why": "Bring up barrel of fish (6): ROACH is the fish and 'Bring up' the definition, but no clue word supplies the B; 'barrel' gives it only as an unindicated initial or doubles as a second definition, so the parse is unsound as held.",
+    "clue": "Bring up barrel of fish"
+   }
   },
   {
    "number": 6,
@@ -114,7 +279,29 @@
     "text": "Looks for compliments",
     "enumeration": "7"
    },
-   "solution": "REGARDS"
+   "solution": "REGARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looks",
+      "at": 0,
+      "meaning": "to regard something is to look at it"
+     },
+     {
+      "text": "compliments",
+      "at": 10,
+      "meaning": "good wishes, as in give her my compliments"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The verb sense is gazes at, and the plural noun sense is respects or greetings sent to someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Looks"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +315,11 @@
     "text": "Americans question held in port",
     "enumeration": "5"
    },
-   "solution": "AQABA"
+   "solution": "AQABA",
+   "annotationWithheld": {
+    "why": "Americans question held in port (5): Q for question sits in A_ABA, but no standard abbreviation lets 'Americans' give AABA, so the wordplay cannot be shown honestly as held.",
+    "clue": "Americans question held in port"
+   }
   },
   {
    "number": 8,
@@ -142,7 +333,52 @@
     "text": "Be reluctant to correct hastiest English",
     "enumeration": "8"
    },
-   "solution": "HESITATE"
+   "solution": "HESITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be reluctant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to correct",
+         "at": 13,
+         "note": "to correct something is to put it right, so its letters are reorganised"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hastiest",
+         "at": 24,
+         "gives": "HASTIET",
+         "note": "the fodder, which should spell HASTIET to fit"
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 33,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hesitant person wants to put right the most rushed English.",
+     "walkthrough": "'to correct' rearranges the fodder, then E for English ends it. As printed 'hastiest' has an extra S: only seven letters, HASTIET, are needed beside the E.",
+     "definitionFit": "To hesitate is to pause from unwillingness, a synonym for being reluctant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +398,58 @@
      }
     ]
    },
-   "solution": "CHOWMEIN"
+   "solution": "CHOWMEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dish",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Food",
+       "at": 0,
+       "gives": "CHOW",
+       "note": "chow is slang for food"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "divided about",
+         "at": 16,
+         "note": "a piece split apart around another holds it in the middle"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ministry's",
+         "at": 5,
+         "gives": "MIN",
+         "note": "MIN is short for ministry"
+        },
+        {
+         "words": "Oriental",
+         "at": 30,
+         "gives": "E",
+         "note": "E is east, the Orient"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government department squabbles over a Chinese meal.",
+     "definitionFit": "Chow mein is a Chinese dish of fried noodles with meat or vegetables."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -190,7 +477,51 @@
      }
     ]
    },
-   "solution": "SNAKEINTHEGRASS"
+   "solution": "SNAKEINTHEGRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deceitful person",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean around or astir, so the letters are moved round into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stan's",
+       "at": 0,
+       "note": "taken as written; the apostrophe gives no letter"
+      },
+      {
+       "words": "here",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "words": "asking",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stan is here putting questions about a liar.",
+     "walkthrough": "'about' rearranges all fifteen letters of STANS, HERE and ASKING.",
+     "definitionFit": "The idiom names a treacherous person who hides like a serpent in the lawn, a synonym for a false friend."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -204,7 +535,47 @@
     "text": "Requires sweetheart to put on new evening dress",
     "enumeration": "7"
    },
-   "solution": "ENTAILS"
+   "solution": "ENTAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Requires",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sweetheart",
+       "at": 9,
+       "gives": "E",
+       "note": "the heart of 'sweet' is its central letter E"
+      },
+      {
+       "words": "new",
+       "at": 30,
+       "gives": "N"
+      },
+      {
+       "words": "evening dress",
+       "at": 34,
+       "gives": "TAILS",
+       "note": "tails is a formal tailcoat worn in the evening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man needs his girlfriend to wear fresh formal wear for the night out.",
+     "walkthrough": "'sweetheart' is read as the heart of the word 'sweet', its middle letter.",
+     "definitionFit": "To entail something is to necessitate it as a consequence, a synonym for requires."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sweetheart"
+    }
+   }
   },
   {
    "number": 12,
@@ -218,7 +589,60 @@
     "text": "Alert soldiers entering the Northern pass",
     "enumeration": "7"
    },
-   "solution": "WARRANT"
+   "solution": "WARRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pass",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entering",
+         "at": 15,
+         "note": "entering means going into, so one piece is placed inside the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alert",
+         "at": 0,
+         "gives": "WARN",
+         "note": "to alert someone is to warn them"
+        },
+        {
+         "words": "soldiers",
+         "at": 6,
+         "gives": "RA",
+         "note": "RA is the Royal Artillery, a body of soldiers"
+        }
+       ]
+      },
+      {
+       "words": "the Northern",
+       "at": 24,
+       "gives": "T",
+       "note": "in northern English dialect 'the' is shortened to t', as in trouble at t' mill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops warned of danger march into a northern mountain pass.",
+     "walkthrough": "'the Northern' gives T because Yorkshire and Lancashire speech clips 'the' to t'.",
+     "definitionFit": "A warrant is a written authorisation, so a document granting permission, like a pass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
+   }
   },
   {
    "number": 13,
@@ -232,7 +656,33 @@
     "text": "Ready reckoner?",
     "enumeration": "8"
    },
-   "solution": "NUMERATE"
+   "solution": "NUMERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ready reckoner?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ready reckoner?",
+       "at": 0,
+       "note": "a ready reckoner is a book of tables, but here it is a person who can work sums readily"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone able to handle figures and arithmetic competently is described with this adjective, the counting counterpart of literate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -246,7 +696,46 @@
     "text": "A pupil of German dramatist creates ballet role",
     "enumeration": "8"
    },
-   "solution": "ALBRECHT"
+   "solution": "ALBRECHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ballet role",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "pupil",
+       "at": 2,
+       "gives": "L",
+       "note": "L is a learner, as on a British L-plate"
+      },
+      {
+       "words": "German dramatist",
+       "at": 11,
+       "gives": "BRECHT",
+       "note": "Bertolt Brecht was a German playwright"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student of a German playwright creates a part in a ballet.",
+     "definitionFit": "Count Albrecht is the noble hero of the ballet Giselle, a principal dancing part."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pupil"
+    }
+   }
   },
   {
    "number": 15,
@@ -260,7 +749,49 @@
     "text": "Found a way round pitch",
     "enumeration": "5"
    },
-   "solution": "START"
+   "solution": "START",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 12,
+       "note": "round means surrounding, so one piece is wrapped about the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "way",
+       "at": 8,
+       "gives": "ST",
+       "note": "ST is short for street, a way"
+      },
+      {
+       "words": "pitch",
+       "at": 18,
+       "gives": "TAR",
+       "note": "pitch is the black tarry substance, tar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone discovers a path circling a sports field.",
+     "walkthrough": "'Found' is not the past tense of find but the verb meaning establish.",
+     "definitionFit": "To found a business is to set it going, a synonym for start."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Found"
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +805,48 @@
     "text": "Agree with one working for music producer",
     "enumeration": "9"
    },
-   "solution": "ACCORDION"
+   "solution": "ACCORDION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music producer",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Agree",
+       "at": 0,
+       "gives": "ACCORD",
+       "note": "to accord is to agree"
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "I",
+       "note": "I is the Roman numeral one"
+      },
+      {
+       "words": "working",
+       "at": 15,
+       "gives": "ON",
+       "note": "on means working, as a machine that is on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees to work alongside a record producer.",
+     "walkthrough": "'music producer' is not a person in the studio but an instrument.",
+     "definitionFit": "An accordion is a squeezebox instrument, so literally a thing that produces music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "producer"
+    }
+   }
   },
   {
    "number": 17,
@@ -288,7 +860,49 @@
     "text": "Rather out of order to display vessel",
     "enumeration": "8"
    },
-   "solution": "SCHOONER"
+   "solution": "SCHOONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vessel",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 7,
+       "note": "here the first piece stands outside the second, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rather",
+       "at": 0,
+       "gives": "SOONER",
+       "note": "sooner means rather, as in I'd sooner not"
+      },
+      {
+       "words": "order",
+       "at": 14,
+       "gives": "CH",
+       "note": "CH is the Companion of Honour, a British order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is rather disorganised when a ship is shown.",
+     "walkthrough": "'out of order' looks like an anagram signal, but 'order' gives CH, an honour, and 'out of' puts SOONER outside it.",
+     "definitionFit": "A schooner is a sailing ship with two or more masts, so a type of vessel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,7 +916,42 @@
     "text": "Audibly rebuke European",
     "enumeration": "5"
    },
-   "solution": "CZECH"
+   "solution": "CZECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CZECH",
+     "indicators": [
+      {
+       "text": "Audibly",
+       "at": 0,
+       "note": "audibly means as it is heard, so a word is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rebuke",
+       "at": 8,
+       "gives": "CHECK",
+       "note": "to check someone is to reprimand or rein them in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scolds a continental out loud.",
+     "definitionFit": "A Czech is a native of the Czech Republic in central Europe, so an example of a European."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -316,7 +965,11 @@
     "text": "Court proceedings make sense 7 21 soft soap",
     "enumeration": "7"
    },
-   "solution": "HEARING"
+   "solution": "HEARING",
+   "annotationWithheld": {
+    "why": "Court proceedings make sense 7 21 soft soap (7): the clue as held carries stray matter ('7 21 soft soap') from 21-down; the double definition Court proceedings / sense is clear but the printed clue is garbled and no scan or reprint gives it.",
+    "clue": "Court proceedings make sense 7 21 soft soap"
+   }
   },
   {
    "number": 20,
@@ -330,7 +983,57 @@
     "text": "Reduce profit element but make a living",
     "enumeration": "8"
    },
-   "solution": "BENEFICE"
+   "solution": "BENEFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a living",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Reduce",
+         "at": 0,
+         "note": "reduce means cut down, so a letter is trimmed off the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "profit",
+         "at": 7,
+         "gives": "BENEFIT",
+         "note": "benefit means profit or advantage"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "element",
+       "at": 14,
+       "gives": "CE",
+       "note": "Ce is the chemical symbol for cerium, an element"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm cuts its profit share yet still earns enough to live on.",
+     "walkthrough": "'Reduce' drops the final T. 'a living' is the church sense: a post with an income attached.",
+     "definitionFit": "In the Church of England a benefice is a clergyman's paid post, traditionally called a living."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "living"
+    }
+   }
   },
   {
    "number": 21,
@@ -344,7 +1047,31 @@
     "text": "It cleans the skin does this soft soap",
     "enumeration": "7"
    },
-   "solution": "FLANNEL"
+   "solution": "FLANNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It cleans the skin",
+      "at": 0,
+      "meaning": "a face cloth used for washing"
+     },
+     {
+      "text": "soft soap",
+      "at": 29,
+      "meaning": "soft soap is flattering talk"
+     }
+    ],
+    "explanation": {
+     "surface": "A washcloth asks whether it is being sweet-talked.",
+     "definitionFit": "A face cloth for washing, and British slang for evasive flattering talk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "soap"
+    }
+   }
   },
   {
    "number": 22,
@@ -358,7 +1085,75 @@
     "text": "A good number outside run after ass",
     "enumeration": "6"
    },
-   "solution": "ONAGER"
+   "solution": "ONAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ass",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 26,
+       "note": "after means following, so this piece comes later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "outside",
+         "at": 14,
+         "note": "outside means surrounding, so one piece is put around the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "number",
+         "at": 7,
+         "gives": "ONE",
+         "note": "one is a number"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "A",
+           "at": 0,
+           "gives": "A"
+          },
+          {
+           "words": "good",
+           "at": 2,
+           "gives": "G"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "run",
+       "at": 22,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for a run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large number of people stand outside, then chase after a donkey.",
+     "definitionFit": "An onager is a wild ass of Asia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 23,
@@ -372,7 +1167,40 @@
     "text": "Public's passion for scandal",
     "enumeration": "7"
    },
-   "solution": "OUTRAGE"
+   "solution": "OUTRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scandal",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Public's",
+       "at": 0,
+       "gives": "OUT",
+       "note": "a secret that is out has become public"
+      },
+      {
+       "words": "passion",
+       "at": 9,
+       "gives": "RAGE",
+       "note": "rage means violent passion or fury"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The public's appetite for a scandal.",
+     "definitionFit": "An outrage is a shocking act that provokes indignation, a synonym for scandal."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -386,7 +1214,40 @@
     "text": "Great figure in art I tangled with",
     "enumeration": "5"
    },
-   "solution": "TITAN"
+   "solution": "TITAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means contained within, so the letters lie inside the run of words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "art I tangled",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist wrestles with an imposing subject in their work.",
+     "definitionFit": "A titan is a person of great stature or importance, after the giant gods of Greek myth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tangled"
+    }
+   }
   },
   {
    "number": 25,
@@ -400,7 +1261,47 @@
     "text": "Sequence about Greece causes annoyance",
     "enumeration": "7"
    },
-   "solution": "CHAGRIN"
+   "solution": "CHAGRIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "annoyance",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about means surrounding, so one piece goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sequence",
+       "at": 0,
+       "gives": "CHAIN",
+       "note": "a chain is a linked sequence of events"
+      },
+      {
+       "words": "Greece",
+       "at": 15,
+       "gives": "GR",
+       "note": "GR is the international vehicle code for Greece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A run of events concerning Greece irritates someone.",
+     "definitionFit": "Chagrin is vexation from disappointment or humiliation, a synonym for annoyance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -420,7 +1321,41 @@
      }
     ]
    },
-   "solution": "CUTIN"
+   "solution": "CUTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go between",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Copper",
+       "at": 0,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      },
+      {
+       "words": "plate",
+       "at": 7,
+       "gives": "TIN",
+       "note": "tin is a thin sheet metal, as in tinplate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A copper sheet is shaped to fit between two parts.",
+     "definitionFit": "To cut in is to interrupt or interpose, such as into a conversation or a line of traffic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plate"
+    }
+   }
   },
   {
    "number": 26,
@@ -434,7 +1369,41 @@
     "text": "Isn't showing resistance all the same",
     "enumeration": "15"
    },
-   "solution": "NOTWITHSTANDING"
+   "solution": "NOTWITHSTANDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all the same",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Isn't",
+       "at": 0,
+       "gives": "NOT",
+       "note": "the negative 'not' from isn't"
+      },
+      {
+       "words": "showing resistance",
+       "at": 6,
+       "gives": "WITHSTANDING",
+       "note": "withstanding means resisting or holding out against"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fails to resist yet the outcome stays unchanged.",
+     "definitionFit": "As an adverb the word means nevertheless, the same sense as all the same."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "resistance"
+    }
+   }
   },
   {
    "number": 27,
@@ -448,7 +1417,47 @@
     "text": "Deny French man key point",
     "enumeration": "6"
    },
-   "solution": "RENEGE"
+   "solution": "RENEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deny",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French man",
+       "at": 5,
+       "gives": "RENE",
+       "note": "René is a common French man's name"
+      },
+      {
+       "words": "key",
+       "at": 16,
+       "gives": "G",
+       "note": "G is a musical key"
+      },
+      {
+       "words": "point",
+       "at": 20,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Frenchman refuses to concede a crucial point.",
+     "definitionFit": "To renege is to go back on a promise, so to repudiate or deny it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 28,
@@ -468,7 +1477,33 @@
      }
     ]
    },
-   "solution": "ONELINER"
+   "solution": "ONELINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sentence that's laughable?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sentence that's laughable?",
+       "at": 0,
+       "note": "a sentence that makes people laugh is a single short gag, one line long"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A short joke or witty remark delivered in a single line is what comedians call this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
