@@ -7025,12 +7025,14 @@ def tele_sol_titled(d, found):
                 break
         if len(reads) < len(PAGE_READERS):
             continue
-        votes, across, counts = {}, [], []
+        votes, across, counts, anywhere = {}, [], [], []
         for ri, words in enumerate(reads):
             counts.append(sum(1 for w in words if CLUE_COUNT_WORD.search(w[4])))
             for ws in printed_lines(words):
                 if len(ws) == 1 and ACROSS_LINE.match(ws[0][4]):
                     across.append(tuple(ws[0][:4]))
+                # (the column's first clue shares the heading's line: "1 Firm support ACROSS")
+                anywhere.extend(tuple(w[:4]) for w in ws if ACROSS_LINE.match(w[4]))
                 m = TELE_LONE_NUMBER.match(" ".join(w[4] for w in ws))
                 heads = [(m.group(1), 0)] if m else []
                 for k in range(len(ws)):
@@ -8330,8 +8332,15 @@ def clue_dated_titled(d, found):
 #: ft_sol_titled, titled by them or not: its FT_SOL rescan is done.
 FT_SOL_LOOKED = "ftSolLooked"
 #: A Gale FT page's solution heading as the readers print it ("Solution to Puzzle No.6,498", "Selutlen to Puzzle No.6,437",
-#: "Solution co Puzzle No.6.515"): the number is the day before's puzzle's.
-FT_SOL_HEAD = re.compile(r"[se]\w?[l1]ut[il1]\w?n.{0,6}puzzle\W*n[o0a]\W{0,3}\s*(\d)[,.\s]?(\d{3})(?![\d,])", re.IGNORECASE)
+#: "Solution co Puzzle No.6.515"): the number is the day before's puzzle's. The shape is the heading's, not its words': a
+#: solution-like word, a short word ("to"), one word of 3-8 letters where "Puzzle" stands, "No", the number. Both readers tear
+#: the page's small print: "Selution to Pusle No.6,221", "Salutien ta Pule Ne 6.314", "Solution to Perzie No. 6,388",
+#: "Soiution to puze No.6,455", "Solution to Puizle Ne 6,447" (r351: 8 of 13 untitled 1986-87 pages).
+FT_SOL_HEAD = re.compile(r"[se]\w{0,2}[l1i]ut[il1]\w{0,2}\W+\w{1,3}\W+[a-z]{3,8}\W*n[o0ae]\W{0,3}\s*(\d)[,.\s]?(\d{3})(?![\d,])",
+                         re.IGNORECASE)
+#: FT_SOL_LOOSE: the stamp of a Gale FT scan ft_sol_titled looked over with the heading's shape above and any ACROSS word of a
+#: line (not only a lone ACROSS line) taken for the clue column's top: its FT_SOL_LOOSE rescan is done.
+FT_SOL_LOOSE = "ftSolLoose"
 #: The weekdays (Monday 0) whose solution heading is the day before's puzzle's (measured on the filed 1980-89 Gale FT pages
 #: holding one title and a heading: puzzle minus heading is 1 on 662 of 664 Tuesday to Friday pages; a Saturday page also
 #: prints the prize puzzle's solution (15 of 211 are 6), a Monday's heading is the Saturday's: neither is read).
@@ -8355,7 +8364,7 @@ def ft_sol_titled(d, found):
         leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())})
     except (OSError, ValueError, KeyError, TypeError):
         return found
-    stamped = {**found, FT_SOL_LOOKED: True}
+    stamped = {**found, FT_SOL_LOOKED: True, FT_SOL_LOOSE: True}
     if day.weekday() not in FT_SOL_DAYS:
         return stamped
     want = GALE_FT.expected(day)
@@ -8372,12 +8381,14 @@ def ft_sol_titled(d, found):
                 break
         if len(reads) < len(PAGE_READERS):
             continue
-        votes, across, counts = {}, [], []
+        votes, across, counts, anywhere = {}, [], [], []
         for ri, words in enumerate(reads):
             counts.append(sum(1 for w in words if CLUE_COUNT_WORD.search(w[4])))
             for ws in printed_lines(words):
                 if len(ws) == 1 and ACROSS_LINE.match(ws[0][4]):
                     across.append(tuple(ws[0][:4]))
+                # (the column's first clue shares the heading's line: "1 Firm support ACROSS")
+                anywhere.extend(tuple(w[:4]) for w in ws if ACROSS_LINE.match(w[4]))
                 for k in range(len(ws)):
                     m = FT_SOL_HEAD.search(" ".join(w[4] for w in ws[k:]))
                     if m:
@@ -8386,6 +8397,7 @@ def ft_sol_titled(d, found):
                             votes.setdefault(n, set()).add(ri)
                         break
         agreed = [n for n, v in votes.items() if len(v) >= 1]
+        across = across or anywhere
         # (a Christmas page prints its own, unnumbered puzzle: never numbered from a heading)
         if len(agreed) != 1 or len(votes) != 1 or min(counts) < TELE_SOL_CLUES or not across \
                 or any(re.search(r"christm", w[4], re.IGNORECASE) for words in reads for w in words):
