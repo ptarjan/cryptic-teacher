@@ -17,7 +17,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "grid refused for too few white cells read again, its crop cut at the page's own measured paper grey when the percentile cut fails, for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T00:34:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
