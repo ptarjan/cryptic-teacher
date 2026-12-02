@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,31 @@
     "text": "Slang denials make for adulteration",
     "enumeration": "6"
    },
-   "solution": "TAINTS"
+   "solution": "TAINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slang denials",
+      "at": 0,
+      "meaning": "'tain't is a slangy contraction of 'it ain't', a denial; several of them make a plural"
+     },
+     {
+      "text": "make for adulteration",
+      "at": 14,
+      "meaning": "to spoil or contaminate something is to bring about its adulteration"
+     }
+    ],
+    "explanation": {
+     "surface": "A grammarian complains that slangy negatives corrupt the purity of the language.",
+     "definitionFit": "The noun is the plural of the slang contraction for 'it isn't'; the verb means corrupts or contaminates, which brings about adulteration."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "denials"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +71,31 @@
     "text": "Sketchy task for the manicurist",
     "enumeration": "9"
    },
-   "solution": "THUMBNAIL"
+   "solution": "THUMBNAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sketchy",
+      "at": 0,
+      "meaning": "a rough, brief outline is called a ... sketch"
+     },
+     {
+      "text": "task for the manicurist",
+      "at": 8,
+      "meaning": "a manicurist files and polishes each nail, the one on the thumb included"
+     }
+    ],
+    "explanation": {
+     "surface": "A manicurist's job, described only in outline.",
+     "definitionFit": "A brief rough drawing is a thumbnail sketch, and the nail on the short first digit is one a manicurist tends."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sketchy"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +109,47 @@
     "text": "Quiet in the little creature ? Let's see",
     "enumeration": "7"
    },
-   "solution": "INSPECT"
+   "solution": "INSPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let's see",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "one piece is placed inside another, so the outer word is split open to receive it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the little creature",
+       "at": 9,
+       "gives": "INSECT",
+       "note": "a little creature such as a beetle or ant is an insect"
+      },
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "P",
+       "note": "P, piano, is the musical direction for quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone peers closely at a silent bug, saying 'Let's have a look'.",
+     "definitionFit": "To examine something closely is to take a look at it, which is what 'Let's see' proposes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +169,36 @@
      }
     ]
    },
-   "solution": "TRACKSUITS"
+   "solution": "TRACKSUITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Costume for card-players who know the game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Costume for card-players who know the game",
+       "at": 0,
+       "note": "good card-players follow which suits have been played; read as a garment, the same two words name a sporting outfit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dress code for expert bridge players.",
+     "walkthrough": "'Costume' points to clothing, a two-piece athletic outfit, while card-players who know the game keep count of each suit as it falls.",
+     "definitionFit": "A loose two-piece sports outfit worn for running or training is a kind of costume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Costume"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +212,36 @@
     "text": "Care for sage ?",
     "enumeration": "8"
    },
-   "solution": "LIKEWISE"
+   "solution": "LIKEWISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Care for sage ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Care for sage ?",
+       "at": 0,
+       "note": "'care for' is to be fond of and 'sage' is wise; set side by side they make a single word meaning 'in the same way'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener asks whether anyone tends the herb.",
+     "walkthrough": "'Sage' looks like the herb; it is the adjective meaning learned, and the question mark flags the play on words.",
+     "definitionFit": "The adverb means similarly or also, a reply returning the same sentiment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sage"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +255,11 @@
     "text": "Half turn round the papers",
     "enumeration": "9"
    },
-   "solution": "IMPRESSED"
+   "solution": "IMPRESSED",
+   "annotationWithheld": {
+    "why": "'Half turn round the papers' gives rev(DEMI) round PRESS = IMPRESSED, but every word is used in the wordplay and no word is left to define the answer",
+    "clue": "Half turn round the papers"
+   }
   },
   {
    "number": 6,
@@ -120,7 +273,35 @@
     "text": "There's a dram of it in Hamlet",
     "enumeration": "4"
    },
-   "solution": "EALE"
+   "solution": "EALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's a dram of it in Hamlet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's a dram of it in Hamlet",
+       "at": 0,
+       "note": "Hamlet's speech on the battlements speaks of 'the dram of ...', a famous textual crux in Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark that Shakespeare's tragedy contains a measure of some substance.",
+     "walkthrough": "The 'dram' is not whisky but the obscure word in Hamlet Act 1 Scene 4 that editors have long argued over.",
+     "definitionFit": "The word is the disputed noun in the Second Quarto line about the dram that corrupts noble substance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dram"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +315,34 @@
     "text": "\" ,Of fishy form and mind\" (Brooke)",
     "enumeration": "7"
    },
-   "solution": "IMMENSE"
+   "solution": "IMMENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" ,Of fishy form and mind\" (Brooke)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" ,Of fishy form and mind\" (Brooke)",
+       "at": 0,
+       "note": "Rupert Brooke's poem 'Heaven' imagines the fishes' god, and the missing opening word of this line describes his size"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quotation with its first word missing, from a poem by Rupert Brooke.",
+     "walkthrough": "Fill in the gap: in Brooke's 'Heaven' the fishes believe in a god who is huge, of fishy form and mind.",
+     "definitionFit": "In the poem the word describes the fish-god's vast size, meaning enormous."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +356,36 @@
     "text": "Mountainous furnaces but very small",
     "enumeration": "5"
    },
-   "solution": "ETNAS"
+   "solution": "ETNAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountainous furnaces but very small",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mountainous furnaces but very small",
+       "at": 0,
+       "note": "the Sicilian volcano is a mountain with a furnace inside, and its name was also given to small spirit-lamp heaters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A paradox: furnaces as big as mountains that are nonetheless tiny.",
+     "walkthrough": "The volcano's name also served for a small portable spirit stove used to heat water, hence furnaces both mountainous and very small.",
+     "definitionFit": "Volcanoes are mountain furnaces, and small spirit heaters bore the same Sicilian name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mountainous"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +399,11 @@
     "text": "Among the last guests to arrive",
     "enumeration": "4"
    },
-   "solution": "STOA"
+   "solution": "STOA",
+   "annotationWithheld": {
+    "why": "'Among the last guests to arrive' hides STOA in 'guestS TO Arrive', but no word is left to define a portico; the clue appears to have lost its definition",
+    "clue": "Among the last guests to arrive"
+   }
   },
   {
    "number": 10,
@@ -176,7 +417,36 @@
     "text": "Nobody's beginning",
     "enumeration": "7"
    },
-   "solution": "UPSTART"
+   "solution": "UPSTART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobody's beginning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nobody's beginning",
+       "at": 0,
+       "note": "a nobody who has just risen above their station is starting up in the world"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The humble origins of an unknown person.",
+     "walkthrough": "'Nobody' is a person of no importance, and his rise or 'beginning' is the start of a social climber.",
+     "definitionFit": "A parvenu, someone newly and presumptuously risen from obscurity, is a nobody making a start."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Nobody's"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +460,35 @@
     "text": "What does a coolie do with a ricksha ?",
     "enumeration": "7"
    },
-   "solution": "PULLMAN"
+   "solution": "PULLMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What does a coolie do with a ricksha ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What does a coolie do with a ricksha ?",
+       "at": 0,
+       "note": "a ricksha is drawn along by a man between the shafts; the action and the person, put together, name a luxurious railway carriage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about the work of a ricksha puller.",
+     "walkthrough": "The answer is a railway sleeping or dining car named after George Pullman, but split in two it describes the ricksha man's work.",
+     "definitionFit": "A comfortable railway saloon carriage carries the name of its American designer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -210,7 +508,36 @@
      }
     ]
    },
-   "solution": "BREAKGATES"
+   "solution": "BREAKGATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Social crashers follow Samson's example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Social crashers follow Samson's example",
+       "at": 0,
+       "note": "Samson carried off the gates of Gaza in the Bible, and uninvited party guests crash in through the gates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Party gatecrashers imitating the strongman of the Bible.",
+     "walkthrough": "In Judges 16 Samson tore away the city gates of Gaza; a gatecrasher figuratively does the same.",
+     "definitionFit": "Forcing a way in uninvited, as crashers do, is described as smashing open the entrances."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crashers"
+    }
+   }
   },
   {
    "number": 13,
@@ -224,7 +551,36 @@
     "text": "Who takes the responsibility ?We French",
     "enumeration": "4"
    },
-   "solution": "ONUS"
+   "solution": "ONUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who takes the responsibility ?We French",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Who takes the responsibility ?We French",
+       "at": 0,
+       "note": "the French pronoun for 'we' followed by the English object form of 'we' answers the question as a phrase meaning 'it falls to us'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question of blame answered by a group of French speakers.",
+     "walkthrough": "'On' is the French impersonal 'we'; add 'us' and the two words also form the noun for burden or responsibility.",
+     "definitionFit": "The Latin-derived noun means a burden or duty of proof."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 14,
@@ -238,7 +594,35 @@
     "text": "No use trying to pick holes in me, or is it ?",
     "enumeration": "10"
    },
-   "solution": "IMPECCABLE"
+   "solution": "IMPECCABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No use trying to pick holes in me, or is it ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No use trying to pick holes in me, or is it ?",
+       "at": 0,
+       "note": "someone faultless cannot be criticised, yet split after the first two letters the word claims the speaker is capable of sin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boast that one is beyond criticism, followed by doubt.",
+     "walkthrough": "The word means flawless, but read as 'I'm' plus a word meaning liable to sin it says the opposite, hence 'or is it?'.",
+     "definitionFit": "Flawless conduct gives critics no holes to pick, faultless in every respect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -252,7 +636,46 @@
     "text": "One can almost get a chair at the French races",
     "enumeration": "7"
    },
-   "solution": "AUTEUIL"
+   "solution": "AUTEUIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the French races",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 8,
+       "note": "almost means not quite all, so a letter is dropped from the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a chair",
+       "at": 19,
+       "gives": "FAUTEUIL",
+       "note": "a fauteuil is a French upholstered armchair"
+      },
+      {
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racegoer in France manages to find a seat.",
+     "walkthrough": "'almost' drops the F from FAUTEUIL, the French word for an armchair. AUTEUIL is a racecourse in the Bois de Boulogne, Paris.",
+     "definitionFit": "This Paris racecourse is the main venue for French steeplechasing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "chair"
+    }
+   }
   },
   {
    "number": 16,
@@ -266,7 +689,49 @@
     "text": "A foreign body makes the drum slant",
     "enumeration": "9"
    },
-   "solution": "LANDSTURM"
+   "solution": "LANDSTURM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A foreign body",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 15,
+       "note": "the letters are made into something new, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the drum",
+       "at": 21,
+       "gives": "DRUM",
+       "note": "taken as written"
+      },
+      {
+       "words": "slant",
+       "at": 30,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A percussion instrument is knocked crooked.",
+     "walkthrough": "'makes' rearranges DRUM and SLANT. The answer is the German home-defence militia, a 'body' of troops, hence 'foreign body'.",
+     "definitionFit": "The German term names a reserve force of older men, a military body abroad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "body"
+    }
+   }
   },
   {
    "number": 17,
@@ -280,7 +745,34 @@
     "text": "\"A thousand are over and dead\" (Swinburne)",
     "enumeration": "7"
    },
-   "solution": "SUMMERS"
+   "solution": "SUMMERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"A thousand are over and dead\" (Swinburne)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"A thousand are over and dead\" (Swinburne)",
+       "at": 0,
+       "note": "a line from Swinburne's 'The Garden of Proserpine' with one word missing after 'thousand': a season of the year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quotation with a word missing, from Swinburne.",
+     "walkthrough": "Fill the gap in Swinburne's line about a thousand warm seasons now past.",
+     "definitionFit": "The missing word is the plural of the warmest season, standing for years gone by."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -294,7 +786,43 @@
     "text": "Affectation takes to flight",
     "enumeration": "9"
    },
-   "solution": "SIDESTEPS"
+   "solution": "SIDESTEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Affectation takes to flight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Affectation",
+       "at": 0,
+       "gives": "SIDE",
+       "note": "side is old slang for pretentious airs or swank"
+      },
+      {
+       "words": "flight",
+       "at": 21,
+       "gives": "STEPS",
+       "note": "a flight of stairs is a set of steps"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A pretentious person flees.",
+     "walkthrough": "'Side' is British slang for putting on airs. Read whole, the clue describes dodging, stepping aside rather than facing things.",
+     "definitionFit": "Dodging a blow or an issue by stepping aside is a way of evading, a kind of retreat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 19,
@@ -308,7 +836,58 @@
     "text": "It's the turn of Natal to get up in the centre",
     "enumeration": "7"
    },
-   "solution": "LAPUTAN"
+   "solution": "LAPUTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's the turn of Natal to get up in the centre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the turn of",
+       "at": 5,
+       "note": "a turn sends something round the other way, so the letters are read in reverse"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in the centre",
+         "at": 33,
+         "note": "a piece placed in the centre is set inside another word at its middle"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Natal",
+         "at": 17
+        },
+        {
+         "words": "up",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A South African province takes its turn to rise.",
+     "walkthrough": "UP goes inside NATAL at its middle (NATUPAL) and 'the turn of' reads that backwards. Laputa, in Gulliver's Travels, is the flying island that rises into the air.",
+     "definitionFit": "The adjective describes Swift's flying island in Gulliver's Travels, which floats up above the land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Natal"
+    }
+   }
   },
   {
    "number": 20,
@@ -322,7 +901,36 @@
     "text": "Island of France",
     "enumeration": "7"
    },
-   "solution": "PENGUIN"
+   "solution": "PENGUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island of France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Island of France",
+       "at": 0,
+       "note": "Anatole France wrote a satirical novel about an island of seabirds baptised by a short-sighted saint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An island belonging to the French nation.",
+     "walkthrough": "'France' is not the country but the novelist Anatole France, whose satire is titled after an island of flightless birds.",
+     "definitionFit": "The flightless Antarctic bird gives its name to Anatole France's satirical island."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "France"
+    }
+   }
   },
   {
    "number": 21,
@@ -342,7 +950,31 @@
      }
     ]
    },
-   "solution": "DIEHARD"
+   "solution": "DIEHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The right politician",
+      "at": 0,
+      "meaning": "an uncompromising right-wing Conservative was nicknamed a ..."
+     },
+     {
+      "text": "the Middlesex Regiment",
+      "at": 25,
+      "meaning": "the British Army's Middlesex Regiment earned the nickname the ... at Albuera in 1811"
+     }
+    ],
+    "explanation": {
+     "surface": "Choosing the correct MP to represent a London regiment.",
+     "definitionFit": "An unyielding reactionary is so called, and the regiment took the nickname from its colonel's cry 'Die hard!'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 22,
@@ -356,7 +988,34 @@
     "text": "23 ac, in guilty fashion",
     "enumeration": "7"
    },
-   "solution": "ABSCOND"
+   "solution": "ABSCOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "23 ac, in guilty fashion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "23 ac, in guilty fashion",
+       "at": 0,
+       "note": "to do the 23 across, as a verb, is to run off; doing so with a guilty conscience to escape justice gives this word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cross-reference to another light, done guiltily.",
+     "walkthrough": "The answer at 23 across, used as a verb, means to bolt; fleeing secretly to escape arrest is the sense here.",
+     "definitionFit": "To flee secretly, especially to avoid arrest or debts, is the guilty kind of running away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -370,7 +1029,32 @@
     "text": "A berth for the Levant ?",
     "enumeration": "4"
    },
-   "solution": "BUNK"
+   "solution": "BUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A berth",
+      "at": 0,
+      "meaning": "a narrow sleeping place on a ship or train"
+     },
+     {
+      "text": "the Levant ?",
+      "at": 12,
+      "meaning": "to levant is old slang for running off without paying, as is 'doing a ...'"
+     }
+    ],
+    "explanation": {
+     "surface": "Asking for a sleeping cabin for a voyage to the eastern Mediterranean.",
+     "walkthrough": "'Levant' looks like the eastern Mediterranean region; as a lower-case verb it means to abscond, and 'do a bunk' is British slang for the same.",
+     "definitionFit": "A shelf bed on board is a berth, and running off is British slang matching the old verb 'levant'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Levant"
+    }
+   }
   },
   {
    "number": 23,
@@ -384,7 +1068,36 @@
     "text": "He should be good at drill",
     "enumeration": "5"
    },
-   "solution": "BORER"
+   "solution": "BORER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He should be good at drill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He should be good at drill",
+       "at": 0,
+       "note": "drill suggests the parade ground, but a tool or workman that bores holes is skilled at drilling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark about a soldier's aptitude on parade.",
+     "walkthrough": "'Drill' reads as military marching practice; it means making holes, which also lets the answer be a tedious person.",
+     "definitionFit": "Someone or something that drills holes is so called, from the verb meaning to pierce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drill"
+    }
+   }
   },
   {
    "number": 24,
@@ -398,7 +1111,11 @@
     "text": "Cat is Rose's (anag.)",
     "enumeration": "10"
    },
-   "solution": "OSTRACISES"
+   "solution": "OSTRACISES",
+   "annotationWithheld": {
+    "why": "'Cat is Rose's (anag.)' is a bare anagram of CAT IS ROSES with no word left to define OSTRACISES",
+    "clue": "Cat is Rose's (anag.)"
+   }
   },
   {
    "number": 25,
@@ -412,7 +1129,34 @@
     "text": "\"Last a in ruin\" (Chesterton)",
     "enumeration": "4"
    },
-   "solution": "RACE"
+   "solution": "RACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Last a in ruin\" (Chesterton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Last a in ruin\" (Chesterton)",
+       "at": 0,
+       "note": "a quotation from G K Chesterton with a word missing after 'a': a people or nation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quotation from Chesterton with a word missing.",
+     "walkthrough": "Fill the gap after 'a' in Chesterton's line about the last of a people in ruin.",
+     "definitionFit": "The missing word means a people or nation, as in the last of a dying lineage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -426,7 +1170,36 @@
     "text": "Hot work on the track",
     "enumeration": "4"
    },
-   "solution": "HEAT"
+   "solution": "HEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot work on the track",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hot work on the track",
+       "at": 0,
+       "note": "a preliminary round of a race on the running track is named for warmth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sweaty exertion by athletes or railway workers.",
+     "walkthrough": "'Hot' points to warmth, and 'work on the track' is a qualifying round of a race.",
+     "definitionFit": "A qualifying round in athletics shares its name with warmth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "track"
+    }
+   }
   },
   {
    "number": 27,
@@ -440,7 +1213,30 @@
     "text": "A cylinder, there's money in it' !",
     "enumeration": "7"
    },
-   "solution": "ROULEAU"
+   "solution": "ROULEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cylinder",
+      "at": 0,
+      "meaning": "a rolled cylindrical shape, as of paper or hair"
+     },
+     {
+      "text": "there's money in it' !",
+      "at": 12,
+      "meaning": "a paper-wrapped roll of coins, used by gamblers and banks"
+     }
+    ],
+    "explanation": {
+     "surface": "A remark that a cylindrical object holds cash.",
+     "definitionFit": "A coin roll is a stack of money wrapped in paper, a small cylinder in shape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "money"
+    }
+   }
   },
   {
    "number": 28,
@@ -454,7 +1250,34 @@
     "text": "Even a sea-cook would be useful here",
     "enumeration": "7"
    },
-   "solution": "CABOOSE"
+   "solution": "CABOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even a sea-cook would be useful here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even a sea-cook would be useful here",
+       "at": 0,
+       "note": "a ship's cook works in the cooking cabin on deck, and the same word names a cramped kitchen generally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place where even a lowly ship's cook would come in handy.",
+     "walkthrough": "The answer is a ship's galley on deck (also an American guard's van), the very place a sea-cook works.",
+     "definitionFit": "The word is an old name for a ship's galley, the deck kitchen where a sea-cook works."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -474,7 +1297,36 @@
      }
     ]
    },
-   "solution": "RINGTIME"
+   "solution": "RINGTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The chimes do quarterly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The chimes do quarterly",
+       "at": 0,
+       "note": "clock chimes sound out the hour every quarter, and the two-word phrase is also the boxer's time in the arena"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark on church bells sounding every fifteen minutes.",
+     "walkthrough": "'Quarterly' looks like four times a year; it means every quarter-hour, as the chimes sound the hours, and the phrase is also a boxing term.",
+     "definitionFit": "Bells sound the hours this way, and the phrase is also the time a boxer spends in the arena."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "quarterly"
+    }
+   }
   },
   {
    "number": 30,
@@ -488,7 +1340,35 @@
     "text": "Jenny didn't exactly offer her stool to a bishop !",
     "enumeration": "6"
    },
-   "solution": "GEDDES"
+   "solution": "GEDDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jenny didn't exactly offer her stool to a bishop !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jenny didn't exactly offer her stool to a bishop !",
+       "at": 0,
+       "note": "in St Giles' Cathedral, Edinburgh, in 1637 a market woman named Jenny hurled her stool at the preacher rather than offering him a seat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wry understatement about a woman's rudeness to a clergyman.",
+     "walkthrough": "The surname is that of the Scottish market-trader who threw her folding stool at the Dean reading the new prayer book, sparking riots.",
+     "definitionFit": "The surname belongs to the Edinburgh woman famed for throwing her stool in protest in 1637."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   }
  ]
 }
