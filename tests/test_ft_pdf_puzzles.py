@@ -334,10 +334,10 @@ check("every flag kind the gate has is a cause",
 with tempfile.TemporaryDirectory() as td:
     td = Path(td)
     (td / "pdf").mkdir()
-    for n in (99990001, 99990002):
+    for n in (999901, 999902):
         (td / "pdf" / f"{n}.pdf").write_bytes(b"")
     (td / "index.json").write_text(json.dumps({"puzzles": {
-        "99990001": {"date": None, "url": URL}, "99990002": {"date": "2010-06-15", "url": URL}}}))
+        "999901": {"date": None, "url": URL}, "999902": {"date": "2010-06-15", "url": URL}}}))
     saved = (F.INDEX, F.PDFS, F.LEDGER, F.blog_posts, F.fitted_dates, F.neighbour_date, F.read_pdf)
     F.INDEX, F.PDFS, F.LEDGER = td / "index.json", td / "pdf", td / "attempts.jsonl"
     F.blog_posts = lambda: {}
@@ -345,16 +345,16 @@ with tempfile.TemporaryDirectory() as td:
     F.neighbour_date = lambda *a: None
 
     def read_pdf(path):
-        if path.stem == "99990002":
+        if path.stem == "999902":
             raise ValueError("garbled")
-        return dict(pdf, number=99990001)
+        return dict(pdf, number=999901)
     F.read_pdf = read_pdf
     F.file(write=True, log=lambda *a: None)
     F.INDEX, F.PDFS, F.LEDGER, F.blog_posts, F.fitted_dates, F.neighbour_date, F.read_pdf = saved
     rows = {r["number"]: r for r in map(json.loads, (td / "attempts.jsonl").read_text().splitlines())}
 check("the ledger row of a refusal names its cause",
       {n: (r["filed"], r["cause"]) for n, r in rows.items()},
-      {99990001: (False, "undated"), 99990002: (False, "unreadable")})
+      {999901: (False, "undated"), 999902: (False, "unreadable")})
 
 if not fails:
     print("all passed")
