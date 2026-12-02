@@ -450,7 +450,7 @@ unit_solutions() {
   with_deadline
   refreshed=$( { solutions_step cross_validate.py all --model --apply; } 2>&1 | tee /dev/stderr)
   # A step that never began (the media disk is not there): quiet, retried next tick.
-  if printf %s "$refreshed" | grep -qE "^solutions step .*: rc=$DEFERRED_RC in "; then
+  if printf %s "$refreshed" | grep -E "^solutions step .*: rc=$DEFERRED_RC in " >/dev/null; then
     return $DEFERRED_RC
   fi
   graded=$(printf %s "$refreshed" | grep -E "^BLIND SOLVE GRADED|^  miss ")
