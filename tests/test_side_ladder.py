@@ -21,7 +21,7 @@ assert sides[0] == 13 and 9 not in sides and 11 not in sides, sides
 calls = []
 
 
-def fake(parsed, image=None, side=None):
+def fake(parsed, image=None, side=None, blank=()):
     calls.append(side)
     return (None, "the search found no grid") if side != 13 else (["grid13"], None)
 

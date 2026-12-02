@@ -938,7 +938,7 @@ def clue_spec(parsed):
     return spec
 
 
-def rebuild(parsed, image=None, side=None):
+def rebuild(parsed, image=None, side=None, blank=()):
     """The one grid the clue list's numbers and lengths allow, or (None, why).
     What the OCR leaves uncertain goes in unknown: a number read several
     ways, an enumeration read several ways, and each light of a linked clue,
@@ -946,7 +946,7 @@ def rebuild(parsed, image=None, side=None):
     (mirrored()). The grid is `side`, else the scan's side (SIDES), else SIDE. Several
     grids are settled by the scan (`image`, the grid read off it even where
     it disagrees with the clues)."""
-    spec = clue_spec(parsed)
+    spec = [(n, d, None if d in blank else length) for n, d, length in clue_spec(parsed)]
     side = side or (len(image) if image and len(image) == len(image[0]) and len(image) in SIDES else SIDE)
     import ocr_remote  # the search, on the desktop when it answers
     return rg.unique_grid(spec, cols=side, rows=side, max_nodes=REBUILD_NODES,
@@ -981,6 +981,30 @@ def rebuild_sides(parsed, image=None):
             return grid, None
         if why != "the search found no grid":
             return got
+    return rebuild_unsure(parsed, got)
+
+
+#: UNSURE_STAGES: the lengths a last search leaves unknown when every side's search over the printed counts finished empty. A
+#: finished-empty search proves the numbers and counts together fit no grid, so one of them is misread; the counts are the
+#: digits OCR slips on (DIGIT_SLIPS) and a number's neighbours pin the numbering, so the counts of one direction, then of both,
+#: are left to the search, which finds the lengths the numbering allows.
+UNSURE_STAGES = (("down",), ("across",), ("across", "down"))
+
+
+def rebuild_unsure(parsed, got):
+    """`got` (rebuild_sides' empty answer) or, when a search with one direction's counts unknown (UNSURE_STAGES) finds exactly
+    one grid on a side of ladder_sides plus SIDE, and match() lays the clues on it (counts agreeing but for the digit slips it
+    allows), that grid. Tried only after the printed counts' search found nothing; a search that ran out of budget or found
+    several grids ends its stage, and a grid the clues do not lie on is not kept."""
+    for blank in UNSURE_STAGES:
+        for side in dict.fromkeys((SIDE, *ladder_sides(parsed))):
+            grid, why = rebuild(parsed, None, side=side, blank=blank)
+            if grid is not None:
+                if match(parsed, grid)[0] is not None:
+                    return grid, None
+                continue
+            if why != "the search found no grid":
+                break
     return got
 
 
