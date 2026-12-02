@@ -19631,7 +19631,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # cryptic's lists, so the lists over the grid are tried as the window after it (_read_best keeps it only if it scores better).
     # TELE_LISTS_OVER: tried whatever window the default read took (sides_columns, across_left, heading_sides, the title's left, or no
     # crop top at all), decided after those, not only for sides_columns' (1969-12-31: top None, the lists 830 px over the grid never read).
-    if alts is not None and kind is None and paper.key == "galetelegraph" and paper.clues_above and not sunday:
+    if alts is not None and kind is None and paper.clues_above and not sunday:  # LISTS_OVER_ANY: any clues-above paper, the heading measured
         lifted = tele_head_top(d, img, hit, found, gbox, True)
         if lifted is not None and lifted < gbox[1] - LEFT_RISE:
             alts.append(("above", lifted))
