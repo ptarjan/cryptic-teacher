@@ -17345,6 +17345,55 @@ def split_glued(texts):
     return out, n
 
 
+#: A clue number a reader prints at a line's start (1-2 digits, then the clue's words), for number_restored().
+LEAD_NUMBER = re.compile(r"[\s\[|]*(\d{1,2})\.?\s+(?=[A-Za-z\"'\u2018\u201c(])")
+
+
+def number_restored(cols):
+    """({reader: columns}, n): each reader's column line that opens a clue with no number (the line before it ends with a
+    count, it starts with a letter or quote, and no number stands in front of it) given the number another reader prints at that
+    row's start: a line of another reader that overlaps its rows by half its height, starts within one line's height of its
+    left edge and opens on a clue number. Every reader that has a number there must have the same one. The words stay
+    the reader's own; only the number lost with the line's first box comes from the second reader, so the clue is
+    found under its number in the reader whose words it has (a number box read apart by one reader, glued or lost by
+    another: Sunday Telegraph 1984-10-28's "Mean to affirm how old you are" ch/en5, whose "4" only the word reader read).
+    Lines of a column's first row, after a line with no count, and lines already numbered stay as read. It reads
+    the columns alone, whatever the paper."""
+    out, n = {}, 0
+    if not isinstance(cols, dict) or len(cols) < 2:
+        return out, n
+    for k, mine in cols.items():
+        if not isinstance(mine, (list, tuple)):
+            continue
+        fresh, changed = [], False
+        for col in mine:
+            col = list(col)
+            for i in range(1, len(col)):
+                prev, line = col[i - 1], col[i]
+                text = str(line[4])
+                if LEAD_NUMBER.match(text) or re.match(r"[\s\[|]*\d", text) or not re.match(r"[\s\[|]*[A-Za-z\"'\u2018\u201c(]", text) \
+                        or not CLUE_COUNT_END.search(str(prev[4]).strip()):
+                    continue
+                height = max(1, line[1] - line[0])
+                said = set()
+                for k2, theirs in cols.items():
+                    if k2 == k or not isinstance(theirs, (list, tuple)):
+                        continue
+                    for col2 in theirs:
+                        for other in col2:
+                            if min(line[1], other[1]) - max(line[0], other[0]) >= 0.5 * height \
+                                    and abs(other[2] - line[2]) <= height and (m := LEAD_NUMBER.match(str(other[4]))):
+                                said.add(int(m.group(1)))
+                if len(said) == 1:
+                    col[i] = (*line[:4], f"{said.pop()} {text.lstrip()}", *line[5:])
+                    changed = True
+                    n += 1
+            fresh.append(col)
+        if changed:
+            out[k] = fresh
+    return out, n
+
+
 #: The most tokens of another reader's line that one flagged token of a line may stand for (respace_flagged()).
 RESPACE_TOKENS = 8
 #: The fewest letters and figures a flagged token holds for respace_flagged() to part it on one confirmed neighbour: a
@@ -20084,7 +20133,13 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     if _UNGLUE["on"]:
         texts, split = split_glued(texts)
         texts, spaced = respace_flagged(texts)
-        _UNGLUE["n"] += split + spaced
+        # NUMBER_RESTORED: a reader's clue-opening line whose number only another reader read there gets that number.
+        renumbered, restored = number_restored(locals().get("cols"))
+        for k, c in renumbered.items():
+            if k in texts and k != "vlm":
+                fixed = ocr_clues.unworn(column_text(c))
+                texts[k] = first_clue_set(fixed) if sunday else fixed
+        _UNGLUE["n"] += split + spaced + restored
     if paper.key == "galesundaytimes":
         texts = {k: sunday_footer_cut(t) for k, t in texts.items()}
     if paper.key == "galeindependent":
