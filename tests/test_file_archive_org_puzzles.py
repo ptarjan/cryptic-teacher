@@ -6128,7 +6128,8 @@ check("an untitled, verdict-less Gale Telegraph or FT scan from before the joine
                                        "solutions": [{"number": 19985, "leaf": 0}]}}, "h"),
        f.scan_current({**_hj, "verdicts": [{"number": 19986}]}, "h"),
        f.joined_rescan({**_hj, "scan": {**_hj["scan"], "failed": "x"}}),
-       f.scan_current({**_hj, "scanKey": f.scan_key(f.GALE_TELEGRAPH)}, "h"),
+       f.scan_current({**_hj, "scanKey": f.scan_key(f.GALE_TELEGRAPH),
+                       "scan": {**_hj["scan"], f.LATTICE_READ: True}}, "h"),  # LATTICE_TITLED claims an unstamped one
        f.joined_rescan({**_hj, "edition": "FinancialTimes1998UKEnglish/1998-03-04", "scanKey": f._JOINED_TITLE_FIX["ft"][0]}),
        f.joined_rescan({**_hj, "edition": "GaleTimes1982UKEnglish/1982-07-21"}),
        f.scan_current({**_hj, "edition": "FinancialTimes1998UKEnglish/1998-03-04",
@@ -6197,7 +6198,8 @@ check("a Gale Sunday Times 1987-94 page with no title, or only a winners box ref
       [False, f.SUNDAY_NUMBER, False, f.SUNDAY_NUMBER, 1, True, True, True, False, True, False, False, False],
       [f.scan_current(_sn, "h"), f.fix_reason(_sn), f.scan_current(_snw, "h"), f.fix_reason(_snw),
        f.RANKS[f.SUNDAY_NUMBER], f.SUNDAY_NUMBER in f.BLANKET_PASSES, f.sunday_number_rescan(_snw),
-       f.scan_current({**_sn, "readAt": "2026-11-14T00:00:00+00:00"}, "h"),
+       f.scan_current({**_sn, "readAt": "2026-11-14T00:00:00+00:00",
+                       "scan": {**_sn["scan"], f.LATTICE_READ: True}}, "h"),  # LATTICE_TITLED claims an unstamped one
        f.sunday_number_rescan({**_sn, "readAt": "2026-11-14T00:00:00+00:00"}),
        f.sunday_number_rescan({**_sn, "edition": "GaleSundayTimes1995UKEnglish/1995-01-01"}),
        f.sunday_number_rescan({**_sn, "scan": {**_sn["scan"], "failed": "x"}}),
@@ -8790,11 +8792,13 @@ def fake_deferring(d, found, hit, sols, vlm_for, alt, alts, lent=None, defer=Fal
         v["picked"] = True
     return v, {"id": "x"}
 f._read_page = fake_deferring
+f._UNGLUE["on"] = True  # _read_best's ungluing retry reads every window again; not this test's
 v, p = f.read_page(None, None, None, None, ["6-across"])
 check("a poor window with others to try asks no pick; the best, chosen, is read again with them",
       [(None, None), (("lead", 1), True), (("plain", None), False), (None, False)], reads)
 check("and that window's verdict is the one filed, picked, with no deferral left in it", (True, False), (v.get("picked"), "_deferred" in v))
 f._read_page = real_inner
+f._UNGLUE["on"] = False
 # The linked-clue mends (clue_text.set_linked_mends) fill only the lights a window's read without them left with
 # no clue laid (failure shapes r27b, Gale 1954-06-19): that read's laid words stand ("great", not the mended read's
 # "groat"), a linked head keeps its words and takes the group's count, its tail light filled "See 1".
@@ -8822,6 +8826,7 @@ def _lf_window(d, found, hit, sols, vlm_for, alt, alts, lent=None, defer=False):
 
 
 f._read_window = _lf_window
+f._UNGLUE["on"] = True  # the ungluing retry is not this test's: its reads are counted
 try:
     # The window is chosen on the read without the mends (_read_page marks it "_linked"); read_page fills it after.
     v, p = f._read_page(None, None, None, None, ["6-across"], None, None)
@@ -8837,11 +8842,12 @@ try:
     _lf_calls.clear()
     _lf_miss[0] = False
     v, p = f.read_page(None, None, None, None, False)
-    check("no mend the first read would have made: no second read, its blank stands",
-          ([(False, False)], {"9-across": "no reading laid a clue on it"}), (_lf_calls, v.get("blank")))
+    check("no mend the first read would have made: no linked read, only GAPPED_ALIGN's one retry, its blank stands",
+          ([(False, False), (False, False)], {"9-across": "no reading laid a clue on it"}), (_lf_calls, v.get("blank")))
     check("the mends are back in force after the read", True, f.clue_text.linked_mends())
 finally:
     f._read_window = _lf_real
+    f._UNGLUE["on"] = False
 
 
 # A head whose comma was read as a stop ("25. 26 \" For a good local,\"", Gale 1951-12-27, failure shapes r28): the
