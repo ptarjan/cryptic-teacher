@@ -299,9 +299,18 @@ def lost_short_names():
 
 
 def lost_short_due(row):
-    """Whether a ledger row is a read LOST_SHORT is due on: a page of LOST_SHORT_FILE not read since, not whole or refused."""
-    return bool(row and row.get("lostShort", 0) < LOST_SHORT and not row.get("whole") and not row.get("refused")
-                and not row.get("failed") and row.get("file") in lost_short_names())
+    """Whether a ledger row is a read LOST_SHORT is due on: not whole, refused or failed, not read since, and either a page
+    of LOST_SHORT_FILE or (measured, for every reader that stamps lostShort: Jumbo, TLS, Mephisto) one left with a blank
+    light whose reason is a count short of its light (SHORT_RE), at most lost_most such lights."""
+    if not row or row.get("lostShort", 0) >= LOST_SHORT or row.get("whole") or row.get("refused") or row.get("failed"):
+        return False
+    if row.get("file") in lost_short_names():
+        return True
+    blank, why = row.get("blank"), row.get("why")
+    if row.get("version") is None or not isinstance(blank, list) or not isinstance(why, dict):
+        return False
+    short = [lid for lid in blank if SHORT_RE.match(str(why.get(lid, "")))]
+    return bool(short) and len(short) <= max(lost_most(row.get("agreed"), row.get("lights")), LOST_MOST)
 
 
 def short_band(cols, lid, lengths):

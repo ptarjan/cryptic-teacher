@@ -378,3 +378,8 @@ check("unlisted page not due", False, gj.lost_short_due({"file": "x", "lostShort
 _f = next(iter(gj.lost_short_names()))
 check("listed page due", True, gj.lost_short_due({"file": _f, "lostShort": 0}))
 check("stamped page not due", False, gj.lost_short_due({"file": _f, "lostShort": gj.LOST_SHORT}))
+_short = {"file": "x", "version": 1, "blank": ["5-down"], "why": {"5-down": "its count (4) is short of the light's 10"}, "agreed": 30, "lights": 30}
+check("measured count-short blank due", True, gj.lost_short_due(dict(_short)))
+check("measured count-short stamped not due", False, gj.lost_short_due({**_short, "lostShort": gj.LOST_SHORT}))
+check("measured count-short whole not due", False, gj.lost_short_due({**_short, "whole": True}))
+check("other blank not count-short", False, gj.lost_short_due({**_short, "why": {"5-down": "no clue read for it"}}))

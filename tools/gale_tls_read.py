@@ -124,7 +124,7 @@ def read_done(row):
     return bool(row) and row.get("version") == VERSION and not (
         row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX)) \
         and not vlm_due(row) and not cite_due(row) and not glue_due(row) and not names_due(row) \
-        and not dash_due(row) and not printed_due(row) and not jr.resume_due(row) and not jr.window_read_due(row) and not jr.lost_due(row) and not jr.lost_many_due(row) and not jr.dispute_due(row)
+        and not dash_due(row) and not printed_due(row) and not jr.resume_due(row) and not jr.window_read_due(row) and not jr.lost_due(row) and not jr.lost_many_due(row) and not jr.dispute_due(row) and not jr.lost_short_due(row)
 
 
 #: r22: the 81 pages of Nos 1-89 (1982-10-22..1991-03-01) were refused "no TLS number: no numbered page on both
