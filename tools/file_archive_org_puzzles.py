@@ -17863,6 +17863,12 @@ def title_grid(img, title, over=0, top_gap=2, straddle=False):
 #: under the title's foot, the lattice (box_lattice) between them, found with the crop's right edge cut at each blank
 #: gutter of the band, is the live grid. Tried as the window ("neargrid") after a poor default read, kept only if it scores better.
 INDY_NEAR_GRID = "Independent page whose live grid stood against its title, beside its clue columns, read from that grid since"
+#: LATTICE_GRID (r359: 13 of the 31 "no reading parses" Gale Times / Guardian pages have imageUnread "too few neighbouring white cells" or
+#: "only N white cells found": the grid located under the title is no lattice and every clue window was cut from it). Rule, any paper
+#: whose page measures it: after a poor default read whose grid read no lattice, the lattice block (lattice_blocks) standing where
+#: locate_grid looks for the title's grid (lattice_near_title), when it is another box, is the grid of the window "latticegrid",
+#: kept only if _read_best scores it better.
+LATTICE_GRID = "page whose located grid read no lattice, the lattice block near its title read as the grid since"
 
 
 #: ALT_WINDOW_PAPERS: the Gale daily and Sunday cryptic papers (the Mephisto, Listener, Jumbo and TLS readers are their own).
@@ -19386,6 +19392,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             hit = dict(hit, box=block)
             verdict["titleBox"] = "its heading over the clue block"
     gbox, side = (grid_under_clues(img, hit["box"]), "below") if paper.clues_above else located_grid(d, leaf, img, hit["box"], paper.key in GRID_RIGHT)
+    if kind == "latticegrid" and not paper.four:
+        # LATTICE_GRID: the located grid read no lattice; the lattice block standing where locate_grid looks for the title's grid is it.
+        held = lattice_near_title(img, hit["box"])
+        if held is not None:
+            gbox, side = held
     if alt_window_paper(paper) and side == "below" and gbox is not None and kind in (None, "neargrid"):
         near = indy_near_grid(img, hit["box"], gbox)
         if near is not None and kind == "neargrid":
@@ -20021,6 +20032,12 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     g = image
     if not g:
         verdict["imageUnread"] = why
+        if alts is not None and kind is None and gbox is not None and not paper.four:
+            # LATTICE_GRID: a grid that read no lattice ("too few neighbouring white cells", "only N white cells found") may be the
+            # wrong ink: the lattice block near the title, when it is another box, is read as the grid after a poor default read.
+            held = lattice_near_title(img, hit["box"])
+            if held is not None and tuple(held[0]) != tuple(gbox):
+                alts.append(("latticegrid", None))
     above = left = None
     every = lines + [ws for r in rapid.values() for ws in r]
     if paper.four:
