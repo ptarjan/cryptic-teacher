@@ -454,6 +454,9 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
         `${m.id} ${entryId(m.e)}: read ${pos.length} tile positions off ${tiles} tiles`);
       const TAU = 2 * Math.PI;
       const steps = pos.map((a, i) => ((pos[(i + 1) % pos.length] - a) % TAU + TAU) % TAU);
+      // Words of one letter each ("H D T V") leave no step inside a word to measure a break against:
+      // every step is a break, and the ring is evenly spaced. Nothing to compare, nothing wrong.
+      if (m.words.every((w) => w.length === 1)) { split++; continue; }
       const unit = Math.min(...steps);
       // A tile's index in DOM order is its index in ring order, so the step
       // AFTER the last letter of word i is the break that follows it.

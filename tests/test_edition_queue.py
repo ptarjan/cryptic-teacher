@@ -1815,6 +1815,7 @@ check("a slow plan names the papers it spent its seconds on",
 bq = T / "built-queue"
 real_root = eq.media_manifest.downloads.ROOT
 eq.media_manifest.downloads.ROOT = T  # the cache counts as on the media disk: plans are stamped
+(T / ".on-media-disk").touch()  # the disk is there (downloads.disk_missing): the manifest dir below is made under it
 real_mm, real_dirs = eq.media_manifest.DIR, f.edition_dirs
 eq.media_manifest.DIR = T / "built-queue-manifest"  # the edition manifests a fetcher appends a row to
 eq.media_manifest.DIR.mkdir()
