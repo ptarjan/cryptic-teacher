@@ -50,7 +50,7 @@ def read_reports(timeout=180):
     the vault's standing grant (pinned to that file's sha256 and this argv)
     needs no card per call. Same retry as list_keys."""
     cmd = ["python3", SECRET_PY, "run", VAULT_ITEM,
-           "--env", "CLOUDFLARE_API_TOKEN=•••",
+           "--env", "CLOUDFLARE_API_TOKEN=api_token",
            "--env", "CLOUDFLARE_ACCOUNT_ID=account_id",
            "--op", READ_OP, "--", "python3", str(READ_SCRIPT)]
     out = None
