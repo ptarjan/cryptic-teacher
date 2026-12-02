@@ -12888,6 +12888,44 @@ def lost_line_split(cols, lid, lengths):
     return None
 
 
+#: LOST_SIDE (LOST_LINE's band across two print columns): a gap band as wide as a column of lines that two printed columns share
+#: (a reader's line run across the gutter: "4 There's one thing 22 Weaver who was translated (6)." with the next row of both
+#: columns lost) reads as the left column's text then the right's, so the right clue's number does not open it. The band is read
+#: again in each piece the page's own pixels part at a vertical gutter (a clear run of LOST_SIDE_GUTTER line heights through
+#: the whole band), at most LOST_SIDE_PIECES pieces of at least LOST_SIDE_WIDE line heights; lost_line_text keeps a text only
+#: when it opens on the light's number and closes on a count that fills it, so a piece of the other column reads nothing.
+LOST_SIDE_GUTTER, LOST_SIDE_WIDE, LOST_SIDE_PIECES, LOST_SIDE_INK = 0.6, 4.0, 3, 128
+
+
+def lost_line_pieces(img, band, height):
+    """The (y0, y1, x0, x1) pieces of `band` that vertical gutters part (LOST_SIDE), right to left, or [] when the band has none
+    (or `img` is not a page image)."""
+    try:
+        import numpy as np
+        y0, y1, x0, x1 = (int(v) for v in band)
+        ink = (np.asarray(img.crop((x0, y0, x1, y1)).convert("L")) < LOST_SIDE_INK).any(axis=0)
+    except Exception:  # not an image, or no pixels: the band has no pieces
+        return []
+    if height <= 0 or len(ink) < 2:
+        return []
+    cuts, i = [], 0
+    while i < len(ink):
+        if ink[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(ink) and not ink[j]:
+            j += 1
+        if i > 0 and j < len(ink) and j - i >= LOST_SIDE_GUTTER * height:
+            cuts.append((i, j))
+        i = j
+    edges = [0] + [v for a, b in cuts for v in (a, b)] + [len(ink)]
+    pieces = [(x0 + edges[k], x0 + edges[k + 1]) for k in range(0, len(edges), 2) if edges[k + 1] - edges[k] >= LOST_SIDE_WIDE * height]
+    if len(pieces) < 2:
+        return []
+    return [(y0, y1, a, b) for a, b in reversed(pieces)][:LOST_SIDE_PIECES]
+
+
 def lost_lines(img, cols, laid, blank, lengths):
     """(laid, blank, {light}) with each blank light no reading laid a clue on (LOST_LINE) filled from its own band's
     read. A light whose band is not found, or not read as a clue its light fills, stays blank as it was."""
@@ -12903,6 +12941,13 @@ def lost_lines(img, cols, laid, blank, lengths):
                 # COLUMN_BREAK: the clue's head at the foot of one column, its tail at the top of the next
                 split = lost_line_split(cols, lid, lengths)
                 read = lost_line_text(img, split[0], lid, lengths[lid], tail=split[1]) if split else None
+                if not read and band:
+                    # LOST_SIDE: the band spans two print columns; each piece the page's gutters part is read for the clue
+                    hs = sorted(l[1] - l[0] for c in next(iter(cols.values())) for l in c)
+                    for piece in lost_line_pieces(img, band, hs[len(hs) // 2] if hs else 0):
+                        read = lost_line_text(img, piece, lid, lengths[lid])
+                        if read:
+                            break
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
             read = None
         if read:
