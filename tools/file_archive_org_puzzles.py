@@ -6322,6 +6322,16 @@ def misfit_duplicate(clue, laid_clues):
     return False
 
 
+def loose_repeat(lid, value, loose):
+    """LOOSE_REPEAT: whether a clue another reading placed by count (a numberless or misfit clue) on the free light `lid`
+    only repeats a clue an earlier reading already laid on another light of the same direction (MISFIT_DUPLICATE across
+    readings: lay_loose checks one list's own clues, the merge sees them all). One print read twice would stand on two lights
+    and one_light_each would blank both ("the same clue as N-down"); the repeat stays unlaid, its light left to the readers."""
+    way = lid.split("-")[1]
+    return misfit_duplicate({"text": value[0]}, [{"text": v[0]} for k, v in loose.items()
+                                                   if k != lid and k.split("-")[1] == way and v[0]])
+
+
 def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=False):
     """({light: (text, enumeration, group)}, [clues not laid]): each clue laid
     alone on the light its number names in its list's direction, when its
@@ -20175,7 +20185,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             by_number = set(loose)
             for o, p in group:
                 for lid, v in lay_loose(p, g, by_number, plain=plain, fits_alone=numberless_fit_on(paper, d), gapped=GAPPED_NOW[0])[0].items():
-                    if lid not in loose:
+                    if lid not in loose and not loose_repeat(lid, v, loose):
                         loose[lid], src[lid] = v, o
         verdict["looseLaid"] = len(loose)
         if len(loose) >= LOOSE_SHARE * len(rg.light_cells(g)) and not backsolve:
