@@ -36550,6 +36550,33 @@ def held_drops(verdict):
     return set(sol.get("heldMisread") or ()) | {k for k, c in (sol.get("heldClash") or {}).items() if c.get("took") == "dropped"}
 
 
+#: A held file and a reading whose clues agree on fewer than this share of the lights both give a clue for are
+#: two puzzles (clues_agree), whatever their grids.
+CLUES_AGREE_SHARE = 0.5
+#: How alike (SequenceMatcher ratio of the lower-cased words) two readings of one clue are to agree.
+CLUE_AGREE_RATIO = 0.5
+#: Fewest lights both give a clue for that clues_agree will judge by.
+CLUES_AGREE_MIN = 6
+
+
+def clues_agree(old, puzzle):
+    """Whether the held file `old` and the reading `puzzle` are one puzzle by their clues: of the lights
+    both give a clue text for, at least CLUES_AGREE_SHARE read alike (CLUE_AGREE_RATIO). Two puzzles
+    of one grid shape share lengths and nothing else, so merge_answers took the answers of times-18148
+    (Friday 24 Nov 1989's grid, Gale's No 18,148) into the Saturday's clues the archive.org scan had
+    filed under that number (its title is No 18,149): 32 answers, none of them its clues'. True with
+    fewer than CLUES_AGREE_MIN lights to compare (an answers-only reading carries none)."""
+    def texts(p):
+        return {entry_id(e): " ".join(re.findall(r"[a-z0-9']+", ((e.get("clue") or {}).get("text") or "").lower()))
+                for e in p.get("entries") or () if isinstance(e.get("clue"), dict)}
+    mine, theirs = texts(old), texts(puzzle)
+    both = [k for k in mine if mine[k] and theirs.get(k)]
+    if len(both) < CLUES_AGREE_MIN:
+        return True
+    alike = sum(SequenceMatcher(None, mine[k].split(), theirs[k].split()).ratio() >= CLUE_AGREE_RATIO for k in both)
+    return alike >= CLUES_AGREE_SHARE * len(both)
+
+
 def merge_answers(old, puzzle, tool=TOOL, reread=False, keep=False, drop=()):
     """{light: its answer now (None: dropped)} after taking `puzzle`'s
     answers into the held filing `old` (in place): each light this reading
@@ -36567,6 +36594,8 @@ def merge_answers(old, puzzle, tool=TOOL, reread=False, keep=False, drop=()):
     follows the changes (sync_printed)."""
     if (old.get("source") or {}).get("acquiredBy") != tool \
             or trove_solution_ocr.puzzle_grid(old) != trove_solution_ocr.puzzle_grid(puzzle):
+        return {}
+    if not clues_agree(old, puzzle):
         return {}
     changed = _merge_answers(old, puzzle, reread, keep, drop)
     sync_printed(old, changed)
