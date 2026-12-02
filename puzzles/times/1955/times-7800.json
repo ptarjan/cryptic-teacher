@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,31 @@
     "text": "This city was a charger",
     "enumeration": "10"
    },
-   "solution": "COPENHAGEN"
+   "solution": "COPENHAGEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This city",
+      "at": 0,
+      "meaning": "the capital of Denmark"
+     },
+     {
+      "text": "a charger",
+      "at": 14,
+      "meaning": "a charger is a war horse; Wellington rode a horse of this name at Waterloo"
+     }
+    ],
+    "explanation": {
+     "surface": "A riddle claiming that some city used to be a horse.",
+     "definitionFit": "One sense is the Danish capital; the other is the Duke of Wellington's famous chestnut war horse, a charger in the old military sense."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charger"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +71,11 @@
     "text": "It's bound to be the outside",
     "enumeration": "5"
    },
-   "solution": "CAVER"
+   "solution": "CAVER",
+   "annotationWithheld": {
+    "why": "'It's bound to be the outside' (5) as held defines a book's COVER; nothing in it gives CAVER, and the grid's crossings cannot be checked here",
+    "clue": "It's bound to be the outside"
+   }
   },
   {
    "number": 2,
@@ -58,7 +89,65 @@
     "text": "Paris out of joint, short of money",
     "enumeration": "9"
    },
-   "solution": "PARSIMONY"
+   "solution": "PARSIMONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paris out of joint, short of money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out of joint",
+         "at": 6,
+         "note": "something out of joint is dislocated, so these letters are put out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Paris",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short of",
+         "at": 20,
+         "note": "being short of something means lacking it, so a letter is dropped from the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "money",
+         "at": 29
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A traveller finds Paris unsettling and runs low on cash.",
+     "walkthrough": "'out of joint' rearranges PARIS to PARSI; 'short of' takes the E out of MONEY to leave MONY. The whole clue then hints at thrift forced by a thin wallet.",
+     "definitionFit": "Being low on cash pushes a person towards extreme frugality and meanness with spending."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +161,52 @@
     "text": "Air 'turns up to, fruit for' fur",
     "enumeration": "6"
    },
-   "solution": "NUTRIA"
+   "solution": "NUTRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fur",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fruit",
+       "at": 18,
+       "gives": "NUT",
+       "note": "a nut is a dry fruit"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 5,
+         "note": "in a down clue, turning up means the letters are read from the bottom upwards, so backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Air",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A breeze stirs fruit and furs on a market stall.",
+     "walkthrough": "'turns up' reads AIR from the bottom of the down entry upwards as RIA, which follows NUT.",
+     "definitionFit": "Nutria is the trade name for the pelt of the coypu, a South American rodent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Air"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +220,47 @@
     "text": "Equip the old fellow for battle, here it is.",
     "enumeration": "10"
    },
-   "solution": "ARMAGEDDON"
+   "solution": "ARMAGEDDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "battle",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Equip",
+       "at": 0,
+       "gives": "ARM",
+       "note": "to arm is to equip with weapons"
+      },
+      {
+       "words": "old",
+       "at": 10,
+       "gives": "AGED",
+       "note": "aged means old"
+      },
+      {
+       "words": "fellow",
+       "at": 14,
+       "gives": "DON",
+       "note": "a don is a college fellow at a British university"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kitting out a grandfather for war, as the last fight arrives.",
+     "walkthrough": "A DON is a fellow of an Oxford or Cambridge college. The definition is the final battle of the world foretold in Revelation.",
+     "definitionFit": "In the Book of Revelation this is the site of the last great conflict between good and evil."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +274,44 @@
     "text": "A name for half Mrs. Gamp",
     "enumeration": "4"
    },
-   "solution": "ELLA"
+   "solution": "ELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "half",
+       "at": 11,
+       "note": "half means taking only one of the two equal parts of the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mrs. Gamp",
+       "at": 16,
+       "gives": "UMBRELLA",
+       "note": "Mrs Gamp, a nurse in Dickens's Martin Chuzzlewit, carried a big umbrella, so a gamp is British slang for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asking what a Dickens character's first name might be.",
+     "walkthrough": "Mrs Gamp is a character from Dickens's Martin Chuzzlewit whose bulky umbrella made 'gamp' a word for one; 'half' takes the second four of its eight letters.",
+     "definitionFit": "Ella is a woman's forename, so it is one example of a personal name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Gamp"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +325,11 @@
     "text": "I enter the Officers' Training Corps",
     "enumeration": "4"
    },
-   "solution": "OTIC"
+   "solution": "OTIC",
+   "annotationWithheld": {
+    "why": "'I enter the Officers' Training Corps' (4) gives I inside OTC but has no word defining OTIC (of the ear); the definition seems lost from the held clue",
+    "clue": "I enter the Officers' Training Corps"
+   }
   },
   {
    "number": 7,
@@ -128,7 +343,36 @@
     "text": "Hamlet, but not in Denmark",
     "enumeration": "5"
    },
-   "solution": "THORP"
+   "solution": "THORP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hamlet, but not in Denmark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hamlet, but not in Denmark",
+       "at": 0,
+       "note": "the name of Shakespeare's Danish prince read in its other sense, a small village, of the English kind rather than the Danish court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's prince moved away from Elsinore.",
+     "walkthrough": "'Hamlet' pulls the solver to the play; here it means a small village, the old English word found in place names such as Scunthorpe.",
+     "definitionFit": "This archaic word means a small village, much the same as a hamlet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hamlet"
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +386,35 @@
     "text": "Exemplified by \"chance\" in cricket?",
     "enumeration": "9"
    },
-   "solution": "CATCHWORD"
+   "solution": "CATCHWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exemplified by \"chance\" in cricket?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exemplified by \"chance\" in cricket?",
+       "at": 0,
+       "note": "in cricket a 'chance' is the fielding term for a catch offered, so that word is the very term for a catch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about cricket commentators' jargon.",
+     "walkthrough": "In cricket a 'chance' means a catch offered to a fielder, so 'chance' is a word meaning catch.",
+     "definitionFit": "A slogan or pet word, here read as a word that stands for a catch in the game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +428,32 @@
     "text": "Slaves of habit",
     "enumeration": "7"
    },
-   "solution": "ADDICTS"
+   "solution": "ADDICTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slaves of habit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Slaves of habit",
+       "at": 0,
+       "note": "people enslaved to a habit, such as a drug or drink they cannot give up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "People dependent on a substance or practice are in thrall to their habit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 10,
@@ -170,7 +467,36 @@
     "text": "Some distance behind the curtain",
     "enumeration": "5"
    },
-   "solution": "VERST"
+   "solution": "VERST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some distance behind the curtain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some distance behind the curtain",
+       "at": 0,
+       "note": "a measure of length used behind the Iron Curtain, in Russia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lurking well back behind the stage curtain.",
+     "walkthrough": "'the curtain' looks theatrical but is the Iron Curtain: this is an old Russian unit of distance, about two thirds of a mile.",
+     "definitionFit": "An old Russian measure of length, roughly a kilometre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "curtain"
+    }
+   }
   },
   {
    "number": 11,
@@ -184,7 +510,60 @@
     "text": "How tactless when a boy and a monarch are wrapped in a mat",
     "enumeration": "9"
    },
-   "solution": "MALADROIT"
+   "solution": "MALADROIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tactless",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are wrapped in",
+       "at": 38,
+       "note": "being wrapped in something means being enclosed by it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mat",
+       "at": 55,
+       "gives": "MAT",
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "boy",
+         "at": 20,
+         "gives": "LAD",
+         "note": "a lad is a boy"
+        },
+        {
+         "words": "monarch",
+         "at": 30,
+         "gives": "ROI",
+         "note": "roi is French for king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy and a king rolled up in a rug: hardly diplomatic.",
+     "walkthrough": "'are wrapped in' puts LAD and ROI (French for king) inside MAT, after its MA.",
+     "definitionFit": "Clumsy and inept in social dealings, so lacking tact."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 12,
@@ -198,7 +577,36 @@
     "text": "It's: the violent scoldings that keep one' in",
     "enumeration": "8"
    },
-   "solution": "RAILINGS"
+   "solution": "RAILINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's: the violent scoldings that keep one' in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's: the violent scoldings that keep one' in",
+       "at": 0,
+       "note": "one sense is angry abuse, the other the fencing that keeps a person penned in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Angry nagging that keeps someone at home.",
+     "walkthrough": "'Railing' is an old word for harsh scolding, and the same word in the plural is a fence of bars that confines.",
+     "definitionFit": "Railing at someone is ranting abuse; iron bars of a fence also hem people in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "scoldings"
+    }
+   }
   },
   {
    "number": 13,
@@ -212,7 +620,29 @@
     "text": "Good-bye old city .",
     "enumeration": "6"
    },
-   "solution": "MIZPAH"
+   "solution": "MIZPAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good-bye",
+      "at": 0,
+      "meaning": "a farewell token or parting word from Genesis, 'The Lord watch between me and thee'"
+     },
+     {
+      "text": "old city",
+      "at": 9,
+      "meaning": "a town of ancient Israel named in the Bible"
+     }
+    ],
+    "explanation": {
+     "surface": "Farewell to an ancient town.",
+     "definitionFit": "The Hebrew word, from Laban's parting with Jacob, became a farewell motto, and it is also a biblical town."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -226,7 +656,11 @@
     "text": "The red-man, alas, was fireproof",
     "enumeration": "10"
    },
-   "solution": "SALAMANDER"
+   "solution": "SALAMANDER",
+   "annotationWithheld": {
+    "why": "'The red-man, alas, was fireproof' (10): RED-MAN ALAS is anagram fodder and 'was fireproof' the definition, leaving no word to signal the anagram",
+    "clue": "The red-man, alas, was fireproof"
+   }
   },
   {
    "number": 15,
@@ -240,7 +674,36 @@
     "text": "Stone inscribed by Collins",
     "enumeration": "4"
    },
-   "solution": "MOON"
+   "solution": "MOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone inscribed by Collins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stone inscribed by Collins",
+       "at": 0,
+       "note": "Wilkie Collins wrote a novel whose title is a gem name: the word to put before 'stone'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carved stone signed by a writer.",
+     "walkthrough": "Wilkie Collins wrote The Moonstone; the answer is the word that 'stone' follows in that title.",
+     "definitionFit": "Placed in front of stone it gives the gem that names Collins's detective novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inscribed"
+    }
+   }
   },
   {
    "number": 15,
@@ -254,7 +717,36 @@
     "text": "Is this what cricket bats are made of ?",
     "enumeration": "9"
    },
-   "solution": "MATCHWOOD"
+   "solution": "MATCHWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this what cricket bats are made of ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this what cricket bats are made of ?",
+       "at": 0,
+       "note": "a cricket match uses wood for its bats, so the wood of a match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about the timber used for cricket bats.",
+     "walkthrough": "The word means splinters or flimsy wood, but read as two words it is the wood of a match, as in a cricket match.",
+     "definitionFit": "Splintered fragments or flimsy timber, here read as the wood of a game of cricket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cricket"
+    }
+   }
   },
   {
    "number": 16,
@@ -268,7 +760,40 @@
     "text": "Divide and rule there's a notion in that",
     "enumeration": "4"
    },
-   "solution": "IDEA"
+   "solution": "IDEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a notion",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in that",
+       "at": 33,
+       "note": "in that means contained within the phrase just given, so the letters run inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Divide and",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The old maxim of divide and rule is a clever strategy.",
+     "walkthrough": "'in that' points back at 'Divide and', where the letters run from the end of 'Divide' into 'and'; 'rule there's' is link padding.",
+     "definitionFit": "A notion is a thought or concept."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -282,7 +807,36 @@
     "text": "Unlike most bodies this one has no members",
     "enumeration": "5"
    },
-   "solution": "TORSO"
+   "solution": "TORSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlike most bodies this one has no members",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unlike most bodies this one has no members",
+       "at": 0,
+       "note": "a body read as the human frame, and members as limbs, not a club's members"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A society that has lost all its members.",
+     "walkthrough": "'bodies' and 'members' suggest societies; here members means arms and legs.",
+     "definitionFit": "The trunk of the human body, without head or limbs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "members"
+    }
+   }
   },
   {
    "number": 18,
@@ -296,7 +850,34 @@
     "text": "\" Bless the squire and his\" (Dickens)",
     "enumeration": "9"
    },
-   "solution": "RELATIONS"
+   "solution": "RELATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Bless the squire and his\" (Dickens)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Bless the squire and his\" (Dickens)",
+       "at": 0,
+       "note": "a quotation to complete, from the rhyme in Dickens's The Chimes about loving one's occupations"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Dickens with its last word missing.",
+     "walkthrough": "Dickens's The Chimes has 'O let us love our occupations, Bless the squire and his ...', the missing word rhyming with occupations.",
+     "definitionFit": "The missing word means kinsfolk, the squire's family members."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -310,7 +891,36 @@
     "text": "No doubt he runs true 'to form",
     "enumeration": "7"
    },
-   "solution": "LEVERET"
+   "solution": "LEVERET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt he runs true 'to form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt he runs true 'to form",
+       "at": 0,
+       "note": "running true to form usually means behaving as expected; a form is also a hare's lair, which a young hare runs to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Praise for a reliable runner who performs as expected.",
+     "walkthrough": "A 'form' is the hollow a hare lies in, so a young hare literally runs to form.",
+     "definitionFit": "A young hare, a creature that runs and lives in a form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 20,
@@ -324,7 +934,41 @@
     "text": "Pronouns from the : herb-garden",
     "enumeration": "5"
    },
-   "solution": "THYME"
+   "solution": "THYME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "herb-garden",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pronouns",
+       "at": 0,
+       "gives": "THY",
+       "note": "thy is an old possessive pronoun"
+      },
+      {
+       "words": "Pronouns",
+       "at": 0,
+       "gives": "ME",
+       "note": "me is the objective form of I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Words gathered in a garden of herbs.",
+     "walkthrough": "Two pronouns, the old 'thy' and 'me', side by side; the definition stands loosely for a plant grown in a herb garden.",
+     "definitionFit": "This aromatic plant is a staple of the herb garden."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -338,7 +982,11 @@
     "text": "Zero debarred",
     "enumeration": "4"
    },
-   "solution": "OBAN"
+   "solution": "OBAN",
+   "annotationWithheld": {
+    "why": "'Zero debarred' (4) gives O plus BAN at best, with 'debarred' doing both the wordplay and nothing for the definition: no word defines the Scottish town OBAN",
+    "clue": "Zero debarred"
+   }
   },
   {
    "number": 22,
@@ -352,7 +1000,34 @@
     "text": "The inviting eye",
     "enumeration": "4"
    },
-   "solution": "GLAD"
+   "solution": "GLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The inviting eye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The inviting eye",
+       "at": 0,
+       "note": "the word that goes before 'eye' in the phrase for a flirtatious look"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A come-hither look.",
+     "walkthrough": "To give someone the glad eye is to look at them flirtatiously; the answer is the word that precedes 'eye'.",
+     "definitionFit": "A flirtatious, inviting look is called the ___ eye, so the word means happy and welcoming."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -366,7 +1041,35 @@
     "text": "\"The English -, ending. in July (Byron)'",
     "enumeration": "6"
    },
-   "solution": "WINTER"
+   "solution": "WINTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The English -, ending. in July (Byron)'",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The English -, ending. in July (Byron)'",
+       "at": 0,
+       "note": "a quotation to complete, from Byron's Don Juan, mocking the length of a British cold season"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Byron grumbling about the weather in England.",
+     "walkthrough": "Byron's Don Juan has 'The English winter — ending in July, To recommence in August'.",
+     "definitionFit": "The cold season of the year, which Byron says lasts until July in England."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 24,
@@ -380,7 +1083,36 @@
     "text": "No need of a bottle here",
     "enumeration": "6"
    },
-   "solution": "HOTBED"
+   "solution": "HOTBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No need of a bottle here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No need of a bottle here",
+       "at": 0,
+       "note": "a bed that is already warm needs no hot-water bottle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone declines a drink.",
+     "walkthrough": "'bottle' suggests drink; it is a hot-water bottle, needless in a warm bed. The word also means a place where something thrives, such as a bed of rotting matter in a greenhouse.",
+     "definitionFit": "A warm bed, literally, needs no warming; the word also means a breeding ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bottle"
+    }
+   }
   },
   {
    "number": 25,
@@ -394,7 +1126,35 @@
     "text": "Coram completed her in fiction",
     "enumeration": "5"
    },
-   "solution": "TATTY"
+   "solution": "TATTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coram completed her in fiction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coram completed her in fiction",
+       "at": 0,
+       "note": "a character in Dickens's Little Dorrit is named with this word joined to Coram"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thomas Coram finishing a novel about a woman.",
+     "walkthrough": "Tattycoram is the foundling maid in Dickens's Little Dorrit; Coram finishes her name.",
+     "definitionFit": "Shabby in ordinary use, it is also the first part of the Dickens girl's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "completed"
+    }
+   }
   },
   {
    "number": 26,
@@ -408,7 +1168,36 @@
     "text": "The box that was shot",
     "enumeration": "8"
    },
-   "solution": "CANISTER"
+   "solution": "CANISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The box that was shot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The box that was shot",
+       "at": 0,
+       "note": "a metal case of small balls fired from a cannon, known as case or grapeshot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crate that someone fired a gun at.",
+     "walkthrough": "Old artillery fired tin cases filled with balls, called case or canister shot, so the box was itself the shot.",
+     "definitionFit": "A tin box, and the shell filled with small shot that cannons once fired."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shot"
+    }
+   }
   },
   {
    "number": 27,
@@ -422,7 +1211,11 @@
     "text": "A thoroughly bad sibilant",
     "enumeration": "5"
    },
-   "solution": "RANKS"
+   "solution": "RANKS",
+   "annotationWithheld": {
+    "why": "'A thoroughly bad sibilant' (5) gives RANK (thoroughly bad) plus S (a sibilant letter) but has no word defining RANKS",
+    "clue": "A thoroughly bad sibilant"
+   }
   },
   {
    "number": 28,
@@ -436,7 +1229,32 @@
     "text": "Yield",
     "enumeration": "4"
    },
-   "solution": "CEDE"
+   "solution": "CEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yield",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yield",
+       "at": 0,
+       "note": "to give up or surrender, as territory to another power"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To surrender possession of something, especially land or rights, is to give it up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -460,7 +1278,30 @@
      }
     ]
    },
-   "solution": "ONTHEMEND"
+   "solution": "ONTHEMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improving",
+      "at": 0,
+      "meaning": "getting better after illness"
+     },
+     {
+      "text": "patchwork",
+      "at": 10,
+      "meaning": "being repaired, as cloth is patched"
+     }
+    ],
+    "explanation": {
+     "surface": "Sewing that is getting better.",
+     "definitionFit": "Recovering health is one sense; being repaired, as darned clothes are, is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 30,
@@ -474,7 +1315,41 @@
     "text": "North point it could be",
     "enumeration": "5"
    },
-   "solution": "THORN"
+   "solution": "THORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "point",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it could be",
+       "at": 12,
+       "note": "it could be means the letters might form something else, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "North",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asking whether a compass mark is due north.",
+     "walkthrough": "'North point' reads as a compass bearing, but 'it could be' rearranges NORTH.",
+     "definitionFit": "A prickle on a rose stem is a sharp point."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 31,
@@ -488,7 +1363,34 @@
     "text": "\"You and I are past our dancing .\"(Romeo and Juliet)",
     "enumeration": "4"
    },
-   "solution": "DAYS"
+   "solution": "DAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"You and I are past our dancing .\"(Romeo and Juliet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"You and I are past our dancing .\"(Romeo and Juliet)",
+       "at": 0,
+       "note": "a quotation to complete, from old Capulet speaking to his cousin at the feast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two old men admit they are too old to dance.",
+     "walkthrough": "Capulet says 'For you and I are past our dancing days' in Act 1 of Romeo and Juliet.",
+     "definitionFit": "Periods of time, here the time of life for dancing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -502,7 +1404,33 @@
     "text": "Their 'methods are 'most alarming",
     "enumeration": "10"
    },
-   "solution": "TERRORISTS"
+   "solution": "TERRORISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their 'methods are 'most alarming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their 'methods are 'most alarming",
+       "at": 0,
+       "note": "people whose very method is to cause alarm and fear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A complaint about worrying behaviour.",
+     "definitionFit": "Those who use violence to spread fear for political ends."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
