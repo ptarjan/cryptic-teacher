@@ -5697,7 +5697,9 @@ def centred_lines(lines, wins):
 #: column's own number edge (the median left edge of its numbered lines) by TIDIED_OUTSIDE of a line height; the straddling box is
 #: cut at the gutter, its text at the same share of its width (snapped to a word break), each piece in its column.
 TIDIED_OUTSIDE, TIDIED_NUMBERED_MIN = 0.5, 3
-TIDIED_SPECKS = re.compile(r"(?:[A-Za-z]{1,2}\W*|\W+)(?:\s+(?:[A-Za-z]{1,2}\W*|\W+))*\s+(?=\d{1,2}\b)")
+#: A speck is one or two letters with marks after them, or marks alone; specks are parted by spaces only (the marks class
+#: excludes whitespace, so no space can be read either as a mark or as a separator: no exponential backtracking).
+TIDIED_SPECKS = re.compile(r"\s*(?:[A-Za-z]{1,2}[^\w\s]*|[^\w\s]+)(?:\s+(?:[A-Za-z]{1,2}[^\w\s]*|[^\w\s]+))*\s+(?=\d{1,2}\b)")
 
 
 def tidied_lines(lines, wins):

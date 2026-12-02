@@ -51,7 +51,7 @@ def test_broken_run_claims_nothing():
     held = {n: d for n, d in held.items() if d not in (day, later)}
     held[number] = later
     after = next(n for n, d in held.items() if d == datetime.date(1998, 2, 26))
-    held = {n + (n == after): d for n, d in held.items()}  # a number skipped after: the count does not run unbroken
+    held = {n + (n >= after): d for n, d in held.items()}  # a number skipped from 02-26 on: the count does not run unbroken
     assert fa.twin_claim(number, day, held) is None
 
 
