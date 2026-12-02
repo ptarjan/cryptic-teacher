@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,29 @@
     "text": "No exaggeration where a signature may be expected",
     "enumeration": "15"
    },
-   "solution": "UNDERSTATEMENTS"
+   "solution": "UNDERSTATEMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No exaggeration",
+      "at": 0
+     },
+     {
+      "text": "where a signature may be expected",
+      "at": 16
+     }
+    ],
+    "explanation": {
+     "surface": "A note about honest writing, and where to sign a document.",
+     "walkthrough": "The second definition splits the answer as UNDER STATEMENTS: a signature goes beneath what has been stated.",
+     "definitionFit": "Playing a thing down is the opposite of exaggerating it, and a signature is placed beneath written declarations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +69,41 @@
     "text": "Placed in the spectrum, Berlin blue is brown",
     "enumeration": "5"
    },
-   "solution": "UMBER"
+   "solution": "UMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brown",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Placed in",
+       "at": 0,
+       "note": "something placed in the words sits among their letters, so the answer is found running through them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spectrum, Berlin",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A colour puzzle: a pigment from Berlin turns out to be brown.",
+     "walkthrough": "Berlin blue (Prussian blue) is a real pigment, which makes 'blue' look like part of the definition; the answer runs across spectrUM BERlin.",
+     "definitionFit": "Umber is an earth pigment of a dark yellowish or reddish brown shade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blue"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +117,11 @@
     "text": "End of cite-how revolting it can be!",
     "enumeration": "9"
    },
-   "solution": "DEFECTION"
+   "solution": "DEFECTION",
+   "annotationWithheld": {
+    "why": "Clue held as 'End of cite-how revolting it can be!': 'cite-how' is garbled OCR (perhaps 'affection—how'), and no scan or reprint gives the printed words.",
+    "clue": "End of cite-how revolting it can be!"
+   }
   },
   {
    "number": 3,
@@ -69,10 +132,48 @@
    },
    "length": 4,
    "clue": {
-    "text": "Unsaintly… streams of paper",
+    "text": "Unsaintly… stream of paper",
     "enumeration": "4"
    },
-   "solution": "REAM"
+   "solution": "REAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "paper",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Unsaintly",
+       "at": 0,
+       "note": "un- means without, so the saint's usual abbreviation is to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stream",
+       "at": 11,
+       "gives": "STREAM",
+       "note": "taken as written"
+      },
+      {
+       "gives": "ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sinner's flood of writing paper.",
+     "walkthrough": "ST is the standard abbreviation for saint; taking it from STREAM leaves REAM.",
+     "definitionFit": "A ream is a standard bundle of sheets, about five hundred, used as a measure of writing material."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +187,36 @@
     "text": "Hot spot for a crab perhaps",
     "enumeration": "6"
    },
-   "solution": "TROPIC"
+   "solution": "TROPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot spot for a crab perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hot spot for a crab perhaps",
+       "at": 0,
+       "note": "the crab is the zodiac sign Cancer, and a warm line of latitude near the equator bears its name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warm beach where a crab might bask.",
+     "walkthrough": "The crab is Cancer, the zodiac sign, not a seaside creature.",
+     "definitionFit": "The line of latitude named after Cancer lies in the hot zone near the equator."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crab"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +230,39 @@
     "text": "Message from the Great Mel",
     "enumeration": "8"
    },
-   "solution": "TELEGRAM"
+   "solution": "TELEGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Message",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 8,
+       "note": "the answer is made from these letters, rebuilt into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Great Mel",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A note sent by somebody called Mel the Great.",
+     "definitionFit": "A telegram is a message sent by telegraph wire."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +276,33 @@
     "text": "This is' not a long-drawn note",
     "enumeration": "4"
    },
-   "solution": "MEMO"
+   "solution": "MEMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is' not a long-drawn note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is' not a long-drawn note",
+       "at": 0,
+       "note": "the word is itself a shortening of a longer Latin term for a written reminder, so it is short in two senses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark about a brief written reminder.",
+     "definitionFit": "A brief office note is the clipped form of memorandum, so it is not drawn out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +316,34 @@
     "text": "\" The hulk alongside came 93\" (Coleridge)",
     "enumeration": "5"
    },
-   "solution": "NAKED"
+   "solution": "NAKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" The hulk alongside came 93\" (Coleridge)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" The hulk alongside came 93\" (Coleridge)",
+       "at": 0,
+       "note": "a quotation with a word missing, from the Rime of the Ancient Mariner, where the ghostly ship is bare of rigging"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Coleridge with one word left out.",
+     "walkthrough": "The '93' is a misreading of the printed blank; the line in the Ancient Mariner runs 'The ___ hulk alongside came'.",
+     "definitionFit": "Coleridge's line describes the ghost ship's bare, stripped hull, using an adjective meaning unclothed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +357,36 @@
     "text": "Such stretches are not relaxing",
     "enumeration": "9"
    },
-   "solution": "SENTENCES"
+   "solution": "SENTENCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such stretches are not relaxing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such stretches are not relaxing",
+       "at": 0,
+       "note": "stretches is slang for spells in prison, ordered by a judge, and they are seldom relaxed once passed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning that some exercises are no way to unwind.",
+     "walkthrough": "'Stretches' looks like gym work but is slang for prison terms; a court's terms are rarely relaxed.",
+     "definitionFit": "A judge's punishments are terms in jail, which slang calls stretches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stretches"
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +400,36 @@
     "text": "Bill headed C.O.D.?",
     "enumeration": "7"
    },
-   "solution": "BUFFALO"
+   "solution": "BUFFALO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill headed C.O.D.?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bill headed C.O.D.?",
+       "at": 0,
+       "note": "the frontiersman William Cody was known by a nickname placed before Bill, so that word heads the Bill whose surname begins C-O-D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invoice marked cash on delivery.",
+     "walkthrough": "C.O.D. looks like cash on delivery, but it begins the surname Cody, the showman whose nickname precedes 'Bill'.",
+     "definitionFit": "William Cody, the Wild West showman, was nicknamed after the bison he hunted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "C.O.D."
+    }
+   }
   },
   {
    "number": 10,
@@ -170,7 +443,42 @@
     "text": "Goldsmith's family en masse",
     "enumeration": "7"
    },
-   "solution": "LUMPKIN"
+   "solution": "LUMPKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goldsmith's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "en masse",
+       "at": 19,
+       "gives": "LUMP",
+       "note": "in the lump means all together, en masse"
+      },
+      {
+       "words": "family",
+       "at": 12,
+       "gives": "KIN",
+       "note": "kin means family or relatives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jeweller's whole family turning up together.",
+     "walkthrough": "The Goldsmith is Oliver Goldsmith, author of She Stoops to Conquer, whose Tony Lumpkin is a famous comic character.",
+     "definitionFit": "Tony Lumpkin is the prankster squire in the comedy She Stoops to Conquer by Oliver Goldsmith."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Goldsmith's"
+    }
+   }
   },
   {
    "number": 11,
@@ -184,7 +492,11 @@
     "text": "Tracery which mustn't be attempted",
     "enumeration": "4"
    },
-   "solution": "RACE"
+   "solution": "RACE",
+   "annotationWithheld": {
+    "why": "Clue held as 'Tracery which mustn't be attempted': the wordplay takes TRY (attempted) out of TRACERY, but no clue word is left to define the answer.",
+    "clue": "Tracery which mustn't be attempted"
+   }
   },
   {
    "number": 12,
@@ -198,7 +510,35 @@
     "text": "But the Chinese porcelain wasn't niggardly",
     "enumeration": "5"
    },
-   "solution": "MINGY"
+   "solution": "MINGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But the Chinese porcelain wasn't niggardly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But the Chinese porcelain wasn't niggardly",
+       "at": 0,
+       "note": "the porcelain is named after a Chinese dynasty, and adding one letter to that dynasty gives a word meaning mean"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark that fine Chinese porcelain was generous, not cheap.",
+     "walkthrough": "Ming porcelain was lavish, though its name plus Y is a British slang word for stingy.",
+     "definitionFit": "Mingy is British slang for stingy or mean, one letter longer than the Chinese dynasty's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -212,7 +552,43 @@
     "text": "Sounds like the tool to help put on a bit",
     "enumeration": "4"
    },
-   "solution": "ADZE"
+   "solution": "ADZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tool",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ADZE",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 0,
+       "note": "the words are judged by how they sound when spoken, not how they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "put on a bit",
+       "at": 29,
+       "gives": "ADDS",
+       "note": "to put a bit on is to add it, so one who puts on a bit adds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on fixing a drill bit with a tool.",
+     "definitionFit": "An adze is a woodworking tool with an arched blade set at right angles to the handle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 14,
@@ -226,7 +602,35 @@
     "text": "It isn't always pursued on a horse",
     "enumeration": "5"
    },
-   "solution": "HOBBY"
+   "solution": "HOBBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It isn't always pursued on a horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It isn't always pursued on a horse",
+       "at": 0,
+       "note": "a pastime is often called a horse of its own kind, the child's toy steed, yet a pastime need not involve riding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark that hunting is not always done in the saddle.",
+     "walkthrough": "A favourite topic is a 'hobby-horse', but the pastime itself is pursued without one.",
+     "definitionFit": "A pastime is pursued for pleasure, and the phrase hobby-horse ties it to a toy horse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -240,7 +644,33 @@
     "text": "\"A wet -— and a flowing sea \" (Cunningham)",
     "enumeration": "5"
    },
-   "solution": "SHEET"
+   "solution": "SHEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"A wet -— and a flowing sea \" (Cunningham)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"A wet -— and a flowing sea \" (Cunningham)",
+       "at": 0,
+       "note": "a quotation with a word missing, from Allan Cunningham's sea song, where the missing word is a sail soaked with spray"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of a sea song with one word left out.",
+     "definitionFit": "In Cunningham's song the word is a sail, the sailing sense of a canvas spread to the wind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -254,7 +684,36 @@
     "text": "Tutti-frutti without the frutti",
     "enumeration": "6"
    },
-   "solution": "UNISON"
+   "solution": "UNISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tutti-frutti without the frutti",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tutti-frutti without the frutti",
+       "at": 0,
+       "note": "tutti alone is the musical direction for all players together, sounding as one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ice cream with all the fruit taken out.",
+     "walkthrough": "In a score, 'tutti' tells the whole orchestra to play together.",
+     "definitionFit": "Tutti instructs every performer to play together, which is playing as one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tutti-frutti"
+    }
+   }
   },
   {
    "number": 16,
@@ -268,7 +727,36 @@
     "text": "The state of the neglected bowler ?",
     "enumeration": "9"
    },
-   "solution": "UNBRUSHED"
+   "solution": "UNBRUSHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The state of the neglected bowler ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The state of the neglected bowler ?",
+       "at": 0,
+       "note": "the bowler is a felt hat, which when neglected has not been cleaned with a brush"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer left out of the side and feeling neglected.",
+     "walkthrough": "The bowler looks like a cricketer but is a hard felt hat.",
+     "definitionFit": "A felt hat left uncared for has not been brushed clean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bowler"
+    }
+   }
   },
   {
    "number": 17,
@@ -282,7 +770,60 @@
     "text": "It's touching to give Dad most of the credit",
     "enumeration": "8"
    },
-   "solution": "PATHETIC"
+   "solution": "PATHETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "touching",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dad",
+       "at": 22,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      },
+      {
+       "words": "the",
+       "at": 34
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 26,
+         "note": "most of a word is all but its last letter, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "credit",
+         "at": 38,
+         "gives": "TICK",
+         "note": "on tick means on credit, so tick is credit"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child giving father most of the praise is moving.",
+     "definitionFit": "Touching and pathetic both describe what moves one to pity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "credit"
+    }
+   }
   },
   {
    "number": 18,
@@ -296,7 +837,42 @@
     "text": "Clothes that fit a French author to a \"+\"",
     "enumeration": "9"
    },
-   "solution": "TROUSSEAU"
+   "solution": "TROUSSEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clothes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "t",
+       "at": 8,
+       "gives": "T",
+       "note": "taken as written"
+      },
+      {
+       "words": "French author",
+       "at": 19,
+       "gives": "ROUSSEAU",
+       "note": "Jean-Jacques Rousseau was a French author and philosopher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clothes that suit a French writer perfectly, to a T.",
+     "walkthrough": "'Fit to a T' is an idiom for fitting perfectly; here the author is joined to a T.",
+     "definitionFit": "A bride's outfit of clothes and linen gathered for the marriage is a trousseau."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
+   }
   },
   {
    "number": 19,
@@ -310,7 +886,41 @@
     "text": "Study the enterprise in 1066",
     "enumeration": "8"
    },
-   "solution": "CONQUEST"
+   "solution": "CONQUEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1066",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is to study or learn by heart"
+      },
+      {
+       "words": "enterprise",
+       "at": 10,
+       "gives": "QUEST",
+       "note": "a quest is a bold undertaking or venture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A history lesson on the great venture of 1066.",
+     "walkthrough": "1066 stands for the Norman invasion of England.",
+     "definitionFit": "The year 1066 is remembered for the Norman invasion of England by William."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 20,
@@ -330,7 +940,35 @@
      }
     ]
    },
-   "solution": "BANKBOOK"
+   "solution": "BANKBOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This doesn't contain a history of riparians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This doesn't contain a history of riparians",
+       "at": 0,
+       "note": "riparians live on river edges, so a volume about them might seem to be named after those edges, yet this volume holds only account records"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark about a book that ignores riverside dwellers.",
+     "walkthrough": "Riparians are riverbank dwellers; the book with 'bank' in its name records a savings account, not riverside life.",
+     "definitionFit": "A passbook records deposits and withdrawals at a financial institution."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -344,7 +982,33 @@
     "text": "Auctioned males",
     "enumeration": "6"
    },
-   "solution": "HELOTS"
+   "solution": "HELOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Auctioned males",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Auctioned males",
+       "at": 0,
+       "note": "split, a pronoun for a man and the batches goods are sold in at auction; whole, the Spartan serfs"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The helots of ancient Sparta were serfs, men owned and bound to the land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -358,7 +1022,34 @@
     "text": "An attractive little hollow",
     "enumeration": "6"
    },
-   "solution": "DIMPLE"
+   "solution": "DIMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An attractive little hollow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An attractive little hollow",
+       "at": 0,
+       "note": "a small dent in the cheek or chin, thought charming when someone smiles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pretty small valley in the countryside.",
+     "definitionFit": "A small dent in the cheek is often considered charming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "hollow"
+    }
+   }
   },
   {
    "number": 23,
@@ -372,7 +1063,40 @@
     "text": "A dual sort of estate",
     "enumeration": "4"
    },
-   "solution": "UDAL"
+   "solution": "UDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "estate",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 7,
+       "note": "to sort letters is to put them in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dual",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Describing a property held two ways.",
+     "walkthrough": "Udal is freehold tenure in Orkney and Shetland.",
+     "definitionFit": "Udal land is held outright under old Norse law in Orkney and Shetland, a form of property."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -386,7 +1110,32 @@
     "text": "Kindly permit",
     "enumeration": "5"
    },
-   "solution": "ALLOW"
+   "solution": "ALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kindly permit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kindly permit",
+       "at": 0,
+       "note": "a polite request to be given leave, as in 'please let me'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To permit is to let something happen, and a polite request opens 'kindly' or 'please'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -400,7 +1149,41 @@
     "text": "What for this marine creature ? A shilling to the pound!",
     "enumeration": "5"
    },
-   "solution": "SQUID"
+   "solution": "SQUID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this marine creature",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A shilling",
+       "at": 32,
+       "gives": "S",
+       "note": "S was the abbreviation for a shilling in old British money"
+      },
+      {
+       "words": "the pound",
+       "at": 46,
+       "gives": "QUID",
+       "note": "quid is British slang for a pound sterling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asking what a sea creature costs, at a shilling in the pound.",
+     "walkthrough": "Before 1971 Britain had twenty shillings to the pound; here S is set before QUID.",
+     "definitionFit": "The squid is a ten-armed sea mollusc related to the octopus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -414,7 +1197,34 @@
     "text": "One part of a gigantic ascent",
     "enumeration": "4"
    },
-   "solution": "OSSA"
+   "solution": "OSSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One part of a gigantic ascent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One part of a gigantic ascent",
+       "at": 0,
+       "note": "in Greek myth giants piled one mountain on another, Pelion on top, to climb up to heaven"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stage of a massive climb.",
+     "walkthrough": "The giants piled Pelion on this Greek mountain to scale Olympus.",
+     "definitionFit": "Ossa is the Greek mountain the giants used as a step in their attempt on heaven."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 27,
@@ -428,7 +1238,11 @@
     "text": "Sounds like the past of 24",
     "enumeration": "5"
    },
-   "solution": "ALOUD"
+   "solution": "ALOUD",
+   "annotationWithheld": {
+    "why": "Clue held as 'Sounds like the past of 24': the homophone of ALLOWED is clear, but no clue word is left to define the answer.",
+    "clue": "Sounds like the past of 24"
+   }
   },
   {
    "number": 28,
@@ -442,7 +1256,36 @@
     "text": "To. which coppers are regularly assigned",
     "enumeration": "4"
    },
-   "solution": "BEAT"
+   "solution": "BEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To. which coppers are regularly assigned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To. which coppers are regularly assigned",
+       "at": 0,
+       "note": "coppers are police officers, each given a regular round to patrol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Copper coins handed out on a regular basis.",
+     "walkthrough": "'Coppers' are police, not coins; a constable's patrol route is his round.",
+     "definitionFit": "A police officer's assigned patrol area is called a round of duty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "coppers"
+    }
+   }
   },
   {
    "number": 29,
@@ -456,7 +1299,35 @@
     "text": "The irate are sometimes asked to keep theirs on",
     "enumeration": "4"
    },
-   "solution": "HAIR"
+   "solution": "HAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The irate are sometimes asked to keep theirs on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The irate are sometimes asked to keep theirs on",
+       "at": 0,
+       "note": "an idiom told to an angry person, urging calm by keeping what grows on the scalp in place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Calming down angry people.",
+     "walkthrough": "'Keep your hair on' is British slang for 'calm down'.",
+     "definitionFit": "The British idiom urges calm by telling someone to keep their locks on their head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 30,
@@ -470,7 +1341,35 @@
     "text": "It's worse than purgatory to start Greek",
     "enumeration": "7"
    },
-   "solution": "HELLENE"
+   "solution": "HELLENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's worse than purgatory to start Greek",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's worse than purgatory to start Greek",
+       "at": 0,
+       "note": "the place worse than purgatory, the infernal pit, makes the first four letters of a word for a Greek"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolboy's moan that starting Greek lessons is torment.",
+     "walkthrough": "The surface reads as a pupil's complaint; the answer begins with HELL, the place beyond purgatory.",
+     "definitionFit": "A Hellene is a native of Greece, from Hellas, the Greek name for the country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 31,
@@ -481,10 +1380,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "It takes an able top to produce this pleasing medicine",
+    "text": "It takes an able cop to produce this pleasing medicine",
     "enumeration": "7"
    },
-   "solution": "PLACEBO"
+   "solution": "PLACEBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this pleasing medicine",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to produce",
+       "at": 21,
+       "note": "producing something out of these letters means rebuilding them into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "able",
+       "at": 12
+      },
+      {
+       "words": "cop",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only a skilled policeman could make this soothing remedy.",
+     "walkthrough": "Placebo is Latin for 'I shall please', hence 'pleasing medicine'.",
+     "definitionFit": "A dummy pill given to humour a patient takes its name from the Latin for 'I shall please'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 32,
@@ -512,7 +1448,35 @@
      }
     ]
    },
-   "solution": "DOWNTOTHEGROUND"
+   "solution": "DOWNTOTHEGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such would not seem the best fit for plus fours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such would not seem the best fit for plus fours",
+       "at": 0,
+       "note": "plus fours are baggy golf breeches ending below the knee, so a perfect fit described as reaching the earth does not suit them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer wondering what fit suits baggy breeches.",
+     "walkthrough": "'Suits me down to the ground' means suits perfectly; plus fours, golfing knickerbockers, stop short of the ground.",
+     "definitionFit": "The idiom means completely or perfectly, as in a thing that fits one exactly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
