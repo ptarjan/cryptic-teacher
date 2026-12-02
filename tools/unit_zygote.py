@@ -76,6 +76,15 @@ def unit_process(req, sock):
         import traceback
         traceback.print_exc()
     finally:
+        # os._exit skips atexit, so the unit's yield tally (edition_queue.watch_yield's YieldTee.save) is left
+        # here: without it the queue never learnt what a zygote-forked unit wrote (12-02: BandYield and
+        # ClassYield saw 3 reads in 12 h, so the fix share and fix-reason demotion never acted).
+        save = getattr(sys.stderr, "save", None)
+        if callable(save):
+            try:
+                save()
+            except Exception:
+                pass
         for f in (sys.stdout, sys.stderr):
             try:
                 f.flush()

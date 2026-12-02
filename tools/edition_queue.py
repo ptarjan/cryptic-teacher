@@ -2202,6 +2202,14 @@ class BandYield:
         if secs is not None:
             CLASS_YIELD.note(unit, max(got.get("filed", 0) or 0, got.get("whole") or 0), secs)
 
+    def dropped(self, pid):
+        """Remove what the unit `pid` left (YieldTee.save) when its end is not taken as a yield (deferred,
+        failed): unread, they piled up in yield_dir() (3,284 by 12-02)."""
+        try:
+            (yield_dir() / f"{pid}.json").unlink()
+        except OSError:
+            pass
+
 
 def reason_yield_path():
     return Path(os.environ.get("HOME") or "/tmp") / ".cache" / "corpus_queue" / "reason_yield.json"
@@ -4724,6 +4732,12 @@ class _Children:
                     else "deferred: VLM spool full" if rc == EXITS["vlm"] and full_end else "deferred (the VLM is down)"}.get(rc, f"failed (rc={rc})")
             if rc == 0 and unit["kind"] in ("scan", "read"):
                 BANDS.reaped(unit, pid, time.monotonic() - t0)
+            elif unit["kind"] in ("scan", "read"):
+                BANDS.dropped(pid)
+                if (unit["kind"] == "read" and not media_retry
+                        and rc not in (EXITS["deferred"], EXITS["lost"], EXITS["vlm"], EXITS["media"])):
+                    # A failed or killed read spent its unit time and wrote nothing: its class pays for it.
+                    CLASS_YIELD.note(unit, 0, time.monotonic() - t0)
             if unit["kind"] == "fetch":
                 self.fetch_ended(unit, rc)
             self.outcomes[what.split(" ")[0]] = self.outcomes.get(what.split(" ")[0], 0) + 1
@@ -4745,6 +4759,10 @@ class _Children:
                 self.finished[key_of(unit)] = time.monotonic()
                 for k in batch_mate_keys(unit):
                     self.finished[k] = self.finished[key_of(unit)]
+                if unit["kind"] in ("scan", "read"):
+                    # Its exit code is not ours to read; its yield tally (if it left one) is, so units handed
+                    # over at a reload (most long reads) count for their band, reason and class too.
+                    BANDS.reaped(unit, pid, time.monotonic() - t0)
                 log(f"end {unit['kind']} {unit['rel']}: ended (taken over) in {time.monotonic() - t0:.0f}s")
 
     def limit_of(self, unit):
