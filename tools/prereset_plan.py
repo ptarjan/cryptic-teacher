@@ -2878,16 +2878,30 @@ def plan_state_path(index_path):
     return Path(tempfile.gettempdir()) / f"ct-plan-rows-{key}.json"
 
 
-def changed_since(tree, old_head):
+def changed_since(tree, old_head, gone=None):
     """Puzzle files git says changed between old_head and HEAD, as paths; None
     when git cannot say. The burn commits every puzzle it touches, and a sync
     brings the others' in as commits, so this is the incremental feed for
-    fresh_rows: no walk of the corpus."""
-    out = _git(tree, "diff", "--name-only", "-z", "--relative", f"{old_head}..HEAD", "--", ".")
-    if out is None:
+    fresh_rows: no walk of the corpus. A list passed as gone is filled with the
+    ids of puzzle files deleted or renamed away (db3444b2d4 times-18148 ->
+    times-18149) that no file in the tree carries any more."""
+    def names(*flags):
+        out = _git(tree, "diff", "--name-only", "--no-renames", *flags, "-z", "--relative",
+                   f"{old_head}..HEAD", "--", ".")
+        if out is None:
+            return None
+        return [n for n in out.decode("utf-8", "replace").split("\0") if PUZZLE_NAME.search(n)]
+    changed = names()
+    if changed is None:
         return None
-    names = [n for n in out.decode("utf-8", "replace").split("\0") if PUZZLE_NAME.search(n)]
-    return [Path(tree) / n for n in names if (Path(tree) / n).exists()]
+    kept = [Path(tree) / n for n in changed if (Path(tree) / n).exists()]
+    if gone is not None:
+        for n in names("--diff-filter=D") or []:
+            if not (Path(tree) / n).exists():
+                gone.append(Path(n).stem)
+        alive = {f.stem for f in kept}
+        gone[:] = [i for i in gone if i not in alive]
+    return kept
 
 
 CHUNK = 2000  # puzzles per cached_map call, to bound its memory
@@ -2916,6 +2930,11 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None):
         return rows
     known = {r["id"] for r in rows}
     saved_rows, state, walked_at = {}, None, time.time()
+    # Ids whose puzzle file is gone (deleted or renamed): dropped from the rows,
+    # and kept in the plan state so incremental re-plans keep them out until the
+    # next full walk. A stale index row for one was queued, launched and failed
+    # "no puzzle times-18148" as an alert.
+    gone, new_gone = set(), False
     if files is None:
         # Incremental: the rows read at the last re-plan, and the commit they
         # were read at. Only what git says changed since is read again; the
@@ -2928,23 +2947,31 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None):
         try:
             saved = json.loads(state.read_text(encoding="utf-8"))
             if (saved["built"] == built and head and time.time() - saved["walked_at"] < FULL_WALK_SECS):
-                stale = changed_since(tree, saved["head"])
+                dropped = []
+                stale = changed_since(tree, saved["head"], dropped)
                 if stale is not None:
                     saved_rows, walked_at = saved["rows"], saved["walked_at"]
+                    gone = set(saved.get("dropped", ())) | set(dropped)
+                    new_gone = bool(dropped)
         except (OSError, ValueError, KeyError, TypeError):
             pass
         if stale is None:
-            stale = [Path(path) for stem, path, mtime in corpus_mtimes(tree)
+            walk = corpus_mtimes(tree)
+            stale = [Path(path) for stem, path, mtime in walk
                      if stem not in known or mtime > built]
+            gone = known - {stem for stem, path, mtime in walk}
+            new_gone = bool(gone)
     else:
         stale = []
+        gone = known - {Path(f).stem for f in files}
         for f in files:
             try:
                 if Path(f).stem not in known or Path(f).stat().st_mtime > built:
                     stale.append(f)
             except OSError:
                 continue
-    if not stale and not saved_rows:
+    gone -= {Path(f).stem for f in stale}  # re-filed or moved under the same id: back
+    if not stale and not saved_rows and not gone:
         return rows
     if not stale:
         fresh = []
@@ -2961,17 +2988,17 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None):
                 if not series.unlisted(r["series"])]
     else:
         fresh = [row_of(f) for f in stale]
-    by_id = dict(saved_rows)
+    by_id = {i: r for i, r in saved_rows.items() if i not in gone}
     by_id.update({r["id"]: r for r in fresh if not series.unlisted(r["series"])})
-    if state is not None and (stale or not saved_rows) and head:
+    if state is not None and (stale or not saved_rows or new_gone) and head:
         try:
             tmp = state.with_name(state.name + f".{os.getpid()}")
             tmp.write_text(json.dumps({"built": built, "head": head, "walked_at": walked_at,
-                                       "rows": by_id}), encoding="utf-8")
+                                       "rows": by_id, "dropped": sorted(gone)}), encoding="utf-8")
             os.replace(tmp, state)
         except OSError:
             pass
-    out = [by_id.pop(r["id"], r) for r in rows]
+    out = [by_id.pop(r["id"], r) for r in rows if r["id"] not in gone]
     return out + list(by_id.values())
 
 
@@ -3000,6 +3027,10 @@ def fresh_self_test():
         if [(r["id"], r["annotated"]) for r in got] != want or sorted(reread) != ["quiptic-72", "sundaytough-2"]:
             print(f"FAIL fresh_rows: {[(r['id'], r['annotated']) for r in got]}, re-read {reread} "
                   f"(want {want}, re-read the two newer than the index)", file=sys.stderr)
+            bad += 1
+        got = fresh_rows(rows, index, [old, added], row_of)
+        if "quiptic-72" in [r["id"] for r in got]:
+            print("FAIL fresh_rows kept a row whose puzzle file is gone", file=sys.stderr)
             bad += 1
         if fresh_rows(rows, d / "missing.json", [old, new, added], row_of) is not rows:
             print("FAIL fresh_rows without an index should return the rows as they are", file=sys.stderr)
@@ -3054,6 +3085,17 @@ def incremental_self_test():
             walks.clear(), reread.clear()
             got = fresh_rows(rows, index, None, row_of, state)
             after = (len(walks), sorted(reread), [r["id"] for r in got if r["annotated"]])
+            (tree / "quiptic" / "2001" / "quiptic-73.json").unlink()
+            git(d, "commit", "-q", "-am", "rename 73 away")
+            walks.clear(), reread.clear()
+            got = fresh_rows(rows, index, None, row_of, state)
+            ids = [r["id"] for r in got]
+            git(d, "commit", "-q", "--allow-empty", "-m", "later")
+            got2 = fresh_rows(rows, index, None, row_of, state)
+            if "quiptic-73" in ids or "quiptic-73" in [r["id"] for r in got2] or walks:
+                print(f"FAIL incremental fresh_rows kept a deleted file's row: {ids} "
+                      f"{[r['id'] for r in got2]} walks {walks}", file=sys.stderr)
+                bad += 1
         finally:
             globals()["corpus_mtimes"] = real_walk
     want = [(1, ["quiptic-71", "quiptic-72", "quiptic-73"]), (0, [], 3),

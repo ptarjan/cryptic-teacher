@@ -707,7 +707,10 @@ pool_what() {
 }
 
 pool_launch() {
-  local id="$1" prompt wait_us fill=""
+  local id="$1" prompt wait_us fill="" pfile
+  # A queued id whose file is gone from this tree (renamed or unfiled since the plan was read): no run, no alert.
+  pfile=$(python3 tools/puzzle_paths.py "$id" 2>/dev/null)
+  [ -f "$pfile" ] || { echo "  [$id] no puzzle file in this tree (renamed or unfiled), skipped"; return 1; }
   # A clue list no grid can hold is recorded, not solved (worker_implausible);
   # a conversation already under way is left to finish.
   [ "$WAVE_WHAT" = Annotate ] && [ ! -s "$RUNS/$id.sid" ] && [ "$DRY_RUN" != 1 ] &&
@@ -748,7 +751,7 @@ pool_launch() {
     fill="$RUNS/$id.fill"
   fi
   prompt="${POOL_TMPL//@RULE@/$(bag_rule "$id")}"
-  prompt="${prompt//@PATH@/$(python3 tools/puzzle_paths.py "$id")}"
+  prompt="${prompt//@PATH@/$pfile}"
   prompt="${prompt//@/$id}"
   [ -s "$RUNS/$id.bag" ] && prompt=$(bag_prompt "$RUNS/$id.bag" "$id")
   # The run leaves its status in a file too, for a shell that re-execed while
