@@ -97,6 +97,18 @@ mis[0]["annotation"]["hiddenLetter"]["at"] = 1
 check("misprint at the wrong offset", True, hm.letter_problems(seen(mis[0]), mis[0]))
 mis[0]["annotation"]["hiddenLetter"] = {"kind": "extra", "letter": "X", "at": 1}
 check("extra takes no offset", True, hm.letter_problems(seen(mis[0]), mis[0]))
+# A whole-name surplus (genius-211: ETA, a Greek letter): the extra element is
+# several letters, read as one unit by a message.
+whole = entry(2, "down", "Tome hat", "TOME",
+              {"op": "deletion", "parts": [{"words": "Tome", "gives": "TOMEETA"}, {"gives": "ETA"}]},
+              {"kind": "extra", "letter": "ETA"})
+check("whole-name extra element", False, hm.letter_problems(seen(whole), whole))
+off = copy.deepcopy(whole); off["annotation"]["hiddenLetter"]["letter"] = "PI"
+check("whole-name extra the blocks do not add", True, hm.letter_problems(seen(off), off))
+om = copy.deepcopy(whole); om["annotation"]["hiddenLetter"]["kind"] = "omitted"
+check("only an extra element may be several letters", True, hm.letter_problems(seen(om), om))
+check("whole-name element read by a message", False, problems(puzzle(
+    [whole], [{"text": "ETA", "kind": "extra", "order": "clues"}], preamble="Each clue has a surplus element. In order, these spell a word.")))
 # Letters Latent (genius-263): a letter dropped wherever it occurs is supplied
 # once per occurrence, each in its own leaf with no clue words.
 latent = entry(5, "across", "Gamma ian scholar", "GRAMMARIAN",

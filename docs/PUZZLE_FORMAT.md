@@ -402,7 +402,9 @@ tree.
   describes: `{"kind": "extra" | "omitted" | "misprint" | "clue", "letter"}`,
   plus `printed` and `at` for a misprint (the wrong letter the clue prints and
   its code-point offset in `clue.text`; `letter` is the correct one) and `at`
-  for a letter read off the clue. An extra letter is in the blocks and not the
+  for a letter read off the clue. An `extra` `letter` may be several letters when the
+  preamble's surplus is a whole name (ETA, a Greek letter): the blocks then hold
+  exactly those letters beyond the answer's, and a message reads the name whole. An extra letter is in the blocks and not the
   answer; an omitted one is in the answer and not the blocks, or supplied by a
   block with no `clueFragment`. The puzzle's `messages` lists each phrase the
   letters spell: `{"text": "SUM TO FINAL", "kind": "omitted", "direction":

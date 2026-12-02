@@ -1388,15 +1388,20 @@
         && (!m.direction || e.direction === m.direction)
         && (hiddenLetterOf(e) || {}).kind === m.kind);
       const letterOf = (e) => (m.printed ? hiddenLetterOf(e).printed : hiddenLetterOf(e).letter);
+      // A giver's letter may be a whole name (ETA): it fills one slot per letter.
+      const cells = (e) => [...(letterOf(e) || "")];
       const solved = givers.filter(isEntrySolved);
       // Unordered letters fill left to right as they come; ordered ones take
       // their own clue's place.
-      const queue = m.order === "unordered" ? solved.map(letterOf) : null;
+      const queue = m.order === "unordered" ? solved.flatMap(cells) : null;
+      const ordered = queue ? null : givers.flatMap((e) => {
+        const cs = cells(e);
+        return isEntrySolved(e) ? cs : cs.map(() => "");
+      });
       let i = 0;
       const slots = [...m.text].map((ch) => {
         if (!/[A-Z]/.test(ch)) return `<span class="hm-gap">${esc(ch)}</span>`;
-        const e = givers[i++];
-        const got = queue ? queue.shift() : (e && isEntrySolved(e) ? letterOf(e) : "");
+        const got = queue ? queue.shift() : ordered[i++];
         return got ? `<span class="hm-letter">${esc(got)}</span>` : `<span class="hm-slot"></span>`;
       }).join("");
       return `<span class="hm-row">${slots}</span>`;

@@ -73,6 +73,20 @@ def letter_problems(ann, entry):
             out.append(f"hiddenLetter {kind} needs `{key}`")
     if out:
         return out
+    if len(letter) > 1:
+        # A whole element (a Greek letter name such as ETA): only an extra one, the
+        # surplus the blocks hold beyond the answer's letters, read as one unit.
+        if kind != "extra":
+            return [f"hiddenLetter {kind} {letter}: only an `extra` element may be more "
+                    f"than one letter"]
+        blocks = collections.Counter(letters("".join(
+            b.get("gives") or "" for b in ann.get("blocks") or [])))
+        base = collections.Counter(base_letters(ann, entry))
+        if blocks - base != collections.Counter(letter) or base - blocks:
+            out.append(f"hiddenLetter extra {letter}: the blocks give "
+                       f"{''.join(sorted(blocks.elements()))} and the answer is "
+                       f"{base_letters(ann, entry)}, so the surplus is not exactly {letter}")
+        return out
     if kind in ("extra", "omitted"):
         got = entry_letter(ann, entry)
         if got is None or got[:2] != (kind, letter):

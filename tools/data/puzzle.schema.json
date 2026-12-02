@@ -910,9 +910,9 @@
        "$ref": "#/$defs/hiddenLetterKind"
       },
       "letter": {
-       "description": "The letter the device yields, A-Z: the extra or omitted letter, a misprint's correct letter, or the clue letter.",
+       "description": "The letter the device yields, A-Z: the extra or omitted letter, a misprint's correct letter, or the clue letter. Only an `extra` element may be several letters, when the preamble's surplus is a whole name (a Greek letter such as ETA): the blocks then hold exactly those letters beyond the answer's, and a message reads them as one run.",
        "type": "string",
-       "pattern": "^[A-Z]$"
+       "pattern": "^[A-Z]+$"
       },
       "printed": {
        "description": "Misprint only: the wrong letter the clue prints at `at`.",
