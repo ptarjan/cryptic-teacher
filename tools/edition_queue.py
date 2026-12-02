@@ -415,6 +415,28 @@ def shed_ledgers():
         pass
 
 
+def shed_parent(freeze=False):
+    """In the queue's parent around a plan fork: drop dir_cache's folded ledger accs (_READ: one acc per
+    ledger per brief-pool thread, ~360 MB resident, refolded from the kept folds by the next brief or read)
+    and the sister-row memos, trim the heap, and with `freeze` gc.freeze() so the plan child's collections
+    do not touch the inherited heap's pages (its copy-on-write copy stays shared). CT_PARENT_SHED=0 keeps all."""
+    if _PLAN_CHILD[0] or os.environ.get("CT_PARENT_SHED", "1") in ("", "0"):
+        return
+    import gc
+    dir_cache._READ.clear()
+    m = sys.modules.get("file_archive_org_puzzles")
+    for name in ("_SISTER_ROWS", "_SISTER_LINKS", "_LINKED", "_SISTER_DIRS", "_PAPER_OF"):
+        memo = getattr(m, name, None)
+        if isinstance(memo, dict):
+            memo.clear()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):
+        pass
+    if freeze:
+        gc.freeze()
+
+
 def run_unit(unit, cache, puzzles, reread):
     """In the unit's process: its outcome (EXITS). A scan's desktop
     sessions run above the reads' (ocr_remote.PRIORITIES): a read waits on
@@ -900,6 +922,7 @@ def plan_forked(papers, cache=fa.CACHE, reread=None, out=None):
     if not plan_fork.enabled():
         return plan(papers, cache, reread, out)
     notes = [] if out is not None else None
+    shed_parent(freeze=True)
 
     def work():
         _PLAN_CHILD[0] = True
@@ -927,6 +950,7 @@ def plan_forked(papers, cache=fa.CACHE, reread=None, out=None):
         log(f"plan fork failed ({got}); planned in this process")
         return plan(papers, cache, reread, out)
     made, notes, dirs, saved = got
+    shed_parent()
     fa._PLANNED_DIRS.update(dirs)
     _DIR_SAVED[0] = max(_DIR_SAVED[0], saved)
     if out is not None:
