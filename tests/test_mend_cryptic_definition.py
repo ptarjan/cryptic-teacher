@@ -54,4 +54,14 @@ for note, ans, want in [
         ("a kneading of dough", "KNEE", None)]:
     check(f"blank_note_words {ans}: {note[:30]!r}", M.blank_note_words(note, ans) == want)
 
+# a run across a word join blanks each word it touches
+for note, ans, before, want in [
+        ("an old English cloth measure, the ell, is 45 inches, and adding a gives a girl's name, so a woman so named might have 'an ell' as a measurement",
+         "ELLA", "Is 45 one of her vital statistics ?",
+         "an old English cloth measure, the ell, is 45 inches, and adding a gives a girl's name, so a woman so named might have 'an ... ... a measurement"),
+        ("the heroine of the Belgian playwright's drama, said as 'the me' by some critics", "THEME", "Subject",
+         "the heroine of the Belgian playwright's drama, said as ... ... by some critics"),
+        ("a stretch of open land is a place for the field", "RANGE", "x", None)]:
+    check(f"join blank {ans}", M.blank_note_words(note, ans, before) == want)
+
 raise SystemExit(1 if fails else 0)

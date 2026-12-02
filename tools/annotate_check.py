@@ -1302,7 +1302,7 @@ def mend_cryptic_definition_notes(path, pending):
                 " / ".join(definitions.texts(seen))):
             continue
         for key, note in list(a["notes"].items()):
-            new = mend_cryptic_definition.blank_note_words(note, ans)
+            new = mend_cryptic_definition.blank_note_words(note, ans, before=key)
             if new:
                 a["notes"][key] = new
                 changed.append(eid)
