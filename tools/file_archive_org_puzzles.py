@@ -1621,6 +1621,7 @@ def across_left(img, grid, title, paper, cache_path):
 #: fractions is the same value (pixel rounding aside) and moves the Gale Telegraph's scan key for nothing; KEPT.
 HEAD_BAND, HEAD_DOWN, HEAD_PAD, HEAD_GAP, HEAD_WIDTH, HEAD_SPAN = 200, 700, 25, 250, 380, 2000
 HEAD_DEPTH, HEAD_PART = 1250, 300
+HEAD_EDGE = 4  # px at SCAN_WIDTH left of the middle column's ink kept clear of the ACROSS column's last letter
 
 
 class HeadedLeft(tuple):
@@ -1657,6 +1658,12 @@ def heading_sides(img, grid, title, key, paper):
     # The puzzle's own grid stands in the middle column, between the two lists (the scan took the Quick
     # crossword's, far under the title, for it).
     lo, hi = int(a[0] + HEAD_GAP * k), int(d[0] - 0.5 * HEAD_PAD * k)
+    # HEAD_EDGE: the ACROSS column's own lines (as read: those opening within HEAD_PAD of the heading's left) end where the
+    # middle column starts. A column wider than HEAD_GAP (2000-12-23: lines 243-686, grid from 725) put `lo` inside its text, the
+    # clipped lines joined the grid's ink and the grid was refused; `lo` is the column's measured right edge when that is further.
+    edge = [w[2] for w in words if abs(w[0] - a[0]) <= HEAD_PAD * k and w[1] > a[1] and w[2] < d[0]]
+    if edge and max(edge) + HEAD_EDGE * k + HEAD_PART * k < hi:
+        lo = max(lo, int(max(edge) + HEAD_EDGE * k))
     band = img.crop((lo, top, hi, min(img.height, int(top + HEAD_DEPTH * k))))
     # The grid's ink may break into two pieces (the black blocks joined to one side of it); a piece is at least
     # HEAD_PART wide and tall, and the pieces' union is the grid.
