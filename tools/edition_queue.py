@@ -2277,10 +2277,13 @@ def fix_quota(fix_rate, new_rate, ceiling):
     return min(ceiling - 1, max(1, int(round(ceiling * share))))
 
 
-def fix_capped(unit, fix_live, quota, reads_wait, first_reads_done):
+def fix_capped(unit, fix_live, quota, reads_wait, first_reads_done, exploring=0):
     """Whether fix reread `unit` waits for the share: never-read reads wait (`reads_wait`), fix rereads
-    already hold `quota` slots, and its reason has had its FIRST_READS (`first_reads_done`)."""
-    return (reads_class(unit) == "fix" and reads_wait and fix_live >= quota and first_reads_done)
+    already hold `quota` slots, and either its reason has had its FIRST_READS (`first_reads_done`) or another
+    reason still on its first reads already runs (`exploring`): a reason's first reads measure it, but
+    together they take one slot past the share, not three per reason (12-02: ~100 fix reasons each with
+    three free reads kept 8 of 8 slots on 0-write Gale Times rereads while never-read pages waited)."""
+    return (reads_class(unit) == "fix" and reads_wait and fix_live >= quota and (first_reads_done or exploring >= 1))
 
 
 class ClassYield:
@@ -5042,6 +5045,8 @@ class _SlotBalancer:
         self.reason_other = {}  # reason -> whether a unit of another reason is queued and untried
         # Fix rereads and never-read reads share the slots by measured writes per unit-hour (fix_quota).
         self.fix_live = sum(1 for _, (v, _at) in self.units_running() if reads_class(v) == "fix")
+        self.fix_exploring = sum(1 for _, (v, _at) in self.units_running()
+                                 if reads_class(v) == "fix" and not CLASS_YIELD.first_reads_done(v))
         self.fix_quota = fix_quota(*CLASS_YIELD.rates(), mem_gate.unit_ceiling())
         self.reads_wait = None
         self.fix_capped_n = 0
@@ -5375,7 +5380,8 @@ class _RankPicker:
                 self.non_times_capped = True
                 continue
             if (reads_class(u) == "fix" and self.fix_live >= self.fix_quota and ukey not in self.fill_keys
-                    and fix_capped(u, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(u))):
+                    and fix_capped(u, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(u),
+                               self.fix_exploring)):
                 self.fix_capped_n += 1  # the fix rereads hold their share of slots by yield; never-read reads start
                 continue
             if self.reserve and ukey not in self.fill_keys and not uslot.startswith("fetch ") and self.ceiling_left <= self.reserve:

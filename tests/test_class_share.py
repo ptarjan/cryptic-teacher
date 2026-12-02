@@ -52,6 +52,7 @@ check("capped", eq.fix_capped(fix, 1, 1, True, True), True)
 check("under quota", eq.fix_capped(fix, 0, 1, True, True), False)
 check("nothing waits", eq.fix_capped(fix, 5, 1, False, True), False)
 check("first reads free", eq.fix_capped(fix, 5, 1, True, False), False)
+check("first reads share one slot", eq.fix_capped(fix, 5, 1, True, False, 1), True)
 check("new never capped", eq.fix_capped(new, 5, 1, True, True), False)
 
 # ClassYield persists and counts first reads per reason.
