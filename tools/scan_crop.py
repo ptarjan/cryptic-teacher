@@ -18,10 +18,15 @@ no longer cached) and exits 1.
 """
 import json
 import sys
+import time
 import downloads
 import file_archive_org_puzzles as filer
 from fetch_puzzle import read_puzzle_file, resolve_puzzle
 
+
+
+#: Seconds a "no verdict filed this id" answer stands (the ledgers grow as the filer runs).
+MISS_TTL = 3600
 
 
 class NoCrop(Exception):
@@ -85,13 +90,27 @@ def crop(pid, cache=None, crops=None):
     except (OSError, ValueError, KeyError, NoCrop):
         d = v = None
     if v is None:
-        d, v = verdict(pid, cache)
-        box, reading = clue_box(d, v["number"], crops)
-        memo.parent.mkdir(parents=True, exist_ok=True)
+        missed = memo.with_suffix(".miss")  # no verdict last time: not looked for again for an hour
         try:
+            if time.time() - missed.stat().st_mtime < MISS_TTL:
+                raise NoCrop(missed.read_text())
+        except OSError:
+            pass
+        try:
+            d, v = verdict(pid, cache)
+        except NoCrop as why:
+            try:
+                memo.parent.mkdir(parents=True, exist_ok=True)
+                missed.write_text(str(why))
+            except OSError:
+                pass
+            raise
+        memo.parent.mkdir(parents=True, exist_ok=True)
+        try:  # kept before the reading is looked for, so a missing reading does not send every rerun back over the ledgers
             memo.write_text(json.dumps({"edition": d.name, "number": v["number"], "leaf": v["leaf"]}))
         except OSError:
             pass
+        box, reading = clue_box(d, v["number"], crops)
     if out.exists() and out.stat().st_mtime >= reading.stat().st_mtime:
         return out
     leaf = d / f"leaf_{v['leaf']:04d}.jpg"
