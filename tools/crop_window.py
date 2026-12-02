@@ -173,7 +173,10 @@ def poor(verdict, image_ok=False):
     the readings, which another clue window rarely changes) alone is not
     poor, so a VLM pass does not re-ask page after page for it."""
     if verdict.get("refused"):
-        return verdict.get("cause") in ("no-reading-parses",)
+        # QUICK_OTHER: a clue list refused as the straightforward (Quickie/Concise) set is the page's other puzzle's
+        # window, not the cryptic's: poor, so the other windows are read for the cryptic's list (kept only if they score).
+        return verdict.get("cause") in ("no-reading-parses",) or \
+            (verdict.get("cause") == "quick-set" and "straightforward (Quickie)" in str(verdict.get("refused")))
     lights = verdict.get("lights") or 0
     if (verdict.get("imageDisagrees") and not image_ok) or not lights:
         return True

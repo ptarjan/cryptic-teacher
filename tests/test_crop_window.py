@@ -72,4 +72,11 @@ lines = [(1200, 20 * i, 1626, 20 * i + 15, "21 One faced with big bill shaking o
 x = cw.cut_edge(cutimg, lines, (1000, 0, 1627, 300))
 assert x is not None and 1640 < x < 1668, x
 assert cw.cut_edge(cutimg, lines[:3], (1000, 0, 1627, 300)) is None
+
+# QUICK_OTHER: a clue list refused as the Quickie set is a poor read (the cryptic's list is in another window); the heading's
+# Concise refusal and a prize-heading refusal are not.
+quick = {"refused": "the clue list is the straightforward (Quickie) set, not the cryptic", "cause": "quick-set"}
+assert cw.poor(quick)
+assert not cw.poor({"refused": "the page's heading is the Concise Crossword's, not the cryptic's", "cause": "quick-set"})
+assert not cw.poor({"refused": "No 432 is not near the 5290", "cause": "number-date-mismatch"})
 print("ok")
