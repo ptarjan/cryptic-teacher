@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,30 @@
     "text": "Chemical substance found in enclosure",
     "enumeration": "8"
    },
-   "solution": "COMPOUND"
+   "solution": "COMPOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chemical substance",
+      "at": 0,
+      "meaning": "a substance formed when two or more elements bond chemically"
+     },
+     {
+      "text": "enclosure",
+      "at": 28,
+      "meaning": "a walled or fenced area, such as one for animals or a prison camp"
+     }
+    ],
+    "explanation": {
+     "surface": "A chemist discovers some substance inside a fenced yard.",
+     "definitionFit": "One word covers both a chemical made of bonded elements and a fenced-in yard or camp."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "enclosure"
+    }
+   }
   },
   {
    "number": 2,
@@ -45,7 +71,29 @@
     "text": "Real coffee — one of the privileges of office",
     "enumeration": "4"
    },
-   "solution": "PERK"
+   "solution": "PERK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Real coffee",
+      "at": 0,
+      "meaning": "informal short form for percolated coffee, the real thing rather than instant"
+     },
+     {
+      "text": "one of the privileges of office",
+      "at": 14,
+      "meaning": "a perquisite, a benefit that comes with a job"
+     }
+    ],
+    "explanation": {
+     "surface": "Proper coffee in the staff kitchen counts as a workplace benefit.",
+     "definitionFit": "The word is informal both for percolated coffee and, short for perquisite, for a job's fringe benefit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -59,7 +107,60 @@
     "text": "Plaster put over minor lacerations sustained by commanding officer",
     "enumeration": "6"
    },
-   "solution": "STUCCO"
+   "solution": "STUCCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plaster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "sustained by",
+       "at": 35,
+       "note": "in a down answer, what is sustained by something sits on top of it, so the next piece comes below"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put over",
+         "at": 8,
+         "note": "in a down clue, putting something over turns it upside down, so its letters read from the bottom up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "minor lacerations",
+         "at": 17,
+         "gives": "CUTS",
+         "note": "small cuts"
+        }
+       ]
+      },
+      {
+       "words": "commanding officer",
+       "at": 48,
+       "gives": "CO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army officer with small wounds has plaster applied to them.",
+     "walkthrough": "'Plaster' looks like a sticking plaster for the cuts, but it is wall plaster. 'put over' turns CUTS into STUC, and 'sustained by' places it above CO.",
+     "definitionFit": "Stucco is a fine plaster used to coat walls and mould decorations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plaster"
+    }
+   }
   },
   {
    "number": 4,
@@ -73,7 +174,40 @@
     "text": "Vegetable depicted by fine artist",
     "enumeration": "4"
    },
-   "solution": "OKRA"
+   "solution": "OKRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fine",
+       "at": 22,
+       "gives": "OK",
+       "note": "OK means all right, fine"
+      },
+      {
+       "words": "artist",
+       "at": 27,
+       "gives": "RA",
+       "note": "RA, Royal Academician, is the usual crossword abbreviation for an artist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A good painter has painted a still life of a vegetable.",
+     "definitionFit": "Okra is a green pod vegetable, also called lady's fingers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -93,7 +227,41 @@
      }
     ]
    },
-   "solution": "GUINEAFOWL"
+   "solution": "GUINEAFOWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poultry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "marinated",
+       "at": 8,
+       "note": "food that is marinated is steeped and broken down, so these letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wine of Gaul",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Birds for the pot are steeped in French wine, as in coq au vin.",
+     "walkthrough": "'marinated' rearranges the ten letters of WINE OF GAUL.",
+     "definitionFit": "Guinea fowl are domesticated birds kept for meat and eggs, so they count as poultry."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "marinated"
+    }
+   }
   },
   {
    "number": 6,
@@ -107,7 +275,58 @@
     "text": "Hairsplitter's fit of pique about date on article",
     "enumeration": "6"
    },
-   "solution": "PEDANT"
+   "solution": "PEDANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hairsplitter's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about means surrounding, so one piece goes around the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fit of pique",
+       "at": 15,
+       "gives": "PET",
+       "note": "a pet is a sulk, a fit of pique"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "date",
+         "at": 34,
+         "gives": "D"
+        },
+        {
+         "words": "article",
+         "at": 42,
+         "gives": "AN",
+         "note": "AN is the indefinite article"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fussy person sulks over a date set down on a document.",
+     "walkthrough": "'about' puts D and AN inside PET; 'on' just stacks D above AN in the down entry. The definition's 's stands for 'is'.",
+     "definitionFit": "A pedant fusses over tiny points of detail, exactly what a hairsplitter does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -121,7 +340,42 @@
     "text": "Government department given new structure? That's the prediction",
     "enumeration": "8"
    },
-   "solution": "FORECAST"
+   "solution": "FORECAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prediction",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Government department",
+       "at": 0,
+       "gives": "FO",
+       "note": "FO is the Foreign Office, a UK government department"
+      },
+      {
+       "words": "given new structure",
+       "at": 22,
+       "gives": "RECAST",
+       "note": "recast means reshaped, given a new form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reorganised ministry is what pundits expected.",
+     "walkthrough": "'given new structure' looks like an anagram signal, but it is a plain synonym; the Foreign Office is the government department.",
+     "definitionFit": "A forecast is a statement of what is expected to happen, a prediction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "structure"
+    }
+   }
   },
   {
    "number": 8,
@@ -135,7 +389,60 @@
     "text": "Chief is kidnapped by worker, anti-government type",
     "enumeration": "9"
    },
-   "solution": "ANARCHIST"
+   "solution": "ANARCHIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "anti-government type",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "kidnapped by",
+       "at": 9,
+       "note": "someone kidnapped is held inside by their captor, so these pieces go within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worker",
+       "at": 22,
+       "gives": "ANT",
+       "note": "a worker ant"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Chief",
+         "at": 0,
+         "gives": "ARCH",
+         "note": "arch means chief, principal"
+        },
+        {
+         "words": "is",
+         "at": 6,
+         "gives": "IS",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leader is abducted by a labourer who opposes all government.",
+     "walkthrough": "'kidnapped by' signals that the captive pieces are held inside the captor; the worker is the insect, not a labourer.",
+     "definitionFit": "An anarchist rejects all forms of government authority."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 9,
@@ -149,7 +456,11 @@
     "text": "ing champagne with monarch",
     "enumeration": "6"
    },
-   "solution": "KRUGER"
+   "solution": "KRUGER",
+   "annotationWithheld": {
+    "why": "Clue held as 'ing champagne with monarch (6)': its start is cut off, so the definition is missing; KRUG + ER gives the letters but nothing defines the statesman.",
+    "clue": "ing champagne with monarch"
+   }
   },
   {
    "number": 10,
@@ -163,7 +474,67 @@
     "text": "Permanent secretary takes care of king in this country",
     "enumeration": "5"
    },
-   "solution": "PUKKA"
+   "solution": "PUKKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Permanent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes care of",
+       "at": 20,
+       "note": "to take care of something is to hold it safe, so one piece holds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "secretary",
+       "at": 10,
+       "gives": "PA",
+       "note": "PA is a personal assistant, a secretary"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 39,
+         "note": "in means placed inside another piece"
+        }
+       ],
+       "parts": [
+        {
+         "words": "this country",
+         "at": 42,
+         "gives": "UK",
+         "note": "UK, the United Kingdom, for a British setter"
+        },
+        {
+         "words": "king",
+         "at": 34,
+         "gives": "K",
+         "note": "K is the chess and card abbreviation for king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A top civil servant looks after the monarch here in Britain.",
+     "walkthrough": "'Permanent secretary' looks like one phrase, the top civil servant, but splits: 'in' puts the king inside the country's letters, giving UKK, and 'takes care of' wraps the secretary around that.",
+     "definitionFit": "In Anglo-Indian usage the word describes solid, lasting construction, such as a brick house, as opposed to a temporary hut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Permanent"
+    }
+   }
   },
   {
    "number": 11,
@@ -177,7 +548,40 @@
     "text": "Power tool wrongly conceived of as a winch",
     "enumeration": "8"
    },
-   "solution": "CHAINSAW"
+   "solution": "CHAINSAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Power tool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrongly conceived",
+       "at": 11,
+       "note": "something wrongly conceived is mistakenly formed, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as a winch",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone mistakes a motorised cutter for a lifting device.",
+     "walkthrough": "'wrongly conceived' rearranges AS A WINCH.",
+     "definitionFit": "A chainsaw is a motor-driven saw with teeth on a moving chain, a powered tool."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -197,7 +601,36 @@
      }
     ]
    },
-   "solution": "TURFACCOUNTANT"
+   "solution": "TURFACCOUNTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's on course to provide a better service",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's on course to provide a better service",
+       "at": 0,
+       "note": "read 'better' as one who bets: a man at the racecourse who serves those who bet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is improving to give customers improved service.",
+     "walkthrough": "'better' reads as a comparative but means a person who bets; 'on course' is at the racecourse.",
+     "definitionFit": "This is an old formal name for a bookmaker, who takes bets at racecourses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "better"
+    }
+   }
   },
   {
    "number": 13,
@@ -217,7 +650,36 @@
      }
     ]
    },
-   "solution": "FIREESCAPE"
+   "solution": "FIREESCAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's not usually an internal flight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's not usually an internal flight",
+       "at": 0,
+       "note": "flight means a set of stairs, and this set usually runs down the outside of a building for escaping danger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark about air travel: this is seldom a domestic flight.",
+     "walkthrough": "'flight' suggests air travel but means a run of stairs, here an emergency one fixed outside the building.",
+     "definitionFit": "These are emergency stairs, usually outside a building, used to get out during a fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 14,
@@ -231,7 +693,42 @@
     "text": "European's o.g. a winner? Fantastic",
     "enumeration": "9"
    },
-   "solution": "NORWEGIAN"
+   "solution": "NORWEGIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Fantastic",
+       "at": 26,
+       "note": "fantastic means wildly imaginative, so these letters are rearranged freely"
+      }
+     ],
+     "parts": [
+      {
+       "words": "o.g. a winner",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A footballer's own goal turns out to be the match winner, which is unbelievable.",
+     "walkthrough": "'Fantastic' rearranges O G A WINNER; o.g. is a football own goal. The definition's 's stands for 'is'.",
+     "definitionFit": "A person from Norway is a European, specifically a Scandinavian."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "winner"
+    }
+   }
   },
   {
    "number": 15,
@@ -245,7 +742,11 @@
     "text": "Minor charge rejected by naturalist",
     "enumeration": "6"
    },
-   "solution": "DARWIN"
+   "solution": "DARWIN",
+   "annotationWithheld": {
+    "why": "Clue held as 'Minor charge rejected by naturalist (6)': WARD (minor charge) reversed gives DRAW, but no reading builds the letters D-A-R-W-I-N; a word seems lost in the OCR and no reprint or blog was found.",
+    "clue": "Minor charge rejected by naturalist"
+   }
   },
   {
    "number": 16,
@@ -259,7 +760,47 @@
     "text": "Mail -a letter delivery service for us?",
     "enumeration": "6"
    },
-   "solution": "ARMOUR"
+   "solution": "ARMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 6,
+       "gives": "A"
+      },
+      {
+       "words": "letter delivery service",
+       "at": 8,
+       "gives": "RM",
+       "note": "RM is Royal Mail, the UK postal service"
+      },
+      {
+       "words": "for us",
+       "at": 32,
+       "gives": "OUR",
+       "note": "our means belonging to us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asks whether the post is a delivery service meant for us.",
+     "walkthrough": "'Mail' looks like post, which the surface reinforces, but means chain mail.",
+     "definitionFit": "Chain mail is protective body covering of linked metal rings, a kind of armour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mail"
+    }
+   }
   },
   {
    "number": 17,
@@ -279,7 +820,42 @@
      }
     ]
    },
-   "solution": "RUNNERUP"
+   "solution": "RUNNERUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Second",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "horse",
+       "at": 7,
+       "gives": "RUNNER",
+       "note": "a runner is a horse taking part in a race"
+      },
+      {
+       "words": "mounted",
+       "at": 13,
+       "gives": "UP",
+       "note": "up means on horseback, as in 'jockey up'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A second horse has its rider aboard.",
+     "walkthrough": "'Second' looks like an adjective for the horse, but it is the definition: the one placed second.",
+     "definitionFit": "The competitor who finishes second, just behind the winner."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Second"
+    }
+   }
   },
   {
    "number": 18,
@@ -299,7 +875,36 @@
      }
     ]
    },
-   "solution": "INERTIASELLING"
+   "solution": "INERTIASELLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Virtually no movement in the market?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Virtually no movement in the market?",
+       "at": 0,
+       "note": "read 'no movement' as physical inactivity and 'market' as trading: a sales practice relying on the buyer doing nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stock report on a stagnant market with almost no trading.",
+     "walkthrough": "The surface suggests a flat stock market; the phrase names the practice of sending unrequested goods and charging for them unless the recipient acts to return them.",
+     "definitionFit": "It is a sales tactic that profits from the recipient's failure to act, their lack of motion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "market"
+    }
+   }
   },
   {
    "number": 18,
@@ -313,7 +918,48 @@
     "text": "According to one politician, Yorkshire water's contaminated",
     "enumeration": "6"
    },
-   "solution": "IMPURE"
+   "solution": "IMPURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contaminated",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "I",
+       "note": "I is the Roman numeral one"
+      },
+      {
+       "words": "politician",
+       "at": 17,
+       "gives": "MP",
+       "note": "MP, a Member of Parliament"
+      },
+      {
+       "words": "Yorkshire water",
+       "at": 29,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Member of Parliament claims the county's water supply is polluted.",
+     "walkthrough": "'Yorkshire water' recalls the water company but means the River Ure, which flows through Yorkshire, an English county.",
+     "definitionFit": "Something impure has been mixed with foreign matter, the same as being contaminated."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "water"
+    }
+   }
   },
   {
    "number": 19,
@@ -327,7 +973,36 @@
     "text": "English bowler's victims",
     "enumeration": "6"
    },
-   "solution": "ARMADA"
+   "solution": "ARMADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English bowler's victims",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "English bowler's victims",
+       "at": 0,
+       "note": "the bowler is not a cricketer but Sir Francis Drake, said to have finished his game of bowls before sailing to defeat the Spanish fleet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket line about the batsmen an English bowler dismisses.",
+     "walkthrough": "'bowler' suggests cricket, but the legend is that Drake played bowls on Plymouth Hoe before engaging the Spanish fleet in 1588.",
+     "definitionFit": "The Spanish fleet of 1588 was defeated by an English navy including Drake, the legendary bowls player."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bowler"
+    }
+   }
   },
   {
    "number": 20,
@@ -341,7 +1016,41 @@
     "text": "Warmed-up crumpets evoking a range of opinions",
     "enumeration": "8"
    },
-   "solution": "SPECTRUM"
+   "solution": "SPECTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a range of opinions",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Warmed-up",
+       "at": 0,
+       "note": "something warmed up is reheated and changed, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crumpets",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Toasted crumpets prompt people to share all kinds of views.",
+     "walkthrough": "'Warmed-up' rearranges CRUMPETS; a crumpet is a British griddle cake eaten toasted.",
+     "definitionFit": "A spectrum is a full spread of positions, as in the political spectrum."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crumpets"
+    }
+   }
   },
   {
    "number": 21,
@@ -354,7 +1063,49 @@
    "clue": {
     "text": "Promise father's forgotten in part"
    },
-   "solution": "ROLE"
+   "solution": "ROLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "forgotten",
+       "at": 17,
+       "note": "what is forgotten is left out, so these letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Promise",
+       "at": 0,
+       "gives": "PAROLE",
+       "note": "parole is a promise, as a prisoner's word of honour"
+      },
+      {
+       "words": "father",
+       "at": 8,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dad forgets part of a pledge he made.",
+     "walkthrough": "'forgotten' removes PA from PAROLE. The printed clue carries no letter count.",
+     "definitionFit": "An actor's role is the part they play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 22,
@@ -368,7 +1119,68 @@
     "text": "Silly American in pub starting to expatiate",
     "enumeration": "5"
    },
-   "solution": "INANE"
+   "solution": "INANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 15,
+         "note": "in here means sitting within something else, so one piece is placed inside the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pub",
+         "at": 18,
+         "gives": "INN",
+         "note": "an inn is a pub"
+        },
+        {
+         "words": "American",
+         "at": 6,
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starting to",
+         "at": 22,
+         "note": "the start of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "expatiate",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish American in a bar begins holding forth at length.",
+     "walkthrough": "'in' puts A inside INN, and 'starting to' takes the E of expatiate.",
+     "definitionFit": "Inane means pointless and foolish, the same as silly."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -382,7 +1194,55 @@
     "text": "Rising to some extent implies parliamentary recess",
     "enumeration": "4"
    },
-   "solution": "APSE"
+   "solution": "APSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "recess",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Rising",
+       "at": 0,
+       "note": "Rising says the hidden letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "to some extent",
+         "at": 7,
+         "note": "to some extent says the answer is a run of letters hidden inside the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "implies parliamentary",
+         "at": 22,
+         "gives": "ESPA",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parliamentary recess is partly implied by members getting up.",
+     "walkthrough": "'Rising' in a down clue reads the run ESPA, taken from 'implies parliamentary', from the bottom up. 'recess' suggests a parliamentary break but means a church alcove.",
+     "definitionFit": "An apse is a semicircular recess at the end of a church."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "parliamentary"
+    }
+   }
   },
   {
    "number": 24,
@@ -396,7 +1256,41 @@
     "text": "Fragments of cheap rope ladder found in drive",
     "enumeration": "6"
    },
-   "solution": "PROPEL"
+   "solution": "PROPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drive",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Fragments of",
+       "at": 0,
+       "note": "fragments are pieces taken from within, so the letters lie inside these words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheap rope ladder",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bits of a shoddy rope ladder turn up on the driveway.",
+     "walkthrough": "'drive' looks like a driveway, but it is a verb meaning to push forward.",
+     "definitionFit": "To propel something is to push or drive it forward."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drive"
+    }
+   }
   },
   {
    "number": 25,
@@ -410,7 +1304,40 @@
     "text": "Prehistoric creature is around, but not as we know it",
     "enumeration": "8"
    },
-   "solution": "DINOSAUR"
+   "solution": "DINOSAUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prehistoric creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "not as we know it",
+       "at": 36,
+       "note": "the phrase means changed from its familiar form, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is around",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient beast is still about, though not in a familiar form.",
+     "walkthrough": "'not as we know it' rearranges IS AROUND.",
+     "definitionFit": "A dinosaur is an extinct reptile from the Mesozoic era, a prehistoric creature."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
