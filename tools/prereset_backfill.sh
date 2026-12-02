@@ -196,7 +196,25 @@ tee_split() {
     exec > >(tee $TEE_P -a "$RUN_LOG") 2>&1
   fi
   TEE_PID=$!
+  # Every tee stays up after a re-exec or reopen (runs in flight still write to
+  # its pipe), so each is recorded, and the EXIT trap ends them all.
+  echo "$TEE_PID" >>"$RUN_LOG.tee.pids"
   LOG_PIPE_LOST=0
+}
+# EXIT: end the logging children: every tee (the pipes made by process
+# substitution), the filter loop and its burn_log.py. Nothing may outlive the burn.
+stop_log_children() {
+  local f="$RUN_LOG.tee.pids" p
+  stop_old_filter
+  if [ -s "$f" ]; then
+    while read -r p; do
+      case $p in ''|*[!0-9]*) continue ;; esac
+      [ "$p" != "$$" ] || continue
+      kill "$p" 2>/dev/null
+    done <"$f"
+  fi
+  rm -f "$f"
+  return 0
 }
 # Reopens the log pipeline when a write hit a closed pipe or its tee is gone
 # (killed, or crashed): the burn and its runs carry on, and only the lines in
@@ -365,7 +383,7 @@ WATCH_PID=""
 trap 'RELOAD_ASKED=1' USR1 HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
-trap '[ -z "$WATCH_PID" ] || kill "$WATCH_PID" 2>/dev/null; rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null; sleep 1; alert_run_failures "$RUN_LOG"; rm -f "$RUN_LOG" "$RUN_LOG.committed"' EXIT
+trap '[ -z "$WATCH_PID" ] || kill "$WATCH_PID" 2>/dev/null; rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null; sleep 1; alert_run_failures "$RUN_LOG"; stop_log_children; rm -f "$RUN_LOG" "$RUN_LOG.committed"' EXIT
 # A resume note is written for a retry in the same process, about the tree as it
 # was then. A run this start finds still recorded in $RUNS was stopped by the
 # restart, and its note is written afresh at its launch (worker_put_back), about
