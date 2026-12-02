@@ -116,6 +116,13 @@ index = tmp / "plan" / "index.json"
 index.write_text(json.dumps({"puzzles": [
     {"id": pid, "series": "times", "date": "1990-01-02", "annotated": False, "hasSolutions": True},
     {"id": "times-18750", "series": "times", "date": "1990-01-03", "annotated": False, "hasSolutions": True}]}))
+# Each row's puzzle file exists, older than the index: fresh_rows drops a row whose file is
+# gone (renamed or unfiled) and re-reads one written after the index.
+for rid in (pid, "times-18750"):
+    f = tmp / "plan" / "times" / "1990" / f"{rid}.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text("{}")
+    os.utime(f, (1000, 1000))
 P.INDEX = index
 # print_backlog prunes the shape redo list (prune_shape_queue.auto rewrites shape_queue.PATH, and keeps
 # its 30-minute stamp and pending-ids file under $TMPDIR): a temp copy of the list and a temp TMPDIR, so
