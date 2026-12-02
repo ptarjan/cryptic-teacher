@@ -645,7 +645,9 @@ check("a whole page is not due", False, gm.printed_due({**_pf, "whole": True}))
 
 # WINDOW: a page whose lists parsed to under half its lights' clues is tried with the lists read over the page outside the grid
 _wn = sorted(gm.window_names())
-_wr = {"file": _wn[0] if _wn else "x", "version": gm.VERSION, "whole": False, "lights": 36, "clues": 7, "blank": ["1-across"] * 4}
+_wr = {"file": _wn[0] if _wn else "x", "version": gm.VERSION, "whole": False, "lights": 36, "clues": 7, "blank": ["1-across"] * 4,
+       "columnFix": gm.COLUMN_FIX, "vlmColumns": 2, "stripFix": gm.STRIP_FIX, "numberless": gm.NUMBERLESS, "keepBest": gm.KEEP_BEST,
+       "renumber": gm.RENUMBER, "renumberGap": gm.RENUMBER_GAP}
 check("every window name is a page the stamp rereads", True, len(_wn) == len(json.loads(gm.WINDOW_FILE.read_text())) and bool(_wn))
 check("a named page read before WINDOW is due", True, bool(_wn) and not gm.read_done(_wr))
 check("a named page stamped windowFix is done", True, bool(_wn) and bool(gm.read_done({**_wr, "windowFix": gm.WINDOW})))
