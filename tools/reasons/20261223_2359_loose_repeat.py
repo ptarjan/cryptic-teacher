@@ -12,7 +12,7 @@ Due: a Gale row read before the cutoff whose last verdict is unfiled with a blan
 from fix_reasons import Reason
 
 TEXT = "Gale page unfiled with a clue on two lights after two readings laid one clue, the later reading's repeat left unlaid, for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T10:09:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
