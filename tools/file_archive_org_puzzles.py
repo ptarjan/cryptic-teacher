@@ -16764,6 +16764,22 @@ def verdict_refused_blank(verdict, puzzle):
     return puzzle is None and verdict.get("cause") == "no-reading-parses"
 
 
+#: HANG_BLANK (r353: 109 of 130 Gale Times 1930-49 rows held for 1-3 blank lights show it in their cached windows): a clue
+#: window cut at a gutter that runs through the numbers hanging left of the first print column loses that column's clue numbers
+#: (1940-10-07: window from x 1635, its first column's text at 1637, the second's numbers at 2081 over text at 2126; "no reading
+#: laid a clue on it", "starts mid-clue", words torn at the column's head). HANG_ANY reads the window moved left by the hang,
+#: but only for a page whose default read was poor, and a page with a light or two blank is not (crop_window.poor). Rule, for
+#: every Gale paper offered alternate windows: a default read with any light blank whose cached windows measure a hang
+#: (hang_alts) reads the hang windows too, and keeps one only if it scores better (_read_best_windows). Read-time only.
+def hang_blank(verdict, d, hit):
+    """Whether `verdict` of Gale page `d` left a light blank while the page's cached windows show clue numbers cut off their
+    first column's left edge (hang_alts); False with no edition dir `d` or no blank."""
+    if d is None or not isinstance(verdict, dict) or verdict.get("refused") or not verdict.get("blank") \
+            or not alt_window_paper(paper_of(d)):
+        return False
+    return bool(hang_alts(d, hit))
+
+
 def first_clue_cut(verdict, d):
     """Whether Gale Telegraph verdict `verdict` left a list's first clue (1-across or 1-down) "no reading laid a clue on it": the
     window's top stood under the lists' first line (TELE_HEAD_RISE), so the window from the page's heading is read too."""
@@ -16819,9 +16835,12 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     that order still stand if `first` is poor too."""
     alts = []
 
-    def weak(v):
+    def weak(v, hang=True):
         # QUARTER_PLAIN: a 1930-33 page with a light still blank has its four columns tried too.
-        return crop_window.poor(v, image_ok=vlm_for is not False) or quarter_plain_short(v, d) or first_clue_cut(v, d) or indy_blank_clue(v, d)
+        # HANG_BLANK: so has a page with a light blank whose cached window shows numbers cut off its first column (the default
+        # read only; the windows after it are judged as before, so one measured hang costs one more window read).
+        return crop_window.poor(v, image_ok=vlm_for is not False) or quarter_plain_short(v, d) or first_clue_cut(v, d) \
+            or indy_blank_clue(v, d) or (hang and hang_blank(v, d, hit))
     # A window that left an ask for the VLM's drainer (vlm_reader.unanswered) is judged by
     # blanks that are only unanswered: another window is not read (each costs a full page of
     # asks, spooled in this same pass), and the read, deferred, runs again once the drainer has
@@ -16839,7 +16858,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
             v["cropFrom"] = "gutter"
             return v, p
     verdict, puzzle = _read_page(d, found, hit, solutions, vlm_for, None, alts, defer=None)
-    if not alts or not weak(verdict) or vlm.unanswered() != waiting:
+    if not (alts or hang_blank(verdict, d, hit)) or not weak(verdict) or vlm.unanswered() != waiting:
         verdict.pop("_laid", None)
         verdict.pop("_deferred", None)
         return verdict, puzzle
@@ -16889,7 +16908,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         if vlm.unanswered() != waiting:
             break  # this window's asks are spooled: the read defers; the windows after it wait
         judged += 1
-        if FT_LEFT_HANG and alt[0] == "lead" and weak(v) and d is not None and alt_window_paper(paper_of(d)):
+        if FT_LEFT_HANG and alt[0] == "lead" and weak(v, False) and d is not None and alt_window_paper(paper_of(d)):
             # FT_LEFT_HANG: this lead window's first column lost its hanging numbers; the window further left is read next.
             wider = ft_hang_edge(d, hit, alt[1])
             if wider is not None and ("lead", wider) not in alts:
@@ -16898,7 +16917,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
             gone.append(alt)
         if crop_window.score(v, p) > best[0]:
             best, bestalt = (crop_window.score(v, p), v, p), alt
-        if not weak(v):
+        if not weak(v, False):
             settled = alt
             break
     chosen = best[1].pop("_deferred", None)
