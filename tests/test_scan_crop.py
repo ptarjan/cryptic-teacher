@@ -76,5 +76,26 @@ check("a misread row is not a scan read", not V.scan_read(*key))
 V.SOURCE_CLUE_WRONG[key] = ("Mournful", "Mournful x", V.SCAN_READ + "the page prints it whole")
 filer.CACHE = tmp / "nowhere"
 check("a scan read with no scan to show fails", not V.scan_read(*key))
+# The id index: indexed lookups give what streaming the ledger gives, also after an append.
+os.environ["CT_LEDGER_INDEX_DIR"] = str(tmp / "index")
+led = tmp / "idx" / "filed.jsonl"
+led.parent.mkdir()
+def vrow(ed, *ids):
+    return json.dumps({"edition": ed, "verdicts": [{"id": i, "wrote": True} for i in ids]}) + "\n"
+led.write_text(vrow("A/1", "times-1", "times-2") + vrow("A/2", "times-1") + "not json\n" + vrow("A/3", "times-10"))
+def same(pid):
+    return scan_crop._rows_for_id(led, pid) == list(scan_crop._rows_naming(led, pid))
+check("indexed rows equal streamed rows", all(same(p) for p in ("times-1", "times-2", "times-10", "times-9")))
+check("an indexed id finds its rows", len(scan_crop._rows_for_id(led, "times-1")) == 2)
+with open(led, "a") as fh:
+    fh.write(vrow("A/4", "times-1", "times-9"))
+    fh.write(vrow("A/5", "times-9")[:-1])  # a torn final line is not a row
+check("an append is picked up", len(scan_crop._rows_for_id(led, "times-1")) == 3 and same("times-9"))
+check("a torn final line is not a row", len(scan_crop._rows_for_id(led, "times-9")) == 1)
+led.write_text(vrow("B/1", "times-1"))  # rewritten shorter, then a different file
+check("a shrunk ledger is indexed afresh", len(scan_crop._rows_for_id(led, "times-1")) == 1 and same("times-1"))
+led.write_text(vrow("C/1", "times-7") + vrow("C/2", "times-1") * 3)
+check("a rewritten ledger is indexed afresh", same("times-1") and len(scan_crop._rows_for_id(led, "times-7")) == 1)
+
 print(f"scan_crop: {'all checks passed' if not fails else f'{fails} FAILED'}")
 sys.exit(fails > 0)

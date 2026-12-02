@@ -16,7 +16,11 @@ it found sits beside it as <id>.json, so a later run does not read the ledgers
 Prints why there is no crop (not filed off a scan, the edition or its reading
 no longer cached) and exits 1.
 """
+import hashlib
 import json
+import os
+import pathlib
+import re
 import sys
 import time
 import downloads
@@ -46,6 +50,81 @@ def _rows_naming(path, needle):
                 yield from scan_queue.parse_line(line, f"{path.name}:{n}")
 
 
+_ID = re.compile(rb'"id"\s*:\s*"([^"\\]+)"')
+
+
+def _index_dir():
+    return pathlib.Path(os.environ.get("CT_LEDGER_INDEX_DIR") or pathlib.Path.home() / ".cache" / "ct-ledger-index")
+
+
+def _signature(f):
+    st = os.fstat(f.fileno())
+    f.seek(0)
+    return [st.st_ino, hashlib.sha1(f.read(4096)).hexdigest()]
+
+
+def _load_index(path, f):
+    """{'sig', 'len', 'ids': {id: [offsets]}} brought up to date with the ledger.
+    The ledger is append-only: only the bytes past the indexed length are read (up
+    to the last newline); a shrunk or rewritten file (inode / first-bytes signature
+    changed) is indexed afresh. Written tmp + rename, so concurrent checks are safe."""
+    idx_path = _index_dir() / (hashlib.sha1(str(path.resolve()).encode()).hexdigest()[:16] + ".json")
+    sig = _signature(f)
+    size = os.fstat(f.fileno()).st_size
+    idx = None
+    try:
+        idx = json.loads(idx_path.read_text())
+        if idx["sig"] != sig or idx["len"] > size:
+            idx = None
+    except (OSError, ValueError, KeyError, TypeError):
+        idx = None
+    if idx is None:
+        idx = {"sig": sig, "len": 0, "ids": {}}
+    if idx["len"] == size:
+        return idx
+    ids, pos = idx["ids"], idx["len"]
+    f.seek(pos)
+    while pos < size:
+        line = f.readline()
+        if not line.endswith(b"\n") or pos + len(line) > size:
+            break
+        for m in set(_ID.findall(line)):
+            ids.setdefault(m.decode("utf-8", "replace"), []).append(pos)
+        pos += len(line)
+    idx["len"] = pos
+    try:
+        idx_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = idx_path.with_name(f"{idx_path.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(idx))
+        os.replace(tmp, idx_path)
+    except OSError:
+        pass  # a read-only cache: the index is still good for this call
+    return idx
+
+
+def _rows_indexed(path, needle):
+    """The rows of `path` whose "id" fields include `needle`, found by seeking to
+    the lines the id index names."""
+    import scan_queue
+    with open(path, "rb") as f:
+        lines = []
+        for off in _load_index(path, f)["ids"].get(needle, []):
+            f.seek(off)
+            lines.append((off, f.readline()))
+    rows = []
+    for off, line in lines:
+        if line.endswith(b"\n"):
+            rows.extend(scan_queue.parse_line(line, f"{path.name}@{off}"))
+    return rows
+
+
+def _rows_for_id(path, pid):
+    try:
+        return _rows_indexed(path, pid)
+    except Exception:
+        return list(_rows_naming(path, pid))
+
+
 def verdict(pid, cache):
     """(edition dir, verdict) of the ledger row that filed `pid`."""
     ledgers = [p for p in (cache / "filed.jsonl", cache / downloads.GALE_LEDGER.name) if p.exists()]
@@ -53,7 +132,7 @@ def verdict(pid, cache):
         raise NoCrop(f"no ledger at {cache / 'filed.jsonl'}")
     ledger = ", ".join(map(str, ledgers))
     found = None
-    for row in (r for p in ledgers for r in _rows_naming(p, pid)):
+    for row in (r for p in ledgers for r in _rows_for_id(p, pid)):
         for v in (row.get("verdicts") or []) if "edition" in row else []:  # skip a stray fragment row
             if v.get("id") == pid and (found is None or v.get("wrote") or not found[1].get("wrote")):
                 found = (cache / row["edition"], v)
