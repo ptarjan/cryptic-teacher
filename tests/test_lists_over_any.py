@@ -33,6 +33,7 @@ check("an archive.org Telegraph row with 6 such blanks is due", True, bool(mod.d
 check("a Gale Telegraph row is TELE_LISTS_OVER's", False, bool(mod.due(dict(row, edition="GaleTelegraph1985UKEnglish/1985-01-19"))))
 check("a read after the cutoff is not", False, bool(mod.due(dict(row, readAt="2999-01-01T00:00:00+00:00"))))
 check("4 blanks are not", False, bool(mod.due(dict(row, verdicts=[{"complete": False, "blank": dict(list(blank.items())[:4])}]))))
+check("a Gale Times row (clues under the grid) is not", False, bool(mod.due(dict(row, edition="GaleTimes1985UKEnglish/1985-01-19"))))
 src = open(os.path.join(ROOT, "tools", "file_archive_org_puzzles.py")).read()
 check("the above window is not gated to one paper", True, 'kind is None and paper.clues_above and not sunday:  # LISTS_OVER_ANY' in src)
 sys.exit(1 if fails else 0)
