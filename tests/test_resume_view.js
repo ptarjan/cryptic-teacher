@@ -64,7 +64,11 @@ d.stop();
 const otherId = global.window.CRYPTIC_INDEX.puzzles.find((p) => p.id !== ID && p.annotated).id;
 d = boot({ storage, session, query: `?p=${otherId}` });
 const otherPuz = global.window.CRYPTIC_PUZZLES[otherId];
-check(!!otherPuz && active(d, otherPuz.entries[0]), `otherPuzzle: ${otherId} opens on its first clue`);
+// The app lists across before down, whatever order the file stores them in.
+const DIR_ORDER = { across: 0, down: 1 };
+const otherFirst = otherPuz && otherPuz.entries.filter((e) => !e.offGrid && e.direction in DIR_ORDER)
+  .sort((a, b) => DIR_ORDER[a.direction] - DIR_ORDER[b.direction] || a.number - b.number)[0];
+check(!!otherFirst && active(d, otherFirst), `otherPuzzle: ${otherId} opens on its first clue`);
 check(global.window.scrolls.indexOf(Y) < 0, "otherPuzzle: the kept offset is not applied");
 d.stop();
 

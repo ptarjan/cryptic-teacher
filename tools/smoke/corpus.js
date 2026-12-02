@@ -79,7 +79,13 @@ function load(p) {
 }
 const corpus = (() => {
   const all = global.CRYPTIC_INDEX.puzzles;
-  if (FULL) return all.filter((p) => inSlice(p.id) || p.id === openId);
+  // An unlisted series (a Concise filed by the Gale reader, opened only by a
+  // direct link) sits in index.unlisted, not index.puzzles. ci_cache.js owes a
+  // passing result for every puzzle file in the tree, so the sweep must be able
+  // to reach those too: they are scheduled (CHANGED) and swept like any other.
+  // The sample above stays on the listed puzzles, which is what a visitor browses.
+  const everything = all.concat(global.CRYPTIC_INDEX.unlisted || []);
+  if (FULL) return everything.filter((p) => inSlice(p.id) || p.id === openId);
   // `date` is "YYYY-MM-DD", which sorts as a string. A book puzzle holds a
   // `year` and no `date`: its 1 January for ordering.
   const day = (p) => (p.year !== undefined ? `${p.year}-01-01` : p.date || "");
@@ -113,7 +119,7 @@ const corpus = (() => {
     // Already loaded, but the sections above derive their expectations from
     // whatever booted and the sample must not be read as dropping it.
     all.filter((p) => p.id === openId),
-    all.filter((p) => CHANGED.has(p.id)));
+    everything.filter((p) => CHANGED.has(p.id)));
 })();
 stage.at = `loading ${corpus.length} puzzles`;
 corpus.forEach(load);
