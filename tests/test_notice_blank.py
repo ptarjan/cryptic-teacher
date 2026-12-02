@@ -20,5 +20,7 @@ if __name__ == "__main__":
     assert not nb.lost_verdict({"number": 21211, "blank": blank, "skip": "already held: the reading votes"})
     assert not nb.lost_verdict({"number": 21211, "blank": {"3-down": "a stray mark inside a word"}, "skip": skip})
     assert not nb.lost_verdict({"number": None, "blank": blank})
-    assert nb.REREAD == "2026-11-19T23:59:00+00:00"
+    # The lander stamps REREAD with the push minute (UTC), so only its shape is fixed.
+    from datetime import datetime, timezone
+    assert datetime.fromisoformat(nb.REREAD).utcoffset() == timezone.utc.utcoffset(None), nb.REREAD
     print("ok")
