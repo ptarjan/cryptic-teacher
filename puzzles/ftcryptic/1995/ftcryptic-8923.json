@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,31 @@
     "text": "Tax being cut",
     "enumeration": "6"
    },
-   "solution": "EXCISE"
+   "solution": "EXCISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tax",
+      "at": 0,
+      "meaning": "a duty levied on goods made or sold at home"
+     },
+     {
+      "text": "cut",
+      "at": 10,
+      "meaning": "to cut out surgically, as a verb"
+     }
+    ],
+    "explanation": {
+     "surface": "A levy is being reduced.",
+     "walkthrough": "'being' is a link word joining the two senses; the surface reads as a tax cut, but the two words are separate definitions.",
+     "definitionFit": "The noun is a duty on home-produced goods; the verb means remove by surgery, a synonym of cut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +72,40 @@
     "text": "Grannies making money",
     "enumeration": "8"
    },
-   "solution": "EARNINGS"
+   "solution": "EARNINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "making",
+       "at": 9,
+       "note": "making means forming or shaping, so the letters are formed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grannies",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly women bringing in cash.",
+     "definitionFit": "Income or wages, the money a person is paid, is a synonym."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Grannies"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +119,58 @@
     "text": "A strike In the UK's financial centre? Catastrophe!",
     "enumeration": "8"
    },
-   "solution": "CALAMITY"
+   "solution": "CALAMITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catastrophe!",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 9,
+       "note": "in means placed inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the UK's financial centre",
+       "at": 12,
+       "gives": "CITY",
+       "note": "the City is London's financial district"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "strike",
+         "at": 2,
+         "gives": "LAM",
+         "note": "to lam is to hit or thrash"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A walkout in the City of London would be a disaster.",
+     "walkthrough": "'strike' suggests a walkout, but it means hit, giving LAM. The City is London's financial district.",
+     "definitionFit": "A disaster or great misfortune is a synonym."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +184,42 @@
     "text": "Caused alarm to go off in the van",
     "enumeration": "8"
    },
-   "solution": "STARTLED"
+   "solution": "STARTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caused alarm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "go off",
+       "at": 16,
+       "gives": "START",
+       "note": "to start is to set off or begin a journey"
+      },
+      {
+       "words": "in the van",
+       "at": 23,
+       "gives": "LED",
+       "note": "to have been in the van, the leading position, is to have led"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in a van went off and frightened people.",
+     "walkthrough": "'to' is the link. The van here is the vanguard, the front of a march, not a vehicle.",
+     "definitionFit": "To frighten suddenly, to give someone a shock, is to cause alarm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "van"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +233,49 @@
     "text": "Lugs around currency reserves",
     "enumeration": "8"
    },
-   "solution": "EARMARKS"
+   "solution": "EARMARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reserves",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 5,
+       "note": "around means surrounding, so one piece is wrapped about the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lugs",
+       "at": 0,
+       "gives": "EARS",
+       "note": "lugs is slang for ears"
+      },
+      {
+       "words": "currency",
+       "at": 12,
+       "gives": "MARK",
+       "note": "the mark was the German currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's ears are ringed with cash put aside for later.",
+     "walkthrough": "'around' puts MARK inside EARS. 'reserves' is a verb here, not the noun it looks like after 'currency'.",
+     "definitionFit": "To set something aside for a particular purpose is to reserve it, which is exactly what this verb means."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reserves"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +289,35 @@
     "text": "Type of plant that can grow very high",
     "enumeration": "6"
    },
-   "solution": "ALPINE"
+   "solution": "ALPINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of plant that can grow very high",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Type of plant that can grow very high",
+       "at": 0,
+       "note": "suggests a tall plant, but means one growing at high altitude on mountains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tall-growing plant.",
+     "definitionFit": "Plants native to high mountain slopes above the treeline are named after one range."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +331,32 @@
     "text": "No one scores off this girl",
     "enumeration": "6"
    },
-   "solution": "MAIDEN"
+   "solution": "MAIDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No one scores off this",
+      "at": 0,
+      "meaning": "in cricket, an over in which no runs are scored"
+     },
+     {
+      "text": "girl",
+      "at": 23,
+      "meaning": "an old word for a young unmarried woman"
+     }
+    ],
+    "explanation": {
+     "surface": "A girl nobody succeeds with.",
+     "walkthrough": "In cricket an over of six balls from which the batsmen score no runs has this name.",
+     "definitionFit": "A cricket over yielding no runs; and a young unmarried woman, a lass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "scores"
+    }
+   }
   },
   {
    "number": 7,
@@ -129,7 +370,35 @@
     "text": "Highly bred?",
     "enumeration": "6"
    },
-   "solution": "RAISED"
+   "solution": "RAISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Highly bred?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Highly bred?",
+       "at": 0,
+       "note": "suggests a well-born aristocrat, but means brought up and also lifted high"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person of aristocratic breeding.",
+     "definitionFit": "Bred means brought up, as children are, and 'highly' points to the lifted sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Highly"
+    }
+   }
   },
   {
    "number": 8,
@@ -143,7 +412,30 @@
     "text": "Things seen on guns",
     "enumeration": "6"
    },
-   "solution": "SIGHTS"
+   "solution": "SIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Things seen",
+      "at": 0,
+      "meaning": "spectacles or views worth looking at"
+     },
+     {
+      "text": "on guns",
+      "at": 12,
+      "meaning": "the aiming devices fitted to firearms"
+     }
+    ],
+    "explanation": {
+     "surface": "Objects spotted on firearms.",
+     "definitionFit": "Tourist attractions are views worth seeing; the aiming devices on a rifle share the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "seen"
+    }
+   }
   },
   {
    "number": 9,
@@ -157,7 +449,35 @@
     "text": "Put in charge again",
     "enumeration": "6"
    },
-   "solution": "RELOAD"
+   "solution": "RELOAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put in charge again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put in charge again",
+       "at": 0,
+       "note": "reads as reappointing someone to command, but the charge is the ammunition in a gun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is reappointed to lead.",
+     "definitionFit": "Loading a gun means putting a charge in it, so doing it a second time fits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 10,
@@ -171,7 +491,30 @@
     "text": "Mounting disorder",
     "enumeration": "8"
    },
-   "solution": "UPRISING"
+   "solution": "UPRISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mounting",
+      "at": 0,
+      "meaning": "getting up, ascending"
+     },
+     {
+      "text": "disorder",
+      "at": 9,
+      "meaning": "a revolt or rebellion"
+     }
+    ],
+    "explanation": {
+     "surface": "Unrest is growing.",
+     "definitionFit": "Getting up from bed or ground is rising up; a popular revolt is a rebellion against rulers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mounting"
+    }
+   }
   },
   {
    "number": 11,
@@ -185,7 +528,41 @@
     "text": "Resident is at home having tea",
     "enumeration": "6"
    },
-   "solution": "INMATE"
+   "solution": "INMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resident",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at home",
+       "at": 12,
+       "gives": "IN",
+       "note": "being in means being at home"
+      },
+      {
+       "words": "tea",
+       "at": 27,
+       "gives": "MATE",
+       "note": "maté is a South American herbal tea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A householder is home, drinking a cuppa.",
+     "walkthrough": "'is' and 'having' are link words. MATE here is the South American tea, written without its accent.",
+     "definitionFit": "A prisoner or hospital patient is someone who lives in an institution, a resident of it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -199,7 +576,31 @@
     "text": "Attention paid to profit",
     "enumeration": "8"
    },
-   "solution": "INTEREST"
+   "solution": "INTEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attention",
+      "at": 0,
+      "meaning": "concern or curiosity directed at something"
+     },
+     {
+      "text": "profit",
+      "at": 18,
+      "meaning": "the return paid on money lent or saved"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is careful to watch the bottom line.",
+     "walkthrough": "'paid to' is the link, and also hints that this second sense is what a bank pays.",
+     "definitionFit": "Curiosity or concern is a form of attention; the money a bank pays on savings is a gain, a return."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "paid"
+    }
+   }
   },
   {
    "number": 12,
@@ -213,7 +614,49 @@
     "text": "Surely an entry is cross-referenced?",
     "enumeration": "7"
    },
-   "solution": "INDEXED"
+   "solution": "INDEXED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "referenced?",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "an entry is",
+       "at": 7,
+       "note": "an entry is something going in, so one piece enters the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Surely",
+       "at": 0,
+       "gives": "INDEED",
+       "note": "indeed means surely, certainly"
+      },
+      {
+       "words": "cross",
+       "at": 19,
+       "gives": "X",
+       "note": "X is the shape of a cross"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question whether a dictionary entry carries cross-references.",
+     "walkthrough": "'cross-referenced' splits: 'cross' gives X, which enters INDEED, and 'referenced' is the definition.",
+     "definitionFit": "Listing items in an index makes them referenced, easy to look up."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "entry"
+    }
+   }
   },
   {
    "number": 13,
@@ -227,7 +670,40 @@
     "text": "Money centre unit",
     "enumeration": "3"
    },
-   "solution": "ONE"
+   "solution": "ONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unit",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "middle",
+     "indicators": [
+      {
+       "text": "centre",
+       "at": 6,
+       "note": "the centre of a word is its middle letters, so only those are kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Money",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single unit of currency in a financial hub.",
+     "definitionFit": "Unity is a single thing; the number is the basic unit of counting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "centre"
+    }
+   }
   },
   {
    "number": 14,
@@ -241,7 +717,52 @@
     "text": "Drain a beer-mug finally and pass out",
     "enumeration": "6"
    },
-   "solution": "GUTTER"
+   "solution": "GUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 17,
+         "note": "finally points to the last letter of the word before it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beer-mug",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "pass out",
+       "at": 29,
+       "gives": "UTTER",
+       "note": "to utter is to put out or emit, as words or currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker drains a tankard and then collapses.",
+     "walkthrough": "'pass out' looks like fainting, but here it means issue or emit, as one utters a forged note. 'a' and 'and' are links.",
+     "definitionFit": "A channel at a roadside or roof edge that carries away water is a drain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
+   }
   },
   {
    "number": 15,
@@ -255,7 +776,30 @@
     "text": "Pull leg around chest",
     "enumeration": "3"
    },
-   "solution": "RIB"
+   "solution": "RIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pull leg",
+      "at": 0,
+      "meaning": "to pull someone's leg is to tease them"
+     },
+     {
+      "text": "around chest",
+      "at": 9,
+      "meaning": "one of the curved bones encircling the chest"
+     }
+    ],
+    "explanation": {
+     "surface": "Tug a limb across the torso.",
+     "definitionFit": "To tease someone is to rib them; the curved bones of the thorax enclose the chest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leg"
+    }
+   }
   },
   {
    "number": 16,
@@ -269,7 +813,52 @@
     "text": "Employ American middlemen",
     "enumeration": "3"
    },
-   "solution": "USE"
+   "solution": "USE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Employ",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "American",
+       "at": 7,
+       "gives": "US",
+       "note": "US stands for United States, so American"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle",
+         "at": 16,
+         "note": "the middle of a word is its central letter, so only that is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "men",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hire American brokers.",
+     "walkthrough": "'middlemen' splits: 'middle' acts on 'men', giving its centre E.",
+     "definitionFit": "To employ something is to make use of it, a direct synonym."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "middlemen"
+    }
+   }
   },
   {
    "number": 17,
@@ -283,7 +872,39 @@
     "text": "A seed is treated for blight",
     "enumeration": "7"
    },
-   "solution": "DISEASE"
+   "solution": "DISEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blight",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "treated",
+       "at": 10,
+       "note": "treated means worked on or processed, so the letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A seed is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener dresses seed to protect it against blight.",
+     "definitionFit": "Blight is a plant illness, so the general word for illness fits."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -297,7 +918,29 @@
     "text": "Communist aim — end of private property?",
     "enumeration": "8"
    },
-   "solution": "EQUALITY"
+   "solution": "EQUALITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Communist aim",
+      "at": 0,
+      "meaning": "the classless society, with all sharing alike"
+     },
+     {
+      "text": "end of private property?",
+      "at": 16,
+      "meaning": "abolishing ownership would leave nobody with more than others"
+     }
+    ],
+    "explanation": {
+     "surface": "A Marxist goal is the abolition of personal ownership.",
+     "definitionFit": "Communism seeks a society where all are on the same level; scrapping ownership makes people level."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -311,7 +954,31 @@
     "text": "It is difficult being so sensitive",
     "enumeration": "8"
    },
-   "solution": "TICKLISH"
+   "solution": "TICKLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "difficult",
+      "at": 6,
+      "meaning": "tricky, needing careful handling"
+     },
+     {
+      "text": "sensitive",
+      "at": 25,
+      "meaning": "quick to react to being touched"
+     }
+    ],
+    "explanation": {
+     "surface": "Being so touchy makes things hard.",
+     "walkthrough": "'It is' and 'being so' are links between the two senses.",
+     "definitionFit": "A tricky problem is delicate to handle; a person who squirms at a light touch is easily affected."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sensitive"
+    }
+   }
   },
   {
    "number": 20,
@@ -325,7 +992,40 @@
     "text": "Cancel my order for plant",
     "enumeration": "8"
    },
-   "solution": "CYCLAMEN"
+   "solution": "CYCLAMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 10,
+       "note": "order means arrange, so these letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cancel my",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cancels a plant order.",
+     "definitionFit": "A flowering plant of the primrose family with swept-back petals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Cancel"
+    }
+   }
   },
   {
    "number": 21,
@@ -339,7 +1039,30 @@
     "text": "The interest of shareholders is fair play",
     "enumeration": "6"
    },
-   "solution": "EQUITY"
+   "solution": "EQUITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The interest of shareholders",
+      "at": 0,
+      "meaning": "the value of shares in a company, owned by its holders"
+     },
+     {
+      "text": "fair play",
+      "at": 32,
+      "meaning": "fairness, even-handed justice"
+     }
+    ],
+    "explanation": {
+     "surface": "Shareholders deserve to be treated fairly.",
+     "walkthrough": "'is' is the link between the two senses.",
+     "definitionFit": "In finance the term means owners' stake in a firm; in law it means natural justice, fairness."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -353,7 +1076,35 @@
     "text": "Decided against a bid in spades, perhaps",
     "enumeration": "6"
    },
-   "solution": "PASSED"
+   "solution": "PASSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decided against a bid in spades, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Decided against a bid in spades, perhaps",
+       "at": 0,
+       "note": "reads as turning down an offer, but describes declining to call in a card game such as bridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone declines to bid at an auction.",
+     "walkthrough": "In bridge, a player who does not wish to call a contract, in spades or any suit, says the word meaning 'no bid'.",
+     "definitionFit": "In bridge, declining to make a call when it is one's turn is the standard term."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spades"
+    }
+   }
   },
   {
    "number": 23,
@@ -367,7 +1118,31 @@
     "text": "They cut dashing figures",
     "enumeration": "6"
    },
-   "solution": "BLADES"
+   "solution": "BLADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They cut",
+      "at": 0,
+      "meaning": "sharp edges of knives or swords"
+     },
+     {
+      "text": "dashing figures",
+      "at": 9,
+      "meaning": "dated slang for dashing young men about town"
+     }
+    ],
+    "explanation": {
+     "surface": "Smart people cut a fine figure.",
+     "definitionFit": "Cutting edges of knives; and old slang for swaggering young gallants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 24,
@@ -381,7 +1156,61 @@
     "text": "To raise in price and cause a revolution!",
     "enumeration": "6"
    },
-   "solution": "ROTATE"
+   "solution": "ROTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cause a revolution!",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in means placed inside, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "price",
+       "at": 12,
+       "gives": "RATE",
+       "note": "a rate is a price or charge"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raise",
+         "at": 3,
+         "note": "in a down clue, raising a piece means writing it upwards, so it reads backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "To",
+         "at": 0,
+         "gives": "TO"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Raising prices could spark a rebellion.",
+     "walkthrough": "'raise' reverses TO to OT in this down clue, and 'in' puts OT inside RATE. 'and' is the link.",
+     "definitionFit": "Turning something round an axis is making it revolve, so to cause a revolution."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "revolution!"
+    }
+   }
   },
   {
    "number": 25,
@@ -395,7 +1224,29 @@
     "text": "Catch or catch on",
     "enumeration": "3"
    },
-   "solution": "GET"
+   "solution": "GET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catch",
+      "at": 0,
+      "meaning": "to catch is to grab or receive"
+     },
+     {
+      "text": "catch on",
+      "at": 9,
+      "meaning": "to catch on is to understand"
+     }
+    ],
+    "explanation": {
+     "surface": "Grab something, or understand it.",
+     "definitionFit": "Both are everyday synonyms: to obtain something, and to grasp a joke or idea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -409,7 +1260,34 @@
     "text": "Legendary banking characters of Zurich?",
     "enumeration": "6"
    },
-   "solution": "GNOMES"
+   "solution": "GNOMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legendary banking characters of Zurich?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Legendary banking characters of Zurich?",
+       "at": 0,
+       "note": "Swiss bankers have a nickname taken from the little earth spirits of folklore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Famous financiers of Switzerland.",
+     "walkthrough": "Swiss bankers were famously called the '... of Zurich' by a British politician in the 1960s; the folklore dwarfs are legendary.",
+     "definitionFit": "Little earth-dwelling creatures of folklore, and a nickname for Swiss financiers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 26,
@@ -423,7 +1301,32 @@
     "text": "General resemblance to Humpty Dumpty?",
     "enumeration": "8"
    },
-   "solution": "ALLROUND"
+   "solution": "ALLROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "General",
+      "at": 0,
+      "meaning": "covering everything, comprehensive"
+     },
+     {
+      "text": "resemblance to Humpty Dumpty?",
+      "at": 8,
+      "meaning": "the nursery-rhyme egg is perfectly spherical in every direction"
+     }
+    ],
+    "explanation": {
+     "surface": "An overall likeness to the egg of the nursery rhyme.",
+     "walkthrough": "Printed (3-5). Humpty Dumpty is the egg-shaped figure of an English nursery rhyme, round on every side.",
+     "definitionFit": "Comprehensive or versatile, as in a versatile sportsman; and an egg is round in every way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "General"
+    }
+   }
   },
   {
    "number": 27,
@@ -437,7 +1340,47 @@
     "text": "Means of raising a pound for a villainous fellow",
     "enumeration": "6"
    },
-   "solution": "JACKAL"
+   "solution": "JACKAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "villainous fellow",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Means of raising",
+       "at": 0,
+       "gives": "JACK",
+       "note": "a car jack is a device for lifting"
+      },
+      {
+       "words": "a",
+       "at": 17,
+       "gives": "A"
+      },
+      {
+       "words": "pound",
+       "at": 19,
+       "gives": "L",
+       "note": "L, from Latin libra, stands for a pound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crook raises money for his own ends.",
+     "walkthrough": "'for' is the link. 'raising a pound' looks like fundraising, but 'Means of raising' is a lifting device.",
+     "definitionFit": "A person who does dirty work for another, like the scavenging wild dog, is a villain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "raising"
+    }
+   }
   },
   {
    "number": 28,
@@ -457,7 +1400,35 @@
      }
     ]
    },
-   "solution": "SIDEARMS"
+   "solution": "SIDEARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapons not used at the front?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Weapons not used at the front?",
+       "at": 0,
+       "note": "reads as arms kept away from the battle line, but means arms worn on the flank of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arms kept away from the front line of battle.",
+     "definitionFit": "Pistols or swords worn at the hip, beside the body rather than at its front."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 29,
@@ -471,7 +1442,57 @@
     "text": "Girl seen on motorway during middle morning",
     "enumeration": "6"
    },
-   "solution": "MIRIAM"
+   "solution": "MIRIAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "motorway",
+       "at": 13,
+       "gives": "MI",
+       "note": "the M1 is Britain's first main motorway, written MI in crosswords"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle",
+         "at": 29,
+         "note": "the middle of a word is its central letters, so only those are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "during",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "morning",
+       "at": 36,
+       "gives": "AM"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl is spotted on the motorway in mid-morning.",
+     "walkthrough": "'middle' looks as if it goes with 'morning', but it acts on 'during', giving its centre RI. 'seen on' is the link.",
+     "definitionFit": "A girl's name, borne by the sister of Moses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "during"
+    }
+   }
   },
   {
    "number": 30,
@@ -485,7 +1506,30 @@
     "text": "Do without and give to others",
     "enumeration": "8"
    },
-   "solution": "DISPENSE"
+   "solution": "DISPENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do without",
+      "at": 0,
+      "meaning": "to manage without it"
+     },
+     {
+      "text": "give to others",
+      "at": 15,
+      "meaning": "to distribute or hand out"
+     }
+    ],
+    "explanation": {
+     "surface": "Manage without something and hand it out.",
+     "walkthrough": "The first sense needs 'with' after it in normal use, as 'dispense with'.",
+     "definitionFit": "Dispensing with a thing is managing without it; a pharmacist hands medicine out to people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -499,7 +1543,35 @@
     "text": "Dash inside the chain-store",
     "enumeration": "6"
    },
-   "solution": "HYPHEN"
+   "solution": "HYPHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dash inside the chain-store",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dash inside the chain-store",
+       "at": 0,
+       "note": "reads as rushing into a shop, but points at the short line printed between 'chain' and 'store'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rushes into a big shop.",
+     "definitionFit": "The short joining mark between the two halves of a compound word is a kind of dash."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dash"
+    }
+   }
   }
  ]
 }
