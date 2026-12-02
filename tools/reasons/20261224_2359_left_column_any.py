@@ -13,7 +13,7 @@ Due: a Gale Times row read before the cutoff, refused "no reading parses", no sp
 from fix_reasons import Reason
 
 TEXT = "Gale Times page refused with no reading parsing whose clue column stood left of the grid, read from that column since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T12:37:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

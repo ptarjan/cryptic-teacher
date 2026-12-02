@@ -21,7 +21,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page left blank (clue blank, not filed) with lights no reading laid a clue on, whose clue column holds a prize notice, read again from the line after the notice, for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T12:37:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 BLANK_SKIP = "a clue is blank"
 
 

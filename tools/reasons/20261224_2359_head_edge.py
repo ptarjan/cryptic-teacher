@@ -20,7 +20,7 @@ older specific reason; a refused row cannot read worse."""
 from fix_reasons import Reason
 
 TEXT = "page refused no reading parses whose headed ACROSS column is wider than the gap assumed, the grid between the columns found from the column's own edge since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T12:37:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

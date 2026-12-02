@@ -12,7 +12,7 @@ more lights "no reading laid a clue on it", no older specific reason."""
 from fix_reasons import Reason
 
 TEXT = "clues-above page (any paper) whose clue lists stand over its grid, the window from the heading read as an alternate since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T12:37:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
