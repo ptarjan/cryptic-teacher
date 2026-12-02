@@ -17,7 +17,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page left blank (clue blank, not filed) with only clues one flagged word blocks (not a word, stray letter, digit, name), read again from the clue's own line band (OCR variants, then a VLM crop), for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T15:47:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 MOST = 3
 BLANK_SKIP = "a clue is blank"
 

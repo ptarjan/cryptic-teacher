@@ -16,7 +16,7 @@ older specific reason."""
 from fix_reasons import Reason
 
 TEXT = "page whose located grid read no lattice (too few white cells), the lattice block near its title read as the grid since, any paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-02T15:47:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
