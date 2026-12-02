@@ -19260,6 +19260,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     reads the layout without right or overhanging columns; `alts` (a list)
     is filled with the other windows near the one used, for read_page to
     try."""
+    cols = None  # each reader's column boxes, when this window is read by columns
     kind, alt_x = alt or (None, None)
     # CENTRED_WORDS: the layout's own window, its words assigned to the clue columns by their centres (centred_lines).
     centred = kind == "centred"
@@ -20134,7 +20135,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         texts, split = split_glued(texts)
         texts, spaced = respace_flagged(texts)
         # NUMBER_RESTORED: a reader's clue-opening line whose number only another reader read there gets that number.
-        renumbered, restored = number_restored(locals().get("cols"))
+        renumbered, restored = number_restored(cols)
         for k, c in renumbered.items():
             if k in texts and k != "vlm":
                 fixed = ocr_clues.unworn(column_text(c))
