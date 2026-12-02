@@ -3328,9 +3328,12 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             if closed and closed[0] <= line[0] <= closed[1]:
                 continue
             if third and kept and side >= 2 and line[0] - last > gap \
-                    and not any(NUMBERED_LINE.match(k[4]) for k in kept) and NUMBERED_LINE.match(line[4]):
+                    and not any(NUMBERED_LINE.match(k[4]) for k in kept) \
+                    and (NUMBERED_LINE.match(line[4]) or notice_tail_line(col, line)):
                 # GUARDIAN_NOTICE: the Guardian's last column opens on the prize winners' notice, its lines kept as
                 # a clue's carried tail, and the gap to the first numbered clue ended the column there: no clue read.
+                # NOTICE_TAIL: the same when the line after the gap is the tail of the clue the column before ended in
+                # (1998-03-02: "uprising, whatever people think (8)" over 20 down), a numbered clue following it.
                 kept, last = [], None
             if FT_STRAY_HEAD and right and len(kept) == 1 and last is not None and line[0] - last > gap \
                     and not clue_text.heading_of(kept[0][4]) and not NUMBERED_LINE.match(kept[0][4]) and not stops(line[4]) and line[4] != NOTICE \
@@ -16883,7 +16886,9 @@ def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     (GLUED_ALIKE: split_glued) when it left a light blank, and kept only if that reads better (crop_window.score: more
     lights filled, fewer blank). A reading no line of which was split is the first read, untouched; a page that filed
     cannot read worse. The re-read runs only where the first left the VLM no ask outstanding."""
+    _NOTICE_TAIL["seen"] = 0
     verdict, puzzle = _read_best_windows(d, found, hit, solutions, vlm_for, first, dead)
+    verdict, puzzle = notice_tail_read(d, found, hit, solutions, vlm_for, first, dead, verdict, puzzle)
     if _UNGLUE["on"] or puzzle is None or verdict.get("refused") or not verdict.get("blank") or verdict.get("_deferred") \
             or optional_spent():
         return verdict, puzzle
@@ -17343,6 +17348,43 @@ def ungluing():
         yield _UNGLUE
     finally:
         _UNGLUE["on"] = was
+
+
+#: NOTICE_TAIL (a read-time alternate, columns() and _read_best): a clue column right of the grid that opens on print that is no
+#: clue (the prize winners' notice, a solutions-line box) then white space then NOT a numbered clue but the carried tail of the
+#: clue the column before ended in, the numbered clues of the column after it, ended the column at the notice and laid none of
+#: them ("no reading laid a clue on it" on each, Guardian 1998-03-02 No 21,211: 20, 21 and 23 down, the third column's).
+#: Rule (any paper whose page measures it: a third column under such print): when a poor read met that layout (columns() counts
+#: it in "seen", acting only when "on"), the page is read again with the column restarted at the line after the gap, and that
+#: read is kept only if it scores better (crop_window.score). A page that reads whole or has no such column is never read twice.
+_NOTICE_TAIL = {"on": False, "seen": 0}
+
+
+def notice_tail_line(col, line):
+    """Whether `line`, opening past a gap on a column's kept print with no clue number, is where the column's clues restart: an
+    unheaded line with a numbered clue after it in `col`. Counts the layout when read as it is; True only inside notice_tail_read()."""
+    if clue_text.heading_of(line[4]) or not any(NUMBERED_LINE.match(o[4]) for o in col if o[0] > line[0]):
+        return False
+    _NOTICE_TAIL["seen"] += 1
+    return _NOTICE_TAIL["on"]
+
+
+def notice_tail_read(d, found, hit, solutions, vlm_for, first, dead, verdict, puzzle):
+    """(verdict, puzzle) read again with NOTICE_TAIL on when the poor `verdict` met the layout; the better of the two."""
+    poor = puzzle is None or verdict.get("refused") or verdict.get("blank")
+    if not _NOTICE_TAIL["seen"] or _NOTICE_TAIL["on"] or not poor or verdict.get("_deferred") or optional_spent():
+        return verdict, puzzle
+    waiting = vlm.unanswered()
+    _NOTICE_TAIL["on"] = True
+    try:
+        more, more_puzzle = _read_best_windows(d, found, hit, solutions, vlm_for, first, dead)
+    finally:
+        _NOTICE_TAIL["on"] = False
+    if more_puzzle is None or vlm.unanswered() != waiting or more.get("_deferred") \
+            or crop_window.score(more, more_puzzle) <= crop_window.score(verdict, puzzle):
+        return verdict, puzzle
+    more["noticeTail"] = True
+    return more, more_puzzle
 
 
 #: How like another reading's clue for a light must be (ocr_clues.similar of the lower-case text) for vote_other() to count
