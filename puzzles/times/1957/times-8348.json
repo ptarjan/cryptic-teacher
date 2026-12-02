@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,31 @@
     "text": "No great shakes and not lacking point probably",
     "enumeration": "6"
    },
-   "solution": "QUIVER"
+   "solution": "QUIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No great shakes",
+      "at": 0,
+      "meaning": "a slight tremble rather than a big shudder"
+     },
+     {
+      "text": "not lacking point probably",
+      "at": 20,
+      "meaning": "an archer's case is full of pointed arrows"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is dismissed as no great shakes, yet not without a point to make.",
+     "definitionFit": "A tremble is a small shake, and an archer's arrow case holds plenty of points."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +71,30 @@
     "text": "Mercy may yield this amount",
     "enumeration": "7"
    },
-   "solution": "QUARTER"
+   "solution": "QUARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mercy",
+      "at": 0,
+      "meaning": "to give no mercy to a beaten foe is to give no clemency"
+     },
+     {
+      "text": "amount",
+      "at": 21,
+      "meaning": "a fourth part, a measure of quantity"
+     }
+    ],
+    "explanation": {
+     "surface": "A plea for mercy might produce some sum.",
+     "definitionFit": "Clemency shown to a defeated enemy is this word, and so is a fourth part of a whole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mercy"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +108,46 @@
     "text": "This month I go to the entrance",
     "enumeration": "9"
    },
-   "solution": "INSTIGATE"
+   "solution": "INSTIGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "This month",
+       "at": 0,
+       "gives": "INST",
+       "note": "inst., short for instant, is the old commercial abbreviation for this month"
+      },
+      {
+       "words": "I",
+       "at": 11
+      },
+      {
+       "words": "the entrance",
+       "at": 19,
+       "gives": "GATE",
+       "note": "a gate is a way in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone plans this month to head for the door.",
+     "walkthrough": "'inst.' (instant) was the business-letter shorthand for 'of this month'. The definition 'go' sits in the middle: to set something going.",
+     "definitionFit": "To start or set going a course of action is to provoke it into being."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +161,36 @@
     "text": "Had he a ravenous appetite?",
     "enumeration": "6"
    },
-   "solution": "ELIJAH"
+   "solution": "ELIJAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had he a ravenous appetite?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Had he a ravenous appetite?",
+       "at": 0,
+       "note": "ravenous is read as 'of ravens': the Old Testament prophet was fed by ravens in the wilderness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about a person's greedy hunger.",
+     "walkthrough": "In 1 Kings 17 the prophet is brought bread and meat by ravens, so his food came by ravens.",
+     "definitionFit": "The biblical prophet was fed by birds of the crow family while hiding by a brook."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ravenous"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +204,51 @@
     "text": "Grave and also mixed with a gambling element",
     "enumeration": "8"
    },
-   "solution": "TOMBOLAS"
+   "solution": "TOMBOLAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a gambling element",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Grave",
+       "at": 0,
+       "gives": "TOMB",
+       "note": "a grave is a tomb"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 15,
+         "note": "mixed means stirred together, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "also",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something solemn has been combined with a bit of betting.",
+     "definitionFit": "Lotteries drawn from a revolving drum are a staple of fairs, a small form of gambling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Grave"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +262,11 @@
     "text": "It' follows high order",
     "enumeration": "4"
    },
-   "solution": "OMIT"
+   "solution": "OMIT",
+   "annotationWithheld": {
+    "why": "Held as \"It' follows high order\": OM (Order of Merit) + IT gives the letters, but no word defines the answer; the definition appears lost in the OCR.",
+    "clue": "It' follows high order"
+   }
   },
   {
    "number": 6,
@@ -114,7 +280,53 @@
     "text": "I am able to follow the horse in towering fashion",
     "enumeration": "8"
    },
-   "solution": "BARBICAN"
+   "solution": "BARBICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "towering fashion",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to follow",
+       "at": 10,
+       "note": "to follow means to come after, so what precedes is placed first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the horse",
+       "at": 20,
+       "gives": "BARB",
+       "note": "a barb is a Barbary horse"
+      },
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "am able",
+       "at": 2,
+       "gives": "CAN",
+       "note": "am able means can"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says they can go after the horse in lofty style.",
+     "walkthrough": "'to follow' puts I and CAN after BARB.",
+     "definitionFit": "This is a fortified outwork or watchtower guarding a castle gate, built in towering style."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "horse"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +340,40 @@
     "text": "Miles of trees",
     "enumeration": "5"
    },
-   "solution": "LIMES"
+   "solution": "LIMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trees",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 6,
+       "note": "of in the sense 'made of', so the letters are reworked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Miles",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Miles and miles of woodland.",
+     "definitionFit": "Lindens are known by this other name in Britain, as well as the citrus trees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Miles"
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +387,31 @@
     "text": "Embarrassment of the nervous horse?",
     "enumeration": "7"
    },
-   "solution": "SHYNESS"
+   "solution": "SHYNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Embarrassment",
+      "at": 0,
+      "meaning": "bashful awkwardness"
+     },
+     {
+      "text": "of the nervous horse",
+      "at": 14,
+      "meaning": "a horse that starts at things is said to shy, and the quality is named from that"
+     }
+    ],
+    "explanation": {
+     "surface": "A skittish horse feels awkward.",
+     "definitionFit": "Bashfulness is social awkwardness, and a horse that baulks in fright is said to shy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nervous"
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +425,41 @@
     "text": "Attack like canvas",
     "enumeration": "6"
    },
-   "solution": "ASSAIL"
+   "solution": "ASSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 7,
+       "gives": "AS",
+       "note": "as means like"
+      },
+      {
+       "words": "canvas",
+       "at": 12,
+       "gives": "SAIL",
+       "note": "canvas stands for a sail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is attacked as roughly as canvas.",
+     "definitionFit": "To assault is to set upon violently."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "canvas"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +479,34 @@
      }
     ]
    },
-   "solution": "GINRUMMY"
+   "solution": "GINRUMMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mixed liquor in a card game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mixed liquor in a card game",
+       "at": 0,
+       "note": "two spirits seem to be mixed together in the name of a card game"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinks are blended at the card table.",
+     "definitionFit": "A rummy variant for two players whose name starts with a juniper spirit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "liquor"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +520,52 @@
     "text": "This place is obvious with no return",
     "enumeration": "7"
    },
-   "solution": "OVERTON"
+   "solution": "OVERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "obvious",
+       "at": 14,
+       "gives": "OVERT",
+       "note": "overt means open, obvious"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 30,
+         "note": "return means coming back, so the letters are taken in reverse order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere is plainly offering no way back.",
+     "walkthrough": "'return' turns NO into ON.",
+     "definitionFit": "A common English village name, so it stands for a particular place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "obvious"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +579,11 @@
     "text": "Vive F'art-as in the radio perhaps",
     "enumeration": "8"
    },
-   "solution": "TRIVALVE"
+   "solution": "TRIVALVE",
+   "annotationWithheld": {
+    "why": "Held as \"Vive F'art-as in the radio perhaps\": the OCR has garbled the clue, and no wordplay for the answer can be recovered.",
+    "clue": "Vive F'art-as in the radio perhaps"
+   }
   },
   {
    "number": 13,
@@ -218,7 +597,41 @@
     "text": "It is Susan, but how thin !",
     "enumeration": "6"
    },
-   "solution": "TISSUE"
+   "solution": "TISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how thin",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It is",
+       "at": 0,
+       "gives": "TIS",
+       "note": "'tis is the poetic contraction of it is"
+      },
+      {
+       "words": "Susan",
+       "at": 6,
+       "gives": "SUE",
+       "note": "Sue is short for Susan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks on how slender Susan is.",
+     "definitionFit": "Paper of this kind is the byword for something flimsy and very fine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Susan"
+    }
+   }
   },
   {
    "number": 14,
@@ -232,7 +645,59 @@
     "text": "Lizard which takes a fly round a wartime Ministry",
     "enumeration": "7"
    },
-   "solution": "AGAMOID"
+   "solution": "AGAMOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lizard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 19,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 25,
+         "note": "round means surrounding, so one piece goes around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fly",
+         "at": 21,
+         "gives": "GAD",
+         "note": "to gad is to fly about"
+        },
+        {
+         "words": "wartime Ministry",
+         "at": 33,
+         "gives": "MOI",
+         "note": "MOI is the Ministry of Information of the Second World War"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lizard snatches a fly near a government building.",
+     "walkthrough": "'round' puts GAD around MOI, giving GAMOID after A.",
+     "definitionFit": "This is an Old World lizard of the family that includes dragon lizards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fly"
+    }
+   }
   },
   {
    "number": 15,
@@ -246,7 +711,30 @@
     "text": "Actually it's foreign currency",
     "enumeration": "4"
    },
-   "solution": "REAL"
+   "solution": "REAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actually",
+      "at": 0,
+      "meaning": "actually means in truth; the answer is the adjective, 'genuine'"
+     },
+     {
+      "text": "foreign currency",
+      "at": 14,
+      "meaning": "an old Spanish coin, and the money of Brazil"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone notes that it really is money from abroad.",
+     "definitionFit": "Something that exists in fact is genuine, and the word also names a Spanish coin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "currency"
+    }
+   }
   },
   {
    "number": 16,
@@ -260,7 +748,11 @@
     "text": "Rag Frances (anag.)",
     "enumeration": "10"
    },
-   "solution": "FRAGRANCES"
+   "solution": "FRAGRANCES",
+   "annotationWithheld": {
+    "why": "Held as \"Rag Frances (anag.)\": the anagram of RAG FRANCES gives the letters, but no word defines the answer.",
+    "clue": "Rag Frances (anag.)"
+   }
   },
   {
    "number": 17,
@@ -274,7 +766,11 @@
     "text": "French capital comes to nothing in a can",
     "enumeration": "9"
    },
-   "solution": "CAPARISON"
+   "solution": "CAPARISON",
+   "annotationWithheld": {
+    "why": "Held as \"French capital comes to nothing in a can\": PARIS + O inside CAN gives the letters, but no word defines the answer.",
+    "clue": "French capital comes to nothing in a can"
+   }
   },
   {
    "number": 18,
@@ -288,7 +784,55 @@
     "text": "Make a record though the girl sounds untruthful",
     "enumeration": "8"
    },
-   "solution": "ANNALISE"
+   "solution": "ANNALISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make a record",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the girl",
+       "at": 21,
+       "gives": "ANNA",
+       "note": "Anna is a girl's name"
+      },
+      {
+       "op": "homophone",
+       "spelt": "LISE",
+       "indicators": [
+        {
+         "text": "sounds",
+         "at": 30,
+         "note": "sounds means is heard as, so a word is taken as it is said, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "untruthful",
+         "at": 37,
+         "gives": "LIES",
+         "note": "an untruthful person lies"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notes it down, though the girl sounds dishonest.",
+     "walkthrough": "'sounds' makes LIES heard as LISE.",
+     "definitionFit": "To write up events year by year, as a chronicler does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "untruthful"
+    }
+   }
   },
   {
    "number": 19,
@@ -302,7 +846,36 @@
     "text": "Not apartments in houses of the same colour",
     "enumeration": "10"
    },
-   "solution": "GREENROOMS"
+   "solution": "GREENROOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not apartments in houses of the same colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not apartments in houses of the same colour",
+       "at": 0,
+       "note": "these are rooms in playhouses where actors wait, not living rooms painted one shade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark that these are not flats in matching painted homes.",
+     "walkthrough": "'houses' are theatres here.",
+     "definitionFit": "Theatre waiting rooms for performers off stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "houses"
+    }
+   }
   },
   {
    "number": 19,
@@ -316,7 +889,35 @@
     "text": "Verse for the husbandman",
     "enumeration": "7"
    },
-   "solution": "GEORGIC"
+   "solution": "GEORGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Verse for the husbandman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Verse for the husbandman",
+       "at": 0,
+       "note": "a husbandman is a farmer, and Virgil wrote poems about farming"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poetry written for a farmer.",
+     "walkthrough": "A husbandman is an old word for a farmer, not a married man.",
+     "definitionFit": "A poem on agriculture, after Virgil's four books on farming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "husbandman"
+    }
+   }
   },
   {
    "number": 20,
@@ -330,7 +931,43 @@
     "text": "The return of very important people shows social decline",
     "enumeration": "4"
    },
-   "solution": "SPIV"
+   "solution": "SPIV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "social decline",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "The return of",
+       "at": 0,
+       "note": "the return of means coming back, so the letters are taken in reverse order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very important people",
+       "at": 14,
+       "gives": "VIPS",
+       "note": "VIPs are very important people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Celebrities coming back signal society going downhill.",
+     "walkthrough": "'The return of' turns VIPS into SPIV.",
+     "definitionFit": "The flashy black-market trader of postwar Britain was held up as a sign of slipping standards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "decline"
+    }
+   }
   },
   {
    "number": 21,
@@ -344,7 +981,30 @@
     "text": "Look out for the ship",
     "enumeration": "7"
    },
-   "solution": "VEDETTE"
+   "solution": "VEDETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look out",
+      "at": 0,
+      "meaning": "a mounted sentry posted to keep watch"
+     },
+     {
+      "text": "the ship",
+      "at": 13,
+      "meaning": "a small fast naval patrol boat"
+     }
+    ],
+    "explanation": {
+     "surface": "Watch out for the vessel.",
+     "definitionFit": "A cavalry sentry on watch, and also a small torpedo boat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Look"
+    }
+   }
   },
   {
    "number": 22,
@@ -358,7 +1018,42 @@
     "text": "A victory aunt ? Get away with you' !",
     "enumeration": "6"
    },
-   "solution": "AVAUNT"
+   "solution": "AVAUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get away with you",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "victory",
+       "at": 2,
+       "gives": "V"
+      },
+      {
+       "words": "aunt",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aunt triumphant tells someone to clear off.",
+     "definitionFit": "An archaic command meaning begone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "aunt"
+    }
+   }
   },
   {
    "number": 23,
@@ -372,7 +1067,35 @@
     "text": "Spending like this doesn't affect the nest egg.",
     "enumeration": "6"
    },
-   "solution": "OUTLAY"
+   "solution": "OUTLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spending like this doesn't affect the nest egg.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spending like this doesn't affect the nest egg.",
+       "at": 0,
+       "note": "the expense is read as eggs laid away from the nest, which leaves the nest egg untouched"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice that some spending leaves savings alone.",
+     "definitionFit": "Money paid out is expenditure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nest"
+    }
+   }
   },
   {
    "number": 24,
@@ -386,7 +1109,34 @@
     "text": "His cap makes a lily",
     "enumeration": "5"
    },
-   "solution": "TURKS"
+   "solution": "TURKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His cap makes a lily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His cap makes a lily",
+       "at": 0,
+       "note": "a lily is named after the headgear of a man from Turkey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's hat turns into a flower.",
+     "definitionFit": "The martagon lily is named for the cap worn by men of Turkey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cap"
+    }
+   }
   },
   {
    "number": 25,
@@ -400,7 +1150,35 @@
     "text": "\" It was, as I have seen it in his life, a sable\" (Hamlet)",
     "enumeration": "8"
    },
-   "solution": "SILVERED"
+   "solution": "SILVERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" It was, as I have seen it in his life, a sable\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" It was, as I have seen it in his life, a sable\" (Hamlet)",
+       "at": 0,
+       "note": "Horatio describes the ghost's beard; the missing word ends the line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line quoted from Hamlet.",
+     "walkthrough": "The line finishes 'a sable ___', the beard dark but greying.",
+     "definitionFit": "The beard was black streaked with grey, as if touched with a white metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sable"
+    }
+   }
   },
   {
    "number": 26,
@@ -414,7 +1192,35 @@
     "text": "\"You saw the from Sussex Downs \" (Chesterton)",
     "enumeration": "4"
    },
-   "solution": "MOON"
+   "solution": "MOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"You saw the from Sussex Downs \" (Chesterton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"You saw the from Sussex Downs \" (Chesterton)",
+       "at": 0,
+       "note": "a word is missing after 'the' in Chesterton's line; what is seen in the night sky fills it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line quoted from Chesterton.",
+     "walkthrough": "The Sussex Downs are chalk hills in southern England.",
+     "definitionFit": "It is the body seen in the night sky in Chesterton's line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Downs"
+    }
+   }
   },
   {
    "number": 27,
@@ -428,7 +1234,41 @@
     "text": "No, Sir, rag the retreating troops",
     "enumeration": "8"
    },
-   "solution": "GARRISON"
+   "solution": "GARRISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "troops",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retreating",
+       "at": 17,
+       "note": "retreating means going back, so the letters are read from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No, Sir, rag",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier refuses to rag the departing troops.",
+     "walkthrough": "'retreating' reads NOSIRRAG from the end.",
+     "definitionFit": "A body of soldiers stationed to defend a place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retreating"
+    }
+   }
   },
   {
    "number": 28,
@@ -442,7 +1282,40 @@
     "text": "Guests, perhaps, of the dressmaker",
     "enumeration": "6"
    },
-   "solution": "GUSSET"
+   "solution": "GUSSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the dressmaker",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 8,
+       "note": "perhaps says this is one possible arrangement, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Guests",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Visitors to the dressmaker's.",
+     "definitionFit": "A triangular insert sewn into a garment, part of the dressmaker's craft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Guests"
+    }
+   }
   },
   {
    "number": 29,
@@ -456,7 +1329,35 @@
     "text": "They receive the main supply",
     "enumeration": "8"
    },
-   "solution": "CISTERNS"
+   "solution": "CISTERNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They receive the main supply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They receive the main supply",
+       "at": 0,
+       "note": "the main is the water pipe under the street, not the chief supply"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who take in most of the stock.",
+     "definitionFit": "Water tanks in a house are filled from the mains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 30,
@@ -470,7 +1371,35 @@
     "text": "It's a model position",
     "enumeration": "6"
    },
-   "solution": "STANCE"
+   "solution": "STANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a model position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's a model position",
+       "at": 0,
+       "note": "the pose a fashion model strikes, not an ideal job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark that some job is exemplary.",
+     "definitionFit": "A way of standing, such as a pose held for a painter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "model"
+    }
+   }
   }
  ]
 }
