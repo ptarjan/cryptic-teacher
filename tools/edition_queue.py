@@ -5208,12 +5208,14 @@ class _RankPicker:
         return self.reason_other[reason]
 
     def new_reads_wait(self):
-        """Whether a never-read (not fix) read is queued, untried, with room in its pool and not held by the
-        non-Times cap (computed once a pass)."""
+        """Whether a never-read (not fix) read is queued, untried and with room in its pool (computed once a
+        pass). The non-Times cap does not count: it gives way to never-read reads once the fix rereads hold
+        their share (start loop), so counting it here kept the share from ever capping (12-02: times_due
+        stayed true on ~100 non-fix Times units, 6 of 8 slots ground Times fix rereads while 11,000
+        never-read Telegraph reads got 2)."""
         if self.reads_wait is None:
             self.reads_wait = any(
                 reads_class(v) == "new" and k not in self.tried and k not in self.busy and self.free.get(slot, 0) > 0
-                and not non_times_held(v, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES)
                 and (v["rank"] < fa.BLANKET or newest_first(v))
                 for v, k, slot in zip(self.queue, self.qkeys, self.qslots))
         return self.reads_wait
@@ -5270,8 +5272,12 @@ class _RankPicker:
                     log(f"overrun hold: {u['kind']} {u['rel']} was killed at its limit {self.overruns[overrun_key(u)][0]} time(s); "
                         f"not started again for {wait / 3600:.1f} h ({u.get('reason') or 'no reason'})")
                     continue
-            if non_times_held(u, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES):
-                self.non_times_capped = True  # Times first: the slots left are for its scans and reads
+            if (non_times_held(u, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES)
+                    and not (reads_class(u) == "new" and self.fix_live >= self.fix_quota)):
+                # Times first: the slots left are for its scans and reads. A never-read read of another paper
+                # passes once the fix rereads (the Times' included) hold the share their yield earns: the
+                # slots past that share are the never-read reads', whichever paper.
+                self.non_times_capped = True
                 continue
             if (reads_class(u) == "fix" and self.fix_live >= self.fix_quota and ukey not in self.fill_keys
                     and fix_capped(u, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(u))):
