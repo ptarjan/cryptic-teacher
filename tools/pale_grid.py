@@ -35,13 +35,37 @@ def pale_whys(why):
     return bool(why) and why.startswith(PALE_WHYS) and "white cells" in why
 
 
+def paper_line(gray):
+    """The grey just under the page's own paper, measured: the crop's most common grey (the paper, in 4-level bins) less
+    twice the spread paper noise has above that mode (the median distance of the lighter pixels from it, its noise being
+    as wide below). Everything darker, a rule paler than the paper's shading included, is a wall. None when the crop
+    has no spread to measure."""
+    flat = gray.reshape(-1)
+    counts = np.bincount(flat >> 2, minlength=64)
+    mode = int(np.argmax(counts)) * 4 + 2
+    above = flat[flat >= mode].astype(np.int32) - mode
+    spread = float(np.median(above)) if above.size else 0.0
+    if spread < 1.0:
+        return None
+    return float(mode) - 2.0 * spread
+
+
 def pale_read(path):
-    """(rows, None) or (None, why): trove_grid.read_grid of the crop at `path` cut to black and
-    white at the PAPER_PERCENTILE grey."""
+    """(rows, None) or (None, why): trove_grid.read_grid of the crop at `path` cut to black and white at the
+    PAPER_PERCENTILE grey, else, when that does not read, at paper_line's (a page whose ink covers over a tenth of its
+    pixels puts the percentile inside the print; the paper's own grey is measured from the page instead). The first
+    cut that reads wins; read_grid's own checks refuse a lattice that is no crossword's."""
     gray = np.asarray(Image.open(path).convert("L"), dtype=np.uint8)
-    line = float(np.percentile(gray, PAPER_PERCENTILE))
-    flat = np.where(gray < line, 0, 255).astype(np.uint8)
-    buf = io.BytesIO()
-    Image.fromarray(flat).save(buf, "PNG")
-    buf.seek(0)
-    return trove_grid.read_grid(buf)
+    why = None
+    for line in (float(np.percentile(gray, PAPER_PERCENTILE)), paper_line(gray)):
+        if line is None:
+            continue
+        flat = np.where(gray < line, 0, 255).astype(np.uint8)
+        buf = io.BytesIO()
+        Image.fromarray(flat).save(buf, "PNG")
+        buf.seek(0)
+        got, w = trove_grid.read_grid(buf)
+        if got:
+            return got, None
+        why = why or w
+    return None, why

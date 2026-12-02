@@ -3999,6 +3999,15 @@ check("a 1941 Gale Times page refused for too few white cells is due PALE_RULES,
        bool(f.pale_rules_due({**_pr, "verdicts": [{**_pr["verdicts"][0], "imageUnread": "the white cells span 12 rows and 12 columns"}]})),
        bool(f.pale_rules_due({**_pr, "scan": {"date": "1950-07-03", "item": "GaleTimes1950UKEnglish"}})) or f.PALE_RULES not in f.RANKS,
        f.pale_grid.pale_whys("too few neighbouring white cells to measure the lattice")])
+import numpy as _np_pg
+_pg = _np_pg.full((100, 100), 200, dtype=_np_pg.uint8)
+_pg[::7] = 188  # a paper of grey 200 with noise either side of it, rules a little paler than a plain wall
+_pg[:, ::9] = 188
+_pg[_np_pg.random.RandomState(1).rand(100, 100) < 0.3] = 204
+check("pale_grid.paper_line sits under the paper's own grey, and is None for a crop with no spread",
+      [True, True],
+      [(lambda v: v is not None and v < 200)(f.pale_grid.paper_line(_pg)),
+       f.pale_grid.paper_line(_np_pg.full((20, 20), 255, dtype=_np_pg.uint8)) is None])
 _icol = __import__("ios_columns")
 _row = lambda x0, x1, y, t: (x0, y, x1, y + 30, t)
 # 1994-08-14: four columns left of the grid (212-556, 594-939, 975-1320, 1356-1702), ACROSS and DOWN over columns 1 and 3.
