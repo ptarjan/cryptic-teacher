@@ -586,12 +586,12 @@ check("a count no free light fills moves nothing", False, "4-across" in gm.renum
 check("every renumber name is a page the trial rereads", True, len(gm.renumber_names()) == len(json.loads(gm.RENUMBER_FILE.read_text())))
 
 # RENUMBER_GAP: a run of misnumbered clues and the free lights between its neighbours may differ in length
-_parsed = {"across": [_clue([1], "First clue", "5"), _clue([3], "Misread number clue", "7"), _clue([6], "Sixth clue", "4")]}
+_parsed = {"across": [_clue([1], "First clue", "5"), _clue([3], "Misread number clue", "7"), _clue([6], "Sixth clue", "4")], "down": []}
 _lights2 = {**_lights, "5-across": 6}
 _got = gm.renumbered_lay(_parsed, _al.lay(_parsed, None), _lights2)
 check("two free lights and one misnumbered clue: the count picks the light", ("Misread number clue", "7"), _got["4-across"][:2])
 check("the other free light stays blank", False, "5-across" in _got)
-_parsed = {"across": [_clue([1], "First clue", "5"), _clue([2], "Stray line", "3"), _clue([3], "Real clue", "7"), _clue([6], "Sixth clue", "4")]}
+_parsed = {"across": [_clue([1], "First clue", "5"), _clue([2], "Stray line", "3"), _clue([3], "Real clue", "7"), _clue([6], "Sixth clue", "4")], "down": []}
 _got = gm.renumbered_lay(_parsed, _al.lay(_parsed, None), _lights)
 check("two misnumbered clues and one free light: the light's length picks the clue", ("Real clue", "7"), _got["4-across"][:2])
 check("one_fit: the one order-keeping choice", [0, 2], gm.one_fit([[True, False, False], [False, False, True]]))
