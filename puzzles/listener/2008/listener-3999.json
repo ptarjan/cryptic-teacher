@@ -5,6 +5,13 @@
  "setter": "Mr Lemon",
  "date": "2008-09-13",
  "preamble": "Sixteen answers need to undergo a “metallic” change before entry. In the remaining clues the wordplay indicates the answer with an extra letter that is not entered in the grid; these letters, in clue order, should make all clear. Chambers Dictionary (2003) is the primary reference.",
+ "messages": [
+  {
+   "text": "TOBACCO IS SNOUT AND SN TIN",
+   "kind": "extra",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -202,13 +209,6 @@
     ],
     "wordplay": {
      "op": "deletion",
-     "indicators": [
-      {
-       "text": "endless",
-       "at": 15,
-       "note": "endless says the word for close is cut short, its final letter lopped off"
-      }
-     ],
      "parts": [
       {
        "op": "charade",
@@ -220,27 +220,46 @@
          "note": "an Arab is a breed of horse"
         },
         {
-         "words": "close",
-         "at": 6,
-         "gives": "NEAR",
-         "note": "close in the sense of near at hand"
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "endless",
+           "at": 15,
+           "note": "endless says the word is cut short, its final letter lopped off"
+          }
+         ],
+         "parts": [
+          {
+           "words": "close",
+           "at": 6,
+           "gives": "NEAR",
+           "note": "close in the sense of near at hand"
+          },
+          {
+           "gives": "R"
+          }
+         ]
         }
        ]
       },
       {
-       "gives": "BR"
+       "gives": "B"
       }
      ]
     },
     "explanation": {
      "surface": "A horse gets close to some spiders that seem to go on forever.",
-     "walkthrough": "'endless' takes the R off NEAR, giving ARABNEA; the B of ARAB is this clue's extra letter, which the preamble says is not entered, and it spells part of the hidden message.",
+     "walkthrough": "'endless' takes the R off NEAR; the B of ARAB is this clue's extra letter, which the preamble says is not entered.",
      "definitionFit": "Aranea is the Latin genus name for a group of orb-weaving spiders, used in Chambers for the creatures themselves."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "close"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "B"
     }
    }
   },
@@ -342,31 +361,44 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "deletion",
      "parts": [
       {
-       "words": "Icelandic",
-       "at": 19,
-       "gives": "DI",
-       "note": "the closing letters of Icelandic, recognised in it, are DIC; the C is the spare letter the preamble sets aside for the message"
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "recognised in",
+         "at": 5,
+         "note": "something recognised in a run of words is found sitting inside it, so the letters are read from within"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Icelandic album",
+         "at": 19,
+         "gives": "DICAL",
+         "note": "the run of letters across the two words is read straight through"
+        }
+       ]
       },
       {
-       "words": "album",
-       "at": 29,
-       "gives": "AL",
-       "note": "the opening two letters of album, running straight on from Icelandic"
+       "gives": "C"
       }
      ]
     },
     "explanation": {
      "surface": "A familiar face is spotted on the cover of an album from Iceland.",
-     "walkthrough": "'recognised in' says the letters sit inside the run Icelandic album: icelanDIC ALbum gives DICAL, one longer than the light, and the spare C is this clue's letter for the hidden message.",
+     "walkthrough": "'recognised in' finds DICAL across icelanDIC ALbum, one longer than the light; the spare C is this clue's extra letter, not entered.",
      "definitionFit": "A dial is the face of a clock or watch, the marked surface the hands move over."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Face"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "C"
     }
    }
   },
@@ -888,34 +920,46 @@
     ],
     "wordplay": {
      "op": "deletion",
-     "indicators": [
-      {
-       "text": "headless",
-       "at": 8,
-       "note": "headless means the word loses its first letter"
-      }
-     ],
      "parts": [
       {
-       "words": "Follows",
-       "at": 0,
-       "gives": "TRAIL",
-       "note": "to follow someone is to trail them, so follows gives trails; its final S is the spare letter the preamble sets aside for the message"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "headless",
+         "at": 8,
+         "note": "headless means the word loses its first letter, as if beheaded"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Follows",
+         "at": 0,
+         "gives": "TRAILS",
+         "note": "to follow someone is to trail them, so follows gives trails"
+        },
+        {
+         "gives": "T"
+        }
+       ]
       },
       {
-       "gives": "T"
+       "gives": "S"
       }
      ]
     },
     "explanation": {
      "surface": "Someone tails a bird that has lost its head.",
-     "walkthrough": "Follows gives TRAILS, whose S is spare and is this clue's letter for the hidden message; 'headless' then drops the T of TRAIL. 'Follows' looks like a link verb but is the wordplay.",
+     "walkthrough": "'headless' drops the T of TRAILS; the final S is this clue's extra letter, not entered. 'Follows' looks like a link verb but is the wordplay.",
      "definitionFit": "The rail is a marsh-dwelling wading bird, relative of the coot and corncrake."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Follows"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
     }
    }
   },
@@ -2291,27 +2335,35 @@
       {
        "text": "Arrangement",
        "at": 0,
-       "note": "an arrangement of letters is a new ordering of them, so the letters of the fodder are reshuffled"
+       "note": "an arrangement of letters is a new ordering of them, so the fodder is reshuffled"
       }
      ],
      "parts": [
       {
        "op": "deletion",
-       "indicators": [
-        {
-         "text": "after striking new",
-         "at": 24,
-         "note": "striking out removes something, and new is abbreviated to its usual single letter, so that letter is taken from the fodder before it is reshuffled, along with the extra letter the preamble says this clue carries"
-        }
-       ],
        "parts": [
         {
-         "words": "Polonia",
-         "at": 16,
-         "note": "taken as written: the Latin name for Poland"
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "after striking new",
+           "at": 24,
+           "note": "striking something out removes it, so a letter is taken away from the word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Polonia",
+           "at": 16,
+           "note": "taken as written: the Latin name for Poland"
+          },
+          {
+           "gives": "N"
+          }
+         ]
         },
         {
-         "gives": "NI"
+         "gives": "I"
         }
        ]
       }
@@ -2319,13 +2371,17 @@
     },
     "explanation": {
      "surface": "Someone redesigns a Polish coin after the minting of a new piece.",
-     "walkthrough": "'after striking new' takes N (new) from POLONIA to leave POLOIA; per the preamble one letter, I, is extra, leaving POLOA, which 'Arrangement' reorders. The I is not entered and contributes to the hidden message.",
+     "walkthrough": "'striking' takes N from POLONIA to leave POLOIA; one I is this clue's extra letter, not entered, leaving POLOA, which 'Arrangement' reorders.",
      "definitionFit": "A paolo was a silver piece once minted in the Papal States, named after Pope Paul III, so it is a historical currency unit."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "striking"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
     }
    }
   },
