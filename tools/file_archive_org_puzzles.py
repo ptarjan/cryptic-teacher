@@ -6742,6 +6742,8 @@ def scan_anywhere(d):
     found = ft_sol_titled(d, found)
     # Still none on a page of a Gale paper: the title bands round each ruled lattice block (LATTICE_READ; a Gale FT's through ft_tolerant_lines).
     found = lattice_titled(d, found)
+    # Still none on a Gale FT or Telegraph page: its one clue block in the cached whole-page reads, numbered by its date (GALE_CLUE_DATED).
+    found = gale_clue_dated_titled(d, found)
     # Read whole and no title found (grid_first_scan reads such a page whole): a GF_TITLE rescan is done.
     if not found.get("failed") and not any(not p.get("fromSolutions") for p in found["puzzles"]):
         found = {**found, WHOLE_UNTITLED: True}
@@ -8528,6 +8530,84 @@ def lattice_titled(d, found):
                                                         **({"setterRead": setter} if setter else {})}],
                                 "solutions": [s for s in found.get("solutions") or () if s["number"] != n]}
     return stamped
+
+
+#: GALE_CLUE_DATED: the stamp of a scan (scan_anywhere's) of a Gale page of a GALE_CLUE_PAPERS paper no title was read on whose cached
+#: whole-page reads were looked over for one clue block (gale_clue_block): its GALE_CLUE_DATED rescan is done.
+GALE_CLUE_DATED = "galeClueDated"
+#: The Gale papers whose puzzle number runs one an issue (six a week, held neighbours implying a day's: CLUE_DATED_PAPERS' rule for
+#: the archive.org copies), so a page printing one cryptic's clue block is numbered by its date when no title or heading read.
+GALE_CLUE_PAPERS = ("galeft", "galetelegraph")
+
+
+def gale_clue_block(reads):
+    """The box of the clue block the whole-page reads `reads` (a list of word lists, one per page reader) print, or None. As
+    clue_block (CLUE_BLOCK_ENUMS enumerations, clues of median CLUE_BLOCK_WORDS words, a DOWN line, no Christmas or Quick/Concise
+    heading) but on a whole newspaper page's lines, whose readers tear the column's head: the box is the one lone ACROSS line
+    when a read has one; a read with none (a Gale FT's "1 Firm support ACROSS", the heading and the first clue in a line) takes the
+    ACROSS word of any line when it is the only one; a read with two lone ACROSS lines or two ACROSS words (two puzzles) is none. The first read giving a box wins."""
+    for words in reads:
+        lines = printed_lines(words)
+        whole = " ".join(w[4] for ws in lines for w in ws)
+        lone = [box_of(ws) for ws in lines if len(ws) == 1 and ACROSS_LINE.match(ws[0][4])]
+        anywhere = [tuple(w[:4]) for ws in lines for w in ws if ACROSS_LINE.match(w[4])]
+        if len(lone) > 1 or not (lone or len(anywhere) == 1) or re.search(r"(?i)christm|(?:quick|concise)\W{0,3}cross", whole) \
+                or not any(_DOWN_LINE.match(w[4]) for ws in lines for w in ws):
+            continue
+        clues = _CLUE_ENUM.split(whole)[:-1]
+        if len(clues) < CLUE_BLOCK_ENUMS:
+            continue
+        counts = sorted(len(re.sub(r"^\W*\d{1,2}\b", "", c).split()) for c in clues)
+        if counts[len(counts) // 2] >= CLUE_BLOCK_WORDS:
+            return lone[0] if lone else anywhere[0]
+    return None
+
+
+def gale_page_reads(d, leaf):
+    """[word list] of the cached whole-page reads (PAGE_READERS; never made here) of leaf `leaf` of Gale edition directory `d`, one
+    per reader that has one, misreads mended; [] unless every reader has."""
+    key = f"{d.parent.name}_{d.name}_{leaf}"
+    reads = []
+    for which in PAGE_READERS:
+        for tail in ("", ".gf"):
+            try:
+                words = json.loads((CROPS / "titles" / f"{key}_page.{reader_key(which)}{tail}.json").read_text())["words"]
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            reads.append([(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5])
+            break
+    return reads if len(reads) == len(PAGE_READERS) else []
+
+
+def gale_clue_dated_titled(d, found):
+    """Scan `found` of edition directory `d` with its puzzle numbered by its date, where it is a page of a GALE_CLUE_PAPERS paper
+    of Monday to Saturday read whole with no title and no failure, stamped GALE_CLUE_DATED: the cached whole-page reads (never made
+    here) print exactly one clue block (gale_clue_block) on one leaf. The number is the one its date implies (implied: the filed
+    neighbours either side run unbroken, one an issue), within the paper's slack of the date's, filed for no other day; the box is
+    the block's ACROSS widened to FT_GRID_SPAN (locate_grid then finds the grid over it). It stands where the page prints no solution
+    heading (a Monday's "The solution to last Saturday's" carries no number) or reads it too torn for ft_sol_titled. Two blocks, or
+    none, number nothing; the page is kept only when it reads better than before (it had no puzzle). Outside scan(), whose key a
+    change here would move; `d` None (a test) gives the page back."""
+    paper = paper_of(d) if d is not None else None
+    if d is None or found.get("failed") or any(not p.get("fromSolutions") for p in found.get("puzzles") or ()) \
+            or paper.key not in GALE_CLUE_PAPERS:
+        return found
+    try:
+        day = datetime.date.fromisoformat(found["date"])
+        leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())})
+    except (OSError, ValueError, KeyError, TypeError):
+        return found
+    stamped = {**found, GALE_CLUE_DATED: True}
+    if day.weekday() == 6:
+        return stamped
+    blocks = [(leaf, box) for leaf in leaves for box in [gale_clue_block(gale_page_reads(d, leaf))] if box]
+    held = held_dates(paper.series)
+    n = implied(day, held)
+    if len(blocks) != 1 or n is None or abs(n - paper.expected(day)) > paper.slack or held.get(n, day) != day:
+        return stamped
+    leaf, box = blocks[0]
+    return {**stamped, "puzzles": [{"number": n, "leaf": leaf, "box": centred(box, FT_GRID_SPAN), "titleReadBy": ["dated"]}],
+            "solutions": [s for s in found.get("solutions") or () if s["number"] != n]}
 
 
 #: The key of a Gale Times scan (scan_anywhere's) of a SMALL_YEARS page no title was read on whose cached
