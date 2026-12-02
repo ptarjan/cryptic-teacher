@@ -64,7 +64,8 @@ def main():
         print(f"deleted {args.done}")
         return 0
 
-    keys = [k["name"] for k in kv.list_keys(prefix=PREFIX)]
+    queue = kv.read_reports()
+    keys = list(queue["keys"])
     if args.since:
         cutoff = (datetime.date.today() - datetime.timedelta(days=args.since)).isoformat()
         keys = [k for k in keys if k.split(":")[1] >= cutoff]
@@ -73,7 +74,7 @@ def main():
         return 0
 
     for key in sorted(keys, reverse=True):
-        r = json.loads(kv.get_key(key))
+        r = json.loads(queue["values"][key])
         # rung "site" and no clue is the footer's feedback box, not a bad hint:
         # it is about the page, so there is no clue to go and look at and the
         # line has to say so rather than printing a puzzle id on its own.
