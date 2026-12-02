@@ -163,13 +163,14 @@ cov.ROOT, acquire_book.DEFAULT_OUT, book_queue.READS, book_queue.TEXT_DIR = broo
 got = {(b["cause"], b["puzzles"]) for b in cov.books().result()["buckets"]}
 assert got == {("clues-only-refused", 1), ("budget-exhausted", 1), ("read-no-report", 1), ("not-split", 1),
                ("reread-due", 6), ("borrow-queued", 5), ("not-lendable", 6)}, got
-# A report that lives on an unmounted media disk is deferred, not a missing row.
+# A report that lives on an unmounted media disk is deferred, not a missing row: every unfiled position of the
+# reported books (3: the two with report rows and the one with none) is media-down.
 import downloads
 real_dl = (downloads.ROOT, acquire_book.DEFAULT_OUT, os.environ.pop("CT_DOWNLOADS", None))
 downloads.ROOT = tmp / "no-media"
 acquire_book.DEFAULT_OUT = downloads.ROOT / "ia-acquire"
 got = {(b["cause"], b["puzzles"]) for b in cov.books().result()["buckets"]}
-assert ("media-down", 1) in got and not any(c == "read-no-report" for c, _ in got), got
+assert ("media-down", 3) in got and not any(c == "read-no-report" for c, _ in got), got
 downloads.ROOT, acquire_book.DEFAULT_OUT = real_dl[0], real_dl[1]
 if real_dl[2] is not None:
     os.environ["CT_DOWNLOADS"] = real_dl[2]

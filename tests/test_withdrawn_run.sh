@@ -32,7 +32,7 @@ VALID=0
 python3() {
   echo "python3 $*" >>"$calls"
   case "$1" in
-    tools/validate_annotations.py) return "$VALID" ;;
+    tools/validate_annotations.py) [ "$VALID" -ne 0 ] && echo "  ERROR 1-across: stub"; return "$VALID" ;;
     tools/puzzle_paths.py) echo "puzzles/x/2025/$2.json" ;;
   esac
   return 0
