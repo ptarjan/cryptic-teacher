@@ -1014,6 +1014,24 @@ def shed_sources():
         pass
 
 
+def shed_words():
+    """In a plan fork's child, after each paper's plan: drop trove_solution_ocr's word caches (WordNet lemmas
+    and inflections _WORDS, the synsets, the one-fit and printed-fit memos: ~300 MB resident after gale on
+    12-02). A later paper loads them again (WordNet in ~1 s). fa's _WHOLE and _HELD are kept: the next paper
+    reads them. CT_PLAN_SHED=0 keeps all."""
+    if not _PLAN_CHILD[0] or os.environ.get("CT_PLAN_SHED", "1") in ("", "0"):
+        return
+    import trove_solution_ocr as tso
+    tso._ONE_FIT.clear()
+    tso._PRINTED_FIT.clear()
+    tso._SYNSETS.clear()
+    tso._WORDS = None
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):
+        pass
+
+
 def _asked():
     """{paper key: {source}} the annotation asked to have read again."""
     asked = _asked_now()
@@ -1624,6 +1642,7 @@ def _plan(papers, cache, reread, out, asked=None):
 
     def paper_units(k, key):
         sc, rd = fa.plan(fa.FILERS[key], cache, reread=reread, asked=asked.get(key, ()))
+        shed_words()
         if not blanket:
             sc, rd = only_evidence(key, sc, rd, out)
         scans.extend((u["rank"], k, n, u) for n, u in enumerate(sc))
