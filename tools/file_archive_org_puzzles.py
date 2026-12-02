@@ -35547,7 +35547,7 @@ def scan_unit(paper, rel, cache=CACHE, ledger=None, host=False):
 
 
 def read_unit(paper, rel, cache=CACHE, ledger=None, puzzles=None, source=SOURCE, reread=None, force=False,
-              out=sys.stdout, also=()):
+              out=sys.stdout, also=(), shed=None):
     """Read one edition (its own scan made first if it is stale) and file
     what it holds, adding its row to the ledger, unless another unit holds
     it or it is no longer due (`force`: read it anyway): "read", "busy" or
@@ -35555,7 +35555,10 @@ def read_unit(paper, rel, cache=CACHE, ledger=None, puzzles=None, source=SOURCE,
     in the same process (the queue's batch of answers-linked rereads: the
     ledger, held lists, solution index and OCR models are set up once, not
     per edition); each is locked on its own and one another unit holds is
-    left out. Each edition keeps its own ledger row and read line."""
+    left out. Each edition keeps its own ledger row and read line. `shed`
+    (a unit's own process: edition_queue.shed_ledgers) is called once the
+    editions due are worked out, before the first is read, to drop the
+    ledger rows held for that working out."""
     ledger = ledger_of(cache, paper, ledger)
     if scan_queue.held(ledger, scan_queue.UNIT_HOLD_WAIT):
         return "held"
@@ -35568,7 +35571,7 @@ def read_unit(paper, rel, cache=CACHE, ledger=None, puzzles=None, source=SOURCE,
         if dirs is not None:
             dirs = [*dirs, *(Path(cache) / r for r in mine if Path(cache) / r not in dirs)]
         _run(cache, True, ledger, out, puzzles, None, source, paper, None, 1, reread, editions=mine,
-             unit={"force": force, "dirs": dirs, "tolerant": len(mine) > 1})
+             unit={"force": force, "dirs": dirs, "tolerant": len(mine) > 1, "shed": shed})
         return "read"
 
 
@@ -35744,6 +35747,16 @@ def _run(cache, write, ledger, out, puzzles, limit, source, paper, deadline, wor
             "vlmVersion": vlm.version(), "solOnly": known[rels[d]].get("solOnly"),
             "reprints": read_with}
     fresh, read_now = 0, set()
+    if unit is not None and unit.get("shed") and queue:
+        # A unit's own process, about to read: of the ledger it keeps only the rows it reads (its own copies,
+        # above) and their scans, not every row of the paper's and its sister's ledgers for the length of the
+        # read (12-02: ~400 MB resident of each Gale unit, eight of them at once). What asks for a fold again
+        # (dir_cache.appended) loads it again. The solution headings are copied: each is a piece of a ledger
+        # row's scan, and one piece kept of every row keeps every page those rows lie on.
+        known = {rels[d]: known[rels[d]] for d in due}
+        scans = {rels[d]: scans[rels[d]] for d in due}
+        solutions, sources = copy.deepcopy(solutions), None
+        unit["shed"]()
     # A batch (read_unit's `also`): an edition that ends deferred for the VLM (asks spooled, VLM down) must
     # not end the others' reads: its miss is noted and cleared (vlm.restore), the rest are read and filed,
     # and the unit ends deferred once all are done (the deferred ones go back to the plan).

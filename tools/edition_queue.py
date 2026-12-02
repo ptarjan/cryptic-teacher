@@ -391,6 +391,30 @@ def pin_scan():
         pass  # no affinity here (macOS): nice and one thread still hold
 
 
+def shed_ledgers():
+    """In a read unit's own process, once it has worked out what it reads (fa.read_unit's `shed`): drop the
+    folds of the paper's and its sister's ledgers and of the edition manifest (dir_cache.appended's, loaded
+    again by whoever asks next) and the memo that pins their rows, and hand the freed pages back to the OS.
+    12-02: a Gale read unit held 658 MB at its first page, ~590 MB of it this, for the whole of a 20-30 min
+    read; eight units at the ceiling. CT_UNIT_SHED=0 keeps them."""
+    if os.environ.get("CT_UNIT_SHED", "1") in ("", "0"):
+        return
+    import gc
+    import dir_cache
+    m = sys.modules.get("file_archive_org_puzzles")
+    dir_cache._READ.clear()
+    # _SISTER_DIRS and _PAPER_OF: their Path keys hold each sister row's edition name, one string on every page.
+    for name in ("_SISTER_ROWS", "_SISTER_LINKS", "_LINKED", "_SISTER_DIRS", "_PAPER_OF"):
+        memo = getattr(m, name, None)
+        if isinstance(memo, dict):
+            memo.clear()
+    gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):
+        pass
+
+
 def run_unit(unit, cache, puzzles, reread):
     """In the unit's process: its outcome (EXITS). A scan's desktop
     sessions run above the reads' (ocr_remote.PRIORITIES): a read waits on
@@ -423,7 +447,7 @@ def run_unit(unit, cache, puzzles, reread):
         # (A unit process never imports fa: it exits before the queue's own imports.)
         return m.scan_unit(paper, unit["rel"], cache, host=unit.get("reason") in getattr(m, "HOST_REASONS", ()))
     return m.read_unit(paper, unit["rel"], cache, puzzles=puzzles, reread=reread, force=unit.get("force"),
-                       also=unit.get("batch") or ())
+                       also=unit.get("batch") or (), shed=shed_ledgers)
 
 
 #: A unit ends itself at SELF_KILL_FACTOR x the limit its queue kills it at (spec["limit"]), the queue's own
