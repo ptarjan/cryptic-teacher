@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,61 @@
     "text": "Some alarm in the city, that's dreadful",
     "enumeration": "8"
    },
-   "solution": "CALAMITY"
+   "solution": "CALAMITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's dreadful",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "one piece sits inside another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the city",
+       "at": 14,
+       "gives": "CITY",
+       "note": "taken as the word city itself"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Some",
+         "at": 0,
+         "note": "only some of the word is used, so a letter is dropped from it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "alarm",
+         "at": 5
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frightening alarm sounding across town is described as dreadful.",
+     "walkthrough": "'Some' drops the R from ALARM, leaving ALAM, and 'in' puts that inside CITY, between its C and ITY.",
+     "definitionFit": "A disaster is a dreadful event, and 'that's dreadful' describes such a misfortune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +101,29 @@
     "text": "The usual' payment it seems",
     "enumeration": "6"
    },
-   "solution": "CUSTOM"
+   "solution": "CUSTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The usual",
+      "at": 0,
+      "meaning": "what is habitually done, a habit or practice"
+     },
+     {
+      "text": "payment",
+      "at": 11,
+      "meaning": "duty paid on imported goods, usually in the plural"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone remarks that the regular charge seems to be the normal one.",
+     "definitionFit": "A habitual practice is the usual thing, and a duty levied at the border is an old sense of the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +137,60 @@
     "text": "Artist swallowed head first by a quadruped, stuck in the throat",
     "enumeration": "6"
    },
-   "solution": "LARYNX"
+   "solution": "LARYNX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stuck in the throat",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed",
+       "at": 7,
+       "note": "to swallow is to take something inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a quadruped",
+       "at": 31,
+       "gives": "LYNX",
+       "note": "a lynx is a four-legged wild cat"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "head first",
+         "at": 17,
+         "note": "going in head first means entering the wrong way round, so the letters are turned backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Artist",
+         "at": 0,
+         "gives": "RA",
+         "note": "RA, a Royal Academician, is the usual crossword artist"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter gets gulped down by a four-legged animal and lodges in its gullet.",
+     "walkthrough": "'head first' turns RA into AR, and 'swallowed' puts that inside LYNX after the L.",
+     "definitionFit": "The voice box is the organ set in the upper windpipe, so it is lodged in the throat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +204,11 @@
     "text": "No times change",
     "enumeration": "7"
    },
-   "solution": "MOISTEN"
+   "solution": "MOISTEN",
+   "annotationWithheld": {
+    "why": "'No times change (7)' gives only anagram fodder (NO TIMES) and an indicator; no word defines MOISTEN",
+    "clue": "No times change"
+   }
   },
   {
    "number": 4,
@@ -86,7 +222,35 @@
     "text": "How Thomas might have been shot",
     "enumeration": "4"
    },
-   "solution": "THOS"
+   "solution": "THOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Thomas might have been shot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How Thomas might have been shot",
+       "at": 0,
+       "note": "'shot' suggests firing a gun, but read it as 'shortened': the written short form of the name Thomas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grim question about the manner in which a man named Thomas was gunned down.",
+     "definitionFit": "A standard written contraction of the first name, as on old letters and documents, is a shortened form of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shot"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +264,11 @@
     "text": "Having footwear round the day",
     "enumeration": "6"
    },
-   "solution": "SHOVED"
+   "solution": "SHOVED",
+   "annotationWithheld": {
+    "why": "'Having footwear round the day (6)' gives SHOD round VE (the day) but no word defines SHOVED; the definition seems missing from the held clue",
+    "clue": "Having footwear round the day"
+   }
   },
   {
    "number": 6,
@@ -114,7 +282,50 @@
     "text": "Ah, a pity, changed her make-up.",
     "enumeration": "7"
    },
-   "solution": "HYPATIA"
+   "solution": "HYPATIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 12,
+       "note": "changed letters are rearranged into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ah",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "a",
+       "at": 4
+      },
+      {
+       "words": "pity",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sighs that it is a shame a woman altered her appearance.",
+     "walkthrough": "'changed' rearranges AH A PITY; 'her make-up' points to a woman, the Alexandrian scholar, whose name is made up from those letters.",
+     "definitionFit": "The pronoun stands for a woman, and the famous female mathematician and philosopher of Alexandria is the woman meant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +339,30 @@
     "text": "A plum among 25 stations",
     "enumeration": "8"
    },
-   "solution": "VICTORIA"
+   "solution": "VICTORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A plum",
+      "at": 0,
+      "meaning": "a common English variety of red dessert plum"
+     },
+     {
+      "text": "among 25 stations",
+      "at": 7,
+      "meaning": "one of the great London railway termini"
+     }
+    ],
+    "explanation": {
+     "surface": "A piece of fruit turns up among a list of railway stations.",
+     "walkthrough": "VICTORIA is a large London railway station as well as a variety of plum.",
+     "definitionFit": "The plum variety and the London terminus both carry the old queen's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +376,33 @@
     "text": "How to get a torso",
     "enumeration": "8"
    },
-   "solution": "DISJOINT"
+   "solution": "DISJOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to get a torso",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to get a torso",
+       "at": 0,
+       "note": "a torso is a body with the limbs removed, so the instruction is to take the body apart at its joints"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grisly instruction for producing a headless, limbless trunk.",
+     "definitionFit": "To separate at the joints is how arms, legs and head come off, leaving only the trunk."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +416,36 @@
     "text": "Its inhabitants are a Briton and us",
     "enumeration": "8"
    },
-   "solution": "SURBITON"
+   "solution": "SURBITON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its inhabitants are a Briton and us",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its inhabitants are a Briton and us",
+       "at": 0,
+       "note": "read the inhabitants as letters: the letters of 'Briton' and 'us' together are what live in the place's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suburb whose residents are described as one Briton plus ourselves.",
+     "walkthrough": "SURBITON, a suburb of south-west London, is spelt from the letters of BRITON plus US.",
+     "definitionFit": "The place is a London suburb, and its name is made from the letters of the two words given."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inhabitants"
+    }
+   }
   },
   {
    "number": 10,
@@ -170,7 +459,11 @@
     "text": "Cold comfort after starting prices",
     "enumeration": "6"
    },
-   "solution": "SPICES"
+   "solution": "SPICES",
+   "annotationWithheld": {
+    "why": "'Cold comfort after starting prices (6)' gives SP + ICES but no word defines SPICES; the definition seems missing from the held clue",
+    "clue": "Cold comfort after starting prices"
+   }
   },
   {
    "number": 11,
@@ -184,7 +477,29 @@
     "text": "A lizard at school",
     "enumeration": "7"
    },
-   "solution": "MONITOR"
+   "solution": "MONITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lizard",
+      "at": 0,
+      "meaning": "a large tropical lizard of Africa and Australasia"
+     },
+     {
+      "text": "at school",
+      "at": 9,
+      "meaning": "a pupil given duties such as keeping order"
+     }
+    ],
+    "explanation": {
+     "surface": "A lizard turns up in a classroom.",
+     "definitionFit": "The large lizard and the pupil with duties of supervision share the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -198,7 +513,11 @@
     "text": "It is apparent in those born at eleven",
     "enumeration": "6"
    },
-   "solution": "ORNATE"
+   "solution": "ORNATE",
+   "annotationWithheld": {
+    "why": "'It is apparent in those born at eleven (6)' hides ORNATE in 'born at eleven' but no word defines ORNATE; the definition seems missing",
+    "clue": "It is apparent in those born at eleven"
+   }
   },
   {
    "number": 13,
@@ -212,7 +531,11 @@
     "text": "The storm-centre is vague in Scotland now",
     "enumeration": "8"
    },
-   "solution": "NOSTROMO"
+   "solution": "NOSTROMO",
+   "annotationWithheld": {
+    "why": "'The storm-centre is vague in Scotland now (8)' gives an anagram of STORM inside NOO (Scots for now) but no word defines NOSTROMO",
+    "clue": "The storm-centre is vague in Scotland now"
+   }
   },
   {
    "number": 14,
@@ -226,7 +549,29 @@
     "text": "Baseball jug",
     "enumeration": "7"
    },
-   "solution": "PITCHER"
+   "solution": "PITCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Baseball",
+      "at": 0,
+      "meaning": "in baseball, the player who throws the ball to the batter"
+     },
+     {
+      "text": "jug",
+      "at": 9,
+      "meaning": "a large jug for pouring liquids"
+     }
+    ],
+    "explanation": {
+     "surface": "A container used at a baseball game.",
+     "definitionFit": "The thrower in a baseball game and a large pouring vessel share the name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -240,7 +585,11 @@
     "text": "I, captain ? Not I (anag.)",
     "enumeration": "12"
    },
-   "solution": "ANTICIPATION"
+   "solution": "ANTICIPATION",
+   "annotationWithheld": {
+    "why": "'I, captain ? Not I (anag.) (12)' is a bare anagram of I CAPTAIN NOT I with no definition of ANTICIPATION",
+    "clue": "I, captain ? Not I (anag.)"
+   }
   },
   {
    "number": 16,
@@ -254,7 +603,60 @@
     "text": "Hurried about wriggling fish to be discarded",
     "enumeration": "8"
    },
-   "solution": "SCRAPPED"
+   "solution": "SCRAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be discarded",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about means around, so one piece goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hurried",
+       "at": 0,
+       "gives": "SPED",
+       "note": "to hurry is to speed, past tense sped"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wriggling",
+         "at": 14,
+         "note": "something wriggling twists about, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fish",
+         "at": 24,
+         "gives": "CARP",
+         "note": "a carp is a freshwater fish"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rushes about with a squirming fish that is meant to be thrown away.",
+     "walkthrough": "'wriggling' turns CARP into CRAP, and 'about' puts SPED round it: S(CRAP)PED.",
+     "definitionFit": "Something thrown away as useless has been junked or got rid of."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -268,7 +670,33 @@
     "text": "Captain in the 'ship sinks it",
     "enumeration": "8"
    },
-   "solution": "SCUTTLES"
+   "solution": "SCUTTLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Captain in the 'ship sinks it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Captain in the 'ship sinks it",
+       "at": 0,
+       "note": "a captain deliberately sending his own vessel to the bottom by holing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's master goes down with his vessel.",
+     "definitionFit": "To hole a vessel deliberately so that it goes down is the naval term for sinking one on purpose."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -288,7 +716,43 @@
      }
     ]
    },
-   "solution": "CUCKOOCLOCKS"
+   "solution": "CUCKOOCLOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Timely devices",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the bird",
+       "at": 19,
+       "gives": "CUCKOO",
+       "note": "the cuckoo, the bird known for its two-note call"
+      },
+      {
+       "words": "-watchers",
+       "at": 28,
+       "gives": "CLOCKS",
+       "note": "clocks are watched, and to clock is slang for to watch or notice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gadgets made for people who go out bird-watching.",
+     "walkthrough": "The surface reads 'bird-watchers' as one hobby; split it into the bird and the watchers.",
+     "definitionFit": "Timepieces in which a small bird pops out to call the hours are devices that keep time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 19,
@@ -302,7 +766,11 @@
     "text": "Old gold shows a tendency to become urban",
     "enumeration": "7"
    },
-   "solution": "ORLEANS"
+   "solution": "ORLEANS",
+   "annotationWithheld": {
+    "why": "'Old gold shows a tendency to become urban (7)' gives OR + LEANS, but 'to become urban' does not define ORLEANS as held",
+    "clue": "Old gold shows a tendency to become urban"
+   }
   },
   {
    "number": 20,
@@ -316,7 +784,34 @@
     "text": "\"Tie up the say I'm sick, I'm dead \" (Pope)",
     "enumeration": "7"
    },
-   "solution": "KNOCKER"
+   "solution": "KNOCKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Tie up the say I'm sick, I'm dead \" (Pope)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tie up the say I'm sick, I'm dead",
+       "at": 1,
+       "note": "a line from Pope's Epistle to Arbuthnot with a word missing, the device on the front door that callers bang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line from Alexander Pope with a word left out.",
+     "walkthrough": "Pope's line runs 'Tie up the ___, say I'm sick, I'm dead': the poet wants no visitors, so the door fitting is muffled. The feed has lost the blank.",
+     "definitionFit": "A hinged metal fitting on a front door that visitors rap is the missing word in Pope's line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -330,7 +825,33 @@
     "text": "It isn't really there",
     "enumeration": "6"
    },
-   "solution": "MIRAGE"
+   "solution": "MIRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It isn't really there",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It isn't really there",
+       "at": 0,
+       "note": "something seen that does not exist, like water shimmering over a hot desert"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that only appears to exist.",
+     "definitionFit": "An optical illusion, such as a pool seen in the desert, is something not actually present."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -344,7 +865,47 @@
     "text": "It always flows from south to north",
     "enumeration": "6"
    },
-   "solution": "SEVERN"
+   "solution": "SEVERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It always flows from south to north",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "south",
+       "at": 21,
+       "gives": "S"
+      },
+      {
+       "words": "always",
+       "at": 3,
+       "gives": "EVER",
+       "note": "ever means always, as in 'for ever'"
+      },
+      {
+       "words": "north",
+       "at": 30,
+       "gives": "N"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A statement about a river running south to north.",
+     "walkthrough": "Read 'from south' as starting with S and 'to north' as ending with N, with EVER (always) between. The SEVERN is Britain's longest river.",
+     "definitionFit": "The river rises in Wales and flows to the Bristol Channel, a flowing thing whose name runs from S to N."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flows"
+    }
+   }
   },
   {
    "number": 23,
@@ -358,7 +919,11 @@
     "text": "More or less, so to speak, in the West Indies",
     "enumeration": "8"
    },
-   "solution": "ANTILLES"
+   "solution": "ANTILLES",
+   "annotationWithheld": {
+    "why": "'More or less, so to speak, in the West Indies (8)' points to a sound-alike for 'more or less' that cannot be identified for ANTILLES; the wordplay is unclear",
+    "clue": "More or less, so to speak, in the West Indies"
+   }
   },
   {
    "number": 24,
@@ -372,7 +937,34 @@
     "text": "According to the old tag this man might do duty for 18",
     "enumeration": "6"
    },
-   "solution": "POLICE"
+   "solution": "POLICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "According to the old tag this man might do duty for 18",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "According to the old tag this man might do duty for 18",
+       "at": 0,
+       "note": "the old saying 'if you want to know the time, ask a ...': the force's 'man' stands in for a timepiece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old saying holds that a certain man can stand in for the clocks.",
+     "walkthrough": "The tag is 'If you want to know the time, ask a policeman', so the officer does duty for clocks (18); 'this man' adds MAN to the answer to give the officer.",
+     "definitionFit": "The force whose constable was traditionally asked the time is the body named, with 'man' making the officer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -386,7 +978,34 @@
     "text": "\"Take the-and let the credit go\" (Omar)",
     "enumeration": "4"
    },
-   "solution": "CASH"
+   "solution": "CASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Take the-and let the credit go\" (Omar)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Take the-and let the credit go",
+       "at": 1,
+       "note": "a line from FitzGerald's Omar Khayyam with a word missing: take the money in hand, not the promise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line from the Rubaiyat of Omar Khayyam with a word left out.",
+     "walkthrough": "FitzGerald's Rubaiyat runs 'Ah, take the ___, and let the Credit go': money now rather than promises of later.",
+     "definitionFit": "Ready money in hand, the opposite of credit, is the missing word in the line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -400,7 +1019,11 @@
     "text": "Maud' sat by one alone in church",
     "enumeration": "6"
    },
-   "solution": "PILLAR"
+   "solution": "PILLAR",
+   "annotationWithheld": {
+    "why": "'Maud' sat by one alone in church (6)' is garbled as held: no parse gives PILLAR from it",
+    "clue": "Maud' sat by one alone in church"
+   }
   },
   {
    "number": 27,
@@ -420,7 +1043,36 @@
      }
     ]
    },
-   "solution": "BANKRATE"
+   "solution": "BANKRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ferryman's tariff?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The ferryman's tariff?",
+       "at": 0,
+       "note": "a ferryman carries people from one river side to the other, so his charge is a price per side of the river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about what a ferryman charges for the crossing.",
+     "walkthrough": "The financial term for a central bank's lending rate is read as a charge per riverbank.",
+     "definitionFit": "The official interest rate a central bank charges is reread as the fare for reaching the riverside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tariff"
+    }
+   }
   },
   {
    "number": 28,
@@ -434,7 +1086,33 @@
     "text": "Give over",
     "enumeration": "6"
    },
-   "solution": "DESIST"
+   "solution": "DESIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Give over",
+       "at": 0,
+       "note": "a plain instruction to stop, as in 'give over complaining'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A command to stop.",
+     "definitionFit": "To give over is to stop or cease doing something, a direct synonym."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -448,7 +1126,34 @@
     "text": "Conrad's novel number here",
     "enumeration": "8"
    },
-   "solution": "THIRTEEN"
+   "solution": "THIRTEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conrad's novel number here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conrad's novel number here",
+       "at": 0,
+       "note": "Joseph Conrad's novel of a South American silver mine appears in this grid, and its clue number is what is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark on which number one of Conrad's novels has in this puzzle.",
+     "walkthrough": "Conrad's NOSTROMO is 13-across, so the answer is that number written out.",
+     "definitionFit": "The clue number of the Conrad novel in this grid is the number asked for."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
