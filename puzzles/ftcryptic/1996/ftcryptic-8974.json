@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,28 @@
     "text": "Pain requiring repair",
     "enumeration": "6"
    },
-   "solution": "STITCH"
+   "solution": "STITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pain",
+      "at": 0
+     },
+     {
+      "text": "repair",
+      "at": 15
+     }
+    ],
+    "explanation": {
+     "surface": "An injury that needs mending.",
+     "definitionFit": "A stitch is a sharp pain in the side when running, and also a sewn mend in torn cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "requiring"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +69,40 @@
     "text": "Second attempt at filming immolation scene",
     "enumeration": "5"
    },
-   "solution": "STAKE"
+   "solution": "STAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "immolation scene",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Second",
+       "at": 0,
+       "gives": "S"
+      },
+      {
+       "words": "attempt at filming",
+       "at": 7,
+       "gives": "TAKE",
+       "note": "a take is one filmed attempt at a shot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A director reshoots a burning scene on a film set.",
+     "definitionFit": "Martyrs were burnt alive tied to a post, so that post is where the immolation happened."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "filming"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +116,57 @@
     "text": "Offal finding a way into pubs",
     "enumeration": "7"
    },
-   "solution": "INNARDS"
+   "solution": "INNARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 20,
+       "note": "into says one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pubs",
+       "at": 25,
+       "gives": "INNS",
+       "note": "inns are pubs"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 14,
+         "gives": "A"
+        },
+        {
+         "words": "way",
+         "at": 16,
+         "gives": "RD",
+         "note": "RD is the abbreviation for road, a way"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pub kitchens serving tripe and liver.",
+     "definitionFit": "Offal is the entrails and organs of an animal, its guts."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +180,61 @@
     "text": "Stay calm, beginning to cope (badly) with disaster",
     "enumeration": "9"
    },
-   "solution": "CATACLYSM"
+   "solution": "CATACLYSM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disaster",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 11,
+         "note": "the beginning of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cope",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 30,
+         "note": "badly says letters are handled poorly and so jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Stay calm",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to keep calm and carry on in a crisis, even if coping poorly.",
+     "walkthrough": "The letters of STAY CALM plus C, the first letter of 'cope', are rearranged by 'badly'.",
+     "definitionFit": "A cataclysm is a sudden catastrophe or upheaval."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +248,61 @@
     "text": "Ready-made to roll back clutching arbitrator",
     "enumeration": "6"
    },
-   "solution": "PREFAB"
+   "solution": "PREFAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ready-made",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "clutching",
+       "at": 24,
+       "note": "clutching means holding inside, so one piece grips another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 19,
+         "note": "back says the piece is read in the other direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "roll",
+         "at": 14,
+         "gives": "BAP",
+         "note": "a bap is a soft bread roll"
+        }
+       ]
+      },
+      {
+       "words": "arbitrator",
+       "at": 34,
+       "gives": "REF",
+       "note": "a ref (referee) arbitrates in sport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something ready to roll back while holding a referee.",
+     "walkthrough": "'roll' looks like a verb beside 'back', but it is the bread roll, a soft British bun, and 'back' turns it round.",
+     "definitionFit": "A prefab is a building made in sections at a factory, put up ready to use."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "roll"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +316,48 @@
     "text": "Stir or rake round pole",
     "enumeration": "5"
    },
-   "solution": "ROUSE"
+   "solution": "ROUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stir",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 13,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rake",
+       "at": 8,
+       "gives": "ROUE",
+       "note": "a roué is a rake, a dissolute man"
+      },
+      {
+       "words": "pole",
+       "at": 19,
+       "gives": "S",
+       "note": "S is south, one of the earth's poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions for stirring a fire with a rake round a pole.",
+     "definitionFit": "To rouse is to stir someone from sleep or inactivity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rake"
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +371,54 @@
     "text": "Soft young creature brought up by detectives",
     "enumeration": "7"
    },
-   "solution": "FLACCID"
+   "solution": "FLACCID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brought up",
+         "at": 20,
+         "note": "in a down clue, brought up means raised from bottom to top, so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "young creature",
+         "at": 5,
+         "gives": "CALF",
+         "note": "a calf is a young cow"
+        }
+       ]
+      },
+      {
+       "words": "detectives",
+       "at": 34,
+       "gives": "CID",
+       "note": "CID is the Criminal Investigation Department, British police detectives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police raising a weak young animal.",
+     "walkthrough": "'brought up' turns CALF into FLAC.",
+     "definitionFit": "Flaccid means limp, lacking firmness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "brought"
+    }
+   }
   },
   {
    "number": 7,
@@ -129,7 +432,48 @@
     "text": "Exercised mind, albeit in 1 down",
     "enumeration": "9"
    },
-   "solution": "BETHOUGHT"
+   "solution": "BETHOUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exercised mind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "1 down",
+       "at": 26,
+       "gives": "BET",
+       "note": "the answer to 1 down is a stake, which is a bet"
+      },
+      {
+       "words": "albeit",
+       "at": 16,
+       "gives": "THOUGH",
+       "note": "albeit means though"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thought hard, though tied to a post.",
+     "walkthrough": "The cross-reference must first be turned into a synonym before anything goes inside it.",
+     "definitionFit": "To bethink oneself is an old way of saying to consider or reflect, using one's mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -143,7 +487,49 @@
     "text": "West holds insignificant creature to be big businessman",
     "enumeration": "7"
    },
-   "solution": "MAGNATE"
+   "solution": "MAGNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "big businessman",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 5,
+       "note": "holds means contains, so one piece is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "West",
+       "at": 0,
+       "gives": "MAE",
+       "note": "Mae West, the American actress"
+      },
+      {
+       "words": "insignificant creature",
+       "at": 11,
+       "gives": "GNAT",
+       "note": "a gnat is a tiny insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tycoon emerges from a westerner holding a small animal.",
+     "walkthrough": "'West' looks like a direction; it is the actress Mae West.",
+     "definitionFit": "A magnate is a wealthy, powerful figure in industry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "West"
+    }
+   }
   },
   {
    "number": 9,
@@ -157,7 +543,62 @@
     "text": "American city surrounded by lots of sheep of mixed breed",
     "enumeration": "7"
    },
-   "solution": "MULATTO"
+   "solution": "MULATTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of mixed breed",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded by",
+       "at": 14,
+       "note": "surrounded by says one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lots of",
+         "at": 28,
+         "note": "lots of means most of, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sheep",
+         "at": 36,
+         "gives": "MUTTON",
+         "note": "mutton is sheep meat"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "American city",
+       "at": 0,
+       "gives": "LA",
+       "note": "LA is Los Angeles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A US city ringed by flocks of crossbred sheep.",
+     "definitionFit": "An old, now offensive term for a person of mixed Black and white parentage; here an adjective for mixed ancestry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -171,7 +612,47 @@
     "text": "Tower looking effeminate with a flower",
     "enumeration": "9"
    },
-   "solution": "CAMPANILE"
+   "solution": "CAMPANILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "looking effeminate",
+       "at": 6,
+       "gives": "CAMP",
+       "note": "camp means affectedly effeminate"
+      },
+      {
+       "words": "a",
+       "at": 30
+      },
+      {
+       "words": "flower",
+       "at": 32,
+       "gives": "NILE",
+       "note": "a flower is something that flows, a river such as the Nile"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tower looking showy, decorated with a bloom.",
+     "walkthrough": "'flower' is read as 'flow-er', a river: the NILE.",
+     "definitionFit": "A campanile is a bell tower, often free-standing as in Italy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 11,
@@ -185,7 +666,47 @@
     "text": "Lose value and be disparaging about one",
     "enumeration": "10"
    },
-   "solution": "DEPRECIATE"
+   "solution": "DEPRECIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lose value",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 30,
+       "note": "about means around, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "be disparaging",
+       "at": 15,
+       "gives": "DEPRECATE",
+       "note": "to deprecate is to disparage"
+      },
+      {
+       "words": "one",
+       "at": 36,
+       "gives": "I",
+       "note": "I is the Roman numeral one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something falls in value and someone talks it down.",
+     "definitionFit": "To depreciate is to drop in worth over time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -199,7 +720,27 @@
     "text": "Cut short with whip",
     "enumeration": "4"
    },
-   "solution": "CROP"
+   "solution": "CROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut short",
+      "at": 0
+     },
+     {
+      "text": "whip",
+      "at": 15
+     }
+    ],
+    "explanation": {
+     "surface": "Clipping something back with a riding whip.",
+     "definitionFit": "To crop is to trim short, and a crop is a short riding whip."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -213,7 +754,54 @@
     "text": "Attractive personality turned timid",
     "enumeration": "5"
    },
-   "solution": "DISHY"
+   "solution": "DISHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attractive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 23,
+         "note": "turned means flipped round, so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "personality",
+         "at": 11,
+         "gives": "ID",
+         "note": "the id is a part of the personality in Freud's theory"
+        }
+       ]
+      },
+      {
+       "words": "timid",
+       "at": 30,
+       "gives": "SHY",
+       "note": "shy means timid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity who has become bashful.",
+     "walkthrough": "'personality' suggests a celebrity, but it is the psychological ID, turned to DI.",
+     "definitionFit": "Dishy is informal British for good-looking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "personality"
+    }
+   }
   },
   {
    "number": 13,
@@ -227,7 +815,53 @@
     "text": "21 across document in print? Vice versa",
     "enumeration": "9"
    },
-   "solution": "DEPRESSED"
+   "solution": "DEPRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "21 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in says one piece sits inside another"
+      },
+      {
+       "text": "Vice versa",
+       "at": 29,
+       "note": "vice versa means the other way round, so the enclosing roles swap"
+      }
+     ],
+     "parts": [
+      {
+       "words": "document",
+       "at": 10,
+       "gives": "DEED",
+       "note": "a deed is a legal document"
+      },
+      {
+       "words": "print",
+       "at": 22,
+       "gives": "PRESS",
+       "note": "the press prints newspapers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A document in print, or the reverse.",
+     "walkthrough": "Read plainly, the document goes inside the print; 'Vice versa' swaps which piece encloses which.",
+     "definitionFit": "Feeling low and gloomy is the same mood as melancholy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -241,7 +875,65 @@
     "text": "Taunt in the morning following standard model",
     "enumeration": "8"
    },
-   "solution": "PARADIGM"
+   "solution": "PARADIGM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "model",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 21,
+       "note": "following means coming after the piece named next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "standard",
+       "at": 31,
+       "gives": "PAR",
+       "note": "par is the standard or normal level"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 6,
+         "note": "in says one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the morning",
+         "at": 9,
+         "gives": "AM",
+         "note": "AM is the morning"
+        },
+        {
+         "words": "Taunt",
+         "at": 0,
+         "gives": "DIG",
+         "note": "a dig is a taunt"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An early jibe aimed at a standard example.",
+     "definitionFit": "A paradigm is a typical example or pattern."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -255,7 +947,64 @@
     "text": "Obscure ceremony involving headless supporter",
     "enumeration": "9"
    },
-   "solution": "RECONDITE"
+   "solution": "RECONDITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obscure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 17,
+       "note": "involving means enclosing, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ceremony",
+       "at": 8,
+       "gives": "RITE",
+       "note": "a rite is a ceremony"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "headless",
+         "at": 27,
+         "note": "headless means losing the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "supporter",
+         "at": 36,
+         "gives": "SECOND",
+         "note": "a second supports a boxer or duellist"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mysterious ritual including a decapitated helper.",
+     "walkthrough": "'supporter' suggests a fan, but it is a boxer's or duellist's helper, which loses its head by 'headless'.",
+     "definitionFit": "Recondite means little known, abstruse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "supporter"
+    }
+   }
   },
   {
    "number": 16,
@@ -269,7 +1018,70 @@
     "text": "Small animals put back into grotty pens, for example",
     "enumeration": "8"
    },
-   "solution": "SPECIMEN"
+   "solution": "SPECIMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "example",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 23,
+       "note": "into says one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "grotty",
+         "at": 28,
+         "note": "grotty means shabby, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pens",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put back",
+         "at": 14,
+         "note": "put back means turned round, read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Small animals",
+         "at": 0,
+         "gives": "MICE",
+         "note": "mice are small animals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rodents returned to filthy cages.",
+     "walkthrough": "'put back' reverses the animals and 'grotty', British slang for grubby, rearranges the pens round them.",
+     "definitionFit": "A specimen is a sample taken as typical."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -283,7 +1095,47 @@
     "text": "Disguise, formerly, in little energy",
     "enumeration": "7"
    },
-   "solution": "CONCEAL"
+   "solution": "CONCEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disguise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in says one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little energy",
+       "at": 23,
+       "gives": "CAL",
+       "note": "cal is the small calorie, a little unit of energy"
+      },
+      {
+       "words": "formerly",
+       "at": 10,
+       "gives": "ONCE",
+       "note": "once means formerly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hiding something long ago with little effort.",
+     "definitionFit": "To conceal is to hide from view."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -297,7 +1149,56 @@
     "text": "Shell almost struck off",
     "enumeration": "5"
    },
-   "solution": "CRUST"
+   "solution": "CRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 20,
+       "note": "off means wrong or awry, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 6,
+         "note": "almost means not quite all, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "struck",
+         "at": 13
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A name nearly removed from a register.",
+     "walkthrough": "'almost' trims STRUCK to STRUC, which 'off' rearranges.",
+     "definitionFit": "A crust is a hard outer layer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 19,
@@ -311,7 +1212,40 @@
     "text": "Throw out our hens!",
     "enumeration": "7"
    },
-   "solution": "UNHORSE"
+   "solution": "UNHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Throw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 6,
+       "note": "out means not in place, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "our hens",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer orders the chickens off the property.",
+     "definitionFit": "To unhorse is to throw a rider from the saddle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hens"
+    }
+   }
   },
   {
    "number": 20,
@@ -325,7 +1259,27 @@
     "text": "Far from generous import",
     "enumeration": "4"
    },
-   "solution": "MEAN"
+   "solution": "MEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Far from generous",
+      "at": 0
+     },
+     {
+      "text": "import",
+      "at": 18
+     }
+    ],
+    "explanation": {
+     "surface": "A stingy importer.",
+     "definitionFit": "Mean is stingy, and as a verb it means to signify or import."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -339,7 +1293,59 @@
     "text": "Dumps legendary herb carrying spark to church",
     "enumeration": "10"
    },
-   "solution": "MELANCHOLY"
+   "solution": "MELANCHOLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dumps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 21,
+       "note": "carrying means holding within, so pieces go inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "legendary herb",
+       "at": 6,
+       "gives": "MOLY",
+       "note": "moly is the magic herb in Homer's Odyssey"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "spark",
+         "at": 30,
+         "gives": "ELAN",
+         "note": "elan is vivacity or spark"
+        },
+        {
+         "words": "church",
+         "at": 39,
+         "gives": "CH"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dumps a mythical plant and takes some spirit to church.",
+     "walkthrough": "'Dumps' looks like a verb but is the noun, as in 'down in the dumps'.",
+     "definitionFit": "Being in the dumps is a state of low spirits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dumps"
+    }
+   }
   },
   {
    "number": 21,
@@ -353,7 +1359,48 @@
     "text": "What you get by making love in the fog?",
     "enumeration": "5"
    },
-   "solution": "MOIST"
+   "solution": "MOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What you get",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in says one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fog",
+       "at": 31,
+       "gives": "MIST",
+       "note": "mist is fog"
+      },
+      {
+       "words": "love",
+       "at": 23,
+       "gives": "O",
+       "note": "O is love, a zero score in tennis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suggestive question about romance in misty weather.",
+     "definitionFit": "Fog leaves everything damp, so dampness is what you get from it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -367,7 +1414,45 @@
     "text": "Thrust and dive, topless",
     "enumeration": "5"
    },
-   "solution": "LUNGE"
+   "solution": "LUNGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thrust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "topless",
+       "at": 17,
+       "note": "topless in a down clue means losing the first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dive",
+       "at": 11,
+       "gives": "PLUNGE",
+       "note": "to plunge is to dive"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swimmer pushes off and dives without a top.",
+     "definitionFit": "A lunge is a sudden forward thrust, as in fencing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "topless"
+    }
+   }
   },
   {
    "number": 23,
@@ -378,10 +1463,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Flower 9of Gaul",
+    "text": "Flower 9 of Gaul",
     "enumeration": "7"
    },
-   "solution": "ASTERIX"
+   "solution": "ASTERIX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of Gaul",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Flower",
+       "at": 0,
+       "gives": "ASTER",
+       "note": "an aster is a daisy-like flower"
+      },
+      {
+       "words": "9",
+       "at": 7,
+       "gives": "IX",
+       "note": "IX is 9 in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French bloom numbered nine.",
+     "walkthrough": "Asterix is the hero of the French comic books about a village holding out against Rome.",
+     "definitionFit": "The comic hero is a warrior from Gaul, the old name for France."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -395,7 +1514,41 @@
     "text": "Displaced person's road allowance",
     "enumeration": "7"
    },
-   "solution": "MIGRANT"
+   "solution": "MIGRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Displaced person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "road",
+       "at": 19,
+       "gives": "MI",
+       "note": "the M1 is a British motorway, read as MI"
+      },
+      {
+       "words": "allowance",
+       "at": 24,
+       "gives": "GRANT",
+       "note": "a grant is an allowance of money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A refugee's travel subsidy.",
+     "walkthrough": "The M1 is the main motorway from London north; its 1 is read as I.",
+     "definitionFit": "A migrant has moved from home, often uprooted."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -409,7 +1562,41 @@
     "text": "Attended to detail -that's swell",
     "enumeration": "6"
    },
-   "solution": "DILATE"
+   "solution": "DILATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "swell",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Attended to",
+       "at": 0,
+       "note": "attended to means seen to or fixed, so the letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "detail",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has dealt with the fine points and is pleased.",
+     "walkthrough": "'swell' looks like praise but means to expand.",
+     "definitionFit": "To dilate is to widen or expand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "swell"
+    }
+   }
   },
   {
    "number": 26,
@@ -423,7 +1610,42 @@
     "text": "Pay homage, for some is forever England",
     "enumeration": "6"
    },
-   "solution": "REVERE"
+   "solution": "REVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pay homage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 16,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forever England",
+       "at": 24,
+       "gives": "REVERE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patriotic tribute to England for all time.",
+     "definitionFit": "To revere is to honour deeply, a way of paying respect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "England"
+    }
+   }
   }
  ]
 }
