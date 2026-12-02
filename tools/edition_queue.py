@@ -4288,6 +4288,10 @@ class _Children:
             self.yield_since[0] = self.yield_termed_at[0] = None
             self.yield_killed[0] = False
             return
+        if str(yielding).startswith("desktop: not answering"):  # desktop_busy.NOT_ANSWERING
+            # Unreachable, not busy: no new read starts (the gate), but running units are left to
+            # finish or fail on their own, and no game timer starts.
+            return
         now = time.monotonic()
         if self.yield_since[0] is None:
             self.yield_since[0] = now

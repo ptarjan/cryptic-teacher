@@ -17,7 +17,11 @@ PROBE_EVERY seconds: the reading is shared by every process on this host
 through a state file, and the process that probes logs one line when the
 verdict changes. While the desktop is busy each probe also ends its OCR
 sessions (ocr_remote.py serve), which outlive their ssh client. A desktop
-that does not answer is not busy: the callers already work without it then.
+that misses one probe is not busy (an ssh blip must not halt reads), but one
+that misses MISS_PROBES in a row over MISS_SPAN seconds yields as
+"desktop: not answering since HH:MM" until its first good reading: a game
+starting loads it enough to time probes out, and 12-01 a game-pending flag
+went unseen for 15 min while they silently counted as idle.
 """
 import base64
 import json
@@ -47,6 +51,15 @@ VLM_SERVERS = ("llama-server", "llama-swap")
 #: One probe is a single ssh + powershell call at low priority (~3-5 s), so every 20 s: the VLM
 #: goes down ~24 s after a game starts, and a 60 s probe left units mid-read to lose it.
 PROBE_EVERY = 20
+#: A desktop that has not answered this many probes in a row, the first this many seconds ago,
+#: yields. Two probes: one ssh blip (or one 60 s timeout) is no verdict. 40 s: the misses must
+#: span two probe periods, so a fast-failing pair (ConnectTimeout 5 s, 20 s apart) is not enough
+#: and three are, ~45 s; slow timeouts (60 s each) qualify at the second.
+MISS_PROBES = 2
+MISS_SPAN = 2 * PROBE_EVERY
+#: The why's prefix: edition_queue must not treat it as a game (it stops no running unit, and
+#: while it is unreachable the VLM there fails its reads anyway).
+NOT_ANSWERING = "desktop: not answering"
 STATE = Path(tempfile.gettempdir())
 #: Every DESKTOPS address is the one desktop, its host key known by its
 #: tailnet address (this host's known_hosts is read-only).
@@ -140,12 +153,25 @@ def busy(hosts):
         if old and clock() - old["t"] < PROBE_EVERY:
             return old["why"]
         reading = None
+        began = time.monotonic()
         user = hosts[0].rpartition("@")[0]
         for host in desktop_hosts.remotes(user, tailnet_first=True) if user else hosts:
             reading = probe(host)
             if reading is not None:
                 break
+        probe_s = time.monotonic() - began
         why = verdict(reading)
+        miss = (old or {}).get("miss")
+        if reading is not None:
+            if miss:
+                log(f"answering again after {miss['n']} missed probe(s) since {time.strftime('%H:%M:%S', time.localtime(miss['since']))}")
+            miss = None
+        else:
+            miss = {"n": miss["n"] + 1, "since": miss["since"]} if miss else {"n": 1, "since": clock()}
+            if miss["n"] == 1:
+                log(f"not answering after {probe_s:.0f}s probe")
+            if miss["n"] >= MISS_PROBES and clock() - miss["since"] >= MISS_SPAN:
+                why = f"{NOT_ANSWERING} since {time.strftime('%H:%M', time.localtime(miss['since']))}"
         # Saved before the sessions are ended: a process whose session ends
         # reads this verdict, so it waits for idle, not ocr_remote.RETRY.
         tmp = state.with_suffix(f".{os.getpid()}.part")
@@ -154,15 +180,17 @@ def busy(hosts):
         # started since against it (edition_queue.desktop_room).
         free = ([clock(), reading["freeMB"]] if reading and reading.get("freeMB") is not None
                 else (old or {}).get("free"))
-        tmp.write_text(json.dumps({"t": clock(), "why": why, "reading": reading, "free": free}))
+        tmp.write_text(json.dumps({"t": clock(), "why": why, "reading": reading, "free": free, "miss": miss}))
         tmp.replace(state)
-        if why and reading["serving"]:
+        if why and reading and reading["serving"]:
             stop_sessions(host, reading["serving"])
         was = old["why"] if old else None
         if why and not was:
             log(f"yielding: {why}; desktop OCR and VLM wait until it is idle")
         elif was and not why:
             log("resuming: " + (f"idle (3D {reading['gpu3d']:.0f}%, no game or video)" if reading else "not answering"))
+        elif why and was and why.startswith(NOT_ANSWERING) != was.startswith(NOT_ANSWERING):
+            log(f"yielding: {why}")
     return why
 
 

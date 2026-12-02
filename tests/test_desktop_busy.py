@@ -114,7 +114,23 @@ print(bool(db.busy([{DESK!r}])))"""], capture_output=True, text=True)
     check("idle again: resumes, logging one line", (None, 2), (db.busy([DESK]), len(logs)))
     now[0] += db.PROBE_EVERY + 1
     answer[0] = None
-    check("a desktop that stops answering is not busy, and is no new transition", (None, 2), (db.busy([DESK]), len(logs)))
+    check("one missed probe is not busy; it is logged once with its probe time", (None, 3), (db.busy([DESK]), len(logs)))
+    check("the miss is counted in the state file", 1, json.loads((T / "desktop_busy.json").read_text())["miss"]["n"])
+    now[0] += db.PROBE_EVERY + 1
+    check("a second miss inside the span is still not busy", (None, 3), (db.busy([DESK]), len(logs)))
+    now[0] += db.PROBE_EVERY + 1
+    why_na = db.busy([DESK])
+    check("misses spanning MISS_SPAN yield as not answering since HH:MM",
+          True, bool(why_na) and why_na.startswith(db.NOT_ANSWERING + " since "))
+    now[0] += db.PROBE_EVERY + 1
+    check("still not answering: the same why", why_na, db.busy([DESK]))
+    now[0] += db.PROBE_EVERY + 1
+    answer[0] = reading(gpu3d=1.0)
+    check("the first good reading resumes", None, db.busy([DESK]))
+    check("and clears the miss count", None, json.loads((T / "desktop_busy.json").read_text())["miss"])
+    now[0] += db.PROBE_EVERY + 1
+    answer[0] = None
+    db.busy([DESK])
     check("mirror: one that never answered has no free memory to tell", None, db.free_mb([DESK]))
     now[0] += db.PROBE_EVERY + 1
     answer[0] = {**reading(), "freeMB": 6000}
