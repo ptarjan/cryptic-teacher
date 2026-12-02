@@ -2277,10 +2277,18 @@ FIRST_READS = 3
 
 
 def reads_class(unit):
-    """"fix" for a fix reread (is_fix_reread), "new" for any other read, None for scans and fetches."""
+    """"fix" for a fix reread (is_fix_reread, or a Listener-pool reread of a page read before its fix: those
+    rereads yield like any fix reread, ~0.7 writes per unit-hour against ~7.7 for a never-read page), "new" for
+    any other read, None for scans and fetches."""
     if unit.get("kind") != "read":
         return None
-    return "fix" if is_fix_reread(unit) else "new"
+    return "fix" if is_fix_reread(unit) or listener_stamp_reread(unit) else "new"
+
+
+def listener_stamp_reread(unit):
+    """Whether `unit` is a Listener-pool reread of a page read before a fix ("... before its fix", the
+    Mephisto/Jumbo/TLS STAMP_REREAD): a reread, so it takes its place in the fix share, not a never-read slot."""
+    return unit.get("paper") == "listener" and (unit.get("reason") or "").endswith(" before its fix")
 
 
 def class_rate(rows, cls, now, hours=CLASS_HOURS):
@@ -5406,7 +5414,8 @@ class _RankPicker:
                 # slots past that share are the never-read reads', whichever paper.
                 self.non_times_capped = True
                 continue
-            if (reads_class(u) == "fix" and self.fix_live >= self.fix_quota and ukey not in self.fill_keys
+            # (Fill picks too: a GPU-fill fix reread starts only inside the share, or as the one exploring read.)
+            if (reads_class(u) == "fix" and self.fix_live >= self.fix_quota
                     and fix_capped(u, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(u),
                                self.fix_exploring)):
                 self.fix_capped_n += 1  # the fix rereads hold their share of slots by yield; never-read reads start
