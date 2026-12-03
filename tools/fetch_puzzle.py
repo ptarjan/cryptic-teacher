@@ -2336,6 +2336,27 @@ PRINTED_COUNT_WRONG = {
         "the page's own solution block (\"8 RESERVOIR\") gives 8-down nine "
         "letters, \"Damned up as the river rose\"; the page's grid picture "
         "agrees (9 cells)"),
+    ('nation-14', '1-down'): (
+        '5,4', '6',
+        "the page's printed grid picture (half-turn symmetric, numbering exactly as the clue list does) gives 1-down 6 cells where the page prints (5,4); its mirror, 23-down, prints (6), and 9 cells would run through the block under it into 17-down"),
+    ('nation-14', '10-across'): (
+        '6', '5',
+        "the page's printed grid picture (half-turn symmetric, numbering exactly as the clue list does) gives 10-across 5 cells where the page prints (6); 10- and 11-across share a 15-cell row with one block, so 6+10 cannot fit; 28-across is its mirror"),
+    ('nation-14', '11-across'): (
+        '6,4', '9',
+        "the page's printed grid picture (half-turn symmetric, numbering exactly as the clue list does) gives 11-across 9 cells where the page prints (6,4); 27-across is its mirror, so the two cannot be 10 and 8: the picture gives both 9"),
+    ('nation-14', '27-across'): (
+        '8', '9',
+        "the page's printed grid picture (half-turn symmetric, numbering exactly as the clue list does) gives 27-across 9 cells where the page prints (8); the mirror of 11-across, 9 cells in the picture"),
+    ('nation-14', '28-across'): (
+        '6', '5',
+        "the page's printed grid picture (half-turn symmetric, numbering exactly as the clue list does) gives 28-across 5 cells where the page prints (6); the mirror of 10-across, 5 cells in the picture"),
+    ('nation-3442', '12-across'): (
+        '3,4', '8',
+        "the page's printed grid picture, which is not half-turn symmetric (as 3348, 3352, 3481 are not), numbers exactly as the clue list does and gives 12-across eight cells"),
+    ('nation-3442', '22-across'): (
+        '3,5', '7',
+        "the page's printed grid picture, which is not half-turn symmetric, numbers exactly as the clue list does and gives 22-across seven cells"),
     ("nation-15", "6-down"): (
         "6", "5",
         "the page's printed grid picture gives 6-down five cells (row 5 blocks "

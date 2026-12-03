@@ -172,12 +172,22 @@ def fits(grid, across, down, groups):
 MAX_MISPRINTS = 3
 
 
-def misprints(grid, across, down, groups):
+# A picture that is not half-turn symmetric is the paper's own asymmetric grid
+# (3348, 3352, 3481 number exactly) or a misread; it is trusted only when it
+# numbers exactly and disagrees with this many printed counts or fewer (3442:
+# 12-across 7 against 8 cells, 22-across 8 against 7; 3529: 10-across 6
+# against 3).
+MAX_ASYMMETRIC_MISPRINTS = 2
+
+
+def misprints(grid, across, down, groups, recorded=()):
     """[(number, direction, printed, cells)] where `grid` numbers exactly as
-    the clue list does except for printed counts, at most MAX_MISPRINTS of
-    them, and is half-turn symmetric; else None. [] is a strict fit."""
-    if [row[::-1] for row in grid[::-1]] != list(grid):
-        return None
+    the clue list does except for printed counts: at most MAX_MISPRINTS of
+    them when it is half-turn symmetric, MAX_ASYMMETRIC_MISPRINTS when not;
+    else None. A count with a fetch_puzzle.PRINTED_COUNT_WRONG row (`recorded`,
+    {(number, direction)}) is a finding already made and is not counted:
+    Crossword Classic 14 prints five wrong. [] is a strict fit."""
+    symmetric = [row[::-1] for row in grid[::-1]] == list(grid)
     got = {(n, d): length for n, d, length in rg.lights_from_grid(grid)}
     want = [(lg[0], d, lg[1]) for d, ls in (("across", across), ("down", down)) for lg in ls]
     if len(got) != len(want) or any((n, d) not in got for n, d, _ in want):
@@ -186,9 +196,17 @@ def misprints(grid, across, down, groups):
     for members, total in groups or ():
         if sum(got[(lights[d][i][0], d)] for d, i in members) != total:
             return None
+    # A linked light's length is not printed: read_page fills it from the
+    # mirror light a symmetric grid would give, which an asymmetric picture
+    # (3529's 10-across) overrules; the group's total is held above and again
+    # when the answer's words are laid out.
+    free = {(lg[0], d) for d, ls in (("across", across), ("down", down)) for lg in ls
+            if lg[2].startswith("linked")}
     wrong = [(n, d, length, got[(n, d)]) for n, d, length in want
-             if length is not None and got[(n, d)] != length]
-    return wrong if len(wrong) <= MAX_MISPRINTS else None
+             if length is not None and got[(n, d)] != length and (n, d) not in free]
+    new = [w for w in wrong if (w[0], w[1]) not in recorded]
+    cap = MAX_MISPRINTS if symmetric else MAX_ASYMMETRIC_MISPRINTS
+    return wrong if len(new) <= cap else None
 
 
 def printed_grid(page, across, down, groups, misprinted=None):
@@ -207,10 +225,13 @@ def printed_grid(page, across, down, groups, misprinted=None):
         if grid is not None and fits(grid, across, down, groups):
             return grid, None
     if misprinted is not None:
+        number = fn.meta(page)["number"]
+        recorded = {(int(k[1].split("-")[0]), k[1].split("-")[1])
+                    for k in fn.PRINTED_COUNT_WRONG if k[0] == f"nation-{number}"}
         for size in fn.SIZES:
             grid = blocks(data, size)
-            wrong = grid is not None and misprints(grid, across, down, groups)
-            if wrong:
+            wrong = misprints(grid, across, down, groups, recorded) if grid is not None else None
+            if wrong is not None:
                 misprinted.extend(wrong)
                 return grid, None
     return None, "the grid picture does not number as the clue list"

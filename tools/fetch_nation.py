@@ -745,6 +745,17 @@ def build(page, url, known=None, grid=None, origin="reconstructed"):
                               f"prints ({fmt}): add fetch_puzzle.PRINTED_COUNT_WRONG"
                               f"[({pid!r}, '{n}-{d}')] = ({fmt!r}, <count of {cells}>, why)")
             lg[1] = cells
+        # A linked light prints no length of its own: read_page filled it from
+        # the mirror light a symmetric grid would give, which an asymmetric
+        # picture overrules (3529's 10-across); the picture's length stands,
+        # and the group's count is held when the answer's words are laid out.
+        if grid is not None:
+            import reconstruct_grid
+            got = {(n, d): length for n, d, length in reconstruct_grid.lights_from_grid(grid)}
+            for d, ls in (("across", across), ("down", down)):
+                for lg in ls:
+                    if lg[2].startswith("linked") and got.get((lg[0], d)) not in (None, lg[1]):
+                        lg[1] = None
     if grid is None:
         grid, why = search_grid(across, down, groups)
     if grid is None:
