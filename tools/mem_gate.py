@@ -790,10 +790,15 @@ ROOM_CACHE_S = 1.0
 def available():
     """MemAvailable (vm_available) bounded by the room's cgroup headroom (room_headroom, cached
     ROOM_CACHE_S seconds so a start walk reads the files once, not once a unit)."""
+    return bound_avail(vm_available(), cached_headroom())[0]
+
+
+def cached_headroom():
+    """room_headroom, read at most once in ROOM_CACHE_S seconds."""
     now = time.monotonic()
     if now - _ROOM_CACHE[0] >= ROOM_CACHE_S:
         _ROOM_CACHE[:] = [now, room_headroom()]
-    return bound_avail(vm_available(), _ROOM_CACHE[1])[0]
+    return _ROOM_CACHE[1]
 
 
 def vm_available():
@@ -905,11 +910,18 @@ def room(charged=0, reader=None, floor=FLOOR, unit=UNIT):
     """True if one more unit fits: what is available, less `charged` bytes
     for the units begun in this pass, stays above the floor with this
     one's `unit`, and (when `reader` is not injected) the memory pressure
-    is under psi_max()."""
-    avail = (reader or available)()
-    if reader is None and not calm():
+    is under psi_max(). The floor is the machine's (it keeps the host's other
+    work alive), so it is asked of MemAvailable only: the room's cgroup
+    headroom must hold this unit and UNIT for a running one still growing.
+    12-03: the floor taken off the headroom too left 3 of 11 slots empty with
+    7.4 GB available."""
+    if reader is not None:
+        avail = reader()
+        return avail is None or avail - charged >= floor + unit
+    if not calm():
         return False
-    return avail is None or avail - charged >= floor + unit
+    vm, head = vm_available(), cached_headroom()
+    return (vm is None or vm - charged >= floor + unit) and (head is None or head - charged >= UNIT + unit)
 
 
 def short(base=0, avail=None, rss=None):

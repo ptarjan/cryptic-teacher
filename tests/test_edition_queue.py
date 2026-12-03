@@ -3518,6 +3518,11 @@ check("under memory pressure nothing starts, and it says so once", (False, 1),
       (log.exists(), err.getvalue().count("memory-bound")))
 _psi.write_text("full avg10=1.00 avg60=1.00 avg300=1.00 total=1\n")
 check("calm and roomy: room", True, mg.room())
+# The floor is the machine's: the room's own cgroup headroom need only hold the unit and one more growing.
+_headroom_was = mg.cached_headroom
+mg.cached_headroom = lambda: 2 * G
+check("2 GB of room headroom takes a 1 GB unit, not a 2 GB one", (True, False), (mg.room(unit=G), mg.room(unit=2 * G)))
+mg.cached_headroom = _headroom_was
 _mi.write_text(f"MemAvailable: {2 * G >> 10} kB\n")
 check("calm but under 3 GB available: no room", False, mg.room())
 # the unit-children ceiling: 5 queued reads, ceiling 2, never more than 2 at once
