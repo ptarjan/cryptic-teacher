@@ -311,63 +311,45 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "move",
+     "indicators": [
+      {
+       "text": "leader is dropped in",
+       "at": 5,
+       "note": "the leader is the opening letter, and it is dropped from the front into a place further on"
+      }
+     ],
      "parts": [
       {
-       "words": "Hope",
-       "gives": "OPE",
-       "note": "the word without its first letter"
-      },
-      {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "leader is dropped",
-         "note": "the leading letter of the word falls away from its front"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "op": "container",
-         "indicators": [
-          {
-           "text": "in",
-           "note": "the dropped letter lands inside the following phrase rather than vanishing"
-          }
-         ],
-         "parts": [
-          {
-           "words": "pointless",
-           "gives": "NOUSE",
-           "note": "something pointless is of no use"
-          },
-          {
-           "op": "first",
-           "parts": [
-            {
-             "words": "Hope",
-             "note": "the leader of the word, which drops down a place"
-            }
-           ]
-          }
-         ]
+         "words": "Hope",
+         "at": 0
         },
         {
-         "gives": "O"
+         "words": "pointless",
+         "at": 26,
+         "gives": "NOUSE",
+         "note": "something pointless is no use"
         }
        ]
+      },
+      {
+       "gives": "H",
+       "note": "the opening letter that changes its place"
       }
      ]
     },
     "explanation": {
-     "surface": "Despair as one's hope is let down at a dull gathering.",
-     "walkthrough": "The H is not lost: it moves from the front of Hope into NO USE, giving OPE + N(H)OUSE.",
-     "definitionFit": "An open house is a social occasion where guests may drop in freely, so it is a kind of party."
+     "surface": "A political party with no purpose loses its leader, Hope.",
+     "walkthrough": "'leader is dropped in' takes H off the front of HOPE and puts it inside NO USE. 'pointless' is a plain synonym, not a call to remove compass points.",
+     "definitionFit": "It is a gathering at home where any guest may call in."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "dropped"
+     "misdirectedWord": "leader"
     }
    }
   },

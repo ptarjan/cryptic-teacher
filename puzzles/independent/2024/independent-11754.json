@@ -1697,42 +1697,60 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
-     "unchecked": true,
-     "gives": "IRKUTSK",
+     "op": "charade",
      "indicators": [
       {
-       "text": "Criminal",
-       "note": "criminal means crooked, so the letters are bent out of order"
+       "text": "after",
+       "at": 40,
+       "note": "after places one part of the answer behind another"
       }
      ],
      "parts": [
       {
-       "op": "deletion",
-       "unchecked": true,
-       "gives": "IRKUTSK",
+       "words": "trouble",
+       "at": 46,
+       "gives": "IRK",
+       "note": "to trouble someone is to annoy or irk them"
+      },
+      {
+       "op": "anagram",
        "indicators": [
         {
-         "text": "without leader of",
-         "note": "losing the leader of a word removes its first letter from the other word"
+         "text": "Criminal",
+         "at": 0,
+         "note": "criminal means wrong or bent, so the letters are put into a new order"
         }
        ],
        "parts": [
         {
-         "words": "trouble",
-         "gives": "IRK",
-         "note": "to irk is to annoy or trouble"
-        },
-        {
-         "words": "stuck",
-         "note": "taken as written, to be rearranged"
-        },
-        {
-         "op": "first",
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "without",
+           "at": 15,
+           "note": "without means lacking, so something has to be taken away"
+          }
+         ],
          "parts": [
           {
-           "words": "cartel",
-           "note": "the first letter of cartel"
+           "words": "stuck",
+           "at": 9
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "leader of",
+             "at": 23,
+             "note": "the leader is the one at the front, so take the opening letter"
+            }
+           ],
+           "parts": [
+            {
+             "words": "cartel",
+             "at": 33
+            }
+           ]
           }
          ]
         }
@@ -1741,12 +1759,12 @@
      ]
     },
     "explanation": {
-     "surface": "A gangster trapped after a drug cartel loses its boss, somewhere in Russia.",
-     "walkthrough": "'Criminal' reads as a noun for the gangster, but it is the signal to rearrange.",
-     "definitionFit": "Irkutsk is a large city in Siberia, an example of a place in Russia."
+     "surface": "A gangster is stranded in Russia when the boss of the cartel disappears.",
+     "walkthrough": "'Criminal' looks like a person, but it rearranges 'stuck' once 'without' has taken off the 'leader of' cartel. 'after' puts the trouble first.",
+     "definitionFit": "It is a Siberian city near Lake Baikal."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Criminal"
     }

@@ -707,50 +707,57 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
-     "unchecked": true,
-     "gives": "TOODLEOO",
-     "indicators": [
-      {
-       "text": "bad",
-       "note": "bad suggests something gone wrong, so the letters are jumbled"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "deletion",
-       "unchecked": true,
-       "gives": "TOODLEOO",
+       "words": "to",
+       "at": 9
+      },
+      {
+       "words": "love",
+       "at": 12,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written O"
+      },
+      {
+       "op": "anagram",
        "indicators": [
         {
-         "text": "without",
-         "note": "without means lacking, so a letter is taken out of the word"
-        },
-        {
-         "text": "up front",
-         "note": "up front points to the opening letter of the name"
+         "text": "bad",
+         "at": 25,
+         "note": "bad means poor or gone wrong, so the letters are put into a new order"
         }
        ],
        "parts": [
         {
-         "words": "to",
-         "note": "taken as written"
-        },
-        {
-         "words": "love",
-         "gives": "O",
-         "note": "love is zero in tennis, shaped like the letter O"
-        },
-        {
-         "words": "looked",
-         "note": "taken as written, before losing a letter"
-        },
-        {
-         "op": "first",
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "without",
+           "at": 29,
+           "note": "without means lacking, so something has to be taken away"
+          }
+         ],
          "parts": [
           {
-           "words": "Karen",
-           "note": "the name's first letter, removed"
+           "words": "looked",
+           "at": 18
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "up front",
+             "at": 43,
+             "note": "up front means at the start, so take the opening letter"
+            }
+           ],
+           "parts": [
+            {
+             "words": "Karen",
+             "at": 37
+            }
+           ]
           }
          ]
         }
@@ -759,14 +766,14 @@
      ]
     },
     "explanation": {
-     "surface": "The Carpenters' song 'Goodbye to Love' sounded poor without Karen Carpenter singing lead.",
-     "walkthrough": "'Goodbye to Love' is a Carpenters hit and Karen Carpenter was its singer, but here 'Goodbye' alone is the definition and 'to love' starts the wordplay.",
-     "definitionFit": "Toodle-oo is a jaunty, old-fashioned British farewell, an informal way of bidding someone farewell."
+     "surface": "A Carpenters song seemed poor when Karen was not singing lead.",
+     "walkthrough": "'Goodbye to Love' is a Carpenters hit sung by Karen Carpenter. 'bad' rearranges LOOED as DLEOO, once 'without' has removed the letter 'up front' in Karen.",
+     "definitionFit": "It is an informal, old-fashioned British way of saying farewell."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Karen"
+     "misdirectedWord": "love"
     }
    }
   },
