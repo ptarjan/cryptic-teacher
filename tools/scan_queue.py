@@ -714,46 +714,147 @@ def _sources_state():
     return out
 
 
+#: {path: (stat key, bytes consumed, digest of their ends, lines consumed, {key: (line start, line
+#: length, line number, trove article's puzzle id)})}: source_of's small index of a ledger, read like
+#: _kept (appended bytes only while the edges of the consumed bytes stand) but holding where each
+#: puzzle's last line sits, not the rows: a filer ledger is ~100 MB on a network mount, and
+#: `annotate_check --reread` asked source_of once per finished puzzle, re-reading ~200 MB each time
+#: (the top cause of the shared box's disk-stall alarms). Saved beside _kept's state, so a new
+#: process reads only the bytes appended since.
+_LINE_INDEX = {}
+_LINE_INDEX_LOCK = threading.Lock()
+_LINE_INDEX_FORMAT = 1
+
+
+def _line_index_file(path, trove):
+    """Where _line_index saves `path`'s index, or None for a ledger under the temp dir (a test's
+    scratch copy), unless SCAN_LINE_INDEX_DIR names a directory (a test of the saving)."""
+    import tempfile
+    p = os.path.abspath(path)
+    base = os.environ.get("SCAN_LINE_INDEX_DIR")
+    if base is None:
+        if p.startswith(os.path.abspath(tempfile.gettempdir()) + os.sep):
+            return None
+        base = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "cryptic-teacher"
+    return Path(base) / f"scan-lines-{hashlib.sha1(f'{p}|{trove}'.encode()).hexdigest()[:16]}.pickle"
+
+
+def _line_index_load(path, trove):
+    import pickle
+    saved = _line_index_file(path, trove)
+    if saved is None:
+        return None
+    try:
+        with open(saved, "rb") as f:
+            got = pickle.load(f)
+        if got[0] == _LINE_INDEX_FORMAT and got[1] == os.path.abspath(path):
+            return got[2]
+    except (OSError, ValueError, LookupError, TypeError, AttributeError, ImportError, EOFError, pickle.UnpicklingError):
+        pass  # missing, torn or from other code: read the ledger
+    return None
+
+
+def _line_index_save(path, trove, state):
+    """Write beside, then replace: runs in several worktrees read it at once, and see a whole file or none."""
+    import pickle
+    saved = _line_index_file(path, trove)
+    if saved is None:
+        return
+    tmp = saved.with_name(f"{saved.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    try:
+        saved.parent.mkdir(parents=True, exist_ok=True)
+        with open(tmp, "wb") as f:
+            pickle.dump((_LINE_INDEX_FORMAT, os.path.abspath(path), state), f, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(tmp, saved)
+    except (OSError, pickle.PicklingError, RecursionError):
+        with contextlib.suppress(OSError):
+            os.unlink(tmp)
+
+
+def _line_index(path, trove=False):
+    """{puzzle id (or, for `trove`, article): (line start, line length, line number, id)} of the last
+    line of `path` naming it. Complete lines only, as _parsed reads it. Re-read whole only when the file
+    shrank or its consumed bytes' edges changed; {} when it is missing."""
+    with _LINE_INDEX_LOCK:
+        try:
+            with open(path, "rb") as f:
+                st = os.fstat(f.fileno())
+                key = (st.st_ino, st.st_size, st.st_mtime_ns)
+                hit = _LINE_INDEX.get(path)
+                loaded = None
+                if hit is None:
+                    hit = loaded = _line_index_load(path, trove)
+                    if hit is not None:
+                        _LINE_INDEX[path] = hit
+                if hit and hit[0] == key:
+                    return hit[4]
+                done, lines, held = 0, 0, {}
+                # No inode in the test: a ledger on a network mount gets a new one at each mount (see _kept).
+                if hit and hit[1] <= st.st_size and _edges(f, hit[1]) == hit[2]:
+                    done, lines, held = hit[1], hit[3], dict(hit[4])
+                f.seek(done)
+                name = Path(path).name
+                for line in f:
+                    if not line.endswith(b"\n"):  # still being appended: not a row yet
+                        break
+                    start, done, lines = done, done + len(line), lines + 1
+                    if not line.strip():
+                        continue
+                    for row in parse_line(line, (name, lines)):
+                        if trove:
+                            held[row["article"]] = (start, len(line), lines, row.get("id"))
+                        else:
+                            for v in row.get("verdicts") or ():
+                                if v.get("id"):
+                                    held[v["id"]] = (start, len(line), lines, None)
+                size = f.tell()
+                digest = _edges(f, done)
+        except FileNotFoundError:
+            _LINE_INDEX.pop(path, None)
+            return {}
+        _LINE_INDEX[path] = (key if size == st.st_size else (key[0], -1, 0), done, digest, lines, held)
+        if (loaded is not None or hit is None) and lines != (hit[3] if hit else 0):  # a process's first read only
+            _line_index_save(path, trove, _LINE_INDEX[path])
+        return held
+
+
+def _line_at(path, start, length):
+    with open(path, "rb") as f:
+        f.seek(start)
+        return f.read(length)
+
+
 def source_of(pid):
-    """sources().get(pid), read off the ledgers a line at a time, parsing only
-    the lines that name `pid` (and every Trove line, whose last row per
-    article decides). For a caller asking about one puzzle: sources() holds
-    every row of ~130MB of ledgers, ~850MB resident (11-14: annotate_check
-    --reread at 780MB for a single puzzle)."""
-    want = json.dumps(pid).encode()
+    """sources().get(pid): (filer, source key, ledger row) or None, found through _line_index, so the
+    ledgers are read only where they were appended since the last call and then at the one line that
+    names `pid` per ledger (sources() holds every row of ~130MB of ledgers, ~850MB resident). The last
+    ledger line naming `pid` wins; a Trove article counts only while its last row is pid's."""
     found = None
     for key in ("archive", "gale"):
         if key not in LEDGERS:
             continue
-        name = Path(LEDGERS[key]).name
-        for n, line in _complete_lines(LEDGERS[key]):
-            if want not in line and not (b"\x00" in line and want in line.replace(b"\x00", b"")):
-                continue
-            for row in parse_line(line, (name, n)):
-                if any(v.get("id") == pid for v in row.get("verdicts") or ()):
-                    found = ("archive", row["edition"], row)
-    trove = {}  # article: its last row if that row is pid's, else None
-    name = Path(LEDGERS["trove"]).name
-    for n, line in _complete_lines(LEDGERS["trove"]):
-        for row in parse_line(line, (name, n)):
-            trove[row["article"]] = row if row.get("id") == pid else None
-    for row in trove.values():
-        if row is not None:
-            found = ("trove", row["article"], row)
+        at = _line_index(LEDGERS[key]).get(pid)
+        if at is None:
+            continue
+        try:
+            line = _line_at(LEDGERS[key], at[0], at[1])
+        except FileNotFoundError:
+            continue
+        for row in parse_line(line, (Path(LEDGERS[key]).name, at[2])):
+            if any(v.get("id") == pid for v in row.get("verdicts") or ()):
+                found = ("archive", row["edition"], row)
+    path = LEDGERS["trove"]
+    for article, at in _line_index(path, trove=True).items():
+        if at[3] != pid:
+            continue
+        try:
+            line = _line_at(path, at[0], at[1])
+        except FileNotFoundError:
+            continue
+        last = [r for r in parse_line(line, (Path(path).name, at[2])) if r["article"] == article]
+        if last and last[-1].get("id") == pid:
+            found = ("trove", article, last[-1])
     return found
-
-
-def _complete_lines(path):
-    """(line number, bytes) of each non-blank line of `path` that ends in a
-    newline, as _parsed reads it: a final line still being appended is not a
-    row. None when the file is missing."""
-    try:
-        with open(path, "rb") as f:
-            for n, line in enumerate(f, 1):
-                if line.endswith(b"\n") and line.strip():
-                    yield n, line
-    except FileNotFoundError:
-        return
 
 
 def _sorted_sources(known):
