@@ -107,9 +107,28 @@ def forgiven_dropped_words(old, new, clue):
     return lost & (CONNECTIVE_WORDS | (_accounted_words(old) - hard)) & link_vocabulary()
 
 
+def split_kept_words(words, new, clue):
+    """The clue words in `words` that the redo `new` keeps split into parts: each word whose
+    letters are two or more pieces, in order and exactly, that the new tree quotes as leaves,
+    indicators or definitions, none of them a whole word of the clue ("Newcastle" as
+    ana<New>([castle]); "egghead" as first<head>([egg])). A split word is a standard device,
+    and no other clue word could have given those pieces (12-03: ~1 in 3 no-change annotate
+    runs had a redo refused for splitting a word)."""
+    whole = _clue_words(clue)
+    pieces = _accounted_words(new) - whole
+
+    def splits(w):
+        ok = [True] + [False] * len(w)     # ok[i]: w[:i] is a run of pieces
+        for i in range(1, len(w) + 1):
+            ok[i] = any(ok[j] and w[j:i] in pieces for j in range(i) if (j, i) != (0, len(w)))
+        return ok[len(w)]
+    return {w for w in words if splits(w)}
+
+
 def redo_lost_words(old, new, clue):
     """The clue words the dropped_words gate refuses a redo `new` of `old` for losing."""
     lost = (_accounted_words(old) - _accounted_words(new)) & _clue_words(clue)
+    lost -= split_kept_words(lost, new, clue)
     # A connective only a leaf of the old tree held (an unchecked "with" leaf
     # the re-annotation exists to remove) may go; as an indicator, definition
     # or link word it still has to stay.

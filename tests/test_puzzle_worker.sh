@@ -618,5 +618,33 @@ check "pool_launch bags before it starts the run" \
 check "a re-plan, a pool refill and the shape sweep hold the ids in running bags, so none queues them again" \
   "$(grep -c 'cat "\$RUNS"/\*\.bag' tools/prereset_backfill.sh)" "3"
 
+echo "a run that changed nothing marks its queue rows tried (12-03: ~15% of annotate runs, rows never counted)"
+# shellcheck disable=SC2329  # its stubs are called by the sourced worker
+nochange() (   # what
+  # shellcheck disable=SC2034  # read by the sourced worker
+  WORKER_JOB=test
+  . tools/puzzle_worker.sh
+  ev=$(mktemp); trap 'rm -f "$ev"' EXIT
+  worker_withdrawn() { return 1; }
+  alert() { echo "alert $*" >>"$ev"; }
+  puzzle_spec() { echo "puzzles/x/$1.json"; }
+  git() { :; }   # status --porcelain prints nothing: the file is as committed
+  python3() {
+    echo "python3 $*" >>"$ev"
+    [ "$1 $2" = "tools/shape_queue.py --unshipped" ] && echo 2
+    return 0
+  }
+  WORKER_BATCH_ON=1
+  _worker_finish pw-n "$1" "" /dev/null >/dev/null
+  echo "marked=$(grep -c '^python3 tools/shape_queue.py --mark-tried pw-n$' "$ev")"
+  echo "post=${WORKER_BATCH_POST[pw-n]:-none}"
+)
+out=$(nochange Annotate)
+check "an Annotate run that kept every old hint marks its rows tried, so they count toward MAX_TRIES" "$(got marked)" "1"
+check "and its rows-only commit records the failure rather than clearing it" \
+  "$(got post)" "||the run exited cleanly but wrote no annotation"
+out=$(nochange "Backfill wordplay.anaStandIn for")
+check "a backfill run marks its rows as before, and with no rows to ship it queues no commit" "$(got marked)|$(got post)" "1|none"
+
 [ "$fails" = 0 ] && echo "puzzle worker: all checks passed" || echo "puzzle worker: $fails FAILED"
 exit $((fails > 0))

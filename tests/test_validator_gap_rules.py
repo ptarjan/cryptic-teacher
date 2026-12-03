@@ -164,6 +164,28 @@ shown = [r for r in v.redo_regressions(
         {"words": "once", "at": 11, "gives": "PART"}]}}, CLUE4)]
 check("an old indicator is still refused and named with its role",
       True, len(shown) == 1 and "displayed (in the charade indicator 'displayed')" in shown[0] and "Do not add `linkWords`" in shown[0])
+# 12-03 (times-16181, everyman-3772 bag): a redo that splits a clue word into parts keeps it.
+CLUE8 = "The lot of a well-fed egghead (4)"
+egg_old = {"definitions": [{"text": "The lot", "at": 0}], "wordplay": {"op": "charade", "parts": [
+    {"words": "well-fed", "gives": "FAT"}, {"op": "first", "parts": [{"words": "egghead"}]}]}}
+egg_new = {"definitions": [{"text": "The lot", "at": 0}], "wordplay": {"op": "charade", "parts": [
+    {"words": "well-fed", "gives": "FAT"},
+    {"op": "first", "indicators": [{"text": "head", "at": 25}], "parts": [{"words": "egg", "at": 22}]}]}}
+check("a word split into parts that spell it exactly is kept", [], redo(egg_new, old=egg_old, clue=CLUE8))
+check("Newcastle as ana<New>([castle]) keeps Newcastle", [], redo(
+    {"definitions": [{"text": "wedges", "at": 10}], "wordplay": {"op": "anagram", "indicators": [
+        {"text": "New", "at": 0}], "parts": [{"words": "castle", "at": 3}]}},
+    old={"definitions": [{"text": "wedges", "at": 10}], "wordplay": {"op": "anagram", "parts": [
+        {"words": "Newcastle", "gives": "CASTLE"}]}}, clue="Newcastle wedges (6)"))
+egg_part = copy.deepcopy(egg_new)
+egg_part["wordplay"]["parts"][1]["indicators"] = []
+check("one part alone does not keep the word", ["dropped_words"], redo(egg_part, old=egg_old, clue=CLUE8))
+check("nor do parts that are other words of the clue", ["dropped_words"], redo(
+    {"definitions": [{"text": "The lot", "at": 0}], "wordplay": {"op": "charade", "parts": [
+        {"words": "egg", "gives": "E"}, {"words": "head", "gives": "ATE"}]}},
+    old={"definitions": [{"text": "The lot", "at": 0}], "wordplay": {"op": "charade", "parts": [
+        {"words": "egghead", "gives": "E"}, {"words": "egg head", "gives": "ATE"}]}},
+    clue="The lot egghead egg head (4)"))
 # Audit 10-21: a redo that trims "after leaving" to "leaving" gets the old text back
 # instead of a dropped_words refusal; a word really gone stays refused.
 CLUE7 = "Moral tale after leaving part (4)"

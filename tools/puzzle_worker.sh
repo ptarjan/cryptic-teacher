@@ -1241,10 +1241,15 @@ _worker_finish() {
     # marked one: apply's done() may have marked them during the run, and then nothing
     # shipped them (11-03 12:07: 5 of 10 no-change marks never left the burn tree).
     WORKER_ROWS_ONLY=""
-    # Not for Annotate: its commit's worker_settle would clear the failure just recorded.
+    # An Annotate run that kept every queued clue's old hint (the checker refused each fix) marks
+    # those rows tried too, so they count toward MAX_TRIES instead of going back to the model
+    # untried whenever the puzzle's inputs change (12-03: ~15% of annotate runs changed nothing,
+    # their rows never marked). Its commit then records the failure rather than clearing it.
     local rows_op=--unshipped
-    case "$what" in "Backfill wordplay."*) rows_op=--mark-tried ;; Annotate) rows_op="" ;; esac
-    [ -n "$rows_op" ] && [ "$(python3 tools/shape_queue.py "$rows_op" "$id" 2>/dev/null || echo 0)" -gt 0 ] && WORKER_ROWS_ONLY=1
+    case "$what" in "Backfill wordplay."*) rows_op=--mark-tried ;; esac
+    [ "$what" = Annotate ] && python3 tools/shape_queue.py --mark-tried "$id" >/dev/null 2>&1
+    [ "$(python3 tools/shape_queue.py "$rows_op" "$id" 2>/dev/null || echo 0)" -gt 0 ] && WORKER_ROWS_ONLY=1
+    [ "$what" = Annotate ] && [ -n "$WORKER_ROWS_ONLY" ] && pending="the run exited cleanly but wrote no annotation"
     [ -n "$WORKER_ROWS_ONLY" ] || return 0
     fi
   fi
