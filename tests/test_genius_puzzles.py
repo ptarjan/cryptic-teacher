@@ -495,8 +495,8 @@ check('a linked answer longer than any light fills two lights of the printed gri
 check('answers longer than their lights fit only where the preamble lets letters share a cell',
       get('fit-grid-squeeze'),
       "the answers fill no way of the printed grid's lights [(0, 0, 'ABCD'), (1, 0, 'WXY')] True False")
-check('a held Genius jigsaw has a builder (queued); 280 is out of SCHEMA_GAP',
-      get('jigsaw-builder'), 'True')
+check('a held Genius jigsaw has a builder (queued); 280 is no longer in SCHEMA_GAP',
+      get('jigsaw-builder'), 'True False')
 check('an unclued light the preamble declares files with a blank clue, unsolved',
       get('special-unclued'), "None [{'missing': True}] unsolved")
 check('an unclued light nobody declares is a misread',

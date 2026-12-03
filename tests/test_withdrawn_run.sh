@@ -63,7 +63,7 @@ rm -f tools/_withdrawn_genius-268.txt
 echo "a long reason is kept whole, not cut at 200 characters"
 long=$(printf 'word%.0s ' $(seq 1 150))end
 echo "$long" >"tools/_withdrawn_$id.txt"
-check "worker_withdrawn keeps the whole marker line" "$(worker_withdrawn "$id" | grep -c 'word end$')" 1
+check "worker_withdrawn keeps the whole marker line" "$(worker_withdrawn "$id" | grep -c 'word end *$')" 1
 rm -f "tools/_withdrawn_$id.txt"
 echo "a reason" >"tools/_withdrawn_$id.txt"
 echo "all CONFIDENT" >"$d/out"

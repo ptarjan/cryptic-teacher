@@ -280,7 +280,7 @@ replan_pool() {  # replan_pool <tag>: run a reordering pool of 8, re-planning ea
   : >"$EVENTS"
   POOL_SYNC_SECS=1 POOL_REPLANNED_US=0 handled=0
   echo 2 >"$WIDTH_FILE"
-  queue=(); for i in $(seq 1 8); do queue+=("pooltest-$$-$1$i"); done
+  queue=(); for i in $(seq 1 "${POOL_N:-8}"); do queue+=("pooltest-$$-$1$i"); done
   [ -z "${QUEUE_DUP:-}" ] || queue+=("pooltest-$$-$1$QUEUE_DUP")
   at=0
   out=$(run_pool "Annotate" "Annotate @ in @PATH@" 1 2>&1)
@@ -330,11 +330,12 @@ starts_after_fail() {  # runs started after $1 failed, before the next width rea
 PLAN_UNTIL_REFILL=1 FAIL_ID="pooltest-$$-f3" PLAN_SLEEP=1.5 POOL_PLAN_SECS=30 replan_pool f
 check "a failure mid re-plan: the pool keeps filling its slots" 1 \
   "$(( $(starts_after_fail "pooltest-$$-f3") > 0 ))"
-# A re-plan that hangs is killed at POOL_PLAN_SECS, everything under it too (a
+# A re-plan that hangs is killed at POOL_PLAN_SECS (3: a run lasts up to 0.9s, so runs end and
+# start inside the window however loaded the runner), everything under it too (a
 # survivor would hold this test's output open for its 30s), and the queue keeps
 # its order.
 t0=$SECONDS
-PLAN_SLEEP=30 POOL_PLAN_SECS=1 replan_pool h
+PLAN_SLEEP=30 POOL_PLAN_SECS=3 replan_pool h
 check "a hung re-plan is stopped at its deadline, its sleep killed with it" 1 \
   "$(( SECONDS - t0 < 20 ))"
 check "after a hung re-plan the pool goes on, within the width, each id once" \
@@ -360,7 +361,8 @@ readmit_backlog() {
   echo "pooltest-$$-r1 pooltest-$$-rnew pooltest-$$-r5"
 }
 rm -f "$EVENTS.readmitted"
-BACKLOG_FN=readmit_backlog POOL_PLAN_SECS=60 replan_pool r
+# 16 ids, so the pool is still running at a re-plan after r1 is handled however the runner is loaded.
+POOL_N=16 BACKLOG_FN=readmit_backlog POOL_PLAN_SECS=60 replan_pool r
 check "a re-plan re-admits a finished id due again and adds a new one; a queued id starts once" \
   "2 1 1" \
   "$(awk -v p="pooltest-$$-r" '$1 == "start" { s[$2]++ } END { print s[p "1"] + 0, s[p "new"] + 0, s[p "5"] + 0 }' "$EVENTS")"

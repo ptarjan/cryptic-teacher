@@ -20,7 +20,7 @@ ASYMMETRIC = ("...#.",
               ".....")
 
 
-def lights_for(grid, wrong=()):
+def lights_for(grid, wrong={}):
     """across, down as fetch_nation lights, the printed lengths those of the
     grid but for {(number, direction): printed} in `wrong`."""
     out = {"across": [], "down": []}

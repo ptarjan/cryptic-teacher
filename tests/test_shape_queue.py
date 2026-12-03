@@ -94,6 +94,9 @@ FLAGGED = json.loads(r'''{"clue": {"text": "Grasping matter, ultimately extensiv
 # host's own grid would disagree with its letters).
 pz2 = {k: v for k, v in json.loads(json.dumps(pz)).items() if k != "bars"}
 pz2["id"] = "azed-9999"
+# The host may be an OCR'd scan: its copy under a made-up id has no scan to crop (scan_path
+# would ask scan_crop for one, which stops on the unknown id).
+pz2["source"] = {k: v for k, v in (pz2.get("source") or {}).items() if k != "retrievedFrom"}
 pz2["dimensions"] = {"cols": 9, "rows": 1}
 pz2["entries"] = [{"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, **json.loads(json.dumps(FLAGGED))}]
 (tmp / "flagged").mkdir()
