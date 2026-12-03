@@ -375,57 +375,51 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 10,
+       "note": "into means going inside, so this piece goes within another"
+      }
+     ],
      "parts": [
       {
        "op": "first",
        "indicators": [
         {
          "text": "firstly",
-         "note": "firstly points to the opening letter of each word it governs"
+         "at": 39,
+         "note": "firstly means first of all, so the opening letters are taken"
         }
        ],
        "parts": [
         {
          "words": "completely",
-         "note": "the opening letter"
+         "at": 15
+        },
+        {
+         "words": "strategical",
+         "at": 26
         }
        ]
       },
       {
-       "op": "container",
-       "indicators": [
-        {
-         "text": "into",
-         "note": "into means going inside, so the word before it is placed within the letters after it"
-        }
-       ],
-       "parts": [
-        {
-         "words": "he's",
-         "note": "taken as written"
-        },
-        {
-         "op": "first",
-         "parts": [
-          {
-           "words": "strategical",
-           "note": "the opening letter"
-          }
-         ]
-        }
-       ]
+       "words": "he's",
+       "at": 5,
+       "gives": "HES",
+       "note": "taken as written, the apostrophe dropped"
       }
      ]
     },
     "explanation": {
-     "surface": "A man is utterly absorbed in a game that is all about strategy.",
+     "surface": "A man totally absorbed in a game of tactics.",
+     "walkthrough": "'firstly' gives C and S, and HES goes between them.",
      "definitionFit": "Chess is a board game of strategy for two players."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false,
-     "misdirectedWord": "into"
+     "aptDefinition": false
     }
    }
   },

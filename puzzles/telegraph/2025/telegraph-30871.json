@@ -1201,7 +1201,7 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Harry?",
+      "text": "Harry",
       "at": 30
      }
     ],
@@ -1210,40 +1210,45 @@
      "indicators": [
       {
        "text": "pinching",
-       "note": "to pinch something is to grip it, so one part holds another inside"
-      },
-      {
-       "text": "rear",
-       "note": "a rear is the back end, so only the final letter of the name is wanted"
+       "at": 6,
+       "note": "pinching means nipping something between, so these letters hold another inside"
       }
      ],
      "parts": [
       {
        "words": "Worth",
+       "at": 0,
        "gives": "PRICE",
-       "note": "the worth of something is its price"
+       "note": "worth is value, a price"
       },
       {
        "op": "last",
+       "indicators": [
+        {
+         "text": "rear",
+         "at": 24,
+         "note": "rear means the back end, so the last letter is taken"
+        }
+       ],
        "parts": [
         {
          "words": "Meghan's",
+         "at": 15,
          "gives": "MEGHAN",
-         "note": "the last letter of the name"
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Is it worth Harry pinching his wife Meghan's bottom?",
-     "walkthrough": "The question mark marks Harry as one example of the answer.",
-     "definitionFit": "Harry, Duke of Sussex, is a royal prince, son of King Charles III."
+     "surface": "A tabloid jibe about a royal husband's affectionate squeeze.",
+     "walkthrough": "'rear' takes N, the end of Meghan, and 'pinching' puts it inside PRICE.",
+     "definitionFit": "Harry is the younger son of King Charles, a royal title-holder."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": true,
-     "joke": "absurd",
+     "aptDefinition": false,
      "misdirectedWord": "pinching"
     }
    }

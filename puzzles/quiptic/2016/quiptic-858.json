@@ -298,35 +298,44 @@
      "indicators": [
       {
        "text": "after",
-       "note": "after says the second chunk comes behind the first in the answer, fixing the order of the parts"
+       "at": 18,
+       "note": "after means the piece that follows comes second in the answer"
       }
      ],
      "parts": [
       {
        "words": "gown",
+       "at": 24,
        "gives": "DRESS",
-       "note": "a gown is a dress"
+       "note": "a gown is a long dress"
       },
       {
        "op": "outer",
+       "indicators": [
+        {
+         "text": "Extremely",
+         "at": 0,
+         "note": "extremely means at the extremes, so only the first and last letters are taken"
+        }
+       ],
        "parts": [
         {
-         "words": "Extremely excited",
-         "note": "the extreme letters, first and last, of excited"
+         "words": "excited",
+         "at": 10
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Someone was thrilled to bits once the gown was ready.",
-     "walkthrough": "'Extremely' points at the first and last letters of excited, which go after the gown.",
-     "definitionFit": "Food that is dressed, like a salad or crab, has been prepared for the table, so the past tense works as a synonym."
+     "surface": "Someone thrilled to bits once their ballgown was ready.",
+     "walkthrough": "'was' is a link; 'after' puts the extremes of 'excited' behind the gown.",
+     "definitionFit": "Food that is dressed, like a salad or a crab, has been prepared for the table."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Extremely"
+     "misdirectedWord": "excited"
     }
    }
   },

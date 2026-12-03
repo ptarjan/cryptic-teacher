@@ -551,24 +551,30 @@
        "indicators": [
         {
          "text": "dispensed with",
-         "note": "what is dispensed with is done without, so a letter goes"
-        },
-        {
-         "text": "a dash of",
-         "note": "a dash is only a tiny amount, pointing to the opening letter of the next word"
+         "at": 14,
+         "note": "dispensed with means done without, so letters are removed"
         }
        ],
        "parts": [
         {
-         "words": "rum",
-         "note": "taken as written"
+         "words": "rum's",
+         "at": 8,
+         "gives": "RUM",
+         "note": "rum is the spirit; the 's here means is"
         },
         {
          "op": "first",
+         "indicators": [
+          {
+           "text": "a dash of",
+           "at": 29,
+           "note": "a dash of means just a little, the first letter"
+          }
+         ],
          "parts": [
           {
            "words": "relish",
-           "note": "the opening letter, the part removed"
+           "at": 39
           }
          ]
         }
@@ -576,20 +582,21 @@
       },
       {
        "words": "friend in estaminet",
+       "at": 49,
        "gives": "AMI",
-       "note": "an estaminet is a small French cafe, where a friend is un ami"
+       "note": "an estaminet is a small French cafe, and a friend there, in French, is ami"
       }
      ]
     },
     "explanation": {
-     "surface": "A French cafe friend skips the rum and adds a little relish to something tasty.",
-     "walkthrough": "Remove R from RUM, then add the French word for friend, hinted at by the French bar.",
-     "definitionFit": "Umami is the fifth basic taste, the meaty savoury flavour found in broths and soy sauce."
+     "surface": "A drink served with a splash of sauce by a pal in a French bar sounds savoury.",
+     "walkthrough": "'dispensed with' removes R, the first letter of relish ('a dash of'), from RUM to leave UM.",
+     "definitionFit": "Umami is the savoury fifth taste, the meaty flavour of broth or soy."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "relish"
+     "misdirectedWord": "dispensed"
     }
    }
   },
