@@ -583,10 +583,22 @@ sampled real (a clue word with no job: an unfiled leaf for a letter, "ring", "ar
 cross-reference clue the other); both are counted by the ratchet, their stored hits are queued for redo (115 clues, allowances seeded at the
 count), and a fresh annotation fails them in the validator and the redo gate (`shape_queue._validator_rules`). One corpus survey (99,790 files)
 and a re-survey of the 334 puzzles it flagged under the first reading.
-`link.vocabulary` runs on published Times as a warning (band `times-link-vocabulary`); 12-03 survey: 6,335 hits in 5,053 puzzles (every decade 1930s-2020s,
-200 to 1,000 each). The common ones are author names and play titles filed as link words (Tennyson, Milton, Hamlet) and verbs
-(writes, reads, seeks): annotation faults, not setter faults, but too many to promote before the annotator is taught to file
-them as definitions or fodder. `reversalDirection` stays authored-only (25 of 2,087 published reversals fail it).
+**Soundness pass (12-03, second).** `anaApart` and `anaIndInFodder` were re-read after a further filter: the clue words a deletion removes
+("not Roman Catholic", "denied independence", "only one gram": a letters-only leaf with no words) are the fodder's, not a gap (5 of 60 sampled
+`anaApart` hits). `anaApart`: 60 of 112 hits read by hand, 46 real (about 85% after the filter; Times 48, Telegraph 15 of the 105 left). `anaIndInFodder`: 3 stored hits,
+all 3 real (too few to sample 50). Both stay errors for every series (no band relaxes them); allowances reseeded at the count (104, 2).
+`link.vocabulary` stays authored-only; published clues go through the shape rule `linkVocab` (`validate_shape_warn.link_vocab_misuse`): a word
+of the link slot (the clue's runs no definition, indicator or leaf covers) outside `link_vocabulary()`. Its first reading was 8,217 hits of which 26 of 70
+sampled were false; it now leaves out clues with no wordplay tree, capitalised names, -s/-ed/-ing forms, contractions of vocabulary words, cross-reference
+and enumeration pointers, run-together words ("fora"), the conjunctions the vocabulary lacks (whilst, albeit, tho, till), stubs of one or two letters,
+annotations filed for another clue's text (`wordplaySwap` puzzles), and the link runs a letters-only leaf stands for. Real-fault share of the hits left,
+read by hand (clue, definition and tree): Times 1960+ 57 of 60 (95%), Times 1930-1959 about 39 of 45 (87%), Telegraph 54 of 55 (98%), Azed about 41 of 50
+(82%), Genius, Cyclops, Mephisto, Listener and book puzzles about 38 of 45 (85%), the other newspapers about 41 of 45 (90%): every band is above 50%,
+so the rule applies to all of them and the `times-link-vocabulary` band is gone. 6,447 stored clues in 5,811 puzzles are queued for redo
+(`shape_reannotate.json`, reason `linkVocab`), allowances seeded at the survey's count. The mechanical fixer is `r_link_indicator` (`repairs.RULES["linkVocab"]`,
+run on every fresh annotation by `apply_annotations.landed`, so by annotate_check): a link-slot word that touches an op's indicator and makes with it a phrase the
+corpus files under that op's type (20+ uses, 80%) joins the indicator. It changes 0 of 2,246 stored hits: the other faults (an unfiled content word, a definition cut short)
+need the model. `reversalDirection` stays authored-only (25 of 2,087 published reversals fail it).
 **Azed/Genius past their allowance (12-03, `queue_debt.py survey --series azed genius`, then `queue --exempted --write`).** With the
 blanket exemption gone, 933 annotated Azed/Genius puzzles were surveyed once. Newly past their allowance in rules the redo gate knows:
 inDefinition 119 clues (13 puzzles), unindicatedBare 443 (133 puzzles; the brief did not list it, but the validator refuses it too),

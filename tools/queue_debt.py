@@ -106,7 +106,7 @@ def plan(surveyed, allowed, promote=()):
                     skipped["noIndicator in a preamble puzzle"] += len(keys)
                     continue
             elif field in promoted:
-                if Q.exempt(pid):
+                if Q.exempt(pid, rule_of(field)):     # the rule's own exemption, not "any shape rule" (azed-genius-shape)
                     continue
                 seed.setdefault(field, {})[pid] = len(keys)
             elif field in gated:
