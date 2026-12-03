@@ -490,14 +490,15 @@ def has_redaction(text):
 
 def redacted_leaves(ann):
     """Every block's `clueFragment` and every wordplay leaf's `words` of `ann` that holds a redaction mark,
-    as (where, text, gives)."""
-    out = [("block", b.get("clueFragment"), b.get("gives")) for b in ann.get("blocks") or []
+    as (where, text, gives, redacted): `redacted` is the hidden word a leaf names when its `gives` is an
+    abbreviation or initial of it (None otherwise)."""
+    out = [("block", b.get("clueFragment"), b.get("gives"), b.get("redacted")) for b in ann.get("blocks") or []
            if has_redaction(b.get("clueFragment"))]
 
     def walk(node):
         if isinstance(node, dict):
             if has_redaction(node.get("words")):
-                out.append(("leaf", node["words"], node.get("gives")))
+                out.append(("leaf", node["words"], node.get("gives"), node.get("redacted")))
             for v in node.values():
                 walk(v)
         elif isinstance(node, list):
@@ -509,22 +510,26 @@ def redacted_leaves(ann):
 
 def redacted_span_errors(tag, ann, clue):
     """A block or leaf may point at a redacted word of the clue (a run of `$`, one mark a letter: genius_puzzles.
-    REDACTION): its text is exactly one such run the clue prints, and its `gives` is the word the run hides (the
-    one fifteensquared names, or the setter's likeliest), as many letters as the run has marks. The hint reads
-    "the redacted word X"."""
+    REDACTION): its text is exactly one such run the clue prints. Its `gives` is the word the run hides (the
+    one fifteensquared names, or the setter's likeliest), as many letters as the run has marks; or, when the
+    wordplay takes an abbreviation or initial of the word (knight = N), `redacted` names the word, as many
+    letters as the run, and `gives` is what it gives. The hint reads "the redacted word X"."""
     runs = REDACTION_RUN.findall(CURRENCY_AMOUNT.sub("", clue or ""))
     errors = []
-    for where, text, gives in redacted_leaves(ann):
+    for where, text, gives, redacted in redacted_leaves(ann):
+        word = redacted if redacted else gives
         if not REDACTION_RUN.fullmatch(text or ""):
             errors.append(f"{tag}: {where} {text!r} mixes a redaction mark with other words: point at the "
                           f"redacted word alone (its run of $)")
         elif text not in runs:
             errors.append(f"{tag}: {where} {text!r} is not a redacted word of the clue {clue!r}")
-        elif not letters(gives):
+        elif not letters(word):
             errors.append(f"{tag}: {where} {text!r} needs `gives`: the redacted word it stands for")
-        elif len(letters(gives)) != len(text):
-            errors.append(f"{tag}: {where} {text!r} hides {len(text)} letters, but its `gives` "
-                          f"{gives!r} has {len(letters(gives))}")
+        elif len(letters(word)) != len(text):
+            errors.append(f"{tag}: {where} {text!r} hides {len(text)} letters, but its "
+                          f"{'`redacted`' if redacted else '`gives`'} {word!r} has {len(letters(word))}"
+                          + ("" if redacted else "; for an abbreviation or initial of the word, name the "
+                             "whole word in `redacted` and give the letters it gives in `gives`"))
     return errors
 
 

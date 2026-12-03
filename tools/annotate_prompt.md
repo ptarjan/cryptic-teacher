@@ -207,6 +207,9 @@ whole as the clue words and give the word it hides as the letters, `[$$$$$$$]EXE
 wordplay needs (an initial, a letter dropped) as for any word. The word has exactly as many letters as the run has
 marks (the validator counts them). Give the blog's word where it names one, else the likeliest the answer's
 letters need; the hint reads "the redacted word X". Do not quote part of a run, or a run with other words.
+When the wordplay takes an abbreviation or initial of the redacted word (knight = N, servicemen = OR), write
+the run, the whole word it hides, `=` and the letters taken: `[$$$$$$]KNIGHT=N`. The word has as many letters
+as the run has marks.
 
 When the preamble hides a letter per clue that spells a phrase, give each such clue
 `"hiddenLetter": {"kind": "extra", "letter": "L"}`. Kinds: `extra` (the wordplay gives it
@@ -413,6 +416,9 @@ Generated from tools/wordplay.py, the parser `wp` must satisfy; do not read it t
                           elsewhere in x (the answer decides where), one step:
                           move<dropping>([England]ALBION, [ball]O) for ALBINO,
                           never ALBION + O with the first O deleted
+    [$$$$$$]KNIGHT=N      a redacted word (a run of $) of which the wordplay takes an
+                          abbreviation or initial: the hidden word, then the letters it gives
+                          (the hidden word has as many letters as the run has marks)
     pal(x)                x, which reads the same backwards; pal() with no x
                           when the answer itself is all the wordplay
     first(x) last(x) middle(x) outer(x) alt(x) regular(x) nth(n)(x)

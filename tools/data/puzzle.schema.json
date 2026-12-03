@@ -1037,6 +1037,11 @@
      "type": "string",
      "minLength": 1
     },
+    "redacted": {
+     "description": "A leaf on a redacted word (a run of `$` in the clue, genius_puzzles.REDACTION) whose `gives` is not the whole word: the word the run hides, with as many letters as the run has marks, when the wordplay takes an abbreviation or initial of it (knight = N). validate_annotations.redacted_span_errors counts the letters; `gives` is then what the word gives.",
+     "type": "string",
+     "minLength": 1
+    },
     "device": {
      "description": "A checked leaf with no clue words: its letters come from a puzzle-level device the preamble or `themeClue` declares (a Genius edge letter, an Azed collision's shared letters), not from any clue word. Exempts the leaf from wordplay.bareInCharade; a clue with a `hiddenLetter` needs no marker.",
      "const": true
@@ -1137,6 +1142,7 @@
      "at": {},
      "gives": {},
      "note": {},
+     "redacted": {},
      "device": {}
     },
     "additionalProperties": false,
@@ -1239,6 +1245,11 @@
     },
     "note": {
      "description": "Why the clue words give these letters, in prose.",
+     "type": "string",
+     "minLength": 1
+    },
+    "redacted": {
+     "description": "A block on a redacted word whose `gives` is an abbreviation or initial of it: the word the black block hides.",
      "type": "string",
      "minLength": 1
     }

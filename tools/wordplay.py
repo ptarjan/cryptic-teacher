@@ -66,6 +66,9 @@ Grammar
                           elsewhere in x (the answer decides where), one step:
                           move<dropping>([England]ALBION, [ball]O) for ALBINO,
                           never ALBION + O with the first O deleted
+    [$$$$$$]KNIGHT=N      a redacted word (a run of $) of which the wordplay takes an
+                          abbreviation or initial: the hidden word, then the letters it gives
+                          (the hidden word has as many letters as the run has marks)
     pal(x)                x, which reads the same backwards; pal() with no x
                           when the answer itself is all the wordplay
     first(x) last(x) middle(x) outer(x) alt(x) regular(x) nth(n)(x)
@@ -307,6 +310,12 @@ class _Parser:
             if m:
                 leaf["gives"] = re.sub(r"[^A-Z]", "", m.group())
                 self.i = m.end()
+                # A redacted word's abbreviation or initial: [$$$$$$]KNIGHT=N (the word the run
+                # hides, then what the wordplay takes of it)
+                m = _LEAF_LETTERS.match(self.s, self.i + 1) if self.s[self.i:self.i + 1] == "=" else None
+                if m and re.fullmatch(r"\$+", words):
+                    leaf["redacted"], leaf["gives"] = leaf["gives"], re.sub(r"[^A-Z]", "", m.group())
+                    self.i = m.end()
             return leaf
         m = re.compile(r"[A-Za-z]+").match(self.s, self.i)
         if not m:
@@ -994,6 +1003,8 @@ def render(node):
     if "op" not in node:
         if "words" not in node:
             return node.get("gives", "")
+        if node.get("redacted"):
+            return f"[{node['words']}]{node['redacted']}={node.get('gives', '')}"
         return f"[{node['words']}]{node.get('gives', '')}"
     inds = "".join(f"<{i['text']}>" for i in node.get("indicators") or [])
     op = node["op"]

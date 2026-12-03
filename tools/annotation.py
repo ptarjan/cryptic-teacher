@@ -140,7 +140,7 @@ OP_TYPE = {"charade": "charade", "anagram": "anagram", "reversal": "reversal",
 MARK_TEXT = {",": " ", "-": "-", "'": "'", "’": "'"}
 # Edge characters that are punctuation round a link word, not part of it.
 LINK_STRIP = " \t,;:.!?—–-…\"“”()[]"
-BLOCK_KEYS = ("clueFragment", "gives", "select", "soundsLike", "note")
+BLOCK_KEYS = ("clueFragment", "gives", "select", "soundsLike", "note", "redacted")
 
 
 def entry_id(entry):
@@ -573,6 +573,7 @@ def _node_blocks(node, got):
         # A leaf the abbreviation table explains stores no note; its gloss is derived.
         return [_block(clueFragment=node.get("words"), gives=gives,
                        select=node.get("select"), soundsLike=node.get("soundsLike"),
+                       redacted=node.get("redacted"),
                        note=node.get("note") or abbreviation_gloss(node) or article_gloss(node))]
     parts = _parts(node)
     if node.get("unchecked"):

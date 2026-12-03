@@ -37,6 +37,14 @@ class SpanErrors(unittest.TestCase):
         part = {"wordplay": {"words": "$$$$", "gives": "EXEM"}}
         self.assertTrue(V.redacted_span_errors("t", part, self.clue))
 
+    def test_an_abbreviation_of_a_redacted_word_names_the_word_in_redacted(self):
+        leaf = {"words": "$$$$$$$", "redacted": "EXEMPLI", "gives": "E"}
+        self.assertEqual(V.redacted_span_errors("t", {"wordplay": leaf}, "Gross, $$$$$$$ bird"), [])
+        short = {"words": "$$$$$$$", "redacted": "KNIGHT", "gives": "N"}
+        self.assertTrue(V.redacted_span_errors("t", {"wordplay": short}, "Gross, $$$$$$$ bird"))
+        bare = {"words": "$$$$$$$", "gives": "E"}
+        self.assertTrue(V.redacted_span_errors("t", {"wordplay": bare}, "Gross, $$$$$$$ bird"))
+
     def test_a_printed_amount_is_money_not_a_redaction(self):
         ann = {"blocks": [{"clueFragment": "$1,000", "gives": "GRAND"}], "wordplay": {"words": "$1,000", "gives": "GRAND"}}
         self.assertEqual(V.redacted_span_errors("t", ann, "Fruit costing $1,000 (5)"), [])
