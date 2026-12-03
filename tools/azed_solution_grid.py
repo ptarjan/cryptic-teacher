@@ -65,6 +65,27 @@ def cell_pitch(xs):
     return float(min(gaps)) if gaps else 15.0
 
 
+def grid_rows(ys, rows):
+    """The rows (y clusters, top first) of the grid itself: the run of evenly spaced rows `rows` long. Other
+    letters on the page (the prize rules' capitals, a heading) stand apart or at another spacing; with no run of
+    that length every row is returned and the caller refuses the count."""
+    mids = [sum(g) / len(g) for g in ys]
+    gaps = [a - b for a, b in zip(mids, mids[1:])]
+    if not gaps:
+        return ys
+    unit = min(gaps)
+    runs, cur = [], [0]
+    for i, gap in enumerate(gaps):
+        if gap <= unit * 1.6:
+            cur.append(i + 1)
+        else:
+            runs.append(cur)
+            cur = [i + 1]
+    runs.append(cur)
+    fit = [r for r in runs if len(r) == rows]
+    return [ys[i] for i in fit[0]] if len(fit) == 1 else ys
+
+
 def clusters(values, gap):
     """Sorted values grouped into runs closer than `gap`: [[v, ...], ...]."""
     out = []
@@ -85,6 +106,10 @@ def solution_letters(data, number, cols, rows):
         return None, "the page does not print this solution"
     hx, hy = head[0]
     near = [(x, y, t) for x, y, t in items if y < hy and hy - y < 260 and re.fullmatch(r"[A-Z ]+\n?", t)]
+    ys = grid_rows(sorted(clusters([y for _x, y, _t in near], 3.5), key=lambda g: -g[0]), rows)
+    if len(ys) != rows:
+        return None, f"{len(ys)} letter rows, the grid has {rows}"
+    near = [(x, y, t) for x, y, t in near if any(abs(y - sum(g) / len(g)) <= 3.5 for g in ys)]
     pitch = cell_pitch([x for x, _y, t in near if len(t.strip()) == 1])
     cells = []
     for x, y, t in near:
@@ -102,10 +127,6 @@ def solution_letters(data, number, cols, rows):
     if len(xs) != cols:
         return None, f"{len(xs)} letter columns, the grid has {cols}"
     cells = [c for c in cells if c[0] <= xs[-1][-1] + 3.5]
-    ys = clusters([y for _x, y, _t in cells], 3.5)
-    ys = sorted(ys, key=lambda g: -g[0])
-    if len(ys) != rows:
-        return None, f"{len(ys)} letter rows, the grid has {rows}"
     grid = [[None] * cols for _ in range(rows)]
     for x, y, t in cells:
         c = min(range(cols), key=lambda i: abs(sum(xs[i]) / len(xs[i]) - x))
@@ -151,6 +172,33 @@ def answer(number, write=False, log=print):
     return ok
 
 
+def link_shared_clues(puzzle):
+    """Make the multi-answer clues of a special linked answers (groups.py): a clue printed once for several lights
+    (azed-2350's "mini-reviews" of three answers, enumeration 7,5,9) was filed on each light with its whole text and
+    enumeration. The first light carries the clue and `group`, the others "See <leader>". Only where the lights
+    sharing a clue, in number order, have exactly the lengths its enumeration counts (the rest are left, and
+    the write gate says why). Returns the ids it linked."""
+    by = {}
+    for e in puzzle["entries"]:
+        c = e.get("clue") or {}
+        if c.get("enumeration") and "," in c["enumeration"] and not e.get("group"):
+            by.setdefault((c.get("text"), c["enumeration"]), []).append(e)
+    linked = []
+    for (_text, enum), lights in by.items():
+        if len(lights) < 2:
+            continue
+        counts = [int(v) for v in re.findall(r"\d+", enum)]
+        order = sorted(lights, key=lambda e: (e["number"], e["direction"] != "across"))
+        if [e["length"] for e in order] != counts:
+            continue
+        lead = order[0]
+        lead["group"] = [entry_id(e) for e in order]
+        for e in order[1:]:
+            e["clue"] = {"text": f"See {lead['number']} {lead['direction']}"}
+        linked.append(entry_id(lead))
+    return linked
+
+
 def answer_why(number, write=False, log=print):
     """(found, reason): see answer."""
     path = puzzle_path("azed", number)
@@ -160,6 +208,7 @@ def answer_why(number, write=False, log=print):
     if not letters:
         log(f"azed-{number}: {why}")
         return False, why
+    link_shared_clues(puzzle)
     fill = fill_of(puzzle, letters)
     _cells, crossings, bad = apply_solution.check_fill(puzzle, fill)
     bad += apply_solution.check_off_grid(puzzle, fill)
