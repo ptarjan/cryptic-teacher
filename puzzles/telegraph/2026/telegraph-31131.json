@@ -231,48 +231,48 @@
      "indicators": [
       {
        "text": "on",
-       "note": "in a down clue, on means placed above, so the first part sits on top"
+       "at": 20,
+       "note": "in a down clue on means placed above, so this piece comes first"
       }
      ],
      "parts": [
       {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "limitless",
-         "note": "without its limits, the word loses its first and last letters"
-        }
-       ],
-       "parts": [
-        {
-         "words": "drunk",
-         "gives": "LIT",
-         "note": "lit is slang for drunk"
-        },
-        {
-         "gives": "T"
-        }
-       ]
+       "words": "drunk",
+       "at": 14,
+       "gives": "LIT",
+       "note": "lit is slang for drunk"
       },
       {
        "op": "reversal",
        "indicators": [
         {
          "text": "flipping",
-         "note": "flipping means turning over, so the letters are read backwards"
+         "at": 23,
+         "note": "flipping means turning over, so the letters run backwards"
         }
        ],
        "parts": [
         {
          "op": "deletion",
+         "indicators": [
+          {
+           "text": "limitless",
+           "at": 32,
+           "note": "limitless means without its boundaries, so the first and last letters go"
+          }
+         ],
          "parts": [
           {
            "words": "wine",
+           "at": 42,
            "gives": "CLARET",
            "note": "claret is red Bordeaux wine"
           },
           {
            "gives": "C"
+          },
+          {
+           "gives": "T"
           }
          ]
         }
@@ -281,11 +281,12 @@
      ]
     },
     "explanation": {
-     "surface": "Typing errors creep in after downing endless wine.",
-     "definitionFit": "In printing, a literal is a typographical error, such as one wrong letter in a word."
+     "surface": "A typo made while tipsy on wine.",
+     "walkthrough": "'limitless' strips CLARET to LARE and 'flipping' turns that to ERAL; 'flipping' also poses as a mild oath.",
+     "definitionFit": "A literal is a printer's term for a typing error."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "flipping"
     }

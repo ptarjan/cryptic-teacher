@@ -1343,55 +1343,56 @@
      "indicators": [
       {
        "text": "starting with",
-       "note": "starting with places the rupees letter at the very front, ahead of the other pieces"
+       "at": 42,
+       "note": "starting with puts this piece at the very front of the whole"
       }
      ],
      "parts": [
       {
-       "op": "first",
-       "parts": [
-        {
-         "words": "rupees",
-         "note": "the letter it starts with"
-        }
-       ]
+       "words": "rupees",
+       "at": 56,
+       "gives": "R",
+       "note": "R is an abbreviation for rupees, the Indian currency"
       },
       {
        "words": "over",
+       "at": 11,
        "gives": "O",
        "note": "O is the cricket scorer's abbreviation for an over"
       },
       {
        "words": "2 billion",
+       "at": 16,
        "gives": "BB",
-       "note": "billion is B, and the clue asks for two of them"
+       "note": "B stands for billion, so two of them give a pair of the letter"
       },
       {
        "op": "alternate",
        "indicators": [
         {
          "text": "not even",
-         "note": "not even means skip the even-numbered letters, so the odd ones of euros are kept"
+         "at": 33,
+         "note": "not even means dropping the even-numbered letters and keeping the odd ones"
         }
        ],
        "parts": [
         {
          "words": "euros",
-         "note": "'not even' keeps the odd letters only: EuRoS"
+         "at": 26
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Thieves pull off a heist of over two billion euros, without even starting on Indian currency.",
-     "walkthrough": "'Not even' is the alternate-letter instruction and 'starting with' says where the R goes rather than what it is. Three currencies, none of them worth any money here.",
-     "definitionFit": "The definition is a small sentence rather than a noun: people who steal are robbers, and the plural pronoun keeps it in step with the answer."
+     "surface": "Thieves make off with a fortune in euros and rupees.",
+     "walkthrough": "'not even' keeps the odd letters of EUROS, giving ERS; 'starting with' puts R in front.",
+     "definitionFit": "Robbers are thieves, people who take what belongs to others."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "over"
+     "misdirectedWord": "even"
     }
    }
   },
@@ -1719,41 +1720,49 @@
      "indicators": [
       {
        "text": "describing",
-       "note": "describing in its old sense of drawing round, so papers is placed around the other letters"
+       "at": 13,
+       "note": "to describe a circle is to draw round it, so one piece goes around another"
       }
      ],
      "parts": [
       {
        "words": "papers",
+       "at": 6,
        "gives": "PRESS",
-       "note": "the press is the papers, collectively — the wrapper"
+       "note": "the press means newspapers collectively"
       },
       {
        "op": "deletion",
+       "indicators": [
+        {
+         "text": "crown missing",
+         "at": 30,
+         "note": "a crown is the top, so with it missing the first letter goes"
+        }
+       ],
        "parts": [
         {
          "words": "metal",
+         "at": 24,
          "gives": "ZINC",
-         "note": "one of the commoner metals"
+         "note": "zinc is a metallic element"
         },
         {
-         "words": "crown missing",
-         "gives": "Z",
-         "note": "the crown of ZINC is its top letter, and it goes, so only INC is described"
+         "gives": "Z"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Newspapers report on a royal whose metal crown has gone missing.",
-     "walkthrough": "'Describing' means drawing around, as you describe a circle — a container signal, not a definition one. The crown of a word is the letter on top of it.",
-     "definitionFit": "A princess is a royal by birth or by marriage, and 'Royal' is the adjective used as the noun it has become in the papers."
+     "surface": "Newspapers report on a royal whose crown has gone missing.",
+     "walkthrough": "'crown' suggests the royal headgear, but here it is the top letter of the metal, and 'describing' means drawing a line round.",
+     "definitionFit": "A princess is a female member of a monarch's family, a royal."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "describing"
+     "misdirectedWord": "crown"
     }
    }
   },

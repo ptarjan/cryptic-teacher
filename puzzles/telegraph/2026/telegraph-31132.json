@@ -1459,20 +1459,46 @@
      }
     ],
     "wordplay": {
-     "words": "Why deli doesn't make delish",
-     "gives": "NOSH",
-     "note": "deli lacks the last two letters of delish: there"
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Why",
+       "at": 0,
+       "gives": "NO",
+       "note": "the reply to why here is that something is missing, so the reply opens with no"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "doesn't make",
+         "at": 9,
+         "note": "doesn't make means falls short of, so taking one word from the other leaves what is lacking"
+        }
+       ],
+       "parts": [
+        {
+         "words": "delish",
+         "at": 22
+        },
+        {
+         "words": "deli",
+         "at": 4,
+         "gives": "DELI"
+        }
+       ]
+      }
+     ]
     },
     "explanation": {
-     "surface": "Asking why a sandwich shop's grub isn't tasty.",
-     "walkthrough": "Deli plus SH would spell delish, so what deli is missing is 'no SH'.",
-     "definitionFit": "Nosh is informal British slang for food or a meal."
+     "surface": "A food lover asks why a deli's fare isn't tasty.",
+     "walkthrough": "Take DELI from DELISH and SH is left: the reply to 'Why' is that there is NO SH.",
+     "definitionFit": "Nosh is British slang for grub or a meal."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
-     "misdirectedWord": "deli"
+     "joke": "pun"
     }
    }
   },

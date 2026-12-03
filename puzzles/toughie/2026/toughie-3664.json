@@ -345,20 +345,40 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "container",
      "indicators": [
       {
-       "text": "raised",
-       "note": "in a down entry, raising letters makes them read upwards"
+       "text": "around",
+       "at": 25,
+       "note": "around means surrounding, so one piece goes outside the other"
       }
      ],
      "parts": [
       {
-       "op": "container",
+       "op": "reversal",
        "indicators": [
         {
-         "text": "around",
-         "note": "to go around something is to enclose it"
+         "text": "raised",
+         "at": 18,
+         "note": "in a down clue raised means lifted upward, so the piece reads bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "produce",
+         "at": 10,
+         "gives": "CROPS",
+         "note": "crops are farm produce"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ground",
+         "at": 37,
+         "note": "ground is the past of grind, so these letters are crushed into a new order"
         }
        ],
        "parts": [
@@ -367,48 +387,18 @@
          "indicators": [
           {
            "text": "short",
-           "note": "being short of runs means the cricket abbreviation for a run is removed"
+           "at": 49,
+           "note": "short means lacking, so something is taken away"
           }
          ],
          "parts": [
           {
-           "words": "produce",
-           "gives": "CROPS",
-           "note": "farm produce"
-          },
-          {
-           "gives": "R"
-          }
-         ]
-        },
-        {
-         "op": "charade",
-         "parts": [
-          {
-           "op": "anagram",
-           "indicators": [
-            {
-             "text": "ground",
-             "note": "ground up means crushed and broken, so the letters are reformed"
-            }
-           ],
-           "parts": [
-            {
-             "op": "deletion",
-             "parts": [
-              {
-               "words": "arid",
-               "note": "taken as written"
-              },
-              {
-               "gives": "R"
-              }
-             ]
-            }
-           ]
+           "words": "arid",
+           "at": 32
           },
           {
            "words": "runs",
+           "at": 44,
            "gives": "R",
            "note": "R is the cricket abbreviation for runs"
           }
@@ -419,14 +409,14 @@
      ]
     },
     "explanation": {
-     "surface": "A farming scene: crops grown on dry land come up thin and patchy where water runs short.",
-     "walkthrough": "'Raised' only works because this is a down entry, so the reversed word reads upwards; 'runs short' is a cricket abbreviation lost, not a shortage of water.",
-     "definitionFit": "Something occurring only here and there, irregularly and thinly spread, is synonymous with being dotted about."
+     "surface": "Crops wither when parched earth runs short of water.",
+     "walkthrough": "In a down clue 'raised' turns the farm produce upward; 'short' removes the cricket runs before 'ground' grinds what is left of 'arid'.",
+     "definitionFit": "Sporadic things occur here and there, dotted irregularly in time or place."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "ground"
+     "misdirectedWord": "produce"
     }
    }
   },
