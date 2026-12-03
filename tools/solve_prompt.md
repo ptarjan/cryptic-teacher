@@ -25,8 +25,11 @@ whole to another word (a misplaced-definition special): the definition is that o
 wherever it stands in the clue, and the check does not hold it to an end.
 
 Spaces, hyphens, apostrophes are stripped. Write it after every pass,
-the cold pass first: a run ending without it is thrown away. Give every entry your best answer, adding
-`"guess": true` where unsure; omit an entry only when you have no candidate.
+the cold pass first: a run ending without it is thrown away. Give every entry an answer of the grid's length and its definition,
+adding `"guess": true` where unsure: the check refuses a fill with any entry
+missing or the wrong length, and nothing ships (azed-2144, -2578, tls-1616,
+listener-4's 3-letter HYA for 4 lights were refused for it). An entry that
+beats you gets your best fit to its crossings, marked as a guess.
 Then run the check:
 
     python3 tools/apply_solution.py <number> --fill <path> --check-only

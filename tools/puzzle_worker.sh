@@ -371,8 +371,10 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
 # refusals waste a whole solve over a few minutes' work (10-08..12):
 #   - no fill at all (2.2% of the burn's spend): the run stopped without
 #     writing one, so the next solve started from nothing;
-#   - a fill refused only for definitions it left out (1.7%): every answer
-#     placed, one field short.
+#   - a fill refused only for entries it left out or counted wrong (a
+#     definition 1.7% of the burn's spend, then 12-03 an answer: azed-2578
+#     27-down, azed-2144, tls-1616, listener-4's 3-letter HYA for 4 lights):
+#     the rest placed, a field or an answer short.
 # Once per conversation (the .mended mark beside its sid file), and only for a
 # conversation that still exists to resume: a second refusal is recorded as
 # before. 0 when the note was written.
@@ -383,10 +385,15 @@ worker_mendable() {   # id fill verdict sidfile notefile
   if [ ! -s "$fill" ]; then
     note="You stopped without writing your fill to $fill, so everything you worked out would be thrown away. Write it now with the Write tool: your best answer and definition for every entry, adding \"guess\": true to any entry you are unsure of. Then run python3 tools/apply_solution.py $id --fill $fill --check-only, fix what it reports, and carry on as tools/solve_prompt.md says. If the check still cannot pass, leave the fill written and stop. Do not commit."
   else
-    probs=$(grep -E '^  [0-9]+-(across|down): ' "$verdict")
-    defs=$(grep -E '^  [0-9]+-(across|down): no definition given$' <<<"$probs")
-    [ -n "$defs" ] && [ "$defs" = "$probs" ] || return 1
-    note="The check refused your fill in $fill only for definitions it leaves out:"$'\n'"$defs"$'\n'"Every answer is placed; add each named entry's definition, copied verbatim from its clue, and run python3 tools/apply_solution.py $id --fill $fill --check-only until it passes. Then carry on as tools/solve_prompt.md says: apply the fill, make the copy you annotate, finish the annotation, and run python3 tools/annotate_check.py $id until it reports clean. Do not commit."
+    # Every problem is one the fill itself can mend: an entry left out (its
+    # answer, its definition) or an answer of the wrong length. The check lists
+    # them all, so the resume names them and the run answers just those. A
+    # crossing that disagrees, a printed answer changed or a blog key in the
+    # way are the solve's own faults and are recorded as before.
+    probs=$(grep -E '^  [^ ]' "$verdict")
+    [ -n "$probs" ] || return 1
+    grep -qvE '^  ([0-9]+-(across|down): (no answer given|no definition given|.+ is [0-9]+ letters, (grid wants|its clue counts) [0-9]+)|\.\.\. and [0-9]+ more)$' <<<"$probs" && return 1
+    note="The check refused your fill in $fill only for these entries, which it leaves out or gets the wrong length:"$'\n'"$probs"$'\n'"The rest is placed. For each named entry write its answer (the length the grid wants) and its definition, copied verbatim from its clue: a best fit marked \"guess\": true when you are unsure, since a fill that omits an entry is refused and nothing ships. Run python3 tools/apply_solution.py $id --fill $fill --check-only until it passes. Then carry on as tools/solve_prompt.md says: apply the fill, make the copy you annotate, finish the annotation, and run python3 tools/annotate_check.py $id until it reports clean. Do not commit."
   fi
   touch "$mark"
   printf '%s\n' "$note" >"$notefile"

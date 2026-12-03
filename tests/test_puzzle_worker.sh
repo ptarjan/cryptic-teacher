@@ -97,7 +97,7 @@ echo "done"
 STUB
 chmod +x "$stub/claude"
 # shellcheck disable=SC2329  # its stubs are called by the sourced worker
-flow() (   # mode: accepted | refused | nofill | nohints | badhints | mend-nofill | mend-nodef | mend-twice | mend-hints
+flow() (   # mode: accepted | refused | nofill | nohints | badhints | mend-nofill | mend-nodef | mend-noans | mend-twice | mend-hints
   PATH="$stub:$PATH" CALLS="$stub/calls" EVENTS="$stub/events"
   export CALLS
   : >"$CALLS"; : >"$EVENTS"
@@ -115,6 +115,8 @@ flow() (   # mode: accepted | refused | nofill | nohints | badhints | mend-nofil
     case "$1" in
       tools/apply_solution.py)
         [ "$MODE" = refused ] && { echo "REJECTED — 1 problem(s), nothing written:"; echo "  1-across: crossing disagrees"; return 1; }
+        # azed-2578 and listener-4 as the burn's check printed them (12-03, 10-09)
+        [ "$MODE" = mend-noans ] && { echo "REJECTED — 3 problem(s), nothing written:"; echo "  27-down: no answer given"; echo "  31-down: 'HYA' is 3 letters, grid wants 4"; echo "  27-down: no definition given"; return 1; }
         case "$MODE" in mend-nodef|mend-twice) echo "REJECTED — 1 problem(s), nothing written:"; echo "  1-across: no definition given"; return 1 ;; esac
         echo "wrote 1 solutions" ;;
       tools/annotate_check.py)
@@ -201,6 +203,14 @@ events=$(cat "$stub/events")
 check "a fill short only of definitions is sent back" "$(got applied)" "3"
 check "with a note naming them" "$(grep -c '^  1-across: no definition given$' "$stub/note")" "1"
 check "nothing recorded against it" "$(grep -c 'failed_inputs' <<<"$events")" "0"
+out=$(flow mend-noans)
+events=$(cat "$stub/events")
+check "a fill short of answers or a letter is sent back" "$(got applied)" "3"
+check "with a note naming the entry left out" "$(grep -c '^  27-down: no answer given$' "$stub/note")" "1"
+check "and the one counted wrong" "$(grep -c "^  31-down: 'HYA' is 3 letters, grid wants 4$" "$stub/note")" "1"
+check "nothing recorded against it" "$(grep -c 'failed_inputs' <<<"$events")" "0"
+out=$(flow refused)
+check "a crossing that disagrees is still recorded, not resumed" "$(got applied)" "1"
 out=$(flow mend-twice)
 events=$(cat "$stub/events")
 check "a second refusal of the same conversation is recorded as before" "$(got applied)" "1"
