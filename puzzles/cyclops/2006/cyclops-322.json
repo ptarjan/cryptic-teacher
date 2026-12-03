@@ -302,30 +302,39 @@
      "parts": [
       {
        "words": "that lot",
+       "at": 34,
        "gives": "THEM",
-       "note": "them means that group of people"
+       "note": "that lot means those people, or them"
       },
       {
        "op": "deletion",
        "indicators": [
         {
          "text": "not",
-         "note": "not tells the solver to drop the named letter from what precedes it"
+         "at": 53,
+         "note": "not excludes something, so a letter is left out"
         }
        ],
        "parts": [
         {
          "words": "upstairs",
+         "at": 43,
          "gives": "ATTIC",
-         "note": "the attic is the room at the top of the stairs"
+         "note": "an attic is the room at the top of a house"
         },
         {
          "op": "first",
+         "indicators": [
+          {
+           "text": "no.1",
+           "at": 64,
+           "note": "number one is the first in line, here an opening letter"
+          }
+         ],
          "parts": [
           {
-           "words": "Tony's no.1",
-           "gives": "TONYNO",
-           "note": "the first letter of the name"
+           "words": "Tony's",
+           "at": 57
           }
          ]
         }
@@ -334,13 +343,13 @@
      ]
     },
     "explanation": {
-     "surface": "Modern parks, it is suggested, were dreamt up by those upstairs, though not by Tony Blair.",
-     "walkthrough": "'That lot upstairs' suggests God or one's bosses; it is two separate pieces.",
-     "definitionFit": "Theme parks are built around a single theme, so many modern parks are thematic."
+     "surface": "Today's parks were the work of the people in charge, though not of Tony's favourite.",
+     "walkthrough": "'Not' removes a letter and 'no.1' says it is the opening one of a name. ATTIC has two copies of it and loses one.",
+     "definitionFit": "Many modern leisure parks are built around a single subject, which is what this adjective describes."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "upstairs"
     }
    }

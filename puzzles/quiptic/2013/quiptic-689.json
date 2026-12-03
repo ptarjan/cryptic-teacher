@@ -943,42 +943,46 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "wanting last",
-       "note": "wanting means lacking, so the final letter is left off"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "Early birds",
-         "gives": "LARKS",
-         "note": "larks sing at dawn, and early risers are called larks"
-        },
-        {
-         "words": "sound pleased",
-         "gives": "PURR",
-         "note": "a contented cat purrs"
-        }
-       ]
+       "words": "Early birds",
+       "at": 0,
+       "gives": "LARKS",
+       "note": "larks are birds that sing at dawn, and people who get up early"
       },
       {
-       "gives": "R"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "wanting last",
+         "at": 27,
+         "note": "wanting means lacking, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sound pleased",
+         "at": 12,
+         "gives": "PURR",
+         "note": "to purr is to make a contented noise, as a cat does"
+        },
+        {
+         "gives": "R"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Birds singing happily at dawn, missing the final bloom.",
-     "definitionFit": "Larkspur is a garden plant with spikes of blue flowers, related to delphiniums."
+     "surface": "Dawn birds chirp happily, hoping for the final bloom.",
+     "walkthrough": "'Wanting' looks like desire but means lacking, so 'wanting last' trims a letter from the end of the pleased noise.",
+     "definitionFit": "It is an example of a flower: a garden plant with blue spikes, related to the delphinium."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "flower"
+     "misdirectedWord": "wanting"
     }
    }
   },
