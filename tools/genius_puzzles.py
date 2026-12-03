@@ -589,7 +589,10 @@ def parse_text(text):
     rest.append(text[at:])
     # The labels first, so a heading they hid ("Clues ACross Instructions
     # Eight solutions ...", No 165) is at the start for FURNITURE.
-    rest = [re.sub(r"(?i)^\s*Clues\b(?!\s+(?:are|is)\b)|\b(?:Instructions|RULES AND REQUESTS|Preamble)\b:?", "", x) for x in rest]
+    # Labels are capitalised: an inline (?i) made the whole pattern blind to
+    # case, so No 274's "execution of uncovered instructions" lost its word.
+    rest = [re.sub(r"(?i:^\s*Clues\b(?!\s+(?:are|is)\b))|\b(?:Instructions|INSTRUCTIONS|RULES AND REQUESTS|Preamble|PREAMBLE)\b:?",
+                   "", x) for x in rest]
     rest = [FURNITURE.sub("", x) for x in rest]
     sentences = re.split(r"(?<=[.?!])\s+", " ".join(x.strip() for x in rest if x.strip()))
     # Small print run on from an instruction with no full stop between keeps
@@ -889,7 +892,7 @@ def read_pdf(path, post=None):
         out["unplaced"], out["preamble"] = bulleted_clues(out["preamble"])
     # No numbered run and the clues all in what is left: an unnumbered list.
     elif not out["clues"] and unnumbered(out["preamble"]) >= UNNUMBERED_AT:
-        out["unplaced"], out["preamble"] = unplaced_clues(out["preamble"])
+        out["unplaced"], out["preamble"], out["unplaced_down"] = unplaced_clues(out["preamble"], headed=True)
     rects = fpp.filled_rects(ops)
     grid = fpp.read_grid(rects) or fpp.read_grid(unstretched(rects))
     out["kind"] = "vector" if grid else None
@@ -1144,15 +1147,32 @@ def unnumbered(text):
 INSTRUCTION_AT = 60
 
 
-def unplaced_clues(text):
+#: A count carrying a note in lower case after it, "(6, split entry)": it
+#: ends a clue as a bare count does, the note kept in the clue's words.
+COUNT_NOTE = r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*,\s*[a-z]+(?:\s+[a-z]+)*\s*\)"
+#: A clue that only points at another and prints no count, "(ii) See (i)
+#: above" (No 274's second half of a split entry): a clue of its own, ending
+#: where the next clue's capital starts.
+COUNTLESS_POINTER = re.compile(r"(?:\([ivx]+\)\s*)?See\s+(?:\([ivx]+\)|\d{1,2}(?:\s+(?:across|down))?)"
+                               r"(?:\s+(?:above|below))?(?=\s+[A-Z\u2018\u201c\"'\u2026])", re.IGNORECASE)
+#: The Down heading between an unnumbered list's two runs (No 274: "...
+#: drug runners (7) [instructions] Down Improperly imprisons ...").
+DOWN_HEADING = re.compile(r"(?:DOWN|Down)\s+(?=[A-Z\u2018\u201c\"'\u2026(])")
+
+
+def unplaced_clues(text, headed=False):
     """([(clue, count)] in printed order, preamble or None) off text that
     prints its clues with no numbers (No 280: "Clues are listed in
     alphabetical order of their answers ..."). Each clue ends on its count; an
     instruction printed between two clues is the sentences before the second
     clue's start (INSTRUCTION_AT), and what follows the last count is
-    instruction too."""
-    clues, said, at = [], [], 0
-    for m in re.finditer(fpp.ENUM_TEXT, text or ""):
+    instruction too. A count may carry a note ("(6, split entry)",
+    COUNT_NOTE); a pointer printing no count ("(ii) See (i) above",
+    COUNTLESS_POINTER) is a clue with count None. A Down heading opening a
+    clue is no part of it: `headed` adds the index of the first clue under it
+    (None if none) as a third item, the across list being the clues before."""
+    clues, said, at, down = [], [], 0, None
+    for m in re.finditer(f"(?:{fpp.ENUM_TEXT})|{COUNT_NOTE}", text or ""):
         words = text[at:m.start()].strip()
         stop = None
         for s in re.finditer(r"[.!](?=\s+[A-Z\u2018\u201c\"'])", words):
@@ -1170,10 +1190,17 @@ def unplaced_clues(text):
         if stop:
             said.append(words[:stop].strip())
             words = words[stop:].strip()
-        clues.append((f"{words} {m.group(0)}", fpp.ENUM.search(m.group(0)).group(1)))
+        if down is None and clues and (h := DOWN_HEADING.match(words)):
+            down, words = len(clues), words[h.end():]
+        if (p := COUNTLESS_POINTER.match(words)):
+            clues.append((p.group(0), None))
+            words = words[p.end():].strip()
+        count = m.group(1) if m.group(1) else fpp.ENUM.search(m.group(0)).group(1)
+        clues.append((f"{words} {m.group(0)}", count))
         at = m.end()
     said.append((text or "")[at:].strip())
-    return clues, " ".join(x for x in said if x) or None
+    preamble = " ".join(x for x in said if x) or None
+    return (clues, preamble, down) if headed else (clues, preamble)
 
 
 BULLET = "●"
@@ -1365,6 +1392,118 @@ def join_shared_leaders(puzzle, shared):
     return puzzle
 
 
+#: A preamble saying the unnumbered lists run in the grid's number order.
+NORMAL_ORDER = re.compile(r"(?i)\bclues\b[^.]*?\b(?:in|follow)\s+(?:the\s+)?(?:normal|numerical|usual|grid)\s+order")
+#: How many fits of one list in_number_order weighs before giving up.
+ORDER_FITS_AT = 20000
+
+
+def _order_fits(counts, lengths):
+    """Every way to put clues of these counts (None: any) on lights of these
+    lengths, keeping both orders, with the fewest counts that are not their
+    light's length: (mismatches, [tuple of light indices per fit]), or
+    (mismatches, None) past ORDER_FITS_AT fits."""
+    m, n = len(counts), len(lengths)
+    if m > n:
+        return None, []
+    miss = lambda i, j: int(counts[i] is not None and counts[i] != lengths[j])
+    # best[i][j]: fewest mismatches placing clues i.. on lights j..
+    inf = float("inf")
+    best = [[inf] * (n + 1) for _ in range(m + 1)]
+    for j in range(n + 1):
+        best[m][j] = 0
+    for i in range(m - 1, -1, -1):
+        for j in range(n - 1, -1, -1):
+            best[i][j] = min(best[i][j + 1], miss(i, j) + best[i + 1][j + 1])
+    fits = []
+
+    def walk(i, j, got):
+        if len(fits) > ORDER_FITS_AT:
+            return
+        if i == m:
+            fits.append(tuple(got))
+            return
+        for k in range(j, n - (m - i) + 1):
+            if miss(i, k) + best[i + 1][k + 1] == best[i][j] and best[i][k] == best[i][j]:
+                walk(i + 1, k + 1, got + [k])
+    walk(0, 0, [])
+    return best[0][0], (None if len(fits) > ORDER_FITS_AT else fits)
+
+
+def in_number_order(pdf):
+    """None once the unnumbered clues (pdf["unplaced"], the across list then
+    the down list from pdf["unplaced_down"]) sit on the grid's lights in number
+    order, else why not. Lights left over are unclued (pdf["unclued"]); a
+    count differing from its light's length is kept as printed
+    (pdf["loose"]); a clue printing no count takes its light's length as a
+    stand-in, withheld again once filed (pdf["withheld"]).
+
+    Where lengths alone allow more than one fit, the fewest counts off their
+    light's length come first, then the unclued lights crossing each other
+    most: lights a list skips are an extra block of the grid (No 274's
+    top-right "extra puzzle", three across and three down, each crossing
+    each). A tie past that is refused. Unless the preamble says the lists
+    are in number order (NORMAL_ORDER), only an exact fit is taken: every
+    light clued, every count its light's length."""
+    clues, down, grid = pdf.get("unplaced") or [], pdf.get("unplaced_down"), pdf.get("grid")
+    if not grid:
+        return "no grid read"
+    if not down:
+        return "no Down heading parts the unnumbered list"
+    lights = rg.light_cells(grid)
+    ordered = bool(NORMAL_ORDER.search(pdf.get("preamble") or ""))
+    runs = {"across": clues[:down], "down": clues[down:]}
+    options, misses = {}, 0
+    for d, run in runs.items():
+        keys = sorted((k for k in lights if k[1] == d), key=lambda k: k[0])
+        counts = [clue_text.count_total(c) if c else None for _, c in run]
+        miss, fits = _order_fits(counts, [len(lights[k]) for k in keys])
+        if miss is None:
+            return f"{len(run)} {d} clues for {len(keys)} lights"
+        if fits is None:
+            return f"more than {ORDER_FITS_AT} ways to put the {d} clues on the lights"
+        options[d] = [(keys, f) for f in fits]
+        misses += miss
+    if not ordered and (misses or any(len(runs[d]) != len(options[d][0][0]) for d in runs)
+                        or any(c is None for _, c in clues)):
+        return "the lists are not said to be in number order, and they do not fit it exactly"
+    cells = {k: set(v) for k, v in lights.items()}
+
+    def left(keys, fit):
+        return [k for i, k in enumerate(keys) if i not in set(fit)]
+    scored = []
+    for ak, af in options["across"]:
+        a_left = left(ak, af)
+        for dk, df in options["down"]:
+            d_left = left(dk, df)
+            score = sum(bool(cells[x] & cells[y]) for x in a_left for y in d_left)
+            scored.append((score, (ak, af), (dk, df)))
+            if len(scored) > ORDER_FITS_AT:
+                return f"more than {ORDER_FITS_AT} ways to put the clues on the lights"
+    top = max(s for s, _, _ in scored)
+    tops = [x for x in scored if x[0] == top]
+    if len(tops) > 1:
+        return f"{len(tops)} fits of the lists on the lights tie"
+    placed, unclued, withheld, loose = [], [], [], False
+    for keys, fit in tops[0][1:]:
+        run = runs[keys[0][1]]
+        unclued += left(keys, fit)
+        for (text, count), i in zip(run, fit):
+            light = keys[i]
+            c = {"lights": [light], "clue": text, "enumeration": count}
+            if count is None:
+                c["enumeration"] = str(len(lights[light]))
+                withheld.append(c)
+            elif clue_text.count_total(count) != len(lights[light]):
+                loose = True
+            placed.append(c)
+    if len(unclued) > MOST_UNCLUED:
+        return f"{len(unclued)} lights left unclued: more than a Genius leaves"
+    pdf["clues"] = sorted(placed, key=lambda c: (c["lights"][0][1] != "across", c["lights"][0][0]))
+    pdf["unclued"], pdf["withheld"], pdf["loose"] = sorted(unclued, key=lambda k: (k[1] != "across", k[0])), withheld, loose
+    return None
+
+
 def place_jigsaw(number, pdf):
     """None once JIGSAW's placing has moved the unnumbered clues out of the
     preamble onto their lights, else why not."""
@@ -1413,8 +1552,21 @@ def assemble(number, pdf, post, date, url):
         return None, SCHEMA_GAP[number]
     if not pdf["clues"]:
         if pdf.get("unplaced"):
-            return None, (HELD_JIGSAW, f"{len(pdf['unplaced'])} clues printed without numbers")
-        return None, ("clue list unread", "")
+            # Across and down lists printed without numbers but in number
+            # order (No 274): the clues go on the lights in turn. Lights left
+            # over, a count off its light or a clue with none make it a
+            # special, filed unsolved for the nightly solve.
+            why = in_number_order(pdf)
+            if why:
+                return None, (HELD_JIGSAW, f"{len(pdf['unplaced'])} clues printed without numbers; "
+                                           f"in number order: {why}")
+            if pdf["unclued"] or pdf["loose"] or pdf["withheld"]:
+                if not pdf["preamble"]:
+                    return None, ("preamble unread", "")
+                return unsolved(number, pdf, date, url, withheld=pdf["withheld"],
+                                unclued=pdf["unclued"], loose=pdf["loose"])
+        else:
+            return None, ("clue list unread", "")
     # Clues printed with no number (No 76: "Solutions to the remaining clues
     # have their indicated place", then an alphabetical list) fall out of the
     # numbered runs into the preamble. Their lights are the solver's to find,

@@ -275,6 +275,31 @@ emit("off-grid-validate", [m.split(";")[0] for m in validate_annotations.validat
 lc, lp = G.unplaced_clues("Fish (4) One solution (10,9) is not clued but is hinted at by the puzzle "
                           "as a whole. Jackie wisely eating fruit (5)")
 emit("linked-unclued", [c[0] for c in lc], lp)
+# Across and down lists printed in number order with no numbers (No 274):
+# the list splits at a count with a note, at a pointer printing no count and
+# at the Down heading; the clues go on the lights in turn, lights left over
+# (the top-right extra puzzle, each crossing each) unclued, a 3 in a 5-cell
+# light kept as printed, the countless pointer's count withheld.
+oc, op, od = G.unplaced_clues("Settles easily (7) Plug in here? (6, split entry) Lines part (6) In the end (5) "
+                              "(ii) See (i) above Cause to harness north wind (5) Both sets of clues are in "
+                              "normal order, and so on and so forth here. Down Improperly imprisons (5) Lost (2,3)",
+                              headed=True)
+emit("ordered-split", oc, op, od)
+g274 = [".......###.....", "#.#.##.....#.#.", ".......#.#.....", "#.#.##.....#.#.", "#......#.#.....",
+        "##.#.#...#####.", "##.....##......", "##.#.#...#.#.##", "......##.....##", ".#####...#.#.##",
+        ".....#.#......#", ".#.#.....##.#.#", ".....#.#.......", ".#.#.....##.#.#", ".....###......."]
+oa = [7, 3, 7, 6, 6, 3, 5, 6, 3, 6, 5, None, 5, 6, 5, 5, 7, 5, 5, 7]
+odn = [5, 5, "4,4", 5, 5, 5, 5, 5, 8, 7, 5, "2,3", 5, 5, 5]
+opdf = {"grid": g274, "unplaced_down": len(oa), "preamble": "Both sets of clues are in normal order.",
+        "unplaced": [(f"Clue {i}", None if n is None else str(n)) for i, n in enumerate(oa + odn)]}
+emit("ordered-fit", G.in_number_order(dict(opdf)) is None)
+G.in_number_order(opdf)
+emit("ordered-lights", [(c["lights"][0], c["clue"]) for c in opdf["clues"]
+                        if c["clue"] in ("Clue 1", "Clue 3", "Clue 11", "Clue 23")],
+     opdf["unclued"], opdf["loose"], [c["lights"] for c in opdf["withheld"]])
+emit("ordered-unsaid", G.in_number_order(dict(opdf, preamble="Solve and enter.")))
+emit("instructions-kept", G.parse_text("Genius No 1 Set by X Across 1 Foo bar (3) 2 Baz qux (3) Instructions: "
+                                       "Enter uncovered instructions as shown. Down 1 Fob (3)")["preamble"])
 import jigsaw_fit
 lplace, lwhy = jigsaw_fit.fit_grid(["ABCDEFGHIJ", "XYZWV", "BQF"], ["....#.....", "#.########", "......####"])
 emit("fit-grid-linked", lwhy, sorted((p[0], p[1], p[2]) for p in lplace or []))
@@ -507,6 +532,21 @@ check('an off-grid annotation is validated, its findings named by its id',
 check('a count inside an instruction sentence is no clue; its light is a blank clue',
       get('linked-unclued'),
       "['Fish (4)', 'Unclued (10,9)', 'Jackie wisely eating fruit (5)'] One solution (10,9) is not clued but is hinted at by the puzzle as a whole.")
+check('an unnumbered list splits at a noted count, a countless pointer and the Down heading',
+      get('ordered-split'),
+      "[('Settles easily (7)', '7'), ('Plug in here? (6, split entry)', '6'), ('Lines part (6)', '6'), "
+      "('In the end (5)', '5'), ('(ii) See (i) above', None), ('Cause to harness north wind (5)', '5'), "
+      "('Improperly imprisons (5)', '5'), ('Lost (2,3)', '2,3')] Both sets of clues are in normal order, "
+      "and so on and so forth here. 6")
+check('lists in number order go on the lights in turn, the extra block unclued',
+      get('ordered-fit') + ' ' + get('ordered-lights'),
+      "True [((8, 'across'), 'Clue 1'), ((12, 'across'), 'Clue 3'), ((26, 'across'), 'Clue 11'), "
+      "((9, 'down'), 'Clue 23')] [(5, 'across'), (11, 'across'), (16, 'across'), (5, 'down'), (6, 'down'), "
+      "(7, 'down')] True [[(26, 'across')]]")
+check('lists not said to be in number order take only an exact fit',
+      get('ordered-unsaid'), 'the lists are not said to be in number order, and they do not fit it exactly')
+check('a lower-case "instructions" in the preamble is no label',
+      get('instructions-kept'), 'Enter uncovered instructions as shown.')
 check('a linked answer longer than any light fills two lights of the printed grid, leader first',
       get('fit-grid-linked'), "None [(0, 0, 'ABCD'), (0, 1, 'EFGHIJ'), (1, 0, 'XYZWV'), (2, 0, 'BQF')]")
 check('answers longer than their lights fit only where the preamble lets letters share a cell',
