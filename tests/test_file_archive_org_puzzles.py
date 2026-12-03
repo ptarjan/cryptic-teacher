@@ -5393,6 +5393,48 @@ titles, sols = f.ft_headings([line("F.T. CROSSWORD PUZZLE No. 2,766", 200, 2841)
                               line("SOLUTION TO PUZZLE", 573, 4049), line("No. 2,765", 656, 4073)])
 check("1970s FT title on one line, solution number on the line under", ([2766], [2765]),
       ([n for n, _, _ in titles], [n for n, _ in sols]))
+# The Saturday prize's "SOLUTION AND WINNERS" over "OF PUZZLE No. 3,695" (1978-06-24): its grid stands right of it in
+# the next column, level with it, under the day before's grid; the winners' names are under the heading.
+_win = [line("SOLUTION AND WINNERS", 243, 578), line("OF PUZZLE No. 3,695", 300, 610),
+        line("Following are the winners of", 243, 660)]
+titles, sols = f.ft_headings([line("F.T. CROSSWORD PUZZLE No. 3,701", 200, 100), line("SOLUTION TO PUZZLE", 640, 120),
+                              line("No. 3,700", 700, 140)] + _win)
+check("1970s FT winners heading: its number on the line under, which is no title; the day before's heading stands",
+      ([3701], [3700, 3695]), ([n for n, _, _ in titles], sorted((n for n, _ in sols), reverse=True)))
+check("an FT winners heading on one line with the notice run on, its comma read ^", [5738, 3346],
+      [n for t in ("Solution and winners of Puzzle No 5,738", "SOLUTION AND WINNERS OF PUZZLE No. 3^346 Following are")
+       for n, _ in f.ft_headings([line(t, 136, 578)])[1]])
+check("an FT winners heading with no number read links nothing", [],
+      f.ft_headings([line("SOLUTION AND WINNERS", 243, 578), line("Following are the winners of", 243, 610)])[1])
+
+
+def _ft_grid(draw, x0, y0, side):
+    """A 15x15 solution grid at (x0, y0): ruled cells, every other cell of every other row a block."""
+    cell = side / 15
+    for k in range(16):
+        draw.line([(x0 + k * cell, y0), (x0 + k * cell, y0 + side)], fill=0, width=2)
+        draw.line([(x0, y0 + k * cell), (x0 + side, y0 + k * cell)], fill=0, width=2)
+    for r in range(1, 15, 2):
+        for c in range(1, 15, 2):
+            draw.rectangle([x0 + c * cell, y0 + r * cell, x0 + (c + 1) * cell, y0 + (r + 1) * cell], fill=0)
+
+
+from PIL import Image as _Image, ImageDraw as _ImageDraw
+_page = _Image.new("L", (1400, 1100), 255)
+_d = _ImageDraw.Draw(_page)
+_ft_grid(_d, 603, 160, 346)  # the day before's grid, its foot 54px over the winners heading's top
+_ft_grid(_d, 606, 560, 344)  # the winners heading's grid, its top 18px over the heading's (1978-06-24)
+for _ws in _win:
+    for _w in _ws:
+        _d.rectangle(_w[:4], fill=0)
+_wb = [b for n, b in f.ft_headings(_win)[1] if n == 3695][0]
+# read_solution's window under a heading box (x0 - 80 to x1 + 140, from its foot down 1.4 widths and 60px).
+_cw = (max(0, _wb[0] - 80), _wb[3], _wb[2] + 140, _wb[3] + int(1.4 * (_wb[2] - _wb[0])) + 60)
+_ib = f.ink_box(_page.crop(_cw), f.SOLUTION_CLOSE)
+check("an FT winners heading's box stands over its grid beside it: read_solution's window holds that grid whole as "
+      "its largest ink, not the day before's above it nor the names under the heading",
+      True, _ib is not None and all(abs(a - b) <= 4 for a, b in zip(
+          (_ib[0] + _cw[0], _ib[1] + _cw[1], _ib[2] + _cw[0], _ib[3] + _cw[1]), (606, 560, 950, 904))))
 titles, _ = f.ft_headings([line("F.T. CROSSWORD", 1749, 3265), line("PUZZLE No. 5,094", 1750, 3301)])
 check("1980s FT title over \"PUZZLE No. N\" on the line under", [5094], [n for n, _, _ in titles])
 titles, _ = f.ft_headings([[(204, 2926, 469, 2970, "~nTupblfih“parkCtT-"), (470, 2928, 709, 2957, "CROSSWORD"),

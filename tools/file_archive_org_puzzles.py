@@ -10205,6 +10205,32 @@ FT_SETTER = re.compile(r"set\s+by\s+([A-Za-z][A-Za-z'-]+)", re.IGNORECASE)
 #: The previous puzzle's solution grid: "Solution 8,650", or in the 1970s
 #: "SOLUTION TO PUZZLE" over "No. 2,765".
 FT_SOLUTION = re.compile(r"^\W*solution\s+(?:(?:to|of)\s+)?(?:puzzle\b)?\W*(.*)$", re.IGNORECASE)
+#: The Saturday prize's heading a week on, 1970s to 1993: "SOLUTION AND WINNERS" over "OF PUZZLE No. 3,346" (or on one
+#: line, the winners' notice run on after it: "... No. 3^46 Following are the winners of last Saturday's prize puzzle").
+#: Its grid is not under it (the winners' names are) but in the next column, right of it, level with it (ft_winners_box).
+FT_WINNERS = re.compile(r"^\W*s[o0]lut[il1][o0]n\s+(?:and|&)\s+w[il1]nners?\b\W*(.*)$", re.IGNORECASE)
+#: The winners heading's number on its own line or the one under: "OF PUZZLE No. 3,346", "of Puzzle No 5,738".
+FT_WINNERS_NUMBER = re.compile(r"^\W*(?:[o0]f\s+)?(?:puzzle\s+)?n[o0]\W{0,2}\s*(\d{1,2}[,.?^]?\s?\d{3})(?!\d)", re.IGNORECASE)
+#: Where the winners heading's grid stands, in heights of the heading's first line (ft_winners_box): its left edge
+#: FT_WINNERS_GAP right of the heading's word "WINNERS", its top within FT_WINNERS_RISE over the heading's top. 1977-78
+#: (3296px leaves, a 20px line): the grid's left edge 24-40px right of "WINNERS", its top 19px over the heading's to 5px
+#: under it, and the day before's solution grid ending 14-54px over that, under 3px apart nowhere (read_solution's ink
+#: stays two patches; the larger is the whole grid). The box stands where a heading over that grid would.
+FT_WINNERS_GAP = 2
+FT_WINNERS_RISE = 3
+
+
+def ft_winners_box(ws):
+    """The box (FT_SOLUTION_SPAN wide) of a heading over the grid of an FT winners heading whose first line is words
+    `ws`: in the next column, right of its "WINNERS" word (the line's last word where none reads so: the line may run
+    on into that grid's own letters, level with it), its foot FT_WINNERS_RISE heights over the heading's top, so
+    read_solution's window under it holds the grid from its top."""
+    top = min(w[1] for w in ws)
+    h = max(max(w[3] for w in ws) - top, 1)
+    word = next((w for w in ws if re.match(r"\W*w[il1]nners?\W*$", w[4], re.IGNORECASE)), ws[-1])
+    x0 = word[2] + FT_WINNERS_GAP * h
+    foot = max(0, top - FT_WINNERS_RISE * h)
+    return (x0, max(0, foot - h), x0 + FT_SOLUTION_SPAN, foot)
 #: FT_NOISY_TITLE: the 1985-94 title as the readers print it with noise in it (1985-04-27 "F.T. CROSSWORD PUZZLE E No. 5.704",
 #: "F.T.CROSSWORD PUZZLE No. 5,938" glued to its prefix, "F.T. :CROSSWORD: PUZZLE'No. 5 5,725", "PUZZLE No. 5,696" with
 #: the title word lost, 1989-94 "No.8,379 Set by CINEPHILE" with it lost): groups (number, the rest of the line), the
@@ -10313,8 +10339,35 @@ def ft_headings(lines, titles=()):
                     return num, v
         return None, ws
 
+    def winners_number(ws, rest):
+        """FT_WINNERS_NUMBER's match of a winners heading (`rest` the line past "WINNERS"), on its line or the line
+        just under it (its top within two heights of the heading's foot, across its span)."""
+        num = FT_WINNERS_NUMBER.match(rest)
+        if num:
+            return num, ws
+        box = box_of(ws)
+        h = max(box[3] - box[1], 1)
+        for v in lines:
+            vb = box_of(v)
+            if v is not ws and box[1] + h / 2 <= vb[1] <= box[3] + 2 * h and vb[0] < box[2] and vb[2] > box[0]:
+                num = FT_WINNERS_NUMBER.match(" ".join(w[4] for w in v))
+                if num:
+                    return num, v
+        return None, ws
+
     puzzles, solutions = [], []
+    # The winners headings first: each one's lines are no title ("OF PUZZLE No. 3,585" reads as FT_NOISY_TITLES' would).
+    taken = set()
     for ws in lines:
+        win = FT_WINNERS.match(" ".join(w[4] for w in ws))
+        if win:
+            num, under = winners_number(ws, win.group(1))
+            taken |= {id(ws), id(under)}
+            if num:
+                solutions.append((number_of(num.group(1)), ft_winners_box(ws)))
+    for ws in lines:
+        if id(ws) in taken:
+            continue
         text = " ".join(w[4] for w in ws)
         m = FT_SOLUTION.match(text)
         if m:
@@ -23118,6 +23171,25 @@ for _paper, _pins in _IOS_BEELZEBUB_HEADING_FIX.items():
     CORPUS_KEYS.update({old: {_paper: _pins[2]} for old in _pins[:2]})
 
 
+#: {paper key: (scan_key, sized_scan_key, scan_key after)} before ft_headings read the Saturday prize's "SOLUTION AND
+#: WINNERS OF PUZZLE No. N" heading (FT_WINNERS), its box over the grid beside it (ft_winners_box): only the FT's and
+#: the Gale FT's keys moved, and only a page printing that heading reads otherwise, so every scan stands; the Saturday
+#: FT pages are scanned again once (tools/reasons/*_ft_winners.py, FT_WINNERS_HEADING).
+_FT_WINNERS_FIX = {
+    "ft": ("df67939f6884393e", "76968b65ce5170e7", "75dc49a7b79e8fdc"),
+    "galeft": ("2dbb43c8f1ed4ba3", "3e2cd34c45886a29", "acad6ea3ea9cd84c"),
+}
+#: The scan keys an FT scan stood under before the fix above (the reason's rescan).
+_FT_WINNERS_OLD = frozenset({k for p in ("ft", "galeft") for k in _FT_WINNERS_FIX[p][:2]}
+                            | {k for k, v in CORPUS_KEYS.items() if v.get("ft") == _FT_WINNERS_FIX["ft"][0]
+                               or v.get("galeft") == _FT_WINNERS_FIX["galeft"][0]})
+for _paper, _pins in _FT_WINNERS_FIX.items():
+    for _keys in CORPUS_KEYS.values():
+        if _keys.get(_paper) == _pins[0]:
+            _keys[_paper] = _pins[2]
+    CORPUS_KEYS.update({old: {_paper: _pins[2]} for old in _pins[:2]})
+
+
 def current_keys(paper):
     """The scanKeys a scan of one of `paper`'s editions stands under."""
     key, sized = scan_key(paper), sized_scan_key(paper)
@@ -23355,7 +23427,10 @@ _SOLUTION_PINS = {"8e4b770296908774": "432a5818529a9b11",  # zeros_read moved in
                   # IOS_BEELZEBUB_HEADING: indy_sunday_headings keeps a Beelzebub title set under "Solution for last issue" as a
                   # puzzle heading: a scan's title only, no solution grid's reading moves (the scan keys are pinned by
                   # _IOS_BEELZEBUB_HEADING_FIX, the unfiled rows it may mend are due once by that reason).
-                  "c4fe093f152e3690": "432a5818529a9b11"}
+                  "c4fe093f152e3690": "432a5818529a9b11",
+                  # FT_WINNERS: ft_headings reads the Saturday prize's "SOLUTION AND WINNERS OF PUZZLE No. N" heading, its
+                  # box over the grid beside it: a scan's heading only, no reading of a heading's grid moves.
+                  "8be6e96f377be368": "432a5818529a9b11"}
 #: {solution key a ledger row holds: the solution_key() whose code reads the same answers}, for a key move
 #: that no pin caught before rows were written under the new key (a pin now would move solution_key()
 #: off the key those rows hold). c69c4949fce (10-26 14:13 MDT, a lint fix: recognisers()'s
@@ -23521,7 +23596,9 @@ _SOLVED_PINS = {"113156e3aaee30b5": "050e93ff674ff62c",  # zeros_read moved into
                 # FT_NOISY_TITLE: ft_headings reads a noisy title line: a scan's title only, the same read.
                 "17fded5e7d951c59": "9b3500cb5488df7c",
                 # the same fix, its numbers under 10,000 and no number twice: still a scan's title only.
-                "9c7e00d74133cffa": "9b3500cb5488df7c"}
+                "9c7e00d74133cffa": "9b3500cb5488df7c",
+                # FT_WINNERS: ft_headings reads the FT prize's winners heading: a scan's heading only, the same read.
+                "6e36558eb67047c5": "26cc0e7582bbd31f"}
 
 
 def input_hash(d):
