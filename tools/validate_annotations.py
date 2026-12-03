@@ -464,17 +464,23 @@ def wordplay_only_left(left):
 
 
 REDACTION_RUN = re.compile(r"\$+")
+CURRENCY_AMOUNT = re.compile(r"\$\d[\d,.]*")
+
+
+def has_redaction(text):
+    """A redaction mark in `text`: a `$` that is not the sign of a printed amount ("$1,000" is money, not a redacted word)."""
+    return "$" in CURRENCY_AMOUNT.sub("", text or "")
 
 
 def redacted_leaves(ann):
     """Every block's `clueFragment` and every wordplay leaf's `words` of `ann` that holds a redaction mark,
     as (where, text, gives)."""
     out = [("block", b.get("clueFragment"), b.get("gives")) for b in ann.get("blocks") or []
-           if "$" in (b.get("clueFragment") or "")]
+           if has_redaction(b.get("clueFragment"))]
 
     def walk(node):
         if isinstance(node, dict):
-            if "$" in (node.get("words") or ""):
+            if has_redaction(node.get("words")):
                 out.append(("leaf", node["words"], node.get("gives")))
             for v in node.values():
                 walk(v)
@@ -490,7 +496,7 @@ def redacted_span_errors(tag, ann, clue):
     REDACTION): its text is exactly one such run the clue prints, and its `gives` is the word the run hides (the
     one fifteensquared names, or the setter's likeliest), as many letters as the run has marks. The hint reads
     "the redacted word X"."""
-    runs = REDACTION_RUN.findall(clue or "")
+    runs = REDACTION_RUN.findall(CURRENCY_AMOUNT.sub("", clue or ""))
     errors = []
     for where, text, gives in redacted_leaves(ann):
         if not REDACTION_RUN.fullmatch(text or ""):
@@ -649,7 +655,9 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             errors += wordplay_only_errors(tag, ann, clue)
 
         check_type(tag, ann, errors)
-        errors += redacted_span_errors(tag, ann, clue)
+        # Only a Genius puzzle redacts words (genius_puzzles.REDACTION); in any other source a `$` is the dollar sign.
+        if str(puzzle.get("id") or "").startswith("genius-"):
+            errors += redacted_span_errors(tag, ann, clue)
 
         # What letters must the wordplay produce?
         if e.get("group"):

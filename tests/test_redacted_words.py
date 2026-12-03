@@ -37,6 +37,10 @@ class SpanErrors(unittest.TestCase):
         part = {"wordplay": {"words": "$$$$", "gives": "EXEM"}}
         self.assertTrue(V.redacted_span_errors("t", part, self.clue))
 
+    def test_a_printed_amount_is_money_not_a_redaction(self):
+        ann = {"blocks": [{"clueFragment": "$1,000", "gives": "GRAND"}], "wordplay": {"words": "$1,000", "gives": "GRAND"}}
+        self.assertEqual(V.redacted_span_errors("t", ann, "Fruit costing $1,000 (5)"), [])
+
 
 if __name__ == "__main__":
     unittest.main()
