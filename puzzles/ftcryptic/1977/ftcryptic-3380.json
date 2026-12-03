@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "none: printed lights only, no model fill yet",
+  "model": "opus",
   "date": "2026-12-03",
-  "check": "32 entries; 25 lights read off the paper's printed solution grid, the rest unread and left blank for the cold solve",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "5-across": "BARONET",
    "9-across": "MILER",
@@ -47,6 +47,9 @@
    "24-down": "GUSTO"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,6 +62,11 @@
    "clue": {
     "text": "Ship takes care of lower()",
     "enumeration": "7"
+   },
+   "solution": "CHARTER",
+   "annotationWithheld": {
+    "why": "Clue held as 'Ship takes care of lower()': cut short after 'lower', so the wordplay for the model answer cannot be completed",
+    "clue": "Ship takes care of lower()"
    }
   },
   {
@@ -70,8 +78,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Pastime fur those intent on holiday",
+    "text": "Pastime for those intent on holiday",
     "enumeration": "7"
+   },
+   "solution": "CAMPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pastime for those intent on holiday",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pastime for those intent on holiday",
+       "at": 0,
+       "note": "'intent' splits as 'in tent': a holiday pursuit for people who sleep under canvas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leisure activity for people determined to get away on holiday.",
+     "walkthrough": "'intent' looks like 'determined', but read it as 'in tent'.",
+     "definitionFit": "Sleeping under canvas on a holiday is a popular leisure activity."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "intent"
+    }
    }
   },
   {
@@ -86,7 +124,40 @@
     "text": "Soften impact of a vile tale re-told",
     "enumeration": "9"
    },
-   "solution": "ALLEVIATE"
+   "solution": "ALLEVIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soften impact of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "re-told",
+       "at": 29,
+       "note": "a story retold is told in a new form, so the letters are put in a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a vile tale",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Softening the blow of a nasty story by telling it again.",
+     "walkthrough": "'re-told' rearranges A VILE TALE.",
+     "definitionFit": "To relieve something is to lessen its harshness or soften its effect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -100,7 +171,46 @@
     "text": "Trunk put to right like this",
     "enumeration": "5"
    },
-   "solution": "TORSO"
+   "solution": "TORSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trunk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "put to",
+       "at": 6,
+       "gives": "TO",
+       "note": "TO, as in a door put to"
+      },
+      {
+       "words": "right",
+       "at": 13,
+       "gives": "R"
+      },
+      {
+       "words": "like this",
+       "at": 19,
+       "gives": "SO",
+       "note": "so means in this way, like this"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to move a trunk to the right in this way.",
+     "definitionFit": "The trunk of the body is the part without head and limbs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Trunk"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +224,54 @@
     "text": "Equip mother to take over part in meaningless story",
     "enumeration": "9"
    },
-   "solution": "RIGMAROLE"
+   "solution": "RIGMAROLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meaningless story",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to take over",
+       "at": 13,
+       "note": "in a down answer, one piece taking over another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Equip",
+       "at": 0,
+       "gives": "RIG",
+       "note": "to rig is to fit out or equip"
+      },
+      {
+       "words": "mother",
+       "at": 6,
+       "gives": "MA",
+       "note": "ma is a familiar word for mother"
+      },
+      {
+       "words": "part",
+       "at": 26,
+       "gives": "ROLE",
+       "note": "a role is a part in a play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother takes over a role in some long-winded tale.",
+     "definitionFit": "A long rambling account that goes nowhere is a nonsense tale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Equip"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +285,49 @@
     "text": "Chap entitled to pub ought to get clear",
     "enumeration": "7"
    },
-   "solution": "BARONET"
+   "solution": "BARONET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chap entitled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pub",
+       "at": 17,
+       "gives": "BAR",
+       "note": "a bar is a pub"
+      },
+      {
+       "words": "ought",
+       "at": 21,
+       "gives": "O",
+       "note": "ought (aught) is an old word for nothing, nought, so O"
+      },
+      {
+       "words": "clear",
+       "at": 34,
+       "gives": "NET",
+       "note": "net means clear, as in clear profit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with a right to a pub should come out ahead.",
+     "walkthrough": "'ought' looks like the verb, but it is the old 'ought' meaning zero.",
+     "definitionFit": "A baronet holds a hereditary British title, Sir, so he is a man with a title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ought"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +341,27 @@
     "text": "Flower of the sounding brass",
     "enumeration": "5"
    },
-   "solution": "BUGLE"
+   "solution": "BUGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     },
+     {
+      "text": "the sounding brass",
+      "at": 10
+     }
+    ],
+    "explanation": {
+     "surface": "A bloom belonging to the loud brass section.",
+     "definitionFit": "Bugle is a low blue-flowered plant, and also a brass instrument that sounds calls."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +381,34 @@
      }
     ]
    },
-   "solution": "ROLLALONG"
+   "solution": "ROLLALONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proceed like Old Father Thames",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Proceed like Old Father Thames",
+       "at": 0,
+       "note": "the song 'Old Father Thames' says the river keeps moving on and on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Moving forward as the River Thames does.",
+     "walkthrough": "'Old Father Thames' is a popular British song about the London river, whose refrain says it keeps flowing on.",
+     "definitionFit": "The two-word phrase means to carry on steadily, the way a river flows past."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -175,6 +421,30 @@
    "clue": {
     "text": "Uncommon chap coming into money long ago",
     "enumeration": "5"
+   },
+   "solution": "NOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncommon chap",
+      "at": 0
+     },
+     {
+      "text": "money long ago",
+      "at": 26
+     }
+    ],
+    "explanation": {
+     "surface": "An unusual man inheriting a fortune in the distant past.",
+     "walkthrough": "'Uncommon' means not a commoner, rather than rare.",
+     "definitionFit": "A peer is not a commoner, and the noble was a medieval English gold coin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Uncommon"
+    }
    }
   },
   {
@@ -189,7 +459,36 @@
     "text": "He works his way from the ranks",
     "enumeration": "7"
    },
-   "solution": "TAXIMAN"
+   "solution": "TAXIMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He works his way from the ranks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He works his way from the ranks",
+       "at": 0,
+       "note": "the ranks are cab ranks, not military ones: he picks up fares from them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier rising through the army by his own efforts.",
+     "walkthrough": "'From the ranks' suggests promotion from the army; here the ranks are where cabs wait.",
+     "definitionFit": "A cab driver takes his car from the rank to earn his living."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ranks"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +502,11 @@
     "text": "Runner between and 2 stones by the way",
     "enumeration": "5"
    },
-   "solution": "MILER"
+   "solution": "MILER",
+   "annotationWithheld": {
+    "why": "Clue held as 'Runner between and 2 stones by the way': garbled ('and' and '2' do not fit), so the reading of the run between two milestones cannot be settled",
+    "clue": "Runner between and 2 stones by the way"
+   }
   },
   {
    "number": 10,
@@ -223,7 +526,42 @@
      }
     ]
    },
-   "solution": "GOGGLEBOX"
+   "solution": "GOGGLEBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "TV",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look with astonishment",
+       "at": 0,
+       "gives": "GOGGLE",
+       "note": "to goggle is to stare wide-eyed"
+      },
+      {
+       "words": "penalty area",
+       "at": 26,
+       "gives": "BOX",
+       "note": "in football the penalty area is called the box"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Staring in amazement in the penalty area, with television watching.",
+     "walkthrough": "GOGGLEBOX is British slang for a television set.",
+     "definitionFit": "The slang word for a television set pictures viewers staring at it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "penalty"
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +574,54 @@
    "clue": {
     "text": "Left alone in having instrument put on note"
    },
-   "solution": "INVIOLATE"
+   "solution": "INVIOLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left alone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 32,
+       "note": "one piece put on another is placed in front of it, so it comes before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 11,
+       "gives": "IN",
+       "note": "taken as written"
+      },
+      {
+       "words": "instrument",
+       "at": 21,
+       "gives": "VIOLA",
+       "note": "the viola is a stringed instrument"
+      },
+      {
+       "words": "note",
+       "at": 39,
+       "gives": "TE",
+       "note": "te is the seventh note of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone left in peace, holding an instrument placed on a note.",
+     "definitionFit": "Something untouched, not violated, has been left alone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +635,11 @@
     "text": "A Mu tic comes across- the ship",
     "enumeration": "5"
    },
-   "solution": "ABEAM"
+   "solution": "ABEAM",
+   "annotationWithheld": {
+    "why": "Clue held as 'A Mu tic comes across- the ship': 'Mu tic' is garbled OCR, so the piece giving BEAM cannot be read",
+    "clue": "A Mu tic comes across- the ship"
+   }
   },
   {
    "number": 13,
@@ -264,7 +653,28 @@
     "text": "Princely lot of money in New York",
     "enumeration": "5"
    },
-   "solution": "GRAND"
+   "solution": "GRAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Princely",
+      "at": 0
+     },
+     {
+      "text": "lot of money in New York",
+      "at": 9
+     }
+    ],
+    "explanation": {
+     "surface": "A royal sum of cash in New York.",
+     "walkthrough": "In American slang a grand is a thousand dollars.",
+     "definitionFit": "Grand means magnificent and fit for a prince; it is also slang for a thousand dollars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +694,54 @@
      }
     ]
    },
-   "solution": "DOWNSTAGE"
+   "solution": "DOWNSTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by the footlights",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 10,
+       "note": "in a down answer, a piece over another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Depressed",
+       "at": 0,
+       "gives": "DOWN",
+       "note": "down means low in spirits"
+      },
+      {
+       "words": "way",
+       "at": 15,
+       "gives": "ST",
+       "note": "St is the abbreviation for street, a way"
+      },
+      {
+       "words": "a long time",
+       "at": 19,
+       "gives": "AGE",
+       "note": "an age is a long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Feeling low over the long time someone spends near the footlights.",
+     "definitionFit": "The front of a theatre stage, nearest the audience, is where the footlights are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Depressed"
+    }
+   }
   },
   {
    "number": 15,
@@ -307,6 +764,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ODDJOBMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "someone as handy as this",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not even",
+       "at": 0,
+       "gives": "ODD",
+       "note": "odd means not even, as with numbers"
+      },
+      {
+       "words": "an employment officer",
+       "at": 9,
+       "gives": "JOBMAN",
+       "note": "a job man would be a man who deals in jobs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even a recruitment officer could not find anyone this useful.",
+     "walkthrough": "'Not even' looks like 'not even an employment officer', but it gives ODD.",
+     "definitionFit": "A man who does assorted small jobs around the house is very useful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
    }
   },
   {
@@ -326,6 +819,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DOLLARGAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trade deficit",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "made by",
+       "at": 7,
+       "note": "the second piece is formed by the first coming before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bucks",
+       "at": 15,
+       "gives": "DOLLAR",
+       "note": "bucks is slang for dollars"
+      },
+      {
+       "words": "Breach",
+       "at": 0,
+       "gives": "GAP",
+       "note": "a breach is a gap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hole in the trade balance caused by money.",
+     "walkthrough": "'Bucks' looks like the county, but it is US slang for dollars.",
+     "definitionFit": "The term describes a country's shortage of US currency caused by importing more than it exports."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bucks"
+    }
    }
   },
   {
@@ -340,7 +876,40 @@
     "text": "Clumsy alarm I'd to modify",
     "enumeration": "9"
    },
-   "solution": "MALADROIT"
+   "solution": "MALADROIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clumsy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "modify",
+       "at": 20,
+       "note": "to modify is to change, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alarm I'd to",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clumsily, someone needs to adjust their alarm.",
+     "walkthrough": "'to modify' rearranges ALARMID.",
+     "definitionFit": "Maladroit means lacking skill, awkward."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -359,6 +928,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FREEWHEEL",
+   "annotationWithheld": {
+    "why": "Clue held as 'Ride like 1 ac and have a revolver given': 'like 1 ac' is garbled OCR, so its job in the clue cannot be settled",
+    "clue": "Ride like 1 ac and have a revolver given"
    }
   },
   {
@@ -379,7 +953,41 @@
      }
     ]
    },
-   "solution": "FAIRCOP"
+   "solution": "FAIRCOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "justifiable arrest",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Even",
+       "at": 0,
+       "gives": "FAIR",
+       "note": "fair means even-handed, just"
+      },
+      {
+       "words": "policeman",
+       "at": 7,
+       "gives": "COP",
+       "note": "cop is slang for a policeman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even a policeman makes an arrest that can be defended.",
+     "walkthrough": "The two-word phrase is British slang said by a caught criminal admitting the arrest is deserved.",
+     "definitionFit": "A fair cop is an arrest the criminal admits is deserved."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -393,7 +1001,27 @@
     "text": "Swindles birds",
     "enumeration": "5"
    },
-   "solution": "GULLS"
+   "solution": "GULLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swindles",
+      "at": 0
+     },
+     {
+      "text": "birds",
+      "at": 9
+     }
+    ],
+    "explanation": {
+     "surface": "Seabirds that cheat people.",
+     "definitionFit": "To gull is to deceive or cheat; gulls are seabirds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -407,7 +1035,27 @@
     "text": "Observer having a trial shot",
     "enumeration": "7"
    },
-   "solution": "SIGHTER"
+   "solution": "SIGHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observer",
+      "at": 0
+     },
+     {
+      "text": "trial shot",
+      "at": 18
+     }
+    ],
+    "explanation": {
+     "surface": "A watcher taking a practice shot.",
+     "definitionFit": "One who sights something sees it; in shooting, a sighter is a practice shot to adjust the aim."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -421,7 +1069,49 @@
     "text": "Hard work having try disallowed in foreign river",
     "enumeration": "5"
    },
-   "solution": "INDUS"
+   "solution": "INDUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign river",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "disallowed",
+       "at": 21,
+       "note": "a disallowed score is taken off, so these letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hard work",
+       "at": 0,
+       "gives": "INDUSTRY",
+       "note": "industry is diligent hard work"
+      },
+      {
+       "words": "try",
+       "at": 17,
+       "gives": "TRY",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In rugby, after much hard work, a try is ruled out abroad.",
+     "walkthrough": "'disallowed' removes TRY from INDUSTRY.",
+     "definitionFit": "The Indus is a great river of Pakistan, foreign to a British setter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "try"
+    }
+   }
   },
   {
    "number": 22,
@@ -435,7 +1125,52 @@
     "text": "Pottery that led up to this paper",
     "enumeration": "5"
    },
-   "solution": "DELFT"
+   "solution": "DELFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pottery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 17,
+         "note": "in a down answer, up means the word is read from the bottom, backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "led",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "this paper",
+       "at": 23,
+       "gives": "FT",
+       "note": "FT is the Financial Times, the paper printing the puzzle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pottery that paved the way for this newspaper.",
+     "walkthrough": "'up' turns LED into DEL.",
+     "definitionFit": "Delftware is tin-glazed earthenware from the Dutch town of the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "led"
+    }
+   }
   },
   {
    "number": 23,
@@ -455,7 +1190,41 @@
      }
     ]
    },
-   "solution": "SHAGGYDOG"
+   "solution": "SHAGGYDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pointless story",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unkempt",
+       "at": 0,
+       "gives": "SHAGGY",
+       "note": "shaggy means untidily hairy"
+      },
+      {
+       "words": "beast",
+       "at": 8,
+       "gives": "DOG",
+       "note": "a dog is an animal, a beast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An untidy animal caught up in a story with no point.",
+     "definitionFit": "A long rambling joke with a deliberately pointless ending."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 23,
@@ -469,7 +1238,40 @@
     "text": "NCO is upset by young member her of family",
     "enumeration": "5"
    },
-   "solution": "SCION"
+   "solution": "SCION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "young member her of family",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 7,
+       "note": "upset means overturned or disturbed, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "NCO is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A non-commissioned officer is annoyed by a young relation.",
+     "walkthrough": "'upset' rearranges NCOIS.",
+     "definitionFit": "A scion is a descendant or younger member of a family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -483,7 +1285,41 @@
     "text": "Wind round with relish",
     "enumeration": "5"
    },
-   "solution": "GUSTO"
+   "solution": "GUSTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relish",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wind",
+       "at": 0,
+       "gives": "GUST",
+       "note": "a gust is a blast of wind"
+      },
+      {
+       "words": "round",
+       "at": 5,
+       "gives": "O",
+       "note": "O is round in shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wind coming round with enthusiasm.",
+     "definitionFit": "Gusto means keen enjoyment, relish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wind"
+    }
+   }
   },
   {
    "number": 25,
@@ -497,7 +1333,11 @@
     "text": "Can Gil roll about when grabbing .",
     "enumeration": "9"
    },
-   "solution": "COLLARING"
+   "solution": "COLLARING",
+   "annotationWithheld": {
+    "why": "Clue held as 'Can Gil roll about when grabbing .': the fodder CANGILROLL has ten letters for a nine-letter answer (an extra L), so the printed words are uncertain",
+    "clue": "Can Gil roll about when grabbing ."
+   }
   },
   {
    "number": 26,
@@ -510,6 +1350,27 @@
    "clue": {
     "text": "… a whisky when hard-up",
     "enumeration": "5"
+   },
+   "solution": "SHORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a whisky",
+      "at": 2
+     },
+     {
+      "text": "hard-up",
+      "at": 16
+     }
+    ],
+    "explanation": {
+     "surface": "A dram of whisky when money is short.",
+     "definitionFit": "A short is a small measure of spirits; short also means lacking money."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -524,7 +1385,48 @@
     "text": "Example of small strike by bird",
     "enumeration": "7"
    },
-   "solution": "PATTERN"
+   "solution": "PATTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 24,
+       "note": "one piece by another stands next to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small strike",
+       "at": 11,
+       "gives": "PAT",
+       "note": "a pat is a light tap"
+      },
+      {
+       "words": "bird",
+       "at": 27,
+       "gives": "TERN",
+       "note": "the tern is a seabird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instance of a small blow from a bird.",
+     "definitionFit": "A model or pattern is an example to follow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
+   }
   },
   {
    "number": 28,
@@ -538,7 +1440,29 @@
     "text": "Conspirator working his allotment",
     "enumeration": "7"
    },
-   "solution": "PLOTTER"
+   "solution": "PLOTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conspirator",
+      "at": 0
+     },
+     {
+      "text": "working his allotment",
+      "at": 12
+     }
+    ],
+    "explanation": {
+     "surface": "A schemer busy on his vegetable patch.",
+     "walkthrough": "An allotment is a small rented plot for growing vegetables in Britain.",
+     "definitionFit": "A conspirator hatches plots; someone tending a plot of ground works it too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
