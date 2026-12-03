@@ -20,6 +20,10 @@ each entry id to its answer and its definition, verbatim from the clue:
 
     {"1-across": {"answer": "POPULAR FRONT", "definition": "Left-wing alliance"}, ...}
 
+A preamble saying each clue holds a one-word definition of its own entry but belongs as a
+whole to another word (a misplaced-definition special): the definition is that one word,
+wherever it stands in the clue, and the check does not hold it to an end.
+
 Spaces, hyphens, apostrophes are stripped. Write it after every pass,
 the cold pass first: a run ending without it is thrown away. Give every entry your best answer, adding
 `"guess": true` where unsure; omit an entry only when you have no candidate.

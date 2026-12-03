@@ -22,6 +22,23 @@ import groups
 from groups import entry_id
 
 
+#: A preamble whose clues each hold a short definition of their own entry but belong, as a
+#: whole, to another entry (Azed's "misplaced definition" specials): "Each clue contains a
+#: one-word definition of the word required at the number where it stands but belongs as a
+#: whole to a word of the same length elsewhere".
+MISPLACED_DEFINITION = re.compile(
+    r"(?is)\bdefinition\s+of\s+the\s+(?:word|answer|solution)\b.{0,80}?\bbut\s+belongs?\s+as\s+a\s+whole\s+to\b"
+    r"|\bclue\b.{0,60}?\bbelongs?\s+as\s+a\s+whole\s+to\s+(?:a|another)\s+(?:word|answer|entry|solution)\b")
+
+
+def misplaced_definitions(puzzle):
+    """Whether the puzzle's preamble says each clue's definition of its own entry is a stray
+    word inside a clue that belongs to another entry. Such a definition is not at an end of
+    its clue: the clue's own definition and wordplay build a different answer (the entry's
+    `wordplaySource`), and the entry's own definition is the one word the setter put in."""
+    return bool(MISPLACED_DEFINITION.search((puzzle or {}).get("preamble") or ""))
+
+
 def span_ok(d, clue):
     at = d.get("at")
     return (isinstance(at, int) and not isinstance(at, bool) and at >= 0

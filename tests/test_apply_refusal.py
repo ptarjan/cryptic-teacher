@@ -48,6 +48,27 @@ check("bare answer string needs a definition",
 see = {**hw, "entries": [{**hw["entries"][0], "clue": {"text": "See 5"}}]}
 check("a See clue needs none", not apply_solution.check_definitions(see, {}))
 
+# azed-1940's preamble misplaces each clue (a one-word definition of its own entry stands
+# anywhere in a clue that belongs to another entry): "flag", mid-clue in 16-across's
+# "As of old, uniform hoisting of flag, extended in part", defines IRIS there.
+import definitions
+az = fetch_puzzle.read_puzzle_file(fetch_puzzle.resolve_puzzle("azed-1940"))
+az16 = {**az, "entries": [e for e in az["entries"] if groups.entry_id(e) == "16-across"]}
+check("the misplaced-definition preamble is recognised", definitions.misplaced_definitions(az))
+check("the other misplaced-definition Azeds are recognised",
+      all(definitions.misplaced_definitions(fetch_puzzle.read_puzzle_file(fetch_puzzle.resolve_puzzle(n)))
+          for n in ("azed-2382", "azed-2053", "azed-2603", "azed-2189", "azed-2305")))
+check("an ordinary preamble is not", not definitions.misplaced_definitions(
+    {"preamble": "Each clue contains an extra letter in the wordplay."}))
+check("a mid-clue one-word definition passes under that preamble",
+      not apply_solution.check_definitions(az16, {"16-across": "flag"}))
+check("the same definition is refused without the preamble",
+      "sits in the middle" in "".join(apply_solution.check_definitions({**az16, "preamble": ""}, {"16-across": "flag"})))
+check("a definition of two words is refused under it",
+      "ONE-word" in "".join(apply_solution.check_definitions(az16, {"16-across": "uniform hoisting"})))
+check("a definition not in the clue is still refused under it",
+      "not words of the clue" in "".join(apply_solution.check_definitions(az16, {"16-across": "rainbow"})))
+
 # A scan that kept some of its answers is filled around them, never over them;
 # a previous model fill is not the paper's and may be replaced.
 part = {**hw, "solutions": {"origin": "published"},

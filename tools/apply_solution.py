@@ -56,7 +56,7 @@ from series import official_key, of as series_of
 import clues_only
 import corroborate
 import puzzle_paths
-from definitions import LOOKALIKES
+from definitions import LOOKALIKES, misplaced_definitions
 import provenance
 import groups
 from groups import entry_id
@@ -318,7 +318,7 @@ def _only_links(s):
 def check_definitions(puzzle, definitions):
     """Every answer's stated definition as problems: missing, not words of its
     clue, or in the middle of it. A definition sits at one end of a cryptic
-    clue; words stated as the definition from the middle are wordplay, and an
+    clue (unless the preamble misplaces it: misplaced_definitions); words stated as the definition from the middle are wordplay, and an
     answer fitting them is usually the word the wordplay starts from, before
     its change is applied (HALLWAY for "At midpoint of entrance area, having
     change of heart", which is HALFWAY). Over the corpus's 85,199 annotated
@@ -326,6 +326,9 @@ def check_definitions(puzzle, definitions):
     most of them written short of their end, which the refusal says to state
     whole."""
     problems = []
+    # A preamble that misplaces each clue (its definition of its own entry is one word
+    # from anywhere in a clue that belongs to another) leaves no end to hold it to.
+    misplaced = misplaced_definitions(puzzle)
     for entry in puzzle["entries"]:
         eid = entry_id(entry)
         clue = LINKED_PREFIX.sub("", entry["clue"].get("text", ""))
@@ -340,6 +343,12 @@ def check_definitions(puzzle, definitions):
         if not spots:
             problems.append(f"{eid}: the definition {definitions[eid]!r} is not "
                             f"words of the clue {clue!r}; give them verbatim")
+        elif misplaced:
+            if len(re.findall(r"[a-z0-9]+", d.replace("'", ""))) != 1:
+                problems.append(
+                    f"{eid}: the preamble says each clue holds a ONE-word definition of its own "
+                    f"entry, but {definitions[eid]!r} is more than one word: give that one word, "
+                    "verbatim from the clue, wherever it sits in it")
         elif not any(_only_links(text[:i]) or _only_links(text[i + len(d):]) for i in spots):
             problems.append(
                 f"{eid}: the definition {definitions[eid]!r} sits in the middle of "
