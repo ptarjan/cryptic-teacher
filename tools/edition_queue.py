@@ -5509,6 +5509,10 @@ class _RankPicker:
             self.cpu_live += cpu_only_unit(u)
             self.non_times_live += non_times_unit(u, self.times_papers)
             self.fix_live += reads_class(u) == "fix"
+            # A fix reason's first (measuring) reads take one slot past the share together: count each one
+            # begun in this walk, else every new reason in one walk got its own (12-02: four 1930s Gale
+            # Times first reads started in one walk at 23:58 UTC while the share held 1 slot).
+            self.fix_exploring += reads_class(u) == "fix" and not CLASS_YIELD.first_reads_done(u)
             if self.reason_cap and u["kind"] != "fetch" and u.get("reason"):
                 self.reason_live[u["reason"]] = self.reason_live.get(u["reason"], 0) + 1
             self.charged += cost
