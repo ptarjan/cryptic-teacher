@@ -912,10 +912,29 @@ def _cg_num(path):
         return None
 
 
+# 12-03: memory.current counts page cache, which the kernel drops under pressure; the room read
+# 6.4 GB used of 6.8 with only 224 MB anon and 4.7 GB file, so the burn ran 2 sessions, not ~24.
+# Cache counts as free except this much, kept as the working cache the runs still need.
+CACHE_RESERVE = 1 << 30  # 1 GiB
+
+
+def _cg_file(path):
+    """`file` (page cache bytes) from a cgroup's memory.stat, 0 when unreadable."""
+    try:
+        for l in Path(path).read_text().splitlines():
+            k, _, v = l.partition(" ")
+            if k == "file" and v.strip().isdigit():
+                return int(v)
+    except OSError:
+        pass
+    return 0
+
+
 def room_meminfo(meminfo, root="/sys/fs/cgroup", selfcg="/proc/self/cgroup"):
     """`meminfo` text with MemAvailable and SwapFree replaced by what this process's own cgroup
-    leaves, when it (or an ancestor) has a limit: min(memory.high, memory.max) less memory.current,
-    the tightest level winning. The burn runs in a room capped at memory.high 6.8 GB (the kernel
+    leaves, when it (or an ancestor) has a limit: min(memory.high, memory.max) less used, the
+    tightest level winning, where used = memory.current - file + min(file, CACHE_RESERVE) (page
+    cache is reclaimable, so all of it but a 1 GiB working-cache reserve counts as free). The burn runs in a room capped at memory.high 6.8 GB (the kernel
     throttles past it), memory.max 10.2 GB (OOM) and memory.swap.max 0, so the host's MemAvailable
     (12-03: 9 GB free while the room thrashed with ~105 sessions at memory full-stall 98%) and its
     free swap are not room for it. Swap counts only where memory.swap.max is above 0 (its room is
@@ -933,7 +952,8 @@ def room_meminfo(meminfo, root="/sys/fs/cgroup", selfcg="/proc/self/cgroup"):
         lims = [v for v in (_cg_num(d / "memory.high"), _cg_num(d / "memory.max")) if v is not None]
         cur = _cg_num(d / "memory.current")
         if lims and cur is not None:
-            r = (min(lims) - cur) // 1024
+            f = _cg_file(d / "memory.stat")
+            r = (min(lims) - (cur - f + min(f, CACHE_RESERVE))) // 1024
             room = r if room is None else min(room, r)
         sm = _cg_num(d / "memory.swap.max")
         if sm is not None:
@@ -1767,6 +1787,16 @@ def room_self_test():
         (room / "memory.swap.current").write_text(f"{1048576 * 1024}\n")
         if "SwapFree: 1048576 kB" not in room_meminfo(host, t / "cg", t / "self"):
             print("FAIL room_meminfo swap room", file=sys.stderr)
+            bad += 1
+        for n in ("memory.high", "memory.max"):
+            (room / n).write_text("max\n")
+        # big page cache still leaves room: 5 GB current of which 4 GB file, reserve 1 GiB
+        # -> used 2 GB, high 6 GB -> 4 GB room (a 1 GB-room reading without the fix)
+        (room / "memory.high").write_text(f"{6 * GB * 1024}\n")
+        (room / "memory.swap.max").write_text("0\n")
+        (room / "memory.stat").write_text(f"anon {GB * 1024}\nfile {4 * GB * 1024}\n")
+        if not room_meminfo(host, t / "cg", t / "self").startswith(f"MemAvailable: {4 * GB} kB"):
+            print("FAIL room_meminfo page cache", file=sys.stderr)
             bad += 1
         for n in ("memory.high", "memory.max"):
             (room / n).write_text("max\n")
