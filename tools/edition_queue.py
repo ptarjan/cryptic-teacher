@@ -5104,8 +5104,6 @@ class _SlotBalancer:
     def set_caps(self):
         # Paul 10-21: CPU-only units (answers-linked rereads, scans) filled the whole unit ceiling and the
         # GPU sat idle. While fills are wanted, that many ceiling slots (at most a third) are kept for them.
-        startable = startable_fills(self.fill, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES)
-        self.reserve = min(startable, max(1, mem_gate.unit_ceiling() // 3)) if startable else 0
         self.reserve_hit = False
         # While the GPU is underfed the CPU-only units (stale scans, answer-linked rereads) share at most a
         # third of the ceiling, so the rest goes to reads that ask the VLM.
@@ -5122,6 +5120,18 @@ class _SlotBalancer:
         self.fix_capped_n = 0
         self.reason_capped = []
         self.gate_hits = {}  # gate name -> units it refused in this pass's walk (log_idle_slots)
+        # 12-03 13:35 UTC: the reserve counted VLM fills the fix share refuses (Times fix rereads), so 3 of 10
+        # slots stayed held for reads that could not start while never-read pages waited. A fill counts toward
+        # the reserve only if the fix share would let it start, as it counts only fills the non-Times cap lets.
+        fills = [u for u in self.fill if not self.fix_held(u)]
+        startable = startable_fills(fills, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES)
+        self.reserve = min(startable, max(1, mem_gate.unit_ceiling() // 3)) if startable else 0
+
+    def fix_held(self, v):
+        """Whether the fix share refuses unit `v` now (the walk's fix-share gate)."""
+        return (reads_class(v) == "fix" and self.fix_live >= self.fix_quota
+                and fix_capped(v, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(v),
+                               self.fix_exploring))
 
     def log_walk_bounds(self):
         if not self.skip_walk:
@@ -5412,9 +5422,7 @@ class _RankPicker:
         if non_times_held(v, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES) \
                 and not (reads_class(v) == "new" and self.fix_live >= self.fix_quota):
             return True
-        if (reads_class(v) == "fix" and self.fix_live >= self.fix_quota
-                and fix_capped(v, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(v),
-                               self.fix_exploring)):
+        if self.fix_held(v):
             return True
         if self.reserve and key_of(v) not in self.fill_keys and self.ceiling_left <= self.reserve:
             return True
