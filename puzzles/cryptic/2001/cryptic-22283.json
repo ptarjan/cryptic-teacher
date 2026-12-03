@@ -290,33 +290,43 @@
     "definedByPreamble": true,
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "found after",
+       "at": 19,
+       "note": "found after says which piece comes later, so one part follows the other"
+      }
+     ],
      "parts": [
       {
        "op": "anagram",
        "indicators": [
         {
          "text": "away",
-         "note": "letters that go away scatter and come back in a different order"
+         "at": 40,
+         "note": "away means gone from their usual places, so the letters it touches are rearranged"
         }
        ],
        "parts": [
         {
          "words": "both run",
-         "note": "taken as written"
+         "at": 31,
+         "note": "taken as written, seven letters"
         }
        ]
       },
       {
        "words": "Bridge opponents",
+       "at": 2,
        "gives": "NE",
-       "note": "North and East sit next to each other at the card table and play against each other"
+       "note": "North and East sit on opposing sides at a bridge table, so they are N and E"
       }
      ]
     },
     "explanation": {
-     "surface": "Two players flee and their bridge opponents are found once they have gone.",
-     "walkthrough": "The asterisked answers are Guardian crossword setters; Bunthorne, named after the poet in Gilbert and Sullivan's Patience, was one. In bridge, North partners South and East partners West.",
-     "definitionFit": "The preamble supplies the definition: each starred answer is the pen name of a Guardian compiler, as Bunthorne was."
+     "surface": "Two rivals at the card table are discovered once the pair have fled.",
+     "walkthrough": "'Run away' reads as one verb, but 'away' is the anagram signal, turning 'both run' into BUNTHOR; 'found after' puts the bridge players behind it.",
+     "definitionFit": "The preamble stands in for a definition: this is the pseudonym of a Guardian crossword compiler."
     },
     "features": {
      "answerInScene": false,
@@ -345,7 +355,8 @@
      "indicators": [
       {
        "text": "behind",
-       "note": "one thing behind another follows it, giving the order of the parts"
+       "at": 6,
+       "note": "behind means following, so one piece comes after the other"
       }
      ],
      "parts": [
@@ -354,27 +365,29 @@
        "indicators": [
         {
          "text": "empty",
-         "note": "emptying a word removes its insides, leaving only the outside letters"
+         "at": 13,
+         "note": "something empty has lost everything inside it, so only the outside letters are left"
         }
        ],
        "parts": [
         {
          "words": "garage",
-         "note": "the first and last letters of this word"
+         "at": 19
         }
        ]
       },
       {
        "words": "Car",
+       "at": 2,
        "gives": "MINI",
-       "note": "the Mini is a classic small British car"
+       "note": "the Mini is a small British car"
       }
      ]
     },
     "explanation": {
-     "surface": "A car parked behind a garage with nothing in it.",
-     "walkthrough": "Gemini is another Guardian setter's pen name, defined only by the preamble.",
-     "definitionFit": "The preamble supplies the definition: Gemini is the pseudonym of one of the paper's crossword compilers."
+     "surface": "A vehicle is parked at the back of a vacant garage.",
+     "walkthrough": "'Empty' leaves the first and last letters of 'garage', and 'behind' places the car after them.",
+     "definitionFit": "The preamble stands in for a definition: this is the pseudonym of a Guardian crossword compiler."
     },
     "features": {
      "answerInScene": false,
@@ -458,7 +471,7 @@
       {
        "text": "about",
        "at": 7,
-       "note": "about means going round, so the song's letters wrap the rest"
+       "note": "about can mean surrounding, so one piece is wrapped round another"
       }
      ],
      "parts": [
@@ -469,37 +482,49 @@
        "note": "an aria is a solo song in an opera"
       },
       {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "nearly",
-         "at": 23,
-         "note": "nearly means not quite all of it, so the last letter of the fish goes"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
          "words": "goldfish",
          "at": 13,
-         "gives": "AUCARP",
-         "note": "gold is AU, its chemical symbol, and a fish is a CARP; together they run AUCARP"
+         "gives": "AU",
+         "note": "the first half of the word is gold, whose chemical symbol is Au"
         },
         {
-         "gives": "P"
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "nearly",
+           "at": 23,
+           "note": "nearly means not quite all of it, so the final letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "goldfish",
+           "at": 13,
+           "gives": "CARP",
+           "note": "the second half of the word is fish, and a carp is a freshwater fish"
+          },
+          {
+           "gives": "P",
+           "note": "the final letter, which is left off"
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A tune about a pet goldfish, or nearly so.",
-     "walkthrough": "Per the preamble this asterisked clue has no definition: the answer is one of a kind of solution. Gold (AU) plus fish (CARP), nearly, gives AUCAR, which sits inside ARIA. ARAUCARIA was the pseudonym of a famous Guardian crossword setter, as are the other asterisked answers.",
-     "definitionFit": "There is no definition; the answer belongs with the other asterisked solutions as a pen name of a Guardian crossword compiler."
+     "surface": "Someone has written a tune whose subject is, more or less, a pet goldfish.",
+     "walkthrough": "'Goldfish' has to be split into gold and fish. 'Nearly' trims only the fish, and 'about' wraps the song round the result.",
+     "definitionFit": "The preamble stands in for a definition: this is the pseudonym of a Guardian crossword compiler."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "goldfish"
+     "misdirectedWord": "about"
     }
    }
   },
@@ -1127,26 +1152,27 @@
      "indicators": [
       {
        "text": "the contents",
-       "note": "the contents of something are held inside it, so the letters lie within"
+       "at": 15,
+       "note": "the contents of something are what it holds inside, so a run of letters is taken from within"
       }
      ],
      "parts": [
       {
        "words": "then drank",
-       "gives": "HENDRA",
-       "note": "the letters run across the two words"
+       "at": 4,
+       "note": "the run of letters crosses the gap between these two words"
       }
      ]
     },
     "explanation": {
-     "surface": "Continuing the story: then someone drank what was in the glass.",
-     "walkthrough": "Hendra was another Guardian setter's pen name; the preamble defines it.",
-     "definitionFit": "The preamble supplies the definition: each starred answer is the pseudonym of a Guardian crossword compiler."
+     "surface": "Continuing a story, someone went on to swallow whatever was in the container.",
+     "walkthrough": "'The contents' looks like a drink, but it points to letters held inside 'then drank'.",
+     "definitionFit": "The preamble stands in for a definition: this is the pseudonym of a Guardian crossword compiler."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "drank"
+     "misdirectedWord": "contents"
     }
    }
   },
@@ -1291,39 +1317,35 @@
     "definedByPreamble": true,
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "with",
-       "note": "with means alongside, so the pieces are put together side by side"
-      }
-     ],
      "parts": [
       {
        "words": "Castro",
+       "at": 2,
        "gives": "FIDEL",
-       "note": "Fidel Castro, the Cuban leader"
+       "note": "Fidel Castro led Cuba from 1959 to 2008"
       },
       {
        "op": "middle",
        "indicators": [
         {
          "text": "the heart of",
-         "note": "a heart is the centre, so only the middle letters are kept"
+         "at": 15,
+         "note": "the heart of something is its centre, so the middle letters are taken"
         }
        ],
        "parts": [
         {
          "words": "lion",
-         "note": "the two central letters of the word"
+         "at": 30
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Fidel Castro, said to be as brave as a lion.",
-     "walkthrough": "Fidelio, also Beethoven's only opera, was a Guardian setter's pen name.",
-     "definitionFit": "The preamble supplies the definition: Fidelio is the pseudonym of one of the paper's crossword compilers."
+     "surface": "The Cuban leader is praised as tremendously brave.",
+     "walkthrough": "'The heart of' suggests courage, but it picks out the middle letters of 'lion' to follow the Cuban leader's first name.",
+     "definitionFit": "The preamble stands in for a definition: this is the pseudonym of a Guardian crossword compiler."
     },
     "features": {
      "answerInScene": false,
@@ -1352,20 +1374,22 @@
      "parts": [
       {
        "words": "River",
+       "at": 2,
        "gives": "R",
        "note": "R is the map abbreviation for river"
       },
       {
        "words": "maiden, perhaps",
+       "at": 8,
        "gives": "OVER",
-       "note": "in cricket a maiden is an over in which no runs are scored"
+       "note": "in cricket a maiden is an over, six balls, from which no runs are scored; 'perhaps' marks it as an example"
       }
      ]
     },
     "explanation": {
-     "surface": "A girl down by the river, maybe.",
-     "walkthrough": "'Maiden' looks like a young woman; in cricket it is a scoreless over. Rover is the setter of this very puzzle.",
-     "definitionFit": "The preamble supplies the definition: Rover is the pen name of a Guardian compiler, here signing his own work."
+     "surface": "A water nymph, or possibly a girl who lives by the river.",
+     "walkthrough": "'Maiden' looks like a young woman, but in cricket it is a set of six balls from which no runs are scored.",
+     "definitionFit": "The preamble stands in for a definition: this is the pseudonym of a Guardian crossword compiler, the setter of this puzzle."
     },
     "features": {
      "answerInScene": false,
