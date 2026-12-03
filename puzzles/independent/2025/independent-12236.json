@@ -1856,7 +1856,8 @@
      "indicators": [
       {
        "text": "training",
-       "note": "training puts something into a new shape, so the letters are reformed"
+       "at": 35,
+       "note": "training puts something into a new shape, so the letters are re-formed"
       }
      ],
      "parts": [
@@ -1865,49 +1866,42 @@
        "indicators": [
         {
          "text": "eschewing",
-         "note": "to eschew is to shun or avoid, so the letter is left out"
+         "at": 25,
+         "note": "to eschew is to shun, so the letter is left out"
         }
        ],
        "parts": [
         {
-         "op": "charade",
-         "parts": [
-          {
-           "op": "last",
-           "indicators": [
-            {
-             "text": "in the end",
-             "note": "the end of a word is its final letter, so only that is taken"
-            }
-           ],
-           "parts": [
-            {
-             "words": "actor",
-             "note": "the final letter of actor"
-            }
-           ]
-          },
-          {
-           "words": "under Larry",
-           "gives": "UNDELARRY",
-           "note": "the letters of under Larry with one R taken out"
-          }
-         ]
+         "words": "under Larry",
+         "at": 44
         },
         {
-         "gives": "R"
+         "op": "last",
+         "indicators": [
+          {
+           "text": "in the end",
+           "at": 14,
+           "note": "at the end of a word is its final letter, so that alone is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "actor",
+           "at": 8
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "An actor skipped drama school but learnt on the job under Larry Olivier.",
-     "walkthrough": "Larry looks like Laurence Olivier, but is just letters. The Theatre Royal, Drury Lane is a historic London West End theatre.",
-     "definitionFit": "Drury Lane is the familiar name of the Theatre Royal in London's Covent Garden, so it names a theatre."
+     "surface": "An actor learnt the trade on the job under Larry Olivier rather than at drama school.",
+     "walkthrough": "'in the end' takes R from actor; 'eschewing' drops that R from UNDERLARRY, and 'training' rearranges the rest. Drury Lane is a historic London theatre.",
+     "definitionFit": "The Theatre Royal in London's Covent Garden is known by the street it stands on."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "training"
     }
@@ -1938,17 +1932,25 @@
      "indicators": [
       {
        "text": "Brought up",
-       "note": "bringing something up in a down entry means it now reads from the bottom upward"
+       "at": 0,
+       "note": "bringing something up in a down entry means it reads from the bottom upward"
       }
      ],
      "parts": [
       {
        "op": "hidden",
+       "indicators": [
+        {
+         "text": "'s",
+         "at": 21,
+         "note": "'s stands for has, so the words hold the letters within them"
+        }
+       ],
        "parts": [
         {
-         "words": "Talk Radio's",
-         "gives": "KRAD",
-         "note": "the letters straddling the two words"
+         "words": "Talk Radio",
+         "at": 11,
+         "gives": "KRAD"
         }
        ]
       }
@@ -1956,8 +1958,8 @@
     },
     "explanation": {
      "surface": "Someone has raised a secret on a talk radio phone-in.",
-     "walkthrough": "Talk Radio is a British speech station, but its name is only the letters that hold the answer, read upward.",
-     "definitionFit": "To keep something dark is the idiom for keeping it hidden, so dark means secret or concealed."
+     "walkthrough": "'s (has) shows KRAD sits inside talK RADio; 'Brought up' turns it to read upward. Talk Radio is a British speech station.",
+     "definitionFit": "To keep something dark is the idiom for keeping it hidden, so dark means concealed."
     },
     "features": {
      "answerInScene": false,

@@ -319,49 +319,67 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "dismisses",
-       "note": "to dismiss is to send away, so some letters are removed from the name"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "For example Dutch",
-         "gives": "LANGUAGE",
-         "note": "Dutch is an example of a tongue spoken in a country"
-        },
-        {
-         "words": "light meal",
-         "gives": "TEA",
-         "note": "afternoon tea is a light meal"
-        },
-        {
-         "words": "PM",
-         "gives": "THATCHER",
-         "note": "Margaret Thatcher was a British Prime Minister"
-        }
-       ]
+       "words": "For example Dutch",
+       "at": 0,
+       "gives": "LANGUAGE",
+       "note": "Dutch is one example of a tongue spoken by a nation"
       },
       {
-       "words": "that",
-       "note": "taken as written"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dismisses",
+         "at": 50,
+         "note": "to dismiss is to send away, so these letters are removed"
+        }
+       ],
+       "parts": [
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "after consuming",
+           "at": 22,
+           "note": "having swallowed something, one holds it inside, so one piece goes within the other"
+          }
+         ],
+         "parts": [
+          {
+           "words": "PM",
+           "at": 18,
+           "gives": "THATCHER",
+           "note": "Margaret Thatcher was a British Prime Minister"
+          },
+          {
+           "words": "light meal",
+           "at": 38,
+           "gives": "TEA",
+           "note": "afternoon tea is a light meal"
+          }
+         ]
+        },
+        {
+         "words": "that",
+         "at": 60,
+         "gives": "THAT",
+         "note": "taken as written, its four letters struck out"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A Dutch prime minister eats a snack and then sacks someone.",
-     "walkthrough": "'Dutch PM' looks like one person, but 'For example Dutch' is a whole piece and PM is a British prime minister. THATCHER, with TEA first, dismisses THAT to leave CHER.",
-     "definitionFit": "Someone who teaches a foreign tongue such as French or Dutch works in schools, so is a professional in teaching."
+     "surface": "The Dutch Prime Minister snacks and then sacks someone working in a school.",
+     "walkthrough": "The PM is the British one, not a Dutch leader: 'For example Dutch' is a separate piece. 'after consuming' puts the meal inside her name, and 'dismisses' then removes 'that', its letters scattered.",
+     "definitionFit": "Someone who instructs pupils in a foreign tongue is a member of a school's staff, a person working in education."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "PM"
+     "misdirectedWord": "Dutch"
     }
    }
   },

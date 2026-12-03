@@ -1401,55 +1401,58 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "mostly",
-       "note": "mostly means most of the word but not all, so its last letter goes"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "homophone",
+       "spelt": "NAUTI",
+       "indicators": [
+        {
+         "text": "sounding",
+         "at": 12,
+         "note": "sounding means as heard, so a word is taken by its sound, not its spelling"
+        }
+       ],
        "parts": [
         {
-         "op": "homophone",
-         "spelt": "NAUTI",
-         "indicators": [
-          {
-           "text": "sounding",
-           "note": "-sounding tells us to use what the word sounds like, not how it is spelt"
-          }
-         ],
-         "parts": [
-          {
-           "words": "Mischievous",
-           "gives": "NAUGHTY",
-           "note": "naughty is a word for mischievous"
-          }
-         ]
-        },
-        {
-         "words": "visit",
-         "gives": "CALL",
-         "note": "to pay a call is to visit"
+         "words": "Mischievous",
+         "at": 0,
+         "gives": "NAUGHTY",
+         "note": "naughty means mischievous"
         }
        ]
       },
       {
-       "gives": "L"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 27,
+         "note": "mostly means not all, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "visit",
+         "at": 21,
+         "gives": "CALL",
+         "note": "to call on someone is to visit"
+        },
+        {
+         "gives": "L"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A cheeky social call to discuss audience ratings.",
-     "walkthrough": "Ratings are ordinary sailors in the navy, not viewing figures; the question mark warns that the definition is cryptic.",
-     "definitionFit": "Nautical means to do with ships and seamen, and naval ratings are the seamen below officer rank."
+     "surface": "A cheeky visit, cut short, from someone in the navy.",
+     "walkthrough": "'Ratings' are ordinary sailors, not scores; 'mostly' trims CALL to CAL.",
+     "definitionFit": "Anything to do with sailors and the sea, such as the ranks, is maritime."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "joke": "pun",
+     "aptDefinition": false,
      "misdirectedWord": "ratings"
     }
    }
