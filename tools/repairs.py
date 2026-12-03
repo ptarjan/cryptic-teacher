@@ -38,7 +38,7 @@ from fix_shape_leaves import (
 from fix_shape_indicators import (
     r_role_swap, r_role_move, r_ind_trade, r_shared_indicator, r_unindicated_move, r_unindicated_spare,
     r_hidden_link, r_hidden_possessive, r_swapped_pair, r_misplaced_indicator, r_shared_charade,
-    r_split_shared_indicator, r_double_indicator,
+    r_split_shared_indicator, r_double_indicator, r_link_indicator,
 )
 from fix_shape_container import (
     r_container_inside, r_nested_container, r_container_cut, r_extremes_outer, r_extremes_pair, r_pool_gap,
@@ -187,7 +187,7 @@ _FIXES = (
     ("del_single", r_del_single), ("indInLeaf", r_ind_in_leaf), ("ind_in_leaf", r_ind_in_leaf),
     ("selectWordInLeaf", r_own_ind_leaf), ("ownIndInLeaf", r_own_ind_leaf), ("truncInLeaf", r_trunc_leaf),
     ("doesNotGive", r_does_not_give), ("indicatorNote", r_indicator_note), ("blockNote", r_block_note),
-    ("selectorInLeaf", r_leaf_select),
+    ("selectorInLeaf", r_leaf_select), ("linkVocab", r_link_indicator),
 )
 _COUNTS = _counters()
 RULES = {name: Rule(name, fix, _COUNTS.get(name)) for name, fix in _FIXES}
@@ -210,7 +210,7 @@ FOLLOW_ON = {"leaf_trim": r_leaf_trim, "ind_trim": r_ind_trim, "sel_edge": r_sel
 
 # ---------- the node driver ----------
 
-def repair_tree(tree, clue, answer=None, repairs=None):
+def repair_tree(tree, clue, answer=None, repairs=None, ann=None):
     """(new tree, [repair names]) after applying `repairs` (default REPAIRS) to a fixpoint, bottom-up.
     A RULES repair that yields a plain charade under a plain charade is spliced into it."""
     repairs = repairs or REPAIRS
@@ -222,7 +222,7 @@ def repair_tree(tree, clue, answer=None, repairs=None):
     except W.WordplayError:
         pass
     used = []
-    ctx = {"clue": clue, "answer": answer}
+    ctx = {"clue": clue, "answer": answer, "ann": ann}   # ann: the annotation's definitions, for a fix that reads them
     for _ in range(12):
         ctx["under_unchecked"] = under_unchecked(tree)
         ctx["tree"] = tree
@@ -271,10 +271,10 @@ def under_unchecked(tree):
     return out
 
 
-def attempt(name, tree, clue, answer):
+def attempt(name, tree, clue, answer, ann=None):
     """`tree` with rule `name` repaired and the FOLLOW_ON trims chained after it, or None when the
     rule makes no repair. Not yet normalized or gated: each caller gates it its own way."""
-    fixed, used = repair_tree(tree, clue, answer, fixers(name))
+    fixed, used = repair_tree(tree, clue, answer, fixers(name), ann)
     if not used:
         return None
     return note_deletions(repair_tree(fixed, clue, answer, FOLLOW_ON)[0])
@@ -300,7 +300,7 @@ def mend_fresh(new, clue, answer, fired=None):
         if count is None or not count(wp, {**new, "wordplay": wp, "_answer": answer}, clue):
             continue
         try:
-            fixed = attempt(rule.name, wp, clue, answer)
+            fixed = attempt(rule.name, wp, clue, answer, new)
             if fixed is None:
                 continue
             fixed = W.normalize(fixed, clue, answer)[0]

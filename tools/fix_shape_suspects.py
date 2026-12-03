@@ -437,7 +437,7 @@ def do_rule_puzzle(pid):
             stat["already_clear"] += 1
             continue
         try:
-            new_tree = attempt(rule, wp, clue, answer)
+            new_tree = attempt(rule, wp, clue, answer, ann)
         except (W.WordplayError, IndexError, KeyError, TypeError, ValueError, RecursionError):
             stat["error"] += 1
             continue

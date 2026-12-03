@@ -267,7 +267,7 @@ from validate_shape_warn import (
     redo_keep_words, redo_regressions, lesson_warnings, shape_warnings, TRANSFORMING_OPS, ADJACENT_OPS,
     WALKTHROUGH_GAP, INDICATOR_APART, _stem_match, _PHRASE_FILLER, _FIRST_WORDS, _LAST_WORDS,
     _mentions_phrase, walkthrough_gaps, _span_of, apart_indicators, follow_warnings,
-    ANA_APART, ANA_IND_IN_FODDER, ana_spans, ana_apart, ana_ind_in_fodder,
+    LINK_VOCAB, link_vocab_misuse, ANA_APART, ANA_IND_IN_FODDER, ana_spans, ana_apart, ana_ind_in_fodder,
 )
 
 def validate_puzzle(puzzle, corpus=False):
@@ -849,9 +849,9 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             emit(style, "indicator.reversalDirection", errors, warnings, check_reversal_direction, tag, ann, e["direction"], errors)
         # indicator.adjacent / indicator.outsideFodder are the shape rules anaApart / anaIndInFodder now (tree-based,
         # validate_shape_warn.ana_apart): every puzzle, authored or published, counted by the ratchet (docs 4.7).
-        # A link word is an equals sign. Measured on published Times only (a warning there, docs 4.7); other
-        # published sources run no such check.
-        if authored or series_of(puzzle) == "times":
+        # A link word is an equals sign. Authored clues are held to the whole vocabulary; a published clue's real
+        # misuse is the shape rule linkVocab (validate_shape_warn.link_vocab_misuse, docs 4.7), counted by the ratchet.
+        if authored:
             emit(style, "link.vocabulary", errors, warnings, check_link_words_are_equivalences, tag, ann, errors)
         walk = explanation(ann).get("walkthrough") or ""
         for h in walkthrough_hedges(walk, wc):
@@ -1028,6 +1028,7 @@ BACKLOG_MARKERS = {
     "wordplay.anaLoneEdge": (ANA_LONE_EDGE,),
     "wordplay.anaLiteralEdge": (ANA_LITERAL_EDGE,),
     "wordplay.delWrapsCharade": (DEL_WRAPS_CHARADE,),
+    "wordplay.linkVocab": (LINK_VOCAB,),
     "wordplay.anaApart": (ANA_APART,),
     "wordplay.anaIndInFodder": (ANA_IND_IN_FODDER,),
     "wordplay.ddMissesWordplay": (lesson_checks.DD_MISSES_WORDPLAY,),

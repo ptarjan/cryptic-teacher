@@ -330,6 +330,9 @@ def shape_warnings(tag, ann, clue=None, answer=None):
     if clue and (k := ana_apart(tree, ann, clue)):
         out.append(f"{tag}: {k} {ANA_APART}: an indicator operates on what it touches; move it against the fodder "
                    f"or name the words between as link words, definition or an op of the fodder")
+    if clue and (k := link_vocab_misuse(tree, ann, clue)):
+        out.append(f"{tag}: {k} {LINK_VOCAB}: a link word is is/gives/makes/for/from/'s; any other word of the clue "
+                   f"is the definition, a fodder or leaf word, or an indicator: file it there")
     if k := ana_ind_in_fodder(tree):
         out.append(f"{tag}: {k} {ANA_IND_IN_FODDER}: the indicator is some other word of the clue, not letters the anagram eats")
     if k := container_inside_component(tree, answer):
@@ -519,6 +522,96 @@ ANA_APART = "anagram indicator is not next to its fodder: content words stand be
 ANA_IND_IN_FODDER = "anagram indicator overlaps a leaf of its own fodder"
 
 
+LINK_VOCAB = "link word is no link: it asserts no equivalence between wordplay and definition"
+
+
+def stored_link_words(tree, ann, clue):
+    """The link words of a stored annotation, as annotation.view derives them: the runs of the clue no definition,
+    indicator or leaf covers. [] when the tree is not located."""
+    if clue and any(("words" in n and "at" not in n) or any("at" not in i for i in n.get("indicators") or [])
+                    for n in _walk(tree)):
+        try:    # a tree the model just wrote has no places: work them out on a copy, as the view does
+            tree = wordplay.locate(copy.deepcopy(tree), clue)
+        except wordplay.WordplayError:
+            return []
+    spans = []
+    for d in (ann or {}).get("definitions") or []:
+        if isinstance(d, dict) and d.get("text"):
+            at = d["at"] if "at" in d else (clue or "").find(d["text"])
+            if at >= 0:
+                spans.append((at, d["text"]))
+    for d in (ann or {}).get("definitions") or []:
+        spans += [(i["at"], i["text"]) for i in d.get("indicators") or [] if "at" in i]
+    for n in _walk(tree):
+        spans += [(i["at"], i["text"]) for i in n.get("indicators") or [] if "at" in i]
+        if "words" in n:
+            if "at" not in n:
+                return []
+            spans.append((n["at"], n["words"]))
+    # Every span must be the clue's own words: an annotation filed for another clue's text (a puzzle whose wordplay is
+    # printed at another entry, `wordplaySwap`) places its words where this clue has others, and the runs between
+    # them are nothing a link word can be said of.
+    if any(letters(clue[at:at + len(text)]) != letters(text) for at, text in spans):
+        return []
+    return annotation.link_words(clue, spans) if clue and spans else []
+
+
+#: The pointer a cross-reference clue spells ("(& 23dn.)", "5, 22ac") and the enumeration notes some papers print
+#: ("(8, two words, apostrophe)"): in a link word that holds a number they are the reference, never a joint; "dn" and
+#: "ac" are no English at all.
+XREF_WORDS = frozenset({"dn", "ac", "dwn", "acr", "d", "a", "across", "down", "two", "three", "four", "words", "word",
+                        "apostrophe", "hyphen", "hyphens", "apostrophes"})
+XREF_ALWAYS = frozenset({"dn", "ac", "dwn", "acr"})
+
+#: Connectives a setter joins wordplay and definition with that the measured vocabulary lacks: conjunctions
+#: and a modal ("whilst", "albeit", "tho'", "till", "unless", "whereas", "shall").
+CONJUNCTIONS = frozenset({"whilst", "albeit", "tho", "till", "unless", "whereas", "shall", "won"})
+
+
+def link_vocab_misuse(tree, ann, clue):
+    """The link words that are real misuse of the link slot, "'phrase' (word, word)"; "" when none. A link word
+    is an equals sign (validate_link.CORE_LINKS plus the measured joints). Of the tokens outside that vocabulary
+    only a lowercase word counts. Left out as no misuse (12-03 sample of 70 hits, 26 false, all in these shapes):
+      * a clue with no wordplay tree: nothing is filed, so every word reads as "link"; the missing wordplay is
+        other rules' fault, not a link word's;
+      * a capitalised word: a name (an author, a play, a place) the annotator should have filed as definition or
+        fodder (coverage.allWordsClaimed's job);
+      * a participle or third-person form (-s, -ed, -ing: "writes", "reading"): a verb a setter uses as "is" or
+        "gives", which the vocabulary lists only in base form;
+      * a contraction of a vocabulary word ("who'd", "that'd", "you'll", "he'll", "wasn't", "there'll");
+      * a cross-reference pointer ("& 23dn", "5, 22ac") in a link word that holds a number;
+      * two vocabulary words run together ("fora" for "for a"), and a conjunction the vocabulary lacks (CONJUNCTIONS);
+      * the clue words a letters-only leaf stands for (see `forgiven`);
+      * a stub of one or two letters ("ly", "le"): a fragment of garbled clue text (a split hyphenation), which no
+        link vocabulary could name."""
+    if not isinstance(tree, dict) or not (tree.get("op") or "words" in tree or "gives" in tree):
+        return ""
+    vocab = link_vocabulary()
+    out = []
+    # A letters-only leaf ("Researcher, not Roman Catholic": RC given, no words) stands for the clue words that
+    # name it, and the leaf has no place to say which: each such leaf forgives one link-slot run, the shortest.
+    forgiven = sum(1 for n in _walk(tree) if "gives" in n and "words" not in n and "op" not in n)
+    found = []
+    for lw in stored_link_words(tree, ann, clue):
+        pointer = bool(re.search(r"\d", lw))
+        bad = []
+        for tok in re.findall(r"[^\W\d_][\w'’]*", lw):
+            low = tok.lower().replace("’", "'")
+            base = low.split("'")[0]
+            if low.endswith("n't") and (base[:-1] in vocab or base in CONJUNCTIONS):
+                continue
+            glued = any(low.startswith(v) and low[len(v):] in vocab for v in vocab if len(v) > 1)   # "fora": for a
+            if (low in vocab or base in vocab or base in CONJUNCTIONS or tok[:1].isupper() or len(low) <= 2 or glued
+                    or low in XREF_ALWAYS or re.search(r"(?:s|ed|ing)$", low)
+                    or (pointer and low.rstrip(".") in XREF_WORDS)):
+                continue
+            bad.append(low)
+        if bad:
+            found.append((len(bad), f"{lw!r} ({', '.join(bad)})"))
+    out = [text for _, text in sorted(found, key=lambda f: f[0])[forgiven:]]
+    return "; ".join(out)
+
+
 def ana_spans(tree):
     """For the clue's whole anagram (the tree's root, op anagram): (fodder spans, nested-indicator spans, own
     indicator spans, own indicator texts), each span (start, end) in the clue, read from the located tree. The fodder
@@ -553,6 +646,13 @@ def ana_apart(tree, ann, clue):
     if not got or not clue:
         return ""
     leaves, nested, own = got
+    # A letters-only leaf under the anagram's own fodder ("Researcher, not Roman Catholic": del(Researcher, RC)
+    # with RC given and no words) stands for the clue words that name it: those words sit in the fodder, and the
+    # leaf carries no place to say which. 12-03 re-survey: 5 of 60 sampled hits were such removed words (Roman
+    # Catholic, independence, gram, Attorney General, electronic), and every one a false hit.
+    if any("gives" in p and "words" not in p and "op" not in p
+           for n in _walk(tree) if n.get("op") == "deletion" for p in n.get("parts") or []):
+        return ""
     allowed = set(link_vocabulary())
     for t in definitions.texts(ann or {}):
         allowed |= set(words_of(t))

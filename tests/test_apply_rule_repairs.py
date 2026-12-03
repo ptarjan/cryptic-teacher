@@ -428,4 +428,22 @@ again = []
 A.mend_rules(new, entry, None, again)
 check("landed: the repairs are idempotent (a second pass fires nothing)", again == [])
 
+# linkVocab: a link-slot word that finishes an indicator the corpus attests ("on reflection" is a reversal indicator)
+# is taken into it; a word no attested phrase makes is left for the model.
+clue = "Star on reflection gives rats"
+entry = {"solution": "RATS", "clue": {"text": clue}}
+ann = {"definitions": [{"text": "rats", "at": 25}],
+       "wordplay": {"op": "reversal", "indicators": [{"text": "on", "at": 5, "note": "n"}], "parts": [leaf("Star", "STAR")]}}
+check("linkVocab fires on a content word in the link slot", counters["linkVocab"](ann["wordplay"], ann, clue))
+fired = []
+new = A.mend_rules(ann, entry, None, fired)
+check("linkVocab: the word joins the indicator it finishes, on a fresh annotation (mend_rules)",
+      new["wordplay"]["indicators"][0]["text"] == "on reflection" and fired == ["linkVocab"]
+      and not counters["linkVocab"](new["wordplay"], new, clue))
+ann2 = {**ann, "wordplay": {**ann["wordplay"], "indicators": [{"text": "on", "at": 5, "note": "n"}]}}
+entry2 = {"solution": "RATS", "clue": {"text": "Star on arrange gives rats"}}
+ann2["definitions"] = [{"text": "rats", "at": 22}]
+check("linkVocab: a word the corpus does not file under the op is left alone",
+      A.mend_rules(ann2, entry2)["wordplay"]["indicators"][0]["text"] == "on")
+
 sys.exit(1 if fails else 0)

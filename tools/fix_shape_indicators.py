@@ -766,3 +766,60 @@ def r_double_indicator(node, parent, ctx):
     new = copy.deepcopy(node)
     new["indicators"] = [i for i in new["indicators"] if i not in own or i == own[best]]
     return new
+
+
+def r_link_indicator(node, parent, ctx):
+    """linkVocab: a link-slot word that is the rest of an indicator the clue already marks. The word touches
+    (spaces only between) an op's own indicator, no leaf, indicator or definition holds it, and the phrase the
+    two make is one the corpus files under that op's type (ROLE_MIN_USES uses, at least 80% of them that type:
+    "to change" + "gender" is not, "gets" + "upset" is): the indicator grows to the phrase. One such word in the
+    whole tree, and the validator must count fewer link words afterwards. Run once, at the root, with the
+    annotation's definitions in ctx["ann"] (a word in a definition is the definition's)."""
+    ann = ctx.get("ann")
+    if parent is not None or not ann or not ctx.get("clue"):
+        return None
+    clue = ctx["clue"]
+    if any(not isinstance(x.get("at"), int) for x, _ in walk(node) if leaf(x) and x.get("words")):
+        return None
+    cov = _claimed(node, clue)
+    for d in ann.get("definitions") or []:
+        text = d.get("text") or ""
+        at = d["at"] if isinstance(d.get("at"), int) else clue.find(text)
+        if text and at >= 0:
+            cov[at:at + len(text)] = [True] * len(clue[at:at + len(text)])
+        for i in d.get("indicators") or []:
+            if isinstance(i.get("at"), int) and i.get("text"):
+                cov[i["at"]:i["at"] + len(i["text"])] = [True] * len(i["text"])
+    vocab = V.link_vocabulary()
+    found = []
+    for op, _ in walk(node):
+        kind = V._OP_LEXICON.get(op.get("op"))
+        if not kind or op.get("unchecked") or id(op) in ctx["under_unchecked"]:
+            continue
+        for ind in op.get("indicators") or []:
+            if not isinstance(ind.get("at"), int) or not ind.get("text"):
+                continue
+            a, b = ind["at"], ind["at"] + len(ind["text"])
+            for m in re.finditer(r"[^\W\d_]+", clue):
+                if m.group().lower() in vocab or any(cov[m.start():m.end()]):
+                    continue
+                if m.start() >= b and not clue[b:m.start()].strip(" "):
+                    start, end = a, m.end()
+                elif m.end() <= a and not clue[m.end():a].strip(" "):
+                    start, end = m.start(), b
+                else:
+                    continue
+                counts = V._role_counts(V.indicator_role_key(clue[start:end]))
+                total = sum(counts.values())
+                if total >= V.ROLE_MIN_USES and counts.get(kind, 0) >= 0.8 * total:
+                    found.append((ind, start, end))
+    if len(found) != 1:
+        return None
+    ind, start, end = found[0]
+    new = copy.deepcopy(node)
+    for x, _ in walk(new):
+        for i in x.get("indicators") or []:
+            if i.get("at") == ind["at"] and i.get("text") == ind["text"]:
+                i["text"], i["at"] = clue[start:end], start
+                return new
+    return None

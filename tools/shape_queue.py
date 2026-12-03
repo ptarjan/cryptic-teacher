@@ -512,6 +512,8 @@ WHY = {"noIndicator": "noIndicator debt: an op has no indicator word (docs/STYLE
                             "the leaf holds only the words that give its letters",
        "beheadInLeaf": "a leaf holds a losing-head/tail phrase (youngster losing head) and gives the letters left: "
                        "give the whole word and cut it with a deletion op carrying that indicator",
+       "linkVocab": "a word filed as a link is no equals sign (not is/gives/makes/for/from/'s): file it as the "
+                    "definition, a leaf or fodder word, or the indicator of the op it signals",
        "anaApart": "content words stand between an anagram's indicator and its fodder (or between the pieces of a "
                    "split fodder): move the indicator against the fodder, or file the words between as a link, the "
                    "definition, or an op of the fodder with its indicator",
@@ -583,6 +585,7 @@ def _validator_rules():
             "truncInLeaf": lambda t, a, c: V.trunc_in_leaf(t),
             "cutNoteLeaf": lambda t, a, c: V.cut_note_leaf(t),
             "ownIndInLeaf": lambda t, a, c: V.own_ind_in_leaf(t),
+            "linkVocab": lambda t, a, c: V.link_vocab_misuse(t, a, c),
             "anaApart": lambda t, a, c: V.ana_apart(t, a, c),
             "anaIndInFodder": lambda t, a, c: V.ana_ind_in_fodder(t),
             "preReversedLeaf": lambda t, a, c: V.pre_reversed_leaf(t),

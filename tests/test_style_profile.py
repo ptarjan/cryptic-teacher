@@ -282,9 +282,8 @@ e, w = refusal("times-5", "1955-04-01", True)
 check("a refused flag on a queued clue is a warning, not an error", e == [] and len(w) == 1)
 
 # Step 4 (docs 4.7): the authored-only gates reach published puzzles ----------------------------
-check("link.vocabulary is a warning for Times, an error elsewhere (and for authored)",
-      times("1990-01-01").level("link.vocabulary") == "warn" and times(None).level("link.vocabulary") == "warn"
-      and S.of({"id": "azed-1"}).level("link.vocabulary") == "error" and S.of({"id": "authored-1"}).level("link.vocabulary") == "error")
+check("link.vocabulary is an error for every source (published clues go through the linkVocab shape rule)",
+      times("1990-01-01").level("link.vocabulary") == "error" and S.of({"id": "azed-1"}).level("link.vocabulary") == "error")
 check("the anagram adjacency rules are shape rules no source relaxes",
       all(S.of({"id": f"{s}-1", "date": "2000-01-01", "preamble": "x"}).level(r) == "error"
           for s in ("times", "azed", "genius", "listener", "mephisto", "cryptic", "telegraph")
@@ -323,11 +322,36 @@ check("ana_ind_in_fodder: an indicator inside a leaf is a hit; one between two l
       VA.ana_ind_in_fodder(inside) != "" and VA.ana_ind_in_fodder(split) == "")
 
 e, w = gate_run("times-7", "check_link_words_are_equivalences", links=["lives on"])
-check("link.vocabulary: a published Times clue gets a warning", not e and len(w) == 1)
-e, w = gate_run("azed-7", "check_link_words_are_equivalences", links=["lives on"])
-check("link.vocabulary: a published Azed clue is not checked", not e and not w)
+check("link.vocabulary: a published clue is not run through the authored check (the shape rule linkVocab counts it)", not e and not w)
 e, w = gate_run("authored-7", "check_link_words_are_equivalences", links=["lives on"])
 check("link.vocabulary: an authored clue still errors", len(e) == 1 and not w)
+import validate_annotations as VA2
+def _links(words, clue):
+    tree = {"op": "anagram", "indicators": [], "parts": [{"words": "oil", "at": clue.index("oil")}]}
+    return VA2.link_vocab_misuse(tree, {"definitions": []}, clue)
+
+
+# 12-03 re-survey filters (70 sampled hits, 26 false): see validate_shape_warn.link_vocab_misuse
+def _link_of(clue, link_at, tree=None):
+    t = tree if tree is not None else {"op": "anagram", "indicators": [], "parts": [{"words": "oil", "at": clue.index("oil")}]}
+    return VA2.link_vocab_misuse(t, {"definitions": []}, clue)
+
+
+check("linkVocab: contractions of vocabulary words, cross-reference pointers, glued words and stubs are no misuse",
+      _link_of("who'd oil", 0) == "" and _link_of("wasn't oil", 0) == "" and _link_of("you'll oil", 0) == ""
+      and _link_of("fora oil", 0) == "" and _link_of("ly oil", 0) == "" and _link_of("& 23dn oil", 0) == ""
+      and _link_of("8, two words, apostrophe oil", 0) == "" and _link_of("albeit oil", 0) == "")
+check("linkVocab: a clue with no wordplay tree is not a link-word fault",
+      VA2.link_vocab_misuse(None, {"definitions": [{"text": "x", "at": 0}]}, "x tree oil") == "")
+check("linkVocab: a lowercase content word still is one",
+      "tree" in _link_of("tree oil", 0) and "arrange" in _link_of("arrange oil", 0))
+removed = {"op": "anagram", "indicators": [{"text": "arranged", "at": 32}], "parts": [{"op": "deletion", "indicators": [
+    {"text": "not", "at": 12}], "parts": [{"words": "Researcher", "at": 0}, {"gives": "RC"}]}]}
+check("ana_apart: the words a deletion removes (a letters-only leaf) are the fodder's, not a gap",
+      VA.ana_apart(removed, {}, "Researcher, not Roman Catholic, arranged run through") == "")
+check("linkVocab: names and verb forms are no misuse; a lowercase noun is",
+      _links(0, "Hamlet oil") == "" and _links(0, "writes oil") == "" and _links(0, "seeking oil") == ""
+      and "tree" in _links(0, "is a tree oil") and _links(0, "is oil") == "")
 
 
 def under_authored_if(fn_name):
