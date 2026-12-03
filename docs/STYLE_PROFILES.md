@@ -571,8 +571,9 @@ Solidity key (how much weight a profile may put on it):
   "house style" page (T1) is S: its author says it is "partly derived from observation".
 - **O** one commenter's opinion or a search snippet only; listed so nobody rediscovers it.
 
-Not found, stated plainly: no Cracking the Cryptic video or interview transcript surfaced
-on paper-by-paper rules (searched, nothing; the channel's own videos were not searched).
+Not found, stated plainly: no Cracking the Cryptic write-up or interview transcript on
+paper-by-paper rules surfaced in the desk search. The channel's own video captions were
+read afterwards; their offhand remarks are in 6.8.
 No Guardian, FT or Independent style guide is public. The Telegraph editor's public remarks
 (Big Dave's, 2020 Q&A, a commenter's recollection) say only that editing "complies with
 Telegraph standards", with no list. The Listener 2019 notes PDF could not be text-extracted
@@ -719,4 +720,89 @@ Ordered by solidity of source, strongest first.
     theme frequency, the Telegraph editor's standards.
 12. **Read before adding more** (none was reachable as text in this pass): the Azed slips
     (andlit.org.uk), the Listener 2019 notes PDF, Manley's *Chambers Crossword Manual*,
-    Robins' *Crossword Compiler's Handbook*, and any Cracking the Cryptic transcript.
+    Robins' *Crossword Compiler's Handbook*. (The Cracking the Cryptic captions were read
+    afterwards: see 6.8.)
+13. **CtC remarks (6.8) add four things worth acting on**, all one-speaker grade: (a) the
+    Times hidden cap is weaker than 6.1.8 says: the editor has told the presenter more than
+    one hidden is now allowed, so `puzzle.hiddenCap` must not be an error and may not be
+    worth building (6.8.1); (b) the Times living-person ban has been lifted, so 6.1.14 is
+    out of date and must not become a rule (6.8.2); (c) the abbreviation test for the Times
+    is "in the dictionary the presenter shows on screen (usually named as Chambers)", with
+    S and L as the only standing exceptions and "obscure" entries still avoided, which
+    disagrees with T1's Collins lean (6.8.3 to 6.8.6); (d) the Times accepts RP
+    homophones, the Listener generally does not (6.8.7). Mining the Patreon-only Listener,
+    Mephisto and Independent solves, and CtC videos older than the 39 read, would fill the
+    non-Times gaps.
+
+### 6.8 CtC remarks (Cracking the Cryptic captions)
+
+Method. Auto-captions of the 39 most recent CtC videos that are cryptic solves (38 "Times
+Crossword/Cryptic Masterclass" videos, 13 Mar to 27 Nov 2026, and one Independent video,
+"Help SAVE The Independent Cryptic Crossword"), fetched with yt-dlp (English subtitles
+only, paced, no rate-limit seen). The channel list was read to 600 videos; the other 561
+are sudokus, puzzle hunts and Minute Cryptic shorts, so no further cryptic solves were in
+that window. Captions are not committed. Timestamps are caption times, so +/-5 seconds.
+Nearly everything is Times: any claim about another paper below is a passing aside. The
+remarks come from the two presenters (Simon Anthony hosts the Masterclass; Mark Goodliffe
+sets or guest-solves some); the captions carry no speaker labels, so each is graded
+**CtC remark**: one speaker's offhand view, said in passing. Nothing here is an editor's
+statement, except where the presenter says he was told by the Times editor.
+
+Video links are `https://www.youtube.com/watch?v=ID&t=Ns`; the short form below is
+`ID@N`. IDs and dates (Masterclass, 2026): MdA5oYxHWjo 15 May; Miq9PSLdQFI 10 Apr;
+oW-JIufciHE 17 Apr; tHOYVJ8VsRk 29 May; KKqttkhVzeU 12 Jun; eAWQSsDWAzg 19 Jun;
+j9c0SOa295s 26 Jun; lz-Vy5pMvDI 3 Jul; VMdlb0izTpM 10 Jul; oTZfIHm5Evs 17 Jul;
+a_sNUsYpd3E 21 Aug; y1GtgPY1J9s 14 Aug; ZKmdYTkafyo 7 Aug; UMWyu2wrm1E 16 Oct;
+8BKS686nP4Q 9 Oct; 6bkcEdKOVlQ 30 Oct; 5MkEceZCiFc 6 Nov; z5bQSNL-Mhs 2 Oct;
+J-hE6k9pUfE 25 Sep; u_zbfseqxZ0 27 Nov; UYC8osVpuAo 27 Mar; UAdwSDdjVZU 20 Mar;
+PSEIdeCnx-8 3 Apr; Moi2HrBsF70 8 May; Pl_J9xz4Azo 24 Apr; C6PkK807gRQ 23 Oct;
+pxihy2c6c7o 13 Nov; 8Dmn5GgCs0E 1 May. F_JI33hLR_8 is the Independent video (undated
+here). Prefix every ID with the URL above.
+
+#### Remarks and conventions
+
+| # | Paper | Convention (as said) | Rule touched | Move | Cites (grade: CtC remark) |
+|---|---|---|---|---|---|
+| 6.8.1 | Times | Only one hidden per puzzle was the old rule of thumb; the presenter "was corrected ... by the editor of the Times crossword who said no no no they do allow more than one nowadays ... two or even three". Elsewhere: "almost always at least one in every Times crossword", "normally won't be more than one". A hidden must be flagged by an indicator ("they have to tell you they've done it") | `puzzle.hiddenCap` (6.1.8 candidate), `indicator.required` for hiddens | LOOSEN 6.1.8: do not build `puzzle.hiddenCap` as an error; at most an info note at 4 or more. Hidden indicator stays required | MdA5oYxHWjo@869 (the correction, "I used to tell people there's only one of these in any times crossword"); KKqttkhVzeU@2793 and @2806; Pl_J9xz4Azo@2214 ("Sometimes there can be more"); UYC8osVpuAo@1867, C6PkK807gRQ@1363, VMdlb0izTpM@1472, Moi2HrBsF70@3255, 8Dmn5GgCs0E@2983 ("at least one"). Repeated in 8 videos |
+| 6.8.2 | Times | Living people were not allowed (answers or references) "unless it was the reigning monarch. But that has changed"; now allowed but "very rarely" | none (content) | Corrects 6.1.14 (Times profile): living people are fine. No checker rule | Miq9PSLdQFI@1987 ("There used to be a rule ... that has gone"); oW-JIufciHE@723; tHOYVJ8VsRk@995 ("a relatively recent change"). 3 videos |
+| 6.8.3 | Times | Every abbreviation has to be "justified by the dictionary": the entry must state the meaning (M: "it needs to explicitly state the word male"; F female; O old; W has "week, wait, wicked, wide, width, wife, with, but not when") | abbreviation dictionary | keep strict: abbreviation notes, no closed list. Confirms 6.1.13's "not every abbreviation" and says the test is a dictionary lookup | 8BKS686nP4Q@538 ("almost all have to be justified by the dictionary"); u_zbfseqxZ0@511 ("Any abbreviation has to be supported by the dictionary"); KKqttkhVzeU@554 and @567 (W not "when"); ZKmdYTkafyo@2242 (O). 4 videos |
+| 6.8.4 | Times | S for small and L for large are accepted though not in the dictionary, "because it's so ubiquitous" on clothing labels; "the only one" / "one of the two or three exceptions" (M medium is "in, but for a different reason"); the dictionary "hasn't really caught up" | abbreviation notes | LOOSEN, narrowly: S and L are valid Times abbreviations with no dictionary support. Add to any dictionary-based check as a fixed exception. The "two or three" exceptions are not named | j9c0SOa295s@969 and @984 ("the Times editors have decided"); 6bkcEdKOVlQ@586; MdA5oYxHWjo@1012 to @1044; Miq9PSLdQFI@960; UYC8osVpuAo@1753; lz-Vy5pMvDI@3631; oW-JIufciHE@2570; z5bQSNL-Mhs@2270; 5MkEceZCiFc@620; a_sNUsYpd3E@1868; oTZfIHm5Evs@2235. Repeated in 11 videos: the most-repeated remark in the sample |
+| 6.8.5 | Times | Some dictionary abbreviations are "too obscure for use in a daily puzzle" and are not used: L for angular momentum ("you'd never see that"), latent heat (Listener only), lecturer ("I think you wouldn't"), Lambert; E for earth, W for weak, U for unionist, EN for nut: "I don't think you'll see that in the normal Times"; seen in the Listener | abbreviation notes | TIGHTEN, soft: a dictionary hit is necessary, not sufficient, for the Times. Profile text only; flag as "rare" at most, never an error | y1GtgPY1J9s@1895 to @1975; J-hE6k9pUfE@945 (E earth "permitted ... considered a little bit strange"); ZKmdYTkafyo@815; VMdlb0izTpM@2680 (U "not common in the Times ... more common in the Listener"); 5MkEceZCiFc@1185 (EN nut, "seen ... in the Listener ... never in the Times"). 5 videos |
+| 6.8.6 | Times | Which dictionary: "the dictionary" on screen is used for almost every lookup. The presenter names Chambers for abbreviations ("we often focus on abbreviations that are in Chambers"; "only the abbreviations in chambers are allowed"; "Simon will tell you the abbreviation has to be in chambers") and cites Collins as the fallback for abbreviations and proper nouns ("it's in the Collins dictionary", "in Collins, I'm led to believe", "more proper nouns") | abbreviation dictionary | CONFLICT with 6.1.13/6.1.15 (T1: Collins favoured; Chambers-only words never). Record as "Chambers for abbreviations, Collins for names and a few extras", unresolved. Do not choose a dictionary in code | VMdlb0izTpM@515 and @541; a_sNUsYpd3E@1868; oTZfIHm5Evs@2241; 5MkEceZCiFc@628; lz-Vy5pMvDI@3647 (Chambers); 6bkcEdKOVlQ@592; UMWyu2wrm1E@1259 and @2328; pxihy2c6c7o@2899 (Collins). 8 videos |
+| 6.8.7 | Times | RP homophones are accepted by the Times (post-vocalic R ignored: cricket "over"); "the Listener and the Magpie don't generally". A homophone of a spoonerism is "just too difficult". A hidden homophone was a first ("never seen") | homophone indicator checks | confirms 6.1.16 (non-rhotic accepted for the Times); adds that Listener/Magpie do not. Do not copy the RP leniency to Listener | oTZfIHm5Evs@1835; UMWyu2wrm1E@996; VMdlb0izTpM@2307. Said once each |
+| 6.8.8 | All, said of Times | Indirect anagram is "not allowed. It's considered too difficult for the solver ... one step too far removed" | `anagram.fodderFromClue`, `shape.anagramSynonym` | confirms strict (6.1.7, 6.5.3). CtC treats it as flat, not a Times quirk | y1GtgPY1J9s@950 to @1010 ("it wouldn't be a valid clue") |
+| 6.8.9 | Times | "Maybe" is not allowed as an anagram indicator "by purists like the Times crossword editor", though "possibly" is | `indicator.required`, indicator list | TIGHTEN, soft: if the indicator list has "maybe", mark it Times-doubtful. One word, one aside | a_sNUsYpd3E@2699 |
+| 6.8.10 | Times, Guardian | "In The Times ... you would always expect a puzzle to be Ximenean"; "The Guardian sometimes is a little bit flexible". "Libertarian standards" Guardian or Minute Cryptic puzzles may split a hyphenated phrase ("pig-farmer") into two parts; the Times will not | `enumeration.words`, `link.vocabulary`, strict family | confirms 6.3.2 and 6.1.1: Guardian has a looser per-setter margin; no series-wide loosening | eAWQSsDWAzg@439 and @445; VMdlb0izTpM@1622 |
+| 6.8.11 | Times | Noun adjunct needs a mechanical bridge: "walls of make-believe" works; "castle walls" for "the walls of CASTLE" needs an apostrophe. Three "much more learned" editors told the presenter they "wouldn't have accepted this clue as written"; same for "leisure center", "buffalo wings" | `coverage.allWordsClaimed`, positional-operator shapes | TIGHTEN (authored): a positional indicator that is a bare noun adjunct without apostrophe or reordering is a warning. Consistent with 6.5.12 ("Gateshead") | eAWQSsDWAzg@470 to @626 |
+| 6.8.12 | All | A definition is almost always at the start or end; the two exceptions are the cryptic definition (usually `?`) and the &lit | `definition.atEnd` (candidate, 6.5.6) | confirms the warning-only plan; names the two exceptions the check must skip | 8BKS686nP4Q@1223; KKqttkhVzeU@440; Moi2HrBsF70@484 |
+| 6.8.13 | Times | Truncation: "cut short" always removes just the last letter; "by convention" "piece of aerial" is the first letter; "up"/"over" reverse only in a down clue | partial-letter shapes, `indicator.reversalDirection` | confirms 6.5.7 and 6.5.8 as Times conventions in practice (the presenter treats the reversal rule as firm for the Times) | UAdwSDdjVZU@473; PSEIdeCnx-8@3342; oW-JIufciHE@2530 to @2625; Moi2HrBsF70@2304; PSEIdeCnx-8@3059 |
+| 6.8.14 | Times | Slang from another country need not be labelled any more ("North American slang"): "scarf" and "snarf" are fine without the label | definition shapes | LOOSEN: a regional-label requirement is not a Times rule today | UMWyu2wrm1E@440 |
+| 6.8.15 | Times | Times Monthly Club Special: setters go "right to the back of Chambers dictionary and beyond"; "incredibly arcane vocabulary" | none | confirms 6.1.15: Chambers-heavy exception, separate from the daily | a_sNUsYpd3E@87; oTZfIHm5Evs@120 |
+| 6.8.16 | Independent | Not a rule. Aside: the Independent is "right up there with the times" for setters; the presenters say it has decided to stop publishing a daily cryptic. In the solve, abbreviations were still checked in "the dictionary": I for India (listed; also the radio code word), W for women | none | note for corpus planning: the Independent cryptic series may end, so a stored run would close. No checker move | F_JI33hLR_8@254 and @2310; UMWyu2wrm1E@656 to @809; z5bQSNL-Mhs@161 |
+| 6.8.17 | Times | Pseudonyms: "the Times doesn't do pseudonyms yet" (bylines are real names) | none | nothing to encode | u_zbfseqxZ0@49 |
+
+#### Dictionary lookups mentioned
+
+On screen almost always "the dictionary" (an older electronic one: "from about 2005 or
+something", MdA5oYxHWjo@1020) and, where named, as below. Lookups are by abbreviation
+(type the letter, read down the entries).
+
+| Lookup | Dictionary named | Result as said | Cite |
+|---|---|---|---|
+| S small, L large | Chambers (not found); Collins (S found) | not in Chambers, accepted by the Times | j9c0SOa295s@969; 6bkcEdKOVlQ@592; lz-Vy5pMvDI@3647 |
+| M male | the dictionary | found, "explicitly states male" | 8BKS686nP4Q@538 |
+| F female | the dictionary | found | u_zbfseqxZ0@511 |
+| W | the dictionary | week, wait, wicked, wide, width, wife, with; not "when" | KKqttkhVzeU@567 |
+| O old | the dictionary | found, "believe it or not supported" | ZKmdYTkafyo@2242 |
+| A American | the dictionary | valid abbreviation | UMWyu2wrm1E@1251 |
+| D days | Collins (a guess) | "maybe in Collins D can be days" | pxihy2c6c7o@2899 |
+| E earth, W weak, U unionist, EN nut | the dictionary / Chambers | found but Listener use, not Times | J-hE6k9pUfE@945; ZKmdYTkafyo@815; VMdlb0izTpM@2680; 5MkEceZCiFc@1213 to @1255 (nut = N in printing, in Chambers) |
+| L (all senses) | the dictionary | list read out; some "too obscure" | y1GtgPY1J9s@1895 to @1975 |
+| OU Open University | the dictionary | found | KKqttkhVzeU@1293 |
+| lit | the dictionary | an abbreviation entry | Moi2HrBsF70@1683 |
+| I India, W women | the dictionary (Independent video) | found | F_JI33hLR_8@1660, @2310 |
+
+Not found in the 39 videos: no remark on Telegraph, Azed or Mephisto rules, none on Times
+link-word order (6.1.9), none on anagram caps, and nothing on capital-letter rules (6.1.10)
+beyond "capitals suggest an abbreviation or a name" (KKqttkhVzeU@588). Those would need
+the Patreon-only Listener solves, Mephisto/Azed solves, or older Telegraph/Guardian videos.
