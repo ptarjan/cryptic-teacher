@@ -195,7 +195,7 @@ check("every emit call names a known rule id", not bad_ids and wrapped)
 check("every check _validate_puzzle runs is wrapped in emit or structural: " + ", ".join(sorted(bare - STRUCTURAL)),
       bare <= STRUCTURAL)
 check("a structural check is never wrapped (a profile cannot relax it)", not (wrapped & STRUCTURAL))
-check("the wrapped checks are the ones that used to be called bare", len(wrapped) >= 40)
+check("the wrapped checks are the ones that used to be called bare", len(wrapped) >= 35)  # a floor: shape checks moved out of the bare list into shape rules
 
 # The flag gate: a flag the profile does not allow is refused, naming the source; ours always pass.
 def flag_errors(pid, flag):
@@ -225,7 +225,10 @@ def times(date):
 def times_strict(p):
     """No Times band applies: only the every-series band (clue-flags) matched, so nothing is relaxed
     and wordplayOnly is refused. (Not `is S.STRICT`: that one is returned only when no band matches.)"""
-    return p.relax == () and not p.allows_flag("wordplayOnly") and p.ids == ("clue-flags",)
+    # The all-Times link-vocabulary band (a warning, docs 4.7) is not an era band: it never relaxes a flag or a label.
+    ids = tuple(i for i in p.ids if i != "times-link-vocabulary")
+    return (not p.allows_flag("wordplayOnly") and ids == ("clue-flags",)
+            and all(r == "link.vocabulary" for r, _ in p.relax))
 
 
 check("times 1930-1948 allows wordplayOnly", all(times(d).allows_flag("wordplayOnly")
@@ -248,8 +251,8 @@ check("indicator.label stays strict outside the Times and undated",
 check("definition.required is never relaxed: the narrow option (docs 5 Q2), the flag is the only way out",
       all(times(d).level("definition.required") == "error" for d in ("1930-01-01", "1948-12-31", "1955-01-01")))
 check("the Times profile text reaches the view", "Times 1930-1948" in times("1940-01-01").labels
-      and "Times 1930-1959" in times("1940-01-01").labels and times("1955-01-01").labels == ("Times 1930-1959",))
-check("every Times band cites the corpus numbers", all("%" in (b.get("evidence") or next(iter(b["relax"].values()))["evidence"])
+      and "Times 1930-1959" in times("1940-01-01").labels and [l for l in times("1955-01-01").labels if l != "Times link words (measured)"] == ["Times 1930-1959"])
+check("every Times band cites the corpus numbers", all(any(w in (b.get("evidence") or next(iter(b["relax"].values()))["evidence"]) for w in ("%", " hits"))
                                                        for b in BANDS if b["id"].startswith("times-")))
 
 # A refused flag is an error naming the profile; a clue queued "wordplayOnly outside era" is a warning only.

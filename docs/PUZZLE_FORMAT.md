@@ -152,9 +152,11 @@ filed, and the expression cannot write one. The tree, in brief:
   `wordplay.bareInitial` (leaf gives the first letter of its words with no selection),
   `wordplay.deletionScope` (deletion whose removed letters are not where its indicator says),
   `wordplay.wrongRole` (indicator filed on an op of another type),
-  `wordplay.deletionInside` (deletion over a charade that takes letters from one piece, or a whole piece the charade added) and
-  `wordplay.containerInside` (container over a charade whose piece goes in inside one piece of it).
-  Five more, one function and one message each: wordplay.unindicatedBare (op with no
+  `wordplay.deletionInside` (deletion over a charade that takes letters from one piece, or a whole piece the charade added),
+  `wordplay.containerInside` (container over a charade whose piece goes in inside one piece of it),
+  `wordplay.anaApart` (content words stand between an anagram's indicator and its fodder) and
+  `wordplay.anaIndInFodder` (the anagram's indicator overlaps a leaf of its own fodder).
+  Five more, one function and one message each: `wordplay.unindicatedBare` (op with no
   indicator of its own, or one indicator shared by several ops), `wordplay.sharedIndicator`
   (indicator words claimed twice), `wordplay.halfLeaf` (leaf giving half of its word with no op
   carrying the half), `wordplay.deletionScattered` (one "half" deletion over several words) and

@@ -73,6 +73,8 @@ def refused(pid, preamble=None, queued=False):
               "annotation": {"type": ["charade"], "answer": "TURNSTONE", "definedByPreamble": True,
                              "blocks": [{"clueFragment": "Changes", "gives": "TURNS"},
                                         {"clueFragment": "colour", "gives": "TONE"}]}}]}
+    if pid.startswith("authored"):
+        puzzle["series"] = "authored"  # is_authored reads the field, never the id
     if preamble:
         puzzle["preamble"] = preamble
     real = shape_queue.rows

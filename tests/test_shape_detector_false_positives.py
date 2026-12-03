@@ -32,7 +32,8 @@ check("spoonerism sound leaf is not flagged", [], kinds(C1, "POTHOLES", spoon({"
 check("an unchecked leaf with no soundsLike still is", ["unchecked_leaf"], kinds(C1, "POTHOLES", spoon({})))
 check("soundsLike outside a spoonerism still is", ["unchecked_leaf"], kinds(
     "x inflamed Europeans", "POTHOLES",
-    {"op": "charade", "parts": [{"unchecked": True, "words": "inflamed Europeans", "gives": "POTHOLES", "soundsLike": "HOT POLES"}]}))
+    {"op": "charade", "parts": [{"unchecked": True, "words": "inflamed Europeans", "gives": "POTHOLES", "soundsLike": "HOT POLES"},
+                                {"words": "x", "gives": "X"}]}))
 
 # 2. quiptic-1261#22a: a select leaf gives letters picked from its words
 sel = lambda gives: {"op": "first", "unchecked": True, "gives": gives, "indicators": [{"text": "Half of"}],

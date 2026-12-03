@@ -98,7 +98,7 @@ def fake_parts(tree):
 
 def padding_leaves(tree):
     """Unchecked leaves of clue words with no `gives`, under a charade or another
-    op that joins pieces. Not under a spoonerism or a selection op, and not one
+    op that joins pieces. Not under a spoonerism, a hidden (its leaf is the fodder the answer sits in) or a selection op, and not one
     whose note says it was dropped."""
     n, stack = 0, [(tree, None)] if isinstance(tree, dict) else []
     while stack:
@@ -106,7 +106,7 @@ def padding_leaves(tree):
         stack += [(p, node) for p in node.get("parts") or [] if isinstance(p, dict)]
         if "op" in node or not node.get("unchecked") or not node.get("words") or node.get("gives"):
             continue
-        if parent and (parent.get("op") in ("spoonerism", "palindrome") or parent.get("op") in wordplay.SELECT):
+        if parent and (parent.get("op") in ("spoonerism", "palindrome", "hidden") or parent.get("op") in wordplay.SELECT):
             continue
         n += "dropped" not in (node.get("note") or "")
     return n

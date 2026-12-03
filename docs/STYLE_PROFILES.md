@@ -579,7 +579,7 @@ sampled real (a clue word with no job: an unfiled leaf for a letter, "ring", "ar
 cross-reference clue the other); both are counted by the ratchet, their stored hits are queued for redo (115 clues, allowances seeded at the
 count), and a fresh annotation fails them in the validator and the redo gate (`shape_queue._validator_rules`). One corpus survey (99,790 files)
 and a re-survey of the 334 puzzles it flagged under the first reading.
-`link.vocabulary` runs on published Times as a warning (band `times-link-vocabulary`): 6,335 hits in 5,053 puzzles (every decade 1930s-2020s,
+`link.vocabulary` runs on published Times as a warning (band `times-link-vocabulary`); 12-03 survey: 6,335 hits in 5,053 puzzles (every decade 1930s-2020s,
 200 to 1,000 each). The common ones are author names and play titles filed as link words (Tennyson, Milton, Hamlet) and verbs
 (writes, reads, seeks): annotation faults, not setter faults, but too many to promote before the annotator is taught to file
 them as definitions or fodder. `reversalDirection` stays authored-only (25 of 2,087 published reversals fail it).
