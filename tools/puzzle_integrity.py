@@ -2256,6 +2256,30 @@ def _cached(conn, files):
     return out
 
 
+def _prefetch_blobs(blobs):
+    """Fetch `blobs` from the promisor remote in one request, in a partial clone (CI's
+    blob:none checkout). Left to _summary, each missing blob was its own lazy fetch, from
+    every pmap worker at once, and one that failed killed the run with a bare
+    CalledProcessError (run 47209722939, exit 128). A blob this does not bring is still
+    fetched, and retried, one at a time by _summary. Nothing to do outside a partial clone."""
+    if not blobs:
+        return
+    here = Path(__file__).resolve().parent
+    remote = subprocess.run(["git", "config", "--get", "extensions.partialClone"], cwd=here,
+                            capture_output=True, text=True).stdout.strip()
+    if not remote:
+        return
+    for attempt in range(3):
+        got = subprocess.run(["git", "-c", "fetch.negotiationAlgorithm=noop", "fetch", remote, "--no-tags",
+                              "--no-write-fetch-head", "--recurse-submodules=no", "--filter=blob:none", "--stdin"],
+                             cwd=here, input="".join(b + "\n" for b in blobs), capture_output=True, text=True)
+        if got.returncode == 0:
+            return
+        print(f"puzzle_integrity: fetching {len(blobs)} puzzle blobs failed (attempt {attempt + 1}): "
+              f"{got.stderr.strip()}", file=sys.stderr)
+        time.sleep(2 * (attempt + 1))
+
+
 def _summary(item):
     """_one_file's cross-file row alone, for a file the run does not judge.
     CI's puzzle fast path checks out only the changed puzzles' folders, so a
@@ -2344,6 +2368,7 @@ def audit(files, paths, today, only=None):
     for p in paths:
         if files[p] not in cached and files[p] not in have:
             rest.setdefault(files[p], p)
+    _prefetch_blobs([b for b, n in rest.items() if not (root / n).exists()])
     for blob, row in zip(rest, parallel.pmap(_summary, [(root / n, b) for b, n in rest.items()])):
         have[blob] = row
     if have:
