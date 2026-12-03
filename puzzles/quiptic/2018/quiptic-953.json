@@ -590,58 +590,61 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "almost",
-       "note": "almost means not quite all, so the last letter is dropped"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 23,
+         "note": "the first of something is its opening letter"
+        }
+       ],
        "parts": [
         {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "first",
-           "note": "first means the opening letter of the word before it"
-          }
-         ],
-         "parts": [
-          {
-           "words": "exhibition's",
-           "note": "the first letter of exhibition"
-          }
-         ]
-        },
-        {
-         "words": "opening",
-         "gives": "VENT",
-         "note": "a vent is an opening or outlet"
-        },
-        {
-         "words": "filled to capacity",
-         "gives": "FULL",
-         "note": "full means filled completely"
+         "words": "exhibition's",
+         "at": 10
         }
        ]
       },
       {
-       "gives": "L"
+       "words": "opening",
+       "at": 29,
+       "gives": "VENT",
+       "note": "a vent is an opening"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 38,
+         "note": "almost means not quite all, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "filled to capacity",
+         "at": 45,
+         "gives": "FULL",
+         "note": "full means filled to capacity"
+        },
+        {
+         "gives": "L"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A major show's opening night is nearly sold out.",
-     "walkthrough": "'opening' looks like the show's first night, but it is a hole or outlet.",
-     "definitionFit": "An eventful period is full of important happenings, much as a momentous one is significant."
+     "surface": "An exhibition's first night was a significant event, almost sold out.",
+     "walkthrough": "'almost' takes the final L off FULL.",
+     "definitionFit": "An eventful time is full of happenings, so it is momentous."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false,
-     "misdirectedWord": "opening"
+     "aptDefinition": false
     }
    }
   },

@@ -61,46 +61,50 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "cut",
-       "note": "a word that is cut is trimmed short, losing its tail end"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "Hunt",
-         "gives": "COMB",
-         "note": "to comb an area is to search or hunt through it"
-        },
-        {
-         "words": "encourages",
-         "gives": "URGES",
-         "note": "urges on, spurs"
-        },
-        {
-         "words": "tax",
-         "gives": "SESS",
-         "note": "an old word for a tax or assessment"
-        }
-       ]
+       "words": "Hunt",
+       "at": 0,
+       "gives": "COMB",
+       "note": "to comb is to search thoroughly, to hunt"
       },
       {
-       "gives": "S"
+       "words": "encourages",
+       "at": 5,
+       "gives": "URGES",
+       "note": "urges means encourages"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 20,
+         "note": "a word that is cut is shortened, so it loses a letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tax",
+         "at": 16,
+         "gives": "SESS",
+         "note": "sess is an old variant spelling of cess, a tax"
+        },
+        {
+         "gives": "S"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A huntsman urging hounds on and cutting the tax burden for fellow members of parliament.",
-     "walkthrough": "SESS (also CESS) is an archaic tax; cut, it loses its last letter. 'As before' flags the word as archaic.",
-     "definitionFit": "A comburgess was an old term for a fellow burgess, a borough's representative elected to sit in Parliament."
+     "surface": "A minister named Hunt pushes for a tax cut.",
+     "walkthrough": "'cut' drops one S from SESS. 'as before' marks the answer as an obsolete word for fellow burgesses, who once sat as MPs.",
+     "definitionFit": "A burgess was an MP for a borough; colleagues so elected were once called by this word, now obsolete."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Hunt"
     }

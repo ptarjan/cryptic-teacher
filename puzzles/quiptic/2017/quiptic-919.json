@@ -1220,29 +1220,36 @@
      "indicators": [
       {
        "text": "recurrent",
-       "note": "recurrent suggests running back, so the letters are read in the opposite direction"
+       "at": 10,
+       "note": "recurrent read as running back, so the letters are read backwards"
       }
      ],
      "parts": [
       {
        "op": "hidden",
+       "indicators": [
+        {
+         "text": "of",
+         "at": 7,
+         "note": "a part of the words is taken, a run of their letters"
+        }
+       ],
        "parts": [
         {
          "words": "low-level cyclones",
-         "gives": "ELCYC",
-         "note": "found across the end of level and the start of cyclones"
+         "at": 20
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Meteorology: a run of storms that keep returning close to the ground.",
-     "walkthrough": "The letters run backwards across 'level cyclones'. 'Series of recurrent' looks like the definition, but 'recurrent' is working.",
-     "definitionFit": "A cycle is a sequence of events repeated in the same order, so it is a kind of series."
+     "surface": "A weather report on cyclones that keep returning near the ground.",
+     "walkthrough": "The run ELCYC lies across 'level cyclones'; 'recurrent' reverses it.",
+     "definitionFit": "A cycle is a recurring series of events."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "recurrent"
     }
