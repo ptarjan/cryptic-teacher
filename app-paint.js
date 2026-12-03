@@ -1120,6 +1120,14 @@
     $("paper-reveal").classList.toggle("hidden", !(on && paperAsked()));
     $("paper-toggle").checked = on;
     $("paper-switch").classList.toggle("hidden", !on && !paperable());
+    // A "…" that opens an empty box reads as broken (Paul 12-03): with all three
+    // items gone, drop the button too, and make sure the box is shut.
+    const empty = ["paper-switch", "clear-entry", "reset-puzzle"].every((id) => $(id).classList.contains("hidden"));
+    $("menu-wrap").classList.toggle("hidden", empty);
+    if (empty) {
+      $("puzzle-menu").classList.add("hidden");
+      $("menu-btn").setAttribute("aria-expanded", "false");
+    }
   }
   // A solved clue's price given a save's solvedWith and the ids of its legs:
   // the largest leg's snapshot. Takes the map rather than reading the live one

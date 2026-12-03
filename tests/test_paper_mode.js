@@ -222,6 +222,16 @@ for (const paperOn of [true, false]) {
   check(closed(), "menu: choosing clear word closes it");
 }
 
+// --- a finished puzzle leaves the "…" menu empty, so the whole button goes (Paul 12-03) ---
+{
+  const puz = open({}).puz;
+  const t = open({ [KEY]: JSON.stringify(finishedSave(puz)) });
+  for (const id of ["clear-entry", "reset-puzzle", "paper-switch", "menu-wrap", "puzzle-menu"]) {
+    check(t.hidden(id), `emptyMenu: finished puzzle hides ${id}`);
+  }
+  check(!open({}).hidden("menu-wrap"), "emptyMenu: an unfinished puzzle keeps the menu button");
+}
+
 // --- verifyOnly: a full grid with one wrong letter says "not right", marks and credits nothing ---
 {
   const puz = open({}).puz;
