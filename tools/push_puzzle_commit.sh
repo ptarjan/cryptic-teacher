@@ -16,7 +16,8 @@
 #
 # Batching: every push starts 9 CI jobs, and the burn pushing each puzzle alone
 # (244 pushes an hour, 10-21) backed Actions up four hours. So pushes from this
-# machine go out at most once per PUSH_BATCH_SECS (300). A commit that comes
+# machine go out at most once per PUSH_BATCH_SECS (600; 300 until 12-03, when
+# ~27 pushes an hour cancelled all but 2 of 60 site deploys in 4h). A commit that comes
 # inside the window is replayed onto the batch, refs/push-batch/tip in the
 # shared git dir (a chain of replayed commits on top of origin/master), instead
 # of onto origin, and this exits 0 at once: the work is safe in the shared ref
@@ -54,7 +55,7 @@ export GIT_COMMITTER_EMAIL="${GIT_COMMITTER_EMAIL:-github@paulisageek.com}"
 here="$(cd "$(dirname "$0")" && pwd)"
 common=$(git rev-parse --path-format=absolute --git-common-dir) || exit 1
 BATCH_REF=refs/push-batch/tip
-BATCH_SECS=${PUSH_BATCH_SECS:-300}
+BATCH_SECS=${PUSH_BATCH_SECS:-600}
 stamp="$common/push_batch.last"
 
 # Pushers on this machine (burn, daily units, re-date batches) take turns from
@@ -103,6 +104,11 @@ onto_for() {
       # Not a conflict (1) but git failing, so not parked as one.
       echo "push_puzzle_commit: git merge-tree replaying batched $(git log -1 --format=%s "$c") $(how_it_ended "$rc")" >&2
       return 1
+    elif [ "$(conflict_paths "$t" | grep -vxc "$LEGACY_QUEUE")" = 0 ] &&
+         t=$(legacy_queue_resolve "$(printf '%s\n' "$t" | head -1)" "$prev" $(conflict_paths "$t")); then
+      echo "push_puzzle_commit: kept origin/master's removal of $LEGACY_QUEUE in batched $(git log -1 --format=%s "$c")" >&2
+      [ "$t" = "$(git rev-parse "$prev^{tree}")" ] && continue
+      prev=$(make_commit "$t" "$prev" "$c") || return 1
     else
       git update-ref "refs/push-batch/conflicts/$c" "$c"
       echo "push_puzzle_commit: batched $(git log -1 --format=%s "$c") no longer replays onto origin/master; kept as refs/push-batch/conflicts/$c" >&2
@@ -112,6 +118,32 @@ onto_for() {
     fi
   done
   echo "$prev"
+}
+
+# legacy_queue_resolve <conflicted tree> <onto> <path>...: the conflicted tree
+# with tools/data/shape_reannotate.json taken as <onto> has it (gone), when
+# <onto> no longer has that file and it is among the conflicted paths. The
+# repair queue moved to tools/data/shape_reannotate/<shard>.json (12-03); a
+# burn commit made in a tree from before the move still edits the one file,
+# a modify/delete conflict on every replay. Master's side is kept, as
+# blog_resolve keeps origin's: the rows it drops were tried-marks only, so at
+# worst a clue is tried once more. Fails (nothing printed) otherwise.
+LEGACY_QUEUE=tools/data/shape_reannotate.json
+legacy_queue_resolve() {
+  local ctree="$1" base="$2" p hit="" idx
+  shift 2
+  for p in "$@"; do [ "$p" = "$LEGACY_QUEUE" ] && hit=1; done
+  [ -n "$hit" ] || return 1
+  [ -z "$(git ls-tree "$base" -- "$LEGACY_QUEUE")" ] || return 1
+  idx="$(mktemp -d)/index"
+  GIT_INDEX_FILE=$idx git read-tree "$ctree" || return 1
+  GIT_INDEX_FILE=$idx git update-index --force-remove -- "$LEGACY_QUEUE" || return 1
+  GIT_INDEX_FILE=$idx git write-tree
+}
+
+# conflict_paths <merge-tree output>: its conflicted paths, one per line.
+conflict_paths() {
+  printf '%s\n' "$1" | sed -n '2,/^$/p' | grep $'\t' | cut -f2 | sort -u
 }
 
 # schedule_flush: start the detached flusher (a no-op when one is waiting).
@@ -320,17 +352,27 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
     1) # A promotion racing a re-read of the same clues-only file (one side
        # deletes clues_only/X.json, the other re-writes it) is settled by
        # keeping the promoted puzzle; anything else is refused as before.
-       mapfile -t paths < <(printf '%s\n' "$tree" | sed -n '2,/^$/p' | grep $'\t' | cut -f2 | sort -u)
-       if settled=$(python3 "$here/resolve_promotion_conflict.py" \
-            "$parent" "$onto" "$commit" "$(printf '%s\n' "$tree" | head -1)" "${paths[@]}"); then
+       mapfile -t paths < <(conflict_paths "$tree")
+       ctree=$(printf '%s\n' "$tree" | head -1)
+       # A commit from before the queue's move editing its old one file, which
+       # origin removed: origin's side, and the rest goes on to the resolvers.
+       if settled=$(legacy_queue_resolve "$ctree" "$onto" "${paths[@]}"); then
+         echo "push_puzzle_commit: kept origin/master's removal of $LEGACY_QUEUE" >&2
+         ctree=$settled
+         mapfile -t paths < <(printf '%s\n' "${paths[@]}" | grep -vx "$LEGACY_QUEUE")
+       fi
+       if [ "${#paths[@]}" = 0 ]; then
+         tree=$ctree
+       elif settled=$(python3 "$here/resolve_promotion_conflict.py" \
+            "$parent" "$onto" "$commit" "$ctree" "${paths[@]}"); then
          tree=$settled
        # Origin changed other fields of the same puzzle (a re-date, a setter,
        # a re-read clue): the commit's annotation goes onto origin's file.
        elif settled=$(python3 "$here/reapply_annotation.py" \
-            "$parent" "$onto" "$commit" "$(printf '%s\n' "$tree" | head -1)" "${paths[@]}"); then
+            "$parent" "$onto" "$commit" "$ctree" "${paths[@]}"); then
          tree=$settled
        # Only .blog sidecars collided (cached blog pages): origin's copy stands.
-       elif settled=$(blog_resolve "$(printf '%s\n' "$tree" | head -1)" "$onto" "${paths[@]}"); then
+       elif settled=$(blog_resolve "$ctree" "$onto" "${paths[@]}"); then
          echo "push_puzzle_commit: kept origin/master's copy of ${paths[*]}" >&2
          tree=$settled
        else
@@ -340,7 +382,7 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
          # puzzles that do not conflict are published anyway, and the conflicted
          # ones keep the commit failing (CONFLICT) as a lone one would, so one
          # bad puzzle never holds the rest of its batch back.
-         partial_tree=$(partial_replay "$(printf '%s\n' "$tree" | head -1)" "$onto" "${paths[@]}") || exit "$CONFLICT"
+         partial_tree=$(partial_replay "$ctree" "$onto" "${paths[@]}") || exit "$CONFLICT"
          if [ "$partial_tree" = "$(git rev-parse "$onto^{tree}")" ]; then exit "$CONFLICT"; fi
          echo "push_puzzle_commit: publishing the rest of the batch without: ${paths[*]}" >&2
          tree=$partial_tree
