@@ -647,9 +647,9 @@ handle_failed_run() {
 # because a second process staging its own file mid-commit swallows it into ours.
 #
 # Launches are POOL_LAUNCH_GAP seconds apart, so the runs' setup and validators
-# do not all hit the CPU in the same second. 1s: at 5s, with ~4s of bag/paths work per
+# do not all hit the CPU in the same second. 0.2s: at 5s, with ~4s of clue_bag work per
 # launch, a launch took ~9s and held in-flight at ~14 runs (12-03) at load 12 of 24 cores.
-POOL_LAUNCH_GAP_US=$(awk -v s="${POOL_LAUNCH_GAP:-1}" 'BEGIN{printf "%d", s * 1000000}')
+POOL_LAUNCH_GAP_US=$(awk -v s="${POOL_LAUNCH_GAP:-0.2}" 'BEGIN{printf "%d", s * 1000000}')
 # A checkpoint (pool_checkpoint) logs the meters, judges failures, re-reads the
 # width and re-plans the queue. It runs this often, and at once after any failed
 # run, so a lockout stops the refilling within one run.
@@ -852,12 +852,30 @@ pool_bags() {
 # other puzzles leave the queue, so nothing launches them again. A conversation
 # already under way keeps the bag it began with. Only the pools pool_bags names bag.
 # The log line "[id] bag of N puzzles, M clues: <rule>" is burn_log.py's ▶ line.
+# Whether $1 is a tail by the index (clue_bag.py --tails), from one python start per window of
+# 400 queued ids rather than one per launch: a leader that is no tail bags nothing (bag_of
+# returns just [leader]), so the Annotate launcher need not start clue_bag.py (~3 s, serial,
+# at every launch: 12-03 it held in-flight at ~14 runs) to learn that.
+declare -A TAIL_OF=()
+pool_is_tail() {
+  local id="$1" k
+  if [ -z "${TAIL_OF[$id]:-}" ]; then
+    local win=("$id" "${queue[@]:$((at + 1)):399}")
+    local tails
+    # A failed read leaves the window unanswered (treated as a tail: clue_bag.py decides, as before).
+    tails=$(printf '%s\n' "${win[@]}" | tools/low_cpu.sh python3 tools/clue_bag.py --tails 2>/dev/null) || return 0
+    for k in "${win[@]}"; do TAIL_OF[$k]=0; done
+    while read -r k; do [ -n "$k" ] && TAIL_OF[$k]=1; done <<<"$tails"
+  fi
+  [ "${TAIL_OF[$id]:-1}" = 1 ]
+}
 pool_bag() {
   local id="$1" m ids rest=() kept=() due="" size
   pool_bags || return 0
   if [ ! -s "$RUNS/$id.sid" ]; then
     rm -f "$RUNS/$id.bag"
     [ -s "/tmp/ct-prereset-$id.resume" ] && return 0
+    [ "$(bag_rule)" != annotate ] || pool_is_tail "$id" || return 0
     # A shape-rule bag fills from every listed puzzle, not just this rule's queue (clue_bag.py --any-listed).
     local any=()
     # A shape bag shrinks to the free slots, this one among them: a bag of 30
@@ -1259,13 +1277,15 @@ run_pool() {
     [ "$stop" = 0 ] && [ "$RELOAD_ASKED" = 1 ] && reload_burn
     # A sync that brought new shell code, here or in after_wave's drain.
     [ "$stop" = 0 ] && [ "$(shell_sum)" != "$SHELL_SUM" ] && reexec_self
+    local launched=0
     while [ "$stop" = 0 ] && [ ${#POOL_RUNS[@]} -lt "$wide" ] && [ "$at" -lt "${#queue[@]}" ]; do
       pool_launch "${queue[$at]}"
       at=$((at + 1))
       # A run that has ended is committed between launches, not after the pool is full: at a
       # width of 117 the fill took ~20 min with nothing committed, finished runs holding slots
       # (12-03: 39 in flight, 14 running, no commit for 8 min).
-      [ -z "$(pool_finished)" ] || break
+      launched=$((launched + 1))
+      [ "$launched" -lt 8 ] || [ -z "$(pool_finished)" ] || break
     done
     if [ ${#POOL_RUNS[@]} -gt 0 ]; then
       pool_reap

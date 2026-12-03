@@ -279,7 +279,20 @@ def field_spread_target(leader, queue, slots, target=BAG_TARGET, least=MIN_TARGE
     return max(least, min(target, -(-total // slots)))
 
 
+def tail_ids(ids):
+    """The ids among `ids` that are tails by the index alone (row_is_tail): one corpus load for
+    the lot. The burn's launcher asks this per window of its queue, so a leader that is no tail
+    (bag_of would return just [leader]) costs no clue_bag start of its own."""
+    import prereset_plan
+    rows = {r["id"]: r for r in prereset_plan.index_rows()}
+    return [pid for pid in ids if row_is_tail(rows.get(pid))]
+
+
 def main(argv):
+    if "--tails" in argv:
+        wanted = sys.stdin.read().split()
+        print("\n".join(tail_ids(wanted)))
+        return 0
     with_due = "--due" in argv
     any_listed = "--any-listed" in argv
     slots = 1
