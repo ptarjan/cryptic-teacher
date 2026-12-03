@@ -47,6 +47,16 @@ def label(entry):
     return f"{entry['number']}{'A' if entry['direction'] == 'across' else 'D'}"
 
 
+def preamble_lines(puzzle):
+    """The paper's preamble, verbatim, as packet lines (none when the puzzle has none): a
+    misprint, jumbled or themed puzzle cannot be solved without the rules it prints."""
+    text = (puzzle.get("preamble") or "").strip()
+    if not text:
+        return []
+    return ["PREAMBLE (the paper's own instructions, verbatim; they govern how the clues "
+            "and answers work):", text, ""]
+
+
 def packet(puzzle):
     lines = [
         f"{puzzle['name']} — setter {puzzle.get('setter') or 'unknown'}",
@@ -54,6 +64,7 @@ def packet(puzzle):
         f"{len(puzzle['entries'])} entries",
         "",
     ]
+    lines += preamble_lines(puzzle)
     cross = crossing_map(puzzle["entries"])
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     # The answers the paper printed, where it printed some (a scan that kept
@@ -122,6 +133,7 @@ def clues_only_packet(record):
               "when exactly one grid holds them all, so a wrong answer shows as no "
               "grid. A light's length is its own cells: a linked clue's answer is "
               "split across its lights.")]
+    lines += [""] + preamble_lines(record)
     for direction in clues_only.DIRECTIONS:
         lines.append(f"\n{direction.upper()}")
         for i, light in enumerate(record["clues"][direction], 1):
