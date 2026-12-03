@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,32 @@
     "text": "Chaff good only when new, apparently",
     "enumeration": "8"
    },
-   "solution": "BADINAGE"
+   "solution": "BADINAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chaff",
+      "at": 0,
+      "meaning": "chaff is light teasing talk, banter"
+     },
+     {
+      "text": "good only when new, apparently",
+      "at": 6,
+      "meaning": "split into three short words the answer reads as 'poor when old', so it is fine only while fresh"
+     }
+    ],
+    "explanation": {
+     "surface": "A remark about husks of grain that are only worth anything fresh.",
+     "walkthrough": "The second definition splits the answer into three short words meaning 'poor when old': whatever spoils with years is, apparently, good only when new.",
+     "definitionFit": "Badinage is playful banter, and chaff in the verbal sense is the same light mockery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Chaff"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +72,30 @@
     "text": "Bath cake",
     "enumeration": "6"
    },
-   "solution": "SPONGE"
+   "solution": "SPONGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bath",
+      "at": 0,
+      "meaning": "the thing you wash with in the bath"
+     },
+     {
+      "text": "cake",
+      "at": 5,
+      "meaning": "a light, airy cake made with eggs and flour"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface suggests a Bath bun, the famous cake of the English city of Bath; the two words instead define separately.",
+     "definitionFit": "A sponge is both the soft wiper used for washing in the tub and a light baked dessert."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bath"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +109,57 @@
     "text": "Women's wear made by a philosopher in Rye, perhaps",
     "enumeration": "9"
    },
-   "solution": "MILLINERY"
+   "solution": "MILLINERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Women's wear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a philosopher",
+       "at": 21,
+       "gives": "MILL",
+       "note": "John Stuart Mill was the English philosopher"
+      },
+      {
+       "words": "in",
+       "at": 35,
+       "gives": "IN"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 43,
+         "note": "perhaps suggests the letters might be arranged some other way, so they are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rye",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ladies' clothing produced by a thinker living in the Sussex town of Rye.",
+     "walkthrough": "'perhaps' turns RYE into ERY. Rye is a small town in Sussex, England, which the surface leans on.",
+     "definitionFit": "Millinery is hats and headwear, traditionally made and sold for women."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rye"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +173,56 @@
     "text": "Anti-prohibitionists rise before the heathen deity",
     "enumeration": "7"
    },
-   "solution": "STEWPAN"
+   "solution": "STEWPAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 26,
+       "note": "one piece comes ahead of the next in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rise",
+         "at": 21,
+         "note": "in a down entry, to rise is to go upwards, so the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Anti-prohibitionists",
+         "at": 0,
+         "gives": "WETS",
+         "note": "people opposed to banning alcohol were called wets"
+        }
+       ]
+      },
+      {
+       "words": "the heathen deity",
+       "at": 33,
+       "gives": "PAN",
+       "note": "Pan was the Greek god of shepherds and the wild"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Opponents of alcohol bans rising up ahead of a pagan god.",
+     "walkthrough": "'rise' turns WETS into STEW. There is no definition; the wordplay alone gives the cooking pot.",
+     "definitionFit": "A stewpan is a pot for slow-cooking food in liquid, built here only from its pieces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +236,33 @@
     "text": "Old shoes",
     "enumeration": "5"
    },
-   "solution": "SHOON"
+   "solution": "SHOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old shoes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old shoes",
+       "at": 0,
+       "note": "an archaic plural of the word for footwear, as used in older English and Scots"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Old' signals an archaic word rather than worn-out footwear.",
+     "definitionFit": "This form was the old plural for footwear, like oxen for ox."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -100,7 +276,42 @@
     "text": "He has a sour mien",
     "enumeration": "8"
    },
-   "solution": "MONSIEUR"
+   "solution": "MONSIEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "has a",
+       "at": 3,
+       "note": "taken loosely as 'holds in some form', so the letters that follow are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sour mien",
+       "at": 9,
+       "note": "the letters of these two words are the fodder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man described as having a grumpy expression.",
+     "walkthrough": "The eight letters of SOUR MIEN rearrange to the French title; 'has a' is the loose signal for the rearrangement.",
+     "definitionFit": "Monsieur is the French form of address for a man, so it stands for a male person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sour"
+    }
+   }
   },
   {
    "number": 7,
@@ -114,7 +325,43 @@
     "text": "Lucky thousand at the races",
     "enumeration": "6"
    },
-   "solution": "MASCOT"
+   "solution": "MASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lucky",
+      "at": 0,
+      "note": "an adjective standing for a noun: a mascot is a thing that brings luck"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "thousand",
+       "at": 6,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      },
+      {
+       "words": "the races",
+       "at": 18,
+       "gives": "ASCOT",
+       "note": "Ascot is the famous English racecourse and its royal race meeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler having a fortunate win of a thousand at the racecourse.",
+     "walkthrough": "Ascot is a racecourse in Berkshire, England, home of Royal Ascot.",
+     "definitionFit": "A mascot is a charm or figure believed to bring good fortune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "thousand"
+    }
+   }
   },
   {
    "number": 8,
@@ -128,7 +375,34 @@
     "text": "Amazonian cosmetic",
     "enumeration": "8"
    },
-   "solution": "WARPAINT"
+   "solution": "WARPAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amazonian cosmetic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Amazonian cosmetic",
+       "at": 0,
+       "note": "make-up of a warrior woman, or of a tribe from the Amazon, worn before a fight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Amazonian' evokes both the female warriors of Greek myth and the forest tribes; either would wear battle colours.",
+     "definitionFit": "Warriors daub their faces with coloured pigment before battle, a fighter's make-up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Amazonian"
+    }
+   }
   },
   {
    "number": 9,
@@ -142,7 +416,33 @@
     "text": "Water-pipe",
     "enumeration": "6"
    },
-   "solution": "HOOKAH"
+   "solution": "HOOKAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water-pipe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Water-pipe",
+       "at": 0,
+       "note": "not plumbing but a smoking pipe that draws smoke through water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A hookah is an oriental tobacco pipe whose smoke is cooled by bubbling through a water bowl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Water-pipe"
+    }
+   }
   },
   {
    "number": 10,
@@ -156,7 +456,35 @@
     "text": "It's no go if this is adverse",
     "enumeration": "6"
    },
-   "solution": "SIGNAL"
+   "solution": "SIGNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's no go if this is adverse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's no go if this is adverse",
+       "at": 0,
+       "note": "on the railway, a light or arm set against a train means it must stop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pessimistic remark about plans that fail when conditions are against them.",
+     "walkthrough": "'Adverse' is a railway term for a light or arm set to stop.",
+     "definitionFit": "A railway semaphore set to danger tells the driver to halt, so an adverse one means no go."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "adverse"
+    }
+   }
   },
   {
    "number": 11,
@@ -170,7 +498,34 @@
     "text": "Lordly cushion",
     "enumeration": "8"
    },
-   "solution": "WOOLSACK"
+   "solution": "WOOLSACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lordly cushion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lordly cushion",
+       "at": 0,
+       "note": "the seat in the House of Lords on which the presiding officer sits"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Lordly' means belonging to the House of Lords, the upper chamber of Britain's Parliament, not haughty.",
+     "definitionFit": "The Woolsack is the wool-stuffed seat of the Lord Speaker in the British House of Lords."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Lordly"
+    }
+   }
   },
   {
    "number": 12,
@@ -184,7 +539,42 @@
     "text": "This wine might make Ann a flier",
     "enumeration": "9"
    },
-   "solution": "FALERNIAN"
+   "solution": "FALERNIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might make",
+       "at": 10,
+       "note": "the letters could be made into something else, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ann a flier",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipple strong enough to send a woman called Ann soaring.",
+     "walkthrough": "The nine letters of ANN A FLIER rearrange to the wine's name, which was praised by Roman poets.",
+     "definitionFit": "Falernian was the celebrated ancient Roman wine from Campania."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "flier"
+    }
+   }
   },
   {
    "number": 13,
@@ -198,7 +588,42 @@
     "text": "Is a waistcoat a match",
     "enumeration": "5"
    },
-   "solution": "VESTA"
+   "solution": "VESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "match",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "waistcoat",
+       "at": 5,
+       "gives": "VEST",
+       "note": "a vest is a waistcoat in American and old tailoring usage"
+      },
+      {
+       "words": "a",
+       "at": 15,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about whether a waistcoat goes well with the rest of an outfit.",
+     "walkthrough": "'match' means the thing you strike, not a good pairing.",
+     "definitionFit": "A vesta is a short wax friction match for lighting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 14,
@@ -212,7 +637,11 @@
     "text": "Refrain and finally Rye, perhaps",
     "enumeration": "9"
    },
-   "solution": "ROUNDELAY"
+   "solution": "ROUNDELAY",
+   "annotationWithheld": {
+    "why": "Refrain and finally Rye, perhaps: the OCR text appears garbled (Rye, perhaps repeats 3-down) and no piece builds the rest of the letters",
+    "clue": "Refrain and finally Rye, perhaps"
+   }
   },
   {
    "number": 15,
@@ -226,7 +655,36 @@
     "text": "Old colonels may be, but surely not old salts",
     "enumeration": "7"
    },
-   "solution": "PEPPERY"
+   "solution": "PEPPERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old colonels may be, but surely not old salts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old colonels may be, but surely not old salts",
+       "at": 0,
+       "note": "retired officers are proverbially hot-tempered; salt and pepper are opposites on the table, so sailors would not be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comparison of the tempers of retired army officers and veteran sailors.",
+     "walkthrough": "'Old salts' are sailors, but read as table salt it is the opposite condiment.",
+     "definitionFit": "Peppery means irritable and quick-tempered, as stock retired army officers are said to be."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "salts"
+    }
+   }
   },
   {
    "number": 16,
@@ -240,7 +698,43 @@
     "text": "Invitation by one bird to another",
     "enumeration": "8"
    },
-   "solution": "POPINJAY"
+   "solution": "POPINJAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another",
+      "at": 26,
+      "note": "another bird, the second bird of the surface"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Invitation",
+       "at": 0,
+       "gives": "POPIN",
+       "note": "'pop in' is a casual invitation to call round"
+      },
+      {
+       "words": "one bird",
+       "at": 14,
+       "gives": "JAY",
+       "note": "the jay is a crow-family bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One bird asks another bird to drop by.",
+     "walkthrough": "The definition is just 'another', meaning a second bird.",
+     "definitionFit": "Popinjay is an old name for a parrot, which is a bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Invitation"
+    }
+   }
   },
   {
    "number": 17,
@@ -254,7 +748,35 @@
     "text": "It was not a listless",
     "enumeration": "7"
    },
-   "solution": "TOURNEY"
+   "solution": "TOURNEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was not a listless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was not a listless",
+       "at": 0,
+       "note": "a medieval jousting contest was held in the lists, the fenced arena, so it never lacked them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'listless' reads as lacking energy, but here means without lists, the tilting arena.",
+     "definitionFit": "A tourney was a knightly tournament fought within the lists, the enclosed jousting ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "listless"
+    }
+   }
   },
   {
    "number": 18,
@@ -268,7 +790,35 @@
     "text": "Getting out of spirits",
     "enumeration": "8"
    },
-   "solution": "EXORCISM"
+   "solution": "EXORCISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting out of spirits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Getting out of spirits",
+       "at": 0,
+       "note": "the driving out of evil spirits from a possessed person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'out of spirits' suggests being low or having run out of drink.",
+     "definitionFit": "Exorcism is the ritual expulsion of demons or ghosts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 19,
@@ -282,7 +832,41 @@
     "text": "Strange variety of gems",
     "enumeration": "7"
    },
-   "solution": "GARNETS"
+   "solution": "GARNETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gems",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety of",
+       "at": 8,
+       "note": "a variety is a different form, so these letters appear in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Strange",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unusual type of jewel.",
+     "walkthrough": "'variety of' rearranges STRANGE.",
+     "definitionFit": "Garnets are deep-red semi-precious stones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 20,
@@ -296,7 +880,34 @@
     "text": "Transient girl in poetry",
     "enumeration": "5"
    },
-   "solution": "PIPPA"
+   "solution": "PIPPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transient girl in poetry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Transient girl in poetry",
+       "at": 0,
+       "note": "Robert Browning's dramatic poem about a silk-winding girl who passes by"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Transient' refers to the title 'Pippa Passes': she passes through.",
+     "definitionFit": "Pippa is the heroine of Browning's 'Pippa Passes', a girl whose singing passes others on her holiday."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Transient"
+    }
+   }
   },
   {
    "number": 21,
@@ -310,7 +921,33 @@
     "text": "Her husband was Posthumus",
     "enumeration": "6"
    },
-   "solution": "IMOGEN"
+   "solution": "IMOGEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her husband was Posthumus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her husband was Posthumus",
+       "at": 0,
+       "note": "in Shakespeare's Cymbeline, Posthumus Leonatus is married to the king's daughter"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Imogen is the heroine of Shakespeare's Cymbeline, wife of Posthumus Leonatus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Posthumus"
+    }
+   }
   },
   {
    "number": 22,
@@ -324,7 +961,11 @@
     "text": "The flower of the adverse motor-race",
     "enumeration": "9"
    },
-   "solution": "CARNATION"
+   "solution": "CARNATION",
+   "annotationWithheld": {
+    "why": "The flower of the adverse motor-race: CAR + NATION fits motor-race, but adverse does no job and seems carried over from 10-across by the OCR",
+    "clue": "The flower of the adverse motor-race"
+   }
   },
   {
    "number": 23,
@@ -338,7 +979,11 @@
     "text": "Like lago's purse gems",
     "enumeration": "6"
    },
-   "solution": "TRASHY"
+   "solution": "TRASHY",
+   "annotationWithheld": {
+    "why": "Like lago's purse gems: 'Who steals my purse steals trash' fits Like Iago's purse, but gems does no job and seems carried over from 19-down by the OCR",
+    "clue": "Like lago's purse gems"
+   }
   },
   {
    "number": 24,
@@ -352,7 +997,30 @@
     "text": "A colourless dish",
     "enumeration": "5"
    },
-   "solution": "PASTY"
+   "solution": "PASTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "colourless",
+      "at": 2,
+      "meaning": "pale and unhealthy-looking in complexion"
+     },
+     {
+      "text": "dish",
+      "at": 13,
+      "meaning": "a pastry case folded over a savoury filling"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A Cornish pasty is a meat-and-vegetable pie from Cornwall in England.",
+     "definitionFit": "Pasty means pallid and wan, and a pasty is a baked turnover pie such as the Cornish one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "colourless"
+    }
+   }
   },
   {
    "number": 25,
@@ -366,7 +1034,34 @@
     "text": "This is of high stand",
     "enumeration": "8"
    },
-   "solution": "MOUNTAIN"
+   "solution": "MOUNTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is of high stand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is of high stand",
+       "at": 0,
+       "note": "something that stands very tall, a high natural elevation"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'high stand' reads as high standing in society, but is taken as literal height.",
+     "definitionFit": "A peak is a landform rising high above its surroundings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 26,
@@ -380,7 +1075,41 @@
     "text": "The foreign ecclesiastic arranges to preach",
     "enumeration": "6"
    },
-   "solution": "EPARCH"
+   "solution": "EPARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The foreign ecclesiastic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranges",
+       "at": 25,
+       "note": "to arrange is to put into a new order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "preach",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman from abroad sets about giving a sermon.",
+     "walkthrough": "'arranges' rearranges PREACH. 'Foreign' because the title belongs to the Eastern Orthodox church.",
+     "definitionFit": "An eparch is a bishop or metropolitan in the Eastern Orthodox church."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "arranges"
+    }
+   }
   },
   {
    "number": 27,
@@ -394,7 +1123,11 @@
     "text": "Run out of bottles preach",
     "enumeration": "6"
    },
-   "solution": "DECANT"
+   "solution": "DECANT",
+   "annotationWithheld": {
+    "why": "Run out of bottles preach: Run out of bottles fits the answer as pour from bottles, but preach does no job and seems carried over from 26-across by the OCR",
+    "clue": "Run out of bottles preach"
+   }
   },
   {
    "number": 28,
@@ -408,7 +1141,35 @@
     "text": "An instructive receptacle, it seems",
     "enumeration": "8"
    },
-   "solution": "TEACHEST"
+   "solution": "TEACHEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An instructive receptacle, it seems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An instructive receptacle, it seems",
+       "at": 0,
+       "note": "a box for leaves to brew, which split differently looks like a superlative of instructing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Split after its fifth letter, the box name looks like a superlative of the verb to instruct.",
+     "definitionFit": "A tea chest is a wooden packing box for shipping leaves for brewing, read as 'most instructive'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "instructive"
+    }
+   }
   }
  ]
 }
