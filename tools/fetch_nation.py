@@ -38,7 +38,8 @@ import enumeration  # a clue's printed counts; tools/enumeration.py
 import light_spec
 import reconstruct_grid as rg
 from clues_only import entries_from_grid
-from fetch_puzzle import PRINTED_COUNT_WRONG, has_words, printed_count_wrong, puzzle_path, write_puzzle_file
+from fetch_puzzle import (PRINTED_COUNT_WRONG, SOURCE_DATE_WRONG, correct_source_date, has_words,
+                          printed_count_wrong, puzzle_path, write_puzzle_file)
 from file_penguin_puzzle import separators
 from groups import entry_id, is_pointer
 from normalise_linked_enumerations import normalise_record, resolve_groups
@@ -253,14 +254,17 @@ def meta(page):
     # week a number, and no other page prints numbers 1-25.
     number = re.search(r"\b(?:Puzzle\s*(?:No\.?\s*)?|Crossword Classic\s*#\s*)(\d+)\b", title, re.I)
     flat = html.unescape(re.sub(r"<[^>]+>", "", page))
-    original = re.search(r"(?:originally appeared in|From) the (\w+ \d{1,2}, \d{4}),? issue", flat)
+    original = re.search(r"(?:(?:originally )?appeared in|From) the (\w+ \d{1,2}, \d{4}),? issue", flat)
     issue = (original or re.search(r"This article appears in the\s+(\w+ \d{1,2}, \d{4})\s+issue", flat))
     author = re.search(r'aria-label="author name ([^"]+)"', page)
     posted = re.search(r'<meta property="article:published_time" content="(\d{4}-\d\d-\d\d)', page)
     posted = posted.group(1) if posted else None
     date = None
     if issue:
-        date = datetime.datetime.strptime(issue.group(1), "%B %d, %Y").date().isoformat()
+        date = datetime.datetime.strptime(issue.group(1), "%B %d, %Y").date()
+        if number:
+            date = correct_source_date(puzzle_id(SERIES, int(number.group(1))), date)
+        date = date.isoformat()
     else:
         # A page naming no issue: the day it went online, until read_page
         # moves it onto the issue clock (issue_date()).
@@ -385,23 +389,30 @@ REPRINTS_BELOW = 3100
 NEIGHBOUR_REACH = 6
 
 
-def original_dates():
-    """{number: original issue date} for every held Lewis reprint naming one."""
-    out, seen, moved = {}, _original_seen(), False
+def page_facts():
+    """[stamp, number, names an original, date, issued, posted] for every held
+    page, read from the on-disk cache and refreshed only for pages whose stat
+    moved: the dating checks read every page's facts, and parsing each of
+    thousands of pages on the shared disk stalled it."""
+    seen, moved = _original_seen(), False
     for path in PAGES.glob("*.html"):
         st = path.stat()
         stamp = [st.st_mtime_ns, st.st_size]
         hit = seen.get(str(path))
-        if hit is None or hit[0] != stamp:
+        if hit is None or hit[0] != stamp or len(hit) < 6:
             m = meta(path.read_text())
-            hit = seen[str(path)] = [stamp, m["number"], bool(m.get("original")), m["date"]]
+            hit = seen[str(path)] = [stamp, m["number"], bool(m.get("original")), m["date"],
+                                     bool(m.get("issued")), m.get("posted")]
             moved = True
-        _, number, original, day = hit
-        if number and number < REPRINTS_BELOW and original:
-            out[number] = day
     if moved:
         _save_original_seen(seen)
-    return out
+    return seen.values()
+
+
+def original_dates():
+    """{number: original issue date} for every held Lewis reprint naming one."""
+    return {number: day for _, number, original, day, _, _ in page_facts()
+            if number and number < REPRINTS_BELOW and original}
 
 
 #: Where original_dates keeps each page's (stat, number, names an original,
@@ -409,8 +420,13 @@ def original_dates():
 ORIGINAL_CACHE = Path.home() / ".cache" / "fetch_nation" / "original_dates.json"
 
 
-#: This file's own source: meta() reading a page another way reads every page again.
-ORIGINAL_CODE = __import__("hashlib").sha256(Path(__file__).read_bytes()).hexdigest()[:16]
+#: What a cached fact depends on: meta()'s and page_facts()'s source and the
+#: nation dates SOURCE_DATE_WRONG moves. Editing anything else in this file
+#: (a solve's fix to the grid builder) must not read every held page again.
+ORIGINAL_CODE = __import__("hashlib").sha256(repr((
+    __import__("inspect").getsource(meta), __import__("inspect").getsource(page_facts),
+    sorted((k, v[:2]) for k, v in SOURCE_DATE_WRONG.items() if k.startswith("nation-")),
+)).encode()).hexdigest()[:16]
 
 
 def _original_seen():
@@ -457,13 +473,9 @@ ISSUE_REACH = 30
 def issue_lags():
     """{number: (posted, issue)} for every held page from REPRINTS_BELOW on
     printing both the day it went online and its issue."""
-    out = {}
-    for path in PAGES.glob("*.html"):
-        m = meta(path.read_text())
-        if m["number"] and m["number"] >= REPRINTS_BELOW and m["issued"] and m["posted"]:
-            out[m["number"]] = (datetime.date.fromisoformat(m["posted"]),
-                                datetime.date.fromisoformat(m["date"]))
-    return out
+    return {number: (datetime.date.fromisoformat(posted), datetime.date.fromisoformat(day))
+            for _, number, _, day, issued, posted in page_facts()
+            if number and number >= REPRINTS_BELOW and issued and posted}
 
 
 def issue_date(number, posted, lags):

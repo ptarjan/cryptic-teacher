@@ -2531,6 +2531,11 @@ SOURCE_DATE_WRONG = {
     "cryptic-24939": ("2010-02-22", "2010-02-20",
                       ("24,938 is Fri 19 Feb and 24,940 Rufus's Mon 22 Feb; "
                        "fifteensquared blogged it as a prize on Fri 26 Feb")),
+    "nation-259": ("1955-12-24", "1948-04-24",
+                   ("its page prints the original issue as December 24, 1955, between "
+                    "258's April 10, 1948 (Frank's twenty-sixth puzzle) and 260's "
+                    "May 1, 1948, a Saturday a week and the Nation's numbers run weekly "
+                    "(653 is Jan 1956): April 17 or 24, the printed 24th kept")),
     "quiptic-722": ("2013-09-09", "2013-09-16",
                     ("721 is Mon 9 Sept and 723 Mon 23 Sept; its own "
                      "webPublicationDate is the evening of 15 Sept")),
