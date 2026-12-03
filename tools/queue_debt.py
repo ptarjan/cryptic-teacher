@@ -118,6 +118,37 @@ def plan(surveyed, allowed, promote=()):
     return over, seed, skipped
 
 
+def plan_exempted(surveyed, allowed):
+    """The same for the Azed and Genius puzzles, the series Q.exempt reads per rule now (the blanket exemption is gone:
+    9 named rules only). ({field: {puzzle: [clue keys]}} to queue, {field: {puzzle: count}} to set, {what: n} skipped).
+    For each gated field whose rule the puzzle's profile does NOT exempt (a preamble puzzle is exempt from noIndicator):
+      * the allowance is set to the count found (the real count, never wider: a raise only for clues the burn is
+        queued to redo, a wider one cut back to what the survey saw; 0 drops the entry);
+      * every flagged clue is queued when the count passes the allowance (none stored = 0), and every noIndicator clue
+        of a puzzle that has an allowance, as plan() does for the other series (the debt pass skipped Azed and Genius while
+        they were exempt). Other fields within an allowance already held are left to the ordinary drain."""
+    gated = {"wordplay." + Q.FIELD_OF_RULE.get(r, r) for r in Q.gated()}
+    over, seed, skipped = {}, {}, {"within an allowance already held": 0}
+    for pid, info in surveyed.items():
+        if not Q.exempt(pid):
+            continue
+        stub = {"id": pid, "preamble": info["preamble"]}
+        for field in sorted(gated):
+            if Q.exempt(pid, rule_of(field), stub):
+                continue
+            keys = info["flagged"].get(field, [])
+            cap = allowed.get(field, {}).get(pid)
+            if cap != len(keys) and (cap is not None or keys):
+                seed.setdefault(field, {})[pid] = len(keys)
+            if not keys:
+                continue
+            if len(keys) > (cap or 0) or (cap is not None and field == "wordplay.noIndicator"):
+                over.setdefault(field, {})[pid] = keys
+            else:
+                skipped["within an allowance already held"] += len(keys)
+    return over, seed, skipped
+
+
 def fields_for(over):
     return {f: rule_of(f) for f in over}
 
@@ -127,7 +158,7 @@ def cmd_survey(a):
         from fetch_puzzle import resolve_puzzle
         paths = [resolve_puzzle(p) for p in a.only]
     else:
-        paths = V.puzzle_files()
+        paths = V.puzzle_files(*(a.series or ()))
     out, n = {}, 0
     for r in survey(paths, a.jobs):
         n += 1
@@ -156,7 +187,7 @@ def cmd_queue(a):
     import requeue_drift as R
     data = json.loads(Path(a.survey).read_text())
     allowed = V.load_backlog()
-    over, seed, skipped = plan(data, allowed, a.promote)
+    over, seed, skipped = (plan_exempted if a.exempted else plan)(data, allowed, *(() if a.exempted else (a.promote,)))
     for f, ps in sorted(over.items()):
         print(f"{f}: {len(ps)} puzzle(s), {sum(map(len, ps.values()))} clue(s)")
     print("skipped:", skipped)
@@ -171,8 +202,9 @@ def cmd_queue(a):
         text = V.BACKLOG_PATH.read_text()
         data = json.loads(text)
         for f, ps in seed.items():
-            data[f] = {**data.get(f, {}), **ps}   # the rule was uncounted until now: the count is its first allowance
-            data[f] = dict(sorted(data[f].items(), key=V._sort_key))
+            # The rule was uncounted until now: the count is its first allowance (--exempted: the real count, wider or narrower).
+            data[f] = {**data.get(f, {}), **ps}
+            data[f] = dict(sorted(((p, n) for p, n in data[f].items() if n), key=V._sort_key))
         # The file's layout: _why, then the fields in BACKLOG_MARKERS order (the order the backfill drains in).
         data = {k: data[k] for k in ["_why", *V.BACKLOG_MARKERS, *data] if k in data}
         V.store_backlog(data)
@@ -185,6 +217,7 @@ def main():
     s = sub.add_parser("survey")
     s.add_argument("out")
     s.add_argument("--only", nargs="*")
+    s.add_argument("--series", nargs="*", help="survey only these series (azed genius)")
     s.add_argument("--jobs", type=int, default=int(os.environ.get("VALIDATE_JOBS") or 2))
     p = sub.add_parser("sample")
     p.add_argument("survey")
@@ -195,6 +228,7 @@ def main():
     q.add_argument("survey")
     q.add_argument("--write", action="store_true")
     q.add_argument("--promote", nargs="*", default=[])
+    q.add_argument("--exempted", action="store_true", help="queue the Azed/Genius clues past their allowance (plan_exempted)")
     a = ap.parse_args()
     {"survey": cmd_survey, "sample": cmd_sample, "queue": cmd_queue}[a.cmd](a)
 

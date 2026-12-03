@@ -50,6 +50,29 @@ class Plan(unittest.TestCase):
         self.assertEqual((over, seed), ({}, {}))
 
 
+class Exempted(unittest.TestCase):
+    """Azed and Genius lost their blanket exemption: only 9 named rules stay exempt, the rest queue like any paper's."""
+
+    def test_a_newly_counted_rule_is_queued_and_allowed_its_count(self):
+        surveyed = {"azed-1": info(inDefinition=["1a", "2d"], anagramOfContainer=["3a"]), "times-1": info(inDefinition=["1a"])}
+        over, seed, _ = D.plan_exempted(surveyed, {})
+        self.assertEqual(over, {"wordplay.inDefinition": {"azed-1": ["1a", "2d"]}})     # anagramOfContainer stays exempt
+        self.assertEqual(seed, {"wordplay.inDefinition": {"azed-1": 2}})
+
+    def test_an_allowance_is_the_count_never_wider(self):
+        surveyed = {"azed-1": info(deletionInside=["1a"]), "azed-2": info(deletionInside=[])}
+        over, seed, _ = D.plan_exempted(surveyed, {"wordplay.deletionInside": {"azed-1": 3, "azed-2": 1}})
+        self.assertEqual(over, {})
+        self.assertEqual(seed, {"wordplay.deletionInside": {"azed-1": 1, "azed-2": 0}})
+
+    def test_noindicator_is_queued_unless_a_preamble_licenses_it(self):
+        surveyed = {"azed-1": info(noIndicator=["1a"]), "genius-1": info(preamble=True, noIndicator=["2a"])}
+        allowed = {"wordplay.noIndicator": {"azed-1": 1, "genius-1": 1}}
+        over, seed, _ = D.plan_exempted(surveyed, allowed)
+        self.assertEqual(over, {"wordplay.noIndicator": {"azed-1": ["1a"]}})
+        self.assertEqual(seed, {})
+
+
 class Gate(unittest.TestCase):
     def test_the_redo_gate_knows_the_debt_rules(self):
         for r in Q.DEBT_RULES:
