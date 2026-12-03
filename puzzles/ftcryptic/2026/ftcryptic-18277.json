@@ -808,52 +808,57 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "initially",
-       "note": "initially points to the opening letter of a word, which is the bit taken away"
-      },
-      {
-       "text": "avoiding",
-       "note": "to avoid something is to leave it out"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "avoiding",
+         "at": 24,
+         "note": "avoiding means keeping away from, so the letter named is left out of the piece"
+        }
+       ],
        "parts": [
         {
          "words": "Delhi",
-         "gives": "DELI",
-         "note": "the city name with its H removed"
+         "at": 33,
+         "gives": "DELHI"
         },
         {
-         "words": "Hindu",
-         "gives": "H",
-         "note": "the opening letter, removed from the city"
-        },
-        {
-         "words": "rebuke",
-         "gives": "BERATE",
-         "note": "to berate is to scold"
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 14,
+           "note": "initially means at the start, so the first letter of the word is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Hindu",
+           "at": 8
+          }
+         ]
         }
        ]
       },
       {
-       "gives": "H"
+       "words": "rebuke",
+       "at": 39,
+       "gives": "BERATE",
+       "note": "to berate is to rebuke"
       }
      ]
     },
     "explanation": {
-     "surface": "A cautious Hindu steers clear of a telling-off in Delhi.",
-     "walkthrough": "'Hindu initially' gives just H, which is taken out of DELHI.",
-     "definitionFit": "Deliberate describes doing something slowly and with careful thought, so it matches careful as an adjective."
+     "surface": "A careful Hindu keeps away from a telling-off in Delhi.",
+     "walkthrough": "'initially' gives H from Hindu, and 'avoiding' drops it from DELHI to leave DELI.",
+     "definitionFit": "Deliberate as an adjective means done with careful thought, unhurried and considered."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false,
-     "misdirectedWord": "avoiding"
+     "aptDefinition": false
     }
    }
   },

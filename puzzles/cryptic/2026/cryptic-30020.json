@@ -766,48 +766,45 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "out",
-       "note": "A piece marked out is taken away from the letters rather than added to them."
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "Hotel",
-         "gives": "H",
-         "note": "Hotel is H in the radio alphabet."
-        },
-        {
-         "words": "food around midday",
-         "gives": "UNCHES",
-         "note": "Lunches are the meals eaten around midday, with the L gone."
-        },
-        {
-         "words": "left",
-         "gives": "L",
-         "note": "Left is L, and that is the letter dropped."
-        }
-       ]
+       "words": "Hotel",
+       "at": 0,
+       "gives": "H",
+       "note": "H is Hotel in the radio alphabet"
       },
       {
-       "gives": "L"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 38,
+         "note": "out means taken away, so the letter named goes from the piece"
+        }
+       ],
+       "parts": [
+        {
+         "words": "food around midday",
+         "at": 6,
+         "gives": "LUNCHES",
+         "note": "lunches are meals eaten around midday"
+        },
+        {
+         "gives": "L"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A hotel serves lunch at noon and something has been left off the plate.",
-     "walkthrough": "The seam is hidden by the comma: 'that's left out' reads as food nobody wanted, and it is the instruction to lose a letter.",
-     "definitionFit": "Someone who hunches curls their shoulders up and forward, so 'curls up' describes the same movement of the body."
+     "surface": "A hotel restaurant serves midday food but someone is left out and sulks.",
+     "walkthrough": "'out' is the deletion signal and 'left' supplies its letter, though the surface reads 'left out' as one phrase; 'that's' only links.",
+     "definitionFit": "To hunch is to draw the body into a bent, rounded posture, as one does when curling up."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false,
-     "misdirectedWord": "left"
+     "aptDefinition": false
     }
    }
   },
@@ -906,7 +903,7 @@
    "annotation": {
     "definitions": [
      {
-      "text": "spring",
+      "text": "spring?",
       "at": 42
      }
     ],
@@ -915,7 +912,8 @@
      "indicators": [
       {
        "text": "swimming",
-       "note": "Letters swimming have drifted loose and wash up in an order of their own."
+       "at": 30,
+       "note": "swimming means moving around fluidly, so the letters are mixed into a new order"
       }
      ],
      "parts": [
@@ -924,40 +922,34 @@
        "indicators": [
         {
          "text": "Not initially",
-         "note": "'Not initially' strikes out the letter the next word begins on."
+         "at": 0,
+         "note": "not initially means without the start, so the first letter is dropped"
         }
        ],
        "parts": [
         {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "bad weather",
-           "gives": "ADWEATHER",
-           "note": "Without the B it opens on, the phrase leaves exactly nine letters to be rearranged."
-          },
-          {
-           "words": "bad",
-           "gives": "B",
-           "note": "B is the initial letter that goes."
-          }
-         ]
+         "words": "bad",
+         "at": 14
         },
         {
          "gives": "B"
         }
        ]
+      },
+      {
+       "words": "weather",
+       "at": 18
       }
      ]
     },
     "explanation": {
-     "surface": "The weather was fine enough at first for a swim, back in the spring.",
-     "walkthrough": "'Spring' reads as the season right through the sentence, and the definition needs it as a place where water comes out of the ground.",
-     "definitionFit": "A headwater is the stream at a river's source, which is what a spring is — water rising at the top of the system."
+     "surface": "Bad weather is no reason to stop swimming in the spring.",
+     "walkthrough": "'Not initially' drops B from BAD; 'swimming' rearranges AD and WEATHER. 'spring' is a water source, not the season.",
+     "definitionFit": "Headwaters are the streams at a river's source, and a spring is such a source."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false,
+     "answerInScene": false,
+     "aptDefinition": true,
      "misdirectedWord": "spring"
     }
    }
@@ -987,38 +979,33 @@
      "indicators": [
       {
        "text": "having thrown",
-       "note": "Something thrown away is gone, so the letter named after it is no longer in the word."
+       "at": 9,
+       "note": "having thrown something means having cast it away, so the letter named is discarded"
       }
      ],
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "Restrain",
-         "gives": "CHIN",
-         "note": "To restrain is to chain, and the A has been thrown out of it."
-        },
-        {
-         "words": "a",
-         "note": "The single letter A is what leaves."
-        }
-       ]
+       "words": "Restrain",
+       "at": 0,
+       "gives": "CHAIN",
+       "note": "to chain is to restrain"
       },
       {
+       "words": "a",
+       "at": 23,
        "gives": "A"
       }
      ]
     },
     "explanation": {
-     "surface": "One fighter is being held back after landing a blow.",
-     "walkthrough": "To chin someone is British slang for hitting them on the jaw, so the definition is a verb and 'Restrain' at the front is the wordplay, not the meaning.",
-     "definitionFit": "To chin a person is to punch them on the jaw, the slang verb matching 'punch' used the same way."
+     "surface": "Someone is held back after throwing a punch.",
+     "walkthrough": "'having thrown' discards A from CHAIN. 'Restrain' looks like the definition but supplies the letters.",
+     "definitionFit": "To chin someone is slang for punching them on the jaw."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "punch"
+     "misdirectedWord": "Restrain"
     }
    }
   },
