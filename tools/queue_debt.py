@@ -118,7 +118,7 @@ def plan(surveyed, allowed, promote=()):
     return over, seed, skipped
 
 
-def plan_exempted(surveyed, allowed):
+def plan_exempted(surveyed, allowed, fields=None):
     """The same for the Azed and Genius puzzles, the series Q.exempt reads per rule now (the blanket exemption is gone:
     9 named rules only). ({field: {puzzle: [clue keys]}} to queue, {field: {puzzle: count}} to set, {what: n} skipped).
     For each gated field whose rule the puzzle's profile does NOT exempt (a preamble puzzle is exempt from noIndicator):
@@ -133,7 +133,7 @@ def plan_exempted(surveyed, allowed):
         if not Q.exempt(pid):
             continue
         stub = {"id": pid, "preamble": info["preamble"]}
-        for field in sorted(gated):
+        for field in sorted(gated if fields is None else gated & {f"wordplay.{r}" for r in fields}):
             if Q.exempt(pid, rule_of(field), stub):
                 continue
             keys = info["flagged"].get(field, [])
@@ -187,7 +187,7 @@ def cmd_queue(a):
     import requeue_drift as R
     data = json.loads(Path(a.survey).read_text())
     allowed = V.load_backlog()
-    over, seed, skipped = (plan_exempted if a.exempted else plan)(data, allowed, *(() if a.exempted else (a.promote,)))
+    over, seed, skipped = (plan_exempted(data, allowed, a.fields) if a.exempted else plan(data, allowed, a.promote))
     for f, ps in sorted(over.items()):
         print(f"{f}: {len(ps)} puzzle(s), {sum(map(len, ps.values()))} clue(s)")
     print("skipped:", skipped)
@@ -228,6 +228,7 @@ def main():
     q.add_argument("survey")
     q.add_argument("--write", action="store_true")
     q.add_argument("--promote", nargs="*", default=[])
+    q.add_argument("--fields", nargs="*", help="with --exempted: only these rules (a survey of just them)")
     q.add_argument("--exempted", action="store_true", help="queue the Azed/Genius clues past their allowance (plan_exempted)")
     a = ap.parse_args()
     {"survey": cmd_survey, "sample": cmd_sample, "queue": cmd_queue}[a.cmd](a)

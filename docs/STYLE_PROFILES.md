@@ -60,7 +60,7 @@ Rule ids (right column) are the proposed stable names a profile can relax. Dotte
 |---|---|---|---|
 | Anagram / hidden / reversal / container / deletion / selection / homophone ... op has an indicator word | `unindicated_ops`, `NEEDS_INDICATOR`, `NO_INDICATOR` (ratchet `wordplay.noIndicator`), `preamble_ops` (the op the preamble signals is exempt), `check_unmarked_hidden_word` (hidden answer must be typed `hidden_word` unless a note calls it coincidence) | all; shape rules exempt for azed, genius via `shape_queue.exempt` | `indicator.required` |
 | Every indicator named, typed, explained | `check_indicators` (`for`, `note`, thin note) | all | `indicator.documented` |
-| Anagram indicator touches its fodder; not made of fodder letters | `check_indicator_adjacency`, `check_indicator_outside_fodder` | authored only | `indicator.adjacent`, `indicator.outsideFodder` |
+| Anagram indicator touches its fodder; not made of fodder letters | `ana_apart`, `ana_ind_in_fodder` (shape rules, tree-based) | every puzzle, counted by the ratchet | `shape.anaApart`, `shape.anaIndInFodder` |
 | Indicator does not straddle a definition | `check_indicator_does_not_straddle_a_definition` | all | `indicator.straddle` |
 | Reversal indicator points the way the entry runs | `check_reversal_direction` | authored only | `indicator.reversalDirection` |
 | Selection words are indicators, not leaf text | `check_selectors_are_indicators`, `selector_in_block` | all | `indicator.selector` |
@@ -567,10 +567,18 @@ byte-identical to today's.
 (3.7), after 4.1's full-corpus numbers; promote to errors per series when the warnings are
 drained, through the existing ratchet (`annotation_backlog.json` fields).
 
-**Step 6 result (12-03).** `indicator.adjacent` and `indicator.outsideFodder` were tried on published puzzles and are
-**not enabled**: they flagged 1,703 and 7,387 stored clues, not the ~24 of the old calibration. The hits are split fodder
-(A CUT VEIN treated with OIL, the indicator sits between two fodder pieces) and fodder cut by a deletion word ("endlessly",
-"mostly"), which the checks read as a gap or an indicator inside the fodder. They stay authored-only until they read split fodder.
+**Step 6 result (12-03).** `indicator.adjacent` and `indicator.outsideFodder` first flagged 1,703 and 7,387 stored clues (not the ~24 of
+the old calibration): the hull of the blocks' fragments swallowed an indicator standing between two pieces of a split fodder ("A cut vein
+treated with oil"), and read a fodder's deletion word ("endlessly") as a gap. They are now the shape rules `anaApart` and `anaIndInFodder`,
+read from the located wordplay tree: the fodder is its leaves as separate pieces plus the nested ops' indicators; `anaApart` needs a link word,
+definition word or nothing between the indicator and the nearest piece on either side; `anaIndInFodder` needs the indicator not to overlap a leaf.
+Words joining one fodder piece to another ("associated with", "storing") are not the indicator's gap: a first, whole-chain reading flagged 242
+modern hits of which 16 of 30 sampled were such joiners (about 45% real); narrowing to the indicator's own gap left 56 modern hits, 19 of 30
+sampled real (a clue word with no job: an unfiled leaf for a letter, "ring", "ar", "2 hen", "intermittently"), 7 joiners filed as link words,
+2 unclear: about 63% real. `anaApart`: 112 stored hits in 111 puzzles (all series), `anaIndInFodder`: 3 (modern sample 1 of 2 real, a
+cross-reference clue the other); both are counted by the ratchet, their stored hits are queued for redo (115 clues, allowances seeded at the
+count), and a fresh annotation fails them in the validator and the redo gate (`shape_queue._validator_rules`). One corpus survey (99,790 files)
+and a re-survey of the 334 puzzles it flagged under the first reading.
 `link.vocabulary` runs on published Times as a warning (band `times-link-vocabulary`): 6,335 hits in 5,053 puzzles (every decade 1930s-2020s,
 200 to 1,000 each). The common ones are author names and play titles filed as link words (Tennyson, Milton, Hamlet) and verbs
 (writes, reads, seeks): annotation faults, not setter faults, but too many to promote before the annotator is taught to file

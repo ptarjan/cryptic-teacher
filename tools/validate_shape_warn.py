@@ -9,6 +9,7 @@ import re
 import lesson_checks
 import wordplay
 import annotation
+import definitions
 
 from validate_base import letters, words_of
 from validate_link import link_vocabulary
@@ -326,6 +327,11 @@ def shape_warnings(tag, ann, clue=None, answer=None):
     if k := deletion_inside_component(tree, clue, answer):
         out.append(f"{tag}: {k} {DELETION_INSIDE}: the indicator acts on the one piece it sits by, "
                    f"del(piece, letters) inside the charade; add no piece only to remove it")
+    if clue and (k := ana_apart(tree, ann, clue)):
+        out.append(f"{tag}: {k} {ANA_APART}: an indicator operates on what it touches; move it against the fodder "
+                   f"or name the words between as link words, definition or an op of the fodder")
+    if k := ana_ind_in_fodder(tree):
+        out.append(f"{tag}: {k} {ANA_IND_IN_FODDER}: the indicator is some other word of the clue, not letters the anagram eats")
     if k := container_inside_component(tree, answer):
         out.append(f"{tag}: {k} {CONTAINER_INSIDE}: the indicator acts on the one piece it sits by, "
                    f"ins(piece, letters) inside the charade, not ins over the whole charade")
@@ -507,6 +513,77 @@ def _span_of(node):
             spans.append((n["at"], n["at"] + len(n["words"])))
         spans += [(i["at"], i["at"] + len(i["text"])) for i in n.get("indicators") or [] if "at" in i]
     return (min(s for s, _ in spans), max(e for _, e in spans)) if spans else None
+
+
+ANA_APART = "anagram indicator is not next to its fodder: content words stand between them"
+ANA_IND_IN_FODDER = "anagram indicator overlaps a leaf of its own fodder"
+
+
+def ana_spans(tree):
+    """For the clue's whole anagram (the tree's root, op anagram): (fodder spans, nested-indicator spans, own
+    indicator spans, own indicator texts), each span (start, end) in the clue, read from the located tree. The fodder
+    is every leaf under the anagram, as separate pieces: a fodder split round its indicator ("A cut vein treated
+    with oil") is two pieces with the indicator between, not one hull that swallows it. Nested ops' indicators
+    (endlessly, mostly) are fodder material too. None when this is no whole anagram or a span is not located."""
+    if not isinstance(tree, dict) or tree.get("op") != "anagram" or tree.get("unchecked"):
+        return None
+    leaves, nested, own = [], [], []
+    for n in _walk(tree):
+        for i in n.get("indicators") or []:
+            if not isinstance(i, dict) or "at" not in i or not i.get("text"):
+                return None
+            (own if n is tree else nested).append((i["at"], i["at"] + len(i["text"]), i["text"]))
+        if n is not tree and "words" in n:
+            if "at" not in n:
+                return None
+            (leaves if "op" not in n else nested).append((n["at"], n["at"] + len(n["words"]), n["words"]))
+    if not leaves or not own:
+        return None
+    return leaves, nested, own
+
+
+def ana_apart(tree, ann, clue):
+    """The words between an anagram's indicator and its fodder that are no link word or definition word:
+    "'text': word, word"; "" when the indicator touches. The fodder is its pieces (ana_spans), so an indicator
+    between two pieces touches both, and "touches" is read against the nearest piece on either side: the words
+    joining one fodder piece to another ("associated with", "storing") are no business of the indicator (12-03
+    sample: 16 of 30 whole-chain hits were such joiners; what is left is the indicator's own gap).
+    Any one of the clue's indicators touching is enough."""
+    got = ana_spans(tree)
+    if not got or not clue:
+        return ""
+    leaves, nested, own = got
+    allowed = set(link_vocabulary())
+    for t in definitions.texts(ann or {}):
+        allowed |= set(words_of(t))
+    pieces = sorted(leaves + nested)
+    if max(e for _, e, _ in pieces + own) > len(clue):
+        return ""
+    best = None
+    for s, e, text in own:
+        right = [p for p in pieces if p[0] >= e]
+        left = [p for p in pieces if p[1] <= s]
+        gaps = ([clue[e:min(right)[0]]] if right else []) + ([clue[max(left, key=lambda p: p[1])[1]:s]] if left else [])
+        if any(p[0] < e and s < p[1] for p in pieces):
+            gaps.append("")         # sits on a piece: touching (anaIndInFodder reads that)
+        bad = [[w for w in words_of(g) if w not in allowed] for g in gaps]
+        if not bad or any(not b for b in bad):
+            return ""
+        near = min(bad, key=len)
+        if best is None or len(near) < len(best[1]):
+            best = (text, near)
+    return f"{best[0]!r}: {', '.join(best[1])}"
+
+
+def ana_ind_in_fodder(tree):
+    """The anagram indicator's text when it overlaps a leaf of the anagram's own fodder: its letters are being
+    shuffled, so it cannot also be the instruction. "" otherwise."""
+    got = ana_spans(tree)
+    if not got:
+        return ""
+    leaves, _, own = got
+    hit = [t for s, e, t in own if any(s < le and ls < e for ls, le, _ in leaves)]
+    return repr(hit[0]) if hit else ""
 
 
 def apart_indicators(tree, clue):

@@ -266,6 +266,7 @@ from validate_shape_warn import (
     redo_keep_words, redo_regressions, lesson_warnings, shape_warnings, TRANSFORMING_OPS, ADJACENT_OPS,
     WALKTHROUGH_GAP, INDICATOR_APART, _stem_match, _PHRASE_FILLER, _FIRST_WORDS, _LAST_WORDS,
     _mentions_phrase, walkthrough_gaps, _span_of, apart_indicators, follow_warnings,
+    ANA_APART, ANA_IND_IN_FODDER, ana_spans, ana_apart, ana_ind_in_fodder,
 )
 
 def validate_puzzle(puzzle, corpus=False):
@@ -822,13 +823,8 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             # reversalDirection stays authored-only: 25 of 2,087 published reversals fail it, readings the
             # setters' own wording allows (docs/STYLE_PROFILES.md 4.7).
             emit(style, "indicator.reversalDirection", errors, warnings, check_reversal_direction, tag, ann, e["direction"], errors)
-        # indicator.adjacent and indicator.outsideFodder stay authored-only. The 12-03 pass over published puzzles flagged
-        # 1,703 and 7,387 clues (not the ~24 the old calibration gave): a fodder split round its indicator
-        # ("A cut vein treated with oil") or cut by a deletion word ("endlessly") reads as a hit. Run on published
-        # clues only once the checks read split fodder (docs/STYLE_PROFILES.md 4.7).
-        if authored:
-            emit(style, "indicator.adjacent", errors, warnings, check_indicator_adjacency, tag, ann, clue, errors, warnings, authored)
-            emit(style, "indicator.outsideFodder", errors, warnings, check_indicator_outside_fodder, tag, ann, clue, errors)
+        # indicator.adjacent / indicator.outsideFodder are the shape rules anaApart / anaIndInFodder now (tree-based,
+        # validate_shape_warn.ana_apart): every puzzle, authored or published, counted by the ratchet (docs 4.7).
         # A link word is an equals sign. Measured on published Times only (a warning there, docs 4.7); other
         # published sources run no such check.
         if authored or series_of(puzzle) == "times":
@@ -1008,6 +1004,8 @@ BACKLOG_MARKERS = {
     "wordplay.anaLoneEdge": (ANA_LONE_EDGE,),
     "wordplay.anaLiteralEdge": (ANA_LITERAL_EDGE,),
     "wordplay.delWrapsCharade": (DEL_WRAPS_CHARADE,),
+    "wordplay.anaApart": (ANA_APART,),
+    "wordplay.anaIndInFodder": (ANA_IND_IN_FODDER,),
     "wordplay.ddMissesWordplay": (lesson_checks.DD_MISSES_WORDPLAY,),
     "spelling.unsaid": (lesson_checks.SPELLING_UNSAID,),
 }

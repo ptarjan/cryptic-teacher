@@ -294,9 +294,10 @@ check(f"every 'wordplayOnly outside era' row ({len(rows)}) is a puzzle whose pro
 check("link.vocabulary is a warning for Times, an error elsewhere (and for authored)",
       times("1990-01-01").level("link.vocabulary") == "warn" and times(None).level("link.vocabulary") == "warn"
       and S.of({"id": "azed-1"}).level("link.vocabulary") == "error" and S.of({"id": "authored-1"}).level("link.vocabulary") == "error")
-check("no source relaxes indicator.adjacent or indicator.outsideFodder",
+check("the anagram adjacency rules are shape rules no source relaxes",
       all(S.of({"id": f"{s}-1", "date": "2000-01-01", "preamble": "x"}).level(r) == "error"
-          for s in ("times", "azed", "genius", "listener", "mephisto", "cryptic", "telegraph") for r in ("indicator.adjacent", "indicator.outsideFodder")))
+          for s in ("times", "azed", "genius", "listener", "mephisto", "cryptic", "telegraph")
+          for r in ("shape.anaApart", "shape.anaIndInFodder")))
 
 
 def gate_run(pid, rule_fn, queued_reason=None, links=None):
@@ -319,11 +320,16 @@ def gate_run(pid, rule_fn, queued_reason=None, links=None):
     return [m for m in errs if "STUB" in m or "not a link word" in m], [m for m in warns if "STUB" in m or "not a link word" in m]
 
 
-for rule, chk in (("indicator.adjacent", "check_indicator_adjacency"), ("indicator.outsideFodder", "check_indicator_outside_fodder")):
-    e, w = gate_run("authored-7", chk)
-    check(f"{rule}: an authored clue that fails is an error", len(e) == 1 and not w)
-    e, w = gate_run("times-7", chk)
-    check(f"{rule}: a published clue is not checked (12-03: 1,703 / 7,387 hits on split fodder)", not e and not w)
+import validate_annotations as VA
+split = {"op": "anagram", "indicators": [{"text": "treated with", "at": 10}], "parts": [
+    {"words": "A cut vein", "at": 0}, {"words": "oil", "at": 23}]}
+clue = "A cut vein treated with oil"
+check("ana_apart: a fodder split round its indicator is touching", VA.ana_apart(split, {}, clue) == "")
+gap = {"op": "anagram", "indicators": [{"text": "mixed", "at": 0}], "parts": [{"words": "oil", "at": 17}]}
+check("ana_apart: a content word in the gap is a hit", "'mixed': lovely" in VA.ana_apart(gap, {}, "mixed lovely and oil"))
+inside = {"op": "anagram", "indicators": [{"text": "spin", "at": 8}], "parts": [{"words": "paid to spin", "at": 0}]}
+check("ana_ind_in_fodder: an indicator inside a leaf is a hit; one between two leaves is not",
+      VA.ana_ind_in_fodder(inside) != "" and VA.ana_ind_in_fodder(split) == "")
 
 e, w = gate_run("times-7", "check_link_words_are_equivalences", links=["lives on"])
 check("link.vocabulary: a published Times clue gets a warning", not e and len(w) == 1)
@@ -345,8 +351,6 @@ def under_authored_if(fn_name):
 
 
 check("reversalDirection stays authored-only (25 of 2,087 published reversals fail it)", under_authored_if("check_reversal_direction"))
-check("adjacency and outsideFodder stay authored-only until they read split fodder",
-      under_authored_if("check_indicator_adjacency") and under_authored_if("check_indicator_outside_fodder"))
 check("mephisto's letter-count exemption ends in April 2017; azed and listener keep it",
       S.of({"id": "mephisto-1", "date": "2010-01-01"}).level("enumeration.words") == "off"
       and S.of({"id": "mephisto-1", "date": "2017-05-07"}).level("enumeration.words") == "error"

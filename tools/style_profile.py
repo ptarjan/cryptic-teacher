@@ -40,7 +40,7 @@ LEVELS = tuple(_ORDER)
 #: The structural checks (answer matches the grid, quotes are in the clue, every clue is
 #: annotated, type names) are never here: a profile cannot relax them.
 RULES = frozenset("""
-definition.required indicator.required indicator.documented indicator.adjacent indicator.outsideFodder
+definition.required indicator.required indicator.documented
 indicator.straddle indicator.reversalDirection indicator.label
 anagram.fodderFromClue link.vocabulary link.clear link.notAnOrder coverage.allWordsClaimed
 enumeration.words andlit.flagged puzzle.cdefCap answer.doubted house.noTwoEndLetters
