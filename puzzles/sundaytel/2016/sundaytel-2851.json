@@ -1320,7 +1320,8 @@
      "indicators": [
       {
        "text": "about",
-       "note": "about means going around something else"
+       "at": 13,
+       "note": "about can mean surrounding, with letters on both sides"
       }
      ],
      "parts": [
@@ -1329,40 +1330,45 @@
        "indicators": [
         {
          "text": "Backed",
-         "note": "backed means turned to face the other way, so read the word right to left"
+         "at": 0,
+         "note": "backed means turned to face the other way, so the letters run from right to left"
         }
        ],
        "parts": [
         {
-         "op": "container",
-         "parts": [
-          {
-           "words": "party",
-           "gives": "DO",
-           "note": "a do is an informal party"
-          },
-          {
-           "words": "vote",
-           "gives": "X",
-           "note": "a cross marks a vote on a ballot paper"
-          }
-         ]
+         "words": "party",
+         "at": 7,
+         "gives": "DO",
+         "note": "a do is an informal word for a party"
         }
        ]
       },
       {
-       "words": "favouring",
-       "gives": "FOR",
-       "note": "being for something is favouring it"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "vote",
+         "at": 19,
+         "gives": "X",
+         "note": "X is the mark a voter puts on a ballot paper"
+        },
+        {
+         "words": "favouring",
+         "at": 24,
+         "gives": "FOR",
+         "note": "someone favouring a plan is for it"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A supported political party ran a poll that favoured a university.",
-     "definitionFit": "Oxford is the name of England's oldest university."
+     "surface": "Someone supported a political party over a vote that helped universities.",
+     "walkthrough": "The 'party' is a social one, not a political one. 'Backed' turns it round, and 'about' wraps it round everything else.",
+     "definitionFit": "A named example: this is England's oldest university."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "party"
     }

@@ -408,46 +408,31 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "What will appear in",
+       "at": 0,
+       "note": "what appears in some words is found among their letters, reading straight on"
+      }
+     ],
      "parts": [
       {
-       "op": "hidden",
-       "indicators": [
-        {
-         "text": "What will appear in",
-         "note": "what appears within a word is a run of letters already sitting inside it"
-        }
-       ],
-       "parts": [
-        {
-         "words": "spring",
-         "gives": "ING",
-         "note": "the closing three letters lie inside the word"
-        }
-       ]
-      },
-      {
-       "op": "hidden",
-       "parts": [
-        {
-         "words": "Answer",
-         "gives": "ANS",
-         "note": "ans. is the abbreviation for answer"
-        }
-       ]
+       "words": "spring? Answer",
+       "at": 20,
+       "note": "the run crosses the question mark between these two words"
       }
      ]
     },
     "explanation": {
-     "surface": "A gardening quiz: what comes up in spring? The answer is bulbs from Scotland.",
-     "walkthrough": "The question mark and 'Answer:' set up a quiz, but 'Answer' is just the abbreviation tacked on.",
-     "definitionFit": "Ingans is Scots dialect for onions, which are bulbs."
+     "surface": "A gardening quiz: the plants that come up in spring are Scottish bulbs.",
+     "walkthrough": "'What will appear in' points at the letters of 'spring? Answer', ignoring the punctuation between them.",
+     "definitionFit": "A Scots dialect word for onions, which are edible bulbs."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
-     "misdirectedWord": "Answer"
+     "misdirectedWord": "spring"
     }
    }
   },
