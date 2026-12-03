@@ -1,17 +1,17 @@
 # Solving a puzzle that has no published answers
 
-Prize puzzles appear without solutions for a week. Solve cold, then annotate this turn.
+No answers are published yet: solve cold, then annotate this turn.
 
 ## Input
 
     python3 tools/solve_packet.py <number>
 
-This prints every clue with its length and a crossing map, the only thing
-that can tell you an answer is wrong. A puzzle with no grid yet (clues alone, or a jigsaw) gets its
-own packet: follow its fill shape and instructions instead of entry ids.
+It prints the preamble, each clue with its length, and a crossing map, your only
+proof an answer is wrong. A puzzle with no grid yet gets its own packet: follow its
+fill shape instead of entry ids.
 
 A grid search runs only as `python3 tools/reconstruct_grid.py --lights … [--words …]`;
-never write your own search script or use multiprocessing.
+no search script of your own, no multiprocessing.
 
 ## Output
 
@@ -20,22 +20,18 @@ each entry id to its answer and its definition, verbatim from the clue:
 
     {"1-across": {"answer": "POPULAR FRONT", "definition": "Left-wing alliance"}, ...}
 
-A preamble saying each clue holds a one-word definition of its own entry but belongs as a
-whole to another word (a misplaced-definition special): the definition is that one word,
-wherever it stands in the clue, and the check does not hold it to an end.
+In a misplaced-definition special the definition is the one clue word defining its own
+entry, wherever it stands.
 
-Spaces, hyphens, apostrophes are stripped. Write it after every pass,
-the cold pass first: a run ending without it is thrown away. Give every entry an answer of the grid's length and its definition,
-adding `"guess": true` where unsure: the check refuses a fill with any entry
-missing or the wrong length, and nothing ships (azed-2144, -2578, tls-1616,
-listener-4's 3-letter HYA for 4 lights were refused for it). An entry that
-beats you gets your best fit to its crossings, marked as a guess.
+Spaces, hyphens, apostrophes are stripped. Write it after every pass, cold pass
+first: a run ending without it is thrown away. A fill missing an entry or with one
+of the wrong length is refused, so every entry gets an answer of the grid's length;
+one that beats you gets your best fit to its crossings, with `"guess": true`.
 Then run the check:
 
     python3 tools/apply_solution.py <number> --fill <path> --check-only
 
-It writes nothing. Fix what it reports and rerun it; nothing ships,
-hints included, until it passes.
+It writes nothing. Fix what it reports and rerun it; nothing ships until it passes.
 
 ## Then annotate
 
@@ -56,9 +52,8 @@ end with the confidence line below: no summary, no further pass.
 2. **Crossing pass.** Work the entries with the most letters crossed.
 3. **Last few.** When the crossings refuse a parse, the parse is wrong.
 
-The check misses two wrong answers sharing their crossing letter, and an
-answer fitting the letters with no wordplay: treat an answer you cannot parse
-as suspect. A half-parse counts as unparsed: each half of a double definition
+The check misses two wrong answers sharing a crossing letter, and an answer
+fitting letters without wordplay: an unparsed answer is suspect. A half-parse counts as unparsed: each half of a double definition
 must define the answer alone. Doubt matters most on unchecked cells.
 
 ## Confidence
@@ -72,7 +67,7 @@ CONFIDENT`:
 
 Never invent wordplay to promote a GUESS: your annotation states it with full
 authority. If you cannot pass the check honestly, annotate nothing more, name
-the entries that beat you, and take back what the check already wrote with
+the entries that beat you, and withdraw with
 `python3 tools/annotate_check.py <ID> --withdraw "<why>"`: the file is restored
-when the run ends and nothing ships. Never use git for this (you cannot).
+and nothing ships. No git.
 Waiting for the paper's key is a fine outcome.
