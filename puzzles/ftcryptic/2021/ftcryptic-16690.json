@@ -1211,31 +1211,46 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "Cut",
-       "at": 0,
-       "note": "each river name loses its last letter"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Cut",
+         "at": 0,
+         "note": "cut means trimmed, so a letter is taken off the end"
+        }
+       ],
        "parts": [
         {
          "words": "flowers",
          "at": 4,
          "gives": "DEE",
-         "note": "a flower is something that flows, a river, here the Dee"
+         "note": "the Dee is a river, something that flows"
         },
         {
-         "op": "container",
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "receiving",
+         "at": 43,
+         "note": "receiving something means taking it in, so the outer piece opens for it"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
          "indicators": [
           {
-           "text": "receiving",
-           "at": 43,
-           "note": "the second word takes the letter in"
+           "text": "Two of them",
+           "at": 13,
+           "note": "this says that the trimming is done twice, so a second word loses its end as well"
           }
          ],
          "parts": [
@@ -1243,31 +1258,30 @@
            "words": "the second",
            "at": 26,
            "gives": "NILE",
-           "note": "a second river, the Nile"
+           "note": "the other river, something that flows, is the Nile"
           },
           {
-           "words": "a",
-           "at": 53,
-           "gives": "A"
+           "gives": "E"
           }
          ]
+        },
+        {
+         "words": "a",
+         "at": 53,
+         "gives": "A"
         }
        ]
-      },
-      {
-       "gives": "EE"
       }
      ]
     },
     "explanation": {
-     "surface": "Trimming a bouquet, then turning someone down.",
-     "walkthrough": "Flowers are rivers: DEE and NILE are cut to DE and NIL, and the second takes in A to give NIAL.",
-     "definitionFit": "A refusal to accept or grant something."
+     "surface": "Two bouquets are sent, the second one following a romantic rebuff.",
+     "walkthrough": "'Flowers' are rivers, things that flow. 'Cut' trims the first, 'Two of them' extends the trim to the next, and 'receiving' puts A inside that one.",
+     "definitionFit": "Refusing a request or a claim is a form of rejection."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
      "misdirectedWord": "flowers"
     }
    }
