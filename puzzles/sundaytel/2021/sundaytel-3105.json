@@ -849,64 +849,58 @@
      "indicators": [
       {
        "text": "about",
-       "note": "about means surrounding, so the jumble goes around the next letters"
+       "at": 44,
+       "note": "about means surrounding, so one set of letters goes round another"
       }
      ],
      "parts": [
       {
-       "op": "charade",
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 30,
+         "note": "badly means in a poor or wrong way, so the letters are put out of order"
+        }
+       ],
        "parts": [
         {
-         "op": "anagram",
-         "indicators": [
-          {
-           "text": "badly",
-           "note": "badly means in a poor way, so the word is made into a jumble"
-          }
-         ],
-         "parts": [
-          {
-           "words": "taunted",
-           "note": "the letters to be rearranged"
-          }
-         ]
-        },
-        {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "initially",
-           "note": "initially means at the start, so the opening letters of the two words before it are kept"
-          }
-         ],
-         "parts": [
-          {
-           "words": "errand",
-           "note": "first letter"
-          }
-         ]
+         "words": "taunted",
+         "at": 36
         }
        ]
       },
       {
        "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 62,
+         "note": "initially means at the start, so first letters are taken"
+        }
+       ],
        "parts": [
         {
+         "words": "errand",
+         "at": 50
+        },
+        {
          "words": "boy",
-         "note": "first letter"
+         "at": 57
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A woman on her first appearance is cruelly mocked about a messenger boy.",
-     "definitionFit": "A debutante is a young woman making her formal entrance into society, her debut, so a first appearance."
+     "surface": "A young woman at her first appearance is cruelly mocked over an errand boy.",
+     "walkthrough": "'badly' rearranges TAUNTED around E and B, the first letters picked by 'initially'.",
+     "definitionFit": "A debutante is a young woman being introduced into society for the first time."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "badly"
+     "misdirectedWord": "errand"
     }
    }
   },

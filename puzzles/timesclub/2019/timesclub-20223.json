@@ -1588,69 +1588,64 @@
        "indicators": [
         {
          "text": "wearing",
-         "note": "something wearing a garment is inside it, so one piece sits within another"
+         "at": 10,
+         "note": "wearing means having on, so one set of letters is clothed by another"
         }
        ],
        "parts": [
         {
          "words": "frilly",
+         "at": 18,
          "gives": "LACY",
-         "note": "frilly trimming is lacy"
+         "note": "frilly means lacy, trimmed with lace"
         },
         {
          "words": "Personnel",
+         "at": 0,
          "gives": "HR",
-         "note": "HR, human resources, is the personnel department"
+         "note": "HR stands for human resources, the personnel department"
         }
        ]
       },
       {
-       "op": "container",
+       "words": "waterproof",
+       "at": 25,
+       "gives": "MAC",
+       "note": "a mac is a waterproof raincoat"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruined",
+         "at": 43,
+         "note": "ruined means wrecked, so the letters are rearranged"
+        }
+       ],
        "parts": [
         {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "waterproof",
-           "gives": "MAC",
-           "note": "a mac, or mackintosh, is a raincoat"
-          },
-          {
-           "op": "anagram",
-           "indicators": [
-            {
-             "text": "ruined",
-             "note": "ruined means wrecked, so the word's letters are jumbled into a new order"
-            }
-           ],
-           "parts": [
-            {
-             "words": "shirt",
-             "note": "the word's letters rearranged"
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "words": "one",
-         "gives": "I",
-         "note": "I is the Roman numeral for one"
+         "words": "shirt",
+         "at": 36
         }
        ]
+      },
+      {
+       "words": "one",
+       "at": 53,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
       }
      ]
     },
     "explanation": {
-     "surface": "A personnel officer in a frilly raincoat gets their shirt stained by a sweet wine.",
-     "walkthrough": "'Frilly waterproof' looks like one garment, but frilly and waterproof give separate pieces; Lachryma Christi is Latin for tears of Christ.",
-     "definitionFit": "Lachryma Christi is a wine from the slopes of Vesuvius near Naples, traditionally made in a sweet style."
+     "surface": "Staff dressed in frilly raincoats have a shirt spoiled by a sweet wine.",
+     "walkthrough": "'wearing' puts HR in LACY; 'ruined' rearranges SHIRT as HRIST. The wine's name means tears of Christ.",
+     "definitionFit": "A Neapolitan wine from the slopes of Vesuvius, often sweet, named 'tears of Christ'."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "joke": "absurd",
-     "misdirectedWord": "ruined"
+     "misdirectedWord": "Personnel"
     }
    }
   },

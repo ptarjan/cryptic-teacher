@@ -733,55 +733,38 @@
      }
     ],
     "wordplay": {
-     "op": "container",
+     "op": "move",
      "indicators": [
       {
        "text": "moving east",
-       "note": "east is rightwards in an across entry, so one letter shifts to a later slot in the word"
+       "at": 27,
+       "note": "in an across entry east is rightwards, so a letter moves further along"
       }
      ],
      "parts": [
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "words": "make-up",
-         "gives": "ROUGE",
-         "note": "rouge is red cosmetic powder for the cheeks"
-        },
-        {
-         "gives": "U"
-        }
-       ]
+       "words": "make-up",
+       "at": 9,
+       "gives": "ROUGE",
+       "note": "rouge is red cosmetic make-up"
       },
       {
-       "op": "homophone",
-       "spelt": "U",
-       "indicators": [
-        {
-         "text": "heard",
-         "note": "something heard is taken by its sound rather than its spelling"
-        }
-       ],
-       "parts": [
-        {
-         "words": "you",
-         "gives": "YOU",
-         "note": "the letter U is pronounced like the word you"
-        }
-       ]
+       "words": "you heard",
+       "at": 17,
+       "gives": "U",
+       "note": "the word you when spoken sounds like the letter U"
       }
      ]
     },
     "explanation": {
-     "surface": "A villain disguised in theatrical make-up, travelling eastward.",
-     "walkthrough": "Take the cosmetic and shift its U one place to the right, past the G; the U is the 'you heard' of the clue.",
-     "definitionFit": "A rogue is a dishonest or unprincipled person, which is the slang sense of crook."
+     "surface": "A villain is caught in make-up, you are told, heading east.",
+     "walkthrough": "'moving east' shifts the U of ROUGE one place right; 'you heard' names that U by sound.",
+     "definitionFit": "A rogue is a dishonest rascal, a cheat."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "east"
+     "misdirectedWord": "make-up"
     }
    }
   },

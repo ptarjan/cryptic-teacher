@@ -3018,30 +3018,20 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "van in",
-       "note": "the van is the front of an army, so the first letter"
-      }
-     ],
      "parts": [
       {
        "op": "first",
-       "unchecked": true,
-       "gives": "O",
        "indicators": [
         {
-         "text": "not quite",
-         "note": "not quite the whole word, so the last letter is dropped"
+         "text": "van",
+         "at": 7,
+         "note": "the van is the front of an army or procession, so it picks the first letter"
         }
        ],
        "parts": [
         {
-         "unchecked": true,
          "words": "Oldham",
-         "gives": "O",
-         "select": "first",
-         "note": "first letter of OLDHAM"
+         "at": 14
         }
        ]
       },
@@ -3050,17 +3040,26 @@
        "indicators": [
         {
          "text": "reversing",
-         "note": "the shortened word is read backwards"
+         "at": 43,
+         "note": "reversing means going backwards, so the letters it governs are read from right to left"
         }
        ],
        "parts": [
         {
          "op": "deletion",
+         "indicators": [
+          {
+           "text": "not quite",
+           "at": 22,
+           "note": "not quite means falling a little short, so the last letter is dropped"
+          }
+         ],
          "parts": [
           {
            "words": "succeeding",
+           "at": 32,
            "gives": "NEXT",
-           "note": "next = succeeding, following; not quite drops the T"
+           "note": "succeeding means coming after, following on: next"
           },
           {
            "gives": "T"
@@ -3072,14 +3071,13 @@
      ]
     },
     "explanation": {
-     "surface": "Someone drives a van in Oldham, reversing without quite managing.",
-     "walkthrough": "Steers looks like the verb for driving the van; it is the noun, young bullocks. Oldham is a town near Manchester.",
-     "definitionFit": "Steers are castrated male cattle, and oxen are cattle used for draught."
+     "surface": "A man in Oldham drives a van and steers it backwards, almost making it.",
+     "walkthrough": "'Steers' are bullocks, not the verb; the van is the front of an army, as in vanguard.",
+     "definitionFit": "Steers are young castrated bulls, and these draught cattle are their plural kin."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "joke": "pun",
+     "aptDefinition": false,
      "misdirectedWord": "Steers"
     }
    }
