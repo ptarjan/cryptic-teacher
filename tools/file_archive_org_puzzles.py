@@ -36892,6 +36892,20 @@ _COUNT_WITH_WORDS = re.compile(r"\((?:[^()\s]+\s+){3,}words?\)"
 _STRAY_MARK = re.compile(r"[\x00-\x08\x0b-\x1f]|across the columns", re.I)
 
 
+def shared_ends(a, b):
+    """Whether the words clues `a` and `b` share (INTERLEAVED_RUN or more) are only a tail both end on: a themed
+    puzzle's repeated phrase ("... for one on the 22", a setter's note), not a neighbour column's lines laid inside
+    a clue, which sit mid-clue or open it ("See A tennis court upsets ..." twice) or end one clue and not the other."""
+    tail = 0
+    while tail < min(len(a), len(b)) and a[-1 - tail] == b[-1 - tail]:
+        tail += 1
+    if tail < INTERLEAVED_RUN:
+        return False
+    run, rest_a, rest_b = INTERLEAVED_RUN, a[:len(a) - tail], b[:len(b) - tail]
+    ga = {tuple(rest_a[i:i + run]) for i in range(len(rest_a) - run + 1)}
+    return not ga & {tuple(rest_b[i:i + run]) for i in range(len(rest_b) - run + 1)}
+
+
 def interleaved_clues(texts):
     """{light: why} of the clues in `texts` ({light: clue text}) that hold another light's clue as a run of
     INTERLEAVED_RUN words or more, or a clue number embedded in their text (INTERLEAVED_CLUES: the lines of
@@ -36901,7 +36915,7 @@ def interleaved_clues(texts):
     out = {}
     for k, text in texts.items():
         for o in texts:
-            if o != k and toks[o] != toks[k] and grams[k] & grams[o]:
+            if o != k and toks[o] != toks[k] and grams[k] & grams[o] and not shared_ends(toks[k], toks[o]):
                 out[k] = f"holds a run of {INTERLEAVED_RUN} words or more of {o}'s clue"
                 break
         else:
