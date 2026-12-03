@@ -907,25 +907,50 @@
      }
     ],
     "wordplay": {
-     "op": "reverse",
-     "reading": "N O I S E",
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "after this",
+       "at": 18,
+       "note": "what comes after the entry is not part of it, so it has to be taken off the end"
+      }
+     ],
      "parts": [
       {
-       "words": "Injury writ large after this vox pop escalated",
-       "at": 0,
-       "note": "a lesion is an injury: write L for large after this word, then read it upwards and lesion appears; the words in between are the definition"
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "escalated",
+         "at": 37,
+         "note": "something escalated has gone up, so in a down entry the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Injury",
+         "at": 0,
+         "gives": "LESION",
+         "note": "a lesion is a wound or injury"
+        }
+       ]
+      },
+      {
+       "words": "writ large",
+       "at": 7,
+       "gives": "L",
+       "note": "large written in its short form, as on clothes labels, is L"
       }
      ]
     },
     "explanation": {
-     "surface": "A journalist's street interviews about an injury grew louder and louder.",
-     "walkthrough": "A reverse clue: answer plus L (large) turned up ('escalated' in a down entry) gives LESION.",
-     "definitionFit": "Vox pop is the voice of the people, and a voice is a sound, so a noise."
+     "surface": "Street interviews got out of hand and made a bad wound even worse.",
+     "walkthrough": "The clue is built backwards: the entry with 'large' written 'after this' is an injury 'escalated', or turned upwards. So turn LESION up to get NOISEL and remove the L.",
+     "definitionFit": "Vox pop is the voice of the people, taken here loosely as public clamour or sound."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
-     "misdirectedWord": "escalated"
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "large"
     }
    }
   },

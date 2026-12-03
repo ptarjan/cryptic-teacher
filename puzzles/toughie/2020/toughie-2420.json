@@ -1473,63 +1473,64 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "no",
-       "note": "'no' says something is absent, so that letter is taken out"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no",
+         "at": 11,
+         "note": "no means something is absent and has to be removed"
+        }
+       ],
        "parts": [
         {
          "words": "Honestly",
-         "gives": "TRU",
-         "note": "true as an adverb means honestly, as in 'speak true'; it loses its E"
+         "at": 1,
+         "gives": "TRUE",
+         "note": "true can be an adverb meaning honestly, as in 'speak true'"
         },
         {
          "words": "energy",
+         "at": 14,
          "gives": "E",
-         "note": "E is the symbol for energy; this is the letter removed"
-        },
-        {
-         "words": "is",
-         "note": "taken as written"
-        },
-        {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "start of",
-           "note": "the start of a word is its first letter, so only that is kept"
-          }
-         ],
-         "parts": [
-          {
-           "words": "matrimonial",
-           "note": "the first letter of the word"
-          }
-         ]
+         "note": "E is the physics symbol for energy"
         }
        ]
       },
       {
-       "gives": "E"
+       "words": "is",
+       "at": 22,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 25,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "matrimonial",
+         "at": 34
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A spouse's tired excuse about lacking energy is the opening line of a marital cliché.",
-     "walkthrough": "'Honestly' gives TRUE, used adverbially; dropping E leaves TRU.",
-     "definitionFit": "A truism is a statement so obviously correct that it is trite, which is what a platitude is."
+     "surface": "'I'm too tired, honestly' is the first of many married couple's clichés.",
+     "walkthrough": "The quotation marks only dress up the surface. 'No' takes the E from TRUE, and 'start of' picks the M.",
+     "definitionFit": "A statement so obviously correct that it is a cliché, which is what a platitude is."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "joke": "absurd",
-     "misdirectedWord": "energy"
+     "misdirectedWord": "start"
     }
    }
   },
