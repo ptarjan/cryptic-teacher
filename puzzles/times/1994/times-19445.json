@@ -1648,7 +1648,7 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Source of special egg",
+      "text": "Source of special egg in large quantity",
       "at": 0
      }
     ],
@@ -1656,9 +1656,20 @@
      "op": "charade",
      "parts": [
       {
-       "words": "special",
-       "at": 10,
-       "gives": "S"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Source of",
+         "at": 0,
+         "note": "the source of something is where it begins, so the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "special",
+         "at": 10
+        }
+       ]
       },
       {
        "op": "container",
@@ -1666,7 +1677,7 @@
         {
          "text": "in",
          "at": 22,
-         "note": "in puts the urging word inside the large quantity"
+         "note": "in means inside, so one part sits within another"
         }
        ],
        "parts": [
@@ -1674,26 +1685,27 @@
          "words": "large quantity",
          "at": 25,
          "gives": "TON",
-         "note": "tons, or a ton, is informal for a large quantity"
+         "note": "a ton is a large quantity"
         },
         {
          "words": "egg",
          "at": 18,
          "gives": "URGE",
-         "note": "to egg on is to urge"
+         "note": "to egg someone on is to urge them"
         }
        ]
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "Where an exceptional egg comes from, in bulk.",
-     "walkthrough": "The definition shares 'special' with the wordplay: the fish's roe is caviar, the special egg.",
-     "definitionFit": "The sturgeon is the fish whose roe is caviar, the prized luxury eggs."
+     "surface": "Somewhere supplies plenty of luxury eggs.",
+     "walkthrough": "The whole clue also describes the fish. 'Source of' picks an initial, 'in' marks the insertion, and 'egg' is a verb there.",
+     "definitionFit": "A description: it is the fish whose plentiful roe is eaten as caviar."
     },
     "features": {
-     "answerInScene": false,
-     "aptDefinition": true,
+     "answerInScene": true,
+     "aptDefinition": false,
      "misdirectedWord": "egg"
     }
    }

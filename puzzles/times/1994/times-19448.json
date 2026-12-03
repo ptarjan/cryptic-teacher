@@ -130,21 +130,28 @@
        "indicators": [
         {
          "text": "is dismissed",
-         "note": "a batsman who is dismissed leaves the field, so that letter leaves the word"
+         "at": 26,
+         "note": "dismissed means sent away, so a letter is taken out"
         }
        ],
        "parts": [
         {
          "words": "Why",
-         "note": "taken as written, before losing a letter"
+         "at": 0
         },
         {
          "op": "first",
+         "indicators": [
+          {
+           "text": "opener",
+           "at": 19,
+           "note": "an opener comes at the start, so the opening letter is wanted"
+          }
+         ],
          "parts": [
           {
-           "words": "Warwickshire's opener",
-           "gives": "WARWICKSHIREOPENER",
-           "note": "the opening letter of Warwickshire, removed"
+           "words": "Warwickshire",
+           "at": 4
           }
          ]
         }
@@ -152,36 +159,42 @@
       },
       {
        "words": "by",
+       "at": 39,
        "gives": "PER",
-       "note": "per means by, as in by the hour"
+       "note": "by, as in by the dozen, is per"
       },
       {
        "op": "reversal",
        "indicators": [
         {
          "text": "tossed up",
-         "note": "in a down clue, tossed up means the high ball is written bottom to top"
+         "at": 54,
+         "note": "in a down clue tossed up means sent up the column, so letters are read from bottom to top"
         }
        ],
        "parts": [
         {
-         "words": "a high ball",
-         "gives": "ALOB",
-         "note": "a lob is a ball hit or thrown high"
+         "words": "high ball",
+         "at": 44,
+         "gives": "LOB",
+         "note": "a lob is a ball sent high in the air"
         }
        ]
+      },
+      {
+       "words": "a",
+       "at": 67
       }
      ]
     },
     "explanation": {
-     "surface": "A cricket puzzle: why was the Warwickshire opening batsman out, caught off a lofted shot?",
-     "walkthrough": "Warwickshire is an English county cricket side; the opener is its first letter, not a batsman.",
-     "definitionFit": "A hyperbola is an open curve formed when a plane cuts a cone, one of the conic sections."
+     "surface": "How did a county cricketer get out to a looping delivery?",
+     "walkthrough": "'Opener' picks W, which 'is dismissed' from 'why' to leave HY. 'Tossed up' turns A LOB into BOLA. In cricket, an opener bats first, and Warwickshire is an English county side.",
+     "definitionFit": "An example: it is a geometric curve made by slicing a cone."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
      "misdirectedWord": "opener"
     }
    }
