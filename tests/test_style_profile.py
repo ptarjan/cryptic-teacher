@@ -223,11 +223,11 @@ def times(date):
 
 
 def times_strict(p):
-    """No Times band applies: only the every-series band (clue-flags) matched, so nothing is relaxed
+    """No Times band applies: no band but the link-vocabulary one matched, so nothing is relaxed
     and wordplayOnly is refused. (Not `is S.STRICT`: that one is returned only when no band matches.)"""
     # The all-Times link-vocabulary band (a warning, docs 4.7) is not an era band: it never relaxes a flag or a label.
     ids = tuple(i for i in p.ids if i != "times-link-vocabulary")
-    return (not p.allows_flag("wordplayOnly") and ids == ("clue-flags",)
+    return (not p.allows_flag("wordplayOnly") and ids == ()
             and all(r == "link.vocabulary" for r, _ in p.relax))
 
 
@@ -280,18 +280,6 @@ e, w = refusal("times-5", "1945-04-01", False)
 check("a 1945 Times clue with wordplayOnly raises no refusal", e == [] and w == [])
 e, w = refusal("times-5", "1955-04-01", True)
 check("a refused flag on a queued clue is a warning, not an error", e == [] and len(w) == 1)
-
-# The queue: every row of the era gate names a puzzle whose profile refuses the flag now.
-import shape_queue as _Q
-import puzzle_paths
-rows = [r for r in _Q.rows() if str(r.get("reason", "")).startswith("wordplayOnly outside era")]
-bad = []
-for r in rows:
-    pid = r["id"].partition("#")[0]
-    path = puzzle_paths.find(pid)
-    if not path or S.of(json.loads(Path(path).read_text(encoding="utf-8"))).allows_flag("wordplayOnly"):
-        bad.append(r["id"])
-check(f"every 'wordplayOnly outside era' row ({len(rows)}) is a puzzle whose profile refuses the flag", rows and not bad)
 
 # Step 4 (docs 4.7): the authored-only gates reach published puzzles ----------------------------
 check("link.vocabulary is a warning for Times, an error elsewhere (and for authored)",

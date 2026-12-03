@@ -2263,8 +2263,16 @@ def _summary(item):
         puzzle = read_puzzle_view(path)
     else:
         import annotation
-        raw = subprocess.run(["git", "cat-file", "blob", blob], cwd=Path(__file__).resolve().parent,
-                             capture_output=True, check=True).stdout
+        # A lazy fetch of the blob from the remote: one dropped connection is not a finding.
+        for attempt in range(4):
+            got = subprocess.run(["git", "cat-file", "blob", blob], cwd=Path(__file__).resolve().parent,
+                                 capture_output=True)
+            if got.returncode == 0:
+                break
+            time.sleep(2 * (attempt + 1))
+        else:
+            raise SystemExit(f"{path}: git cat-file blob {blob} failed: {got.stderr.decode(errors='replace').strip()}")
+        raw = got.stdout
         puzzle = annotation.view_puzzle(json.loads(raw))
     pid = puzzle["id"]
     return (pid, content_hash(puzzle), clue_keys(puzzle),
