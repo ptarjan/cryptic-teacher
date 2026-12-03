@@ -63,9 +63,8 @@ def took(what, since):
     print(f"og_list: {what} by {time.monotonic() - since:.1f}s", file=sys.stderr, flush=True)
 
 
-def main(argv):
-    started = time.monotonic()
-    limit = int(argv[0])
+def _wanted():
+    """(salt, by_id, wanted): the puzzles whose card row is asked for."""
     salt = make_og_card._salt().hexdigest()
     files = puzzle_paths.puzzle_files()
     by_id = {f.stem: f for f in files}
@@ -73,8 +72,38 @@ def main(argv):
     ours = sorted(f.stem for f, has in zip(files, marks) if has)
     taken = set(ours)
     wanted = ours + [b for b in make_og_card.blog_card_ids() if b not in taken and b in by_id]
-    rows = row_cache.cached_map("og_list", card_row, [by_id[p] for p in wanted],
+    return salt, by_id, wanted
+
+
+def _card_rows(ids, by_id, salt):
+    return row_cache.cached_map("og_list", card_row, [by_id[p] for p in ids],
                                 salt=salt, deps=blog_deps)
+
+
+def warm(i, n):
+    """Make the card rows of every n-th wanted puzzle (offset i), and nothing
+    else. A cold row cache (an edit to code a card row reaches, such as
+    annotation.view, which annotate commits touch daily) makes all ~68k rows,
+    ~430-580s of one step (run 47003565229: 564s of 570), which one step's
+    budget cannot hold. The deploy runs `--warm i/n` as n steps first, each
+    storing its rows as it ends, so the list step after them finds every row.
+    Same keys as main() asks for, so the rows are the ones it reuses."""
+    started = time.monotonic()
+    salt, by_id, wanted = _wanted()
+    mine = wanted[i::n]
+    _card_rows(mine, by_id, salt)
+    took(f"warmed {len(mine)} of {len(wanted)} card row(s), slice {i}/{n}", started)
+
+
+def main(argv):
+    started = time.monotonic()
+    if argv and argv[0] == "--warm":
+        i, n = map(int, argv[1].split("/"))
+        warm(i, n)
+        return 0
+    limit = int(argv[0])
+    salt, by_id, wanted = _wanted()
+    rows = _card_rows(wanted, by_id, salt)
     keys = {p: key for p, (ok, key) in zip(wanted, rows) if ok}
     eligible = [p for p in wanted if p in keys]
     make_og_card.eligible = lambda: eligible
