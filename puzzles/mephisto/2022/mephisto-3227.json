@@ -928,42 +928,45 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "but only one left",
-       "note": "only one of a doubled letter is to remain, so its twin is dropped"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "loaned",
-         "gives": "LENT",
-         "note": "past tense of lend"
-        },
-        {
-         "words": "difficulty",
-         "gives": "ILL",
-         "note": "with ill, meaning with difficulty, as in 'could ill afford'"
-        }
-       ]
+       "words": "loaned",
+       "at": 7,
+       "gives": "LENT",
+       "note": "lent means gave as a loan"
       },
       {
-       "gives": "L"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but only one left",
+         "at": 30,
+         "note": "left is L, and only one of them may stay where there were two, so the spare goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "with difficulty",
+         "at": 14,
+         "gives": "ILL",
+         "note": "ill as an adverb means with difficulty, as in 'can ill afford'"
+        },
+        {
+         "gives": "L"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A yearly payment was lent reluctantly, and just one person is left.",
-     "walkthrough": "L is the abbreviation for left, so 'only one left' means keep a single L.",
-     "definitionFit": "The lentil is an annual plant of the pea family, grown for its seeds."
+     "surface": "Yearbooks were reluctantly lent out until a single copy remained.",
+     "walkthrough": "'but only one' cuts the double L of ILL to a single L, leaving IL.",
+     "definitionFit": "This pulse grows on a plant that lives for a single year, so it is an example of an annual."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "Annual"
     }
    }

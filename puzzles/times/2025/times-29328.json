@@ -1793,36 +1793,41 @@
      "indicators": [
       {
        "text": "repelled",
-       "note": "pushed back, so the whole reads backwards"
+       "at": 36,
+       "note": "repelled means driven back, so letters run in the opposite direction"
       }
      ],
      "parts": [
       {
        "op": "charade",
-       "indicators": [
-        {
-         "text": "with extra heart",
-         "note": "an extra heart means one more copy of the middle letter of the French article, slipped in beside its own centre"
-        }
-       ],
        "parts": [
         {
          "words": "One",
+         "at": 0,
          "gives": "I",
-         "note": "I = one"
+         "note": "I is the Roman numeral for one"
         },
         {
-         "op": "container",
+         "op": "substitution",
+         "indicators": [
+          {
+           "text": "with extra heart",
+           "at": 19,
+           "note": "the heart is the middle letter, and an extra one means it appears twice"
+          }
+         ],
          "parts": [
           {
            "words": "French article",
+           "at": 4,
            "gives": "UNE",
-           "note": "une = a, in French"
+           "note": "une is the French for 'a', in the feminine"
           },
           {
-           "words": "extra heart",
-           "gives": "N",
-           "note": "a second copy of UNE's middle letter"
+           "gives": "N"
+          },
+          {
+           "gives": "NN"
           }
          ]
         }
@@ -1831,14 +1836,14 @@
      ]
     },
     "explanation": {
-     "surface": "A Frenchman given a new heart shrugs off his boredom.",
-     "walkthrough": "IUNNE read backwards. ENNUI is itself a French word, which fits the surface.",
-     "definitionFit": "A French loanword English uses as a plain synonym for weary dissatisfaction."
+     "surface": "A piece of French journalism written with more feeling kept tedium away.",
+     "walkthrough": "'with extra heart' doubles the middle N to make UNNE, and 'repelled' then turns IUNNE round.",
+     "definitionFit": "This is a French borrowing for listless weariness, a synonym of boredom."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "heart"
+     "misdirectedWord": "article"
     }
    }
   },

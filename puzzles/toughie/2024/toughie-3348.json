@@ -48,7 +48,7 @@
       {
        "text": "hosting",
        "at": 25,
-       "note": "a host holds guests, so the beer word holds the gathered initials inside it"
+       "note": "a host has guests inside, so letters are taken in"
       }
      ],
      "parts": [
@@ -59,43 +59,39 @@
        "note": "ale is a type of beer"
       },
       {
-       "op": "charade",
+       "op": "first",
+       "indicators": [
+        {
+         "text": "heads of",
+         "at": 33,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
        "parts": [
         {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "heads of",
-           "at": 33,
-           "note": "the heads of words are their first letters, here of Stella, Artois and Carlsberg"
-          }
-         ],
-         "parts": [
-          {
-           "words": "Stella Artois",
-           "at": 42,
-           "note": "the first letters of Stella and Artois"
-          }
-         ]
+         "words": "Stella",
+         "at": 42
+        },
+        {
+         "words": "Artois",
+         "at": 49
         },
         {
          "words": "Carlsberg",
-         "at": 60,
-         "gives": "C",
-         "note": "C is the head of Carlsberg too, the 'heads of' instruction covering this brand as well"
+         "at": 60
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A beer drinker's note that Kronenbourg's homeland plays host to two rival lager brands.",
-     "walkthrough": "'heads of' applies to all three brand words, Stella, Artois and Carlsberg; 'and' simply links them.",
-     "definitionFit": "Kronenbourg is brewed near Strasbourg, the chief city of the French region of Alsace."
+     "surface": "The brewery behind one lager entertains the bosses of two rival brands.",
+     "walkthrough": "Kronenbourg wants to be read with 'beer' as one brand, but the definition stops between them. 'heads of' covers all three names that follow, and 'hosting' takes in the result.",
+     "definitionFit": "The Kronenbourg brewery comes from this region of eastern France, around Strasbourg."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
+     "answerInScene": false,
+     "aptDefinition": false,
      "misdirectedWord": "heads"
     }
    }
