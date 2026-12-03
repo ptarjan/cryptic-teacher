@@ -733,60 +733,47 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shot",
+       "at": 22,
+       "note": "shot means ruined or wrecked, so the letters are scattered"
+      }
+     ],
      "parts": [
       {
-       "op": "anagram",
+       "op": "deletion",
        "indicators": [
         {
-         "text": "shot",
-         "note": "shot means wrecked or ruined, so the letters lose their order"
+         "text": "gone",
+         "at": 34,
+         "note": "gone means departed, so these letters leave the word"
         }
        ],
        "parts": [
         {
-         "op": "deletion",
-         "indicators": [
-          {
-           "text": "gone",
-           "note": "gone means those letters have departed from the word"
-          }
-         ],
-         "parts": [
-          {
-           "words": "Paraguayan",
-           "note": "taken as written"
-          },
-          {
-           "gives": "AYA"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "op": "deletion",
-       "parts": [
-        {
-         "words": "alas",
-         "gives": "AY",
-         "note": "ay is an old exclamation of grief, alas"
+         "words": "Paraguayan",
+         "at": 11
         },
         {
-         "gives": "Y"
+         "words": "alas",
+         "at": 29,
+         "gives": "AY",
+         "note": "ay is an old cry of grief, meaning alas"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A Paraguayan bird has been shot, and sadly it is dead.",
-     "walkthrough": "Local ties the definition to the surface: the bird lives in South America, including Paraguay.",
-     "definitionFit": "The arapunga is a South American bellbird, so it is local to Paraguay."
+     "surface": "A South American has fired at a native bird, and sadly it has died.",
+     "walkthrough": "'gone' removes AY from PARAGUAYAN, and 'shot' rearranges the remaining PARAGUAN.",
+     "definitionFit": "The arapunga is the bellbird of New Zealand, local there."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
+     "answerInScene": false,
+     "aptDefinition": false,
      "misdirectedWord": "shot"
     }
    }
