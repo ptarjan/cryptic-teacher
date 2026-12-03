@@ -317,11 +317,19 @@ def gated():
 
 
 #: Rules the validator still computes as warnings but that queue no redo and count nowhere in
-#: the ratchet (round 20: the judges passed most of their flags as fine).
-WARN_ONLY = ("unindicatedBare", "bareInitial", "indFolded", "inDefinition", "charadeOrder", "cutInLeaf", "nonWordOperand",
-             "selectPhraseInLeaf",  # r27: 26 of 40 judged hits fine
-             # 10-20 redo audit: the model left 95-100% of these clues unchanged (107/32/30 sampled)
-             "deletionInside", "deletionScope", "bareInCharade")
+#: the ratchet. Their basis was once judge sampling (round 20), not convention. 12-03 re-measure, 30 random
+#: current hits per rule from modern papers (1990+, not Azed/Genius; tools/queue_debt.py sample, seed 1),
+#: read clue and tree by hand: the share that are real faults of the annotation:
+#:   unindicatedBare ~90%, inDefinition ~85%, deletionInside ~80%, bareInitial 70%  -> promoted to counted
+#:     errors (not here any more): queued for redo, allowances seeded from the survey's count;
+#:   deletionScope ~40% (both-ends "both curtailed" cuts are fine; single "endlessly" over two pieces and
+#:     unchecked leaves are not), charadeOrder ~30% (most flips have a joiner: after, on, to, with),
+#:     cutInLeaf ~27% (half of score, cut of beef are synonyms), indFolded ~20% (two-letter synonym phrases
+#:     like "version of Bible" AV), bareInCharade ~20% (the repeated copy under a doubling op), nonWordOperand
+#:     ~20% (sound-alike and deletion sources are written as strings), selectPhraseInLeaf ~10% (mid-month,
+#:     central region are synonyms)  -> stay warning-only.
+WARN_ONLY = ("indFolded", "charadeOrder", "cutInLeaf", "nonWordOperand", "selectPhraseInLeaf",
+             "deletionScope", "bareInCharade")
 
 def exempt(pid):
     """True for a puzzle id (azed-2482, genius-100) of a source whose conventions the shape rules do not
@@ -353,7 +361,9 @@ def shape_finding(name):
     return not name.startswith("unchecked")
 
 
-WHY = {"anaSynonym": "a synonym is scrambled inside an anagram: only the clue's own words are "
+WHY = {"noIndicator": "noIndicator debt: an op has no indicator word (docs/STYLE_PROFILES.md 2.3: a model gap, "
+                      "not the setter's): name the indicator the clue gives it, or parse the clue another way",
+       "anaSynonym": "a synonym is scrambled inside an anagram: only the clue's own words are "
                      "the fodder, the synonym joins the result in a charade",
        "nestedContainer": "a container holds another container as its holder: join the pieces "
                           "going into one holder as a charade, or nest the other way round",
@@ -482,6 +492,11 @@ WHY = {"anaSynonym": "a synonym is scrambled inside an anagram: only the clue's 
                       "the cut is an op (del, first, last) with its indicator, not part of the leaf"}
 
 
+#: The rules whose allowances were once only a count (the redo gate did not hold a redo to them).
+DEBT_RULES = ("noIndicator", "singleLeaf", "paddingLeaf", "repeatedSelection", "spanOverlap",
+              "charadeInCharade", "cdefRepeat", "arity")
+
+
 def _validator_rules():
     """{reason class: fn(tree, ann, clue) -> truthy when it fires}: the
     tools/validate_annotations.py rules a row's reason can name. The shape_suspects
@@ -556,6 +571,16 @@ def _validator_rules():
             "delWrapsCharade": lambda t, a, c: V.del_wraps_charade(t, c),
             "movedLetter": lambda t, a, c: V.moved_letters(t),
             "indInLeaf": lambda t, a, c: V.ind_in_leaf(t, c),
+            # The grandfathered allowances on modern papers (tools/queue_debt.py): each was a ratchet
+            # count only, so a redo could keep the fault. Gated now, so a redo has to clear it.
+            "noIndicator": lambda t, a, c: V.unindicated_ops(t, a),
+            "singleLeaf": lambda t, a, c: V.single_leaf(t),
+            "paddingLeaf": lambda t, a, c: V.padding_leaves(t),
+            "repeatedSelection": lambda t, a, c: V.repeated_selections(t),
+            "spanOverlap": lambda t, a, c: V.span_overlaps(t),
+            "charadeInCharade": lambda t, a, c: V.charade_in_charade(t),
+            "cdefRepeat": lambda t, a, c: V.cdef_repeats(t),
+            "arity": lambda t, a, c: V.bad_arity(t),
             # A step taken as filed that the validator could not verify:
             # fires while any node of the tree still carries the flag.
             # (steps V.step_verified computes from their leaf do not count: fix round 4)

@@ -708,8 +708,9 @@ check("each on its own op is not", 0, v.traded_indicators(
 ADORE = {"op": "reversal", "indicators": [{"text": "masks"}], "parts": [{"op": "hidden", "indicators": [{"text": "up"}], "parts": [
     lf("superhero darning", "ERODA")]}]}
 check("a hidden word on a reversal's word with an unknown reversal word is counted (ADORE)", 1, v.traded_indicators(ADORE))
-check("round 21: unindicatedBare is a warning, not a gated or ratcheted rule", (False, False),
-      ("unindicatedBare" in shape_queue.gated(), "wordplay.unindicatedBare" in v.BACKLOG_MARKERS))
+check("12-03: unindicatedBare, bareInitial, inDefinition, deletionInside are gated and ratcheted (sampled 70-90% real)", (True, True),
+      (all(r in shape_queue.gated() for r in ("unindicatedBare", "bareInitial", "inDefinition", "deletionInside")),
+       all(f"wordplay.{r}" in v.BACKLOG_MARKERS for r in ("unindicatedBare", "bareInitial", "inDefinition", "deletionInside"))))
 check("round 21: azed and genius are exempt, times is not", (True, True, False),
       (shape_queue.exempt("azed-1734"), shape_queue.exempt("genius-100"), shape_queue.exempt("times-1")))
 # round 22: charadeOrder (DODGE), reversalSplit (DEGAS), cutInLeaf (IDEA)
@@ -742,7 +743,7 @@ check("a leaf opening with a link word that the rest alone gives is counted (SWA
 check("round 25: nonWordOperand is a warning only, the rest are gated", (True, False),
       ("nonWordOperand" in shape_queue.WARN_ONLY, "nonWordOperand" in shape_queue.gated()))
 check("a warning-only rule never fails a puzzle, whatever its allowance", ([], True),
-      (v.backlog_errors("x-1", [v.BARE_INITIAL, v.IND_FOLDED], {"wordplay.bareInitial": {}, "wordplay.indFolded": {}}),
+      (v.backlog_errors("x-1", [v.IND_FOLDED, v.CHARADE_ORDER], {"wordplay.indFolded": {}}),
        bool(v.backlog_errors("x-1", [v.SINGLE_LEAF], {"wordplay.singleLeaf": {}}))))
 _lead = {"number": 22, "direction": "across", "solution": "INSO", "group": ["22-across", "5-down"],
          "clue": {"text": "x", "enumeration": "2,2,3,2"}}

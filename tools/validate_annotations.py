@@ -854,6 +854,7 @@ BACKLOG_MARKERS = {
     "wordplay.arity": (STORED_ARITY,),
     "wordplay.spanOverlap": (SPAN_OVERLAP,),
     "wordplay.inDefinition": (IN_DEFINITION,),
+    "wordplay.unindicatedBare": (UNINDICATED_BARE,),
     "wordplay.indFolded": (IND_FOLDED,),
     "wordplay.bareInitial": (BARE_INITIAL,),
     "wordplay.leafFold": (LEAF_FOLD,),

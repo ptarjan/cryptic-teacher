@@ -187,8 +187,8 @@ filed, and the expression cannot write one. The tree, in brief:
   Round 35 (from the r34 false negatives; r34 is a tuning set): `wordplay.repeatInLeaf` (a leaf holds twice, double or again and gives a doubled string), `wordplay.halfInLeaf` (a leaf holds half and gives half of another of its words), `wordplay.selectIndEndsLeaf` (a first/last/outer op's letter-less leaf ends with the op's own indicator) and `wordplay.beheadInLeaf` (a leaf holds a losing-head or without-its-tail phrase and gives the letters left).
   selectPhraseInLeaf (a leaf opens with a selection phrase such as borders of and gives fewer letters than its other words) is a warning only: 65% of its judged hits were fine.
   `nonWordOperand` (a deletion, substitution or homophone acting on a leaf that is no word) is a warning only: 75% of its judged hits were fine.
-  Round 21: wordplay.unindicatedBare, wordplay.bareInitial, wordplay.indFolded and wordplay.inDefinition
-  are warnings only (`shape_queue.WARN_ONLY`): no redo is queued and the ratchet no longer counts them; and no
+  Round 21 made wordplay.unindicatedBare, wordplay.bareInitial, wordplay.indFolded and wordplay.inDefinition
+  warnings only; 12-03 re-measure (30 hits each, by hand): unindicatedBare, inDefinition, deletionInside and bareInitial (70-90% real faults) are counted and queued again (tools/queue_debt.py); indFolded, charadeOrder, cutInLeaf, nonWordOperand, selectPhraseInLeaf, deletionScope, bareInCharade (10-40%) stay `shape_queue.WARN_ONLY`; and no
   wordplay shape rule queues or counts for Azed or Genius puzzles (band `azed-genius-shape` in `tools/data/style_profiles.json`, read by `shape_queue.exempt`). Also round 21: `wordplay.anagramSynonym` counts a two-letter stand-in (ER for Brenda, EG for say) scrambled in an anagram, not only three letters and up.
   Round 15 narrowed four of them (a bare op is signed by a neighbour's apostrophe, a replace word or its
   own "second"; initials after a "primarily" pick; a reverse reading that anagrams clue words; a leaf

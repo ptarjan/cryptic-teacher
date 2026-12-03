@@ -57,13 +57,20 @@ import validate_annotations as V
 RULE_OF_FIELD = {"wordplay.anagramCharade": "anaCharade", "wordplay.anagramSynonym": "anaSynonym"}
 
 
+#: Fields the redo gate knows (shape_queue.DEBT_RULES) but the deploy's drift step must not raise: a puzzle
+#: past its allowance in one is a real failure, queued only by tools/queue_debt.py.
+NEVER_RAISED = tuple(f"wordplay.{r}" for r in Q.DEBT_RULES)
+
+
 def rule_fields():
-    """{backlog field: the rule name a queue row's reason uses} for the fields the redo gate knows."""
+    """{backlog field: the rule name a queue row's reason uses} for the fields the redo gate knows
+    and the deploy may raise (not NEVER_RAISED)."""
     rules = Q._validator_rules()
     out = {}
     for field in V.BACKLOG_MARKERS:
         rule = RULE_OF_FIELD.get(field, field.removeprefix("wordplay."))
-        if field.startswith("wordplay.") and rule in rules and rule != "unchecked_step" and rule not in Q.WARN_ONLY:
+        if field.startswith("wordplay.") and rule in rules and rule != "unchecked_step" and rule not in Q.WARN_ONLY \
+                and field not in NEVER_RAISED:
             out[field] = rule
     return out
 
