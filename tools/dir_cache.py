@@ -43,7 +43,7 @@ def _thread_key():
         with _THREADS_LOCK:
             live = {t.ident for t in threading.enumerate()} | {me}
             for k in list(_READ):
-                if k[2] not in live:
+                if k[2] is not None and k[2] not in live:
                     _READ.pop(k, None)
             _THREADS.intersection_update(live)
             _THREADS.add(me)
@@ -135,16 +135,34 @@ def drop_thread():
             _READ.pop(k, None)
 
 
-def appended(ledger, start, fold, keep=None):
+#: Serialises the folds of `shared` accs (appended).
+_SHARED_LOCK = threading.RLock()
+
+
+def shared_on():
+    return os.environ.get("CT_SHARED_FOLDS", "1") not in ("", "0")
+
+
+def appended(ledger, start, fold, keep=None, shared=False):
     """fold(acc, line) over each whole line of `ledger` (bytes, no newline)
     into acc = start(), carried from the last call with this `fold` so only
     the lines appended since are folded. A missing ledger is start().
     The acc is this thread's own (keyed by thread), so a caller may iterate
-    it while another thread's call folds into its own. `keep`: a dir where
+    it while another thread's call folds into its own. `shared` (a fold that
+    only replaces keys of a flat dict, read by callers that change none): one acc for
+    every thread, so the brief pool's threads hold one copy of a ~100 MB fold, not one each; lines
+    appended are folded into a shallow copy that replaces it, so a caller iterating the
+    acc it was given sees no change (CT_SHARED_FOLDS=0: per thread). `keep`: a dir where
     the folded acc is also kept between processes (a fresh process starts
     from it and folds only what was appended since; written again once it
     trails the ledger by KEEP_EVERY bytes): the acc must pickle."""
-    k = (os.fspath(ledger), fold, _thread_key())
+    if shared and shared_on():
+        with _SHARED_LOCK:
+            return _appended(ledger, start, fold, keep, (os.fspath(ledger), fold, None), True)
+    return _appended(ledger, start, fold, keep, (os.fspath(ledger), fold, _thread_key()), False)
+
+
+def _appended(ledger, start, fold, keep, k, copy):
     try:
         sst = os.stat(ledger)
     except FileNotFoundError:
@@ -170,6 +188,8 @@ def appended(ledger, start, fold, keep=None):
             _KEPT[k] = done
         fh.seek(done)
         data = fh.read()
+        if copy and acc is not None and data:
+            acc = dict(acc)  # readers of the acc given before keep theirs, unchanged
     end = data.rfind(b"\n") + 1
     for line in data[:end].split(b"\n"):
         if line.strip():

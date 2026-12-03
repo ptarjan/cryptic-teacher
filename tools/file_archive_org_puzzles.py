@@ -23444,7 +23444,7 @@ def _planned_known(ledger):
     whose dict is this thread's own: the planner thread and the queue's main
     thread, via sister_solutions, both read it)."""
     keep = _fold_keep()
-    return dir_cache.appended(ledger, dict, _fold_known, keep=keep)
+    return dir_cache.appended(ledger, dict, _fold_known, keep=keep, shared=True)
 
 
 #: Where plan()'s fold of a sister ledger is kept between processes (a unit's sister_solutions would else
@@ -23476,7 +23476,7 @@ def _standing(ledger):
     by scan_stands and brief(), which read its rows and change none."""
     # Kept between processes like plan()'s fold (same fold of the same lines, so the same kept file):
     # a fresh process (each unit, the plan child) would else parse the whole ~283 MB ledger first.
-    return dir_cache.appended(ledger, dict, _fold_standing, keep=_fold_keep())
+    return dir_cache.appended(ledger, dict, _fold_standing, keep=_fold_keep(), shared=True)
 
 
 def scan_stands(paper, rel, cache=CACHE, rows=None, keys=None, host=False):
