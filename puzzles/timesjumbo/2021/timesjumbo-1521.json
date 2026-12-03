@@ -3047,53 +3047,57 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "endlessly",
-       "note": "without its end, the name loses its final letter"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "foolish person",
-         "gives": "TIT",
-         "note": "tit is British slang for a fool"
-        },
-        {
-         "words": "time",
-         "gives": "T",
-         "note": "standard abbreviation"
-        },
-        {
-         "words": "a hindrance",
-         "gives": "LET",
-         "note": "a let is an obstruction, as in 'without let or hindrance'"
-        },
-        {
-         "words": "ex-PM",
-         "gives": "ATTLEE",
-         "note": "Clement Attlee was UK prime minister from 1945 to 1951"
-        }
-       ]
+       "words": "foolish person",
+       "at": 10,
+       "gives": "TIT",
+       "note": "tit is British slang for a foolish person"
       },
       {
-       "gives": "E"
+       "words": "time",
+       "at": 30,
+       "gives": "T"
+      },
+      {
+       "words": "a hindrance",
+       "at": 35,
+       "gives": "LET",
+       "note": "a let is an obstruction, as in 'without let or hindrance'"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 55,
+         "note": "endlessly means without an end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ex-PM",
+         "at": 49,
+         "gives": "ATTLEE",
+         "note": "Clement Attlee was British prime minister from 1945 to 1951"
+        },
+        {
+         "gives": "E"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "An idiot who talks too much, compared to a former prime minister who droned on.",
-     "walkthrough": "Let means hindrance in old legal phrasing and survives in tennis. Attlee was a post-war British prime minister.",
-     "definitionFit": "Tittle-tattle is idle gossip and trivial talk, a form of chat."
+     "surface": "A fool who bores everyone, and a former prime minister who never stops talking.",
+     "walkthrough": "'endlessly going on' reads as talking without stopping, but 'endlessly' trims Attlee, the post-war British prime minister, to ATTLE.",
+     "definitionFit": "Both words mean idle talk or gossip."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "hindrance"
+     "misdirectedWord": "endlessly"
     }
    }
   },

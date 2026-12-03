@@ -1568,50 +1568,34 @@
      "indicators": [
       {
        "text": "sent back",
-       "note": "things sent back travel the other way, so the string is read in reverse"
+       "at": 31,
+       "note": "sent back means returned, so the letters are read from right to left"
       }
      ],
      "parts": [
       {
-       "op": "charade",
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "from",
+         "at": 9,
+         "note": "from shows that the letters are taken out of the words beside it"
+        }
+       ],
        "parts": [
         {
-         "op": "hidden",
-         "indicators": [
-          {
-           "text": "from",
-           "note": "letters taken from a word are lifted out of it, here its tail end"
-          }
-         ],
-         "parts": [
-          {
-           "words": "Milan",
-           "gives": "LAN",
-           "note": "the closing letters of the city name"
-          }
-         ]
-        },
-        {
-         "words": "my",
-         "note": "taken as written"
-        },
-        {
-         "op": "hidden",
-         "parts": [
-          {
-           "words": "husband",
-           "gives": "H",
-           "note": "H is the standard abbreviation for husband"
-          }
-         ]
+         "words": "Milan my husband",
+         "at": 14,
+         "note": "the run of letters crosses all three of these words"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A wife's husband returns a hymn book bought in Milan.",
-     "definitionFit": "A hymnal is a book of hymns, a collection of songs for worship."
+     "surface": "A wife receives a book of songs that her husband posted home from Italy.",
+     "walkthrough": "'from' takes LANMYH out of 'Milan my husband', and 'sent back' turns it round.",
+     "definitionFit": "It is a kind of songbook: the collection of sacred songs used in church."
     },
     "features": {
      "answerInScene": true,

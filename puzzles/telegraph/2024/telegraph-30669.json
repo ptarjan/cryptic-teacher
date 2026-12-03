@@ -1588,18 +1588,44 @@
      }
     ],
     "wordplay": {
-     "words": "The woman would shortly",
-     "at": 0,
-     "gives": "SHED",
-     "note": "she would, contracted"
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The woman",
+       "at": 0,
+       "gives": "SHE",
+       "note": "she is the pronoun for the woman"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "shortly",
+         "at": 16,
+         "note": "shortly means in a short form, so the word is contracted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "would",
+         "at": 10,
+         "gives": "WOULD",
+         "note": "in speech would is cut down to its last letter after an apostrophe"
+        },
+        {
+         "gives": "WOUL"
+        }
+       ]
+      }
+     ]
     },
     "explanation": {
-     "surface": "A woman would soon take off her clothes.",
-     "walkthrough": "'Shortly' looks like soon but means in short form, the contraction.",
-     "definitionFit": "To shed is to cast off or drop, as a snake sheds its skin."
+     "surface": "Before long a woman was going to undress.",
+     "walkthrough": "'shortly' seems to mean soon, but it asks for the contraction of 'would', which is 'd.",
+     "definitionFit": "Both mean to cast off an outer layer, as a snake does with its skin."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "shortly"
     }

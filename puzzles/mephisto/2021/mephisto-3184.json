@@ -1217,28 +1217,37 @@
      "parts": [
       {
        "words": "a",
-       "note": "taken as written"
+       "at": 21
       },
       {
        "op": "deletion",
        "indicators": [
         {
-         "text": "no hint of",
-         "note": "no hint of means the opening letter of the following word is removed"
+         "text": "with no",
+         "at": 33,
+         "note": "with no means lacking, so a letter is to be left out"
         }
        ],
        "parts": [
         {
          "words": "food item",
+         "at": 23,
          "gives": "EDIBLE",
-         "note": "an edible is something fit to eat"
+         "note": "an edible, used as a noun, is something that can be eaten"
         },
         {
          "op": "first",
+         "indicators": [
+          {
+           "text": "hint of",
+           "at": 41,
+           "note": "a hint is a slight trace, so only the opening letter is wanted"
+          }
+         ],
          "parts": [
           {
            "words": "burning",
-           "note": "the first letter of burning"
+           "at": 49
           }
          ]
         }
@@ -1247,13 +1256,14 @@
      ]
     },
     "explanation": {
-     "surface": "A Roman magistrate fancies some food that has not been charred.",
-     "definitionFit": "An aedile was a magistrate in ancient Rome responsible for public buildings and games."
+     "surface": "A dignitary in ancient Rome demands a meal that has not been charred.",
+     "walkthrough": "'with no' takes B, the 'hint of' burning, out of EDIBLE, leaving EDILE.",
+     "definitionFit": "It was a magistrate in ancient Rome, in charge of public buildings, games and markets."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "burning"
+     "misdirectedWord": "hint"
     }
    }
   },

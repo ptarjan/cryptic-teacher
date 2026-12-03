@@ -104,47 +104,53 @@
      "parts": [
       {
        "words": "company",
+       "at": 6,
        "gives": "CO",
-       "note": "the usual abbreviation for company"
+       "note": "Co is the business abbreviation for company"
       },
       {
        "op": "container",
+       "indicators": [
+        {
+         "text": "to tour",
+         "at": 28,
+         "note": "to tour is to travel round, so one part goes round another"
+        }
+       ],
        "parts": [
+        {
+         "words": "not available",
+         "at": 14,
+         "gives": "NA",
+         "note": "N/A is the form-filling abbreviation for not available"
+        },
         {
          "op": "first",
          "indicators": [
           {
-           "text": "to tour",
-           "note": "the first letter of the word it picks from"
-          },
-          {
            "text": "initially",
-           "note": "takes the first letter of Greece"
+           "at": 43,
+           "note": "initially means at the start, so only the opening letter is wanted"
           }
          ],
          "parts": [
           {
-           "words": "not available",
-           "note": "n/a, not available"
+           "words": "Greece",
+           "at": 36
           }
          ]
-        },
-        {
-         "words": "Greece",
-         "gives": "G",
-         "note": "first letter of Greece, placed inside NA"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A dance troupe that cannot manage a Greek tour.",
-     "walkthrough": "'Company' sits beside 'Dance' to suggest a ballet troupe on tour, but the definition is 'Dance' alone; n/a is the form-filling abbreviation for not available.",
-     "definitionFit": "The conga is a Latin American dance done in a long snaking line."
+     "surface": "A ballet troupe cannot begin its tour in Greece.",
+     "walkthrough": "'Dance company' wants to be read as one phrase, but the two words do separate jobs. 'to tour' puts NA round G, the letter 'initially' picks from Greece.",
+     "definitionFit": "It is an example: a Latin American dance performed by people in a long line."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "company"
     }
