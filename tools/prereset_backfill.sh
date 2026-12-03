@@ -127,6 +127,9 @@ unset CT_PRERESET_STATE
 # authenticate: OAuth session expired and could not be refreshed". See the longer
 # note in daily_update.sh.
 export CLAUDE_CONFIG_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+# The burn's claude runs are admitted by measured memory (MemAvailable + SwapFree), not by the
+# 256 MB-a-run slot count that held 25 of them at once (hostslots.py, 12-03).
+export HOSTSLOTS_SWAP_IS_ROOM="${HOSTSLOTS_SWAP_IS_ROOM:-1}" HOSTSLOTS_MEM_SHARE="${HOSTSLOTS_MEM_SHARE:-1}" HOSTSLOTS_RUN_MB="${HOSTSLOTS_RUN_MB:-300}"
 # The runs' grid searches (tools/reconstruct_grid.py) go to the desktop, not this
 # host's cores (tools/ocr_remote.py; OCR_REMOTE= keeps them here).
 export OCR_REMOTE="${OCR_REMOTE-$(python3 "$(dirname "$0")/desktop_hosts.py" remote)}"
