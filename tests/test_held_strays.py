@@ -23,4 +23,11 @@ assert fa.held_strays("x Find the value", ["x Find the value"] * 2) == []
 assert fa.held_strays("Find the value x", ["Find the value x"] * 2) == []
 assert fa.unfit_held(text, None, None, ()) is not None
 assert fa.unfit_held(text, None, None, ["x"]) is None
+# AGREED_TOKEN: a lone letter the readings that hold its neighbours print alike stands (three readers, or two with the VLM's);
+# a reading holding neither neighbour (another clue's text) does not vote.
+w = "as you know, w Caesar's"
+assert fa.agreed_tokens(w, {"ch": [w], "en5": [w], "times": ["J Cues!"]}) == ["w"]
+assert fa.agreed_tokens(w, {"ch": [w], "vlm": [w]}) == ["w"]
+assert fa.agreed_tokens(w, {"ch": [w], "en5": [w]}) == []
+assert fa.agreed_tokens(w, {"ch": [w], "vlm": [w], "en5": ["as you know, Caesar's"]}) == []
 print("ok")

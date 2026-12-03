@@ -20686,6 +20686,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         alike = {lid: got for lid, (t, _, _) in laid.items() if t and lid not in blank and (
             got := ocr_clues.printed_alike(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)])
             + held_strays(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)])
+            + agreed_tokens(t, {who: [r for r, _ in ocr_clues.readings_for({who: tx}, lid, parse)] for who, tx in read.items()})
             or (name_held(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)]) if lid in spaced else []))}
         laid, blank = unfit_blanked(laid, blank, lengths, alike)
         alike = {lid: got for lid, got in alike.items() if lid not in blank}
@@ -23422,6 +23423,53 @@ def held_strays(text, readings):
         want = key(raw, k)
         if all(any(0 < i < len(ws) - 1 and key(ws, i) == want for i in range(len(ws))) for ws in own):
             out.append(raw[k])
+    return out
+
+
+#: AGREED_TOKEN: the fewest readings that spell a flagged token alike for it to stand as the print's own when the VLM is not
+#: one of them (three OCR readers, as printed_alike's UNANIMOUS_READINGS); with the VLM's column reading among them, two.
+#: The VLM's reply leans on real words, so it spelling an unlisted name or a lone letter as the OCR reader does is no shared
+#: detector's slip.
+AGREED_TOKEN = ocr_clues.UNANIMOUS_READINGS
+
+
+def agreed_tokens(text, keyed):
+    """The tokens of `text` that ocr_clues.suspect() refuses only as "a stray letter" or as a name the lexicon lacks
+    ("a word misread as a name", "a letter lost from a name": Tully, Hetty, Reuter, "b, and c.") that the readings `keyed`
+    ({reader: [that reader's line for the clue]}) print alike (AGREED_TOKEN). A reading votes when its line holds the
+    words either side of the token (or the one side at the clue's edge); it agrees when it prints the token's letters
+    between them (marks and capitals aside), and a voting reading that prints something else there (a letter a reader
+    lost, "u." for "w.") may dissent once when four or more reading agree. Readings whose line holds neither neighbour
+    (another clue's text, a footer) do not vote. Held_strays takes only a letter inside the clue that every reading
+    prints so; this also takes one at the clue's edge ("Hardy b, and c.") and where one reader read another clue.
+    Any paper."""
+    raw = (text or "").split()
+    if not raw:
+        return []
+    out = []
+    for tok, why in ocr_clues.suspect(text):
+        if why != "a stray letter" and why not in ocr_clues.NAME_WHYS:
+            continue
+        if tok not in raw:
+            continue
+        k = raw.index(tok)
+        want, left, right = _alnum(tok), _alnum(raw[k - 1]) if k else "", _alnum(raw[k + 1]) if k + 1 < len(raw) else ""
+        if not want or (not left and not right):
+            continue
+        agree, vote = set(), set()
+        for who, lines in keyed.items():
+            for line in lines:
+                ws = [_alnum(w) for w in (line or "").split()]
+                if (left and left not in ws) or (right and right not in ws):
+                    continue
+                vote.add(who)
+                if any(w == want and (not left or (i and ws[i - 1] == left)) and (not right or (i + 1 < len(ws) and ws[i + 1] == right))
+                       for i, w in enumerate(ws)):
+                    agree.add(who)
+        if not agree or len(vote - agree) > (1 if len(agree) >= 4 else 0):
+            continue
+        if len(agree) >= AGREED_TOKEN or ("vlm" in agree and len(agree) >= 2):
+            out.append(tok)
     return out
 
 
