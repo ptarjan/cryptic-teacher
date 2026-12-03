@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,30 @@
     "text": "Strike a fresh attitude in sleep.",
     "enumeration": "6"
    },
-   "solution": "REPOSE"
+   "solution": "REPOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strike a fresh attitude",
+      "at": 0,
+      "meaning": "to pose once more, again adopting a stance, read as RE- plus pose"
+     },
+     {
+      "text": "sleep.",
+      "at": 27,
+      "meaning": "rest or slumber"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone shifts into a new position while dozing.",
+     "definitionFit": "Repose is rest or slumber, and split as re-pose it means to adopt a posture again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Strike"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +70,30 @@
     "text": "One who holds back a fee",
     "enumeration": "8"
    },
-   "solution": "RETAINER"
+   "solution": "RETAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who holds back",
+      "at": 0,
+      "meaning": "someone who keeps or detains something"
+     },
+     {
+      "text": "a fee",
+      "at": 19,
+      "meaning": "an advance payment securing a professional's services"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone withholding payment of a fee.",
+     "definitionFit": "A retainer is someone who keeps hold, and also the advance payment that secures a lawyer's services."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +107,49 @@
     "text": "Attain through going out with minister",
     "enumeration": "8"
    },
-   "solution": "PREACHER"
+   "solution": "PREACHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "minister",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going out with",
+       "at": 15,
+       "note": "one piece goes round the outside of another, holding it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "through",
+       "at": 7,
+       "gives": "PER",
+       "note": "per is Latin for through, as in 'per annum'"
+      },
+      {
+       "words": "Attain",
+       "at": 0,
+       "gives": "REACH",
+       "note": "to attain a goal is to reach it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone achieves a goal while dating a clergyman.",
+     "walkthrough": "'going out with' looks like dating; here PER goes outside REACH.",
+     "definitionFit": "A preacher is a minister of religion who delivers sermons."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "going"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +169,52 @@
      }
     ]
    },
-   "solution": "SIDESTEP"
+   "solution": "SIDESTEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Avoid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "team's",
+       "at": 6,
+       "gives": "SIDES",
+       "note": "a team is a side, and the possessive 's adds S"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "aversion",
+         "at": 17,
+         "note": "an aversion is a turning away, so the word beside it is turned round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pet",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Steering clear of a team's particular dislike.",
+     "walkthrough": "'pet aversion' reads like 'pet hate', a strong dislike, but 'aversion', a turning away, is the reversal signal.",
+     "definitionFit": "To sidestep a problem is to evade or dodge it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "aversion"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +228,31 @@
     "text": "May be start of trouble in a washing-machine",
     "enumeration": "8"
    },
-   "solution": "AGITATOR"
+   "solution": "AGITATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May be start of trouble",
+      "at": 0,
+      "meaning": "a stirrer who foments unrest"
+     },
+     {
+      "text": "in a washing-machine",
+      "at": 24,
+      "meaning": "the paddle device that churns the wash"
+     }
+    ],
+    "explanation": {
+     "surface": "A washing-machine part may be the beginning of a breakdown.",
+     "definitionFit": "An agitator stirs up political unrest, and is also the rotating paddle that churns laundry in a washer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trouble"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +266,41 @@
     "text": "Stone fish-trap",
     "enumeration": "6"
    },
-   "solution": "GARNET"
+   "solution": "GARNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fish",
+       "at": 6,
+       "gives": "GAR",
+       "note": "the gar is a long-snouted fish"
+      },
+      {
+       "words": "trap",
+       "at": 11,
+       "gives": "NET",
+       "note": "a net is a trap for catching things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stone used as a trap for fish.",
+     "definitionFit": "Garnet is a red gemstone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stone"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +314,52 @@
     "text": "Stumble so unfortunately in examination",
     "enumeration": "6"
    },
-   "solution": "TRIPOS"
+   "solution": "TRIPOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "examination",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stumble",
+       "at": 0,
+       "gives": "TRIP",
+       "note": "to stumble is to trip"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unfortunately",
+         "at": 11,
+         "note": "things gone wrong are disordered, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "so",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trips up badly during an exam.",
+     "walkthrough": "'unfortunately' rearranges SO into OS. The Tripos is the honours examination at Cambridge University.",
+     "definitionFit": "The Tripos is the final honours degree examination at Cambridge."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Stumble"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +373,49 @@
     "text": "Explanation man has about politician",
     "enumeration": "6"
    },
-   "solution": "THEORY"
+   "solution": "THEORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explanation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "one piece is placed around the other, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "politician",
+       "at": 26,
+       "gives": "TORY",
+       "note": "a Tory is a member of the UK Conservative Party"
+      },
+      {
+       "words": "man",
+       "at": 12,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives an account involving a politician.",
+     "walkthrough": "'has ... about' means the man has the politician round him, so the politician encloses the man. A Tory is a member of Britain's Conservative Party.",
+     "definitionFit": "A theory is a proposed account of why something happens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +429,30 @@
     "text": "More adventurous breakfast food",
     "enumeration": "6"
    },
-   "solution": "RASHER"
+   "solution": "RASHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More adventurous",
+      "at": 0,
+      "meaning": "more reckless or bold, comparative of an adjective meaning hasty"
+     },
+     {
+      "text": "breakfast food",
+      "at": 17,
+      "meaning": "a slice of bacon"
+     }
+    ],
+    "explanation": {
+     "surface": "A bolder kind of breakfast fare.",
+     "definitionFit": "Rasher is the comparative of rash, meaning more reckless, and also a slice of bacon fried for breakfast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "adventurous"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +466,48 @@
     "text": "Fashionable attempt to come in last",
     "enumeration": "6"
    },
-   "solution": "TRENDY"
+   "solution": "TRENDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fashionable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to come in",
+       "at": 20,
+       "note": "one piece enters another and sits inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "attempt",
+       "at": 12,
+       "gives": "TRY",
+       "note": "an attempt is a try"
+      },
+      {
+       "words": "last",
+       "at": 31,
+       "gives": "END",
+       "note": "the last part of something is its end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stylish effort to arrive at the very end.",
+     "definitionFit": "Trendy means following current fashion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +521,30 @@
     "text": "They prepare athletes' footwear",
     "enumeration": "8"
    },
-   "solution": "TRAINERS"
+   "solution": "TRAINERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They prepare athletes'",
+      "at": 0,
+      "meaning": "coaches who get sports people ready"
+     },
+     {
+      "text": "footwear",
+      "at": 23,
+      "meaning": "sports shoes"
+     }
+    ],
+    "explanation": {
+     "surface": "Coaches choosing shoes for sports people.",
+     "definitionFit": "Trainers are coaches who drill sports people, and in Britain also sports shoes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "prepare"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +558,44 @@
     "text": "Unlawful sexual congress in Church Street",
     "enumeration": "6"
    },
-   "solution": "INCEST"
+   "solution": "INCEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlawful sexual congress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 25
+      },
+      {
+       "words": "Church",
+       "at": 28,
+       "gives": "CE",
+       "note": "CE stands for the Church of England"
+      },
+      {
+       "words": "Street",
+       "at": 35,
+       "gives": "ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scandal of illicit sex on a named city road.",
+     "definitionFit": "Incest is sexual intercourse between close relatives, which the law forbids."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "congress"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +609,49 @@
     "text": "Soldier on run in resort",
     "enumeration": "8"
    },
-   "solution": "RECOURSE"
+   "solution": "RECOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "resort",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "one piece placed on, or alongside, another in sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soldier",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, standing for a soldier"
+      },
+      {
+       "words": "run",
+       "at": 11,
+       "gives": "COURSE",
+       "note": "a course is a run, as in the course of a river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier off on a jog at a holiday spot.",
+     "walkthrough": "'resort' looks like a holiday place, but it is the definition in the sense 'turn to'. RE (Royal Engineers) comes first.",
+     "definitionFit": "Recourse is a source of help one can turn to, a fallback when in need."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 12,
@@ -218,7 +665,41 @@
     "text": "Managed to get wine in pillage",
     "enumeration": "7"
    },
-   "solution": "RANSACK"
+   "solution": "RANSACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pillage",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Managed",
+       "at": 0,
+       "gives": "RAN",
+       "note": "to manage a business is to run it, past tense ran"
+      },
+      {
+       "words": "wine",
+       "at": 15,
+       "gives": "SACK",
+       "note": "sack is an old word for dry white wine like sherry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone got some wine during looting.",
+     "definitionFit": "To ransack is to plunder or search thoroughly and destructively."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Managed"
+    }
+   }
   },
   {
    "number": 13,
@@ -232,7 +713,30 @@
     "text": "Mark of approbation at the right time",
     "enumeration": "3"
    },
-   "solution": "PAT"
+   "solution": "PAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark of approbation",
+      "at": 0,
+      "meaning": "a light tap of approval, as on the back"
+     },
+     {
+      "text": "at the right time",
+      "at": 20,
+      "meaning": "aptly or in a timely way"
+     }
+    ],
+    "explanation": {
+     "surface": "A sign of approval given just when needed.",
+     "definitionFit": "A pat on the back shows approval, and 'pat' as an adverb means exactly fitting or timely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
+   }
   },
   {
    "number": 14,
@@ -246,7 +750,49 @@
     "text": "The French still without a team",
     "enumeration": "6"
    },
-   "solution": "ELEVEN"
+   "solution": "ELEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a team",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 17,
+       "note": "in the old sense, outside: one piece stands round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "still",
+       "at": 11,
+       "gives": "EVEN",
+       "note": "still and even both mean yet more, as in 'even better'"
+      },
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is French for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French still lack a side.",
+     "walkthrough": "'without' looks like 'lacking', but here has its old sense 'outside', as in the hymn's 'a green hill far away, without a city wall'.",
+     "definitionFit": "Eleven is a cricket or football side, from its eleven players."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 15,
@@ -260,7 +806,30 @@
     "text": "Seize hill-top",
     "enumeration": "3"
    },
-   "solution": "NAS"
+   "solution": "NAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seize",
+      "at": 0,
+      "meaning": "to grab or arrest suddenly"
+     },
+     {
+      "text": "hill-top",
+      "at": 6,
+      "meaning": "a dialect word in northern England for a hill's summit or projecting peak"
+     }
+    ],
+    "explanation": {
+     "surface": "Grab the summit.",
+     "definitionFit": "To nab is to catch or snatch, and a nab is a rocky peak or knob of a hill in northern English place names."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Seize"
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +843,31 @@
     "text": "Where rubbish is put in extremity",
     "enumeration": "3"
    },
-   "solution": "TIP"
+   "solution": "TIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where rubbish is put",
+      "at": 0,
+      "meaning": "a British word for a refuse dump"
+     },
+     {
+      "text": "extremity",
+      "at": 24,
+      "meaning": "the pointed end of something"
+     }
+    ],
+    "explanation": {
+     "surface": "A rubbish dump at the far edge.",
+     "walkthrough": "A tip is the British name for a rubbish dump.",
+     "definitionFit": "A tip is a British refuse dump, and the pointed end of something, as of a finger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extremity"
+    }
+   }
   },
   {
    "number": 17,
@@ -288,7 +881,48 @@
     "text": "Plant cut to standard",
     "enumeration": "7"
    },
-   "solution": "PARSNIP"
+   "solution": "PARSNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 10,
+       "note": "one piece is attached next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "standard",
+       "at": 13,
+       "gives": "PAR",
+       "note": "par is the standard or norm, as in golf or 'up to par'"
+      },
+      {
+       "words": "cut",
+       "at": 6,
+       "gives": "SNIP",
+       "note": "a snip is a small cut"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant trimmed to regulation size.",
+     "definitionFit": "The parsnip is a plant grown for its pale root vegetable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "standard"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,7 +936,30 @@
     "text": "Blinkered supporter of irregular soldier",
     "enumeration": "8"
    },
-   "solution": "PARTISAN"
+   "solution": "PARTISAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blinkered supporter",
+      "at": 0,
+      "meaning": "a biased, one-sided adherent"
+     },
+     {
+      "text": "irregular soldier",
+      "at": 23,
+      "meaning": "a guerrilla fighter in a resistance movement"
+     }
+    ],
+    "explanation": {
+     "surface": "A narrow-minded fan of a guerrilla fighter.",
+     "definitionFit": "A partisan is a strongly biased adherent of a cause, and a guerrilla fighting an occupying force."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "irregular"
+    }
+   }
   },
   {
    "number": 19,
@@ -316,7 +973,72 @@
     "text": "One rain-coat hung up over only garment",
     "enumeration": "8"
    },
-   "solution": "CAMISOLE"
+   "solution": "CAMISOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "garment",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 22,
+       "note": "in a down clue, one piece sits above the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "hung up",
+         "at": 14,
+         "note": "in a down clue, hung up means turned upwards, so the letters read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "One",
+           "at": 0,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          },
+          {
+           "words": "rain-coat",
+           "at": 4,
+           "gives": "MAC",
+           "note": "a mac is a raincoat, short for mackintosh"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "only",
+       "at": 27,
+       "gives": "SOLE",
+       "note": "sole means only, as in 'sole survivor'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A raincoat on a peg above the only garment someone owns.",
+     "walkthrough": "'hung up' reverses the first two pieces together to give CAMI; in a down clue 'over' puts that above the last piece.",
+     "definitionFit": "A camisole is a woman's light sleeveless undergarment."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "hung"
+    }
+   }
   },
   {
    "number": 20,
@@ -330,7 +1052,42 @@
     "text": "Took ill when having to represent educated element",
     "enumeration": "8"
    },
-   "solution": "RESENTED"
+   "solution": "RESENTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Took ill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "element",
+       "at": 43,
+       "note": "an element is a component part, so the answer is a part of the words beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "represent educated",
+       "at": 24,
+       "note": "the letters run across the end of one word into the start of the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fell sick when asked to stand in for an educated group.",
+     "walkthrough": "'Took ill' looks like falling sick, but means took offence; 'element' says the answer is a part of the run 'represent educated'.",
+     "definitionFit": "To take something ill is to be offended by it, which is to feel bitter about it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ill"
+    }
+   }
   },
   {
    "number": 21,
@@ -344,7 +1101,59 @@
     "text": "Read about father leading show",
     "enumeration": "6"
    },
-   "solution": "PARADE"
+   "solution": "PARADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "show",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leading",
+       "at": 18,
+       "note": "one piece goes in front of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father",
+       "at": 11,
+       "gives": "PA",
+       "note": "pa is a familiar word for father"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 5,
+         "note": "about means around or in disorder, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Read",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad reading up before a performance.",
+     "walkthrough": "'about' rearranges READ into RADE, which PA leads.",
+     "definitionFit": "A parade is a public procession or display."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Read"
+    }
+   }
   },
   {
    "number": 22,
@@ -358,7 +1167,49 @@
     "text": "Fail to win Civil Defence round so shut up",
     "enumeration": "6"
    },
-   "solution": "CLOSED"
+   "solution": "CLOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shut up",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 26,
+       "note": "one piece goes round another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Civil Defence",
+       "at": 12,
+       "gives": "CD",
+       "note": "CD is the abbreviation for Civil Defence"
+      },
+      {
+       "words": "Fail to win",
+       "at": 0,
+       "gives": "LOSE",
+       "note": "to fail to win is to lose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Civil Defence lose a round and keep quiet.",
+     "walkthrough": "'round' looks like a stage of a contest, but signals enclosure; 'so' is a link to the definition 'shut up'.",
+     "definitionFit": "Closed means shut, as a door or shop that is locked up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 23,
@@ -372,7 +1223,42 @@
     "text": "Painter partly faking results",
     "enumeration": "6"
    },
-   "solution": "INGRES"
+   "solution": "INGRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "partly",
+       "at": 8,
+       "note": "partly says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "faking results",
+       "at": 15,
+       "gives": "INGRES",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist who in part falsifies findings.",
+     "definitionFit": "Jean-Auguste-Dominique Ingres was a French neoclassical painter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "faking"
+    }
+   }
   },
   {
    "number": 24,
@@ -386,7 +1272,52 @@
     "text": "Cuts' up firm plaster-work",
     "enumeration": "6"
    },
-   "solution": "STUCCO"
+   "solution": "STUCCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plaster-work",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "in a down clue, up means read from the bottom, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cuts'",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "firm",
+       "at": 9,
+       "gives": "CO",
+       "note": "Co. is the abbreviation for company, a firm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cuts made in a firm's plasterwork.",
+     "walkthrough": "'up' reverses CUTS to give STUC.",
+     "definitionFit": "Stucco is fine plaster used for coating walls and moulding decoration."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
+   }
   },
   {
    "number": 25,
@@ -400,7 +1331,11 @@
     "text": "Card admitting show (6) one to church",
     "enumeration": "3"
    },
-   "solution": "ACE"
+   "solution": "ACE",
+   "annotationWithheld": {
+    "why": "Held as 'Card admitting show (6) one to church (3)': A + CE (one to church) gives ACE for 'Card', but 'admitting show (6)' is a fragment of another clue merged in by OCR, with no scan to restore it",
+    "clue": "Card admitting show (6) one to church"
+   }
   },
   {
    "number": 25,
@@ -414,7 +1349,49 @@
     "text": "Stress caused by taking money on account",
     "enumeration": "6"
    },
-   "solution": "ACCENT"
+   "solution": "ACCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 30,
+       "note": "in a down clue, one piece sits on top of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "account",
+       "at": 33,
+       "gives": "AC",
+       "note": "a/c or AC is the abbreviation for account"
+      },
+      {
+       "words": "money",
+       "at": 24,
+       "gives": "CENT",
+       "note": "a cent is a coin, a small sum of money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stress brought on by money taken on credit.",
+     "walkthrough": "'on account' reads as buying on credit, but AC is just the abbreviation, with CENT placed under it.",
+     "definitionFit": "An accent is a stress or emphasis on a syllable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
+   }
   },
   {
    "number": 26,
@@ -428,7 +1405,54 @@
     "text": "Nothing over end of gun but artilleryman's match-stick",
     "enumeration": "8"
    },
-   "solution": "LINSTOCK"
+   "solution": "LINSTOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "artilleryman's match-stick",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 8,
+         "note": "turned over, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "NIL",
+         "note": "nil means nothing"
+        }
+       ]
+      },
+      {
+       "words": "end of gun",
+       "at": 13,
+       "gives": "STOCK",
+       "note": "the stock is the rear end of a rifle held against the shoulder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nothing but a match at the back end of a cannon.",
+     "walkthrough": "'over' turns NIL into LIN.",
+     "definitionFit": "A linstock was a staff holding a lit slow match, used by gunners to fire cannon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
+   }
   },
   {
    "number": 27,
@@ -442,7 +1466,30 @@
     "text": "Blow to the band",
     "enumeration": "6"
    },
-   "solution": "STRIPE"
+   "solution": "STRIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blow",
+      "at": 0,
+      "meaning": "a stroke or lash, as with a whip"
+     },
+     {
+      "text": "band",
+      "at": 12,
+      "meaning": "a strip of colour or a ...-shaped strip"
+     }
+    ],
+    "explanation": {
+     "surface": "A punch thrown at a musical group.",
+     "definitionFit": "A stripe is a lash from a whip, and a long narrow band of colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "band"
+    }
+   }
   },
   {
    "number": 28,
@@ -456,7 +1503,49 @@
     "text": "Stack gun outside when wounded",
     "enumeration": "8"
    },
-   "solution": "STRICKEN"
+   "solution": "STRICKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wounded",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 10,
+       "note": "one piece stands outside the other, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gun",
+       "at": 6,
+       "gives": "STEN",
+       "note": "the Sten is a British submachine gun"
+      },
+      {
+       "words": "Stack",
+       "at": 0,
+       "gives": "RICK",
+       "note": "a rick is a stack of hay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stacking firearms out of doors while injured.",
+     "walkthrough": "STEN goes 'outside' RICK. The Sten was a British wartime submachine gun.",
+     "definitionFit": "Stricken means struck down, as by a wound or illness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stack"
+    }
+   }
   },
   {
    "number": 29,
@@ -470,7 +1559,30 @@
     "text": "Motor-car guide",
     "enumeration": "6"
    },
-   "solution": "ESCORT"
+   "solution": "ESCORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Motor-car",
+      "at": 0,
+      "meaning": "the Ford model of that name"
+     },
+     {
+      "text": "guide",
+      "at": 10,
+      "meaning": "one who accompanies and leads"
+     }
+    ],
+    "explanation": {
+     "surface": "A car that shows the way.",
+     "definitionFit": "The Escort was a popular Ford car, and an escort is one who accompanies and protects."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "guide"
+    }
+   }
   },
   {
    "number": 30,
@@ -484,7 +1596,42 @@
     "text": "Has a gay time in world havens",
     "enumeration": "8"
    },
-   "solution": "DISPORTS"
+   "solution": "DISPORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has a gay time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "world",
+       "at": 18,
+       "gives": "DIS",
+       "note": "Dis is the Roman underworld, the world of the dead"
+      },
+      {
+       "words": "havens",
+       "at": 24,
+       "gives": "PORTS",
+       "note": "ports are havens for ships"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enjoying oneself in harbours around the globe.",
+     "walkthrough": "'gay' has its old sense of merry.",
+     "definitionFit": "To disport oneself is to frolic and amuse oneself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "world"
+    }
+   }
   },
   {
    "number": 31,
@@ -498,7 +1645,54 @@
     "text": "Mean to produce one book before the close",
     "enumeration": "6"
    },
-   "solution": "INTEND"
+   "solution": "INTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 25,
+       "note": "one piece comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "book",
+       "at": 20,
+       "gives": "NT",
+       "note": "NT is the New Testament, a book of the Bible"
+      },
+      {
+       "words": "the close",
+       "at": 32,
+       "gives": "END",
+       "note": "the close of something is its end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Planning to write a book before finishing.",
+     "definitionFit": "To intend is to have a plan or purpose in mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
+   }
   }
  ]
 }
