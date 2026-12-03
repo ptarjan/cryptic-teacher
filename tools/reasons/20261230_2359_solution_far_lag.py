@@ -14,7 +14,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "filed from a solution heading dated far from its puzzle, read again off the heading that fits"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-03T22:24:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 IDS = Path(__file__).resolve().parent.parent / "data" / "solution_far_lag.json"
 
 
