@@ -276,6 +276,14 @@
     ]
    },
    "solution": "ELAL",
+   "alteration": {
+    "from": "EA",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
@@ -284,31 +292,25 @@
      }
     ],
     "wordplay": {
-     "op": "first",
-     "unchecked": true,
-     "gives": "ELAL",
+     "op": "outer",
      "indicators": [
       {
        "text": "the boundaries of",
-       "note": "a boundary is an edge, so only the outermost letters are kept"
+       "at": 14,
+       "note": "a boundary is an outer limit, so only the first and last letters are kept"
       }
      ],
      "parts": [
       {
-       "op": "outer",
-       "parts": [
-        {
-         "words": "Ethiopia",
-         "note": "the first and last letters of the country"
-        }
-       ]
+       "words": "Ethiopia",
+       "at": 32
       }
      ]
     },
     "explanation": {
-     "surface": "An airliner flies off towards the borders of Ethiopia.",
-     "walkthrough": "Both Ls are the repeated letter the wordplay leaves out; this is an asterisked clue, giving L its third appearance in the grid.",
-     "definitionFit": "El Al is Israel's national airline, and an airline is a thing that flies passengers about."
+     "surface": "An aircraft travels as far as the borders of an African country.",
+     "walkthrough": "'the boundaries of' keeps only the outer letters, EA. Both Ls are the repeated letter the preamble says the wordplay leaves out.",
+     "definitionFit": "Israel's national airline, so something that flies passengers about."
     },
     "features": {
      "answerInScene": true,
@@ -3209,14 +3211,33 @@
      }
     ],
     "wordplay": {
-     "words": "Small former colony",
-     "gives": "HK",
-     "note": "HK is Hong Kong, a former British colony, abbreviated"
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Small",
+       "at": 2,
+       "note": "small asks for a shortened form, so most of the letters go and only initials stay"
+      }
+     ],
+     "parts": [
+      {
+       "words": "former colony",
+       "at": 8,
+       "gives": "HONGKONG",
+       "note": "Hong Kong was a British colony until 1997"
+      },
+      {
+       "gives": "ONG"
+      },
+      {
+       "gives": "ONG"
+      }
+     ]
     },
     "explanation": {
-     "surface": "A little ex-colony's ceremonial dance.",
-     "walkthrough": "Both As are the repeated letter the wordplay leaves out; the asterisk marks A's third appearance in the grid. 'Small' tells you to abbreviate.",
-     "definitionFit": "The haka is the Maori war chant with gestures, famously performed by New Zealand's rugby team."
+     "surface": "A little territory, once ruled from abroad, has its own ceremonial dance.",
+     "walkthrough": "'Small' cuts the colony's name to its abbreviation, HK. Both As are the repeated letter the preamble says the wordplay leaves out.",
+     "definitionFit": "An example: the Maori ceremonial performance made famous by New Zealand's rugby team."
     },
     "features": {
      "answerInScene": false,
