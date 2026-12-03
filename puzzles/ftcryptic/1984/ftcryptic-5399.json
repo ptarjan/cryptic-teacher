@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,30 @@
     "text": "She plays a Shakespearian part for the network",
     "enumeration": "6"
    },
-   "solution": "COBWEB"
+   "solution": "COBWEB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She plays a Shakespearian part",
+      "at": 0,
+      "meaning": "One of the fairies attending Titania in A Midsummer Night's Dream, a part played by an actress"
+     },
+     {
+      "text": "network",
+      "at": 39,
+      "meaning": "a spider's web is a fine network of silk threads"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is a fairy's name in Shakespeare's comedy; the other is the dusty spider-spun mesh found in corners."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "network"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +70,29 @@
     "text": "Dismiss someone taking money",
     "enumeration": "7"
    },
-   "solution": "CASHIER"
+   "solution": "CASHIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dismiss",
+      "at": 0,
+      "meaning": "to discharge an officer from the armed forces in disgrace"
+     },
+     {
+      "text": "someone taking money",
+      "at": 8,
+      "meaning": "the person at a till or bank counter who handles payments"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb the word means to sack an officer; as a noun it is the bank or shop clerk at the till."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taking"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +112,29 @@
      }
     ]
    },
-   "solution": "BOUNDOVER"
+   "solution": "BOUNDOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legally under constraint",
+      "at": 0,
+      "meaning": "a court can order someone to keep the peace on pain of forfeiting a sum, binding them by recognizance"
+     },
+     {
+      "text": "to jump across",
+      "at": 25,
+      "meaning": "to leap over something in one bound"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In law the phrase describes a court's restraining order on a defendant; literally it is leaping over an obstacle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "jump"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +148,60 @@
     "text": "Show girl goes round in 100",
     "enumeration": "6"
    },
-   "solution": "EVINCE"
+   "solution": "EVINCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes round",
+       "at": 10,
+       "note": "to go round something is to surround it, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 5,
+       "gives": "EVE",
+       "note": "Eve is a girl's name, the first woman"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "in",
+         "at": 21,
+         "gives": "IN",
+         "note": "taken as written"
+        },
+        {
+         "words": "100",
+         "at": 24,
+         "gives": "C",
+         "note": "C is the Roman numeral for a hundred"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A showgirl circles round within a hundred-strong troupe.",
+     "walkthrough": "'Show girl' reads as one word, showgirl, but 'Show' is the definition and 'girl' gives EVE.",
+     "definitionFit": "To evince a feeling is to display or reveal it plainly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Show"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +215,61 @@
     "text": "To reverse excessively in a dance is silly",
     "enumeration": "8"
    },
-   "solution": "FOOTLING"
+   "solution": "FOOTLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "silly",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one piece is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dance",
+       "at": 26,
+       "gives": "FLING",
+       "note": "a fling is a lively Scottish dance, the Highland fling"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reverse",
+         "at": 3,
+         "note": "to reverse something is to run it the other way, so its letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "excessively",
+         "at": 11,
+         "gives": "TOO",
+         "note": "too means excessively, as in too much"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stepping backwards too much during a dance looks foolish.",
+     "walkthrough": "'reverse' turns TOO into OOT, which goes 'in' FLING.",
+     "definitionFit": "Footling describes something trivial and pointless, which is a sense of silly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +283,48 @@
     "text": "Instrument has nothing in order",
     "enumeration": "4"
    },
-   "solution": "OBOE"
+   "solution": "OBOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "order",
+       "at": 26,
+       "gives": "OBE",
+       "note": "the OBE is the Order of the British Empire, an honour"
+      },
+      {
+       "words": "nothing",
+       "at": 15,
+       "gives": "O",
+       "note": "O looks like zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The musical instrument is in perfect order, with nothing missing.",
+     "definitionFit": "The oboe is a double-reed woodwind played in orchestras."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +338,44 @@
     "text": "Learnt to become easy-going",
     "enumeration": "8"
    },
-   "solution": "TOLERANT"
+   "solution": "TOLERANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "easy-going",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "become",
+       "at": 10,
+       "note": "to become is to turn into something else, so these letters are reshaped into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Learnt",
+       "at": 0
+      },
+      {
+       "words": "to",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has learned to relax and take things in their stride.",
+     "walkthrough": "The letters of LEARNT and TO are rearranged by 'become'.",
+     "definitionFit": "A tolerant person accepts others' ways without fuss, which is relaxed and permissive."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +389,61 @@
     "text": "Article I have written about statesman",
     "enumeration": "5"
    },
-   "solution": "IOWAN"
+   "solution": "IOWAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "statesman",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 8,
+       "gives": "I",
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "written about",
+         "at": 15,
+         "note": "something written about another word is placed around it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "have",
+         "at": 10,
+         "gives": "OWN",
+         "note": "to own is to have"
+        },
+        {
+         "words": "Article",
+         "at": 0,
+         "gives": "A",
+         "note": "a is the indefinite article"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An article I wrote about a political leader.",
+     "walkthrough": "'statesman' looks like a politician but means someone from a US state, here Iowa; A goes inside I OWN.",
+     "definitionFit": "A native of a US state is a state's man; an Iowan comes from Iowa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "statesman"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +457,62 @@
     "text": "Clothing grant that's new, put me in for it",
     "enumeration": "7"
    },
-   "solution": "GARMENT"
+   "solution": "GARMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 27,
+       "note": "putting one thing in another sets it inside"
+      },
+      {
+       "text": "in",
+       "at": 34,
+       "note": "with put, signals one piece going inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "that's new",
+         "at": 15,
+         "note": "something new has been made afresh, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grant",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 31,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for a clothing allowance, saying put me down for it.",
+     "walkthrough": "GRANT rearranged ('that's new') gives GARNT, and ME is 'put' 'in' to make the answer.",
+     "definitionFit": "A garment is a single item of clothing such as a coat or dress."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +526,48 @@
     "text": "The boss gets one to ring the work-room",
     "enumeration": "6"
    },
-   "solution": "STUDIO"
+   "solution": "STUDIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work-room",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The boss",
+       "at": 0,
+       "gives": "STUD",
+       "note": "a stud is a boss, a raised knob or ornament on a surface"
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "ring",
+       "at": 21,
+       "gives": "O",
+       "note": "O is ring-shaped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boss has someone phone the office.",
+     "walkthrough": "'boss' is not a manager but the raised knob, a stud.",
+     "definitionFit": "A studio is an artist's or broadcaster's workplace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "boss"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +581,60 @@
     "text": "Supporter has backing of fifty down below",
     "enumeration": "8"
    },
-   "solution": "FOLLOWER"
+   "solution": "FOLLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supporter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 14,
+         "note": "going backwards, so the letters are read in reverse"
+        }
+       ],
+       "parts": [
+        {
+         "words": "of",
+         "at": 22,
+         "gives": "OF",
+         "note": "taken as written before turning"
+        }
+       ]
+      },
+      {
+       "words": "fifty",
+       "at": 25,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "words": "down below",
+       "at": 31,
+       "gives": "LOWER",
+       "note": "lower means further down, below something else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan enjoys the support of fifty people beneath him.",
+     "walkthrough": "'backing' turns OF into FO.",
+     "definitionFit": "A follower is an adherent or fan who backs a cause or person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +648,57 @@
     "text": "A permit held by the sportsman",
     "enumeration": "7"
    },
-   "solution": "ATHLETE"
+   "solution": "ATHLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sportsman",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "held by",
+         "at": 9,
+         "note": "something held by another is gripped inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 17,
+         "gives": "THE",
+         "note": "taken as written"
+        },
+        {
+         "words": "permit",
+         "at": 2,
+         "gives": "LET",
+         "note": "to let is to allow or permit"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A licence is carried by the sportsman.",
+     "walkthrough": "'the' looks like part of the definition, but it is the word that does the holding.",
+     "definitionFit": "An athlete is a person who competes in sport, especially track and field."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +712,41 @@
     "text": "I acted in variety show",
     "enumeration": "8"
    },
-   "solution": "INDICATE"
+   "solution": "INDICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "show",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety",
+       "at": 11,
+       "note": "variety means different forms, so these letters appear in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I acted in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor boasts of having performed in a variety show.",
+     "walkthrough": "'variety show' reads as a phrase, but 'show' is the definition and 'variety' the anagram signal on I ACTED IN.",
+     "definitionFit": "To indicate something is to point it out or show it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "show"
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +760,29 @@
     "text": "Country writer",
     "enumeration": "6"
    },
-   "solution": "FRANCE"
+   "solution": "FRANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0,
+      "meaning": "a nation of western Europe, capital Paris"
+     },
+     {
+      "text": "writer",
+      "at": 8,
+      "meaning": "Anatole ... was a French novelist and Nobel laureate"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The European nation shares its name with the pen name of the Nobel-winning novelist Anatole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "writer"
+    }
+   }
   },
   {
    "number": 14,
@@ -232,7 +796,61 @@
     "text": "She is in a bad environment and looking shamefaced",
     "enumeration": "7"
    },
-   "solution": "ABASHED"
+   "solution": "ABASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looking shamefaced",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "is in",
+         "at": 4,
+         "note": "being in something means being inside it"
+        },
+        {
+         "text": "environment",
+         "at": 16,
+         "note": "an environment surrounds what lives in it, so it is the outer piece"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bad",
+         "at": 12,
+         "gives": "BAD",
+         "note": "taken as written"
+        },
+        {
+         "words": "She",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is in unpleasant surroundings and looks embarrassed.",
+     "walkthrough": "'is in' and 'environment' both say which piece is surrounded, so the word 'She' is not a woman to define.",
+     "definitionFit": "Abashed means embarrassed and disconcerted, as someone looking shamefaced is."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -246,7 +864,40 @@
     "text": "Travel around in droves",
     "enumeration": "4"
    },
-   "solution": "ROVE"
+   "solution": "ROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Travel around",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "the letters sit inside the word that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "droves",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People travel about in great numbers.",
+     "definitionFit": "To rove is to wander from place to place without a fixed route."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 16,
@@ -270,7 +921,30 @@
      }
     ]
    },
-   "solution": "FLYBYNIGHT"
+   "solution": "FLYBYNIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absconder",
+      "at": 0,
+      "meaning": "someone who slips away, typically to dodge debts"
+     },
+     {
+      "text": "advice on economy air travel",
+      "at": 16,
+      "meaning": "the phrase read literally tells a traveller to take cheaper night flights"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a noun it means an untrustworthy runaway; read literally it recommends cheaper late flights."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "economy"
+    }
+   }
   },
   {
    "number": 17,
@@ -284,7 +958,34 @@
     "text": "A mundane subject",
     "enumeration": "9"
    },
-   "solution": "GEOGRAPHY"
+   "solution": "GEOGRAPHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mundane subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A mundane subject",
+       "at": 0,
+       "note": "mundane usually means dull, but in its root sense it means of the world, so a school subject about the world"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Mundane derives from the Latin for world, and this school subject studies the earth and its lands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mundane"
+    }
+   }
   },
   {
    "number": 18,
@@ -304,7 +1005,34 @@
      }
     ]
    },
-   "solution": "HELLFIRE"
+   "solution": "HELLFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The worst type of underground heating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The worst type of underground heating",
+       "at": 0,
+       "note": "reads like a plumbing complaint, but the underground place is the realm of the damned and its flames"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The fire of the infernal realm is the most dreadful burning there is, under the earth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heating"
+    }
+   }
   },
   {
    "number": 19,
@@ -324,7 +1052,34 @@
      }
     ]
    },
-   "solution": "SCREENTEST"
+   "solution": "SCREENTEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The shooting of an unknown person?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The shooting of an unknown person?",
+       "at": 0,
+       "note": "suggests a gunman, but shooting is filming, and the unknown is an untried actor"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A film audition records a hopeful newcomer on camera to judge their suitability for a role."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shooting"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +1099,34 @@
      }
     ]
    },
-   "solution": "SAWNOFF"
+   "solution": "SAWNOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short of shot-guns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Short of shot-guns",
+       "at": 0,
+       "note": "reads as lacking guns, but describes a shotgun with its barrel cut down"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A shotgun with a shortened barrel, favoured by robbers, is described by this compound adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Short"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1140,44 @@
     "text": "Hit back gamely",
     "enumeration": "4"
    },
-   "solution": "GOLF"
+   "solution": "GOLF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gamely",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 4,
+       "note": "going back means running in reverse, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hit",
+       "at": 0,
+       "gives": "FLOG",
+       "note": "to flog is to beat or hit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competitor bravely strikes back.",
+     "walkthrough": "'gamely' looks like 'pluckily' but points to a game: FLOG turned 'back'.",
+     "definitionFit": "Golf is a game played with clubs, so the adverb hints at a sporting pastime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gamely"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1191,34 @@
     "text": "Not a straight musician?",
     "enumeration": "7"
    },
-   "solution": "FIDDLER"
+   "solution": "FIDDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a straight musician?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a straight musician?",
+       "at": 0,
+       "note": "a crooked player in the sense of a cheat, and also a player of the violin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A violinist is a musician, and the same word for a swindler is someone not straight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "straight"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1232,54 @@
     "text": "Record turnover is not commonly a cause of it",
     "enumeration": "6"
    },
-   "solution": "PLAINT"
+   "solution": "PLAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cause",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turnover",
+         "at": 7,
+         "note": "turning something over reverses it, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Record",
+         "at": 0,
+         "gives": "LP",
+         "note": "LP stands for long-playing record"
+        }
+       ]
+      },
+      {
+       "words": "is not commonly",
+       "at": 16,
+       "gives": "AINT",
+       "note": "ain't is the colloquial form of is not"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rise in record sales is not usually something people complain about.",
+     "walkthrough": "'turnover' turns LP into PL; 'commonly' marks the nonstandard AIN'T. 'of it' joins the definition.",
+     "definitionFit": "In law a plaint is a written complaint that sets a cause or action going in court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turnover"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1293,49 @@
     "text": "Politician caught in cunning habit of a nun",
     "enumeration": "6"
    },
-   "solution": "WIMPLE"
+   "solution": "WIMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "habit of a nun",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught in",
+       "at": 11,
+       "note": "something caught in another is trapped inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cunning",
+       "at": 21,
+       "gives": "WILE",
+       "note": "a wile is a cunning trick"
+      },
+      {
+       "words": "Politician",
+       "at": 0,
+       "gives": "MP",
+       "note": "MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An MP is trapped by the crafty ways of a nun.",
+     "walkthrough": "'habit' is the nun's clothing, not her custom.",
+     "definitionFit": "A wimple is the cloth headdress framing the face in a nun's dress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "habit"
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1349,40 @@
     "text": "Possibly omits when wet",
     "enumeration": "5"
    },
-   "solution": "MOIST"
+   "solution": "MOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wet",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 0,
+       "note": "something that may possibly be otherwise suggests the letters can be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "omits",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may skip things when it is raining.",
+     "definitionFit": "Moist means slightly damp."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "omits"
+    }
+   }
   },
   {
    "number": 25,
@@ -428,7 +1396,52 @@
     "text": "Announced a number have cleared out",
     "enumeration": "8"
    },
-   "solution": "DECLARED"
+   "solution": "DECLARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Announced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a number",
+       "at": 10,
+       "gives": "D",
+       "note": "D is the Roman numeral for five hundred"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 32,
+         "note": "out means disordered, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cleared",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd of people have been reported to have left.",
+     "walkthrough": "'a number' is the Roman numeral D, not a quantity; 'out' signals that the next word is rearranged.",
+     "definitionFit": "To declare something is to state it formally, so it means proclaimed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cleared"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,7 +1455,30 @@
     "text": "A bit of a wag, even a joker maybe",
     "enumeration": "4"
    },
-   "solution": "CARD"
+   "solution": "CARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of a wag",
+      "at": 0,
+      "meaning": "a droll, amusing person"
+     },
+     {
+      "text": "a joker maybe",
+      "at": 21,
+      "meaning": "the joker is one of the ... in a pack"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word means both an amusing character and a playing piece from a pack, of which the joker is one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "joker"
+    }
+   }
   },
   {
    "number": 27,
@@ -456,7 +1492,52 @@
     "text": "Model may be a girl in love",
     "enumeration": "8"
    },
-   "solution": "ORIGINAL"
+   "solution": "ORIGINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Model",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "love",
+       "at": 23,
+       "gives": "O",
+       "note": "love is nil in tennis, written O"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "may be",
+         "at": 6,
+         "note": "may be suggests these letters might form something else"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a girl in",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion model might be a young woman who has fallen for someone.",
+     "walkthrough": "'in love' looks like a single phrase, but 'in' is anagram fodder with A GIRL and 'love' is O.",
+     "definitionFit": "An original is the first version from which copies are made, a prototype."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 28,
@@ -470,7 +1551,56 @@
     "text": "Get rid of a spindle, perhaps, that hasn't a central point",
     "enumeration": "6"
    },
-   "solution": "DISPEL"
+   "solution": "DISPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get rid of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 22,
+       "note": "perhaps suggests a different arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "hasn't a central point",
+         "at": 36,
+         "note": "lacking the middle letter, so the centre of the word is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spindle",
+         "at": 13
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Do away with a spindle that has lost its sharp point.",
+     "walkthrough": "SPINDLE loses its middle letter N, leaving SPIDLE, which 'perhaps' rearranges.",
+     "definitionFit": "To dispel is to drive away or banish something such as doubts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 29,
@@ -490,7 +1620,59 @@
      }
     ]
    },
-   "solution": "FATHEADS"
+   "solution": "FATHEADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dunces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comes in",
+       "at": 36,
+       "note": "something that comes in enters another piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "move",
+         "at": 7,
+         "note": "moving the letters around puts them in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fast",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "the principal",
+       "at": 22,
+       "gives": "HEAD",
+       "note": "the head is the principal of a school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lazy pupils hurry away when the headmaster enters the room.",
+     "walkthrough": "'move fast' reads as hurry, but 'move' is the anagram signal; the rearranged word is split open for the principal.",
+     "definitionFit": "A fathead is a stupid person, a blockhead."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 30,
@@ -504,7 +1686,30 @@
     "text": "Guest who finishes the course?",
     "enumeration": "6"
    },
-   "solution": "STAYER"
+   "solution": "STAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guest",
+      "at": 0,
+      "meaning": "someone who stays at a house or hotel"
+     },
+     {
+      "text": "who finishes the course",
+      "at": 6,
+      "meaning": "a horse with stamina enough to last a long race"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word means one who stays as a visitor, and also a racehorse with stamina for long distances."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   }
  ]
 }
