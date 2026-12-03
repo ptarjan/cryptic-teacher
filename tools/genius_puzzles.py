@@ -1066,6 +1066,16 @@ def unplaced_clues(text):
         stop = None
         for s in re.finditer(r"[.!](?=\s+[A-Z\u2018\u201c\"'])", words):
             stop = s.end() if s.end() >= INSTRUCTION_AT else stop
+        # A stretch opening in lower case is a sentence's tail, no clue's
+        # start: the clue before it was the sentence's head, its count inside
+        # the sentence ("One solution (10,9) is not clued but is hinted at by
+        # the puzzle as a whole."), the light it counts a blank clue (No 244).
+        tail = re.search(r"[.!](?=\s+[A-Z\u2018\u201c\"'])", words) if words[:1].islower() else None
+        if tail and clues:
+            head, count = clues.pop()
+            said.append(f"{head} {words[:tail.end()]}")
+            clues.append((f"Unclued ({count})", count))
+            words, stop = words[tail.end():].strip(), None
         if stop:
             said.append(words[:stop].strip())
             words = words[stop:].strip()
@@ -1438,19 +1448,26 @@ def promote_jigsaw(record, answers, grid=None):
     if wrong:
         return None, [(f"{len(wrong)} answers that take no light of the printed grid do not "
                        f"match their clue's count: {', '.join(wrong)}")]
-    starts = sorted({(x, y) for _, x, y, _ in placed}, key=lambda c: (c[1], c[0]))
+    starts = sorted({(x, y) for _, _, _, x, y, _ in placed}, key=lambda c: (c[1], c[0]))
     numbers = {c: k for k, c in enumerate(starts, 1)}
+    # A linked answer (longer than any light) fills two lights: one clue
+    # heads both, as a printed linked clue does, its count the whole answer's.
+    ends = {n: (numbers[(x, y)], d) for n, part, _, x, y, d in placed if part == 1}
     # A jigsaw printing no counts (No 240) takes its answer's length as a
     # stand-in count for build(), withheld again once filed.
     clues, parts, withheld = [], {}, []
-    for n, x, y, d in placed:
-        c = lights[n]["clue"]
+    for n, part, letters, x, y, d in placed:
         light = (numbers[(x, y)], d)
+        parts[groups.entry_id({"number": light[0], "direction": d})] = (n, letters)
+        if part == 1:
+            continue
+        c = lights[n]["clue"]
         if not c.get("enumeration"):
             withheld.append({"lights": [light]})
-        clues.append({"lights": [light], "enumeration": c.get("enumeration") or str(len(given[n])),
-                      "clue": f"{c['text']} ({c['enumeration']})" if c.get("enumeration") else c["text"]})
-        parts[groups.entry_id({"number": light[0], "direction": d})] = (n, given[n])
+        clues.append({"lights": [light] + ([ends[n]] if n in ends else []),
+                      "enumeration": c.get("enumeration") or str(len(given[n])),
+                      "clue": (f"({c['enumeration']})" if c["text"] == "Unclued" else f"{c['text']} ({c['enumeration']})")
+                      if c.get("enumeration") else c["text"]})
     clues.sort(key=lambda c: (c["lights"][0][1] != "across", c["lights"][0][0]))
     pdf = {"clues": clues, "grid": grid, "setter": record.get("setter"),
            "preamble": record.get("preamble"), "origin": "the Guardian's printable PDF"}

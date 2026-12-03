@@ -390,6 +390,8 @@ def _unplaceable(words, lights):
     answer of its length, so a retry can tell the solver which answers to
     redo. Empty when every length pairs off (the clash is then in the
     letters, which the search alone sees)."""
+    if any(len(w) > max(n for _, _, n, _ in lights) for w in words):
+        return ""
     have = {}
     for _, _, n, _ in lights:
         have[n] = have.get(n, 0) + 1
@@ -410,18 +412,43 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES):
     """(placements, None) when the answers fill the printed grid's lights one
     way only, else (None, why). Every light takes one answer, crossings
     agreeing, no answer twice; an answer may take no light (a preamble can
-    send one below the grid). `placements` lists (answer index, x, y,
-    direction) per light, in slots() order."""
+    send one below the grid). An answer longer than every light is a linked
+    answer, as fit() reads one: it fills two lights, its leader (the first
+    letters) and its continuation (the rest), each at least MIN_LIGHT long and
+    both lights of the grid. `placements` lists (answer index, part, letters,
+    x, y, direction) per light, in slots() order: part 0 for an answer in one
+    light or a linked answer's leader, 1 for its continuation."""
     words = ["".join(ch for ch in w.upper() if ch.isalpha()) for w in words]
     if not words or not all(words):
         return None, "an answer is missing"
     lights = slots(grid)
+    longest = max((n for _, _, n, _ in lights), default=0)
     cells = [[(x + (d == "across") * i, y + (d == "down") * i) for i in range(n)]
              for x, y, n, d in lights]
-    letter, used, chosen, found, nodes = {}, set(), [None] * len(lights), [], [0]
+    # A linked answer's half taken by one light waits here, for the other.
+    letter, used, chosen, pending = {}, set(), [None] * len(lights), []
+    found, nodes = [], [0]
 
     def fits(k, w):
         return len(w) == len(cells[k]) and all(letter.get(c, ch) == ch for c, ch in zip(cells[k], w))
+
+    def ways_at(k):
+        """(answer index, part, letters, other half or None) for light k."""
+        n_k = len(cells[k])
+        out = []
+        for n, w in enumerate(words):
+            if n in used:
+                continue
+            if len(w) <= longest:
+                if fits(k, w):
+                    out.append((n, 0, w, None))
+            elif MIN_LIGHT <= n_k <= len(w) - MIN_LIGHT:
+                if fits(k, w[:n_k]):
+                    out.append((n, 0, w[:n_k], (n, 1, w[n_k:])))
+                if fits(k, w[len(w) - n_k:]):
+                    out.append((n, 1, w[len(w) - n_k:], (n, 0, w[:len(w) - n_k])))
+        out += [(n, part, w, None) for n, part, w in pending if fits(k, w)]
+        return out
 
     def walk():
         nodes[0] += 1
@@ -429,25 +456,36 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES):
             return
         open_ = [k for k in range(len(lights)) if chosen[k] is None]
         if not open_:
-            found.append(list(chosen))
+            if not pending:
+                found.append(list(chosen))
+            return
+        if any(not any(len(cells[k]) == len(w) for k in open_) for _, _, w in pending):
             return
         best = None
         for k in open_:
-            ways = [n for n, w in enumerate(words) if n not in used and fits(k, w)]
+            ways = ways_at(k)
             if best is None or len(ways) < len(best[1]):
                 best = (k, ways)
             if not ways:
                 return
         k, ways = best
-        for n in ways:
-            set_ = [c for c, ch in zip(cells[k], words[n]) if c not in letter]
-            for c, ch in zip(cells[k], words[n]):
+        for way in ways:
+            n, part, w, other = way
+            set_ = [c for c, ch in zip(cells[k], w) if c not in letter]
+            for c, ch in zip(cells[k], w):
                 letter.setdefault(c, ch)
-            used.add(n)
-            chosen[k] = n
+            if (n, part, w) in pending:
+                pending.remove((n, part, w))
+                undo = lambda: pending.append((n, part, w))
+            else:
+                used.add(n)
+                if other:
+                    pending.append(other)
+                undo = lambda: (used.discard(n), other and pending.remove(other))
+            chosen[k] = (n, part, w)
             walk()
             chosen[k] = None
-            used.discard(n)
+            undo()
             for c in set_:
                 del letter[c]
 
@@ -458,7 +496,7 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES):
         return None, f"the search ran out of budget ({max_nodes} nodes)"
     if not found:
         return None, "the answers fill no way of the printed grid's lights" + _unplaceable(words, lights)
-    return [(n, x, y, d) for n, (x, y, _, d) in zip(found[0], lights)], None
+    return [(n, part, w, x, y, d) for (n, part, w), (x, y, _, d) in zip(found[0], lights)], None
 
 
 def main(argv):

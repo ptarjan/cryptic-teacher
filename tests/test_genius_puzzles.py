@@ -266,6 +266,15 @@ emit("off-grid-done", fetch_puzzle.puzzle_is_solved(pz), [groups.entry_id(e) for
 pz["offGrid"][0]["annotation"] = {"type": ["charade"], "answer": "XYZ", "definitions": [{"text": "Below", "at": 3}],
     "blocks": [{"clueFragment": "the grid", "gives": "XYZ", "note": "n"}], "explanation": {"walkthrough": "w"}}
 emit("off-grid-validate", [m.split(";")[0] for m in validate_annotations.validate_puzzle(pz)[1] if m.startswith("1-offgrid")])
+# A linked answer longer than any light (No 244's ALPHABETTI SPAGHETTI, 10+9)
+# fills two lights, its leader first; the sentence counting it unclued is the
+# preamble's, not the next clue's start.
+lc, lp = G.unplaced_clues("Fish (4) One solution (10,9) is not clued but is hinted at by the puzzle "
+                          "as a whole. Jackie wisely eating fruit (5)")
+emit("linked-unclued", [c[0] for c in lc], lp)
+import jigsaw_fit
+lplace, lwhy = jigsaw_fit.fit_grid(["ABCDEFGHIJ", "XYZWV", "BQF"], ["....#.....", "#.########", "......####"])
+emit("fit-grid-linked", lwhy, sorted((p[0], p[1], p[2]) for p in lplace or []))
 emit("jigsaw-builder", clues_only.builder({"cluesUnplaced": True, "series": "genius",
       "source": {"acquiredBy": "tools/genius_puzzles.py"}}) is not None, 280 in G.SCHEMA_GAP)
 # A grid read sound but a clue list not covering it light for light files
@@ -465,6 +474,11 @@ check('an off-grid clue counts toward solved and annotated',
       get('off-grid-done'), 'True 1-offgrid')
 check('an off-grid annotation is validated, its findings named by its id',
       get('off-grid-validate'), '["1-offgrid: definition \'Below\' is not at 3 in \'Below the grid\'"]')
+check('a count inside an instruction sentence is no clue; its light is a blank clue',
+      get('linked-unclued'),
+      "['Fish (4)', 'Unclued (10,9)', 'Jackie wisely eating fruit (5)'] One solution (10,9) is not clued but is hinted at by the puzzle as a whole.")
+check('a linked answer longer than any light fills two lights of the printed grid, leader first',
+      get('fit-grid-linked'), "None [(0, 0, 'ABCD'), (0, 1, 'EFGHIJ'), (1, 0, 'XYZWV'), (2, 0, 'BQF')]")
 check('a held Genius jigsaw has a builder (queued); 280 is out of SCHEMA_GAP',
       get('jigsaw-builder'), 'True False')
 check('an unclued light the preamble declares files with a blank clue, unsolved',
