@@ -445,15 +445,13 @@ WORDPLAY_ONLY_JOINERS = frozenset(
 
 # A printed hint of how the answer breaks, "(two words)" / "(3 words)" / "(hyphenated)", sits in a
 # clue's text beside its enumeration: it says nothing about the answer, so no leaf or indicator can
-# cover it (32 of 52 wordplayOnly first-check failures, 12-03: "clue word(s) two, words").
+# cover it (32 of 52 wordplayOnly first-check failures, 12-03: "clue word(s) two, words"). It is
+# passed as clue_words_no_block_covers(ignore=...), blanked AFTER the leaves and indicators are
+# matched: blanking it first left every leaf or indicator that quotes it ("detonator (two words)",
+# "(anag.) (two words)") matching nothing, so their words came back uncovered (28 errors, 12-03).
 WORDED_HINT = re.compile(
     r"\(\s*(?:\d+\s*,?\s*)?(?:(?:one|two|three|four|five|six|seven|eight|\d+)\s*words?|hyphenated)"
     r"(?:\s*,?\s*\d+(?:\s*,\s*\d+)*)?\s*\)", re.IGNORECASE)
-
-
-def without_worded_hint(clue):
-    """`clue` with its "(two words)" style hint blanked out (same length)."""
-    return WORDED_HINT.sub(lambda m: " " * len(m.group(0)), clue or "")
 
 
 def wordplay_only_left(left):
@@ -482,7 +480,7 @@ def wordplay_only_errors(tag, ann, clue):
         errs.append(f"{tag}: wordplayOnly needs a `wp` that gives the answer")
         return errs
     left = clue_words_no_block_covers({k: v for k, v in ann.items() if k not in ("linkWords", "definitions")},
-                                      without_worded_hint(clue), whole_words=True)
+                                      clue, whole_words=True, ignore=WORDED_HINT)
     left = wordplay_only_left(left)
     if left:
         errs.append(f"{tag}: wordplayOnly, but clue word(s) {', '.join(left)} are in no "
@@ -502,7 +500,7 @@ def _uncovered_hint(key, ann, clue):
     try:
         left = wordplay_only_left(clue_words_no_block_covers(
             {k: v for k, v in ann.items() if k not in ("linkWords", "definitions")},
-            without_worded_hint(clue), whole_words=True))
+            clue, whole_words=True, ignore=WORDED_HINT))
     except (TypeError, AttributeError, KeyError):
         return ""
     if not left:

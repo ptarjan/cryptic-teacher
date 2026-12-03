@@ -216,13 +216,18 @@ def check_indicator_outside_fodder(tag, ann, clue, errors):
 EARLY_RUNG_FIELDS = ("definitions", "indicators", "linkWords")
 
 
-def clue_words_no_block_covers(ann, clue, whole_words=False):
+def clue_words_no_block_covers(ann, clue, whole_words=False, ignore=None):
     """The clue's words left once its definitions, indicators, link words and
     block fragments are taken out (each once), in clue order. `whole_words`
     takes a fragment out of the first place it stands as whole words, not the
     first place its letters occur: the leaf [a] of "Take a cigar" is the word
-    `a`, not the letters inside "Take"."""
+    `a`, not the letters inside "Take". `ignore` (a compiled pattern) names
+    stretches of the clue that are no clue words, such as a printed "(two
+    words)" hint: they are blanked only after the fragments are matched against
+    the whole clue, so a fragment that quotes the hint ("detonator (two words)")
+    still finds itself."""
     rest = clue or ""
+    skip = [m.span() for m in ignore.finditer(rest)] if ignore is not None else []
     spans = [d.get("text") for d in ann.get("definitions") or [] if isinstance(d, dict)]
     spans += list(indicator_texts(ann)) + list(ann.get("linkWords") or [])
     spans += [b.get("clueFragment") for b in ann.get("blocks") or []]
@@ -233,6 +238,8 @@ def clue_words_no_block_covers(ann, clue, whole_words=False):
                 rest = rest[:m.start()] + " " * len(s) + rest[m.end():]
                 continue
         rest = rest.replace(s, " " * len(s), 1)
+    for a, b in skip:
+        rest = rest[:a] + " " * (b - a) + rest[b:]
     return re.findall(r"[\w'’]+", rest)
 
 
