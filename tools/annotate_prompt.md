@@ -361,7 +361,8 @@ Generated from tools/wordplay.py, the parser `wp` must satisfy; do not read it t
                           the fodder's letter count must equal what the
                           anagram makes. A joining word inside the fodder
                           ('and' in gale and waves) is no fodder: two leaves,
-                          ana(gale + waves). A possessive 's is no letter
+                          ana(gale + waves), joined by a plain `+` (never `+<and>`,
+                          never a comma: ana takes ONE argument). A possessive 's is no letter
                           (Croatian's: [Croatian's]CROATIAN)
     rev(x)                x backwards; an indicator naming a stretch (last pair
                           of, first three, half) turns only that stretch, 2+
@@ -374,7 +375,8 @@ Generated from tools/wordplay.py, the parser `wp` must satisfy; do not read it t
     del(from, removed)    removed taken out of from (the answer decides where):
                           one run, or scattered in the same order
                           (del([Equably], [by]BY) for EQUAL)
-    hid(x)                letters hidden in x's words: hid([say no before]YNOBE),
+    hid(x)                letters hidden in x's words, ONE leaf of all the clue words
+                          the run crosses (never a comma list): hid([say no before]YNOBE),
                           or hid([say no before]) to let the answer pick them
     sound(x, SPELT)       x sounds like SPELT, the letters entered. x is ONE leaf
                           naming the word said aloud: sound<ind>([clue words]HEARD,

@@ -1237,6 +1237,41 @@ def mend_charade_indicators(pending):
     return changed
 
 
+def mend_wp_syntax(path, pending):
+    """Rewrite, in each clue written in the model's shape, a `wp` the grammar refuses in a way
+    wordplay.mend_syntax reads one way (a link word on the join inside an anagram, a comma list
+    where ana/hid take one piece, letters set off by a space, a join with nothing after it); the
+    entry ids changed. Only a `wp` that fails to parse and parses once mended is touched."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+        entries = read_puzzle_file(path)["entries"]
+    except (ValueError, OSError, KeyError):
+        return []
+    clues = {entry_id(e): (e.get("clue") or {}).get("text") for e in entries}
+    changed = []
+    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
+        wp = a.get("wp") if isinstance(a, dict) else None
+        if not (isinstance(wp, str) and annotation.is_model(a)):
+            continue
+        try:
+            wordplay.parse(wp)
+            continue
+        except wordplay.WordplayError:
+            pass
+        mended = wordplay.mend_syntax(wp, clues.get(eid))
+        if not mended:
+            continue
+        try:
+            wordplay.parse(mended)
+        except wordplay.WordplayError:
+            continue
+        a["wp"] = mended
+        changed.append(eid)
+    if changed:
+        write_pending(pending, ann)
+    return changed
+
+
 def mend_model_shapes(path, pending):
     """Run every repairs.MODEL_MENDS rewrite on each clue written in the model's shape;
     {mend name: [entry ids it changed]}. Each mend keeps only a rewrite that still gives the answer."""
@@ -1725,6 +1760,13 @@ def main(argv):
     issues = []
     patched = None
     if argv[1:2] == ["--patch"]:
+        # The run's Write shuts objects early in a patch file as in the _ann file, and patch()
+        # reads both before the mend below would see them: 9 STOPPED first checks in 36h.
+        for each in (pending, Path(argv[2]) if len(argv) > 2 else None):
+            if each is not None and each.exists():
+                said = mend_json(each)
+                if said:
+                    print(f"{each.name} did not parse; {said}\n")
         err = patch(pending, Path(argv[2]) if len(argv) > 2 else None)
         if err:
             print(f"annotate_check {stem}: STOPPED — {err}")
@@ -1775,6 +1817,10 @@ def main(argv):
         if cim:
             print(f"charade order words the parser refuses, moved to the join they name in "
                   f"{pending.name}: {', '.join(cim)}\n")
+        wsm = mend_wp_syntax(path, pending)
+        if wsm:
+            print(f"wordplay written in a form the grammar refuses, rewritten in the one form it "
+                  f"takes (no clue word changed) in {pending.name}: {', '.join(wsm)}\n")
         mended_shapes = mend_model_shapes(path, pending)
         for m in repairs.MODEL_MENDS:
             if mended_shapes.get(m.name):

@@ -33,7 +33,8 @@ Grammar
                           the fodder's letter count must equal what the
                           anagram makes. A joining word inside the fodder
                           ('and' in gale and waves) is no fodder: two leaves,
-                          ana(gale + waves). A possessive 's is no letter
+                          ana(gale + waves), joined by a plain `+` (never `+<and>`,
+                          never a comma: ana takes ONE argument). A possessive 's is no letter
                           (Croatian's: [Croatian's]CROATIAN)
     rev(x)                x backwards; an indicator naming a stretch (last pair
                           of, first three, half) turns only that stretch, 2+
@@ -46,7 +47,8 @@ Grammar
     del(from, removed)    removed taken out of from (the answer decides where):
                           one run, or scattered in the same order
                           (del([Equably], [by]BY) for EQUAL)
-    hid(x)                letters hidden in x's words: hid([say no before]YNOBE),
+    hid(x)                letters hidden in x's words, ONE leaf of all the clue words
+                          the run crosses (never a comma list): hid([say no before]YNOBE),
                           or hid([say no before]) to let the answer pick them
     sound(x, SPELT)       x sounds like SPELT, the letters entered. x is ONE leaf
                           naming the word said aloud: sound<ind>([clue words]HEARD,
@@ -221,6 +223,17 @@ def slipped_run(text, gives):
 
 # ---------- parse ----------
 
+_ARITY_HINT = {
+    "anagram": lambda n, w: ": the fodder is ONE argument, pieces joined with +: ana<ind>([a] + [b])" if n > 1 else "",
+    "hidden": lambda n, w: ": the hidden word's host is ONE leaf of the clue words it runs across, as the clue "
+                           "prints them: hid<ind>([bistro theoretically])" if n > 1 else "",
+    "homophone": lambda n, w: ": x is ONE leaf with the word said aloud, then the letters entered: "
+                              "sound<ind>([clue words]HEARD, SPELT)" if n == 1 else "",
+    "deletion": lambda n, w: ": name what is dropped as a second argument: del<almost>([satisfy]FILL, L), "
+                             "or del<headless>([word]WORD, W)" if n == 1 else "",
+}
+
+
 class _Parser:
     def __init__(self, text):
         self.s = text
@@ -347,7 +360,8 @@ class _Parser:
                     "rebus": 'rebus([words], "reading")',
                     "composite": "comp(fodder, taken out)",
                     "reverse": 'reverse([words], "PIECE + PIECE")'}.get(op, f"{word}(x)")
-            self.fail(f"{word} takes {want}, got {len(args)} argument(s)")
+            self.fail(f"{word} takes {want}, got {len(args)} argument(s)"
+                      + _ARITY_HINT.get(op, lambda n, w: "")(len(args), word))
         if op in ("homophone", "spoonerism") and len(args) == hi:
             spelt = args.pop()
             if set(spelt) != {"gives"}:
@@ -501,6 +515,92 @@ def mend_charade_indicator(text):
         text, masked = text[:m.start()] + joined + text[j:], masked[:m.start()] + _masked(joined) + masked[j:]
         changed = True
     return text if changed else None
+
+
+_CALL = re.compile(r"\b(ana|hid)\b\s*(?:<[^<>]*>\s*)*\(")
+_JOIN_IND = re.compile(r"\+\s*<[^<>]*>(?:\s*<[^<>]*>)*")
+_SPACED_LETTERS = re.compile(r"\]\s+(?=[A-Z]+(?:[ '’]+[A-Z]+)*['’]?\s*(?:[+,)]|$))")
+_DANGLING_JOIN = re.compile(r"\s*\+\s*(?:<[^<>]*>\s*)+(?:\[\s*\]\s*)?(?=[,)]|$)")
+_BARE_LEAF = re.compile(r"\[([^\[\]]+)\]$")
+
+
+def _close_of(masked, open_at):
+    """Offset of the ')' that closes the '(' at `open_at` in `masked`, or -1."""
+    depth = 0
+    for k in range(open_at, len(masked)):
+        depth += masked[k] == "(" or -(masked[k] == ")")
+        if not depth:
+            return k
+    return -1
+
+
+def _bare_at(masked, pos):
+    """Whether every '(' enclosing `pos` in `masked` is a plain group (after '+', '(', ',' or
+    the start) and none is an op's own argument list."""
+    stack = []
+    for k in range(pos):
+        if masked[k] == "(":
+            stack.append(masked[:k].rstrip()[-1:] in ("", "+", "(", ","))
+        elif masked[k] == ")" and stack:
+            stack.pop()
+    return all(stack)
+
+
+def mend_syntax(text, clue=None):
+    """`text` with the commonest ways the model writes wordplay the grammar does not take,
+    said in the one way it does; None when `text` has none of them. Only the syntax moves:
+    no clue word is added, dropped from a leaf or re-read, and the answer still decides whether
+    the result is right (translate checks it). The slips, each the one reading it can have:
+      ana(x, y)                   the fodder as a comma list: one pool, ana(x + y)
+      ana<i>(x +<and> y)          a link word on the join inside an anagram's fodder: a pool has
+                                  no order for it to name (the refusal says to leave it out)
+      hid<i>([bistro], [theor..]) a hidden word over a comma list of the clue words it runs across:
+                                  one leaf of those words, when they sit side by side in the clue
+      [a] A                       the letters a leaf gives, set off by a space
+      A +<after>  (nothing after) an order word at the very end, and `+<w> []` with an empty leaf:
+                                  nothing to join, so the dangling join is dropped"""
+    out = text
+    for m in reversed(list(_CALL.finditer(_masked(out)))):
+        masked = _masked(out)      # fresh: an inner call mended first moved what follows it
+        op, open_at = m.group(1), m.end() - 1
+        close = _close_of(masked, open_at)
+        if close < 0:
+            continue
+        body, mbody = out[open_at + 1:close], masked[open_at + 1:close]
+        if op == "ana":
+            args = _pieces(body, mbody, ",")
+            if len(args) > 1 and all(args):
+                body = " + ".join(args)
+            mb = _masked(body)
+            for j in reversed([j for j in _JOIN_IND.finditer(mb) if _bare_at(mb, j.start())]):
+                body = body[:j.start()] + "+" + body[j.end():]
+                mb = _masked(body)
+        else:
+            args = _pieces(body, mbody, ",")
+            leaves = [_BARE_LEAF.match(a) for a in args]
+            if clue is None or len(args) < 2 or not all(leaves):
+                continue
+            joined = " ".join(l.group(1).strip() for l in leaves)
+            if re.sub(r"\s+", " ", joined).casefold() not in re.sub(r"\s+", " ", clue).casefold():
+                continue                  # not side by side in the clue: which words is not ours to say
+            body = f"[{joined}]"
+        out = out[:open_at + 1] + body + out[close:]
+    masked = _masked(out)
+    out = masked_replace(out, masked, _SPACED_LETTERS, "]")
+    masked = _masked(out)
+    if not out.rstrip().endswith("()"):
+        for d in reversed(list(_DANGLING_JOIN.finditer(masked))):
+            out = out[:d.start()] + out[d.end():]
+    return out if out != text else None
+
+
+def masked_replace(text, masked, rx, repl):
+    """`text` with every match of `rx` over `masked` (same length) replaced by `repl`."""
+    pieces, last = [], 0
+    for m in rx.finditer(masked):
+        pieces.append(text[last:m.start()] + repl)
+        last = m.end()
+    return "".join(pieces) + text[last:]
 
 
 def parse(text, clue=None):
