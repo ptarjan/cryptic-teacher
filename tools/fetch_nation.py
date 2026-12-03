@@ -92,6 +92,28 @@ BARRED_GRIDS = {
 }
 
 
+# Pages that serve another puzzle's clues under their own number and title:
+# 1615's page prints 1616's list (the Wayback copies of 2014 and 2018 and the
+# live page all do), 3365's prints 3364's. Filing one would give the puzzle
+# the wrong clues, so read_page refuses it, unless CLUES_ELSEWHERE holds the
+# right list.
+SERVES_ANOTHERS_CLUES = {"nation-1615": "nation-1616", "nation-3365": "nation-3364"}
+
+# The right clue list for such a page, found elsewhere and kept as text lines
+# (tools/data): 3365's is the PDF the page links
+# (wp-content/uploads/2015/05/crossword20150615-puzzle3365.pdf, "Puzzle No.
+# 3365", June 15, 2015). 1615's has no other source.
+CLUES_ELSEWHERE = {"nation-3365": Path(__file__).parent / "data" / "nation-3365-clues.txt"}
+
+
+def page_lines(page, pid):
+    """lines_of(page), or the clue list held in CLUES_ELSEWHERE for a page
+    that serves another puzzle's."""
+    if pid in CLUES_ELSEWHERE:
+        return [ln for ln in CLUES_ELSEWHERE[pid].read_text().splitlines() if ln.strip()]
+    return lines_of(page)
+
+
 def barred_lights(bars):
     """({number: (x, y, length)} across, {...} down) of a barred grid: every
     cell holds a letter, a light is a run of two or more cells no bar cuts,
@@ -644,7 +666,11 @@ def read_page(page, known=None):
         m["date"] = issue_date(m["number"], m["posted"], issue_lags()) or m["date"]
     if m["date"] is None:
         return None, "no issue date"
-    lists, head = clue_lists(lines_of(page))
+    pid = puzzle_id(SERIES, m["number"])
+    if pid in SERVES_ANOTHERS_CLUES and pid not in CLUES_ELSEWHERE:
+        return None, (f"the page serves {SERVES_ANOTHERS_CLUES[pid]}'s clues, not its own, "
+                      "and no other source of this puzzle's clues is held")
+    lists, head = clue_lists(page_lines(page, pid))
     if not lists or not lists["across"] or not lists["down"]:
         return None, "no ACROSS/DOWN clue list"
     across, down, notes, damage = light_spec.build_spec(lists)
@@ -899,7 +925,7 @@ def build(page, url, known=None, grid=None, origin="reconstructed"):
     # Only a printed linked field leads: 1614's "6 See 15 (6)" is a
     # continuation with a stray count, and masked as a leader it left the
     # 15-down group two lights short.
-    lists, _ = clue_lists(lines_of(page))
+    lists, _ = clue_lists(page_lines(page, pid))
     fields = {(int(r["number"].split(",")[0]), d) for d in ("across", "down")
               for r in lists[d] if "," in str(r["number"]) and r["enumeration"]}
     leaders = {f"{lg[0]}-{d}" for d, lights in (("across", across), ("down", down))

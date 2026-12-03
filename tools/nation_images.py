@@ -42,6 +42,10 @@ SOLUTION_IMG = re.compile(UPLOAD + r"(?:s|solution-?)(\d+)\.(?:jpg|png)", re.I)
 # is tried as the grid: a photo is refused by blocks() and fits() as a misread
 # grid is, never filed.
 CLASSIC_IMG = re.compile(UPLOAD + r"\d{9,10}-large2?\.(?:jpg|png)", re.I)
+# 260's page (1948) prints its grid as "crossword-260-blank4.jpg" beside
+# "crossword-260-solution2.jpg": tried only when the page has none of the
+# others.
+BLANK_IMG = re.compile(UPLOAD + r"crossword-\d+-blank\d*\.(?:jpg|png)", re.I)
 DARK = 110          # a grey level below this is ink
 LINE = 200          # below this is drawn on (a thin ruled line greys out in a JPEG)
 BLOCK = 0.75        # a cell whose middle is this dark is a block; a letter's ink is far less
@@ -57,7 +61,7 @@ def image_url(page, kind):
     pattern = GRID_IMG if kind == "grid" else SOLUTION_IMG
     m = pattern.search(page)
     if m is None and kind == "grid":
-        m = CLASSIC_IMG.search(page)
+        m = CLASSIC_IMG.search(page) or BLANK_IMG.search(page)
     return m.group(0) if m else None
 
 
