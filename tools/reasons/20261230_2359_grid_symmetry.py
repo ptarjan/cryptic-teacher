@@ -14,7 +14,7 @@ no specific fix due."""
 from fix_reasons import Reason
 
 TEXT = "page unfiled because its grid picture was read a row or column short, the pattern completed by the print's half-turn symmetry and kept when exactly one completion agrees with the clue list, for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-03T23:29:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
