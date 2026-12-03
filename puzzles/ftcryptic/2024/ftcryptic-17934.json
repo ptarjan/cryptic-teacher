@@ -530,8 +530,8 @@
    "annotation": {
     "definitions": [
      {
-      "text": "a Thanksgiving?",
-      "at": 48
+      "text": "Thanksgiving?",
+      "at": 50
      }
     ],
     "wordplay": {
@@ -543,50 +543,70 @@
        "gives": "NA"
       },
       {
-       "op": "anagram",
+       "op": "container",
        "indicators": [
         {
-         "text": "composed about",
-         "at": 33,
-         "note": "composed means put together anew and about means turned around, so these letters are rearranged"
+         "text": "about",
+         "at": 42,
+         "note": "about can mean around, so one part is wrapped round another"
         }
        ],
        "parts": [
         {
-         "words": "hit",
-         "at": 15
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "composed",
+           "at": 33,
+           "note": "to compose is to put together, so the letters are arranged into something new"
+          }
+         ],
+         "parts": [
+          {
+           "words": "hit",
+           "at": 15,
+           "note": "taken as written"
+          },
+          {
+           "words": "a",
+           "at": 20
+          },
+          {
+           "words": "No",
+           "at": 22,
+           "note": "taken as written"
+          },
+          {
+           "words": "1",
+           "at": 25,
+           "gives": "I",
+           "note": "the figure 1 is written as the Roman numeral I"
+          },
+          {
+           "words": "Dolly",
+           "at": 27,
+           "note": "taken as written"
+          }
+         ]
         },
         {
          "words": "a",
-         "at": 20
-        },
-        {
-         "words": "No.1",
-         "at": 22,
-         "gives": "NOI",
-         "note": "No. is the abbreviation for number, giving NO, and 1 looks like the letter I"
-        },
-        {
-         "words": "Dolly",
-         "at": 27
-        },
-        {
-         "words": "a",
-         "at": 48
+         "at": 48,
+         "gives": "A"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A North American hit song composed by Dolly Parton about Thanksgiving.",
-     "walkthrough": "'No.1' gives two pieces: NO, the usual short form of number, and I, which looks like the figure 1. The question mark shows Thanksgiving is just one example.",
-     "definitionFit": "Thanksgiving is a public holiday observed across the whole United States, an example of a national day off."
+     "surface": "The country singer Dolly Parton wrote a chart-topping American song on the subject of Thanksgiving.",
+     "walkthrough": "'composed' is the anagram signal, and 'about' wraps the result round the second 'a'. The question mark shows that Thanksgiving is only an example.",
+     "definitionFit": "Thanksgiving is an example: a day off work across the United States."
     },
     "features": {
-     "answerInScene": false,
-     "aptDefinition": true,
-     "misdirectedWord": "Dolly"
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "composed"
     }
    }
   },
