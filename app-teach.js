@@ -1095,6 +1095,15 @@
         html: `<p>No words in this clue define the answer: the puzzle's preamble
           does: <q>${esc((P && P.preamble) || "")}</q></p>`
       });
+    } else if (ann.wordplayOnly && !defs.length) {
+      // An old-style clue that is wordplay from end to end: nothing to underline,
+      // so the rung tells rather than asks, and the ladder moves on to the parts.
+      steps.push({
+        key: "definition",
+        label: LABELS.definition,
+        html: `<p>No words in this clue define the answer: every word of it is wordplay,
+          and the wordplay alone gives the answer.</p>`
+      });
     } else if (!defs.length && isPic) {
       // A rebus defines nothing. The rung says so without naming the
       // family, which is the type rung's to sell.

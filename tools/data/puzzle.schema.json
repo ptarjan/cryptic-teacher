@@ -784,6 +784,13 @@
      ]
     },
     {
+     "description": "wordplayOnly: no defining word; the wordplay alone yields the answer (checked by tools/validate_annotations.py).",
+     "required": [
+      "wordplay",
+      "wordplayOnly"
+     ]
+    },
+    {
      "description": "A rebus defines nothing: the whole clue is the picture (tools/wordplay.py rebus).",
      "required": [
       "wordplay"
@@ -856,6 +863,10 @@
     },
     "definedByPreamble": {
      "description": "The preamble, not the clue, defines this answer; replaces definitions.",
+     "const": true
+    },
+    "wordplayOnly": {
+     "description": "The clue has no defining word: its wordplay (leaves and indicators) accounts for every clue word and alone yields the answer. Only with no definitions.",
      "const": true
     },
     "wordplay": {

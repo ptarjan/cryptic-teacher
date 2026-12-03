@@ -848,6 +848,8 @@ def view(ann, entry, puzzle=None):
                               for d in ann["definitions"]]
     if "definedByPreamble" in ann:
         out["definedByPreamble"] = ann["definedByPreamble"]
+    if "wordplayOnly" in ann:
+        out["wordplayOnly"] = ann["wordplayOnly"]
     nodes = [n for n, _ in _walk(tree)] if tree else []
     dtype = definition_indicator_type(ann)
     inds = sorted([(i, OP_TYPE[n["op"]]) for n in nodes for i in n.get("indicators") or []] +
@@ -1034,7 +1036,7 @@ def view_puzzle(puzzle, problems=None):
 # from_model() turns it into the stored annotation, checking the letters.
 
 # Keys the model shape passes through as they are (the stored annotation's own).
-MODEL_PASS = ("definedByPreamble", "andLit", "explanation", "features", "hiddenLetter", "alteration")
+MODEL_PASS = ("definedByPreamble", "wordplayOnly", "andLit", "explanation", "features", "hiddenLetter", "alteration")
 MODEL_KEYS = ("def", "wp", "notes", "answer") + MODEL_PASS
 # The `features` flags a model may leave out when false; from_model writes them in.
 FEATURE_DEFAULTS = {"answerInScene": False, "aptDefinition": False}
@@ -1086,7 +1088,7 @@ def is_model(ann):
     if "def" in ann or "wp" in ann:
         return True
     return (not any(k in ann for k in DERIVED_KEYS + ("wordplay",))
-            and any(k in ann for k in ("definedByPreamble", "notes")))
+            and any(k in ann for k in ("definedByPreamble", "wordplayOnly", "notes")))
 
 
 def from_model(m, entry, puzzle=None):
@@ -1164,7 +1166,7 @@ def from_model(m, entry, puzzle=None):
     out = {}
     if defs:
         out["definitions"] = defs
-    for k in ("definedByPreamble", "andLit"):
+    for k in ("definedByPreamble", "wordplayOnly", "andLit"):
         if k in m:
             out[k] = m[k]
     display = display_answer(entry, puzzle) if entry.get("solution") else None
@@ -1353,7 +1355,7 @@ def to_model(ann):
         out["wp"] = wordplay.render(tree)
     if ann.get("spelling"):
         out["answer"] = ann["spelling"]
-    for k in ("definedByPreamble", "andLit"):
+    for k in ("definedByPreamble", "wordplayOnly", "andLit"):
         if k in ann:
             out[k] = ann[k]
     notes = {}

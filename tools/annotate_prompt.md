@@ -163,6 +163,9 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
   `def`: set `"definedByPreamble": true`, only where the clue has no defining word. A puzzle
   file with no `preamble` still takes the flag for such a clue (never a made-up `def`): the
   check then says the puzzle is held for its preamble; end the run, do not search or withdraw.
+- **Wordplay only** (old Times clues such as "Charles X" = CHAS + TEN): no defining word at
+  all, the wordplay alone giving the answer: no `def`, set `"wordplayOnly": true`. Refused if you
+  give a `def` or any clue word is not a leaf or indicator (no link words); else find the `def`.
 - **&lit**: `"andLit": true`, `def` the whole clue and the whole clue's wordplay.
 - **Homophone** (`sound`): the first check fails ("no block says what is said aloud",
   the commonest first failure) unless the word said aloud is on ONE leaf.

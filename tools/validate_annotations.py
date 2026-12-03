@@ -430,6 +430,34 @@ def theme_source(puzzle):
     return None
 
 
+def wordplay_only_errors(tag, ann, clue):
+    """`wordplayOnly` says the clue has no defining word and its wordplay alone gives the
+    answer. Objective test: no definition, and the wordplay's leaves and indicators account
+    for every word of the clue (no link words, no unused words), so it cannot stand in for
+    a definition the clue has."""
+    if ann["wordplayOnly"] is not True:
+        return [f"{tag}: wordplayOnly is true or absent, never {ann['wordplayOnly']!r}"]
+    errs = []
+    if ann.get("definitions"):
+        errs.append(f"{tag}: wordplayOnly and a definition "
+                    f"{' / '.join(definitions.texts(ann))!r}: the clue has a defining word or it "
+                    f"does not. Drop the flag and keep the `def`, or drop the `def` if the "
+                    f"wordplay really gives the whole clue")
+    if ann.get("definedByPreamble"):
+        errs.append(f"{tag}: wordplayOnly and definedByPreamble: the preamble defines it or "
+                    f"nothing does; keep one")
+    if not ann.get("blocks"):
+        errs.append(f"{tag}: wordplayOnly needs a `wp` that gives the answer")
+        return errs
+    left = clue_words_no_block_covers({k: v for k, v in ann.items() if k not in ("linkWords", "definitions")}, clue)
+    if left:
+        errs.append(f"{tag}: wordplayOnly, but clue word(s) {', '.join(left)} are in no "
+                    f"leaf or indicator of the wordplay. Every clue word must be wordplay for this "
+                    f"flag; a word that defines or links the answer means the clue has a `def`: "
+                    f"write it and drop the flag")
+    return errs
+
+
 def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
     errors, warnings = [], []
     # The file's shape first: tools/fetch_puzzle.write_puzzle_file refuses to
@@ -452,6 +480,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         clue = e["clue"].get("text", "")
         for key in ("type", "definitions", "answer", "blocks"):
             if key == "definitions" and (ann.get("definedByPreamble") is True
+                                         or ann.get("wordplayOnly") is True
                                          or whole_rebus(ann, clue)):
                 continue
             if not ann.get(key):
@@ -473,6 +502,9 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                 errors.append(f"{tag}: definedByPreamble and a definition "
                               f"{' / '.join(definitions.texts(ann))!r} — the clue defines it or the "
                               f"preamble does, not both")
+
+        if "wordplayOnly" in ann:
+            errors += wordplay_only_errors(tag, ann, clue)
 
         check_type(tag, ann, errors)
 

@@ -383,6 +383,10 @@ tree.
 - `"definedByPreamble": true` replaces `definitions` on an answer the preamble
   defines and the clue does not. It is valid only when the puzzle has a
   `preamble`, and never beside `definitions`.
+- `"wordplayOnly": true` replaces `definitions` on a clue with no defining word
+  at all (old Times clues: "Charles X" = CHAS + TEN). The validator accepts it
+  only with no `definitions` and when the wordplay's leaves and indicators
+  account for every word of the clue (no link words, no unused words).
 - `themeClue` (puzzle level) is the id of the entry whose clue states the
   theme, `"30-across"`, on a themed puzzle that puts its gimmick in a clue
   and prints no preamble (nation-3337's 30-across: five Across answers start
