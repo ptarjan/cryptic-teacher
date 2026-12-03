@@ -202,7 +202,7 @@ Letters the puzzle's preamble supplies are a bare piece with no clue words: `[ca
 A puzzle's `themeClue` names the clue that states its theme; treat it as a preamble.
 
 A redacted word of a clue is printed as a run of `$`, one mark a letter (Genius 265's D-notice: "Gross, $$$$ $$ $$$
-live bird"). The words under it are not in any copy; fifteensquared's write-up says what it can. Quote the run
+live bird"). The words under it are not in any copy; the likeliest word is for you to work out from the answer and the wordplay. Quote the run
 whole as the clue words and give the word it hides as the letters, `[$$$$$$$]EXEMPLI`, then apply the op the
 wordplay needs (an initial, a letter dropped) as for any word. The word has exactly as many letters as the run has
 marks (the validator counts them). Give the blog's word where it names one, else the likeliest the answer's
