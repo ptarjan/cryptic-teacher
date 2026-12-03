@@ -5160,6 +5160,11 @@ class _SlotBalancer:
         """One line each time a walk leaves unit slots empty (ceiling slots left, no start this pass) while gates
         refused units, naming the gates and how many units each refused; again when the set of gates changes or
         every 10 minutes. Without it the once-per-change gate lines hid why 4 of 8 slots stayed empty."""
+        # A reason cap holds a reason back only so OTHER work starts; a pass that left slots empty with the
+        # cap among its refusals proves nothing else could start (some gate others_wait cannot see held it),
+        # so the next pass lets the capped reason take the empty slots. 12-03: after gate_refuses landed, 4 of 8
+        # slots still sat empty with 13,900 never-read units refused by the reason cap.
+        self.reason_cap_idle = bool(not self.begun_now and self.ceiling_left > 0 and "reason cap" in self.gate_hits)
         if self.begun_now or self.ceiling_left <= 0 or not self.gate_hits:
             self.idle_slots_logged[0] = None
             return
@@ -5389,6 +5394,8 @@ class _RankPicker:
             self.ready.append(self.ready_reads())
 
     def others_wait(self, reason):
+        if self.reason_cap_idle:
+            return False  # the last pass left slots empty under the cap: nothing else could start
         if reason not in self.reason_other:
             self.reason_other[reason] = other_reason_waits(
                 reason, zip(self.queue, self.qkeys, self.qslots), self.tried, self.free,
@@ -5742,6 +5749,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         self.stage_seen = [None, float("-inf")]  # the "vlm stage" line's last (spooled, waiting) and when
         self.reason_cap_logged = [None]  # (running, reason) last logged by the per-reason cap
         self.idle_slots_logged = [None]  # (gate names, when) of the last "idle slots" line
+        self.reason_cap_idle = False  # the last walk left slots empty with the reason cap refusing (others_wait)
         self.fix_cap_logged = [False]  # logged once each time the fix share holds fix rereads back
         self.non_times_bound = [False]  # logged once each time the non-Times cap holds a start back
         self.cpu_cap_bound = False  # logged once each time the CPU-only cap holds a start back
