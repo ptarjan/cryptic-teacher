@@ -601,6 +601,8 @@ def clue_html(e, blog_note=True, pid=None, puz=None):
         # hand-written clue.missingNote carries it; the annotation queue never
         # writes one, having no words to read.
         bits.append(
+            '<p class="muted">This clue is redacted by the puzzle\'s own device, so there is no wordplay to explain.</p>'
+            if e["clue"].get("redacted") else
             '<p class="muted">The paper printed no clue here. '
             + (esc(e["clue"]["missingNote"]) if "missingNote" in e["clue"]
                else "With no clue, there is no wordplay to explain.")

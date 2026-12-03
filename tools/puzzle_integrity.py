@@ -575,6 +575,12 @@ def check_shape(puzzle, today, flags):
         # verdict. An unmarked blank clue is still a defect and still reported.
         clue = e["clue"].get("text", "")
         missing = e["clue"].get("missing", False)
+        if e["clue"].get("redacted"):
+            # Strict: a redacted clue is a wordless one, in a puzzle whose preamble says it redacts.
+            if not missing or e["clue"].get("text"):
+                flags.append(("SHAPE", pid, f"{eid}: clue.redacted goes with clue.missing and no text"))
+            if not re.search(r"(?i)redact", puzzle.get("preamble") or ""):
+                flags.append(("SHAPE", pid, f"{eid}: clue.redacted needs a preamble that says the clues are redacted"))
         if not missing and not has_words(clue):
             flags.append(("SHAPE", pid, f"{eid}: clue is blank"))
         # Text that is only a count ("(8)") is an empty clue that looks filled
@@ -1636,7 +1642,8 @@ def check_rewrite(old, new, flags):
              if not source_clue(old.get("id"), entry_id(e), e["clue"]["text"]).strip()}
     was ={entry_id(e): e["clue"]["text"] for e in clued(old.get("entries") or []) if entry_id(e) not in lost}
     for e in new.get("entries") or []:
-        if has_words(was.get(entry_id(e))) and not has_words(e["clue"].get("text", "")):
+        if (has_words(was.get(entry_id(e))) and not has_words(e["clue"].get("text", ""))
+                and not e["clue"].get("redacted")):
             flags.append(("SHAPE", new["id"], f"{entry_id(e)}: would replace the clue "
                           f"{was[entry_id(e)]!r} with a blank one; carry it across "
                           f"(fetch_puzzle.merge_annotations)"))

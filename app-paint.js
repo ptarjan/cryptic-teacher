@@ -664,7 +664,11 @@
       // only "the space came through empty" leaves the reader staring at an
       // answer with no reason for it. clue.missingNote is where a person writes
       // that reason; the annotation queue cannot, having no words to read.
-      bodyHTML = e.clue.missing
+      bodyHTML = e.clue.redacted
+        ? `<div class="hint-step"><p class="muted">This clue is redacted by the puzzle’s own device
+        (see the preamble), so there is no wordplay to explain.
+        ${canCheck() ? "You can reveal the answer below." : ""}</p></div>`
+        : e.clue.missing
         ? `<div class="hint-step"><p class="muted">The paper printed this clue blank —
         the space was empty in every copy, not just yours. ${e.clue.missingNote
           ? esc(e.clue.missingNote)

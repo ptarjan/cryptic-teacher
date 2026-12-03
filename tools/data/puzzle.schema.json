@@ -782,6 +782,10 @@
      "description": "The paper printed no words for this clue (`text` is absent; `enumeration` may still be present). Kept, never filled in: a blank can be the setter's joke (cryptic-30098 12-across).",
      "const": true
     },
+    "redacted": {
+     "description": "Beside `missing` only: the clue's words are blanked by the puzzle's own device, not left out by the paper (Genius 265's D-notice, whose wholly redacted clue prints only commas and its count). `text` is absent, `enumeration` may stay. The puzzle needs a `preamble`, which says the clues are redacted (tools/puzzle_integrity.py check_redacted). It takes a null annotation like any wordless clue.",
+     "const": true
+    },
     "missingNote": {
      "description": "A person's note on why the blank clue still gives its answer. Only with `missing`.",
      "type": "string",

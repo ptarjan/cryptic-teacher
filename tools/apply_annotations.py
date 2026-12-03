@@ -368,6 +368,7 @@ def mend_clues(puzzle):
             if printed.strip():
                 entry["clue"].pop("missing", None)
                 entry["clue"].pop("missingNote", None)
+                entry["clue"].pop("redacted", None)
         if (reconstructed_clue(puzzle["id"], entry_id(entry))
                 and entry["clue"].get("text") == corrected_clue(puzzle["id"], entry_id(entry))):
             entry["clue"]["reconstructed"] = True

@@ -423,7 +423,7 @@ def separator_list(locations):
 
 
 #: The keys of an entry's `clue`, in the order every writer spells them.
-CLUE_KEYS = ("text", "enumeration", "separators", "italics", "missing", "missingNote", "pairedCount")
+CLUE_KEYS = ("text", "enumeration", "separators", "italics", "missing", "redacted", "missingNote", "pairedCount")
 
 #: An enumeration separators() can read: counts joined by "," "-" or "'".
 CLUE_ENUMERATION = re.compile(r"\d+(?:[,\-']\d+)*")
@@ -2955,6 +2955,11 @@ def merge_annotations(new_puzzle, old_puzzle):
     for e in new_puzzle["entries"]:
         if notes.get(entry_id(e)):
             e["clue"]["missingNote"] = notes[entry_id(e)]
+    # A clue the puzzle's own device redacted stays redacted (its words are not in any copy).
+    redacted = {entry_id(e) for e in old_puzzle.get("entries", []) if e["clue"].get("redacted")}
+    for e in new_puzzle["entries"]:
+        if entry_id(e) in redacted and not has_words(e["clue"].get("text") or ""):
+            e["clue"] = {**{k: v for k, v in e["clue"].items() if k != "text"}, "missing": True, "redacted": True}
 
     carry_recovered_clues(new_puzzle, old_puzzle)
 
