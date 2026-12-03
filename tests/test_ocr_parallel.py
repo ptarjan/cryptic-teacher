@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+# Does tools/ocr_parallel.py cut the line images into the groups RapidOCR's
+# recogniser cuts them into (sorted by width/height, rec_batch_num to a group),
+# give the results back in the caller's order with the elapse summed, keep a
+# one-batch call on the calling thread, hold no more extra tokens than there are
+# idle cores and give them back, and does CT_OCR_PARALLEL=0 turn it off?
+#
+#     python3 tests/test_ocr_parallel.py
+#
+# Offline: a fake recogniser, no RapidOCR, no onnxruntime; token files in a temp dir.
+import os
+import sys
+import tempfile
+import threading
+from pathlib import Path
+
+import _path  # puts tools/ on sys.path
+import numpy as np
+
+import ocr_parallel as P
+
+P.CORES_DIR = Path(tempfile.mkdtemp()) / "ocr_cores"
+
+fails = 0
+
+
+def check(what, want, got):
+    global fails
+    if want == got:
+        print(f"ok   {what}")
+    else:
+        print(f"FAIL {what}: want [{want}] got [{got}]")
+        fails += 1
+
+
+def img(w, h=10):
+    return np.zeros((h, w, 3), dtype=np.uint8)
+
+
+# 14 lines of distinct widths (by shuffled position), batches of 6.
+widths = [90, 10, 50, 30, 130, 70, 20, 110, 60, 40, 120, 80, 100, 140]
+imgs = [img(w) for w in widths]
+parts = P.groups(imgs, 6)
+check("three groups", [6, 6, 2], [len(g) for g in parts])
+check("groups hold consecutive widths, narrowest first",
+      [sorted(widths)[:6], sorted(widths)[6:12], sorted(widths)[12:]],
+      [sorted(widths[i] for i in g) for g in parts])
+check("every line once", list(range(14)), sorted(i for g in parts for i in g))
+
+seen = []
+threads_used = set()
+
+
+def read(images):
+    """The fake recogniser: one batch per call, as the library does it for <= rec_batch_num lines."""
+    seen.append(sorted(i.shape[1] for i in images))
+    threads_used.add(threading.get_ident())
+    return [(f"w{i.shape[1]}", 1.0) for i in images], 0.5 * len(images)
+
+
+res, elapse = P.run_groups(read, imgs, 6, 2)
+check("results in the caller's order", [(f"w{w}", 1.0) for w in widths], res)
+check("elapse summed", 7.0, elapse)
+check("the library's groups were read", sorted(sorted(widths)[b:b + 6] for b in (0, 6, 12)), sorted(seen))
+check("more than one thread read", True, len(threads_used) > 1)
+
+res, elapse = P.run_groups(read, imgs, 6, 0)
+check("no extra thread: same results", [(f"w{w}", 1.0) for w in widths], res)
+
+
+def boom(images):
+    raise ValueError("bad batch")
+
+
+try:
+    P.run_groups(boom, imgs, 6, 2)
+    check("a failed batch raises", True, False)
+except ValueError:
+    check("a failed batch raises", True, True)
+
+# Tokens: the box's cores less RESERVE less the units running; they are given back.
+if sys.platform.startswith("linux"):
+    P._cores = lambda: P.RESERVE + 1 + 5  # this unit, and 5 idle
+    held = P.take(3)
+    check("three tokens when five are idle", 3, len(held))
+    more = P.take(3)
+    check("two more, then the cores are spoken for", 2, len(more))
+    check("none beyond", 0, len(P.take(3)))
+    for fd in held + more:
+        os.close(fd)
+    check("given back on close", 3, len(P.take(3)))
+    P._STATE["off"] = False
+    P._cores = lambda: P.RESERVE + 1  # no idle core
+    check("no idle core, no token", 0, len(P.take(3)))
+    # A forked child does not keep the parent's unit slot, nor inherit a held lock.
+    P._cores = lambda: P.RESERVE + 1 + 5
+    pid = os.fork()
+    if pid == 0:
+        os._exit(0 if P._STATE["unit"] is None else 1)
+    check("a forked child drops the unit slot", 0, os.waitpid(pid, 0)[1])
+    os.environ["CT_OCR_PARALLEL"] = "0"
+    check("kill switch: no tokens", 0, len(P.take(3)))
+    del os.environ["CT_OCR_PARALLEL"]
+
+# The wrapper around a stand-in TextRecognizer: the original on one batch, on the kill switch,
+# and on a session that is not the CPU's; the pieces otherwise.
+calls = []
+
+
+class Fake:
+    rec_batch_num = 6
+
+    class session:
+        class session:
+            providers = ["CPUExecutionProvider"]
+
+            @staticmethod
+            def get_providers():
+                return Fake.session.session.providers
+
+    def __call__(self, img_list, return_word_box=False):
+        calls.append(len(img_list))
+        return [(f"w{i.shape[1]}", float(return_word_box)) for i in img_list], 1.0
+
+
+def wrapped(fake_cls):
+    original = fake_cls.__call__
+    import types
+    mod = types.ModuleType("rapidocr_onnxruntime.ch_ppocr_rec.text_recognize")
+    mod.TextRecognizer = fake_cls
+    for name in ("rapidocr_onnxruntime", "rapidocr_onnxruntime.ch_ppocr_rec"):
+        sys.modules.setdefault(name, types.ModuleType(name))
+    sys.modules["rapidocr_onnxruntime.ch_ppocr_rec"].text_recognize = mod
+    sys.modules["rapidocr_onnxruntime.ch_ppocr_rec.text_recognize"] = mod
+    P.install()
+    P.install()  # twice is once
+    return original
+
+
+if sys.platform.startswith("linux"):
+    original = wrapped(Fake)
+    check("installed once", original, Fake.__call__.parallel_original)
+    f = Fake()
+    P._STATE["off"] = False
+    out, el = f(imgs, return_word_box=True)
+    check("wrapper: order and the word-box flag", [(f"w{w}", 1.0) for w in widths], out)
+    check("wrapper: three batches of the library's size", [2, 6, 6], sorted(calls))
+    calls.clear()
+    f(imgs[:6])
+    check("one batch stays whole", [6], calls)
+    calls.clear()
+    os.environ["CT_OCR_PARALLEL"] = "0"
+    out, el = f(imgs)
+    check("kill switch: one call over every line", [14], calls)
+    del os.environ["CT_OCR_PARALLEL"]
+    calls.clear()
+    Fake.session.session.providers = ["CUDAExecutionProvider", "CPUExecutionProvider"]
+    f(imgs)
+    check("a GPU session: one call over every line", [14], calls)
+
+# hook(): a recogniser module imported later is patched as it loads; none is imported by asking.
+if sys.platform.startswith("linux"):
+    for name in [n for n in sys.modules if n.startswith("rapidocr_onnxruntime")]:
+        del sys.modules[name]
+    with tempfile.TemporaryDirectory() as tmp:
+        pkg = Path(tmp) / "rapidocr_onnxruntime" / "ch_ppocr_rec"
+        pkg.mkdir(parents=True)
+        (pkg.parent / "__init__.py").write_text("")
+        (pkg / "__init__.py").write_text("")
+        (pkg / "text_recognize.py").write_text("class TextRecognizer:\n    def __call__(self, img_list, return_word_box=False):\n        return [], 0.0\n")
+        sys.path.insert(0, tmp)
+        P.hook()
+        check("asking imports nothing", False, "rapidocr_onnxruntime.ch_ppocr_rec.text_recognize" in sys.modules)
+        import rapidocr_onnxruntime.ch_ppocr_rec.text_recognize as tr
+        check("patched as it loads", True, hasattr(tr.TextRecognizer.__call__, "parallel_original"))
+        sys.path.remove(tmp)
+
+sys.exit(1 if fails else 0)

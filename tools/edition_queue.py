@@ -589,6 +589,9 @@ _snapshot = snapshot() if __name__ == "__main__" else None
 _spec = json.loads(os.environ.get("CT_EDITION_UNIT") or "{}") if sys.argv[1:2] == ["unit"] else {}
 if _spec.get("unit"):
     cap_memory()
+    # The recogniser's batches side by side on idle cores (a sizing, left out of the code keys: only a unit calls it).
+    import ocr_parallel
+    ocr_parallel.hook()
     if _spec["unit"].get("kind") in ("scan", "read"):
         watch_yield()
 if _spec.get("unit", {}).get("kind") == "fetch":
