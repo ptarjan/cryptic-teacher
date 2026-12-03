@@ -288,38 +288,44 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "ultimately failing",
-       "note": "the science fails at its ultimate letter, so its last letter drops"
-      }
-     ],
      "parts": [
       {
-       "words": "science",
-       "gives": "PHYSIC",
-       "note": "PHYSICS losing its last letter"
-      },
-      {
-       "op": "last",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "ultimately failing",
+         "at": 23,
+         "note": "failing at the ultimate point means the word falls short at its very end"
+        }
+       ],
        "parts": [
         {
-         "words": "a",
-         "note": "as written"
+         "words": "science",
+         "at": 15,
+         "gives": "PHYSICS",
+         "note": "physics is a branch of science"
+        },
+        {
+         "gives": "S"
         }
        ]
       },
       {
+       "words": "a",
+       "at": 42
+      },
+      {
        "words": "student",
+       "at": 44,
        "gives": "L",
-       "note": "L = learner, the L-plate on a student driver's car"
+       "note": "L is for learner, as on a learner driver's plate"
       }
      ]
     },
     "explanation": {
-     "surface": "A student fails the science exam.",
-     "walkthrough": "The surface is a failed science paper; the 'examination' is in fact a medical check-up.",
-     "definitionFit": "A medical sense, chiefly American: the adjective used as a noun names the doctor's routine check-up of the body."
+     "surface": "A science exam that a student ends up failing.",
+     "walkthrough": "'Ultimately failing' removes the last letter of PHYSICS, leaving PHYSIC.",
+     "definitionFit": "A noun for a medical check-up, the doctor's inspection of the body."
     },
     "features": {
      "answerInScene": false,
