@@ -1,0 +1,231 @@
+"""Each paper's finished plan kept on disk as it lands, reused by any later process while nothing it is made of moved.
+
+edition_queue._plan works every paper's fa.plan out in a forked child and only the whole answer reaches the parent:
+a restart, a reload or a killed child in the middle (17-65 minutes a pass) threw every planned paper away, so new work
+waited hours (12-03: no plan finished from 10:26 to past 17:40). Here each paper's raw fa.plan answer (before
+only_evidence, so edition_queue's own code is not part of it) is written to ~/.cache/corpus_queue/plan_paper/<paper>.pickle
+(tmp + rename) with
+
+  - the paper's fa.plan_stamp (its ledger, sister ledgers, edition manifests, held folders, scan and solution keys, the
+    VLM version, the request) and the request it was made for,
+  - the planner's code identity (code_identity): the bytes of fa, its top-level imports and tools/reasons/*.py,
+  - the wall time it was made and where its ledger ended then.
+
+A later pass takes the saved plan when the code identity and the request are the same, it is under MAX_AGE old, and
+either the stamp is the same, or only what the queue's own units move differs: its ledger grew (the units of the rows
+appended since are left out of the reused plan), its sister ledgers, or the held puzzle folders. Anything else (a
+manifest, a scan or solution key, the VLM, an asked edition) plans afresh. Every failure to read or write a file is a
+plain miss: the paper is planned as before. CT_PLAN_SAVED=0 turns it all off.
+
+The held listing's version (stamp[3]) counts a process's listings, so it means nothing across processes: it is never
+compared here (the folders' stats, stamp[4], say what it says)."""
+import hashlib
+import os
+import pickle
+import re
+import tempfile
+import time
+from pathlib import Path
+
+#: Bump to drop every saved plan (the file's own layout changed).
+VERSION = 1
+#: Seconds a saved plan is taken at most. The queue consumes one plan for hours (fa.PLAN_FULL, 24 h, is when a paper's
+#: in-process plan is made whole again, fa.PLAN_REUSE 3600 s its stamp's backstop), so two hours, about two full passes, is
+#: well under what a running queue already works from; and a plan whose ledger moved this long is the same plan with
+#: fewer units, which the queue's own `tried` set takes out anyway.
+MAX_AGE = float(os.environ.get("CT_PLAN_SAVED_MAX_AGE", "7200"))
+#: Indexes of fa._plan_stamp's tuple that may differ while a saved plan is still taken (the queue's own units move
+#: them): the ledger's stat, the sister ledgers' stats, the held year folders' stats. Index 3, the held listing's
+#: version, is a per-process counter: ignored altogether.
+MOVES = (0, 1, 4)
+PER_PROCESS = (3,)
+#: How much of the ledger's end is hashed to know it is the same file, appended to.
+TAIL = 4096
+#: Module names the planner does not reach that fa imports at its top: fetchers and filers of other sources.
+SKIP = re.compile(r"^(fetch_|file_(?!archive_org_puzzles$)|daily_fetch$|http_fetch$|trove_|desktop_|ocr_)")
+
+TOOLS = Path(__file__).resolve().parent
+_ID = []
+
+
+def enabled():
+    return os.environ.get("CT_PLAN_SAVED", "1") not in ("", "0")
+
+
+def dir_():
+    return Path(os.path.expanduser("~/.cache/corpus_queue/plan_paper"))
+
+
+def _top_imports(text, mods):
+    names = set()
+    for m in re.finditer(r"^(?:from\s+([A-Za-z_]\w*)[^\n]*|import\s+([^\n#]+))", text, re.M):
+        if m.group(1):
+            names.add(m.group(1))
+        else:
+            names.update(re.split(r"\s*,\s*", re.sub(r"\s+as\s+\w+", "", m.group(2)).strip()))
+    return {n for n in names if n in mods and not SKIP.match(n)}
+
+
+def code_files(tools=TOOLS):
+    """The files whose bytes are the planner's code: file_archive_org_puzzles, fix_reasons and tools/reasons/*.py, and
+    every module they import at the top of a file, transitively (not the fetchers and filers of other sources). Not
+    edition_queue and the modules only it reaches: its part of a plan (only_evidence and the rest) runs on what is
+    saved, so other rooms' pushes there do not move this."""
+    mods = {p.stem for p in tools.glob("*.py")}
+    seen, todo = set(), ["file_archive_org_puzzles", "fix_reasons"]
+    while todo:
+        m = todo.pop()
+        if m in seen or m not in mods:
+            continue
+        seen.add(m)
+        try:
+            todo.extend(_top_imports((tools / f"{m}.py").read_text(errors="replace"), mods))
+        except OSError:
+            pass
+    return [tools / f"{m}.py" for m in sorted(seen)] + sorted((tools / "reasons").glob("*.py"))
+
+
+def code_identity(tools=TOOLS):
+    """A hash of code_files' bytes, taken once a process (at import of edition_queue, with the code it loaded)."""
+    h = hashlib.sha1(f"plan_saved {VERSION}".encode())
+    for p in code_files(tools):
+        h.update(p.name.encode() + b"\0")
+        h.update(hashlib.sha1(p.read_bytes()).digest())
+    return h.hexdigest()
+
+
+def identity():
+    """code_identity once a process; "" (never matches) when it cannot be worked out."""
+    if not _ID:
+        try:
+            _ID.append(code_identity())
+        except Exception:
+            _ID.append("")
+    return _ID[0]
+
+
+def _path(paper_key):
+    return dir_() / f"{re.sub(r'[^A-Za-z0-9_.-]', '_', paper_key)}.pickle"
+
+
+def _tail(ledger, size):
+    """Hash of the `size`-byte ledger's last TAIL bytes up to `size`, or None."""
+    try:
+        with open(ledger, "rb") as f:
+            lo = max(0, size - TAIL)
+            f.seek(lo)
+            return hashlib.sha1(f.read(size - lo)).hexdigest()
+    except OSError:
+        return None
+
+
+def _request(cache, paper_key, reread, asked):
+    return (str(cache), paper_key, reread, tuple(sorted(asked)))
+
+
+def save(paper_key, cache, reread, asked, stamp, ledger, scans, reads, planned_dirs, code=None):
+    """Keep one paper's raw plan (False when it cannot be: no stamp, a failed write)."""
+    if not enabled() or stamp is None or not (code or identity()):
+        return False
+    try:
+        size = stamp[0][1] if stamp[0] else None
+        rec = {"v": VERSION, "code": code or identity(), "req": _request(cache, paper_key, reread, asked), "stamp": stamp,
+               "at": time.time(), "ledger": str(ledger), "size": size,
+               "tail": None if size is None else _tail(ledger, size), "dirs": planned_dirs,
+               "scans": scans, "reads": reads}
+        d = dir_()
+        d.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=d, prefix=".plan.", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "wb") as f:
+                pickle.dump(rec, f, protocol=pickle.HIGHEST_PROTOCOL)
+            os.replace(tmp, _path(paper_key))
+        except BaseException:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+            raise
+        return True
+    except Exception:
+        return False
+
+
+def load(paper_key):
+    try:
+        with open(_path(paper_key), "rb") as f:
+            rec = pickle.load(f)
+        return rec if isinstance(rec, dict) and rec.get("v") == VERSION else None
+    except Exception:
+        return None
+
+
+def _appended(rec):
+    """The editions of the ledger rows appended since the saved plan's stamp (a set), or None when the ledger is no
+    longer that file grown (shorter, or its end is not what the plan saw)."""
+    size, ledger = rec.get("size"), rec.get("ledger")
+    if size is None or not ledger:
+        return None
+    try:
+        if os.stat(ledger).st_size < size or _tail(ledger, size) != rec.get("tail"):
+            return None
+        with open(ledger, "rb") as f:
+            f.seek(size)
+            data = f.read()
+    except OSError:
+        return None
+    # The saved size may end inside a row being appended (stat taken mid-write): start at the next line.
+    if size and not _ends_line(ledger, size):
+        data = data.split(b"\n", 1)[-1] if b"\n" in data else b""
+    import scan_queue
+    out = set()
+    for line in data.split(b"\n"):
+        for row in scan_queue.parse_line(line) if line.strip() else ():
+            if "edition" in row:
+                out.add(row["edition"])
+    return out
+
+
+def _ends_line(ledger, size):
+    try:
+        with open(ledger, "rb") as f:
+            f.seek(size - 1)
+            return f.read(1) == b"\n"
+    except OSError:
+        return False
+
+
+def reuse(paper_key, cache, reread, asked, stamp, now=None, code=None):
+    """(scans, reads, planned dirs, note) of the saved plan of `paper_key` when it stands, else None. The units of the
+    editions whose ledger rows were appended since are left out; `note` says what was done."""
+    if not enabled() or stamp is None:
+        return None
+    try:
+        rec = load(paper_key)
+        if rec is None or rec["code"] != (code or identity()) or not rec["code"]:
+            return None
+        if rec["req"] != _request(cache, paper_key, reread, asked):
+            return None
+        age = (time.time() if now is None else now) - rec["at"]
+        if not 0 <= age < MAX_AGE:
+            return None
+        old = rec["stamp"]
+        if old is None or len(old) != len(stamp):
+            return None
+        differ = [i for i in range(len(stamp)) if i not in PER_PROCESS and old[i] != stamp[i]]
+        if any(i not in MOVES for i in differ):
+            return None
+        scans, reads = rec["scans"], rec["reads"]
+        note = f"{paper_key}: saved plan of {age / 60:.0f} min ago taken ({len(scans)} scans, {len(reads)} reads)"
+        if differ:
+            gone = _appended(rec)
+            if gone is None:
+                return None
+            if gone:
+                before = len(scans) + len(reads)
+                scans = [u for u in scans if u["rel"] not in gone]
+                reads = [u for u in reads if u["rel"] not in gone]
+                note += f", {before - len(scans) - len(reads)} units of {len(gone)} edition rows appended since left out"
+        return list(scans), list(reads), rec.get("dirs"), note
+    except Exception:
+        return None

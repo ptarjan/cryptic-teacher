@@ -673,12 +673,15 @@ import media_manifest
 import mem_gate
 import ocr_remote
 import plan_fork
+import plan_saved
 import refetch_purge
 import scan_queue
 import vlm_reader
 
 # vlm_asks.log read once, then by its appended lines (a plan pass parsed it whole ~45 times, ~900 MB).
 ask_log_fold.install(fa)
+# The planner's code identity (plan_saved.code_files) as this process loaded it, before a later pull moves the files.
+plan_saved.identity()
 
 #: Modules the queue process reaches only through lazy imports of the blog filers' paths (clues_only's
 #: _blog_build, ft_puzzles, ...) and never runs: it starts units, it reads no blog post. Loaded, they were in
@@ -1703,7 +1706,7 @@ def _plan_kept(papers, cache, reread, out):
             out.extend(last["notes"])
         return last["result"]
     notes = []
-    result = _plan(papers, cache, reread, notes, asked)
+    result = _plan(papers, cache, reread, notes, asked, stamps)
     if out is not None:
         out.extend(notes)
     # Notes about a slow plan describe that plan, not the one that reuses it.
@@ -1712,7 +1715,35 @@ def _plan_kept(papers, cache, reread, out):
     return result
 
 
-def _plan(papers, cache, reread, out, asked=None):
+def saved_paper_plan(key, cache, reread, asked, stamps, out=None):
+    """fa.plan(key's paper)'s raw answer (scans, reads) from the plan this paper's last pass saved (plan_saved) when
+    nothing it is made of moved, else from fa.plan itself, saved as it lands: so a restart, a reload or a killed plan
+    child in the middle of a pass continues with the papers already planned instead of starting over. Any trouble with
+    the saved files plans the paper as before (CT_PLAN_SAVED=0: always)."""
+    paper = fa.FILERS[key]
+    stamp = (stamps or {}).get(key)
+    stamp = stamp[0] if stamp else None
+    try:
+        got = plan_saved.reuse(key, cache, reread, asked, stamp)
+    except Exception:
+        got = None
+    if got is not None:
+        sc, rd, dirs, note = got
+        if dirs is not None:
+            fa._PLANNED_DIRS[(str(cache), paper.key)] = dirs
+            if out is not None:
+                out.append(note)
+            return sc, rd
+    sc, rd = fa.plan(paper, cache, reread=reread, asked=asked)
+    try:
+        plan_saved.save(key, cache, reread, asked, stamp, fa.ledger_of(cache, paper), sc, rd,
+                        fa._PLANNED_DIRS.get((str(cache), paper.key)))
+    except Exception:
+        pass
+    return sc, rd
+
+
+def _plan(papers, cache, reread, out, asked=None, stamps=None):
     asked = _asked() if asked is None else asked
     scans, reads = [], []
     blanket = blanket_rereads()
@@ -1722,7 +1753,7 @@ def _plan(papers, cache, reread, out, asked=None):
     began, took, later = time.monotonic(), {}, []
 
     def paper_units(k, key):
-        sc, rd = fa.plan(fa.FILERS[key], cache, reread=reread, asked=asked.get(key, ()))
+        sc, rd = saved_paper_plan(key, cache, reread, asked.get(key, ()), stamps, out)
         shed_words()
         if not blanket:
             sc, rd = only_evidence(key, sc, rd, out)
