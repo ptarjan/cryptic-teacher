@@ -191,7 +191,7 @@ from validate_shape_base import (
     CONNECTIVE_WORDS, _accounted_words,
 )
 from validate_shape_ops import (
-    preamble_ops, UNCHECKED_STEP, ANAGRAM_CHARADE, _stand_in_piece, _pulled_edges, anagram_edge_pieces, anagram_charades,
+    preamble_ops, check_device_ops, UNCHECKED_STEP, ANAGRAM_CHARADE, _stand_in_piece, _pulled_edges, anagram_edge_pieces, anagram_charades,
     CHARADE_IN_CHARADE, NO_INDICATOR, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
     REPEATED_SELECTION, SINGLE_LEAF, BARE_IN_CHARADE, ANAGRAM_OF_CONTAINER, ARITY_INS, ARITY_OTHER,
     DEL_SINGLE, IND_IN_LEAF, SCRAMBLED_LEAF, NEEDS_INDICATOR,
@@ -423,6 +423,10 @@ def tree_view(puzzle):
             shape_clue = annotation.wordplay_clue(held, puzzle)[0]   # the clue the wordplay quotes
         except wordplay.WordplayError:
             shape_clue = (held.get("clue") or {}).get("text")    # the validator names the bad source
+        for op in check_device_ops(ann, puzzle.get("preamble")):
+            errors.append(f"{_tag_of(puzzle, where)}: wordplay: a `{op}` is marked device, but the puzzle's "
+                          f"preamble states no such device (an op the preamble signs: 'mixture of the letters', "
+                          f"'hidden in each clue'); name the op's indicator word from the clue")
         warnings += shape_warnings(_tag_of(puzzle, where), ann, shape_clue, whole)
         warnings += lesson_warnings(_tag_of(puzzle, where), ann, held)
         warnings += follow_warnings(_tag_of(puzzle, where), ann, held, puzzle)

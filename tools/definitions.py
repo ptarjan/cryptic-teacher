@@ -41,11 +41,11 @@ def misplaced_definitions(puzzle):
 
 #: A preamble that omits letters from answers before entry and says the clues' subsidiary
 #: indications (anagrams, hidden words) work on the forms entered, not the full answers
-#: (Azed's Letters Latent): "definitions ... refer to the full unmutilated answers;
+#: (Azed's Letters Latent; a misprints puzzle: "the subsidiary indication refers to the misprinted form to be entered"): "definitions ... refer to the full unmutilated answers;
 #: subsidiary indications (such as anagrams, etc) refer to the mutilated forms to be entered".
 WORDPLAY_BUILDS_ENTRY = re.compile(
-    r"(?is)\bsubsidiary\s+indications?\b.{0,60}?\brefer\s+to\s+the\s+"
-    r"(?:mutilated|shortened|truncated|abbreviated|entered)\s+forms?\b")
+    r"(?is)\bsubsidiary\s+indications?\b.{0,60}?\brefers?\s+to\s+the\s+"
+    r"(?:mutilated|shortened|truncated|abbreviated|misprinted|entered)\s+forms?\b")
 
 
 def wordplay_builds_entry(puzzle):

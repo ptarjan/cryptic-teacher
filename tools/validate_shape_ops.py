@@ -409,25 +409,79 @@ def _substituting_containers(tree):
             and _SUBSTITUTE_WORD.search(" ".join(str(i.get("text") or "") for i in kids[0].get("indicators") or []))}
 
 
+# What a preamble says when it supplies an op's indicator itself, so the clue prints none. Each op
+# is named only by a sentence that states the device: a "mixture of the letters" / "anagram of ..."
+# clue (Azed's mini-reviews, vaguely amatory couplets), a "reversal of the letters", answers "hidden
+# in" each clue. A preamble that merely mentions one of these words elsewhere signs nothing.
+PREAMBLE_DEVICE_OPS = {
+    "anagram": re.compile(r"\b(?:mixtures?|anagrams?|jumbles?|scrambles?)\s+(?:or\s+\w+\s+)?of\s+(?:the\s+)?letters\b"
+                          r"|\bletter\s+(?:mixtures?|anagrams?|jumbles?)\b", re.I),
+    "reversal": re.compile(r"\breversals?\s+of\s+(?:the\s+)?letters\b|\bmixtures?\s+or\s+reversals?\b", re.I),
+    "hidden": re.compile(r"\bhidden\s+(?:in|within)\s+(?:each|every|its|their)\s+clues?\b"
+                         r"|\b(?:answers?|solutions?|words?)\s+(?:is |are )?hidden\s+(?:in|within)\s+(?:the\s+)?clues?\b", re.I),
+}
+
+
+def preamble_device_ops(preamble):
+    """The op names a puzzle's `preamble` says its clues signal by the preamble, not by an
+    indicator word of their own (PREAMBLE_DEVICE_OPS); empty for no preamble or none such."""
+    text = " ".join(str(preamble or "").split())
+    return {op for op, rx in PREAMBLE_DEVICE_OPS.items() if rx.search(text)}
+
+
+def stamp_device_ops(ann, preamble):
+    """`ann` with `"device": true` set on each checked, indicator-less op the puzzle's preamble signs
+    (preamble_device_ops), so the rules that want an indicator per op count it as indicated. The
+    stamp is added by code, never by the annotator, and only where the preamble states the device;
+    check_device_ops refuses it anywhere else. `ann` is returned as it was when nothing is stamped."""
+    ops = preamble_device_ops(preamble)
+    tree = ann.get("wordplay") if isinstance(ann, dict) else None
+    if not ops or not isinstance(tree, dict):
+        return ann
+    new = copy.deepcopy(tree)
+    hit = False
+    for n in _walk(new):
+        if n.get("op") in ops and not n.get("unchecked") and not n.get("indicators") and not n.get("device"):
+            n["device"] = True
+            hit = True
+    return {**ann, "wordplay": new} if hit else ann
+
+
+def check_device_ops(ann, preamble):
+    """Names of the ops marked `"device": true` that the puzzle's preamble does not sign (an error:
+    the marker is a claim about the preamble, never a blanket exemption)."""
+    ops = preamble_device_ops(preamble)
+    tree = ann.get("wordplay") if isinstance(ann, dict) else None
+    if not isinstance(tree, dict):
+        return []
+    return sorted({n.get("op") for n in _walk(tree) if n.get("op") and n.get("device") and n.get("op") not in ops})
+
+
 def preamble_ops(tree, ann=None):
     """ids of the ops in `tree` that the puzzle's preamble signals rather than a clue word: the one
     deletion with no indicator that takes off exactly the clue's `hiddenLetter` extra letter (the
-    preamble's "the wordplay gives the answer with an extra letter" is its instruction). Such an op
-    has its indicator, so the rules that want one per op (noIndicator, unindicatedBare,
-    nestedSameOp) count it as indicated, as bare_in_charade lets the device's letter stand bare."""
-    hl = ann.get("hiddenLetter") if isinstance(ann, dict) else None
-    if not isinstance(hl, dict) or hl.get("kind") != "extra" or not isinstance(tree, dict):
+    preamble's "the wordplay gives the answer with an extra letter" is its instruction), and every
+    indicator-less op marked `"device": true` (stamp_device_ops: an anagram, reversal or hidden word
+    the preamble itself says the clue holds). Such an op has its indicator, so the rules that want
+    one per op (noIndicator, unindicatedBare, nestedSameOp) count it as indicated, as
+    bare_in_charade lets the device's letter stand bare."""
+    if not isinstance(tree, dict):
         return set()
+    out = {id(n) for n in _walk(tree) if n.get("op") and n.get("device") and not n.get("indicators")
+           and not n.get("unchecked")}
+    hl = ann.get("hiddenLetter") if isinstance(ann, dict) else None
+    if not isinstance(hl, dict) or hl.get("kind") != "extra":
+        return out
     letter = wordplay.letters(hl.get("letter") or "")
     if len(letter) != 1:
-        return set()
+        return out
     for n in _walk(tree):
         parts = n.get("parts") or []
         if n.get("op") == "deletion" and not n.get("unchecked") and not n.get("indicators") and len(parts) == 2 \
                 and isinstance(parts[1], dict) and "op" not in parts[1] and not parts[1].get("words") \
                 and wordplay.letters(parts[1].get("gives") or "") == letter:
-            return {id(n)}
-    return set()
+            return out | {id(n)}
+    return out
 
 
 def unindicated_ops(tree, ann=None):
