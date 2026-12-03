@@ -1259,46 +1259,49 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "endlessly",
-       "note": "without an end, the final letter is cut off"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "Second-rate",
-         "gives": "B",
-         "note": "B grade is second class"
-        },
-        {
-         "words": "beer",
-         "gives": "ALE",
-         "note": "ale is a type of beer"
-        },
-        {
-         "words": "Drunk",
-         "gives": "FULL",
-         "note": "full is slang for drunk"
-        }
-       ]
+       "words": "Second-rate",
+       "at": 0,
+       "gives": "B",
+       "note": "B is the grade below A, as in a B-movie"
       },
       {
-       "gives": "L"
+       "words": "beer",
+       "at": 12,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 24,
+         "note": "endlessly means without an end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Drunk",
+         "at": 18,
+         "gives": "FULL",
+         "note": "full is an old slang word for drunk"
+        },
+        {
+         "gives": "L"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A cheap pint leaves a drinker endlessly menacing.",
-     "walkthrough": "'Second-rate beer' looks like one idea but splits into a grade letter and a drink.",
-     "definitionFit": "A baleful look is menacing and harmful in intent, full of ill will."
+     "surface": "A drinker of poor beer keeps going without stopping and turns menacing.",
+     "definitionFit": "Synonym: a look that menaces or promises harm can be called either."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Drunk"
     }

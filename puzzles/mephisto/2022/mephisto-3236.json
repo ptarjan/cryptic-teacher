@@ -1202,61 +1202,71 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "mostly",
-       "note": "mostly means all but a little, so the word loses its final letter"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 15,
+         "note": "mostly means not quite all, so the final letter is left off"
+        }
+       ],
        "parts": [
         {
-         "op": "deletion",
-         "indicators": [
-          {
-           "text": "no end of",
-           "note": "no end of means without the last letter of the following word, so that letter is struck out"
-          }
-         ],
-         "parts": [
-          {
-           "words": "Indian brother",
-           "gives": "BHAI",
-           "note": "bhai is Hindi for brother"
-          },
-          {
-           "gives": "I"
-          }
-         ]
+         "words": "Indian brother",
+         "at": 0,
+         "gives": "BHAI",
+         "note": "bhai is the Hindi word for brother"
         },
         {
-         "words": "scoffs",
-         "gives": "JEERS",
-         "note": "jeers: mocks, scoffs"
+         "gives": "I"
         }
        ]
       },
       {
-       "op": "last",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no",
+         "at": 29,
+         "note": "no means something is absent, so a letter is taken away"
+        }
+       ],
        "parts": [
         {
-         "words": "rather",
-         "note": "the final letter of rather, which is removed"
+         "words": "scoffs",
+         "at": 22,
+         "gives": "JEERS",
+         "note": "scoffs means mocks, or jeers"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 32,
+           "note": "the end of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rather",
+           "at": 39
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A man's brother greedily eats most of the gentler curries on offer.",
-     "walkthrough": "'Scoffs' looks like greedy eating, but it means mocks.",
-     "definitionFit": "Bhajees are spiced vegetable dishes or fritters in Indian cooking, often milder than many curries."
+     "surface": "An Indian man's brother eats up most of a supply of gentle curries.",
+     "definitionFit": "A variant plural spelling of the Indian vegetable dish, which Chambers gives as a mild curry."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "scoffs"
     }
