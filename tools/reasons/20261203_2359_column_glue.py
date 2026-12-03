@@ -22,7 +22,7 @@ verdict of an id that an earlier row wrote from a glue_suspect read (a later ful
 and 1,185 loosely laid ones (count off a light, or a reading the VLM is part of), 1,778 editions in all. The loose ones were first
 left out as unproven; #cryptic-crosswords' review then withdrew times-2848 (count off a light) and times-1752 (1935-09-24, "en5"+"vlm"
 laid loosely) for glued clues, so both loose shapes are named. Read-time glue_suspect stops new such writes. The list loads once."""
-from fix_reasons import Reason
+from fix_reasons import Reason, registered
 
 TEXT = "Gale Times page read with no reader's list fitting its grid (the VLM alone, or lists glued across columns), the page's other column windows tried and glued clues replaced since"
 _CARRIED = []
@@ -46,6 +46,8 @@ def due(row):
     if not (row or {}).get("edition") or "inputs" not in row or not str(row["edition"]).startswith("GaleTimes") \
             or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)):
         return False
+    if registered()["20261229_2359_glued_clues"].due(row):
+        return False  # a page known to hold glued clues: that newer reason reads it first
     if fa.deferring_reason(row):
         return False  # an older, specific reason the plan keeps (not an answers-only one: fa.deferring_reason) makes the row due: it keeps the row and its rank
     return row["edition"] in _carried() or any(v.get("wrote") and v.get("complete") and fa.glue_suspect(v)

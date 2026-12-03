@@ -14,7 +14,7 @@ import functools
 import json
 from pathlib import Path
 
-from fix_reasons import Reason
+from fix_reasons import Reason, registered
 
 TEXT = "page whose clue window cut its own column's lines through their last words (read before cut_edge's widening), read from the column's far edge since"
 # cut_edge's widening landed on this day: a row read since already read from the column's far edge.
@@ -47,6 +47,8 @@ def due(row):
     rel = str((row or {}).get("edition") or "")
     if not rel or not fa.scan_queue.read_before(row, fa.scan_queue.when(WIDENED)) or fa.specific_fix_reason(row):
         return False
+    if registered()["20261229_2359_glued_clues"].due(row):
+        return False  # a page known to hold glued clues: that newer reason reads it first
     name = Path(rel).name
     return any(v.get("number") is not None and not v.get("complete") and not v.get("refused") and not v.get("skip")
                and window_cut(rel, f"{name}_{v['number']}", v.get("leaf"))
