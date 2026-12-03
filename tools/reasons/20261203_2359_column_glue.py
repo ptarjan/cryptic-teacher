@@ -13,7 +13,7 @@ older specific reason; cheap, from the ledger row alone."""
 from fix_reasons import Reason
 
 TEXT = "Gale Times page read by the VLM alone (every scan reader's list unparsed), the page's other column windows tried and glued clues replaced since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-03T06:01:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
