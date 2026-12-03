@@ -217,24 +217,34 @@
     "definitions": [
      {
       "text": "that can be bought in bars",
-      "at": 25,
-      "note": "a descriptive phrase standing for a noun"
+      "at": 25
      }
     ],
     "wordplay": {
-     "words": "Two non-alcoholic drinks",
-     "gives": "MILKCHOCOLATE",
-     "note": "milk and (hot) chocolate are two drinks without alcohol"
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two non-alcoholic drinks",
+       "at": 0,
+       "gives": "MILK",
+       "note": "the first soft drink comes from a cow"
+      },
+      {
+       "words": "Two non-alcoholic drinks",
+       "at": 0,
+       "gives": "CHOCOLATE",
+       "note": "the second is a hot drink made from cacao"
+      }
+     ]
     },
     "explanation": {
-     "surface": "Two soft drinks you might order in a pub.",
-     "walkthrough": "'Bars' suggests pubs, where drinks are bought; the setter means bars of confectionery.",
-     "definitionFit": "Milk chocolate is sold as confectionery shaped into slabs, so it is bought in bars."
+     "surface": "A pub serves a pair of soft drinks.",
+     "walkthrough": "The bars are confectionery, not pubs.",
+     "definitionFit": "Describes a kind of confectionery sold in slabs."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": true,
-     "joke": "pun",
      "misdirectedWord": "bars"
     }
    }
@@ -810,7 +820,8 @@
      "indicators": [
       {
        "text": "revised",
-       "note": "a revised text has been reworked, so the letters are rearranged"
+       "at": 15,
+       "note": "revised means changed, so the letters are rearranged"
       }
      ],
      "parts": [
@@ -818,21 +829,30 @@
        "op": "deletion",
        "indicators": [
         {
-         "text": "with no end of",
-         "note": "having no end of a word means its last letter is removed from what you have"
+         "text": "with no",
+         "at": 23,
+         "note": "with no means lacking, so a letter is taken away"
         }
        ],
        "parts": [
         {
          "words": "Thoreau",
-         "note": "taken as written"
+         "at": 7,
+         "note": "taken as written, seven letters"
         },
         {
          "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 31,
+           "note": "the end is the final letter, so only that is taken"
+          }
+         ],
          "parts": [
           {
            "words": "patience",
-           "note": "the final letter of patience"
+           "at": 38
           }
          ]
         }
@@ -841,14 +861,14 @@
      ]
     },
     "explanation": {
-     "surface": "The American author Thoreau rewrote his work impatiently.",
-     "walkthrough": "Remove the E from THOREAU, then rearrange what remains.",
-     "definitionFit": "An author is someone who writes books, a direct synonym for writer."
+     "surface": "The man behind Walden patiently reworked his text.",
+     "walkthrough": "'End of' picks E, 'with no' removes it to leave THORAU, and 'revised' rearranges that. 'No end of' looks like 'a great deal of'.",
+     "definitionFit": "Synonyms for a person who writes books."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "patience"
+     "misdirectedWord": "end"
     }
    }
   },

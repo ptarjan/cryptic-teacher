@@ -2058,36 +2058,45 @@
      "op": "deletion",
      "indicators": [
       {
-       "text": "not initially",
-       "note": "not initially tells us to drop the first letter of the word that follows"
+       "text": "not",
+       "at": 16,
+       "note": "not says that something is absent, so a letter is left out"
       }
      ],
      "parts": [
       {
        "words": "business set-ups",
+       "at": 44,
        "gives": "CARTELS",
-       "note": "cartels are associations of businesses"
+       "note": "cartels are groups of firms that agree to fix prices"
       },
       {
        "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 20,
+         "note": "initially means at the start, so only the opening letter is taken"
+        }
+       ],
        "parts": [
         {
          "words": "considered",
-         "note": "the first letter of considered"
+         "at": 30
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Trade unions are not at first taken into account in the formation of companies.",
-     "walkthrough": "The C comes from 'considered' and is taken out of CARTELS.",
-     "definitionFit": "An artel was a Russian cooperative of workers or craftsmen, a type of guild."
+     "surface": "Trade unions were overlooked at first when companies were founded.",
+     "walkthrough": "'Initially' picks C, and 'not' removes it from CARTELS.",
+     "definitionFit": "An example: workers' cooperatives in Russia and the Soviet Union."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "considered"
+     "misdirectedWord": "initially"
     }
    }
   },

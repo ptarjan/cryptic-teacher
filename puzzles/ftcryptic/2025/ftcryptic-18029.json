@@ -1568,33 +1568,44 @@
      "parts": [
       {
        "words": "excited",
+       "at": 8,
        "gives": "SENT",
-       "note": "sent can mean thrilled or carried away, as by music"
+       "note": "sent is dated slang for thrilled, as by music"
       },
       {
        "words": "I",
-       "note": "taken as written"
+       "at": 17,
+       "gives": "I"
       },
       {
        "op": "deletion",
        "indicators": [
         {
          "text": "to ignore",
-         "note": "to ignore something is to leave it out, so the named letter is dropped"
+         "at": 28,
+         "note": "to ignore something is to leave it out, so a letter is dropped"
         }
        ],
        "parts": [
         {
          "words": "intended",
+         "at": 19,
          "gives": "MEANT",
-         "note": "intended means meant"
+         "note": "meant is a synonym of intended"
         },
         {
          "op": "last",
+         "indicators": [
+          {
+           "text": "the last bit of",
+           "at": 38,
+           "note": "the last bit is the end, so only the final letter is taken"
+          }
+         ],
          "parts": [
           {
-           "words": "the last bit of drama",
-           "note": "the final letter of drama"
+           "words": "drama",
+           "at": 54
           }
          ]
         }
@@ -1603,14 +1614,14 @@
      ]
     },
     "explanation": {
-     "surface": "An emotional person meant to avoid a scene at the end.",
-     "walkthrough": "'excited' looks like an anagram signal, but it gives a word: being sent is being thrilled. MEANT loses its A.",
-     "definitionFit": "Sentiment is an emotion or attitude, so it is a synonym for a feeling."
+     "surface": "A keyed-up theatregoer planned to skip the end of the play.",
+     "walkthrough": "'The last bit of' picks A, and 'to ignore' drops it from MEANT, leaving MENT.",
+     "definitionFit": "Synonyms as nouns for an emotion or an emotional attitude."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "excited"
+     "misdirectedWord": "Feeling"
     }
    }
   },
