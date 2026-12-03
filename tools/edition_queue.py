@@ -5146,6 +5146,7 @@ class _SlotBalancer:
         # 10-29: one fix-reread reason (~100 untitled 1939 pages) took every unit slot with ~18 min of OCR each
         # and the VLM got no asks. While other reads wait, units of one reason run at most reason_cap at once.
         self.reason_cap = reason_cap_for(mem_gate.unit_ceiling())
+        self.fill_pass = {}  # (reason, is a gpu_fill pick) -> whether its reads pass the reason cap
         self.reason_live = {}
         if self.reason_cap:
             for _, (v, _at) in self.units_running():
@@ -5162,7 +5163,6 @@ class _SlotBalancer:
         self.cpu_cap = mem_gate.unit_ceiling() // 3 if len(self.queued) < vlm_feed_target() else None
         self.cpu_live = sum(1 for _, (v, _at) in self.units_running() if cpu_only_unit(v)) if self.cpu_cap is not None else 0
         self.cpu_capped = False
-        self.fill_pass = {}  # (reason, is a gpu_fill pick) -> whether its reads pass the reason cap
         self.reason_other = {}  # reason -> whether a unit of another reason is queued and untried
         # Fix rereads and never-read reads share the slots by measured writes per unit-hour (fix_quota).
         self.fix_live = sum(1 for _, (v, _at) in self.units_running() if reads_class(v) == "fix")
