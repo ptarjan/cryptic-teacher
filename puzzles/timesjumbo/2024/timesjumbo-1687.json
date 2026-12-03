@@ -3377,34 +3377,37 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "will be involved",
-       "note": "involved means wrapped in, so the letter goes inside"
-      }
-     ],
      "parts": [
       {
        "words": "time",
-       "gives": "T",
-       "note": "T = time"
+       "at": 9,
+       "gives": "T"
       },
       {
        "op": "container",
        "indicators": [
         {
-         "text": "after head quits",
-         "note": "the head of a word is its first letter, and it quits the word"
+         "text": "will be involved",
+         "at": 60,
+         "note": "being involved means being wrapped up inside, so this letter goes within the other piece"
         }
        ],
        "parts": [
         {
          "op": "deletion",
+         "indicators": [
+          {
+           "text": "after head quits",
+           "at": 29,
+           "note": "once the head has quit, the opening letter is gone"
+          }
+         ],
          "parts": [
           {
            "words": "very exciting",
+           "at": 15,
            "gives": "DRAMATIC",
-           "note": "dramatic = thrilling"
+           "note": "something very exciting is dramatic"
           },
           {
            "gives": "D"
@@ -3416,13 +3419,14 @@
          "indicators": [
           {
            "text": "finally",
-           "note": "finally means at the end, so only the last letter counts"
+           "at": 48,
+           "note": "finally picks the closing letter"
           }
          ],
          "parts": [
           {
            "words": "you",
-           "note": "last letter of you"
+           "at": 56
           }
          ]
         }
@@ -3431,12 +3435,12 @@
      ]
     },
     "explanation": {
-     "surface": "A harrowing episode after the headteacher resigns, and you get dragged in.",
-     "walkthrough": "'Head quits' looks like a resignation; it removes the first letter.",
-     "definitionFit": "A near synonym: a traumatic experience causes lasting psychological damage."
+     "surface": "A thrilling but harmful episode once the boss resigns, with you caught up.",
+     "walkthrough": "DRAMATIC loses D to give RAMATIC; U, the last letter of 'you', goes inside, after T.",
+     "definitionFit": "Traumatic means causing deep distress or physical injury."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "head"
     }
