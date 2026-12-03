@@ -278,6 +278,8 @@ SURFACE_MAX = 25
 SURFACE_MIN_WORDS = 4
 SURFACE_OPTIONAL_TYPES = {"double_definition", "cryptic_definition"}
 WORD_RE = re.compile(r"[\w'’\-]+")
+# The old Times label of a bare anagram clue: "(anag.)", "anag.", "(anag)".
+BARE_ANAGRAM_LABEL = re.compile(r"\banag\b\.?\)?\s*$|\(\s*anag\.?\s*\)", re.IGNORECASE)
 
 
 def check_surface(tag, ann, clue, warnings):
@@ -287,6 +289,8 @@ def check_surface(tag, ann, clue, warnings):
     before the rule are grandfathered in annotation_backlog.json."""
     if "surface" in explanation(ann) or set(types_of(ann)) <= SURFACE_OPTIONAL_TYPES:
         return
+    if ann.get("wordplayOnly") is True and BARE_ANAGRAM_LABEL.search(clue or ""):
+        return      # "Toad in tripe (anag.)": fodder and a label, no sentence to paint a picture of
     words = WORD_RE.findall(clue or "")
     if len(words) >= SURFACE_MIN_WORDS:
         warnings.append(f"{tag}: no explanation.surface — say in one sentence (up to {SURFACE_MAX} words) what "

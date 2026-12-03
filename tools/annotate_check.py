@@ -1365,6 +1365,43 @@ def mend_thin_definition_notes(path, pending):
     return changed
 
 
+def mend_wordplay_only(path, pending):
+    """Set `"wordplayOnly": true` on each clue written in the model's shape that has a `wp` and
+    no `def`, no `definedByPreamble` and no flag, when the flag would pass its own check
+    (validate_annotations.wordplay_only_errors: every clue word a leaf or indicator of the
+    wordplay); the entry ids changed. A clue whose wordplay covers every word has no word left
+    to define the answer, so the missing `def` can only mean "no definition" (old Times
+    "Toad in tripe (anag.)"): 145 + 124 first checks failed on "missing annotation field
+    'definitions'" / the schema's `definitions` key over exactly these (12-02). A clue with a word
+    left over is a `def` the run forgot, which only the run can name, so it is left."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+        entries = read_puzzle_file(path)["entries"]
+    except (ValueError, OSError, KeyError):
+        return []
+    by_id = {entry_id(e): e for e in entries}
+    changed = []
+    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
+        if not (annotation.is_model(a) and a.get("wp") and not a.get("def") and eid in by_id
+                and not any(k in a for k in ("wordplayOnly", "definedByPreamble", "andLit"))
+                and isinstance(a.get("wp"), str) and not a["wp"].lstrip().startswith("cd(")):
+            continue
+        try:
+            seen = seen_as(a, by_id[eid], entries)
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if seen.get("definitions") or seen.get("definedByPreamble") or not seen.get("blocks"):
+            continue
+        flagged = {**seen, "wordplayOnly": True}
+        clue = (by_id[eid].get("clue") or {}).get("text") or ""
+        if not validate_annotations.wordplay_only_errors(eid, flagged, clue):
+            a["wordplayOnly"] = True
+            changed.append(eid)
+    if changed:
+        write_pending(pending, ann)
+    return changed
+
+
 def unname_block_notes(path, pending):
     """Rewrite each block note that names its answer, where find_answer_leaks.unname
     can do it without judgement, or else blank the answer's words in the note
@@ -1758,6 +1795,10 @@ def main(argv):
         if thin:
             print(f"definition notes too thin to say anything, dropped in {pending.name}: "
                   f"{', '.join(thin)}\n")
+        wpo = mend_wordplay_only(path, pending)
+        if wpo:
+            print(f"clues with no `def` whose wordplay covers every clue word, flagged "
+                  f"wordplayOnly in {pending.name}: {', '.join(wpo)}\n")
         flipped = fix_directions(path, pending)
         if flipped:
             print(f"keys naming a clue in the wrong direction, renamed in {pending.name}: "

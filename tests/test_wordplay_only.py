@@ -39,6 +39,35 @@ check("quote marks round a fragment are accepted", False,
       run("'Charles' X", "CHASTEN", {"wp": WP, "wordplayOnly": True}))
 check("a content word left over is still refused", True,
       run("Charles and now X", "CHASTEN", {"wp": WP, "wordplayOnly": True}))
+got = run("Charles X now", "CHASTEN", {"wp": WP})
+check("a missing def names the uncovered clue words", False,
+      [] if any("missing annotation field 'definitions'" in e and "among them: now" in e for e in got) else got)
+check("a printed '(two words)' hint is not an uncovered clue word", False,
+      run("Charles X (two words)", "CHASTEN", {"wp": WP, "wordplayOnly": True}))
+check("a hint that is not a worded count is still an uncovered word", True,
+      run("Charles X (now)", "CHASTEN", {"wp": WP, "wordplayOnly": True}))
+
+
+def warned(clue, solution, model):
+    entry = {"number": 9, "direction": "across", "clue": {"text": clue, "enumeration": str(len(solution))},
+             "solution": solution}
+    puzzle = {"id": "t-1", "entries": [entry]}
+    entry["annotation"] = annotation.from_model(model, entry, puzzle)
+    return [w for w in v.validate_puzzle(puzzle_schema.order(puzzle))[2]
+            if "no explanation.definitionFit" in w or "no explanation.surface" in w]
+
+
+# No defining word: nothing for definitionFit to say; a bare "(anag.)" clue has no scene for surface.
+ANAG = {"wp": "ana<anag.>([Toad in tripe])", "wordplayOnly": True,
+        "notes": {"anag.": "the old label for an anagram, telling the solver to rearrange the letters before it"}}
+got = warned("Toad in tripe (anag.)", "TREPIDATION", ANAG)
+check("wordplayOnly needs no definitionFit", False, [w for w in got if "definitionFit" in w])
+check("a bare (anag.) clue needs no surface", False, [w for w in got if "surface" in w])
+got = warned("Bird with the German offspring", "HENDERSON",
+             {"wp": "[Bird]HEN + [the German]DER + [offspring]SON", "wordplayOnly": True})
+check("wordplayOnly needs no definitionFit (charade)", False, [w for w in got if "definitionFit" in w])
+check("a wordplayOnly clue that paints a scene still wants its surface", True,
+      [w for w in got if "surface" in w])
 if fails:
     sys.exit(1)
 print("all wordplayOnly checks passed")

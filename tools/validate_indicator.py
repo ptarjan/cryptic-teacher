@@ -216,14 +216,22 @@ def check_indicator_outside_fodder(tag, ann, clue, errors):
 EARLY_RUNG_FIELDS = ("definitions", "indicators", "linkWords")
 
 
-def clue_words_no_block_covers(ann, clue):
+def clue_words_no_block_covers(ann, clue, whole_words=False):
     """The clue's words left once its definitions, indicators, link words and
-    block fragments are taken out (each once), in clue order."""
+    block fragments are taken out (each once), in clue order. `whole_words`
+    takes a fragment out of the first place it stands as whole words, not the
+    first place its letters occur: the leaf [a] of "Take a cigar" is the word
+    `a`, not the letters inside "Take"."""
     rest = clue or ""
     spans = [d.get("text") for d in ann.get("definitions") or [] if isinstance(d, dict)]
     spans += list(indicator_texts(ann)) + list(ann.get("linkWords") or [])
     spans += [b.get("clueFragment") for b in ann.get("blocks") or []]
     for s in sorted((s for s in spans if s), key=len, reverse=True):
+        if whole_words:
+            m = re.search(r"(?<![\w'’])" + re.escape(s) + r"(?![\w'’])", rest)
+            if m:
+                rest = rest[:m.start()] + " " * len(s) + rest[m.end():]
+                continue
         rest = rest.replace(s, " " * len(s), 1)
     return re.findall(r"[\w'’]+", rest)
 

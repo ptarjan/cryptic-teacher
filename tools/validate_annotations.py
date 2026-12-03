@@ -437,6 +437,19 @@ WORDPLAY_ONLY_JOINERS = frozenset(
     "and with a an the of to in on by for plus then but it its it's it’s as or".split())
 
 
+# A printed hint of how the answer breaks, "(two words)" / "(3 words)" / "(hyphenated)", sits in a
+# clue's text beside its enumeration: it says nothing about the answer, so no leaf or indicator can
+# cover it (32 of 52 wordplayOnly first-check failures, 12-03: "clue word(s) two, words").
+WORDED_HINT = re.compile(
+    r"\(\s*(?:\d+\s*,?\s*)?(?:(?:one|two|three|four|five|six|seven|eight|\d+)\s*words?|hyphenated)"
+    r"(?:\s*,?\s*\d+(?:\s*,\s*\d+)*)?\s*\)", re.IGNORECASE)
+
+
+def without_worded_hint(clue):
+    """`clue` with its "(two words)" style hint blanked out (same length)."""
+    return WORDED_HINT.sub(lambda m: " " * len(m.group(0)), clue or "")
+
+
 def wordplay_only_left(left):
     """The uncovered clue words that really are uncovered: not bare punctuation (a quote
     mark round a quoted fragment) and not a joiner word."""
@@ -462,7 +475,8 @@ def wordplay_only_errors(tag, ann, clue):
     if not ann.get("blocks"):
         errs.append(f"{tag}: wordplayOnly needs a `wp` that gives the answer")
         return errs
-    left = clue_words_no_block_covers({k: v for k, v in ann.items() if k not in ("linkWords", "definitions")}, clue)
+    left = clue_words_no_block_covers({k: v for k, v in ann.items() if k not in ("linkWords", "definitions")},
+                                      without_worded_hint(clue), whole_words=True)
     left = wordplay_only_left(left)
     if left:
         errs.append(f"{tag}: wordplayOnly, but clue word(s) {', '.join(left)} are in no "
@@ -471,6 +485,23 @@ def wordplay_only_errors(tag, ann, clue):
                     f"a word that defines or links the answer means the clue has a `def`: "
                     f"write it and drop the flag, or quote the word in a `[...]` leaf or `<...>` indicator")
     return errs
+
+
+def _uncovered_hint(key, ann, clue):
+    """For a clue with no `def`: the clue words its wordplay leaves uncovered, which is where the
+    `def` is (one `def`, or two for a double definition); "" when none are left (set `wordplayOnly`,
+    which the first check does for such a clue itself) or for any other field."""
+    if key != "definitions" or not ann.get("blocks"):
+        return ""
+    try:
+        left = wordplay_only_left(clue_words_no_block_covers(
+            {k: v for k, v in ann.items() if k not in ("linkWords", "definitions")},
+            without_worded_hint(clue), whole_words=True))
+    except (TypeError, AttributeError, KeyError):
+        return ""
+    if not left:
+        return ""
+    return f". The wordplay leaves these clue words uncovered, so the `def` is among them: {', '.join(left)}"
 
 
 def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
@@ -499,7 +530,8 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                                          or whole_rebus(ann, clue)):
                 continue
             if not ann.get(key):
-                errors.append(f"{tag}: missing annotation field '{key}'{MISSING_FIELD_FIX.get(key, '')}")
+                errors.append(f"{tag}: missing annotation field '{key}'{MISSING_FIELD_FIX.get(key, '')}"
+                              f"{_uncovered_hint(key, ann, clue)}")
         # A themed answer the puzzle's preamble defines ("the unclued answers
         # are birds") has no definition in its clue. Only a puzzle that prints
         # a preamble can say so, and the flag replaces the definition rather

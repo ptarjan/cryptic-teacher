@@ -82,6 +82,8 @@ def check_definition_fit(tag, ann, errors, warnings):
     asking for more only buys padding.
     """
     fit = explanation(ann).get("definitionFit")
+    if fit is None and ann.get("wordplayOnly") is True:
+        return      # no defining word, so nothing for the answer to fit (12-03: 474 of ~1000 first checks)
     if fit is None:
         msg = (f"{tag}: no explanation.definitionFit — say in one sentence (up to {DEFINITION_FIT_MAX} words) why the "
                f"answer means the definition. {DEFINITION_FIT_HOW}")

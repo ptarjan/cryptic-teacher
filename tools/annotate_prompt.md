@@ -80,7 +80,7 @@ wp               ins<in>([order]SORT, [Bird]TIT + [Chinese]CH + [woman]W)
 notes            {"<words as written in wp or def>": "why these words do this job here"}: every indicator and every leaf with letters
 surface          one sentence, 25 words max: what the clue pretends to be about
 walkthrough      optional, 1-2 sentences, 45 words max: what the parse cannot show
-definitionFit    one sentence, 30 words max: why the answer means the definition (a double definition: one string covering both, never a list)
+definitionFit    one sentence, 30 words max: why the answer means the definition (a double definition: one string covering both, never a list; none for a wordplayOnly clue)
 misdirectedWord  the one clue word, spelt as printed, whose surface sense is furthest from its job
 joke             "pun" (a word's second sense or sound) or "absurd" (silly on purpose)
 answerInScene    true if the solution belongs in the picture the surface paints
@@ -166,6 +166,9 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
 - **Wordplay only** (old Times clues such as "Charles X" = CHAS + TEN): no defining word at
   all, the wordplay alone giving the answer: no `def`, set `"wordplayOnly": true`. Refused if you
   give a `def` or any clue word is not a leaf or indicator (no link words); else find the `def`.
+  Without the flag a clue with no `def` fails ("missing annotation field 'definitions'"). Such a clue
+  has no `definitionFit` to write (nothing to fit); it still has a `surface` unless it is a bare
+  "(anag.)" clue, fodder and label only. A printed "(two words)" is not a clue word: leave it out of `wp`.
 - **&lit**: `"andLit": true`, `def` the whole clue and the whole clue's wordplay.
 - **Homophone** (`sound`): the first check fails ("no block says what is said aloud",
   the commonest first failure) unless the word said aloud is on ONE leaf.
@@ -273,7 +276,11 @@ Four first runs in ten fail, mostly on these:
   - "read the answer as ..." or "the answer read as a phrase says ...": describe the
     clue's fragment ("the outside letters are S and Y"), never the assembled answer;
   - a note on one fragment that mentions another light's solution: leave it out.
-- A `cd()` has exactly one leaf, no letters, and no note that spells the answer.
+- A `cd()` has exactly one leaf, no letters, and no note that spells the answer. Before you write
+  one, look for the answer's letters (4 or more) inside the clue's own words, across word joins
+  ("Not quite all there" = HERE, "She's becoming normal" = NORMA): the first check refuses a `cd` that holds its answer
+  (54 of 66 refusals, 12-02), because that clue has wordplay: a hidden word (`hid`), a deletion
+  (`del`) or a charade. Type it as that, with its `def`, rather than as a `cd`.
 - `misdirectedWord` is one word, copied exactly as printed in the clue: never the word the surface hints at or the answer's reading ("tar" for a clue printing "car"); if no printed word misleads, leave it out.  A word only the wordplay implies (the sense a pun or a swapped letter stands for) is not printed, so is not an answer; do not number repeats ("just#2"), write the word.
 
 Working here:
