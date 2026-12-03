@@ -1602,7 +1602,8 @@
      "indicators": [
       {
        "text": "describing",
-       "note": "to describe a shape is to draw round it, so one piece goes around the other"
+       "at": 17,
+       "note": "to describe can mean to draw round, so one piece goes around another"
       }
      ],
      "parts": [
@@ -1611,18 +1612,16 @@
        "indicators": [
         {
          "text": "Heartless",
-         "note": "heartless means with the middle cut out, so central letters go"
-        },
-        {
-         "text": "first",
-         "note": "first of the following word keeps only its opening letter, dropping the rest"
+         "at": 0,
+         "note": "heartless means without a heart, so the middle letters are taken away"
         }
        ],
        "parts": [
         {
          "words": "Beatle",
+         "at": 10,
          "gives": "LENNON",
-         "note": "John Lennon; its middle NN removed"
+         "note": "John Lennon was one of the Beatles"
         },
         {
          "gives": "NN"
@@ -1630,19 +1629,30 @@
        ]
       },
       {
-       "words": "McCartney's",
-       "gives": "M",
-       "note": "the first letter of McCartney"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 40,
+         "note": "the first of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "McCartney's",
+         "at": 28
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A heartless Beatle described McCartney's first solo effort as a dud.",
-     "walkthrough": "Removing the heart of LENNON leaves LEON, which goes around M.",
-     "definitionFit": "A lemon is informal for something useless that fails to work, just as a dud is."
+     "surface": "A cruel member of the Beatles is rude about Paul's debut song.",
+     "walkthrough": "'Heartless' cuts LENNON to LEON. 'describing' is used in its geometrical sense, 'drawing round', so LEON surrounds the M that 'first' picks from McCartney.",
+     "definitionFit": "Both are informal words for something useless or faulty, such as a bad car."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "describing"
     }
