@@ -4385,6 +4385,13 @@ check("band: demoted again after a fresh run", True, _by.demoted(_tg[0][3]))
 _clock[0] = 3600.0 + 7201.0
 check("band: lifted after the span", False, _by.demoted(_tg[0][3]))
 # The unit's process leaves its tally; the queue takes it at the reap.
+_side = eq.YieldTee(io.StringIO())
+_side.write('{"file": "GALE_A.pdf", "whole": true, "wrote": true}\n{"file": "GALE_B.pdf", "refused": "no grid"}\n')
+check("YieldTee: a side reader's JSON verdicts are tallied", (2, 1, 1, 1), (_side.seen, _side.puzzles, _side.filed, _side.whole))
+_rows = [[1000, "new", "never read", 6, 3600], [1000, "new", "never read (Gale fetch)", 1, 3600], [1000, "new", "slow", 1, 3600]]
+check("fill_may_pass_cap: a reason filing above its class's rate passes the cap; a slower or unmeasured one does not",
+      [True, False, False, True], [eq.fill_may_pass_cap(_rows, "never read", 1000, False), eq.fill_may_pass_cap(_rows, "slow", 1000, False),
+                                   eq.fill_may_pass_cap(_rows, "new one", 1000, False), eq.fill_may_pass_cap(_rows, "new one", 1000)])
 _tee = eq.YieldTee(io.StringIO())
 _tee.write("12:00:00 read A/1990-01-01: nothing filed (vlm 0)\n12:00:01 scanned A/1990-01-02: 0 puzzle(")
 _tee.write("s)\n")

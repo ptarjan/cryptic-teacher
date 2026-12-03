@@ -262,6 +262,7 @@ class YieldTee:
     def tally(self, line):
         m = _YIELD_LINE.match(line)
         if not m:
+            self.tally_verdict(line)
             return
         kind, _, rest = m.groups()
         if kind == "scanned":
@@ -278,6 +279,21 @@ class YieldTee:
                 if "unfiled" not in rest:
                     self.whole += 1
 
+    def tally_verdict(self, line):
+        """A page verdict printed as one JSON row (the Gale side readers: Jumbo, TLS, Mephisto). Uncounted, the
+        hours those reads took never reached ClassYield (12-03: 4 rows of ~160 Jumbo reads in 6 h)."""
+        if not line.startswith('{"file"'):
+            return
+        try:
+            row = json.loads(line)
+        except ValueError:
+            return
+        self.seen += 1
+        self.puzzles += not (row.get("refused") or row.get("failed"))
+        if row.get("wrote"):
+            self.filed += 1
+            self.whole += bool(row.get("whole"))
+
     def save(self):
         if not self.seen:
             return
@@ -292,10 +308,13 @@ class YieldTee:
 
 
 def watch_yield():
-    """In the unit's own process: tally its stderr (YieldTee) and leave the tally at exit."""
+    """In the unit's own process: tally its stderr and stdout (YieldTee) and leave the tally at exit."""
     import atexit
     tee = YieldTee(sys.stderr)
     sys.stderr = tee
+    out = YieldTee(sys.stdout)  # the side readers print their verdicts on stdout: one tally for both
+    out.tally = tee.tally
+    sys.stdout = out
     atexit.register(tee.save)
 
 
@@ -2337,10 +2356,10 @@ def class_rate(rows, cls, now, hours=CLASS_HOURS):
     return wrote / hrs
 
 
-def fill_may_pass_cap(rows, reason, now):
+def fill_may_pass_cap(rows, reason, now, unmeasured=True):
     """Whether a gpu_fill pick of `reason` may start past the reason cap: never for a LOW_YIELD reason (its
     low_yield_cap stands), and for any other only when its measured writes per unit-hour (rows of that reason
-    in CLASS_HOURS) are at least the never-read class's; a reason with no measured row passes. 12-03
+    in CLASS_HOURS) are at least the never-read class's; a reason with no measured row gets `unmeasured`. 12-03
     13:09-13:11: 7 of 15 slots (all memory-bound) held 'never read (Gale fetch)' Jumbo pages (~1,100 s each,
     188 starts in 8 h gave 31 files, ~0.66 a unit-hour) as gpu_fill picks past their cap of 0, while the
     dailies' 'never read' (~300 s, ~2.2 files a unit-hour, ~13,900 queued) sat at its cap of 5 because
@@ -2352,7 +2371,7 @@ def fill_may_pass_cap(rows, reason, now):
         if r == reason and now - when <= CLASS_HOURS * 3600:
             wrote, hrs, seen = wrote + w, hrs + secs / 3600.0, True
     if not seen:
-        return True
+        return unmeasured
     return wrote / max(hrs, 1e-6) >= class_rate(rows, "new", now)
 
 
@@ -2418,11 +2437,11 @@ class ClassYield:
             now = self.clock()
             return class_rate(self.rows, "fix", now), class_rate(self.rows, "new", now)
 
-    def fill_passes_cap(self, reason):
-        """Whether a gpu_fill pick of `reason` may pass the reason cap (fill_may_pass_cap) on the measured rows."""
+    def passes_cap(self, reason, unmeasured=True):
+        """Whether a read of `reason` may pass the reason cap (fill_may_pass_cap) on the measured rows."""
         with self.lock:
             self.load()
-            return fill_may_pass_cap(self.rows, reason, self.clock())
+            return fill_may_pass_cap(self.rows, reason, self.clock(), unmeasured)
 
     def first_reads_done(self, unit):
         with self.lock:
@@ -5135,7 +5154,7 @@ class _SlotBalancer:
         self.cpu_cap = mem_gate.unit_ceiling() // 3 if len(self.queued) < vlm_feed_target() else None
         self.cpu_live = sum(1 for _, (v, _at) in self.units_running() if cpu_only_unit(v)) if self.cpu_cap is not None else 0
         self.cpu_capped = False
-        self.fill_pass = {}  # reason -> whether its gpu_fill picks pass the reason cap
+        self.fill_pass = {}  # (reason, is a gpu_fill pick) -> whether its reads pass the reason cap
         self.reason_other = {}  # reason -> whether a unit of another reason is queued and untried
         # Fix rereads and never-read reads share the slots by measured writes per unit-hour (fix_quota).
         self.fix_live = sum(1 for _, (v, _at) in self.units_running() if reads_class(v) == "fix")
@@ -5366,7 +5385,7 @@ class _RankPicker:
         # 10-30: a read whose reason is at its cap is not ready: the walk skips it while a scan waits, so
         # counting it held every scan back as "fed" for reads that could not start (load 8 on 28 threads).
         return [v for v, k in self.read_cands if k not in self.tried and k not in self.busy and not self.waits(v) and not self.vlm_waits(v)
-                and not (self.reason_cap and v.get("reason") and self.reason_live.get(v["reason"], 0) >= low_yield_cap(v["reason"], self.reason_cap, self.vlm_busy()))]
+                and not (self.reason_cap and v.get("reason") and not self.fill_bypass(v) and self.reason_live.get(v["reason"], 0) >= low_yield_cap(v["reason"], self.reason_cap, self.vlm_busy()))]
 
     def fed(self, u):
         """Whether scan `u` only feeds a backlog: the next full read pool
@@ -5430,13 +5449,19 @@ class _RankPicker:
             self.ready.append(self.ready_reads())
 
     def fill_bypass(self, u):
-        """Whether unit `u` is a gpu_fill pick that passes the reason cap (fill_may_pass_cap; once a pass per reason)."""
-        if key_of(u) not in self.fill_keys:
+        """Whether unit `u` passes the reason cap: its reason's measured yield is at least the never-read class's
+        (fill_may_pass_cap; once a pass per reason), or it is a gpu_fill pick of a reason not measured yet. The cap
+        keeps one slow reason from taking every slot; a reason that files more per unit-hour than the rest is what
+        the slots are for. 12-03 17:00-23:00 UTC: Jumbo pages took 35 of 71 unit-hours at ~1.2 new files each while
+        the dailies' 'never read' (3.4-5.7) sat at its cap of 3-5: the slots its cap left empty then let every
+        capped reason through (reason_cap_idle), the Jumbo pages first."""
+        fill = key_of(u) in self.fill_keys
+        if not fill and u["kind"] != "read":
             return False
         reason = u.get("reason") or ""
-        if reason not in self.fill_pass:
-            self.fill_pass[reason] = CLASS_YIELD.fill_passes_cap(reason)
-        return self.fill_pass[reason]
+        if (reason, fill) not in self.fill_pass:
+            self.fill_pass[reason, fill] = CLASS_YIELD.passes_cap(reason, unmeasured=fill)
+        return self.fill_pass[reason, fill]
 
     def others_wait(self, reason):
         if self.reason_cap_idle:
