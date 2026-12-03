@@ -672,6 +672,7 @@ import hot_reload
 import media_manifest
 import mem_gate
 import ocr_remote
+import plan_fast
 import plan_fork
 import plan_saved
 import refetch_purge
@@ -944,7 +945,7 @@ def plan(papers, cache=fa.CACHE, reread=None, out=None):
     _HELD_SEEN.clear()
     try:
         # One scope for the whole plan: each series is listed and the VLM probed once, not per paper.
-        with fa.held_once():
+        with fa.held_once(), plan_fast.scope(fa):
             return _plan_kept(papers, cache, reread, out)
     finally:
         # The listings are a hint for the next process (each stands only while its dir_key does), and
@@ -1969,7 +1970,9 @@ def hold_refusal_rereads(scans, reads, out=None):
         if out is not None:
             out.append(f"refusal rereads: {len(held)} kept, no never-read or never-scanned unit left")
         return scans, reads
-    reads = [t for t in reads if t not in held]
+    # (by identity: each tuple is its (paper's place, plan's place) alone, so == meant `is`; a list's `in` was held x reads dict compares)
+    held_ids = {id(t) for t in held}
+    reads = [t for t in reads if id(t) not in held_ids]
     kept = {(t[3]["paper"], rel) for t in reads for rel in t[3].get("needs") or ()}
     gone = {(t[3]["paper"], rel) for t in held for rel in t[3].get("needs") or ()} - kept
     before = len(scans)
@@ -2019,7 +2022,8 @@ def hold_low_yield_eras(scans, reads, out=None):
         out.append(f"low-yield eras: held {len(held)} never-read Trove articles of {LOW_YIELD_YEARS[0]}-{LOW_YIELD_YEARS[-1]} "
                    f"(filing yield under 20%) while other never-read or never-scanned units remain; "
                    f"CT_LOW_YIELD_ERAS=1 restores them")
-    return scans, [t for t in reads if t not in held]
+    held_ids = {id(t) for t in held}
+    return scans, [t for t in reads if id(t) not in held_ids]
 
 
 #: A plan of the papers that takes this many seconds says, in its notes, what each paper cost.
@@ -2632,8 +2636,9 @@ def ordered_by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=fro
         # papers' new pages ran out and 3,300 FT never-read reads (most end in seconds, their scan found no
         # puzzle) went first, leaving the GPU idle while ~970 proven Times rereads waited behind them.
         proven = [t for t in units if canary_proven(t[3])]
-        newest = [t for t in newest if t not in proven]
-        rest = [t for t in rest if t not in proven]
+        proven_ids = {id(t) for t in proven}  # by identity, as hold_refusal_rereads' held: (place, unit) tuples are unique
+        newest = [t for t in newest if id(t) not in proven_ids]
+        rest = [t for t in rest if id(t) not in proven_ids]
         # The Listener's units go first below (by their own alternation): left in `rest` (rank 0 and 1)
         # they took the alternation's slots and moved the other papers' work among themselves. Taken out
         # here, in the order they held, the others alternate as if there were none.
