@@ -36405,7 +36405,9 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path):
     drop = held_drops(verdict)
     if mended is not None:
         verdict["mended"] = mended[1]
-        answered = merge_answers(mended[0], clue_solved_for(mended[0], puzzle, verdict), reread=reread, drop=drop)
+        clash = {}
+        answered = merge_answers(mended[0], clue_solved_for(mended[0], puzzle, verdict), reread=reread, drop=drop, conflicts=clash)
+        note_conflicts(verdict, clash)
         mark_clue_solved(mended[0], verdict, answered)
         if answered:
             verdict["answered"] = answered
@@ -36420,7 +36422,9 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path):
     if dest is False:
         verdict["skip"] = "a clue is blank: only a puzzle with every clue goes to the corpus"
         old = json.loads(held_path.read_text()) if held_path.exists() else None
-        answered = old is not None and merge_answers(old, clue_solved_for(old, puzzle, verdict), reread=reread, drop=drop)
+        clash = {}
+        answered = old is not None and merge_answers(old, clue_solved_for(old, puzzle, verdict), reread=reread, drop=drop, conflicts=clash)
+        note_conflicts(verdict, clash)
         if answered:
             mark_clue_solved(old, verdict, answered)
         if answered:
@@ -36462,7 +36466,9 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path):
     old = json.loads(target.read_text()) if target.exists() and not better else None
     # An answers-only reading drops no held answer it did not read again (reread above; a stale short read
     # of times-16268 would have dropped 11), complete() or not.
-    answered = old is not None and merge_answers(old, clue_solved_for(old, puzzle, verdict), reread=reread, drop=drop)
+    clash = {}
+    answered = old is not None and merge_answers(old, clue_solved_for(old, puzzle, verdict), reread=reread, drop=drop, conflicts=clash)
+    note_conflicts(verdict, clash)
     if answered:
         mark_clue_solved(old, verdict, answered)
     if answered:
@@ -37289,7 +37295,7 @@ def clues_agree(old, puzzle):
     return alike >= CLUES_AGREE_SHARE * len(both)
 
 
-def merge_answers(old, puzzle, tool=TOOL, reread=False, keep=False, drop=()):
+def merge_answers(old, puzzle, tool=TOOL, reread=False, keep=False, drop=(), conflicts=None):
     """{light: its answer now (None: dropped)} after taking `puzzle`'s
     answers into the held filing `old` (in place): each light this reading
     answers takes its answer, and a held answer a new one crosses on
@@ -37301,7 +37307,12 @@ def merge_answers(old, puzzle, tool=TOOL, reread=False, keep=False, drop=()):
     another (_fill_writeup_blanks). Each light of `drop` (held_drops: an
     answers-only reading's named rules) this reading does not answer goes
     too. A light whose answer changes loses its
-    annotation, written against the old answer. {} when `old` is not
+    annotation, written against the old answer. A new answer that replaces a held one the held
+    crossings back (as many or more crossing lights agree with the held letters as with the new
+    ones, at the cells they differ on) is not taken: the held answer, its crossings and their
+    annotations stand, and `conflicts` (a dict, when given) gets {light: {"held", "read", "took":
+    "held"}} for the verdict's heldClash (sundaytimes-4040: one misread FATE for FOIL dropped the
+    held SPIRITLEVEL and EMBRYO it crossed). {} when `old` is not
     `tool`'s or lies on another grid. A model-solved file's solutions.printed
     follows the changes (sync_printed)."""
     if (old.get("source") or {}).get("acquiredBy") != tool \
@@ -37309,27 +37320,71 @@ def merge_answers(old, puzzle, tool=TOOL, reread=False, keep=False, drop=()):
         return {}
     if not clues_agree(old, puzzle):
         return {}
-    changed = _merge_answers(old, puzzle, reread, keep, drop)
+    changed = _merge_answers(old, puzzle, reread, keep, drop, conflicts)
     sync_printed(old, changed)
     return changed
 
 
-def _merge_answers(old, puzzle, reread, keep, drop):
+def note_conflicts(verdict, conflicts):
+    """Record merge_answers' `conflicts` in the verdict's solution.heldClash, where a reviewer or the
+    burn sees them (the settle_held pattern: took "held")."""
+    if conflicts:
+        sol = verdict.setdefault("solution", {})
+        sol["heldClash"] = {**(sol.get("heldClash") or {}), **conflicts}
+
+
+def _backed_by_held(old, new, cells, hand_ids):
+    """{light: (held, read)} of each held answer `new` would change that the held crossings back: at the
+    cells where the two differ, as many crossing lights (their read answer, else their held one) carry the
+    held letter as carry the new one, and at least one does."""
+    held = {entry_id(e): e for e in old["entries"] if e.get("solution")}
+    on = {}
+    for k, e in held.items():
+        for i, rc in enumerate(cells(e)):
+            on.setdefault(rc, []).append((k, i))
+    out = {}
+    for k, e in held.items():
+        a = new.get(k)
+        if k in hand_ids or not a or a == e["solution"] or len(a) != len(e["solution"]):
+            continue
+        for_held = for_new = 0
+        for i, rc in enumerate(cells(e)):
+            if a[i] == e["solution"][i]:
+                continue
+            for j, ji in on.get(rc, ()):
+                if j == k:
+                    continue
+                other = new.get(j)
+                ch = (other if other and len(other) == len(held[j]["solution"]) else held[j]["solution"])[ji]
+                for_held += ch == e["solution"][i]
+                for_new += ch == a[i]
+        if for_held and for_held >= for_new:
+            out[k] = (e["solution"], a)
+    return out
+
+
+def _merge_answers(old, puzzle, reread, keep, drop, conflicts=None):
     def cells(e):
         x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
         return [(x + i * across, y + i * (not across)) for i in range(e["length"])]
     new = {entry_id(e): e["solution"] for e in puzzle["entries"] if e.get("solution")}
-    letters = {rc: ch for e in puzzle["entries"] if e.get("solution") for rc, ch in zip(cells(e), e["solution"])}
     if keep or "blog" in (old.get("solutions") or {}):
         return _fill_writeup_blanks(old, new, cells)
     changed = {}
     # A light read by eye off the print (solutions.hand, tools/hand_answers.py) is certain: no reading
     # changes or drops it.
     hand = provenance.hand_lights(old)
+    # A new answer the held crossings back stands aside: the held answer is kept, its letters not the reading's.
+    kept = _backed_by_held(old, new, cells, hand)
+    for lid, (was, now) in kept.items():
+        del new[lid]
+        if conflicts is not None:
+            conflicts[lid] = {"held": was, "read": now, "took": "held"}
+    letters = {rc: ch for e in puzzle["entries"] if entry_id(e) in new for rc, ch in zip(cells(e), e["solution"])}
     sure = {rc: ch for e in old["entries"] if entry_id(e) in hand and e.get("solution") for rc, ch in zip(cells(e), e["solution"])}
     for e in old["entries"]:
         lid, was = entry_id(e), e.get("solution")
-        if lid in hand and was:
+        if lid in hand and was or lid in kept:
             continue
         now = new.get(lid, was)
         if now != was and now and any(sure.get(rc, ch) != ch for rc, ch in zip(cells(e), now)):

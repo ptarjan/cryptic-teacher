@@ -6363,6 +6363,22 @@ check("the last blank filled drops solutions.partial, the origin stays",
       (got, "partial" in held["solutions"], held["solutions"]["origin"]))
 check("another tool's filing takes no answers", {},
       f.merge_answers(answered([None] * 4, tool="other"), answered(["BAT", None, None, None])))
+# One misread answer never wipes the held answers crossing it (sundaytimes-4040: FATE for FOIL dropped the
+# held SPIRITLEVEL and EMBRYO and their annotations): the side its crossings back wins, the clash recorded.
+held = answered(["BAT", "BAD", "TOE", "DOE"])
+clash = {}
+got = f.merge_answers(held, answered(["BAR", None, None, None]), conflicts=clash)
+check("a new answer the held crossings contradict is not taken: held answers and annotations stand, the clash recorded",
+      ({}, ["BAT", "BAD", "TOE", "DOE"], [True] * 4, {"1-across": {"held": "BAT", "read": "BAR", "took": "held"}}),
+      (got, [e["solution"] for e in held["entries"]], ["annotation" in e for e in held["entries"]], clash))
+verdict = {}
+f.note_conflicts(verdict, clash)
+check("the clash lands in the verdict's solution.heldClash", {"1-across"}, set(verdict["solution"]["heldClash"]))
+held = answered(["BAY", None, "TOE", None])
+clash = {}
+got = f.merge_answers(held, answered(["BAT", None, None, None]), conflicts=clash)
+check("a new answer the held crossings back replaces the held one, no clash", ({"1-across": "BAT"}, {}),
+      (got, clash))
 # mark_clue_solved: a light clue_solved_reads filled is ours, never the print's: the file turns "model"
 # (CLUE_SOLVER) with every other answer in solutions.printed, the count its check states kept; a later
 # reading of the grid that answers our light moves it to printed (sync_printed). A blog's file takes none.
