@@ -12915,6 +12915,32 @@ LOST_LINE_MOST, LOST_LINE_LEAST, LOST_LINE_MOST_LINES, LOST_LINE_ALIKE = 3, 0.8,
 LOST_EDGE_LINES = 3
 
 
+def headless_clue_lines(columns, n):
+    """HEADLESS_HEAD: the lines of clue number `n` in a column with no ACROSS/DOWN heading line at all (the window
+    opens under the heading or cuts it), from its numbered line to the line that ends in a count or before the next
+    number, as ocr_retry.clue_lines takes them under a heading; [] when no headless column opens a line on `n`."""
+    for col in columns:
+        if any(re.match(r"\W*(across|down)\b", str(line[4]), re.I) for line in col):
+            continue
+        got = []
+        for line in col:
+            text = str(line[4])
+            if not got:
+                if re.match(rf"\W*0?{n}\b", text):
+                    got.append(line)
+                    if re.search(r"\)\W*$", text):
+                        break
+                continue
+            if re.match(r"\W*\d{1,2}\b", text) or len(got) >= ocr_retry.MAX_LINES:
+                break
+            got.append(line)
+            if re.search(r"\)\W*$", text):
+                break
+        if got:
+            return got
+    return []
+
+
 def lost_line_band(cols, lid, lengths):
     """(y0, y1, x0, x1) of the page where clue `lid`'s line stands unread, or None: its own line when a reader opens it
     on its number and count alone, else the gap between the last line of the clue of the light before it (its direction,
@@ -12949,6 +12975,8 @@ def lost_line_band(cols, lid, lengths):
                 found = next((c for c in cols[reader] if a in c), None)
             if after:
                 b_lines, _ = ocr_retry.clue_lines(one, f"{after[0]}-{direction}")
+                if not b_lines and not before:
+                    b_lines = headless_clue_lines(cols[reader], after[0])
                 if not b_lines:
                     continue
                 b = b_lines[0]
