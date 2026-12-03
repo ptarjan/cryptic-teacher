@@ -357,7 +357,7 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Less than mile",
+      "text": "Less than mile, OK, when converted to be French",
       "at": 0
      }
     ],
@@ -370,13 +370,28 @@
         {
          "text": "when converted",
          "at": 20,
-         "note": "converted means the letters of those two words are changed into a new order"
+         "note": "something converted is changed into another form, so letters are put in a new order"
         }
        ],
        "parts": [
         {
-         "words": "mile",
-         "at": 10
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "Less than",
+           "at": 0,
+           "note": "less than a word means not all of it, so it is cut short by its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "mile",
+           "at": 10
+          },
+          {
+           "gives": "E"
+          }
+         ]
         },
         {
          "words": "OK",
@@ -387,19 +402,20 @@
       {
        "words": "to be French",
        "at": 35,
-       "gives": "TRE",
-       "note": "être is the French verb meaning to be"
+       "gives": "ETRE",
+       "note": "the French verb for 'to be' is être"
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "Instructions on converting distances into the French metric system.",
-     "walkthrough": "The setter uses 'mile' twice on purpose: it is the comparison in the definition and also anagram fodder, which 'when converted' signals; the metric surface hides the French verb.",
-     "definitionFit": "A kilometre is about five-eighths of a statute mile, so a distance shorter than one."
+     "surface": "Someone agrees that a British distance comes out shorter once it is changed into French units.",
+     "walkthrough": "'Less than' trims MILE to MIL, and 'when converted' rearranges MIL and OK into KILOM. The whole clue is also the definition: Britain measures roads in miles, France in a shorter unit.",
+     "definitionFit": "The metric unit of distance used in France is about five-eighths of a mile, so the whole clue describes it."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false,
+     "aptDefinition": true,
      "misdirectedWord": "converted"
     }
    }
