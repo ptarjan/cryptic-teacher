@@ -1162,23 +1162,35 @@
     ],
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "close to",
+       "at": 11,
+       "note": "close to means right beside, so one part sits next to another"
+      }
+     ],
      "parts": [
       {
        "op": "deletion",
        "indicators": [
         {
          "text": "barely",
-         "note": "barely, read as made bare, means stripped of its outer layer, so the title word loses its first and last letters"
+         "at": 4,
+         "note": "barely is read as 'in a bare way', so a word loses the outer letters that cover it"
         }
        ],
        "parts": [
         {
          "words": "Sir",
+         "at": 0,
          "gives": "KNIGHT",
-         "note": "a knight is addressed as Sir; stripped of its outer letters"
+         "note": "a man addressed as Sir is a knight"
         },
         {
          "gives": "K"
+        },
+        {
+         "gives": "T"
         }
        ]
       },
@@ -1187,36 +1199,30 @@
        "indicators": [
         {
          "text": "about",
-         "note": "about means turned around, so the word for agreement is read backwards"
+         "at": 30,
+         "note": "about can mean turned round, so letters are read backwards"
         }
        ],
        "parts": [
         {
-         "op": "deletion",
-         "parts": [
-          {
-           "words": "agreement",
-           "gives": "PACT",
-           "note": "a pact is an agreement"
-          },
-          {
-           "gives": "T"
-          }
-         ]
+         "words": "agreement",
+         "at": 20,
+         "gives": "PACT",
+         "note": "a pact is a formal agreement"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A knight almost closes a deal over his final whisky.",
-     "walkthrough": "Barely looks like 'only just', but here it means 'made bare', losing both ends; close to simply means placed next to.",
-     "definitionFit": "A nightcap is an alcoholic drink taken just before bed, the last of the day."
+     "surface": "A gentleman has almost reached a deal over who gets the last of the whisky.",
+     "walkthrough": "'barely' strips KNIGHT of its covering K and T, 'close to' sets NIGH beside the next part, and 'about' turns PACT into TCAP.",
+     "definitionFit": "A drink taken last thing before bed, often a small measure of whisky, is the final dram of the day."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": true,
-     "misdirectedWord": "Sir"
+     "misdirectedWord": "barely"
     }
    }
   },
