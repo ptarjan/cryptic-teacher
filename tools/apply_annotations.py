@@ -258,17 +258,22 @@ def normalize(ann, entry, entries, puzzle=None):
     if isinstance(out.get("wordplay"), dict):
         # a stored tree is parse -> evaluate -> normalize too: letters checked, shape made canonical
         out["wordplay"] = wordplay.normalize(
-            out["wordplay"], (entry.get("clue") or {}).get("text", ""), entry.get("solution", ""))[0]
+            out["wordplay"], annotation.wordplay_clue(entry, held)[0], entry.get("solution", ""))[0]
     return out
 
 
 def move_alteration(entry):
     """Move an `alteration` the annotation carries onto the entry, where the
-    schema keeps it: the preamble's change to the answer before grid entry."""
+    schema keeps it: the preamble's change to the answer before grid entry.
+    A `wordplaySource` goes the same way: the clue whose printed words hold
+    this entry's wordplay, where the preamble swaps wordplay between clues."""
     ann = entry.get("annotation")
     alteration = ann.pop("alteration", None) if isinstance(ann, dict) else None
     if alteration:
         entry["alteration"] = alteration
+    source = ann.pop("wordplaySource", None) if isinstance(ann, dict) else None
+    if source:
+        entry["wordplaySource"] = source
 
 
 def letters(text):
@@ -398,12 +403,18 @@ def landed(ann, entry, entries, eid, errors, puzzle=None, fired=None):
     return None
 
 
+def sourced(new, entry):
+    """Whether the wordplay of annotation `new` quotes another clue than `entry`'s own
+    (a `wordplaySource`, on the entry or still on the annotation)."""
+    return bool(entry.get("wordplaySource") or (isinstance(new, dict) and new.get("wordplaySource")))
+
+
 def carry_indicators(new, entry):
     """`new` with an indicator the redo trimmed ("after leaving" -> "leaving") given back the
     words the annotation on file had on it, so the redo gate's dropped_words (the biggest
     first-check refusal in the audit) never fires on a trim. Else `new` as it was."""
     old = entry.get("annotation")
-    if not isinstance(new, dict) or not isinstance(old, dict):
+    if not isinstance(new, dict) or not isinstance(old, dict) or sourced(new, entry):
         return new
     return V.carry_old_indicators(old, new, (entry.get("clue") or {}).get("text", ""))
 
@@ -427,8 +438,8 @@ def mend_rules(new, entry, entries=None, fired=None):
     The names of the rules that repaired it are appended to the list `fired`, when given."""
     wp = new.get("wordplay") if isinstance(new, dict) else None
     clue = (entry.get("clue") or {}).get("text", "")
-    if not isinstance(wp, dict) or not clue:
-        return new
+    if not isinstance(wp, dict) or not clue or sourced(new, entry):
+        return new       # a wordplay quoted from another clue: the repairs read this clue's words
     fixed = repairs.mend_fresh(new, clue, whole_answer(entry, entries), fired)
     return new if fixed is wp else {**new, "wordplay": fixed}
 

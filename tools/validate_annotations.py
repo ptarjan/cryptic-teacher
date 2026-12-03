@@ -414,7 +414,11 @@ def tree_view(puzzle):
                             f"(ana(x + y)); a word that only joins them is a link word, and an "
                             f"anagram indicator goes on ana<...>; a letter piece at the answer's edge "
                             f"belongs outside it (I + N + ana(RIP SIGN)), not scrambled in")
-        warnings += shape_warnings(_tag_of(puzzle, where), ann, (held.get("clue") or {}).get("text"), whole)
+        try:
+            shape_clue = annotation.wordplay_clue(held, puzzle)[0]   # the clue the wordplay quotes
+        except wordplay.WordplayError:
+            shape_clue = (held.get("clue") or {}).get("text")    # the validator names the bad source
+        warnings += shape_warnings(_tag_of(puzzle, where), ann, shape_clue, whole)
         warnings += lesson_warnings(_tag_of(puzzle, where), ann, held)
         warnings += follow_warnings(_tag_of(puzzle, where), ann, held, puzzle)
     return viewed, errors, warnings
@@ -565,6 +569,18 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         if target_letters and ans_letters != target_letters:
             errors.append(f"{tag}: answer '{ann.get('answer')}' != grid solution {target_letters}")
 
+        # A wordplay swapped into another clue (wordplaySource) is read against that clue,
+        # with that clue's own definition as the words it leaves: `wann` and `wc` are the
+        # annotation and clue every wordplay check reads (the entry's own, when not swapped).
+        wann, wc = ann, clue
+        if e.get("wordplaySource"):
+            try:
+                wc, kept = annotation.wordplay_clue(e, {"entries": puzzle["entries"]})
+            except wordplay.WordplayError as err:
+                errors.append(f"{tag}: {err}")
+                wc, kept = clue, []
+            wann = {**ann, "definitions": [{"text": t, "at": at} for at, t in kept]}
+
         # Definitions and indicators must appear verbatim in the clue, and each
         # definition's `at` must point at its text.
         for d in ann.get("definitions") or []:
@@ -579,26 +595,26 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                               f"`at` is the offset in code points, filled in when "
                               f"the puzzle is written, if the text occurs once")
         for ind in indicator_texts(ann):
-            if ind not in clue:
-                errors.append(f"{tag}: indicator {ind!r} not found in clue {clue!r}"
-                              + verbatim_hint(ind, clue))
+            if ind not in wc:
+                errors.append(f"{tag}: indicator {ind!r} not found in clue {wc!r}"
+                              + verbatim_hint(ind, wc))
         # Link words ("to locate", "indicating") join definition to wordplay and
         # carry no letters of their own — they must still be named, not ignored.
         for lw in ann.get("linkWords", []):
-            if lw not in clue:
-                errors.append(f"{tag}: linkWord {lw!r} not found in clue {clue!r}"
-                              + verbatim_hint(lw, clue))
+            if lw not in wc:
+                errors.append(f"{tag}: linkWord {lw!r} not found in clue {wc!r}"
+                              + verbatim_hint(lw, wc))
         for b in ann.get("blocks", []):
             frag = b.get("clueFragment")
-            if frag and frag not in clue:
-                errors.append(f"{tag}: block fragment {frag!r} not found in clue {clue!r}"
-                              + verbatim_hint(frag, clue))
+            if frag and frag not in wc:
+                errors.append(f"{tag}: block fragment {frag!r} not found in clue {wc!r}"
+                              + verbatim_hint(frag, wc))
             # No clue words: letters the puzzle's preamble supplies, or the
             # clue that states its theme (`themeClue`, filed by hand, when the
             # paper prints the gimmick in a clue: nation-3337's 30-across).
             if not frag and not (b.get("gives") and theme_source(puzzle)):
                 what = f" giving {b['gives']!r}" if b.get("gives") else ""
-                left = clue_words_no_block_covers(ann, clue)
+                left = clue_words_no_block_covers(wann, wc)
                 what += (f" (clue words nothing covers yet: {', '.join(map(repr, left))}; "
                          f"one of them gives these letters)" if left else
                          " (every clue word is already covered, so these letters come from "
@@ -639,7 +655,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             # A reversed hidden word sits in the clue back to front (30045 26A
             # hides LEND across "commanD NELson"), so when the type also declares
             # the reversal, the mirror image counts as found.
-            clue_letters = letters(expand_cross_references(clue, puzzle["entries"]))
+            clue_letters = letters(expand_cross_references(wc, puzzle["entries"]))
             reversed_ok = ("reversal" in types_of(ann)
                            and built[::-1] in clue_letters)
             # A hidden homophone hides the sound, not the spelling: APHID from
@@ -682,19 +698,19 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         check_answer_matches_separators(tag, ann, e, errors)
         check_sound_names_its_source(tag, ann, errors, warnings)
         check_sound_is_not_a_letter_swap(tag, ann, errors, warnings)
-        check_indicators(tag, ann, clue, errors, warnings)
-        check_unmarked_hidden_word(tag, ann, clue, errors)
-        check_no_answer_in_early_rungs(tag, ann, clue, errors, warnings)
+        check_indicators(tag, wann, wc, errors, warnings)
+        check_unmarked_hidden_word(tag, wann, wc, errors)
+        check_no_answer_in_early_rungs(tag, wann, wc, errors, warnings)
         check_block_notes_dont_name_the_answer(tag, ann, errors, warnings,
                                                light_solutions(e, by_id))
         check_indicator_notes_name_no_block(tag, ann, errors)
         check_no_two_end_letters(tag, ann, errors)
         check_cryptic_definition_blocks(tag, ann, errors, warnings)
 
-        check_coverage(tag, ann, clue, warnings)
+        check_coverage(tag, wann, wc, warnings)
         check_part_of_speech(tag, ann, warnings)
-        check_features(tag, ann, clue, errors, warnings)
-        check_surface(tag, ann, clue, warnings)
+        check_features(tag, ann, f"{clue} {wc}" if wc != clue else clue, errors, warnings)
+        check_surface(tag, wann, wc, warnings)
         # Not under `authored`. is_authored means WE wrote the clue; the
         # walkthrough is ours either way, and the faults these two find occur on
         # published grids. Gated, they would never fire.
@@ -702,13 +718,13 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         check_walkthrough_closer(tag, ann, warnings)
         # Not under `authored` either, and for the same reason: the fault is in
         # OUR parse of a published clue, on somebody else's grid.
-        check_link_word_is_not_an_order(tag, ann, clue, warnings)
-        check_link_word_is_clear_of_other_marks(tag, ann, clue, errors)
+        check_link_word_is_not_an_order(tag, wann, wc, warnings)
+        check_link_word_is_clear_of_other_marks(tag, wann, wc, errors)
         # 895 published clues predate it: a corpus sweep warns, a run writing a
         # puzzle must fix it.
-        check_link_word_is_not_inside_a_block(tag, ann, clue, warnings if corpus else errors)
-        check_indicator_does_not_straddle_a_definition(tag, ann, clue, errors)
-        check_anagram_fodder_from_clue(tag, ann, clue, authored, errors, warnings)
+        check_link_word_is_not_inside_a_block(tag, wann, wc, warnings if corpus else errors)
+        check_indicator_does_not_straddle_a_definition(tag, wann, wc, errors)
+        check_anagram_fodder_from_clue(tag, wann, wc, authored, errors, warnings)
         if authored:
             check_authored_surface(tag, ann, clue, errors)
             check_two_pieces(tag, ann, errors)
@@ -718,7 +734,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             check_indicator_outside_fodder(tag, ann, clue, errors)
             check_reversal_direction(tag, ann, e["direction"], errors)
         walk = explanation(ann).get("walkthrough") or ""
-        for h in walkthrough_hedges(walk, clue):
+        for h in walkthrough_hedges(walk, wc):
             errors.append(f"{tag}: walkthrough hedges with {h!r} — parse the chunk "
                           f"properly instead of excusing it (docs/STYLE.md); a clue word is quoted "
                           f"('{h}' is fine in quotes only if the clue prints it), else say what "
@@ -746,7 +762,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                              ("definitionFit", explanation(ann).get("definitionFit") or "")]
                             + [("block note", b.get("note") or "")
                                for b in ann.get("blocks", [])]):
-            for marker in backtracks(text, clue, ann.get("answer")):
+            for marker in backtracks(text, wc, ann.get("answer")):
                 errors.append(f"{tag}: {field} contains {marker!r} — that is "
                               f"working-out, not an explanation. Settle the parse "
                               f"first, then write the finished sentence")

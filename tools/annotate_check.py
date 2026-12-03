@@ -332,6 +332,8 @@ def view_line(e, leaders, model=()):
         solution += f" ({e['solutionConfidence']})"
     if e.get("alteration"):
         solution += f" (alteration from {e['alteration']['from']})"
+    if e.get("wordplaySource"):
+        solution += f" (wordplay in the clue of {e['wordplaySource']})"
     return f"{eid} | {group} | {solution} | {words}"
 
 
@@ -1161,7 +1163,7 @@ def seen_as(a, entry, entries):
     """The model-shape clue `a` as the checks read it: translated
     (apply_annotations.normalize) and viewed (annotation.view)."""
     stored = normalize(a, entry, entries)
-    here = {**entry, "alteration": stored["alteration"]} if "alteration" in stored else entry
+    here = {**entry, **{k: stored[k] for k in ("alteration", "wordplaySource") if k in stored}}
     return annotation.view(stored, here, {"entries": entries})
 
 

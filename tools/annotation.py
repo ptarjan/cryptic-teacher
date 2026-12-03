@@ -69,6 +69,35 @@ def wordplay_letters(ann, entry):
     return _letters(ann.get("answer") or (entry or {}).get("solution"))
 
 
+def source_entry(entry, puzzle):
+    """The entry whose printed clue holds `entry`'s wordplay (its `wordplaySource`: a
+    preamble that swaps the wordplay between clues), or None when it builds from its own.
+    Raises wordplay.WordplayError for an id the puzzle does not hold."""
+    sid = (entry or {}).get("wordplaySource")
+    if not sid:
+        return None
+    for e in (puzzle or {}).get("entries") or []:
+        if entry_id(e) == sid:
+            return e
+    import wordplay
+    raise wordplay.WordplayError(f"wordplaySource {sid!r} is no entry of the puzzle")
+
+
+def wordplay_clue(entry, puzzle):
+    """(the clue text the wordplay's words are quoted from, the (at, text) spans of that clue
+    the wordplay leaves alone). The entry's own clue and none, unless it has a
+    `wordplaySource`: then the source's printed clue, and the definitions the source's own
+    annotation marks in it (that clue's definition belongs to the source's answer)."""
+    own = ((entry or {}).get("clue") or {}).get("text") or ""
+    src = source_entry(entry, puzzle)
+    if src is None:
+        return own, []
+    ann = src.get("annotation") if isinstance(src.get("annotation"), dict) else {}
+    keep = [(d["at"], d["text"]) for d in ann.get("definitions") or []
+            if isinstance(d, dict) and isinstance(d.get("at"), int) and isinstance(d.get("text"), str)]
+    return (src.get("clue") or {}).get("text") or "", keep
+
+
 def whole_anagram(ann, entry=None):
     """The fodder of the anagram whose gives is the whole wordplay word
     (wordplay_letters), or None."""
@@ -825,6 +854,9 @@ def view(ann, entry, puzzle=None):
 
     import wordplay
     clue = ((entry or {}).get("clue") or {}).get("text") or ""
+    # A wordplay quotes the clue `wordplaySource` names, its definition this entry's own.
+    wclue, kept = wordplay_clue(entry, puzzle)
+    sourced = bool((entry or {}).get("wordplaySource"))
     defs = ann.get("definitions") or []
     tree = _clone(ann.get("wordplay"))
     # The setter's enumeration spaces the answer, whatever a spelling says.
@@ -835,7 +867,10 @@ def view(ann, entry, puzzle=None):
     if def_inds:
         wordplay.locate({"indicators": def_inds}, clue, def_spans)
     if tree:
-        wordplay.locate(tree, clue, def_spans + [(i["at"], i["at"] + len(i["text"])) for i in def_inds])
+        if sourced:
+            wordplay.locate(tree, wclue, [(at, at + len(t)) for at, t in kept])
+        else:
+            wordplay.locate(tree, clue, def_spans + [(i["at"], i["at"] + len(i["text"])) for i in def_inds])
         alt = entry.get("alteration")
         got = wordplay.evaluate(tree, alt["from"] if isinstance(alt, dict) and alt.get("from") else answer)
         types += [t for t in _types(tree) if t not in types]
@@ -859,7 +894,13 @@ def view(ann, entry, puzzle=None):
                              for i, t in inds]
     spans = [(d["at"], d["text"]) for d in defs if "at" in d]
     spans += [(i["at"], i["text"]) for i, _ in inds] + [(n["at"], n["words"]) for n in nodes if "words" in n]
-    links = link_words(clue, spans)
+    if sourced:
+        # Own clue: only the definition's words matter. Source clue: the wordplay's spans, and
+        # the source's definition (another answer's, so not a link word either).
+        links = link_words(wclue, [(i["at"], i["text"]) for i, _ in inds if not any(i is d for d in def_inds)]
+                           + [(n["at"], n["words"]) for n in nodes if "words" in n] + kept)
+    else:
+        links = link_words(clue, spans)
     if links:
         out["linkWords"] = links
     # A double definition's blocks say what each definition means: `meaning`.
@@ -1036,7 +1077,8 @@ def view_puzzle(puzzle, problems=None):
 # from_model() turns it into the stored annotation, checking the letters.
 
 # Keys the model shape passes through as they are (the stored annotation's own).
-MODEL_PASS = ("definedByPreamble", "wordplayOnly", "andLit", "explanation", "features", "hiddenLetter", "alteration")
+MODEL_PASS = ("definedByPreamble", "wordplayOnly", "andLit", "explanation", "features", "hiddenLetter", "alteration",
+              "wordplaySource")
 MODEL_KEYS = ("def", "wp", "notes", "answer") + MODEL_PASS
 # The `features` flags a model may leave out when false; from_model writes them in.
 FEATURE_DEFAULTS = {"answerInScene": False, "aptDefinition": False}
@@ -1112,6 +1154,12 @@ def from_model(m, entry, puzzle=None):
     entry = dict(entry or {})
     if isinstance(m.get("alteration"), dict):
         entry["alteration"] = m["alteration"]
+    if isinstance(m.get("wordplaySource"), str) and m["wordplaySource"]:
+        entry["wordplaySource"] = m["wordplaySource"]
+    elif "wordplaySource" in m:
+        raise wordplay.WordplayError("`wordplaySource` is the id of the entry whose printed clue holds "
+                                     "this clue's wordplay (\"14-across\"), a string")
+    wclue, kept = wordplay_clue(entry, puzzle)
     raw_defs = m.get("def")
     raw_defs = [] if raw_defs is None else raw_defs if isinstance(raw_defs, list) else [raw_defs]
     defs = [dict(d) if isinstance(d, dict) else {"text": d} for d in raw_defs]
@@ -1184,14 +1232,19 @@ def from_model(m, entry, puzzle=None):
         alt = entry.get("alteration")
         want = (alt["from"] if isinstance(alt, dict) and alt.get("from")
                 else out.get("spelling") or display)
-        taken = [(d["at"], d["at"] + len(d["text"])) for d in defs]
-        out["wordplay"] = wordplay.translate({"wp": wp, "notes": notes}, clue, want, taken, D.respell)
+        if entry.get("wordplaySource"):
+            # the wordplay's words are the source clue's: its definition is off limits, ours is not
+            taken = [(at, at + len(t)) for at, t in kept]
+        else:
+            taken = [(d["at"], d["at"] + len(d["text"])) for d in defs]
+        out["wordplay"] = wordplay.translate({"wp": wp, "notes": notes}, wclue, want, taken, D.respell)
         # A note that only says the table's abbreviation is derivable: dropped,
         # not refused, since view() shows the same gloss from the table.
         strip_abbreviation_notes(out["wordplay"])
-        fill_palindrome_fodder(out["wordplay"], defs, want)
+        if not entry.get("wordplaySource"):
+            fill_palindrome_fodder(out["wordplay"], defs, want)
         drop_vacuous_sound(out["wordplay"])
-        merge_sounded_charade(out["wordplay"], clue)
+        merge_sounded_charade(out["wordplay"], wclue)
         hear_the_clue_word(out["wordplay"])
     elif notes:
         raise wordplay.WordplayError(
@@ -1200,7 +1253,7 @@ def from_model(m, entry, puzzle=None):
             f"re-key each note to a def's text, or write the `wp` the notes belong to")
     elif len(defs) < 2 and not m.get("definedByPreamble"):
         raise wordplay.WordplayError("no `wp`: only a double definition (two `def`s) has no wordplay")
-    for k in ("explanation", "features", "hiddenLetter", "alteration"):
+    for k in ("explanation", "features", "hiddenLetter", "alteration", "wordplaySource"):
         if k in m:
             out[k] = m[k]
     if "explanation" in out and "features" not in out:
