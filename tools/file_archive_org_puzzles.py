@@ -36512,7 +36512,8 @@ def _run(cache, write, ledger, out, puzzles, limit, source, paper, deadline, wor
             else:
                 verdicts = []
                 for verdict, puzzle in results:
-                    decide(verdict, puzzle, filing_series(paper), puzzles, held, commit if write else None)
+                    decide(verdict, puzzle, filing_series(paper), puzzles, held, commit if write else None,
+                           before={v["id"]: v for v in (known.get(rel) or {}).get("verdicts", ()) if v.get("id")})
                     verdicts.append(verdict)
             # Keyed by the inputs after this read's writes: a stray clue it
             # mended no longer makes the edition due.
@@ -36551,7 +36552,7 @@ def _run(cache, write, ledger, out, puzzles, limit, source, paper, deadline, wor
     return list(known.values())
 
 
-def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path):
+def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, before=None):
     """Decide what one title's reading files, noting it on `verdict`, and
     make each write through `commit(where, puzzle, verdict)` (True when
     written; where None is the raw reading's source copy, else what
@@ -36567,7 +36568,7 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path):
             return False
     held_at = ("held", puzzle["number"])
     held_path = path(held_at, series, puzzles)
-    cleared = far_lag_cleared(verdict, puzzle, series, held_path)
+    cleared = far_lag_cleared(verdict, puzzle, series, held_path, before)
     if cleared is not None:
         commit(held_at, cleared, verdict)
     if verdict.get("solutionFrom") and not verdict.get("answersOnly"):
@@ -36684,14 +36685,21 @@ def far_lag_ids():
     return frozenset(json.loads((Path(__file__).resolve().parent / "data" / "solution_far_lag.json").read_text()))
 
 
-def far_lag_cleared(verdict, puzzle, series, held_path):
+def far_lag_cleared(verdict, puzzle, series, held_path, before=None):
     """The held file of `puzzle` (a SOLUTION_FAR_LAG id: far_lag_ids) with its answers cleared, or None,
-    whether or not the reading found a heading that fits (solution_reach): the held answers were read off
+    once, whether or not this reading found a heading that fits (solution_reach): the held answers were read off
     another puzzle's grid (ftcryptic-8388 off a 1996 heading), and merge_answers drops no held answer a reading gives
     none for, so the lights the right grid does not read (13d, 20a, 26a) would stay wrong beside the right ones. Cleared (verdict["farLag"] lists the lights): each answer
     of a file this tool filed, but a light read by hand (solutions.hand); a file keyed by a blog's write-up
     (solutions.blog) is left whole, its answers the write-up's."""
     if puzzle["id"] not in far_lag_ids() or not held_path.exists():
+        return None
+    # Once: only while the held answers still come from the far source, which the edition's previous ledger verdict
+    # of this puzzle (`before`, {id: verdict} of the row being read again) says: its solutionFrom fails fits_lag and
+    # it is not itself a clearing (farLag). A verdict whose heading fits, or one that cleared, ends it.
+    prior = (before or {}).get(puzzle["id"]) or {}
+    got = prior.get("solutionFrom")
+    if not got or prior.get("farLag") or fits_lag(puzzle["number"], _date_in(str(got)), {}, held_dates(series)):
         return None
     old = json.loads(held_path.read_text())
     if (old.get("source") or {}).get("acquiredBy") != TOOL or "blog" in (old.get("solutions") or {}):
