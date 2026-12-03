@@ -14,7 +14,7 @@ holding 4 or more lights "no reading laid a clue on it", no older specific reaso
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page whose grid and clue lists stand right of the page's left band, the heading over them read from a band placed at the grid since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-03T11:07:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
