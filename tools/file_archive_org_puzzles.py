@@ -24440,12 +24440,20 @@ def solution_sources(dirs, scans, rels, held, sister):
     """({number: the solution heading a read takes, its "dir" set}, {number:
     {solution_source} of every page linking it}): each of `dirs`' linked
     headings, the first per number standing, over the `sister` ones. A heading
-    the same day's other copy of the paper prints too (the Gale and archive.org
-    scans of one Times issue) carries those copies' headings under
-    SOLUTION_COPIES: answers_only reads one when its own grid leaves lights blank."""
+    stands for a number only where its edition's date is within solution_reach
+    of the puzzle's (fits_lag): a heading read as a stranger's number (the
+    1996-02-09 FT's 8988 read 8388) is one of another date, and the first per
+    number from any date gave ftcryptic-8388 (1994-02-24) a whole grid of
+    another puzzle. A heading the same day's other copy of the paper prints too
+    (the Gale and archive.org scans of one Times issue) carries those copies'
+    headings under SOLUTION_COPIES: answers_only reads one when its own grid
+    leaves lights blank."""
     first, every, also = {}, {}, {}
+    days = puzzle_days(dirs, scans, rels, held)
     for d in dirs:
         for s in _linked(d, scans[rels[d]], held):
+            if not fits_lag(s["number"], edition_date(d), days, held):
+                continue
             if s["number"] in first:
                 also.setdefault(s["number"], []).append({**s, "dir": d})
             first.setdefault(s["number"], {**s, "dir": d})
@@ -24454,15 +24462,17 @@ def solution_sources(dirs, scans, rels, held, sister):
         if getattr(paper_of(d), "series", None) in HOSTLESS_ASKS:
             nums = [p["number"] for p in scans[rels[d]].get("puzzles", ())]
             for n, s in crop_headings(d, nums).items():
-                if n not in first:
+                if n not in first and fits_lag(n, edition_date(d), days, held):
                     first[n] = {**s, "dir": d}
                     every.setdefault(n, set()).add(solution_source(first[n]))
     _crop_matches_save(True)
     for n, s in sister.items():
+        if not fits_lag(n, edition_date(s["dir"]), days, held):
+            continue
         every.setdefault(n, set()).add(solution_source(s))
         if n in first:
             also.setdefault(n, []).append(s)
-    out = {**sister, **first}
+    out = {**{n: s for n, s in sister.items() if n in every}, **first}
     for n, more in also.items():
         s = out[n]
         day = edition_date(s["dir"])
@@ -24470,6 +24480,49 @@ def solution_sources(dirs, scans, rels, held, sister):
         if copies:
             out[n] = {**s, SOLUTION_COPIES: copies}
     return out, every
+
+
+def solution_reach():
+    """(days a solution may print before its puzzle's date, days it may print after): the longest of the paper's
+    measured lags in issues (SOLUTION_LAGS, HOLIDAY_LAGS, PRIZE_LAG, CHRISTMAS_PRIZE_LAG, CHAMPIONSHIP_LAGS,
+    TELEGRAPH_PRIZE_LAGS) as days of a six-issue week, a week's slack (SOLUTION_DAYS: a puzzle's date is its
+    edition's, and a title or a holiday may move it) beyond it. A weekly paper's next issue (seven days) and a
+    Christmas prize (sixteen) are inside."""
+    longest = max(SOLUTION_LAGS + HOLIDAY_LAGS + CHAMPIONSHIP_LAGS + TELEGRAPH_PRIZE_LAGS + (PRIZE_LAG, CHRISTMAS_PRIZE_LAG))
+    return SOLUTION_DAYS, -(-longest * 7 // 6) + SOLUTION_DAYS
+
+
+def puzzle_days(dirs, scans, rels, held):
+    """{number: [dates]} of each puzzle the run knows a date of: its filed date (`held`) alone, else the date of
+    every one of `dirs` that titles it."""
+    out = {}
+    for d in dirs:
+        day = edition_date(d)
+        if day is None:
+            continue
+        for p in scans[rels[d]].get("puzzles", ()):
+            n = p["number"]
+            if "fromSolutions" not in p and n not in held and day not in out.setdefault(n, []):
+                out[n].append(day)
+    return out
+
+
+def fits_lag(number, day, days, held):
+    """Whether a solution heading of `number` on the edition dated `day` is within solution_reach of the puzzle's
+    date (its filed one in `held`, else puzzle_days' `days`), or within SOLUTION_DAYS of the date of a puzzle
+    SOLUTION_LAGS after it (the solution prints with the next issue, whatever the paper's cadence: the monthly TLS's
+    is a month on). A number or a day with no date known fits."""
+    if day is None or not isinstance(number, int):
+        return True
+
+    def dates(n):
+        return [held[n]] if n in held else days.get(n) or []
+    own = dates(number)
+    if not own:
+        return True
+    before, after = solution_reach()
+    return any(-before <= (day - k).days <= after for k in own) or \
+        any(abs((day - k).days) <= SOLUTION_DAYS for lag in SOLUTION_LAGS for k in dates(number + lag))
 
 
 #: The key of a linked solution heading (solution_sources) holding the same day's other copies' headings of it.
