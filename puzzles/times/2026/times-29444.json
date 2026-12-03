@@ -1755,20 +1755,22 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "over",
-       "note": "in a down clue, current placed over the rest stands above it, so its letters come first"
-      }
-     ],
      "parts": [
       {
        "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 8,
+         "note": "over means turned over, so the letters run backwards"
+        }
+       ],
        "parts": [
         {
          "words": "Current",
+         "at": 0,
          "gives": "AC",
-         "note": "AC = alternating current"
+         "note": "AC is alternating current"
         }
        ]
       },
@@ -1777,27 +1779,30 @@
        "indicators": [
         {
          "text": "in",
-         "note": "the limit letter is placed in the middle of the word for live"
+         "at": 28,
+         "note": "in here means placed within, so the letter named goes inside the word for being alive"
         }
        ],
        "parts": [
         {
          "words": "live",
+         "at": 31,
          "gives": "BE",
-         "note": "to be = to live, exist"
+         "note": "to be is to live or exist"
         },
         {
          "op": "first",
          "indicators": [
           {
            "text": "at first",
-           "note": "at first means at the start, so only the opening letter of limit"
+           "at": 19,
+           "note": "at first points to the opening letter of the word"
           }
          ],
          "parts": [
           {
            "words": "limit",
-           "note": "first letter of limit"
+           "at": 13
           }
          ]
         }
@@ -1806,14 +1811,14 @@
      ]
     },
     "explanation": {
-     "surface": "A warning about current exceeding the limit in a live wire.",
-     "walkthrough": "'Live wire' is a single electrical phrase, but it splits: 'live' is BE and 'wire' alone is the definition.",
-     "definitionFit": "A cable is an insulated wire for carrying current."
+     "surface": "An electric current running beyond its limit in a live wire.",
+     "walkthrough": "'over' turns AC into CA; L, 'limit at first', goes 'in' BE.",
+     "definitionFit": "A cable is a thick insulated wire carrying electricity or signals."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "live"
+     "misdirectedWord": "Current"
     }
    }
   },

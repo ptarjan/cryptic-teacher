@@ -702,32 +702,43 @@
      }
     ],
     "wordplay": {
-     "op": "substitution",
-     "indicators": [
-      {
-       "text": "but individual characters adapted",
-       "at": 16,
-       "note": "but with single letters altered says each word keeps its shape except for one changed letter"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
        "op": "substitution",
+       "indicators": [
+        {
+         "text": "individual",
+         "at": 20,
+         "note": "individual means one at a time, so a single letter of a word is swapped"
+        }
+       ],
        "parts": [
         {
-         "op": "substitution",
-         "parts": [
-          {
-           "words": "Ring done well",
-           "at": 0
-          },
-          {
-           "gives": "R"
-          },
-          {
-           "gives": "D"
-          }
-         ]
+         "words": "Ring",
+         "at": 0
+        },
+        {
+         "gives": "R"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "characters",
+         "at": 31,
+         "note": "characters are letters, so the swap is of letters, one per word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "done",
+         "at": 5
         },
         {
          "gives": "E"
@@ -738,22 +749,38 @@
        ]
       },
       {
-       "gives": "W"
-      },
-      {
-       "gives": "B"
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "adapted",
+         "at": 42,
+         "note": "adapted means changed a little, so a letter is replaced by another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "well",
+         "at": 10
+        },
+        {
+         "gives": "W"
+        },
+        {
+         "gives": "B"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A boxing bout well fought, though the individual fighters had to adapt.",
-     "walkthrough": "Change one letter in each word of 'Ring done well': R becomes D, E becomes G, W becomes B.",
-     "definitionFit": "Ding Dong Bell is a traditional English nursery rhyme about a cat in a well."
+     "surface": "A bell rung well, with each sound adjusted to fit a nursery rhyme.",
+     "walkthrough": "'individual characters adapted' changes one letter in each word: RING to DING, DONE to DONG, WELL to BELL. 'but' is a link.",
+     "definitionFit": "This is a traditional English nursery rhyme about a pussy in the well."
     },
     "features": {
-     "answerInScene": false,
+     "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "characters"
+     "misdirectedWord": "Ring"
     }
    }
   },
@@ -1273,63 +1300,64 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "crashing",
-       "note": "one crashing against a tree ends up lodged in it, so the letter for one goes inside the Latin tree"
-      }
-     ],
      "parts": [
       {
-       "op": "charade",
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reversed",
+         "at": 37,
+         "note": "reversed means turned back to front"
+        }
+       ],
        "parts": [
         {
          "op": "container",
+         "indicators": [
+          {
+           "text": "crashing",
+           "at": 9,
+           "note": "crashing into something means entering it, so one piece goes inside the other"
+          }
+         ],
          "parts": [
           {
-           "op": "reversal",
-           "indicators": [
-            {
-             "text": "reversed",
-             "note": "reversed tells us to write the versus letter and the tree with its one backwards before the cricket letter is added"
-            }
-           ],
-           "parts": [
-            {
-             "words": "tree",
-             "gives": "ARBOR",
-             "note": "arbor = tree in Latin, as in arboretum"
-            }
-           ]
+           "words": "tree",
+           "at": 26,
+           "gives": "ARBOR",
+           "note": "arbor is the Latin for tree, also the US spelling of arbour"
           },
           {
            "words": "one",
+           "at": 5,
            "gives": "I",
-           "note": "I = one"
+           "note": "I is the Roman numeral one"
           }
          ]
-        },
-        {
-         "words": "against",
-         "gives": "V",
-         "note": "v = versus, against"
         }
        ]
       },
       {
+       "words": "against",
+       "at": 18,
+       "gives": "V",
+       "note": "V is versus, against"
+      },
+      {
        "words": "over",
+       "at": 46,
        "gives": "O",
-       "note": "O = over in cricket scoring"
+       "note": "O is the cricket abbreviation for over"
       }
      ]
     },
     "explanation": {
-     "surface": "A film scene where someone crashes into a tree and then backs out.",
-     "walkthrough": "The I goes inside ARBOR after V, the lot is reversed, and O is added last. Rio Bravo is a 1959 John Wayne western.",
-     "definitionFit": "Rio Bravo is a Howard Hawks western starring John Wayne and Dean Martin."
+     "surface": "A film where someone crashes into a tree and then goes into reverse.",
+     "walkthrough": "'crashing' puts I inside ARBOR, and 'reversed' turns ARBOIR into RIOBRA; V and O follow. 'then' is a link.",
+     "definitionFit": "Rio Bravo is a 1959 Western starring John Wayne."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "crashing"
     }
