@@ -1353,44 +1353,30 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part",
+       "at": 21,
+       "note": "part means only a portion is taken, so the letters lie within the words"
+      }
+     ],
      "parts": [
       {
-       "op": "hidden",
-       "indicators": [
-        {
-         "text": "part",
-         "note": "in part means only a portion of the words is used, so the answer lies inside them"
-        }
-       ],
-       "parts": [
-        {
-         "words": "ramen OK",
-         "gives": "ENOK",
-         "note": "the run of letters across ramen and OK"
-        }
-       ]
-      },
-      {
-       "op": "hidden",
-       "parts": [
-        {
-         "words": "in",
-         "gives": "I",
-         "note": "the first letter of in"
-        }
-       ]
+       "words": "ramen OK in",
+       "at": 9
       }
      ]
     },
     "explanation": {
-     "surface": "A judgement that a bowl of Japanese noodles is passable, partly.",
-     "walkthrough": "The answer runs through ram(EN OK I)n.",
-     "definitionFit": "Enoki are thin white Japanese mushrooms with long stems, often added to ramen and other noodle soups."
+     "surface": "Part of a bowl of ramen is fine with mushroom in it.",
+     "walkthrough": "The run spans three words, ramEN OK In, including the 'in' that looks like a link.",
+     "definitionFit": "Enoki is a slender white Japanese fungus often used in noodle soups."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "in"
     }
    }
   },

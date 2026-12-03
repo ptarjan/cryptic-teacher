@@ -300,6 +300,7 @@
      "parts": [
       {
        "words": "fish",
+       "at": 51,
        "gives": "AI",
        "note": "taken as the fish in this parse"
       },
@@ -307,13 +308,15 @@
        "op": "container",
        "indicators": [
         {
-         "text": "introduction of",
-         "note": "the introduction of extra letters into a word means putting them inside it"
+         "text": "in",
+         "at": 48,
+         "note": "in places one piece inside another"
         }
        ],
        "parts": [
         {
          "words": "food",
+         "at": 56,
          "gives": "CHOW",
          "note": "chow is slang for food"
         },
@@ -322,15 +325,22 @@
          "parts": [
           {
            "words": "with",
-           "gives": "W",
-           "note": "W is the abbreviation for with"
+           "at": 20,
+           "gives": "W"
           },
           {
            "op": "first",
+           "indicators": [
+            {
+             "text": "introduction of",
+             "at": 25,
+             "note": "the introduction of a word is its opening letter"
+            }
+           ],
            "parts": [
             {
              "words": "haggis",
-             "note": "the first letter of haggis"
+             "at": 41
             }
            ]
           }
@@ -342,8 +352,8 @@
     },
     "explanation": {
      "surface": "A Scot is appalled at haggis being served up as fish food.",
-     "walkthrough": "Haggis supplies the Scottish flavour of the scene, but only its first letter is used.",
-     "definitionFit": "Aich whow is a Scots exclamation of distress or lament, roughly 'alas' or 'oh dear'."
+     "walkthrough": "'in' puts W (with) and the haggis initial inside the slang word for food; the fish comes first. This is Scots, as Chambers lists it.",
+     "definitionFit": "Aich whow is a Scots exclamation of distress, roughly 'alas' or 'oh dear'."
     },
     "features": {
      "answerInScene": true,

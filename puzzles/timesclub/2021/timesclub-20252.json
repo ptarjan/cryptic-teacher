@@ -1188,67 +1188,55 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "having",
-       "note": "having means holding alongside, so the Welshman is followed by the rest"
-      }
-     ],
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "Welshman",
-         "gives": "DAI",
-         "note": "Dai is a typical Welsh man's name"
-        },
-        {
-         "op": "deletion",
-         "indicators": [
-          {
-           "text": "giving away tips",
-           "note": "giving away the tips means losing the end letters of each word"
-          }
-         ],
-         "parts": [
-          {
-           "words": "pound",
-           "gives": "QUID",
-           "note": "a quid is a pound sterling"
-          },
-          {
-           "gives": "D"
-          }
-         ]
-        }
-       ]
+       "words": "Welshman",
+       "at": 0,
+       "gives": "DAI",
+       "note": "Dai is a typical Welsh man's name"
       },
       {
        "op": "deletion",
+       "indicators": [
+        {
+         "text": "giving away tips",
+         "at": 26,
+         "note": "giving away tips means losing the end letters, here the last one of each word"
+        }
+       ],
        "parts": [
         {
-         "words": "bet",
-         "gives": "RISK",
-         "note": "a risk is a gamble, a bet"
+         "op": "charade",
+         "parts": [
+          {
+           "words": "pound",
+           "at": 16,
+           "gives": "QUID",
+           "note": "quid is slang for a pound"
+          },
+          {
+           "words": "bet",
+           "at": 22,
+           "gives": "RISK",
+           "note": "a risk is a gamble or bet"
+          }
+         ]
         },
         {
-         "gives": "K"
+         "gives": "DK"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A Welshman with a pound wager won't tip the bar staff and buys cocktails.",
-     "walkthrough": "Both QUID and RISK lose their final letters. Dai is the stock Welshman of crosswords.",
-     "definitionFit": "Daiquiris are cocktails of rum, lime juice and sugar, named after a Cuban town."
+     "surface": "A Welshman with a pound wager loses it and buys cocktails.",
+     "walkthrough": "'giving away tips' drops the final D and K, leaving QUI and RIS.",
+     "definitionFit": "Daiquiris are rum cocktails with lime juice and sugar."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false,
-     "joke": "pun",
-     "misdirectedWord": "tips"
+     "aptDefinition": false
     }
    }
   },
