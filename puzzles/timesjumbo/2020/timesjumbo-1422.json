@@ -851,43 +851,46 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "words": "two hits",
+       "at": 19,
+       "gives": "PUNCH",
+       "note": "a punch is a hit with the fist"
+      },
+      {
+       "op": "move",
        "indicators": [
         {
          "text": "at the end",
-         "note": "tells you the letter for left is taken from its place and put at the tail instead"
+         "at": 33,
+         "note": "at the end says where a letter goes: it shifts to the last place"
         }
        ],
        "parts": [
         {
          "words": "two hits",
-         "gives": "PUNCHBLOW",
-         "note": "a punch and a blow are both hits"
+         "at": 19,
+         "gives": "BLOW",
+         "note": "a blow is a hit"
         },
         {
-         "words": "left",
-         "gives": "L",
-         "note": "L is the abbreviation for left"
+         "gives": "L"
         }
        ]
-      },
-      {
-       "gives": "L"
       }
      ]
     },
     "explanation": {
-     "surface": "A boxer lands two blows and leaves the left till last.",
-     "walkthrough": "The L of BLOW moves to the end, turning it into BOWL.",
-     "definitionFit": "A punchbowl holds the alcoholic punch served at a party, so drinks are ladled from it."
+     "surface": "A drinks supplier has just a couple of shots remaining at closing time.",
+     "walkthrough": "'At the end' moves the L of BLOW to the last place, making BOWL.",
+     "definitionFit": "A description by use: party guests ladle a mixed alcoholic drink from it."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "misdirectedWord": "left"
+     "aptDefinition": false,
+     "misdirectedWord": "hits"
     }
    }
   },
@@ -2320,7 +2323,8 @@
      "indicators": [
       {
        "text": "around",
-       "note": "around means surrounding, so the runners letters encircle May"
+       "at": 28,
+       "note": "around says that one part goes outside another"
       }
      ],
      "parts": [
@@ -2329,31 +2333,39 @@
        "indicators": [
         {
          "text": "cultivated",
-         "note": "cultivated means worked like soil, so runners is rearranged"
+         "at": 9,
+         "note": "cultivated ground has been dug and turned over, so the letters are worked into a new order"
         }
        ],
        "parts": [
         {
          "words": "runners",
-         "note": "taken as written"
+         "at": 20
         }
        ]
       },
       {
        "op": "anagram",
+       "indicators": [
+        {
+         "text": "oddly",
+         "at": 40,
+         "note": "oddly means in a strange way, so the letters fall in a strange order"
+        }
+       ],
        "parts": [
         {
          "words": "May",
-         "note": "taken as written"
+         "at": 35
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A gardener grows runner beans in an unusual way around May.",
-     "walkthrough": "Oddly signals that May is also rearranged. Runners here suggests runner beans, a British garden crop.",
-     "definitionFit": "A nurseryman raises and sells plants at a nursery, so he is a professional gardener."
+     "surface": "Someone grew runner beans in late spring, which is unusual.",
+     "walkthrough": "'Oddly' does not pick alternate letters here: it signals a second anagram.",
+     "definitionFit": "An example: someone who grows plants and young trees for sale."
     },
     "features": {
      "answerInScene": true,

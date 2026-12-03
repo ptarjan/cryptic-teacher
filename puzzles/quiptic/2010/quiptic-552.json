@@ -403,36 +403,37 @@
        "indicators": [
         {
          "text": "Newly",
-         "note": "newly suggests made afresh, so the letters are formed into something new"
+         "at": 0,
+         "note": "newly suggests a fresh arrangement, so the letters are put in another order"
         }
        ],
        "parts": [
         {
-         "words": "clean, yet",
-         "note": "taken as written, to be rearranged"
+         "words": "clean",
+         "at": 6
+        },
+        {
+         "words": "yet",
+         "at": 13
         }
        ]
       },
       {
-       "op": "first",
-       "parts": [
-        {
-         "words": "egghead",
-         "note": "read as the head of egg, its first letter"
-        }
-       ]
+       "words": "egghead",
+       "at": 17,
+       "gives": "E",
+       "note": "read as two words, 'egg head', this is the first letter of 'egg'"
       }
      ]
     },
     "explanation": {
-     "surface": "A freshly washed intellectual still gives off fumes.",
-     "walkthrough": "'Egghead' looks like a brainy person but means the top letter of egg.",
-     "definitionFit": "Acetylene is a flammable hydrocarbon gas used in welding torches."
+     "surface": "A freshly washed intellectual still manages to give off gas.",
+     "walkthrough": "'Egghead' is no intellectual here: it has to be split into 'egg' and 'head'.",
+     "definitionFit": "An example: a flammable hydrocarbon burned in welding torches."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "joke": "absurd",
      "misdirectedWord": "egghead"
     }
    }
@@ -712,25 +713,43 @@
      }
     ],
     "wordplay": {
-     "op": "homophone",
-     "spelt": "YUCCA",
+     "op": "charade",
      "parts": [
       {
-       "words": "Expression of disgust at being given a",
-       "gives": "YUCKA",
-       "note": "yuck is a cry of disgust, and here it is given an a"
+       "op": "homophone",
+       "spelt": "YUCC",
+       "indicators": [
+        {
+         "text": "Expression of",
+         "at": 0,
+         "note": "an expression is something uttered, so a word is taken by its sound, not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "disgust",
+         "at": 14,
+         "gives": "YUCK",
+         "note": "'yuck' is what people say when something revolts them"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 37,
+       "gives": "A"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone says ugh on being handed a pot plant.",
-     "walkthrough": "Said together, yuck and a make the name of the plant; there is no separate signal for the sound-alike.",
-     "definitionFit": "The yucca is a spiky-leaved plant of the agave family, often kept as a houseplant."
+     "surface": "Someone is revolted by a present of greenery.",
+     "walkthrough": "'Expression of' asks for the sound of YUCK, spelt YUCC here; 'being given' then hands it the A.",
+     "definitionFit": "An example: a spiky-leaved desert shrub, often grown indoors."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun"
+     "misdirectedWord": "Expression"
     }
    }
   },
