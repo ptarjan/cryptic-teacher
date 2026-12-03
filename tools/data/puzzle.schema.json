@@ -84,6 +84,17 @@
    "description": "The puzzle cannot be explained without the preamble the paper printed, which we do not hold: an annotation run left answers to it (definedByPreamble) and failed on nothing else (tools/await_preamble.py). No annotator is sent it (puzzle_integrity.awaits_preamble). Never beside `preamble`: write_puzzle_file drops it once one is filed.",
    "const": true
   },
+  "wordplaySwap": {
+   "description": "The preamble swaps wordplay between clues (entries' `wordplaySource`): `within` is the group each clue's wordplay is found in, `initial` (a clue whose answer begins with the same letter), `length` (the same number of letters) or `any`. Written by the annotator (the _ann file's `wordplaySwap`); the integrity check holds each entry's source to it.",
+   "type": "object",
+   "required": ["within"],
+   "additionalProperties": false,
+   "properties": {
+    "within": {
+     "enum": ["initial", "length", "any"]
+    }
+   }
+  },
   "messages": {
    "description": "The phrase a hidden-letter device spells, one item per phrase the preamble describes (two when the across and down clues each spell one). Each item's letters are the `hiddenLetter`s of the annotated entries it reads, in its `order`; spaces, hyphens and punctuation in `text` are not letters (tools/hidden_messages.py). Absent when the puzzle has no such device.",
    "type": "array",
@@ -609,6 +620,11 @@
        }
       }
      }
+    },
+    "wordplaySource": {
+     "description": "The entry whose printed clue holds this entry's wordplay, in a puzzle whose preamble swaps wordplay between clues (genius-81: every clue's wordplay sits in another clue with the same initial; azed-2189: each clue's wordplay builds another word of the same length). This entry's definition is in its own clue; the wordplay's clue words, and their `at`, are the source clue's. Its id, \"<number>-<direction>\". Across the puzzle the sources are a permutation (tools/puzzle_integrity.check_wordplay_sources), within the group the puzzle's `wordplaySwap` declares.",
+     "type": "string",
+     "pattern": "^[0-9]+-(across|down)$"
     },
     "group": {
      "description": "On the leader of a linked answer only: its first (or only) linked answer, whose clue is this entry's `clue` and whose annotation is `annotation`.",

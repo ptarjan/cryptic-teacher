@@ -82,6 +82,8 @@ LANDING_COMMANDS = ("apply_annotations", "annotate_check", "annotate_bag")
 
 #: The _ann file's key for the puzzle's `messages` (tools/hidden_messages.py).
 MESSAGES_KEY = "messages"
+#: The _ann file's key for the puzzle's `wordplaySwap` (a preamble that swaps wordplay between clues).
+SWAP_KEY = "wordplaySwap"
 
 
 def default_input(path):
@@ -562,6 +564,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
     # the _ann file carries it under "messages" beside the entry ids.
     annotations = dict(annotations)
     messages = annotations.pop(MESSAGES_KEY, None)
+    swap = annotations.pop(SWAP_KEY, None)
     withheld = take_withheld(path, annotations)
     # Which clue states the theme is filed by hand, not by the annotator.
     if "themeClue" in annotations:
@@ -757,6 +760,11 @@ def apply(path, annotations, by=None, only=None, partial=False):
         raise SystemExit(
             f"apply_annotations: {path.name}: refused to write — fix these in the _ann "
             f"file:\n" + "\n".join(f"  {e}" for e in errors))
+    if swap is not None:
+        if swap:
+            puzzle["wordplaySwap"] = swap
+        else:
+            puzzle.pop("wordplaySwap", None)
     if messages is not None:
         if messages:
             puzzle["messages"] = messages

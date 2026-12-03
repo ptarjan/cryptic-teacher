@@ -1436,8 +1436,11 @@
   // annotation carries the alteration and those letters for the last rung.
   const annOf = (e) => {
     const h = holderOf(e);
-    const ann = h.annotation || blogAnn(h);
-    return ann && h.alteration ? { ...ann, alteration: h.alteration, entered: h.solution } : ann;
+    let ann = h.annotation || blogAnn(h);
+    if (ann && h.alteration) ann = { ...ann, alteration: h.alteration, entered: h.solution };
+    // A preamble that swaps wordplay between clues: the wordplay is quoted from another entry's clue.
+    const src = ann && h.wordplaySource ? byId[h.wordplaySource] : null;
+    return src ? { ...ann, wordplaySource: h.wordplaySource, wordplayClue: (src.clue && src.clue.text) || "" } : ann;
   };
   // What the clue itself solves to: `alteration.from` where the grid holds
   // something else, else the solution.

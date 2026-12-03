@@ -1014,6 +1014,12 @@
     const inds = ann.indicators || [];
     const defs = ann.definitions || [];
     const blocks = buildingBlocks(ann);
+    // A preamble that swaps wordplay between clues: the wordplay's words (and their `at`) are the
+    // source clue's, whose own definition belongs to another answer.
+    const wclue = ann.wordplayClue != null ? ann.wordplayClue : clue;
+    const srcNote = ann.wordplaySource
+      ? `<p class="wp-source">The wordplay for this answer is printed in the clue of ${esc(ann.wordplaySource.replace("-across", "A").replace("-down", "D"))}: “${escClue(ann.wordplayClue || "")}” (the preamble swaps wordplay between clues).</p>`
+      : "";
     const steps = [];
 
     // Every rung is NAMED for the question it asks, never for the answer it is
@@ -1299,12 +1305,12 @@
       steps.push({
         key: "blocks",
         label: LABELS.blocks,
-        lead: mechanics,
+        lead: srcNote + mechanics,
         // The type rung of a double/cryptic definition names only the family
         // ("Double or cryptic definition"), so this line is the one naming which.
         leadAlways: isDD || isCD,
         pieces,
-        html: mechanics + `<ul>${pieces.join("")}</ul>`
+        html: srcNote + mechanics + `<ul>${pieces.join("")}</ul>`
       });
       // The type rung carries the formula whenever the blocks rung it hands
       // pieces to exists. It is data, not html: which chips are taken is the
@@ -1379,7 +1385,7 @@
     // A blog-derived ladder stops at what the blogger marked; the rest of the
     // explanation is theirs, and the panel links to it (blogCreditHTML).
     const wp = ann.fromBlog || straightLadder(ann) ? { lines: [], assembly: [], liberties: [] }
-      : wordplaySteps(ann.wordplay, ann.answer, clue, ann.linkWords);
+      : wordplaySteps(ann.wordplay, ann.answer, wclue, ann.linkWords);
     const libHTML = wp.liberties.map((l) => `<p class="liberty">${esc(l)}</p>`).join("");
     const olHTML = (ls) => ls.length ? `<div class="wp-steps"><b class="wt-part">Step by step</b><ol>${ls.join("")}</ol></div>` : "";
     const wpHTML = olHTML(wp.lines) + libHTML;
@@ -1392,7 +1398,7 @@
     // part shown, so the version after the Pieces step agrees with the other.
     const trick = prose.walkthrough && !wp.lines.length
       ? `<p><b class="wt-part">The trick</b>${esc(prose.walkthrough)}</p>` : "";
-    const wtBody = (wpPart, mech) => mech + joke + wpPart + trick + fit + note +
+    const wtBody = (wpPart, mech) => srcNote + mech + joke + wpPart + trick + fit + note +
       // The fit line above already names the answer; print it once.
       (fit ? "" : `<p>Answer: <span class="gives">${esc(ann.answer)}</span></p>`) + enteredHTML(ann);
     if (!ann.fromBlog) steps.push({

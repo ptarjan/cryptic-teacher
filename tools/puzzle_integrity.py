@@ -72,6 +72,10 @@ The flags, in the order they matter:
             the letters before it, and the last step must end on `solution`.
             The instruction to alter must be printed: in the preamble, or in
             the entry's own clue (the 1930s Listeners say "(reversed)" there).
+  SWAPPED   a puzzle whose entries' `wordplaySource` (wordplay printed in another
+            clue) is not a permutation: a source that is no entry, is the entry
+            itself, is used twice, or lies outside the group `wordplaySwap.within`
+            declares (same initial / same length).
   SETTER    a byline that is a placeholder ("Unknown"), carries whitespace or a
             copyright notice, or is null in a series whose source prints one
             on every puzzle (series.py `bylined`).
@@ -241,7 +245,7 @@ from reconstruct_grid import grid_of, lights_from_grid, lights_of
 # The flags, in the order they are reported. One tuple, read by both the
 # per-finding listing and the tally, so a check cannot be added to one and
 # missed from the other.
-FLAGS = ("LENGTH", "ORDER", "APOSTROPHE", "CROSS", "CELLS", "ALTERED", "GRID", "NUMBER", "DATE", "SETTER", "SHAPE", "PROV", "QUOTE", "CURLY", "DASH", "LEAD", "FILED", "NEARDUP", "REPRINT", "COUNT")
+FLAGS = ("LENGTH", "ORDER", "APOSTROPHE", "CROSS", "CELLS", "ALTERED", "SWAPPED", "GRID", "NUMBER", "DATE", "SETTER", "SHAPE", "PROV", "QUOTE", "CURLY", "DASH", "LEAD", "FILED", "NEARDUP", "REPRINT", "COUNT")
 
 # No cryptic crossword in this corpus predates the Guardian's, which began in 1929.
 # A date below this is a page the publisher mis-filed or a fetcher that lost one,
@@ -1168,6 +1172,48 @@ def check_alterations(puzzle, flags):
             word = after
 
 
+def check_wordplay_sources(puzzle, flags):
+    """Entries' `wordplaySource` (a preamble that swaps wordplay between clues): each names an
+    entry of the puzzle other than itself, no two name the same one, and, once the
+    puzzle is fully swapped, the sources are a permutation of the sourced entries. A
+    `wordplaySwap.within` of `initial` / `length` holds each source to the same first letter /
+    letter count. Without it a source needs a preamble to say so."""
+    pid = puzzle.get("id")
+    entries = puzzle.get("entries") or []
+    ids = {f"{e.get('number')}-{e.get('direction')}": e for e in entries}
+    sourced = {i: e for i, e in ids.items() if e.get("wordplaySource")}
+    swap = puzzle.get("wordplaySwap")
+    if not sourced:
+        if swap:
+            flags.append(("SWAPPED", pid, "wordplaySwap, but no entry has a wordplaySource"))
+        return
+    if not puzzle.get("preamble"):
+        flags.append(("SWAPPED", pid, "wordplaySource, but the puzzle prints no preamble to swap the wordplay"))
+    used = {}
+    for i, e in sourced.items():
+        src = e["wordplaySource"]
+        if src not in ids:
+            flags.append(("SWAPPED", pid, f"{i}: wordplaySource {src!r} is no entry of the puzzle"))
+        elif src == i:
+            flags.append(("SWAPPED", pid, f"{i}: wordplaySource is the entry itself: leave the field out"))
+        elif not (ids[src].get("clue") or {}).get("text"):
+            flags.append(("SWAPPED", pid, f"{i}: wordplaySource {src} has no clue words"))
+        elif src in used:
+            flags.append(("SWAPPED", pid, f"{i}: wordplaySource {src} is also {used[src]}'s: each clue's wordplay "
+                          f"builds one entry (a permutation)"))
+        used[src] = i
+        within = (swap or {}).get("within")
+        if src in ids and within in ("initial", "length"):
+            a, b = _alpha(e.get("solution")), _alpha(ids[src].get("solution"))
+            if a and b and ((within == "initial" and a[0] != b[0]) or (within == "length" and len(a) != len(b))):
+                flags.append(("SWAPPED", pid, f"{i}: wordplaySource {src} is not in the same {within} group "
+                              f"(wordplaySwap.within)"))
+    # complete: every entry swapped, or the swap declared: the sources are the sourced entries
+    if swap and set(used) != set(sourced):
+        flags.append(("SWAPPED", pid, f"the wordplay sources {sorted(set(used) ^ set(sourced))} do not "
+                      f"permute the sourced entries: each is some entry's source exactly once"))
+
+
 def _alpha(s):
 
     return re.sub(r"[^A-Z]", "", unicodedata.normalize("NFD", str(s or "")).upper())
@@ -1264,6 +1310,7 @@ def check_puzzle(puzzle, today, flags):
     check_cross(puzzle, checkable, flags)
     check_extra_cells(puzzle, flags)
     check_alterations(puzzle, flags)
+    check_wordplay_sources(puzzle, flags)
     check_puzzle_text(puzzle, flags)
     check_preamble(puzzle, flags)
     check_theme_clue(puzzle, flags)
