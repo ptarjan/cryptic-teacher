@@ -97,7 +97,7 @@ def phrase(field):
     return PHRASES.get(field) or (field, f"backfilled {field}")
 
 
-MEM_DETAIL = re.compile(r"memory ([\d.]+) GB available less ([\d.]+) GB kept free"
+MEM_DETAIL = re.compile(r"memory ([\d.]+) GB available(?: less ([\d.]+) GB kept free)?"
                         r"(?:, \d+ MB a run)?(?:, swap ([\d.]+)/([\d.]+) GB used)?")
 
 
@@ -123,7 +123,7 @@ def limit_note(limit, rush, rest, width=None):
     m = MEM_DETAIL.search(rest)
     note = "memory"
     if m:
-        note += f": {m.group(1)} GB free, {m.group(2)} GB kept back"
+        note += f": {m.group(1)} GB free" + (f", {m.group(2)} GB kept back" if m.group(2) else "")
         if m.group(3) and float(m.group(4)) > 0 and float(m.group(3)) >= 0.9 * float(m.group(4)):
             note += ", swap full"
     return note + (" · rushing" if rush else "") if (m or rush) else None

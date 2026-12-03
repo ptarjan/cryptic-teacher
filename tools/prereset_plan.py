@@ -127,7 +127,9 @@ DEFAULT_CEILING = 28
 # 11-14 at #household's word: the VM runs swappiness 0 with a 256 MB kernel reserve,
 # and at ~11.4 GB used it swapped 0.11 MB/min in, 0 out. Width never drops below the
 # runs alive (they are counted, never killed), which is the hysteresis.
-MEM_HEADROOM_KB = 2 * 1024 * 1024
+# 12-03 owner: "No need to keep a reserve just go for it or swap": no headroom, and free swap
+# counts as room (8 GB swap on the VM).
+MEM_HEADROOM_KB = 0
 # 12-03 (burn-memory): that 250 was VmRSS, which counts the ~95 MB of the 384 MB claude binary
 # every run maps and shares (file pages, already in the page cache MemAvailable counts). What a run
 # adds is its anonymous memory: 13 live runs, tree RssAnon mean 129 MB (claude alone 106-124, a run
@@ -908,8 +910,10 @@ def mem_cap(meminfo, rss_kb):
     m = re.search(r"^MemAvailable:\s+(\d+) kB", meminfo or "", re.MULTILINE)
     if not m:
         return None
+    sf = re.search(r"^SwapFree:\s+(\d+) kB", meminfo or "", re.MULTILINE)
+    room = int(m[1]) + (int(sf[1]) if sf else 0) - MEM_HEADROOM_KB
     each = max(sum(rss_kb) / len(rss_kb), RUN_RSS_FLOOR_KB) if rss_kb else RUN_RSS_KB
-    return len(rss_kb) + max(0, int(m[1]) - MEM_HEADROOM_KB) // max(1, int(each))
+    return len(rss_kb) + max(0, room) // max(1, int(each))
 
 
 def mem_detail(meminfo, rss_kb):
@@ -926,11 +930,13 @@ def mem_detail(meminfo, rss_kb):
         return None
     gb = lambda k: f"{k / 1048576:.1f}"
     each = max(sum(rss_kb) / len(rss_kb), RUN_RSS_FLOOR_KB) if rss_kb else RUN_RSS_KB
-    out = (f"memory {gb(avail)} GB available less {MEM_HEADROOM_KB / 1048576:g} GB kept free, "
-           f"{each / 1024:.0f} MB a run")
+    out = f"memory {gb(avail)} GB available"
+    if MEM_HEADROOM_KB:
+        out += f" less {MEM_HEADROOM_KB / 1048576:g} GB kept free"
+    out += f", {each / 1024:.0f} MB a run"
     st, sf = kb("SwapTotal"), kb("SwapFree")
     if st and sf is not None:
-        out += f", swap {gb(st - sf)}/{gb(st)} GB used"
+        out += f", swap {gb(st - sf)}/{gb(st)} GB used (free swap counts as room)"
     return out
 
 
@@ -1607,9 +1613,11 @@ GB = 1024 * 1024
 MEM_CASES = [
     (f"MemTotal: 1 kB\nMemAvailable: {6 * GB} kB\n", [], (6 * GB - MEM_HEADROOM_KB) // RUN_RSS_KB),
     (f"MemAvailable: {6 * GB} kB\n", [512000, 512000], 2 + (6 * GB - MEM_HEADROOM_KB) // 512000),
-    (f"MemAvailable: {MEM_HEADROOM_KB - GB // 10} kB\n", [], 0),
-    # 2026-11-11: available under the reserve, 3 seconds-old runs at 7 MB: no room, width = runs alive
-    (f"MemAvailable: {MEM_HEADROOM_KB - GB // 10} kB\n", [7000, 7000, 7000], 3),
+    (f"MemAvailable: 0 kB\n", [], 0),
+    # 2026-11-11: no room, 3 seconds-old runs at 7 MB: width = runs alive
+    (f"MemAvailable: 0 kB\n", [7000, 7000, 7000], 3),
+    # 12-03: free swap counts as room
+    (f"MemAvailable: {GB} kB\nSwapFree: {GB} kB\n", [], (2 * GB - MEM_HEADROOM_KB) // RUN_RSS_KB),
     (f"MemAvailable: {6 * GB} kB\n", [7000, 7000, 7000], 3 + (6 * GB - MEM_HEADROOM_KB) // RUN_RSS_FLOOR_KB),
     ("garbage", [], None),
     (None, [], None),
@@ -1617,8 +1625,8 @@ MEM_CASES = [
 # (meminfo, RSS of runs in flight) -> the memory cap's inputs in words (mem_detail)
 MEM_DETAIL_CASES = [
     (f"MemAvailable: {6 * GB} kB\nSwapTotal: {4 * GB} kB\nSwapFree: 0 kB\n", [],
-     f"memory 6.0 GB available less {MEM_HEADROOM_KB / 1048576:g} GB kept free, 160 MB a run, swap 4.0/4.0 GB used"),
-    (f"MemAvailable: {6 * GB} kB\n", [512000], f"memory 6.0 GB available less {MEM_HEADROOM_KB / 1048576:g} GB kept free, 500 MB a run"),
+     "memory 6.0 GB available, 160 MB a run, swap 4.0/4.0 GB used (free swap counts as room)"),
+    (f"MemAvailable: {6 * GB} kB\n", [512000], "memory 6.0 GB available, 500 MB a run"),
     ("garbage", [], None),
 ]
 # (cores other processes use, cores the burn uses, cores, runs) -> cpu cap
