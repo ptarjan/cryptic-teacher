@@ -534,3 +534,168 @@ re-annotation list with a reason or has been re-filed.
    already demands. Keep that.
 3. Preamble keyed: confirm that a Genius/Listener puzzle with no preamble on file stays
    strict (and so withheld, as now) rather than inheriting the series relaxation.
+
+## 6. Published conventions by paper
+
+Research note (desk research; no code or data touched). Purpose: check the relaxations in
+2.4 and the strict defaults in section 1 against what editors, setters and bloggers have
+actually written. Rule ids are the ones in section 1.
+
+Solidity key (how much weight a profile may put on it):
+
+- **E** the editors' own published words (Listener Notes for Setters).
+- **B** the book: Ximenes (1966), read from the full-text transcription at xotaotc.nfshost.com.
+  Manley and Robins were NOT read, only cited second-hand, so nothing below rests on them.
+- **S** a working setter's or solver-blogger's account (observation, not a rule). The Times
+  "house style" page (T1) is S: its author says it is "partly derived from observation".
+- **O** one commenter's opinion or a search snippet only; listed so nobody rediscovers it.
+
+Not found, stated plainly: no Cracking the Cryptic video or interview transcript surfaced
+on paper-by-paper rules (searched, nothing; the channel's own videos were not searched).
+No Guardian, FT or Independent style guide is public. The Telegraph editor's public remarks
+(Big Dave's, 2020 Q&A, a commenter's recollection) say only that editing "complies with
+Telegraph standards", with no list. The Listener 2019 notes PDF could not be text-extracted
+here; only the HTML sub-pages `Notes_S8`, `Notes_SA`, `Notes_SB` were read.
+
+Sources (short names used below):
+
+- T1 = Times for the Times, "Times Crossword House Style", petebiddlecombe, 2008, updated
+  2025. https://timesforthetimes.co.uk/?p=12594 (also draws on Brian Greer, *How to solve
+  the Times Crossword*, pp. 50-52).
+- T2 = Times for the Times blog of Times 3,103 (1 Feb 1940). https://timesforthetimes.co.uk/?p=11509
+- X2, X5 = Ximenes, *Ximenes on the Art of the Crossword* (1966), ch. 2 "The coming of the
+  cryptic clue" https://xotaotc.nfshost.com/chapter-2-the-coming-of-the-cryptic-clue/ and
+  ch. 5 "Cluemanship" https://xotaotc.nfshost.com/chapter-5-cluemanship/
+- L1 = Listener Crossword Notes for Setters: "Clueing requirements"
+  https://listenercrossword.com/HTML/Notes_S8.html, "Clueing errors"
+  https://listenercrossword.com/HTML/Notes_SA.html, "Preamble wording"
+  https://listenercrossword.com/HTML/Notes_SB.html, index https://listenercrossword.com/HTML/Reference06.html
+- A1 = Alberich (Ximenean setter's articles; mirror) under
+  https://xteddy.org/mirror/alberichcrosswords/www.alberichcrosswords.com/pages/ : id200.html, id51.html, settertips.html
+- U1 = Dean Mayer (Anax/Loroso), "Think of a letter", Crossword Unclued, 28 Jun 2011.
+  https://www.crosswordunclued.com/2011/06/think-of-letter.html
+- U2 = Crossword Unclued, "What are Ximenean clues", 2010. https://www.crosswordunclued.com/2010/01/what-are-ximenean-clues.html
+- U3 = Crossword Unclued, Anax interview, 2011. https://www.crosswordunclued.com/2011/07/interview-anax.html
+- F1 = fifteensquared, "Independent and FT crosswords for new solvers", petebiddlecombe. https://fifteensquared.net/?p=1206
+- D1 = David Astle, "Ximenes vs Araucaria". https://davidastle.com/da-blog/ximenes-vs-araucaria (snippet only)
+
+### 6.1 Times (daily, and by extension Sunday Times, Jumbo)
+
+| # | Convention | Rule touched | Move | Source, solidity |
+|---|---|---|---|---|
+| 6.1.1 | Modern Times: every clue has a definition and indicators ("woolly definitions and missing anagram indicators are not acceptable"; the Times and Guardian "aren't strictly Ximenean" otherwise) | `definition.required`, `indicator.required` | keep strict | A1 id51 - S |
+| 6.1.2 | 1930s-40s Times: clues with no definition were "commonplace" (Times 1940: MEANTIME, DECADENT, SHEARING, BYPASSES all wordplay-only; solvers "would have no problem") | `definition.required` | LOOSEN, confirms 2.4 row 1 | T2 - S. Ximenes counts three letters-only clues among the Across and three among the Down of Times No. 1 (1930), two in a later puzzle; "fairly common in the early days", still in "the most reputable circles": X2 - B |
+| 6.1.3 | Early bald "(anag.)" as the whole indication: "universal" when anagram clues were first thought of, "still sometimes used" in 1966; Ximenes does not want "that dull little (anag.) back" | `indicator.label`, `indicator.required` | LOOSEN, confirms 2.4 row 2. Shows the label outlived 1959 elsewhere, so the 1960s residual (open question 1) is plausibly real | X2, X5 - B |
+| 6.1.4 | One Times No. 1 (1930) clue is an indirect anagram (a disguised anagram plus definition) | `anagram.fodderFromClue`, `shape.anagramSynonym` | possible LOOSEN for Times pre-1950 only. One data point: do not relax until a stored clue needs it | X2 - B |
+| 6.1.5 | Enumeration of the day: HOVE-TO printed as (6) in 1940 ("led some solvers to reject it") | `enumeration.words` | possible LOOSEN (new): Times pre-1950 may give a hyphenated or two-word answer as one letter count. Measure stored 1930s-40s Times first | T2 - S (one clue) |
+| 6.1.6 | Early "(hidden)" written in place of an indicator | `indicator.required` | extend the 6.1.3 label rule to "(hidden)" for the same era | X2 - B |
+| 6.1.7 | Indirect anagrams: Ximenes "dislikes them" (he differs from Afrit), allowing them only where there are "virtually no alternatives" | `anagram.fodderFromClue`, `shape.anagramSynonym` | strict from 1950 on | X5 - B; U2 ("No indirect anagrams") - S |
+| 6.1.8 | Max 5 pure anagrams per 15x15; one pure hidden per puzzle (a reversed hidden does not count); few -S plurals | none today | NEW puzzle-level warnings `puzzle.anagramCap`, `puzzle.hiddenCap`, Times only. Ximenes' own advice: 3-4 anagrams in 28 lights, never more than six in 36; hiddens one, occasionally two | T1 - S; X5 - B |
+| 6.1.9 | Link words: "{wordplay} for {def}" and "{def} from {wordplay}" are one-way only; "in" and "as" go either way. The editor banned "'s" as "has" in a wordplay link | `link.vocabulary`, `link.notAnOrder` | TIGHTEN for Times: link order for "for"/"from" is checked; "'s" for "has" is not a link | T1 - S; A1 settertips (the apostrophe-S ban) - S |
+| 6.1.10 | Capitals: a needed capital must be present; a deceptive capital on an ordinary word is fine; removing one is forbidden (Ximenes: "No!") | none today | NEW candidate `clue.capitals` (warning). See 6.5.14 | T1 - S; X5 - B |
+| 6.1.11 | Definition by example ("bay" for "horse") used to need a marker such as "perhaps"; "under Richard Browne" it is not always required | `definition.required` | LOOSEN for Times from Browne's tenure (the source gives no date; find it). Strict before | T1 - S; X5 (`?` for example) - B |
+| 6.1.12 | "One" can give I but not A; the infinitive "to" can be ignored ("It's trendy to like old colour" = IN,DIG,O) | `coverage.allWordsClaimed` | allow "to" before an infinitive as unclaimed filler for Times | T1 - S |
+| 6.1.13 | Abbreviations: not every dictionary abbreviation; the one-letter list is "fairly short" and goes only to setters; Collins is favoured | abbreviation data and notes | cannot be a closed list (not public). Do not allow "any Chambers abbreviation" for Times | T1, U1 - S |
+| 6.1.14 | Living people are not used as answers or clue content, except the reigning monarch (usually ER); brand names believed not allowed; derogatory terms avoided | none (content) | no checker rule. Independent and others allow living people (6.4.3): never leak this to them | T1 - S ("believed") |
+| 6.1.15 | Reference dictionaries: about 95% of non-proper answers in Collins and/or Concise Oxford; Chambers-only words never, except the Club Monthly Special | none | note for the Mephisto/Club profile: Chambers is normal there | T1 - S |
+| 6.1.16 | Homophones: matching pronunciations in the reference dictionaries suffice; post-vocalic R ignored (gutta-percha = "gutter percher") | homophone indicator checks | accept non-rhotic homophones for Times | T1 - S |
+| 6.1.17 | Themes rare (about twice a year); ninas about twice a month | none | nothing to encode | T1 - S |
+
+### 6.2 Listener, Enigmatic Variations, Azed, Mephisto (Chambers, strictly Ximenean)
+
+| # | Convention | Rule touched | Move | Source, solidity |
+|---|---|---|---|---|
+| 6.2.1 | A normal cryptic clue is judged as "a definition of the answer, and a grammatically and consistently worded description" of its construction; other clue types "by analogy with this" | `definition.required`, `indicator.required` | keep strict; the preamble device (6.2.4) is the only relaxation | L1 Notes_S8 - E |
+| 6.2.2 | Setters should avoid words, meanings and abbreviations not in Chambers (except familiar proper names); each homophone must be supported by Chambers | abbreviation/homophone notes | LOOSEN relative to the Times: Chambers-only abbreviations and pronunciations are acceptable | L1 Notes_S8 - E |
+| 6.2.3 | The editors' list of clueing errors: redundant words, double duty ("Short measures found in Chester"), ungrammatical or inconsistent wording ("Leading sailor had fish"), inaccurate indication, unobvious indirectness, uncalled-for past tense, two definitions with the same meaning, ambiguous answer, misleading punctuation, misleading word spacing | `shape.doubleIndicator`, `shape.sharedIndicator`, `link.notAnOrder` | TIGHTEN, not loosen: Listener is the strictest published authority available. It contradicts the whole-series `azed`/`genius` `_convention_exempt` unless the clue is a preamble-device clue (2.2) | L1 Notes_SA - E |
+| 6.2.4 | Preamble devices: omitted letter, added letter, Playfair, jumbles and others change what is entered; "wordplay and number in brackets refer to the grid entry"; an extra-letter puzzle's "wordplay indicates the answer with an extra letter" | `indicator.required`, `flag.definedByPreamble`, `enumeration.words` | confirms 2.2: the licence belongs to the preamble, so needs a preamble on file | L1 Notes_SB - E |
+| 6.2.5 | "Numbers in brackets refer to lengths of grid entries" | enumeration | supports `LETTER_COUNT_ONLY` for Listener. Azed and Mephisto are not covered by anything read; their entry stays evidence-only (the code comment) | L1 Notes_SB - E (Listener only) |
+| 6.2.6 | Listener and Enigmatic Variations must keep to strictly Ximenean standards because puzzles are thematic with obscure vocabulary; Azed is "staunchly Ximenean" | `anagram.fodderFromClue`, indirect anagram | keep strict; no 6.1.4-style licence here | A1 id200/id51 - S |
+| 6.2.7 | Azed disapproves of double duty (a commenter's view); the "Azed slip" is "Azed's Clue-writing School"; slips are collected at andlit.org.uk; Manley's *Chambers Crossword Manual* (4th ed., 2006) covers it on pp. 208-216 | `andlit.flagged`, shape rules | undecided. Read the slips before adding a rule | fifteensquared comment - O; Manley pages second-hand |
+
+### 6.3 Guardian (and Observer; Araucaria, Enigmatist)
+
+| # | Convention | Rule touched | Move | Source, solidity |
+|---|---|---|---|---|
+| 6.3.1 | Not strictly Ximenean, but woolly definitions and missing anagram indicators are not acceptable | `definition.required`, `indicator.required` | keep strict | A1 id51 - S |
+| 6.3.2 | Araucaria was a noted non-Ximenean: wordier, extra link words, "Hispanic = HIS + PANIC" ("Latino in fear of Latino?"); he never set out alternative rules. Pasquale is "the only staunch Ximenean" among its setters. "Ximenean" and "libertarian" now describe setters better than papers | `link.vocabulary`, charade shape | NO series-wide loosening. If the corpus shows a setter's habit, handle per setter | A1 id200; U3; D1 - S |
+| 6.3.3 | Themes common (rare in the Times) | `flag.definedByPreamble` | no change: a theme is not a licence for a missing definition | F1 - S |
+| 6.3.4 | Abbreviations: "a mix of the more familiar elements of Collins and Chambers" (Mayer does not set for it; inference) | abbreviation notes | claim no dictionary for the Guardian | U1 - O |
+| 6.3.5 | Gordius a notable modern occasional user of indirect anagrams | `shape.anagramSynonym` | per-setter at most; needs a stored hit first | cryptics.fandom.com (search snippet) - O |
+
+### 6.4 Telegraph, Independent, Financial Times, Sunday Times
+
+| # | Convention | Rule touched | Move | Source, solidity |
+|---|---|---|---|---|
+| 6.4.1 | Telegraph: abbreviations almost entirely from Chambers, so W, D and L are NOT allowed; almost no limit on obscurity if Chambers has it | abbreviation notes | LOOSEN obscurity, TIGHTEN W/D/L | U1 - S |
+| 6.4.2 | Independent and FT: similar to each other; accept everyday-use abbreviations whether or not a dictionary lists them; W, D, L fine | abbreviation notes | LOOSEN: a dictionary-only abbreviation check false-positives here | U1 - S |
+| 6.4.3 | Independent: living people allowed; editor "doesn't make style-related changes"; a couple of themed puzzles most weeks. FT: believed a bit easier | none | none. Do not reuse the Times living-person rule | F1 - S/O |
+| 6.4.4 | The Times edits for a uniform house style; Independent and FT editors consult the setter | none | explains why a strict uniform Times profile is plausible; not a rule | F1, A1 settertips, U3 - S |
+| 6.4.5 | Sunday Times: no official abbreviation list, only recommended dictionaries; meant as a "fairly gentle solve" | none | do not copy the daily Times one-letter list to Sunday | T1, U1 - S |
+| 6.4.6 | Telegraph editor's standards are unpublished | none | nothing to encode | https://bigdave44.com/?p=121760 - O |
+
+### 6.5 Conventions common to all British cryptics (the strict default stays)
+
+| # | Convention | Rule touched | Move | Source, solidity |
+|---|---|---|---|---|
+| 6.5.1 | A clue has a definition; wordplay with none is "mean, inartistic, and even lazy" | `definition.required` | confirms strict | X5 - B |
+| 6.5.2 | An anagram indicator needs a real sign of disorder, not "anag." or juxtaposition: "a firm requirement" | `indicator.required`, `indicator.label` | confirms `indicator.label` is an old-era relaxation only | X5 - B |
+| 6.5.3 | Indirect anagram: dislikes them, exceptions only with "virtually no alternatives" | `shape.anagramSynonym` | confirms strict | X5 - B |
+| 6.5.4 | Double duty: a word serving as indicator and fodder, "no right" | `shape.doubleIndicator`, `shape.sharedIndicator` | confirms strict; with 6.2.3 | X5 - B; L1 Notes_SA - E |
+| 6.5.5 | Definition by example needs "?" or "perhaps" (A to B does not mean B to A) | `definition.required` | tighten for pre-Browne Times and all non-Times; see 6.1.11 | X5 - B; A1 id200 - S |
+| 6.5.6 | Definition at the start or end of the clue: a near-universal solver convention; some non-Ximenean setters bend it deliberately. Not found in the Ximenes chapters read | `definition.atEnd` (candidate, 1.1) | warning only on published clues, error on authored. Source is solving guides, not an editor | The Nation (US) "Hidden Meanings"; Irish Times Crosaire guide - O |
+| 6.5.7 | Beginnings, middles and ends must be exact ("Redhead" for R, "a happy ending", a long "tail" criticised) | partial-letter shapes | confirms strict | X5 - B |
+| 6.5.8 | In a down word use "rising", not "back" or "returns" | `indicator.reversalDirection` | confirms the authored-only gate: Ximenes calls it firm, but published clues routinely differ | X5 - B |
+| 6.5.9 | Omitting punctuation between the two parts of a clue is accepted as universal; misleading punctuation is not | none | do not complain about an unpunctuated join | X5 - B |
+| 6.5.10 | Pronoun "I" versus the letter "I": avoid "I am in the plot"; "me" for "I" is wrong | none | candidate `link.pronounLetter`, authored only | X5 - B |
+| 6.5.11 | "In" as a link is directional for some Ximeneans, bidirectional for others; "indeed" = "in deed" is an abuse of spacing to strict Ximeneans | `link.notAnOrder` | keep a warning on published clues | A1 id200 - S |
+| 6.5.12 | "Gateshead" = G from "head of gate" (no apostrophe) is called non-Ximenean though widely accepted | `coverage.allWordsClaimed` | flag only in authored | A1 id51 - S |
+| 6.5.13 | Afrit's injunction: "You need not mean what you say, but you must say what you mean" (*Armchair Crosswords*, 1949) | the whole family | rationale only | X5, Crossword Unclued Afrit post - B/S |
+| 6.5.14 | Capitals: removing a needed capital is forbidden ("No!"); adding a deceptive one is allowed "at a pinch", ideally at the clue's start | `clue.capitals` (candidate) | warning: a proper noun in wordplay without a capital unless it opens the clue | X5 - B |
+
+### 6.6 What this changes in the existing doc
+
+1. 2.4 row "Times 1930-1949: no separate definition" is now backed by a counted source
+   (Ximenes: three letters-only clues in each direction of Times No. 1) and a 1940 blog.
+2. 2.4 row "label stands for the indicator" is backed by Ximenes ("universal" at first,
+   "still sometimes used" in 1966). Do not narrow it below 1959 on a hunch.
+3. Section 1.7's whole-series `azed`/`genius` exemption of the `wordplay.*` family is wider
+   than any published convention supports: the Listener errors list (6.2.3) treats double
+   duty, redundancy and misleading spacing as errors. Narrow to puzzles with a preamble.
+4. Section 1.4's `link.vocabulary` is authored-only; the Times has two published one-way
+   links (6.1.9) that a warning could cover.
+
+### 6.7 Concrete profile changes suggested beyond the current doc
+
+Ordered by solidity of source, strongest first.
+
+1. **No new loosening is licensed for any modern (post-1950) paper.** Every source says
+   definition, indicator and no indirect anagram hold. The only documented exceptions are
+   Times before 1950 and preamble devices. Default stays strict. (X5, L1, A1.)
+2. **Narrow the azed/genius exemption** from "whole `wordplay.*` family, whole series" to
+   "clues in puzzles that have a preamble naming a device". (L1 Notes_SA/SB, E.) Confirms
+   open question 3: no preamble stays strict.
+3. **Era-limited label**: treat "(anag.)" and "(hidden)" as one relaxation, Times to the end
+   of the 1950s, other papers to be measured; do not fix the Times end below 1959 yet.
+   (X2, X5, B.)
+4. **Enumeration for Times pre-1950**: relax only if a stored 1930s-40s Times shows a
+   hyphenated answer given as one count (6.1.5); measure with the evidence script first.
+5. **Times link order** check for "for" and "from"; "'s" for "has" is not a link.
+   Warning on published, error on authored. (T1, S.)
+6. **Times puzzle caps** `puzzle.anagramCap` (5 pure anagrams) and `puzzle.hiddenCap`
+   (1 pure hidden), warnings only; the source is observational. (T1, X5.)
+7. **Definition by example** strict (needs "?" or "perhaps") before Browne's tenure and
+   for every non-Times paper, relaxed afterwards for the Times; needs the date of Browne's
+   appointment before it can be a profile field. (T1, X5.)
+8. **Abbreviation dictionary is profile text, not a check**: Times = Collins-leaning with a
+   short, unpublished one-letter list; Listener/Azed/Mephisto/Telegraph = Chambers;
+   Independent and FT = any common usage; Telegraph also rejects W/D/L. Show to the
+   annotator (3.5); the checker has no such data. (T1, U1, L1.)
+9. **Keep `link.notAnOrder` and the definition-at-ends idea warning-only** on published
+   clues; error only for authored. (A1, O.)
+10. **Capitalisation check** `clue.capitals` (warning). (X5, T1.)
+11. **Not worth encoding**: living people, brand names, a dictionary-coverage percentage,
+    theme frequency, the Telegraph editor's standards.
+12. **Read before adding more** (none was reachable as text in this pass): the Azed slips
+    (andlit.org.uk), the Listener 2019 notes PDF, Manley's *Chambers Crossword Manual*,
+    Robins' *Crossword Compiler's Handbook*, and any Cracking the Cryptic transcript.
