@@ -16,11 +16,12 @@ laid list and a clue count off its light is glue_suspect too (weak, and loses a 
 Due: a filed Gale Times row (any year), no older specific reason, whose last row has a written, complete verdict that is glue_suspect
 (VLM alone with every reader's list unparsed, or loosely laid with a count off its light), or whose edition is in
 tools/data/column_glue_carried.json. An answers-only reread keeps none of the read's readers (verdict readings ["held"]) and is the
-edition's last row, and due() sees only the last row (times-2185, -2736). The list (sorted edition rels, 593) was made by a replay of
+edition's last row, and due() sees only the last row (times-2185, -2736). The list (sorted edition rels) was made by a replay of
 each Gale Times edition's ledger rows in order (filed-gale.jsonl, 12-03): an edition is named when its last row holds an answers-only
-verdict of an id that an earlier row wrote from a VLM-alone read (vlm_carried; a later full verdict of the id clears it). Loosely laid
-writes followed by an answers-only row (751, times-2848 among them) are not named: that shape is not proven glue, and the 1930s
-rereads cost 30-40 CPU minutes each. Read-time glue_suspect stops new such writes. Cheap: the list loads once."""
+verdict of an id that an earlier row wrote from a glue_suspect read (a later full verdict of the id clears it): 593 VLM-alone writes
+and 1,185 loosely laid ones (count off a light, or a reading the VLM is part of), 1,778 editions in all. The loose ones were first
+left out as unproven; #cryptic-crosswords' review then withdrew times-2848 (count off a light) and times-1752 (1935-09-24, "en5"+"vlm"
+laid loosely) for glued clues, so both loose shapes are named. Read-time glue_suspect stops new such writes. The list loads once."""
 from fix_reasons import Reason
 
 TEXT = "Gale Times page read with no reader's list fitting its grid (the VLM alone, or lists glued across columns), the page's other column windows tried and glued clues replaced since"

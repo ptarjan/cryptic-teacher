@@ -17094,11 +17094,13 @@ def glue_suspect(v):
     unparsed), or a page whose lists parsed but fitted nowhere (imageDisagrees names a clue whose count is not its light's
     length) and was laid clue by clue (looseLaid): a window cut across the print's columns gives lists whose clues took the
     next column's words and count (times-2848, 1939-04-06: 1a read "Favourite value in" with 18a's "(10)" for a light of 8, 18a
-    ending "(Sussex)", 2d with "shillings" of 7d), which no reader's strict list can place. Such a read is not settled while
+    ending "(Sussex)", 2d with "shillings" of 7d), which no reader's strict list can place; or laid clue by clue from a reading
+    the VLM is part of (times-1752, 1935-09-24: "en5"+"vlm", looseLaid, the VLM's double-width rows interleaved). Such a read is not settled while
     another window of the page can be read, and loses a tie in score to one whose list fitted."""
     if not isinstance(v, dict) or v.get("refused"):
         return False
-    return vlm_carried(v) or bool(v.get("looseLaid") and "enumeration reads as" in str(v.get("imageDisagrees") or ""))
+    return vlm_carried(v) or bool(v.get("looseLaid") and ("enumeration reads as" in str(v.get("imageDisagrees") or "")
+                                                          or "vlm" in (v.get("readings") or ())))
 
 
 def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
