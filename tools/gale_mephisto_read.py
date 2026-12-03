@@ -1037,6 +1037,11 @@ def read_done(row, done=None):
         # Read before a blank light whose number no line opens on was asked of the strip between its bounding numbers
         # (GAP_CLUE 1): only the pages named in tools/data/mephisto_gap_clue.json.
         return False
+    if row and row.get("gapEdge", 0) < GAP_EDGE and row.get("version") == VERSION and not row.get("whole") \
+            and not row.get("refused") and not row.get("failed") and row.get("file") in gap_edge_names():
+        # Read before a blank light past a column's first or last numbered line was asked of the strip beyond it (GAP_EDGE 1):
+        # only the pages named in tools/data/mephisto_gap_edge.json.
+        return False
     if row and row.get("riseFix", 0) < RISE_FIX and row.get("version") == VERSION and not row.get("whole") \
             and not row.get("refused") and not row.get("failed") and "1960" <= (row.get("date") or "9") < "1980" \
             and len(row.get("blank") or ()) >= 2 and "no clue read for it" in (row.get("why") or {}).values():
@@ -3514,6 +3519,29 @@ GAP_CLUE_FILE = ROOT / "tools" / "data" / "mephisto_gap_clue.json"
 _GAP_CLUE_NAMES = None
 #: The strip bounded by two numbered lines is a clue's lines and the lost clue's: at least this many line heights tall.
 GAP_LINES = 2
+#: GAP_EDGE 1: the strips GAP_CLUE reads were bounded by two numbered lines; a lost clue before the column's first numbered
+#: line or after its last (r362: of 116 "no clue read for it" lights on 11 sampled 1955-64 pages, 51 had no line opening on the
+#: number and no strip between two lines, most of them past a column's end or between two lines a hair under two lines
+#: apart) is asked of the strip from the block's top to the first line, or from the last line to the block's bottom, and
+#: the bounding lines count as two lines apart at GAP_SLACK of the line height. The clue is laid only as every tight read is
+#: (tight_mended: the VLM's words mostly in the OCR's bag, its count the light's), so a strip without it lays nothing; any
+#: page, year or paper whose block measures a column that way. Only the pages the fix changes are read again
+#: (tools/data/mephisto_gap_edge.json, a committed list nothing writes).
+GAP_EDGE = 1
+GAP_SLACK = 0.9
+GAP_EDGE_FILE = ROOT / "tools" / "data" / "mephisto_gap_edge.json"
+_GAP_EDGE_NAMES = None
+
+
+def gap_edge_names():
+    """The bare GALE_*.pdf names whose read GAP_EDGE changes (a committed list nothing writes)."""
+    global _GAP_EDGE_NAMES
+    if _GAP_EDGE_NAMES is None:
+        try:
+            _GAP_EDGE_NAMES = frozenset(json.loads(GAP_EDGE_FILE.read_text()))
+        except (OSError, ValueError):
+            _GAP_EDGE_NAMES = frozenset()
+    return _GAP_EDGE_NAMES
 
 
 def gap_clue_names():
@@ -3527,10 +3555,15 @@ def gap_clue_names():
     return _GAP_CLUE_NAMES
 
 
-def gap_crops(block, number, gl, gj):
+def gap_crops(block, number, gl, gj, edges_too=None):
     """[image] of the strip of each clue column from the line of the numbered clue just below `number` to the line of the
     one just above it, where no line of the block opens on `number` (GAP_CLUE): the column's two bounding numbers stand
-    on consecutive numbered lines, so the lost clue lies between them."""
+    on consecutive numbered lines, so the lost clue lies between them. GAP_EDGE: a number below the column's first
+    numbered line lies in the strip above it (from the block's top), one above its last in the strip below it (to the
+    block's bottom); and two bounding lines GAP_SLACK of the two-line height apart still bound a lost clue (the
+    line height is the median word height scaled, the printed line pitch varies by a few pixels). `edges_too` (default
+    GAP_EDGE) False gives the GAP_CLUE strips alone."""
+    edged = GAP_EDGE if edges_too is None else edges_too
     bimg, bkey = block
     located = gl.figures(gl.page_words(bimg, bkey))
     if not located:
@@ -3545,14 +3578,22 @@ def gap_crops(block, number, gl, gj):
            and any(x0 - 8 <= w[0] < x0 + TIGHT_LEFT for x0 in lefts) for w in nums):
         return []
     edges = lefts + [bimg.width]
+    need = GAP_LINES * line * (GAP_SLACK if edged else 1)
     out = []
     for i, x0 in enumerate(lefts):
         col = sorted((w for w in nums if x0 - 8 <= w[0] < x0 + TIGHT_LEFT), key=lambda w: w[1])
+        left, right = max(0, int(x0) - 4), min(bimg.width, int(edges[i + 1]))
         for a, b in zip(col, col[1:]):
             va, vb = int(gj.NUMBER_LINE.match(a[4]).group(1)), int(gj.NUMBER_LINE.match(b[4]).group(1))
-            if va < number < vb and b[1] - a[1] >= GAP_LINES * line:
+            if va < number < vb and b[1] - a[1] >= need:
                 top = max(0, int(a[1]) - TIGHT_PAD)
-                out.append(bimg.crop((max(0, int(x0) - 4), top, min(bimg.width, int(edges[i + 1])), min(bimg.height, int(b[1]) - 2))))
+                out.append(bimg.crop((left, top, right, min(bimg.height, int(b[1]) - 2))))
+        if edged and col:
+            first, last = col[0], col[-1]
+            if number < int(gj.NUMBER_LINE.match(first[4]).group(1)) and first[1] >= line:
+                out.append(bimg.crop((left, 0, right, min(bimg.height, int(first[1]) - 2))))
+            if number > int(gj.NUMBER_LINE.match(last[4]).group(1)) and bimg.height - last[1] >= need:
+                out.append(bimg.crop((left, max(0, int(last[1]) - TIGHT_PAD), right, bimg.height)))
     return out
 
 
@@ -4432,7 +4473,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "printedFix": PRINTED_FIX, "windowFix": WINDOW, "windowRead": WINDOW_READ}, store), store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "gapEdge": GAP_EDGE, "printedFix": PRINTED_FIX, "windowFix": WINDOW, "windowRead": WINDOW_READ}, store), store)
     print(json.dumps(verdict))
     return "read"
 

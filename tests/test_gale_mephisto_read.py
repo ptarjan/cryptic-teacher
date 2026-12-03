@@ -631,7 +631,19 @@ _crops = gm.gap_crops(_blk, 4, _fake, _gj)
 check("a lost number is cropped between the numbered lines that bound it", 1, len(_crops))
 check("the strip runs from the line before to the line after", (200 - 2) - (140 - 6), _crops[0].height if _crops else 0)
 check("a number a line opens on has no gap strip", [], gm.gap_crops(_blk, 3, _fake, _gj))
-check("a number past the column's last has no gap strip", [], gm.gap_crops(_blk, 9, _fake, _gj))
+check("a number past the column's last has no GAP_CLUE strip", [], gm.gap_crops(_blk, 9, _fake, _gj, edges_too=False))
+# GAP_EDGE: the strip below the column's last numbered line, and the one above its first
+_edge = gm.gap_crops(_blk, 9, _fake, _gj)
+check("a number past the column's last is cropped from the last line to the block's bottom", [300 - (260 - 6)], [c.height for c in _edge])
+_ws_low = [(20, 120 + 60 * _i, 36, 136 + 60 * _i, str(_n)) for _i, _n in enumerate((5, 6, 7))]
+_fake_low = type("G", (), {"figures": staticmethod(lambda w: w), "page_words": staticmethod(lambda im, k: _ws_low)})
+_top = gm.gap_crops(_blk, 2, _fake_low, _gj)
+check("a number below the column's first is cropped from the block's top to that line", [120 - 2], [c.height for c in _top])
+check("a number below the first has no GAP_CLUE strip", [], gm.gap_crops(_blk, 2, _fake_low, _gj, edges_too=False))
+_ws_near = [(20, y, 36, y + 16, str(n)) for y, n in ((20, 1), (58, 4), (200, 9))]
+_fake_near = type("G", (), {"figures": staticmethod(lambda w: w), "page_words": staticmethod(lambda im, k: _ws_near)})
+check("two lines a hair under two lines apart bound a lost clue only with GAP_SLACK", [0, 1], [len(gm.gap_crops(_blk, 2, _fake_near, _gj, edges_too=False)), len(gm.gap_crops(_blk, 2, _fake_near, _gj))])
+check("every gap-edge name is a page the stamp rereads", True, len(gm.gap_edge_names()) == len(json.loads(gm.GAP_EDGE_FILE.read_text())))
 check("every gap-clue name is a page the stamp rereads", True, len(gm.gap_clue_names()) == len(json.loads(gm.GAP_CLUE_FILE.read_text())))
 
 # PRINTED_FIX: a page the VLM was asked, whole but for a suspect word, read before the VLM's agreeing spelling was kept
