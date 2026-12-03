@@ -21,6 +21,7 @@ The row changes ship in the puzzle's own commit (tools/own_rows.py), so a
 pruned row reaches master with the tree that settled it, and a discarded run
 puts its rows back."""
 import contextlib
+import functools
 import hashlib
 import importlib
 import json
@@ -66,7 +67,7 @@ def pending():
             if r.get("tried") and not rearmed(r, sha):
                 continue
             pid, _, clue = r["id"].partition("#")
-            if exempt(pid) and shape_reason(r.get("reason", "")):
+            if exempt_reason(pid, r.get("reason", "")):
                 continue
             out.setdefault(pid, {})[clue] = r.get("reason", "")
         _pending_cache.update(rows=rs, out=out, sha=sha)
@@ -243,9 +244,9 @@ def hidden(puzzle):
     if not got:
         return got
     by_id = {f"{e['number']}-{e['direction']}": e for e in puzzle.get("entries") or []}
-    skip = exempt(puzzle.get("id"))
+    pid = puzzle.get("id")
     return {k: why for k, why in got.items()
-            if not (skip and shape_reason(why)) and not settled(by_id[k], why)}
+            if not exempt_reason(pid, why, puzzle) and not settled(by_id[k], why)}
 
 
 _listed_cache = {}
@@ -267,9 +268,9 @@ def _listed_by_puzzle():
 def findings(entry, ann=None, pid=None):
     """The precise detectors' findings on `ann` (default: the entry's own
     annotation) as "detector: what" strings; [] when they pass it. Given the
-    puzzle id `pid`, a convention series (azed, genius) keeps only unchecked ones."""
+    puzzle id `pid`, the findings of a shape rule its profile exempts (a few Azed/Genius ones) are dropped."""
     got = _findings(entry, ann)
-    return [f for f in got if not shape_finding(f.split(":")[0])] if exempt(pid) else got
+    return [f for f in got if not exempt(pid, f.split(":")[0])] if pid else got
 
 
 def _findings(entry, ann=None):
@@ -331,11 +332,40 @@ def gated():
 WARN_ONLY = ("indFolded", "charadeOrder", "cutInLeaf", "nonWordOperand", "selectPhraseInLeaf",
              "deletionScope", "bareInCharade")
 
-def exempt(pid):
-    """True for a puzzle id (azed-2482, genius-100) of a source whose conventions the shape rules do not
-    fit, so the judges accept the tree and no shape rule queues for it: its style profile
-    (tools/data/style_profiles.json, band azed-genius-shape) turns `shape.*` off."""
-    return style_profile.of_id(pid).level("shape.*") != "error"
+#: Two redo-gate rules whose backlog field (wordplay.<field>) is named differently.
+FIELD_OF_RULE = {"anaCharade": "anagramCharade", "anaSynonym": "anagramSynonym"}
+
+
+def shape_field(name):
+    """The `shape.<field>` name a reason's class stands for: snake_case detectors are camel-cased
+    ("arity_ins" -> "arityIns"), the two renamed rules mapped ("anaCharade" -> "anagramCharade")."""
+    camel = re.sub(r"_([a-z])", lambda m: m.group(1).upper(), str(name))
+    return FIELD_OF_RULE.get(camel, camel)
+
+
+@functools.lru_cache(maxsize=4096)
+def _style_of_id(pid):
+    return style_profile.of_id(pid)
+
+
+def exempt(pid, rule=None, puzzle=None):
+    """True when a source's conventions let the judges accept a tree for which `rule` fires, so that rule
+    queues no redo and counts nowhere in the ratchet for this puzzle. The style profile decides
+    (tools/data/style_profiles.json, bands azed-genius-shape and azed-genius-preamble-shape): it names the
+    few Azed/Genius shape rules their conventions need, never the whole family (docs/STYLE_PROFILES.md
+    4.5). `rule` is a reason's class name or a backlog field name ("anagramOfContainer"); with none,
+    whether the puzzle is exempt from ANY shape rule. A puzzle id alone is read through of_id; pass the
+    `puzzle` when it is at hand (a band keyed on its preamble needs it)."""
+    style = style_profile.of(puzzle) if puzzle else _style_of_id(pid)
+    if rule is None:
+        return any(k.startswith("shape.") and lvl != "error" for k, lvl in style.relax)
+    return shape_finding(str(rule)) and style.level("shape." + shape_field(rule)) != "error"
+
+
+def exempt_reason(pid, reason, puzzle=None):
+    """True when every class a row's reason names is a shape rule this puzzle is exempt from."""
+    names = reason_names(reason)
+    return shape_reason(reason) and all(exempt(pid, n, puzzle) for n in names)
 
 
 def reason_names(reason):

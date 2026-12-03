@@ -1,5 +1,5 @@
 {
-  "_why": "Strict by default. A band loosens named rules only where docs/STYLE_PROFILES.md shows the source used the convention. Step 1 (docs 4.2) reproduced today's ad-hoc exceptions; step 2 (4.3) narrows wordplayOnly to Times 1930-1948 and names the Times '(anag.)' label era; the preamble-device band (4.4) is the only licence for definedByPreamble.",
+  "_why": "Strict by default. A band loosens named rules only where docs/STYLE_PROFILES.md shows the source used the convention. Step 1 (docs 4.2) reproduced today's ad-hoc exceptions; step 2 (4.3) narrows wordplayOnly to Times 1930-1948 and names the Times '(anag.)' label era; the preamble-device band (4.4) is the only licence for definedByPreamble; step 4 (4.5) narrows the Azed/Genius shape exemption to a named list.",
   "profiles": [
     {
       "id": "times-1930-1948",
@@ -76,12 +76,64 @@
         "azed",
         "genius"
       ],
-      "label": "Azed and Genius shape rules",
+      "label": "Azed and Genius named shape rules",
       "describe": "",
       "relax": {
-        "shape.*": {
+        "shape.anagramOfContainer": {
           "level": "off",
-          "evidence": "docs 2.3: their conventions make the judges accept the tree; step 4 narrows this to a named list"
+          "evidence": "docs 2.3/4.5: 27 of the 27 stored `wordplay.anagramOfContainer` allowances are Azed/Genius (100%), at least 10 stored and 25% of the rule's allowances; the other shape rules are strict for them"
+        },
+        "shape.delStraddle": {
+          "level": "off",
+          "evidence": "docs 2.3/4.5: 32 of the 34 stored `wordplay.delStraddle` allowances are Azed/Genius (94%), at least 10 stored and 25% of the rule's allowances; the other shape rules are strict for them"
+        },
+        "shape.halvedAsDeletion": {
+          "level": "off",
+          "evidence": "docs 2.3/4.5: 44 of the 45 stored `wordplay.halvedAsDeletion` allowances are Azed/Genius (98%), at least 10 stored and 25% of the rule's allowances; the other shape rules are strict for them"
+        },
+        "shape.indLeafOverlap": {
+          "level": "off",
+          "evidence": "docs 2.3/4.5: 69 of the 69 stored `wordplay.indLeafOverlap` allowances are Azed/Genius (100%), at least 10 stored and 25% of the rule's allowances; the other shape rules are strict for them"
+        },
+        "shape.repeatInLeaf": {
+          "level": "off",
+          "evidence": "docs 2.3/4.5: 84 of the 86 stored `wordplay.repeatInLeaf` allowances are Azed/Genius (98%), at least 10 stored and 25% of the rule's allowances; the other shape rules are strict for them"
+        },
+        "shape.nestedSameOp": {
+          "level": "off",
+          "evidence": "docs 2.3/4.5: 73 of the 77 stored `wordplay.nestedSameOp` allowances are Azed/Genius (95%), at least 10 stored and 25% of the rule's allowances; the other shape rules are strict for them"
+        },
+        "shape.splitSharedIndicator": {
+          "level": "off",
+          "evidence": "docs 2.3/4.5: 67 of the 75 stored `wordplay.splitSharedIndicator` allowances are Azed/Genius (89%), at least 10 stored and 25% of the rule's allowances; the other shape rules are strict for them"
+        },
+        "shape.arityIns": {
+          "level": "off",
+          "evidence": "docs 2.3/4.5: 14 of the 18 stored `wordplay.arityIns` allowances are Azed/Genius (78%), at least 10 stored and 25% of the rule's allowances; the other shape rules are strict for them"
+        },
+        "shape.paddingLeaf": {
+          "level": "off",
+          "evidence": "docs 2.3/4.5: 16 of the 45 stored `wordplay.paddingLeaf` allowances are Azed/Genius (36%), at least 10 stored and 25% of the rule's allowances; the other shape rules are strict for them"
+        }
+      },
+      "flags": [],
+      "evidence": "docs 4.5 (step 4): the all-`wordplay.*` exemption is replaced by this named list. Every other shape.*/wordplay.* rule (unchecked, ddMissesWordplay, cdefRepeat, deletionScattered, charadeInCharade, singleLeaf, linkInLeaf, nestedContainer, poolGap ...) applies to both series: a rule with a few Azed/Genius allowances or a small share of the rule's total is the model's gap, not a convention (docs 2.3, 6.2.3, 6.7.1)."
+    },
+    {
+      "id": "azed-genius-preamble-shape",
+      "series": [
+        "azed",
+        "genius"
+      ],
+      "when": {
+        "preamble": true
+      },
+      "label": "Azed or Genius puzzle with a preamble",
+      "describe": "",
+      "relax": {
+        "shape.noIndicator": {
+          "level": "off",
+          "evidence": "docs 2.2, 4.4, 6.2.4: an indicator-free clue is licensed by a preamble device (every sampled Genius noIndicator clue was one); with no preamble on file the rule applies"
         }
       },
       "flags": []

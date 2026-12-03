@@ -95,7 +95,7 @@ def auto(load=_load, stamp=None, every=AUTO_EVERY_S):
         rs = json.loads(Q.PATH.read_text())
         seed_pending(rs)
         gone = stale_ids(rs, load)
-        gone |= {r["id"] for r in rs if Q.exempt(r["id"].partition("#")[0]) and Q.shape_reason(r.get("reason", ""))}
+        gone |= {r["id"] for r in rs if Q.exempt_reason(r["id"].partition("#")[0], r.get("reason", ""))}
         if gone:
             Q.write(Q.dump([r for r in rs if r["id"] not in gone]))
             note_pending(gone)

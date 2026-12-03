@@ -1149,12 +1149,17 @@ def explain_matches(name, named, lines):
                   key=lambda k: -sum(source[k].count(w) for w in words))
 
 
-def _convention_exempt(stem, field):
-    """True when `field` is a wordplay shape rule and the puzzle is Azed or Genius: their conventions
-    make the judges accept the tree, so the rule stays a warning and the ratchet does not count it."""
+def _convention_exempt(stem, field, style=None):
+    """True when `field` is a wordplay shape rule the puzzle's source is exempt from: a few Azed and Genius
+    conventions (style profile bands azed-genius-shape and azed-genius-preamble-shape, docs/STYLE_PROFILES.md
+    4.5). The rule stays a warning and the ratchet does not count it; every other rule counts."""
     import shape_queue
-    return (shape_queue.exempt(stem) and field.startswith("wordplay.")
-            and field not in ("wordplay.unchecked", "wordplay.ddMissesWordplay"))
+    if not field.startswith("wordplay."):
+        return False
+    rule = field.split(".", 1)[1]
+    if style is not None:
+        return style.level("shape." + shape_queue.shape_field(rule)) != "error"
+    return shape_queue.exempt(stem, rule)
 
 
 def _warning_only(field):
@@ -1192,14 +1197,14 @@ def _block_note_example(warnings):
     return ""
 
 
-def backlog_errors(stem, warnings, allowed=None):
+def backlog_errors(stem, warnings, allowed=None, style=None):
     """The ratchet's ERRORs for one puzzle: it may be short exactly as many
     notes as the backlog file records for it, and a puzzle absent from the file
     (anything annotated from now on, and every authored puzzle) is allowed 0."""
     allowed = load_backlog() if allowed is None else allowed
     errors = []
     for field, n in count_backlog(warnings).items():
-        if field not in allowed or _convention_exempt(stem, field) or _warning_only(field):
+        if field not in allowed or _convention_exempt(stem, field, style) or _warning_only(field):
             continue
         cap = allowed[field].get(stem, 0)
         if n > cap:
@@ -1230,7 +1235,7 @@ def run_errors(path, puzzle):
     run's copy of the file at `path`."""
     _, errors, warnings = validate_puzzle(puzzle)
     check_against_committed(puzzle, path, errors)
-    return errors + backlog_errors(path.stem, warnings, load_backlog())
+    return errors + backlog_errors(path.stem, warnings, load_backlog(), style_profile.of(puzzle))
 
 
 def flagged_clues(warnings, fields):
@@ -1271,7 +1276,7 @@ def check_one(path, corpus, allowed, requeue=()):
         if over:
             seen += (over,)
             allowed = {**allowed, **{f: {**allowed[f], path.stem: len(keys)} for f, keys in over.items()}}
-    errors += backlog_errors(path.stem, warnings, allowed)
+    errors += backlog_errors(path.stem, warnings, allowed, style_profile.of(puzzle))
     status = "OK" if not errors else "FAIL"
     by = f" ({puzzle['setter']})" if puzzle.get("setter") else ""
     out.append(f"{puzzle['id']}{by}: {annotated}/{total} annotated — {status}\n")

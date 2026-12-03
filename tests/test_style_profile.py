@@ -78,11 +78,22 @@ check("the registry rejects an unknown rule", not S.known_rule("nonsense.rule", 
 check("authored is strict whatever the date", S.of({"id": "authored-3", "date": "2020-01-01", "preamble": "x"}) is S.STRICT)
 check("strict level is error", S.STRICT.level("anything.at.all") == "error" and not S.STRICT.allows_flag("wordplayOnly"))
 azed = S.of({"id": "azed-1962", "date": "2010-03-07"})
-check("azed: letter-count enumeration and shape rules off", azed.level("enumeration.words") == "off"
-      and azed.level("shape.*") == "off" and azed.level("indicator.required") == "error")
-check("a family wildcard answers for its members", azed.level("shape.delStraddle") == "off")
+check("azed: letter-count enumeration off, only the named shape rules off (step 4)", azed.level("enumeration.words") == "off"
+      and azed.level("shape.*") == "error" and azed.level("indicator.required") == "error")
+NAMED = ("anagramOfContainer", "delStraddle", "halvedAsDeletion", "indLeafOverlap", "repeatInLeaf", "nestedSameOp",
+         "splitSharedIndicator", "arityIns", "paddingLeaf")
+check("azed and genius are exempt from the nine named shape rules only",
+      all(S.of({"id": f"{s}-1"}).level(f"shape.{r}") == "off" for s in ("azed", "genius") for r in NAMED)
+      and all(S.of({"id": f"{s}-1", "preamble": "x"}).level(f"shape.{r}") == "error" for s in ("azed", "genius")
+              for r in ("cdefRepeat", "deletionScattered", "charadeInCharade", "singleLeaf", "linkInLeaf", "unchecked", "ddMissesWordplay", "anagramCharade")))
+check("shape.noIndicator is exempt only where the puzzle prints a preamble",
+      S.of({"id": "azed-1", "preamble": "x"}).level("shape.noIndicator") == "off" and S.of({"id": "genius-1", "themeClue": "1"}).level("shape.noIndicator") == "off"
+      and S.of({"id": "azed-1"}).level("shape.noIndicator") == "error" and S.of({"id": "genius-1"}).level("shape.noIndicator") == "error")
+check("no other series is exempt from any shape rule (a preamble or not)",
+      all(S.of({"id": f"{s}-1", "preamble": "x"}).level(f"shape.{r}") == "error"
+          for s in ("times", "listener", "mephisto", "cryptic", "telegraph", "authored") for r in NAMED + ("noIndicator",)))
 check("times keeps the enumeration and shape rules", S.of({"id": "times-9", "date": "1945-01-01"}).level("enumeration.words") == "error"
-      and S.of({"id": "times-9"}).level("shape.*") == "error")
+      and S.of({"id": "times-9"}).level("shape.delStraddle") == "error")
 check("definedByPreamble: only the four preamble series, and only with a preamble (step 3a)",
       all(S.of({"id": f"{s}-1", "preamble": "x"}).allows_flag("definedByPreamble") for s in ("azed", "genius", "listener", "mephisto"))
       and not any(S.of({"id": f"{s}-1"}).allows_flag("definedByPreamble") for s in ("azed", "genius", "listener", "mephisto"))
@@ -98,8 +109,8 @@ check("a band keyed on a preamble matches only a puzzle that prints one",
       and not S._matches({"series": ["genius"], "when": {"preamble": True}}, "genius", None, False))
 check("a themeClue counts as a preamble", "preamble-device" in S.of({"id": "genius-1", "themeClue": "30-across"}).ids
       and "preamble-device" not in S.of({"id": "genius-1"}).ids)
-check("of_id agrees with of for an id alone", S.of_id("azed-1962").level("shape.*") == "off"
-      and S.of_id("times-1").level("shape.*") == "error" and S.of_id("authored-1") is S.STRICT)
+check("of_id agrees with of for an id alone", S.of_id("azed-1962").level("shape.delStraddle") == "off"
+      and S.of_id("times-1").level("shape.delStraddle") == "error" and S.of_id("authored-1") is S.STRICT)
 
 # Merging: the stricter level wins, flags union (a synthetic band list).
 real = S.bands
@@ -119,10 +130,24 @@ OLD_CONVENTION_SERIES = {"azed", "genius"}
 every = set(series_meta.SERIES) | {"nosuchseries"}
 check("enumeration.words is off for exactly the old LETTER_COUNT_ONLY series",
       {s for s in every if S.of({"id": f"{s}-1"}).level("enumeration.words") == "off"} == OLD_LETTER_COUNT_ONLY)
-check("shape.* is off for exactly the old CONVENTION_SERIES",
-      {s for s in every if S.of({"id": f"{s}-1"}).level("shape.*") != "error"} == OLD_CONVENTION_SERIES)
+check("a shape rule is off for exactly the old CONVENTION_SERIES (step 4: only the named ones)",
+      {s for s in every if S.of({"id": f"{s}-1"}).level("shape.delStraddle") != "error"} == OLD_CONVENTION_SERIES)
 check("shape_queue.exempt follows the profile", shape_queue.exempt("azed-5") and shape_queue.exempt("genius-5")
       and not shape_queue.exempt("times-5") and not shape_queue.exempt(None))
+check("shape_queue.exempt is per rule: the named ones for Azed, none else; a class name in snake_case or the renamed forms resolves",
+      shape_queue.exempt("azed-5", "delStraddle") and shape_queue.exempt("genius-5", "arity_ins")
+      and not shape_queue.exempt("azed-5", "cdefRepeat") and not shape_queue.exempt("azed-5", "anaCharade")
+      and not shape_queue.exempt("times-5", "delStraddle") and not shape_queue.exempt("azed-5", "unchecked_leaf")
+      and shape_queue.shape_field("anaCharade") == "anagramCharade" and shape_queue.shape_field("ind_leaf_overlap") == "indLeafOverlap")
+check("a queue row is exempt only when every class it names is", shape_queue.exempt_reason("azed-5", "delStraddle: x; repeatInLeaf: y")
+      and not shape_queue.exempt_reason("azed-5", "delStraddle: x; cdefRepeat: y") and not shape_queue.exempt_reason("times-5", "delStraddle: x")
+      and not shape_queue.exempt_reason("azed-5", "wordplayOnly outside era"))
+check("the ratchet skips a named rule for Azed and counts the rest",
+      V._convention_exempt("azed-5", "wordplay.delStraddle") and not V._convention_exempt("azed-5", "wordplay.cdefRepeat")
+      and not V._convention_exempt("azed-5", "wordplay.unchecked") and not V._convention_exempt("times-5", "wordplay.delStraddle")
+      and not V._convention_exempt("azed-5", "features")
+      and V._convention_exempt("x-1", "wordplay.noIndicator", S.of({"id": "azed-1", "preamble": "p"}))
+      and not V._convention_exempt("x-1", "wordplay.noIndicator", S.of({"id": "azed-1"})))
 check("the old constants are gone", not hasattr(annotation, "LETTER_COUNT_ONLY") and not hasattr(shape_queue, "CONVENTION_SERIES"))
 entry = {"clue": {"text": "x", "enumeration": "4,3"}, "solution": "ABCDEFG"}
 check("answer_marks: an Azed's letter count stands, a Times answer reads its words",
