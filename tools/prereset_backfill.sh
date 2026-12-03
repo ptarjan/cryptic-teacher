@@ -1278,7 +1278,12 @@ run_pool() {
     # A sync that brought new shell code, here or in after_wave's drain.
     [ "$stop" = 0 ] && [ "$(shell_sum)" != "$SHELL_SUM" ] && reexec_self
     local launched=0
-    while [ "$stop" = 0 ] && [ ${#POOL_RUNS[@]} -lt "$wide" ] && [ "$at" -lt "${#queue[@]}" ]; do
+    # The width bounds the runs RUNNING: a finished run waiting for pool_reap's serial commit
+    # holds no claude session, so it does not hold a slot (12-03: 118 in flight, 23 running, 95
+    # waiting on commits at ~15 a minute, the launcher idle). Up to twice the width may be held
+    # in all, so a long commit backlog still stops the launching.
+    while [ "$stop" = 0 ] && [ ${#POOL_RUNS[@]} -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] &&
+          [ "$at" -lt "${#queue[@]}" ]; do
       pool_launch "${queue[$at]}"
       at=$((at + 1))
       # A run that has ended is committed between launches, not after the pool is full: at a
