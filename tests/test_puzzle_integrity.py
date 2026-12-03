@@ -1095,6 +1095,27 @@ try:
     same("a lead counting its own light over a leg with its own clue is refused", field("OWN_OVER_CLUED_LEG", out15), "refused")
     same("a count that is neither the light's nor the answer's is refused", field("NEITHER_OVER_POINTER", out15), "refused")
 
+    # QUOTE: a swapped entry (wordplaySource) quotes its wordplay from the source clue,
+    # its definition from its own clue.
+    import puzzle_integrity as pi
+
+    def swapped(def_text, words):
+        return {"id": "swap-1", "entries": [
+            {"number": 1, "direction": "across", "wordplaySource": "2-down",
+             "clue": {"text": "Fruit pie"},
+             "annotation": {"definitions": [{"text": def_text}],
+                            "wordplay": {"words": words}}},
+            {"number": 2, "direction": "down", "clue": {"text": "Cat sat"}}]}
+
+    def quote_flags(p):
+        fl = []
+        pi.check_annotation_quotes(p, fl)
+        return [f[0] for f in fl]
+
+    same("a swapped entry quoting the source clue's wordplay passes", [], quote_flags(swapped("Fruit", "Cat sat")))
+    same("a swapped entry's definition must be in its own clue", ["QUOTE"], quote_flags(swapped("Cat", "Cat sat")))
+    same("a wordplay quote in neither clue is flagged", ["QUOTE"], quote_flags(swapped("Fruit", "Dog ran")))
+
     print("puzzle_integrity: all checks passed" if not fails else f"puzzle_integrity: {fails} FAILED")
 
 finally:

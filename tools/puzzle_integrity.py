@@ -1382,10 +1382,19 @@ def check_annotation_quotes(puzzle, flags):
         if not isinstance(ann, dict):
             continue
         clue = (e.get("clue") or {}).get("text", "")
+        # A wordplay swapped into another clue (wordplaySource) quotes that clue's words;
+        # its definitions (and their indicators) stay in the entry's own clue.
+        source_clue, own = clue, set()
+        if e.get("wordplaySource"):
+            src = next((x for x in puzzle.get("entries") or [] if entry_id(x) == e["wordplaySource"]), None)
+            if src is not None:
+                source_clue = (src.get("clue") or {}).get("text", "")
+                own = set(annotation_quotes({"definitions": ann.get("definitions")}))
         for what, text in annotation_quotes(ann):
-            if text not in clue:
+            home = clue if (what, text) in own else source_clue
+            if text not in home:
                 flags.append(("QUOTE", puzzle.get("id"), f"{entry_id(e)}: {what} {text!r} is not "
-                              f"in the clue {clue!r}; edit the annotation with the clue"))
+                              f"in the clue {home!r}; edit the annotation with the clue"))
 
 
 def check_curly_quotes(puzzle, flags):
