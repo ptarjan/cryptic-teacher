@@ -416,42 +416,36 @@
      }
     ],
     "wordplay": {
-     "op": "container",
+     "op": "move",
      "indicators": [
       {
        "text": "raised",
-       "note": "in a down entry, raising a letter moves it higher, so it is set in earlier among the others"
+       "at": 8,
+       "note": "in a down answer, raised means lifted higher in the grid, so a letter moves up"
       }
      ],
      "parts": [
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "words": "Birds",
-         "gives": "RAILS",
-         "note": "rails are wading birds"
-        },
-        {
-         "gives": "I"
-        }
-       ]
+       "words": "Birds",
+       "at": 0,
+       "gives": "RAILS",
+       "note": "rails are a family of marsh birds that includes the coot"
       },
       {
        "words": "I",
-       "note": "taken as written; it is lifted from its place in the birds"
+       "at": 6,
+       "note": "the letter that is lifted"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone raised some birds while living in the capital of Yemen.",
-     "walkthrough": "Take the I out of RAILS and put it one place higher, which in a down light means earlier. 'Capital' is money, not a city.",
-     "definitionFit": "The rial is the currency unit of Yemen, so rials are Yemeni money."
+     "surface": "Someone reared a flock in the city of Sana'a.",
+     "walkthrough": "'capital' looks like a city, but here it is money. 'raised' lifts the I of RAILS one place.",
+     "definitionFit": "These are the units of currency in Yemen, so they are capital in the sense of money."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": true,
-     "joke": "pun",
      "misdirectedWord": "capital"
     }
    }
@@ -1568,13 +1562,22 @@
        "indicators": [
         {
          "text": "Oddly",
-         "note": "oddly means taking the letters in odd-numbered positions of the next few words"
+         "at": 0,
+         "note": "oddly asks for the letters in odd positions, counted afresh in each word"
         }
        ],
        "parts": [
         {
          "words": "your",
-         "note": "first and third letters"
+         "at": 6
+        },
+        {
+         "words": "mum",
+         "at": 11
+        },
+        {
+         "words": "is",
+         "at": 15
         }
        ]
       },
@@ -1583,45 +1586,28 @@
        "indicators": [
         {
          "text": "regularly",
-         "note": "regularly means taking letters at even intervals, here every second one"
+         "at": 18,
+         "note": "regularly means at regular intervals, so every other letter is wanted"
         }
        ],
        "parts": [
         {
-         "words": "mum",
-         "note": "first and third letters"
-        }
-       ]
-      },
-      {
-       "op": "alternate",
-       "parts": [
-        {
-         "words": "is",
-         "note": "first letter"
-        }
-       ]
-      },
-      {
-       "op": "alternate",
-       "parts": [
-        {
          "words": "merry",
-         "note": "second and fourth letters"
+         "at": 28
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Strangely, your mother is often cheerful and tastier.",
-     "definitionFit": "Yummier, the comparative of yummy, means tastier, so more delectable."
+     "surface": "Strangely, your mother is often tipsy and all the more attractive for it.",
+     "walkthrough": "'Oddly' gives YU, MM and I, one word at a time. 'regularly' gives ER, the even letters of 'merry'.",
+     "definitionFit": "Both are comparatives for food that tastes better: the answer is the informal one."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "joke": "absurd",
-     "misdirectedWord": "mum"
+     "misdirectedWord": "merry"
     }
    }
   },

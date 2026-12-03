@@ -1433,62 +1433,63 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "George Martin's first",
-       "note": "first here means only the start of the name, so the tail of the word is cut off"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "words": "George",
+       "at": 0,
+       "gives": "GEO",
+       "note": "Geo. is a written abbreviation of the name George"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 16,
+         "note": "first asks for the opening letter of the word it belongs to"
+        }
+       ],
        "parts": [
         {
-         "words": "George",
-         "gives": "GEO",
-         "note": "the start of the name George"
-        },
-        {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "first from",
-           "note": "first from tells us to take just the opening letter of the next word"
-          }
-         ],
-         "parts": [
-          {
-           "words": "Martin",
-           "note": "the opening letter of Martin"
-          },
-          {
-           "words": "EMI",
-           "note": "the opening letter of EMI"
-          }
-         ]
-        },
-        {
-         "words": "to hear",
-         "gives": "TRY",
-         "note": "a court that hears a case tries it"
+         "words": "Martin's",
+         "at": 7
         }
        ]
       },
       {
-       "gives": "A"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first from",
+         "at": 23,
+         "note": "first from asks for the letter that a word begins with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "EMI",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "words": "to hear",
+       "at": 38,
+       "gives": "TRY",
+       "note": "to hear a case in court is to try it"
       }
      ]
     },
     "explanation": {
-     "surface": "Sir George Martin, the Beatles' producer at EMI, listens first to a new musical arrangement.",
-     "walkthrough": "'arrangement' looks like a musical term or an anagram signal, but it is the definition. George Martin produced the Beatles' records for EMI.",
-     "definitionFit": "The geometry of something is the arrangement or configuration of its parts, as in the geometry of a molecule."
+     "surface": "The Beatles' producer George Martin is the earliest at his record label to listen to an arrangement.",
+     "walkthrough": "George Martin produced the Beatles for the record company EMI. 'first' gives M, 'first from' gives E, and 'hear' is what a judge does.",
+     "definitionFit": "It can mean the way the parts of an object are laid out, which is their arrangement."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "misdirectedWord": "arrangement"
+     "aptDefinition": false,
+     "misdirectedWord": "hear"
     }
    }
   },
