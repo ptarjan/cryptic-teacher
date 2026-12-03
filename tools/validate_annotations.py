@@ -508,6 +508,14 @@ def _uncovered_hint(key, ann, clue):
     return f". The wordplay leaves these clue words uncovered, so the `def` is among them: {', '.join(left)}"
 
 
+def queued_outside_era(pid, tag, flag):
+    """True when the redo list holds this clue ("times-100#12a") with the reason "<flag> outside era":
+    a stored flag the style profile newly refused (docs/STYLE_PROFILES.md 4.3), awaiting re-annotation."""
+    import shape_queue
+    want, why = f"{pid}#{tag[:-1]}{tag[-1].lower()}", f"{flag} outside era"
+    return any(r.get("id") == want and why in str(r.get("reason", "")) for r in shape_queue.rows())
+
+
 def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
     errors, warnings = [], []
     # The file's shape first: tools/fetch_puzzle.write_puzzle_file refuses to
@@ -557,9 +565,12 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
 
         for flag in style_profile.CLUE_FLAGS:
             if flag in ann and not authored and not style.allows_flag(flag):
-                errors.append(f"{tag}: {flag} is not allowed for {style_profile.source(puzzle)}: "
-                              f"the clue has a defining word. Find it (it is at one end of the clue); "
-                              f"if the printed clue really has none, `annotate_check.py --withdraw`")
+                msg = (f"{tag}: {flag} is not allowed for {style_profile.source(puzzle)}: "
+                       f"the clue has a defining word. Find it (it is at one end of the clue); "
+                       f"if the printed clue really has none, `annotate_check.py --withdraw`")
+                # A stored flag the profile newly refuses is queued for a redo (shape_reannotate.json,
+                # reason "<flag> outside era"): a warning until the redo lands, so CI stays green.
+                (warnings if queued_outside_era(puzzle.get("id"), tag, flag) else errors).append(msg)
         if "wordplayOnly" in ann and (authored or style.allows_flag("wordplayOnly")):
             errors += wordplay_only_errors(tag, ann, clue)
 

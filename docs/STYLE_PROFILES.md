@@ -483,7 +483,7 @@ The Times is where the `wordplayOnly` flag was added (12-03) and where the burn 
 (Times 785 of 1,276 failed annotate rows; 1,200 are the OCR-misalignment gate, not rules).
 Changes, in order:
 
-1. Flag gate: `wordplayOnly` allowed in `times` 1930-1949 only (and, if 4.1 finds hits,
+1. Flag gate: `wordplayOnly` allowed in `times` 1930-1948 only (the run showed 1949 is 3 clues, not a band) (and, if 4.1 finds hits,
    the exact further bands the full run shows; nothing wider). Everything else refuses it.
    **Gate:** `style_evidence --list-flag wordplayOnly` must list no stored clue outside the
    allowed bands. A hit is a genuinely wrong stored annotation (a model gave up on a clue
@@ -501,6 +501,19 @@ Changes, in order:
 4. Burn consequence: the early-era Times puzzles the burn has not annotated are annotated
    under their own profile (view shows `style`). The `wordplayOnly` mender
    (`mend_wordplay_only`) only fires for a puzzle whose profile allows the flag.
+
+**Step 2 result (12-03).** Done: the `wordplayOnly` flag gate, the label band, the mender gate. One
+corpus pass, `style_evidence --list-flag wordplayOnly` (nice/ionice, 35 s): 7,185 stored clues carry the
+flag. 7,081 are Times 1930-1948 (every year 1930-1948 has 140-635), which is the allowed band. The other
+**104 sit outside it and are queued** in `tools/data/shape_reannotate.json` with the reason
+"wordplayOnly outside era": Times 1949 3, 1950 2, 1951 8, 1952 13, 1953 9, 1954 4, 1962 1 (40 in all);
+Nation 1947-48 54 (24 + 30); Listener 1930 6; Azed 2009, cryptic 1998, ftcryptic 1976, Telegraph 1970 one
+each. Unlike the step-0 sample (0 from 1949), these exist because the flag only arrived on 12-03 and the
+mender added it to any clue with no `def` and every word covered; the 1949 cliff (464 clues in 1948, 3 in
+1949) says the setters stopped, so the band stays 1930-1948. Until each is redone, the refusal for a queued
+clue is a warning, not an error (`validate_annotations.queued_outside_era`), so CI stays green; every other
+refusal is an error. `mend_wordplay_only` only fires where the profile allows the flag. Item 2 (`indicator.label`)
+is a declared band, no pass/fail change; item 3 (`definition.required`) is kept strict everywhere, per Q2.
 
 ### 4.4 Step 3: preamble-device series (Genius, Listener, Azed, Mephisto)
 
@@ -545,16 +558,17 @@ cited by the profile's `evidence` fields match a rerun; `tests/test_style_profil
 in tests.yml; and every stored annotation the stricter rule newly refused is either on the
 re-annotation list with a reason or has been re-filed.
 
-## 5. Open questions for Paul
+## 5. Open questions for Paul (answered)
 
-1. Times label cut-off: 1959 (data so far) or 1969 (a residual 0.1% in the 1960s sample)?
-   Phase 2's full run decides unless he has a view.
-2. For wordplay-only Times clues from 1930-1949 the doc relaxes `definition.required` fully.
-   A narrower option allows it only when the clue is an anagram or charade with every word
-   in the wordplay (the existing `wordplay_only_errors` test), which is what the flag
-   already demands. Keep that.
-3. Preamble keyed: confirm that a Genius/Listener puzzle with no preamble on file stays
-   strict (and so withheld, as now) rather than inheriting the series relaxation.
+1. Times label cut-off: **answered, narrower band.** The full run puts the last labelled clue in 1962
+   (0.5% of 1960, 0.1% of 1961 and 1962), but that residual does not clearly need a wider band, so
+   `indicator.label` is allowed for Times 1930-1959 (band `times-1930-1959`). A label in a 1960-62 clue is
+   not refused by anything today (no rule reads it), so the choice changes no pass/fail.
+2. For wordplay-only Times clues the doc relaxed `definition.required` fully. **Answered, keep the narrow
+   option:** `definition.required` is relaxed nowhere. The only way out is the `wordplayOnly` flag, which
+   `wordplay_only_errors` allows only when the clue is an anagram or charade with every word in the wordplay.
+3. Preamble keyed: **answered, strict.** A Genius/Listener/Azed/Mephisto puzzle with no preamble on file
+   stays strict (and so withheld, as now) rather than inheriting the series relaxation. (Step 3 builds this.)
 
 ## 6. Published conventions by paper
 

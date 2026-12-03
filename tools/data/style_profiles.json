@@ -1,5 +1,5 @@
 {
-  "_why": "Strict by default. A band loosens named rules only where docs/STYLE_PROFILES.md shows the source used the convention. Step 1 (docs 4.2): these bands reproduce today's ad-hoc exceptions exactly; the Times era bands and the preamble relaxations arrive in steps 2-3.",
+  "_why": "Strict by default. A band loosens named rules only where docs/STYLE_PROFILES.md shows the source used the convention. Step 1 (docs 4.2) reproduced today's ad-hoc exceptions; step 2 (docs 4.3) narrows wordplayOnly to Times 1930-1948 and names the Times '(anag.)' label era; the preamble relaxations arrive in step 3.",
   "profiles": [
     {
       "id": "clue-flags",
@@ -7,33 +7,93 @@
       "label": "every published series",
       "describe": "",
       "relax": {},
-      "flags": ["wordplayOnly", "definedByPreamble"],
-      "note": "Step 1: every published series may use both flags, as today. Step 2 narrows wordplayOnly to Times 1930-1949."
+      "flags": [
+        "definedByPreamble"
+      ],
+      "note": "Every published series may use definedByPreamble (the puzzle must still print a preamble); step 3 keys it further. wordplayOnly is NOT here: only the Times band below allows it (step 2)."
+    },
+    {
+      "id": "times-1930-1948",
+      "series": [
+        "times"
+      ],
+      "from": "1930-01-01",
+      "to": "1948-12-31",
+      "label": "Times 1930-1948",
+      "describe": "Some clues have no separate definition: the wordplay covers every clue word. Set wordplayOnly.",
+      "relax": {},
+      "flags": [
+        "wordplayOnly"
+      ],
+      "evidence": "docs 4.1 step 0: wordplayOnly is 6-14% of annotated Times clues every year 1931-1948 (10.8% of the 1930s, 9.8% of the 1940s) and 0 from 1949 in the setter-era numbers. Step 2 corpus run (12-03, style_evidence --list-flag wordplayOnly): 7,081 flagged clues in Times 1930-1948; the other 104 flagged clues (Times 1949-1962 40, Nation 1947-48 54, Listener 1930 6, Azed 2009 / cryptic 1998 / ftcryptic 1976 / telegraph 1970 one each) are the model's, queued in shape_reannotate.json as 'wordplayOnly outside era'. definition.required stays strict (docs 5, Q2): only a clue whose wordplay covers every word may drop its definition."
+    },
+    {
+      "id": "times-1930-1959",
+      "series": [
+        "times"
+      ],
+      "from": "1930-01-01",
+      "to": "1959-12-31",
+      "label": "Times 1930-1959",
+      "describe": "'(anag.)' and similar printed labels stand for the indicator.",
+      "relax": {
+        "indicator.label": {
+          "level": "allow",
+          "evidence": "docs 4.1 step 0: label in 3.9% (1930s), 2.9% (1940s), 1.9% (1950s) of all Times clues, then 0.1% in the 1960s (0.5% in 1960, 0.1% in 1961-62, none from 1963). The narrower 1959 cut-off is taken: the 1960-62 residual does not clearly need a wider band (docs 5, Q1)."
+        }
+      },
+      "flags": []
     },
     {
       "id": "preamble-device",
-      "series": ["genius", "listener", "azed", "mephisto"],
-      "when": {"preamble": true},
+      "series": [
+        "genius",
+        "listener",
+        "azed",
+        "mephisto"
+      ],
+      "when": {
+        "preamble": true
+      },
       "label": "puzzle with a preamble",
       "describe": "",
       "relax": {},
-      "flags": ["definedByPreamble"],
+      "flags": [
+        "definedByPreamble"
+      ],
       "note": "Step 1: relaxes nothing. Step 3 sets indicator.required to warn here (docs 2.2, 4.4)."
     },
     {
       "id": "letter-count-enumeration",
-      "series": ["azed", "listener", "mephisto"],
+      "series": [
+        "azed",
+        "listener",
+        "mephisto"
+      ],
       "label": "letter-count enumeration",
       "describe": "",
-      "relax": {"enumeration.words": {"level": "off", "evidence": "docs 2.4; annotation.answer_marks: Azed marks a word break in 23 of 19,690, the Listener in none, Mephisto hyphens in 2 of 15,459"}},
+      "relax": {
+        "enumeration.words": {
+          "level": "off",
+          "evidence": "docs 2.4; annotation.answer_marks: Azed marks a word break in 23 of 19,690, the Listener in none, Mephisto hyphens in 2 of 15,459"
+        }
+      },
       "flags": []
     },
     {
       "id": "azed-genius-shape",
-      "series": ["azed", "genius"],
+      "series": [
+        "azed",
+        "genius"
+      ],
       "label": "Azed and Genius shape rules",
       "describe": "",
-      "relax": {"shape.*": {"level": "off", "evidence": "docs 2.3: their conventions make the judges accept the tree; step 4 narrows this to a named list"}},
+      "relax": {
+        "shape.*": {
+          "level": "off",
+          "evidence": "docs 2.3: their conventions make the judges accept the tree; step 4 narrows this to a named list"
+        }
+      },
       "flags": []
     }
   ]

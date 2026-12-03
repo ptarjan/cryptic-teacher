@@ -97,6 +97,7 @@ import puzzle_schema
 import shape_queue
 from groups import entry_id
 import series
+import style_profile
 import validate_annotations
 from validate_walkthrough import walkthrough_hedges
 import wordplay
@@ -1424,12 +1425,16 @@ def mend_wordplay_only(path, pending):
     to define the answer, so the missing `def` can only mean "no definition" (old Times
     "Toad in tripe (anag.)"): 145 + 124 first checks failed on "missing annotation field
     'definitions'" / the schema's `definitions` key over exactly these (12-02). A clue with a word
-    left over is a `def` the run forgot, which only the run can name, so it is left."""
+    left over is a `def` the run forgot, which only the run can name, so it is left. Only a puzzle
+    whose style profile allows the flag (Times 1930-1948) is mended: elsewhere the check refuses it."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = read_puzzle_file(path)["entries"]
+        puzzle = read_puzzle_file(path)
+        entries = puzzle["entries"]
     except (ValueError, OSError, KeyError):
         return []
+    if not style_profile.of(puzzle).allows_flag("wordplayOnly"):
+        return []       # this source/era's profile refuses the flag (docs/STYLE_PROFILES.md 4.3): the run must find the def
     by_id = {entry_id(e): e for e in entries}
     changed = []
     for eid, a in (ann.items() if isinstance(ann, dict) else ()):

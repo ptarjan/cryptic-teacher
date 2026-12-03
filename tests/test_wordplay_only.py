@@ -13,7 +13,7 @@ import validate_annotations as v
 def run(clue, solution, model):
     entry = {"number": 9, "direction": "across", "clue": {"text": clue, "enumeration": str(len(solution))},
              "solution": solution}
-    puzzle = {"id": "t-1", "entries": [entry]}
+    puzzle = {"id": "times-1", "date": "1945-05-01", "entries": [entry]}
     entry["annotation"] = annotation.from_model(model, entry, puzzle)
     return [e for e in v.validate_puzzle(puzzle_schema.order(puzzle))[1]
             if "wordplayOnly" in e or "definition" in e or "missing annotation field" in e]
@@ -51,7 +51,7 @@ check("a hint that is not a worded count is still an uncovered word", True,
 def warned(clue, solution, model):
     entry = {"number": 9, "direction": "across", "clue": {"text": clue, "enumeration": str(len(solution))},
              "solution": solution}
-    puzzle = {"id": "t-1", "entries": [entry]}
+    puzzle = {"id": "times-1", "date": "1945-05-01", "entries": [entry]}
     entry["annotation"] = annotation.from_model(model, entry, puzzle)
     return [w for w in v.validate_puzzle(puzzle_schema.order(puzzle))[2]
             if "no explanation.definitionFit" in w or "no explanation.surface" in w]

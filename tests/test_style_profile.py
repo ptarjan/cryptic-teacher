@@ -83,8 +83,8 @@ check("azed: letter-count enumeration and shape rules off", azed.level("enumerat
 check("a family wildcard answers for its members", azed.level("shape.delStraddle") == "off")
 check("times keeps the enumeration and shape rules", S.of({"id": "times-9", "date": "1945-01-01"}).level("enumeration.words") == "error"
       and S.of({"id": "times-9"}).level("shape.*") == "error")
-check("today every published series may use both per-clue flags (step 1: no behaviour change)",
-      all(S.of({"id": f"{s}-1"}).allows_flag(f) for s in ("times", "azed", "genius", "cryptic") for f in S.CLUE_FLAGS))
+check("every published series may still use definedByPreamble (step 3 keys it further)",
+      all(S.of({"id": f"{s}-1"}).allows_flag("definedByPreamble") for s in ("times", "azed", "genius", "cryptic")))
 check("a puzzle is read from its series key when the id says none", S.of({"series": "azed"}).level("enumeration.words") == "off")
 check("an undated puzzle never matches a dated band",
       not S._matches({"series": ["times"], "from": "1930-01-01", "to": "1949-12-31"}, "times", None, False)
@@ -186,5 +186,72 @@ def flag_errors(pid, flag):
 got = flag_errors("times-1", "wordplayOnly")
 check("a refused flag is an error naming the source", len(got) == 1 and "times-1 (Test band)" in got[0] and "wordplayOnly" in got[0])
 check("authored puzzles skip the flag gate (step 1)", flag_errors("authored-1", "wordplayOnly") == [])
+
+# Step 2 (docs 4.3): Times, early eras first ---------------------------------------------------
+def times(date):
+    return S.of({"id": "times-1", "date": date})
+
+
+check("times 1930-1948 allows wordplayOnly", all(times(d).allows_flag("wordplayOnly")
+                                                for d in ("1930-01-01", "1945-06-01", "1948-12-31")))
+check("times 1949 and later refuse wordplayOnly (the band is the narrow 1930-1948)",
+      not any(times(d).allows_flag("wordplayOnly") for d in ("1949-01-01", "1950-01-01", "1955-05-05", "1960-01-01", "2010-01-01")))
+check("an undated Times puzzle is strict", times(None) is S.STRICT and S.of({"id": "times-1"}) is S.STRICT)
+check("times before 1930 is strict", times("1929-12-31") is S.STRICT)
+check("no other published series allows wordplayOnly, with or without a preamble",
+      not any(S.of({"id": f"{s}-1", "date": d, "preamble": "x"}).allows_flag("wordplayOnly")
+              for s in ("azed", "genius", "listener", "nation", "cryptic", "telegraph", "mephisto", "authored")
+              for d in ("1935-01-01", "1947-06-01", "2010-03-07")))
+check("a Times 1930-1948 puzzle keeps definedByPreamble but a Times 1955 one too (step 3 not started)",
+      times("1940-01-01").allows_flag("definedByPreamble") and times("1955-01-01").allows_flag("definedByPreamble"))
+check("indicator.label is allowed for Times to the end of 1959 only (the narrow cut-off, docs 5 Q1)",
+      times("1930-01-01").level("indicator.label") == "allow" and times("1959-12-31").level("indicator.label") == "allow"
+      and times("1960-01-01").level("indicator.label") == "error" and times("1962-06-01").level("indicator.label") == "error")
+check("indicator.label stays strict outside the Times and undated",
+      S.of({"id": "azed-1", "date": "1950-01-01"}).level("indicator.label") == "error" and times(None).level("indicator.label") == "error")
+check("definition.required is never relaxed: the narrow option (docs 5 Q2), the flag is the only way out",
+      all(times(d).level("definition.required") == "error" for d in ("1930-01-01", "1948-12-31", "1955-01-01")))
+check("the Times profile text reaches the view", "Times 1930-1948" in times("1940-01-01").labels
+      and "Times 1930-1959" in times("1940-01-01").labels and times("1955-01-01").labels == ("every published series", "Times 1930-1959"))
+check("every Times band cites the corpus numbers", all("%" in (b.get("evidence") or next(iter(b["relax"].values()))["evidence"])
+                                                       for b in BANDS if b["id"].startswith("times-")))
+
+# A refused flag is an error naming the profile; a clue queued "wordplayOnly outside era" is a warning only.
+def refusal(pid, date, queued):
+    ann = {"type": "anagram", "answer": "X", "blocks": [{"x": 1}], "wordplayOnly": True}
+    puzzle = {"id": pid, "series": pid.split("-")[0], "date": date, "entries": [{"number": 1, "direction": "across", "clue": {"text": "Foo bar"},
+              "solution": "XX", "annotation": ann}]}
+    import shape_queue
+    real = shape_queue.rows
+    shape_queue.rows = lambda: [{"id": f"{pid}#1a", "reason": "wordplayOnly outside era"}] if queued else []
+    try:
+        errs, warns = V._validate_puzzle(puzzle, schema=False)[:2]
+    finally:
+        shape_queue.rows = real
+    return [m for m in errs if "not allowed for" in m], [m for m in warns if "not allowed for" in m]
+
+
+e, w = refusal("times-5", "1955-04-01", False)
+check("a 1955 Times clue with wordplayOnly fails with the profile-named message",
+      len(e) == 1 and not w and e[0].startswith("1A: wordplayOnly is not allowed for times-5 (") and "Times 1930-1959" in e[0])
+e, w = refusal("azed-5", "2010-03-07", False)
+check("a 2010 Azed clue with wordplayOnly fails with the profile-named message",
+      len(e) == 1 and e[0].startswith("1A: wordplayOnly is not allowed for azed-5 ("))
+e, w = refusal("times-5", "1945-04-01", False)
+check("a 1945 Times clue with wordplayOnly raises no refusal", e == [] and w == [])
+e, w = refusal("times-5", "1955-04-01", True)
+check("a refused flag on a queued clue is a warning, not an error", e == [] and len(w) == 1)
+
+# The queue: every row of the era gate names a puzzle whose profile refuses the flag now.
+import shape_queue as _Q
+import puzzle_paths
+rows = [r for r in _Q.rows() if str(r.get("reason", "")).startswith("wordplayOnly outside era")]
+bad = []
+for r in rows:
+    pid = r["id"].partition("#")[0]
+    path = puzzle_paths.find(pid)
+    if not path or S.of(json.loads(Path(path).read_text(encoding="utf-8"))).allows_flag("wordplayOnly"):
+        bad.append(r["id"])
+check(f"every 'wordplayOnly outside era' row ({len(rows)}) is a puzzle whose profile refuses the flag", rows and not bad)
 
 raise SystemExit(1 if fails else 0)

@@ -23,12 +23,12 @@ def check(name, ok):
 WP = "[Charles]CHAS + [X]TEN"
 
 
-def run(clue, model):
+def run(clue, model, DATE="1945-05-01"):
     entry = {"number": 1, "direction": "across", "clue": {"text": clue, "enumeration": "7"},
              "solution": "CHASTEN"}
     with tempfile.TemporaryDirectory() as d:
-        puzzle = Path(d) / "t-1.json"
-        puzzle.write_text(json.dumps({"id": "t-1", "entries": [entry]}), encoding="utf-8")
+        puzzle = Path(d) / "times-1.json"
+        puzzle.write_text(json.dumps({"id": "times-1", "date": DATE, "entries": [entry]}), encoding="utf-8")
         pending = Path(d) / "pending.json"
         pending.write_text(json.dumps({"1-across": model}), encoding="utf-8")
         changed = C.mend_wordplay_only(puzzle, pending)
@@ -51,5 +51,9 @@ ch, a = run("Charles X", {"wp": WP, "wordplayOnly": True})
 check("a flag already there is not touched", ch == [] and a == {"wp": WP, "wordplayOnly": True})
 ch, a = run("Charles X", {"wp": "[Charles]CHAS + [X]TAN"})
 check("a wp that does not give the answer is left to the apply", ch == [] and "wordplayOnly" not in a)
+ch, a = run("Charles X", {"wp": WP}, "1950-01-01")
+check("a Times 1950 puzzle's profile refuses the flag: not mended", ch == [] and "wordplayOnly" not in a)
+ch, a = run("Charles X", {"wp": WP}, "1948-12-31")
+check("the last day of the allowed Times band is mended", ch == ["1-across"] and a.get("wordplayOnly") is True)
 
 raise SystemExit(1 if fails else 0)
