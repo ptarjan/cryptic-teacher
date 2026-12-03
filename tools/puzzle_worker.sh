@@ -343,7 +343,7 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
       # A validator error is a verdict on what the run wrote, so the puzzle is
       # not solved again until its inputs change. A refusal with none (no
       # session to land them as) is ours, and says nothing about the puzzle.
-      error=$(grep -E '^  ERROR' "$verdict" | head -1 | cut -c1-200)
+      error=$(grep -E '^  ERROR' "$verdict" | head -1)
       [ -z "$error" ] ||
         python3 tools/failed_inputs.py record annotate "$id" --judged --reason "$error" || true
       return 2
@@ -362,7 +362,7 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
   # means the CLI stopped, and its last line says whether that was transient.
   # shellcheck disable=SC2086 # $judged is one flag or nothing
   python3 tools/failed_inputs.py record solve "$id" $judged \
-    --reason "$(worker_verdict_line "$said" | cut -c1-200)" || return 2
+    --reason "$(worker_verdict_line "$said")" || return 2
   return 1
 }
 
@@ -1170,7 +1170,7 @@ _worker_finish() {
       # --reread; once per reading of its clues).
       python3 tools/annotate_check.py --reread "$id" ||
         python3 tools/failed_inputs.py record annotate "$id" --judged \
-          --reason "$(worker_validate_errors "$vlog" | head -1 | cut -c1-200)" || true
+          --reason "$(worker_validate_errors "$vlog" | head -1)" || true
       discard_puzzle "$id"
       rm -f "$vlog"
       return 1
