@@ -779,7 +779,7 @@ def read_pdf(path, post=None):
     logging.getLogger("pypdf").setLevel(logging.ERROR)
     reader = pypdf.PdfReader(str(path))
     raw, ops = fpp.ops_of(Path(path).read_bytes())
-    raw += "\n" + "\n".join(pg.extract_text() or "" for pg in reader.pages[1:])
+    raw += "\n" + "\n".join(fpp.glyph_ids_read(pg.extract_text() or "") for pg in reader.pages[1:])
     number = int(Path(path).stem) if Path(path).stem.isdigit() else None
     if not raw.strip() and number in OCR_BOXES:
         out, why = ocr_page(number, reader.pages[0].images[0].image, post)

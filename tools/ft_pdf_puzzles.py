@@ -498,7 +498,64 @@ def ops_of(path_or_bytes):
         return out
     contents = page.get_contents()
     ops = flatten(contents, page.get("/Resources"), 0) if contents is not None else []
-    return page.extract_text() or "", ops
+    return glyph_ids_read(page.extract_text() or ""), ops
+
+
+#: The capitals T-Z a glyph-id read leaves as the digits and marks 7-9 : ; < =.
+GLYPH_CAPITALS = {c: chr(ord(c) + 29) for c in "789:;<="}
+#: A raw word: letters, with a lead the capitals above stand in.
+GLYPH_WORD = re.compile(r"[7-9:;<=]?[A-Za-z\\\[\]]+(?:['\u00b6][A-Za-z\\\[\]]+)?")
+
+
+def _glyph_lower(s):
+    """s with every D-] character read back as the lowercase letter whose glyph
+    id it is (a is glyph 68 in Georgia and Times New Roman subsets)."""
+    return "".join(chr(ord(c) + 29) if "D" <= c <= "]" else "\u2019" if c == "\u00b6" else c for c in s)
+
+
+def _glyph_word(m):
+    """The word read back. Its first letter is a capital the font did map, or a
+    glyph id like the rest: the lexicon says which when only one reading is a
+    word, and where a clue or sentence opens (or neither is) the capital wins
+    at an opening and the lowercase elsewhere."""
+    w, before = m.group(0), m.string[:m.start()]
+    lead = GLYPH_CAPITALS.get(w[0])
+    if lead:
+        return lead + _glyph_lower(w[1:])
+    kept = w[0] + _glyph_lower(w[1:])
+    if len(w) == 1:
+        return "a" if w == "D" and before.strip() else w
+    if w[1] in "'\u00b6" or re.search("[a-z]", w):
+        return kept        # a font that mapped some of its letters mapped its capitals
+    shifted = _glyph_lower(w)
+
+    def commonness(x):
+        r = rank(re.sub(r"[^A-Za-z]", "", x))
+        return float("inf") if r is None else r
+    ck, cs = commonness(kept), commonness(shifted)
+    if ck != cs:
+        return shifted if cs < ck else kept
+    stem = before.rstrip(" ")
+    opening = not stem.strip() or stem[-1:] in "\n).?!:\"\u201d"
+    return kept if opening and before[-1:] != "-" else shifted
+
+
+def _word_share(text):
+    words = re.findall(r"[A-Za-z]{3,}", text)
+    return (sum(rank(w) is not None for w in words) / len(words) if words else 1), len(words)
+
+
+def glyph_ids_read(text):
+    """`text` with a PDF's glyph ids put back as letters. A subset font whose
+    ToUnicode map is missing hands back each lowercase letter as its glyph id
+    (genius-241: "father" as "FDWKHU", "Those" as "7KRVH"): the printed words are
+    then mostly no words. Done only when that is so and the decoded words are
+    mostly real; otherwise `text` is returned as it was."""
+    share, count = _word_share(text)
+    if count < 20 or share >= 0.5:
+        return text
+    fixed = re.sub(GLYPH_WORD, _glyph_word, text)
+    return fixed if _word_share(fixed)[0] >= 0.8 else text
 
 
 def ink_space(spaces, name):

@@ -356,6 +356,17 @@ check("the ledger row of a refusal names its cause",
       {n: (r["filed"], r["cause"]) for n, r in rows.items()},
       {999901: (False, "undated"), 999902: (False, "unreadable")})
 
+# A subset font with no ToUnicode entries for its lowercase hands back glyph ids
+# (genius-241): read back as letters, and text that is already words is left.
+raw = ("FDWKHU, I IHOW VWUDQJH HFVWDV\\ LQ HHDYHQ (9)\n7KRVH OHIW EHKLQG ZKHQ FURVVLQJ URDG VSHDN RQ UHFRUG (8)\n"
+       "8QGHUZRUOG PRQH\\ VXSSO\\ OHIW DW RIIHQVLYH (11)\nFDOP GRZQ WKH ILUVW RI WKHVH ZRUGV LQ WKH FOXH (7)\n"
+       "7KH SHUIHFW HQG OHDGV WR HYHU\\RQH G\\LQJ (8)\nDHOLFDWH RSHUDWLRQ OLPLWV GDPDJH WR GRZQORDG (6)\n") * 2
+fixed = F.glyph_ids_read(raw)
+check("glyph ids: father", "Father, I felt strange ecstasy in Heaven (9)" in fixed, True)
+check("glyph ids: capital lead", "Those left behind when crossing road speak on record (8)" in fixed, True)
+plain = "Those left behind when crossing the road speak on record in the clue today and so on for twenty words " * 2
+check("glyph ids: plain text untouched", F.glyph_ids_read(plain), plain)
+
 if not fails:
     print("all passed")
 else:
