@@ -103,7 +103,9 @@ def check_geometry(puzzle):
 
       * every light lies on the board, whole
       * no two lights in the same direction share a cell — two acrosses on one
-        row means a template with the wrong blocks or a light split in two
+        row means a template with the wrong blocks or a light split in two —
+        unless the puzzle is `sharedLights` (answers running into each other,
+        neither inside the other)
       * lights starting in the same square carry the same clue number, because
         they are the same numbered square
       * every light longer than one cell is crossed by a light in the other
@@ -142,12 +144,30 @@ def check_geometry(puzzle):
         for i in range(length):
             cells[(x + i, y) if across else (x, y + i)].append(entry)
 
+    # A puzzle whose answers run into each other along a light
+    # (`sharedLights`, jigsaw_fit.fit_shared: Genius No 267) has two lights
+    # of one direction share cells, overlapping, neither inside the other.
+    shared = puzzle.get("sharedLights") is True
+    overlapped = False
+
+    def span(e):
+        start = e["position"]["x" if e["direction"] == "across" else "y"]
+        return start, start + e["length"]
+
     for cell, occupants in sorted(cells.items()):
         for direction in ("across", "down"):
-            same = sorted(entry_id(e) for e in occupants if e["direction"] == direction)
+            here = [e for e in occupants if e["direction"] == direction]
+            same = sorted(entry_id(e) for e in here)
+            if len(same) > 1 and shared and not any(
+                    span(a)[0] <= span(b)[0] and span(b)[1] <= span(a)[1]
+                    for a in here for b in here if a is not b):
+                overlapped = True
+                continue
             if len(same) > 1:
                 problems.append(f"cell {cell}: {len(same)} {direction} lights "
                                 f"share it — " + ", ".join(same))
+    if shared and not overlapped and placed:
+        problems.append("sharedLights, but no two lights of one direction share a cell")
 
     for cell, here in sorted(starts.items()):
         if len({e.get("number") for e in here}) > 1:

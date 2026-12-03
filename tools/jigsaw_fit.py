@@ -434,7 +434,130 @@ def squeezed(word, n):
     return [t for t in out if len(t) == n]
 
 
-def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False):
+#: Most answers one light may hold where answers share lights (fit_shared).
+MAX_SHARING = 3
+
+
+def fit_shared(words, grid, max_nodes=DEFAULT_MAX_NODES):
+    """fit_grid() for answers that run into each other: (placements, None)
+    when the answers fill the printed grid's lights one way only, else (None,
+    why). A light holds one answer exactly its length, or a chain of up to
+    MAX_SHARING shorter answers along it, the first at its start, the last at
+    its end, each starting inside the one before (sharing at least one cell,
+    the shared letters agreeing) and ending past it: INFLUENCING and INGRATE
+    filling 15 cells as INFLUENC[ING]RATE (Genius No 267). Every answer takes
+    a light, once. `placements` lists (answer index, 0, letters, x, y,
+    direction) per answer, at the answer's own first cell, in slots() order
+    then along the light.
+
+    Only for a grid that cannot hold its answers otherwise: fit_grid() calls
+    it when the answers have more letters than the lights have cells and no
+    preamble rule (squeeze) accounts for the excess."""
+    words = ["".join(ch for ch in w.upper() if ch.isalpha()) for w in words]
+    if not words or not all(words):
+        return None, "an answer is missing"
+    lights = slots(grid)
+    cells = [[(x + (d == "across") * i, y + (d == "down") * i) for i in range(n)]
+             for x, y, n, d in lights]
+    letter, used, chosen = {}, set(), [None] * len(lights)
+    found, nodes = [], [0]
+
+    def chains(k):
+        """Each way light k takes answers: a tuple of (answer index, offset)."""
+        n_k, cs = len(cells[k]), cells[k]
+        local = {}
+
+        def go(covered, last_start, pieces):
+            if covered == n_k:
+                yield tuple(pieces)
+                return
+            if len(pieces) == MAX_SHARING:
+                return
+            starts = [0] if not pieces else range(last_start + 1, covered)
+            for s in starts:
+                for n, w in enumerate(words):
+                    end = s + len(w)
+                    if n in used or end <= covered or end > n_k or any(p[0] == n for p in pieces):
+                        continue
+                    if not all(letter.get(cs[s + i], local.get(s + i, ch)) == ch
+                               and local.get(s + i, ch) == ch for i, ch in enumerate(w)):
+                        continue
+                    set_ = [s + i for i in range(len(w)) if s + i not in local]
+                    for i in set_:
+                        local[i] = w[i - s]
+                    yield from go(end, s, pieces + [(n, s)])
+                    for i in set_:
+                        del local[i]
+
+        return go(0, -1, [])
+
+    def walk():
+        nodes[0] += 1
+        if len(found) > 1 or nodes[0] > max_nodes:
+            return
+        open_ = [k for k in range(len(lights)) if chosen[k] is None]
+        left = [n for n in range(len(words)) if n not in used]
+        if not open_:
+            if not left and all(f != chosen for f in found):
+                found.append(list(chosen))
+            return
+        # Each open light takes one to MAX_SHARING answers, at least as many
+        # letters as it has cells.
+        if not (len(open_) <= len(left) <= MAX_SHARING * len(open_)) \
+                or sum(len(words[n]) for n in left) < sum(len(cells[k]) for k in open_):
+            return
+        best = None
+        for k in open_:
+            cap = None if best is None else len(best[1])
+            ways = []
+            for way in chains(k):
+                ways.append(way)
+                if cap is not None and len(ways) >= cap:
+                    break
+            if best is None or len(ways) < len(best[1]):
+                best = (k, ways)
+            if not ways:
+                return
+        k, ways = best
+        for way in ways:
+            set_ = []
+            for n, s in way:
+                used.add(n)
+                for i, ch in enumerate(words[n]):
+                    c = cells[k][s + i]
+                    if c not in letter:
+                        letter[c] = ch
+                        set_.append(c)
+            chosen[k] = way
+            walk()
+            chosen[k] = None
+            for n, _ in way:
+                used.discard(n)
+            for c in set_:
+                del letter[c]
+
+    walk()
+    if len(found) > 1:
+        return None, "the answers fill the printed grid more than one way, sharing lights"
+    if nodes[0] > max_nodes:
+        return None, f"the search ran out of budget ({max_nodes} nodes), sharing lights"
+    if not found:
+        return None, "the answers fill no way of the printed grid's lights, even sharing lights"
+    out = []
+    for way, (x, y, _, d) in zip(found[0], lights):
+        for n, s in way:
+            out.append((n, 0, words[n], x + (d == "across") * s, y + (d == "down") * s, d))
+    return out, None
+
+
+def needs_sharing(words, grid):
+    """Have the answers more letters than the printed grid's lights have
+    cells, so that only answers sharing lights (fit_shared) can hold them all?"""
+    total = sum(len([ch for ch in w if ch.isalpha()]) for w in words)
+    return total > sum(n for _, _, n, _ in slots(grid))
+
+
+def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=False):
     """(placements, None) when the answers fill the printed grid's lights one
     way only, else (None, why). Every light takes one answer, crossings
     agreeing, no answer twice; an answer may take no light (a preamble can
@@ -451,7 +574,12 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False):
     cell holds it only matters where another light crosses, so ways that
     differ elsewhere are one. Such a light's placement reads as its cells
     show it: the first letter of each pair. Strict by default: every answer is exactly as
-    long as its light."""
+    long as its light.
+
+    `share` (no preamble rule for the letters' excess) lets answers run into
+    each other along a light (fit_shared) where they fill no way of the
+    lights otherwise and have more letters than the lights have cells: the
+    one way such a grid can hold them all."""
     words = ["".join(ch for ch in w.upper() if ch.isalpha()) for w in words]
     if not words or not all(words):
         return None, "an answer is missing"
@@ -550,6 +678,8 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False):
     if nodes[0] > max_nodes:
         return None, f"the search ran out of budget ({max_nodes} nodes)"
     if not found:
+        if share and needs_sharing(words, grid):
+            return fit_shared(words, grid, max_nodes)
         return None, "the answers fill no way of the printed grid's lights" + _unplaceable(words, lights)
     # A squeezed answer's cells show the first letter of each pair: the entry
     # the grid holds, the answer itself being the entry's `from`.

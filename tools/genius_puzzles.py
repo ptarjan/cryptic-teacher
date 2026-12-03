@@ -1688,19 +1688,32 @@ def promote_jigsaw(record, answers, grid=None):
     if len(given) != len(lights):
         return None, [f"{len(given)} answers for {len(lights)} jigsaw clues"]
     shared_cells = bool(SHARED_CELLS.search(record.get("preamble") or ""))
-    placed, why = jigsaw_fit.fit_grid(given, grid, squeeze=shared_cells)
+    # With no rule for letters sharing a cell, answers too many for the
+    # lights' cells may run into each other along a light (No 267).
+    placed, why = jigsaw_fit.fit_grid(given, grid, squeeze=shared_cells, share=not shared_cells)
     if why:
         return None, [why]
+    # Answers sharing a light: each light is filed on its first answer and
+    # the rest added after (_split_shared_lights), numbered at their own starts.
+    whole = {(x, y, d): n for x, y, n, d in jigsaw_fit.slots(grid)}
+    sharing = [p for p in placed if whole.get((p[3], p[4], p[5])) != len(p[2])]
+    taken = {p[0] for p in placed}
+    if sharing:
+        placed = [p for p in placed if (p[3], p[4], p[5]) in whole]
     # An answer taking no light is entered off the grid (the preamble says
     # where), filed only when its length is exactly its clue's count.
-    off = [n for n in range(len(given)) if n not in {p[0] for p in placed}]
+    off = [n for n in range(len(given)) if n not in taken]
     wrong = [f"{given[n]} ({lights[n].get('length')})" for n in off
              if len(given[n]) != lights[n].get("length")]
     if wrong:
         return None, [(f"{len(wrong)} answers that take no light of the printed grid do not "
                        f"match their clue's count: {', '.join(wrong)}")]
-    starts = sorted({(x, y) for _, _, _, x, y, _ in placed}, key=lambda c: (c[1], c[0]))
-    numbers = {c: k for k, c in enumerate(starts, 1)}
+    if sharing:
+        # Filed first on the grid's own numbering, renumbered once split.
+        numbers = {(cs[0][1], cs[0][0]): n for (n, _), cs in rg.light_cells(grid).items()}
+    else:
+        starts = sorted({(x, y) for _, _, _, x, y, _ in placed}, key=lambda c: (c[1], c[0]))
+        numbers = {c: k for k, c in enumerate(starts, 1)}
     # A linked answer (longer than any light) fills two lights: one clue
     # heads both, as a printed linked clue does, its count the whole answer's.
     ends = {n: (numbers[(x, y)], d) for n, part, _, x, y, d in placed if part == 1}
@@ -1723,15 +1736,66 @@ def promote_jigsaw(record, answers, grid=None):
     pdf = {"clues": clues, "grid": grid, "setter": record.get("setter"),
            "preamble": record.get("preamble"), "origin": "the Guardian's printable PDF"}
     puzzle, why = unsolved(number, pdf, datetime.date.fromisoformat(record["date"]),
-                           record["source"]["url"], withheld=withheld, loose=shared_cells)
+                           record["source"]["url"], withheld=withheld, loose=shared_cells or bool(sharing))
     if why:
         return None, [f"{why[0]}: {why[1]}"]
+    if sharing:
+        later = [p for p in sharing if (p[3], p[4], p[5]) not in whole]
+        parts = _split_shared_lights(puzzle, placed, later, parts, lights)
     puzzle["cluesUnplaced"] = True
     if off:
         puzzle["offGrid"] = [{"clue": lights[n]["clue"]} for n in off]
         parts.update({cid: (n, given[n]) for (cid, _), n in zip(groups.off_grid(puzzle), off)})
     puzzle["_parts"] = parts
     return puzzle, []
+
+
+def _split_shared_lights(puzzle, placed, later, parts, lights):
+    """A jigsaw whose answers run into each other along a light
+    (jigsaw_fit.fit_shared): `puzzle` was filed with each light holding its
+    first answer (`placed`) at the light's length; each such entry is cut to
+    its answer's length and the answers after it (`later`) added as entries
+    of their own, then every entry is numbered at its own first cell, row by
+    row, as the grid prints a number on each square an entry starts in.
+    Marks the puzzle `sharedLights`. Returns `parts` keyed by the new ids."""
+    import fetch_puzzle
+    first = {(x, y, d): (n, letters) for n, _, letters, x, y, d in placed}
+
+    def clue_of(n, length):
+        c = lights[n]["clue"]
+        enum = c.get("enumeration")
+        clue = {"text": c["text"]}
+        if enum:
+            clue["enumeration"] = enum
+            seps = fetch_puzzle.separators(enum, [length])
+            if seps and seps[0]:
+                clue["separators"] = seps[0]
+        return clue
+
+    old_ids = {}
+    for e in puzzle["entries"]:
+        key = (e["position"]["x"], e["position"]["y"], e["direction"])
+        old_ids[id(e)] = groups.entry_id(e)
+        n, letters = first[key]
+        if e["length"] != len(letters):
+            e["length"] = len(letters)
+            e["clue"] = {**clue_of(n, len(letters)),
+                         **{k: v for k, v in e["clue"].items() if k not in ("text", "enumeration", "separators")}}
+    by_old = {old_ids[id(e)]: e for e in puzzle["entries"]}
+    owner = {id(by_old[eid]): v for eid, v in parts.items() if eid in by_old}
+    for n, _, letters, x, y, d in later:
+        e = {"number": None, "direction": d, "position": {"x": x, "y": y},
+             "length": len(letters), "clue": clue_of(n, len(letters))}
+        puzzle["entries"].append(e)
+        owner[id(e)] = (n, letters)
+    starts = sorted({(e["position"]["x"], e["position"]["y"]) for e in puzzle["entries"]},
+                    key=lambda c: (c[1], c[0]))
+    numbers = {c: k for k, c in enumerate(starts, 1)}
+    for e in puzzle["entries"]:
+        e["number"] = numbers[(e["position"]["x"], e["position"]["y"])]
+    puzzle["entries"].sort(key=lambda e: (e["direction"] != "across", e["number"]))
+    puzzle["sharedLights"] = True
+    return {groups.entry_id(e): owner[id(e)] for e in puzzle["entries"]}
 
 
 #: Lights whose printed count the paper got short, filed with the count as

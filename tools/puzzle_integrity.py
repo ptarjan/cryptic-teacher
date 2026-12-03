@@ -932,8 +932,17 @@ def check_numbering(puzzle, flags):
     point the two lists diverge — everything downstream of a numbering
     collision is the same defect restated, not a second one."""
     pid = puzzle["id"]
-    derived = sorted(lights_from_grid(grid_of(puzzle)))
     stored = sorted(lights_of(puzzle))
+    if puzzle.get("sharedLights") is True:
+        # Answers running into each other along a light: the grid's runs are
+        # not its entries, so each entry is numbered at its own first cell,
+        # the cells any entry starts in counted row by row.
+        starts = sorted({(e["position"]["y"], e["position"]["x"]) for e in puzzle["entries"]})
+        at = {c: k for k, c in enumerate(starts, 1)}
+        derived = sorted((at[(e["position"]["y"], e["position"]["x"])], e["direction"], e["length"])
+                         for e in puzzle["entries"])
+    else:
+        derived = sorted(lights_from_grid(grid_of(puzzle)))
     if derived == stored:
         return
 
