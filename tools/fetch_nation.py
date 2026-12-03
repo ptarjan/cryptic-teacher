@@ -121,6 +121,10 @@ LINKED = re.compile(r"^((?:\s*(?:,\s*(?:and|&)?|and|&|/)\s*;?\s*\d{1,2}"
 ENUM = re.compile(r"^(.*?)\s*\(\s*([\d][\d\s,.'’\-–]*)\s*\)\s*$")
 # "See 7A" (3482) as well as "See 7 across"; group 2 the direction, if named.
 SEE = re.compile(r"^see\s+(\d{1,2})(?:\s*-?\s*(across|down|a|d))?\s*\.?$", re.I)
+# "F Attach securely (6)" between 9 and 11 across (3258): a clue, closed by
+# its count, whose number the page set as a letter. It is read as the one
+# number that fits between its neighbours, or the list ends there as before.
+GARBLED = re.compile(r"^(?!\d+\s)(\S{1,2})\s+(\S.*\(\s*\d[\d\s,.'’\-–]*\)\s*)$")
 
 
 def lines_of(page):
@@ -202,6 +206,10 @@ def clue_lists(lines):
             elif m and pending is not None:
                 entries.append(pending)
                 pending = {"number": m.group(1), "text": m.group(2), "open": True}
+            elif m is None and pending is not None and GARBLED.match(ln):
+                entries.append(pending)
+                pending = {"number": None, "text": GARBLED.match(ln).group(2), "open": False}
+                continue
             else:
                 break
             # A clue is closed by its enumeration or its "See N" — the pointer
@@ -218,6 +226,15 @@ def clue_lists(lines):
                 pending["open"] = False
         if pending and pending["text"]:
             entries.append(pending)
+        for i, e in enumerate(entries):
+            if e["number"] is None:
+                before = entries[i - 1]["number"] if i else None
+                after = entries[i + 1]["number"] if i + 1 < len(entries) else None
+                if before and after and int(after) - int(before) == 2:
+                    e["number"] = str(int(before) + 1)
+                else:
+                    del entries[i:]
+                    break
         rows = []
         for e in entries:
             number, text = e["number"], e["text"]

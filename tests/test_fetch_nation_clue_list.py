@@ -168,7 +168,22 @@ import nation_images as NI
 up = '<img src="http://www.thenation.com/wp-content/uploads/2015/03/1225388684-large2.jpg">'
 classic = '<meta property="og:title" content="Crossword Classic #24" />' + up
 other = '<meta property="og:title" content="Puzzle No. 3000" />' + up
-print("CLASSICIMG", (NI.image_url(classic, "grid") or "").rsplit("/", 1)[-1], NI.image_url(other, "grid"))
+print("CLASSICIMG", (NI.image_url(classic, "grid") or "").rsplit("/", 1)[-1],
+      (NI.image_url(other, "grid") or "").rsplit("/", 1)[-1])
+# 3258 sets 10-across's number as "F": the one number between 9 and 11. A
+# letter with no single number between its neighbours still ends the list.
+page = """<article><p><strong>ACROSS</strong>
+<div><strong>&ensp;9</strong>&ensp;The Hulk, for instance (7)</div>
+<div><strong>&ensp;F</strong>&ensp;Attach securely (6)</div>
+<div><strong>11</strong>&ensp;Believing jerk took on an armed robbery (8)</div>
+<div><strong>13</strong>&ensp;In biblical village (10)</div>
+<div><strong>&ensp;Q</strong>&ensp;Salute cold shower (4)</div>
+<div><strong>16</strong>&ensp;Basic elements (4)</div>
+<p><strong>DOWN</strong>
+<div><strong>1</strong>&ensp;Fills lists (5)</div>
+</article>"""
+lists, _ = F.clue_lists(F.lines_of(page))
+print("GARBLED", " ".join(f"{r['number']}:{r['enumeration']}" for r in lists["across"]), "|", lists["across"][1]["clue"])
 
 out = sys.stdout.getvalue().splitlines()
 sys.stdout = _real_stdout
@@ -201,7 +216,8 @@ expect("HYPH 27:8 28:6 19:7 | The sword, or the man who wields it. (hyphenated)"
 expect("SEEPAIR 22:See 1 down | 26:See 6 across | 27:See 6 across", "'26 and 27 See 6 across' closes on its pointer and is one row per light")
 expect("STRAY None ['1-across', '2-down']", "a continuation printing a stray count is not masked as a leader")
 expect("PAIRED (['G'], None) | the search ran out of budget | (['G'], None)", "a split the capped search finishes empty is not re-searched uncapped once another fits; a capped run-out still holds; with no capped fit the uncapped pass runs")
-expect("CLASSICIMG 1225388684-large2.jpg None", "a Crossword Classic page's timestamp-named upload is its grid picture; no other page's is")
+expect("CLASSICIMG 1225388684-large2.jpg 1225388684-large2.jpg", "any page's timestamp-named upload is tried as its grid picture (3176, 653 print theirs so)")
+expect("GARBLED 9:7 10:6 11:8 13:10 | Attach securely", "a clue whose number is set as a letter takes the one number between its neighbours; with none, the list ends there")
 
 if fails == 0:
     print("fetch_nation clue list: all checks passed")
