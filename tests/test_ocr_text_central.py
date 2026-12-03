@@ -48,6 +48,7 @@ CENTRAL = {
 #: (file, enclosing function) -> why a hit there is not an OCR/text fix.
 #: Keep it short: a real text fix moves to clue_text.py instead of landing here.
 ALLOWED = {
+    ("mend_run_on_clues.py", "mend_range"): "finds where a clue's own count ends in an OCR run-on by trimming debris after the ')' off a head slice; it only sets the cut offset, the clue text is cleaned by clue_text",
     ("definitions.py", "<module>"): "LOOKALIKES: one-to-one quote/dash fold so a model-typed definition can be found in the clue at the same offsets; a comparison key, never written back",
     ("definitions.py", "respell"): "folds both sides with LOOKALIKES to find a span in the clue, returns the clue's own characters; never written back",
     ("definitions.py", "near_run"): "LOOKALIKES comparison key for locating a near-matching run of clue words",
