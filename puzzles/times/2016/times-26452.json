@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,31 @@
     "text": "Infectious, so being checked?",
     "enumeration": "8"
    },
-   "solution": "CATCHING"
+   "solution": "CATCHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Infectious",
+      "at": 0,
+      "meaning": "a disease that spreads from person to person"
+     },
+     {
+      "text": "being checked?",
+      "at": 15,
+      "meaning": "to check something is to stop or seize it, as a fielder stops a ball"
+     }
+    ],
+    "explanation": {
+     "surface": "A question about whether something contagious is therefore being kept in check.",
+     "definitionFit": "A contagious illness is one you can pick up; and something seized or stopped in its tracks is being caught."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "checked"
+    }
+   }
   },
   {
    "number": 5,
@@ -44,7 +71,56 @@
     "text": "Shocked a good hat's been ruined",
     "enumeration": "6"
    },
-   "solution": "AGHAST"
+   "solution": "AGHAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shocked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "good",
+       "at": 10,
+       "gives": "G"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "been ruined",
+         "at": 21,
+         "note": "something ruined is wrecked out of shape, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hat's",
+         "at": 15,
+         "gives": "HATS",
+         "note": "the word with its S counted as a letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone appalled at seeing a fine hat spoiled.",
+     "walkthrough": "'been ruined' rearranges G and HATS into GHAST, after A. The ''s' is part of 'has been' in the surface but gives a letter here.",
+     "definitionFit": "To be appalled is to be filled with horror, the same as being stunned."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -58,7 +134,57 @@
     "text": "Harsh tone from a professional no longer in thriving condition",
     "enumeration": "8"
    },
-   "solution": "ASPERITY"
+   "solution": "ASPERITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harsh tone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no longer in",
+         "at": 31,
+         "note": "something no longer in a place has left it, so these letters are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thriving condition",
+         "at": 44,
+         "gives": "PROSPERITY",
+         "note": "prosperity is a state of flourishing"
+        },
+        {
+         "words": "professional",
+         "at": 18,
+         "gives": "PRO",
+         "note": "PRO is short for professional"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speaking harshly once they have lost their wealth.",
+     "walkthrough": "'no longer in' signals removal: the professional leaves the thriving condition, and what remains follows A.",
+     "definitionFit": "Asperity is roughness or sharpness of manner, a severity in voice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -72,7 +198,48 @@
     "text": "Supple mountaineer throws off cold",
     "enumeration": "6"
    },
-   "solution": "LIMBER"
+   "solution": "LIMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "throws off",
+       "at": 19,
+       "note": "to throw something off is to discard it, so a letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mountaineer",
+       "at": 7,
+       "gives": "CLIMBER",
+       "note": "a climber scales mountains"
+      },
+      {
+       "words": "cold",
+       "at": 30,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flexible climber shakes off a chill.",
+     "walkthrough": "'throws off' drops C from CLIMBER.",
+     "definitionFit": "Limber means lithe and flexible, able to bend easily."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -86,7 +253,42 @@
     "text": "Chuck away one game and another",
     "enumeration": "5"
    },
-   "solution": "BINGO"
+   "solution": "BINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chuck away",
+       "at": 0,
+       "gives": "BIN",
+       "note": "to bin something is to throw it away"
+      },
+      {
+       "words": "one game",
+       "at": 11,
+       "gives": "GO",
+       "note": "Go is a Japanese board game"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone abandons one game and starts a different one.",
+     "walkthrough": "After 'one game' gives GO, 'another' is the definition: a second game, the numbers-calling game played in halls.",
+     "definitionFit": "Bingo is itself a game, so it is a further game besides Go."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Chuck"
+    }
+   }
   },
   {
    "number": 13,
@@ -100,7 +302,48 @@
     "text": "Respecting soldiers, heaven's accepting them",
     "enumeration": "2,7"
    },
-   "solution": "ASREGARDS"
+   "solution": "ASREGARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Respecting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 30,
+       "note": "to accept something is to take it in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heaven's",
+       "at": 21,
+       "gives": "ASGARDS",
+       "note": "Asgard is the home of the gods in Norse myth, with the S of the possessive"
+      },
+      {
+       "words": "soldiers",
+       "at": 11,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a British army corps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Concerning soldiers, paradise is taking them in.",
+     "walkthrough": "'them' just points back to the soldiers. Asgard is the Norse realm of the gods, a heaven of myth rather than the Christian one.",
+     "definitionFit": "Both phrases mean 'with reference to' or 'concerning'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -114,7 +357,51 @@
     "text": "Bad language of British legislating to be reviewed",
     "enumeration": "12"
    },
-   "solution": "BILLINGSGATE"
+   "solution": "BILLINGSGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "British",
+       "at": 16,
+       "gives": "B"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to be reviewed",
+         "at": 36,
+         "note": "something reviewed is revised and reworked, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "legislating",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "British lawmaking being reconsidered.",
+     "walkthrough": "'to be reviewed' marks the anagram. Billingsgate was London's fish market, its porters famous for swearing, so the market's name came to mean foul talk.",
+     "definitionFit": "The coarse abuse of London fish-market porters gave a name to foul, vulgar speech."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bad"
+    }
+   }
   },
   {
    "number": 18,
@@ -128,7 +415,29 @@
     "text": "Self-contradictory state is very boring",
     "enumeration": "4-3-5"
    },
-   "solution": "DEADANDALIVE"
+   "solution": "DEADANDALIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Self-contradictory state",
+      "at": 0,
+      "meaning": "being both lifeless and living at once is a paradox"
+     },
+     {
+      "text": "very boring",
+      "at": 28,
+      "meaning": "a dull, lifeless place or thing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Read literally the phrase is a paradox, while idiomatically it describes something tedious and lacking spirit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -142,7 +451,47 @@
     "text": "Marvellous month ends with a big bang",
     "enumeration": "9"
    },
-   "solution": "SUPERNOVA"
+   "solution": "SUPERNOVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "big bang",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Marvellous",
+       "at": 0,
+       "gives": "SUPER",
+       "note": "super means excellent"
+      },
+      {
+       "words": "month",
+       "at": 11,
+       "gives": "NOV",
+       "note": "NOV is short for November"
+      },
+      {
+       "words": "a",
+       "at": 27,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wonderful month that finishes explosively.",
+     "walkthrough": "'ends with' only joins NOV to A.",
+     "definitionFit": "A dying star's explosion is a vast cosmic blast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Marvellous"
+    }
+   }
   },
   {
    "number": 23,
@@ -156,7 +505,63 @@
     "text": "Briefly I acknowledge receiving high-class powder",
     "enumeration": "5"
    },
-   "solution": "ROUGE"
+   "solution": "ROUGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "powder",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "receiving",
+       "at": 22,
+       "note": "to receive is to take in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Briefly",
+         "at": 0,
+         "note": "something said briefly is cut short, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I acknowledge",
+         "at": 8,
+         "gives": "ROGER",
+         "note": "Roger is radio talk for 'message received'"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "high-class",
+       "at": 32,
+       "gives": "U",
+       "note": "U means upper-class in British usage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone briefly confirming receipt of a posh cosmetic.",
+     "walkthrough": "'Briefly' cuts ROGER to ROGE; 'receiving' puts U inside it.",
+     "definitionFit": "Rouge is a red cosmetic dusted on the cheeks."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -170,7 +575,45 @@
     "text": "Navigation aid not opened, but still around",
     "enumeration": "6"
    },
-   "solution": "EXTANT"
+   "solution": "EXTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "still around",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not opened",
+       "at": 15,
+       "note": "without its opening, the first letter is gone"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Navigation aid",
+       "at": 0,
+       "gives": "SEXTANT",
+       "note": "a sextant measures angles to fix a ship's position"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old navigational instrument, never unpacked but still in existence.",
+     "walkthrough": "'not opened' drops the S from SEXTANT.",
+     "definitionFit": "Something extant survives to the present day."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -184,7 +627,41 @@
     "text": "Speedy current source of pepper and ginger",
     "enumeration": "4,4"
    },
-   "solution": "MILLRACE"
+   "solution": "MILLRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speedy current",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "source of pepper",
+       "at": 15,
+       "gives": "MILL",
+       "note": "ground pepper comes from a pepper mill"
+      },
+      {
+       "words": "ginger",
+       "at": 36,
+       "gives": "RACE",
+       "note": "a race is a root of ginger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fast stream supplying spices.",
+     "definitionFit": "A millrace is the swift channel of water that drives a mill wheel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ginger"
+    }
+   }
   },
   {
    "number": 26,
@@ -198,7 +675,48 @@
     "text": "Unique mass of pebbles that's not hard",
     "enumeration": "6"
    },
-   "solution": "SINGLE"
+   "solution": "SINGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unique",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 30,
+       "note": "without something, so a letter is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mass of pebbles",
+       "at": 7,
+       "gives": "SHINGLE",
+       "note": "shingle is a beach covered with small stones"
+      },
+      {
+       "words": "hard",
+       "at": 34,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A one-off heap of stones that is soft.",
+     "walkthrough": "'not' removes H from SHINGLE.",
+     "definitionFit": "Single means sole or one of a kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -212,7 +730,29 @@
     "text": "As far as I am concerned, here is what I wrote",
     "enumeration": "2,2,4"
    },
-   "solution": "INMYBOOK"
+   "solution": "INMYBOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As far as I am concerned",
+      "at": 0,
+      "meaning": "in my opinion"
+     },
+     {
+      "text": "here is what I wrote",
+      "at": 26,
+      "meaning": "a writer pointing to their own volume"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The phrase is an idiom for personal opinion and, literally, says something is inside the author's own volume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 1,
@@ -226,7 +766,47 @@
     "text": "In bad mood, driver keeps right",
     "enumeration": "6"
    },
-   "solution": "CRABBY"
+   "solution": "CRABBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In bad mood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 20,
+       "note": "to keep something is to hold it inside, so one piece goes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "driver",
+       "at": 13,
+       "gives": "CABBY",
+       "note": "a cabby drives a taxi"
+      },
+      {
+       "words": "right",
+       "at": 26,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grumpy motorist stays to the right.",
+     "walkthrough": "'keeps' puts R inside CABBY.",
+     "definitionFit": "Crabby means irritable and grumpy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -240,7 +820,48 @@
     "text": "Fastening label round peg",
     "enumeration": "6"
    },
-   "solution": "TAPING"
+   "solution": "TAPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fastening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 16,
+       "note": "going round something surrounds it, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "label",
+       "at": 10,
+       "gives": "TAG",
+       "note": "a tag is a label"
+      },
+      {
+       "words": "peg",
+       "at": 22,
+       "gives": "PIN",
+       "note": "a pin is a peg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Attaching a tag around a peg.",
+     "walkthrough": "'Fastening' is the -ing verb form, matching the answer's own ending, not a noun for a clasp.",
+     "definitionFit": "Taping something is securing it with adhesive tape."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -254,7 +875,57 @@
     "text": "Instrument Chairman Mao finally ordered",
     "enumeration": "9"
    },
-   "solution": "HARMONICA"
+   "solution": "HARMONICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 32,
+       "note": "things ordered are put into a new arrangement, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chairman",
+       "at": 11
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 24,
+         "note": "finally points to the last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mao",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mao Zedong commanded a musical instrument.",
+     "walkthrough": "'ordered' rearranges CHAIRMAN plus O, the last letter of Mao.",
+     "definitionFit": "A harmonica is a mouth organ."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
+   }
   },
   {
    "number": 4,
@@ -268,7 +939,29 @@
     "text": "Stood up? That's out of order",
     "enumeration": "3,6,3"
    },
-   "solution": "NOTCALLEDFOR"
+   "solution": "NOTCALLEDFOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stood up?",
+      "at": 0,
+      "meaning": "a date who never arrived, so you were never collected"
+     },
+     {
+      "text": "out of order",
+      "at": 17,
+      "meaning": "unnecessary or uncalled-for remark"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone jilted was never picked up; and rude, unwarranted behaviour is unnecessary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -282,7 +975,49 @@
     "text": "Famous Norwegian putting energy into cricket",
     "enumeration": "5"
    },
-   "solution": "GRIEG"
+   "solution": "GRIEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous Norwegian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 32,
+       "note": "going into something places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cricket",
+       "at": 37,
+       "gives": "GRIG",
+       "note": "grig is an old word for a cricket or grasshopper"
+      },
+      {
+       "words": "energy",
+       "at": 25,
+       "gives": "E",
+       "note": "E is the symbol for energy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone putting effort into the game of cricket.",
+     "walkthrough": "'into' puts E inside GRIG. Edvard Grieg is Norway's best-known composer.",
+     "definitionFit": "Grieg, composer of Peer Gynt, is the most celebrated figure of Norwegian music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cricket"
+    }
+   }
   },
   {
    "number": 7,
@@ -296,7 +1031,49 @@
     "text": "Off the land, drilled into the sea",
     "enumeration": "8"
    },
-   "solution": "ARBOREAL"
+   "solution": "ARBOREAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Off the land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 22,
+       "note": "going into something places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sea",
+       "at": 27,
+       "gives": "ARAL",
+       "note": "the Aral Sea in Central Asia"
+      },
+      {
+       "words": "drilled",
+       "at": 14,
+       "gives": "BORE",
+       "note": "to bore is to drill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Offshore drilling into the seabed.",
+     "walkthrough": "'Off the land' reads like 'offshore' but means up in the trees, away from the ground; the Aral Sea lies between Kazakhstan and Uzbekistan.",
+     "definitionFit": "Tree-dwelling creatures live up in the branches, away from the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "land"
+    }
+   }
   },
   {
    "number": 8,
@@ -310,7 +1087,57 @@
     "text": "Engine shows corrosion, dropped in the river",
     "enumeration": "8"
    },
-   "solution": "THRUSTER"
+   "solution": "THRUSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Engine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "dropped in",
+         "at": 24,
+         "note": "something dropped in is put inside, so one piece goes in another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 35,
+         "gives": "THE"
+        },
+        {
+         "words": "corrosion",
+         "at": 13,
+         "gives": "RUST",
+         "note": "rust is corrosion of iron"
+        }
+       ]
+      },
+      {
+       "words": "river",
+       "at": 39,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rusty engine that was dumped in a river.",
+     "walkthrough": "'shows' is a link; 'the' is used as written, and the corrosion sits between its second and third letters.",
+     "definitionFit": "A thruster is a small rocket motor used for steering a spacecraft."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -324,7 +1151,48 @@
     "text": "Little girl involved in building part of parapet",
     "enumeration": "12"
    },
-   "solution": "CRENELLATION"
+   "solution": "CRENELLATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of parapet",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 12,
+       "note": "to be involved in is to be caught up inside, so one piece goes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "building",
+       "at": 24,
+       "gives": "CREATION",
+       "note": "creation is the act of making or building"
+      },
+      {
+       "words": "Little girl",
+       "at": 0,
+       "gives": "NELL",
+       "note": "Little Nell is the heroine of Dickens's The Old Curiosity Shop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young girl taking part in construction.",
+     "walkthrough": "'Little girl' is a fixed crossword pointer to Dickens's Little Nell; 'part of parapet' is the definition, not a selection instruction.",
+     "definitionFit": "Crenellation is the notched battlement pattern along a castle wall's top."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -338,7 +1206,41 @@
     "text": "Break with colleague, not all at once",
     "enumeration": "9"
    },
-   "solution": "SEVERALLY"
+   "solution": "SEVERALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not all at once",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Break",
+       "at": 0,
+       "gives": "SEVER",
+       "note": "to sever is to break off"
+      },
+      {
+       "words": "colleague",
+       "at": 11,
+       "gives": "ALLY",
+       "note": "an ally is a partner or associate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Falling out with a workmate, gradually.",
+     "definitionFit": "Severally means separately or individually, one by one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Break"
+    }
+   }
   },
   {
    "number": 16,
@@ -352,7 +1254,70 @@
     "text": "Wanderer, looking up, begs extremely shyly, just the same",
     "enumeration": "8"
    },
-   "solution": "ODYSSEUS"
+   "solution": "ODYSSEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wanderer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "looking up",
+       "at": 10,
+       "note": "in a down entry, looking up reads the letters from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "begs",
+         "at": 22,
+         "gives": "SUES",
+         "note": "to sue is to plead or beg"
+        },
+        {
+         "op": "outer",
+         "indicators": [
+          {
+           "text": "extremely",
+           "at": 27,
+           "note": "the extremes of a word are its first and last letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "shyly",
+           "at": 37
+          }
+         ]
+        },
+        {
+         "words": "just the same",
+         "at": 44,
+         "gives": "DO",
+         "note": "do, short for ditto, means the same again"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shy person glances upward while pleading.",
+     "walkthrough": "'looking up' turns the whole run SUES + SY + DO upside down.",
+     "definitionFit": "Homer's hero spent ten years roaming home from Troy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "begs"
+    }
+   }
   },
   {
    "number": 17,
@@ -366,7 +1331,41 @@
     "text": "Evil influence artist's contributed",
     "enumeration": "8"
    },
-   "solution": "RASPUTIN"
+   "solution": "RASPUTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evil influence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "artist's",
+       "at": 15,
+       "gives": "RAS",
+       "note": "RA is a Royal Academician, with the S of the possessive"
+      },
+      {
+       "words": "contributed",
+       "at": 24,
+       "gives": "PUTIN",
+       "note": "to put in is to contribute"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist's share in something sinister.",
+     "walkthrough": "Rasputin was the Siberian mystic who held sway over Russia's last royal family.",
+     "definitionFit": "The monk was notorious for his malign hold on the Tsar's court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -380,7 +1379,57 @@
     "text": "Not strictly keeping to time in game, almost fail to declare?",
     "enumeration": "6"
    },
-   "solution": "RUBATO"
+   "solution": "RUBATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not strictly keeping to time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "game",
+       "at": 32,
+       "gives": "RU",
+       "note": "RU is rugby union"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 38,
+         "note": "almost the whole word, so its last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fail to declare",
+         "at": 45,
+         "gives": "BATON",
+         "note": "in cricket, to bat on is to keep batting rather than declaring an innings closed"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player in a match who nearly omits to announce something.",
+     "walkthrough": "'almost' cuts BATON to BATO. In cricket a captain may declare, ending the innings early; batting on avoids that.",
+     "definitionFit": "Rubato is musical tempo flexibly stretched and quickened for expression."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "declare"
+    }
+   }
   },
   {
    "number": 20,
@@ -394,7 +1443,58 @@
     "text": "Nod, say, accepting bead regularly as ornament",
     "enumeration": "6"
    },
-   "solution": "BEDECK"
+   "solution": "BEDECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ornament",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 10,
+       "note": "to accept something is to take it in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nod, say",
+       "at": 0,
+       "gives": "BECK",
+       "note": "a beck is a nod or gesture, as in 'at someone's beck and call'"
+      },
+      {
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "regularly",
+         "at": 25,
+         "note": "taking letters at regular intervals, every other one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bead",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone nodding while threading beads as decoration.",
+     "walkthrough": "'regularly' takes E and D from bead; 'accepting' puts them inside BECK.",
+     "definitionFit": "To bedeck is to adorn or decorate."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -408,7 +1508,41 @@
     "text": "Children alter covering of an organ",
     "enumeration": "5"
    },
-   "solution": "RENAL"
+   "solution": "RENAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of an organ",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "covering",
+       "at": 15,
+       "note": "the words cover the answer, which sits inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Children alter",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kids changing the cover of a church organ.",
+     "walkthrough": "'covering' signals the run inside childREN ALter.",
+     "definitionFit": "Renal means relating to the kidneys."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "organ"
+    }
+   }
   }
  ]
 }
