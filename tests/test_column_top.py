@@ -12,7 +12,7 @@ mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
 # Column one ends on 23's count; column two opens on a stray fragment, then 25 (24's number and first line cut off).
-one = [(1000, 1022, 100, 400, "22 Dalliance (6)."), (1030, 1052, 100, 400, "23 Sudden end (3, 5).")]
+one = [(970, 990, 100, 400, "ACROSS"), (1000, 1022, 100, 400, "22 Dalliance (6)."), (1030, 1052, 100, 400, "23 Sudden end (3, 5).")]
 two = [(1000, 1020, 500, 800, "that"), (1022, 1044, 500, 800, "posited in the nest ? (6)."), (1050, 1072, 500, 800, "25 Musical response (8).")]
 lengths = {"22-across": 6, "23-across": 8, "24-across": 6, "25-across": 8}
 band = fa.lost_line_top({"ch": [one, two]}, "24-across", lengths)

@@ -195,6 +195,8 @@ def block_out1():
         "CROSS": ("cryptic-24104", lambda p, by: by["1-across"].update(solution="Z" + by["1-across"]["solution"][1:])),
         "CELLS": ("cryptic-24104", lambda p, by: p.update(printed=[{"x": 0, "y": 0, "letter": "Z"}])),
         "ALTERED": ("cryptic-24104", alter),
+        # A wordplaySource naming the entry itself (and no preamble to swap by).
+        "SWAPPED": ("cryptic-24104", lambda p, by: by["1-across"].update(wordplaySource="1-across")),
         "GRID": ("cryptic-24104", off_board),
         "NUMBER": ("cryptic-24104", lambda p, by: by["30-across"].update(number=31)),
         "SETTER": ("cryptic-24104", lambda p, by: p.update(setter="Unknown")),

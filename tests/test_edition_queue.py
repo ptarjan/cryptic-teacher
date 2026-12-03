@@ -3544,13 +3544,13 @@ err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=2.2, replan=0.5)
 check("reads wait for the VLM's queue to drain, and it says so once", (False, 1),
-      (log.exists(), err.getvalue().count("vlm-bound")))
+      (log.exists(), err.getvalue().count("vlm-bound:")))
 vlm_reader.waiting_now = lambda: 1
 err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=3, scan_workers=1, replan=0.5)
 check("below the cap every read starts", (3, 0),
-      (sum(" start " in l for l in log.read_text().splitlines()), err.getvalue().count("vlm-bound")))
+      (sum(" start " in l for l in log.read_text().splitlines()), err.getvalue().count("vlm-bound:")))
 vlm_reader.waiting_now = _w
 os.environ.pop("CT_VLM_SPOOL")
 # Spool on: the queue's own drainer mark and a part-filled spool never hold read starts; a full spool does.
@@ -3568,14 +3568,14 @@ err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=3, scan_workers=1, replan=0.5)
 check("spool on, spool below max: reads start despite the drainer's mark", (3, 0),
-      (sum(" start " in l for l in log.read_text().splitlines()), err.getvalue().count("vlm-bound")))
+      (sum(" start " in l for l in log.read_text().splitlines()), err.getvalue().count("vlm-bound:")))
 vlm_reader.spooled = lambda: [f"k{i}" for i in range(10)]
 log.unlink(missing_ok=True)
 err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=2.2, replan=0.5)
 check("spool on, spool full: fresh reads that may ask are held (bb548de531f); none starts, no vlm-bound line", (0, 0),
-      (sum(" start " in l for l in (log.read_text() if log.exists() else "").splitlines()), err.getvalue().count("vlm-bound")))
+      (sum(" start " in l for l in (log.read_text() if log.exists() else "").splitlines()), err.getvalue().count("vlm-bound:")))
 check("the queue's cap is the reader's", True, eq.vlm_spool_max() == vlm_reader.vlm_spool_max() == 10)
 # GPU fill: with the VLM stage short of asks, another paper's never-read read goes ahead of the
 # CT_NEWEST_FIRST paper's OCR-only rereads (Times first otherwise), and the queue says so.

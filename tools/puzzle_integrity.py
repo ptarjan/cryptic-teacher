@@ -304,6 +304,10 @@ PUBLISHED_WRONG = {
         "LUKIE (LUCKIE less a C, wordplay LUKE round I) fills the five cells "
         "the grid gives it under a preamble saying numbers are entry lengths; "
         "the clue's (6) counts the untreated LUCKIE",
+    ("nation-3189",
+     "12-across + 26-across: clue says (7) = 7, answer holds 3 alone or 6 linked"):
+        "ERR + AND (ERRAND, six letters) fill the cells the grid gives them; "
+        "The Nation's page prints the clue (7)",
 }
 
 # The LENGTH findings that are a light the Guardian never linked, not a mistake in

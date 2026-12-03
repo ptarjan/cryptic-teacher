@@ -24,7 +24,9 @@ def check(name, ok, got=""):
 # 11 plain definitions waiting for the burn to annotate them again, too thinly
 # annotated to judge until then. The frozen copy reads each as the whole
 # definition (a `cryptic` op), as the burn writes the rest of the puzzle.
-FROZEN = {"times-18": "fixtures/times-18.json"}
+FROZEN = {"times-18": "fixtures/times-18.json",
+          # listener-9 as filed, before the burn annotated it: the judgement is of its unannotated short clues.
+          "listener-9": "fixtures/listener-9.json"}
 
 def real(pid):
     if pid in FROZEN:

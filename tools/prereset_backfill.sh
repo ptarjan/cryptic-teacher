@@ -1075,6 +1075,7 @@ pool_replan() {
   ) &
   pid=$!
   echo "--- re-planning the queue in the background (up to ${POOL_PLAN_SECS}s), ${#POOL_RUNS[@]} in flight ---"
+  pool_topup  # before the deadline check: a slow turn must not leave the free slots empty for the whole re-plan
   while kill -0 "$pid" 2>/dev/null; do
     waited=$(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 ))
     if [ "$waited" -ge "$POOL_PLAN_SECS" ]; then

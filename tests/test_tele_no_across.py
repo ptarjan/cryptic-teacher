@@ -18,7 +18,7 @@ assert fa.tele_numbered_heads([[word(3667, 3688, "No. 13,189 ACROSS", 386)]]) ==
 # the Quick's own ACROSS prints no number; the solution heading no ACROSS
 assert fa.tele_numbered_heads([[word(3109, 4077, "ACROSS")], [word(3684, 4748, "SOLUTION NO. 13,272")]]) == []
 # a heading under a Quick caption is the Quick's
-caption = [word(3106, 4005, "QUICK")]
+caption = [word(3106, 4005, "QUICK CROSSWORD", 300)]
 assert fa.tele_numbered_heads([caption, [word(3089, 4100, "No. 13,273"), word(3267, 4100, "ACROSS")]], fa.quick_captions([caption])) == []
 # no edition dir: no title measured under a Quick, no window
 assert not fa.tele_title_under_quick(None, {"box": (3073, 4248, 3203, 4297), "number": 13326})

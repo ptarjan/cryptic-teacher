@@ -87,12 +87,12 @@ same("normalise keeps digits when waived", apply_solution.normalise("1st", False
 same("normalise drops digits otherwise", apply_solution.normalise("1st"), "ST")
 same("normalise numerical", apply_solution.normalise("16", True), "16")
 
-# The numerical puzzle on disk is untouched by the waiver
-p = json.load(open("puzzles/listener/1932/listener-111.json"))
+# A numerical puzzle is untouched by the waiver (inline fixture: the fast tier has no puzzles/)
+p = with_(id="listener-111", numeric=True, entries=[entry(1, "1048576", 0, 0)], dimensions={"cols": 7, "rows": 1})
 flags = []
 puzzle_integrity.check_digits(p, flags)
-same("listener-111 (numerical) has no digits flag and passes", flags, [])
-same("listener-111 solutions are still grid answers",
+same("a numerical has no digits flag and passes", flags, [])
+same("numerical solutions are still grid answers",
      all(fp.is_grid_answer(e["solution"], p) for e in p["entries"]), True)
 
 # The schema knows the key
