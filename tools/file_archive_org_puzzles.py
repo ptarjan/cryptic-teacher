@@ -36567,6 +36567,9 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path):
             return False
     held_at = ("held", puzzle["number"])
     held_path = path(held_at, series, puzzles)
+    cleared = far_lag_cleared(verdict, puzzle, series, held_path)
+    if cleared is not None:
+        commit(held_at, cleared, verdict)
     if verdict.get("solutionFrom") and not verdict.get("answersOnly"):
         # A full read's answers off another puzzle's grid (wrong_grid; answers_only refuses its own):
         # its clues may file, none of its answers.
@@ -36673,6 +36676,42 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path):
         verdict["skip"] = "already held: the reading votes in cross_validate.py"
     elif (better or not target.exists()) and commit(where, puzzle, verdict):
         held.add(hit_number)
+
+
+@functools.lru_cache(maxsize=None)
+def far_lag_ids():
+    """The ids of tools/data/solution_far_lag.json: filed puzzles whose solutionFrom edition lay outside solution_reach."""
+    return frozenset(json.loads((Path(__file__).resolve().parent / "data" / "solution_far_lag.json").read_text()))
+
+
+def far_lag_cleared(verdict, puzzle, series, held_path):
+    """The held file of `puzzle` (a SOLUTION_FAR_LAG id: far_lag_ids) with its answers cleared, or None, when the
+    reading found no solution heading, or one outside solution_reach (fits_lag): the held answers were read off
+    another puzzle's grid (ftcryptic-8388 off a 1996 heading), and a reading that gives none leaves them, as
+    merge_answers drops no held answer it gives none for. Cleared (verdict["farLag"] lists the lights): each answer
+    of a file this tool filed, but a light read by hand (solutions.hand); a file keyed by a blog's write-up
+    (solutions.blog) is left whole, its answers the write-up's."""
+    if puzzle["id"] not in far_lag_ids() or not held_path.exists():
+        return None
+    got = verdict.get("solutionFrom")
+    if got and fits_lag(puzzle["number"], _date_in(str(got)), {}, held_dates(series)):
+        return None
+    old = json.loads(held_path.read_text())
+    if (old.get("source") or {}).get("acquiredBy") != TOOL or "blog" in (old.get("solutions") or {}):
+        return None
+    hand = provenance.hand_lights(old)
+    changed = {}
+    for e in old["entries"]:
+        lid = entry_id(e)
+        if e.get("solution") and lid not in hand:
+            e["solution"] = None
+            e.pop("annotation", None)
+            changed[lid] = None
+    if not changed:
+        return None
+    sync_printed(old, changed)
+    verdict["farLag"] = sorted(changed)
+    return old
 
 
 _SOLUTIONS = {}
