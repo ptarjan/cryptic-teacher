@@ -160,43 +160,30 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Somewhat",
+       "at": 0,
+       "note": "somewhat means to some extent, so only some of the text is wanted"
+      }
+     ],
      "parts": [
       {
-       "op": "hidden",
-       "indicators": [
-        {
-         "text": "Somewhat",
-         "note": "somewhat means only a part, so the answer is a portion of the words that follow"
-        }
-       ],
-       "parts": [
-        {
-         "words": "benign, a",
-         "gives": "GNA",
-         "note": "the run spans the end of benign and the a"
-        }
-       ]
-      },
-      {
-       "op": "hidden",
-       "parts": [
-        {
-         "words": "tiny",
-         "gives": "T",
-         "note": "the opening of tiny completes the run"
-        }
-       ]
+       "words": "benign, a tiny",
+       "at": 9
       }
      ]
     },
     "explanation": {
-     "surface": "A description of a harmless little bug.",
-     "definitionFit": "A gnat is a small two-winged fly, a kind of insect."
+     "surface": "A minute bug that does little harm.",
+     "walkthrough": "'tiny' looks like part of the definition, but its first letter is needed to finish the run.",
+     "definitionFit": "It is an example: a small biting fly."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "tiny"
     }
    }
   },
