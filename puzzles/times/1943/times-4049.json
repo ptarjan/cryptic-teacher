@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,29 @@
     "text": "Won by Nelson, ridden by Wellington",
     "enumeration": "10"
    },
-   "solution": "COPENHAGEN"
+   "solution": "COPENHAGEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Won by Nelson",
+      "at": 0,
+      "meaning": "Nelson's fleet won a battle at the Danish capital in 1801"
+     },
+     {
+      "text": "ridden by Wellington",
+      "at": 15,
+      "meaning": "the Duke of Wellington's charger at Waterloo bore the Danish capital's name"
+     }
+    ],
+    "explanation": {
+     "surface": "Two great British commanders of the Napoleonic wars, one at sea and one in the saddle.",
+     "definitionFit": "The same place name labels both an 1801 naval battle and a famous warhorse, so each half points to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +69,28 @@
     "text": "Decorative 'instruction",
     "enumeration": "5"
    },
-   "solution": "ORDER"
+   "solution": "ORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decorative",
+      "at": 0,
+      "meaning": "an honour such as the Garter is a decoration worn by its members"
+     },
+     {
+      "text": "instruction",
+      "at": 12,
+      "meaning": "a command given to be obeyed"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word means both a decoration of chivalry and a command, so each clue word is one sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +104,48 @@
     "text": "Something that happened in the '70's",
     "enumeration": "5"
    },
-   "solution": "EVENT"
+   "solution": "EVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something that happened",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "the answer sits inside a longer word, so the letters around it are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the '70's",
+       "at": 27,
+       "gives": "SEVENTIES",
+       "note": "the decade written out as a word"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "IES"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark about some occurrence during the nineteen-seventies.",
+     "walkthrough": "The '70s, spelt out, is SEVENTIES; 'in' says the answer lies within it, so the outer S and IES go.",
+     "definitionFit": "An occurrence or happening is a synonym for the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +159,41 @@
     "text": "A prophet addresses the ocean",
     "enumeration": "5"
    },
-   "solution": "HOSEA"
+   "solution": "HOSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A prophet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "addresses",
+       "at": 10,
+       "gives": "HO",
+       "note": "'ho!' is a call used in addressing someone"
+      },
+      {
+       "words": "the ocean",
+       "at": 20,
+       "gives": "SEA",
+       "note": "the sea is the ocean"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A biblical seer delivers a speech to the waves.",
+     "definitionFit": "He is one of the twelve minor prophets of the Old Testament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "addresses"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +207,34 @@
     "text": "Whence Aix got its good, news",
     "enumeration": "5"
    },
-   "solution": "GHENT"
+   "solution": "GHENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whence Aix got its good, news",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whence Aix got its good, news",
+       "at": 0,
+       "note": "Browning's poem tells of riders bringing the good news from a Flemish city to Aix"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about where a town received welcome tidings.",
+     "walkthrough": "The comma is a stray from the scan. Browning's poem 'How They Brought the Good News from ... to Aix' names the Belgian city.",
+     "definitionFit": "The Browning poem's title names this city as the starting point of the ride to Aix."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -100,7 +248,35 @@
     "text": "Lacking Edward",
     "enumeration": "5"
    },
-   "solution": "NOTED"
+   "solution": "NOTED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lacking",
+       "at": 0,
+       "gives": "NOT",
+       "note": "without, i.e. not having"
+      },
+      {
+       "words": "Edward",
+       "at": 8,
+       "gives": "ED",
+       "note": "Ed is the short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old style of clue with no definition: the two pieces alone spell the answer, which means famous.",
+     "definitionFit": "The answer means well known or celebrated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -114,7 +290,11 @@
     "text": "\"Cleanse the stuffed bosom of that perilous -—; Which weighs upon the heart\" (Macbeth)",
     "enumeration": "5"
    },
-   "solution": "STUFF"
+   "solution": "STUFF",
+   "annotationWithheld": {
+    "why": "Quotation clue \"Cleanse the stuffed bosom of that perilous -—\" (Macbeth): the answer is the missing word, but 'stuffed' in the clue holds its letters, so the check reads it as a hidden word; no parse uses 'stuffed' honestly",
+    "clue": "\"Cleanse the stuffed bosom of that perilous -—; Which weighs upon the heart\" (Macbeth)"
+   }
   },
   {
    "number": 8,
@@ -128,7 +308,34 @@
     "text": "There's a catch \"in it",
     "enumeration": "5"
    },
-   "solution": "SNARE"
+   "solution": "SNARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's a catch \"in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's a catch \"in it",
+       "at": 0,
+       "note": "a trap for animals is built around a catch that holds what steps into it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The stray quote mark comes from the scan. 'There's a catch in it' usually means a hidden drawback; here it is literal.",
+     "definitionFit": "A trap holds its prey by a catch, so the phrase describes the device literally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 9,
@@ -142,7 +349,34 @@
     "text": "Scene of rabbit emigration",
     "enumeration": "6"
    },
-   "solution": "OSTEND"
+   "solution": "OSTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of rabbit emigration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of rabbit emigration",
+       "at": 0,
+       "note": "the Belgian port was famous for shipping rabbits to British markets"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Belgian rabbits were exported in great numbers through this port across the Channel to England.",
+     "definitionFit": "The Belgian port was the departure point for exported rabbits, hence their place of emigration."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 10,
@@ -162,7 +396,35 @@
      }
     ]
    },
-   "solution": "ADDERSNEST"
+   "solution": "ADDERSNEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the young are taught to put two and two together ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the young are taught to put two and two together ?",
+       "at": 0,
+       "note": "people who add sums are adders, and adders are also snakes, whose young live in a nest"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Adders' are both people who add up and venomous snakes, so their home is pictured as a school for sums.",
+     "definitionFit": "A snakes' home is pictured as a schoolroom for those who add, playing on the two senses of adder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "together"
+    }
+   }
   },
   {
    "number": 11,
@@ -176,7 +438,35 @@
     "text": "It is trying",
     "enumeration": "6"
    },
-   "solution": "EFFORT"
+   "solution": "EFFORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is trying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is trying",
+       "at": 0,
+       "note": "trying here means making an attempt, not being tiresome"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Trying' suggests annoying; read it as 'attempting' instead.",
+     "definitionFit": "An attempt or exertion is the act of trying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trying"
+    }
+   }
   },
   {
    "number": 12,
@@ -190,7 +480,34 @@
     "text": "Trod carpet (anag.)",
     "enumeration": "10"
    },
-   "solution": "PROTRACTED"
+   "solution": "PROTRACTED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the abbreviation for anagram, telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trod carpet",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old-style clue: rearrange TROD CARPET; the answer means drawn out at length.",
+     "definitionFit": "The answer means drawn out or prolonged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +521,33 @@
     "text": "\"How much more elder art thou than thy looks!\" was said of her",
     "enumeration": "6"
    },
-   "solution": "PORTIA"
+   "solution": "PORTIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"How much more elder art thou than thy looks!\" was said of her",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"How much more elder art thou than thy looks!\" was said of her",
+       "at": 0,
+       "note": "in The Merchant of Venice the line is said to the heroine, disguised as a young lawyer, after her wise judgment"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Shylock praises the disguised young lawyer in The Merchant of Venice's trial scene for wisdom beyond her years.",
+     "definitionFit": "The Merchant of Venice heroine is the one praised with this line in the trial scene."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +561,43 @@
     "text": "Hail to a month",
     "enumeration": "6"
    },
-   "solution": "OCTAVE"
+   "solution": "OCTAVE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 5,
+       "note": "one piece is joined on to the other, set after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a month",
+       "at": 8,
+       "gives": "OCT",
+       "note": "Oct is the abbreviation of October"
+      },
+      {
+       "words": "Hail",
+       "at": 0,
+       "gives": "AVE",
+       "note": "ave is the Latin greeting meaning hail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greeting offered to one of the twelve months.",
+     "walkthrough": "No definition: the pieces alone spell the answer, a span of eight notes.",
+     "definitionFit": "The answer is a musical interval of eight notes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -232,7 +611,34 @@
     "text": "The phrase-maker of 12 down was here rated",
     "enumeration": "6"
    },
-   "solution": "RIALTO"
+   "solution": "RIALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The phrase-maker of 12 down was here rated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The phrase-maker of 12 down was here rated",
+       "at": 0,
+       "note": "Shylock, who speaks the line at 12 down, complains that Antonio has rated (berated) him in the Venetian exchange"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Rated' is the old sense 'scolded': Shylock says 'many a time and oft in the ... you have rated me'.",
+     "definitionFit": "The Venetian bridge and market is where Shylock says Antonio scolded him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rated"
+    }
+   }
   },
   {
    "number": 15,
@@ -246,7 +652,57 @@
     "text": "Crime cut short by offspring",
     "enumeration": "7"
    },
-   "solution": "CRIMSON"
+   "solution": "CRIMSON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 16,
+       "note": "one piece set beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut short",
+         "at": 6,
+         "note": "something cut short loses its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Crime",
+         "at": 0,
+         "gives": "CRIME"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "offspring",
+       "at": 19,
+       "gives": "SON",
+       "note": "a son is a male child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A son brings his parent's criminal career to an early end.",
+     "walkthrough": "No definition in this old-style clue: 'cut short' drops the last letter, and 'by' sets the son beside it. The answer is a deep red.",
+     "definitionFit": "The answer is a deep red colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -260,7 +716,34 @@
     "text": "Write interestingly ?",
     "enumeration": "7"
    },
-   "solution": "ENGROSS"
+   "solution": "ENGROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Write interestingly ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Write interestingly ?",
+       "at": 0,
+       "note": "to write out a document in a large formal hand, and also to absorb someone's interest"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The verb means both to copy out a legal document in large script and to hold someone's attention, so writing it is writing 'interestingly'.",
+     "definitionFit": "The verb covers formal copying of deeds and absorbing attention, joined in the clue's two words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -274,7 +757,33 @@
     "text": "Petruchio's servant",
     "enumeration": "6"
    },
-   "solution": "GRUMIO"
+   "solution": "GRUMIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Petruchio's servant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Petruchio's servant",
+       "at": 0,
+       "note": "in The Taming of the Shrew Petruchio's comic manservant"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain general-knowledge clue from The Taming of the Shrew.",
+     "definitionFit": "He is the servant of Petruchio in Shakespeare's Taming of the Shrew."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -285,7 +794,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "The, great effort éseems to have ended the cricket match",
+    "text": "The great effort seems to have ended the cricket match",
     "enumeration": "3,3",
     "separators": [
      {
@@ -294,7 +803,30 @@
      }
     ]
    },
-   "solution": "ALLOUT"
+   "solution": "ALLOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The great effort",
+      "at": 0,
+      "meaning": "a maximum exertion is described by the phrase, as in an all-round push"
+     },
+     {
+      "text": "seems to have ended the cricket match",
+      "at": 17,
+      "meaning": "in cricket a side whose batsmen are all dismissed is finished, which can end a match"
+     }
+    ],
+    "explanation": {
+     "surface": "A huge exertion apparently brought the cricket game to a close.",
+     "walkthrough": "In cricket, once ten batsmen are dismissed the side is 'all out', which often ends the match.",
+     "definitionFit": "The phrase means total exertion and also describes a cricket team with every batsman dismissed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -308,7 +840,34 @@
     "text": "It doesn't take a connoisseur to decide such wine can't be drunk",
     "enumeration": "6"
    },
-   "solution": "CORKED"
+   "solution": "CORKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It doesn't take a connoisseur to decide such wine can't be drunk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It doesn't take a connoisseur to decide such wine can't be drunk",
+       "at": 0,
+       "note": "wine spoiled by its stopper is undrinkable, but so too is a bottle still sealed with its stopper in"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A connoisseur judges tainted wine undrinkable; anyone can see a bottle still stoppered cannot be drunk.",
+     "definitionFit": "The word means both tainted by a bad stopper and literally sealed with one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -322,7 +881,53 @@
     "text": "Broken crate in a ring",
     "enumeration": "9"
    },
-   "solution": "RETRACING"
+   "solution": "RETRACING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ring",
+       "at": 16,
+       "gives": "RING",
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "something broken is in pieces, so these letters are reassembled differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crate",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smashed packing case lies inside a circus ring.",
+     "walkthrough": "No definition in this old-style clue: 'Broken' rearranges CRATE as ETRAC, and 'in' sets it within the ring. The answer means going back over.",
+     "definitionFit": "The answer means going back over a route."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -336,7 +941,33 @@
     "text": "Duke of Normandy",
     "enumeration": "5"
    },
-   "solution": "ROLLO"
+   "solution": "ROLLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duke of Normandy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Duke of Normandy",
+       "at": 0,
+       "note": "the Viking leader who founded the Norman duchy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A general-knowledge clue: the Viking chief granted Normandy in 911.",
+     "definitionFit": "This Viking chief became the first ruler of Normandy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -354,7 +985,34 @@
    "group": [
     "22-across",
     "31-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of these was made to a waltz",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of these was made to a waltz",
+       "at": 0,
+       "note": "Weber's piano waltz is titled as a formal request to the dance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Weber's waltz 'Aufforderung zum Tanz' is known in English as '... to the Dance'.",
+     "definitionFit": "Weber's waltz title is a formal request to dance, one example of these requests."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -368,7 +1026,33 @@
     "text": "Missel thrush.",
     "enumeration": "9"
    },
-   "solution": "STORMCOCK"
+   "solution": "STORMCOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Missel thrush.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Missel thrush.",
+       "at": 0,
+       "note": "the bird gets a country name from singing in rough weather"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition: the bird sings through gales, hence its folk name.",
+     "definitionFit": "It is a country name for the mistle thrush, which sings in rough weather."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -382,7 +1066,33 @@
     "text": "Conquering gesture",
     "enumeration": "5"
    },
-   "solution": "STOOP"
+   "solution": "STOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conquering gesture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conquering gesture",
+       "at": 0,
+       "note": "Goldsmith's comedy says she does this to conquer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Goldsmith's play 'She Stoops to Conquer' makes bending down the gesture that conquers.",
+     "definitionFit": "Goldsmith's title makes bending low the act by which the heroine conquers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -396,7 +1106,34 @@
     "text": "Loafs in disguise",
     "enumeration": "5"
    },
-   "solution": "FOALS"
+   "solution": "FOALS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in disguise",
+       "at": 6,
+       "note": "something disguised looks different, so the letters change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Loafs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No definition: rearrange LOAFS to get young horses.",
+     "definitionFit": "The answer is young horses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -410,7 +1147,34 @@
     "text": "Round seats (anag.)",
     "enumeration": "10"
    },
-   "solution": "UNASSORTED"
+   "solution": "UNASSORTED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the abbreviation for anagram, telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Round seats",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Rearrange ROUND SEATS; the answer means not sorted.",
+     "definitionFit": "The answer means mixed or not arranged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -424,7 +1188,35 @@
     "text": "Found in the make-up of a share-pusher",
     "enumeration": "5"
    },
-   "solution": "USHER"
+   "solution": "USHER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in the make-up of",
+       "at": 0,
+       "note": "the letters are part of what composes the phrase, a run within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a share-pusher",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something discovered among the ingredients of a stock-market tout.",
+     "walkthrough": "No definition: the answer sits in share-pUSHER, and means a doorkeeper or one who shows people to seats.",
+     "definitionFit": "The answer is someone who shows people to their seats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -438,7 +1230,41 @@
     "text": "She takes a nine",
     "enumeration": "5"
    },
-   "solution": "ANNIE"
+   "solution": "ANNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 4,
+       "note": "as in takes shape: the letters take a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a nine",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some woman accepts a number nine.",
+     "walkthrough": "'She' is a woman's name generally; rearrange A NINE.",
+     "definitionFit": "A girl's name stands for any woman, so 'she' defines it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 28,
@@ -452,7 +1278,41 @@
     "text": "Sergeant-major full of tea",
     "enumeration": "5"
    },
-   "solution": "STEAM"
+   "solution": "STEAM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "full of",
+       "at": 15,
+       "note": "one piece holds the other inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sergeant-major",
+       "at": 0,
+       "gives": "SM"
+      },
+      {
+       "words": "tea",
+       "at": 23,
+       "gives": "TEA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army sergeant-major has drunk plenty of tea.",
+     "walkthrough": "No definition in this old-style clue; the answer, water vapour, suits a man full of hot tea, and 'full of' marks the container.",
+     "definitionFit": "The answer is water vapour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -466,7 +1326,37 @@
     "text": "As his work is on the roof he's naturally going up",
     "enumeration": "5"
    },
-   "solution": "RELIT"
+   "solution": "RELIT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "going up",
+       "at": 42,
+       "note": "in a down clue, going up means read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As his work is on the roof he's naturally",
+       "at": 0,
+       "gives": "TILER",
+       "note": "a man who lays roof tiles is a tiler"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A roofer is naturally always ascending, given where he works.",
+     "walkthrough": "No definition: the roofer is a TILER, and 'going up' turns it in a down entry. The answer means lit again.",
+     "definitionFit": "The answer means lit again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -480,7 +1370,35 @@
     "text": "Part of a lawn-tennis court.",
     "enumeration": "5"
    },
-   "solution": "ENNIS"
+   "solution": "ENNIS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "the answer is a piece of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lawn-tennis court.",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A section of a grass court for tennis.",
+     "walkthrough": "No definition: the answer lies in lawn-tENNIS. It is the county town of Clare in Ireland, which has its own court.",
+     "definitionFit": "The answer is the county town of Clare in Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -507,7 +1425,35 @@
     "text": "Not necessarily a region of backward people",
     "enumeration": "10"
    },
-   "solution": "HINTERLAND"
+   "solution": "HINTERLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not necessarily a region of backward people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not necessarily a region of backward people",
+       "at": 0,
+       "note": "the German for 'behind' starts the word, so it is a land at the back, not one of backward folk"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Backward' suggests unsophisticated; the region is backward only in lying behind the coast or a river.",
+     "definitionFit": "The word means the land lying behind a coast or river, not one of uncultured people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 33,
@@ -521,7 +1467,33 @@
     "text": "\"His delicate ears and superfine long, nose, With that last triumph, his distinguished tail\" (Watson)",
     "enumeration": "6"
    },
-   "solution": "COLLIE"
+   "solution": "COLLIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"His delicate ears and superfine long, nose, With that last triumph, his distinguished tail\" (Watson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"His delicate ears and superfine long, nose, With that last triumph, his distinguished tail\" (Watson)",
+       "at": 0,
+       "note": "William Watson's elegy for his dog describes the long-nosed sheepdog breed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "From William Watson's poem 'An Epitaph' on his dog; the long nose and fine tail point to a Scottish sheepdog.",
+     "definitionFit": "The long-nosed Scottish sheepdog breed matches Watson's description of his pet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 34,
@@ -535,7 +1507,35 @@
     "text": "Mirth as emu changes",
     "enumeration": "10"
    },
-   "solution": "RHEUMATISM"
+   "solution": "RHEUMATISM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 13,
+       "note": "the letters undergo change, taking a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mirth as emu",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Laughter changes as an emu does.",
+     "walkthrough": "No definition: rearrange MIRTH AS EMU to get a painful joint complaint.",
+     "definitionFit": "The answer is a painful condition of the joints and muscles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
