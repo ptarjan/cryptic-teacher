@@ -1346,6 +1346,13 @@ def main(argv=None):
               + " ".join(filed[:20]) + (" ..." if len(filed) > 20 else ""))
         for cause, k in held.most_common():
             print(f"  held {k}: {CAUSES.get(cause, cause)}")
+    if a.cmd == "nightly":
+        # An Azed filed unsolved is keyed by the solution grid the Observer printed on a later copy's page.
+        import azed_solution_grid
+        left, done = azed_solution_grid.answer_all(write=True)
+        print(f"keyed {len(done)} Azed from a later copy's solution grid: " + " ".join(map(str, done[:20])))
+        for cause, k in collections.Counter(left.values()).most_common(6):
+            print(f"  left {k}: {cause[:100]}")
     return 0
 
 

@@ -3,6 +3,7 @@
 
     python3 tools/azed_solution_grid.py read N [N ...]    # print the grid read for each, file nothing
     python3 tools/azed_solution_grid.py file N [N ...]    # write the answers of each unsolved puzzle held
+    python3 tools/azed_solution_grid.py all               # every held Azed with no answers (all-dry: write none)
 
 Every Observer printable copy (tools/andlit_azed.py caches them) carries a box "AZED n Solution & notes" with the
 solution grid of puzzle n, three weeks back from 2009 (No 1927 is keyed on No 1930's page, No 2480 on No 2483's) and
@@ -14,6 +15,7 @@ crossing agreeing (apply_solution.check_fill). The answers are the ones entered,
 mislead (Spoonerisms, mutilated answers) is keyed as the paper printed it.
 """
 import io
+from pathlib import Path
 import logging
 import re
 import sys
@@ -25,6 +27,7 @@ from fetch_puzzle import puzzle_path, read_puzzle_file, write_puzzle_file
 from groups import entry_id
 
 TOOL = "tools/azed_solution_grid.py"
+PUZZLES = Path(__file__).resolve().parent.parent / "puzzles" / "azed"
 #: Weeks later than a puzzle that its solution can be printed (2009-20: 3; the heading names it, so a few are tried).
 LAGS = (3, 2, 4, 1, 5, 6)
 HEADING = re.compile(r"(?i)AZED\s+(?:No\.?\s*)?(\d{1,2}),?(\d{3})\s+sol")
@@ -142,25 +145,33 @@ def fill_of(puzzle, letters):
 
 
 def answer(number, write=False, log=print):
-    """Whether puzzle azed-`number`'s answers were found (and written when `write`)."""
+    """Whether puzzle azed-`number`'s answers were found (and written when `write`); the reason when not
+    is the last thing logged, and answer_why(number) names it."""
+    ok, why = answer_why(number, write, log)
+    return ok
+
+
+def answer_why(number, write=False, log=print):
+    """(found, reason): see answer."""
     path = puzzle_path("azed", number)
     puzzle = read_puzzle_file(path)
     dims = puzzle["dimensions"]
     letters, copy, why = find_copy(number, dims["cols"], dims["rows"])
     if not letters:
         log(f"azed-{number}: {why}")
-        return False
+        return False, why
     fill = fill_of(puzzle, letters)
     _cells, crossings, bad = apply_solution.check_fill(puzzle, fill)
     bad += apply_solution.check_off_grid(puzzle, fill)
     if bad:
-        log(f"azed-{number}: {len(bad)} problems, first: {bad[0]}")
-        return False
+        why = f"{len(bad)} problems, first: {bad[0]}"
+        log(f"azed-{number}: {why}")
+        return False, why
     log(f"azed-{number}: keyed by the Observer's No {copy} page, {crossings} crossings agree")
     for r in letters:
         log("   " + r)
     if not write:
-        return True
+        return True, ""
     for e in puzzle["entries"]:
         e["solution"] = fill[entry_id(e)]
     url = aa.urls().get(copy) or aa.ROUTER.format(copy)
@@ -169,11 +180,47 @@ def answer(number, write=False, log=print):
         "check": (f"{len(puzzle['entries'])} entries, {crossings} crossings, 0 conflicts; read off the solution "
                   f"grid the Observer printed on its No {copy} page")})
     puzzle["solutions"]["origin"] = "published"
-    write_puzzle_file(path, puzzle, generator=TOOL)
-    return True
+    try:
+        write_puzzle_file(path, puzzle, generator=TOOL)
+    except ValueError as e:     # puzzle_integrity's write gate: that puzzle's reason
+        why = f"refused on write: {str(e)[:160]}"
+        log(f"azed-{number}: {why}")
+        return False, why
+    return True, ""
+
+
+def unsolved():
+    """Numbers of the held Azed that carry no answer at all."""
+    out = []
+    for path in sorted(PUZZLES.glob("*/azed-*.json")):
+        puzzle = read_puzzle_file(path)
+        if not any((e.get("solution") or "").strip() for e in puzzle.get("entries") or []):
+            out.append(int(puzzle["number"]))
+    return sorted(out)
+
+
+def answer_all(write=True, numbers=None, log=print):
+    """({number: reason}, [numbers answered]) over every unanswered held Azed with a later copy cached."""
+    left, done = {}, []
+    for n in numbers or unsolved():
+        if not any(aa.cached(n + lag) for lag in LAGS):
+            left[n] = "no later copy cached"
+            continue
+        ok, why = answer_why(n, write, lambda *_a: None)
+        if ok:
+            done.append(n)
+        else:
+            left[n] = why
+    return left, done
 
 
 def main(argv):
+    if len(argv) >= 2 and argv[1] in ("all", "all-dry"):
+        left, done = answer_all(write=argv[1] == "all")
+        print(f"{'answered' if argv[1] == 'all' else 'would answer'} {len(done)}: " + " ".join(map(str, done)))
+        for n, why in sorted(left.items()):
+            print(f"  azed-{n}: {why}")
+        return 0
     if len(argv) < 3 or argv[1] not in ("read", "file"):
         print(__doc__)
         return 2
