@@ -440,6 +440,41 @@ def shed_parent(freeze=False):
         gc.unfreeze()  # the parent's frozen heap rejoins collection once the child has it (no leak per plan)
 
 
+#: Resident MB of the parent above which a brief thread drops the folds it made (prepare_shed).
+BRIEF_SHED_MB = int(os.environ.get("CT_BRIEF_SHED_MB", "400"))
+
+
+def rss_mb():
+    try:
+        with open("/proc/self/statm") as f:
+            return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") // (1 << 20)
+    except (OSError, ValueError, IndexError):
+        return 0
+
+
+def prepare_shed(unit, cache, puzzles, reread):
+    """prepare(), then on this brief-pool thread drop the ledger folds it left (dir_cache._READ, one acc per
+    ledger per thread: ~360 MB across the three threads) and the sister memos once the parent is past
+    BRIEF_SHED_MB resident. shed_parent clears them at a plan fork, but the briefs made during the plan (and
+    the dispatch loop's, until the plan lands) refolded them: the parent sat at ~900 MB for the whole plan
+    against ~220 MB right after the shed. The next brief of the thread folds again from the kept folds.
+    CT_PARENT_SHED=0 keeps all."""
+    try:
+        return prepare(unit, cache, puzzles, reread)
+    finally:
+        if os.environ.get("CT_PARENT_SHED", "1") not in ("", "0") and rss_mb() > BRIEF_SHED_MB:
+            dir_cache.drop_thread()
+            m = sys.modules.get("file_archive_org_puzzles")
+            for name in ("_SISTER_ROWS", "_SISTER_LINKS", "_LINKED", "_SISTER_DIRS", "_PAPER_OF"):
+                memo = getattr(m, name, None)
+                if isinstance(memo, dict):
+                    memo.clear()
+            try:
+                ctypes.CDLL("libc.so.6").malloc_trim(0)
+            except (OSError, AttributeError):
+                pass
+
+
 def run_unit(unit, cache, puzzles, reread):
     """In the unit's process: its outcome (EXITS). A scan's desktop
     sessions run above the reads' (ocr_remote.PRIORITIES): a read waits on
@@ -4616,7 +4651,7 @@ class _Children:
         is made (asked again every pass), then the result, once."""
         key = key_of(unit)
         if key not in self.preparing:
-            self.preparing[key] = (time.monotonic(), self.briefers.submit(lambda: prepare(unit, self.cache, self.puzzles, self.reread)))
+            self.preparing[key] = (time.monotonic(), self.briefers.submit(lambda: prepare_shed(unit, self.cache, self.puzzles, self.reread)))
             concurrent.futures.wait([self.preparing[key][1]], timeout=BRIEF_WAIT)  # a quick one starts this pass
         if not self.preparing[key][1].done():
             return PENDING

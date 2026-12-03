@@ -126,6 +126,15 @@ def _keep_save(path, state):
         pass
 
 
+def drop_thread():
+    """Forget this thread's folded accs (_READ entries): the next appended() call of this thread folds again from
+    the kept fold or the ledger. For a pool thread that is done with a task and would else hold them until it dies."""
+    me = threading.get_ident()
+    for k in list(_READ):
+        if k[2] == me:
+            _READ.pop(k, None)
+
+
 def appended(ledger, start, fold, keep=None):
     """fold(acc, line) over each whole line of `ledger` (bytes, no newline)
     into acc = start(), carried from the last call with this `fold` so only
