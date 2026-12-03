@@ -20,7 +20,7 @@ light and not complete whose title box lies under the cryptic's lists (tele_acro
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page whose cryptic is headed No. N ACROSS over its lists, the numbered heading titling it or opening its clue window since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-03T13:52:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def rescan(row):

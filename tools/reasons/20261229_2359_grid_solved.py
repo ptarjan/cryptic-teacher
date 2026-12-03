@@ -16,7 +16,7 @@ fix due."""
 from fix_reasons import Reason
 
 TEXT = "page unfiled because its grid picture was unread and the clue list's backsolve ran out of budget or lost numbers, the search run with more budget and the lost numbers placed as lights of unknown length, for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-03T13:52:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

@@ -17,7 +17,7 @@ readers or the VLM, no specific fix due."""
 from fix_reasons import Reason
 
 TEXT = "Gale page unfiled with a clue blank as a stray letter or an unlisted name that three readers, or two with the VLM's, print alike between the same words, kept as printed, for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-03T13:52:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 MOST = 3
 WHYS = ("a word misread as a name", "a letter lost from a name")
 
