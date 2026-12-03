@@ -646,6 +646,13 @@
     ],
     "wordplay": {
      "op": "deletion",
+     "indicators": [
+      {
+       "text": "after this",
+       "at": 23,
+       "note": "a word that comes after the answer is joined to it, so it is what gets taken away"
+      }
+     ],
      "parts": [
       {
        "op": "homophone",
@@ -653,31 +660,35 @@
        "indicators": [
         {
          "text": "gets reported as",
-         "note": "reported means said out loud, so the combination is heard rather than spelt"
+         "at": 34,
+         "note": "something reported is passed on by voice, so the spoken sound counts, not the spelling"
         }
        ],
        "parts": [
         {
          "words": "prank",
+         "at": 51,
          "gives": "ESCAPADE",
-         "note": "an escapade is a prank; said aloud it can be heard as two words, the second being paid"
+         "note": "an escapade is a wild adventure or prank"
         }
        ]
       },
       {
        "words": "paid",
-       "note": "taken as written, and removed"
+       "at": 18,
+       "gives": "PAID",
+       "note": "taken as written"
       }
      ]
     },
     "explanation": {
-     "surface": "Money is paid into a bank deposit, which turns out to be a joke.",
-     "walkthrough": "The clue says that putting 'paid' after this word sounds like a prank: ESKER + PAID sounds like ESCAPADE.",
-     "definitionFit": "A long winding ridge of gravel and sand laid down by a glacial stream, so a sediment forming a bank."
+     "surface": "A banker's deposit, a payment, and a practical joke.",
+     "walkthrough": "Spoken aloud, ESCAPADE splits as the answer followed by 'paid'; 'after this' tells you to take PAID away.",
+     "definitionFit": "An esker is a long ridge of gravel deposited by a meltwater stream under a glacier, so it is a bank of sediment."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
+     "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bank"
     }
@@ -709,56 +720,44 @@
       {
        "text": "never has",
        "at": 28,
-       "note": "never having something means it is taken out wherever it appears, here from both words"
+       "note": "if something never has a letter, every copy of it is removed"
       }
      ],
      "parts": [
       {
        "op": "charade",
-       "indicators": [
-        {
-         "text": "beside",
-         "at": 15,
-         "note": "beside puts the swarm word next to the fastening word"
-        }
-       ],
        "parts": [
         {
          "words": "fastening",
          "at": 5,
          "gives": "CLASP",
-         "note": "a clasp is a fastening"
+         "note": "a clasp is a fastening on a bag or necklace"
         },
         {
          "words": "swarm",
          "at": 22,
          "gives": "NEST",
-         "note": "a nest of insects can be a swarm"
+         "note": "a nest of insects is a swarm"
         }
        ]
       },
       {
-       "op": "repeat",
-       "parts": [
-        {
-         "words": "succeeded",
-         "at": 38,
-         "gives": "S",
-         "note": "S is the genealogical abbreviation for succeeded"
-        }
-       ]
+       "words": "succeeded",
+       "at": 38,
+       "gives": "SS",
+       "note": "S is the abbreviation for succeeded in genealogies"
       }
      ]
     },
     "explanation": {
-     "surface": "A trap with a fastener next to a swarm of bees that never worked.",
-     "walkthrough": "Both S's go: CLASP loses one to give CLAP, NEST the other to give NET.",
-     "definitionFit": "A bird-catcher's net that is sprung shut by pulling a cord, a type of fowling snare."
+     "surface": "A trap clipped beside a swarm of bees has never worked.",
+     "walkthrough": "'never has' strips every S from CLASP and NEST, so both are removed, leaving CLAP and NET.",
+     "definitionFit": "A clapnet is a fowler's net that closes suddenly when a cord is pulled, used to catch birds."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "succeeded"
+     "misdirectedWord": "swarm"
     }
    }
   },

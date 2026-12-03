@@ -1425,47 +1425,51 @@
      "parts": [
       {
        "words": "about",
+       "at": 23,
        "gives": "C",
-       "note": "C = circa, about"
+       "note": "C is short for circa, meaning about"
       },
       {
        "words": "mad character",
+       "at": 51,
        "gives": "HATTER",
-       "note": "the Mad Hatter of Alice in Wonderland"
+       "note": "the Mad Hatter is the character in Alice in Wonderland"
       },
       {
        "words": "in",
-       "note": "in as written"
+       "at": 65,
+       "gives": "IN",
+       "note": "taken as written"
       },
       {
        "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 48,
+         "note": "one piece put in another sits inside it"
+        }
+       ],
        "parts": [
         {
          "words": "spectacles",
+         "at": 68,
          "gives": "GLASSES",
-         "note": "spectacles are glasses"
+         "note": "glasses are spectacles"
         },
         {
          "op": "first",
-         "unchecked": true,
-         "gives": "C",
          "indicators": [
           {
-           "text": "origin",
-           "note": "the origin of something is where it begins, so the first letter of conflict"
-          },
-          {
-           "text": "in",
-           "note": "this first 'in' puts the conflict's letter inside the spectacles"
+           "text": "origin of",
+           "at": 29,
+           "note": "the origin of a word is where it starts, its first letter"
           }
          ],
          "parts": [
           {
-           "unchecked": true,
-           "words": "origin of conflict",
-           "gives": "C",
-           "select": "first",
-           "note": "first letter of Conflict, put inside GLASSES"
+           "words": "conflict",
+           "at": 39
           }
          ]
         }
@@ -1474,14 +1478,14 @@
      ]
     },
     "explanation": {
-     "surface": "Opinionated people discussing how a conflict started while a madman wears glasses.",
-     "walkthrough": "'about' looks like it links the definition to its subject, but it gives C; the second 'in' is literal and the first places the conflict's C.",
-     "definitionFit": "A mildly mocking British term for educated people who love to air their opinions on current affairs."
+     "surface": "Commentators on the outbreak of war compared to a crazy man in glasses.",
+     "walkthrough": "The first 'in' is the container signal and the second is taken as written. The Mad Hatter is the tea-party host in Alice in Wonderland.",
+     "definitionFit": "The chattering classes are educated people who like to discuss politics and culture and air their views."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
-     "misdirectedWord": "about"
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mad"
     }
    }
   },

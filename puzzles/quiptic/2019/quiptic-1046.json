@@ -1051,6 +1051,7 @@
      "parts": [
       {
        "words": "Fake",
+       "at": 0,
        "gives": "FORGE",
        "note": "to forge is to fake"
       },
@@ -1059,47 +1060,51 @@
        "indicators": [
         {
          "text": "in",
-         "note": "in places one piece inside another, here inside the frame"
+         "at": 25,
+         "note": "one piece set in another sits inside it"
         }
        ],
        "parts": [
         {
          "op": "outer",
+         "indicators": [
+          {
+           "text": "frame",
+           "at": 38,
+           "note": "the frame of a word is its outside, its first and last letters"
+          }
+         ],
          "parts": [
           {
            "words": "tasteless",
-           "note": "the frame of tasteless is its first and last letter"
+           "at": 28
           }
          ]
         },
         {
-         "op": "container",
+         "op": "substitution",
          "indicators": [
           {
-           "text": "frame",
-           "note": "a frame surrounds a picture, so the outer letters of tasteless go around the rest"
+           "text": "returned",
+           "at": 16,
+           "note": "returned means sent back, so the letters are turned round where they stand"
           }
          ],
          "parts": [
           {
            "words": "Monet",
-           "gives": "MT",
-           "note": "the painter's name once the run of letters spelling one is lifted out"
+           "at": 5,
+           "gives": "MONET",
+           "note": "taken as written"
           },
           {
-           "op": "reversal",
-           "indicators": [
-            {
-             "text": "returned",
-             "note": "returned means sent back, so the word one is read backwards inside the painter's name"
-            }
-           ],
-           "parts": [
-            {
-             "words": "one",
-             "note": "the word one, found within Monet"
-            }
-           ]
+           "words": "one",
+           "at": 12,
+           "gives": "ONE",
+           "note": "taken as written"
+          },
+          {
+           "gives": "ENO"
           }
          ]
         }
@@ -1108,14 +1113,14 @@
      ]
     },
     "explanation": {
-     "surface": "A forged Monet, sent back in a gaudy frame, shows a vase of flowers.",
-     "walkthrough": "'Returned' looks as if it applies to the whole painting, but only the one inside the painter's name turns round.",
-     "definitionFit": "Forget-me-nots are small plants with tiny blue blooms, a familiar type of garden flower."
+     "surface": "A forged Monet with a little vanity, in a gaudy frame, displaying flowers.",
+     "walkthrough": "'Fake' could be an anagram signal for Monet, but it supplies a verb for forging. The word 'one' sits inside the painter's name and is turned round in place.",
+     "definitionFit": "Forget-me-nots are small plants with bright blue flowers."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "frame"
+     "misdirectedWord": "Monet"
     }
    }
   },

@@ -490,30 +490,52 @@
      "op": "deletion",
      "indicators": [
       {
-       "text": "removing all traces of",
-       "note": "every letter standing for the named word is to be taken out, not just one"
+       "text": "removing",
+       "at": 8,
+       "note": "removing letters takes them out of a word"
       }
      ],
      "parts": [
       {
        "words": "sewage outflow",
+       "at": 41,
        "gives": "EFFLUENT",
-       "note": "effluent is discharged sewage"
+       "note": "effluent is liquid waste or sewage flowing out"
       },
       {
-       "gives": "F"
-      },
-      {
-       "words": "faeces",
-       "gives": "F",
-       "note": "the first letter, a trace of the word"
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "all",
+         "at": 17,
+         "note": "all means every one, so the letter is taken as many times as it appears"
+        }
+       ],
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "traces of",
+           "at": 21,
+           "note": "a trace of a word is just its first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "faeces",
+           "at": 31
+          }
+         ]
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A cleaning fluid that removes every bit of muck from sewage discharge.",
-     "walkthrough": "Both Fs go, which is why the clue says all traces.",
-     "definitionFit": "In chemistry an eluent is the liquid solvent used to wash substances through a chromatography column."
+     "surface": "A cleaning fluid that removes faeces from sewage outflow.",
+     "walkthrough": "'traces of' gives F; 'all' takes it twice, and 'removing' drops both Fs from EFFLUENT.",
+     "definitionFit": "In chromatography an eluent is the solvent used to wash substances through the column."
     },
     "features": {
      "answerInScene": true,
