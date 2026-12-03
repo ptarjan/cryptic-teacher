@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,7 +32,31 @@
    "clue": {
     "text": "Historic criminal conveyance, perhaps Maria's sister (two words)."
    },
-   "solution": "BLACKBESS"
+   "solution": "BLACKBESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Historic criminal conveyance",
+      "at": 0,
+      "meaning": "the highwayman Dick Turpin's legendary mare, which carried a criminal"
+     },
+     {
+      "text": "perhaps Maria's sister",
+      "at": 30,
+      "meaning": "a Black Maria is a police van, so a horse bearing the same colour word is cast as her sister"
+     }
+    ],
+    "explanation": {
+     "surface": "A history quiz question about a famous outlaw's transport and a family relationship.",
+     "walkthrough": "Dick Turpin was an 18th-century English highwayman; a Black Maria is the British slang name for a police van taking prisoners away.",
+     "definitionFit": "Both senses point to a famous mare: the outlaw's mount, and a namesake partner for the police van."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,7 +70,11 @@
     "text": "A backer loses a",
     "enumeration": "5"
    },
-   "solution": "BAKER"
+   "solution": "BAKER",
+   "annotationWithheld": {
+    "why": "Clue held as 'A backer loses a (5)': the letter BACKER loses is cut off, and no defining word is held, so the parse cannot be completed.",
+    "clue": "A backer loses a"
+   }
   },
   {
    "number": 2,
@@ -56,7 +87,36 @@
    "clue": {
     "text": "It's a crime, and often a case of \"cherchez la femme.\""
    },
-   "solution": "ABDUCTION"
+   "solution": "ABDUCTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a crime, and often a case of \"cherchez la femme.\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's a crime, and often a case of \"cherchez la femme.\"",
+       "at": 0,
+       "note": "the French phrase means look for the woman; here the crime literally involves a woman being carried off, so one looks for her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective's maxim that a woman lies behind every crime.",
+     "walkthrough": "'Cherchez la femme' is usually a cynical hint that a woman is the motive; the crime here is one where a woman is the victim who has been taken.",
+     "definitionFit": "Kidnapping someone by force or deception is a criminal offence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cherchez"
+    }
+   }
   },
   {
    "number": 3,
@@ -69,7 +129,33 @@
    "clue": {
     "text": "A snare to catch elephants."
    },
-   "solution": "KHEDA"
+   "solution": "KHEDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A snare to catch elephants.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A snare to catch elephants.",
+       "at": 0,
+       "note": "a plain description of the stockade enclosure used in India for trapping wild elephants"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A straightforward description of a hunting trap for big game.",
+     "definitionFit": "An Indian word for the stockade enclosure into which wild elephants are driven and captured."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -82,7 +168,37 @@
    "clue": {
     "text": "N. writes his name."
    },
-   "solution": "ENSIGNS"
+   "solution": "ENSIGNS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "N",
+       "at": 0,
+       "gives": "EN",
+       "note": "the letter N is spelt out as a word, en"
+      },
+      {
+       "words": "writes his name",
+       "at": 3,
+       "gives": "SIGNS",
+       "note": "to write one's name is to sign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A terse note that someone called N puts his signature down.",
+     "walkthrough": "There is no separate definition: the whole clue is wordplay, with the spelt-out letter followed by the verb for signing.",
+     "definitionFit": "Naval flags or junior army officers who carried the colours."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "N"
+    }
+   }
   },
   {
    "number": 5,
@@ -95,7 +211,64 @@
    "clue": {
     "text": "This Southern European makes love in almost all directions."
    },
-   "solution": "SLOVENE"
+   "solution": "SLOVENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Southern European",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 37,
+         "note": "almost all means nearly the whole thing, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all directions",
+         "at": 44,
+         "gives": "SNEW",
+         "note": "the four compass points, south, north, east and west, as S, N, E and W"
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 29,
+       "gives": "LOVE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A southern European man who flirts wherever he goes.",
+     "walkthrough": "'This Southern European' is the definition; 'makes' is only a link joining it to the wordplay, not part of any piece.",
+     "definitionFit": "A native of Slovenia, a country in southern Europe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
+   }
   },
   {
    "number": 6,
@@ -108,7 +281,32 @@
    "clue": {
     "text": "Our ancestor is right in the square."
    },
-   "solution": "ANGLE"
+   "solution": "ANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Our ancestor",
+      "at": 0,
+      "meaning": "the English descend in part from a Germanic tribe that settled in Britain"
+     },
+     {
+      "text": "is right in the square",
+      "at": 13,
+      "meaning": "each corner of a square is a right one, measured at ninety degrees"
+     }
+    ],
+    "explanation": {
+     "surface": "A remark that one's forebear sits correctly in the town square.",
+     "walkthrough": "The second definition reads 'right' as in a right angle: every corner of a square is one.",
+     "definitionFit": "A member of the Germanic tribe that gave England its name; also the figure formed where two lines meet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "square"
+    }
+   }
   },
   {
    "number": 6,
@@ -121,7 +319,35 @@
    "clue": {
     "text": "Over-sea level measurements."
    },
-   "solution": "ALTITUDES"
+   "solution": "ALTITUDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Over-sea level measurements.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Over-sea level measurements.",
+       "at": 0,
+       "note": "read as heights measured above the level of the sea, not readings taken overseas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Readings taken at sea level abroad.",
+     "walkthrough": "'Over-sea' tempts one to read overseas; it means above sea level.",
+     "definitionFit": "Heights are reckoned as distances above mean sea level."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Over-sea"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +360,40 @@
    "clue": {
     "text": "My rig is dishevelled and dirty."
    },
-   "solution": "GRIMY"
+   "solution": "GRIMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dirty",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is dishevelled",
+       "at": 7,
+       "note": "dishevelled means untidy and disordered, so these letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "My rig",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits their outfit is messy and filthy.",
+     "definitionFit": "Covered with grime, so soiled and unclean."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "rig"
+    }
+   }
   },
   {
    "number": 8,
@@ -147,7 +406,33 @@
    "clue": {
     "text": "Weakened."
    },
-   "solution": "ENFEEBLED"
+   "solution": "ENFEEBLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weakened.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Weakened.",
+       "at": 0,
+       "note": "a plain definition meaning made feeble or deprived of strength"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single word describing loss of strength.",
+     "definitionFit": "Synonym: made feeble, sapped of strength."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -160,7 +445,35 @@
    "clue": {
     "text": "This is written in black-edged notepaper."
    },
-   "solution": "KEDGE"
+   "solution": "KEDGE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "This is written in",
+       "at": 0,
+       "note": "the letters sit written within the following words, so they are found inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "black-edged notepaper",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A description of mourning stationery with a black border.",
+     "walkthrough": "There is no separate definition; the hidden word is a small anchor used to warp a ship along.",
+     "definitionFit": "A small anchor used for moving a vessel by hauling on its line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -173,7 +486,33 @@
    "clue": {
     "text": "A street call to check wrong-doers (two words)."
    },
-   "solution": "STOPTHIEF"
+   "solution": "STOPTHIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A street call to check wrong-doers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A street call to check wrong-doers",
+       "at": 0,
+       "note": "the shout raised in the street when a pickpocket runs off, asking passers-by to halt the culprit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cry raised by a passer-by to catch criminals.",
+     "definitionFit": "The traditional shout to halt a fleeing robber."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -186,7 +525,43 @@
    "clue": {
     "text": "This figure sounds like confusion on a lost ship."
    },
-   "solution": "RECTANGLE"
+   "solution": "RECTANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RECTANGLE",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 12,
+       "note": "the words are taken as they are heard, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "confusion on a lost ship",
+       "at": 24,
+       "gives": "WRECKTANGLE",
+       "note": "a lost ship is a wreck, and confusion is a tangle; one follows the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geometry puzzle that compares a shape's name to chaos aboard a sunken vessel.",
+     "definitionFit": "A four-sided shape with four right angles is a geometric figure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -199,7 +574,45 @@
    "clue": {
     "text": "Plant named by innkeepers."
    },
-   "solution": "THYME"
+   "solution": "THYME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "THYME",
+     "indicators": [
+      {
+       "text": "named",
+       "at": 6,
+       "note": "named here means called out, so what is spoken is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "innkeepers",
+       "at": 15,
+       "gives": "TIME",
+       "note": "British publicans call out the word for the hour when the bar closes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A herb whose name is given by publicans.",
+     "walkthrough": "British innkeepers shout 'Time!' at closing; that call sounds like the herb.",
+     "definitionFit": "A fragrant herb used in cooking is a garden plant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "named"
+    }
+   }
   },
   {
    "number": 13,
@@ -212,7 +625,34 @@
    "clue": {
     "text": "A sale room warning."
    },
-   "solution": "GOING"
+   "solution": "GOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sale room warning.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sale room warning.",
+       "at": 0,
+       "note": "an auctioneer's call before the hammer falls, telling bidders the lot is about to be sold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cry an auctioneer gives to hurry the bidding.",
+     "walkthrough": "Auctioneers call 'going, going, gone' before the hammer falls.",
+     "definitionFit": "The auctioneer's word announcing that the lot is about to be knocked down."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -225,7 +665,35 @@
    "clue": {
     "text": "The best security."
    },
-   "solution": "GILTEDGED"
+   "solution": "GILTEDGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The best security.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The best security.",
+       "at": 0,
+       "note": "security in the financial sense, a stock or bond regarded as safest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A claim about the safest protection.",
+     "walkthrough": "'Security' suggests locks and guards, but it is the financial sense: government stocks considered safest.",
+     "definitionFit": "Describes top-grade government stocks, regarded as the safest investments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "security"
+    }
+   }
   },
   {
    "number": 14,
@@ -238,7 +706,43 @@
    "clue": {
     "text": "Weed which suggests disposal to the 17."
    },
-   "solution": "GROUNDSEL"
+   "solution": "GROUNDSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GROUNDSEL",
+     "indicators": [
+      {
+       "text": "suggests",
+       "at": 11,
+       "note": "the words call to mind a phrase that is heard, not spelt, the same way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disposal to the 17",
+       "at": 20,
+       "gives": "GROUNDSELL",
+       "note": "17 across is one who holds land, and to dispose of land to such a person is to sell ground to him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garden weed whose name hints at a property sale.",
+     "definitionFit": "A common yellow-flowered plant of the daisy family, unwanted in gardens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -251,7 +755,42 @@
    "clue": {
     "text": "Flower wishing you good 13 across."
    },
-   "solution": "SPEEDWELL"
+   "solution": "SPEEDWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "13 across",
+       "at": 24,
+       "gives": "SPEED",
+       "note": "the answer to 13 across, used as a noun for progress, means rate of progress or pace"
+      },
+      {
+       "words": "good",
+       "at": 19,
+       "gives": "WELL",
+       "note": "good, as an adverb, can be put as well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blossom whose name is a wish for a safe journey.",
+     "walkthrough": "The phrase wishes a traveller good progress; it is also a small blue wild flower.",
+     "definitionFit": "A low plant with small blue blooms, also called veronica."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -264,7 +803,36 @@
    "clue": {
     "text": "Capital fellows, so to speak, in business."
    },
-   "solution": "EMPLOYEES"
+   "solution": "EMPLOYEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital fellows, so to speak, in business.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Capital fellows, so to speak, in business.",
+       "at": 0,
+       "note": "capital is read as the money that hires people, so the fellows are those working for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark praising splendid chaps in trade.",
+     "walkthrough": "'Capital fellows' looks like old slang for fine chaps; it means people employed by capital.",
+     "definitionFit": "Workers hired by a firm are its staff."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Capital"
+    }
+   }
   },
   {
    "number": 17,
@@ -277,7 +845,35 @@
    "clue": {
     "text": "He has undoubtedly gained ground."
    },
-   "solution": "LANDOWNER"
+   "solution": "LANDOWNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has undoubtedly gained ground.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has undoubtedly gained ground.",
+       "at": 0,
+       "note": "gaining ground usually means making progress; here it is taken literally as acquiring land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Praise for a man who is making progress.",
+     "definitionFit": "Someone who owns property in the form of estates or fields."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ground"
+    }
+   }
   },
   {
    "number": 18,
@@ -290,7 +886,53 @@
    "clue": {
     "text": "Pull a snare up for a skinflint."
    },
-   "solution": "NIGGARD"
+   "solution": "NIGGARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "skinflint",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 13,
+       "note": "in a down clue, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Pull",
+         "at": 0,
+         "gives": "DRAG",
+         "note": "to pull is to drag"
+        },
+        {
+         "words": "a snare",
+         "at": 5,
+         "gives": "GIN",
+         "note": "a gin is a trap for catching game"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions to raise a trap for a miser.",
+     "walkthrough": "'up' turns DRAGGIN round to give the answer.",
+     "definitionFit": "A mean, stingy person is a miser."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -303,7 +945,29 @@
    "clue": {
     "text": "Publishers' clients or employees."
    },
-   "solution": "READERS"
+   "solution": "READERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Publishers' clients",
+      "at": 0,
+      "meaning": "people who buy and read books are the customers publishers serve"
+     },
+     {
+      "text": "employees",
+      "at": 23,
+      "meaning": "publishers also employ staff to assess manuscripts and correct proofs"
+     }
+    ],
+    "explanation": {
+     "surface": "A note about those whom publishing houses serve or employ.",
+     "definitionFit": "Both the book-buying public and the publisher's manuscript assessors bear the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -316,7 +980,11 @@
    "clue": {
     "text": "It is sad about the pious 'in school."
    },
-   "solution": "SAPID"
+   "solution": "SAPID",
+   "annotationWithheld": {
+    "why": "Clue held as \"It is sad about the pious 'in school.\": SAD around PI (school slang for pious) gives SAPID, but no word defines the answer (tasty), so the clue as held lacks its definition.",
+    "clue": "It is sad about the pious 'in school."
+   }
   },
   {
    "number": 21,
@@ -329,7 +997,34 @@
    "clue": {
     "text": "Famous importer of antiques."
    },
-   "solution": "ELGIN"
+   "solution": "ELGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous importer of antiques.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Famous importer of antiques.",
+       "at": 0,
+       "note": "refers to the British earl who brought marble sculptures from the Parthenon to London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notable dealer who brought old treasures into the country.",
+     "walkthrough": "The 7th Earl removed sculptures from the Parthenon in Athens; they are in the British Museum.",
+     "definitionFit": "The earl whose name is attached to the Parthenon marbles he shipped to Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -342,7 +1037,30 @@
    "clue": {
     "text": "Scrape like Nebuchadnezzar."
    },
-   "solution": "GRAZE"
+   "solution": "GRAZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scrape",
+      "at": 0,
+      "meaning": "a scrape is a minor skin abrasion"
+     },
+     {
+      "text": "like Nebuchadnezzar",
+      "at": 7,
+      "meaning": "in the Book of Daniel the Babylonian king was driven out and ate grass like cattle"
+     }
+    ],
+    "explanation": {
+     "surface": "A biblical comparison involving a scratch.",
+     "definitionFit": "A light abrasion of the skin; also to feed on grass, as the king did in exile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -355,7 +1073,43 @@
    "clue": {
     "text": "Pompous, and sounds rather as though a fine gentleman is in debt."
    },
-   "solution": "GRANDIOSE"
+   "solution": "GRANDIOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pompous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GRANDIOSE",
+     "indicators": [
+      {
+       "text": "sounds rather as though",
+       "at": 13,
+       "note": "the phrase is heard rather than spelt, giving a near match"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fine gentleman is in debt",
+       "at": 37,
+       "gives": "GRANDEEOWES",
+       "note": "a fine gentleman is a grandee, and one in debt owes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark that a pompous person's manner hints at an indebted aristocrat.",
+     "definitionFit": "Showy and overblown in manner or style."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 24,
@@ -368,7 +1122,36 @@
    "clue": {
     "text": "Not, surely, the hum of industry."
    },
-   "solution": "DRONE"
+   "solution": "DRONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not, surely, the hum of industry.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not, surely, the hum of industry.",
+       "at": 0,
+       "note": "a low hum is one sense, and the lazy male bee that does no work is another; such a hum hardly signals industry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doubtful remark about the noise of a busy factory.",
+     "walkthrough": "The male bee does no work, so its hum is anything but the sound of industry.",
+     "definitionFit": "A continuous low humming sound, also the idle male honeybee."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "industry"
+    }
+   }
   },
   {
    "number": 25,
@@ -381,7 +1164,11 @@
    "clue": {
     "text": "I shall obtain the local history from the next old man I see (hidden)."
    },
-   "solution": "EXTOL"
+   "solution": "EXTOL",
+   "annotationWithheld": {
+    "why": "Clue held as 'I shall obtain the local history from the next old man I see (hidden).': the run is hidden in 'next old', but no word defines the answer (praise), so 'obtain' looks garbled and the definition is missing.",
+    "clue": "I shall obtain the local history from the next old man I see (hidden)."
+   }
   },
   {
    "number": 26,
@@ -394,7 +1181,36 @@
    "clue": {
     "text": "A mirror. Look out!"
    },
-   "solution": "GLASSWARE"
+   "solution": "GLASSWARE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A mirror",
+       "at": 0,
+       "gives": "GLASS",
+       "note": "a looking-glass, or simply a glass, is a mirror"
+      },
+      {
+       "words": "Look out",
+       "at": 10,
+       "gives": "WARE",
+       "note": "ware is an old warning cry meaning beware or look out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning shout about a mirror.",
+     "walkthrough": "No separate definition: the two pieces together make the word for glass articles. 'Ware!' is the hunting cry meaning beware.",
+     "definitionFit": "Articles made of glass, such as tumblers and vases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -407,7 +1223,35 @@
    "clue": {
     "text": "Put in some overtime here."
    },
-   "solution": "OVERT"
+   "solution": "OVERT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Put in some",
+       "at": 0,
+       "note": "the letters are put inside some of the words that follow, so they lie within them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "overtime here",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A request to work extra hours.",
+     "walkthrough": "No separate definition; the hidden word means open and not concealed.",
+     "definitionFit": "Done openly, in plain view, not secretly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -420,7 +1264,11 @@
    "clue": {
     "text": "Start rightly with a penny."
    },
-   "solution": "DWELL"
+   "solution": "DWELL",
+   "annotationWithheld": {
+    "why": "Clue held as 'Start rightly with a penny.': D (penny) + WELL (rightly) gives the letters, but 'Start' cannot define the answer (linger, stay), so the definition word is misread or garbled.",
+    "clue": "Start rightly with a penny."
+   }
   },
   {
    "number": 29,
@@ -433,7 +1281,39 @@
    "clue": {
     "text": "Pride, lass (anag.)."
    },
-   "solution": "DISPERSAL"
+   "solution": "DISPERSAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is the abbreviation for anagram, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pride",
+       "at": 0
+      },
+      {
+       "words": "lass",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bare instruction to rearrange the given words.",
+     "walkthrough": "No separate definition: the clue gives only the fodder and the abbreviation for anagram.",
+     "definitionFit": "Scattering or distribution of things over a wide area."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
