@@ -63,7 +63,7 @@ def _fodder_spans(clue, fodder, blocks):
     return spans
 
 
-def check_indicator_adjacency(tag, ann, clue, errors, warnings):
+def check_indicator_adjacency(tag, ann, clue, errors, warnings, authored=True):
     """An anagram indicator has to be next to the fodder it operates on.
 
     `ground` cannot reach back over `lives on the` to shuffle `The oyster`. Only
@@ -91,10 +91,11 @@ def check_indicator_adjacency(tag, ann, clue, errors, warnings):
     if not inds:
         return
     if not spans:
-        warnings.append(
-            f"{tag}: cannot locate the anagram fodder in the clue text, so adjacency is "
-            f"unchecked — normal when letters are deleted to build the fodder, but in a "
-            f"clue we wrote, check by eye that the indicator touches it")
+        if authored:     # a published clue's unlocatable fodder (287 of 10,201) is not ours to check by eye
+            warnings.append(
+                f"{tag}: cannot locate the anagram fodder in the clue text, so adjacency is "
+                f"unchecked — normal when letters are deleted to build the fodder, but in a "
+                f"clue we wrote, check by eye that the indicator touches it")
         return
     allowed = set(link_vocabulary())
     for src in definitions.texts(ann):

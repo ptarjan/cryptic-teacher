@@ -290,4 +290,68 @@ for r in rows:
         bad.append(r["id"])
 check(f"every 'wordplayOnly outside era' row ({len(rows)}) is a puzzle whose profile refuses the flag", rows and not bad)
 
+# Step 4 (docs 4.7): the authored-only gates reach published puzzles ----------------------------
+check("link.vocabulary is a warning for Times, an error elsewhere (and for authored)",
+      times("1990-01-01").level("link.vocabulary") == "warn" and times(None).level("link.vocabulary") == "warn"
+      and S.of({"id": "azed-1"}).level("link.vocabulary") == "error" and S.of({"id": "authored-1"}).level("link.vocabulary") == "error")
+check("no source relaxes indicator.adjacent or indicator.outsideFodder",
+      all(S.of({"id": f"{s}-1", "date": "2000-01-01", "preamble": "x"}).level(r) == "error"
+          for s in ("times", "azed", "genius", "listener", "mephisto", "cryptic", "telegraph") for r in ("indicator.adjacent", "indicator.outsideFodder")))
+
+
+def gate_run(pid, rule_fn, queued_reason=None, links=None):
+    """errors and warnings a published or authored puzzle files when `rule_fn` (a stubbed check) fails."""
+    ann = {"type": "anagram", "answer": "X", "blocks": [{"x": 1}]}
+    if links:
+        ann["linkWords"] = links
+    puzzle = {"id": pid, "series": pid.split("-")[0], "date": "2005-01-01", "entries": [{"number": 1, "direction": "across",
+              "clue": {"text": "Foo bar"}, "solution": "XX", "annotation": ann}]}
+    import shape_queue as sq
+    real_rows, real_fn = sq.rows, getattr(V, rule_fn, None)
+    sq.rows = lambda: [{"id": f"{pid}#1a", "reason": queued_reason}] if queued_reason else []
+    if rule_fn != "check_link_words_are_equivalences":
+        setattr(V, rule_fn, lambda tag, ann, clue, errors, *a: errors.append(f"{tag}: STUB {rule_fn}"))
+    try:
+        errs, warns = V._validate_puzzle(puzzle, schema=False)[1:3]
+    finally:
+        sq.rows = real_rows
+        setattr(V, rule_fn, real_fn)
+    return [m for m in errs if "STUB" in m or "not a link word" in m], [m for m in warns if "STUB" in m or "not a link word" in m]
+
+
+for rule, chk in (("indicator.adjacent", "check_indicator_adjacency"), ("indicator.outsideFodder", "check_indicator_outside_fodder")):
+    e, w = gate_run("times-7", chk)
+    check(f"{rule}: a published Times clue that fails is an error", len(e) == 1 and not w)
+    e, w = gate_run("azed-7", chk)
+    check(f"{rule}: a published Azed clue that fails is an error", len(e) == 1 and not w)
+    e, w = gate_run("times-7", chk, queued_reason=rule)
+    check(f"{rule}: a queued published clue is a warning", not e and len(w) == 1)
+    e, w = gate_run("times-7", chk, queued_reason="indicator.other")
+    check(f"{rule}: a clue queued for another reason is still an error", len(e) == 1)
+    e, w = gate_run("authored-7", chk, queued_reason=rule)
+    check(f"{rule}: an authored clue is never excused by the queue", len(e) == 1 and not w)
+
+e, w = gate_run("times-7", "check_link_words_are_equivalences", links=["lives on"])
+check("link.vocabulary: a published Times clue gets a warning", not e and len(w) == 1)
+e, w = gate_run("azed-7", "check_link_words_are_equivalences", links=["lives on"])
+check("link.vocabulary: a published Azed clue is not checked", not e and not w)
+e, w = gate_run("authored-7", "check_link_words_are_equivalences", links=["lives on"])
+check("link.vocabulary: an authored clue still errors", len(e) == 1 and not w)
+
+
+def under_authored_if(fn_name):
+    """True when the emit call of `fn_name` sits inside an `if authored:` block of _validate_puzzle."""
+    for node in ast.walk(fn):
+        if isinstance(node, ast.If) and isinstance(node.test, ast.Name) and node.test.id == "authored":
+            for sub in ast.walk(node):
+                if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name) and sub.func.id == "emit" and len(sub.args) > 4 \
+                        and isinstance(sub.args[4], ast.Name) and sub.args[4].id == fn_name:
+                    return True
+    return False
+
+
+check("reversalDirection stays authored-only (25 of 2,087 published reversals fail it)", under_authored_if("check_reversal_direction"))
+check("adjacency and outsideFodder are no longer under `if authored`",
+      not under_authored_if("check_indicator_adjacency") and not under_authored_if("check_indicator_outside_fodder"))
+
 raise SystemExit(1 if fails else 0)

@@ -30,12 +30,15 @@ And checks that apply only to puzzles we WROTE (see is_authored):
     definition, wordplay or joinery, never surface padding (check_two_pieces)
   - the walkthrough stays inside MAX_WALKTHROUGH_WORDS when the blocks already
     spell the answer out (check_walkthrough_budget)
-  - every linkWord stands in for an equals sign (check_link_words_are_equivalences)
+  - every linkWord stands in for an equals sign (check_link_words_are_equivalences;
+    published Times puzzles get it as a warning, docs/STYLE_PROFILES.md 4.7)
   - and does not secretly order the wordplay (check_link_word_is_not_an_order)
-  - an anagram indicator touches its fodder (check_indicator_adjacency)
-  - and is not made of the fodder's own letters (check_indicator_outside_fodder)
   - no indicator runs across a definition's edge (check_indicator_does_not_straddle_a_definition)
   - a reversal indicator points the way the entry runs (check_reversal_direction)
+
+And, on published puzzles too (an error; a stored hit queued in shape_reannotate.json is a warning):
+  - an anagram indicator touches its fodder (check_indicator_adjacency)
+  - and is not made of the fodder's own letters (check_indicator_outside_fodder)
 
 And checks that need the whole puzzle in hand:
   - at most MAX_CRYPTIC_DEFINITIONS clues typed cryptic_definition
@@ -520,6 +523,17 @@ def queued_for(pid, tag, why):
     return any(r.get("id") == want and why in str(r.get("reason", "")) for r in shape_queue.rows())
 
 
+def _file_queued(msgs, errors, warnings, pid, tag, why):
+    """File a published clue's findings: a warning when the redo list holds the clue under `why`, else an error."""
+    for m in msgs:
+        (warnings if queued_for(pid, tag, why) else errors).append(m)
+
+
+def series_of(puzzle):
+    """The series a puzzle file names, or its id's."""
+    return puzzle.get("series") or style_profile.series_of_id(puzzle.get("id"))
+
+
 def queued_outside_era(pid, tag, flag):
     """queued_for the reason a refused flag is queued under (FLAG_REFUSAL_REASON)."""
     return queued_for(pid, tag, FLAG_REFUSAL_REASON.get(flag, f"{flag} outside era"))
@@ -761,10 +775,24 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             emit(style, "authored.surface", errors, warnings, check_authored_surface, tag, ann, clue, errors)
             emit(style, "authored.twoPieces", errors, warnings, check_two_pieces, tag, ann, errors)
             emit(style, "explanation.walkthrough", errors, warnings, check_walkthrough_budget, tag, ann, warnings)
-            emit(style, "link.vocabulary", errors, warnings, check_link_words_are_equivalences, tag, ann, errors)
-            emit(style, "indicator.adjacent", errors, warnings, check_indicator_adjacency, tag, ann, clue, errors, warnings)
-            emit(style, "indicator.outsideFodder", errors, warnings, check_indicator_outside_fodder, tag, ann, clue, errors)
+            # reversalDirection stays authored-only: 25 of 2,087 published reversals fail it, readings the
+            # setters' own wording allows (docs/STYLE_PROFILES.md 4.7).
             emit(style, "indicator.reversalDirection", errors, warnings, check_reversal_direction, tag, ann, e["direction"], errors)
+        # Soundness gates that hold for published clues too (docs 4.7): an anagram indicator touches its fodder
+        # and is not made of the letters it shuffles. A stored hit is queued for a redo (shape_reannotate.json,
+        # reason = the rule id): a warning until the redo lands, so CI stays green.
+        gate = errors if authored else []
+        emit(style, "indicator.adjacent", gate, warnings, check_indicator_adjacency, tag, ann, clue, gate, warnings, authored)
+        if not authored:
+            _file_queued(gate, errors, warnings, puzzle.get("id"), tag, "indicator.adjacent")
+        gate = errors if authored else []
+        emit(style, "indicator.outsideFodder", gate, warnings, check_indicator_outside_fodder, tag, ann, clue, gate)
+        if not authored:
+            _file_queued(gate, errors, warnings, puzzle.get("id"), tag, "indicator.outsideFodder")
+        # A link word is an equals sign. Measured on published Times only (a warning there, docs 4.7); other
+        # published sources run no such check.
+        if authored or series_of(puzzle) == "times":
+            emit(style, "link.vocabulary", errors, warnings, check_link_words_are_equivalences, tag, ann, errors)
         walk = explanation(ann).get("walkthrough") or ""
         for h in walkthrough_hedges(walk, wc):
             errors.append(f"{tag}: walkthrough hedges with {h!r} — parse the chunk "
