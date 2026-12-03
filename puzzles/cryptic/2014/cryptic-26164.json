@@ -1553,8 +1553,9 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Oracle's source",
-      "at": 0
+      "text": "Oracle's",
+      "at": 0,
+      "note": "'source' is understood here too: the place that the oracle's words came from"
      }
     ],
     "wordplay": {
@@ -1563,7 +1564,7 @@
       {
        "text": "in",
        "at": 31,
-       "note": "in says the letter goes inside the city"
+       "note": "in puts one piece inside another"
       }
      ],
      "parts": [
@@ -1571,24 +1572,34 @@
        "words": "city",
        "at": 34,
        "gives": "DELHI",
-       "note": "Delhi is the Indian city"
+       "note": "Delhi is a city in India"
       },
       {
-       "words": "prophet's",
-       "at": 20,
-       "gives": "P",
-       "note": "the source, first letter, of prophet, with 'source' doing double duty"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "source",
+         "at": 9,
+         "note": "a source is where something begins, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prophet's",
+         "at": 20
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Where did the oracle, or a prophet, come from: a city?",
-     "walkthrough": "'source' does double duty: Delphi was where the oracle came from, and the source of 'prophet's' is P.",
-     "definitionFit": "The ancient Greek oracle of Apollo spoke at Delphi, its home."
+     "surface": "Someone wonders which town an oracle or a prophet came from.",
+     "walkthrough": "'source' is understood again after 'prophet's': the prophet's source is P, which 'in' puts inside the city.",
+     "definitionFit": "A place in ancient Greece: Apollo's priestess gave her prophecies there."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "source"
     }
    }

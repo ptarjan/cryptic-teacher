@@ -1291,52 +1291,64 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to store",
+       "at": 26,
+       "note": "to store is to keep inside, so one piece is held within another"
+      }
+     ],
      "parts": [
       {
-       "words": "Soldier",
-       "at": 0,
-       "gives": "PARA",
-       "note": "a para is a paratrooper, a soldier"
-      },
-      {
-       "words": "f-f-fuel",
-       "at": 35,
-       "gives": "FF",
-       "note": "the stammered f-f gives two Fs"
-      },
-      {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "lid off",
-         "at": 14,
-         "note": "taking the lid off removes the top letter of the word"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "words": "can",
-         "at": 22,
-         "gives": "TIN",
-         "note": "a can is a tin"
+         "words": "Soldier",
+         "at": 0,
+         "gives": "PARA",
+         "note": "a para is a paratrooper"
         },
         {
-         "gives": "T"
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "lifts lid off",
+           "at": 8,
+           "note": "the lid is the top, so in a down clue the opening letter is removed"
+          }
+         ],
+         "parts": [
+          {
+           "words": "can",
+           "at": 22,
+           "gives": "TIN",
+           "note": "a tin is a can"
+          },
+          {
+           "gives": "T"
+          }
+         ]
         }
        ]
+      },
+      {
+       "words": "f-f",
+       "at": 35,
+       "gives": "FF",
+       "note": "the stammered letters are used as written"
       }
      ]
     },
     "explanation": {
-     "surface": "A soldier prises the lid off a can to store stuttering fuel.",
-     "walkthrough": "The stammered 'f-f-' supplies FF.",
-     "definitionFit": "Paraffin is kerosene, burnt as a fuel in heaters and lamps."
+     "surface": "A nervous trooper opens a container to keep petrol in.",
+     "walkthrough": "'lifts lid off' leaves IN, and 'to store' puts the stammered letters inside. Only the end of 'f-f-fuel' is the definition.",
+     "definitionFit": "An example: the British name for kerosene, burned in lamps and heaters."
     },
     "features": {
-     "answerInScene": false,
+     "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "lifts"
+     "misdirectedWord": "f-f-fuel"
     }
    }
   },

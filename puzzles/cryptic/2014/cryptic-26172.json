@@ -772,83 +772,50 @@
      "indicators": [
       {
        "text": "returned",
-       "note": "what is returned goes back the way it came, so the string is read backwards"
+       "at": 34,
+       "note": "sent back the way it came, so the whole run is read backwards"
       }
      ],
      "parts": [
       {
-       "op": "charade",
+       "op": "first",
+       "indicators": [
+        {
+         "text": "halved",
+         "at": 23,
+         "note": "cut in two, so only the opening half of each word is kept"
+        }
+       ],
        "parts": [
         {
-         "op": "first",
-         "unchecked": true,
-         "gives": "TI",
-         "indicators": [
-          {
-           "text": "halved",
-           "note": "each word loses its back half, keeping only its first half"
-          }
-         ],
-         "parts": [
-          {
-           "unchecked": true,
-           "words": "Tiny",
-           "gives": "TI",
-           "select": "first",
-           "note": "the first half of TINY"
-          }
-         ]
+         "words": "Tiny",
+         "at": 0
         },
         {
-         "op": "first",
-         "unchecked": true,
-         "gives": "VA",
-         "parts": [
-          {
-           "unchecked": true,
-           "words": "vase",
-           "gives": "VA",
-           "select": "first",
-           "note": "the first half of VASE"
-          }
-         ]
+         "words": "vase",
+         "at": 5
         },
         {
-         "op": "first",
-         "unchecked": true,
-         "gives": "DIFF",
-         "parts": [
-          {
-           "unchecked": true,
-           "words": "differed",
-           "gives": "DIFF",
-           "select": "first",
-           "note": "the first half of DIFFERED"
-          }
-         ]
+         "words": "differed",
+         "at": 10
         },
         {
-         "op": "first",
-         "parts": [
-          {
-           "words": "as",
-           "note": "the first half of AS"
-          }
-         ]
+         "words": "as",
+         "at": 20
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A sworn account of how two little vases differed, one broken in half and given back.",
-     "walkthrough": "'As halved' looks like it describes the vase; 'halved' applies to all four words, and 'returned' then turns the whole string round.",
-     "definitionFit": "A definition by example: this is a written statement sworn on oath."
+     "surface": "Someone reports that a little vase was not the same once broken in two and sent back.",
+     "walkthrough": "'halved' applies to all four words before it, even the two-letter one, and 'returned' turns the whole run, not each piece alone.",
+     "definitionFit": "A legal example: this is a written declaration sworn on oath for use in court."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "as"
+     "misdirectedWord": "halved"
     }
    }
   },
