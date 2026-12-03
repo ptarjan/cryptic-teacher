@@ -410,19 +410,12 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "to start",
-       "at": 30,
-       "note": "the setter's piece comes at the beginning"
-      }
-     ],
      "parts": [
       {
        "words": "Setter's",
        "at": 0,
        "gives": "IM",
-       "note": "the setter is 'I', so setter's is I'm, I am"
+       "note": "the setter is the person speaking, so 'setter is' becomes I'm"
       },
       {
        "op": "deletion",
@@ -430,7 +423,7 @@
         {
          "text": "lacking",
          "at": 15,
-         "note": "missing a letter, so it is removed"
+         "note": "lacking means being without, so something is taken away"
         }
        ],
        "parts": [
@@ -438,26 +431,37 @@
          "words": "down",
          "at": 9,
          "gives": "BLUE",
-         "note": "feeling down is feeling blue"
+         "note": "down and blue both mean sad"
         },
         {
-         "words": "letter",
-         "at": 23,
-         "gives": "L",
-         "note": "L, as in a learner's letter plate, a common crossword sense"
+         "op": "first",
+         "indicators": [
+          {
+           "text": "to start",
+           "at": 30,
+           "note": "the start of a word is its first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "letter",
+           "at": 23
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "The compiler is feeling low and lacks a word to begin the grid.",
-     "definitionFit": "Synonym: to saturate or permeate something with a quality or feeling."
+     "surface": "The crossword compiler is miserable, with no letter to begin filling the grid.",
+     "walkthrough": "'to start' picks the opening letter of 'letter', and 'lacking' removes it from the word for 'down'.",
+     "definitionFit": "Both mean to saturate or permeate, as with a feeling or a quality."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "letter"
+     "misdirectedWord": "down"
     }
    }
   },
