@@ -2453,63 +2453,64 @@
        "indicators": [
         {
          "text": "injected",
-         "note": "injected says the drug is pushed in between the number and the chaps"
+         "at": 30,
+         "note": "injected means put in, so one piece is inserted among others"
         }
        ],
        "parts": [
         {
-         "words": "A number",
-         "gives": "TEN",
-         "note": "a number"
-        },
-        {
          "op": "charade",
          "parts": [
           {
-           "words": "drug",
-           "gives": "E",
-           "note": "ecstasy"
+           "words": "A number",
+           "at": 0,
+           "gives": "TEN",
+           "note": "ten is a number"
           },
           {
-           "op": "reversal",
-           "indicators": [
-            {
-             "text": "back",
-             "note": "back says the abbreviation for street is read in the opposite direction"
-            }
-           ],
-           "parts": [
-            {
-             "words": "chaps",
-             "gives": "MEN",
-             "note": "fellows"
-            }
-           ]
+           "words": "chaps",
+           "at": 12,
+           "gives": "MEN",
+           "note": "chaps are men"
           }
          ]
+        },
+        {
+         "words": "drug",
+         "at": 25,
+         "gives": "E",
+         "note": "E is short for ecstasy, the drug"
         }
        ]
       },
       {
        "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 42,
+         "note": "back tells you to read a piece from its far end to its near end"
+        }
+       ],
        "parts": [
         {
          "words": "street",
-         "gives": "ST",
-         "note": "abbreviation for street"
+         "at": 47,
+         "gives": "ST"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Ten men on drugs in housing down a side alley.",
-     "definitionFit": "Tenements are large blocks of rented flats, a classic form of urban housing."
+     "surface": "Several men are being given jabs of an illegal substance near some shabby lodgings.",
+     "walkthrough": "'back-street' looks like a description of shabby lodgings but must be split: 'back' is the reversal signal. 'injected' puts the drug between the number and the chaps.",
+     "definitionFit": "They are large buildings divided into rented flats, so they are places to live."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "back-street"
+     "misdirectedWord": "number"
     }
    }
   },

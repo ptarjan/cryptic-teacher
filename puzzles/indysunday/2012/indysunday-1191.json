@@ -813,44 +813,48 @@
     ],
     "wordplay": {
      "op": "substitution",
-     "unchecked": true,
-     "gives": "ENDORSE",
      "indicators": [
       {
        "text": "rather than",
-       "note": "rather than says one thing takes the place of another, here swapping in a new opening"
-      },
-      {
-       "text": "heading to",
-       "note": "a heading is what stands at the top, so only the first letter of the next word is meant"
+       "at": 25,
+       "note": "rather than means instead of, so one thing takes the place of another"
       }
      ],
      "parts": [
       {
-       "words": "to finish",
-       "gives": "END",
-       "note": "to finish is to end"
-      },
-      {
        "words": "steed",
+       "at": 9,
        "gives": "HORSE",
        "note": "a steed is a horse"
       },
       {
        "op": "first",
+       "indicators": [
+        {
+         "text": "heading to",
+         "at": 37,
+         "note": "the heading of a word is its opening letter"
+        }
+       ],
        "parts": [
         {
          "words": "hospital",
-         "note": "first letter of hospital"
+         "at": 48
         }
        ]
+      },
+      {
+       "words": "finish",
+       "at": 18,
+       "gives": "END",
+       "note": "to finish is to end"
       }
      ]
     },
     "explanation": {
-     "surface": "A prize-winning horse finishes the race instead of going off to the vet's hospital.",
-     "walkthrough": "'Champion' looks like a racehorse but is a verb; END replaces the H at the head of HORSE.",
-     "definitionFit": "To champion a cause or candidate is to back it publicly, which is what endorsing means."
+     "surface": "A prize-winning racehorse will complete the course instead of being taken away for treatment.",
+     "walkthrough": "'Champion' looks like an adjective for the steed but is a verb. 'heading to' picks the H of hospital, and 'rather than' says END stands in its place.",
+     "definitionFit": "Both are verbs meaning to support something publicly."
     },
     "features": {
      "answerInScene": false,

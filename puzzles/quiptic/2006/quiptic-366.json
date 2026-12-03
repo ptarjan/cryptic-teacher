@@ -253,55 +253,44 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possible",
+       "at": 15,
+       "note": "possible suggests one potential arrangement among several, so the letters are rearranged"
+      }
+     ],
      "parts": [
       {
-       "op": "anagram",
+       "op": "deletion",
        "indicators": [
         {
-         "text": "possible",
-         "note": "possible suggests a possible arrangement, so the remaining letters can be reordered"
+         "text": "not",
+         "at": 8,
+         "note": "not says that something is absent, so letters are taken away"
         }
        ],
        "parts": [
         {
-         "op": "deletion",
-         "indicators": [
-          {
-           "text": "not",
-           "note": "not here means without, so the following two letters are removed"
-          }
-         ],
-         "parts": [
-          {
-           "words": "Assault",
-           "note": "taken as written"
-          },
-          {
-           "gives": "ASSA"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "op": "anagram",
-       "parts": [
+         "words": "Assault",
+         "at": 0
+        },
         {
          "words": "as",
-         "note": "taken as written, then struck out"
+         "at": 12
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "An assault is not as likely to happen in a certain American city.",
-     "walkthrough": "Remove A and S from the word assault and rearrange what is left.",
-     "definitionFit": "Tulsa is a city in Oklahoma, so an example of an American city."
+     "surface": "Somewhere in the United States is so safe that nobody could be attacked there.",
+     "walkthrough": "'not as' removes AS from ASSAULT to leave SAULT, and 'possible' rearranges what is left.",
+     "definitionFit": "It is the second-largest city in the state of Oklahoma."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "possible"
     }

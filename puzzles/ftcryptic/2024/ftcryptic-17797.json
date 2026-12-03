@@ -292,50 +292,46 @@
      }
     ],
     "wordplay": {
-     "op": "container",
-     "parts": [
+     "op": "anagram",
+     "indicators": [
       {
-       "op": "anagram",
-       "indicators": [
-        {
-         "text": "disturbed",
-         "note": "something disturbed is moved out of place, so these letters are jumbled"
-        }
-       ],
-       "parts": [
-        {
-         "words": "maybe",
-         "note": "the word to be rearranged"
-        }
-       ]
-      },
+       "text": "disturbed",
+       "at": 19,
+       "note": "disturbed means put out of order, so the letters are moved around"
+      }
+     ],
+     "parts": [
       {
        "op": "outer",
        "indicators": [
         {
          "text": "Case of",
-         "note": "a case surrounds its contents, so only the outer letters of the next word are used"
+         "at": 0,
+         "note": "a case is an outer covering, so only the outside letters are kept"
         }
        ],
        "parts": [
         {
          "words": "SARS",
-         "note": "the first and last letters"
+         "at": 8
         }
        ]
+      },
+      {
+       "words": "maybe",
+       "at": 13
       }
      ]
     },
     "explanation": {
-     "surface": "A possible SARS case causes alarm in the US House of Representatives.",
-     "walkthrough": "The two outer letters sit inside the rearranged word. The definition is not Congress but a house of diplomatic representatives.",
-     "definitionFit": "An embassy is the building where a country's ambassador and diplomatic representatives work abroad."
+     "surface": "A possible outbreak of a respiratory disease has alarmed American politicians.",
+     "walkthrough": "'Case of' keeps the S and S of SARS; 'disturbed' then rearranges them with MAYBE. The definition looks like part of the US Congress.",
+     "definitionFit": "It is the building that houses a country's diplomats, who represent it abroad."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": true,
-     "joke": "pun",
-     "misdirectedWord": "Representatives"
+     "misdirectedWord": "House"
     }
    }
   },

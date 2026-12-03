@@ -117,69 +117,82 @@
      }
     ],
     "wordplay": {
-     "op": "container",
+     "op": "charade",
      "indicators": [
       {
-       "text": "welcoming",
-       "note": "something welcoming takes a guest inside, so one piece goes into the other"
+       "text": "after",
+       "at": 46,
+       "note": "after tells you which part of the answer comes second"
       }
      ],
      "parts": [
       {
-       "op": "deletion",
+       "words": "Asian food",
+       "at": 52,
+       "gives": "BALTI",
+       "note": "a balti is a spicy curry served in a metal dish, popular in Britain"
+      },
+      {
+       "op": "first",
        "indicators": [
         {
-         "text": "mostly",
-         "note": "mostly means not quite all, so the final letter of the word for what is left is dropped"
+         "text": "originally",
+         "at": 73,
+         "note": "originally means at the start, so only an opening letter is wanted"
         }
        ],
        "parts": [
         {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "Asian food",
-           "gives": "BALTI",
-           "note": "a balti is a spicy curry dish cooked and served in a metal pan"
-          },
-          {
-           "op": "first",
-           "indicators": [
-            {
-             "text": "originally",
-             "note": "originally points to the opening letter of the word just before it"
-            }
-           ],
-           "parts": [
-            {
-             "words": "cancelled",
-             "note": "first letter of cancelled"
-            }
-           ]
-          },
-          {
-           "words": "remains",
-           "gives": "RELICS",
-           "note": "relics are what remains of the past"
-          }
-         ]
-        },
-        {
-         "gives": "S"
+         "words": "cancelled",
+         "at": 63
         }
        ]
       },
       {
-       "words": "inn",
-       "gives": "PUB",
-       "note": "an inn is a pub"
+       "op": "container",
+       "indicators": [
+        {
+         "text": "welcoming",
+         "at": 36,
+         "note": "welcoming means taking in, so one piece receives another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 29,
+           "note": "mostly means not all of it, so the final letter is left off"
+          }
+         ],
+         "parts": [
+          {
+           "words": "remains",
+           "at": 21,
+           "gives": "RELICS",
+           "note": "remains, as a noun, are relics: things surviving from the past"
+          },
+          {
+           "gives": "S"
+          }
+         ]
+        },
+        {
+         "words": "inn",
+         "at": 17,
+         "gives": "PUB",
+         "note": "an inn is a pub"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A pub's remains have been invaded by an Asian meal that was called off.",
-     "walkthrough": "'After' means the curry and the C come first in the answer. A balti is a curry dish popular in British Indian restaurants.",
-     "definitionFit": "Estonia, Latvia and Lithuania are each a state on the Baltic Sea with republican government, so any one is a European nation."
+     "surface": "A country inn somewhere in Europe stays fairly hospitable even though its curry night has been called off.",
+     "walkthrough": "'European country' splits from 'inn', although the two look inseparable. 'remains' reads as a verb but is a noun; 'mostly' leaves RELIC, which is 'welcoming' the inn. 'originally' gives C, and 'after' puts the food and C first.",
+     "definitionFit": "Estonia, Latvia and Lithuania are each described this way, so it names a type of state in Europe."
     },
     "features": {
      "answerInScene": false,
@@ -838,19 +851,23 @@
      }
     ],
     "wordplay": {
-     "words": "Send",
-     "gives": "QUARTERFINAL",
-     "note": "split the word as S plus END: S (south) is one of the four compass quarters, and an end is a final"
+     "op": "reverse",
+     "reading": "QUARTER + FINAL",
+     "parts": [
+      {
+       "words": "Send",
+       "at": 0,
+       "note": "split it as S and END: S is a compass point, and END can describe the last of something"
+      }
+     ]
     },
     "explanation": {
-     "surface": "A summons for eight sportsmen who are to be found at this spot.",
-     "walkthrough": "A reverse clue: the answer's two parts describe the letters of 'Send', S being a quarter (a compass point) and END a final. Send looks like a verb; it is the wordplay.",
-     "definitionFit": "The round of a knockout tournament held with eight competitors remaining comes before the semis."
+     "surface": "Someone is told to summon eight players who have been located at this spot.",
+     "definitionFit": "It is the knockout round of a singles tournament in which eight competitors remain."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
      "misdirectedWord": "Send"
     }
    }
@@ -882,18 +899,23 @@
      }
     ],
     "wordplay": {
-     "words": "F",
-     "gives": "FILTERTIP",
-     "note": "describe the letter F: it is the first letter, the tip, of the word filter"
+     "op": "reverse",
+     "reading": "FILTER + TIP",
+     "parts": [
+      {
+       "words": "F",
+       "at": 0,
+       "note": "this letter is the front end of a word meaning to strain"
+      }
+     ]
     },
     "explanation": {
-     "walkthrough": "A reverse clue: the answer's words describe 'F' as the tip of 'filter'. Fag is British slang for a cigarette.",
-     "definitionFit": "A cigarette fitted with a mouthpiece of fibrous material to trap tar is itself commonly called by this name."
+     "walkthrough": "'Fag' is British slang for a cigarette.",
+     "definitionFit": "A cigarette with a smoke-straining end is called by the name of that end."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
-     "joke": "pun",
+     "answerInScene": false,
+     "aptDefinition": false,
      "misdirectedWord": "F"
     }
    }
