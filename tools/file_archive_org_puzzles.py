@@ -36685,16 +36685,13 @@ def far_lag_ids():
 
 
 def far_lag_cleared(verdict, puzzle, series, held_path):
-    """The held file of `puzzle` (a SOLUTION_FAR_LAG id: far_lag_ids) with its answers cleared, or None, when the
-    reading found no solution heading, or one outside solution_reach (fits_lag): the held answers were read off
-    another puzzle's grid (ftcryptic-8388 off a 1996 heading), and a reading that gives none leaves them, as
-    merge_answers drops no held answer it gives none for. Cleared (verdict["farLag"] lists the lights): each answer
+    """The held file of `puzzle` (a SOLUTION_FAR_LAG id: far_lag_ids) with its answers cleared, or None,
+    whether or not the reading found a heading that fits (solution_reach): the held answers were read off
+    another puzzle's grid (ftcryptic-8388 off a 1996 heading), and merge_answers drops no held answer a reading gives
+    none for, so the lights the right grid does not read (13d, 20a, 26a) would stay wrong beside the right ones. Cleared (verdict["farLag"] lists the lights): each answer
     of a file this tool filed, but a light read by hand (solutions.hand); a file keyed by a blog's write-up
     (solutions.blog) is left whole, its answers the write-up's."""
     if puzzle["id"] not in far_lag_ids() or not held_path.exists():
-        return None
-    got = verdict.get("solutionFrom")
-    if got and fits_lag(puzzle["number"], _date_in(str(got)), {}, held_dates(series)):
         return None
     old = json.loads(held_path.read_text())
     if (old.get("source") or {}).get("acquiredBy") != TOOL or "blog" in (old.get("solutions") or {}):
