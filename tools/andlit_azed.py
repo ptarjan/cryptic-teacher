@@ -758,6 +758,36 @@ def clue_sequence(lines, way, wanted):
     return {(wanted[i], way): t for i, (_n, t) in enumerate(clues)}
 
 
+def review_clues(clues, lights):
+    """`clues` with each mini-review's text whole on every light it clues. A
+    "Summer Reading" special (No 2,350) prints one continuous review for three
+    answers, its lines opening on the three clue numbers and its one count
+    "(7, 5, 9)" closing the third: clue_list read each line as a clue of its
+    own, so the first two lights held a fragment with no count. A clue closing
+    on a count of n >= 2 numbers that equal the lengths of its light and the
+    n-1 lights before it in the direction, each of those clued with no count,
+    is such a review's end: the n texts are joined and each light carries all
+    of it. Nothing else changes."""
+    out = dict(clues)
+    for way in ("across", "down"):
+        keys = sorted(k for k in clues if k[1] == way)
+        for i, key in enumerate(keys):
+            count = ENUM_END.search(clues[key])
+            nums = re.findall(r"\d+", count.group(1)) if count else []
+            if len(nums) < 2 or len(nums) > i + 1 or "," not in count.group(1):
+                continue
+            group = keys[i - len(nums) + 1:i + 1]
+            if [len(lights[k]) for k in group] != [int(n) for n in nums] \
+                    or any(ENUM_END.search(clues[k]) for k in group[:-1]):
+                continue
+            text = ""
+            for k in group:
+                gap = "" if text.endswith("-") and not text.endswith(" -") else " "
+                text = f"{text}{gap}{clues[k]}" if text else clues[k]
+            out.update({k: text for k in group})
+    return out
+
+
 #: "(5, 2 words or 1)": the count, and its words. Azed's own print notation, not an OCR slip.
 LOOSE_WORDS = re.compile(r"\(\s*(\d{1,2})\s*,\s*\d\s+words?\s+or\s+\d\s*\)\s*$")
 
@@ -1097,6 +1127,8 @@ def assemble(number, copy, url, date, post, kind=""):
     # answers), for the solver to fill at hint time. One whose preamble no
     # reader finds files with awaitsPreamble, which keeps annotators off it.
     is_special = special(kind, copy)
+    if is_special:
+        clues = review_clues(clues, lights)
     # A special's light printed with a count and no words ("*37 (8)", the
     # competition's clue word) is clued by its preamble: "See preamble (8)",
     # as the Listener readers file one.
