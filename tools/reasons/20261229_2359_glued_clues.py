@@ -19,7 +19,7 @@ is an answers-only row of an id an earlier row wrote complete from a glue_suspec
 from fix_reasons import Reason
 
 TEXT = "Gale Times page whose clue columns' lines were laid as one clue, such clues left blank and the page's other column windows tried since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-03T16:28:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 _EDITIONS = frozenset(f"GaleTimes{y}UKEnglish/{d}" for y, d in (
     (1939, "1939-04-06"), (1938, "1938-11-25"), (1937, "1937-10-21"), (1937, "1937-02-16"), (1937, "1937-01-18"),
     (1936, "1936-11-19"), (1935, "1935-09-28"), (1935, "1935-09-24"), (1935, "1935-02-21"), (1933, "1933-03-24"),
