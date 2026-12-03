@@ -2357,6 +2357,31 @@ PRINTED_COUNT_WRONG = {
         "ERRAND (\"Make a mistake, also go on one\": ERR + AND) fills 12-across "
         "ERR and 25-across AND (\"See 12\"), three cells each, mirrors of one "
         "another between 5-cell lights in a 15-wide row; the page prints (7)"),
+    ("nation-3242", "7-down"): (
+        "8", "7",
+        "the page's printed grid picture (a half-turn symmetric grid that numbers "
+        "exactly as the clue list does) gives 7-down 7 cells where the page "
+        "prints (8); every other light measures as printed"),
+    ("nation-3278", "13-down"): (
+        "9", "10",
+        "the page's printed grid picture (a half-turn symmetric grid that numbers "
+        "exactly as the clue list does) gives 13-down 10 cells where the page "
+        "prints (9); every other light measures as printed"),
+    ("nation-3343", "24-down"): (
+        "4", "5",
+        "the page's printed grid picture (a half-turn symmetric grid that numbers "
+        "exactly as the clue list does) gives 24-down 5 cells where the page "
+        "prints (4); every other light measures as printed"),
+    ("nation-3390", "12-across"): (
+        "9", "10",
+        "the page's printed grid picture (a half-turn symmetric grid that numbers "
+        "exactly as the clue list does) gives 12-across 10 cells where the page "
+        "prints (9); every other light measures as printed"),
+    ("nation-3445", "10-across"): (
+        "7", "9",
+        "the page's printed grid picture (a half-turn symmetric grid that numbers "
+        "exactly as the clue list does) gives 10-across 9 cells where the page "
+        "prints (7); every other light measures as printed"),
     ("sundaytimes-4661", "12-across"): (
         "10", "5,5",
         "ROUTE MARCH is two words; the paper printed (10), as the "
