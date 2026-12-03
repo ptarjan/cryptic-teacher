@@ -992,7 +992,8 @@
      "indicators": [
       {
        "text": "nicked by",
-       "note": "something nicked is taken, held by the thief, so these pieces go inside the name"
+       "at": 10,
+       "note": "nicked means stolen or seized, so one piece is held inside another"
       }
      ],
      "parts": [
@@ -1001,42 +1002,46 @@
        "indicators": [
         {
          "text": "turned up",
-         "note": "in a down answer, turned up means flipped bottom to top, so the name runs backwards"
+         "at": 31,
+         "note": "turned up means made to face upwards, so in a down entry the letters run from bottom to top"
         }
        ],
        "parts": [
         {
-         "op": "container",
-         "parts": [
-          {
-           "words": "German guy",
-           "gives": "HANS",
-           "note": "Hans is a typical German man's name"
-          },
-          {
-           "words": "A",
-           "note": "taken as written"
-          }
-         ]
+         "words": "German guy",
+         "at": 20,
+         "gives": "HANS",
+         "note": "Hans is a common German man's name"
         }
        ]
       },
       {
-       "words": "vehicle",
-       "gives": "VAN",
-       "note": "a van is a vehicle"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "gives": "A"
+        },
+        {
+         "words": "vehicle",
+         "at": 2,
+         "gives": "VAN",
+         "note": "a van is a vehicle"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A stolen van, taken by a German, is found in an American seaport.",
-     "walkthrough": "Georgia here is the US state, not the country.",
-     "definitionFit": "Savannah is a historic port city on the Atlantic coast of the US state of Georgia."
+     "surface": "A car stolen by a man from Germany was found at a harbour on the Black Sea.",
+     "walkthrough": "'turned up' gives SNAH, which 'nicked by' puts round the vehicle. Georgia is the American state, not the country.",
+     "definitionFit": "An example of a seaport in the US state of Georgia."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "nicked"
+     "misdirectedWord": "Georgia"
     }
    }
   },

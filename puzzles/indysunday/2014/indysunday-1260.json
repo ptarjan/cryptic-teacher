@@ -242,46 +242,53 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
-     "unchecked": true,
-     "gives": "GREENBERET",
-     "indicators": [
-      {
-       "text": "surprisingly",
-       "note": "the remaining letters turn up in an unexpected order"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "deletion",
-       "unchecked": true,
-       "gives": "GREENBERET",
+       "words": "Young",
+       "at": 0,
+       "gives": "GREEN",
+       "note": "green can mean young and inexperienced"
+      },
+      {
+       "op": "anagram",
        "indicators": [
         {
-         "text": "lacking",
-         "note": "lacking means without, so a letter is removed"
-        },
-        {
-         "text": "at the outset",
-         "note": "the outset of a word is its first letter, which names the letter dropped"
+         "text": "surprisingly",
+         "at": 48,
+         "note": "surprisingly means in an unexpected way, so the letters come in an unexpected order"
         }
        ],
        "parts": [
         {
-         "words": "Young",
-         "gives": "GREEN",
-         "note": "green means inexperienced or young"
-        },
-        {
-         "words": "Bertie",
-         "note": "taken as written"
-        },
-        {
-         "op": "first",
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "lacking",
+           "at": 14,
+           "note": "lacking means being without, so a letter is removed"
+          }
+         ],
          "parts": [
           {
-           "words": "initiative",
-           "note": "the first letter of the word"
+           "words": "Bertie",
+           "at": 6
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "at the outset",
+             "at": 33,
+             "note": "the outset is the start, so only the opening letter is wanted"
+            }
+           ],
+           "parts": [
+            {
+             "words": "initiative",
+             "at": 22
+            }
+           ]
           }
          ]
         }
@@ -290,14 +297,13 @@
      ]
     },
     "explanation": {
-     "surface": "Young Bertie, despite a shaky start, surprises everyone by joining the army.",
-     "walkthrough": "Bertie loses one I, then BERTE is rearranged.",
-     "definitionFit": "Green Berets are commandos, in Britain the Royal Marines and in the US Army Special Forces, named after their headgear."
+     "surface": "A timid lad called Bertie astonishes everyone by joining the army.",
+     "walkthrough": "'lacking' removes I, the letter 'initiative' has 'at the outset', from BERTIE, and 'surprisingly' rearranges what is left.",
+     "definitionFit": "An example of a soldier: a British commando or US special forces member, named after the headgear."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false,
-     "misdirectedWord": "Young"
+     "aptDefinition": false
     }
    }
   },

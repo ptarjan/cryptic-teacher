@@ -1768,7 +1768,8 @@
      "indicators": [
       {
        "text": "Sadly",
-       "note": "sadly means in a sorry, broken state, so the letters are in disarray"
+       "at": 0,
+       "note": "sadly suggests being in a sorry state, so the letters are put in a new order"
       }
      ],
      "parts": [
@@ -1777,55 +1778,50 @@
        "indicators": [
         {
          "text": "out of",
-         "note": "out of means taken away from the word that follows"
+         "at": 10,
+         "note": "something that is out of a place has left it, so letters are removed"
         }
        ],
        "parts": [
         {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "crimson",
-           "gives": "CRSON",
-           "note": "the word without the letters of the next block"
-          },
-          {
-           "words": "I'm",
-           "note": "the two letters removed"
-          },
-          {
-           "op": "last",
-           "indicators": [
-            {
-             "text": "in the end",
-             "note": "the end is the final letter of the next word"
-            }
-           ],
-           "parts": [
-            {
-             "words": "use",
-             "note": "the final letter"
-            }
-           ]
-          }
-         ]
+         "words": "crimson",
+         "at": 17
         },
         {
-         "gives": "IM"
+         "words": "I'm",
+         "at": 6,
+         "gives": "IM",
+         "note": "I'm gives its own two letters, without the apostrophe"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "in the end",
+         "at": 29,
+         "note": "in the end points to the finish of a word, so only its final letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "use",
+         "at": 40
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "An editor out of red ink has to mark cuts in blue instead.",
-     "walkthrough": "Remove I and M from crimson, add E, and rearrange.",
-     "definitionFit": "To blue-pencil is to cut or edit text, which is what someone acting as a censor does."
+     "surface": "An artist who has run out of crimson reluctantly switches to a blue pencil.",
+     "walkthrough": "'Sadly' rearranges CRSON, which is CRIMSON with IM 'out of' it, plus the E that 'in the end' takes from 'use'. Editors traditionally cut text with a blue pencil, and the phrase is also a verb.",
+     "definitionFit": "To blue-pencil a text is to cut or correct it, as an official removing offensive passages does."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
-     "misdirectedWord": "crimson"
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pencil"
     }
    }
   },
