@@ -1220,52 +1220,55 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "endless",
-       "note": "with no end, so the final letter is cut off"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start to",
+         "at": 0,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
        "parts": [
         {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "Start to",
-           "note": "the start of a word is its first letter, so only that is kept"
-          }
-         ],
-         "parts": [
-          {
-           "words": "tape",
-           "note": "the opening letter"
-          }
-         ]
-        },
-        {
-         "words": "old PM's",
-         "gives": "ATTLEE",
-         "note": "Clement Attlee was British Prime Minister from 1945 to 1951"
+         "words": "tape",
+         "at": 9
         }
        ]
       },
       {
-       "gives": "E"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 23,
+         "note": "endless means without an end, so a final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old PM's",
+         "at": 14,
+         "gives": "ATTLEE",
+         "note": "Clement Attlee was the British prime minister from 1945 to 1951"
+        },
+        {
+         "gives": "E"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Someone starts recording a former Prime Minister's idle chatter.",
-     "definitionFit": "Tattle is idle talk about other people's business, a synonym for gossip."
+     "surface": "Someone is told to begin recording a former premier's interminable chatter.",
+     "definitionFit": "Idle talk about other people's business, as a noun or a verb."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "tape"
+     "misdirectedWord": "endless"
     }
    }
   },
