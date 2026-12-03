@@ -34,6 +34,7 @@ page = """<article><p><strong>ACROSS</strong>
 <p><strong>3</strong>Argued page was in front (4)
 <p><strong>14</strong> See 1
 <p><strong>15</strong> Retreated (4)
+<p>a&ensp;16&ensp;Held back (4)
 <p>SOLUTION TO PUZZLE NO. 3504
 </article>"""
 lists, _ = F.clue_lists(F.lines_of(page))
@@ -201,7 +202,7 @@ def expect(want, what):
 
 
 expect("ACROSS 1,14:4,6 4:9 10:7 11:7 12:5 13:None", "an <aside>, a lone dash and an escaped tag do not end the across list")
-expect("DOWN 2:5 3:4 14:None 15:4", "a Popular <section> and a number set flush do not end the down list")
+expect("DOWN 2:5 3:4 14:None 15:4 16:4", "a Popular <section> and a number set flush do not end the down list")
 expect("SEE See 1 across", "'See 1A' is a continuation and keeps its direction")
 expect("BARE See 1", "a bare 'See 1' names no direction")
 expect("TEXT Cheerful lad steals uranium", "the escaped tag leaves the clue's text clean")

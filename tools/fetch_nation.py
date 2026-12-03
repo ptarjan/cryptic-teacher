@@ -264,6 +264,9 @@ def lines_of(page):
     # A tag the page escaped by mistake ("strong&gt;27 Cheerful lad", 3494),
     # and a lone dash set beside a clue for layout (3493's 1-across).
     lines = [re.sub(r"^/?(?:strong|b|em|span)>\s*", "", ln) for ln in lines]
+    # ...and a stray "a " set before a clue's number (3205's "a 19 Bit of
+    # argyle"), which ended the down list at 16 and lost 19, 20, 23, 24.
+    lines = [re.sub(r"^a (?=\d{1,2} )", "", ln) for ln in lines]
     return [ln for ln in lines if ln and not re.fullmatch(r"[–—-]+", ln)]
 
 
