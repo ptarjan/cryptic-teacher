@@ -12936,6 +12936,49 @@ def lost_line_split(cols, lid, lengths):
     return None
 
 
+#: COLUMN_TOP (LOST_LINE's band for a clue whose head the column's window cut): the clue before the light ends a column on a
+#: count, the clue after it is the first numbered line of the next column, and the light's own number and first line(s) stand
+#: above that column's first read line (cut off by the window's top edge, or lost): no reader printed its number. The band
+#: runs from LOST_EDGE_LINES line heights over the column's first line (the page's own pixels, the reader's window being no
+#: guide there) down to the first line of the clue after it; lost_line_text keeps a text only when it opens on the light's
+#: number, two variants agree and its count fills the light.
+def lost_line_top(cols, lid, lengths):
+    """(y0, y1, x0, x1) of the room over the column that opens with the clue after light `lid`, or None."""
+    n, direction = lid.split("-")
+    names = sorted(int(k.split("-")[0]) for k in lengths if k.endswith("-" + direction))
+    before = [m for m in names if m < int(n)][-1:]
+    after = [m for m in names if m > int(n)][:1]
+    if not before or not after:
+        return None
+    for reader in ("ch", "en5", "times", "djvu"):
+        if reader not in cols:
+            continue
+        one = {reader: cols[reader]}
+        a_lines, _ = ocr_retry.clue_lines(one, f"{before[0]}-{direction}")
+        b_lines, _ = ocr_retry.clue_lines(one, f"{after[0]}-{direction}")
+        if not a_lines or not b_lines or not re.search(r"\)\W*$", str(a_lines[-1][4])):
+            continue
+        a, b = a_lines[-1], b_lines[0]
+        col_a = next((c for c in cols[reader] if a in c), None)
+        col_b = next((c for c in cols[reader] if b in c), None)
+        if col_a is None or col_b is None or col_a is col_b:
+            continue
+        above = [l for l in col_b if l is not b and l[0] < b[0]]
+        if any(re.match(r"\W{0,2}\d", str(l[4])) for l in above):
+            continue
+        height = sorted(l[1] - l[0] for l in b_lines)[len(b_lines) // 2]
+        if height <= 0:
+            continue
+        top = min([l[0] for l in above] + [b[0]]) - LOST_EDGE_LINES * height
+        top = max(top, 0)
+        if not LOST_LINE_LEAST * height <= b[0] - top <= LOST_LINE_MOST_LINES * 1.3 * height:
+            continue
+        x0, x1 = min(l[2] for l in col_b), max(l[3] for l in col_b)
+        if x1 - x0 >= MIN_TILE and b[0] - top >= MIN_TILE / 2:
+            return (int(top), int(b[0]), int(x0), int(x1))
+    return None
+
+
 #: LOST_SIDE (LOST_LINE's band across two print columns): a gap band as wide as a column of lines that two printed columns share
 #: (a reader's line run across the gutter: "4 There's one thing 22 Weaver who was translated (6)." with the next row of both
 #: columns lost) reads as the left column's text then the right's, so the right clue's number does not open it. The band is read
@@ -12989,6 +13032,10 @@ def lost_lines(img, cols, laid, blank, lengths):
                 # COLUMN_BREAK: the clue's head at the foot of one column, its tail at the top of the next
                 split = lost_line_split(cols, lid, lengths)
                 read = lost_line_text(img, split[0], lid, lengths[lid], tail=split[1]) if split else None
+                if not read:
+                    # COLUMN_TOP: the clue's head above the first line the next column's window kept
+                    top = lost_line_top(cols, lid, lengths)
+                    read = lost_line_text(img, top, lid, lengths[lid]) if top else None
                 if not read and band:
                     # LOST_SIDE: the band spans two print columns; each piece the page's gutters part is read for the clue
                     hs = sorted(l[1] - l[0] for c in next(iter(cols.values())) for l in c)
