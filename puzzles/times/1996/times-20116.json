@@ -1436,44 +1436,52 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
+     "op": "charade",
      "indicators": [
       {
-       "text": "mostly",
-       "note": "mostly means not quite all, so the last letter is dropped"
+       "text": "by",
+       "at": 21,
+       "note": "by means next to, so the pieces stand side by side"
       }
      ],
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "'ouse",
-         "gives": "OME",
-         "note": "the apostrophe drops the H, as a Cockney would: home becomes 'ome"
-        },
-        {
-         "words": "tenant",
-         "gives": "LETTEE",
-         "note": "a lettee is the person to whom property is let"
-        }
-       ]
+       "words": "'ouse",
+       "at": 15,
+       "gives": "OME",
+       "note": "the dropped H is copied: home, meaning house, becomes 'ome"
       },
       {
-       "gives": "E"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 32,
+         "note": "mostly means not quite all, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tenant",
+         "at": 24,
+         "gives": "LETTEE",
+         "note": "a lettee is a person to whom property is let"
+        },
+        {
+         "gives": "E"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A tenant cooks a meal at home, in a Cockney accent.",
-     "walkthrough": "The dropped H of 'ouse tells you to drop the H from home as well.",
-     "definitionFit": "An omelette is a dish of beaten eggs fried in a pan, so it is a cooked dish."
+     "surface": "A Cockney lodger does most of the cooking at home.",
+     "walkthrough": "The apostrophe in 'ouse tells you to drop the H from home as well. 'mostly' trims the rare word lettee, and 'by' joins the two.",
+     "definitionFit": "An example: beaten eggs fried in a pan and folded over."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false,
-     "joke": "pun",
-     "misdirectedWord": "tenant"
+     "aptDefinition": false
     }
    }
   },
