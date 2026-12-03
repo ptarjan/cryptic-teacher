@@ -2582,39 +2582,43 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "denied introduction",
-       "note": "a word denied its introduction loses its first letter"
-      }
-     ],
      "parts": [
       {
        "words": "Society",
-       "gives": "S",
-       "note": "S = society"
+       "at": 0,
+       "gives": "S"
       },
       {
        "op": "container",
        "indicators": [
         {
          "text": "in",
-         "note": "the clue puts the trimmed thief in New York, so the city's two letters wrap round it"
+         "at": 34,
+         "note": "one piece goes in the other, so it sits inside"
         }
        ],
        "parts": [
         {
-         "words": "New York",
+         "words": "New York's",
+         "at": 37,
          "gives": "NY",
-         "note": "NY = New York"
+         "note": "NY is the abbreviation for New York"
         },
         {
          "op": "deletion",
+         "indicators": [
+          {
+           "text": "denied introduction",
+           "at": 14,
+           "note": "losing its introduction means its first letter goes"
+          }
+         ],
          "parts": [
           {
            "words": "thief",
+           "at": 8,
            "gives": "ROBBER",
-           "note": "a robber is a thief; drop the R"
+           "note": "a robber is a thief"
           },
           {
            "gives": "R"
@@ -2626,14 +2630,14 @@
      ]
     },
     "explanation": {
-     "surface": "A society burglar refused entry to a snooty New York party.",
-     "walkthrough": "'Denied introduction' reads as being refused entry to a party, but it just drops the first letter.",
-     "definitionFit": "Snobbery is the attitude of looking down on those of lower status."
+     "surface": "A society crook loses face amid New York's upper crust.",
+     "walkthrough": "'thief' wants to stay whole, but the robber loses his opening letter; New York's abbreviation wraps what is left, and Society's S leads.",
+     "definitionFit": "Snobbery is looking down on those of lower status, an elitist outlook."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "introduction"
+     "misdirectedWord": "thief"
     }
    }
   },
@@ -3364,27 +3368,35 @@
      "op": "reversal",
      "indicators": [
       {
-       "text": "served up in",
-       "note": "'up' in a down clue reads the letters bottom to top, and 'in' says they sit inside the phrase"
+       "text": "served up",
+       "at": 7,
+       "note": "in a down clue, served up means brought upwards, so the letters read from bottom to top"
       }
      ],
      "parts": [
       {
        "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 17,
+         "note": "the answer is in the words, running across them"
+        }
+       ],
        "parts": [
         {
          "words": "Alice's Restaurant",
-         "gives": "ESRE",
-         "note": "the letters straddle the two words: the end of Alice's and the start of Restaurant, read upwards"
+         "at": 20,
+         "gives": "ESRE"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Ox tongue on the menu at the diner in the Arlo Guthrie song.",
-     "walkthrough": "'Tongue' sounds like a dish in a restaurant, but it means a language.",
-     "definitionFit": "Erse is an old name for the Gaelic language of Scotland or Ireland."
+     "surface": "A dish served up at the restaurant in the old song.",
+     "walkthrough": "'Alice's Restaurant' is an Arlo Guthrie song; 'in' finds ESRE across its words, and 'served up' turns it.",
+     "definitionFit": "Erse is the Gaelic language of Ireland or Scotland, and a tongue is a language."
     },
     "features": {
      "answerInScene": false,

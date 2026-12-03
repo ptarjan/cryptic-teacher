@@ -1624,41 +1624,50 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "abbreviated",
-       "note": "an abbreviated word is shortened, so it loses its final letter"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "Is one unable",
-         "gives": "CANTONE",
-         "note": "the question turned round: can't one?"
-        },
-        {
-         "words": "to understand",
-         "gives": "SEE",
-         "note": "to see is to understand, as in 'I see'"
-        }
-       ]
+       "words": "unable",
+       "at": 7,
+       "gives": "CANT",
+       "note": "can't means unable"
       },
       {
-       "gives": "E"
+       "words": "one",
+       "at": 3,
+       "gives": "ONE",
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "abbreviated",
+         "at": 28,
+         "note": "something abbreviated is cut short, so its final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "understand",
+         "at": 17,
+         "gives": "SEE",
+         "note": "to see is to understand, as in 'I see'"
+        },
+        {
+         "gives": "E"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Asking whether someone can't follow a clipped form of Chinese speech.",
-     "walkthrough": "'Abbreviated' seems to describe the language, but it shortens the word for understanding; the opening rephrases as 'can't one see?'.",
-     "definitionFit": "Cantonese is the variety of Chinese spoken in Guangzhou and Hong Kong, distinct from Mandarin."
+     "surface": "A question about whether one cannot follow a shortened form of Chinese.",
+     "walkthrough": "'abbreviated' cuts SEE to SE; the whole is 'Can't one see?', which is what the surface question asks.",
+     "definitionFit": "Cantonese is the Chinese spoken in Guangdong and Hong Kong, a major Chinese tongue."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "abbreviated"
     }
