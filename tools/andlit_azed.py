@@ -517,6 +517,29 @@ def upright(data):
     return out.getvalue()
 
 
+def visible_runs(runs, data):
+    """The runs that lie inside their page's crop box. A press PDF can hold a
+    neighbouring article's text outside the box it shows (1800's Observer page
+    carries a travel column at y 1000+ beside a 15 x 15 grid cropped to 600),
+    which would be read as the puzzle's preamble. A page with no usable box
+    keeps all its runs."""
+    import pypdf
+    try:
+        pages = pypdf.PdfReader(io.BytesIO(data)).pages
+        boxes = [tuple(float(v) for v in pg.cropbox) for pg in pages]
+    except Exception:
+        return runs
+    out = []
+    for run in runs:
+        page, x, y = run[0], run[1], run[2]
+        if page < len(boxes):
+            x0, y0, x1, y1 = boxes[page]
+            if not (x0 - 2 <= x <= x1 + 2 and y0 - 2 <= y <= y1 + 2):
+                continue
+        out.append(run)
+    return out
+
+
 def read_pdf(data):
     """{"number", "preamble", "grid", "printed", "lines"} of a printable PDF."""
     logging.getLogger("pypdf").setLevel(logging.CRITICAL)
@@ -524,7 +547,7 @@ def read_pdf(data):
     text, ops = fpp.ops_of(data)
     if not text.strip():
         return None     # a scan: the page is one image
-    runs = overprinted_once(mac_punctuation(lp.text_runs(data)))
+    runs = overprinted_once(mac_punctuation(visible_runs(lp.text_runs(data), data)))
     # The heading is the largest "Azed No. n" on the page: the competition
     # rules' "to Azed No. n, PO Box ..." and the prizewinners are set small.
     # A run that opens with it comes first: 2482's text is all one size, and
@@ -656,6 +679,10 @@ def pdf_preamble(runs, lines, size, xs, ys):
         else:
             text = f"{text} {t}" if text else t
     text = re.sub(r"\s+", " ", text).strip()
+    # The Observer's 2006 fonts set the fl and fi ligatures as ß and Þ, each
+    # followed by a gap ("superß uous", "Þrst").
+    text = re.sub(r"ß ?(?=[a-z])", "fl", text)
+    text = re.sub(r"Þ ?(?=[a-z])", "fi", text)
     return text + "".join("\n" + r.replace(" ", "") for r in square) if text else ""
 
 
