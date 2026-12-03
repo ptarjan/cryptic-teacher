@@ -17,7 +17,7 @@ Order: the planner's own (newest edition first across papers)."""
 from fix_reasons import Reason
 
 TEXT = "filed clue that ran another light's whole clue on, the held clue replaced by a clean reread of the light since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-03T22:03:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 #: Series read by their own readers and ledgers (gale_mephisto_read, gale_jumbo_read, gale_tls_read), or not by the queue.
 SIDE_READERS = frozenset({"mephisto", "timesjumbo", "tls", "canberra", "listener"})
 
