@@ -795,7 +795,12 @@
         const y = e.position.y + (e.direction === "down" ? i : 0);
         if (!cells[y][x]) cells[y][x] = { x, y, sol: null, num: null, across: null, down: null, letter: "", wrong: false, revealed: false };
         const c = cells[y][x];
-        c[e.direction] = entryId(e);
+        // A square two answers of one direction share (sharedLights) lists
+        // them both; gridEntry's sharedPick says which it means.
+        if (c[e.direction] && c[e.direction] !== entryId(e)) {
+          c.shares = c.shares || {};
+          (c.shares[e.direction] = c.shares[e.direction] || [c[e.direction]]).push(entryId(e));
+        } else c[e.direction] = entryId(e);
         if (i === 0) c.num = c.num || e.number;
         if (e.solution) c.sol = e.solution[i];
       }

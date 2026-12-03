@@ -311,6 +311,21 @@ emit("fit-grid-squeeze", jigsaw_fit.fit_grid(["ABCDE", "WXY"], sgrid)[1],
      [p[:3] for p in jigsaw_fit.fit_grid(["ABCDE", "WXY"], sgrid, squeeze=True)[0]],
      bool(G.SHARED_CELLS.search("fitted in where they will go, even if this means more than one letter per cell")),
      bool(G.SHARED_CELLS.search("with no more than one letter per cell")))
+# Answers with more letters than the lights have cells, and no preamble rule
+# for it (No 267), run into each other along a light, overlapping letters
+# agreeing, each at its own first cell; a strict fit refuses them, and answers
+# that fit strictly are fitted so. check_geometry lets two lights of one
+# direction overlap only in a sharedLights puzzle, never one inside the other.
+shgrid = ["......", ".####.", ".####."]
+emit("fit-grid-shared", jigsaw_fit.fit_grid(["ABCD", "CDEF", "AXY", "FQR"], shgrid)[1] is not None,
+     jigsaw_fit.fit_grid(["ABCD", "CDEF", "AXY", "FQR"], shgrid, share=True),
+     [p[:3] for p in jigsaw_fit.fit_grid(["ABCDEF", "AXY", "FQR"], shgrid, share=True)[0]])
+_she = lambda n, d, x, y, l: {"number": n, "direction": d, "position": {"x": x, "y": y}, "length": l}
+_shp = {"dimensions": {"cols": 6, "rows": 3}, "entries": [_she(1, "across", 0, 0, 4), _she(2, "across", 2, 0, 4),
+                                                         _she(1, "down", 0, 0, 3), _she(3, "down", 5, 0, 3)]}
+_shg = lambda p: [x for x in apply_solution.check_geometry(p) if "share" in x or "sharedLights" in x]
+emit("geometry-shared", len(_shg(_shp)), len(_shg({**_shp, "sharedLights": True})),
+     _shg({**_shp, "sharedLights": True, "entries": [_shp["entries"][0], _she(2, "across", 1, 0, 2)] + _shp["entries"][2:]})[-1])
 emit("jigsaw-builder", clues_only.builder({"cluesUnplaced": True, "series": "genius",
       "source": {"acquiredBy": "tools/genius_puzzles.py"}}) is not None, 280 in G.SCHEMA_GAP)
 # A grid read sound but a clue list not covering it light for light files
@@ -556,6 +571,12 @@ check('a barred grid drawn with every line alike takes its bars from the numbere
       get('barless-grid'), "None ['.b.b.', '.b.b.', '.bbb.', 'rbb+.', '.....']")
 check('a count that leaves a cell in no light reads no barred grid',
       get('barless-misfit'), 'None')
+check('answers too long for the lights share a light where their overlap agrees, only failing a strict fit',
+      get('fit-grid-shared'),
+      "True ([(0, 0, 'ABCD', 0, 0, 'across'), (1, 0, 'CDEF', 2, 0, 'across'), (2, 0, 'AXY', 0, 0, 'down'), "
+      "(3, 0, 'FQR', 5, 0, 'down')], None) [(0, 0, 'ABCDEF'), (1, 0, 'AXY'), (2, 0, 'FQR')]")
+check('two lights of one direction overlap only in a sharedLights puzzle, neither inside the other',
+      get('geometry-shared'), "2 0 sharedLights, but no two lights of one direction share a cell")
 check('a held Genius jigsaw has a builder (queued); 280 is no longer in SCHEMA_GAP',
       get('jigsaw-builder'), 'True False')
 check('an unclued light the preamble declares files with a blank clue, unsolved',

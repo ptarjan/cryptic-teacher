@@ -7,11 +7,25 @@
   function gridEntry() {
     const c = cells[cur.y] && cells[cur.y][cur.x];
     if (!c) return null;
-    const id = c[cur.dir] || c[cur.dir === "across" ? "down" : "across"];
+    const dir = c[cur.dir] ? cur.dir : (cur.dir === "across" ? "down" : "across");
+    let id = c[dir];
+    const all = c.shares && c.shares[dir];
+    if (all) id = sharedPick(all, sharedKeep, (i) => byId[i].position.x === c.x && byId[i].position.y === c.y);
     const e = id ? byId[id] : null;
+    if (e) sharedKeep = id;
     // On a light that leads two answers, the one picked off the clue list.
     const v = leadPick && byId[leadPick];
     return v && e && v.base === id ? v : e;
+  }
+  // Answers of one direction that run into each other share squares (a
+  // puzzle's sharedLights, Genius No 267: INFLUENC[ING]RATE). A shared square
+  // means the answer being worked on if it is one of them (typing or stepping
+  // along it carries on through the overlap), else the one starting there,
+  // else the earlier one; the clue list picks either.
+  let sharedKeep = null;
+  function sharedPick(ids, keep, startsHere) {
+    if (keep && ids.indexOf(keep) >= 0) return keep;
+    return ids.find(startsHere) || ids[0];
   }
 
   // Choosing a clue should put the clue in front of you. On a phone the layout
@@ -354,6 +368,7 @@
     hintFocus = null;
     leadPick = e.vid || null;
     if (!jigsaw) pick = null;
+    sharedKeep = e.vid ? e.base : entryId(e);
     cur.dir = e.direction;
     if (jumpToStart || !cellInEntry(cur.x, cur.y, e)) {
       // jump to first empty cell of the entry, else its start
