@@ -17493,7 +17493,7 @@ def glue_suspect(v):
     another window of the page can be read, and loses a tie in score to one whose list fitted."""
     if not isinstance(v, dict) or v.get("refused"):
         return False
-    return vlm_carried(v) or bool(v.get("looseLaid") and ("enumeration reads as" in str(v.get("imageDisagrees") or "")
+    return vlm_carried(v) or bool(v.get("glued")) or bool(v.get("looseLaid") and ("enumeration reads as" in str(v.get("imageDisagrees") or "")
                                                           or "vlm" in (v.get("readings") or ())))
 
 
@@ -20825,6 +20825,12 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     lengths = {f"{n_}-{d_}": len(cells) for (n_, d_), cells in rg.light_cells(grid).items()}
     # A list's last clue read on past its count into the print under it, laid with no count (tail_cut).
     laid = tail_cut(laid, lengths)
+    # INTERLEAVED_CLUES: a clue that holds another light's clue (or a clue number inside its text) is two columns' lines laid
+    # as one: it is left blank, never filed, and the read is glue_suspect (another window of the page is tried).
+    glued = interleaved_clues({lid: t for lid, (t, _, _) in laid.items() if t})
+    if glued:
+        verdict["glued"] = sorted(glued)
+        laid = {lid: v for lid, v in laid.items() if lid not in glued}
     fits = {lid for lid, (_, enum, group) in laid.items()
             if enum and not group and ftp.count(enum) == lengths.get(lid)}
     bare = {lid for lid in lengths if not (laid.get(lid) or ("",))[0].strip()}
@@ -36861,6 +36867,53 @@ def glue_dropped(was, now, others, printed=()):
             return False
         long_run = long_run or inside(gone) and (len(gone) >= 2 or len(gone) == 1 and len(gone[0]) >= 5)
     return long_run and gained <= COLUMN_GLUE_GAIN
+
+
+#: INTERLEAVED_CLUES: a clue that holds another light's clue text as a run of this many words is two columns' lines laid
+#: as one (1932-02-15's 9a "Rebellion: it would 23A boat, scene of final impossible to settlement described, it
+#: except as 24To have done this with the enemy": 23a's and 24a's lines in it). No two clues of a puzzle share so long a run.
+INTERLEAVED_RUN = 5
+#: A clue number set in the middle of a clue's text: glued to the capitalised word it opens ("24To have", "6'Match"), or an
+#: across/down clue mark ("23A boat") not following a word that refers to a light ("see 23A", "with 9D").
+_EMBEDDED_NUMBER = re.compile(r"(?<=[A-Za-z,;:.?!)\"'])\s*\b\d{1,2}(?:['’]?(?=[A-Z][a-z]+)|[AD](?=\s+[a-z]))")
+_REFERS = re.compile(r"(?:\b(?:see|with|and|or|to|of|from|like|by|in|for|plus|than|the|on|at|as|cf|also|in|is|are|"
+                     r"across|down|ac|dn)|[&,;])\s*$", re.I)
+
+
+#: A clue's count ("(5)", "(two words)") with two more words after it: no clue prints words after its count, so the words
+#: are another column's line (975-ish "(two notice a food short words). age at the end"). And a mark no clue prints: a control
+#: character or the VLM's "across the columns" note.
+_COUNT_THEN_WORDS = re.compile(r"\((?:\d+(?:[,\-\s]+\d+)*|(?:one|two|three|four|five|six|seven|eight|nine|ten)\s+words?)\)[.,;:]?\s+"
+                               r"[A-Za-z]+\s+[A-Za-z]+")
+#: A parenthesis a count never holds (three words or more before its "words"), and a clue number after a
+#: sentence's end ("err. 3 A man who plays"): a neighbouring column's line between the words.
+_COUNT_WITH_WORDS = re.compile(r"\((?:[^()\s]+\s+){3,}words?\)"
+                               r"|[.?!]\s+\d{1,2}\s+(?!(?:Across|Down|across|down)\b)[A-Z][a-z]")
+_STRAY_MARK = re.compile(r"[\x00-\x08\x0b-\x1f]|across the columns", re.I)
+
+
+def interleaved_clues(texts):
+    """{light: why} of the clues in `texts` ({light: clue text}) that hold another light's clue as a run of
+    INTERLEAVED_RUN words or more, or a clue number embedded in their text (INTERLEAVED_CLUES: the lines of
+    two neighbouring narrow columns laid as one clue). Equal texts are a puzzle's repeated clue, not a glue."""
+    toks = {k: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")] for k, t in texts.items()}
+    grams = {k: {tuple(v[i:i + INTERLEAVED_RUN]) for i in range(len(v) - INTERLEAVED_RUN + 1)} for k, v in toks.items()}
+    out = {}
+    for k, text in texts.items():
+        for o in texts:
+            if o != k and toks[o] != toks[k] and grams[k] & grams[o]:
+                out[k] = f"holds a run of {INTERLEAVED_RUN} words or more of {o}'s clue"
+                break
+        else:
+            m = _STRAY_MARK.search(text or "") or _COUNT_THEN_WORDS.search(text or "") or _COUNT_WITH_WORDS.search(text or "")
+            if m:
+                out[k] = f"holds a column's line past its count or a stray mark: {text[max(0, m.start() - 8):m.end() + 8].strip()!r}"
+                continue
+            for m in _EMBEDDED_NUMBER.finditer(text or ""):
+                if m.start() and not _REFERS.search(text[:m.start()]) and not (text[:m.start()].strip() == ""):
+                    out[k] = f"holds a clue number inside its text: {text[max(0, m.start() - 8):m.end() + 8].strip()!r}"
+                    break
+    return out
 
 
 def grid_count_over(held, now):

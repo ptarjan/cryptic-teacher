@@ -1474,6 +1474,23 @@ def check_new_bleed(old, new, flags):
                           f"or file the clue blank")))
 
 
+def check_new_interleaved(old, new, flags):
+    """SHAPE: a clue an OCR channel's write brings that holds another light's clue as a run of five words or more, a clue
+    number inside its text, words past its count or a stray mark (file_archive_org_puzzles.interleaved_clues: the lines of
+    two neighbouring narrow columns laid as one clue, Gale Times 1931-39). A clue the held file already had as it is stays
+    for the re-read (COLUMN_GLUE's glue_dropped replaces it)."""
+    if (new.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+        return
+    import file_archive_org_puzzles as fa
+    was = {entry_id(e): (e.get("clue") or {}).get("text") for e in (old or {}).get("entries") or []
+           if isinstance(e.get("clue"), dict)}
+    texts = {entry_id(e): (e.get("clue") or {}).get("text") for e in new.get("entries") or []
+             if isinstance(e.get("clue"), dict) and (e.get("clue") or {}).get("text")}
+    for lid, why in fa.interleaved_clues(texts).items():
+        if was.get(lid) != texts[lid]:
+            flags.append(("SHAPE", new.get("id"), f"{lid}: clue {why}; file the clue blank for the re-read"))
+
+
 def check_new_spaces(old, new, flags):
     """SHAPE: a clue an OCR channel's write brings that holds a run of
     spaces ("Toe  so"), a reader's join the print never has; build the
@@ -1677,6 +1694,7 @@ def refuse_bad_write(puzzle, old=None):
         check_rewrite(old, puzzle, flags)
         check_key_grades_model(old, puzzle, flags)
     check_new_bleed(old, puzzle, flags)
+    check_new_interleaved(old, puzzle, flags)
     check_new_cross_duplicates(old, puzzle, flags)
     check_new_spaces(old, puzzle, flags)
     check_new_punctuation(old, puzzle, flags)
