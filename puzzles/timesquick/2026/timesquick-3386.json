@@ -924,51 +924,55 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "Not quite",
-       "note": "not quite means falling just short, so the word loses its final letter"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremely",
+         "at": 20,
+         "note": "extremely means at the extremes, so the first and last letters are kept"
+        }
+       ],
        "parts": [
         {
-         "op": "outer",
-         "indicators": [
-          {
-           "text": "extremely",
-           "note": "extremely here means at the extremes, so the first and last letters of the word are kept"
-          }
-         ],
-         "parts": [
-          {
-           "words": "minute",
-           "note": "first and last letters"
-          }
-         ]
-        },
-        {
-         "words": "agree",
-         "note": "taken as written"
+         "words": "minute",
+         "at": 30
         }
        ]
       },
       {
-       "gives": "E"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not quite",
+         "at": 46,
+         "note": "not quite means falling just short, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "agree",
+         "at": 39,
+         "gives": "AGREE"
+        },
+        {
+         "gives": "E"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Someone asks whether you agree that something is too tiny, then hedges.",
-     "definitionFit": "Meagre means lacking in quantity or quality, scanty and too small to suffice."
+     "surface": "Someone asks whether you would agree that something is very tiny indeed.",
+     "walkthrough": "The first and last letters of 'minute' give ME; AGREE without its final E gives AGRE.",
+     "definitionFit": "Meagre means scanty or lacking in quantity, which is too small to be enough."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "extremely"
+     "misdirectedWord": "minute"
     }
    }
   },

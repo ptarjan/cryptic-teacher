@@ -103,39 +103,43 @@
      "indicators": [
       {
        "text": "to leave",
-       "note": "IS and T are told to leave the longer word, so they are taken out of it"
+       "at": 8,
+       "note": "when letters leave a word they are taken out of it"
       }
      ],
      "parts": [
       {
+       "words": "left-wing",
+       "at": 17,
+       "gives": "SOCIALIST",
+       "note": "a socialist is a person of left-wing politics"
+      },
+      {
        "op": "charade",
        "parts": [
         {
-         "words": "left-wing",
-         "gives": "SOCIALIST",
-         "note": "a socialist is left-wing"
+         "words": "Is",
+         "at": 0,
+         "gives": "IS",
+         "note": "taken as written"
         },
         {
-         "words": "Is time",
-         "gives": "SOCIAL",
-         "note": "IS and T (time) come off the end of SOCIALIST"
+         "words": "time",
+         "at": 3,
+         "gives": "T"
         }
        ]
-      },
-      {
-       "gives": "SOCIALIST"
       }
      ]
     },
     "explanation": {
-     "surface": "A question about whether it is time to quit a left-wing party.",
-     "walkthrough": "'Party' looks like a political party to go with left-wing; it is the definition, a social gathering.",
-     "definitionFit": "A social is an informal party or gathering, as in a church social."
+     "surface": "A question whether it is time to quit a left-leaning political group.",
+     "walkthrough": "'party' is a noun for a gathering here, not a political party, despite 'left-wing'; 'to leave' signals the removal.",
+     "definitionFit": "A social is an informal gathering, another word for a get-together or do."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "joke": "pun",
+     "aptDefinition": false,
      "misdirectedWord": "party"
     }
    }
@@ -514,37 +518,32 @@
      "indicators": [
       {
        "text": "having lost",
-       "note": "the F is lost from the word"
+       "at": 10,
+       "note": "a word that has lost something has letters taken out of it"
       }
      ],
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "Deprived",
-         "gives": "BEREFT",
-         "note": "bereft = deprived"
-        },
-        {
-         "words": "fine",
-         "gives": "BERET",
-         "note": "BEREFT without F (fine)"
-        }
-       ]
+       "words": "Deprived",
+       "at": 0,
+       "gives": "BEREFT",
+       "note": "bereft means deprived of something"
       },
       {
-       "gives": "BEREFT"
+       "words": "fine",
+       "at": 22,
+       "gives": "F",
+       "note": "F is the pencil-grade and general abbreviation for fine"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone deprived of a fine hat.",
-     "walkthrough": "F for fine is the pencil-grade and penalty abbreviation.",
-     "definitionFit": "A beret is a round, flat, soft cap."
+     "surface": "Someone stripped of their possessions has lost a nice hat.",
+     "walkthrough": "'fine' looks like an adjective for the headgear but is the letter dropped, signalled by 'having lost'.",
+     "definitionFit": "A beret is a soft round flat cap, a kind of hat."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "fine"
     }
@@ -1591,44 +1590,49 @@
      "parts": [
       {
        "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 23,
+         "note": "about means around, so one piece is placed around another"
+        }
+       ],
        "parts": [
         {
          "words": "one scoffing",
+         "at": 10,
          "gives": "GIBER",
-         "note": "a giber is one who gibes or scoffs; it goes round L"
+         "note": "a giber is someone who jeers or scoffs"
         },
         {
-         "op": "last",
-         "indicators": [
-          {
-           "text": "about",
-           "note": "the scoffer goes about the Liberal, around it"
-          },
-          {
-           "text": "at last",
-           "note": "the letter that comes last in the word"
-          }
-         ],
-         "parts": [
-          {
-           "words": "Liberal",
-           "note": "L = Liberal"
-          }
-         ]
+         "words": "Liberal",
+         "at": 29,
+         "gives": "L"
         }
        ]
       },
       {
-       "words": "establishment",
-       "gives": "T",
-       "note": "the last letter of establishmenT"
+       "op": "last",
+       "indicators": [
+        {
+         "text": "at last",
+         "at": 51,
+         "note": "at last points to the final letter of the word before it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "establishment",
+         "at": 37
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A satirist mocking the Liberal establishment at the end.",
-     "walkthrough": "W. S. Gilbert wrote the satirical words to Sullivan's comic operas.",
-     "definitionFit": "W. S. Gilbert, of Gilbert and Sullivan, satirised Victorian institutions in his librettos."
+     "surface": "A satirist mocks the Liberal establishment in the end.",
+     "walkthrough": "'about' signals the container and 'at last' the final letter; the Liberal establishment is surface colour.",
+     "definitionFit": "W. S. Gilbert, librettist of the Savoy operas, was a celebrated satirist of Victorian society."
     },
     "features": {
      "answerInScene": true,

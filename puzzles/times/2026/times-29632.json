@@ -1415,54 +1415,53 @@
      "parts": [
       {
        "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 14,
+         "note": "around means one piece is put about another"
+        }
+       ],
        "parts": [
         {
          "words": "welcome",
+         "at": 6,
          "gives": "GREET",
          "note": "to greet is to welcome"
         },
         {
-         "op": "regular",
-         "unchecked": true,
-         "gives": "N",
-         "indicators": [
-          {
-           "text": "around",
-           "note": "the word for welcome surrounds noon"
-          },
-          {
-           "text": "at regular intervals",
-           "note": "take every second letter of relax"
-          }
-         ],
-         "parts": [
-          {
-           "unchecked": true,
-           "words": "noon",
-           "gives": "N",
-           "select": "regular",
-           "note": "N = noon, placed inside GREET"
-          }
-         ]
+         "words": "noon",
+         "at": 21,
+         "gives": "N"
         }
        ]
       },
       {
-       "words": "relax",
-       "gives": "EA",
-       "note": "the second and fourth letters of relax"
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "at regular intervals",
+         "at": 34,
+         "note": "at regular intervals means every other letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "relax",
+         "at": 28
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A welcome drink at lunchtime, and a chance to unwind now and then.",
-     "walkthrough": "'Drink' looks like an instruction to follow the welcome; it is the definition, and a noun.",
-     "definitionFit": "A definition by example: tea brewed from unfermented leaves is one kind of drink."
+     "surface": "A greeting near midday, then a break for relaxation now and then.",
+     "walkthrough": "'around' signals the container and 'at regular intervals' the even letters of 'relax'.",
+     "definitionFit": "Green tea is an unfermented tea, a hot beverage."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false,
-     "misdirectedWord": "noon"
+     "aptDefinition": false
     }
    }
   },

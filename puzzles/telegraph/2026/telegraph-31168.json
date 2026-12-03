@@ -215,44 +215,31 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "What helps make",
+       "at": 0,
+       "note": "the letters that help make up a stretch of words are a run inside them"
+      }
+     ],
      "parts": [
       {
-       "op": "hidden",
-       "indicators": [
-        {
-         "text": "What helps make",
-         "note": "what helps make a phrase is a part of it, so letters are lifted from inside the run of words that follows"
-        }
-       ],
-       "parts": [
-        {
-         "words": "concert a hit? I",
-         "gives": "TAHITI",
-         "note": "runs across concerT A HIT I, ignoring the punctuation"
-        }
-       ]
-      },
-      {
-       "op": "hidden",
-       "parts": [
-        {
-         "words": "answer",
-         "gives": "ANS",
-         "note": "a standard abbreviation for answer"
-        }
-       ]
+       "words": "concert a hit? I answer",
+       "at": 16,
+       "gives": "TAHITIANS"
       }
      ]
     },
     "explanation": {
-     "surface": "A musician explaining that a concert's success comes from performers who travelled a long way.",
-     "definitionFit": "Tahiti is an island in French Polynesia in the South Pacific, so its people come from a very distant place for most solvers."
+     "surface": "A performer asks what makes a gig a success and answers that it is distant musicians.",
+     "walkthrough": "The run spans the end of 'concert', all of 'a hit' and 'I', and the start of 'answer'.",
+     "definitionFit": "Tahiti is a distant Pacific island, so its people are from a faraway place."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
-     "misdirectedWord": "answer"
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Folk"
     }
    }
   },

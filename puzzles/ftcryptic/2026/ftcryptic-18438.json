@@ -557,12 +557,19 @@
      "parts": [
       {
        "op": "container",
+       "indicators": [
+        {
+         "text": "'s",
+         "at": 18,
+         "note": "the 's stands for has, so one piece holds another"
+        }
+       ],
        "parts": [
         {
-         "words": "Lincoln's",
+         "words": "Lincoln",
          "at": 11,
          "gives": "ABE",
-         "note": "Abe is Abraham Lincoln's first name; his word holds the bishop"
+         "note": "Abe is Abraham Lincoln"
         },
         {
          "words": "bishop",
@@ -573,26 +580,32 @@
        ]
       },
       {
-       "words": "special",
-       "at": 33,
-       "gives": "S"
-      },
-      {
-       "words": "doubly so",
-       "at": 43,
-       "gives": "S",
-       "note": "doubly so means special is used a second time, another S"
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "doubly so",
+         "at": 43,
+         "note": "doubly so means the piece is given twice over"
+        }
+       ],
+       "parts": [
+        {
+         "words": "special",
+         "at": 33,
+         "gives": "S"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Lincoln has a bishop who is special, twice over.",
-     "walkthrough": "'Lincoln's bishop' reads as the Bishop of Lincoln; in fact Lincoln's name ABE has the B for bishop.",
-     "definitionFit": "An abbess is the head of a community of nuns, and a religious, as a noun, is a member of an order."
+     "surface": "A churchgoer notes Lincoln's bishop, who is twice as special.",
+     "walkthrough": "'Religious' is a noun here, a nun; the 's of 'Lincoln's' means has, and 'doubly so' gives the special letter twice.",
+     "definitionFit": "An abbess is the head of a nunnery, a religious woman; 'religious' is a noun here."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
+     "answerInScene": false,
+     "aptDefinition": false,
      "misdirectedWord": "Lincoln's"
     }
    }

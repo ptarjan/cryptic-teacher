@@ -1811,7 +1811,8 @@
      "indicators": [
       {
        "text": "cops",
-       "note": "to cop something is to catch and keep it, so this piece is taken inside"
+       "at": 14,
+       "note": "to cop is to catch or nab, so one piece catches another inside it"
       }
      ],
      "parts": [
@@ -1819,41 +1820,43 @@
        "op": "charade",
        "parts": [
         {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "heading to",
-           "note": "the heading of a word is the letter at its top, and only that one is taken"
-          }
-         ],
-         "parts": [
-          {
-           "words": "New York",
-           "note": "the state's two-letter postal abbreviation"
-          }
-         ]
+         "words": "New York",
+         "at": 0,
+         "gives": "NY"
         },
         {
          "words": "city",
+         "at": 9,
          "gives": "LA",
-         "note": "LA is the shorthand for Los Angeles"
+         "note": "LA is Los Angeles, the city"
         }
        ]
       },
       {
-       "words": "apprehend",
-       "gives": "A",
-       "note": "the letter this word starts with"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "heading to",
+         "at": 19,
+         "note": "the heading of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "apprehend",
+         "at": 30
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "New York City police head out to catch an escaped animal.",
-     "walkthrough": "'New York city cops' reads as one police force and splits into two separate abbreviations, while 'cops' turns from a noun into the verb that does the enclosing.",
-     "definitionFit": "animal -> NYALA: definition by example, since the nyala is one particular spiral-horned antelope of southern Africa rather than the class of animals."
+     "surface": "Police in New York catch a wild creature roaming the city.",
+     "walkthrough": "'cops' looks like the police, but it is a verb, catches: NY and LA catch A, the first letter of 'apprehend'.",
+     "definitionFit": "A nyala is a spiral-horned African antelope."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cops"
     }
