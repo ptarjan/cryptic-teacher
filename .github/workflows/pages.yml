@@ -411,36 +411,6 @@ jobs:
       # picture it moved. OG_LIMIT caps one run's drawing at ~1s a card so a
       # change that does move every card (a template redesign) drains over
       # later runs instead of holding this deploy past its budget.
-      # The card list reads one row per puzzle (~68k), and an edit to code a
-      # row reaches (annotation.view, touched by most annotate commits) makes
-      # all of them again: 415s in run 46988012015, 564s of a 570s budget in
-      # 47003565229 (a runner 1.35x slower). Like the row cache warm above, the
-      # rows are made in 8 slices, each storing as it ends, so Draw the social
-      # cards finds them and only draws.
-      - name: Warm the card rows, slice 1 of 8
-        if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/og_list.py --warm 0/8
-      - name: Warm the card rows, slice 2 of 8
-        if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/og_list.py --warm 1/8
-      - name: Warm the card rows, slice 3 of 8
-        if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/og_list.py --warm 2/8
-      - name: Warm the card rows, slice 4 of 8
-        if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/og_list.py --warm 3/8
-      - name: Warm the card rows, slice 5 of 8
-        if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/og_list.py --warm 4/8
-      - name: Warm the card rows, slice 6 of 8
-        if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/og_list.py --warm 5/8
-      - name: Warm the card rows, slice 7 of 8
-        if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/og_list.py --warm 6/8
-      - name: Warm the card rows, slice 8 of 8
-        if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/og_list.py --warm 7/8
       - name: Draw the social cards
         run: bash tools/make_og.sh --all
         env:

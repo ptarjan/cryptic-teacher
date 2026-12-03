@@ -322,7 +322,7 @@ def score(entry, p):
     return s
 
 
-def pick(number):
+def pick(number, puz=None):
     """The best clue in one puzzle, as (entry id, plan), or (None, None).
 
     Candidates are tried in score order and the first one that actually draws
@@ -332,7 +332,7 @@ def pick(number):
     than fail the nightly build over its best one.
     """
     ranked = []
-    for entry in load(number)["entries"]:
+    for entry in (puz or load(number))["entries"]:
         p = plan(entry)
         if p:
             ranked.append(((score(entry, p), entry_id(entry)), entry, p))
@@ -622,11 +622,13 @@ def compose(entry, p, number=0):
   <!--CARD-END-->"""
 
 
-def build(number, wanted=None):
-    """One puzzle's card: the clue you named, or the best clue it has."""
-    entries = load(number)["entries"]
+def build(number, wanted=None, puz=None):
+    """One puzzle's card: the clue you named, or the best clue it has. `puz`
+    is load(number) where the caller has read it already: reading is the
+    annotation view of every clue, most of a card's cost."""
+    entries = (puz or load(number))["entries"]
     if wanted is None:
-        wanted, p = pick(number)
+        wanted, p = pick(number, puz)
         if not wanted:
             raise SystemExit(f"og card: no clue in puzzle {number} can carry a card")
     else:
@@ -682,12 +684,12 @@ def _salt():
     return h
 
 
-def card_html(number, wanted=None):
+def card_html(number, wanted=None, puz=None):
     """The whole page Chrome screenshots for one card: og_card.html with its
     card region filled. Self-contained (no stylesheet, font or image is
     fetched), so it is everything the picture is drawn from."""
     text = CARD.read_text(encoding="utf-8")
-    new, n = CARD_REGION.subn(lambda _: build(number, wanted), text)
+    new, n = CARD_REGION.subn(lambda _: build(number, wanted, puz), text)
     if n != 1:
         raise SystemExit("og_card.html is missing its <!--CARD-START--> markers")
     return new
@@ -697,7 +699,7 @@ def html_key(html_text):
     return KEY_PREFIX + hashlib.sha256(html_text.encode("utf-8")).hexdigest()
 
 
-def card_key(pid):
+def card_key(pid, wanted=None, puz=None):
     """What a card was drawn from, hashed: the exact HTML Chrome is handed.
 
     It used to be a salt of this script's own bytes plus the puzzle's entries,
@@ -708,7 +710,7 @@ def card_key(pid):
     shows could change: a puzzle's clue or annotation, the drawing code's
     output, or the template.
     """
-    return html_key(card_html(pid))
+    return html_key(card_html(pid, wanted, puz))
 
 
 def _manifest():

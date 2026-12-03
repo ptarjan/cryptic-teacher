@@ -53,9 +53,14 @@ def annotated_row(path):
 
 
 def card_row(path):
-    """(whether pick() finds a clue to draw, the card key or None)."""
-    ok = bool(make_og_card.pick(path.stem)[0])
-    return ok, make_og_card.card_key(path.stem) if ok else None
+    """(whether pick() finds a clue to draw, the card key or None).
+
+    The puzzle is read once and pick()'s clue handed on: the key used to read
+    it again for pick() and a third time to build, and that read (the
+    annotation view of every clue) was ~75% of the row (13ms of 17ms)."""
+    puz = make_og_card.load(path.stem)
+    wanted = make_og_card.pick(path.stem, puz)[0]
+    return bool(wanted), make_og_card.card_key(path.stem, wanted, puz) if wanted else None
 
 
 def took(what, since):
@@ -80,27 +85,8 @@ def _card_rows(ids, by_id, salt):
                                 salt=salt, deps=blog_deps)
 
 
-def warm(i, n):
-    """Make the card rows of every n-th wanted puzzle (offset i), and nothing
-    else. A cold row cache (an edit to code a card row reaches, such as
-    annotation.view, which annotate commits touch daily) makes all ~68k rows,
-    ~430-580s of one step (run 47003565229: 564s of 570), which one step's
-    budget cannot hold. The deploy runs `--warm i/n` as n steps first, each
-    storing its rows as it ends, so the list step after them finds every row.
-    Same keys as main() asks for, so the rows are the ones it reuses."""
-    started = time.monotonic()
-    salt, by_id, wanted = _wanted()
-    mine = wanted[i::n]
-    _card_rows(mine, by_id, salt)
-    took(f"warmed {len(mine)} of {len(wanted)} card row(s), slice {i}/{n}", started)
-
-
 def main(argv):
     started = time.monotonic()
-    if argv and argv[0] == "--warm":
-        i, n = map(int, argv[1].split("/"))
-        warm(i, n)
-        return 0
     limit = int(argv[0])
     salt, by_id, wanted = _wanted()
     rows = _card_rows(wanted, by_id, salt)
