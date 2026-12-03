@@ -269,11 +269,23 @@ def findings(entry, ann=None, pid=None):
     """The precise detectors' findings on `ann` (default: the entry's own
     annotation) as "detector: what" strings; [] when they pass it. Given the
     puzzle id `pid`, the findings of a shape rule its profile exempts (a few Azed/Genius ones) are dropped."""
-    got = _findings(entry, ann)
+    got = _findings(entry, ann, _misplaced(entry, pid))
     return [f for f in got if not exempt(pid, f.split(":")[0])] if pid else got
 
 
-def _findings(entry, ann=None):
+def _misplaced(entry, pid):
+    """True for a wordplaySource entry of a misplaced-definition puzzle (azed-2053): the definitions on
+    the entry are its own stray word, which the wordplay printed there uses, so inDefinition has none to test."""
+    if not entry.get("wordplaySource") or not pid:
+        return False
+    import json
+    import puzzle_paths
+    from definitions import misplaced_definitions
+    path = puzzle_paths.find(pid)
+    return bool(path) and misplaced_definitions(json.loads(open(path, encoding="utf-8").read()))
+
+
+def _findings(entry, ann=None, misplaced=False):
     import clue_shapes as cs
     import shape_suspects as ss
     ann = entry.get("annotation") if ann is None else ann
@@ -282,7 +294,7 @@ def _findings(entry, ann=None):
     wp = ann["wordplay"]
     row = {"id": "", "series": "", "clue": (entry.get("clue") or {}).get("text", ""),
            "sol": entry.get("solution", ""), "sk": cs.analyse(wp)[0], "line": cs.compact(wp),
-           "wp": wp, "defs": ann.get("definitions") or [], "andLit": bool(ann.get("andLit"))}
+           "wp": wp, "defs": [] if misplaced else ann.get("definitions") or [], "andLit": bool(ann.get("andLit"))}
     found = [f"{k}: {v}" if isinstance(v, str) else k
              for _, hits in ss.run_detectors([row]) for k, v in hits.items() if k in ss.PRECISION]
     # The validator's verdict: every shape rule a redo must clear (a tree that evaluates to
@@ -293,7 +305,7 @@ def _findings(entry, ann=None):
     # so the gate is every rule in _validator_rules() but unchecked_step (see gated()).
     rules = _validator_rules()
     clue = (entry.get("clue") or {}).get("text", "")
-    ann = {**ann, "_answer": _answer(entry)}
+    ann = {**ann, "_answer": _answer(entry), **({"definitions": []} if misplaced else {})}
     # One finding once: a validator rule whose detector (indInLeaf / ind_in_leaf) already fired is not repeated.
     seen = {f.split(":")[0] for f in found}
     snake = lambda k: re.sub(r"(?<!^)([A-Z])", r"_\1", k).lower()

@@ -434,7 +434,7 @@ def tree_view(puzzle):
                 keep = annotation.wordplay_clue(held, puzzle)[1]
             except wordplay.WordplayError:
                 keep = []
-            shape_ann = {**ann, "definitions": [{"text": t, "at": a} for a, t in keep]}
+            shape_ann = {**ann, "definitions": []}   # see wann below: that stray word is wordplay here
         for op in check_device_ops(ann, puzzle.get("preamble")):
             errors.append(f"{_tag_of(puzzle, where)}: wordplay: a `{op}` is marked device, but the puzzle's "
                           f"preamble states no such device (an op the preamble signs: 'mixture of the letters', "
@@ -696,6 +696,11 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             except wordplay.WordplayError as err:
                 errors.append(f"{tag}: {err}")
                 wc, kept = clue, []
+            if misplaced_definitions(puzzle):
+                # The source's marked definition is that entry's own stray word, which this wordplay
+                # uses as a leaf or indicator (azed-2053: 'broken' defines BUST and is ETUI's anagram
+                # indicator): it is no definition of the wordplay's clue, so none is tested against.
+                kept = []
             wann = {**ann, "definitions": [{"text": t, "at": at} for at, t in kept]}
 
         # Definitions and indicators must appear verbatim in the clue, and each
