@@ -108,6 +108,12 @@ def rewrite_side(old, new):
     g_old, g_new = sum(clue_text.glitch_counts(old).values()), sum(clue_text.glitch_counts(new).values())
     if g_old > g_new:
         return "fixed"
+    # A run-on cut (file_archive_org_puzzles.RUN_ON_REPLACED): the new clue is a run of the old one's words, which
+    # carried another light's clue besides; the old one was the glitch.
+    a, b = re.findall(r"\w+", old.lower()), re.findall(r"\w+", new.lower())
+    if len(b) >= 2 and len(a) >= len(b) + 3 and any(a[i:i + len(b)] == b for i in range(len(a) - len(b) + 1)) \
+            and g_new <= g_old:
+        return "fixed"
     return "introduced"
 
 

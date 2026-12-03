@@ -36718,6 +36718,7 @@ def keep_held_clues(puzzle, old):
     was = {entry_id(e): e for e in old["entries"]}
     kept = []
     publisher = (old.get("source") or {}).get("publisher")
+    swapped = run_on_lights(old, puzzle)
     for e in puzzle["entries"]:
         lid, h = entry_id(e), was.get(entry_id(e))
         held, now = (h or {}).get("clue") or {}, e.get("clue") or {}
@@ -36733,19 +36734,20 @@ def keep_held_clues(puzzle, old):
         # COLUMN_GLUE_DROPPED: a held clue the file's other clues' lines were glued into is no clue to keep.
         glue = glue_dropped(held["text"], now.get("text"), [(x.get("clue") or {}).get("text") for x in puzzle["entries"] + old["entries"]
                                                              if x is not e and x is not h], now.get("asPrinted") or ())
+        runon = lid in swapped and not count_slipped(held, now, h.get("solution") or e.get("solution"))
         slipped = count_slipped(held, now, h.get("solution") or e.get("solution")) \
-            or (rewritten(held["text"], now.get("text")) and not glue)
+            or (rewritten(held["text"], now.get("text")) and not glue and not runon)
         # A reread that reads no count where the held clue has one never drops it (4642's "9", 10-24): that is
         # no change of the print's count, so the words are gated as any held clue's are.
         dropped = bool(held.get("enumeration")) and not now.get("enumeration")
-        if not slipped and not dropped and (held.get("enumeration") != now.get("enumeration")
-                                            or held.get("text") == now.get("text")):
+        if not slipped and not dropped and not runon and (held.get("enumeration") != now.get("enumeration")
+                                                          or held.get("text") == now.get("text")):
             continue
         if not slipped and (now.get("text") or "").strip() \
                 and (corrects(held["text"], now["text"], now.get("asPrinted") or ())
                      or ft_cut_restored(publisher, held["text"], now["text"], now.get("asPrinted") or ())
                      or ft_fragments_mended(publisher, held["text"], now["text"], now.get("asPrinted") or ())
-                     or glue):
+                     or glue or runon):
             if dropped:
                 e["clue"] = held_count(now, held)
                 kept.append(lid)
@@ -36990,6 +36992,81 @@ def glue_dropped(was, now, others, printed=()):
             return False
         long_run = long_run or inside(gone) and (len(gone) >= 2 or len(gone) == 1 and len(gone[0]) >= 5)
     return long_run and gained <= COLUMN_GLUE_GAIN
+
+
+#: RUN_ON_REPLACED: a held clue that holds another light's whole clue (an OCR run-on that
+#: tools/mend_run_on_clues.py could not cut: tools/data/run_on_clues_unmended.tsv lists them, and any other held clue
+#: that holds one is the same) is replaced by the reread's clue for the light whenever that clue is clean (not suspect,
+#: bled, stray, nor a punctuation fault), prints a count that fills the light's cells, and holds no other light's whole
+#: clue itself. corrects() lets a clue gain one word at most and rewritten() refuses a likeness under REWRITE_LIKENESS,
+#: so a clue that lost the whole of a neighbour's clue was refused as a rewrite. Paper-blind: the test is the text.
+RUN_ON_LISTED = Path(__file__).resolve().parent / "data" / "run_on_clues_unmended.tsv"
+
+
+@functools.lru_cache(maxsize=1)
+def run_on_listed():
+    """{(puzzle id, "<number>-<direction>")} of the clues RUN_ON_LISTED names (read once)."""
+    out = set()
+    try:
+        lines = RUN_ON_LISTED.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return frozenset()
+    for line in lines:
+        cols = line.split("\t")
+        m = re.fullmatch(r"(\d+)([ad])", cols[1]) if len(cols) >= 2 and not line.startswith("#") else None
+        if m:
+            out.add((cols[0], f"{m[1]}-{'across' if m[2] == 'a' else 'down'}"))
+    return frozenset(out)
+
+
+def holds_other_clue(text, others):
+    """Whether `text` holds the whole clue of one of the lights in `others` ({light: clue text}) as a run of its
+    words (mend_run_on_clues.hits: at least MIN_WORDS words and MIN_LETTERS letters; a copy twice counts)."""
+    import mend_run_on_clues
+    try:
+        _, found = mend_run_on_clues.hits(text, {k: (v, None) for k, v in others.items() if (v or "").strip()})
+    except mend_run_on_clues.Refused:
+        return True
+    return bool(found)
+
+
+def run_on_replaced(puzzle_id, lid, was, now, cells, held_others, now_others, printed=()):
+    """Whether the reread clue `now` ({"text", "enumeration"}) of light `lid` replaces the held text `was`
+    (RUN_ON_REPLACED): `was` is listed in run_on_listed() or holds another light's whole held clue
+    (`held_others`, {light: text}); `now` is clean, its enumeration's counts total `cells`, it differs from `was`
+    in words it shares at least one of four letters with, and it holds no other light's whole clue of the
+    reread (`now_others`) nor of the held file."""
+    text = (now or {}).get("text") or ""
+    if not (was or "").strip() or not text.strip() or text == was or not cells:
+        return False
+    if sum(enumeration.counts((now or {}).get("enumeration"))) != cells:
+        return False
+    if (puzzle_id, lid) not in run_on_listed() and not holds_other_clue(was, held_others):
+        return False
+    if ocr_clues.suspect(text, printed=printed) or ocr_clues.bled(text, printed) or ocr_clues.stray(text) \
+            or punctuation.faults(text) or holds_other_clue(text, {**held_others, **now_others}):
+        return False
+    long_words = lambda t: {m.group().lower() for m in CLUE_TOKEN.finditer(t) if len(m.group()) >= 4}
+    return bool(long_words(was) & long_words(text))
+
+
+def run_on_lights(old, puzzle):
+    """{light: its reread clue} of `puzzle` ({"clue", ...} per entry) that replace the held file `old`'s clue
+    (run_on_replaced), for lights of both; the held entries stay as they are."""
+    held = {entry_id(e): e for e in old.get("entries") or ()}
+    held_text = {k: (e.get("clue") or {}).get("text") or "" for k, e in held.items()}
+    now_clue = {entry_id(e): e["clue"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
+    now_text = {k: c["text"] for k, c in now_clue.items()}
+    out = {}
+    for lid, e in held.items():
+        if lid not in now_clue or not held_text[lid]:
+            continue
+        cells = sum((held.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in held) or e.get("length")
+        if run_on_replaced(old.get("id"), lid, held_text[lid], now_clue[lid], cells,
+                           {k: v for k, v in held_text.items() if k != lid},
+                           {k: v for k, v in now_text.items() if k != lid}, now_clue[lid].get("asPrinted") or ()):
+            out[lid] = now_clue[lid]
+    return out
 
 
 #: INTERLEAVED_CLUES: a clue that holds another light's clue text as a run of this many words is two columns' lines laid
@@ -37376,10 +37453,13 @@ def corrected_clues(puzzle, old, skip=()):
     books = book_clues(reprint_readings(old["number"], series_meta.of(old))) if old.get("number") and series_meta.of(old) else {}
     now = {entry_id(e): e["clue"] for e in puzzle["entries"] if (e.get("clue") or {}).get("text")}
     fixed, lights = {}, {e["number"] for e in old["entries"]}
+    swapped = run_on_lights(old, puzzle)
     for e in old["entries"]:
         lid, was = entry_id(e), e.get("clue") or {}
-        if lid in skip or lid not in now or e.get("annotation") or (old.get("id"), lid) in rows \
-                or not (corrects(was.get("text"), now[lid]["text"], now[lid].get("asPrinted") or ())
+        # RUN_ON_REPLACED: the held clue holds another light's clue; the reread's clean one replaces it, annotation and all.
+        runon = lid in swapped and not count_slipped(was, now[lid], e.get("solution"))
+        if lid in skip or lid not in now or (e.get("annotation") and not runon) or (old.get("id"), lid) in rows \
+                or not (runon or corrects(was.get("text"), now[lid]["text"], now[lid].get("asPrinted") or ())
                         or ft_cut_restored((old.get("source") or {}).get("publisher"), was.get("text"), now[lid]["text"],
                                            now[lid].get("asPrinted") or ())
                         or ft_fragments_mended((old.get("source") or {}).get("publisher"), was.get("text"), now[lid]["text"],
@@ -37397,6 +37477,8 @@ def corrected_clues(puzzle, old, skip=()):
         if any(lid in ids for ids in duplicated_clues(old["entries"], one_list=True)):
             e["clue"] = was
             continue
+        if runon:
+            e.pop("annotation", None)  # written against the words that held the other clue
         fixed[lid] = clue["text"]
     for lid in book_counted(old, books, skip=skip):
         fixed.setdefault(lid, (by_light(old).get(lid, {}).get("clue") or {}).get("text") or "")
