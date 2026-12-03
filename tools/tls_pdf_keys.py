@@ -167,7 +167,11 @@ def main(argv=None):
             continue
         if args.write:
             put(puzzle, fill)
-            write_puzzle_file(path, puzzle, generator=GENERATOR)
+            try:
+                write_puzzle_file(path, puzzle, generator=GENERATOR)
+            except ValueError as e:  # puzzle_integrity's write gate: that puzzle's reason, not the run's end
+                print(f"tls-{number}: refused on write: {str(e)[:160]}")
+                continue
         done += 1
         print(f"tls-{number}: filled from page {number + SOLUTION_LAG}")
     print(f"{done} puzzles")
