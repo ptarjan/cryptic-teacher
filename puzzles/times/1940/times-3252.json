@@ -353,28 +353,35 @@
      }
     ],
     "wordplay": {
-     "op": "hidden",
+     "op": "deletion",
      "indicators": [
       {
-       "text": "is part of",
-       "at": 24,
-       "note": "being part of a longer word means the letters sit inside it as an unbroken run"
+       "text": "part of",
+       "at": 27,
+       "note": "part of means only some of the letters are kept and the rest dropped"
       }
      ],
      "parts": [
       {
-       "words": "sovereign",
-       "at": 14
+       "words": "him",
+       "at": 35,
+       "gives": "SOVEREIGN",
+       "note": "him refers back to the sovereign just mentioned"
+      },
+      {
+       "gives": "SOVE"
       }
      ]
     },
     "explanation": {
-     "surface": "A remark that ruling is simply part of who a monarch is.",
-     "definitionFit": "Ruling a realm is the monarch's job, and the period of that rule carries the same name."
+     "surface": "A monarch's duty is bound up with who the monarch is.",
+     "walkthrough": "'him' stands for the word 'sovereign', and 'part of' keeps its last five letters, dropping SOVE.",
+     "definitionFit": "A monarch's job is to rule, and this is the word for doing so."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "part"
     }
    }
   },
