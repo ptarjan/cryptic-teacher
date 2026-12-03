@@ -24,6 +24,9 @@ const d = boot({ query: "?p=" + ID, storage: { "ct:nux": "9" } });
 const reg = d.registry;
 const puz = global.window.CRYPTIC_PUZZLES[ID];
 const entry = puz.entries.find((e) => e.number === 13 && e.direction === "across");
+// genius-273 13A is on the redo list (tools/data/shape_reannotate.json), and a clue there shows "being
+// rewritten" instead of its ladder. This test walks the ladder's mechanics, not the queue, so it clears the flag.
+if (entry && entry.annotation) entry.annotation.redo = undefined;
 const words = entry.clue.text.split(/\s+/);
 const at = (w) => words.findIndex((x) => x.replace(/[^A-Za-z]/g, "").toLowerCase() === w);
 
