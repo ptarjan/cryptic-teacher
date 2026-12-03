@@ -18,7 +18,15 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-10-03",
-  "check": "30 entries, 60 crossings, 0 conflicts"
+  "check": "30 entries, 60 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "10-across",
+    "was": "HOTUP",
+    "now": "HETUP",
+    "date": "2026-12-03"
+   }
+  ]
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -531,36 +539,39 @@
      }
     ]
    },
-   "solution": "HOTUP",
+   "solution": "HETUP",
    "annotation": {
     "definitions": [
      {
-      "text": "excited",
-      "at": 21,
-      "note": "the answer is a verb phrase, to become excited or more intense"
+      "text": "obviously excited",
+      "at": 11
      }
     ],
     "wordplay": {
-     "op": "homophone",
-     "spelt": "HOTUP",
+     "op": "charade",
      "parts": [
       {
-       "words": "Male sheep obviously excited",
-       "gives": "HOTTUP",
-       "note": "a tup is a ram; one obviously excited is a hot one, and the two words run together when spoken"
+       "words": "Male",
+       "at": 0,
+       "gives": "HE",
+       "note": "he is a word for a male"
+      },
+      {
+       "words": "sheep",
+       "at": 5,
+       "gives": "TUP",
+       "note": "a tup is a ram, in farming and northern English use"
       }
      ]
     },
     "explanation": {
-     "surface": "A ram is plainly worked up.",
-     "walkthrough": "A tup is a ram, in British farming dialect. There is no sound signal: said quickly, an aroused ram, a hot tup, runs into the phrase meaning to become lively.",
-     "definitionFit": "When things hot up they grow livelier and more intense, so the participants become stirred and agitated."
+     "surface": "A ram can plainly be seen to be worked up.",
+     "definitionFit": "An informal synonym: someone in this state is visibly agitated or worked up."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
-     "misdirectedWord": "obviously"
+     "misdirectedWord": "Male"
     }
    }
   },
@@ -1347,32 +1358,36 @@
     ],
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 15,
+       "note": "to take something is to gain it, so the next piece is added on"
+      }
+     ],
      "parts": [
       {
-       "op": "first",
-       "parts": [
-        {
-         "words": "egghead",
-         "note": "the head, or opening letter, of the word egg"
-        }
-       ]
+       "words": "egghead",
+       "at": 7,
+       "gives": "E",
+       "note": "split as 'egg head', this asks for the letter at the head of the word egg"
       },
       {
        "words": "a jest",
+       "at": 23,
        "gives": "QUIP",
-       "note": "a quip is a joke"
+       "note": "a quip is a jest or witty remark"
       }
      ]
     },
     "explanation": {
-     "surface": "An intellectual is goaded into accepting a joke.",
-     "walkthrough": "'Egghead' reads as an intellectual, but it splits into egg and head.",
-     "definitionFit": "To set someone up with gear or provisions is to furnish or kit them out."
+     "surface": "An intellectual is tricked into being the butt of a prank.",
+     "walkthrough": "'egghead' has to be split into 'egg' and 'head', and 'to take' joins the jest on.",
+     "definitionFit": "A synonym: both mean to provide someone with the things needed for a task."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
      "misdirectedWord": "egghead"
     }
    }

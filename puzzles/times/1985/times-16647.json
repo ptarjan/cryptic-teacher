@@ -1080,7 +1080,7 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Architectural feature, an example of which can be seen",
+      "text": "Architectural feature",
       "at": 0
      }
     ],
@@ -1089,17 +1089,31 @@
      "indicators": [
       {
        "text": "about",
-       "note": "about means turned round, so the letters are read in the opposite direction"
+       "at": 55,
+       "note": "about can mean turned round, so the letters are read backwards"
       }
      ],
      "parts": [
       {
        "op": "deletion",
+       "indicators": [
+        {
+         "text": "an example of which can be seen",
+         "at": 23,
+         "note": "only a sample is on view, so part of a longer word is lost"
+        },
+        {
+         "text": "in",
+         "at": 61,
+         "note": "in says that the letters kept lie within a longer word"
+        }
+       ],
        "parts": [
         {
          "words": "Spain",
+         "at": 64,
          "gives": "ESPANA",
-         "note": "the country's own name for itself, as said in Spain"
+         "note": "the Spanish name for Spain is España"
         },
         {
          "gives": "NA"
@@ -1109,13 +1123,13 @@
      ]
     },
     "explanation": {
-     "surface": "A church feature that tourists will find all over Spain.",
-     "walkthrough": "This parse is a best guess at an obscure clue: the opening of ESPANA, Spain's own name, turned round.",
-     "definitionFit": "An apse is the vaulted semicircular recess at the east end of a church, a feature of building design."
+     "surface": "A detail of building design can be found here and there in Spain.",
+     "definitionFit": "An example: this is the rounded recess at the east end of a church."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
     }
    }
   },

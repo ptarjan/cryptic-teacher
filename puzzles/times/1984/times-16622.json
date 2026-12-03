@@ -443,34 +443,42 @@
      "op": "deletion",
      "indicators": [
       {
-       "text": "not initially",
-       "note": "not initially tells us the opening letter of the following word is to be left out"
+       "text": "not",
+       "at": 9,
+       "note": "not says that something is absent, so a letter is taken away"
       }
      ],
      "parts": [
       {
        "words": "Aircraft",
+       "at": 0,
        "gives": "PLANE",
-       "note": "an aircraft is a plane"
+       "note": "a plane is an aircraft"
       },
       {
        "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 13,
+         "note": "initially means at the start, so only the opening letter is meant"
+        }
+       ],
        "parts": [
         {
          "words": "easy",
-         "note": "the first letter of easy, which is the one removed"
+         "at": 23
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "An aircraft that is hard to design, as engineers grumble.",
-     "walkthrough": "The opening letter of 'easy' is removed from the aircraft word, leaving PLAN.",
-     "definitionFit": "To plan something is to work out its layout in advance, so a plan is a scheme or drawing."
+     "surface": "A flying machine is difficult to draw up at the outset.",
+     "definitionFit": "A synonym: both mean to work out the form of something before making it."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "easy"
     }

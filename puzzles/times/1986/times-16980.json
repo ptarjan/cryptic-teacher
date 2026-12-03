@@ -1445,59 +1445,66 @@
      "op": "charade",
      "parts": [
       {
-       "op": "first",
+       "op": "container",
        "indicators": [
         {
-         "text": "Sides of",
-         "note": "the sides of a word are its first and last letters"
+         "text": "have",
+         "at": 13,
+         "note": "to have something can be to hold it, so one piece goes inside another"
         }
        ],
        "parts": [
         {
-         "words": "ham",
-         "note": "the opening side of this word"
-        }
-       ]
-      },
-      {
-       "op": "anagram",
-       "indicators": [
-        {
-         "text": "bad",
-         "note": "something gone bad is spoilt, so its letters are disordered"
-        }
-       ],
-       "parts": [
-        {
-         "words": "gone",
-         "note": "taken as written, the first of its two uses"
-        },
-        {
-         "op": "last",
+         "op": "outer",
+         "indicators": [
+          {
+           "text": "Sides of",
+           "at": 0,
+           "note": "the sides of a word are its first and last letters"
+          }
+         ],
          "parts": [
           {
            "words": "ham",
-           "note": "the closing side of this word"
+           "at": 9
           }
          ]
         },
         {
-         "words": "gone",
-         "note": "taken as written again, since each side gets a copy"
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "bad",
+           "at": 28,
+           "note": "something bad is off or spoiled, so the letters are out of order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "gone",
+           "at": 23,
+           "note": "taken as written"
+          }
+         ]
         }
        ]
+      },
+      {
+       "words": "each",
+       "at": 18,
+       "gives": "OGEN",
+       "note": "each says both sides get the same spoiled word, so it is written again"
       }
      ]
     },
     "explanation": {
-     "surface": "Both ends of a ham have spoilt, the meat having been imported from Holland.",
-     "walkthrough": "'Each' means each side gets its own scrambled copy of the word. Hogen-mogen, from Dutch hoogmogend, was an old English nickname for the Dutch.",
-     "definitionFit": "The word is an old English jocular name for the Dutch States-General, from their title High Mightinesses, so it means Dutch."
+     "surface": "Both edges of some Dutch ham have started to rot.",
+     "definitionFit": "An old adjective for Dutch, taken from a title of the States General of the Netherlands."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "ham"
+     "misdirectedWord": "bad"
     }
    }
   },
