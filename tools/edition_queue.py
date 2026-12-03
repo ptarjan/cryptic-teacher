@@ -5121,6 +5121,7 @@ class _SlotBalancer:
         self.reads_wait = None
         self.fix_capped_n = 0
         self.reason_capped = []
+        self.gate_hits = {}  # gate name -> units it refused in this pass's walk (log_idle_slots)
 
     def log_walk_bounds(self):
         if not self.skip_walk:
@@ -5147,10 +5148,27 @@ class _SlotBalancer:
                     f"(writes per unit-hour: fix {CLASS_YIELD.rates()[0]:.2f}, never-read {CLASS_YIELD.rates()[1]:.2f}); "
                     f"never-read reads take the rest")
             self.fix_cap_logged[0] = bool(self.fix_capped_n)
-            reason_hit = self.reason_capped[0] if self.reason_capped else None
+            # Every reason held (not the first only: 12-03 'never read (Gale fetch)' hid 'never read' for an hour).
+            reason_hit = tuple(sorted(set(self.reason_capped))) or None
             if reason_hit and reason_hit != self.reason_cap_logged[0]:
-                log(f"reason cap: {reason_hit[0]} running of '{reason_hit[1][:60]}' (cap {low_yield_cap(reason_hit[1], self.reason_cap, self.vlm_busy())}); other work starts")
+                for running, reason in reason_hit:
+                    log(f"reason cap: {running} running of '{reason[:60]}' (cap {low_yield_cap(reason, self.reason_cap, self.vlm_busy())}); other work starts")
             self.reason_cap_logged[0] = reason_hit
+            self.log_idle_slots()
+
+    def log_idle_slots(self):
+        """One line each time a walk leaves unit slots empty (ceiling slots left, no start this pass) while gates
+        refused units, naming the gates and how many units each refused; again when the set of gates changes or
+        every 10 minutes. Without it the once-per-change gate lines hid why 4 of 8 slots stayed empty."""
+        if self.begun_now or self.ceiling_left <= 0 or not self.gate_hits:
+            self.idle_slots_logged[0] = None
+            return
+        names = tuple(sorted(self.gate_hits))
+        last = self.idle_slots_logged[0]
+        if last is None or last[0] != names or time.monotonic() - last[1] >= 600:
+            self.idle_slots_logged[0] = (names, time.monotonic())
+            log(f"idle slots: {self.ceiling_left} of {mem_gate.unit_ceiling()} unit slots empty, nothing started this pass; "
+                "units refused by " + ", ".join(f"{n} ({self.gate_hits[n]})" for n in names))
 
     def log_bounds(self):
         if self.held_back and not self.memory_bound:
@@ -5374,8 +5392,32 @@ class _RankPicker:
         if reason not in self.reason_other:
             self.reason_other[reason] = other_reason_waits(
                 reason, zip(self.queue, self.qkeys, self.qslots), self.tried, self.free,
-                lambda v: non_times_held(v, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES))
+                self.gate_refuses)
         return self.reason_other[reason]
+
+    def gate_refuses(self, v):
+        """Whether another gate of the walk would refuse unit `v` now, whatever its reason: the non-Times cap,
+        the fix share, the VLM-fill slot reserve, the cpu-only cap, or its own reason's cap. The per-reason cap
+        holds a reason back only for other work that can START. 12-03 13:05 UTC: 2 of 8 slots ran the 13,534
+        'never read' units (cap 2) while the only other units queued were Times fix rereads the fix share
+        refused (and Gale-fetch ones at their own cap): the cap counted them as waiting work, the fix share
+        held them, and 4 slots stayed empty for an hour. A held-back class that cannot start holds nothing."""
+        if non_times_held(v, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES) \
+                and not (reads_class(v) == "new" and self.fix_live >= self.fix_quota):
+            return True
+        if (reads_class(v) == "fix" and self.fix_live >= self.fix_quota
+                and fix_capped(v, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(v),
+                               self.fix_exploring)):
+            return True
+        if self.reserve and key_of(v) not in self.fill_keys and self.ceiling_left <= self.reserve:
+            return True
+        if (self.cpu_cap is not None and self.cpu_live >= self.cpu_cap and cpu_only_unit(v) and key_of(v) not in self.fill_keys
+                and not (self.listener_wide and slot_of(v) == "listener")):
+            return True
+        if (self.reason_cap and v.get("reason") and key_of(v) not in self.fill_keys
+                and self.reason_live.get(v["reason"], 0) >= low_yield_cap(v["reason"], self.reason_cap, self.vlm_busy())):
+            return True
+        return False
 
     def new_reads_wait(self):
         """Whether a never-read (not fix) read is queued, untried and with room in its pool (computed once a
@@ -5448,23 +5490,28 @@ class _RankPicker:
                 # passes once the fix rereads (the Times' included) hold the share their yield earns: the
                 # slots past that share are the never-read reads', whichever paper.
                 self.non_times_capped = True
+                self.gate_hits["non-Times cap"] = self.gate_hits.get("non-Times cap", 0) + 1
                 continue
             # (Fill picks too: a GPU-fill fix reread starts only inside the share, or as the one exploring read.)
             if (reads_class(u) == "fix" and self.fix_live >= self.fix_quota
                     and fix_capped(u, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(u),
                                self.fix_exploring)):
                 self.fix_capped_n += 1  # the fix rereads hold their share of slots by yield; never-read reads start
+                self.gate_hits["fix share"] = self.gate_hits.get("fix share", 0) + 1
                 continue
             if self.reserve and ukey not in self.fill_keys and not uslot.startswith("fetch ") and self.ceiling_left <= self.reserve:
                 self.reserve_hit = True  # the last slots are for reads that ask the VLM
+                self.gate_hits["slot reserve"] = self.gate_hits.get("slot reserve", 0) + 1
                 continue
             if (self.cpu_cap is not None and self.cpu_live >= self.cpu_cap and cpu_only_unit(u) and ukey not in self.fill_keys
                     and not (self.listener_wide and uslot == "listener")):  # no VLM-asking read is due to keep slots for
                 self.cpu_capped = True  # the GPU is underfed: the rest of the ceiling is for reads that ask the VLM
+                self.gate_hits["cpu-only cap"] = self.gate_hits.get("cpu-only cap", 0) + 1
                 continue
             if (self.reason_cap and u["kind"] != "fetch" and u.get("reason") and ukey not in self.fill_keys
                     and self.reason_live.get(u["reason"], 0) >= low_yield_cap(u["reason"], self.reason_cap, self.vlm_busy()) and self.others_wait(u["reason"])):
                 self.reason_capped.append((self.reason_live.get(u["reason"], 0), u["reason"]))
+                self.gate_hits["reason cap"] = self.gate_hits.get("reason cap", 0) + 1
                 continue  # waits (not dropped): other work starts first
             if self.urgent and u["kind"] != "fetch" and u["rank"] >= fa.BLANKET and not newest_first(u):
                 continue
@@ -5492,6 +5539,8 @@ class _RankPicker:
             # A game stops the VLM: no read starts (nor a scan its desktop deferred) while it yields;
             # scans and fetches go on (CPU work).
             # Nor does a scan during a game beyond CT_GAME_SCAN_WORKERS running (the rest are shed).
+            if self.starved or self.yielding:
+                self.gate_hits["burn/desktop yield"] = self.gate_hits.get("burn/desktop yield", 0) + 1
             if self.starved or (self.yielding and (u["kind"] == "read" or ukey in self.yield_held
                                          or (u["kind"] == "scan" and (not self.yield_opt_in or (self.game and self.live_scans >= game_scans()))))):
                 continue
@@ -5499,6 +5548,7 @@ class _RankPicker:
                 self.vlm_deferred += ukey not in self.spool_wait and ukey not in self.full_wait and ukey not in self.defer_until  # a read for the drainer is no "VLM down"
                 continue
             if self.vlm_full and u["kind"] == "read":
+                self.gate_hits["vlm-bound"] = self.gate_hits.get("vlm-bound", 0) + 1
                 continue
             if self.costs is None:
                 self.costs = mem_gate.unit_costs({pid: slot_of(v) for pid, (v, _) in self.units_running()})
@@ -5507,6 +5557,7 @@ class _RankPicker:
                 self.mem_read[self.charged, cost] = mem_gate.room(self.charged, mem_gate_reader, unit=cost)
             if self.held_back or not self.mem_read[self.charged, cost]:
                 self.held_back = True
+                self.gate_hits["memory"] = self.gate_hits.get("memory", 0) + 1
                 continue
             if not load_gated(u):
                 if self.desk_held or not desktop_room(self.desk_mem, self.opened, self.closed):
@@ -5517,6 +5568,7 @@ class _RankPicker:
                     self.cpu_read[self.begun_now] = mem_gate.cpu_room(self.begun_now, cpu_gate_reader)
                 if self.cpu_held or not self.cpu_read[self.begun_now]:
                     self.cpu_held = True
+                    self.gate_hits["cpu load"] = self.gate_hits.get("cpu load", 0) + 1
                     continue
             local = local_cpu(u)
             if local:
@@ -5524,6 +5576,7 @@ class _RankPicker:
                     self.idle_read[self.local_now] = mem_gate.idle_room(self.local_now, idle_gate_reader)
                 if self.idle_held or not self.idle_read[self.local_now]:
                     self.idle_held = True
+                    self.gate_hits["idle cores"] = self.gate_hits.get("idle cores", 0) + 1
                     continue
             # Answers-linked rereads of one item go in one process: the setup is ~all of their cost.
             # (An edition of a batch that ended deferred is read alone from then on: one needing the VLM's
@@ -5688,6 +5741,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
             self.defer_runs, self.defer_until = last_defers(self.defer_file)
         self.stage_seen = [None, float("-inf")]  # the "vlm stage" line's last (spooled, waiting) and when
         self.reason_cap_logged = [None]  # (running, reason) last logged by the per-reason cap
+        self.idle_slots_logged = [None]  # (gate names, when) of the last "idle slots" line
         self.fix_cap_logged = [False]  # logged once each time the fix share holds fix rereads back
         self.non_times_bound = [False]  # logged once each time the non-Times cap holds a start back
         self.cpu_cap_bound = False  # logged once each time the CPU-only cap holds a start back
