@@ -45,6 +45,8 @@ RULES_SEEN = 0.8
 #: Lights and blocks must be split by a gap at least this wide in pair score.
 MIN_GAP = 0.15
 SIZES = (9, 11, 13, 15, 17, 19, 21, 23, 27)
+#: PARTIAL_LEAST: the fewest rows or columns a short lattice may span to be kept as a partial pattern (read_grid's `partial`).
+PARTIAL_LEAST = 7
 #: lattice() reads a crop at this width (a laid-out grid's, GRID_WIDTH) and
 #: wants this many neighbouring white-cell pairs each way: a 15x15 grid has
 #: ~100, a photo under ten.
@@ -265,10 +267,13 @@ def lattice(img, width=LATTICE_WIDTH):
     return False
 
 
-def read_grid(path, cuts=None):
+def read_grid(path, cuts=None, partial=None):
     """(rows, None) or (None, why): see the module docstring. `cuts`, a list, is given each other
     grid the lattice's scores split into (every gap between pair scores, as the widest is the one read; a grid
-    the checks below pass, fewest blocks first, the read one left out), for a caller with a clue count to choose by."""
+    the checks below pass, fewest blocks first, the read one left out), for a caller with a clue count to choose by.
+    `partial`, a list, is given the cell pattern ("#" and ".", rows of strings) of a lattice whose white cells span a
+    row or column short of a square (the grid_symmetry module completes it by the print's 180-degree symmetry); the
+    read is still refused as before."""
     got, why = white_cells(np.asarray(Image.open(path).convert("L"), dtype=np.uint8))
     if got is None:
         return None, why
@@ -291,20 +296,22 @@ def read_grid(path, cuts=None):
     fy[0] += fy[1] * r0 + fy[2] * c0
     fx[0] += fx[1] * r0 + fx[2] * c0
     rows, cols = max(p[0] for p in place) + 1, max(p[1] for p in place) + 1
-    if rows != cols or rows not in SIZES:
+    short = rows != cols or rows not in SIZES
+    if short and (partial is None or min(rows, cols) < PARTIAL_LEAST or max(rows, cols) > max(SIZES)):
         return None, f"the white cells span {rows} rows and {cols} columns"
+    nr, nc = rows, cols
     n = rows
     # A scan stretched (or squashed) one way has a row pitch unlike its column pitch (2004 Independent: 54px
     # rows, 48px columns): each side is measured against its own pitch, not the mean, which called such a
     # frame too small for its own lattice.
-    if sw / min(pitch, abs(fx[2])) < n - 0.6 or sh / min(pitch, abs(fy[1])) < n - 0.6:
+    if sw / min(pitch, abs(fx[2])) < nc - 0.6 or sh / min(pitch, abs(fy[1])) < nr - 0.6:
         return None, (f"a {n}x{n} lattice at {pitch * step:.0f}px a cell is "
                       f"larger than the {w}x{h}px frame")
 
     # A curled page bends the lattice: rows and columns keep their own
     # spacing, so each row's (column's) offset from the affine fit is the
     # mean of its patches', interpolated across a row with no white cell.
-    def bend(key, err):
+    def bend(key, err, n):
         got = {}
         for (r, c), e in zip(place, err):
             got.setdefault((r, c)[key], []).append(e)
@@ -313,14 +320,14 @@ def read_grid(path, cuts=None):
 
     ey = [c[1] - fy[0] - fy[1] * r - fy[2] * k for c, (r, k) in zip(patches, place)]
     ex = [c[2] - fx[0] - fx[1] * r - fx[2] * k for c, (r, k) in zip(patches, place)]
-    dy, dx = bend(0, ey), bend(1, ex)
+    dy, dx = bend(0, ey, nr), bend(1, ex, nc)
     # A warped scan bends a row's line along its length, which no offset
     # per row or column follows: each cell also takes the median of what is
     # left over in the patches within WARP_REACH cells of it.
     left = [(r, k, e - dy[r], f - dx[k]) for (r, k), e, f in zip(place, ey, ex)]
-    warp = np.zeros((n, n, 2))
-    for r in range(n):
-        for c in range(n):
+    warp = np.zeros((nr, nc, 2))
+    for r in range(nr):
+        for c in range(nc):
             near = [(e, f) for pr, pc, e, f in left
                     if abs(pr - r) <= WARP_REACH and abs(pc - c) <= WARP_REACH]
             if len(near) >= WARP_MIN:
@@ -340,9 +347,9 @@ def read_grid(path, cuts=None):
     big = pitch * step
     t = max(2, round(big / 10))
     half = 0.32 * big
-    score = np.zeros((n, n))
-    for r in range(n):
-        for c in range(n):
+    score = np.zeros((nr, nc))
+    for r in range(nr):
+        for c in range(nc):
             cy, cx = centre(r, c)
             cy, cx = cy * step + y0, cx * step + x0
             m = not_paper[max(0, int(cy - half)):int(cy + half), max(0, int(cx - half)):int(cx + half)]
@@ -357,10 +364,10 @@ def read_grid(path, cuts=None):
     # each side of a cell, a band a quarter pitch deep on its rule, that
     # holds ink. A cell whose sides are below RULES_SEEN is not read; its
     # mirror is read for it.
-    seen = np.zeros((n, n))
+    seen = np.zeros((nr, nc))
     band = max(1, round(0.12 * big))
-    for r in range(n):
-        for c in range(n):
+    for r in range(nr):
+        for c in range(nc):
             cy, cx = centre(r, c)
             cy, cx = cy * step + y0, cx * step + x0
             near = (max(0, int(cx - 0.35 * big)), int(cx + 0.35 * big),
@@ -387,6 +394,9 @@ def read_grid(path, cuts=None):
     top = score.max()
     pair = np.where((score >= SOLID * top) & ~hidden, score,
                     np.where((score <= BARE * top) & ~hidden & ~hidden[::-1, ::-1] & (mirror >= SOLID * top), score, pair))
+    if short:
+        # A lattice short of a square has no mirror in it: each cell is read on its own.
+        pair = score
     vals = np.unique(pair)
     if len(vals) < 2:
         return None, "every cell reads alike"
@@ -394,7 +404,7 @@ def read_grid(path, cuts=None):
     if vals[i + 1] - vals[i] < MIN_GAP:
         return None, f"no clear split between lights and blocks (widest gap {vals[i + 1] - vals[i]:.2f})"
     def finish(cut_at):
-        grid = ["".join("#" if pair[r, c] > cut_at else "." for c in range(n)) for r in range(n)]
+        grid = ["".join("#" if pair[r, c] > cut_at else "." for c in range(nc)) for r in range(nr)]
         for (area, cy, cx, hh, ww, top, lft), (r, c) in zip(patches, place):
             if grid[r][c] == "#":
                 continue  # paper between a stipple's dots
@@ -406,10 +416,16 @@ def read_grid(path, cuts=None):
                       and ex - pitch / 2 - 1 <= lft and lft + ww <= ex + pitch / 2 + 1)
             if (abs(cy - ey) > OFF_LATTICE * pitch or abs(cx - ex) > OFF_LATTICE * pitch) and not inside:
                 return None, f"the white patch at r{r + 1}c{c + 1} sits off the lattice"
+        if short:
+            return grid, None
         why = unchecked(grid)
         return (None, why) if why else (grid, None)
 
     got = finish((vals[i] + vals[i + 1]) / 2)
+    if short:
+        if got[0]:
+            partial.append(got[0])
+        return None, f"the white cells span {rows} rows and {cols} columns"
     if cuts is not None:
         for k in range(len(vals) - 1):
             if k != i and (other := finish((vals[k] + vals[k + 1]) / 2))[0] and other[0] != got[0] \

@@ -20904,6 +20904,14 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                       for k, t in texts.items() if t.strip()]
     if grid is None:
         g, why = ftp.rebuild_sides(parsed, None if backsolve else image)
+        if g is None and not image and str(verdict.get("imageUnread") or "").startswith("the white cells span"):
+            # GRID_SYMMETRY: the picture read a row or column short, the print's half-turn symmetry completes it
+            # (tools/grid_symmetry.py); the one completion the clue list agrees with stands.
+            import grid_symmetry
+            sym = grid_symmetry.symmetric_grid(parsed, grid_symmetry.read_partial(gpath))
+            if sym is not None:
+                g, why = sym, None
+                verdict["gridSymmetry"] = True
         if g is None and image and not backsolve:
             # No grid fits the clues, so the misreads are the clues': the
             # scan's grid stands, its unlaid lights blank for the clue
@@ -20911,6 +20919,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             grid, how, laid = image, "image", loose
         elif g is None:
             verdict["pending"] = f"no grid: {why}"
+            # What stopped the backsolve (several grids, budget, none ...), so a tally can tell them apart.
+            verdict["noGridCause"] = getattr(why, "cause", None) or "other"
             return verdict, None
         else:
             laid, why = ftp.match(parsed, g)
