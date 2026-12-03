@@ -33536,8 +33536,14 @@ def load_likely(path):
         heads, whole = snap["headings"], snap["whole"]
     except (OSError, EOFError, pickle.UnpicklingError, AttributeError, ValueError, TypeError, KeyError):
         return
+    # Only this checkout's files, as load_held: the pickle is shared by every worktree and _WHOLE is keyed by full
+    # path, so it held ~205k entries (136k of other worktrees' roots) that this process never looks up. Dropped as
+    # the pickle loads, a Path at a time, not kept (CT_LIKELY_MINE=0 keeps them all).
+    mine = os.fspath(ROOT / "puzzles") + os.sep if os.environ.get("CT_LIKELY_MINE", "1") not in ("", "0") else None
     for k, v in whole.items():
-        _WHOLE.setdefault(k, v)
+        if mine is None or os.fspath(k).startswith(mine):
+            _WHOLE.setdefault(k, v)
+    del whole, snap["whole"]
     for k, v in heads.items():
         _HEADINGS.setdefault(k, v)
     # Each edition's djvu.xml stat stands while its input_hash does, so a
