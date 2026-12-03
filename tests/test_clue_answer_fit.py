@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-# Does the pre-session check refuse a puzzle whose clues belong to other answers?
+# Does the pre-session check refuse a puzzle whose clues belong to a neighbour's answers, and only that?
 #
 #     python3 tests/test_clue_answer_fit.py
 #
-# Tiny fixtures in, a reason or None out (tools/clue_answer_fit.py).
+# Tiny fixtures in, a reason or None out (tools/clue_answer_fit.py). Real puzzles in
+# tests/fixtures/clue_answer_fit_real.json: the first gate (no clue showed its answer's
+# letters) parked 1,267 old puzzles whose clues fit; those must pass.
 import json
 import os
 import sys
@@ -34,42 +36,81 @@ OTHER = ["Ship caught twice during a fuel change (7)", "Sign of religious ban on
          "Being a playwright without love he wastes away (5)", "Somewhere to sleep with a politician (7)"]
 
 
-def puzzle(pairs, annotated=False):
+def puzzle(pairs, pid="t-1", annotated=False):
     entries = []
     for i, (text, answer) in enumerate(pairs):
         e = {"number": i + 1, "direction": "down", "clue": {"text": text}, "solution": answer}
         if annotated and i == 0:
             e["annotation"] = {"x": 1}
         entries.append(e)
-    return {"id": "t-1", "entries": entries}
+    return {"id": pid, "entries": entries}
 
 
 answers = ["STALEST", "SPENCER", "ADMISSION", "EASEL", "THEIST", "NUDISTS", "NICKNAME", "DISCHARGE"]
-mismatched = [(OTHER[i % len(OTHER)] + " " * 0, answers[i % len(answers)]) for i in range(F.MIN_CLUES)]
-check(F.misfiled(puzzle(mismatched)) is not None, True, "clues from elsewhere are refused")
-check(F.misfiled(puzzle(mismatched, annotated=True)), None, "an annotated puzzle is let through")
-check(F.misfiled(puzzle(mismatched[:F.MIN_CLUES - 1])), None, "too few clues say nothing")
-fits = [GOOD[i % len(GOOD)] for i in range(F.MIN_CLUES)]
+n = F.MIN_CLUES
+nobody = lambda off: None
+# The series holds the puzzle the clues came from (t-3): GOOD's clues over their own answers. t-1 has
+# those clues over another grid's answers.
+home = puzzle([GOOD[i % len(GOOD)] for i in range(n)], "t-3")
+mixed_pairs = [(GOOD[i % len(GOOD)][0], answers[i % len(answers)]) for i in range(n)]
+mixed = puzzle(mixed_pairs)
+at_two = lambda off: home if off == 2 else None
+got = F.misfiled(mixed, at_two)
+check(got is not None and "t-3" in got, True, "clues that show a neighbour's answers and not their own are refused, naming it")
+check(F.misfiled(mixed, lambda off: home if off == F.NEIGHBOUR_SPAN + 1 else None), None, "a neighbour too far away is not looked at")
+check(F.misfiled(mixed, nobody), None, "no neighbour held, no evidence")
+other_clues = puzzle([(OTHER[i % len(OTHER)], answers[i % len(answers)]) for i in range(n)])
+check(F.misfiled(other_clues, nobody), None, "low own hits alone refuse nothing: an old puzzle shows few letters")
+check(F.misfiled(other_clues, at_two), None, "a neighbour the clues do not show either is no evidence")
+check(F.misfiled(puzzle(mixed_pairs, annotated=True), at_two), None, "an annotated puzzle is let through")
+check(F.misfiled(puzzle(mixed_pairs[:n - 1]), at_two), None, "too few clues say nothing")
 check(F.shows_answer(*GOOD[1]), True, "anagram shows")
 check(F.shows_answer(*GOOD[0]), True, "hidden shows")
 check(F.shows_answer(*GOOD[2]), True, "acrostic shows")
-check(F.misfiled(puzzle(fits)), None, "clues that show their answers pass")
+check(F.misfiled(puzzle([GOOD[i % len(GOOD)] for i in range(n)]), at_two), None, "clues that show their answers pass")
 check(F.shows_answer("Cat (3)", "CAT"), None, "a three-letter answer says nothing")
-check(F.misfiled({"id": "t-2", "entries": [{"clue": {"text": "x"}}]}), None, "no answers, nothing to compare")
+check(F.misfiled({"id": "t-2", "entries": [{"clue": {"text": "x"}}]}, nobody), None, "no answers, nothing to compare")
+
+# Real puzzles. The false positives are annotate records the first gate parked ("only 0 of 30 clues show
+# their answer's letters"); read by hand, their clues fit their answers. The true positive is
+# telegraph-27015's real clues over telegraph-27017's real answers (the Gale slip, built by hand).
+real = json.loads((Path(__file__).parent / "fixtures" / "clue_answer_fit_real.json").read_text())
+
+
+def as_puzzle(pid, rows):
+    return {"id": pid, "entries": [{"number": num, "direction": d, "clue": {"text": t}, "solution": a}
+                                   for num, d, t, a in rows]}
+
+
+for pid, held in real["falsePositives"].items():
+    src, num = pid.rsplit("-", 1)
+    own = as_puzzle(pid, held["own"])
+    shown, counted = F.hit_count(F.clue_texts(own), F.clue_texts(own))
+    check(counted >= F.MIN_CLUES and shown <= F.MAX_HITS, True, f"{pid} is one the first gate refused")
+
+    def near(off, held=held, src=src, num=num):
+        return as_puzzle(f"{src}-{int(num) + off}", held[f"{off:+d}"]) if f"{off:+d}" in held else None
+    check(F.misfiled(own, near), None, f"{pid}: clues that fit are not refused")
+tp = real["truePositive"]
+got = F.misfiled(as_puzzle(tp["id"], tp["mixed"]),
+                 lambda off: as_puzzle(tp["cluesFrom"], tp["home"]) if off == -2 else None)
+check(got is not None and tp["cluesFrom"] in got, True, "real clues over another puzzle's grid are refused, naming the puzzle")
 
 with tempfile.TemporaryDirectory() as d:
     f = os.path.join(d, "ok.txt")
     Path(f).write_text("# header\nfoo-1  # fits\n\nfoo-2\n")
     check(F.reviewed_ok(f), {"foo-1", "foo-2"}, "allowlist parses ids, drops comments")
     check(F.reviewed_ok(os.path.join(d, "none.txt")), set(), "a missing allowlist is empty")
-    # main() passes an allowlisted id even though its clues are refused.
+    # main() passes an allowlisted id even though its clues are refused; it finds the neighbour by id.
     import puzzle_paths
-    pf = os.path.join(d, "foo-1.json")
-    Path(pf).write_text(json.dumps(puzzle(mismatched)))
-    puzzle_paths.find = lambda pid: pf
+    for series in ("foo", "bar"):
+        Path(os.path.join(d, f"{series}-1.json")).write_text(json.dumps(dict(mixed, id=f"{series}-1")))
+        Path(os.path.join(d, f"{series}-3.json")).write_text(json.dumps(dict(home, id=f"{series}-3")))
+    puzzle_paths.find = lambda pid: os.path.join(d, pid + ".json") if os.path.exists(os.path.join(d, pid + ".json")) else None
     F.OK_FILE = f
     check(F.main(["check", "foo-1"]), 0, "an allowlisted puzzle passes check")
-    check(F.main(["check", "bar-9"]), 1, "a non-listed mismatched puzzle fails check")
+    check(F.main(["check", "bar-1"]), 1, "a non-listed puzzle whose clues are its neighbour's fails check")
+    check(F.main(["check", "bar-9"]), 0, "an unheld id is not judged")
 check({"sundaytimes-2167", "sundaytimes-3435"} <= F.reviewed_ok(os.path.join("tools", "data", "clue_answer_fit_ok.txt")),
       True, "the seeded ids are listed")
 

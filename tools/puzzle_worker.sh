@@ -198,8 +198,10 @@ worker_implausible() {   # id
 # belongs to another puzzle than its answers (tools/clue_answer_fit.py: 11-16,
 # eleven Sunday Times files each cost a session before it withdrew with "every
 # clue is from a different puzzle") is recorded against its inputs instead of
-# run. The record is --judged and releases itself when the puzzle's file is
-# refetched. 0 when it was recorded and must not be launched.
+# run. The refusal needs the clues to show a NEIGHBOUR's answers (12-03: showing
+# few of their own parked 1,267 old puzzles whose clues fit). The reason names
+# clue_answer_fit.py, so a fix to it releases the record; --judged, and it also
+# releases itself when the puzzle's file is refetched. 0 when it was recorded and must not be launched.
 worker_misfiled() {   # id
   local why
   why=$(python3 tools/clue_answer_fit.py check "$1") && return 1

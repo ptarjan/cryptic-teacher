@@ -33,7 +33,13 @@ out = io.StringIO()
 with contextlib.redirect_stdout(out):
     fi.cmd_triage(SimpleNamespace(kind="annotate"))
 lines = out.getvalue().splitlines()
+marker = [i for i, l in enumerate(lines) if l.startswith("-- parked annotate")]
+assert marker, "the other parked failures are listed by class after the withdrawals"
+classes, lines = lines[marker[0] + 1:], lines[:marker[0]]
 assert [l.split("\t")[0] for l in lines] == ["a-1", "b-2"], lines
+assert len(classes) == 1 and classes[0].startswith("1\t2020-01-01..2020-01-01\tc 1\tplain failure"), classes
+assert fi.reason_class("times-10000: its clues do not belong to its answers: only 1 of 28 clues") == \
+    fi.reason_class("azed-2189: its clues do not belong to its answers: only 0 of 36 clues"), "one class, not one per puzzle"
 assert lines[1].split("\t")[1:3] == ["2026-11-03", "retries=2"] and "no clean parse" in lines[1], lines
 
 fi.cmd_clear(SimpleNamespace(kind="annotate", ids=["a-1"], reason=None, all=False))

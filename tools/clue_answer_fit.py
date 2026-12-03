@@ -11,20 +11,30 @@ grids are alike, so nothing structural gives it away. The annotate burn found ou
 puzzles (3612, 3865, 3911, 3960, 3964, 3968 ...) each paid a session before it
 withdrew with "every clue is from a different puzzle".
 
-The cheap test: in a cryptic clue the answer's letters usually show in the
-clue's wordplay. A hidden word (the answer, or its reverse, inside the clue's
-letters), an anagram (a run of up to six consecutive words with exactly the
-answer's letters), an acrostic (the answer inside the clues' initials), or four
-letters in a row the clue and the answer share. Measured over the 917 Sunday
-Times files with 10 or more answers, about 14% of clues of a good puzzle show one
-(a puzzle's 5th percentile is 4%), and a puzzle from another's grid shows
-nearly none: 3612, 3960, 3964 show 0 of 30 to 32. So a puzzle is misfiled when it
-has at least MIN_CLUES answered clues, shows at most MAX_HITS of them, and none of
-its entries has an annotation (an annotated puzzle was read by a session that
-found the clues fit). Deliberately narrow: it misses a puzzle with clues but no
-answers (an unsolved one has nothing to compare), and it errs to skipping, which
-costs a refetch, never to deleting: the caller records the puzzle in the failed
-inputs ledger, which releases it by itself when the puzzle's file changes.
+The test: in a cryptic clue the answer's letters often show in the clue's
+wordplay: a hidden word (the answer, or its reverse, inside the clue's letters),
+an anagram (a run of up to six consecutive words with exactly the answer's
+letters), an acrostic, or four letters in a row the clue and the answer share.
+That alone cannot tell a misfile from an old puzzle. It was measured on Sunday
+Times files (about 14% of clues show one, a puzzle's 5th percentile 4%), and
+12-03 it had parked 1,267 annotate puzzles (Times 774, Independent 215, Telegraph
+134, FT 112 ...) because they showed 0 or 1 of 28: read by hand, their clues fit
+their answers (times-10000 TENTHOUSAND "One needs two pairs of spectacles ...",
+telegraph-16550 TERRIERS, independent-3094 PAPYRUS ...). Pre-1990 Times and
+Telegraph clues are mostly definitions and puns, so a good puzzle shows 0 or 1,
+and at 28 clues even a 14% puzzle shows at most 1 about 7% of the time.
+
+So low own hits is only the first filter. The refusal needs positive evidence:
+the clues show a neighbouring puzzle's answers (same series, up to NEIGHBOUR_SPAN
+numbers either side) at least MIN_MATCH times and MIN_MARGIN more than their own.
+A puzzle with at least MIN_CLUES answered clues and none annotated (an annotated
+puzzle was read by a session that found the clues fit) that passes both is
+misfiled; the neighbour is named so the refetch knows where to look. Deliberately
+narrow: a puzzle whose real clues are not in the corpus is let through and costs
+the session that withdraws it; it errs to spending, never to deleting. The caller
+records the puzzle in the failed inputs ledger under a reason that names this
+module (clue_answer_fit.py), so a change to this file releases the record, and
+the ledger releases it too when the puzzle's file changes.
 """
 import json
 import re
@@ -33,6 +43,12 @@ from pathlib import Path
 
 MIN_CLUES = 24
 MAX_HITS = 1
+# Evidence the clues are a neighbour's: they show its answers at least MIN_MATCH
+# times and MIN_MARGIN more than their own. Over the 1,267 parked puzzles the
+# best of the six neighbours never showed more than 3; a real match shows about 1 in 7.
+NEIGHBOUR_SPAN = 3   # the Sunday Times winners-box slip is two back
+MIN_MATCH = 4
+MIN_MARGIN = 3
 
 
 OK_FILE = Path(__file__).parent / "data" / "clue_answer_fit_ok.txt"
@@ -82,28 +98,91 @@ def shows_answer(text, answer):
     return any(a[k:k + 4] in flat for k in range(len(a) - 3))
 
 
-def misfiled(puzzle):
-    """Why this puzzle's clues cannot be its answers', or None."""
-    entries = puzzle.get("entries") or []
-    if any(e.get("annotation") for e in entries):
-        return None
-    shown = counted = 0
-    for e in entries:
+def clue_texts(puzzle):
+    """{(number, direction): (clue text, answer)} for every answered clue."""
+    out = {}
+    for e in puzzle.get("entries") or []:
         answer = e.get("solution")
         clue = e.get("clue")
         text = clue.get("text") if isinstance(clue, dict) else clue
-        if not answer or not isinstance(text, str):
+        if answer and isinstance(text, str):
+            out[(e.get("number"), e.get("direction"))] = (text, answer)
+    return out
+
+
+def hit_count(clues, answers):
+    """(clues showing their answer's letters, clues compared), pairing each
+    clue of `clues` with the answer `answers` holds at the same entry."""
+    shown = counted = 0
+    for key, (text, _) in clues.items():
+        if key not in answers:
             continue
-        fit = shows_answer(text, answer)
+        fit = shows_answer(text, answers[key][1])
         if fit is None:
             continue
         counted += 1
         shown += bool(fit)
-    if counted >= MIN_CLUES and shown <= MAX_HITS:
-        return (f"its clues do not belong to its answers: only {shown} of {counted} clues show "
-                f"their answer's letters (a good puzzle shows about 1 in 7), so the clue text "
-                f"is from another puzzle than the grid; refetch it")
-    return None
+    return shown, counted
+
+
+def home_of(puzzle, neighbours):
+    """(neighbour id, shown, counted) for the neighbouring puzzle whose answers these
+    clues show best, when that is clear evidence they are its clues, else None.
+    `neighbours(offset)` is the puzzle NEIGHBOUR_SPAN places either side of this
+    one in its series, or None."""
+    clues = clue_texts(puzzle)
+    own = hit_count(clues, clues)[0]
+    best = None
+    for off in range(-NEIGHBOUR_SPAN, NEIGHBOUR_SPAN + 1):
+        other = neighbours(off) if off else None
+        if not other:
+            continue
+        shown, counted = hit_count(clues, clue_texts(other))
+        if shown >= MIN_MATCH and shown >= own + MIN_MARGIN and (best is None or shown > best[1]):
+            best = (other.get("id") or f"{off:+d}", shown, counted)
+    return best
+
+
+def misfiled(puzzle, neighbours):
+    """Why this puzzle's clues cannot be its answers', or None.
+
+    Showing next to nothing of its own answers is not enough: an old-style
+    puzzle (a 1960s Times, a Telegraph of the 1970s) is mostly definitions and
+    puns, and shows 0 or 1 of 28 whatever its clues are (12-03 audit: of 1,267
+    puzzles parked on that alone, about 20 read by hand all fit their answers, none showed
+    more than 3 hits on any neighbour's). So a puzzle is refused only when its
+    clues show a neighbouring puzzle's answers clearly better than its own."""
+    entries = puzzle.get("entries") or []
+    if any(e.get("annotation") for e in entries):
+        return None
+    clues = clue_texts(puzzle)
+    shown, counted = hit_count(clues, clues)
+    if counted < MIN_CLUES or shown > MAX_HITS:
+        return None
+    home = home_of(puzzle, neighbours)
+    if home is None:
+        return None
+    other, theirs, of = home
+    return (f"its clues belong to {other}'s answers, not its own: {theirs} of {of} clues show {other}'s "
+            f"answers' letters, {shown} of {counted} show its own; refetch it")
+
+
+def neighbour_loader(puzzle_id):
+    """`neighbours(offset)` for the series `puzzle_id` belongs to: the puzzle
+    numbered that many places away, or None (not held, or unreadable)."""
+    import puzzle_paths
+    m = re.match(r"^(.*?)(\d+)$", puzzle_id or "")
+
+    def load(off):
+        if not m:
+            return None
+        n = int(m.group(2)) + off
+        path = n > 0 and puzzle_paths.find(f"{m.group(1)}{n}")
+        try:
+            return json.loads(Path(path).read_text(encoding="utf-8")) if path else None
+        except (OSError, ValueError):
+            return None
+    return load
 
 
 def main(argv):
@@ -118,9 +197,10 @@ def main(argv):
         path = puzzle_paths.find(pid)
         if not path:
             continue
-        why = misfiled(json.loads(Path(path).read_text(encoding="utf-8")))
+        puzzle = json.loads(Path(path).read_text(encoding="utf-8"))
+        why = misfiled(puzzle, neighbour_loader(puzzle.get("id") or pid))
         if why:
-            print(f"{pid}: {why}")
+            print(f"clue_answer_fit.py: {pid}: {why}")
             return 1
     return 0
 

@@ -61,6 +61,8 @@ TOKENS_MIN_CLUES = 5
 COST_HOLD_S = 30 * 60      # the cost alert must hold this long: the shared meter is noisy
 COST_FACTOR = 2.0          # ⚠️ when meter points per clue written pass this x the trailing average
 WAKE_EVERY_S = 3600        # one wake per kind of warning per hour; the rest are counted
+PARKED_BURST = 20          # puzzles of one failure class parked in an hour: a burst, woken again (once per 6 hours)
+PARKED = re.compile(r"^  \[" + PUZZLE + r"\] not (annotating|solving): (.*)$")
 WAKE_ROOM = os.environ.get("BURN_WAKE_ROOM", "cryptic-crosswords")
 GAVE_UP = re.compile(r"^  \[" + PUZZLE + r"\] (.*(?:solve rejected|rejected|(?<!rather than )discard|held|gave up|cannot be|could not be).*)$")
 KINDS = (  # commit-message prefix -> what was done
@@ -195,6 +197,8 @@ class Log:
         self.wakes = []           # (time, kind, text) sent
         self.wake_at = {}         # kind -> last wake time
         self.wake_more = collections.Counter()
+        self.parked = {}          # failure class -> times its puzzles were parked, last hour
+        self.parked_woke = {}     # failure class -> when a burst of it last woke the room
         self.notify = None        # callable(text) that files a wake
         self.tokens_of = None     # callable(puzzle) -> tokens its backfill session spent
         self.cost_hist = collections.deque()   # (time, tokens, clues) of the last 6 hours: the trailing baseline for the cost alert
@@ -321,6 +325,32 @@ class Log:
         else:
             self.wake_more[key] += 1
         return [line]
+
+    def park(self, now, pid, what, reason):
+        """A gate refused a puzzle before a session and recorded it in the failed-inputs ledger
+        (12-03: 1,267 puzzles sat there unseen since 11-24, because only withdrawals woke the
+        room). The first puzzle of a failure class wakes the room once, naming the class; after
+        that a burst of PARKED_BURST in an hour wakes it again, at most once per 6 hours, and
+        the rest are log lines. `failed_inputs.py triage annotate` lists every class."""
+        try:
+            import failed_inputs
+            cls = failed_inputs.reason_class(reason)
+        except Exception:
+            cls = re.sub(r"\d+", "N", reason)[:90]
+        first = cls not in self.parked
+        times = self.parked.setdefault(cls, collections.deque())
+        times.append(now)
+        while times and now - times[0] > 3600:
+            times.popleft()
+        out = [self.out(now, "✗", f"{pid} not {what}: {clip(reason)} — skipped until the puzzle changes")]
+        burst = len(times) >= PARKED_BURST and now - self.parked_woke.get(cls, -1e18) >= 6 * 3600
+        if first or burst:
+            if burst:
+                self.parked_woke[cls] = now
+            lead = (f"{pid} was parked, not {what}" if first else f"{len(times)} puzzles parked in the last hour")
+            out += self.warn(now, "parked", f"{lead}: {clip(reason, 160)}; every class: `failed_inputs.py triage annotate`",
+                             [f"{pid}: {reason[:200]}"], wake_kind=("parked-burst:" if burst else "parked:") + cls)
+        return out
 
     def condition(self, now, kind, bad, text, evidence, clear_text, held_for=0):
         """Warn once when `bad` has held for held_for seconds, and say once when it clears."""
@@ -642,6 +672,9 @@ class Log:
             field = (re.match(r"^Backfill (\S+) for", m.group(1)) or [None, None])[1]
             rule = field or ("blog re-check" if "Re-check" in m.group(1) else "annotate")
             return self.nothing(now, m.group(2), rule, (self.snap.get(field) or {}).get(m.group(2)) if field else None)
+        m = PARKED.match(line)
+        if m:
+            return self.park(now, m.group(1), m.group(2), m.group(3))
         m = re.match(r"^  \[" + PUZZLE + r"\] the run withdrew its own work, so nothing it wrote ships — (.*)$", line)
         if m:
             # Nobody read these reasons and the same puzzles were bought again and withdrawn

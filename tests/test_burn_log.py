@@ -199,6 +199,27 @@ ordinary.feed(WIDTH, T)
 ordinary.feed("committed Annotate z-1", T + 1)
 check(len(sent), 2, "a status or a commit never wakes")
 
+# A gate that parks puzzles before a session (clue_answer_fit, 12-03: 1,267 parked unseen): one wake per
+# failure class, another only for a burst of one.
+parker = B.Log()
+sent_p = []
+parker.notify = sent_p.append
+why = "its clues belong to times-9's answers, not its own: 8 of 30 clues show times-9's answers' letters, 0 of 30 show its own; refetch it"
+first = parker.feed(f"  [times-10] not annotating: {why}", T)
+check([x for x in bare(first) if x.startswith("✗")], [f"✗ times-10 not annotating: {B.clip(why)} — skipped until the puzzle changes"],
+      "a parked puzzle is a log line with its reason")
+check(len(sent_p), 1, "the first puzzle of a failure class wakes the room")
+check("failed_inputs.py triage annotate" in sent_p[0] and "times-10" in sent_p[0], True, "the wake names the puzzle and where to list every class")
+for i in range(11, 11 + B.PARKED_BURST - 2):
+    parker.feed(f"  [times-{i}] not annotating: " + why.replace("times-9", f"times-{i}").replace("8 of 30", "5 of 28"), T + i)
+check(len(sent_p), 1, "more puzzles of the same class do not wake again")
+parker.feed(f"  [times-99] not annotating: {why}", T + 99)
+check(len(sent_p), 2, "a burst of one class wakes once more")
+parker.feed(f"  [times-100] not annotating: {why}", T + 100)
+check(len(sent_p), 2, "and only once per six hours")
+parker.feed("  [azed-1] not annotating: its clue list cannot fit the grid: 40 clues for 30 entries", T + 101)
+check(len(sent_p), 3, "a different class wakes at once")
+
 # Cost per clue doubled: needs the ledger's own tokens per clue to double, held 30 minutes; the shared meter alone never warns.
 def cost_log(meter, ledger_recent_tok):
     lg = B.Log()

@@ -475,14 +475,46 @@ def cmd_skipped(args):
             print(" ".join(got[kind]))
 
 
+def reason_class(reason):
+    """What kind of failure a reason describes, with the puzzle, any other id
+    and every number taken out, so "x-1: only 0 of 36 clues ..." and "y-2: only
+    1 of 28 clues ..." are one class. The first 90 characters decide."""
+    text = re.sub(r"^(?:[a-z_0-9]+\.py: )?(?:[a-z][a-z0-9]*-\d+: )?", "", (reason or "").strip())
+    text = NAMED_PUZZLE.sub("ID", text)
+    return re.sub(r"\d+", "N", text)[:90]
+
+
+def parked_classes(records):
+    """{class: [(id, record)]} for the records that are not withdrawn ones."""
+    out = {}
+    for i, rec in records.items():
+        if not (rec.get("reason") or "").startswith(WITHDRAWN):
+            out.setdefault(reason_class(rec.get("reason")), []).append((i, rec))
+    return out
+
+
 def cmd_triage(args):
-    """Withdrawn records, oldest first: id, date, retries, reason."""
-    rows = sorted((rec.get("date") or "", i, rec) for i, rec in load()[args.kind].items()
-                  if withdrawn(args.kind, rec))
+    """Withdrawn records, oldest first: id, date, retries, reason. Then every
+    other parked failure by class (a gate that refuses puzzles before a
+    session, a validator, a model failure): count, the papers, first and last
+    date and a few ids. 11-24..12-03 a gate parked 1,267 puzzles that no list
+    showed, because this one listed only withdrawals."""
+    data = load()[args.kind]
+    rows = sorted((rec.get("date") or "", i, rec) for i, rec in data.items() if withdrawn(args.kind, rec))
     for date, i, rec in rows:
         print(f"{i}\t{date or '-'}\tretries={rec.get('retries', 0)}\t{rec.get('reason', '')}")
     if not rows:
         print(f"no withdrawn {args.kind} records")
+    classes = parked_classes(data)
+    if classes:
+        print(f"-- parked {args.kind} failures by class (not withdrawn), largest first --")
+    for cls, recs in sorted(classes.items(), key=lambda kv: -len(kv[1])):
+        papers = {}
+        for i, _ in recs:
+            papers[i.rsplit("-", 1)[0]] = papers.get(i.rsplit("-", 1)[0], 0) + 1
+        dates = sorted((rec.get("date") or "")[:10] for _, rec in recs)
+        by = " ".join(f"{p} {n}" for p, n in sorted(papers.items(), key=lambda kv: -kv[1]))
+        print(f"{len(recs)}\t{dates[0]}..{dates[-1]}\t{by}\t{cls}\te.g. {' '.join(sorted(i for i, _ in recs)[:3])}")
 
 
 def cmd_summary(args):
@@ -539,7 +571,7 @@ def main():
                        "one line of space-joined ids per kind")
     p.add_argument("kind", choices=KINDS, nargs="+")
     p.set_defaults(func=cmd_skipped)
-    p = sub.add_parser("triage", help="withdrawn records, oldest first, to read and clear or fix")
+    p = sub.add_parser("triage", help="withdrawn records, oldest first, then every other parked failure by class")
     p.add_argument("kind", choices=("annotate",))
     p.set_defaults(func=cmd_triage)
     p = sub.add_parser("summary", help="count of skipped items, for the log")
