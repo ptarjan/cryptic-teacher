@@ -136,7 +136,8 @@ check({"sundaytimes-2167", "sundaytimes-3435"} <= F.reviewed_ok(os.path.join("to
 # One guard for every route: a pinned wrong grid, a neighbour's whole grid, and the write gate.
 def lit(pid, rows):
     return {"id": pid, "entries": [{"number": i + 1, "direction": "across", "solution": a,
-                                    "clue": {"text": t, "enumeration": str(len(a))}} for i, (t, a) in enumerate(rows)]}
+                                    "clue": {"text": t, "enumeration": str(len(a)) if a is not None else
+                                             t.rsplit("(", 1)[1].rstrip(")")}} for i, (t, a) in enumerate(rows)]}
 
 
 grid = [(f"clue number {i} about nothing", w) for i, w in enumerate(
@@ -146,7 +147,7 @@ pin = {"t-9": {"reason": "pinned", "answers": {f"{i + 1}-across": a for i, (_, a
 check(F.pinned_misfit(lit("t-9", grid), pin), "pinned", "a pinned grid's answers are refused")
 check(F.pinned_misfit(lit("t-8", grid), pin), None, "another id is not pinned")
 check(F.pinned_misfit(lit("t-9", [(t, "ZZZZ" + a) for t, a in grid]), pin), None, "other answers under a pinned id pass")
-check(F.pinned_misfit(lit("t-9", [(t, None) for t, a in grid]), pin), None, "a blanked puzzle passes")
+check(F.pinned_misfit(lit("t-9", [(f"{t} ({len(a)})", None) for t, a in grid]), pin), None, "a blanked puzzle passes")
 lent = lit("t-1", [(f"other words entirely {i} here", a) for i, (_, a) in enumerate(grid)])
 home = lit("t-11", grid)
 check(F.borrowed_grid(lent, lambda off: home if off == 10 else None), "t-11", "a neighbour's whole grid under other clues is refused")

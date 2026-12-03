@@ -543,11 +543,17 @@ def visible_runs(runs, data):
 def read_pdf(data):
     """{"number", "preamble", "grid", "printed", "lines"} of a printable PDF."""
     logging.getLogger("pypdf").setLevel(logging.CRITICAL)
-    data = upright(data)
+    turned = upright(data)
+    # upright() rewrites a turned page's boxes to its own size, so the crop box
+    # of a rotated page no longer says what the press showed: filter only a
+    # page left as it came (the 1800 Observer page is upright).
+    crop = turned is data
+    data = turned
     text, ops = fpp.ops_of(data)
     if not text.strip():
         return None     # a scan: the page is one image
-    runs = overprinted_once(mac_punctuation(visible_runs(lp.text_runs(data), data)))
+    runs = lp.text_runs(data)
+    runs = overprinted_once(mac_punctuation(visible_runs(runs, data) if crop else runs))
     # The heading is the largest "Azed No. n" on the page: the competition
     # rules' "to Azed No. n, PO Box ..." and the prizewinners are set small.
     # A run that opens with it comes first: 2482's text is all one size, and

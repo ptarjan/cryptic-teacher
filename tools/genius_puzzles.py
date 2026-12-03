@@ -591,7 +591,8 @@ def parse_text(text):
     # Eight solutions ...", No 165) is at the start for FURNITURE.
     # Labels are capitalised: an inline (?i) made the whole pattern blind to
     # case, so No 274's "execution of uncovered instructions" lost its word.
-    rest = [re.sub(r"(?i:^\s*Clues\b(?!\s+(?:are|is)\b))|\b(?:Instructions|INSTRUCTIONS|RULES AND REQUESTS|Preamble|PREAMBLE)\b:?",
+    # "Rules and requests" is a phrase no clue prints, so any case of it goes (157: "rules anD requests").
+    rest = [re.sub(r"(?i:^\s*Clues\b(?!\s+(?:are|is)\b))|\b(?:Instructions|INSTRUCTIONS|Preamble|PREAMBLE|(?i:rules\s+and\s+requests))\b:?",
                    "", x) for x in rest]
     rest = [FURNITURE.sub("", x) for x in rest]
     sentences = re.split(r"(?<=[.?!])\s+", " ".join(x.strip() for x in rest if x.strip()))

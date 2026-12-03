@@ -192,12 +192,18 @@ def times(date):
     return S.of({"id": "times-1", "date": date})
 
 
+def times_strict(p):
+    """No Times band applies: only the every-series band (clue-flags) matched, so nothing is relaxed
+    and wordplayOnly is refused. (Not `is S.STRICT`: that one is returned only when no band matches.)"""
+    return p.relax == () and not p.allows_flag("wordplayOnly") and p.ids == ("clue-flags",)
+
+
 check("times 1930-1948 allows wordplayOnly", all(times(d).allows_flag("wordplayOnly")
                                                 for d in ("1930-01-01", "1945-06-01", "1948-12-31")))
 check("times 1949 and later refuse wordplayOnly (the band is the narrow 1930-1948)",
       not any(times(d).allows_flag("wordplayOnly") for d in ("1949-01-01", "1950-01-01", "1955-05-05", "1960-01-01", "2010-01-01")))
-check("an undated Times puzzle is strict", times(None) is S.STRICT and S.of({"id": "times-1"}) is S.STRICT)
-check("times before 1930 is strict", times("1929-12-31") is S.STRICT)
+check("an undated Times puzzle is strict", times_strict(times(None)) and times_strict(S.of({"id": "times-1"})))
+check("times before 1930 is strict", times_strict(times("1929-12-31")))
 check("no other published series allows wordplayOnly, with or without a preamble",
       not any(S.of({"id": f"{s}-1", "date": d, "preamble": "x"}).allows_flag("wordplayOnly")
               for s in ("azed", "genius", "listener", "nation", "cryptic", "telegraph", "mephisto", "authored")
@@ -225,7 +231,7 @@ def refusal(pid, date, queued):
     real = shape_queue.rows
     shape_queue.rows = lambda: [{"id": f"{pid}#1a", "reason": "wordplayOnly outside era"}] if queued else []
     try:
-        errs, warns = V._validate_puzzle(puzzle, schema=False)[:2]
+        errs, warns = V._validate_puzzle(puzzle, schema=False)[1:3]
     finally:
         shape_queue.rows = real
     return [m for m in errs if "not allowed for" in m], [m for m in warns if "not allowed for" in m]
