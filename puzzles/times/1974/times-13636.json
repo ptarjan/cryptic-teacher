@@ -49,6 +49,9 @@
    "25-across": "STRESSED"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,31 @@
     "text": "Upsets numbers in the men's wear department ?",
     "enumeration": "8"
    },
-   "solution": "CAPSIZES"
+   "solution": "CAPSIZES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upsets",
+      "at": 0,
+      "meaning": "overturns, as a boat is overturned in the water"
+     },
+     {
+      "text": "numbers in the men's wear department",
+      "at": 7,
+      "meaning": "the size numbers on hats sold in a menswear shop"
+     }
+    ],
+    "explanation": {
+     "surface": "Something goes wrong among the staff of a menswear shop.",
+     "definitionFit": "A boat that overturns is said to do this; and the measurements of hats on a menswear counter are their sizes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "numbers"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +103,30 @@
     "text": "Rome, first class",
     "enumeration": "7"
    },
-   "solution": "CAPITAL"
+   "solution": "CAPITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rome",
+      "at": 0,
+      "meaning": "the chief city and seat of government of Italy"
+     },
+     {
+      "text": "first class",
+      "at": 6,
+      "meaning": "an old-fashioned word of approval meaning excellent"
+     }
+    ],
+    "explanation": {
+     "surface": "Rome is a top-quality place.",
+     "definitionFit": "Rome is Italy's seat of government; and as an exclamation of approval the word means splendid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +140,31 @@
     "text": "Learned man-or so he claims ?",
     "enumeration": "9"
    },
-   "solution": "PROFESSOR"
+   "solution": "PROFESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Learned man",
+      "at": 0,
+      "meaning": "a university teacher of the highest rank"
+     },
+     {
+      "text": "or so he claims",
+      "at": 12,
+      "meaning": "read as one who professes, a person who declares or claims something"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone claims to be a scholar.",
+     "definitionFit": "A senior academic holds a chair; and one who openly declares a belief professes it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "claims"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +178,60 @@
     "text": "Painting style' requires soft filling in a moist mixture",
     "enumeration": "7"
    },
-   "solution": "IMPASTO"
+   "solution": "IMPASTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painting style",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "filling in",
+       "at": 30,
+       "note": "one piece fills a gap inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 49,
+         "note": "a mixture is a blend, so the letters are mixed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a moist",
+         "at": 41,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "soft",
+       "at": 25,
+       "gives": "P",
+       "note": "P is piano, the musical direction for soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artistic technique calls for a gentle filling in a damp blend.",
+     "walkthrough": "'mixture' rearranges A MOIST into IMASTO, and 'filling in' puts P inside it after the M.",
+     "definitionFit": "Impasto is the technique of laying on oil paint thickly so that brush strokes stand out."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +245,35 @@
     "text": "Extra items demanded by meetings of hands, perhaps",
     "enumeration": "7"
    },
-   "solution": "ENCORES"
+   "solution": "ENCORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extra items demanded by meetings of hands, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Extra items demanded by meetings of hands, perhaps",
+       "at": 0,
+       "note": "meetings of hands are claps, the applause of an audience calling for more songs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A show of hands at a meeting demands additional agenda points.",
+     "definitionFit": "Repeat performances at a concert are called for by sustained applause."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "meetings"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +287,47 @@
     "text": "Artist gives praise in church",
     "enumeration": "6"
    },
-   "solution": "CLAUDE"
+   "solution": "CLAUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece is placed inside another, so the church letters wrap round the praise"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 23,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      },
+      {
+       "words": "praise",
+       "at": 13,
+       "gives": "LAUD",
+       "note": "to laud is to praise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter offers thanks during a church service.",
+     "definitionFit": "Claude Lorrain was a celebrated French landscape painter, known simply by his first name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +341,43 @@
     "text": "Vocal complaints afoot with this cereal-raiser ?",
     "enumeration": "9"
    },
-   "solution": "CORNSTALK"
+   "solution": "CORNSTALK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cereal-raiser",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "complaints afoot",
+       "at": 6,
+       "gives": "CORNS",
+       "note": "corns are painful complaints of the foot"
+      },
+      {
+       "words": "Vocal",
+       "at": 0,
+       "gives": "TALK",
+       "note": "being vocal means speaking up, to talk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains noisily about their feet while growing grain.",
+     "walkthrough": "Read as 'corns talk': vocal foot complaints. Charades follow answer order, so 'Vocal' comes second.",
+     "definitionFit": "The stem of a cereal plant holds up the ear of grain, so it raises the crop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "complaints"
+    }
+   }
   },
   {
    "number": 6,
@@ -166,7 +397,31 @@
      }
     ]
    },
-   "solution": "ALLHAIL"
+   "solution": "ALLHAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad weather forecast",
+      "at": 0,
+      "meaning": "a prediction that ice pellets will fall everywhere"
+     },
+     {
+      "text": "heard by Macbeth",
+      "at": 21,
+      "meaning": "the witches' greeting to Macbeth in Shakespeare's play"
+     }
+    ],
+    "explanation": {
+     "surface": "Macbeth listens to a gloomy weather report.",
+     "definitionFit": "A forecast that hailstones will fall all over; and the salute the three witches give Macbeth."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "forecast"
+    }
+   }
   },
   {
    "number": 7,
@@ -180,7 +435,66 @@
     "text": "Puts in clear fish in, river, South end",
     "enumeration": "7"
    },
-   "solution": "DECODES"
+   "solution": "DECODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puts in clear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "end",
+       "at": 36,
+       "note": "the last piece goes at the end of the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 19,
+         "note": "one piece is placed inside another, the fish swimming within the river"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 23,
+         "gives": "DEE",
+         "note": "the Dee is a river in Wales, England and Scotland"
+        },
+        {
+         "words": "fish",
+         "at": 14,
+         "gives": "COD",
+         "note": "cod is a fish"
+        }
+       ]
+      },
+      {
+       "words": "South",
+       "at": 30,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone releases a fish into a river at its southern end.",
+     "walkthrough": "'Puts in clear' means renders a coded message as plain text, not releases into a river. 'in' signals the fish going inside, and 'end' puts the South letter last.",
+     "definitionFit": "Translating a coded message into plain text is to convert it into readable language."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
+   }
   },
   {
    "number": 8,
@@ -194,7 +508,35 @@
     "text": "Perhaps his hopes are connected with mine ?",
     "enumeration": "10"
    },
-   "solution": "PROSPECTOR"
+   "solution": "PROSPECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps his hopes are connected with mine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Perhaps his hopes are connected with mine",
+       "at": 0,
+       "note": "not someone whose hopes are tied to mine, the speaker's, but a man searching for gold whose hopes rest on a mine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether another person's hopes match their own.",
+     "definitionFit": "A gold-seeker digs and hopes for a strike, so his hopes depend on a mineshaft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mine"
+    }
+   }
   },
   {
    "number": 9,
@@ -208,7 +550,35 @@
     "text": "Might be in the box for the opening turn",
     "enumeration": "4"
    },
-   "solution": "LOCK"
+   "solution": "LOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might be in the box for the opening turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Might be in the box for the opening turn",
+       "at": 0,
+       "note": "a mechanism fitted in a strongbox, which a key must turn before the box will open"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone waits in the dugout or crease to begin the first round of a game.",
+     "definitionFit": "A fastening device set in a box or door is released by turning a key, which opens it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 10,
@@ -228,7 +598,35 @@
      }
     ]
    },
-   "solution": "TREASUREISLAND"
+   "solution": "TREASUREISLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel view of get-rich-quick real estate men?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Novel view of get-rich-quick real estate men?",
+       "at": 0,
+       "note": "property dealers out for fast money might regard any plot of land as buried wealth; the 'novel' is a Stevenson adventure book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fresh perspective on speculative property developers.",
+     "definitionFit": "Robert Louis Stevenson's pirate adventure book is named for an isle where gold is buried."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Novel"
+    }
+   }
   },
   {
    "number": 11,
@@ -242,7 +640,35 @@
     "text": "Contributions to the services given in some form ?",
     "enumeration": "7"
    },
-   "solution": "LESSONS"
+   "solution": "LESSONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contributions to the services given in some form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Contributions to the services given in some form",
+       "at": 0,
+       "note": "Bible readings contributed to church services, and also teaching periods given to a school form or class"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Donations to the armed forces are made in some shape or other.",
+     "definitionFit": "Passages from scripture read aloud in church share their name with classes taught to a school year group."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "services"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,7 +682,35 @@
     "text": "Youth made a bloomer, after reflection",
     "enumeration": "9"
    },
-   "solution": "NARCISSUS"
+   "solution": "NARCISSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Youth made a bloomer, after reflection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Youth made a bloomer, after reflection",
+       "at": 0,
+       "note": "not a young man's mistake: the Greek youth who fell for his own image in a pool and was turned into a flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young man realises he has blundered after thinking it over.",
+     "definitionFit": "In Greek myth the youth who loved his own reflection became the flower bearing his name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +724,54 @@
     "text": "Follower of Spanish pretender brings retreating corps to heel",
     "enumeration": "7"
    },
-   "solution": "CARLIST"
+   "solution": "CARLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follower of Spanish pretender",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retreating",
+         "at": 37,
+         "note": "moving backwards, so the letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "corps",
+         "at": 48,
+         "gives": "RAC",
+         "note": "RAC is the Royal Armoured Corps"
+        }
+       ]
+      },
+      {
+       "words": "heel",
+       "at": 57,
+       "gives": "LIST",
+       "note": "a ship that heels over is said to list"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rival claimant's supporter makes fleeing troops fall into line.",
+     "walkthrough": "'retreating' turns RAC into CAR. 'to heel' looks like a command to obey; here 'heel' means lean over, as a ship does.",
+     "definitionFit": "Supporters of Don Carlos and his descendants, claimants to the Spanish throne, took his name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heel"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +785,34 @@
     "text": "Triumph and: disaster, if poetically described",
     "enumeration": "9"
    },
-   "solution": "IMPOSTORS"
+   "solution": "IMPOSTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Triumph and: disaster, if poetically described",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Triumph and: disaster, if poetically described",
+       "at": 0,
+       "note": "Kipling's poem 'If' tells the reader to meet Triumph and Disaster and treat those two frauds just the same"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Success and calamity, as a poet would phrase them.",
+     "definitionFit": "Kipling calls Triumph and Disaster two deceivers, people falsely passing themselves off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "if"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +826,35 @@
     "text": "9 dockers ?",
     "enumeration": "7"
    },
-   "solution": "BARBERS"
+   "solution": "BARBERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "9 dockers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "9 dockers",
+       "at": 0,
+       "note": "9 points to the 9-across entry read as a tress of hair; dockers here are those who cut it short, not harbour workers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nine port workers.",
+     "definitionFit": "Men who trim hair cut tresses short, so they dock them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dockers"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +868,41 @@
     "text": "Sea-food for Jack and no-one else",
     "enumeration": "7"
    },
-   "solution": "ABALONE"
+   "solution": "ABALONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea-food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jack",
+       "at": 13,
+       "gives": "AB",
+       "note": "a jack tar is a sailor, abbreviated AB for able seaman"
+      },
+      {
+       "words": "no-one else",
+       "at": 22,
+       "gives": "ALONE",
+       "note": "alone means with no-one else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seafood for one sailor only.",
+     "definitionFit": "Abalone is an edible sea snail prized as a delicacy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Jack"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +916,48 @@
     "text": "Girl carries on as war-goddess",
     "enumeration": "7"
    },
-   "solution": "BELLONA"
+   "solution": "BELLONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "war-goddess",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carries",
+       "at": 5,
+       "note": "one piece bears another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "BELLA",
+       "note": "Bella is a girl's name"
+      },
+      {
+       "words": "on",
+       "at": 13,
+       "gives": "ON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl presses on as a goddess of battle.",
+     "walkthrough": "'carries on' reads as continues; 'carries' is the container and 'on' its contents.",
+     "definitionFit": "Bellona was the Roman deity of battle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "carries"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +971,31 @@
     "text": "Master gambolling ?",
     "enumeration": "7"
    },
-   "solution": "SKIPPER"
+   "solution": "SKIPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Master",
+      "at": 0,
+      "meaning": "the captain of a ship or the leader of a team"
+     },
+     {
+      "text": "gambolling",
+      "at": 7,
+      "meaning": "read as one who is gambolling, a person who leaps and frisks about"
+     }
+    ],
+    "explanation": {
+     "surface": "A lord or teacher frolicking about.",
+     "definitionFit": "A ship's captain is its commander; and one who hops and bounds playfully is literally a bounder in that sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gambolling"
+    }
+   }
   },
   {
    "number": 18,
@@ -360,7 +1015,35 @@
      }
     ]
    },
-   "solution": "SHEGOAT"
+   "solution": "SHEGOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did Billy give her a little butter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did Billy give her a little butter",
+       "at": 0,
+       "note": "Billy is a male goat, and a butter is one that butts, so the little butter is a kid he fathered with his mate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about whether a boy called Billy shared some butter with her.",
+     "definitionFit": "The female of the goat, mate of the billy, bears the young kids that butt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "butter"
+    }
+   }
   },
   {
    "number": 19,
@@ -374,7 +1057,60 @@
     "text": "Repeat a trite composition on direction",
     "enumeration": "7"
    },
-   "solution": "ITERATE"
+   "solution": "ITERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 27,
+       "note": "the last piece is placed on, after, the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "composition",
+         "at": 15,
+         "note": "a composition is something put together, so the letters are arranged afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a trite",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "direction",
+       "at": 30,
+       "gives": "E",
+       "note": "E for east is a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hackneyed piece of music is played again on instruction.",
+     "walkthrough": "'composition' rearranges A TRITE into ITERAT, and 'on' adds E after it.",
+     "definitionFit": "To iterate is to say or do again, over and over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "composition"
+    }
+   }
   },
   {
    "number": 20,
@@ -388,7 +1124,54 @@
     "text": "Poor Nora's way to meet a French poet",
     "enumeration": "7"
    },
-   "solution": "RONSARD"
+   "solution": "RONSARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French poet",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Poor",
+         "at": 0,
+         "note": "something poor is in bad shape, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nora's",
+         "at": 5,
+         "gives": "NORAS",
+         "note": "taken with its S, giving NORAS"
+        }
+       ]
+      },
+      {
+       "words": "way",
+       "at": 12,
+       "gives": "RD",
+       "note": "RD is the abbreviation for road, a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nora, down on her luck, travels to meet a French writer.",
+     "walkthrough": "'Poor' rearranges NORAS into RONSA; the S of 'Nora's' counts as a letter here.",
+     "definitionFit": "Pierre de Ronsard was the leading sixteenth-century poet of the Pleiade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Poor"
+    }
+   }
   },
   {
    "number": 21,
@@ -408,7 +1191,11 @@
      }
     ]
    },
-   "solution": "ADLAISTEVENSON"
+   "solution": "ADLAISTEVENSON",
+   "annotationWithheld": {
+    "why": "Clue held as 'American statesman and novelist (sea pieces)' (scan agrees): the American statesman is the definition, but no parse found for 'and novelist (sea pieces)' giving ADLAI STEVENSON.",
+    "clue": "American statesman and novelist (sea pieces)"
+   }
   },
   {
    "number": 22,
@@ -422,7 +1209,54 @@
     "text": "None cut return game",
     "enumeration": "4"
    },
-   "solution": "BOLO"
+   "solution": "POLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "return",
+       "at": 9,
+       "note": "to return is to go back, so the pieces together are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "None",
+         "at": 0,
+         "gives": "O",
+         "note": "O is zero, none at all"
+        },
+        {
+         "words": "cut",
+         "at": 5,
+         "gives": "LOP",
+         "note": "to lop is to cut off"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No reduction in the second leg of a match.",
+     "walkthrough": "'return' wraps both pieces: OLOP read backwards. The first letter is unchecked in the grid.",
+     "definitionFit": "Polo is a team sport played on horseback with mallets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 23,
@@ -436,7 +1270,72 @@
     "text": "Italian reformer — also ran trip to carry eggs back",
     "enumeration": "10"
    },
-   "solution": "SAVONAROLA"
+   "solution": "SAVONAROLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian reformer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to carry",
+       "at": 33,
+       "note": "one piece holds another inside it, as a bearer carries a load"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trip",
+         "at": 28,
+         "note": "to trip is to stumble, so these letters are tumbled into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "also ran",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 47,
+         "note": "going back means the letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eggs",
+         "at": 42,
+         "gives": "OVA",
+         "note": "ova are eggs"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor competitor in a race sets off on a journey carrying eggs home.",
+     "walkthrough": "'trip' signals the anagram, 'to carry' the container and 'back' the reversal of the eggs; the rearranged letters split around the turned eggs, one letter before them and six after.",
+     "definitionFit": "Girolamo Savonarola was a fifteenth-century Florentine friar who preached moral and church reform."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trip"
+    }
+   }
   },
   {
    "number": 24,
@@ -456,7 +1355,30 @@
      }
     ]
    },
-   "solution": "LEMANS"
+   "solution": "LEMANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lovers",
+      "at": 0,
+      "meaning": "a leman is an old word for a sweetheart or mistress"
+     },
+     {
+      "text": "race-circuit",
+      "at": 14,
+      "meaning": "the French motor-racing track famous for its twenty-four hour race"
+     }
+    ],
+    "explanation": {
+     "surface": "Romantic couples belonging to a motor-racing track.",
+     "definitionFit": "The archaic word for a sweetheart, made plural, matches the name of the French town hosting the 24-hour endurance race."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lovers"
+    }
+   }
   },
   {
    "number": 25,
@@ -470,7 +1392,60 @@
     "text": "Emphasized actual existence in two ways",
     "enumeration": "8"
    },
-   "solution": "STRESSED"
+   "solution": "STRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emphasized",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two ways",
+       "at": 31,
+       "gives": "ST",
+       "note": "ST is short for street, one kind of way"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 28,
+         "note": "one piece goes inside another, so the existence letters are placed within the ways"
+        }
+       ],
+       "parts": [
+        {
+         "words": "two ways",
+         "at": 31,
+         "gives": "RD",
+         "note": "RD is short for road, another kind of way"
+        },
+        {
+         "words": "actual existence",
+         "at": 11,
+         "gives": "ESSE",
+         "note": "esse is the Latin for being, used in philosophy for actual existence"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stressed real life in two different manners.",
+     "walkthrough": "'two ways' gives two abbreviations, ST and RD; ESSE sits between them.",
+     "definitionFit": "To lay stress on a word is to emphasize it, so an emphasized point has been given weight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ways"
+    }
+   }
   }
  ]
 }
