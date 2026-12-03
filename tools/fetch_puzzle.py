@@ -2352,6 +2352,11 @@ PRINTED_COUNT_WRONG = {
         "6-9", "14",
         "the page's printed grid picture gives 27-across 14 cells, the mirror "
         "of 1-across (8,6); likely CROSS-REFERENCE (5-9), split not proven"),
+    ("nation-3189", "12-across"): (
+        "7", "6",
+        "ERRAND (\"Make a mistake, also go on one\": ERR + AND) fills 12-across "
+        "ERR and 25-across AND (\"See 12\"), three cells each, mirrors of one "
+        "another between 5-cell lights in a 15-wide row; the page prints (7)"),
     ("sundaytimes-4661", "12-across"): (
         "10", "5,5",
         "ROUTE MARCH is two words; the paper printed (10), as the "

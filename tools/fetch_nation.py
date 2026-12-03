@@ -772,7 +772,19 @@ def build(page, url, known=None, grid=None, origin="reconstructed"):
     for e in entries:
         if entry_id(e) in masked:
             e["clue"] = "(leads a linked answer)"
+    # A leader count the paper printed wrong (PRINTED_COUNT_WRONG) is read by
+    # its intended count while the groups are put in leader form, then put
+    # back as printed: 3189's "Make a mistake..." prints (7) over ERR + AND.
+    misprints = {}
+    for e in entries:
+        fixed = e.get("enumeration") and printed_count_wrong(pid, entry_id(e), e["enumeration"])
+        if fixed:
+            misprints[entry_id(e)] = e["enumeration"]
+            e["enumeration"] = fixed
     normalise_record({"puzzle": {"entries": entries}, "fill": {}})
+    for e in entries:
+        if entry_id(e) in misprints:
+            e["enumeration"] = misprints[entry_id(e)]
     groups = resolve_groups(entries)
     for e in entries:
         if entry_id(e) in masked:

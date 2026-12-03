@@ -45,5 +45,13 @@ class SolutionBlock(unittest.TestCase):
         self.assertEqual(left, [(6, "across", "7", "TIBER")])
 
 
+class Nation3189(unittest.TestCase):
+    def test_one_table_holds_the_misprint(self):
+        import fetch_puzzle
+        import puzzle_integrity
+        self.assertEqual(fetch_puzzle.printed_count_wrong("nation-3189", "12-across", "7"), "6")
+        self.assertFalse([k for k in puzzle_integrity.PUBLISHED_WRONG if k[0] == "nation-3189"])
+
+
 if __name__ == "__main__":
     unittest.main()
