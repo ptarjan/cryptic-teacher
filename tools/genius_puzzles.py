@@ -2373,6 +2373,12 @@ def read_puzzle(n, post):
     return pdf
 
 
+def unanswered(path):
+    """Whether the held puzzle at `path` has no answer on any light."""
+    puzzle = json.loads(path.read_text(encoding="utf-8"))
+    return not any((e.get("solution") or "").strip() for e in puzzle.get("entries") or [])
+
+
 def file(write=True, numbers=None, log=print):
     """File every fetched PDF not yet in puzzles/, newest first.
     Returns (filed, {class: [numbers]}, counts)."""
@@ -2392,9 +2398,15 @@ def file(write=True, numbers=None, log=print):
         if n in LOST:
             blocked[f"lost: {LOST[n]}"].append(n)
             continue
+        refile = False
         if puzzle_path(SERIES, n).exists():
-            counts["already filed"] += 1
-            continue
+            # A Genius filed unsolved (its write-up not out yet) is read again once fifteensquared has
+            # posted: the write-up's answers replace nothing, the file held none.
+            if posts.get(n) is None or not unanswered(puzzle_path(SERIES, n)):
+                counts["already filed"] += 1
+                continue
+            refile = True
+            counts["unsolved, post out"] += 1
         post = blog_post(posts.get(n))
         try:
             pdf = read_puzzle(n, post)
@@ -2427,6 +2439,10 @@ def file(write=True, numbers=None, log=print):
                 why = (held, also) if held else (why[0], f"{why[1]}; not held: {also}")
         except Exception as e:  # any raise: a malformed PDF is one puzzle
             puzzle, why = None, ("unreadable", f"{type(e).__name__}: {e}"[:160])
+        if refile and (puzzle is None or not any((e.get("solution") or "").strip() for e in puzzle["entries"])):
+            # Still no answers from the post: the held file stays as it is.
+            counts["still unsolved"] += 1
+            continue
         if puzzle is not None and not puzzle.get("preamble") and instructions_unheld(pdf):
             puzzle["awaitsPreamble"] = True
         if puzzle is not None:
