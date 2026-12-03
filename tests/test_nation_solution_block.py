@@ -1,12 +1,10 @@
 """fetch_nation reads a Crossword Classic page's own solution block, and a
 recorded PRINTED_COUNT_WRONG row sets the light's length from it (nation-11:
 the page prints TIBER as (7) and RESERVOIR as (8))."""
-import sys
 import unittest
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import fetch_nation as fn  # noqa: E402
+import _path  # puts tools/ on sys.path
+import fetch_nation as fn
 
 PAGE = ("<p class=\"hidden\">ACROSS--1 BRICABRAC; 6 TIBER; 9 ANDIRON: 10 NEEDLES. <br /><br /> "
         "DOWN--1 BOAST; 8 RESERVOIR; 15 and 20 EAST INDIA COMPANY ; 17 OLD; 6 DRAB; 6 NUANCE. </p>")

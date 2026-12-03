@@ -2,13 +2,11 @@
 differs in printed counts is accepted by how many, symmetric or not
 (Crossword Classic 14 prints five wrong over a symmetric picture; 3442's and
 3529's pictures are asymmetric with two and one)."""
-import sys
 import unittest
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import nation_images as ni  # noqa: E402
-import reconstruct_grid as rg  # noqa: E402
+import _path  # puts tools/ on sys.path
+import nation_images as ni
+import reconstruct_grid as rg
 
 SYMMETRIC = ("...#.",
              ".#.#.",
