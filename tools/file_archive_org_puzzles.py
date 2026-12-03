@@ -7078,7 +7078,10 @@ def tele_sol_titled(d, found):
     found = tele_head_titled(d, {**stamped, TELE_HEAD_LOOKED: True, TELE_NEAR_LOOKED: True}, leaves)
     if found.get("puzzles"):
         return found
-    return tele_loose_titled(d, {**found, TELE_LOOSE_LOOKED: True}, leaves)
+    found = tele_loose_titled(d, {**found, TELE_LOOSE_LOOKED: True}, leaves)
+    if found.get("puzzles"):
+        return found
+    return tele_prize_line_titled(d, {**found, TELE_PRIZE_LINE_LOOKED: True}, leaves)
 
 
 #: The key of a Gale Telegraph scan tele_head_titled looked the cached whole-page reads of over (after tele_sol_titled's).
@@ -7385,6 +7388,136 @@ def tele_loose_stale(row):
         and not any(not p.get("fromSolutions") for p in scan.get("puzzles") or ()) \
         and str(scan.get("item", "")).startswith("GaleTelegraph") and row.get("scanKey") in current_keys(GALE_TELEGRAPH) \
         and tele_loose_would_title(row)
+
+
+#: The key of a Gale Telegraph scan tele_prize_line_titled looked over, titled by it or not (tele_prize_line_stale).
+TELE_PRIZE_LINE_LOOKED = "telePrizeLineLooked"
+#: How far (px) left of the "COMPETITION" word the number line under it may start, and how far right it may reach.
+TELE_PRIZE_LINE_LEFT, TELE_PRIZE_LINE_RIGHT = 250, 450
+
+
+#: The date a competition line prints before its number ("OF OCT. 5", "OFAUG.31", "OF MARCH 9"): month word, then day of month.
+TELE_PRIZE_LINE_DATE = re.compile(r"^\W*(?:[o0][fl]\W*\s*)?([a-z]{3,9})\W{0,3}\s*([\dTIl]{1,2})(?![\dTIl])", re.IGNORECASE)
+_MONTH_PREFIXES = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
+
+
+def tele_prize_line_date(tail, year):
+    """The date (in `year`; the Saturday's, so a January page may print December's: callers pass the page's date and the
+    previous year is tried when the day lies later in the year than the page) a competition line `tail` prints, else None."""
+    m = TELE_PRIZE_LINE_DATE.match(tail)
+    if not m or m.group(1)[:3].lower() not in _MONTH_PREFIXES:
+        return None
+    figures = clue_text.number_figures(m.group(2))
+    try:
+        return datetime.date(year, _MONTH_PREFIXES.index(m.group(1)[:3].lower()) + 1, int(figures))
+    except ValueError:
+        return None
+
+
+def tele_prize_line_numbers(lines, day):
+    """{number} the puzzle of page date `day` has by each competition line in printed `lines`: a "SOLUTION COMPETITION" caption (a
+    word like "solution" before one like "competition") with "OF OCT. 5-NO. 13,328" (TELEGRAPH_PRIZE_REST: the date of that
+    Saturday's prize, then its number N) just under it, the line's words left or right of the caption's column ignored (the page
+    readers run neighbouring columns' words into a line). The number is N + the issues from that Saturday to `day`
+    (issues_between), the date read whole and a Saturday within two weeks before `day`; a line whose date does not read stands for
+    nothing."""
+    found = set()
+    for ws in lines:
+        for k, w in enumerate(ws):
+            # ("Solution COMPETITION" is one phrase of a reader's line, or two words)
+            before = re.findall(r"\w+", " ".join(v[4] for v in ws[max(0, k - 1):k])) + re.findall(r"\w+", w[4])
+            if not any(len(b) >= 8 and SequenceMatcher(None, b.lower(), "competition").ratio() >= SUNDAY_HEAD_LIKE
+                       and re.match(r"s\w?[l1]ut", a, re.IGNORECASE) for a, b in zip(before, before[1:])):
+                continue
+            rest = sorted((v for other in lines for v in other if w[1] + 10 <= v[1] <= w[3] + TELEGRAPH_PRIZE_DROP
+                           and w[0] - TELE_PRIZE_LINE_LEFT <= v[0] <= w[0] + TELE_PRIZE_LINE_RIGHT and v is not w), key=lambda v: v[0])
+            for s in range(len(rest)):
+                tail = ""
+                for e in range(s, min(len(rest), s + 4)):
+                    tail = (tail + " " + rest[e][4]).strip()
+                    m = TELEGRAPH_PRIZE_REST.match(tail)
+                    if m:
+                        figures = clue_text.number_figures(m.group(1))
+                        printed = next((x for x in (tele_prize_line_date(tail, day.year), tele_prize_line_date(tail, day.year - 1))
+                                        if x is not None and x.weekday() == 5 and 0 < (day - x).days <= 14), None)
+                        if figures.isdigit() and printed is not None:
+                            found.add(int(figures) + issues_between(printed, day))
+                        break
+    return found
+
+
+def tele_prize_line_titled(d, stamped, leaves):
+    """`stamped` (a Gale Telegraph scan no title reader found a puzzle on) with its puzzle titled by the cached whole-page reads
+    from the page's "SOLUTION COMPETITION OF <date>-NO. N" line, the Saturday prize before last's (a Monday's page prints no
+    heading over its cryptic, 1968): the puzzle is the line's number N + the issues from its Saturday to the page's date
+    (tele_prize_line_numbers), the number the filed neighbours imply (tele_near_number) where they imply one, when every reading
+    of the line gives the same number and at least one does, the page holds TELE_SOL_CLUES clue counts (the cryptic's lists) and
+    clue_block_heading finds the cryptic's block over any Quick caption: its box. Else the scan stands. The date proves the
+    number, so the paper's date anchors (40-70 off in 1968) are not asked. Any paper's page printing the line."""
+    try:
+        day = datetime.date.fromisoformat(d.name[:10])
+    except ValueError:
+        return stamped
+    near = tele_near_number(day)
+    for leaf in leaves:
+        key = f"{d.parent.name}_{d.name}_{leaf}"
+        reads = []
+        for which in PAGE_READERS:
+            for tail in ("", ".gf"):
+                try:
+                    words = json.loads((CROPS / "titles" / f"{key}_page.{reader_key(which)}{tail}.json").read_text())["words"]
+                except (OSError, ValueError, KeyError, TypeError):
+                    continue
+                reads.append([(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5])
+                break
+        if len(reads) < len(PAGE_READERS):
+            continue
+        numbers, boxes, counts = set(), [], []
+        for words in reads:
+            lines = printed_lines(words)
+            counts.append(sum(1 for w in words if CLUE_COUNT_WORD.search(w[4])))
+            numbers |= tele_prize_line_numbers(lines, day)
+            block = clue_block_heading(lines, quick_captions(lines))
+            if block is not None:
+                boxes.append(block)
+        if len(numbers) != 1 or not boxes or max(counts) < TELE_SOL_CLUES:
+            continue
+        number = next(iter(numbers))
+        if near is not None and number != near:
+            continue
+        return {**stamped, "puzzles": [{"number": number, "leaf": leaf, "box": boxes[0], "titleReadBy": ["prizeline"]}],
+                "solutions": [s for s in stamped.get("solutions") or () if s["number"] != number]}
+    return stamped
+
+
+_TELE_PRIZE_LINE_WOULD = {}
+
+
+def tele_prize_line_would_title(row):
+    """Whether tele_prize_line_titled would title Gale Telegraph ledger `row`'s page off the cached page reads (memoized by edition)."""
+    rel = (row or {}).get("edition") or ""
+    if rel in _TELE_PRIZE_LINE_WOULD:
+        return _TELE_PRIZE_LINE_WOULD[rel]
+    d = CACHE / rel
+    try:
+        leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())})
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    scan = (row or {}).get("scan") or {}
+    found = tele_prize_line_titled(d, {k: v for k, v in scan.items() if k != "puzzles"}, leaves)
+    _TELE_PRIZE_LINE_WOULD[rel] = bool(found.get("puzzles"))
+    return _TELE_PRIZE_LINE_WOULD[rel]
+
+
+def tele_prize_line_stale(row):
+    """Whether Gale Telegraph ledger `row` holds a scan (current key, read whole, no title, no verdict) looked over by
+    tele_sol_titled but not by tele_prize_line_titled, which would title it off the cached page reads: scanned again once."""
+    scan = (row or {}).get("scan") or {}
+    return bool(scan.get(WHOLE_UNTITLED)) and bool(scan.get(TELE_SOL_LOOKED)) and not scan.get(TELE_PRIZE_LINE_LOOKED) \
+        and not scan.get("failed") and "inputs" in row and not row.get("verdicts") \
+        and not any(not p.get("fromSolutions") for p in scan.get("puzzles") or ()) \
+        and str(scan.get("item", "")).startswith("GaleTelegraph") and row.get("scanKey") in current_keys(GALE_TELEGRAPH) \
+        and tele_prize_line_would_title(row)
 
 
 #: The key of a Gale Sunday Times scan (scan_anywhere's) sunday_titled looked the cached whole-page reads of over, titled
