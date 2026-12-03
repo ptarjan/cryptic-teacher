@@ -369,54 +369,40 @@
      "indicators": [
       {
        "text": "in",
-       "note": "being in something means sitting inside it"
+       "at": 40,
+       "note": "in says that one part sits inside another"
       }
      ],
      "parts": [
       {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "away",
-         "note": "something sent away is taken out of the word"
-        }
-       ],
-       "parts": [
-        {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "right",
-           "gives": "R",
-           "note": "R is the abbreviation for right"
-          },
-          {
-           "words": "cheap eatery",
-           "gives": "CAFF",
-           "note": "a caff is British slang for a cheap cafe"
-          }
-         ]
-        },
-        {
-         "gives": "R"
-        }
-       ]
+       "words": "cheap eatery",
+       "at": 43,
+       "gives": "CAFF",
+       "note": "caff is British slang for a cheap cafe"
       },
       {
        "op": "anagram",
        "indicators": [
         {
          "text": "fresh order of",
-         "note": "a fresh order means a new arrangement of the letters"
+         "at": 8,
+         "note": "a fresh order is a new sequence, so letters are rearranged"
         }
        ],
        "parts": [
         {
          "op": "deletion",
+         "indicators": [
+          {
+           "text": "away",
+           "at": 35,
+           "note": "away means gone, so something is taken out"
+          }
+         ],
          "parts": [
           {
            "words": "rolls",
-           "note": "taken as written"
+           "at": 23
           },
           {
            "gives": "R"
@@ -428,14 +414,14 @@
      ]
     },
     "explanation": {
-     "surface": "Someone cancels a new order of bread rolls straight away at a greasy spoon.",
-     "walkthrough": "'Right away' reads as immediately, but it means remove the R; a caff is British slang for a cheap cafe or greasy spoon.",
-     "definitionFit": "To call off an event or plan is to cancel it, a common phrasal verb synonym."
+     "surface": "Someone at a cheap cafe immediately cancels another request for bread rolls.",
+     "walkthrough": "'right away' looks like 'at once', but 'away' only drops a letter. 'fresh order of' then makes LLSO, which goes 'in' the British slang word for a cafe.",
+     "definitionFit": "Both verbs mean abandons a planned event, such as a match or a strike."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "right"
+     "misdirectedWord": "order"
     }
    }
   },
@@ -1752,25 +1738,23 @@
      "op": "charade",
      "parts": [
       {
-       "unchecked": true,
        "words": "Classmate",
-       "note": "the whole word is the wordplay, split into its two parts in the blocks that follow"
-      },
-      {
-       "words": "Class",
+       "at": 0,
        "gives": "FORM",
-       "note": "a form is a school class"
+       "note": "the first half is class, and a form is a class in a British school"
       },
       {
-       "words": "mate",
+       "words": "Classmate",
+       "at": 0,
        "gives": "ALLY",
-       "note": "an ally is a friend or mate"
+       "note": "the second half is mate, and an ally is a friend or supporter"
       }
      ]
     },
     "explanation": {
-     "walkthrough": "'Classmate' looks like one word but splits into two; form is the British school term for a class.",
-     "definitionFit": "Doing something formally means in a correct, exact and ceremonious way, so precisely."
+     "surface": "Checking whether someone is exactly a fellow pupil.",
+     "walkthrough": "Split 'Classmate' into 'Class' and 'mate'. A form is a school year group or class in Britain.",
+     "definitionFit": "Something stated in strict, official terms is stated with exactness."
     },
     "features": {
      "answerInScene": false,

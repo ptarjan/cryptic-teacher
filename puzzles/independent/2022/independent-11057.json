@@ -813,34 +813,44 @@
      "indicators": [
       {
        "text": "barring",
-       "note": "barring means excluding, so one letter is left out"
+       "at": 6,
+       "note": "barring means excluding, so something is left out"
       }
      ],
      "parts": [
       {
        "words": "Guard",
+       "at": 0,
        "gives": "SENTRY",
        "note": "a sentry is a soldier on guard"
       },
       {
        "op": "last",
+       "indicators": [
+        {
+         "text": "the latest of",
+         "at": 14,
+         "note": "the latest of a word is the letter that comes at its end"
+        }
+       ],
        "parts": [
         {
-         "words": "the latest of Russians",
-         "note": "the final letter of Russians"
+         "words": "Russians",
+         "at": 28
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A soldier on duty blocks recent Russian arrivals trying to get in.",
-     "definitionFit": "Entry is the right or means of getting into a place, the same idea as admission."
+     "surface": "A guard keeps out the most recent Russians who are trying to get in.",
+     "walkthrough": "'the latest of' picks the last letter of 'Russians', and 'barring' excludes it from SENTRY. 'seeking' only links the wordplay to the definition.",
+     "definitionFit": "Both nouns mean the right or opportunity to go into a place."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "latest"
+     "misdirectedWord": "barring"
     }
    }
   },
