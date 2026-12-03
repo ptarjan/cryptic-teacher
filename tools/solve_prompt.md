@@ -23,6 +23,11 @@ each entry id to its answer and its definition, verbatim from the clue:
 In a misplaced-definition special the definition is the one clue word defining its own
 entry, wherever it stands.
 
+Where the preamble has an answer altered before it is entered (a letter dropped, as Nation 3373's
+"sacrifice a pawn": a clue counting 7 over 6 cells), `answer` is the letters entered, the grid's
+length, and `from` the answer as the clue counts it:
+`{"answer": "FORCES", "from": "FORCEPS", "definition": "instrument"}`.
+
 Spaces, hyphens, apostrophes are stripped. Write it after every pass, cold pass
 first: a run ending without it is thrown away. A fill missing an entry or with one
 of the wrong length is refused, so every entry gets an answer of the grid's length;

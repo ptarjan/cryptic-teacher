@@ -109,6 +109,21 @@ SERVES_ANOTHERS_CLUES = {"nation-1615": "nation-1616", "nation-3365": "nation-33
 # 3365", June 15, 2015). 1615's has no other source.
 CLUES_ELSEWHERE = {"nation-3365": Path(__file__).parent / "data" / "nation-3365-clues.txt"}
 
+# The setters' introduction for a page whose clues say "See introduction" and
+# whose text does not carry it: it is printed only on the page's printable PDF
+# (3373's: wp-content/uploads/2015/09/crossword20150928-puzzle3373.pdf), kept
+# verbatim as text (tools/data). Without it the themed lights are undefined and
+# the alteration it names (each across drops a P) is printed nowhere.
+PREAMBLE_ELSEWHERE = {"nation-3373": Path(__file__).parent / "data" / "nation-3373-preamble.txt"}
+
+
+def preamble_for(pid, head):
+    """The setters' note for page `pid`: PREAMBLE_ELSEWHERE's text where the
+    page does not carry it, else what the page prints above its clues."""
+    if pid in PREAMBLE_ELSEWHERE:
+        return PREAMBLE_ELSEWHERE[pid].read_text(encoding="utf-8").strip()
+    return preamble_of(head)
+
 
 def page_lines(page, pid):
     """lines_of(page), or the clue list held in CLUES_ELSEWHERE for a page
@@ -170,7 +185,7 @@ def build_barred(pid, m, head, across, down, bars, url):
     n = m["number"]
     puzzle = {"id": pid, "number": n, "series": SERIES,
               "name": f"The Nation cryptic crossword No {n}", "setter": m["setter"],
-              "date": m["date"], "preamble": preamble_of(head),
+              "date": m["date"], "preamble": preamble_for(pid, head),
               "dimensions": {"cols": len(bars[0]), "rows": len(bars)}, "bars": list(bars),
               "source": {"publisher": "The Nation", "url": url, "retrievedFrom": "publisher",
                          "acquiredBy": TOOL, "acquiredOn": datetime.date.today().isoformat(),
@@ -1002,7 +1017,7 @@ def build(page, url, known=None, grid=None, origin="reconstructed"):
         "name": f"The Nation cryptic crossword No {n}",
         "setter": m["setter"],
         "date": m["date"],
-        "preamble": preamble_of(head),
+        "preamble": preamble_for(pid, head),
         "dimensions": {"cols": len(grid[0]), "rows": len(grid)},
         "source": {"publisher": "The Nation", "url": url, "retrievedFrom": "publisher",
                    "acquiredBy": TOOL, "acquiredOn": datetime.date.today().isoformat(),

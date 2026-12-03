@@ -227,8 +227,13 @@ def check_fill(puzzle, fill):
             problems.append(f"{entry_id(entry)}: {raw!r} has no letters in it")
             continue
         if len(answer) != entry["length"]:
+            hint = ""
+            if len(answer) > entry["length"] and puzzle.get("preamble"):
+                hint = (". If the preamble drops letters from answers before entry, give the "
+                        "letters entered as `answer` and the answer as the clue counts it as "
+                        '`from`: {"answer": "FORCES", "from": "FORCEPS", "definition": ...}')
             problems.append(
-                f"{entry_id(entry)}: {raw!r} is {len(answer)} letters, grid wants {entry['length']}")
+                f"{entry_id(entry)}: {raw!r} is {len(answer)} letters, grid wants {entry['length']}{hint}")
             continue
         x, y = entry["position"]["x"], entry["position"]["y"]
         for i, ch in enumerate(answer):
