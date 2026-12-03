@@ -938,7 +938,7 @@ def clue_spec(parsed):
     return spec
 
 
-def rebuild(parsed, image=None, side=None, blank=()):
+def rebuild(parsed, image=None, side=None, blank=(), nodes=None):
     """The one grid the clue list's numbers and lengths allow, or (None, why).
     What the OCR leaves uncertain goes in unknown: a number read several
     ways, an enumeration read several ways, and each light of a linked clue,
@@ -949,7 +949,7 @@ def rebuild(parsed, image=None, side=None, blank=()):
     spec = [(n, d, None if d in blank else length) for n, d, length in clue_spec(parsed)]
     side = side or (len(image) if image and len(image) == len(image[0]) and len(image) in SIDES else SIDE)
     import ocr_remote  # the search, on the desktop when it answers
-    return rg.unique_grid(spec, cols=side, rows=side, max_nodes=REBUILD_NODES,
+    return rg.unique_grid(spec, cols=side, rows=side, max_nodes=nodes or REBUILD_NODES,
                           pick=closest(image), search=ocr_remote.reconstruct)
 
 
@@ -968,15 +968,96 @@ def ladder_sides(parsed):
     return [n for n in SIDE_LADDER if n >= longest and max(totals.values(), default=0) <= n * n]
 
 
+#: SOLVE_NODES_X: a backsolve whose search ran out of budget is run once more with this many times the nodes (the search is a
+#: count of nodes, so the same list gives the same answer; a unique grid of a finished search stands whatever the budget).
+SOLVE_NODES_X = 4
+#: MOST_LOST: the most numbers a clue list may have lost (rg.number_gaps) for the backsolve to place them itself (lost_lights).
+MOST_LOST = 2
+
+
+def _cause(why):
+    return getattr(why, "cause", None)
+
+
+def rebuild_big(parsed, image=None, side=None):
+    """rebuild(), and where its search ran out of budget, run again with SOLVE_NODES_X times the nodes."""
+    got = rebuild(parsed, image, side=side)
+    if got[0] is None and _cause(got[1]) == "budget":
+        return rebuild(parsed, image, side=side, nodes=REBUILD_NODES * SOLVE_NODES_X)
+    return got
+
+
+def lost_numbers(parsed):
+    """The numbers the clue list's numbering skips (reconstruct_grid.number_gaps), [] when any number is uncertain."""
+    spec = clue_spec(parsed)
+    if any(n is None for n, _, _ in spec):
+        return []
+    return rg.number_gaps([n for n, d, _ in spec if d == "across"], [n for n, d, _ in spec if d == "down"])
+
+
+def with_lights(parsed, number, directions):
+    """`parsed` with a clue of no text and no count added for `number` in each of `directions`, at its place in the direction's
+    numbering: the light a lost clue leaves, of a length the search finds."""
+    out = {d: list(parsed[d]) for d in ("across", "down")}
+    for direction in directions:
+        clues = out[direction]
+        at = next((i for i, c in enumerate(clues) if len(c["tokens"]) == 1 and len(c["tokens"][0]) == 1
+                   and next(iter(c["tokens"][0])) > number), len(clues))
+        clues.insert(at, {"tokens": [{number}], "text": "", "enums": set(), "see": None})
+    return out
+
+
+LOST_WAYS = (("across",), ("down",), ("across", "down"))
+
+
+def lost_lights(parsed, sides):
+    """The one grid on `sides` that a clue list which lost up to MOST_LOST numbers can be, else None. A lost number is a
+    light starting across, down or both, of a length unknown: every way of placing the lost numbers is searched on each side,
+    and the grid stands only when every search finished and all of them together found exactly one grid (the count of lights the
+    clue list has, and the counts of those it kept, pin it). A search that ran out of budget or found several ends it."""
+    gone = lost_numbers(parsed)
+    if not gone or len(gone) > MOST_LOST:
+        return None
+    ways = [()]
+    for number in gone:
+        ways = [w + ((number, way),) for w in ways for way in LOST_WAYS]
+    found = set()
+    for side in sides:
+        for way in ways:
+            guess = parsed
+            for number, directions in way:
+                guess = with_lights(guess, number, directions)
+            grid, why = rebuild(guess, None, side=side)
+            if grid is not None:
+                found.add(tuple(grid))
+            elif _cause(why) not in ("none-fit", "unusable-list"):
+                return None
+        if found:
+            break
+    return list(found.pop()) if len(found) == 1 else None
+
+
 def rebuild_sides(parsed, image=None):
     """rebuild(parsed, image), and where the picture is unread and the SIDE search finished empty, the grid of the first side of
     ladder_sides(parsed) whose search finds exactly one (the search's own refusal, "the search found no grid", of the first
-    side otherwise): a search that ran out of budget, or found several grids, is not an empty side and ends the ladder."""
+    side otherwise): a search that found several grids is not an empty side and ends the ladder. A search that ran out of budget
+    is run again with more (rebuild_big) and a list that lost up to MOST_LOST numbers has them placed (lost_lights); a unique
+    grid of a finished search stands whatever route found it, the clue list's numbers and counts all fitting."""
     got = rebuild(parsed, image)
-    if got[0] is not None or image or got[1] != "the search found no grid":
+    if got[0] is not None or image:
+        return got
+    sides = [SIDE, *ladder_sides(parsed)]
+    if _cause(got[1]) == "lost-numbers":
+        grid = lost_lights(parsed, list(dict.fromkeys(sides)))
+        return (grid, None) if grid is not None else got
+    if _cause(got[1]) == "budget":
+        got = rebuild_big(parsed, image)
+        if got[0] is not None:
+            return got
+    if got[1] != "the search found no grid":
         return got
     for side in ladder_sides(parsed):
-        grid, why = rebuild(parsed, None, side=side)
+        grid, why = rebuild_big(parsed, None, side=side)
         if grid is not None:
             return grid, None
         if why != "the search found no grid":
