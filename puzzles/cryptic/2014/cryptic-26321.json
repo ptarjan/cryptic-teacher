@@ -521,17 +521,31 @@
      }
     ],
     "wordplay": {
-     "words": "two hospital departments",
-     "gives": "ENTER",
-     "note": "ENT (ear, nose and throat) plus ER (emergency room)"
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two hospital departments",
+       "at": 8,
+       "gives": "ENT",
+       "note": "ENT is the ear, nose and throat department"
+      },
+      {
+       "words": "two hospital departments",
+       "at": 8,
+       "gives": "ER",
+       "note": "ER is the emergency room, the American name for A&E"
+      }
+     ]
     },
     "explanation": {
-     "surface": "A patient has to visit two different wards in a hospital.",
-     "definitionFit": "To go into a room or building is simply to come in, a plain synonym."
+     "surface": "A patient has to visit a couple of wards.",
+     "walkthrough": "One phrase stands for both departments, each known by its initials.",
+     "definitionFit": "Both are verbs meaning to pass inside a place."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
     }
    }
   },
