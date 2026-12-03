@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,30 @@
     "text": "Silly chop",
     "enumeration": "5"
    },
-   "solution": "CHUMP"
+   "solution": "CHUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silly",
+      "at": 0,
+      "meaning": "a silly person, a blockhead or fool"
+     },
+     {
+      "text": "chop",
+      "at": 6,
+      "meaning": "a thick cut of lamb or mutton taken from the loin end, sold as such by butchers"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A fool is called this in British slang, and the same word names a butcher's cut of meat from the rump end of a loin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "chop"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +70,35 @@
     "text": "The waiting customers get in the way at the greengrocer's",
     "enumeration": "9"
    },
-   "solution": "CUCUMBERS"
+   "solution": "CUCUMBERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The waiting customers get in the way at the greengrocer's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The waiting customers get in the way at the greengrocer's",
+       "at": 0,
+       "note": "a line of waiting shoppers is a queue, and to obstruct is to cumber; said together the two give the name of a long green salad vegetable sold by greengrocers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grumble about a crowded greengrocer's shop where the queue blocks the aisle.",
+     "walkthrough": "The clue reads as shop congestion; the real reading is a sound-pun on a queue that cumbers, giving the salad vegetable the greengrocer sells.",
+     "definitionFit": "The vegetable sold at a greengrocer's is described through a pun on a queue that obstructs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +112,42 @@
     "text": "Found in I down",
     "enumeration": "5"
    },
-   "solution": "UMBER"
+   "solution": "UMBER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Found in",
+       "at": 0,
+       "note": "something found in another word sits inside it, so the outer letters are stripped off to leave the inner run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I down",
+       "at": 9,
+       "gives": "CUCUMBERS",
+       "note": "the 'I' is the numeral 1, a reference to the answer of the clue at 1 down, the salad vegetable"
+      },
+      {
+       "gives": "CUC"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pointer to something discovered lower down the page.",
+     "walkthrough": "'I down' is the printed numeral 1: the answer to 1 down is CUCUMBERS, and the brown earth pigment sits inside it once CUC and S are removed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +161,36 @@
     "text": "Spring out of the Axis",
     "enumeration": "9"
    },
-   "solution": "PRIMAVERA"
+   "solution": "PRIMAVERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spring out of the Axis",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spring out of the Axis",
+       "at": 0,
+       "note": "the Axis was the alliance of Germany and Italy, so the season of spring is to be given in Italian, one of the Axis languages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone escaping from the wartime Axis powers.",
+     "walkthrough": "'Spring out of' looks like escape; in fact 'out of the Axis' says the word for the season comes from Italian, the Rome half of the Rome-Berlin Axis of the 1930s.",
+     "definitionFit": "This Italian word means the season of spring, and Italy was a member of the Axis alliance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Spring"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +204,52 @@
     "text": "Scrap about Rose, she's confused",
     "enumeration": "9"
    },
-   "solution": "FORESIGHT"
+   "solution": "FORESIGHT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about means surrounding, so one piece wraps round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scrap",
+       "at": 0,
+       "gives": "FIGHT",
+       "note": "a scrap is a fight or brawl"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "she's confused",
+         "at": 18,
+         "note": "a person who is confused is muddled, so her name's letters are jumbled into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rose",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quarrel breaks out over a woman called Rose, who is bewildered.",
+     "walkthrough": "'Scrap' looks like rubbish but is a brawl. There is no separate definition here: the wordplay alone gives the word for looking ahead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -100,7 +263,29 @@
     "text": "Happy cat",
     "enumeration": "5"
    },
-   "solution": "FELIX"
+   "solution": "FELIX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happy",
+      "at": 0,
+      "meaning": "the Latin word meaning happy or fortunate"
+     },
+     {
+      "text": "cat",
+      "at": 6,
+      "meaning": "the name of the famous black cartoon cat of silent films"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Latin adjective for lucky or fortunate is also the name of a well-known animated cartoon feline."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,7 +299,30 @@
     "text": "Tail eater (anag.)",
     "enumeration": "9"
    },
-   "solution": "RETALIATE"
+   "solution": "RETALIATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the label says that the letters of the words before it are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tail eater",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -128,7 +336,42 @@
     "text": "A little science applied to air raid precautions",
     "enumeration": "5"
    },
-   "solution": "SCARP"
+   "solution": "SCARP",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "applied to",
+       "at": 17,
+       "note": "one piece applied to another is put up against it, so the two are joined in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A little science",
+       "at": 0,
+       "gives": "SC",
+       "note": "a little science is its short form, the abbreviation SC"
+      },
+      {
+       "words": "air raid precautions",
+       "at": 28,
+       "gives": "ARP",
+       "note": "ARP is the abbreviation for Air Raid Precautions, the British civil defence service of the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small dose of science brought to bear on wartime civil defence.",
+     "walkthrough": "There is no definition: the answer, a steep inner slope of a defensive ditch, is built from SC (science) and ARP (Air Raid Precautions)."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -142,7 +385,32 @@
     "text": "Gilbertian boatman",
     "enumeration": "9"
    },
-   "solution": "GONDOLIER"
+   "solution": "GONDOLIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gilbertian boatman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gilbertian boatman",
+       "at": 0,
+       "note": "a Venetian oarsman, the title figure of a comic opera by Gilbert and Sullivan"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gilbert and Sullivan wrote an operetta about Venetian boatmen of this kind, so one of them is a boatman from Gilbert."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -156,7 +424,32 @@
     "text": "Discernment",
     "enumeration": "5"
    },
-   "solution": "TASTE"
+   "solution": "TASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discernment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Discernment",
+       "at": 0,
+       "note": "fine judgement in matters of style and quality, as in a person of refined judgement"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Good judgement about what is beautiful or fitting is called this, as in 'a man of refined judgement'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -170,7 +463,35 @@
     "text": "The old vehicle doesn't seem available in the end",
     "enumeration": "9"
    },
-   "solution": "CABRIOLET"
+   "solution": "CABRIOLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old vehicle doesn't seem available in the end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The old vehicle doesn't seem available in the end",
+       "at": 0,
+       "note": "a light horse-drawn carriage of the past whose name ends in letters that look like 'let', as in available for hire, though in French they are not said that way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vintage carriage that, finally, never seems to be for hire.",
+     "walkthrough": "The name ends in L-E-T, which reads like 'to let', but the French ending is pronounced 'lay', so the carriage does not seem available at its end.",
+     "definitionFit": "This was a light two-wheeled one-horse carriage of the past, so an old vehicle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -184,7 +505,32 @@
     "text": "The second Mrs. Copperfield",
     "enumeration": "5"
    },
-   "solution": "AGNES"
+   "solution": "AGNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The second Mrs. Copperfield",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The second Mrs. Copperfield",
+       "at": 0,
+       "note": "in Dickens's David Copperfield the hero's second wife is Miss Wickfield, after his first wife Dora dies"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the Dickens novel, the hero marries Miss Wickfield after the death of Dora, making her his second wife."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -198,7 +544,36 @@
     "text": "She's black when in transport'",
     "enumeration": "5"
    },
-   "solution": "MARTA"
+   "solution": "MARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She's black when in transport'",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She's black when in transport'",
+       "at": 0,
+       "note": "the girl's name joined to 'black' gives a slang name for a police van used to carry prisoners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman described as dark while being carried off in ecstasy.",
+     "walkthrough": "'Transport' suggests rapture; it is a vehicle: the black police van. The printed answer MARTA has T where the clue needs I.",
+     "definitionFit": "A girl's name which, after 'Black', names the police van that transports prisoners."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "transport'"
+    }
+   }
   },
   {
    "number": 12,
@@ -212,7 +587,34 @@
     "text": "This instrument may depend on timber for timbre",
     "enumeration": "9"
    },
-   "solution": "XYLOPHONE"
+   "solution": "XYLOPHONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This instrument may depend on timber for timbre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This instrument may depend on timber for timbre",
+       "at": 0,
+       "note": "a percussion instrument of tuned wooden bars struck with hammers, whose tone comes from the wood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark that a musical instrument's tone comes from its wood.",
+     "definitionFit": "This percussion instrument has wooden bars, so its tone comes from the timber."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -226,7 +628,34 @@
     "text": "The case is altered",
     "enumeration": "7"
    },
-   "solution": "ESCHEAT"
+   "solution": "ESCHEAT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is altered",
+       "at": 9,
+       "note": "a thing that is altered is changed, so the letters before it are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The case",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old saying that the situation is now different.",
+     "walkthrough": "'The case is altered' is a set phrase, also an old pub name; 'is altered' rearranges THE CASE into the legal term for land reverting to the lord or Crown."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -240,7 +669,32 @@
     "text": "To-morrow's butterfly",
     "enumeration": "9"
    },
-   "solution": "CHRYSALIS"
+   "solution": "CHRYSALIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To-morrow's butterfly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To-morrow's butterfly",
+       "at": 0,
+       "note": "the pupa stage of an insect, which will emerge as a winged adult later on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The pupa in its case is what will become a winged insect, so it is the butterfly of days to come."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 15,
@@ -260,7 +714,35 @@
      }
     ]
    },
-   "solution": "TESTMATCH"
+   "solution": "TESTMATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To see if it will strike? That isn't'1 cricket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To see if it will strike? That isn't'1 cricket",
+       "at": 0,
+       "note": "to check whether a lucifer lights is to try out a lucifer; the two words together also name an international cricket fixture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries a match to see whether it lights, and is told that is not the game of cricket.",
+     "walkthrough": "'isn't'1' is a print smudge of 'isn't'. Trying a match is testing it, yet the phrase is precisely cricket: a five-day international game.",
+     "definitionFit": "Testing whether a lucifer strikes describes the words literally, while the phrase names a full international cricket fixture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +756,32 @@
     "text": "Reversion to 'type",
     "enumeration": "7"
    },
-   "solution": "ATAVISM"
+   "solution": "ATAVISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reversion to 'type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reversion to 'type",
+       "at": 0,
+       "note": "the reappearance in an organism of traits from remote ancestors"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The biological term for an ancestral trait reappearing after generations of absence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -288,7 +795,35 @@
     "text": "The port is heavenly",
     "enumeration": "9"
    },
-   "solution": "ARCHANGEL"
+   "solution": "ARCHANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The port is heavenly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The port is heavenly",
+       "at": 0,
+       "note": "a Russian port on the White Sea whose name is also that of a chief angel of heaven"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone praising a harbour town as divine.",
+     "walkthrough": "The White Sea port shares its English name with a chief angel, so the port's name is heavenly.",
+     "definitionFit": "The Russian White Sea port shares its name with an angel of the highest rank in heaven."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,7 +837,35 @@
     "text": "Such people use a pocket lighter",
     "enumeration": "9"
    },
-   "solution": "MATCHLESS"
+   "solution": "MATCHLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such people use a pocket lighter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such people use a pocket lighter",
+       "at": 0,
+       "note": "someone with no matches has to use a petrol lighter instead; the word also means without equal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Smokers who carry a lighter in their pocket.",
+     "walkthrough": "The word normally means peerless; the clue reads it as 'having no matches', which is why such people need a lighter.",
+     "definitionFit": "Read literally, the word describes people lacking matches, who must rely on a lighter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -317,7 +880,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "STREAMS"
+   "solution": "STREAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Freedom ! Yet thy banner, torn, but flying, —— like the thunderstorm against the wind\" (Byron)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Freedom ! Yet thy banner, torn, but flying, —— like the thunderstorm against the wind\" (Byron)",
+       "at": 0,
+       "note": "a line from Byron's Childe Harold's Pilgrimage, Canto IV; the gap wants the verb for a flag rippling out in the wind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Byron's line describes the banner flowing out in the wind, which the missing verb supplies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -331,7 +919,32 @@
     "text": "It's taken out",
     "enumeration": "7"
    },
-   "solution": "EXCERPT"
+   "solution": "EXCERPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's taken out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's taken out",
+       "at": 0,
+       "note": "a passage extracted from a book or document, quoted on its own"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An extract is a passage taken from a longer work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 21,
@@ -345,7 +958,34 @@
     "text": "A fly fellow",
     "enumeration": "9"
    },
-   "solution": "FISHERMAN"
+   "solution": "FISHERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fly fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fly fellow",
+       "at": 0,
+       "note": "'fly' means sly or knowing, but here an angler who casts an artificial fly"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An angler who uses an artificial fly as bait is literally a fly fellow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fly"
+    }
+   }
   },
   {
    "number": 21,
@@ -365,7 +1005,35 @@
      }
     ]
    },
-   "solution": "FEDUP"
+   "solution": "FEDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paradoxically the hungry may be with not being",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Paradoxically the hungry may be with not being",
+       "at": 0,
+       "note": "the phrase means weary or annoyed, yet literally means having eaten one's fill, which is what the hungry are not"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A riddle about how starving people feel about their hunger.",
+     "walkthrough": "The hungry are sick of not being given food, so they are annoyed with not being filled: the phrase's two senses meet in a paradox.",
+     "definitionFit": "The idiom means thoroughly annoyed, while literally it means having eaten one's fill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -379,7 +1047,32 @@
     "text": "Resin",
     "enumeration": "5"
    },
-   "solution": "ELEMI"
+   "solution": "ELEMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Resin",
+       "at": 0,
+       "note": "a fragrant gum resin from tropical trees, used in varnishes and ointments"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is a gum from tropical trees, one kind of natural resin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -393,7 +1086,57 @@
     "text": "One goes, from north to south",
     "enumeration": "5"
    },
-   "solution": "NONES"
+   "solution": "NONES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes, from",
+       "at": 4,
+       "note": "one thing that goes from a point to another lies between them, so it is placed inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "to",
+         "at": 21,
+         "note": "joins the first point to the second, ending the span"
+        }
+       ],
+       "parts": [
+        {
+         "words": "north",
+         "at": 15,
+         "gives": "N"
+        },
+        {
+         "words": "south",
+         "at": 24,
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "ONE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone travelling the length of the country from top to bottom.",
+     "walkthrough": "In a down clue 'from north to south' also means top to bottom: ONE goes between N and S. The answer is the ninth day before the Ides in the Roman calendar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -407,7 +1150,42 @@
     "text": "An exclamation after all",
     "enumeration": "5"
    },
-   "solution": "ALLAH"
+   "solution": "ALLAH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "one piece placed after another follows it in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all",
+       "at": 21,
+       "gives": "ALL",
+       "note": "taken as written"
+      },
+      {
+       "words": "An exclamation",
+       "at": 0,
+       "gives": "AH",
+       "note": "ah is a cry of surprise or pleasure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sighs out a cry at the end of everything.",
+     "walkthrough": "There is no separate definition: the result is the Arabic name for God, itself much used as an exclamation, which makes the clue nearly self-describing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1199,33 @@
     "text": "Wrong rails",
     "enumeration": "5"
    },
-   "solution": "LAIRS"
+   "solution": "LAIRS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wrong",
+       "at": 0,
+       "note": "something wrong is out of its proper order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rails",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wrong' rearranges RAILS into the dens of wild animals; there is no separate definition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -435,7 +1239,34 @@
     "text": "We have been enjoined to for years and years",
     "enumeration": "5"
    },
-   "solution": "DELVE"
+   "solution": "DELVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We have been enjoined to for years and years",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "We have been enjoined to for years and years",
+       "at": 0,
+       "note": "since Adam was told to till the ground, mankind has been commanded to dig"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Humanity has long been instructed to do something.",
+     "walkthrough": "The old rhyme 'When Adam delved and Eve span' recalls the command in Genesis to work the ground, so we have been told to dig since time began.",
+     "definitionFit": "To dig is the work humankind was commanded to do in Genesis, recalled in 'When Adam delved'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -449,7 +1280,30 @@
     "text": "Rain agent (anag.)",
     "enumeration": "9"
    },
-   "solution": "TANAGRINE"
+   "solution": "TANAGRINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the label says that the letters of the words before it are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rain agent",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -463,7 +1317,32 @@
     "text": "Literary medleys",
     "enumeration": "9"
    },
-   "solution": "PASTICHES"
+   "solution": "PASTICHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literary medleys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Literary medleys",
+       "at": 0,
+       "note": "works made up of borrowed pieces or imitating another writer's style"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Works that patch together or imitate the styles of other writers are mixtures in literature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -477,7 +1356,30 @@
     "text": "Catalogues of combats",
     "enumeration": "5"
    },
-   "solution": "LISTS"
+   "solution": "LISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catalogues",
+      "at": 0,
+      "meaning": "inventories or registers of items set down one after another"
+     },
+     {
+      "text": "combats",
+      "at": 14,
+      "meaning": "the fenced arenas where knights fought at tournaments, hence the jousts themselves"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Inventories are one sense, and the arenas of medieval jousting, standing for the fights held there, are the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "combats"
+    }
+   }
   }
  ]
 }
