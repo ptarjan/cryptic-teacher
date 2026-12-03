@@ -575,6 +575,13 @@ drained, through the existing ratchet (`annotation_backlog.json` fields).
 200 to 1,000 each). The common ones are author names and play titles filed as link words (Tennyson, Milton, Hamlet) and verbs
 (writes, reads, seeks): annotation faults, not setter faults, but too many to promote before the annotator is taught to file
 them as definitions or fodder. `reversalDirection` stays authored-only (25 of 2,087 published reversals fail it).
+**Azed/Genius past their allowance (12-03, `queue_debt.py survey --series azed genius`, then `queue --exempted --write`).** With the
+blanket exemption gone, 933 annotated Azed/Genius puzzles were surveyed once. Newly past their allowance in rules the redo gate knows:
+inDefinition 119 clues (13 puzzles), unindicatedBare 443 (133 puzzles; the brief did not list it, but the validator refuses it too),
+bareInitial 4, deletionInside 1; all queued, allowances set to the count found (16 deletionInside and 3 delOnePiece allowances that
+were wider than their count cut back). noIndicator: the allowances the tightening worker raised for azed-120, 1816, 1835, 2367, 2542
+and 2635 equal their real counts (1, 1, 1, 2, 2, 2) and clash with nothing the debt worker wrote; 196 noIndicator clues of non-preamble Azed/Genius
+puzzles that the debt pass skipped as exempt are now queued. bareInCharade (7) and indFolded (1) are warn-only rules: nothing to queue.
 **Enumeration (step 5).** Azed prints "(n, two words)" or a bare count (8 of 792 stored puzzles show a comma or hyphen, none after
 2019): the exemption stays. Listener: bare counts: stays. Mephisto prints "(n, two words)" or a bare count to 2016 but from
 mephisto-2958 (2017-05-07) 36 to 44 of every 42 to 49 puzzles a year print breaks such as (6,6): its exemption now ends 2017-04-30.
