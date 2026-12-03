@@ -283,7 +283,7 @@ shape of its own, the model's, which is never stored: per clue `def` (the
 definition's clue words, or a list of two for a double definition), `wp` (the
 expression; none for a double definition), `notes` keyed by the words of any
 span as written (`#2` for a repeat), and `explanation`, `features`, `andLit`,
-`hiddenLetter`, `alteration` as stored; `answer` only to correct a `(MODEL)`
+`hiddenLetter`, `alteration`, `wordplaySource` as stored; `answer` only to correct a `(MODEL)`
 answer or to spell one with an apostrophe or accent (stored as `spelling`).
 `annotation.from_model()` translates it to the stored annotation, evaluating the
 tree, and raises a message naming the step that broke; `annotation.to_model()`
@@ -380,6 +380,13 @@ tree.
   its bare letter is exempt as a whole. The marker is a claim about the
   preamble, so set it only after reading the preamble; the expression cannot
   write it, so it is added to the stored tree.
+- `wordplaySource` (an entry field, `"<number>-<direction>"`) is for a puzzle whose
+  preamble swaps wordplay between clues (genius-81, azed-2189): this entry's definition
+  is in its own clue, its wordplay in the named entry's clue, whose clue words and
+  `at` offsets the `wordplay` tree quotes; the words of that clue defining its own entry
+  are left to that entry. The puzzle's `wordplaySwap.within` (`initial`, `length`, `any`)
+  names the group each wordplay is found in. `puzzle_integrity` flag SWAPPED holds the
+  sources to a permutation within that group.
 - `"definedByPreamble": true` replaces `definitions` on an answer the preamble
   defines and the clue does not. It is valid only when the puzzle has a
   `preamble`, and never beside `definitions`.

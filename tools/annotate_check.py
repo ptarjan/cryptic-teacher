@@ -359,7 +359,10 @@ def in_notation(ann, entry, puzzle):
     `wp`, `notes`), so the context it reads is in its own notation; one
     to_model cannot render is shown as stored."""
     try:
-        return annotation.to_model(ann)
+        out = annotation.to_model(ann)
+        if entry.get("wordplaySource"):
+            out["wordplaySource"] = entry["wordplaySource"]
+        return out
     except (ValueError, KeyError, TypeError, IndexError, StopIteration):
         return ann
 

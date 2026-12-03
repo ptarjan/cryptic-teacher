@@ -186,6 +186,14 @@ moves it onto the puzzle's entry (never edit the puzzle file by hand). The clue'
 definition and wordplay give `alteration.from`, `steps` turn that word into the
 solution, and `wp` builds `from`.
 
+A preamble that swaps wordplay between clues (each printed clue holds the wordplay of another
+entry): the `def` is in the entry's own clue, but its `wp` quotes the clue where its wordplay is printed.
+Write `"wordplaySource": "14-across"` (that entry's id) in the object; every `[clue words]` and
+indicator then comes from that clue, never the entry's own. The words of that clue that define its
+own entry are left out of the wp. Across the puzzle the sources are a permutation: each clue's wordplay
+builds exactly one entry. Beside the entry ids, give `"wordplaySwap": {"within": "initial"}` (`length`,
+or `any`) naming the group the preamble finds the wordplay in.
+
 Letters the puzzle's preamble supplies are a bare piece with no clue words: `[can]LOO + E`.
 A puzzle's `themeClue` names the clue that states its theme; treat it as a preamble.
 
