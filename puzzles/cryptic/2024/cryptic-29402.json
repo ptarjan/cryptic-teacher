@@ -1358,7 +1358,8 @@
      "indicators": [
       {
        "text": "Stupidly",
-       "note": "doing something stupidly suggests a muddled result, so the letters are jumbled"
+       "at": 0,
+       "note": "stupidly means in a muddled way, so the letters are put in a new order"
       }
      ],
      "parts": [
@@ -1366,21 +1367,31 @@
        "op": "deletion",
        "indicators": [
         {
-         "text": "ignoring tip from",
-         "note": "ignoring the tip of a word means leaving out its end letter from the letters used"
+         "text": "ignoring",
+         "at": 22,
+         "note": "to ignore something is to leave it out"
         }
        ],
        "parts": [
         {
          "words": "repeat cycle",
+         "at": 9,
+         "gives": "REPEATCYCLE",
          "note": "taken as written"
         },
         {
          "op": "last",
+         "indicators": [
+          {
+           "text": "tip from",
+           "at": 31,
+           "note": "a tip is an end, here the closing letter of a word"
+          }
+         ],
          "parts": [
           {
            "words": "Noddy",
-           "note": "the tip, or end letter, of Noddy"
+           "at": 40
           }
          ]
         }
@@ -1389,14 +1400,13 @@
      ]
     },
     "explanation": {
-     "surface": "A complaint about Slade's singer, playing the same song on a foolish loop.",
-     "walkthrough": "Noddy Holder is the singer of the British glam-rock band Slade, so 'Holder' pretends to be his surname. Drop the Y from 'repeat cycle' and jumble the rest.",
-     "definitionFit": "A receptacle is a container, something that holds whatever is put in it, so a holder."
+     "surface": "Someone foolishly repeats a cycle, against the advice of the singer Noddy Holder.",
+     "walkthrough": "Noddy Holder was the singer of the British band Slade. 'Ignoring' drops the Y that is the 'tip from' Noddy, and 'Stupidly' rearranges what is left of 'repeat cycle'.",
+     "definitionFit": "A container is an object that holds things."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "joke": "pun",
+     "aptDefinition": false,
      "misdirectedWord": "Holder"
     }
    }
