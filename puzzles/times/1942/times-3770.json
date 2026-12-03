@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,31 @@
     "text": "Royal rank attained by airmen",
     "enumeration": "8"
    },
-   "solution": "HIGHNESS"
+   "solution": "HIGHNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Royal rank",
+      "at": 0,
+      "meaning": "a style used for a prince or princess, as in 'Your Royal ...'"
+     },
+     {
+      "text": "attained by airmen",
+      "at": 11,
+      "meaning": "the quality of being high up, the altitude that fliers reach"
+     }
+    ],
+    "explanation": {
+     "surface": "A title of nobility earned by pilots of the air force.",
+     "definitionFit": "The word is both a courtly form of address for royalty and, read plainly, the state of being lofty that an aviator reaches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "attained"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +71,45 @@
     "text": "A cheery sounding soldier",
     "enumeration": "6"
    },
-   "solution": "HUSSAR"
+   "solution": "HUSSAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soldier",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HUSSAR",
+     "indicators": [
+      {
+       "text": "sounding",
+       "at": 9,
+       "note": "sounding means resembling something when spoken, so a word is taken by its sound rather than its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheery",
+       "at": 2,
+       "gives": "HUZZAH",
+       "note": "a cheery shout is a huzzah, a cry of applause"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier with a cheerful disposition.",
+     "walkthrough": "'cheery sounding' reads as describing the soldier's voice; in fact the cheer HUZZAH, said aloud, gives the cavalryman's name.",
+     "definitionFit": "A hussar is a light cavalryman, originally of Hungary, so a kind of trooper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cheery"
+    }
+   }
   },
   {
    "number": 2,
@@ -68,7 +133,41 @@
      }
     ]
    },
-   "solution": "GALANTINEOFVEAL"
+   "solution": "GALANTINEOFVEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "discloses",
+       "at": 12,
+       "note": "discloses means opens up and reveals, here laying out the following letters in a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Evan loafing late",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Evan, idling late, reveals a meal.",
+     "walkthrough": "'discloses' rearranges EVAN LOAFING LATE, fifteen letters, into the name of the dish.",
+     "definitionFit": "A galantine is a cold dish of boned, stuffed meat set in aspic, here made with calf meat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "loafing"
+    }
+   }
   },
   {
    "number": 3,
@@ -82,7 +181,33 @@
     "text": "A timely palindrome",
     "enumeration": "4"
    },
-   "solution": "NOON"
+   "solution": "NOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A timely palindrome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A timely palindrome",
+       "at": 0,
+       "note": "a word naming an hour of the day which reads identically from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Midday is a time of day, and its four letters read the same forwards and backwards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "timely"
+    }
+   }
   },
   {
    "number": 4,
@@ -96,7 +221,33 @@
     "text": "A horsey novel",
     "enumeration": "8"
    },
-   "solution": "STALLION"
+   "solution": "STALLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A horsey novel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A horsey novel",
+       "at": 0,
+       "note": "'horsey novel' suggests a book about horses; read instead as an equine male, with 'novel' hinting at the book that features one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An uncastrated male horse is the most horsey of creatures, and gives the title word of Cabell's novel 'The Silver Stallion'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 5,
@@ -110,7 +261,49 @@
     "text": "Here you set us in a place of retirement",
     "enumeration": "6"
    },
-   "solution": "ABUSED"
+   "solution": "ABUSED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Here you set",
+       "at": 0,
+       "note": "an instruction telling the solver to place the next word somewhere, here within what follows"
+      },
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in signals that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a place of retirement",
+       "at": 19,
+       "gives": "ABED",
+       "note": "you retire at night to bed, so a place of retirement is A BED"
+      },
+      {
+       "words": "us",
+       "at": 13,
+       "gives": "US",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to install us in some quiet retreat for our old age.",
+     "walkthrough": "There is no definition: this is an old-style clue where the wordplay alone gives the answer. 'retirement' suggests old age, but means going to bed.",
+     "definitionFit": "The clue builds the word only by instruction, with no separate synonym for ill-treated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retirement"
+    }
+   }
   },
   {
    "number": 6,
@@ -124,7 +317,34 @@
     "text": "Not a forward member of the crew",
     "enumeration": "10"
    },
-   "solution": "BEHINDHAND"
+   "solution": "BEHINDHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a forward member of the crew",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a forward member of the crew",
+       "at": 0,
+       "note": "a crew member or hand stationed at the back, read as a word meaning late or in arrears"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Running late or in arrears is the opposite of being forward, and a hand is a member of a ship's crew."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "forward"
+    }
+   }
   },
   {
    "number": 7,
@@ -144,7 +364,34 @@
      }
     ]
    },
-   "solution": "STINGINGNETTLES"
+   "solution": "STINGINGNETTLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though not inviting one should, grasp the solution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though not inviting one should, grasp the solution",
+       "at": 0,
+       "note": "the proverb says to grasp the weed firmly, though the plants hardly invite handling, and the solver should grasp the answer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Plants with stinging hairs are not inviting to touch, yet the proverb advises gripping them boldly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "solution"
+    }
+   }
   },
   {
    "number": 8,
@@ -158,7 +405,35 @@
     "text": "Not Emerson's \"Representative Men '",
     "enumeration": "8"
    },
-   "solution": "DEPUTIES"
+   "solution": "DEPUTIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not Emerson's \"Representative Men '",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not Emerson's \"Representative Men '",
+       "at": 0,
+       "note": "Emerson's essays 'Representative Men' profiled great figures such as Plato; here representative men in the plainer sense are those who act on behalf of others"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Ralph Waldo Emerson's 1850 book 'Representative Men' profiles great thinkers; the clue wants men who stand in for someone else.",
+     "definitionFit": "Substitutes appointed to act for another literally represent them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Emerson's"
+    }
+   }
   },
   {
    "number": 9,
@@ -172,7 +447,33 @@
     "text": "One can easily make a dwelling of this",
     "enumeration": "5"
    },
-   "solution": "ADOBE"
+   "solution": "ADOBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can easily make a dwelling of this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can easily make a dwelling of this",
+       "at": 0,
+       "note": "a building material of sun-dried clay brick, cheap and simple to work into a house"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sun-dried mud brick is the traditional material of houses in hot, dry regions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "easily"
+    }
+   }
   },
   {
    "number": 10,
@@ -196,7 +497,33 @@
      }
     ]
    },
-   "solution": "SALMONANDSHRIMP"
+   "solution": "SALMONANDSHRIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fishy extremes in the paste-pot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fishy extremes in the paste-pot",
+       "at": 0,
+       "note": "a sandwich spread made from one large and one tiny sea creature, the two ends of the size scale"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A pot of fish paste combining a large fish and a tiny crustacean, extremes of size."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extremes"
+    }
+   }
   },
   {
    "number": 11,
@@ -210,7 +537,34 @@
     "text": "Queen famous for her style",
     "enumeration": "4"
    },
-   "solution": "ANNE"
+   "solution": "ANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen famous for her style",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Queen famous for her style",
+       "at": 0,
+       "note": "a British monarch of the early 1700s whose name labels a style of furniture and architecture"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'style' suggests fashion or manner; it is the Queen Anne style of furniture and building.",
+     "definitionFit": "The last Stuart monarch gave her name to a recognised period style of design."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "style"
+    }
+   }
   },
   {
    "number": 12,
@@ -224,7 +578,34 @@
     "text": "Domestic pest in the blackout",
     "enumeration": "10"
    },
-   "solution": "FLYBYNIGHT"
+   "solution": "FLYBYNIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Domestic pest in the blackout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Domestic pest in the blackout",
+       "at": 0,
+       "note": "a household insect operating after dark, read as a phrase for an unreliable person who slips away at night"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A shady person who decamps in darkness, read literally as a housefly active after dark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Domestic"
+    }
+   }
   },
   {
    "number": 13,
@@ -238,7 +619,33 @@
     "text": "A sorry thing to express",
     "enumeration": "10"
    },
-   "solution": "CONDOLENCE"
+   "solution": "CONDOLENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sorry thing to express",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sorry thing to express",
+       "at": 0,
+       "note": "a sad matter, read as the expression of sympathy offered to the bereaved"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sympathy is expressed to mourners, and it is a sorrowful sentiment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sorry"
+    }
+   }
   },
   {
    "number": 14,
@@ -252,7 +659,31 @@
     "text": "One idol is a spectre",
     "enumeration": "7"
    },
-   "solution": "EIDOLON"
+   "solution": "EIDOLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One idol",
+      "at": 0,
+      "meaning": "an image or statue that is worshipped"
+     },
+     {
+      "text": "spectre",
+      "at": 14,
+      "meaning": "a ghost or phantom"
+     }
+    ],
+    "explanation": {
+     "surface": "An idol turns out to be a ghost.",
+     "walkthrough": "The Greek word means an image, hence idol, and also a phantom; its letters are also those of ONE IDOL rearranged.",
+     "definitionFit": "The Greek-derived word means both a worshipped image and a ghostly apparition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 15,
@@ -266,7 +697,29 @@
     "text": "Alternative 'money",
     "enumeration": "6"
    },
-   "solution": "CHANGE"
+   "solution": "CHANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alternative",
+      "at": 0,
+      "meaning": "a different option or substitute"
+     },
+     {
+      "text": "money",
+      "at": 13,
+      "meaning": "coins, small cash given back after paying"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A switch to something else is an alternative, and coins are also called by this word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Alternative"
+    }
+   }
   },
   {
    "number": 16,
@@ -280,7 +733,33 @@
     "text": "They go little more than skin-deep",
     "enumeration": "8"
    },
-   "solution": "SYRINGES"
+   "solution": "SYRINGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They go little more than skin-deep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They go little more than skin-deep",
+       "at": 0,
+       "note": "medical instruments whose needles pierce just beneath the surface of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hypodermic devices inject just under the skin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "skin-deep"
+    }
+   }
   },
   {
    "number": 17,
@@ -294,7 +773,34 @@
     "text": "Not good entertainment, it seems",
     "enumeration": "8"
    },
-   "solution": "MALTREAT"
+   "solution": "MALTREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not good entertainment, it seems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not good entertainment, it seems",
+       "at": 0,
+       "note": "the word looks like French 'mal', bad, followed by a word for a treat or entertainment, though it means to abuse"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To abuse someone looks, by its parts, like a bad treat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "entertainment"
+    }
+   }
   },
   {
    "number": 18,
@@ -308,7 +814,33 @@
     "text": "Gives in (or up or out)",
     "enumeration": "6"
    },
-   "solution": "YIELDS"
+   "solution": "YIELDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gives in (or up or out)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gives in (or up or out)",
+       "at": 0,
+       "note": "one verb covering surrender, relinquishing and producing a crop"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The verb means to surrender, to hand over, and to produce, matching all three phrasal senses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 19,
@@ -322,7 +854,35 @@
     "text": "Statesmanlike treatment of our food supplies",
     "enumeration": "7"
    },
-   "solution": "CANNING"
+   "solution": "CANNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Statesmanlike treatment of our food supplies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Statesmanlike treatment of our food supplies",
+       "at": 0,
+       "note": "the surname of a British Prime Minister of 1827, which also names a way of preserving food in tins"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "George Canning was a British Foreign Secretary and briefly Prime Minister.",
+     "definitionFit": "Preserving food in tins shares its name with a nineteenth-century British statesman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Statesmanlike"
+    }
+   }
   },
   {
    "number": 20,
@@ -336,7 +896,35 @@
     "text": "It seems to flow less easily than \"The Brook \"",
     "enumeration": "5"
    },
-   "solution": "CREEK"
+   "solution": "CREEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It seems to flow less easily than \"The Brook \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It seems to flow less easily than \"The Brook \"",
+       "at": 0,
+       "note": "a small stream whose name sounds like the noise of a stiff hinge, unlike Tennyson's poem of a brook that chatters freely"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Tennyson's poem 'The Brook' flows on for ever; this stream sounds as if it creaks.",
+     "definitionFit": "A creek is a small stream, like a brook, and its name sounds like a grating noise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flow"
+    }
+   }
   },
   {
    "number": 21,
@@ -350,7 +938,33 @@
     "text": "They are safe metaphorically",
     "enumeration": "6"
    },
-   "solution": "HOUSES"
+   "solution": "HOUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are safe metaphorically",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are safe metaphorically",
+       "at": 0,
+       "note": "the simile 'safe as ...' uses dwellings as the image of security"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The idiom 'as safe as' these dwellings makes them a figure of complete security."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "safe"
+    }
+   }
   },
   {
    "number": 22,
@@ -364,7 +978,36 @@
     "text": "I net a flirt (anag.)",
     "enumeration": "10"
    },
-   "solution": "INFILTRATE"
+   "solution": "INFILTRATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 14,
+       "note": "the abbreviation for anagram, telling the solver to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I net a flirt",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "I catch a flirt in my net.",
+     "walkthrough": "An old-style clue with no definition: rearrange I NET A FLIRT.",
+     "definitionFit": "The clue gives only the letters, no synonym for getting in secretly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "net"
+    }
+   }
   },
   {
    "number": 23,
@@ -378,7 +1021,34 @@
     "text": "He's well known in the scent industry",
     "enumeration": "4"
    },
-   "solution": "OTTO"
+   "solution": "OTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's well known in the scent industry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's well known in the scent industry",
+       "at": 0,
+       "note": "a man's name that is also the word for a fragrant oil distilled from rose petals"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The rose essence also called attar shares its spelling with a German man's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "He's"
+    }
+   }
   },
   {
    "number": 24,
@@ -392,7 +1062,33 @@
     "text": "Its consumption and retention are incompatible",
     "enumeration": "4"
    },
-   "solution": "CAKE"
+   "solution": "CAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its consumption and retention are incompatible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its consumption and retention are incompatible",
+       "at": 0,
+       "note": "the proverb says you cannot both have this treat and eat it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The saying about having it and eating it concerns a baked sweet treat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "consumption"
+    }
+   }
   },
   {
    "number": 25,
@@ -412,7 +1108,41 @@
      }
     ]
    },
-   "solution": "GREENVEGETABLES"
+   "solution": "GREENVEGETABLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anagrammatically",
+       "at": 19,
+       "note": "the letters before it are to be read rearranged, as in an anagram"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Never lets age beg",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction never to let old people go begging for food.",
+     "walkthrough": "'anagrammatically' rearranges NEVER LETS AGE BEG, fifteen letters.",
+     "definitionFit": "Leafy vegetables such as cabbage are everyday food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beg"
+    }
+   }
   },
   {
    "number": 26,
@@ -426,7 +1156,34 @@
     "text": "James Branch Cabcll's 4 was this",
     "enumeration": "6"
    },
-   "solution": "SILVER"
+   "solution": "SILVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "James Branch Cabcll's 4 was this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "James Branch Cabcll's 4 was this",
+       "at": 0,
+       "note": "the American author's 1926 novel is titled after a horse of a precious grey metal colour, the horse being the answer at 4"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The page misprints Cabell as Cabcll; James Branch Cabell wrote 'The Silver Stallion'.",
+     "definitionFit": "Cabell's novel names its horse by the colour of a precious metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Branch"
+    }
+   }
   },
   {
    "number": 27,
@@ -440,7 +1197,33 @@
     "text": "They give emphasis",
     "enumeration": "8"
    },
-   "solution": "STRESSES"
+   "solution": "STRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They give emphasis",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They give emphasis",
+       "at": 0,
+       "note": "accents placed on syllables or words to make them stand out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Accents on syllables or points are what lend weight to speech."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "give"
+    }
+   }
   }
  ]
 }
