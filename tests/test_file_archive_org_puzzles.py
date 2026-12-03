@@ -6138,8 +6138,8 @@ check("the Sunday Telegraph's number by date: its anchors, one a week outside th
        f.sunday_tel_expected_number(_dd.date(1999, 1, 3)) // 1, f.sunday_tel_expected_number(_dd.date(2010, 2, 28))))
 check("the Independent on Sunday's number by date: No 1 on 28 January 1990, No 954 on 1 June 2008, weekly after the last",
       (1, 954, 1099, 1913 + 52),
-      (f.indy_sunday_expected_number(_d.date(1990, 1, 28)), f.indy_sunday_expected_number(_d.date(2008, 6, 1)),
-       f.indy_sunday_expected_number(_d.date(2011, 3, 13)), f.indy_sunday_expected_number(_d.date(2027, 10, 24))))
+      (f.indy_sunday_expected_number(_dd.date(1990, 1, 28)), f.indy_sunday_expected_number(_dd.date(2008, 6, 1)),
+       f.indy_sunday_expected_number(_dd.date(2011, 3, 13)), f.indy_sunday_expected_number(_dd.date(2027, 10, 24))))
 check("the Sunday series' provenance rows and their solution and solved pins chain to the keys before",
       (True, True, True, True),
       (("sundaytel", "link.gale.com") in f.provenance.ACQUISITION_BY_SOURCE,
