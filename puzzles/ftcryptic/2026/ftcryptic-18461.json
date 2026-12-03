@@ -1157,26 +1157,22 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "up",
-       "note": "in a down entry, going up means reading from bottom to top"
-      }
-     ],
      "parts": [
       {
        "op": "reversal",
        "indicators": [
         {
-         "text": "without using",
-         "note": "doing without something means leaving it out"
+         "text": "up",
+         "at": 4,
+         "note": "in a down light, going up means the letters run from bottom to top, so they read backwards"
         }
        ],
        "parts": [
         {
          "words": "Bag",
+         "at": 0,
          "gives": "SAC",
-         "note": "a sac is a bag"
+         "note": "a sac is a bag-like pouch in a plant or animal"
         }
        ]
       },
@@ -1184,34 +1180,47 @@
        "op": "deletion",
        "indicators": [
         {
-         "text": "last of",
-         "note": "the last of a word is its final letter"
+         "text": "without using",
+         "at": 12,
+         "note": "doing without something means leaving it out, so a letter is dropped"
         }
        ],
        "parts": [
         {
          "words": "sofa",
+         "at": 7,
          "gives": "SETTEE",
          "note": "a settee is a sofa"
         },
         {
-         "words": "adhesive",
-         "gives": "E",
-         "note": "last letter of adhesive, one E dropped from SETTEE"
+         "op": "last",
+         "indicators": [
+          {
+           "text": "last of",
+           "at": 26,
+           "note": "the last of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "adhesive",
+           "at": 34
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Instructions for bagging up a sofa without using sticky tape.",
-     "walkthrough": "'Adhesive tape' reads as one thing, sticky tape; 'tape' alone is the definition, the audio kind.",
-     "definitionFit": "A plain synonym: a cassette is magnetic recording tape wound inside a small plastic case."
+     "surface": "Tidy the sofa away without sticky tape.",
+     "walkthrough": "'up' turns SAC into CAS; 'without using' drops the E that ends 'adhesive' from SETTEE, leaving SETTE.",
+     "definitionFit": "A cassette holds magnetic tape for recording sound, and is often simply called a tape."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "adhesive"
+     "misdirectedWord": "Bag"
     }
    }
   },

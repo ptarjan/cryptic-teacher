@@ -1241,41 +1241,50 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "up",
-       "at": 6,
-       "note": "in a down clue up places the lines above the rest"
-      }
-     ],
      "parts": [
       {
        "words": "Lines",
        "at": 0,
        "gives": "ODE",
-       "note": "odes are poems, lines of verse"
+       "note": "an ode is a poem, lines of verse"
       },
       {
-       "words": "ship",
-       "at": 11,
-       "gives": "SS",
-       "note": "SS is steamship"
-      },
-      {
-       "words": "a",
-       "at": 9,
-       "gives": "A",
-       "note": "taken as written"
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "in a down light, going up means the letters run from bottom to top, so they read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 9,
+           "gives": "A"
+          },
+          {
+           "words": "ship",
+           "at": 11,
+           "gives": "SS",
+           "note": "SS stands for steamship"
+          }
+         ]
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Poems line up a ship in a harbour.",
-     "walkthrough": "'up' sets ODES above SS and A in this down entry; 'in' is a link.",
-     "definitionFit": "Odessa is a major port city on the Black Sea coast of Ukraine."
+     "surface": "Verses about a ship docked in harbour.",
+     "walkthrough": "'Lines up' suggests queueing, but 'Lines' is a poem and 'up' turns only 'a ship' upward in this down light.",
+     "definitionFit": "Odessa is a major Black Sea harbour city in Ukraine."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Lines"
     }

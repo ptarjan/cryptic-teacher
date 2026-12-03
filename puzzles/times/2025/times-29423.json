@@ -1384,34 +1384,43 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "abridged",
-       "note": "an abridged book is cut down, so Shakespeare's first name, William, is cut to its short form"
-      }
-     ],
      "parts": [
       {
        "words": "second",
-       "gives": "S",
-       "note": "s = second"
+       "at": 3,
+       "gives": "S"
       },
       {
-       "words": "Shakespeare",
-       "gives": "WILL",
-       "note": "William Shakespeare's first name shortened"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "abridged",
+         "at": 10,
+         "note": "an abridged text is cut short, so the end of the word is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Shakespeare",
+         "at": 19,
+         "gives": "WILLIAM",
+         "note": "the playwright's first name was William"
+        },
+        {
+         "gives": "IAM"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A cheeky review of a condensed Shakespeare: rubbish, like the answer to 10.",
-     "walkthrough": "The definition is the answer to 10 across, HOGWASH, which as well as nonsense literally means kitchen scraps fed to pigs.",
-     "definitionFit": "A cross-reference: hogwash in its literal sense is pig food, and both words also mean nonsense."
+     "surface": "A cheeky verdict on a cut-down Shakespeare play: rubbish.",
+     "walkthrough": "'abridged' cuts WILLIAM to WILL, the playwright's familiar name. The definition is the answer to 10 across, HOGWASH, nonsense that is also pig food.",
+     "definitionFit": "Both words name kitchen slops fed to pigs, and both are slang for nonsense."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
-     "joke": "pun",
+     "answerInScene": false,
+     "aptDefinition": false,
      "misdirectedWord": "second"
     }
    }
