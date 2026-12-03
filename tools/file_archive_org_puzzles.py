@@ -12825,9 +12825,17 @@ def lost_line_band(cols, lid, lengths):
             if a is None:
                 # LOST_EDGE: the direction's first clue: its band opens under the column's own heading line
                 heads = [l for l in found if l[1] <= b[0] and re.match(rf"\W*{direction}\W*$", str(l[4]), re.I)]
-                if not heads:
-                    continue
-                a = heads[-1]
+                if heads:
+                    a = heads[-1]
+                else:
+                    # HEADLESS_HEAD: no heading line stands over the column (the window opens on it, or the heading is
+                    # cut): the lines above the direction's first numbered clue, down to the column's own top line, are
+                    # the band (the lines a reader kept without the number the first clue opens on)
+                    above = [l for l in found if l[1] <= b[0]]
+                    if not above:
+                        continue
+                    top = min(l[0] for l in above)
+                    a = (top, top, min(l[2] for l in above), max(l[3] for l in above), "")
                 a_lines = b_lines
             height = sorted(l[1] - l[0] for l in a_lines)[len(a_lines) // 2]
             if b is None:
