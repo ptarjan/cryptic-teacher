@@ -71,6 +71,25 @@ check(F.misfiled(puzzle([GOOD[i % len(GOOD)] for i in range(n)]), at_two), None,
 check(F.shows_answer("Cat (3)", "CAT"), None, "a three-letter answer says nothing")
 check(F.misfiled({"id": "t-2", "entries": [{"clue": {"text": "x"}}]}, nobody), None, "no answers, nothing to compare")
 
+# Answers under word counts they cannot bear (ftcryptic-3585: DOVETAIL under "3,5"): another puzzle's grid.
+words = frozenset({"DOVE", "TAIL", "DOVETAIL", "IN", "VALID", "INVALIDATE", "ATE", "BLACK", "TIE", "BLACKTIE",
+                   "ALIEN", "ATION", "ALIENATION", "ADULT", "ERATE", "ADULTERATE"})
+bad = [("3,5", "DOVETAIL"), ("4,6", "INVALIDATE"), ("4,4,2", "ALIENATION"), ("4,6", "ADULTERATE")]
+check(F.phrase_misfit(bad, words), (4, 4), "single words under phrase counts are counted")
+check(F.answers_misfit(bad, words) is not None, True, "three such lights refuse the grid")
+check(F.answers_misfit(bad[:2], words), None, "two of two say too little")
+check(F.answers_misfit(bad[:2] + [("5,3", "BLACKTIE")], words) is not None, True, "two of three refuse it")
+check(F.answers_misfit([("4,4", "DOVETAIL"), ("5,3", "BLACKTIE"), ("5,3", "BLACKTIE")], words), None,
+      "answers that cut into words, and one that does not, pass")
+check(F.answers_misfit([("8", "DOVETAIL"), ("9", "ZZZZZZZZZ")], words), None, "single-word counts are not tested")
+with_enums = puzzle([("Put by party to a team (3,5)", "DOVETAIL"), ("Early birds we hear (4,6)", "INVALIDATE"),
+                     ("Lot (4,6)", "ADULTERATE")])
+for e, c in zip(with_enums["entries"], ("3,5", "4,6", "4,6")):
+    e["clue"]["enumeration"] = c
+check(F.puzzle_misfit(with_enums, words) is not None, True, "a puzzle file is judged by its clues' counts")
+with_enums["entries"][0]["annotation"] = {"x": 1}
+check(F.puzzle_misfit(with_enums, words), None, "an annotated puzzle is let through")
+
 # Real puzzles. The false positives are annotate records the first gate parked ("only 0 of 30 clues show
 # their answer's letters"); read by hand, their clues fit their answers. The true positive is
 # telegraph-27015's real clues over telegraph-27017's real answers (the Gale slip, built by hand).

@@ -6495,6 +6495,12 @@ try:
           (puzzle, "No 2's" in verdict["wrongGrid"]))
 finally:
     f.held_file = real_ao_held
+# A pinned puzzle's grid is refused whatever it reads (sundaytel-1605), as is one whose words cannot bear the
+# held clues' word counts (clue_answer_fit.answers_misfit).
+check("wrong_grid refuses a pinned puzzle's grid", True,
+      "another puzzle's" in (f.wrong_grid([], {"1-across": "ABC"}, "sundaytel", 1605) or ""))
+check("wrong_grid leaves an unpinned puzzle with no held neighbour alone", None,
+      f.wrong_grid([], {"1-across": "ABC"}, "sundaytel", 1606))
 # STRAY_GRID (10-26): given the solution page's date, a neighbour dated that day or later is no evidence (its
 # solution cannot be on the page: times-22191's grid refused as 22192's), and a held answer a neighbour holds
 # on the same cells is a stray copy (times-22192 held 22191's DEPARTURELOUNGE), not a clash.

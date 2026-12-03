@@ -181,6 +181,7 @@ import crop_window
 from clue_text import (CAPS_HEADING, COUNT_END, HEADING_ALONE, NUMBERED_HEADING, OPENING_NUMBER, OPENING_SPECK,
                        count_left, counts_mended, direction, heading_of, number_digits, numbered_heading,
                        uncounted_dropped)
+import clue_answer_fit
 import enumeration
 import ios_columns
 import file_trove_puzzles as ftp
@@ -16809,6 +16810,15 @@ def fits_lights(entries, answers):
 #: A held puzzle within this many numbers of a reading's whose answers it gives more of than its own
 #: (wrong_grid): the grid linked is that one's (times-21706 read as 21707, its 12 answers 21707's).
 WRONG_GRID_REACH = 7
+#: Puzzles whose solution grid Gale printed beside their clues is another puzzle's with the same block
+#: pattern, though no held neighbour's answers show it: {id: why}. wrong_grid refuses it, so no reading
+#: files or merges its answers. sundaytel-1605 (1992-03-08): THECRUSADES for "Government department breaks
+#: her suet tray" (3,8: THETREASURY), STERILISE for "Maul Mini out in the middle" (ALUMINIUM), MAKEAPROFIT
+#: under "4,7"; book-28034's clues, the same, were filed at the same lights.
+WRONG_GRID_PINS = {
+    "sundaytel-1605": "its grid's answers are another puzzle's (THECRUSADES for the anagram THE TREASURY at "
+                      "9-down, STERILISE for ALUMINIUM at 13-down)",
+}
 #: At least this many of a reading's answers alike at the same lights for another held puzzle to be
 #: its grid's (wrong_grid): a short word may sit at one light of two grids by chance.
 WRONG_GRID_ALIKE = 3
@@ -16945,6 +16955,13 @@ def wrong_grid(entries, answers, series, number, printed=None):
     read = {k: a for k, a in answers.items() if a}
     if not read:
         return None
+    if f"{series}-{number}" in WRONG_GRID_PINS:
+        return WRONG_GRID_PINS[f"{series}-{number}"]
+    # The grid's words cut at the held clues' word counts (clue_answer_fit.answers_misfit): DOVETAIL under "3,5".
+    enums = {entry_id(e): (e.get("clue") or {}).get("enumeration") for e in entries or () if isinstance(e.get("clue"), dict)}
+    broken = clue_answer_fit.answers_misfit([(enums[k], a) for k, a in read.items() if k in enums])
+    if broken:
+        return broken
     def placed(e):
         p = e.get("position") or {}
         return p.get("x"), p.get("y"), e.get("direction"), e.get("solution")
@@ -36386,6 +36403,8 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path):
         old = json.loads(held_path.read_text()) if held_path.exists() else {}
         other = wrong_grid(old.get("entries"), {entry_id(e): e.get("solution") for e in puzzle["entries"]},
                            series, puzzle["number"], printed=sure_page(verdict["solutionFrom"], verdict.get("solution")))
+        # A new file's own clues are the word counts to hold the grid's words to (held has none).
+        other = other or WRONG_GRID_PINS.get(puzzle["id"]) or clue_answer_fit.puzzle_misfit(puzzle)
         if other:
             verdict["wrongGrid"] = other
             puzzle = copy.deepcopy(puzzle)

@@ -98,6 +98,63 @@ def shows_answer(text, answer):
     return any(a[k:k + 4] in flat for k in range(len(a) - 3))
 
 
+#: A phrase's answers a grid of another puzzle fills with whole words: a puzzle whose answers,
+#: cut at their clues' word counts, are a lexicon word run together (DOVETAIL under "3,5",
+#: INVALIDATE under "4,6") at PHRASE_SUSPECTS or more lights, or at PHRASE_FEW lights that are
+#: two thirds of the three or more it can test, is not the grid of those clues. The lengths fit, as
+#: the grids are alike, so only the breaks give it away. 12-03 census of the 83,886 filed puzzles:
+#: of the 25,916 annotated (read by a session, so fitting) 1 showed 3 and 7 showed 2 such lights
+#: (names the lexicon lacks, a misread count); unannotated, 12 showed 3 or more and 12 more 2
+#: (ftcryptic-3585: 9 of its 10 phrases). times-20109 (2 of 4, read right) and independent-3016
+#: (2 of 2, a count misread) stand outside the two-light rule.
+PHRASE_SUSPECTS = 3
+PHRASE_FEW = 2
+
+
+def phrase_misfit(pairs, words):
+    """(testable, suspects) over `pairs` of (enumeration, answer): the lights whose enumeration
+    has two or more words and fits the answer's length, and those among them whose answer, cut
+    at the counts, is not words of `words` yet is one word of it."""
+    testable = suspects = 0
+    for enumeration, answer in pairs:
+        counts = [int(n) for n in re.findall(r"\d+", enumeration or "")]
+        a = letters(answer or "").upper()
+        if len(counts) < 2 or sum(counts) != len(a):
+            continue
+        testable += 1
+        at, cut = 0, []
+        for n in counts:
+            cut.append(a[at:at + n])
+            at += n
+        if not all(p in words for p in cut) and a in words:
+            suspects += 1
+    return testable, suspects
+
+
+def answers_misfit(pairs, words=None):
+    """Why these (enumeration, answer) pairs are not one puzzle's, or None: PHRASE_SUSPECTS
+    (phrase_misfit)."""
+    if words is None:
+        import fetch_puzzle
+        words = fetch_puzzle.lexicon_words()
+    testable, suspects = phrase_misfit(pairs, words)
+    if suspects >= PHRASE_SUSPECTS or (suspects >= PHRASE_FEW and testable >= PHRASE_FEW + 1
+                                       and suspects * 3 >= testable * 2):
+        return (f"{suspects} of its {testable} phrase answers are single words under their clues' "
+                f"word counts (DOVETAIL for 3,5): the grid is another puzzle's")
+    return None
+
+
+def puzzle_misfit(puzzle, words=None):
+    """answers_misfit of a puzzle file's answered lights, None when one of them is annotated
+    (a session read its clues against its answers)."""
+    entries = puzzle.get("entries") or []
+    if any(e.get("annotation") for e in entries):
+        return None
+    return answers_misfit([((e.get("clue") or {}).get("enumeration") if isinstance(e.get("clue"), dict) else None,
+                            e.get("solution")) for e in entries if e.get("solution") and not e.get("group")], words)
+
+
 def clue_texts(puzzle):
     """{(number, direction): (clue text, answer)} for every answered clue."""
     out = {}
@@ -155,6 +212,9 @@ def misfiled(puzzle, neighbours):
     entries = puzzle.get("entries") or []
     if any(e.get("annotation") for e in entries):
         return None
+    broken = puzzle_misfit(puzzle)
+    if broken:
+        return broken
     clues = clue_texts(puzzle)
     shown, counted = hit_count(clues, clues)
     if counted < MIN_CLUES or shown > MAX_HITS:
