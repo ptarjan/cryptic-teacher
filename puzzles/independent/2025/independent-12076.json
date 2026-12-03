@@ -577,18 +577,30 @@
      }
     ],
     "wordplay": {
-     "words": "Bears",
-     "gives": "POOHPOOH",
-     "note": "two of A. A. Milne's Winnie-the-Pooh, so a pair of bears"
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bears",
+       "at": 0,
+       "gives": "POOH",
+       "note": "Pooh is A. A. Milne's bear, Winnie-the-Pooh"
+      },
+      {
+       "words": "Bears",
+       "at": 0,
+       "gives": "POOH",
+       "note": "the plural asks for the same bear a second time"
+      }
+     ]
     },
     "explanation": {
-     "walkthrough": "'Bears' looks like a verb meaning tolerates, but it is a plural noun: Pooh twice.",
-     "definitionFit": "To pooh-pooh an idea is to dismiss it scornfully, which is to mock or deride it."
+     "surface": "Someone puts up with being mocked.",
+     "walkthrough": "'Bears' looks like a verb meaning endures; it is a plural noun, so the famous bear is needed two times.",
+     "definitionFit": "Both are verbs for dismissing an idea with scorn."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
      "misdirectedWord": "Bears"
     }
    }
@@ -1519,8 +1531,9 @@
      "op": "container",
      "indicators": [
       {
-       "text": "included in",
-       "note": "included means placed inside the remaining letters"
+       "text": "included",
+       "at": 28,
+       "note": "included means held within, so one part goes inside another"
       }
      ],
      "parts": [
@@ -1529,7 +1542,8 @@
        "indicators": [
         {
          "text": "Poor",
-         "note": "poor means in bad shape, so the letters are knocked about"
+         "at": 0,
+         "note": "poor means badly made, so the letters need putting in a new order"
         }
        ],
        "parts": [
@@ -1538,54 +1552,43 @@
          "indicators": [
           {
            "text": "not",
-           "note": "not here means without, so a letter is dropped"
+           "at": 12,
+           "note": "not having something means going without it, so a letter is left out"
           }
          ],
          "parts": [
           {
            "words": "lady's",
-           "note": "taken as written, apostrophe dropped"
+           "at": 5,
+           "gives": "LADYS",
+           "note": "taken as written"
           },
           {
-           "gives": "A"
+           "words": "one",
+           "at": 16,
+           "gives": "A",
+           "note": "one can be the article a"
           }
          ]
         }
        ]
       },
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "one",
-           "gives": "A",
-           "note": "a means one"
-          },
-          {
-           "words": "that is",
-           "gives": "IE",
-           "note": "i.e. is the abbreviation for id est, that is"
-          }
-         ]
-        },
-        {
-         "gives": "A"
-        }
-       ]
+       "words": "that is",
+       "at": 20,
+       "gives": "IE",
+       "note": "ie is short for the Latin id est"
       }
      ]
     },
     "explanation": {
-     "surface": "An impoverished woman is not one to share in the takings.",
-     "definitionFit": "Yields are the returns or income produced by an investment, its gains."
+     "surface": "An impoverished woman gets no share of the earnings.",
+     "walkthrough": "'Poor' looks like a comment on her wealth, but it signals an anagram, giving YLDS once 'not one' has taken effect. 'that is' is the everyday Latin abbreviation.",
+     "definitionFit": "Both are plural nouns for the returns an investment brings."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false,
-     "misdirectedWord": "Poor"
+     "answerInScene": false,
+     "aptDefinition": false
     }
    }
   },

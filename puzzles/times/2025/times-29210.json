@@ -47,30 +47,20 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "first to",
-       "note": "the first letter to 'applaud' is its opening A"
-      }
-     ],
      "parts": [
       {
        "op": "first",
-       "unchecked": true,
-       "gives": "A",
        "indicators": [
         {
-         "text": "put back",
-         "note": "words put back run in the reverse direction"
+         "text": "first to",
+         "at": 12,
+         "note": "the first of a word is the letter it begins with"
         }
        ],
        "parts": [
         {
-         "unchecked": true,
          "words": "applaud",
-         "gives": "A",
-         "select": "first",
-         "note": "the first letter of Applaud"
+         "at": 21
         }
        ]
       },
@@ -79,21 +69,32 @@
        "indicators": [
         {
          "text": "into",
-         "note": "into service means the reversed pair of words goes inside the letters for the navy, the Senior Service"
+         "at": 46,
+         "note": "into means going inside, so one part is placed within another"
         }
        ],
        "parts": [
         {
          "words": "service",
+         "at": 51,
          "gives": "RN",
-         "note": "RN = Royal Navy, the Senior Service"
+         "note": "RN is the Royal Navy, one of Britain's armed services"
         },
         {
          "op": "reversal",
+         "indicators": [
+          {
+           "text": "put back",
+           "at": 37,
+           "note": "put back means set the other way round, so the letters run backwards"
+          }
+         ],
          "parts": [
           {
            "words": "as it",
-           "note": "the two words as they stand, reversed to TISA"
+           "at": 29,
+           "gives": "ASIT",
+           "note": "taken as written"
           }
          ]
         }
@@ -102,12 +103,12 @@
      ]
     },
     "explanation": {
-     "surface": "A craftsman's work is clapped as a machine is returned to working order.",
-     "walkthrough": "The ’s on Tradesman is 'is', which then reads with 'put back into': AS IT is put back into RN. The Royal Navy is the Senior Service, so 'service' gives RN.",
-     "definitionFit": "An artisan is a skilled manual worker, a tradesman."
+     "surface": "A shopkeeper leads the clapping as some old machine starts running again.",
+     "walkthrough": "'put back into service' looks like one phrase about repairs; it divides after 'back', which turns the letters round to give TISA, and 'service' is a branch of the forces.",
+     "definitionFit": "Both are people who work at a skilled manual craft."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "service"
     }

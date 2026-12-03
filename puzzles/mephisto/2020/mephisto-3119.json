@@ -1484,36 +1484,45 @@
      "op": "deletion",
      "indicators": [
       {
-       "text": "needing drop of",
-       "note": "the painter has to drop the first letter of the next word from his name"
+       "text": "needing",
+       "at": 16,
+       "note": "needing something means being without it, so a letter is missing"
       }
      ],
      "parts": [
       {
        "words": "Italian painter",
+       "at": 0,
        "gives": "LOTTO",
-       "note": "Lorenzo Lotto was a Venetian Renaissance painter"
+       "note": "Lorenzo Lotto was a painter of the Venetian Renaissance"
       },
       {
        "op": "first",
+       "indicators": [
+        {
+         "text": "drop of",
+         "at": 24,
+         "note": "a drop is a tiny amount, so only the opening letter is used"
+        }
+       ],
        "parts": [
         {
          "words": "light",
-         "note": "the first letter, which is removed"
+         "at": 32
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "An Italian artist needs a little lamp oil for his work.",
-     "walkthrough": "'Drop of light' reads as a small amount of lamp oil; it means the first letter of light is dropped.",
-     "definitionFit": "Otto is a variant of attar, the fragrant essential oil distilled from rose petals."
+     "surface": "An artist in Italy wants a little thin oil for the palette.",
+     "walkthrough": "'needing' takes away L, the 'drop of' light. 'light oil' looks like one thing, but the words do separate jobs.",
+     "definitionFit": "It is a variant of attar, a fragrant essence distilled from rose petals."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "drop"
+     "misdirectedWord": "needing"
     }
    }
   },
