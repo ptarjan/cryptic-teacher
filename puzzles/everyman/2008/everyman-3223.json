@@ -474,20 +474,43 @@
      }
     ],
     "wordplay": {
-     "words": "Three Coins",
-     "gives": "MONEYMONEYMONEY",
-     "note": "coins are cash, and three of them puts the word for cash down three times in a row"
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Coins",
+       "at": 14,
+       "gives": "MONEY",
+       "note": "coins are cash, which is money"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "Three",
+         "at": 8,
+         "note": "three says how many times the same word is written in all"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Coins",
+         "at": 14,
+         "gives": "MONEY",
+         "note": "the same word for cash again"
+        }
+       ]
+      }
+     ]
     },
     "explanation": {
-     "surface": "A reference to the 1954 film song 'Three Coins in the Fountain'.",
-     "walkthrough": "The ellipsis tempts you to complete 'Three Coins in the Fountain'; instead take 'coins' as cash and write it three times. The answer is a 1976 ABBA hit.",
-     "definitionFit": "It is a 1976 single by the Swedish pop group ABBA, whose title repeats one word for cash three times."
+     "surface": "A song called 'Three Coins', perhaps the one about a fountain.",
+     "walkthrough": "'Three Coins in the Fountain' is a real song and the tempting first thought. 'Three' instead counts how often a word for 'Coins' is written.",
+     "definitionFit": "It is the title of a 1976 hit by the Swedish pop group Abba."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
-     "misdirectedWord": "Coins"
+     "misdirectedWord": "Three"
     }
    }
   },
