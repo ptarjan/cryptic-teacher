@@ -899,68 +899,62 @@
    "annotation": {
     "definitions": [
      {
-      "text": "That's fine!",
-      "at": 32
+      "text": "fine",
+      "at": 39
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "Out",
-       "note": "time out means the time letter is taken out"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Out",
+         "at": 5,
+         "note": "out means not in, so something is removed"
+        }
+       ],
        "parts": [
         {
-         "words": "Time",
-         "gives": "T",
-         "note": "T = time, the letter removed"
-        },
-        {
          "words": "Latte",
-         "gives": "LATE",
-         "note": "the coffee with its T taken out"
+         "at": 10,
+         "note": "taken as written"
         },
         {
-         "op": "last",
-         "unchecked": true,
-         "gives": "FEE",
-         "indicators": [
-          {
-           "text": "50% off",
-           "note": "half the word is taken off, leaving the other half"
-          }
-         ],
-         "parts": [
-          {
-           "unchecked": true,
-           "words": "coffee 50% off",
-           "gives": "FEE",
-           "select": "last",
-           "note": "the last three of the six letters"
-          }
-         ]
+         "words": "Time",
+         "at": 0,
+         "gives": "T",
+         "note": "T is the physics symbol for time"
         }
        ]
       },
       {
-       "gives": "T"
+       "op": "last",
+       "indicators": [
+        {
+         "text": "50% off",
+         "at": 23,
+         "note": "half of the word is taken off, leaving only the other half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coffee",
+         "at": 16
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A listings-magazine deal: half-price coffee at the café.",
-     "walkthrough": "Time Out is a London listings magazine, set in italics to look like a title, but it tells you to remove T.",
-     "definitionFit": "A late fee is a fine, and the exclamation puns on 'that's fine' meaning that's OK."
+     "surface": "A listings magazine offers half-price milky coffee, and the reader is happy.",
+     "walkthrough": "'Time Out' looks like the London listings magazine, but it is an instruction. 'fine' is a penalty, not a word of approval.",
+     "definitionFit": "A charge for returning a library book past its due date is a fine."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": true,
-     "joke": "pun",
      "misdirectedWord": "fine"
     }
    }
