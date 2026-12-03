@@ -59,8 +59,8 @@ check("a transitive import moves it", True, plan_saved.code_identity(fake) != mo
 
 # --- save / reuse
 ledger = tmp / "filed.jsonl"
-def row(ed, n=0):
-    return json.dumps({"edition": ed, "n": n}) + "\n"
+def row(ed, n=0, read=None):
+    return json.dumps({"edition": ed, "n": n, **({"readAt": read} if read else {})}) + "\n"
 ledger.write_text(row("item/a") + row("item/b"))
 def stamp_of(held=1, manifests=("m",), keys="k"):
     st = ledger.stat()
@@ -90,12 +90,13 @@ check("a clock gone back: a miss", None, plan_saved.reuse("p", tmp, None, (), st
 
 # --- the ledger moved by the queue's own rows: their editions' units are left out
 with open(ledger, "a") as f:
-    f.write(row("item/b", 1))
+    f.write(row("item/b", 1, read="2999-01-01T00:00:00+00:00"))
+    f.write(row("item/c", 1, read="2020-01-01T00:00:00+00:00"))  # scanned since, its last read older
     f.write(row("item/zzz", 1))
 st1 = stamp_of()
 got = plan_saved.reuse("p", tmp, None, (), st1, code=CODE)
-check("rows appended since: those editions' units are out, the rest stays",
-      ([s["rel"] for s in scans], ["item/a", "item/c"]), ([s["rel"] for s in got[0]], [r["rel"] for r in got[1]]) if got else None)
+check("rows appended since: the edition read is out, the one only scanned keeps its read and loses its scan",
+      (["item/a"], ["item/a", "item/c"]), ([s["rel"] for s in got[0]], [r["rel"] for r in got[1]]) if got else None)
 check("... and the note says so", True, bool(got) and "left out" in got[3])
 check("... the saved scans are not changed in place", 2, len(scans))
 check("a folder move with the ledger's: still taken", True,

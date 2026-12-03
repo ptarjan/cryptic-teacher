@@ -12,13 +12,14 @@ only_evidence, so edition_queue's own code is not part of it) is written to ~/.c
   - the wall time it was made and where its ledger ended then.
 
 A later pass takes the saved plan when the code identity and the request are the same, it is under MAX_AGE old, and
-either the stamp is the same, or only what the queue's own units move differs: its ledger grew (the units of the rows
-appended since are left out of the reused plan), its sister ledgers, or the held puzzle folders. Anything else (a
+either the stamp is the same, or only what the queue's own units move differs: its ledger grew (the scans and reads the
+rows appended since record are left out of the reused plan), its sister ledgers, or the held puzzle folders. Anything else (a
 manifest, a scan or solution key, the VLM, an asked edition) plans afresh. Every failure to read or write a file is a
 plain miss: the paper is planned as before. CT_PLAN_SAVED=0 turns it all off.
 
 The held listing's version (stamp[3]) counts a process's listings, so it means nothing across processes: it is never
 compared here (the folders' stats, stamp[4], say what it says)."""
+import datetime
 import hashlib
 import os
 import pickle
@@ -161,8 +162,9 @@ def load(paper_key):
 
 
 def _appended(rec):
-    """The editions of the ledger rows appended since the saved plan's stamp (a set), or None when the ledger is no
-    longer that file grown (shorter, or its end is not what the plan saw)."""
+    """{edition: whether it was read since} of the ledger rows appended since the saved plan's stamp, or None when the
+    ledger is no longer that file grown (shorter, or its end is not what the plan saw). A scan appends its edition's row
+    too, with the old "readAt": that page's read is still to be done."""
     size, ledger = rec.get("size"), rec.get("ledger")
     if size is None or not ledger:
         return None
@@ -178,12 +180,21 @@ def _appended(rec):
     if size and not _ends_line(ledger, size):
         data = data.split(b"\n", 1)[-1] if b"\n" in data else b""
     import scan_queue
-    out = set()
+    out, since = {}, rec["stamp"][0][0] / 1e9  # the ledger's last append before the plan
     for line in data.split(b"\n"):
         for row in scan_queue.parse_line(line) if line.strip() else ():
             if "edition" in row:
-                out.add(row["edition"])
+                out[row["edition"]] = out.get(row["edition"], False) or _read_since(row, since)
     return out
+
+
+def _read_since(row, since):
+    """Whether the row's own read ("readAt") is later than `since` (epoch seconds; "readAt" is whole seconds)."""
+    try:
+        at = datetime.datetime.fromisoformat(row["readAt"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return at.timestamp() >= int(since)
 
 
 def _ends_line(ledger, size):
@@ -196,8 +207,8 @@ def _ends_line(ledger, size):
 
 
 def reuse(paper_key, cache, reread, asked, stamp, now=None, code=None):
-    """(scans, reads, planned dirs, note) of the saved plan of `paper_key` when it stands, else None. The units of the
-    editions whose ledger rows were appended since are left out; `note` says what was done."""
+    """(scans, reads, planned dirs, note) of the saved plan of `paper_key` when it stands, else None. The scans and
+    reads the ledger rows appended since record are left out; `note` says what was done."""
     if not enabled() or stamp is None:
         return None
     try:
@@ -224,7 +235,7 @@ def reuse(paper_key, cache, reread, asked, stamp, now=None, code=None):
             if gone:
                 before = len(scans) + len(reads)
                 scans = [u for u in scans if u["rel"] not in gone]
-                reads = [u for u in reads if u["rel"] not in gone]
+                reads = [u for u in reads if not gone.get(u["rel"])]
                 note += f", {before - len(scans) - len(reads)} units of {len(gone)} edition rows appended since left out"
         return list(scans), list(reads), rec.get("dirs"), note
     except Exception:
