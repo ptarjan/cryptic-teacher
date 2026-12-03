@@ -2373,6 +2373,19 @@ PRINTED_COUNT_WRONG = {
         "6-9", "14",
         "the page's printed grid picture gives 27-across 14 cells, the mirror "
         "of 1-across (8,6); likely CROSS-REFERENCE (5-9), split not proven"),
+    ("nation-653", "12-across"): (
+        "5", "8",
+        "the page's printed grid picture (a half-turn symmetric grid that numbers "
+        "exactly as the clue list does) gives 12-across 8 cells where the page "
+        "prints (5): it mirrors 21-across (5,3), PETER OUT (\"Fail to exclude the "
+        "apostle\"), and runs from the block after 11-across (6) to the edge; "
+        "the answer is not proven, so the count is the plain length"),
+    ("nation-3176", "8-down"): (
+        "6", "8",
+        "the page's printed grid picture (a half-turn symmetric grid that numbers "
+        "exactly as the clue list does) gives 8-down 8 cells where the page "
+        "prints (6); it mirrors 14-down (8), HACIENDA (\"A CIA nest destroyed\"); "
+        "the answer is not proven, so the count is the plain length"),
     ("nation-3189", "12-across"): (
         "7", "6",
         "ERRAND (\"Make a mistake, also go on one\": ERR + AND) fills 12-across "
