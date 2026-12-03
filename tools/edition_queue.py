@@ -2337,6 +2337,25 @@ def class_rate(rows, cls, now, hours=CLASS_HOURS):
     return wrote / hrs
 
 
+def fill_may_pass_cap(rows, reason, now):
+    """Whether a gpu_fill pick of `reason` may start past the reason cap: never for a LOW_YIELD reason (its
+    low_yield_cap stands), and for any other only when its measured writes per unit-hour (rows of that reason
+    in CLASS_HOURS) are at least the never-read class's; a reason with no measured row passes. 12-03
+    13:09-13:11: 7 of 15 slots (all memory-bound) held 'never read (Gale fetch)' Jumbo pages (~1,100 s each,
+    188 starts in 8 h gave 31 files, ~0.66 a unit-hour) as gpu_fill picks past their cap of 0, while the
+    dailies' 'never read' (~300 s, ~2.2 files a unit-hour, ~13,900 queued) sat at its cap of 5 because
+    others_wait counted the Jumbo units as other waiting work."""
+    if (reason or "").startswith(LOW_YIELD):
+        return False
+    wrote, hrs, seen = 0, 0.0, False
+    for when, c, r, w, secs in rows:
+        if r == reason and now - when <= CLASS_HOURS * 3600:
+            wrote, hrs, seen = wrote + w, hrs + secs / 3600.0, True
+    if not seen:
+        return True
+    return wrote / max(hrs, 1e-6) >= class_rate(rows, "new", now)
+
+
 def fix_quota(fix_rate, new_rate, ceiling):
     """Slots fix rereads may hold at once while never-read reads wait: the ceiling in proportion to the two
     classes' writes per unit-hour, at least 1 and (with 2+ slots) at most ceiling - 1 so each class keeps one."""
@@ -2398,6 +2417,12 @@ class ClassYield:
             self.load()
             now = self.clock()
             return class_rate(self.rows, "fix", now), class_rate(self.rows, "new", now)
+
+    def fill_passes_cap(self, reason):
+        """Whether a gpu_fill pick of `reason` may pass the reason cap (fill_may_pass_cap) on the measured rows."""
+        with self.lock:
+            self.load()
+            return fill_may_pass_cap(self.rows, reason, self.clock())
 
     def first_reads_done(self, unit):
         with self.lock:
@@ -5110,6 +5135,7 @@ class _SlotBalancer:
         self.cpu_cap = mem_gate.unit_ceiling() // 3 if len(self.queued) < vlm_feed_target() else None
         self.cpu_live = sum(1 for _, (v, _at) in self.units_running() if cpu_only_unit(v)) if self.cpu_cap is not None else 0
         self.cpu_capped = False
+        self.fill_pass = {}  # reason -> whether its gpu_fill picks pass the reason cap
         self.reason_other = {}  # reason -> whether a unit of another reason is queued and untried
         # Fix rereads and never-read reads share the slots by measured writes per unit-hour (fix_quota).
         self.fix_live = sum(1 for _, (v, _at) in self.units_running() if reads_class(v) == "fix")
@@ -5403,6 +5429,15 @@ class _RankPicker:
             # ahead of them (the queue lists scans first).
             self.ready.append(self.ready_reads())
 
+    def fill_bypass(self, u):
+        """Whether unit `u` is a gpu_fill pick that passes the reason cap (fill_may_pass_cap; once a pass per reason)."""
+        if key_of(u) not in self.fill_keys:
+            return False
+        reason = u.get("reason") or ""
+        if reason not in self.fill_pass:
+            self.fill_pass[reason] = CLASS_YIELD.fill_passes_cap(reason)
+        return self.fill_pass[reason]
+
     def others_wait(self, reason):
         if self.reason_cap_idle:
             return False  # the last pass left slots empty under the cap: nothing else could start
@@ -5429,7 +5464,7 @@ class _RankPicker:
         if (self.cpu_cap is not None and self.cpu_live >= self.cpu_cap and cpu_only_unit(v) and key_of(v) not in self.fill_keys
                 and not (self.listener_wide and slot_of(v) == "listener")):
             return True
-        if (self.reason_cap and v.get("reason") and key_of(v) not in self.fill_keys
+        if (self.reason_cap and v.get("reason") and not self.fill_bypass(v)
                 and self.reason_live.get(v["reason"], 0) >= low_yield_cap(v["reason"], self.reason_cap, self.vlm_busy())):
             return True
         return False
@@ -5523,7 +5558,7 @@ class _RankPicker:
                 self.cpu_capped = True  # the GPU is underfed: the rest of the ceiling is for reads that ask the VLM
                 self.gate_hits["cpu-only cap"] = self.gate_hits.get("cpu-only cap", 0) + 1
                 continue
-            if (self.reason_cap and u["kind"] != "fetch" and u.get("reason") and ukey not in self.fill_keys
+            if (self.reason_cap and u["kind"] != "fetch" and u.get("reason") and not self.fill_bypass(u)
                     and self.reason_live.get(u["reason"], 0) >= low_yield_cap(u["reason"], self.reason_cap, self.vlm_busy()) and self.others_wait(u["reason"])):
                 self.reason_capped.append((self.reason_live.get(u["reason"], 0), u["reason"]))
                 self.gate_hits["reason cap"] = self.gate_hits.get("reason cap", 0) + 1
