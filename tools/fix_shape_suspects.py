@@ -65,7 +65,7 @@ at a time: run it when no other job is rewriting puzzles/. Then:
     python3 tools/validate_annotations.py --deploy $(cat /tmp/shape_fixed.txt)
     python3 tools/tidy_wordplay_shapes.py puzzles/ --write --only /tmp/shape_fixed.txt   # tighten the
                                                         # allowances of THESE puzzles only
-    git add -- puzzles/ tools/annotation_backlog.json tools/data/shape_reannotate.json
+    git add -- puzzles/ tools/annotation_backlog.json tools/data/shape_reannotate/
     git commit -m "Repair N mechanical wordplay shape faults in M puzzles ..."
     git fetch && tools/same_history.sh && git rebase origin/master && git push origin HEAD:master
 
@@ -158,7 +158,7 @@ from repairs import RULES, REPAIRS, FOLLOW_ON, repair_tree, under_unchecked, att
 
 DATA = Path(__file__).resolve().parent / "data"
 SUSPECTS = DATA / "shape_suspects.json"
-OUT = DATA / "shape_reannotate.json"
+OUT = DATA / "shape_reannotate"   # the re-annotation list's folder (tools/shape_queue.py)
 
 
 # ---------- gate ----------
@@ -316,13 +316,17 @@ def merge_rows(left, fixed_ids, path=None):
     run fixed outright, add the still-flagged clues it has no row for, and leave every
     other row (other sources', "tried" marks) exactly as filed."""
     import shape_queue
-    path = Path(path or OUT)
-    with shape_queue.locked():   # the burn's done() rewrites the same file
-        have = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    path = path or (OUT if Path(OUT).suffix == ".json" else None)   # a test's one-file list
+    with shape_queue.locked():   # the burn's done() rewrites the same files
+        have = (json.loads(Path(path).read_text(encoding="utf-8")) if Path(path).exists() else []) if path \
+            else shape_queue.load_all()
         keep = [r for r in have if r["id"] not in fixed_ids]
         seen = {r["id"] for r in have}
         keep += [r for r in left if r["id"] not in seen]
-        shape_queue.write(shape_queue.dump(keep), path)
+        if path:
+            shape_queue.write(shape_queue.dump(keep), path)
+        else:
+            shape_queue.save_all(keep)
 
 
 def load_ledger(ledger, key):
@@ -506,7 +510,7 @@ def run_rule(rule, apply, n_examples, seed, limit, jobs, ids=None):
     if ids:
         rows = [{"id": x.strip()} for x in open(ids) if "#" in x]
     else:
-        rows = [r for r in json.loads(shape_queue.PATH.read_text()) if rule in r.get("reason", "")]
+        rows = [r for r in shape_queue.load_all() if rule in r.get("reason", "")]
     if limit:
         random.seed(seed)
         rows = random.sample(rows, limit)

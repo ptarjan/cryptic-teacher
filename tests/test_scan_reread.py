@@ -128,8 +128,12 @@ P.INDEX = index
 # its 30-minute stamp and pending-ids file under $TMPDIR): a temp copy of the list and a temp TMPDIR, so
 # it never edits tools/data/shape_reannotate.json (it left CI's tree dirty) nor depends on a stamp in /tmp.
 import shape_queue
-shape_queue.PATH = tmp / "shape_reannotate.json"
-shutil.copy(REPO / "tools" / "data" / "shape_reannotate.json", shape_queue.PATH)
+if shape_queue.FOLDER.is_dir():   # a folder of shards (tools/shape_queue.py)
+    shape_queue.PATH = tmp / "shape_reannotate"
+    shutil.copytree(shape_queue.FOLDER, shape_queue.PATH)
+else:
+    shape_queue.PATH = tmp / "shape_reannotate.json"
+    shutil.copy(shape_queue.LEGACY, shape_queue.PATH)
 os.environ["TMPDIR"] = str(tmp)
 def backlog():
     b = io.StringIO()

@@ -46,7 +46,17 @@ UNREAD = ("clues_only/", "docs/")
 #: modules name it only in comments and messages, never open it, so it is no
 #: input of any puzzle's check. Without this line the name match below made
 #: every push that touched it a full check (~4 minutes the deploy waited on).
-QUEUE_STATE = ("tools/data/shape_reannotate.json",)
+QUEUE_STATE = ("tools/data/shape_reannotate.json", "tools/data/shape_reannotate/*.json")
+
+
+def queue_state(path):
+    """True for a file of QUEUE_STATE (the one-file list of old, or a shard of the folder)."""
+    for q in QUEUE_STATE:
+        head, star, tail = q.partition("*")
+        if path == q or (star and path.startswith(head) and path.endswith(tail)
+                         and "/" not in path[len(head):]):
+            return True
+    return False
 #: The annotator's prompts. Reached modules name them only in a docstring
 #: (validate_annotations.py) and a hint message (annotation.py), never open
 #: them (build_annotate_prompt, which does, is not reached), so they are no
@@ -251,7 +261,7 @@ def decide(changes, base_text=None, head_text=None, resolve=None):
                 return "full", f"{path} changed, a file the check reads"
             twins |= moved
             continue
-        if path.startswith(UNREAD) or path in QUEUE_STATE or path in PROMPTS:
+        if path.startswith(UNREAD) or queue_state(path) or path in PROMPTS:
             continue
         if entry_table_change(path, st) and base_text:
             old = "{}" if st == "A" else base_text(path)

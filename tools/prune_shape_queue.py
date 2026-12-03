@@ -92,12 +92,12 @@ def auto(load=_load, stamp=None, every=AUTO_EVERY_S):
         return None
     stamp.touch()
     with Q.locked():
-        rs = json.loads(Q.PATH.read_text())
+        rs = Q.load_all()
         seed_pending(rs)
         gone = stale_ids(rs, load)
         gone |= {r["id"] for r in rs if Q.exempt_reason(r["id"].partition("#")[0], r.get("reason", ""))}
         if gone:
-            Q.write(Q.dump([r for r in rs if r["id"] not in gone]))
+            Q.save_all([r for r in rs if r["id"] not in gone])
             note_pending(gone)
             log_line(f"  shape redo list: pruned {len(gone)} settled rows ({len(rs) - len(gone)} left)")
     return len(gone)
@@ -118,15 +118,9 @@ def note_pending(ids):
 def seed_pending(rs):
     """First run with no pending file: the rows HEAD holds that the tree's list `rs`
     already lost (pruned before this file existed) are pending too."""
-    import subprocess
     if pending_path().exists():
         return
-    try:
-        out = subprocess.run(["git", "-C", str(Q.PATH.parent), "show", "HEAD:tools/data/shape_reannotate.json"],
-                             capture_output=True, text=True, timeout=60)
-        head = {r["id"] for r in json.loads(out.stdout)} if out.returncode == 0 else set()
-    except (OSError, ValueError, subprocess.SubprocessError):
-        head = set()
+    head = {r["id"] for r in Q.at_commit("HEAD") or []}
     note_pending(head - {r["id"] for r in rs})
 
 
@@ -159,7 +153,7 @@ def log_line(msg):
 def main(argv):
     write = "--write" in argv
     with Q.locked():
-        rs = json.loads(Q.PATH.read_text())
+        rs = Q.load_all()
         bugs = {}
         gone = stale_ids(rs, _load, bugs)
         for rid, msg in sorted(bugs.items()):
@@ -176,7 +170,7 @@ def main(argv):
         print(f"{len(capped)} rows tried {Q.MAX_TRIES} times and still flagged (hidden, not redone): "
               + " ".join(capped[:40]) + (" ..." if len(capped) > 40 else ""))
         if write:
-            Q.write(Q.dump([r for r in rs if r["id"] not in gone]))
+            Q.save_all([r for r in rs if r["id"] not in gone])
     return 0
 
 

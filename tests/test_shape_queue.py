@@ -298,5 +298,26 @@ Q._still_flagged_here = lambda pid: pid != "preamble-1"
 Q.pending = lambda: {"preamble-1": {"1a": "x"}, "live-1": {"1a": "x"}}
 check("puzzle_ids leaves out a puzzle with nothing a run can redo", Q.puzzle_ids() == {"live-1"})
 
+# The list as a folder of shards (12-03: as one file the burn grew it past the 512 KB size gate):
+# a row lives in its puzzle's shard (sharded_table.shard_of), a run rewrites only that shard.
+Q.PATH = tmp / "sharded"
+check("a folder path is the sharded list", Q.sharded())
+_rs = [{"id": "times-18749#3d", "reason": "r"}, {"id": "azed-1822#32a", "reason": "r"}, {"id": "times-18001#1a", "reason": "r"}]
+Q.save_all(_rs)
+check("rows go to their puzzle's shard", [p.name for p in Q.files()] == ["azed-00.json", "times-18.json"])
+check("load_all reads every shard", sorted(r["id"] for r in Q.load_all()) == sorted(r["id"] for r in _rs))
+check("rows() sees them", len(Q.rows()) == 3)
+_times = (Q.PATH / "times-18.json").read_text()
+check("mark_tried marks the puzzle's row", Q.mark_tried("azed-1822") == 1
+      and json.loads((Q.PATH / "azed-00.json").read_text())[0]["tried"])
+check("and leaves the other shards byte for byte", (Q.PATH / "times-18.json").read_text() == _times)
+check("unshipped outside a repo is 0", Q.unshipped("azed-1822") == 0)
+Q.save_all([r for r in Q.load_all() if not r["id"].startswith("azed-")])
+check("a shard left with no rows is removed", [p.name for p in Q.files()] == ["times-18.json"])
+check("changed_files names only the shards that moved, None for one emptied",
+      Q.changed_files(_rs, _rs[:1] + _rs[2:]) == {"tools/data/shape_reannotate/azed-00.json": None})
+check("... and the one file of old whole", list(Q.changed_files(_rs, _rs[:1], folder=False)) == ["tools/data/shape_reannotate.json"])
+Q.PATH = tmp / "shape_reannotate.json"
+
 print("FAILED" if fails else "shape queue: all pass")
 raise SystemExit(1 if fails else 0)

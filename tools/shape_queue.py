@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The clues whose wordplay tree tools/shape_suspects.py flags and
-tools/fix_shape_suspects.py could not repair: tools/data/shape_reannotate.json,
+tools/fix_shape_suspects.py could not repair: tools/data/shape_reannotate/<shard>.json,
 {"id": "<puzzle>#<number><a|d>", "reason": ...} per clue (Paul 10-15: "Mechanical
 fixes first, re-annotate the rest behind hinting", per clue, not per puzzle).
 
@@ -19,7 +19,14 @@ every listed row, tried or not).
 
 The row changes ship in the puzzle's own commit (tools/own_rows.py), so a
 pruned row reaches master with the tree that settled it, and a discarded run
-puts its rows back."""
+puts its rows back.
+
+The list is a folder of shards (tools/sharded_table.shard_of of the row's puzzle
+id: `cryptic-24176#5d` is in cryptic-04.json), each a list in dump()'s layout. As
+one file it grew past the 512 KB size gate (12-03, 975 KB, the burn's own rows),
+and every row a run touched rewrote the whole 2 MB blob. A run's read-modify-write
+(done, mark_tried) touches only its puzzle's shard. PATH set to a `.json` file
+(the tests, a planner dry run) is the one-file list of old, read and written whole."""
 import contextlib
 import functools
 import hashlib
@@ -35,23 +42,160 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import style_profile
 
-PATH = Path(__file__).resolve().parent / "data" / "shape_reannotate.json"
+DATA = Path(__file__).resolve().parent / "data"
+#: The folder of shards; the one-file list it replaced (LEGACY) is read only where
+#: the folder is not there yet (a tree that has not synced across the split).
+FOLDER = DATA / "shape_reannotate"
+LEGACY = DATA / "shape_reannotate.json"
+PATH = FOLDER if FOLDER.is_dir() or not LEGACY.is_file() else LEGACY
+#: The folder's repo-relative name.
+REL = "tools/data/shape_reannotate"
 _cache = {}
 
 
-def rows():
-    """The list's rows, re-read only when the file changes."""
+def sharded(path=None):
+    """True when the list is a folder of shards, not one file."""
+    return Path(path or PATH).suffix != ".json"
+
+
+def shard_of(pid):
+    """The shard name ("times-18") holding puzzle `pid`'s rows."""
+    import sharded_table
+    return sharded_table.shard_of(pid)
+
+
+def file_of(pid):
+    """The file holding puzzle `pid`'s rows (it may not exist yet)."""
+    return PATH / f"{shard_of(pid)}.json" if sharded() else PATH
+
+
+def root():
+    """The checkout PATH is in."""
+    return PATH.parent.parent.parent if sharded() or PATH.parent.name == "data" else PATH.parent
+
+
+def rel_of(pid):
+    """The repo-relative path of file_of(pid)."""
+    return f"{REL}/{shard_of(pid)}.json" if sharded() else Path(PATH).relative_to(root()).as_posix()
+
+
+def files():
+    """The list's files: the shards in name order, or the one file."""
+    if sharded():
+        return sorted(PATH.glob("*.json")) if PATH.is_dir() else []
+    return [PATH] if PATH.exists() else []
+
+
+def read(path):
+    """The rows of one file of the list; [] for one not there."""
     try:
-        st = PATH.stat()
-    except OSError:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except FileNotFoundError:
         return []
-    key = (st.st_mtime_ns, st.st_size, str(PATH))
+
+
+def load_all():
+    """Every row, shard after shard (the one file's order otherwise)."""
+    out = []
+    for p in files():
+        out += read(p)
+    return out
+
+
+def put(path, rs):
+    """Write one file of the list as `rs`; a shard left with no rows is removed."""
+    path = Path(path)
+    if sharded() and not rs:
+        path.unlink(missing_ok=True)
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write(dump(rs), path)
+
+
+def save_all(rs):
+    """Write the whole list as `rs`: only the shards whose rows changed are rewritten, and a
+    shard with none left is removed. Callers hold locked()."""
+    if not sharded():
+        write(dump(rs))
+        return
+    want = {}
+    for r in rs:
+        want.setdefault(shard_of(r["id"].partition("#")[0]), []).append(r)
+    for name, part in want.items():
+        p = PATH / f"{name}.json"
+        text = dump(part)
+        if not p.exists() or p.read_text(encoding="utf-8") != text:
+            put(p, part)
+    for p in files():
+        if p.stem not in want:
+            p.unlink()
+
+
+def changed_files(old, new, folder=True):
+    """{repo-relative path: text, or None to delete} of the list's files that differ between
+    rows `old` and `new`: for a caller writing blobs with git plumbing (requeue_drift.publish)."""
+    if not folder:
+        return {} if old == new else {"tools/data/shape_reannotate.json": dump(new)}
+
+    def split(rs):
+        out = {}
+        for r in rs:
+            out.setdefault(shard_of(r["id"].partition("#")[0]), []).append(r)
+        return out
+    a, b = split(old), split(new)
+    return {f"{REL}/{s}.json": (dump(b[s]) if s in b else None)
+            for s in sorted(a.keys() | b.keys()) if a.get(s) != b.get(s)}
+
+
+def stamp():
+    """A value that moves whenever any file of the list changes."""
+    return tuple((p.name, st.st_mtime_ns, st.st_size) for p in files() for st in [p.stat()])
+
+
+def at_commit(commit, cwd=None):
+    """The list's rows as `commit` holds them (the folder, else the one file); None when git
+    cannot say."""
+    import subprocess
+    cwd = str(cwd or root())
+    try:
+        names = subprocess.run(["git", "ls-tree", "-r", "--name-only", commit, "--", REL + "/"], cwd=cwd,
+                               check=True, capture_output=True, text=True, timeout=120).stdout.split()
+        if not names:
+            names = ["tools/data/shape_reannotate.json"]
+        out = subprocess.run(["git", "cat-file", "--batch"], cwd=cwd, check=True, capture_output=True, timeout=120,
+                             input="".join(f"{commit}:{n}\n" for n in names).encode()).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    rs, at = [], 0
+    while at < len(out):
+        end = out.index(b"\n", at)
+        head = out[at:end].split()
+        if len(head) < 3 or head[1] != b"blob":
+            return None
+        size = int(head[2])
+        try:
+            rs += json.loads(out[end + 1:end + 1 + size])
+        except ValueError:
+            return None
+        at = end + 1 + size + 1
+    return rs
+
+
+def rows():
+    """The list's rows, re-read only when a file of it changes."""
+    key = (stamp(), str(PATH))
     if _cache.get("key") != key:
         try:
-            _cache.update(key=key, rows=json.loads(PATH.read_text()))
-        except ValueError:
+            _cache.update(key=key, rows=load_all())
+        except (OSError, ValueError):
             _cache.update(key=key, rows=[])
     return _cache["rows"]
+
+
+def listed_ids(pid):
+    """Puzzle `pid`'s rows as sorted (clue, reason) pairs: what of the list its index row reads
+    (fetch_puzzle.index_row_deps keys the row on it, a folder not being a keyed data file)."""
+    return tuple(sorted((_listed_by_puzzle().get(pid) or {}).items()))
 
 
 _pending_cache = {}
@@ -746,14 +890,15 @@ def done(puzzle, written, held=()):
     sha = code_sha()
     with locked():
         out = []
-        for r in json.loads(PATH.read_text()):
+        path = file_of(puzzle["id"])
+        for r in read(path):
             p, _, c = r["id"].partition("#")
             if p == puzzle["id"] and c in verdict:
                 if verdict[c]:
                     out.append({**r, "tried": True, "tries": tries(r) + 1, "tried_code": sha})
                 continue
             out.append(r)
-        write(dump(out))
+        put(path, out)
     return len(mine)
 
 
@@ -767,14 +912,15 @@ def mark_tried(pid):
     marked = 0
     with locked():
         out = []
-        for r in json.loads(PATH.read_text()):
+        path = file_of(pid)
+        for r in read(path):
             p, _, _ = r["id"].partition("#")
             if p == pid and (not r.get("tried") or rearmed(r, sha)):
                 r = {**r, "tried": True, "tries": tries(r) + 1, "tried_code": sha}
                 marked += 1
             out.append(r)
         if marked:
-            write(dump(out))
+            put(path, out)
     return marked
 
 
@@ -786,11 +932,12 @@ def unshipped(pid):
     cyclops-225, everyman-3776/3898, ftcryptic-18475, independent-10110 sat tried 5-6 times in
     the burn tree's uncommitted list while master still listed them pending)."""
     import subprocess
-    root = PATH.parent.parent.parent
-    head = subprocess.run(["git", "-C", str(root), "show", f"HEAD:{PATH.relative_to(root)}"],
+    head = subprocess.run(["git", "-C", str(root()), "show", f"HEAD:{rel_of(pid)}"],
                           check=False, capture_output=True, text=True)
     if head.returncode:
-        return 0
+        if not sharded() or "in 'HEAD'" not in head.stderr:
+            return 0
+        head.stdout = "[]"   # a shard HEAD lacks ("does not exist in 'HEAD'"): every row of it is new
 
     def mine(rs):
         return {r["id"]: r for r in rs if r["id"].partition("#")[0] == pid}
@@ -799,14 +946,14 @@ def unshipped(pid):
     except ValueError:
         return 0
     with locked():
-        now = mine(json.loads(PATH.read_text()))
+        now = mine(read(file_of(pid)))
     return sum(was.get(k) != now.get(k) for k in set(was) | set(now))
 
 
 @contextlib.contextmanager
 def locked():
-    """Exclusive lock for a read-modify-write of the list. The lock is a file of
-    its own, not PATH, because write() replaces PATH's inode."""
+    """Exclusive lock for a read-modify-write of the list (any shard). The lock is a file of
+    its own, not PATH, because write() replaces each file's inode."""
     lock = Path(tempfile.gettempdir()) / f"ct-shape-queue-{hashlib.sha1(str(PATH).encode()).hexdigest()[:12]}.lock"
     import fcntl  # POSIX-only, imported where used: the desktop OCR code imports this module and runs on Windows
     with open(lock, "w") as f:

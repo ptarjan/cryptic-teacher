@@ -443,16 +443,16 @@ UNMENDED_HEAD = ("# Clues that hold another light's whole clue (an OCR run-on) w
 
 
 def queue_clues(rows):
-    """Add {puzzle id: [light]} to tools/data/shape_reannotate.json, once each, so the clue's hints are rebuilt."""
+    """Add {puzzle id: [light]} to the re-annotation list (tools/shape_queue.py), once each, so the clue's hints are rebuilt."""
     import shape_queue
     with shape_queue.locked():
-        have = json.loads(shape_queue.PATH.read_text())
+        have = shape_queue.load_all()
         known = {r["id"] for r in have}
         for pid, lids in sorted(rows.items()):
             for lid in lids:
                 if f"{pid}#{lid}" not in known:
                     have.append({"id": f"{pid}#{lid}", "reason": QUEUE_REASON})
-        shape_queue.write(shape_queue.dump(have))
+        shape_queue.save_all(have)
 
 
 def main(argv):

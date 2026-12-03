@@ -130,8 +130,10 @@ def decide(changes, base_text=None, head_text=None, site=False, code_ok=False):
             if st not in ("A", "M") and not (st == "D" and SIDECAR.fullmatch(path)):
                 return "full", f"{st} {path}"
             stems.add(Path(path).stem)
-        elif path in QUEUE_STATE or path in DERIVED_DATA:
-            if st not in ("A", "M"):
+        elif validate_scope.queue_state(path) or path in DERIVED_DATA:
+            # A queue shard (or the one-file list of old) is deleted when its last row goes;
+            # nothing checks or builds from its rows but the puzzle's own index row.
+            if st not in ("A", "M") and not (st == "D" and validate_scope.queue_state(path)):
                 return "full", f"{st} {path}"
         elif path == BACKLOG and st == "M" and base_text:
             backlog = (base_text(path), head_text(path) if head_text else (ROOT / path).read_text(encoding="utf-8"))

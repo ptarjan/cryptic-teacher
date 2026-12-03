@@ -15,9 +15,10 @@ tools/data/reread_unfixable.json merge=json-keys filter=json-keys
 tools/data/setter_error.json merge=json-keys filter=json-keys
 tools/data/source_answer_wrong.json merge=json-keys filter=json-keys
 tools/data/source_clue_wrong/*.json merge=json-keys filter=json-keys
-# A list of {"id": ...} rows, one per line, that every puzzle commit of a
+# Lists of {"id": ...} rows (shards of one, tools/shape_queue.py), one per line, that every puzzle commit of a
 # re-annotation prunes (tools/own_rows.py): merged per id, no clean filter.
 tools/data/shape_reannotate.json merge=json-keys
+tools/data/shape_reannotate/*.json merge=json-keys
 # The ratchet allowances, nested {field: {puzzle: count}}, which the daily jobs and
 # push_checked.sh --requeue-job both rewrite; a line merge conflicted (blog-facts
 # cf61487b14b), so it is merged per key like the tables above.

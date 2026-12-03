@@ -892,7 +892,7 @@ def browser_puzzle(puzzle):
         for e in out["entries"]]
     if out.get("offGrid"):
         out["offGrid"] = [holder(h) for h in out["offGrid"]]
-    # Clues listed in tools/data/shape_reannotate.json are known-bad walkthroughs
+    # Clues listed in tools/data/shape_reannotate/ are known-bad walkthroughs
     # awaiting a redo: the app shows "being rewritten" instead of their
     # step-by-step and building blocks. Read from the file on every build, so a
     # clue that leaves the queue is back on the next deploy with no list to edit.
@@ -3311,8 +3311,12 @@ def index_row_deps(path, row):
     (tools/row_cache.py): the puzzle's blog facts, whether a blog found a
     nina in it, and the shim on disk, so a deleted or overwritten shim is
     written again. The shim's hash comes off tools/shim_record.py, which
-    reads only the shims whose stat moved."""
-    return sidecar_blob(path), row["id"] in puzzle_tags.blogged_ninas(), shim_record.md5(shim_path(path))
+    reads only the shims whose stat moved. And the puzzle's rows of the repair queue
+    (shape_queue.hidden reads them): a folder of shards is no keyed data file, so a
+    queue change re-makes only the rows of the puzzles it touched."""
+    import shape_queue
+    return (sidecar_blob(path), row["id"] in puzzle_tags.blogged_ninas(), shim_record.md5(shim_path(path)),
+            shape_queue.listed_ids(row["id"]))
 
 
 #: A map over more puzzle files than this lists the sidecars' blob ids off
@@ -3728,11 +3732,15 @@ def _deployed_usable(index):
     return commit
 
 
+#: The repair queue's one-file form of old, which keyed every index row by its
+#: bytes; now a folder of shards (tools/shape_queue.py) keyed per row
+#: (index_row_deps). Kept for a build stamped before the split.
 QUEUE_FILE = Path(__file__).resolve().parent / "data" / "shape_reannotate.json"
 
 
 def _queue_at(commit):
-    """The repair queue's bytes at `commit`, None when git cannot say."""
+    """The repair queue's one-file bytes at `commit`, None when git cannot say
+    or the commit holds the folder instead."""
     try:
         rel = QUEUE_FILE.relative_to(puzzle_paths.PUZZLE_DIR.parent).as_posix()
         out = subprocess.run(["git", "show", f"{commit}:{rel}"], cwd=puzzle_paths.PUZZLE_DIR.parent,
@@ -3742,15 +3750,11 @@ def _queue_at(commit):
     return out
 
 
-def _queue_by_puzzle(raw):
-    """{puzzle id: {clue: reason}} of the queue's bytes: all of the queue a
+def _queue_by_puzzle(rows):
+    """{puzzle id: {clue: reason}} of the queue's rows: all of the queue a
     puzzle's row reads (not `tried`, `tries`, which hide nothing)."""
     out = {}
-    try:
-        rows = json.loads(raw)
-    except ValueError:
-        return out
-    for r in rows:
+    for r in rows or []:
         pid, _, clue = r["id"].partition("#")
         out.setdefault(pid, {})[clue] = r.get("reason", "")
     return out
@@ -3759,10 +3763,11 @@ def _queue_by_puzzle(raw):
 def _queue_moved_ids(commit):
     """The ids of puzzles whose entries in the repair queue differ from the
     queue at `commit`."""
-    old = _queue_by_puzzle(_queue_at(commit) or b"[]")
+    import shape_queue
+    old = _queue_by_puzzle(shape_queue.at_commit(commit, cwd=puzzle_paths.PUZZLE_DIR.parent))
     try:
-        new = _queue_by_puzzle(QUEUE_FILE.read_bytes())
-    except OSError:
+        new = _queue_by_puzzle(shape_queue.load_all())
+    except (OSError, ValueError):
         new = {}
     return {pid for pid in old.keys() | new.keys() if old.get(pid) != new.get(pid)}
 
@@ -4002,7 +4007,7 @@ def _fresh_stamp():
     try:
         return {"head": _git("rev-parse", "HEAD").strip(),
                 "index": (puzzle_paths.PUZZLE_DIR / "index.json").stat().st_mtime_ns,
-                "queue": QUEUE_FILE.stat().st_mtime_ns,
+                "queue": [list(f) for f in __import__("shape_queue").stamp()],   # JSON-stable, compared after a round trip
                 "files": len(puzzle_files())}
     except (OSError, subprocess.CalledProcessError):
         return None

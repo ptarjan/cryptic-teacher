@@ -99,7 +99,12 @@ const SMOKE_DEPS = [
 // burn jobs rewrite thousands of times a day (tools/ci_scope.py's QUEUE_STATE;
 // tests/test_ci_scope.py keeps the two lists equal). Left in the key, every
 // "Annotate" push would re-run the whole smoke test.
-const INERT = ["tools/data/shape_reannotate.json"];
+const INERT = ["tools/data/shape_reannotate.json", "tools/data/shape_reannotate/*.json"];
+// A path is INERT when it is one of them, or a file a "<dir>/*.json" entry names.
+const inert = (p) => INERT.some((i) => {
+  const [head, tail] = i.split("*");
+  return tail === undefined ? p === i : p.startsWith(head) && p.endsWith(tail) && !p.slice(head.length).includes("/");
+});
 const CHECKS = {
   "tools/smoke_test.js": { deps: SMOKE_DEPS },
 };
@@ -137,7 +142,7 @@ function codeKey(check) {
   for (const [p, blob] of [...tree()].sort(([a], [b]) => (a < b ? -1 : 1))) {
     if (p.startsWith("puzzles/")) continue;
     if (deps && !deps.some((d) => p.startsWith(d))) continue;
-    if (deps && INERT.includes(p)) continue;
+    if (deps && inert(p)) continue;
     h.update(`${blob} ${p}\n`);
   }
   return (keyMemo[check] = h.digest("hex"));

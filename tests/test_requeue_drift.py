@@ -97,8 +97,9 @@ class Publish(unittest.TestCase):
             origin, mine, other = (os.path.join(d, n) for n in ("origin.git", "mine", "other"))
             git("init", "-q", "--bare", "-b", "master", origin)
             git("clone", "-q", origin, mine)
-            os.makedirs(os.path.join(mine, "tools/data"))
-            Path(mine, R.QUEUE_FILE).write_text("[\n]\n")
+            os.makedirs(os.path.join(mine, R.QUEUE_FILE))
+            # The queue is a folder of shards (tools/shape_queue.py): a-1's row goes to a-00.json.
+            Path(mine, R.QUEUE_FILE, "other-00.json").write_text('[\n{"id": "other-1#1a", "reason": "r"}\n]\n')
             Path(mine, R.BACKLOG_FILE).write_text(json.dumps({"_why": "w", "wordplay.wrongRole": {}}) + "\n")
             git("add", "-A", cwd=mine)
             git("commit", "-q", "-m", "base", cwd=mine)
@@ -136,7 +137,8 @@ class Publish(unittest.TestCase):
             self.assertEqual(git("rev-parse", "--is-shallow-repository", cwd=mine).strip(), "false")
             log = git("log", "--format=%s", "master", cwd=origin).splitlines()
             self.assertEqual(len(log), 3)
-            self.assertIn("a-1#1a", git("show", f"master:{R.QUEUE_FILE}", cwd=origin))
+            self.assertIn("a-1#1a", git("show", f"master:{R.QUEUE_FILE}/a-00.json", cwd=origin))
+            self.assertIn("other-1#1a", git("show", f"master:{R.QUEUE_FILE}/other-00.json", cwd=origin))
             self.assertEqual(json.loads(git("show", f"master:{R.BACKLOG_FILE}", cwd=origin))["wordplay.wrongRole"],
                              {"a-1": 1})
             self.assertEqual(git("show", "master:x", cwd=origin), "burn")

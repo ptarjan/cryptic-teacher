@@ -194,8 +194,8 @@ def cmd_queue(a):
     if not a.write:
         return
     with Q.locked():
-        rows, added = R.requeue(over, fields_for(over), json.loads(Q.PATH.read_text()))
-        Q.write(Q.dump(rows))
+        rows, added = R.requeue(over, fields_for(over), Q.load_all())
+        Q.save_all(rows)
     print(f"queued {added} clue(s)")
     # Seeds: a promoted rule's allowance is what the survey saw, written once by the ratchet's own rule.
     if seed:

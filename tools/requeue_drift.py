@@ -128,7 +128,7 @@ def requeue(over, fields, rows):
     return out, added
 
 
-QUEUE_FILE = "tools/data/shape_reannotate.json"
+QUEUE_FILE = "tools/data/shape_reannotate"   # a folder of shards (tools/shape_queue.py)
 BACKLOG_FILE = "tools/annotation_backlog.json"
 
 
@@ -183,10 +183,16 @@ def publish(over, fields, tries=30, sleep=time.sleep, why=DEPLOY_WHY):
         if _git("fetch", "-q", "--no-tags", *thin, "origin", "master").returncode:
             sleep(5)
             continue
-        old = {p: _git("show", f"origin/master:{p}").stdout for p in (QUEUE_FILE, BACKLOG_FILE)}
-        rows, _ = requeue(over, fields, json.loads(old[QUEUE_FILE]))
-        new = {QUEUE_FILE: Q.dump(rows), BACKLOG_FILE: raised_backlog(old[BACKLOG_FILE], over)}
-        if new == old:
+        old_backlog = _git("show", f"origin/master:{BACKLOG_FILE}").stdout
+        old_rows = Q.at_commit("origin/master", cwd=os.getcwd())
+        if old_rows is None:
+            sleep(5)
+            continue
+        rows, _ = requeue(over, fields, old_rows)
+        new = Q.changed_files(old_rows, rows, folder=bool(_git("ls-tree", "origin/master", "--", Q.REL).stdout.strip()))
+        if (backlog := raised_backlog(old_backlog, over)) != old_backlog:
+            new[BACKLOG_FILE] = backlog
+        if not new:
             print("requeue_drift: origin/master already holds the allowance raises and queue rows")
             return 0
         index = {**os.environ, "GIT_INDEX_FILE": os.path.join(tempfile.mkdtemp(), "index"),
@@ -195,6 +201,9 @@ def publish(over, fields, tries=30, sleep=time.sleep, why=DEPLOY_WHY):
                  "GIT_COMMITTER_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com"}
         _git("read-tree", "origin/master", env=index)
         for path, text in new.items():
+            if text is None:   # a queue shard left with no rows
+                _git("update-index", "--force-remove", "--", path, env=index)
+                continue
             blob = _git("hash-object", "-w", "--stdin", stdin=text).stdout.strip()
             _git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}", env=index)
         tree = _git("write-tree", env=index).stdout.strip()
@@ -255,8 +264,8 @@ def main():
     if not a.write or not any(over.values()):
         return 0
     with Q.locked():
-        rows, added = requeue(over, fields, json.loads(Q.PATH.read_text()))
-        Q.write(Q.dump(rows))
+        rows, added = requeue(over, fields, Q.load_all())
+        Q.save_all(rows)
     V.BACKLOG_PATH.write_text(raised_backlog(V.BACKLOG_PATH.read_text(), over))
     print(f"requeue_drift: queued {added} clue(s), raised the allowances of {sum(map(len, over.values()))} puzzle-field(s)")
     return 0

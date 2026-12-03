@@ -58,24 +58,47 @@ def _is_shard(rel):
     return rel.count("/") == 3
 
 
+def _empty(rel):
+    return "[]" if is_list(rel) else "{}"
+
+
 def _head(rel):
     """HEAD's text of `rel`; a shard HEAD lacks is an empty table."""
     if _is_shard(rel):
         r = subprocess.run(["git", "-C", str(TOOLS.parent), "show", f"HEAD:{rel}"],
                            capture_output=True, text=True)
-        return r.stdout if r.returncode == 0 else "{}"
+        return r.stdout if r.returncode == 0 else _empty(rel)
     return git("show", f"HEAD:{rel}")
 
 
 def _tree_text(rel, path=None):
     path = path or TOOLS.parent / rel
     if _is_shard(rel) and not path.is_file():
-        return "{}"
+        return _empty(rel)
     return path.read_text()
 #: Lists of {"id": "<puzzle>#<clue>", ...} rows, spliced by tools/shape_queue.splice:
 #: the shape re-annotation list, whose rows a run prunes as it files their trees.
-#: Skipped where the file is not there (a test repo without it).
-LIST_RELS = ("tools/data/shape_reannotate.json",)
+#: A folder of shards (tools/shape_queue.py), so a puzzle's rows are in one shard
+#: (list_rels); the one-file list of old where a tree still has it. Skipped where
+#: neither is there (a test repo without it).
+LIST_DIR = "tools/data/shape_reannotate"
+LEGACY_LIST = "tools/data/shape_reannotate.json"
+#: The pathspecs every other commit leaves out: the folder, and the old file, so a
+#: stray copy a tree kept across the split is never re-added.
+LIST_RELS = (LIST_DIR, LEGACY_LIST)
+
+
+def is_list(rel):
+    """True for a file of the re-annotation list (a shard, or the old one file)."""
+    return rel == LEGACY_LIST or (rel.startswith(LIST_DIR + "/") and rel.endswith(".json"))
+
+
+def list_rels(pid):
+    """The list file holding puzzle `pid`'s rows in this tree: its shard when the folder is
+    here (or HEAD has it), else the one file."""
+    if (TOOLS.parent / LIST_DIR).is_dir() or not (TOOLS.parent / LEGACY_LIST).is_file():
+        return (f"{LIST_DIR}/{sharded_table.shard_of(pid)}.json",)
+    return (LEGACY_LIST,)
 
 
 def tables(source):
@@ -172,7 +195,7 @@ def _stage_blob(rel, blob):
     a stage's lines to one update-index, because every update-index rewrites the
     tree's whole (split) index: six of them per commit were ~18 MB of disk writes."""
     held = git("ls-tree", "HEAD", "--", rel).split()
-    if _is_shard(rel) and not json.loads(blob):
+    if _is_shard(rel) and not json.loads(blob or _empty(rel)):
         # a shard left with no rows is deleted, or never made
         return f"0 {'0' * 40}\t{rel}\n" if held else ""
     sha = git("hash-object", "-w", "--stdin", "--path", rel, stdin=blob).strip()
@@ -185,12 +208,18 @@ def splice_list(base, donor, pid):
     return shape_queue.splice(base, donor, pid)
 
 
-def _lists():
-    """The LIST_RELS this tree and its HEAD both hold as a JSON list (a test
-    repo may hold none, or a symlink, whose blob is its target's path)."""
+def _lists(*pids):
+    """The list files holding `pids`' rows that this tree and its HEAD both hold as a JSON list
+    (a test repo may hold none, or a symlink, whose blob is its target's path). A shard either
+    side lacks is an empty list, since a puzzle's first row makes it and its last removes it."""
     out = []
-    for rel in LIST_RELS:
+    for rel in dict.fromkeys(r for p in pids for r in list_rels(p)):
         path = TOOLS.parent / rel
+        if _is_shard(rel):
+            if not path.parent.is_dir() or path.parent.is_symlink() or path.is_symlink():
+                continue
+            out.append(rel)
+            continue
         head = subprocess.run(["git", "-C", str(TOOLS.parent), "show", f"HEAD:{rel}"],
                               capture_output=True, text=True)
         try:
@@ -213,7 +242,7 @@ def files_changed():
 
 
 def _merger(rel):
-    return splice if rel == REL else splice_list if rel in LIST_RELS else splice_json
+    return splice if rel == REL else splice_list if is_list(rel) else splice_json
 
 
 def _landed(pid, clue):
@@ -275,17 +304,17 @@ def stage(*pids):
     import shape_queue
     info = []
     rels = list(dict.fromkeys(r for p in pids for r in data_rels(p)))
-    for rel in (REL, *rels, *_lists()):
-        head = git("show", f"HEAD:{rel}") if rel == REL or rel in LIST_RELS else _head(rel)
-        if rel in LIST_RELS:
+    for rel in (REL, *rels, *_lists(*pids)):
+        head = git("show", f"HEAD:{rel}") if rel == REL else _head(rel)
+        if is_list(rel):
             with shape_queue.locked():
-                donor = (TOOLS.parent / rel).read_text()
+                donor = _tree_text(rel)
         else:
             donor = _tree_text(rel)
         text = head
         for pid in pids:
             text = _merger(rel)(text, donor, pid)
-        if rel in LIST_RELS:
+        if is_list(rel):
             text = drop_pruned(text)
             text = keep_unlanded(head, text, set(pids))   # after the drop: a pid's unsettled row stays
         info.append(_stage_blob(rel, text))
@@ -295,14 +324,18 @@ def stage(*pids):
 def _guard(rel):
     """The queue's lock around a read-modify-write of a LIST_RELS file."""
     import shape_queue
-    return shape_queue.locked() if rel in LIST_RELS else contextlib.nullcontext()
+    return shape_queue.locked() if is_list(rel) else contextlib.nullcontext()
 
 
 def _write(rel, path, text):
     """The list file is replaced atomically (git add takes no lock and must
     never see it half written); the others as before."""
-    if rel in LIST_RELS:
+    if is_list(rel):
         import shape_queue
+        if _is_shard(rel) and not json.loads(text or "[]"):
+            path.unlink(missing_ok=True)   # a shard with no rows left is not kept
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
         shape_queue.write(text, path)
     else:
         from json_merge import write_atomic
@@ -319,19 +352,21 @@ def revert(pid):
     if kept != tree:
         FETCHER.write_text(kept)
         print(f"  [{pid}] put its rows of {REL} back as HEAD has them")
-    for rel in (*data_rels(pid), *_lists()):
+    for rel in (*data_rels(pid), *_lists(pid)):
         path = TOOLS.parent / rel
         with _guard(rel):
             text = _tree_text(rel)
-            kept = _merger(rel)(text, git("show", f"HEAD:{rel}") if rel in LIST_RELS else _head(rel), pid)
+            kept = _merger(rel)(text, _head(rel), pid)
             if kept != text:
                 _write(rel, path, kept)
                 print(f"  [{pid}] put its rows of {rel} back as HEAD has them")
 
 
 def graft(pid, donor_dir):
-    for rel in (REL, *data_rels(pid), *LIST_RELS):
+    for rel in (REL, *data_rels(pid), *list_rels(pid)):
         donor = Path(donor_dir) / rel
+        if is_list(rel) and not donor.is_file():
+            donor = Path(donor_dir) / LEGACY_LIST   # set aside before the split: its rows are in the one file
         if not donor.is_file() or not (_is_shard(rel) or (TOOLS.parent / rel).is_file()):
             continue
         path = TOOLS.parent / rel
