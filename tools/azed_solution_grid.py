@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Answer an Azed the Observer's own later page keys: the solution grid it prints a few weeks on.
+
+    python3 tools/azed_solution_grid.py read N [N ...]    # print the grid read for each, file nothing
+    python3 tools/azed_solution_grid.py file N [N ...]    # write the answers of each unsolved puzzle held
+
+Every Observer printable copy (tools/andlit_azed.py caches them) carries a box "AZED n Solution & notes" with the
+solution grid of puzzle n, three weeks back from 2009 (No 1927 is keyed on No 1930's page, No 2480 on No 2483's) and
+set as real text. The letters are read with their positions, gathered into the puzzle's columns and rows, and every
+light of the held puzzle is spelled off them. Free, published, and the paper's own key: no model, no blog.
+
+A puzzle is only answered when the grid read has the puzzle's own dimensions, every cell a letter, and every
+crossing agreeing (apply_solution.check_fill). The answers are the ones entered, so a special whose clues
+mislead (Spoonerisms, mutilated answers) is keyed as the paper printed it.
+"""
+import io
+import logging
+import re
+import sys
+
+import andlit_azed as aa
+import apply_solution
+import provenance
+from fetch_puzzle import puzzle_path, read_puzzle_file, write_puzzle_file
+from groups import entry_id
+
+TOOL = "tools/azed_solution_grid.py"
+#: Weeks later than a puzzle that its solution can be printed (2009-20: 3; the heading names it, so a few are tried).
+LAGS = (3, 2, 4, 1, 5, 6)
+HEADING = re.compile(r"(?i)AZED\s+(?:No\.?\s*)?(\d{1,2}),?(\d{3})\s+sol")
+#: Letters of the box are bold single capitals; a grid cell holds one.
+CELL = re.compile(r"^[A-Z]$")
+
+
+def _mul(a, b):
+    return [a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3],
+            a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3],
+            a[4] * b[0] + a[5] * b[2] + b[4], a[4] * b[1] + a[5] * b[3] + b[5]]
+
+
+def page_items(data):
+    """[(x, y, text)] of every string the first page shows, in upright page coordinates (y up)."""
+    import pypdf
+    logging.getLogger("pypdf").setLevel(logging.CRITICAL)
+    data = aa.upright(data)
+    page = pypdf.PdfReader(io.BytesIO(data)).pages[0]
+    items = []
+
+    def visit(text, cm, tm, _font, _size):
+        if text and text.strip():
+            m = _mul(list(tm), list(cm))
+            items.append((m[4], m[5], text))
+
+    page.extract_text(visitor_text=visit)
+    return items
+
+
+def cell_pitch(xs):
+    """The width of a grid cell: the commonest gap (to the pixel) between letters set one to a string."""
+    xs = [c[0] for c in clusters(xs, 3.5)] if xs else []
+    gaps = [round(b - a) for a, b in zip(xs, xs[1:]) if b - a > 6]
+    return float(min(gaps)) if gaps else 15.0
+
+
+def clusters(values, gap):
+    """Sorted values grouped into runs closer than `gap`: [[v, ...], ...]."""
+    out = []
+    for v in sorted(values):
+        if out and v - out[-1][-1] <= gap:
+            out[-1].append(v)
+        else:
+            out.append([v])
+    return out
+
+
+def solution_letters(data, number, cols, rows):
+    """([row strings top to bottom], why): the letters of puzzle `number`'s solution grid on this page."""
+    items = page_items(data)
+    head = [(x, y) for x, y, t in items
+            if any(int(m.group(1) + m.group(2)) == number for m in HEADING.finditer(t))]
+    if not head:
+        return None, "the page does not print this solution"
+    hx, hy = head[0]
+    near = [(x, y, t) for x, y, t in items if y < hy and hy - y < 260 and re.fullmatch(r"[A-Z ]+\n?", t)]
+    pitch = cell_pitch([x for x, _y, t in near if len(t.strip()) == 1])
+    cells = []
+    for x, y, t in near:
+        t = t.rstrip("\n")
+        # a string is consecutive cells, one letter each, a space between (a run of spaces skips cells)
+        k = 0
+        for m in re.finditer(r"[A-Z]| +", t):
+            if m.group() == " ":
+                continue
+            gap = len(re.search(r" *$", t[:m.start()]).group())
+            k += max(gap - 1, 0) if k else 0
+            cells.append((x + k * pitch, y, m.group()))
+            k += 1
+    xs = clusters([x for x, _y, _t in cells], 3.5)[:cols]
+    if len(xs) != cols:
+        return None, f"{len(xs)} letter columns, the grid has {cols}"
+    cells = [c for c in cells if c[0] <= xs[-1][-1] + 3.5]
+    ys = clusters([y for _x, y, _t in cells], 3.5)
+    ys = sorted(ys, key=lambda g: -g[0])
+    if len(ys) != rows:
+        return None, f"{len(ys)} letter rows, the grid has {rows}"
+    grid = [[None] * cols for _ in range(rows)]
+    for x, y, t in cells:
+        c = min(range(cols), key=lambda i: abs(sum(xs[i]) / len(xs[i]) - x))
+        r = min(range(rows), key=lambda i: abs(sum(ys[i]) / len(ys[i]) - y))
+        if grid[r][c] is not None and grid[r][c] != t:
+            return None, f"two letters in row {r + 1} column {c + 1}"
+        grid[r][c] = t
+    for r, row in enumerate(grid):
+        if None in row:
+            return None, f"row {r + 1} has a blank cell"
+    return ["".join(row) for row in grid], ""
+
+
+def find_copy(number, cols, rows):
+    """(rows of letters, copy number, why): the first later page that prints this puzzle's grid."""
+    why = "no later copy cached"
+    for lag in LAGS:
+        path = aa.cached(number + lag)
+        if path is None or path.suffix != ".pdf":
+            continue
+        got, said = solution_letters(path.read_bytes(), number, cols, rows)
+        if got:
+            return got, number + lag, ""
+        if not said.startswith("the page does not"):
+            why = said
+    return None, None, why
+
+
+def fill_of(puzzle, letters):
+    """{entry id: word} spelled off the letter rows by each entry's position and length."""
+    fill = {}
+    for e in puzzle["entries"]:
+        x, y = e["position"]["x"], e["position"]["y"]
+        dx, dy = (1, 0) if e["direction"] == "across" else (0, 1)
+        fill[entry_id(e)] = "".join(letters[y + dy * i][x + dx * i] for i in range(e["length"]))
+    return fill
+
+
+def answer(number, write=False, log=print):
+    """Whether puzzle azed-`number`'s answers were found (and written when `write`)."""
+    path = puzzle_path("azed", number)
+    puzzle = read_puzzle_file(path)
+    dims = puzzle["dimensions"]
+    letters, copy, why = find_copy(number, dims["cols"], dims["rows"])
+    if not letters:
+        log(f"azed-{number}: {why}")
+        return False
+    fill = fill_of(puzzle, letters)
+    _cells, crossings, bad = apply_solution.check_fill(puzzle, fill)
+    bad += apply_solution.check_off_grid(puzzle, fill)
+    if bad:
+        log(f"azed-{number}: {len(bad)} problems, first: {bad[0]}")
+        return False
+    log(f"azed-{number}: keyed by the Observer's No {copy} page, {crossings} crossings agree")
+    for r in letters:
+        log("   " + r)
+    if not write:
+        return True
+    for e in puzzle["entries"]:
+        e["solution"] = fill[entry_id(e)]
+    url = aa.urls().get(copy) or aa.ROUTER.format(copy)
+    puzzle = provenance.with_solution_detail(puzzle, {
+        "url": url,
+        "check": (f"{len(puzzle['entries'])} entries, {crossings} crossings, 0 conflicts; read off the solution "
+                  f"grid the Observer printed on its No {copy} page")})
+    puzzle["solutions"]["origin"] = "published"
+    write_puzzle_file(path, puzzle, generator=TOOL)
+    return True
+
+
+def main(argv):
+    if len(argv) < 3 or argv[1] not in ("read", "file"):
+        print(__doc__)
+        return 2
+    done = [answer(int(n), write=argv[1] == "file") for n in argv[2:]]
+    return 0 if all(done) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
