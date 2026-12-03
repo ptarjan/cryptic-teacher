@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,29 @@
     "text": "Care order",
     "enumeration": "6"
    },
-   "solution": "CHARGE"
+   "solution": "CHARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Care",
+      "at": 0,
+      "meaning": "to have someone in your care is to have them in your keeping, under your protection"
+     },
+     {
+      "text": "order",
+      "at": 5,
+      "meaning": "an order or command, as when a judge instructs a jury or an officer tells troops to attack"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both senses are noun uses: a ward is in one's keeping, and an instruction given with authority is a formal command."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 2,
@@ -45,7 +70,49 @@
     "text": "One with time before emerging as a heavenly woman",
     "enumeration": "5"
    },
-   "solution": "HOURI"
+   "solution": "HOURI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heavenly woman",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 14,
+       "note": "before says the second piece named goes in front of the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 9,
+       "gives": "HOUR",
+       "note": "an hour is a unit of time"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "one is I in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone, after a while, comes out as an angel.",
+     "walkthrough": "'before' puts HOUR in front of I.",
+     "definitionFit": "In Islamic tradition a beautiful nymph of paradise is a celestial maiden, a heavenly beauty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "emerging"
+    }
+   }
   },
   {
    "number": 3,
@@ -59,7 +126,50 @@
     "text": "Liberal one after reform, not a revolt",
     "enumeration": "9"
    },
-   "solution": "REBELLION"
+   "solution": "REBELLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "revolt",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "after reform",
+       "at": 12,
+       "note": "after a reform things are reorganised, so these letters are rearranged"
+      },
+      {
+       "text": "not",
+       "at": 26,
+       "note": "not says some letters are excluded from the set being rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Liberal one",
+       "at": 0
+      },
+      {
+       "words": "a",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Liberal politician after reforms says this was not a revolt.",
+     "walkthrough": "The letters of LIBERAL ONE, less the A that 'not' rules out, rearrange to make the answer.",
+     "definitionFit": "An uprising against authority is a revolt, a rising up of rebels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Liberal"
+    }
+   }
   },
   {
    "number": 4,
@@ -73,7 +183,85 @@
     "text": "Go and start to explore city, getting so endlessly absorbed",
     "enumeration": "6"
    },
-   "solution": "ENERGY"
+   "solution": "ENERGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start to",
+         "at": 7,
+         "note": "start to means the start of a word, so only its first letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "explore",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "absorbed",
+         "at": 51,
+         "note": "absorbed means taken in, so the second piece sits inside the first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "city",
+         "at": 24,
+         "gives": "NY",
+         "note": "NY is the abbreviation for New York city"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "endlessly",
+           "at": 41,
+           "note": "endlessly means without an end, so the last letter is cut off"
+          }
+         ],
+         "parts": [
+          {
+           "words": "so",
+           "at": 38,
+           "gives": "ERGO",
+           "note": "ergo is Latin for therefore, so"
+          },
+          {
+           "gives": "O"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Head out to explore a city, getting so completely absorbed in it.",
+     "walkthrough": "'endlessly' cuts ERGO to ERG, which is 'absorbed' by NY. 'Go' is a noun meaning vigour.",
+     "definitionFit": "Go as a noun means vitality or drive, as in full of go, the same as vigour or pep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
+    }
+   }
   },
   {
    "number": 5,
@@ -87,7 +275,43 @@
     "text": "Favour bird with sauce",
     "enumeration": "8"
    },
-   "solution": "BACKCHAT"
+   "solution": "BACKCHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sauce",
+      "at": 17,
+      "note": "sauce here is cheek, impudence, a noun like the answer"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Favour",
+       "at": 0,
+       "gives": "BACK",
+       "note": "to back a candidate is to support or favour them"
+      },
+      {
+       "words": "bird",
+       "at": 7,
+       "gives": "CHAT",
+       "note": "a chat is a small songbird, such as the stonechat or whinchat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone prefers to serve a bird with a sauce.",
+     "walkthrough": "'Sauce' looks culinary beside 'bird', but it is the British sense of impertinence, insolent answering back.",
+     "definitionFit": "Sauce in British slang means cheek or impudence, and insolent replies to a superior are exactly that."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sauce"
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +331,36 @@
      }
     ]
    },
-   "solution": "BLONDEBOMBSHELL"
+   "solution": "BLONDEBOMBSHELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fair knockout?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fair knockout",
+       "at": 0,
+       "note": "fair means light-haired and a knockout is a stunner or an explosive blow, together a striking light-haired beauty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clean boxing win at a fair.",
+     "walkthrough": "The surface suggests a boxing booth at a funfair; 'fair' is hair colour and 'knockout' a gorgeous person.",
+     "definitionFit": "A strikingly attractive woman with pale hair is a stunner whose looks could floor anyone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "knockout"
+    }
+   }
   },
   {
    "number": 6,
@@ -121,7 +374,42 @@
     "text": "Real racket where the Minotaur was",
     "enumeration": "8"
    },
-   "solution": "CONCRETE"
+   "solution": "CONCRETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Real",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "racket",
+       "at": 5,
+       "gives": "CON",
+       "note": "a racket is a swindle, a con"
+      },
+      {
+       "words": "where the Minotaur was",
+       "at": 12,
+       "gives": "CRETE",
+       "note": "in Greek myth the Minotaur lived in the labyrinth on Crete"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tennis bat is genuinely in the Greek island where the bull-man lived.",
+     "walkthrough": "'racket' looks like a tennis bat but is a swindle.",
+     "definitionFit": "Something tangible and specific rather than abstract is solid, actual, existing in fact."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "racket"
+    }
+   }
   },
   {
    "number": 7,
@@ -135,7 +423,43 @@
     "text": "What could cause internal discomfort? Some broccoli could",
     "enumeration": "5"
    },
-   "solution": "COLIC"
+   "solution": "COLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What could cause internal discomfort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 38,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "broccoli could",
+       "at": 43,
+       "gives": "COLIC",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eating broccoli may give you a stomach ache.",
+     "walkthrough": "'Some' takes a run across 'broccoli could'. The surface itself says vegetables can upset the gut, which the definition also describes.",
+     "definitionFit": "Severe abdominal pain, particularly in babies or horses, is a gut ache inside the body."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 8,
@@ -149,7 +473,47 @@
     "text": "Article with hint concerning appetiser",
     "enumeration": "9"
    },
-   "solution": "ANTIPASTO"
+   "solution": "ANTIPASTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appetiser",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article"
+      },
+      {
+       "words": "hint",
+       "at": 13,
+       "gives": "TIP",
+       "note": "a tip is a hint or useful suggestion"
+      },
+      {
+       "words": "concerning",
+       "at": 18,
+       "gives": "ASTO",
+       "note": "as to means concerning, about"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece gives a tip about a starter.",
+     "definitionFit": "The Italian first course of cold meats and olives is the starter served before the main meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
+   }
   },
   {
    "number": 9,
@@ -163,7 +527,58 @@
     "text": "Stomach lost blood-now sadly in ruinous state",
     "enumeration": "10"
    },
-   "solution": "TUMBLEDOWN"
+   "solution": "TUMBLEDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in ruinous state",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stomach",
+       "at": 0,
+       "gives": "TUM",
+       "note": "tum is the informal word for stomach"
+      },
+      {
+       "words": "lost blood",
+       "at": 8,
+       "gives": "BLED",
+       "note": "to bleed is to lose blood, so in the past tense it is bled"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sadly",
+         "at": 23,
+         "note": "sadly suggests things have gone badly wrong, so these letters are put into a new disordered arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "now",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wounded person's stomach has lost blood and they are now in a sorry, ruined condition.",
+     "walkthrough": "'sadly' looks like it describes the bleeding patient, but it is the anagram signal working on the word after it, giving OWN.",
+     "definitionFit": "A dilapidated building falling to pieces is described with this adjective, so the phrase about ruin fits it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stomach"
+    }
+   }
   },
   {
    "number": 10,
@@ -177,7 +592,43 @@
     "text": "Reluctant to use rake, only half committed",
     "enumeration": "4"
    },
-   "solution": "LOTH"
+   "solution": "LOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reluctant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "only half committed",
+       "at": 23,
+       "note": "someone only half committed gives half of themselves, so just the first half of the word is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rake",
+       "at": 17,
+       "gives": "LOTHARIO",
+       "note": "a Lothario is a seducer of women, a libertine or rake, after a character in an 18th-century play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is unwilling to use a garden rake and is only half-hearted about the job.",
+     "walkthrough": "'only half committed' keeps the first four letters of LOTHARIO. 'rake' looks like the garden tool; it is a womaniser.",
+     "definitionFit": "This is an old spelling of the adjective meaning unwilling, as in being disinclined to do something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rake"
+    }
+   }
   },
   {
    "number": 11,
@@ -191,7 +642,70 @@
     "text": "Fortune, without delay, Danes initially plundered",
     "enumeration": "8"
    },
-   "solution": "PILLAGED"
+   "solution": "PILLAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plundered",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 9,
+         "note": "without in its old sense means outside, so the first piece goes round the second"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fortune",
+         "at": 0,
+         "gives": "PILE",
+         "note": "a pile is informal for a large fortune, as in making one's pile"
+        },
+        {
+         "words": "delay",
+         "at": 17,
+         "gives": "LAG",
+         "note": "a lag is a delay or time gap"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 30,
+         "note": "initially means at the start, so only the first letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Danes",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Viking Danes rapidly seized a fortune by raiding without hesitation.",
+     "walkthrough": "'without' is used in its old sense of 'outside', so it signals one piece wrapped round another, not one taken away.",
+     "definitionFit": "Raiders who stripped a place of goods by force looted it, the same sense as ransacked."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 12,
@@ -205,7 +719,54 @@
     "text": "Heroic hospital drama returns — it has all the ingredients",
     "enumeration": "6"
    },
-   "solution": "RECIPE"
+   "solution": "RECIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it has all the ingredients",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 22,
+       "note": "something that returns goes back the way it came, so the whole run is read from the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Heroic",
+         "at": 0,
+         "gives": "EPIC",
+         "note": "epic means heroic, on a grand scale"
+        },
+        {
+         "words": "hospital drama",
+         "at": 7,
+         "gives": "ER",
+         "note": "ER is an American television series set in a hospital emergency room"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heroic medical television series comes back, and it has everything a hit needs.",
+     "walkthrough": "'returns' turns EPIC plus ER, giving RECIPE. The definition reads as praise for the show, but it describes cooking instructions.",
+     "definitionFit": "A cookery set of instructions lists every component needed for a dish, so it literally contains them all."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "drama"
+    }
+   }
   },
   {
    "number": 13,
@@ -219,7 +780,61 @@
     "text": "Wine — after while, it will be all over",
     "enumeration": "4"
    },
-   "solution": "ASTI"
+   "solution": "ASTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 7,
+       "note": "after says the piece that follows is placed behind the one before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "while",
+       "at": 13,
+       "gives": "AS",
+       "note": "as can mean while, as in 'as I was leaving'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "all over",
+         "at": 31,
+         "note": "turned all over means flipped about, so these letters are read in the other direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 20,
+         "gives": "IT",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says that after a little while drinking wine, the party will be finished.",
+     "walkthrough": "'all over' reads as 'finished', but it is the reversal signal, and 'after' fixes the order of the two pieces.",
+     "definitionFit": "This is a sparkling white Italian drink from Piedmont, named after the town where it is made."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 14,
@@ -233,7 +848,48 @@
     "text": "Preservative sailor cherished (and soldiers)",
     "enumeration": "9"
    },
-   "solution": "SALTPETRE"
+   "solution": "SALTPETRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preservative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 13,
+       "gives": "SALT",
+       "note": "an old salt is an experienced sailor"
+      },
+      {
+       "words": "cherished",
+       "at": 20,
+       "gives": "PET",
+       "note": "pet means cherished, favourite"
+      },
+      {
+       "words": "soldiers",
+       "at": 35,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a British army corps of soldiers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor kept a beloved pet, and soldiers too, preserved.",
+     "walkthrough": "RE, the Royal Engineers, is a corps of the British army.",
+     "definitionFit": "Potassium nitrate has long been used to cure meats, so it keeps food from going bad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cherished"
+    }
+   }
   },
   {
    "number": 15,
@@ -247,7 +903,54 @@
     "text": "Bath back, lock and prop",
     "enumeration": "8"
    },
-   "solution": "BUTTRESS"
+   "solution": "BUTTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prop",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 5,
+         "note": "back means going backwards, so these letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bath",
+         "at": 0,
+         "gives": "TUB",
+         "note": "a bath is a tub"
+        }
+       ]
+      },
+      {
+       "words": "lock",
+       "at": 11,
+       "gives": "TRESS",
+       "note": "a tress is a lock of hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In the bathroom someone washes their back, a lock of hair, and a support.",
+     "walkthrough": "'back' turns TUB into BUT. 'Bath' looks like the English city but is the tub.",
+     "definitionFit": "A wall support built out from a structure to hold it up is a classic architectural example of a support."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bath"
+    }
+   }
   },
   {
    "number": 16,
@@ -261,7 +964,52 @@
     "text": "Mean salesman enters improperly",
     "enumeration": "9"
    },
-   "solution": "REPRESENT"
+   "solution": "REPRESENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "salesman",
+       "at": 5,
+       "gives": "REP",
+       "note": "a rep is a sales representative"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "improperly",
+         "at": 21,
+         "note": "improperly means not in the correct way, so these letters are put in a wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enters",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stingy travelling salesman barges in without permission.",
+     "walkthrough": "'improperly' turns ENTERS into RESENT. 'Mean' looks like stingy but is the verb, to signify.",
+     "definitionFit": "To stand for or signify something is to symbolise it, the verbal sense of mean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mean"
+    }
+   }
   },
   {
    "number": 17,
@@ -275,7 +1023,64 @@
     "text": "Turtle, not altogether speedy, caught by seabird",
     "enumeration": "8"
    },
-   "solution": "TERRAPIN"
+   "solution": "TERRAPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turtle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught by",
+       "at": 31,
+       "note": "caught by means held by, so the second piece goes inside the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seabird",
+       "at": 41,
+       "gives": "TERN",
+       "note": "a tern is a seabird"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not altogether",
+         "at": 8,
+         "note": "not altogether means not all there, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "speedy",
+         "at": 23,
+         "gives": "RAPID",
+         "note": "rapid means speedy"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slow turtle is caught by a seabird.",
+     "walkthrough": "'not altogether' trims the last letter of the synonym, and 'caught by' means held inside the bird.",
+     "definitionFit": "A freshwater reptile with a shell is a small kind of turtle, found in American ponds and rivers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "speedy"
+    }
+   }
   },
   {
    "number": 18,
@@ -289,7 +1094,62 @@
     "text": "Battle beginning for bluestocking against naughty hemline",
     "enumeration": "8"
    },
-   "solution": "BLENHEIM"
+   "solution": "BLENHEIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Battle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning for",
+         "at": 7,
+         "note": "the beginning of a word is its first letter, which is all that is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bluestocking",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "naughty",
+         "at": 42,
+         "note": "naughty suggests misbehaving, so these letters are rearranged out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hemline",
+         "at": 50
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An intellectual woman fights against a risqué hemline.",
+     "walkthrough": "'naughty' is the anagram signal, giving LENHEIM. 'Battle' sounds like the bluestocking's fight but is the definition.",
+     "definitionFit": "The 1704 victory of Marlborough over the French in Bavaria is a famous historic engagement, also the name of his palace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "naughty"
+    }
+   }
   },
   {
    "number": 19,
@@ -303,7 +1163,29 @@
     "text": "Share quantity of water",
     "enumeration": "4"
    },
-   "solution": "POOL"
+   "solution": "POOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Share",
+      "at": 0,
+      "meaning": "to share resources is to combine them in a common fund"
+     },
+     {
+      "text": "quantity of water",
+      "at": 6,
+      "meaning": "a small body of still water, a puddle or pond"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb, to combine funds is to put them together; as a noun, a still area of water such as a swimming bath is one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Share"
+    }
+   }
   },
   {
    "number": 20,
@@ -317,7 +1199,42 @@
     "text": "Blue flash on flower",
     "enumeration": "6"
    },
-   "solution": "MOROSE"
+   "solution": "MOROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "flash",
+       "at": 5,
+       "gives": "MO",
+       "note": "mo is short for moment, a flash, as in 'half a mo'"
+      },
+      {
+       "words": "flower",
+       "at": 14,
+       "gives": "ROSE",
+       "note": "a rose is a flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blue flash appears on a flower.",
+     "walkthrough": "In a down clue 'on' means placed above. 'Blue' is a mood, not a colour, and 'flash' is a moment of time.",
+     "definitionFit": "Feeling blue means sad or glum, a sullen, gloomy state of mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Blue"
+    }
+   }
   },
   {
    "number": 21,
@@ -331,7 +1248,59 @@
     "text": "Ring Lord's about new batsman",
     "enumeration": "6"
    },
-   "solution": "OPENER"
+   "solution": "OPENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "batsman",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ring",
+       "at": 0,
+       "gives": "O",
+       "note": "a ring is O-shaped"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 12,
+         "note": "about means around, so the first piece goes round the second"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lord's",
+         "at": 5,
+         "gives": "PEER",
+         "note": "a lord is a peer, a member of the nobility"
+        },
+        {
+         "words": "new",
+         "at": 18,
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A phone call goes round Lord's cricket ground about a new batsman.",
+     "walkthrough": "Lord's is the famous London cricket ground, so 'Ring Lord's' looks like phoning it; here it is a peer, the noble lord, with the 's giving 'has'.",
+     "definitionFit": "In cricket the player who begins a team's innings is one of the two who go in first, a specialist role for a batter."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Lord's"
+    }
+   }
   },
   {
    "number": 22,
@@ -345,7 +1314,32 @@
     "text": "Way of expressing terrestrial composition?",
     "enumeration": "5"
    },
-   "solution": "NONET"
+   "solution": "NONET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way of expressing terrestrial",
+      "at": 0,
+      "meaning": "something earthly is not an ET, an extra-terrestrial, so a not-ET phrase says earthly"
+     },
+     {
+      "text": "composition",
+      "at": 30,
+      "meaning": "a musical piece for nine voices or instruments"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders how to describe the earth's makeup.",
+     "walkthrough": "The first sense splits into NON plus ET: not alien, so earthly.",
+     "definitionFit": "Split as a phrase it reads not alien, i.e. earthly; whole it is a piece of music written for nine players."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "composition"
+    }
+   }
   },
   {
    "number": 23,
@@ -359,7 +1353,59 @@
     "text": "Careless novel rewritten in secret",
     "enumeration": "8"
    },
-   "solution": "SLOVENLY"
+   "solution": "SLOVENLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Careless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in says one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "secret",
+       "at": 28,
+       "gives": "SLY",
+       "note": "sly can mean secret or furtive, as in on the sly"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rewritten",
+         "at": 15,
+         "note": "rewritten means written again differently, so these letters are put into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "novel",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slapdash book is revised in secret.",
+     "walkthrough": "'rewritten' turns NOVEL into OVENL, which goes 'in' SLY.",
+     "definitionFit": "Untidy and negligent in appearance or work is a synonym of slapdash, neglectful of care."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 24,
@@ -373,7 +1419,53 @@
     "text": "Climber in a fix on the way up",
     "enumeration": "5"
    },
-   "solution": "LIANA"
+   "solution": "LIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Climber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on the way up",
+       "at": 17,
+       "note": "in a down clue, going up means reading the letters from the bottom, so the run is reversed"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 11,
+         "gives": "A"
+        },
+        {
+         "words": "fix",
+         "at": 13,
+         "gives": "NAIL",
+         "note": "to nail something is to fix it in place"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountaineer is in trouble while on the way up.",
+     "walkthrough": "'on the way up' turns A NAIL into LIANA. 'in a fix' reads as in trouble but splits into 'in' plus 'a fix'.",
+     "definitionFit": "A woody tropical vine that winds up trees is a plant that climbs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Climber"
+    }
+   }
   },
   {
    "number": 25,
@@ -387,7 +1479,41 @@
     "text": "Stagger, bringing second cask",
     "enumeration": "4"
    },
-   "solution": "STUN"
+   "solution": "STUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stagger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "second",
+       "at": 18,
+       "gives": "S"
+      },
+      {
+       "words": "cask",
+       "at": 25,
+       "gives": "TUN",
+       "note": "a tun is a large cask for wine or beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker staggers when bringing out a second barrel.",
+     "walkthrough": "'Stagger' reads as a drunk's walk, but as a verb it means to astound.",
+     "definitionFit": "To stagger someone is to amaze or shock them, the same as to astound or daze them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stagger"
+    }
+   }
   },
   {
    "number": 26,
@@ -398,10 +1524,69 @@
    },
    "length": 10,
    "clue": {
-    "text": "Remarkable china in-eludes grouping of fowl, duck and people",
+    "text": "Remarkable china in-includes grouping of fowl, duck and people",
     "enumeration": "10"
    },
-   "solution": "PHENOMENAL"
+   "solution": "PHENOMENAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remarkable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 20,
+       "note": "includes says one piece holds the others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "china",
+       "at": 11,
+       "gives": "PAL",
+       "note": "china is rhyming slang for mate (china plate), so a pal"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "fowl",
+         "at": 41,
+         "gives": "HEN",
+         "note": "a hen is a domestic fowl"
+        },
+        {
+         "words": "duck",
+         "at": 47,
+         "gives": "O",
+         "note": "a duck is a score of nothing in cricket, so the letter O"
+        },
+        {
+         "words": "people",
+         "at": 56,
+         "gives": "MEN",
+         "note": "men means people, as in men and women"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Amazing porcelain shows a group of hens, ducks and people.",
+     "walkthrough": "China in Cockney rhyming slang is 'china plate', mate, so PAL. Duck is the cricket score of zero, O. 'grouping of' only links.",
+     "definitionFit": "Something extraordinary or exceptional is wonderful, the everyday sense of a word meaning beyond the normal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "china"
+    }
+   }
   },
   {
    "number": 27,
@@ -415,7 +1600,52 @@
     "text": "Lookout, posted in east, getting left behind",
     "enumeration": "8"
    },
-   "solution": "SENTINEL"
+   "solution": "SENTINEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lookout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "posted",
+       "at": 9,
+       "gives": "SENT",
+       "note": "posted means sent, as with a letter"
+      },
+      {
+       "words": "in",
+       "at": 16,
+       "gives": "IN",
+       "note": "taken as written"
+      },
+      {
+       "words": "east",
+       "at": 19,
+       "gives": "E"
+      },
+      {
+       "words": "left",
+       "at": 33,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lookout is posted in the east, with someone left behind.",
+     "walkthrough": "'getting left behind' places L at the end.",
+     "definitionFit": "A soldier keeping guard and watch is a sentry, the person posted to keep watch."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "posted"
+    }
+   }
   },
   {
    "number": 28,
@@ -429,7 +1659,55 @@
     "text": "Losing head, went and hit catch",
     "enumeration": "6"
    },
-   "solution": "ENTRAP"
+   "solution": "ENTRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "catch",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Losing head",
+         "at": 0,
+         "note": "losing its head means a word loses its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "went",
+         "at": 13
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      },
+      {
+       "words": "hit",
+       "at": 22,
+       "gives": "RAP",
+       "note": "a rap is a sharp hit or knock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone got cross, went off and hit a catch.",
+     "walkthrough": "'Losing head' removes W from WENT to leave ENT.",
+     "definitionFit": "To trap or snare someone, especially by trickery, is to catch them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "catch"
+    }
+   }
   }
  ]
 }
