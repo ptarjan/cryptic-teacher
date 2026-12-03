@@ -1943,7 +1943,8 @@
      "indicators": [
       {
        "text": "worried",
-       "note": "a worried mind is disturbed, so the letters are thrown into disorder"
+       "at": 25,
+       "note": "worried means disturbed, so the letters are moved about"
       }
      ],
      "parts": [
@@ -1952,24 +1953,28 @@
        "indicators": [
         {
          "text": "lacking",
-         "note": "lacking means without, so one letter is dropped"
-        },
-        {
-         "text": "bit of",
-         "note": "a bit of the word is just its opening letter, the one removed"
+         "at": 41,
+         "note": "lacking means being without, so something is taken away"
         }
        ],
        "parts": [
         {
          "words": "monarch",
-         "note": "taken as written"
+         "at": 33
         },
         {
          "op": "first",
+         "indicators": [
+          {
+           "text": "bit of",
+           "at": 49,
+           "note": "a bit of a word is a small part of it, here its opening letter"
+          }
+         ],
          "parts": [
           {
            "words": "muscle",
-           "note": "its first letter"
+           "at": 56
           }
          ]
         }
@@ -1978,13 +1983,14 @@
      ]
     },
     "explanation": {
-     "surface": "A fretful king lacking strength looks for someone to keep him safe.",
-     "definitionFit": "An anchor holds a vessel fast, and figuratively it is a source of stability and safety."
+     "surface": "A bodyguard serves an anxious king who is not very strong.",
+     "walkthrough": "'bit of' gives M, 'lacking' removes it from MONARCH, and 'worried' rearranges the ONARCH that is left.",
+     "definitionFit": "A heavy device that holds a ship in place, or anything that gives stability."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "misdirectedWord": "muscle"
+     "aptDefinition": false,
+     "misdirectedWord": "worried"
     }
    }
   }

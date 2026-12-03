@@ -1182,54 +1182,49 @@
        "indicators": [
         {
          "text": "badly",
-         "note": "something done badly is botched, so the letters come out in a muddled order"
+         "at": 19,
+         "note": "badly means in a poor way, so the letters are put in the wrong order"
         }
        ],
        "parts": [
         {
-         "op": "deletion",
-         "indicators": [
-          {
-           "text": "non-digital",
-           "note": "non-digital means with no digits, and the figures one and zero look like two of the letters, which go"
-          }
-         ],
-         "parts": [
-          {
-           "words": "hit",
-           "note": "taken as written"
-          },
-          {
-           "gives": "I"
-          }
-         ]
+         "words": "hit",
+         "at": 25
         }
        ]
       },
       {
-       "op": "anagram",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "non-digital",
+         "at": 29,
+         "note": "non-digital means without digits, so letters that look like binary digits are dropped"
+        }
+       ],
        "parts": [
         {
-         "op": "deletion",
-         "parts": [
-          {
-           "words": "phones",
-           "gives": "MOBILES",
-           "note": "mobiles are cell phones"
-          },
-          {
-           "gives": "O"
-          }
-         ]
+         "words": "phones",
+         "at": 41,
+         "gives": "MOBILES",
+         "note": "British word for cellphones"
+        },
+        {
+         "gives": "O",
+         "note": "looks like the digit nought"
+        },
+        {
+         "gives": "I",
+         "note": "looks like the digit one"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Old landline phones need protection from being knocked about.",
-     "walkthrough": "The I and O of MOBILES look like the digits 1 and 0, so they leave. 'Digital' in the definition means of the fingers.",
-     "definitionFit": "A thimble is a cap worn on the fingertip while sewing to shield it from the needle; digits are fingers."
+     "surface": "Computer security measures have hurt old-fashioned telephones.",
+     "walkthrough": "'badly' turns HIT into THI. 'non-digital' strips the binary digits O and I from MOBILES, leaving MBLES. The digits being protected are fingers.",
+     "definitionFit": "Small caps worn when sewing to protect a finger, and fingers are digits."
     },
     "features": {
      "answerInScene": false,
