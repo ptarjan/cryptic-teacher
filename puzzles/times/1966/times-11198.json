@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,7 +43,32 @@
      }
     ]
    },
-   "solution": "SUGARANDSPICE"
+   "solution": "SUGARANDSPICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Juvenile make-up, Miss",
+      "at": 0,
+      "meaning": "the nursery rhyme says little girls are made of these things and all things nice"
+     },
+     {
+      "text": "That'll be in the grocery department",
+      "at": 25,
+      "meaning": "a sweetener and seasonings are goods sold by a grocer"
+     }
+    ],
+    "explanation": {
+     "surface": "A girl's cosmetics are apparently to be found among the groceries.",
+     "walkthrough": "'Make-up' is not cosmetics but what a little girl is made of, in the nursery rhyme 'What are little girls made of?'",
+     "definitionFit": "The rhyme lists a girl's ingredients as sweet and spicy foods, which a grocer would also stock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "make-up"
+    }
+   }
   },
   {
    "number": 1,
@@ -60,7 +88,43 @@
      }
     ]
    },
-   "solution": "SINISTERSTREET"
+   "solution": "SINISTERSTREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reading",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "left",
+       "at": 15,
+       "gives": "SINISTER",
+       "note": "sinister is the heraldic and Latin word for left"
+      },
+      {
+       "words": "the way",
+       "at": 28,
+       "gives": "STREET",
+       "note": "a street is a way or road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Directions for the town of Reading, telling a driver to turn left.",
+     "walkthrough": "Reading is not the English town but something to read: a novel by Compton Mackenzie, which 'from Compton' points to.",
+     "definitionFit": "The answer is the title of a well-known novel by Compton Mackenzie, so it is reading matter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Reading"
+    }
+   }
   },
   {
    "number": 2,
@@ -74,7 +138,33 @@
     "text": "Fluellen's '\" dear friend\" the Captain",
     "enumeration": "5"
    },
-   "solution": "GOWER"
+   "solution": "GOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fluellen's '\" dear friend\" the Captain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fluellen's '\" dear friend\" the Captain",
+       "at": 0,
+       "note": "in Shakespeare's Henry V the Welsh officer Fluellen addresses a fellow English captain as his dear friend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quotation from Shakespeare naming a soldier's friend.",
+     "definitionFit": "In Henry V Fluellen's companion is an English captain who bears this surname."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -94,7 +184,30 @@
      }
     ]
    },
-   "solution": "REALESTATE"
+   "solution": "REALESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a castle in Spain",
+      "at": 0,
+      "meaning": "a castle in Spain is a daydream, an imaginary property; this kind of property is solid and actual"
+     },
+     {
+      "text": "Could be all that's yours in its money",
+      "at": 24,
+      "meaning": "land and buildings may be the whole of someone's wealth, valued in money"
+     }
+    ],
+    "explanation": {
+     "surface": "Musings on dream homes abroad versus what one actually owns.",
+     "definitionFit": "Property in land and buildings is tangible, unlike a fanciful castle in the air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spain"
+    }
+   }
   },
   {
    "number": 4,
@@ -108,7 +221,64 @@
     "text": "Hun, tailed in New York, appears smartly",
     "enumeration": "7"
    },
-   "solution": "NATTILY"
+   "solution": "NATTILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "smartly",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New York",
+       "at": 15,
+       "gives": "NY"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "tailed",
+         "at": 5,
+         "note": "to tail something is to cut off its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hun",
+         "at": 0,
+         "gives": "ATTILA",
+         "note": "Attila was the famous king of the Huns"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Hun is shadowed through New York and turns up well dressed.",
+     "walkthrough": "'tailed' looks like being followed by a detective; it removes the final A of ATTILA to leave ATTIL, which goes inside NY.",
+     "definitionFit": "Natty means neat and smart, so the adverb means in a smart, dapper way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tailed"
+    }
+   }
   },
   {
    "number": 5,
@@ -122,7 +292,41 @@
     "text": "Munitions bill, and varnish",
     "enumeration": "7"
    },
-   "solution": "SHELLAC"
+   "solution": "SHELLAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "varnish",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Munitions",
+       "at": 0,
+       "gives": "SHELL",
+       "note": "a shell is an item of munitions"
+      },
+      {
+       "words": "bill",
+       "at": 10,
+       "gives": "AC",
+       "note": "AC, account, is a bill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invoice for ammunition, with varnish added to the order.",
+     "definitionFit": "Shellac is a resin dissolved in alcohol and used as a varnish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bill"
+    }
+   }
   },
   {
    "number": 6,
@@ -136,7 +340,41 @@
     "text": "A rain check shows how much has fallen",
     "enumeration": "4"
    },
-   "solution": "INCH"
+   "solution": "INCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how much has fallen",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "shows",
+       "at": 13,
+       "note": "to show is to display, so letters within the words are on display"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rain check",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rain gauge reading tells you the rainfall.",
+     "walkthrough": "'shows' displays the letters inside 'rain check'; the definition refers to rainfall measured in this unit.",
+     "definitionFit": "Rainfall is measured as a depth, in imperial units of length such as this one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "check"
+    }
+   }
   },
   {
    "number": 7,
@@ -156,7 +394,30 @@
      }
     ]
    },
-   "solution": "EYEOPENER"
+   "solution": "EYEOPENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An alarm clock",
+      "at": 0,
+      "meaning": "a waking device makes the sleeper open their eyes"
+     },
+     {
+      "text": "surprise",
+      "at": 25,
+      "meaning": "a revelation that startles"
+     }
+    ],
+    "explanation": {
+     "surface": "Being woken by the alarm comes as a shock.",
+     "definitionFit": "Literally something that makes you look; figuratively a startling revelation."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,7 +437,36 @@
      }
     ]
    },
-   "solution": "AMERICANPILLAR"
+   "solution": "AMERICANPILLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "U.S. column in the pink and up to scratch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "U.S. column in the pink and up to scratch",
+       "at": 0,
+       "note": "read literally a transatlantic post in good health; really a pink climbing plant with thorns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A healthy, well-kept monument in the United States.",
+     "walkthrough": "The answer is a pink climbing rose: 'in the pink' gives its colour and 'up to scratch' its thorns as it climbs.",
+     "definitionFit": "A popular rambling rose variety with pink flowers, whose name reads as a transatlantic column."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "column"
+    }
+   }
   },
   {
    "number": 9,
@@ -190,7 +480,50 @@
     "text": "City of Sir John's rejuvenation ?",
     "enumeration": "9"
    },
-   "solution": "NEWCASTLE"
+   "solution": "NEWCASTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "rejuvenation",
+       "at": 19,
+       "note": "rejuvenation makes something young again, so aged becomes fresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sir John's",
+       "at": 8,
+       "gives": "OLDCASTLE",
+       "note": "Sir John Oldcastle was the Lollard knight on whom Shakespeare first based Falstaff"
+      },
+      {
+       "gives": "OLD"
+      },
+      {
+       "gives": "NEW"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asking which city made an elderly knight young again.",
+     "walkthrough": "'rejuvenation' swaps OLD for NEW in OLDCASTLE.",
+     "definitionFit": "A city in north-east England on the Tyne."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rejuvenation"
+    }
+   }
   },
   {
    "number": 10,
@@ -204,7 +537,32 @@
     "text": "The best thing in a daily bottleneck",
     "enumeration": "5"
    },
-   "solution": "CREAM"
+   "solution": "CREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The best thing",
+      "at": 0,
+      "meaning": "the finest part of anything"
+     },
+     {
+      "text": "in a daily bottleneck",
+      "at": 15,
+      "meaning": "the top of the milk delivered daily, which rises into the neck of the bottle"
+     }
+    ],
+    "explanation": {
+     "surface": "Something good found in an everyday traffic jam.",
+     "walkthrough": "'bottleneck' suggests a traffic jam; it is the neck of the daily milk bottle.",
+     "definitionFit": "The richest part of milk rises to the top, so the word also means the elite or finest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bottleneck"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +576,36 @@
     "text": "He needs to show a further example of industry to get his stripes",
     "enumeration": "5"
    },
-   "solution": "SERGE"
+   "solution": "SERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He needs to show a further example of industry to get his stripes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He needs to show a further example of industry to get his stripes",
+       "at": 0,
+       "note": "add an insect famed for its industry to the fabric and the result is a soldier with three stripes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier must work harder to earn promotion.",
+     "walkthrough": "The ant is the proverbial example of industry; this fabric plus ANT makes SERGEANT, who wears stripes.",
+     "definitionFit": "This durable twill fabric becomes the stripe-wearing rank once an ant is added."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "industry"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +619,34 @@
     "text": "Unlike the Crusader's wife in a children's charade",
     "enumeration": "4"
    },
-   "solution": "IDLE"
+   "solution": "IDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlike the Crusader's wife in a children's charade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unlike the Crusader's wife in a children's charade",
+       "at": 0,
+       "note": "the wife left at home was kept busy; the opposite word is a lazy one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medieval lady featured in a party game.",
+     "definitionFit": "Lazy and inactive, the opposite of busy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "charade"
+    }
+   }
   },
   {
    "number": 13,
@@ -246,7 +660,30 @@
     "text": "Sort of row (with fists?) that can make the feathers fly!",
     "enumeration": "4"
    },
-   "solution": "SPAR"
+   "solution": "SPAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of row (with fists?)",
+      "at": 0,
+      "meaning": "boxers practise by fighting a practice bout"
+     },
+     {
+      "text": "that can make the feathers fly",
+      "at": 26,
+      "meaning": "fighting cocks fight in a ruffle of feathers"
+     }
+    ],
+    "explanation": {
+     "surface": "A fist fight that sends feathers everywhere.",
+     "definitionFit": "To box lightly, or of gamecocks to fight with spurs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 14,
@@ -260,7 +697,36 @@
     "text": "Women get put upon by her till they have fits",
     "enumeration": "10"
    },
-   "solution": "DRESSMAKER"
+   "solution": "DRESSMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Women get put upon by her till they have fits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Women get put upon by her till they have fits",
+       "at": 0,
+       "note": "read as bullying; really clothes are tried on customers until they hang properly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tyrant who torments women into hysterics.",
+     "walkthrough": "'put upon' is fitted with garments, and 'fits' is a good fit, not hysteria.",
+     "definitionFit": "A seamstress makes clothes and fits them on her clients."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fits"
+    }
+   }
   },
   {
    "number": 15,
@@ -274,7 +740,33 @@
     "text": "Put yourself in my shoes, that's it",
     "enumeration": "7"
    },
-   "solution": "EMPATHY"
+   "solution": "EMPATHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put yourself in my shoes, that's it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put yourself in my shoes, that's it",
+       "at": 0,
+       "note": "imagining oneself in another person's place is the essence of this feeling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plea to see things from the speaker's point of view.",
+     "definitionFit": "The ability to share and understand another's feelings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -288,7 +780,41 @@
     "text": "Cutting off the rind beforehand in readiness ?",
     "enumeration": "9"
    },
-   "solution": "PREPARING"
+   "solution": "PREPARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in readiness",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "beforehand",
+       "at": 21,
+       "gives": "PRE",
+       "note": "pre- means before"
+      },
+      {
+       "words": "Cutting off the rind",
+       "at": 0,
+       "gives": "PARING",
+       "note": "paring is trimming the peel from fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Peeling fruit ahead of time to be ready.",
+     "walkthrough": "The charade is in answer order, the second piece first in the clue.",
+     "definitionFit": "Getting ready, making something ready in advance."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -302,7 +828,30 @@
     "text": "No end of a bad thing",
     "enumeration": "7"
    },
-   "solution": "CHRONIC"
+   "solution": "CHRONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No end",
+      "at": 0,
+      "meaning": "lasting without end, long-continuing"
+     },
+     {
+      "text": "a bad thing",
+      "at": 10,
+      "meaning": "in British slang the word means very bad or awful"
+     }
+    ],
+    "explanation": {
+     "surface": "A bad situation that never stops.",
+     "definitionFit": "It means long-lasting, as of an illness, and is also colloquially awful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 18,
@@ -316,7 +865,35 @@
     "text": "Got wind of something",
     "enumeration": "7"
    },
-   "solution": "SCENTED"
+   "solution": "SCENTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got wind of something",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Got wind of something",
+       "at": 0,
+       "note": "learned of a thing, or literally smelled it on the breeze"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has heard a rumour.",
+     "definitionFit": "To smell or sniff out, and so to detect or suspect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +907,36 @@
     "text": "Will has designs on this person ?",
     "enumeration": "7"
    },
-   "solution": "DEVISEE"
+   "solution": "DEVISEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will has designs on this person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Will has designs on this person",
+       "at": 0,
+       "note": "read as a man scheming; really a testament devises property to someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Will is plotting against someone.",
+     "walkthrough": "'Will' is a testament, not a man, and to devise is to leave land by will.",
+     "definitionFit": "The legal term for one to whom real property is left by will."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Will"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +956,35 @@
      }
     ]
    },
-   "solution": "ALSORAN"
+   "solution": "ALSORAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is no place for a horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is no place for a horse",
+       "at": 0,
+       "note": "a racehorse that finishes outside the first three places"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Exclaiming that somewhere is unsuitable for horses.",
+     "definitionFit": "A loser in a race, unplaced, and so any unsuccessful contender."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +1004,46 @@
      }
     ]
    },
-   "solution": "AIRCREW"
+   "solution": "AIRCREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even a turbo-jet carries this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "much of",
+       "at": 30,
+       "note": "most of, so a letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a prop",
+       "at": 38,
+       "gives": "AIRSCREW",
+       "note": "an airscrew is an aircraft propeller"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even a jet aircraft carries part of a propeller.",
+     "walkthrough": "'much of' removes the S, leaving all but one letter. A jet has no propeller but still carries flight staff.",
+     "definitionFit": "The flight staff carried on any aircraft."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "prop"
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1057,47 @@
     "text": "A lot of pages that are largely boring",
     "enumeration": "4"
    },
-   "solution": "REAM"
+   "solution": "REAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lot of pages",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "largely",
+       "at": 24,
+       "note": "for the most part, so the word is shortened"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boring",
+       "at": 32,
+       "gives": "REAMING",
+       "note": "reaming is boring out or enlarging a hole"
+      },
+      {
+       "gives": "ING"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many pages of dull writing.",
+     "walkthrough": "'boring' is drilling, not dull; 'largely' removes the ING ending.",
+     "definitionFit": "A quantity of paper, about five hundred sheets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boring"
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1111,31 @@
     "text": "No more cricket ?",
     "enumeration": "4"
    },
-   "solution": "OVER"
+   "solution": "OVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No more",
+      "at": 0,
+      "meaning": "finished, at an end"
+     },
+     {
+      "text": "cricket",
+      "at": 8,
+      "meaning": "in cricket a set of six balls bowled from one end"
+     }
+    ],
+    "explanation": {
+     "surface": "Asking whether cricket has finished.",
+     "walkthrough": "In cricket an over is a set of six deliveries by one bowler.",
+     "definitionFit": "It means finished, and in cricket names a set of six balls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cricket"
+    }
+   }
   },
   {
    "number": 23,
@@ -412,7 +1149,34 @@
     "text": "Where at last I am myself",
     "enumeration": "5"
    },
-   "solution": "MIAMI"
+   "solution": "MIAMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where at last I am myself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where at last I am myself",
+       "at": 0,
+       "note": "said slowly the place name sounds like 'my-am-I', a holidaymaker finding themselves at last"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finding their true self in a place.",
+     "definitionFit": "A Florida resort city, the place where the speaker is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,7 +1190,11 @@
     "text": "Simmering",
     "enumeration": "5"
    },
-   "solution": "ABOIL"
+   "solution": "ABOIL",
+   "annotationWithheld": {
+    "why": "printed as the one word 'Simmering (5)' (scan confirms); a bare definition with no wordplay or second reading to annotate",
+    "clue": "Simmering"
+   }
   },
   {
    "number": 25,
@@ -440,7 +1208,11 @@
     "text": "Prince who is energetic when among you French",
     "enumeration": "4"
    },
-   "solution": "IGOR"
+   "solution": "IGOR",
+   "annotationWithheld": {
+    "why": "'Prince who is energetic when among you French (4)' as printed (scan confirms); no parse found that builds IGOR from 'energetic' (GO) and 'you French'",
+    "clue": "Prince who is energetic when among you French"
+   }
   },
   {
    "number": 26,
@@ -454,7 +1226,41 @@
     "text": "\"Aunt Judy \" is in the east part of the house",
     "enumeration": "5"
    },
-   "solution": "EWING"
+   "solution": "EWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Aunt Judy \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "east",
+       "at": 23,
+       "gives": "E"
+      },
+      {
+       "words": "part of the house",
+       "at": 28,
+       "gives": "WING",
+       "note": "a wing is a section of a large house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aunt living in the eastern part of the house.",
+     "walkthrough": "Juliana Horatia Ewing wrote children's stories for Aunt Judy's Magazine, founded by her mother, and was known by that name.",
+     "definitionFit": "The Victorian children's writer associated with Aunt Judy's Magazine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Aunt"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1280,32 @@
      }
     ]
    },
-   "solution": "STRIKEOIL"
+   "solution": "STRIKEOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a boring thing to do",
+      "at": 0,
+      "meaning": "drilling a well hits petroleum"
+     },
+     {
+      "text": "how lucky!",
+      "at": 31,
+      "meaning": "to have sudden good fortune"
+     }
+    ],
+    "explanation": {
+     "surface": "A dull task that turns out fortunate.",
+     "walkthrough": "'boring' means drilling, not dull.",
+     "definitionFit": "Hitting petroleum when drilling, and so any sudden stroke of fortune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boring"
+    }
+   }
   },
   {
    "number": 28,
@@ -494,7 +1325,35 @@
      }
     ]
    },
-   "solution": "GARDENWARBLER"
+   "solution": "GARDENWARBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To Maud, a human bird perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To Maud, a human bird perhaps",
+       "at": 0,
+       "note": "a singer of the parlour song 'Come into the garden, Maud' is a person warbling it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man serenading a woman called Maud.",
+     "definitionFit": "A small songbird of Europe; a person singing the Tennyson setting also fits the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "human"
+    }
+   }
   }
  ]
 }
