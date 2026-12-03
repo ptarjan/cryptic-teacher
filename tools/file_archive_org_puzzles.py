@@ -22684,10 +22684,8 @@ def rekey_scans(ledger):
             fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             return 0
-        rows = scan_queue.jsonl_rows(ledger)
-        scan_queue.forget_parsed(ledger)  # a one-off pass: the cache would hold every row for good
-        moved = {}
-        for k, r in enumerate(rows):
+        def due(r):
+            """The scan key row `r` is re-keyed to, or None when it stays."""
             paper = paper_of(r.get("edition", ""))
             new = scan_key(paper)
             if r.get("scanKey") != new and r.get("scanKey") in current_keys(paper) \
@@ -22695,6 +22693,23 @@ def rekey_scans(ledger):
                     and not (paper is GALE and (inset_rescan(r) or lone_rescan(r) or gf_rescan(r) or gf_unread(r) or footer_rescan(r) or small_rescan(r))) \
                     and not failed_rescan(r) and not joined_rescan(r) and not winners_rescan(r) and not sunday_number_rescan(r) and not winners_number_rescan(r) and not telequick_rescan(r) and not tele_grid_due(r) and not tel_title_far_due(r) and not block_forties_due(r) and not telegraph_dated_rescan(r) and not guardian_set_rescan(r) and not ft_right_rescan(r) and not fix_reasons.rescans(r) and not suntel_bare_due(r) and not telegraph_host(r) \
                     and not indy_host(r) and not ft_host(r) and not ft_small_host(r) and not ft_title_host(r) and not ft_noisy_host(r) and not ios_title_rescan(r) and not tele_sol_stale(r) and not tele_head_stale(r) and not sunday_stale(r):
+                return new
+            return None
+        # Most starts re-key nothing: found a row at a time (scan_queue.each_row holds none), not by parsing
+        # the whole ledger into rows first. jsonl_rows of the two filer ledgers (115 MB + 92 MB of text) put
+        # ~750 MB of rows on the queue parent's heap at every start, beside its long-lived ledger folds:
+        # resident 445 MB -> 1199 MB in a replay, and the live parent then sat at ~970 MB until its
+        # re-exec (12-03). Only a ledger with a row to move is read whole, as before. CT_REKEY_STREAM=0:
+        # always whole.
+        if os.environ.get("CT_REKEY_STREAM", "1") not in ("", "0") \
+                and not any(due(r) is not None for r in scan_queue.each_row(ledger)):
+            return 0
+        rows = scan_queue.jsonl_rows(ledger)
+        scan_queue.forget_parsed(ledger)  # a one-off pass: the cache would hold every row for good
+        moved = {}
+        for k, r in enumerate(rows):
+            new = due(r)
+            if new is not None:
                 moved[k] = new
         if moved:
             tmp = ledger.with_suffix(".tmp")
@@ -23493,7 +23508,12 @@ def _standing(ledger):
     by scan_stands and brief(), which read its rows and change none."""
     # Kept between processes like plan()'s fold (same fold of the same lines, so the same kept file):
     # a fresh process (each unit, the plan child) would else parse the whole ~283 MB ledger first.
-    return dir_cache.appended(ledger, dict, _fold_standing, keep=_fold_keep(), shared=True)
+    # One acc with plan()'s fold (_planned_known): _fold_standing is _fold_known under another name, and
+    # dir_cache keys an acc by its fold, so a process that took both (the plan child, a unit that asks
+    # scan_stands and reads its ledger) held every row twice: +362 MB resident for filed.jsonl and
+    # filed-gale.jsonl on 12-03. Both are shared accs whose readers change none. CT_ONE_FOLD=0: one each.
+    fold = _fold_known if os.environ.get("CT_ONE_FOLD", "1") not in ("", "0") else _fold_standing
+    return dir_cache.appended(ledger, dict, fold, keep=_fold_keep(), shared=True)
 
 
 def scan_stands(paper, rel, cache=CACHE, rows=None, keys=None, host=False):
