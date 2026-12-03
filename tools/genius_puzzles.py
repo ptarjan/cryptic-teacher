@@ -1423,6 +1423,13 @@ def hold_jigsaw(number, pdf, date, url):
     return record, problems
 
 
+#: A preamble that lets an answer go in with more than one letter to a cell
+#: ("even if this means more than one letter per cell"), not one that only
+#: forbids it ("no more than one letter per cell").
+SHARED_CELLS = re.compile(r"(?<!no )(?<!not )\bmore than one letter (?:per|in (?:a|one|each|some)) (?:cell|square|light)",
+                          re.IGNORECASE)
+
+
 def promote_jigsaw(record, answers, grid=None):
     """(puzzle, problems): a held Genius jigsaw filed unsolved on the grid
     its PDF prints (`grid`, else read off the PDF again), each light given the
@@ -1437,7 +1444,8 @@ def promote_jigsaw(record, answers, grid=None):
     lights, given = record["clues"]["unplaced"], answers.get("unplaced") or []
     if len(given) != len(lights):
         return None, [f"{len(given)} answers for {len(lights)} jigsaw clues"]
-    placed, why = jigsaw_fit.fit_grid(given, grid)
+    shared_cells = bool(SHARED_CELLS.search(record.get("preamble") or ""))
+    placed, why = jigsaw_fit.fit_grid(given, grid, squeeze=shared_cells)
     if why:
         return None, [why]
     # An answer taking no light is entered off the grid (the preamble says
@@ -1472,7 +1480,7 @@ def promote_jigsaw(record, answers, grid=None):
     pdf = {"clues": clues, "grid": grid, "setter": record.get("setter"),
            "preamble": record.get("preamble"), "origin": "the Guardian's printable PDF"}
     puzzle, why = unsolved(number, pdf, datetime.date.fromisoformat(record["date"]),
-                           record["source"]["url"], withheld=withheld)
+                           record["source"]["url"], withheld=withheld, loose=shared_cells)
     if why:
         return None, [f"{why[0]}: {why[1]}"]
     puzzle["cluesUnplaced"] = True

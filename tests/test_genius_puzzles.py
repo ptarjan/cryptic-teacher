@@ -275,6 +275,14 @@ emit("linked-unclued", [c[0] for c in lc], lp)
 import jigsaw_fit
 lplace, lwhy = jigsaw_fit.fit_grid(["ABCDEFGHIJ", "XYZWV", "BQF"], ["....#.....", "#.########", "......####"])
 emit("fit-grid-linked", lwhy, sorted((p[0], p[1], p[2]) for p in lplace or []))
+# A preamble letting several letters share a cell (No 245) lets a 5-letter
+# answer fill a 4-cell light, its cells showing the first letter of the pair;
+# without that preamble the lengths must match.
+sgrid = ["....", "####", "...#"]
+emit("fit-grid-squeeze", jigsaw_fit.fit_grid(["ABCDE", "WXY"], sgrid)[1],
+     [p[:3] for p in jigsaw_fit.fit_grid(["ABCDE", "WXY"], sgrid, squeeze=True)[0]],
+     bool(G.SHARED_CELLS.search("fitted in where they will go, even if this means more than one letter per cell")),
+     bool(G.SHARED_CELLS.search("with no more than one letter per cell")))
 emit("jigsaw-builder", clues_only.builder({"cluesUnplaced": True, "series": "genius",
       "source": {"acquiredBy": "tools/genius_puzzles.py"}}) is not None, 280 in G.SCHEMA_GAP)
 # A grid read sound but a clue list not covering it light for light files
@@ -479,6 +487,9 @@ check('a count inside an instruction sentence is no clue; its light is a blank c
       "['Fish (4)', 'Unclued (10,9)', 'Jackie wisely eating fruit (5)'] One solution (10,9) is not clued but is hinted at by the puzzle as a whole.")
 check('a linked answer longer than any light fills two lights of the printed grid, leader first',
       get('fit-grid-linked'), "None [(0, 0, 'ABCD'), (0, 1, 'EFGHIJ'), (1, 0, 'XYZWV'), (2, 0, 'BQF')]")
+check('answers longer than their lights fit only where the preamble lets letters share a cell',
+      get('fit-grid-squeeze'),
+      "the answers fill no way of the printed grid's lights [(0, 0, 'ABCD'), (1, 0, 'WXY')] True False")
 check('a held Genius jigsaw has a builder (queued); 280 is out of SCHEMA_GAP',
       get('jigsaw-builder'), 'True False')
 check('an unclued light the preamble declares files with a blank clue, unsolved',

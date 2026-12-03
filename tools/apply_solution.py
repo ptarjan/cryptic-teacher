@@ -428,6 +428,9 @@ def promote_jigsaw(record, fill):
     puzzle, problems = clues_only.promote(record, answers)
     if problems:
         return None, None, problems
+    # Imported here: both import this module.
+    import genius_puzzles
+    import puzzle_integrity
     by_id = {}
     for eid, (n, letters) in puzzle.pop("_parts").items():
         value = given[n]
@@ -437,8 +440,22 @@ def promote_jigsaw(record, fill):
         elif whole.startswith(letters):
             by_id[eid] = ({**value, "answer": letters} if isinstance(value, dict)
                           else letters)
+        elif len(letters) < len(whole) and puzzle_integrity.ALTERATION_OPS["deletion"](whole, letters):
+            # Letters sharing a cell (jigsaw_fit.fit_grid squeeze): the light
+            # holds the answer with one letter of each pair dropped, the
+            # answer its alteration's `from`.
+            by_id[eid] = {**(value if isinstance(value, dict) else {}), "answer": letters, "from": whole}
         else:
             by_id[eid] = {"answer": letters}
+    for e in puzzle["entries"]:
+        v = by_id.get(entry_id(e))
+        frm = normalise(v["from"]) if isinstance(v, dict) and v.get("from") else None
+        if frm:
+            entered = normalise(v["answer"])
+            steps = genius_puzzles.steps_for(frm, entered, set(puzzle_integrity.ALTERATION_OPS))
+            if not steps:
+                return None, None, [f"{entry_id(e)}: no alteration turns {frm} into {entered}"]
+            e["alteration"] = {"from": frm, "steps": steps}
     return puzzle, by_id, []
 
 

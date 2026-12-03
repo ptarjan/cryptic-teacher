@@ -408,7 +408,33 @@ def _unplaceable(words, lights):
     return ("; " + "; ".join(out)) if out else ""
 
 
-def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES):
+#: Most cells of one light that may hold a pair of letters, where a preamble
+#: lets several letters share a cell (a cell holds a pair, never more).
+MAX_SQUEEZED = 3
+
+
+def squeezed(word, n):
+    """Every way `word` fills n cells with a pair of letters in some cells:
+    tuples of n tokens (a letter, or two), each way once."""
+    extra = len(word) - n
+    if extra < 0 or extra > min(n, MAX_SQUEEZED):
+        return []
+    out = []
+
+    def go(i, left, tokens):
+        if i == len(word):
+            if not left:
+                out.append(tuple(tokens))
+            return
+        go(i + 1, left, tokens + [word[i]])
+        if left and i + 1 < len(word):
+            go(i + 2, left - 1, tokens + [word[i:i + 2]])
+
+    go(0, extra, [])
+    return [t for t in out if len(t) == n]
+
+
+def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False):
     """(placements, None) when the answers fill the printed grid's lights one
     way only, else (None, why). Every light takes one answer, crossings
     agreeing, no answer twice; an answer may take no light (a preamble can
@@ -417,7 +443,15 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES):
     letters) and its continuation (the rest), each at least MIN_LIGHT long and
     both lights of the grid. `placements` lists (answer index, part, letters,
     x, y, direction) per light, in slots() order: part 0 for an answer in one
-    light or a linked answer's leader, 1 for its continuation."""
+    light or a linked answer's leader, 1 for its continuation.
+
+    `squeeze` (a preamble that lets "more than one letter" share a cell) lets
+    an answer longer than its light go in with a pair of letters in some of
+    the light's cells; the pair must be the same in a crossing light. Which
+    cell holds it only matters where another light crosses, so ways that
+    differ elsewhere are one. Such a light's placement reads as its cells
+    show it: the first letter of each pair. Strict by default: every answer is exactly as
+    long as its light."""
     words = ["".join(ch for ch in w.upper() if ch.isalpha()) for w in words]
     if not words or not all(words):
         return None, "an answer is missing"
@@ -425,29 +459,49 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES):
     longest = max((n for _, _, n, _ in lights), default=0)
     cells = [[(x + (d == "across") * i, y + (d == "down") * i) for i in range(n)]
              for x, y, n, d in lights]
+    count = {}
+    for cs in cells:
+        for c in cs:
+            count[c] = count.get(c, 0) + 1
     # A linked answer's half taken by one light waits here, for the other.
     letter, used, chosen, pending = {}, set(), [None] * len(lights), []
+    shown = [None] * len(lights)      # what each chosen light's cells show
     found, nodes = [], [0]
 
-    def fits(k, w):
-        return len(w) == len(cells[k]) and all(letter.get(c, ch) == ch for c, ch in zip(cells[k], w))
+    def tokens_for(k, w, loose):
+        """The ways w's letters fill light k's cells, as token tuples, ways
+        alike on every crossed cell kept once."""
+        n_k = len(cells[k])
+        if len(w) == n_k:
+            ways = [tuple(w)]
+        elif loose and squeeze:
+            ways = squeezed(w, n_k)
+        else:
+            return []
+        seen, out = set(), []
+        for t in ways:
+            if not all(letter.get(c, tok) == tok for c, tok in zip(cells[k], t)):
+                continue
+            key = tuple(tok for c, tok in zip(cells[k], t) if count[c] > 1)
+            if key not in seen:
+                seen.add(key)
+                out.append(t)
+        return out
 
     def ways_at(k):
-        """(answer index, part, letters, other half or None) for light k."""
+        """(answer index, part, letters, other half or None, tokens) for light k."""
         n_k = len(cells[k])
         out = []
         for n, w in enumerate(words):
             if n in used:
                 continue
-            if len(w) <= longest:
-                if fits(k, w):
-                    out.append((n, 0, w, None))
-            elif MIN_LIGHT <= n_k <= len(w) - MIN_LIGHT:
-                if fits(k, w[:n_k]):
-                    out.append((n, 0, w[:n_k], (n, 1, w[n_k:])))
-                if fits(k, w[len(w) - n_k:]):
-                    out.append((n, 1, w[len(w) - n_k:], (n, 0, w[:len(w) - n_k])))
-        out += [(n, part, w, None) for n, part, w in pending if fits(k, w)]
+            out += [(n, 0, w, None, t) for t in tokens_for(k, w, True)]
+            if len(w) > longest and MIN_LIGHT <= n_k <= len(w) - MIN_LIGHT:
+                out += [(n, 0, w[:n_k], (n, 1, w[n_k:]), t) for t in tokens_for(k, w[:n_k], False)]
+                out += [(n, 1, w[len(w) - n_k:], (n, 0, w[:len(w) - n_k]), t)
+                        for t in tokens_for(k, w[len(w) - n_k:], False)]
+        for n, part, w in pending:
+            out += [(n, part, w, None, t) for t in tokens_for(k, w, False)]
         return out
 
     def walk():
@@ -456,8 +510,8 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES):
             return
         open_ = [k for k in range(len(lights)) if chosen[k] is None]
         if not open_:
-            if not pending:
-                found.append(list(chosen))
+            if not pending and all(f[0] != chosen for f in found):
+                found.append((list(chosen), list(shown)))
             return
         if any(not any(len(cells[k]) == len(w) for k in open_) for _, _, w in pending):
             return
@@ -470,10 +524,10 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES):
                 return
         k, ways = best
         for way in ways:
-            n, part, w, other = way
-            set_ = [c for c, ch in zip(cells[k], w) if c not in letter]
-            for c, ch in zip(cells[k], w):
-                letter.setdefault(c, ch)
+            n, part, w, other, toks = way
+            set_ = [c for c in cells[k] if c not in letter]
+            for c, tok in zip(cells[k], toks):
+                letter.setdefault(c, tok)
             if (n, part, w) in pending:
                 pending.remove((n, part, w))
                 undo = lambda: pending.append((n, part, w))
@@ -483,6 +537,7 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES):
                     pending.append(other)
                 undo = lambda: (used.discard(n), other and pending.remove(other))
             chosen[k] = (n, part, w)
+            shown[k] = "".join(tok[0] for tok in toks)
             walk()
             chosen[k] = None
             undo()
@@ -496,7 +551,10 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES):
         return None, f"the search ran out of budget ({max_nodes} nodes)"
     if not found:
         return None, "the answers fill no way of the printed grid's lights" + _unplaceable(words, lights)
-    return [(n, part, w, x, y, d) for (n, part, w), (x, y, _, d) in zip(found[0], lights)], None
+    # A squeezed answer's cells show the first letter of each pair: the entry
+    # the grid holds, the answer itself being the entry's `from`.
+    return [(n, part, text, x, y, d)
+            for (n, part, _), text, (x, y, _, d) in zip(found[0][0], found[0][1], lights)], None
 
 
 def main(argv):
