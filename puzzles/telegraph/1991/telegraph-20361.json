@@ -94,33 +94,50 @@
     ],
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 21,
+       "note": "after says that one piece follows the others"
+      }
+     ],
      "parts": [
       {
        "words": "a",
-       "at": 27,
-       "gives": "A"
+       "at": 27
       },
       {
-       "words": "can-opener",
-       "at": 29,
-       "gives": "C",
-       "note": "the opener of the word can is its first letter"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opener",
+         "at": 33,
+         "note": "an opener comes first, so it points to the letter that starts a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can",
+         "at": 29
+        }
+       ]
       },
       {
        "words": "is",
        "at": 18,
-       "gives": "IS"
+       "note": "taken as written"
       }
      ]
     },
     "explanation": {
-     "surface": "Galatea's lover is reduced to wanting a tin opener.",
-     "walkthrough": "IS comes after A and C. In Greek myth Acis was the shepherd loved by the sea nymph Galatea.",
-     "definitionFit": "In Greek legend the shepherd Acis was loved by the nymph Galatea and killed by the jealous Cyclops Polyphemus."
+     "surface": "The man Galatea loves is looking for a kitchen gadget.",
+     "walkthrough": "'can-opener' splits in two: 'opener' picks C from 'can'. 'after' puts IS behind A and C.",
+     "definitionFit": "A mythological name: the Sicilian shepherd loved by the sea nymph and crushed by the Cyclops Polyphemus."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "can-opener"
     }
    }
   },
