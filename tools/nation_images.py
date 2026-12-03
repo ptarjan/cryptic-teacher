@@ -210,10 +210,21 @@ def misprints(grid, across, down, groups, recorded=()):
     return wrong if len(new) <= cap else None
 
 
-def printed_grid(page, across, down, groups, misprinted=None):
+def numbers_as(grid, across, down):
+    """Does `grid` number exactly as the clue list does, every light's number
+    and direction, whatever the printed counts and groups say of lengths? For
+    the pages whose counts are the themed answers', not the grid's
+    (fetch_nation.COUNTS_ARE_ANSWERS)."""
+    free = lambda lights: [[lg[0], None, *lg[2:]] for lg in lights]
+    return fits(grid, free(across), free(down), None)
+
+
+def printed_grid(page, across, down, groups, misprinted=None, counts_are_answers=False):
     """(grid, None) from the page's blank grid picture, or (None, why not).
     Given a list as `misprinted`, a picture that misprints() accepts is taken
-    too, the printed counts it overrules appended to the list."""
+    too, the printed counts it overrules appended to the list. With
+    `counts_are_answers` the picture is held to the numbering alone: its
+    lights' lengths are the grid's, and the counts stay as printed."""
     url = image_url(page, "grid")
     if url is None:
         return None, "the page prints no grid picture"
@@ -225,6 +236,11 @@ def printed_grid(page, across, down, groups, misprinted=None):
         grid = blocks(data, size)
         if grid is not None and fits(grid, across, down, groups):
             return grid, None
+    if counts_are_answers:
+        for size in fn.SIZES:
+            grid = blocks(data, size)
+            if grid is not None and numbers_as(grid, across, down):
+                return grid, None
     if misprinted is not None:
         number = fn.meta(page)["number"]
         recorded = {(int(k[1].split("-")[0]), k[1].split("-")[1])

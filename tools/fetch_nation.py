@@ -64,6 +64,19 @@ MAX_BLACK_RUN = 5
 PUZZLE_URL = re.compile(r"/article/[a-z0-9-]+/(?:[a-z-]*puzzle-(?:no-)?\d+(?:-\d)?|crossword-classic-\d+)/?$")
 
 
+# Pages whose printed counts belong to the themed answers, not to the grid's
+# lights (3406: nine lights print a count three more than their cells, "5,7"
+# over nine cells at 11-across, the solution's [ant]ELOPE and [n]ATION being
+# the answers less letters the grid never holds). Such a page is held to its
+# picture's numbering alone: each light takes the picture's length, the counts
+# stay as printed, and a count that does not add up to its light cuts no word
+# breaks. The solve enters the cells' letters and records the alteration.
+COUNTS_ARE_ANSWERS = {
+    "nation-3406": "the page's solution notes spell answers (CONSTELLATION, "
+                   "[ant]ELOPE, [n]ATION) longer than the 15x15 grid's lights",
+}
+
+
 def get(url):
     """The page as text; tools/http_fetch.py owns the UA, the gap between
     requests and the retries."""
@@ -750,7 +763,14 @@ def build(page, url, known=None, grid=None, origin="reconstructed"):
         # row, so the misprint is recorded and puzzle_integrity holds the
         # file to it; the light then takes the picture's length.
         misprinted = []
-        grid, _ = nation_images.printed_grid(page, across, down, groups, misprinted)
+        grid, _ = nation_images.printed_grid(page, across, down, groups, misprinted,
+                                             counts_are_answers=pid in COUNTS_ARE_ANSWERS)
+        if grid is not None and pid in COUNTS_ARE_ANSWERS:
+            import reconstruct_grid
+            cells = {(n, d): length for n, d, length in reconstruct_grid.lights_from_grid(grid)}
+            for d, ls in (("across", across), ("down", down)):
+                for lg in ls:
+                    lg[1] = cells[(lg[0], d)]
         origin = "published" if grid is not None else origin
         lights = {(lg[0], d): lg for d, ls in (("across", across), ("down", down)) for lg in ls}
         for n, d, _printed, cells in misprinted:
@@ -825,6 +845,9 @@ def build(page, url, known=None, grid=None, origin="reconstructed"):
         ids = groups.get(entry_id(e), [entry_id(e)])
         if ids[0] != entry_id(e):
             return None, f"{entry_id(e)} carries an enumeration but is a continuation"
+        if pid in COUNTS_ARE_ANSWERS and sum(enumeration.counts(e["enumeration"])) != sum(
+                by_id[g]["length"] for g in ids):
+            continue
         try:
             fmt = printed_count_wrong(pid, entry_id(e), e["enumeration"]) or e["enumeration"]
             seps.update(separators(ids, by_id, fmt))
