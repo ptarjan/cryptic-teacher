@@ -647,8 +647,9 @@ handle_failed_run() {
 # because a second process staging its own file mid-commit swallows it into ours.
 #
 # Launches are POOL_LAUNCH_GAP seconds apart, so the runs' setup and validators
-# do not all hit the CPU in the same second.
-POOL_LAUNCH_GAP_US=$(awk -v s="${POOL_LAUNCH_GAP:-5}" 'BEGIN{printf "%d", s * 1000000}')
+# do not all hit the CPU in the same second. 1s: at 5s, with ~4s of bag/paths work per
+# launch, a launch took ~9s and held in-flight at ~14 runs (12-03) at load 12 of 24 cores.
+POOL_LAUNCH_GAP_US=$(awk -v s="${POOL_LAUNCH_GAP:-1}" 'BEGIN{printf "%d", s * 1000000}')
 # A checkpoint (pool_checkpoint) logs the meters, judges failures, re-reads the
 # width and re-plans the queue. It runs this often, and at once after any failed
 # run, so a lockout stops the refilling within one run.
@@ -1261,6 +1262,10 @@ run_pool() {
     while [ "$stop" = 0 ] && [ ${#POOL_RUNS[@]} -lt "$wide" ] && [ "$at" -lt "${#queue[@]}" ]; do
       pool_launch "${queue[$at]}"
       at=$((at + 1))
+      # A run that has ended is committed between launches, not after the pool is full: at a
+      # width of 117 the fill took ~20 min with nothing committed, finished runs holding slots
+      # (12-03: 39 in flight, 14 running, no commit for 8 min).
+      [ -z "$(pool_finished)" ] || break
     done
     if [ ${#POOL_RUNS[@]} -gt 0 ]; then
       pool_reap
