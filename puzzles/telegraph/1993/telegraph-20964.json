@@ -1338,7 +1338,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Battle to get a gangleader on trial",
+    "text": "Battle to get a gang leader on trial",
     "enumeration": "9"
    },
    "solution": "AGINCOURT",
@@ -1355,31 +1355,41 @@
       {
        "words": "a",
        "at": 14,
-       "gives": "A"
+       "note": "taken as written"
       },
       {
-       "words": "gangleader",
-       "at": 16,
-       "gives": "G",
-       "note": "the leader of gang is its first letter, G"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 21,
+         "note": "a leader goes in front, so only the front letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gang",
+         "at": 16
+        }
+       ]
       },
       {
        "words": "on trial",
-       "at": 27,
+       "at": 28,
        "gives": "INCOURT",
-       "note": "someone on trial is in court"
+       "note": "someone on trial is in court, before a judge"
       }
      ]
     },
     "explanation": {
-     "surface": "A mob boss is brought before a judge.",
-     "walkthrough": "Agincourt is the 1415 battle where Henry V of England defeated the French.",
-     "definitionFit": "Agincourt is a famous 1415 English victory over the French in the Hundred Years' War."
+     "surface": "Prosecutors struggle to bring a crime boss to justice.",
+     "walkthrough": "'Leader' takes the G of 'gang'. 'Battle' looks like a struggle to prosecute, but it is a historic one.",
+     "definitionFit": "Henry V of England defeated the French there in 1415, a famous battle."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "trial"
+     "misdirectedWord": "Battle"
     }
    }
   }

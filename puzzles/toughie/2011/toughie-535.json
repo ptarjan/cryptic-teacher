@@ -940,40 +940,46 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
-      {
-       "text": "depleted",
-       "at": 29,
-       "note": "depleted means the energy is used up, so its letter is taken out"
-      },
       {
        "text": "after exertions",
        "at": 38,
-       "note": "after a lot of effort the letters are worked into a new order"
+       "note": "after exertions suggests being worked hard and left in disarray, so the letters are rearranged"
       }
      ],
      "parts": [
       {
-       "words": "seems green",
-       "at": 7
-      },
-      {
-       "words": "energies",
-       "at": 20,
-       "gives": "E",
-       "note": "E is the physics symbol for energy"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "energies depleted",
+         "at": 20,
+         "note": "E is the physics symbol for energy, and a depleted supply has lost some, so one goes missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seems green",
+         "at": 7,
+         "note": "taken as written"
+        },
+        {
+         "gives": "E",
+         "note": "E is the symbol for energy"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A runner looks pale and drained after hard training.",
-     "walkthrough": "SEEMS GREEN has one E too many: 'energies depleted' removes it and 'after exertions' rearranges the rest.",
-     "definitionFit": "A runner in the old sense carries messages from place to place."
+     "surface": "An athlete looks ill, worn out after a hard race.",
+     "walkthrough": "'Energies depleted' removes one E from SEEMS GREEN, and 'after exertions' rearranges the nine letters left.",
+     "definitionFit": "A runner is someone who carries notes or errands between people, a courier."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
+     "answerInScene": false,
+     "aptDefinition": false,
      "misdirectedWord": "Runner"
     }
    }

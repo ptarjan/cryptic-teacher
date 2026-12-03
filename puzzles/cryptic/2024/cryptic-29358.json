@@ -1240,7 +1240,8 @@
      "indicators": [
       {
        "text": "to chase",
-       "note": "what chases comes behind, so the legal word follows the officer"
+       "at": 6,
+       "note": "to chase is to follow, so this piece comes after the rest"
       }
      ],
      "parts": [
@@ -1249,25 +1250,30 @@
        "indicators": [
         {
          "text": "capturing",
-         "note": "to capture is to hold within, so the officer's word surrounds the next piece"
-        },
-        {
-         "text": "chief",
-         "note": "the chief of a word is its head, so only its first letter goes inside"
+         "at": 30,
+         "note": "capturing means taking something inside, so one piece holds another"
         }
        ],
        "parts": [
         {
          "words": "police officer",
+         "at": 15,
          "gives": "COP",
-         "note": "a cop is a police officer"
+         "note": "cop is an informal word for a police officer"
         },
         {
          "op": "first",
+         "indicators": [
+          {
+           "text": "chief",
+           "at": 46,
+           "note": "a chief is the head, so only the leading letter is wanted"
+          }
+         ],
          "parts": [
           {
            "words": "mafia",
-           "note": "the first letter of mafia"
+           "at": 40
           }
          ]
         }
@@ -1275,20 +1281,21 @@
       },
       {
        "words": "Legal",
+       "at": 0,
        "gives": "LICIT",
-       "note": "licit means lawful"
+       "note": "licit means allowed by law, the opposite of illicit"
       }
      ]
     },
     "explanation": {
-     "surface": "A lawful pursuit of a policeman who has caught a mob boss involved in crime.",
-     "walkthrough": "'Legal' comes first in the clue but its piece goes last, because it chases the officer.",
-     "definitionFit": "Complicit describes someone who shares in guilt for a wrong, so involved in wrongdoing."
+     "surface": "Lawyers pursue a police officer who arrested a crime boss.",
+     "walkthrough": "'Chief' takes the M of 'mafia', 'capturing' puts it inside the police officer, and 'to chase' sends the word for 'legal' to the end.",
+     "definitionFit": "Someone who shares in a crime or plot, as an accomplice does."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Legal"
+     "misdirectedWord": "chief"
     }
    }
   },
