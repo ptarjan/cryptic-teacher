@@ -17074,6 +17074,21 @@ def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     return more, more_puzzle
 
 
+def vlm_carried(v):
+    """COLUMN_GLUE: whether verdict `v` is a read no scan reader's own list parsed in ("unparsed" names every RapidOCR
+    reader it read, and the reading filed names the VLM): a window cut across the print's columns (a clue block of four
+    columns read as two, its crop's lines running straight across them) gives every reader's lines joined across the
+    gutters, which none parses, while the VLM, shown each double-width column, read the rows of both side by side and
+    the readings joined a continuation line of one column to another's clue (times-2844's 1a took 18a's words, 9a and
+    22a swapped "resolute"), a list that counts and fits the grid. Such a read is not settled while another window of the
+    page can be read, and loses a tie in score to one a reader parsed (times-2844: the "halves"/"quarters" window)."""
+    if not isinstance(v, dict):
+        return False
+    unparsed, readings = v.get("unparsed") or {}, v.get("readings") or ()
+    return "vlm" in readings and len(unparsed) >= 2 and all(k in unparsed for k in readings if k != "vlm") \
+        and not v.get("refused")
+
+
 def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     """read_page's windows read and the best chosen: `vlm_for` False asks the VLM nothing; None
     asks it every column; a list of lights, the columns holding them.
@@ -17096,7 +17111,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         # HANG_BLANK: so has a page with a light blank whose cached window shows numbers cut off its first column (the default
         # read only; the windows after it are judged as before, so one measured hang costs one more window read).
         return crop_window.poor(v, image_ok=vlm_for is not False) or quarter_plain_short(v, d) or first_clue_cut(v, d) \
-            or indy_blank_clue(v, d) or (hang and hang_blank(v, d, hit))
+            or indy_blank_clue(v, d) or (hang and hang_blank(v, d, hit)) or vlm_carried(v)
     # A window that left an ask for the VLM's drainer (vlm_reader.unanswered) is judged by
     # blanks that are only unanswered: another window is not read (each costs a full page of
     # asks, spooled in this same pass), and the read, deferred, runs again once the drainer has
@@ -17155,7 +17170,8 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
             continue
         # Every light filled, none blank: no other window can score higher
         # (a tie keeps the earlier), so the VLM is not shown more of them.
-        if vlm_for is not False and best[2] is not None and best[0] == (1, best[1].get("lights") or -1):
+        if vlm_for is not False and best[2] is not None and best[0] == (1, best[1].get("lights") or -1) \
+                and not vlm_carried(best[1]):
             break
         # The VLM is not asked again for a clue the best window so far already has
         # (lend_laid): another window is read for the clues that one is still missing.
@@ -17176,7 +17192,8 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
                 alts.insert(i + 1, ("lead", wider))
         if vlm_for is False and not (v.get("agreed") or 0) and d is not None and paper_of(d).key == "ft":
             gone.append(alt)
-        if crop_window.score(v, p) > best[0]:
+        # COLUMN_GLUE: a tie in score goes to the window a scan reader's own list parsed in (vlm_carried).
+        if (crop_window.score(v, p), not vlm_carried(v)) > (best[0], not vlm_carried(best[1])):
             best, bestalt = (crop_window.score(v, p), v, p), alt
         if not weak(v, False):
             settled = alt
@@ -36064,8 +36081,11 @@ def keep_held_clues(puzzle, old):
         # to "Cambridge Park, E 11 01-989"), is the reread's slip: the held clue
         # stands (tools/audit_updates.py's g:enum-structure and f:rewrite). A lone
         # count read off the print ("5,2" to "7") is the print's: it is taken.
+        # COLUMN_GLUE_DROPPED: a held clue the file's other clues' lines were glued into is no clue to keep.
+        glue = glue_dropped(held["text"], now.get("text"), [(x.get("clue") or {}).get("text") for x in puzzle["entries"] + old["entries"]
+                                                             if x is not e and x is not h], now.get("asPrinted") or ())
         slipped = count_slipped(held, now, h.get("solution") or e.get("solution")) \
-            or rewritten(held["text"], now.get("text"))
+            or (rewritten(held["text"], now.get("text")) and not glue)
         # A reread that reads no count where the held clue has one never drops it (4642's "9", 10-24): that is
         # no change of the print's count, so the words are gated as any held clue's are.
         dropped = bool(held.get("enumeration")) and not now.get("enumeration")
@@ -36075,7 +36095,8 @@ def keep_held_clues(puzzle, old):
         if not slipped and (now.get("text") or "").strip() \
                 and (corrects(held["text"], now["text"], now.get("asPrinted") or ())
                      or ft_cut_restored(publisher, held["text"], now["text"], now.get("asPrinted") or ())
-                     or ft_fragments_mended(publisher, held["text"], now["text"], now.get("asPrinted") or ())):
+                     or ft_fragments_mended(publisher, held["text"], now["text"], now.get("asPrinted") or ())
+                     or glue):
             if dropped:
                 e["clue"] = held_count(now, held)
                 kept.append(lid)
@@ -36281,6 +36302,45 @@ def rewritten(was, now):
     another clue's or the page's text on the light ("Bill's relations" to
     "Virtue"). Neither blank."""
     return bool((was or "").strip() and (now or "").strip()) and clue_text.likeness(was, now) < REWRITE_LIKENESS
+
+
+#: COLUMN_GLUE_DROPPED: a held clue that took a neighbouring column's lines in (times-2844, Gale Times 1939-04-01: 1a
+#: "Messengers take a don't seem to get letter to Miss much fun out of Lamb's father in cards", the VLM's reading of
+#: a double-width crop joining the rows of two columns) is taken back by the reread's clean clue when what the
+#: reread lacks is a run of two or more of the held words that another clue of the file has, word for word, in a
+#: row (18a "Messengers take a letter to Miss Lamb's father in Latin"), and what it gains is at most COLUMN_GLUE_GAIN
+#: dictionary words. rewritten()'s likeness gate does not hold such a clue: the glue is much of its words.
+COLUMN_GLUE_GAIN = 3
+
+
+def glue_dropped(was, now, others, printed=()):
+    """Whether the clue `now` is the held clue `was` with the lines of other clues taken out (COLUMN_GLUE_DROPPED):
+    `others` are the file's other clues' texts; every run of held tokens `now` lacks lies in one of them in a row
+    (or is a fragment, a non-word, that a gained word completes), one such run being two tokens or more; `now` is
+    clean (not suspect, bled, stray, nor a punctuation fault)."""
+    import difflib
+    if not (was or "").strip() or not (now or "").strip() or now == was:
+        return False
+    if ocr_clues.suspect(now, printed=printed) or ocr_clues.bled(now, printed) or ocr_clues.stray(now) \
+            or punctuation.faults(now):
+        return False
+    old = [m.group().lower() for m in CLUE_TOKEN.finditer(was)]
+    new = [m.group().lower() for m in CLUE_TOKEN.finditer(now)]
+    rows = [[m.group().lower() for m in CLUE_TOKEN.finditer(t or "")] for t in others]
+
+    def inside(run):
+        return any(r[k:k + len(run)] == run for r in rows for k in range(len(r) - len(run) + 1))
+    gained, long_run = 0, False
+    for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
+        if op == "equal":
+            continue
+        gone, came = old[i0:i1], new[j0:j1]
+        gained += len(came)
+        # A fragment a gained word completes ("frater" for "fraternize"), or a run the file's other clues have.
+        if gone and not inside(gone) and not (came and all(any(c.startswith(g) or c.endswith(g) for c in came) for g in gone)):
+            return False
+        long_run = long_run or inside(gone) and (len(gone) >= 2 or len(gone) == 1 and len(gone[0]) >= 5)
+    return long_run and gained <= COLUMN_GLUE_GAIN
 
 
 def grid_count_over(held, now):
