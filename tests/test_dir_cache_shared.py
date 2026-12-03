@@ -1,11 +1,10 @@
 import os
-import sys
 import tempfile
 import threading
 import unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
-import dir_cache  # noqa: E402
+import _path  # puts tools/ on sys.path
+import dir_cache
 
 
 def fold(acc, line):
