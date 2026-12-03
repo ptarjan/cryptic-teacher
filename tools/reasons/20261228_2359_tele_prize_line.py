@@ -18,7 +18,7 @@ title it off the cached reads: scanned again, then read, before the cutoff."""
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page with no title found, the Saturday prize's competition line and its date titling it since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-03T12:07:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def rescan(row):
