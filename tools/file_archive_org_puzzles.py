@@ -25851,7 +25851,7 @@ def tele_head_top(d, img, hit, found, gbox, loose=False):
         return None
     if loose and not early:
         return None
-    over = tele_early_heading(d, img, hit, found, loose) if early else telegraph_over_title(d, img, hit, found, TELE_HEAD_YEARS)
+    over = tele_early_heading(d, img, hit, found, loose, gbox) if early else telegraph_over_title(d, img, hit, found, TELE_HEAD_YEARS)
     if over is None:
         return None
     k, gw = img.width / SCAN_WIDTH, gbox[2] - gbox[0]
@@ -25884,7 +25884,7 @@ TELE_EARLY_REACH, TELE_EARLY_WIDTH = 1600, 1300
 TELE_EARLY_RISE = (100, 1.6)
 
 
-def tele_early_heading(d, img, hit, found, loose=False):
+def tele_early_heading(d, img, hit, found, loose=False, gbox=None):
     """The box of the cryptic's ACROSS/DOWN heading row on Gale Telegraph page `d` (1975-89), read from the strip over the
     page's one SOLUTION heading, left of TELE_EARLY_WIDTH: the one lone DOWN word whose row is not the Quick's (the band ends
     over the SOLUTION heading), its ACROSS word TELE_OVER_PAIR left of it, or, none on its row, placed where that stands.
@@ -25896,33 +25896,41 @@ def tele_early_heading(d, img, hit, found, loose=False):
         return None
     sol, k = sols[0], img.width / SCAN_WIDTH
     band = (0, max(0, int(sol[1] - TELE_EARLY_REACH * k)), min(img.width, int(TELE_EARLY_WIDTH * k)), int(sol[1] - 60 * k))
-    if band[3] - band[1] < 400 * k:
-        return None
-    for which in PAGE_READERS:
-        path = CROPS / "titles" / f"{d.parent.name}_{d.name}_head_{'_'.join(map(str, band))}.{reader_key(which)}.json"
-        words = [(*w[:4], mend_misreads(w[4])) for w in band_words(img, band, which, path)]
-        lines = printed_lines(words)
-        across = [w for ws in lines for w in ws if ACROSS_LINE.match(w[4])]
-        downs = [w for ws in lines for w in ws if _TELE_DOWN.match(w[4])]
-        if loose:
-            caps = quick_captions(lines)
-            if caps:
-                downs = [w for w in downs if w[1] < min(c[1] for c in caps)]
-        # A page whose cryptic heading row is "No. 15,250 ACROSS" with no DOWN heading of its own (the down column starts at its
-        # first clue under it, 1975-01-03; the lone DOWN word is the Quick's): the one row naming a puzzle number before ACROSS.
-        heads = [ws for ws in lines if TELE_NUMBERED_ACROSS.search(" ".join(w[4] for w in ws))]
-        if len(heads) == 1:
-            return tuple(box_of(heads[0]))
-        if len(downs) != 1:
+    # TELE_HEAD_GRID_BAND: a page whose grid stands right of the page-left band (1965-69: the cryptic's block at the page's right, the
+    # Quick's at its left) has its heading over the grid, not in that band: the same-width band is placed from a grid's width left of the
+    # grid's left edge (clipped to the page), whatever the paper or year. A grid inside the default band keeps it (cached reads stand).
+    bands = [band]
+    if loose and gbox is not None and gbox[2] > band[2]:
+        x0 = max(0, min(int(gbox[0] - (gbox[2] - gbox[0])), img.width - int(TELE_EARLY_WIDTH * k)))
+        bands.append((x0, band[1], min(img.width, x0 + int(TELE_EARLY_WIDTH * k)), band[3]))
+    for band in bands:
+        if band[3] - band[1] < 400 * k:
             continue
-        dn = downs[0]
-        mates = [a for a in across if abs(a[1] - dn[1]) <= 40 * k and (0 < dn[0] - a[0] if loose
-                                                                     else TELE_OVER_PAIR[0] * k <= dn[0] - a[0] <= TELE_OVER_PAIR[1] * k)]
-        if len(mates) == 1:
-            return tuple(mates[0][:4])
-        if not [a for a in across if abs(a[1] - dn[1]) <= 40 * k]:
-            x0 = int(dn[0] - 376 * k)
-            return (max(0, x0), dn[1], x0 + int(110 * k), dn[3])
+        for which in PAGE_READERS:
+            path = CROPS / "titles" / f"{d.parent.name}_{d.name}_head_{'_'.join(map(str, band))}.{reader_key(which)}.json"
+            words = [(*w[:4], mend_misreads(w[4])) for w in band_words(img, band, which, path)]
+            lines = printed_lines(words)
+            across = [w for ws in lines for w in ws if ACROSS_LINE.match(w[4])]
+            downs = [w for ws in lines for w in ws if _TELE_DOWN.match(w[4])]
+            if loose:
+                caps = quick_captions(lines)
+                if caps:
+                    downs = [w for w in downs if w[1] < min(c[1] for c in caps)]
+            # A page whose cryptic heading row is "No. 15,250 ACROSS" with no DOWN heading of its own (the down column starts at its
+            # first clue under it, 1975-01-03; the lone DOWN word is the Quick's): the one row naming a puzzle number before ACROSS.
+            heads = [ws for ws in lines if TELE_NUMBERED_ACROSS.search(" ".join(w[4] for w in ws))]
+            if len(heads) == 1:
+                return tuple(box_of(heads[0]))
+            if len(downs) != 1:
+                continue
+            dn = downs[0]
+            mates = [a for a in across if abs(a[1] - dn[1]) <= 40 * k and (0 < dn[0] - a[0] if loose
+                                                                         else TELE_OVER_PAIR[0] * k <= dn[0] - a[0] <= TELE_OVER_PAIR[1] * k)]
+            if len(mates) == 1:
+                return tuple(mates[0][:4])
+            if not [a for a in across if abs(a[1] - dn[1]) <= 40 * k]:
+                x0 = int(dn[0] - 376 * k)
+                return (max(0, x0), dn[1], x0 + int(110 * k), dn[3])
     return None
 
 
