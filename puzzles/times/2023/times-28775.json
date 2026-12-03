@@ -217,7 +217,8 @@
      "indicators": [
       {
        "text": "visits",
-       "note": "a visitor goes inside someone's place, so one piece enters another"
+       "at": 36,
+       "note": "visiting means going into a place, so one part goes inside another"
       }
      ],
      "parts": [
@@ -226,7 +227,8 @@
        "indicators": [
         {
          "text": "Zany",
-         "note": "zany means wildly eccentric, so the remaining letters are scrambled"
+         "at": 0,
+         "note": "zany means crazy, so the letters are put into a crazy new order"
         }
        ],
        "parts": [
@@ -234,56 +236,48 @@
          "op": "deletion",
          "indicators": [
           {
+           "text": "after",
+           "at": 11,
+           "note": "after sets the time, saying that a departure has already happened"
+          },
+          {
            "text": "gone",
-           "note": "something that has gone is no longer there, so a letter is dropped"
+           "at": 23,
+           "note": "something gone has left, so a part that was there has to go"
           }
          ],
          "parts": [
           {
            "words": "skier",
-           "note": "taken as written before losing a letter"
+           "at": 5
           },
           {
-           "gives": "I"
+           "words": "one's",
+           "at": 17,
+           "gives": "I",
+           "note": "I is the Roman numeral for one, and the 's is short for 'has'"
           }
          ]
         }
        ]
       },
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "one",
-           "gives": "I",
-           "note": "one is the Roman numeral I"
-          },
-          {
-           "words": "missing",
-           "gives": "LOST",
-           "note": "something missing is lost"
-          }
-         ]
-        },
-        {
-         "gives": "I"
-        }
-       ]
+       "words": "missing",
+       "at": 28,
+       "gives": "LOST",
+       "note": "lost means missing, unable to be found"
       }
      ]
     },
     "explanation": {
-     "surface": "A crazy skier, after a friend has disappeared, turns up at a ski resort.",
-     "walkthrough": "'One's gone' reads as a person leaving, but it means the numeral one leaves the skier. Klosters is a Swiss ski resort favoured by the British royal family.",
-     "definitionFit": "Klosters is a well-known winter sports village in the Swiss canton of Graubünden."
+     "surface": "A madcap skier turns up at a resort after somebody disappears.",
+     "walkthrough": "'after' and 'gone' leave SKER, which 'Zany' turns to KERS, and 'visits' puts the word for missing inside that.",
+     "definitionFit": "It is a Swiss village near Davos known for its ski slopes."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "missing"
+     "misdirectedWord": "visits"
     }
    }
   },

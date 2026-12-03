@@ -642,8 +642,8 @@
    "annotation": {
     "definitions": [
      {
-      "text": "no remotely current ruler",
-      "at": 23
+      "text": "ruler",
+      "at": 43
      }
     ],
     "wordplay": {
@@ -651,30 +651,55 @@
      "indicators": [
       {
        "text": "Bring back",
-       "note": "bringing something back sends it the way it came, so the letters run right to left"
+       "at": 0,
+       "note": "bringing something back returns it the way it came, so the letters are read backwards"
       }
      ],
      "parts": [
       {
-       "op": "hidden",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no",
+         "at": 23,
+         "note": "no says that something is absent, so a part that is there has to go"
+        }
+       ],
        "parts": [
         {
          "words": "Ras Tafari",
-         "gives": "RAST",
-         "note": "the run of letters spanning the two words: the end of Ras and the start of Tafari"
+         "at": 11,
+         "note": "taken as written; that the needed letters stand together in it is a coincidence, since the clue says which others to remove"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "remotely",
+           "at": 26,
+           "gives": "AFAR",
+           "note": "afar means at a distance, so remotely"
+          },
+          {
+           "words": "current",
+           "at": 35,
+           "gives": "I",
+           "note": "I is the physics symbol for electric current"
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A call to restore Ras Tafari, the title of Ethiopia's Haile Selassie, as a ruler of today.",
-     "walkthrough": "Read the start of Ras Tafari backwards to find the answer. The definition says the ruler is no longer current at all: Russia's emperors went in 1917.",
-     "definitionFit": "The Russian emperors' title disappeared with the revolution, so such a monarch belongs firmly to history, not the present."
+     "surface": "Someone wants Haile Selassie restored, because today's rulers do not compare.",
+     "walkthrough": "Ras Tafari was the name of Haile Selassie before he became Emperor of Ethiopia. 'no' removes the last five letters of his name, leaving RAST for 'Bring back' to turn round.",
+     "definitionFit": "The title belonged to the emperors of Russia, so it names a kind of ruler."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
+     "answerInScene": false,
+     "aptDefinition": false,
      "misdirectedWord": "current"
     }
    }
