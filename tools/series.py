@@ -61,6 +61,9 @@ import re
 # firstIssue — the number the series' first puzzle printed under, when that is
 #   not 1. first_number() reads it. On a numberIsDayCount series it is the
 #   oldest puzzle any source holds, where the ledger starts counting.
+# nameNote — what tells this series from another of the same paper and kind in a
+#   list ("The Nation Cryptic (1947-2020)" and "(1948-49)": a year range says it ended);
+#   name_note() reads it, build_seo_pages.series_label() prints it.
 # lastIssue — the series has ended: this is its last number, and the coverage
 #   ledger counts it as existing up to here and no further (tools/coverage.py
 #   number_runs). A series without it is still running, so the ledger counts
@@ -181,6 +184,7 @@ SERIES = {
         "bylined": True,
         "badge": "nation",
         "lastIssue": 3529,  # 13 April 2020
+        "nameNote": "1947\u20132020",
     },
     # The same weekly in the magazine's own count (the printed "Crossword Puzzle No. N" of 1926-49, read off
     # archive.org's scans by tools/nation_scans.py); "nation" numbers are thenation.com's.
@@ -189,6 +193,7 @@ SERIES = {
         "publisher": "The Nation",
         "bylined": True,
         "badge": "nation",
+        "nameNote": "1948\u201349",
     },
     "globeandmail": {
         # The Globe and Mail prints it, but the byline arrives stamped
@@ -679,6 +684,16 @@ def publisher(series, number=None):
     if is_book(series):
         return book_row(series, number)["publisher"] if number is not None else ""
     return meta(series)["publisher"]
+
+
+def name_note(series):
+    """What tells the series from a sibling of the same paper and kind, or ""."""
+    return "" if is_book(series) else meta(series).get("nameNote", "")
+
+
+def is_ended(series):
+    """Whether the series has stopped printing (it has a `lastIssue`)."""
+    return not is_book(series) and meta(series).get("lastIssue") is not None
 
 
 def group(series):

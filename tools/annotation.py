@@ -712,6 +712,16 @@ def _cut(pieces, at):
     return before, after
 
 
+def container_split(outer, inner, whole):
+    """Where `inner` goes into `outer` to make `whole`: the letter offset in
+    `outer`, computed from the three strings and never stored. When the inner
+    fits at several gaps it is the first, the gap tools/wordplay.py's
+    _match_container takes, so the evaluator, the pieces line on a puzzle page
+    and the check that the pieces add up all read one split. Raises
+    StopIteration when no gap makes `whole` (a scattered inner)."""
+    return next(k for k in range(1, len(outer)) if outer[:k] + inner + outer[k:] == whole)
+
+
 def _pieces(node, got):
     """The answer in the chunks the tree builds, in answer order."""
     import wordplay
@@ -731,7 +741,7 @@ def _pieces(node, got):
     if op == "container":
         outer, inner = _parts(node)
         o, i, r = got[id(outer)], got[id(inner)], got[id(node)]
-        k = next(k for k in range(1, len(o)) if o[:k] + i + o[k:] == r)
+        k = container_split(o, i, r)
         head, tail = _cut(_pieces(outer, got), k)
         return head + _pieces(inner, got) + tail
     return [got[id(node)]]

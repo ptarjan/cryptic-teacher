@@ -561,6 +561,12 @@ def clue_html(e, blog_note=True, pid=None, puz=None):
             + (' <span class="s-note">worked out from the letters</span>' if b.get("inferred") else "")
             + "</li>" for b in blocks)
         bits.append(f'<p><em>Wordplay, piece by piece:</em></p><ul>{rows}</ul>')
+    # The pieces in answer order, so a container's split shows too (LE + ICE + ST
+    # + ER): tests/test_formula_math.js checks every such line spells the answer.
+    pieces = (ann.get("assembly") or {}).get("pieces")
+    if pieces and not ann.get("fromBlog"):
+        bits.append("<p><em>Put together:</em> " + " + ".join(esc(p) for p in pieces)
+                    + f" = <strong>{esc(''.join(pieces))}</strong></p>")
     # Skip any indicator without a written note rather than print an empty one.
     noted = [i for i in ann.get("indicators") or () if i.get("note")]
     if noted:
@@ -1014,6 +1020,15 @@ def series_name(series):
     return series_meta.paper_kind(series)
 
 
+def series_label(series):
+    """series_name for a list of series: the note that tells two of one paper
+    apart (the two Nation numberings) and "ended" for a paper that has stopped,
+    so no list shows a stale latest puzzle as if it were current."""
+    note = series_meta.name_note(series)
+    tag = note or ("ended" if series_meta.is_ended(series) else "")
+    return series_name(series) + (f" ({tag})" if tag else "")
+
+
 def listing_key(p):
     """(series, year) of the listing page a puzzle is on; year may be UNDATED."""
     return (p.get("series") or "cryptic",
@@ -1271,7 +1286,8 @@ def series_page(series, years, today):
     body = [masthead(crumbs), '<main class="static-main">', f"<h1>{esc(heading)}</h1>"]
     if latest:
         day = series_meta.puzzle_day(latest)
-        which = "today's" if day == today else "latest"
+        ended = series_meta.is_ended(series)
+        which = "last" if ended else "today's" if day == today else "latest"
         lead = "answers explained" if latest.get("annotated") else "answers"
         setter = latest.get("setter") or ""
         by = f" by {setter}" if setter and setter != kind(latest) else ""
@@ -1284,7 +1300,9 @@ def series_page(series, years, today):
                    if latest.get("annotated") else ", with every answer.")
                 + " Earlier puzzles are listed below, newest first, and by year.")
         body += [
-            f"<h2>{'Today' if day == today else 'Latest'}: {esc(named(latest))}</h2>",
+            *([f'<p class="muted">This series has ended: No {series_meta.meta(series)["lastIssue"]:,} was its last.</p>']
+              if ended else []),
+            f"<h2>{'Last puzzle' if ended else 'Today' if day == today else 'Latest'}: {esc(named(latest))}</h2>",
             f'<ul class="s-index">{hub_row(latest)}</ul>',
             f'<p class="s-cta"><a class="cta" rel="nofollow" href="{solve_url(latest["id"])}">Solve it yourself, '
             "with hints one step at a time &rarr;</a></p>",
@@ -1369,7 +1387,7 @@ def learn_page():
             "which, then the main clue types (anagram, charade, container, hidden word, "
             "homophone and more), each with a worked example.")
     canonical = f"{BASE}/learn/"
-    crumbs = [("Cryptic Teacher", "/"), ("How cryptic clues work", "")]
+    crumbs = [("Cryptic Teacher", "/"), ("How cryptic clues work", "/learn/")]
     page_ld = {"@context": "https://schema.org", "@type": "Article",
                "headline": title, "url": canonical, "description": desc,
                "author": {"@type": "Person", "name": "Paul Tarjan",
@@ -1839,9 +1857,9 @@ def series_chart(row, pages=()):
         y, x = i * rowh, float(left)
         if s in pages:
             body.append(f'<a class="row" href="{site_url(series_path(s))}"><title>All '
-                        f'{esc(series_name(s))} puzzles</title><rect class="hit" x="0" y="{y}" '
+                        f'{esc(series_label(s))} puzzles</title><rect class="hit" x="0" y="{y}" '
                         f'width="{left + width + 190}" height="{rowh}"/>')
-        body.append(f'<text x="{left - 8}" y="{y + 16}" text-anchor="end">{esc(series_name(s))}</text>'
+        body.append(f'<text x="{left - 8}" y="{y + 16}" text-anchor="end">{esc(series_label(s))}</text>'
                     f'<rect class="track" x="{left}" y="{y + 4}" width="{width}" height="16"/>')
         done = 0
         for n, cls in ((hinted, "hinted"), (solved, "solved"), (filed, "filed"),
@@ -1938,7 +1956,7 @@ def queue_table(row, recorded):
     rows = []
     for s in shown:
         one = {d: {s: r[s]} for d, r in recorded.items() if s in r}
-        rows.append(f"<tr><td>{esc(series_name(s))}</td>" + cells(depths[s], queue_flows(one, 7), "td") + "</tr>")
+        rows.append(f"<tr><td>{esc(series_label(s))}</td>" + cells(depths[s], queue_flows(one, 7), "td") + "</tr>")
     tot = [sum(d[i] or 0 for d in depths.values()) for i in range(4)]
     rows.append("<tr><th>All series</th>" + cells(tot, queue_flows(recorded, 7), "th") + "</tr>")
     return ("<table><tr><th>Series</th><th>To fetch</th><th>Read failed</th><th>To read</th>"
@@ -2021,9 +2039,14 @@ def progress_page(idx, today=None, now=None):
             '<p class="muted small-note">Each bar sits inside the one above. Downloaded is filed '
             "plus scans not read. Filed, solved and hinted are recounted every time the site "
             "updates; known and downloaded once a night.</p>",
+            '<p class="muted small-note"><b>Filed</b>: a puzzle we hold as a file, clues and grid in. '
+            "<b>Solved</b>: filed with an answer for every clue. "
+            "<b>Hinted</b>: solved and every clue explained, so the hints work.</p>",
             *(("<h2>The queues</h2>",
                '<p class="muted small-note">Depth now (flow a day over 7 days: in / out). '
-               "Read failed is scans read that gave no puzzle.</p>",
+               "Read failed: scans we downloaded and read that gave no puzzle (a bad scan, or not a puzzle). "
+               "In and out are signed by what they do to the queue, so they add up to its change: "
+               "a series whose filed count fell (puzzles moved to another series) shows a plus for out.</p>",
                queue_table(days[today], recorded),
                fetching_note(progress.load_fetching())) if queued is not None else ()),
             "<h2>Running totals</h2>", recent,
@@ -2695,7 +2718,7 @@ def homepage_latest(idx, today):
     lines, others = [], []
     cut = today - timedelta(days=RECENT_DAYS)
     for s, years in listings(idx).items():
-        hub = f'<a href="{site_url(series_path(s))}">{esc(series_name(s))}</a>'
+        hub = f'<a href="{site_url(series_path(s))}">{esc(series_label(s))}</a>'
         p = next(iter(years.values()))[0]
         day = None if series_meta.is_book(s) else series_meta.puzzle_day(p)
         if not day or day < cut:

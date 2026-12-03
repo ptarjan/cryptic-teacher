@@ -225,6 +225,10 @@ const treeMissesAnswer = (ann) => {
   return want < r[0] || want > r[1];
 };
 
+// Displayed pieces joined must be the answer's letters, whatever the spacing.
+const lettersOf = (x) => String(x).toUpperCase().replace(/[^\p{L}]/gu, "");
+const piecesAddUp = (pieces, answer) => lettersOf(pieces.join("")) === lettersOf(answer);
+
 // Paul's report (azed-2081 7A): a composite anagram drawn as "9 + 4" for a 5.
 function fixtures() {
   const molar = { answer: "MOLAR", type: ["composite_anagram"], definitions: [{ text: "this —— possibly" }],
@@ -236,6 +240,8 @@ function fixtures() {
   if (mathFault(molar)) bad.push("azed-2081 7A does not add up: " + text);
   if (text !== "definition (5) = anagram of ( as written 9 − as written 4 )") bad.push("azed-2081 7A reads: " + text);
   // Accented letters are letters: MAÑANA is six.
+  // The /learn/ and puzzle-page bug: SAN + C + DAL spelt SANCDAL, not SCANDAL.
+  if (piecesAddUp(["SAN", "C", "DAL"], "SCANDAL") || !piecesAddUp(["S", "C", "ANDAL"], "SCANDAL")) bad.push("piecesAddUp is wrong");
   if (appFormula.letterCount("MAÑANA") !== 6) bad.push("MAÑANA counts " + appFormula.letterCount("MAÑANA"));
   return bad;
 }
@@ -248,6 +254,12 @@ if (require.main === module) {
   let clues = 0;
   for (const p of puzzles()) {
     for (const e of p.entries || []) {
+      // The pieces a puzzle page prints as "Put together: A + B + C = ANSWER"
+      // (build_seo_pages.clue_html reads assembly.pieces): they spell the answer.
+      const asm = e.annotation && e.annotation.assembly;
+      if (asm && asm.pieces && !piecesAddUp(asm.pieces, built(e.annotation))) {
+        failures.push({ id: p.id, entry: `${e.number}-${e.direction}`, why: `pieces ${asm.pieces.join(" + ")} do not spell ${built(e.annotation)}` });
+      }
       if (!e.annotation || !(e.annotation.blocks || []).length) continue;
       clues++;
       const ann = e.alteration ? { ...e.annotation, alteration: e.alteration, entered: e.solution } : e.annotation;
@@ -273,4 +285,4 @@ if (require.main === module) {
   process.exit(failures.length ? 1 : 0);
 }
 
-module.exports = { mathFault, evaluate, fixtures, treeMissesAnswer, appFormula, blank };
+module.exports = { piecesAddUp, mathFault, evaluate, fixtures, treeMissesAnswer, appFormula, blank };

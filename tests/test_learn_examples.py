@@ -72,6 +72,36 @@ for blog, url in (("Fifteensquared", "https://fifteensquared.net/"),
 result("no leftover old examples",
        [s for s in ("Stale, ", "Sexpot", "Apple device", "Lousy payment", "with Ted") if s in page] or True)
 
+# Every worked sum in the lesson ("S + C + ANDAL = SCANDAL") spells its answer.
+sums = re.findall(r"((?:\b[A-Z]+ \+ )+[A-Z]+) = <strong>([A-Z]+)</strong>", page)
+result("the lesson shows worked sums", True if len(sums) >= 3 else f"only {len(sums)} found")
+for lhs, ans in sums:
+    got = lhs.replace(" + ", "")
+    result(f"sum adds up: {lhs} = {ans}", True if got == ans else f"spells {got}")
+result("the breadcrumb and the footer both go to /learn/",
+       True if '"item":"' + build_seo_pages.site_url("/learn/") + '"' in page else "breadcrumb has no /learn/ item")
+result("the last-three sentence names the right types",
+       True if "The last three have no" not in page and "Double definition and cryptic definition have no" in page
+       else "old or missing sentence")
+for term, gloss in (("across", "left to right"), ("setter", "writes the"), ("fodder", "words an indicator works on"),
+                    ("Ximenean", "strict rules")):
+    result(f"{term} is defined where it is first used", True if gloss in page else f"no gloss with {gloss!r}")
+
+# A puzzle page shows the assembly, container split included (times-29715 12d).
+import annotation
+leicester = annotation.view_puzzle(json.loads(
+    (ROOT / "puzzles" / "times" / "2026" / "times-29715.json").read_text(encoding="utf-8")))
+row = next(e for e in leicester["entries"] if (e["number"], e["direction"]) == (12, "down"))
+result("puzzle page shows LE + ICE + ST + ER = LEICESTER",
+       True if "LE + ICE + ST + ER = <strong>LEICESTER</strong>" in build_seo_pages.clue_html(row, pid=leicester["id"], puz=leicester)
+       else "assembly line missing or wrong")
+
+# Lists tell the two Nation numberings apart and mark an ended paper.
+result("the two Nation series are labelled differently",
+       True if build_seo_pages.series_label("nation") != build_seo_pages.series_label("nationmag") else "same label")
+result("an ended series is marked ended",
+       True if "ended" in build_seo_pages.series_label("independent") else build_seo_pages.series_label("independent"))
+
 if fails:
     print(f"\n{len(fails)} failed")
     sys.exit(1)

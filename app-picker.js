@@ -529,7 +529,9 @@
     const { papers, size, multi, single } = paperGroups();
     const opt = (keys, label) => `<option value="${keys.join(",")}">${esc(label)} (${
       size(keys).toLocaleString("en-GB")})</option>`;
-    const seriesOpt = (s) => opt([s], titleCase((SERIES_BADGE[s] || [s])[0]));
+    // Two series of one paper and kind get the note that tells them apart (tools/series.py nameNote).
+    const SERIES_NOTE = { nation: "1947\u20132020", nationmag: "1948\u201349" };
+    const seriesOpt = (s) => opt([s], titleCase((SERIES_BADGE[s] || [s])[0]) + (SERIES_NOTE[s] ? ` (${SERIES_NOTE[s]})` : ""));
     paperMenu = `<option value="">Paper</option>`
       + multi.map((g) => `<optgroup label="${esc(papers[g[0]])}">`
         + opt(g, "All " + papers[g[0]]) + g.map(seriesOpt).join("") + "</optgroup>").join("")
