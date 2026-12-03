@@ -98,12 +98,20 @@ def _day(date):
 
 #: A preamble that says its clues lack a definition or are defined by the theme ("their clues lack
 #: thematic definitions", "One clue, lacking a definition", "defined thematically"): the puzzle's own
-#: convention for answers with no defining word in the clue.
+#: convention for answers with no defining word in the clue. Also the Guardian prize wordings: clues
+#: that "may be partial", "are partially clued", "are incomplete", solutions "not further defined",
+#: "may not be fully clued", "otherwise undefined" ("is not defined" alone is left out: cryptic-21909
+#: says a word associated with the answers is not defined, not the answers).
 _NO_DEFINITION = re.compile(
     r"\b(?:lack(?:s|ing)?|without|no|omit(?:s|ted|ting)?|missing|absent|minus)\b[^.;]{0,40}\bdefinitions?\b"
     r"|\bdefinitions?\b[^.;]{0,30}\b(?:are|is)\s+(?:omitted|missing|absent|withheld|not given)\b"
     r"|\bdefined\s+(?:thematically|by\s+(?:the\s+)?(?:theme|thematic))\b"
-    r"|\bthematic(?:ally)?\s+defin", re.I)
+    r"|\bthematic(?:ally)?\s+defin"
+    r"|\bpartial(?:ly)?\b[^.;()]{0,25}\bclue[ds]?\b"
+    r"|\bclues?\b[^.;]{0,30}\b(?:are|be)\s+(?:usually\s+|often\s+|mostly\s+)?(?:partial|incomplete)\b"
+    r"|\bnot\s+(?:be\s+)?(?:further|fully|otherwise)\s+(?:defined|clued)\b"
+    r"|(?<!\bis )\bnot\s+defined\b"
+    r"|\bundefined\b", re.I)
 
 
 def preamble_lacks_definitions(preamble):

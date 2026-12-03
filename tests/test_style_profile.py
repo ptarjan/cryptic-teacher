@@ -105,6 +105,22 @@ check("definedByPreamble: any series whose preamble says clues lack a definition
       and not S.of({"id": "guardian-1"}).allows_flag("definedByPreamble")
       and S.preamble_lacks_definitions("One clue, lacking a definition, leads to the name")
       and not S.preamble_lacks_definitions("Clues have the usual definitions; two answers are thematic"))
+PARTIAL = ("Asterisked solutions are of a kind and their clues may be partial",          # cryptic-24252
+           "Six lengthy across solutions are 17 11s and their clues are partial.",       # cryptic-24267
+           "Solutions to all partial and some complete clues are members (in some cases partial) of a single body of work.",
+           "Solutions to the three starred clues are literally identical and not further defined",
+           "Four down solutions are partially clued and connected with a comma.",        # cryptic-23933
+           "Twelve solutions are cloth hats and may be partially clued.",                # cryptic-24219
+           "3 2 1 22 9 7 (whose clues may be partial) begins a limerick",                # cryptic-23813
+           "Some solutions are followers of 24 21 and may not be fully clued",
+           "These are otherwise undefined.", "If it's 15, it's not defined",
+           "Thirteen solutions are of a kind and their clues are incomplete.")
+check("preamble wordings for partial / not further defined clues count as lacking a definition (12-03)",
+      all(S.preamble_lacks_definitions(p) for p in PARTIAL)
+      and not S.preamble_lacks_definitions("One word is commonly associated with each of the across solutions, "
+                                           "but is not defined in the clues")
+      and not S.preamble_lacks_definitions("All solutions are wholly or partly 8, which is unclued")
+      and not S.preamble_lacks_definitions("Clues contain a partial anagram of the answer"))
 check("a puzzle is read from its series key when the id says none", S.of({"series": "azed"}).level("enumeration.words") == "off")
 check("an undated puzzle never matches a dated band",
       not S._matches({"series": ["times"], "from": "1930-01-01", "to": "1949-12-31"}, "times", None, False)
