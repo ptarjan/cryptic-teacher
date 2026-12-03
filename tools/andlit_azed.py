@@ -58,6 +58,8 @@ import file_blog_puzzles
 import ft_pdf_puzzles as fpp
 import listener_puzzles as lp
 import clue_text
+import dashes
+import quotes
 import reconstruct_grid as rg
 from fetch_puzzle import (
     correct_source_answers,
@@ -784,6 +786,9 @@ def review_clues(clues, lights):
             for k in group:
                 gap = "" if text.endswith("-") and not text.endswith(" -") else " "
                 text = f"{text}{gap}{clues[k]}" if text else clues[k]
+            # The joined text skips the importer's clue tidying: a PDF's "ß" is its
+            # "fl" ligature, and quotes and dashes are stored straight and house.
+            text = dashes.normal(quotes.straight(text.replace("ß", "fl")))
             out.update({k: text for k in group})
     return out
 
