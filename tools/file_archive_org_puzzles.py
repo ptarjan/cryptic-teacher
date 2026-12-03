@@ -33360,7 +33360,7 @@ def fix_reason(row):
             registered = fix_reasons.due(asked)
             if registered:
                 return registered
-            why = specific_fix_reason(asked)
+            why = specific_fix_reason(asked, own=True)
             if why:
                 return why
             if asked is row and edition_commit.full_row(row) is row:
@@ -33375,15 +33375,28 @@ def fix_reason(row):
 _SPECIFIC_ASKED = None
 
 
-def specific_fix_reason(row):
+def specific_fix_reason(row, own=False):
     """fix_reason's own chain, without the registry: the older, specific reasons. A registered any-year blanket
-    reason defers to a row this makes due, so the specific reason (its text, its rank) keeps the row."""
+    reason defers to a row this makes due, so the specific reason (its text, its rank) keeps the row. Asked by a
+    registered reason while fix_reason runs (not `own`, fix_reason's own ask), an answers-only one (SOLUTION_FIXES)
+    is None: see deferring_reason."""
     asked = _SPECIFIC_ASKED
     if asked is not None and asked[0] is row:
         if not asked[2]:
             asked[1], asked[2] = _specific_fix_reason(row), True
-        return asked[1]
+        return asked[1] if own or asked[1] not in SOLUTION_FIXES else None
     return _specific_fix_reason(row)
+
+
+def deferring_reason(row):
+    """The specific_fix_reason of `row` that a registered any-year reason must yield to, else None. A registry
+    reason defers to an older, specific one so that one keeps the row (its text, its rank), but not to an
+    answers-only reread (SOLUTION_FIXES, which holds edition_queue.LOW_ASK): that reads no clue text, so it
+    mends nothing the registry reason is due for, and one the plan drops (only_evidence: not evidence, no
+    likely gain: "solution short, read by other code") takes the row out of the plan with no log line.
+    12-03: 1939-04-06 and 1937-01-18, two of 17 glued Times files withdrawn, stood so, never planned."""
+    why = specific_fix_reason(row)
+    return None if why in SOLUTION_FIXES else why
 
 
 def _specific_fix_reason(row):

@@ -46,8 +46,8 @@ def due(row):
     if not (row or {}).get("edition") or "inputs" not in row or not str(row["edition"]).startswith("GaleTimes") \
             or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)):
         return False
-    if fa.specific_fix_reason(row):
-        return False  # an older, specific reason makes the row due: it keeps the row and its rank
+    if fa.deferring_reason(row):
+        return False  # an older, specific reason the plan keeps (not an answers-only one: fa.deferring_reason) makes the row due: it keeps the row and its rank
     return row["edition"] in _carried() or any(v.get("wrote") and v.get("complete") and fa.glue_suspect(v)
                                                for v in row.get("verdicts") or ())
 
