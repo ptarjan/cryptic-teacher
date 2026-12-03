@@ -15,7 +15,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page whose clue window cut its own column's lines through their last words (read before cut_edge's widening), read from the column's far edge since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-03T03:21:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 @functools.lru_cache(maxsize=8192)
