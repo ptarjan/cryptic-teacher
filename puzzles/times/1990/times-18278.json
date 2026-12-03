@@ -60,38 +60,46 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "move",
      "indicators": [
       {
        "text": "up",
        "at": 11,
-       "note": "in a down entry, up means placed above, so the fruit comes before the pile"
+       "note": "in a down entry, up means placed at the top, so this piece is lifted to the head of the column"
       }
      ],
      "parts": [
       {
-       "words": "fruit",
-       "at": 5,
-       "gives": "LIME",
-       "note": "a lime is a citrus fruit"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Pile",
+         "at": 0,
+         "gives": "RICK",
+         "note": "a rick is a stack or pile of hay"
+        },
+        {
+         "words": "fruit",
+         "at": 5,
+         "gives": "LIME",
+         "note": "a lime is a citrus fruit"
+        }
+       ]
       },
       {
-       "words": "Pile",
-       "at": 0,
-       "gives": "RICK",
-       "note": "a rick is a stack of hay or straw"
+       "gives": "LIME"
       }
      ]
     },
     "explanation": {
-     "surface": "Fruit heaped high, described in verse.",
-     "walkthrough": "In a down clue 'up' means the fruit sits on top, coming first in the answer; 'in' is only a link before the definition.",
-     "definitionFit": "A limerick is a humorous poem of five lines, rhyming AABBA."
+     "surface": "Stack the fruit high in a short verse.",
+     "walkthrough": "'up' puts LIME above RICK.",
+     "definitionFit": "A limerick is a humorous poem of five lines with an AABBA rhyme."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false,
-     "misdirectedWord": "Pile"
+     "aptDefinition": true,
+     "misdirectedWord": "lines"
     }
    }
   },

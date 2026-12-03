@@ -97,48 +97,56 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "move",
      "indicators": [
       {
        "text": "up",
        "at": 14,
-       "note": "in a down clue 'up' puts the money on top, ahead of the next piece"
+       "note": "in a down entry, up means raised to the top, so a piece is moved from the bottom to the head"
       }
      ],
      "parts": [
       {
-       "words": "money",
-       "at": 8,
-       "gives": "P",
-       "note": "P stands for penny or pence, so small money"
-      },
-      {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "mostly",
-         "at": 24,
-         "note": "mostly says most of the word is used, its last letter dropped"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "words": "front",
-         "at": 17,
-         "gives": "LEAD",
-         "note": "to be in the lead is to be in front"
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 24,
+           "note": "mostly means not quite all, so the last letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "front",
+           "at": 17,
+           "gives": "LEAD",
+           "note": "to be in the lead is to be at the front"
+          },
+          {
+           "gives": "D"
+          }
+         ]
         },
         {
-         "gives": "D"
+         "words": "money",
+         "at": 8,
+         "gives": "P",
+         "note": "P stands for penny or pence, small money"
         }
        ]
+      },
+      {
+       "gives": "P"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone asks for payment in advance, or nearly all of it.",
-     "walkthrough": "'Up front' reads as advance payment, but 'up' places P at the top and 'front' is LEAD, trimmed to LEA by 'mostly'.",
-     "definitionFit": "An appeal or entreaty is a synonym for a request."
+     "surface": "Someone asks for most of the payment in advance.",
+     "walkthrough": "'mostly' cuts LEAD to LEA, and 'up' lifts P above it in the down entry.",
+     "definitionFit": "An appeal or entreaty to someone is an earnest asking for something."
     },
     "features": {
      "answerInScene": false,
