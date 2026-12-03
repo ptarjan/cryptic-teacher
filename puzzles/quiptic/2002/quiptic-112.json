@@ -975,43 +975,29 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Inside",
+       "at": 0,
+       "note": "inside means within, so the letters sit in the middle of a run of words"
+      }
+     ],
      "parts": [
       {
-       "op": "hidden",
-       "indicators": [
-        {
-         "text": "Inside",
-         "note": "the answer lies inside the run of words that follows"
-        }
-       ],
-       "parts": [
-        {
-         "words": "scar was",
-         "gives": "CARWAS",
-         "note": "all but the first letter of the first word and the whole second"
-        }
-       ]
-      },
-      {
-       "op": "hidden",
-       "parts": [
-        {
-         "words": "horrible",
-         "gives": "H",
-         "note": "the opening letter"
-        }
-       ]
+       "words": "scar was horrible",
+       "at": 7,
+       "note": "the run starts after the first letter and stops after the H"
       }
      ]
     },
     "explanation": {
-     "surface": "A wound that looked awful but was clean.",
-     "definitionFit": "A car wash is a facility for cleaning vehicles, so it can be called a cleaner."
+     "surface": "An internal wound looked nasty but had less dirt in it.",
+     "definitionFit": "A cleaner is here a machine or place that cleans, in this case vehicles."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "cleaner"
     }
    }

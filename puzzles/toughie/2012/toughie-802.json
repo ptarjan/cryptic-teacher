@@ -573,64 +573,61 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to the west",
+       "at": 5,
+       "note": "west is left on a map, so in an across answer the letters run right to left"
+      }
+     ],
      "parts": [
       {
-       "op": "last",
-       "unchecked": true,
-       "gives": "EX",
-       "indicators": [
-        {
-         "text": "the west of",
-         "note": "in an across entry the west is the left-hand side, so the leftmost letter of the county is wanted"
-        }
-       ],
-       "parts": [
-        {
-         "unchecked": true,
-         "words": "Middlesex",
-         "gives": "EX",
-         "select": "last",
-         "note": "the final pair of letters of the county name"
-        }
-       ]
-      },
-      {
-       "op": "first",
-       "parts": [
-        {
-         "words": "Middlesex",
-         "note": "the westernmost letter of the county name"
-        }
-       ]
-      },
-      {
-       "op": "reversal",
+       "op": "container",
        "indicators": [
         {
          "text": "around",
-         "note": "turning around faces the other way, so the deer is written backwards"
+         "at": 40,
+         "note": "around means surrounding, so one part goes outside another"
         }
        ],
        "parts": [
         {
          "words": "deer",
-         "gives": "ROO",
-         "note": "a roo is a kangaroo, a deer-like grazer in crossword usage"
+         "at": 35,
+         "gives": "ROE",
+         "note": "a roe is a small species of deer"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "of",
+           "at": 17,
+           "gives": "O",
+           "note": "o' is a short form of 'of', as in o'clock"
+          },
+          {
+           "words": "Middlesex",
+           "at": 20,
+           "gives": "MX",
+           "note": "MX is a rarely used abbreviation for the old English county"
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A deer park lies somewhere to the west of the old county of Middlesex.",
-     "walkthrough": "Middlesex is a former English county around north-west London. How the setter means the county's letters to be taken is uncertain; the deer is the Australian kangaroo.",
-     "definitionFit": "Exmoor is a National Park on the Somerset–Devon border, a protected upland area of moorland."
+     "surface": "Deer roam in parkland lying beyond a county near London.",
+     "walkthrough": "Middlesex is an old county around north-west London. 'around' puts O and MX inside the deer, giving ROOMXE, and 'to the west' turns that back to front.",
+     "definitionFit": "It is a National Park in south-west England, so an example of a park."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "Park"
+     "misdirectedWord": "west"
     }
    }
   },
