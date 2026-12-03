@@ -601,73 +601,84 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 40,
+       "note": "being in something means sitting inside it, so one part is enclosed by another"
+      }
+     ],
      "parts": [
       {
-       "op": "first",
+       "op": "outer",
        "indicators": [
         {
-         "text": "start",
-         "note": "start asks for just the opening letter of the word before it"
+         "text": "outskirts of",
+         "at": 43,
+         "note": "outskirts are the outer edges of a place, so only the first and last letters are kept"
         }
        ],
        "parts": [
         {
          "words": "Wirral",
-         "note": "the first of the outer letters of the Merseyside peninsula's name"
+         "at": 56
         }
        ]
       },
       {
-       "op": "container",
-       "indicators": [
-        {
-         "text": "admitting",
-         "note": "admitting means letting in, so the performance takes the letter inside it"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "words": "a performance",
-         "gives": "ASHOW",
-         "note": "A as written, plus a show, a performance"
+         "words": "a",
+         "at": 5
         },
         {
-         "op": "first",
+         "op": "container",
          "indicators": [
           {
-           "text": "outskirts of",
-           "note": "the outskirts of a place are its edges, so only the first and last letters are kept"
+           "text": "admitting",
+           "at": 20,
+           "note": "admitting means letting something in, so one part opens to take another inside"
           }
          ],
          "parts": [
           {
-           "words": "bad",
-           "note": "the opening letter of bad"
+           "words": "performance",
+           "at": 7,
+           "gives": "SHOW",
+           "note": "a performance is a show, as in a theatre"
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "start",
+             "at": 34,
+             "note": "the start of a word is its opening letter"
+            }
+           ],
+           "parts": [
+            {
+             "words": "bad",
+             "at": 30
+            }
+           ]
           }
          ]
-        }
-       ]
-      },
-      {
-       "op": "last",
-       "parts": [
-        {
-         "words": "Wirral",
-         "note": "the last of the outer letters of the peninsula's name"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A show staged on the edge of the Wirral flops after a poor opening.",
-     "walkthrough": "'Sink' looks like a verb about a failing show; it is the noun. The Wirral is a peninsula near Liverpool.",
-     "definitionFit": "A washbowl is a basin for washing hands and face, which is what a sink is."
+     "surface": "Someone owns up to a poor opening to a show on the edge of the Wirral and wants to disappear.",
+     "walkthrough": "'Sink' is a noun, not a verb. Wirral, a peninsula near Liverpool, supplies only its edges.",
+     "definitionFit": "Both are basins for washing hands and face; the longer word is chiefly American."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "Sink"
     }
    }

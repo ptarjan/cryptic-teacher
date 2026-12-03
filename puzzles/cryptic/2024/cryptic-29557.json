@@ -144,58 +144,68 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "oddly overlooked",
-       "note": "the odd-numbered letters of the park word are ignored, i.e. removed from the jail word"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "last",
+       "indicators": [
+        {
+         "text": "terms for",
+         "at": 13,
+         "note": "a term can be an end or limit, so only the closing letters are wanted"
+        }
+       ],
        "parts": [
         {
-         "op": "last",
-         "indicators": [
-          {
-           "text": "terms",
-           "note": "terms are ends or limits, so only the closing letter of each named word is wanted"
-          }
-         ],
-         "parts": [
-          {
-           "words": "you",
-           "note": "end of you"
-          },
-          {
-           "words": "Aardman",
-           "note": "end of the studio's name"
-          }
-         ]
+         "words": "you",
+         "at": 23
         },
         {
-         "words": "Nick",
-         "gives": "PRISON",
-         "note": "nick is British slang for jail"
+         "words": "Aardman",
+         "at": 31
         }
        ]
       },
       {
-       "op": "alternate",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "overlooked",
+         "at": 57,
+         "note": "something overlooked is left out, so letters are taken away"
+        }
+       ],
        "parts": [
         {
-         "words": "Park",
-         "note": "the first and third letters of Park, the ones taken out"
+         "words": "Nick",
+         "at": 41,
+         "gives": "PRISON",
+         "note": "nick is British slang for jail"
+        },
+        {
+         "op": "alternate",
+         "indicators": [
+          {
+           "text": "oddly",
+           "at": 51,
+           "note": "oddly picks the letters in odd-numbered positions"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Park",
+           "at": 46
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A note on how you and the Aardman studio got on once Nick Park, its famous animator, was left out.",
-     "walkthrough": "Nick Park is not one name here: Nick is prison, and Park's odd letters P and R are struck from it to leave ISON. Aardman is the Bristol studio behind Wallace and Gromit.",
-     "definitionFit": "Acting in unison means acting together in full accord, so the word is a synonym for harmony or concord."
+     "surface": "A contract covers you and an animation studio, but its star director has strangely been left out.",
+     "walkthrough": "Nick Park, who made Wallace and Gromit at the Aardman studio, is split: 'Nick' is a jail, and 'Park' supplies the letters it loses.",
+     "definitionFit": "Both mean harmony or concord, as when people act together."
     },
     "features": {
      "answerInScene": false,

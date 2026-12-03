@@ -259,30 +259,29 @@
      "parts": [
       {
        "op": "first",
-       "unchecked": true,
-       "gives": "PUN",
        "indicators": [
         {
          "text": "heads of",
-         "note": "the heads of words are their first letters"
+         "at": 16,
+         "note": "the head of a word is its first letter, and the plural asks for several"
         }
        ],
        "parts": [
         {
-         "unchecked": true,
-         "words": "political undesirables: nobs",
-         "gives": "PUN",
-         "select": "first",
-         "note": "first letters of these three words"
-        }
-       ]
-      },
-      {
-       "op": "first",
-       "parts": [
+         "words": "political",
+         "at": 25
+        },
+        {
+         "words": "undesirables",
+         "at": 35
+        },
+        {
+         "words": "nobs",
+         "at": 49
+        },
         {
          "words": "nobles",
-         "note": "also its first letter"
+         "at": 58
         }
        ]
       },
@@ -291,14 +290,15 @@
        "indicators": [
         {
          "text": "beheaded",
-         "note": "a word that is beheaded loses its first letter"
+         "at": 69,
+         "note": "something beheaded has lost its top, so the first letter goes"
         }
        ],
        "parts": [
         {
          "words": "get",
-         "gives": "GET",
-         "note": "the word with its head removed"
+         "at": 65,
+         "note": "taken as written, before it is cut"
         },
         {
          "gives": "G"
@@ -308,15 +308,14 @@
      ]
     },
     "explanation": {
-     "surface": "A revolutionary scene where the toffs and aristocrats are guillotined and their heads go in a basket.",
-     "walkthrough": "The heads of four words come first; then 'get beheaded' is read as an instruction applied to the word get itself.",
-     "definitionFit": "A punnet is a small square basket or container used for selling soft fruit."
+     "surface": "After a revolution, a guillotine basket fills with the heads of aristocrats and other unwanted people.",
+     "walkthrough": "'Heads of' covers four words, and 'beheaded' acts only on 'get', not on the nobles.",
+     "definitionFit": "It is a small light basket in which strawberries and other soft fruit are sold in Britain."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "joke": "absurd",
-     "misdirectedWord": "get"
+     "misdirectedWord": "heads"
     }
    }
   },

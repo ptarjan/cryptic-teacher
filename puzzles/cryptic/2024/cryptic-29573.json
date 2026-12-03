@@ -1063,13 +1063,7 @@
     "definitions": [
      {
       "text": "City Council cleared pedestrians and traffic at first in what produces this?",
-      "at": 0,
-      "indicators": [
-       {
-        "text": "produces this?",
-        "note": "the closing question tells the solver the whole sentence also describes the answer"
-       }
-      ]
+      "at": 0
      }
     ],
     "wordplay": {
@@ -1080,28 +1074,18 @@
        "indicators": [
         {
          "text": "cleared",
-         "note": "a cleared word has had its contents emptied out, leaving only the outside letters"
+         "at": 13,
+         "note": "something cleared has been emptied of its contents, so only the outside letters remain"
         }
        ],
        "parts": [
         {
          "words": "City",
-         "note": "outer letters"
-        }
-       ]
-      },
-      {
-       "op": "outer",
-       "indicators": [
-        {
-         "text": "at first",
-         "note": "at first points to the opening letter of each preceding word"
-        }
-       ],
-       "parts": [
+         "at": 0
+        },
         {
          "words": "Council",
-         "note": "outer letters"
+         "at": 5
         }
        ]
       },
@@ -1110,21 +1094,38 @@
        "indicators": [
         {
          "text": "in",
-         "note": "one group placed in another sits inside it"
+         "at": 54,
+         "note": "being in something means sitting inside it, so one part is enclosed by another"
         }
        ],
        "parts": [
         {
          "words": "what",
+         "at": 57,
          "gives": "EH",
-         "note": "eh? is a request to repeat, like what?"
+         "note": "eh, like what, asks someone to repeat themselves"
         },
         {
          "op": "first",
+         "indicators": [
+          {
+           "text": "at first",
+           "at": 45,
+           "note": "at first points to the opening letter of each word it covers"
+          }
+         ],
          "parts": [
           {
-           "words": "pedestrians and traffic",
-           "note": "first letters of each word"
+           "words": "pedestrians",
+           "at": 21
+          },
+          {
+           "words": "and",
+           "at": 33
+          },
+          {
+           "words": "traffic",
+           "at": 37
           }
          ]
         }
@@ -1134,9 +1135,9 @@
     },
     "andLit": true,
     "explanation": {
-     "surface": "A council clears walkers and cars from a route, and asks what the result is.",
-     "walkthrough": "'cleared' means emptied of middle letters; 'what' is the interjection eh? Read whole, the clue describes how a route kept clear of walkers and vehicles comes about.",
-     "definitionFit": "A cycle path is a track reserved for bicycles, from which pedestrians and motor traffic are excluded."
+     "surface": "A local authority removes walkers and vehicles from a street to create something new.",
+     "walkthrough": "The whole clue is both the wordplay and a description: 'this' is what the council makes once walkers and traffic are cleared.",
+     "definitionFit": "A council that keeps walkers and motor vehicles off a strip of road has made a lane for bikes."
     },
     "features": {
      "answerInScene": true,
@@ -1357,28 +1358,20 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "reverse",
+     "reading": "TIDE + OVER",
      "parts": [
       {
-       "op": "reversal",
-       "parts": [
-        {
-         "words": "edit",
-         "note": "the clue word, which is what you get by reading the first answer word backwards"
-        }
-       ]
-      },
-      {
-       "words": "?",
-       "gives": "OVER",
-       "note": "the question mark flags a reverse clue: the answer's second word is itself the instruction to turn the first word round"
+       "words": "edit",
+       "at": 21,
+       "note": "this is the result of turning round a word for the sea's rise and fall"
       }
      ]
     },
     "explanation": {
-     "surface": "An editor asks for support to finish working through a manuscript.",
-     "walkthrough": "A reverse clue: read the answer as an instruction, TIDE turned over, and it yields the clue word 'edit'.",
-     "definitionFit": "To tide someone over is to support them through a difficult spell until things improve."
+     "surface": "Someone needs assistance to finish revising a text.",
+     "walkthrough": "The wordplay runs backwards: the answer, read as an instruction to turn its first word round, would produce 'edit'.",
+     "definitionFit": "Both mean to support someone through a difficult period, often with a small loan."
     },
     "features": {
      "answerInScene": false,
