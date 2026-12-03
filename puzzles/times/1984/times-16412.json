@@ -1015,39 +1015,54 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "originator",
-       "note": "the originator of a word is its first letter, which is added on"
-      }
-     ],
      "parts": [
       {
-       "op": "anagram",
+       "op": "container",
        "indicators": [
         {
          "text": "about",
-         "note": "about means turned round, so the letters before it are rearranged"
+         "at": 15,
+         "note": "about means around, so one piece is wrapped round another"
         }
        ],
        "parts": [
         {
-         "words": "Clue",
-         "note": "taken as written"
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "perhaps",
+           "at": 6,
+           "note": "perhaps allows other possibilities, so the letters may be arranged differently"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Clue",
+           "at": 0
+          }
+         ]
         },
         {
-         "words": "perhaps",
+         "words": "an",
+         "at": 21,
          "gives": "IF",
-         "note": "if expresses something that may be so, like perhaps"
+         "note": "an is an old word for if, as in Shakespeare"
         }
        ]
       },
       {
        "op": "first",
+       "indicators": [
+        {
+         "text": "originator of",
+         "at": 24,
+         "note": "an originator is what starts a thing, so only the opening letter is wanted"
+        }
+       ],
        "parts": [
         {
          "words": "rebellion",
-         "note": "the opening letter of the word"
+         "at": 38
         }
        ]
       }
@@ -1055,14 +1070,14 @@
     },
     "andLit": true,
     "explanation": {
-     "surface": "A puzzle hint concerns the one who started a revolt.",
-     "walkthrough": "The whole clue also defines: Satan led the angels' rebellion against God.",
-     "definitionFit": "In Christian tradition Lucifer, the fallen angel, led the first revolt in heaven."
+     "surface": "A hint about someone who started an uprising.",
+     "walkthrough": "'perhaps' gives LUCE for 'about' to wrap, and 'originator of' picks the last letter. The whole clue also points to the angel who began the revolt in heaven.",
+     "definitionFit": "In Christian tradition he is the angel who led the revolt against God, so the whole clue hints at him."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": true,
-     "misdirectedWord": "perhaps"
+     "aptDefinition": false,
+     "misdirectedWord": "an"
     }
    }
   },
