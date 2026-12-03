@@ -103,55 +103,60 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "ignores",
-       "note": "to ignore something is to leave it out, so a letter is dropped from the word for heir"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "In role of",
-         "gives": "AS",
-         "note": "'as' means in the role of"
-        },
-        {
-         "words": "monarch",
-         "gives": "KING",
-         "note": "a king is a monarch"
-        },
-        {
-         "words": "heir",
-         "gives": "PRINCE",
-         "note": "a prince is heir to the throne"
-        }
-       ]
+       "words": "In role of",
+       "at": 0,
+       "gives": "AS",
+       "note": "as means in the role of, as in 'she starred as Juliet'"
       },
       {
-       "op": "last",
+       "words": "monarch",
+       "at": 11,
+       "gives": "KING",
+       "note": "a king is a male monarch"
+      },
+      {
+       "op": "deletion",
        "indicators": [
         {
-         "text": "latest",
-         "note": "the latest of anything is its last, so only the final letter of the word son is meant"
+         "text": "ignores",
+         "at": 25,
+         "note": "to ignore something is to leave it out, so a letter is dropped"
         }
        ],
        "parts": [
         {
-         "words": "son",
-         "note": "last letter of son"
+         "words": "heir",
+         "at": 20,
+         "gives": "PRINCE",
+         "note": "a prince may be heir to a throne"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "latest",
+           "at": 39,
+           "note": "the latest item in a series is the final one, so take the last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "son's",
+           "at": 33
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "An heir acting as king disregards the most recent remark his son made.",
-     "walkthrough": "PRINCE loses the N that ends son, leaving PRICE.",
-     "definitionFit": "A seller's quote for a house or car is the figure being asked, the asking price."
+     "surface": "A newly crowned ruler pays no attention to his child's recent remark.",
+     "walkthrough": "'ignores' removes the N that 'latest' picks from 'son', leaving PRICE from PRINCE.",
+     "definitionFit": "A quote here is the figure a seller names for goods or work, the sum requested."
     },
     "features": {
      "answerInScene": false,
