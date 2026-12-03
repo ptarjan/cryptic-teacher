@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,57 @@
     "text": "Officer at sea not in charge with some element",
     "enumeration": "6"
    },
-   "solution": "COBALT"
+   "solution": "COBALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "element",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Officer",
+       "at": 0,
+       "gives": "CO",
+       "note": "CO is the usual short form of commanding officer"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 15,
+         "note": "not tells you to leave out the piece that follows it, so those letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea",
+         "at": 11,
+         "gives": "BALTIC",
+         "note": "the Baltic is the sea in northern Europe"
+        },
+        {
+         "gives": "IC"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval officer, relieved of command, is left dealing with a chemical element.",
+     "walkthrough": "'not' removes IC from BALTIC, leaving BALT, which follows CO. 'at' and 'with some' are link words.",
+     "definitionFit": "Cobalt is a hard bluish metal, atomic number 27, one of the chemical elements."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +98,41 @@
     "text": "Military clergyman takes drink neat",
     "enumeration": "8"
    },
-   "solution": "CHAPLAIN"
+   "solution": "CHAPLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military clergyman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drink",
+       "at": 25,
+       "gives": "CHA",
+       "note": "cha is an informal British word for tea"
+      },
+      {
+       "words": "neat",
+       "at": 31,
+       "gives": "PLAIN",
+       "note": "neat means plain, unadorned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army padre has his drink without a mixer.",
+     "definitionFit": "A chaplain is a priest attached to a regiment, ship or institution."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +146,64 @@
     "text": "Cheese, German water, but no starter consumed in eatery",
     "enumeration": "9"
    },
-   "solution": "BRASSERIE"
+   "solution": "BRASSERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eatery",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "consumed",
+       "at": 37,
+       "note": "something consumed is taken inside, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cheese",
+       "at": 0,
+       "gives": "BRIE",
+       "note": "Brie is a soft French cheese"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no starter",
+         "at": 26,
+         "note": "a starter is a first course, so the first letter is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "German water",
+         "at": 8,
+         "gives": "WASSER",
+         "note": "Wasser is the German word for water"
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner orders cheese and German water but skips the first course.",
+     "walkthrough": "'no starter' takes the W from WASSER, leaving ASSER, which 'consumed' puts inside BRIE.",
+     "definitionFit": "A brasserie is an informal restaurant, originally a French beer-hall serving food."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "starter"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +217,61 @@
     "text": "Pool of black gold hauled up without diamonds",
     "enumeration": "4"
    },
-   "solution": "LIDO"
+   "solution": "LIDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 29,
+       "note": "in the old sense outside, so one piece wraps round the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "hauled up",
+         "at": 19,
+         "note": "in a down clue, hauled up means read from the bottom, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "black gold",
+         "at": 8,
+         "gives": "OIL",
+         "note": "black gold is a familiar name for crude oil"
+        }
+       ]
+      },
+      {
+       "words": "diamonds",
+       "at": 37,
+       "gives": "D",
+       "note": "D is the card-suit abbreviation for diamonds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crude oil is pumped up from a pool, but no gems come with it.",
+     "walkthrough": "'hauled up' turns OIL into LIO; 'without' puts it outside D. 'without' looks like 'lacking', but it means outside.",
+     "definitionFit": "A lido is a public open-air swimming pool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +285,45 @@
     "text": "Pedals steer and lad cycles",
     "enumeration": "8"
    },
-   "solution": "TREADLES"
+   "solution": "TREADLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pedals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cycles",
+       "at": 21,
+       "note": "to cycle is to go round and round, so these letters are turned into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "steer",
+       "at": 7
+      },
+      {
+       "words": "lad",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy steers and pedals his bicycle.",
+     "walkthrough": "'cycles' rearranges STEER and LAD into the answer.",
+     "definitionFit": "Treadles are foot levers working a machine such as an old sewing machine or loom."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cycles"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +337,29 @@
     "text": "Musical instrument, one making notes",
     "enumeration": "8"
    },
-   "solution": "RECORDER"
+   "solution": "RECORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical instrument",
+      "at": 0
+     },
+     {
+      "text": "one making notes",
+      "at": 20
+     }
+    ],
+    "explanation": {
+     "surface": "A flute-like instrument is described as something that produces notes.",
+     "definitionFit": "A recorder is a wooden or plastic flute played end-on; it is also a person or device that writes things down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +373,59 @@
     "text": "This isn't a complex about ecstasy — quite the opposite",
     "enumeration": "10"
    },
-   "solution": "ANTITHESIS"
+   "solution": "ANTITHESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite the opposite",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about means surrounding, so the anagram goes round the other letter"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "complex",
+         "at": 13,
+         "note": "complex means intricate or mixed up, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "This isn't a",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "ecstasy",
+       "at": 27,
+       "gives": "E",
+       "note": "E is the street abbreviation for the drug ecstasy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A psychiatric remark that a complex has nothing to do with ecstasy.",
+     "walkthrough": "'complex' rearranges THIS ISN'T A, and 'about' puts that round E. 'complex' looks like a noun in the psychology sense, but it is the anagram signal.",
+     "definitionFit": "An antithesis is the direct contrary of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "complex"
+    }
+   }
   },
   {
    "number": 7,
@@ -129,7 +439,27 @@
     "text": "Forsake allowance",
     "enumeration": "5"
    },
-   "solution": "LEAVE"
+   "solution": "LEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forsake",
+      "at": 0
+     },
+     {
+      "text": "allowance",
+      "at": 8
+     }
+    ],
+    "explanation": {
+     "surface": "Abandon your entitlement.",
+     "definitionFit": "To leave someone is to abandon them; leave is also permission or time off granted, an allowance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -143,7 +473,44 @@
     "text": "Religious leader upset, we hear?",
     "enumeration": "6"
    },
-   "solution": "SHEIKH"
+   "solution": "SHEIKH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Religious leader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SHEIKH",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 24,
+       "note": "we hear says the word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "upset",
+       "at": 17,
+       "gives": "SHAKE",
+       "note": "to upset someone is to shake them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman is said to be upset.",
+     "walkthrough": "The title is commonly pronounced like the verb meaning to rattle someone.",
+     "definitionFit": "A sheikh is an Arab chief, and also a Muslim scholar or preacher."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 9,
@@ -163,7 +530,28 @@
      }
     ]
    },
-   "solution": "ONTAP"
+   "solution": "ONTAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to find a C or an H",
+      "at": 0
+     },
+     {
+      "text": "readily available",
+      "at": 26
+     }
+    ],
+    "explanation": {
+     "surface": "Hot and cold letters appear on something always available.",
+     "definitionFit": "Taps are marked C for cold and H for hot; something ready to use whenever wanted is said to be on draught, there to be drawn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -177,7 +565,45 @@
     "text": "A gig taking place in desert",
     "enumeration": "7"
    },
-   "solution": "ABANDON"
+   "solution": "ABANDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "desert",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "gig",
+       "at": 2,
+       "gives": "BAND",
+       "note": "a gig is a booking for a group of musicians, so the group itself"
+      },
+      {
+       "words": "taking place",
+       "at": 6,
+       "gives": "ON",
+       "note": "an event taking place is said to be on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A concert held in the desert.",
+     "definitionFit": "To abandon is to leave behind, to forsake."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "desert"
+    }
+   }
   },
   {
    "number": 11,
@@ -191,7 +617,11 @@
     "text": "Rural dwelling where eccentric's jailed?",
     "enumeration": "7"
    },
-   "solution": "COTTAGE"
+   "solution": "COTTAGE",
+   "annotationWithheld": {
+    "why": "Rural dwelling where eccentric's jailed? : the parse puts OTT (eccentric) in CAGE, but 'jailed' would have to supply both the letters CAGE and the containment signal, one word doing two jobs",
+    "clue": "Rural dwelling where eccentric's jailed?"
+   }
   },
   {
    "number": 12,
@@ -205,7 +635,29 @@
     "text": "Roll pitch",
     "enumeration": "4"
    },
-   "solution": "LIST"
+   "solution": "LIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roll",
+      "at": 0
+     },
+     {
+      "text": "pitch",
+      "at": 5
+     }
+    ],
+    "explanation": {
+     "surface": "A ship rolls and pitches in heavy seas.",
+     "definitionFit": "A list is a roll of names; a ship's list is its lean to one side, a pitch or tilt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pitch"
+    }
+   }
   },
   {
    "number": 13,
@@ -219,7 +671,50 @@
     "text": "Butterfly revealing scene from musical?",
     "enumeration": "10"
    },
-   "solution": "HAIRSTREAK"
+   "solution": "HAIRSTREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Butterfly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 26,
+       "note": "from here means coming out of, so the second item stands first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "musical",
+       "at": 31,
+       "gives": "HAIR",
+       "note": "Hair is the 1960s rock musical famous for its nude scene"
+      },
+      {
+       "words": "revealing scene",
+       "at": 10,
+       "gives": "STREAK",
+       "note": "a streak is a naked dash, a scene revealing a great deal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A butterfly appears in the nude scene of a stage show.",
+     "walkthrough": "'from' puts the musical first: the streak from Hair.",
+     "definitionFit": "Hairstreaks are small butterflies with fine streaks on the underwings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "revealing"
+    }
+   }
   },
   {
    "number": 14,
@@ -233,7 +728,45 @@
     "text": "Fruit and veg, say, get down in the mouth",
     "enumeration": "10"
    },
-   "solution": "MELANCHOLY"
+   "solution": "MELANCHOLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "down in the mouth",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MELANCHOLY",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 15,
+       "note": "say tells you to go by how the words are spoken, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fruit and veg",
+       "at": 0,
+       "gives": "MELONCAULI",
+       "note": "a melon is a fruit and cauli is short for cauliflower, a vegetable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being told to eat fruit and vegetables makes someone gloomy.",
+     "walkthrough": "MELON plus CAULI, run together, give the word for sadness. 'get' is a link word.",
+     "definitionFit": "Melancholy means sad and gloomy, the same as glum-faced."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fruit"
+    }
+   }
   },
   {
    "number": 15,
@@ -247,7 +780,56 @@
     "text": "Ariel Sharon's leadership undone, here?",
     "enumeration": "6"
    },
-   "solution": "ISRAEL"
+   "solution": "ISRAEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "undone",
+       "at": 26,
+       "note": "something undone is untied or ruined, so the letters are taken apart and put back in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ariel",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leadership",
+         "at": 15,
+         "note": "a word's leadership is its head, the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sharon's",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ariel Sharon's period as leader comes to an end, in this country.",
+     "walkthrough": "'leadership' gives S, the first letter of Sharon's; 'undone' rearranges ARIEL plus S. Sharon was a Prime Minister of the country.",
+     "definitionFit": "Ariel Sharon led Israel, so the place the surface points to is that country."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 16,
@@ -261,7 +843,41 @@
     "text": "Contrary minister's language",
     "enumeration": "7"
    },
-   "solution": "REVERSE"
+   "solution": "REVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contrary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "minister's",
+       "at": 9,
+       "gives": "REV",
+       "note": "Rev, short for Reverend, is a minister's title"
+      },
+      {
+       "words": "language",
+       "at": 20,
+       "gives": "ERSE",
+       "note": "Erse is a name for Scottish or Irish Gaelic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An awkward clergyman's way of speaking.",
+     "definitionFit": "Reverse as an adjective means opposite, contrary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Contrary"
+    }
+   }
   },
   {
    "number": 17,
@@ -275,7 +891,42 @@
     "text": "Tell repeatedly it's not much of a suit!",
     "enumeration": "9"
    },
-   "solution": "SINGLETON"
+   "solution": "SINGLETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not much of a suit",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tell repeatedly",
+       "at": 0,
+       "gives": "SING",
+       "note": "to sing is slang for to inform, to tell"
+      },
+      {
+       "words": "Tell repeatedly",
+       "at": 0,
+       "gives": "LETON",
+       "note": "to let on is to tell, reveal a secret"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps telling you a suit is barely enough.",
+     "walkthrough": "'repeatedly' means two words for 'tell' are needed, one after the other.",
+     "definitionFit": "In card games a singleton is the only card held in a suit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 18,
@@ -289,7 +940,27 @@
     "text": "Struggle with fish",
     "enumeration": "8"
    },
-   "solution": "FLOUNDER"
+   "solution": "FLOUNDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Struggle",
+      "at": 0
+     },
+     {
+      "text": "fish",
+      "at": 14
+     }
+    ],
+    "explanation": {
+     "surface": "Battling with a fish on the line.",
+     "definitionFit": "To flounder is to struggle clumsily; a flounder is a flat fish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -303,7 +974,41 @@
     "text": "Bird's hot egg?",
     "enumeration": "8"
    },
-   "solution": "FLAMINGO"
+   "solution": "FLAMINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hot",
+       "at": 7,
+       "gives": "FLAMING",
+       "note": "flaming means burning hot"
+      },
+      {
+       "words": "egg",
+       "at": 11,
+       "gives": "O",
+       "note": "an egg's shape is O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird's egg is very hot.",
+     "definitionFit": "The flamingo is a tall pink wading bird."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 20,
@@ -317,7 +1022,48 @@
     "text": "Colleague of member with authorisation",
     "enumeration": "7"
    },
-   "solution": "LEGALLY"
+   "solution": "LEGALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with authorisation",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 10,
+       "note": "the colleague of the member comes after it, so this piece follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "member",
+       "at": 13,
+       "gives": "LEG",
+       "note": "a leg is a limb, a member of the body"
+      },
+      {
+       "words": "Colleague",
+       "at": 0,
+       "gives": "ALLY",
+       "note": "an ally is a partner, a colleague"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow MP is duly authorised.",
+     "definitionFit": "Legally means lawfully, with the sanction of the law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 21,
@@ -331,7 +1077,52 @@
     "text": "Archbishop is about to make point",
     "enumeration": "6"
    },
-   "solution": "SIGNAL"
+   "solution": "SIGNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "point",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about means turning round, so the run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Archbishop",
+         "at": 0,
+         "gives": "LANG",
+         "note": "Cosmo Lang was Archbishop of Canterbury 1928-42"
+        },
+        {
+         "words": "is",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An archbishop is about to make an argument.",
+     "walkthrough": "'about' turns LANG plus IS round. 'to make' is a link; 'point' is the verb, to indicate.",
+     "definitionFit": "To signal is to point or gesture to show something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 22,
@@ -345,7 +1136,46 @@
     "text": "Worked heart out, so annoyed",
     "enumeration": "6"
    },
-   "solution": "GRATED"
+   "solution": "GRATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "annoyed",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "heart out",
+       "at": 7,
+       "note": "the middle letter is removed, the heart taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Worked",
+       "at": 0,
+       "gives": "GRAFTED",
+       "note": "grafted is British slang for worked hard"
+      },
+      {
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone worked their heart out and got irritated.",
+     "walkthrough": "'heart out' takes the middle F from GRAFTED.",
+     "definitionFit": "Grated means irritated, set on edge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 23,
@@ -359,7 +1189,40 @@
     "text": "Something helpful to have, like television",
     "enumeration": "5"
    },
-   "solution": "ASSET"
+   "solution": "ASSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something helpful to have",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 27,
+       "gives": "AS",
+       "note": "as means like, in the manner of"
+      },
+      {
+       "words": "television",
+       "at": 32,
+       "gives": "SET",
+       "note": "a television is a set"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A television is a handy thing to own.",
+     "definitionFit": "An asset is a useful or valuable thing or quality."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -373,7 +1236,42 @@
     "text": "People hunt at National Hunt site perhaps?",
     "enumeration": "10"
    },
-   "solution": "RACECOURSE"
+   "solution": "RACECOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "National Hunt site perhaps",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "People",
+       "at": 0,
+       "gives": "RACE",
+       "note": "a race is a people"
+      },
+      {
+       "words": "hunt",
+       "at": 7,
+       "gives": "COURSE",
+       "note": "to course is to hunt with hounds, especially hares"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People go hunting at a jump-racing venue.",
+     "walkthrough": "National Hunt is British racing over jumps; 'perhaps' shows it is one example.",
+     "definitionFit": "A racecourse is a track where horse races, including jump races, are run."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "hunt"
+    }
+   }
   },
   {
    "number": 25,
@@ -387,7 +1285,56 @@
     "text": "Lengthy equation almost cut by pen",
     "enumeration": "5"
    },
-   "solution": "CUBIC"
+   "solution": "CUBIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lengthy equation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 17,
+         "note": "almost means not quite all, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cut",
+         "at": 24,
+         "gives": "CUT"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "pen",
+       "at": 31,
+       "gives": "BIC",
+       "note": "Bic is a brand of ballpoint pen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long sum is nearly cut short by a pen.",
+     "walkthrough": "'almost' leaves CU from CUT; BIC follows it.",
+     "definitionFit": "A cubic is an equation of the third degree, with length raised to the third power giving volume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pen"
+    }
+   }
   },
   {
    "number": 26,
@@ -401,7 +1348,30 @@
     "text": "The best, though duff fruit?",
     "enumeration": "4"
    },
-   "solution": "PLUM"
+   "solution": "PLUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The best",
+      "at": 0
+     },
+     {
+      "text": "duff fruit",
+      "at": 17
+     }
+    ],
+    "explanation": {
+     "surface": "Something is excellent even though the fruit is bad.",
+     "walkthrough": "'duff' looks like 'bad' but it is the pudding, plum duff, a British suet pudding.",
+     "definitionFit": "A plum job is the choicest; plum duff is a steamed pudding named after its fruit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "duff"
+    }
+   }
   },
   {
    "number": 27,
@@ -415,7 +1385,29 @@
     "text": "Animal's stomach",
     "enumeration": "4"
    },
-   "solution": "BEAR"
+   "solution": "BEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     },
+     {
+      "text": "stomach",
+      "at": 9
+     }
+    ],
+    "explanation": {
+     "surface": "A creature's belly.",
+     "definitionFit": "A bear is a large mammal; to bear something is to tolerate it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stomach"
+    }
+   }
   },
   {
    "number": 28,
@@ -429,7 +1421,59 @@
     "text": "Bill asks for love in top newspaper",
     "enumeration": "7"
    },
-   "solution": "TABLOID"
+   "solution": "TABLOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "newspaper",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "TAB",
+       "note": "a tab is a bill, as in picking up the tab"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 19,
+         "note": "in puts one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "top",
+         "at": 22,
+         "gives": "LID",
+         "note": "a lid is a top"
+        },
+        {
+         "words": "love",
+         "at": 14,
+         "gives": "O",
+         "note": "love is zero in tennis, O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for affection in a top newspaper.",
+     "definitionFit": "A tabloid is a popular small-format newspaper."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 29,
@@ -443,7 +1487,49 @@
     "text": "Blues will be green in time",
     "enumeration": "7"
    },
-   "solution": "EVERTON"
+   "solution": "EVERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blues",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 23,
+       "gives": "EON",
+       "note": "an eon is a vast stretch of time"
+      },
+      {
+       "words": "green",
+       "at": 14,
+       "gives": "VERT",
+       "note": "vert is green in heraldry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The blues will turn green in due course.",
+     "walkthrough": "Everton is a Liverpool football club, nicknamed the Blues for its kit.",
+     "definitionFit": "Everton FC plays in blue and is known as the Toffees or the Blues."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Blues"
+    }
+   }
   },
   {
    "number": 30,
@@ -457,7 +1543,41 @@
     "text": "Naval establishment cut by a certain measure",
     "enumeration": "8"
    },
-   "solution": "DOCKYARD"
+   "solution": "DOCKYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naval establishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cut",
+       "at": 20,
+       "gives": "DOCK",
+       "note": "to dock is to cut short"
+      },
+      {
+       "words": "a certain measure",
+       "at": 27,
+       "gives": "YARD",
+       "note": "a yard is a particular unit of length"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval base is cut down by a set amount.",
+     "definitionFit": "A dockyard is a place where ships are built and repaired, often run by a navy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 31,
@@ -471,7 +1591,41 @@
     "text": "Bear teeth with green sign -in Mexico one's often white",
     "enumeration": "6"
    },
-   "solution": "GRINGO"
+   "solution": "GRINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Mexico one's often white",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bear teeth",
+       "at": 0,
+       "gives": "GRIN",
+       "note": "to grin is to bare the teeth"
+      },
+      {
+       "words": "green sign",
+       "at": 16,
+       "gives": "GO",
+       "note": "a green traffic light means go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smiling green light in Mexico, where foreigners are often pale.",
+     "definitionFit": "Gringo is a Latin American term for a foreigner, especially a white American."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Bear"
+    }
+   }
   }
  ]
 }
