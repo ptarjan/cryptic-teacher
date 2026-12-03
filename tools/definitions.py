@@ -39,6 +39,22 @@ def misplaced_definitions(puzzle):
     return bool(MISPLACED_DEFINITION.search((puzzle or {}).get("preamble") or ""))
 
 
+#: A preamble that omits letters from answers before entry and says the clues' subsidiary
+#: indications (anagrams, hidden words) work on the forms entered, not the full answers
+#: (Azed's Letters Latent): "definitions ... refer to the full unmutilated answers;
+#: subsidiary indications (such as anagrams, etc) refer to the mutilated forms to be entered".
+WORDPLAY_BUILDS_ENTRY = re.compile(
+    r"(?is)\bsubsidiary\s+indications?\b.{0,60}?\brefer\s+to\s+the\s+"
+    r"(?:mutilated|shortened|truncated|abbreviated|entered)\s+forms?\b")
+
+
+def wordplay_builds_entry(puzzle):
+    """Whether the puzzle's preamble says the wordplay builds the form entered in the grid,
+    not the full answer the definition and enumeration refer to. Only then does an entry's
+    alteration carry `builds: entered`; without such a preamble the wordplay builds `from`."""
+    return bool(WORDPLAY_BUILDS_ENTRY.search((puzzle or {}).get("preamble") or ""))
+
+
 def span_ok(d, clue):
     at = d.get("at")
     return (isinstance(at, int) and not isinstance(at, bool) and at >= 0

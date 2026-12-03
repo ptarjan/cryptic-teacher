@@ -62,12 +62,22 @@ def _clone(x):
     return copy.deepcopy(x)
 
 
+def alteration_from(entry):
+    """The word the entry's wordplay builds where the preamble alters answers before entry: its
+    `alteration.from`, or None when it has none or builds the form entered (`builds: entered`)."""
+    alt = (entry or {}).get("alteration")
+    if isinstance(alt, dict) and alt.get("from") and alt.get("builds") != "entered":
+        return alt["from"]
+    return None
+
+
 def wordplay_letters(ann, entry):
     """The letters the clue's wordplay builds: the entry's `alteration.from`
-    where the preamble alters answers before entry, else the answer."""
-    alt = (entry or {}).get("alteration")
-    if isinstance(alt, dict) and alt.get("from"):
-        return _letters(alt["from"])
+    where the preamble alters answers before entry (unless it builds the form
+    entered), else the answer."""
+    frm = alteration_from(entry)
+    if frm:
+        return _letters(frm)
     return _letters(ann.get("answer") or (entry or {}).get("solution"))
 
 
@@ -875,8 +885,7 @@ def view(ann, entry, puzzle=None):
             wordplay.locate(tree, wclue, [(at, at + len(t)) for at, t in kept])
         else:
             wordplay.locate(tree, clue, def_spans + [(i["at"], i["at"] + len(i["text"])) for i in def_inds])
-        alt = entry.get("alteration")
-        got = wordplay.evaluate(tree, alt["from"] if isinstance(alt, dict) and alt.get("from") else answer)
+        got = wordplay.evaluate(tree, alteration_from(entry) or answer)
         types += [t for t in _types(tree) if t not in types]
     if ann.get("andLit"):
         types.append("and_lit")
@@ -1233,9 +1242,7 @@ def from_model(m, entry, puzzle=None):
         if display is None or said.casefold() != spaced(display, entry, puzzle).casefold():
             out["spelling"] = said
     if wp:
-        alt = entry.get("alteration")
-        want = (alt["from"] if isinstance(alt, dict) and alt.get("from")
-                else out.get("spelling") or display)
+        want = alteration_from(entry) or out.get("spelling") or display
         if entry.get("wordplaySource"):
             # the wordplay's words are the source clue's: its definition is off limits, ours is not
             taken = [(at, at + len(t)) for at, t in kept]

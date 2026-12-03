@@ -813,12 +813,12 @@ worker_flagged() {   # id notefile sidfile output [resumed]
 worker_withdrawn() {   # id [output]
   local marker="tools/_withdrawn_$1.txt" asked
   if [ -e "$marker" ]; then
-    echo "it ran annotate_check.py --withdraw: $(grep -v '^[[:space:]]*$' "$marker" | head -1 | cut -c1-200)"
+    echo "it ran annotate_check.py --withdraw: $(grep -v '^[[:space:]]*$' "$marker" | tr "\n" " " | cut -c1-2000)"
     return 0
   fi
   [ -n "${2:-}" ] && [ -s "$2" ] || return 1
   asked=$(grep -E -m1 '\bgit (checkout|restore|reset|stash|clean)\b' "$2") || return 1
-  echo "its last words asked for a git revert: $(printf '%s' "$asked" | sed 's/^[[:space:]]*//' | cut -c1-200)"
+  echo "its last words asked for a git revert: $(printf '%s' "$asked" | sed 's/^[[:space:]]*//' | cut -c1-2000)"
 }
 
 # Undo everything a withdrawn run wrote for puzzle $1 ($2: why, from

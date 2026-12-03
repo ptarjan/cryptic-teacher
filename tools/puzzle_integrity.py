@@ -192,6 +192,7 @@ from pathlib import Path
 
 import boilerplate
 import dashes
+import definitions
 import enumeration
 import errata
 import groups  # linked answers
@@ -1160,6 +1161,9 @@ def check_alterations(puzzle, flags):
         if not e.get("solution"):
             flags.append(("ALTERED", pid, f"{where}: an alteration with no solution to end on"))
             continue
+        if alt.get("builds") == "entered" and not definitions.wordplay_builds_entry(puzzle):
+            flags.append(("ALTERED", pid, (f"{where}: `builds: entered`, but the preamble does not say the "
+                          f"subsidiary indications refer to the forms entered")))
         word = _alpha(alt.get("from"))
         steps = alt.get("steps") or []
         for n, step in enumerate(steps, 1):

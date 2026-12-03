@@ -176,6 +176,46 @@ same("an op outside the enum is refused", grep("BADOPNAME"), "BADOPNAME ALTERED 
 same("pieces building the clue's word pass", grep("PIECES FROM"), "PIECES FROM False")
 same("pieces building the entry fail", grep("PIECES ENTRY"), "PIECES ENTRY True")
 
+# A preamble that says the subsidiary indications refer to the mutilated forms to be entered
+# (azed-2324, Letters Latent) has the wordplay build the entry, not `from`: `builds: entered`.
+import clue_peek
+import definitions as D
+
+AZED_2324 = fetcher.read_puzzle_file(fetcher.resolve_puzzle("azed-2324"))
+same("azed-2324's preamble has the wordplay build the entered forms", D.wordplay_builds_entry(AZED_2324), True)
+same("a preamble without it stays strict", D.wordplay_builds_entry({"preamble": "Answers are entered reversed."}), False)
+same("no preamble stays strict", D.wordplay_builds_entry({}), False)
+cabbalist = {"preamble": AZED_2324["preamble"], "entries": [{
+    "number": 1, "direction": "across", "solution": "CBBLIST",
+    "alteration": {"from": "CABBALIST", "steps": [{"op": "deletion"}], "builds": "entered"},
+    "clue": {"text": "Alec bblistering sort of mystic", "enumeration": "9"}}]}
+hidden_wp = "[sort of mystic] + hid([Alec bblistering])"
+same("--try: a hidden word builds the entered form (CBBLIST)",
+     "ok, the letters come out" in clue_peek.try_wp(cabbalist, "1-across", hidden_wp), True)
+strict = copy.deepcopy(cabbalist)
+del strict["entries"][0]["alteration"]["builds"]
+same("--try: without `builds` the wordplay must build `from` (CABBALIST)",
+     "does not give CABBALIST" in clue_peek.try_wp(strict, "1-across", hidden_wp), True)
+for name, builds in (("entered", True), ("strict", False)):
+    p = copy.deepcopy(good)
+    p["preamble"] = AZED_2324["preamble"]
+    t = next(x for x in p["entries"] if "alteration" in x)
+    if builds:
+        t["alteration"]["builds"] = "entered"
+    words = t["clue"]["text"].split()
+    t["annotation"] = {"definitions": t["annotation"]["definitions"],
+                       "wordplay": {"op": "charade", "parts": [
+                           {"words": words[0], "gives": e["solution"][:2]},
+                           {"words": words[-1], "gives": e["solution"][2:]}]}}
+    emit("BUILDS", name, any("wordplay does not give" in x for x in va.validate_puzzle(p)[1]))
+same("the validator expects the entered letters under `builds: entered`", grep("BUILDS entered"), "BUILDS entered False")
+same("and `from` without it", grep("BUILDS strict"), "BUILDS strict True")
+flagged = copy.deepcopy(good)
+alt(flagged)["builds"] = "entered"
+same("`builds: entered` is refused where the preamble does not say so", verdict(flagged), "ALTERED")
+flagged["preamble"] = AZED_2324["preamble"]
+same("and accepted where it does", verdict(flagged), "accepted")
+
 if fails:
     print(f"{fails} failed")
     sys.exit(1)

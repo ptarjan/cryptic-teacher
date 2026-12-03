@@ -185,6 +185,10 @@ Write `alteration` (`{"from": "...", "steps": [{"op": "reversal"}]}`) in its obj
 moves it onto the puzzle's entry (never edit the puzzle file by hand). The clue's
 definition and wordplay give `alteration.from`, `steps` turn that word into the
 solution, and `wp` builds `from`.
+Where the entry shows `"builds": "entered"` in its `alteration` (a preamble saying the subsidiary
+indications, anagrams and hidden words, refer to the mutilated forms to be entered; Azed's Letters
+Latent), `wp` builds the entered form, the solution, not `from`; the definition and the enumeration
+still refer to `from`. `annotate_check.py --try` tests against the same word.
 
 A preamble that swaps wordplay between clues (each printed clue holds the wordplay of another
 entry): the `def` is in the entry's own clue, but its `wp` quotes the clue where its wordplay is printed.

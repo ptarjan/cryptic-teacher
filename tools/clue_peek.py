@@ -51,8 +51,10 @@ def try_wp(puzzle, eid, wp):
     clue = (e.get("clue") or {}).get("text") or ""
     # a linked answer ("22-across, 5-down") is the lights joined, as apply/check read it
     answer = (annotation.display_answer(e, puzzle) if e.get("solution") else "") or ""
+    # the word the wordplay builds, as apply and the validator read it (an altered entry's `from`)
+    want = annotation.alteration_from(e) or answer
     try:
-        tree = wordplay.translate({"wp": wp, "notes": {}}, clue, answer)
+        tree = wordplay.translate({"wp": wp, "notes": {}}, clue, want)
     except wordplay.WordplayError as err:
         return f"{eid} {answer}: {err}"
     return f"{eid} {answer}: ok, the letters come out\n" + json.dumps(tree, ensure_ascii=False, indent=1)

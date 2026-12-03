@@ -554,10 +554,9 @@ def follow_warnings(tag, ann, held, puzzle):
     # repeat them. Only a blog-derived ladder shows no such list, and there the prose is all
     # the solver has.
     if walk and ann.get("fromBlog"):
-        alt = held.get("alteration")
         try:
-            gaps = walkthrough_gaps(tree, alt["from"] if isinstance(alt, dict) and alt.get("from")
-                                    else annotation.display_answer(held, puzzle), walk)
+            gaps = walkthrough_gaps(tree, annotation.alteration_from(held)
+                                    or annotation.display_answer(held, puzzle), walk)
         except (wordplay.WordplayError, KeyError, TypeError, ValueError):
             gaps = []   # a tree that does not give its answer is already an error
         if gaps:

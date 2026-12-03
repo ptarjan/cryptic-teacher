@@ -56,6 +56,7 @@ from series import official_key, of as series_of
 import clues_only
 import corroborate
 import puzzle_paths
+import definitions
 from definitions import LOOKALIKES, misplaced_definitions
 import provenance
 import groups
@@ -406,7 +407,8 @@ def promote_clues_only(record, fill):
                 steps = genius_puzzles.steps_for(frm, entered, set(puzzle_integrity.ALTERATION_OPS))
                 if not steps:
                     return None, None, [f"{entry_id(e)}: no alteration turns {frm} into {entered}"]
-                e["alteration"] = {"from": frm, "steps": steps}
+                e["alteration"] = {"from": frm, "steps": steps,
+                                   **({"builds": "entered"} if definitions.wordplay_builds_entry(puzzle) else {})}
     return puzzle, by_id, []
 
 
@@ -540,7 +542,8 @@ def main():
             steps = genius_puzzles.steps_for(frm, new, set(puzzle_integrity.ALTERATION_OPS))
             if not steps:
                 raise SystemExit(f"{entry_id(entry)}: no alteration turns {frm} into {new}")
-            entry["alteration"] = {"from": frm, "steps": steps}
+            entry["alteration"] = {"from": frm, "steps": steps,
+                                   **({"builds": "entered"} if definitions.wordplay_builds_entry(puzzle) else {})}
     for cid, item in groups.off_grid(puzzle):
         item["solution"] = normalise(fill[cid])
     detail = {

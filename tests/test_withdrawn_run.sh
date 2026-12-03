@@ -60,6 +60,11 @@ out=$(command python3 tools/annotate_check.py genius-268 --withdraw "9A, 13A and
 check "it exits 0 and says the file is put back" "$? $(grep -c 'put back as committed' <<<"$out")" "0 1"
 check "the marker holds the reason" "$(cat tools/_withdrawn_genius-268.txt 2>/dev/null)" "9A, 13A and 26A beat me"
 rm -f tools/_withdrawn_genius-268.txt
+echo "a long reason is kept whole, not cut at 200 characters"
+long=$(printf 'word%.0s ' $(seq 1 150))end
+echo "$long" >"tools/_withdrawn_$id.txt"
+check "worker_withdrawn keeps the whole marker line" "$(worker_withdrawn "$id" | grep -c 'word end$')" 1
+rm -f "tools/_withdrawn_$id.txt"
 echo "a reason" >"tools/_withdrawn_$id.txt"
 echo "all CONFIDENT" >"$d/out"
 _worker_finish "$id" Annotate "$d/$id.sid" "$d/out" >"$d/said"
