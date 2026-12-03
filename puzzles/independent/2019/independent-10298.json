@@ -43,39 +43,37 @@
      }
     ],
     "wordplay": {
-     "op": "container",
+     "op": "charade",
      "parts": [
       {
-       "op": "middle",
-       "indicators": [
-        {
-         "text": "contents of",
-         "note": "the contents of a word are what lies inside its skin, so only the inner letters of the next word count"
-        }
-       ],
-       "parts": [
-        {
-         "words": "beer",
-         "note": "the inside of the word beer"
-        }
-       ]
+       "words": "contents of beer",
+       "at": 9,
+       "gives": "E",
+       "note": "the inside letters of 'beer' are a pair of Es, and this is the earlier one"
       },
       {
        "words": "listed",
+       "at": 26,
        "gives": "THEN",
-       "note": "items listed come one, then the next"
+       "note": "reading out a list in order, you say 'then' between one item and the next"
+      },
+      {
+       "words": "contents of beer",
+       "at": 9,
+       "gives": "E",
+       "note": "the later of the two inside letters of 'beer'"
       }
      ]
     },
     "explanation": {
-     "surface": "A label on a bottle shows the chemicals in the beer.",
-     "walkthrough": "The two middle letters of beer wrap around THEN, giving ETHENE. Reading 'listed' as THEN (the word that strings a list together) is loose.",
-     "definitionFit": "Ethene, also called ethylene, is a simple hydrocarbon gas, an industrial chemical compound."
+     "surface": "A label sets out the substances found in a pint.",
+     "walkthrough": "The inside letters of 'beer' are not just taken but read out as a list, one following the other.",
+     "definitionFit": "Example: the gas also known as ethylene, used to make polythene."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "listed"
+     "misdirectedWord": "contents"
     }
    }
   },
@@ -1377,44 +1375,55 @@
    "annotation": {
     "definitions": [
      {
-      "text": "to go through",
-      "at": 31
+      "text": "Returning fast from Paris, one to go through",
+      "at": 0
      }
     ],
     "wordplay": {
      "op": "container",
+     "indicators": [
+      {
+       "text": "to go through",
+       "at": 31,
+       "note": "to go through something is to pass inside it, so one group of letters is placed within another"
+      }
+     ],
      "parts": [
       {
        "op": "reversal",
        "indicators": [
         {
          "text": "Returning",
-         "note": "returning means coming back, so the word for fast is written backwards"
+         "at": 0,
+         "note": "returning means going back, so letters are read from right to left"
         }
        ],
        "parts": [
         {
          "words": "fast",
+         "at": 10,
          "gives": "LENT",
-         "note": "Lent is the Christian season of fasting"
+         "note": "Lent is the Christian fast of forty days before Easter"
         }
        ]
       },
       {
        "words": "from Paris, one",
+       "at": 15,
        "gives": "UN",
-       "note": "un is French for one"
+       "note": "un is the French word for one, as used in Paris"
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "Coming back quickly from Paris, a traveller takes the Channel Tunnel.",
-     "walkthrough": "The French one simply sits inside the reversed fast; the Channel Tunnel links Paris and London, so the answer is in the picture.",
-     "definitionFit": "To tunnel is to dig a way through something, so it means going through it."
+     "surface": "A traveller speeds home from the French capital by train.",
+     "walkthrough": "'fast' is a period without food, not a speed. Read as a whole, the clue also describes the Eurostar journey under the Channel between Paris and London.",
+     "definitionFit": "Description: an underground passage that a high-speed train uses on its way back from Paris to London."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false,
+     "aptDefinition": true,
      "misdirectedWord": "fast"
     }
    }

@@ -283,44 +283,54 @@
    "annotation": {
     "definitions": [
      {
-      "text": "a city in the Middle East",
-      "at": 31
+      "text": "city in the Middle East",
+      "at": 33
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "Bad",
        "at": 0,
-       "note": "bad here signals the letters of hair day are spoiled, jumbled into a new order"
-      },
-      {
-       "text": "having abandoned",
-       "at": 14,
-       "note": "having abandoned says one letter is left behind before the rearrangement"
+       "note": "bad means not in proper order, so letters are put into a new order"
       }
      ],
      "parts": [
       {
-       "words": "hair day",
-       "at": 4
-      },
-      {
-       "words": "a",
-       "at": 31
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "having abandoned",
+         "at": 14,
+         "note": "to abandon something is to leave it behind, so a letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hair day",
+         "at": 4,
+         "gives": "HAIRDAY",
+         "note": "these seven letters are the material, before one is lost"
+        },
+        {
+         "words": "a",
+         "at": 31,
+         "gives": "A"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Someone having a bad hair day gives up on a trip to a Middle Eastern city.",
-     "walkthrough": "Take one A out of HAIRDAY to leave HIRDAY, then rearrange it. The A of 'a city' is part of the definition, not the letter dropped.",
-     "definitionFit": "Riyadh is the capital of Saudi Arabia, a major Middle Eastern city."
+     "surface": "Someone with unruly hair has fled a Middle Eastern city.",
+     "walkthrough": "'having abandoned' drops one of the two As from 'hair day', and 'Bad' reorders the six letters left.",
+     "definitionFit": "Example: the capital of Saudi Arabia."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Bad"
+     "misdirectedWord": "abandoned"
     }
    }
   },
