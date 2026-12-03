@@ -430,6 +430,19 @@ def theme_source(puzzle):
     return None
 
 
+# Words a wordplayOnly clue may leave uncovered: joiners between its wordplay pieces ("Falsehood
+# and more about it"), articles, and bare quote marks left round a quoted fragment. A defining
+# word is a content word, so a clue whose only uncovered words are these has no definition left.
+WORDPLAY_ONLY_JOINERS = frozenset(
+    "and with a an the of to in on by for plus then but it its it's it’s as or".split())
+
+
+def wordplay_only_left(left):
+    """The uncovered clue words that really are uncovered: not bare punctuation (a quote
+    mark round a quoted fragment) and not a joiner word."""
+    return [w for w in left if re.search(r"\w", w) and w.lower() not in WORDPLAY_ONLY_JOINERS]
+
+
 def wordplay_only_errors(tag, ann, clue):
     """`wordplayOnly` says the clue has no defining word and its wordplay alone gives the
     answer. Objective test: no definition, and the wordplay's leaves and indicators account
@@ -450,11 +463,13 @@ def wordplay_only_errors(tag, ann, clue):
         errs.append(f"{tag}: wordplayOnly needs a `wp` that gives the answer")
         return errs
     left = clue_words_no_block_covers({k: v for k, v in ann.items() if k not in ("linkWords", "definitions")}, clue)
+    left = wordplay_only_left(left)
     if left:
         errs.append(f"{tag}: wordplayOnly, but clue word(s) {', '.join(left)} are in no "
                     f"leaf or indicator of the wordplay. Every clue word must be wordplay for this "
-                    f"flag; a word that defines or links the answer means the clue has a `def`: "
-                    f"write it and drop the flag")
+                    f"flag (only and/with/a/the/of... joiners and quote marks may stay out); "
+                    f"a word that defines or links the answer means the clue has a `def`: "
+                    f"write it and drop the flag, or quote the word in a `[...]` leaf or `<...>` indicator")
     return errs
 
 

@@ -33,6 +33,12 @@ check("flag beside a def is refused", True,
 got = run("Charles X now", "CHASTEN", {"wp": WP, "wordplayOnly": True})
 check("flag with an unused clue word is refused", True, got)
 check("refusal names the word", False, [] if any("now" in e for e in got) else got)
+check("a joiner word left over is accepted", False,
+      run("Charles and X", "CHASTEN", {"wp": WP, "wordplayOnly": True}))
+check("quote marks round a fragment are accepted", False,
+      run("'Charles' X", "CHASTEN", {"wp": WP, "wordplayOnly": True}))
+check("a content word left over is still refused", True,
+      run("Charles and now X", "CHASTEN", {"wp": WP, "wordplayOnly": True}))
 if fails:
     sys.exit(1)
 print("all wordplayOnly checks passed")
