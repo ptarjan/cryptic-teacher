@@ -47,12 +47,15 @@
   // Words of a clue, as shown: stored straight, curled for the page (quotes.js).
   const escClue = (s) => esc(CTQuotes.curl(s));
   const letterOf = (s) => (s || "").toUpperCase().replace(/[^A-Z]/g, "");
-  // What a square of the open puzzle takes: A-Z, or 0-9 in a numerical puzzle
-  // (`numeric: true`, Listener No 111: every light is a number). Letters are
-  // refused there and digits elsewhere, so a stray key is never a wrong square.
+  // What a square of the open puzzle takes: A-Z; 0-9 only in a numerical puzzle
+  // (`numeric: true`, Listener No 111: every light is a number); both where the
+  // setter's preamble explains digits (`digits: true`, a themed puzzle with a
+  // "1" or a numeral in the grid). Anything else is refused, so a stray key is
+  // never a wrong square.
   const isNumeric = () => !!(P && P.numeric);
-  const squareKey = (k) => (isNumeric() ? /^[0-9]$/ : /^[a-zA-Z]$/).test(k);
-  const squareChars = (s) => (s || "").toUpperCase().replace(isNumeric() ? /[^0-9]/g : /[^A-Z]/g, "");
+  const hasDigits = () => !!(P && P.digits === true && P.preamble);
+  const squareKey = (k) => (isNumeric() ? /^[0-9]$/ : hasDigits() ? /^[a-zA-Z0-9]$/ : /^[a-zA-Z]$/).test(k);
+  const squareChars = (s) => (s || "").toUpperCase().replace(isNumeric() ? /[^0-9]/g : hasDigits() ? /[^A-Z0-9]/g : /[^A-Z]/g, "");
 
   /* Every read and write of browser storage goes through here, so what a failed
      one means is decided once. Storage that is simply not there (private mode,

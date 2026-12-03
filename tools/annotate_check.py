@@ -303,7 +303,7 @@ def grid_rows(puzzle):
         if x is None or y is None:
             continue
         # A numerical puzzle's squares hold digits (puzzle["numeric"]).
-        letters = re.sub(r"[^A-Z0-9]" if puzzle.get("numeric") is True else r"[^A-Z]", "",
+        letters = re.sub(r"[^A-Z0-9]" if puzzle.get("numeric") is True or fetch_puzzle.digits_waived(puzzle) else r"[^A-Z]", "",
                          (e.get("solution") or "").upper())
         for i in range(e.get("length") or len(letters)):
             cx, cy = (x + i, y) if e.get("direction") == "across" else (x, y + i)

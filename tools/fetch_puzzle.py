@@ -1921,13 +1921,39 @@ def is_bare_letters(solution):
 NOT_A_DIGIT = re.compile(r"[^0-9]")
 
 
+NOT_LETTER_OR_DIGIT = re.compile(r"[^A-Z0-9]")
+
+
+def digits_waived(puzzle):
+    """Does this themed puzzle's setter preamble waive the letters-only rule?
+
+    A puzzle with `digits: true` has squares that hold a digit beside the
+    letters ("1", a numeral), and the preamble it keeps verbatim is what
+    explains them. The waiver needs both: a flag with no preamble waives
+    nothing (puzzle_integrity.check_digits flags it), and a preamble alone
+    never does, because a stray digit in a fetched solution is far more often
+    an OCR slip (l/1, O/0) than a theme. One rule, read here by the fetcher,
+    the integrity check, apply_solution and the annotation grid."""
+    p = puzzle or {}
+    return p.get("digits") is True and bool((p.get("preamble") or "").strip())
+
+
+def grid_alphabet(puzzle=None):
+    """The characters a solution may hold in `puzzle`, as a regex of the
+    forbidden ones: 0-9 only (numerical), A-Z and 0-9 (digits waived by a
+    preamble), else A-Z."""
+    if (puzzle or {}).get("numeric") is True:
+        return NOT_A_DIGIT
+    return NOT_LETTER_OR_DIGIT if digits_waived(puzzle) else NOT_A_LETTER
+
+
 def is_grid_answer(solution, puzzle=None):
     """Is this string an answer as `puzzle`'s grid holds it: A-Z, or 0-9 and
     nothing else in a numerical puzzle (`numeric: true`, Listener No 111,
-    whose every light is a number and which app.js types digits into)."""
-    if (puzzle or {}).get("numeric") is True:
-        return not NOT_A_DIGIT.search(solution or "")
-    return is_bare_letters(solution)
+    whose every light is a number and which app.js types digits into), or
+    A-Z and 0-9 where the setter's preamble explains digits (`digits: true`,
+    digits_waived)."""
+    return not grid_alphabet(puzzle).search(solution or "")
 
 
 def bare_letters(solution):

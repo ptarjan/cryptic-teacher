@@ -49,7 +49,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from fetch_puzzle import (read_puzzle_file, reindex,
+from fetch_puzzle import (digits_waived, read_puzzle_file, reindex,
                           resolve_puzzle, write_puzzle_file)
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
 from series import official_key, of as series_of
@@ -62,11 +62,13 @@ import groups
 from groups import entry_id
 
 
-def normalise(answer, numeric=False):
+def normalise(answer, numeric=False, digits=False):
     """"POPULAR FRONT" -> "POPULARFRONT". Solutions are stored as bare letters;
     the word breaks live in the clue's separators, which come from the paper.
-    A numerical puzzle's (`numeric: true`) are bare digits instead."""
-    return re.sub(r"[^0-9]" if numeric else r"[^A-Z]", "", str(answer).upper())
+    A numerical puzzle's (`numeric: true`) are bare digits instead, and a
+    themed puzzle whose preamble waives digits (`digits`, see
+    fetch_puzzle.digits_waived) keeps its digits beside the letters."""
+    return re.sub(r"[^0-9]" if numeric else r"[^A-Z0-9]" if digits else r"[^A-Z]", "", str(answer).upper())
 
 
 def off_board(entry, cols, rows):
@@ -199,7 +201,7 @@ def check_fill(puzzle, fill):
         if raw is None or not str(raw).strip():
             problems.append(f"{entry_id(entry)}: no answer given")
             continue
-        answer = normalise(raw, puzzle.get("numeric") is True)
+        answer = normalise(raw, puzzle.get("numeric") is True, digits_waived(puzzle))
         if not answer:
             problems.append(f"{entry_id(entry)}: {raw!r} has no letters in it")
             continue

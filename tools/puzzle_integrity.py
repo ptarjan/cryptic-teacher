@@ -233,6 +233,7 @@ from fetch_puzzle import (
     is_bare_letters,
     is_continuation,
     is_grid_answer,
+    digits_waived,
     prints_own_count,
     read_puzzle_file,  # the tests read raw fixtures through this module
     read_puzzle_view,
@@ -636,7 +637,10 @@ def check_shape(puzzle, today, flags):
         # not go through convert().
         if not is_grid_answer(solution, puzzle):
             flags.append(("SHAPE", pid, f"{eid}: solution {solution!r} is not bare "
-                          + ("digits" if puzzle.get("numeric") is True else "letters")))
+                          + ("digits" if puzzle.get("numeric") is True
+                             else "letters or digits" if digits_waived(puzzle)
+                             else "letters (a themed puzzle whose preamble explains "
+                                  "its digits files `digits: true`)")))
             continue
         checkable.append(e)
     return checkable
@@ -1271,6 +1275,25 @@ def check_preamble(puzzle, flags):
                       f"(tools/boilerplate.py strips it)")))
 
 
+def check_digits(puzzle, flags):
+    """`digits: true` is the preamble waiver: squares may hold a digit
+    because the setter's preamble says so. It is a bool, needs the preamble
+    (kept verbatim; the flag stands on it), is not a numerical's (those are
+    all digits already), and is stale when no solution holds a digit."""
+    if "digits" not in puzzle:
+        return
+    pid = puzzle.get("id")
+    if puzzle["digits"] is not True:
+        flags.append(("SHAPE", pid, f"digits is true or absent, never {puzzle['digits']!r}"))
+    elif puzzle.get("numeric") is True:
+        flags.append(("SHAPE", pid, "digits beside numeric: a numerical's squares are all digits already"))
+    elif not (puzzle.get("preamble") or "").strip():
+        flags.append(("SHAPE", pid, "digits: true with no preamble to explain them: file "
+                      "the setter's preamble verbatim, or drop the flag"))
+    elif not any(re.search(r"[0-9]", e.get("solution") or "") for e in puzzle.get("entries") or []):
+        flags.append(("SHAPE", pid, "digits: true but no solution holds a digit: drop the flag"))
+
+
 def check_theme_clue(puzzle, flags):
     """`themeClue` names the entry whose clue states the theme (a themed
     puzzle that prints its gimmick in a clue, not a preamble), so it must be
@@ -1313,6 +1336,7 @@ def check_puzzle(puzzle, today, flags):
     check_wordplay_sources(puzzle, flags)
     check_puzzle_text(puzzle, flags)
     check_preamble(puzzle, flags)
+    check_digits(puzzle, flags)
     check_theme_clue(puzzle, flags)
     check_duplicated_clues(puzzle, flags)
     check_annotation_quotes(puzzle, flags)

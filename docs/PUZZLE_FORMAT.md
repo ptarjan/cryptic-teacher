@@ -46,6 +46,12 @@ A barred grid (the Mephisto, the Listener) also has `bars`, a string per row wit
 `r` for a bar on the cell's right, `b` for one below it, `+` for both, `.` for neither. A blocked grid
 has no `bars`, and its black squares are the cells that no entry covers.
 
+A themed puzzle whose setter's preamble explains digits or numerals in the grid files `digits: true`
+(the preamble waiver): solutions may then hold 0-9 beside A-Z, and the app takes digit keys. It needs the
+preamble, kept verbatim, and a solution with a digit; a preamble alone never waives the letters-only rule,
+so an OCR l/1 slip is still refused (`fetch_puzzle.digits_waived`, `puzzle_integrity.check_digits`). A
+numerical (`numeric: true`, every answer a number) is a different thing.
+
 An entry has no stored id. Its id is `"<number>-<direction>"` ("16-across"),
 derived where it is needed (`groups.entry_id`, `entryId` in `app.js`); `group`
 and annotation files name entries by it. A puzzle file that stores an entry

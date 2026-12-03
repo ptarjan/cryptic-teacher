@@ -1034,7 +1034,7 @@
     box.addEventListener("click", (ev) => ev.stopPropagation());
     box.addEventListener("focus", () => { if (pick !== e) { hintFocus = null; pick = e; refreshAll(); } });
     box.addEventListener("input", () => {
-      const v = box.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, e.length);
+      const v = squareChars(box.value).slice(0, e.length);
       box.value = v;
       e.typed = v; e.revealed = false;
       checkSolvedEntries(true);

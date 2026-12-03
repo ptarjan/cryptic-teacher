@@ -282,6 +282,10 @@
    "description": "Every answer is a number, one digit to a square (a numerical: Listener No 111). Solutions are 0-9, not A-Z (fetch_puzzle.is_grid_answer); app.js types digits into the grid and raises a phone's number pad; puzzle_tags tags it `numerical`; puzzle_style calls it straight, so the hint queue takes it last and its ladder has no wordplay rungs.",
    "const": true
   },
+  "digits": {
+   "description": "The preamble waiver: a themed puzzle whose setter's preamble (kept verbatim) explains digits or numerals in the grid. Solutions may then hold 0-9 beside A-Z (fetch_puzzle.digits_waived, is_grid_answer); app.js takes digit keys into the squares beside letters. Needs the preamble and a solution with a digit (puzzle_integrity.check_digits). Not for a numerical (`numeric`), whose squares are all digits.",
+   "const": true
+  },
   "entries": {
    "type": "array",
    "minItems": 1,
