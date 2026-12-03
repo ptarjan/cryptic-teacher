@@ -243,10 +243,14 @@ check("times 1949 and later refuse wordplayOnly (the band is the narrow 1930-194
       not any(times(d).allows_flag("wordplayOnly") for d in ("1949-01-01", "1950-01-01", "1955-05-05", "1960-01-01", "2010-01-01")))
 check("an undated Times puzzle is strict", times_strict(times(None)) and times_strict(S.of({"id": "times-1"})))
 check("times before 1930 is strict", times_strict(times("1929-12-31")))
-check("no other published series allows wordplayOnly, with or without a preamble",
+check("no other published series allows wordplayOnly, with or without a preamble (Nation 1947-48 apart)",
       not any(S.of({"id": f"{s}-1", "date": d, "preamble": "x"}).allows_flag("wordplayOnly")
               for s in ("azed", "genius", "listener", "nation", "cryptic", "telegraph", "mephisto", "authored")
-              for d in ("1935-01-01", "1947-06-01", "2010-03-07")))
+              for d in ("1935-01-01", "1947-06-01", "2010-03-07") if not (s == "nation" and d == "1947-06-01")))
+check("nation 1947-1948 allows wordplayOnly; Nation 1946, 1949 and later, undated do not",
+      all(S.of({"id": "nation-5", "date": d}).allows_flag("wordplayOnly") for d in ("1947-11-15", "1948-12-31"))
+      and not any(S.of({"id": "nation-5", "date": d}).allows_flag("wordplayOnly")
+                  for d in ("1946-12-31", "1949-01-01", "1956-05-05", "2019-01-01", None)))
 check("no Times puzzle of any era may use definedByPreamble, even with a preamble",
       not any(S.of({"id": "times-1", "date": d, "preamble": "x"}).allows_flag("definedByPreamble") for d in ("1940-01-01", "1955-01-01", "2010-01-01")))
 check("indicator.label is allowed for Times to the end of 1959 only (the narrow cut-off, docs 5 Q1)",

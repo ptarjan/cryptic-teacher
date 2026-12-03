@@ -693,7 +693,11 @@ def apply(path, annotations, by=None, only=None, partial=False):
             continue
         ann = annotations[entry_id(entry)]
         was = committed.get(entry_id(entry)) or {}
-        if (ann is None and entry.get("annotation") and (entry_id(entry) in relisted or (
+        # A withheld clue (`{"withheld": why}`) is the run's deliberate word that the clue as printed
+        # cannot be annotated: it replaces a committed hint that is now stale (listed for a redo or
+        # not), where a bare null keeps it.
+        if (ann is None and entry.get("annotation") and entry_id(entry) not in withheld
+                and (entry_id(entry) in relisted or (
                 was.get("annotation") == entry["annotation"]
                 and was.get("solution") == entry.get("solution")
                 and (was.get("clue") or {}).get("text") == entry["clue"].get("text")))):
