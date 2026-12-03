@@ -385,6 +385,27 @@ def slots(grid):
     return out
 
 
+def _unplaceable(words, lights):
+    """"; ..." naming what cannot fill the grid for want of a light or an
+    answer of its length, so a retry can tell the solver which answers to
+    redo. Empty when every length pairs off (the clash is then in the
+    letters, which the search alone sees)."""
+    have = {}
+    for _, _, n, _ in lights:
+        have[n] = have.get(n, 0) + 1
+    said = {}
+    for w in words:
+        said.setdefault(len(w), []).append(w)
+    out = []
+    for n, ws in sorted(said.items()):
+        if len(ws) > have.get(n, 0):
+            out.append(f"{len(ws)} answers of {n} letters ({', '.join(ws)}) for {have.get(n, 0)} such lights")
+    for n, c in sorted(have.items()):
+        if c > len(said.get(n, [])):
+            out.append(f"{c} lights of {n} letters for {len(said.get(n, []))} such answers")
+    return ("; " + "; ".join(out)) if out else ""
+
+
 def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES):
     """(placements, None) when the answers fill the printed grid's lights one
     way only, else (None, why). Every light takes one answer, crossings
@@ -436,7 +457,7 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES):
     if nodes[0] > max_nodes:
         return None, f"the search ran out of budget ({max_nodes} nodes)"
     if not found:
-        return None, "the answers fill no way of the printed grid's lights"
+        return None, "the answers fill no way of the printed grid's lights" + _unplaceable(words, lights)
     return [(n, x, y, d) for n, (x, y, _, d) in zip(found[0], lights)], None
 
 

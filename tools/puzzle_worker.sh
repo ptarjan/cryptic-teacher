@@ -311,7 +311,7 @@ worker_verdict_line() {   # file
 # written and the conversation, its fill and its annotations kept, for the
 # caller to resume it.
 worker_apply() {   # id fill log verdict sidfile [notefile]
-  local id="$1" fill="$2" log="$3" verdict="$4" sidfile="$5" notefile="${6:-}" judged="" said="$3" rc error why
+  local id="$1" fill="$2" log="$3" verdict="$4" sidfile="$5" notefile="${6:-}" judged="" said="$3" rc error why noreason=""
   # A run that took its work back has neither its fill nor its hints applied.
   if why=$(worker_withdrawn "$id" "$log"); then
     worker_withdraw "$id" "$why"
@@ -351,6 +351,11 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
     judged=--judged said="$verdict"
   else
     echo "the run finished without writing a fill to $fill at all" >"$verdict"
+    # The reason is the run's real cause (timeout, quota, refusal, turns), read
+    # from its output by tools/solve_feedback.py; its last line of chatter said
+    # "GUESS: none" for ~90 puzzles (10-10..13). A transient cause matches
+    # failed_inputs.TRANSIENT, so the record below refuses it.
+    noreason=$(python3 tools/solve_feedback.py why-no-fill "$log" 2>/dev/null)
   fi
   if worker_mendable "$id" "$fill" "$verdict" "$sidfile" "$notefile"; then
     discard_puzzle "$id"
@@ -358,11 +363,17 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
   fi
   discard_puzzle "$id"
   rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json"
+  # The refused fill outlives the run beside its ledger record, for a later
+  # audit of what the solver answered (.failed_fills/<id>.json, gitignored).
+  if [ -s "$fill" ]; then
+    mkdir -p "${CT_MAIN_CHECKOUT:-.}/.failed_fills" &&
+      cp "$fill" "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.json" || true
+  fi
   # A fill the applier refused is its verdict on the puzzle. No fill at all
   # means the CLI stopped, and its last line says whether that was transient.
   # shellcheck disable=SC2086 # $judged is one flag or nothing
   python3 tools/failed_inputs.py record solve "$id" $judged \
-    --reason "$(worker_verdict_line "$said")" || return 2
+    --reason "${noreason:-$(worker_verdict_line "$said")}" || return 2
   return 1
 }
 
@@ -390,10 +401,16 @@ worker_mendable() {   # id fill verdict sidfile notefile
     # them all, so the resume names them and the run answers just those. A
     # crossing that disagrees, a printed answer changed or a blog key in the
     # way are the solve's own faults and are recorded as before.
+    # A grid the answers do not make (no single grid holds them; the answers
+    # fill no way of the printed grid): tools/solve_feedback.py names the clue
+    # that lacks an answer, the wrong lengths, the crossings that disagree.
+    note=$(python3 tools/solve_feedback.py mend "$id" "$fill" "$verdict" 2>/dev/null)
+    if [ -z "$note" ]; then
     probs=$(grep -E '^  [^ ]' "$verdict")
     [ -n "$probs" ] || return 1
     grep -qvE '^  ([0-9]+-(across|down): (no answer given|no definition given|.+ is [0-9]+ letters, (grid wants|its clue counts) [0-9]+)|\.\.\. and [0-9]+ more)$' <<<"$probs" && return 1
     note="The check refused your fill in $fill only for these entries, which it leaves out or gets the wrong length:"$'\n'"$probs"$'\n'"The rest is placed. For each named entry write its answer (the length the grid wants) and its definition, copied verbatim from its clue: a best fit marked \"guess\": true when you are unsure, since a fill that omits an entry is refused and nothing ships. Run python3 tools/apply_solution.py $id --fill $fill --check-only until it passes. Then carry on as tools/solve_prompt.md says: apply the fill, make the copy you annotate, finish the annotation, and run python3 tools/annotate_check.py $id until it reports clean. Do not commit."
+    fi
   fi
   touch "$mark"
   printf '%s\n' "$note" >"$notefile"

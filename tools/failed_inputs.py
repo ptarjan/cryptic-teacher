@@ -78,7 +78,7 @@ TRANSIENT = re.compile(
     r"usage limit|spend limit|limit reached|rate limit|Not logged in|"
     r"authenticate|OAuth|credit balance|overloaded|API Error: (?:5\d\d|429)|"
     r"Connection error|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|fetch failed|"
-    r"Request timed out|network|safeguards flagged|"
+    r"Request timed out|run timed out|network|safeguards flagged|"
     r"hit your (?:weekly |session |usage )?limit|weekly limit", re.IGNORECASE)
 
 # The machine's, never the puzzle's: downloads.MediaMissing / the old import-time exit.
