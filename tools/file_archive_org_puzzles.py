@@ -7081,7 +7081,10 @@ def tele_sol_titled(d, found):
     found = tele_loose_titled(d, {**found, TELE_LOOSE_LOOKED: True}, leaves)
     if found.get("puzzles"):
         return found
-    return tele_prize_line_titled(d, {**found, TELE_PRIZE_LINE_LOOKED: True}, leaves)
+    found = tele_prize_line_titled(d, {**found, TELE_PRIZE_LINE_LOOKED: True}, leaves)
+    if found.get("puzzles"):
+        return found
+    return tele_across_titled(d, {**found, TELE_ACROSS_LOOKED: True}, leaves)
 
 
 #: The key of a Gale Telegraph scan tele_head_titled looked the cached whole-page reads of over (after tele_sol_titled's).
@@ -7518,6 +7521,181 @@ def tele_prize_line_stale(row):
         and not any(not p.get("fromSolutions") for p in scan.get("puzzles") or ()) \
         and str(scan.get("item", "")).startswith("GaleTelegraph") and row.get("scanKey") in current_keys(GALE_TELEGRAPH) \
         and tele_prize_line_would_title(row)
+
+
+#: The key of a Gale Telegraph scan tele_across_titled looked over, titled by it or not (tele_across_stale).
+TELE_ACROSS_LOOKED = "teleAcrossLooked"
+#: A cryptic's heading row as a reader printed it: "No. 13,273" and ACROSS after it ("No.13,273 ACROSS", the lists' DOWN heading a
+#: column right, or glued "No.13.1s9 ACRSS"). The number is TELE_HEAD_NUMBER's.
+TELE_NUMBER_ACROSS = re.compile(r"\bN[o0]\W{0,3}\s*" + TELE_HEAD_NUMBER + r"\s*\W{0,2}[a4]cr\w{0,3}", re.IGNORECASE)
+#: How far (px at SCAN_WIDTH) over a title box that lies under a Quick caption the numbered heading is looked for, and how far left of
+#: the box the band starts (the heading stands left of the lists' first column, over the cryptic's block).
+TELE_NUMBER_REACH, TELE_NUMBER_LEFT = 1800, 700
+
+
+def tele_numbered_heads(lines, quick=()):
+    """[(number, box)] of the cryptic heading rows in printed `lines`: a line holding "No. <number>" with ACROSS right after it (the
+    number as clue_text.number_figures reads it, digits only), the box that of the ACROSS word (the word holding "No" and the number
+    when the reader printed them as one), the row over every Quick caption in `quick` and not under one. The Quick's own ACROSS prints
+    no number and the day before's solution heading no ACROSS, so only the cryptic's row matches."""
+    heads = []
+    for ws in lines:
+        text = " ".join(w[4] for w in ws)
+        m = TELE_NUMBER_ACROSS.search(text)
+        if not m:
+            continue
+        figures = clue_text.number_figures(m.group(1))
+        word = next((w for w in reversed(ws) if re.search(r"[a4]cr\w{0,3}\W*$", w[4], re.IGNORECASE)), None)
+        if not figures.isdigit() or word is None:
+            continue
+        box = tuple(word[:4])
+        if under_quick(box, quick) or any(c[1] < box[1] for c in quick):
+            continue
+        heads.append((int(figures), box))
+    return heads
+
+
+def tele_numbered_ok(number, day):
+    """Whether a heading figure `number` can be Gale Telegraph `day`'s puzzle: exactly the number the filed neighbours imply
+    (tele_near_number) where they imply one, else within the paper's slack of telegraph_expected_number (as tele_head_titled)."""
+    near = tele_near_number(day)
+    return number == near if near is not None else abs(number - telegraph_expected_number(day)) <= GALE_TELEGRAPH.slack
+
+
+def tele_across_titled(d, stamped, leaves):
+    """`stamped` (a Gale Telegraph scan no title reader found a puzzle on) with its puzzle titled by the cached whole-page reads from the
+    cryptic's own heading row "No. N ACROSS" (tele_numbered_heads): every number the readers give is the one (at least one reader reads
+    it whole), tele_numbered_ok for the page's date, the page holds TELE_SOL_CLUES clue counts, or TELE_NEAR_CLUES where the filed
+    neighbours imply exactly N; its box the topmost heading's ACROSS. Else the scan stands. Any clues-above Gale paper's page."""
+    try:
+        day = datetime.date.fromisoformat(d.name[:10])
+    except ValueError:
+        return stamped
+    near = tele_near_number(day)
+    for leaf in leaves:
+        key = f"{d.parent.name}_{d.name}_{leaf}"
+        reads = []
+        for which in PAGE_READERS:
+            for tail in ("", ".gf"):
+                try:
+                    words = json.loads((CROPS / "titles" / f"{key}_page.{reader_key(which)}{tail}.json").read_text())["words"]
+                except (OSError, ValueError, KeyError, TypeError):
+                    continue
+                reads.append([(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5])
+                break
+        if not reads:
+            continue
+        heads, counts = [], []
+        for words in reads:
+            lines = printed_lines(words)
+            counts.append(sum(1 for w in words if CLUE_COUNT_WORD.search(w[4])))
+            heads.extend(tele_numbered_heads(lines, quick_captions(lines)))
+        numbers = {n for n, _ in heads}
+        if len(numbers) != 1 or not tele_numbered_ok(next(iter(numbers)), day) \
+                or max(counts) < (TELE_NEAR_CLUES if next(iter(numbers)) == near else TELE_SOL_CLUES):
+            continue
+        number = next(iter(numbers))
+        return {**stamped, "puzzles": [{"number": number, "leaf": leaf, "box": min((b for _, b in heads), key=lambda b: b[1]),
+                                        "titleReadBy": ["numbered"]}],
+                "solutions": [s for s in stamped.get("solutions") or () if s["number"] != number]}
+    return stamped
+
+
+_TELE_ACROSS_WOULD = {}
+
+
+def tele_across_would_title(row):
+    """Whether tele_across_titled would title Gale Telegraph ledger `row`'s page off the cached page reads (memoized by edition)."""
+    rel = (row or {}).get("edition") or ""
+    if rel in _TELE_ACROSS_WOULD:
+        return _TELE_ACROSS_WOULD[rel]
+    d = CACHE / rel
+    try:
+        leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())})
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    scan = (row or {}).get("scan") or {}
+    found = tele_across_titled(d, {k: v for k, v in scan.items() if k != "puzzles"}, leaves)
+    _TELE_ACROSS_WOULD[rel] = bool(found.get("puzzles"))
+    return _TELE_ACROSS_WOULD[rel]
+
+
+def tele_across_stale(row):
+    """Whether Gale Telegraph ledger `row` holds a scan (current key, read whole, no title, no verdict) looked over by tele_sol_titled
+    but not by tele_across_titled, which would title it off the cached page reads: scanned again once."""
+    scan = (row or {}).get("scan") or {}
+    return bool(scan.get(WHOLE_UNTITLED)) and bool(scan.get(TELE_SOL_LOOKED)) and not scan.get(TELE_ACROSS_LOOKED) \
+        and not scan.get("failed") and "inputs" in row and not row.get("verdicts") \
+        and not any(not p.get("fromSolutions") for p in scan.get("puzzles") or ()) \
+        and str(scan.get("item", "")).startswith("GaleTelegraph") and row.get("scanKey") in current_keys(GALE_TELEGRAPH) \
+        and tele_across_would_title(row)
+
+
+def tele_numbered_hit(d, img, hit):
+    """The box of the cryptic's heading row "No. N ACROSS" over Gale Telegraph page `d`'s title box `hit`, N the puzzle's number, when
+    `hit` lies under a Quick caption (the Quick's ACROSS took the title: the cryptic's lists stand over the Quick's, their heading over
+    those): read from a band from TELE_NUMBER_LEFT left of the box to the page's edge, TELE_NUMBER_REACH up to the box, the nearest
+    heading over the Quick's caption that stands over the box by more than the box's height, from either reader. Else None."""
+    if d is None or img is None:
+        return None
+    k = img.width / SCAN_WIDTH
+    box = hit["box"]
+    band = (max(0, int(box[0] - TELE_NUMBER_LEFT * k)), max(0, int(box[1] - TELE_NUMBER_REACH * k)), img.width, int(box[1]))
+    if band[3] - band[1] < 400 * k:
+        return None
+    found = []
+    for which in PAGE_READERS:
+        path = CROPS / "titles" / f"{d.parent.name}_{d.name}_numhead_{'_'.join(map(str, band))}.{reader_key(which)}.json"
+        words = [(*w[:4], mend_misreads(w[4])) for w in band_words(img, band, which, path)]
+        lines = printed_lines(words)
+        quick = quick_captions(lines)
+        found.extend(b for n, b in tele_numbered_heads(lines, quick) if n == hit["number"] and box[1] - b[3] > box[3] - box[1])
+    return max(found, key=lambda b: b[1]) if found else None
+
+
+def tele_title_under_quick(d, hit):
+    """Whether title `hit`'s box lies under the cryptic's own clue lists on Gale Telegraph edition `d` (the Quick's ACROSS, or a clue
+    line, took the title: the cryptic's lists and heading stand over it), measured on the cached whole-page reads (no reading done): a
+    Quick caption printed over the box, a heading row "No. N ACROSS" of the puzzle's own number over it (tele_numbered_heads), or
+    TELE_SOL_CLUES clue counts in the box's column band over it. False with no edition dir or no cached read."""
+    if d is None or not hit.get("box"):
+        return False
+    box = tuple(hit["box"])
+    for which in PAGE_READERS:
+        for tail in ("", ".gf"):
+            try:
+                words = json.loads((CROPS / "titles" / f"{d.parent.name}_{d.name}_{hit.get('leaf', 0)}_page.{reader_key(which)}{tail}.json").read_text())["words"]
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            words = [(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5]
+            lines = printed_lines(words)
+            quick = quick_captions(lines)
+            if under_quick(box, quick) or any(n == hit.get("number") and b[3] < box[1] - (box[3] - box[1])
+                                              for n, b in tele_numbered_heads(lines, quick)):
+                return True
+            over = [w for w in words if CLUE_COUNT_WORD.search(w[4]) and box[0] - 100 <= w[0] <= box[0] + TELE_OVER_COLUMNS
+                    and w[3] < box[1] - (box[3] - box[1])]
+            if len(over) >= TELE_SOL_CLUES:
+                return True
+            break
+    return False
+
+
+#: How far (px at SCAN_WIDTH) right of a title box's left edge clue counts are taken as standing in its column band (the cryptic's two
+#: clue columns, ~950 px).
+TELE_OVER_COLUMNS = 1100
+
+
+def tele_across_hit_due(row):
+    """Whether Gale Telegraph ledger `row` holds a puzzle read not complete (refused, or a light blank) whose title box lies under a
+    Quick caption its cached whole-page reads print (tele_title_under_quick)."""
+    rel = (row or {}).get("edition") or ""
+    if not rel.startswith("GaleTelegraph") or "inputs" not in row:
+        return False
+    puzzles = {p.get("number"): p for p in (row.get("scan") or {}).get("puzzles") or () if p.get("box")}
+    d = CACHE / rel
+    return any(not v.get("complete") and (v.get("refused") or v.get("blank")) and v.get("number") in puzzles
+               and tele_title_under_quick(d, puzzles[v["number"]]) for v in row.get("verdicts") or ())
 
 
 #: The key of a Gale Sunday Times scan (scan_anywhere's) sunday_titled looked the cached whole-page reads of over, titled
@@ -19638,6 +19816,17 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         if block is not None:
             hit = dict(hit, box=block)
             verdict["titleBox"] = "its heading over the clue block"
+    # TELE_NUMBERED_HEAD: a clues-above Gale page whose title box lies under a Quick caption (the Quick's ACROSS took the title; the cryptic's
+    # lists stand over the Quick's) has its own heading row "No. N ACROSS" over them: the window "numbered" reads the lists from that
+    # heading down to the grid under them, tried (with the page's other windows) only after a poor default read and kept only if better.
+    if paper.clues_above and "titleBox" not in verdict and kind is None and alts is not None and tele_title_under_quick(d, hit):
+        alts.append(("numbered", None))
+    if kind == "numbered":
+        numbered = tele_numbered_hit(d, img, hit)
+        if numbered is not None:
+            hit = dict(hit, box=numbered)
+            verdict["titleBox"] = "its numbered heading over the clue lists"
+        kind = None
     gbox, side = (grid_under_clues(img, hit["box"]), "below") if paper.clues_above else located_grid(d, leaf, img, hit["box"], paper.key in GRID_RIGHT)
     if kind == "latticegrid" and not paper.four:
         # LATTICE_GRID: the located grid read no lattice; the lattice block standing where locate_grid looks for the title's grid is it.
