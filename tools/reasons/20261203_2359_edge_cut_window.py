@@ -6,7 +6,9 @@ step never ran, and the 12-02 reread was an answers-only held read, which never 
 (cut_edge gives 3775 on that page's cached words), so no code change: only the reread is owed.
 Due: a row read before the cutoff, no specific fix due, with a verdict that has a puzzle number and is not whole (not complete) whose
 cached ch and en5 clue windows both end CUT or more words at their right edge (the window cut its own column) and for which cut_edge
-finds the column's far edge on the leaf. Measured, not dated: a window that cuts nothing, or whose edge has no gap, is not due.
+finds the column's far edge on the leaf. Measured, not dated: a window that cuts nothing is not due. (The leaf-image cut_edge test
+ran at plan time on every incomplete verdict and stalled the plan pass past 85 min on 12-03: the read itself runs cut_edge, so
+plan time checks only the cached windows.)
 A filed page cannot read worse: the read since keeps the window the layout's own when no far edge is found."""
 import functools
 import json
@@ -15,13 +17,15 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page whose clue window cut its own column's lines through their last words (read before cut_edge's widening), read from the column's far edge since"
+# cut_edge's widening landed on this day: a row read since already read from the column's far edge.
+WIDENED = "2026-11-20T00:00:00+00:00"
 REREAD = "2026-12-03T03:21:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 @functools.lru_cache(maxsize=8192)
 def window_cut(rel, key, leaf):
     """Whether the cached ch and en5 readings of window `key` (CROPS/rapid, "{date}_{number}") both end CUT or more words at
-    the window's right edge and crop_window.cut_edge finds a far edge past it on leaf `leaf` of edition `rel`."""
+    the window's right edge (cut_edge itself runs in the read)."""
     import crop_window
     import file_archive_org_puzzles as fa
     found = None
@@ -35,18 +39,13 @@ def window_cut(rel, key, leaf):
         if sum(1 for w in words if w[2] >= box[2] - crop_window.EDGE and w[0] < box[2] - crop_window.EDGE) < crop_window.CUT:
             return False
         found = (words, box)
-    try:
-        from PIL import Image
-        with Image.open(fa.CACHE / rel / f"leaf_{int(leaf or 0):04d}.jpg") as img:
-            return crop_window.cut_edge(img, found[0], found[1]) is not None
-    except (OSError, ValueError):
-        return False
+    return found is not None
 
 
 def due(row):
     import file_archive_org_puzzles as fa
     rel = str((row or {}).get("edition") or "")
-    if not rel or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)) or fa.specific_fix_reason(row):
+    if not rel or not fa.scan_queue.read_before(row, fa.scan_queue.when(WIDENED)) or fa.specific_fix_reason(row):
         return False
     name = Path(rel).name
     return any(v.get("number") is not None and not v.get("complete") and not v.get("refused") and not v.get("skip")
