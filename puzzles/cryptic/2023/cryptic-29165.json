@@ -902,24 +902,23 @@
        "op": "deletion",
        "indicators": [
         {
-         "text": "No midfield",
-         "note": "the middle of the word field must go missing from what comes before"
+         "text": "No",
+         "at": 13,
+         "note": "no says that something is absent, so it is taken away"
         }
        ],
        "parts": [
         {
          "words": "Red's",
+         "at": 0,
          "gives": "COMMIES",
-         "note": "a commie is a communist, a Red"
+         "note": "a Red is a communist, or commie, here in the possessive"
         },
         {
-         "op": "middle",
-         "parts": [
-          {
-           "words": "field",
-           "note": "the middle letter of field"
-          }
-         ]
+         "words": "midfield",
+         "at": 16,
+         "gives": "E",
+         "note": "the middle letter of 'field'"
         }
        ]
       },
@@ -928,33 +927,35 @@
        "indicators": [
         {
          "text": "covering",
-         "note": "the earlier pieces cover, that is wrap around, the next one"
+         "at": 25,
+         "note": "covering means wrapped round, so one part encloses another"
         }
        ],
        "parts": [
         {
          "words": "issue",
+         "at": 6,
          "gives": "SON",
-         "note": "a son is one's issue, offspring"
+         "note": "issue can mean offspring, such as a male child"
         },
         {
          "words": "international",
-         "gives": "I",
-         "note": "I is the abbreviation for international"
+         "at": 34,
+         "gives": "I"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A football question: does a Liverpool player's offspring play internationally without a midfield?",
-     "walkthrough": "'midfield' is not football: it is the middle letter of the word field, which leaves Red's. Reds is a nickname of Liverpool and Manchester United.",
-     "definitionFit": "A commission is a piece of work ordered from an artist or professional, like a portrait commission."
+     "surface": "Liverpool's problem is having no central players free during matches between countries.",
+     "walkthrough": "'midfield' splits into 'mid' and 'field', giving the E that 'No' removes; 'covering' puts what remains round the I.",
+     "definitionFit": "An artist's piece of ordered work is called this."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Red's"
+     "misdirectedWord": "issue"
     }
    }
   },
