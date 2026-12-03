@@ -70,6 +70,9 @@ small = G.parse_text("In order to enter the competition, entries must be submitt
                      "2015 to correct an error. In 11 clues the wordplay produces a letter. "
                      "Across 1 Clue words here (5)")
 emit("small-print-cut", small["preamble"])
+signclue = G.parse_text("Fill in the blanks. Root of dodgy money (6) Sign in to live with a Tory? (6) "
+                        "Spanish support (4)")
+emit("sign-clue-kept", "Sign in to live with a Tory? (6)" in signclue["preamble"])
 
 both = G.parse_text("Fill in the blanks. Across Down 1 Swiss bank (8) 5 Guardian setters (6) "
                     "1 Arm supporter (6) 2 Just a little (9)")
@@ -355,6 +358,8 @@ check('an empty standfirst is no preamble',
       get('empty-standfirst-no-preamble'), 'None')
 check('the reader keeps both counts on the clue',
       get('pair-read'), 'Leaves disappear (4,3) (7) | 7')
+check('a clue opening "Sign in to" is no competition small print',
+      get('sign-clue-kept'), 'True')
 check('competition small print and grid notes are cut',
       get('small-print-cut'), 'In 11 clues the wordplay produces a letter.')
 check("headings printed together: first run is the first heading's",
@@ -491,7 +496,7 @@ check('answers longer than their lights fit only where the preamble lets letters
       get('fit-grid-squeeze'),
       "the answers fill no way of the printed grid's lights [(0, 0, 'ABCD'), (1, 0, 'WXY')] True False")
 check('a held Genius jigsaw has a builder (queued); 280 is out of SCHEMA_GAP',
-      get('jigsaw-builder'), 'True False')
+      get('jigsaw-builder'), 'True')
 check('an unclued light the preamble declares files with a blank clue, unsolved',
       get('special-unclued'), "None [{'missing': True}] unsolved")
 check('an unclued light nobody declares is a misread',

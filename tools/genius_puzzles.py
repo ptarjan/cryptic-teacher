@@ -311,8 +311,10 @@ FURNITURE = re.compile(r"(?i)\bset by [A-Za-z]+\b|[A-Z][\w ]{0,30}:\s*_{2,}|clic
 ALTERED = re.compile(r"(?i)before (?:entry|being entered|entering)|(?:entry|entered) in the grid|"
                      r"for entry|must be (?:modified|altered|changed|treated)|too (?:long|short) for|"
                      r"not be entered|non-words|entries are all|required entry|\bmodified\b|\bclash")
-#: The competition's small print, which is not the preamble.
-SMALL_PRINT = re.compile(r"(?i)register\s*once|\b(?:deadline|closing date|register\s*once|sign\s*(?:in|on)\s*to|"
+#: The competition's small print, which is not the preamble. "Sign in to" is
+#: its "sign in to theguardian.com", never a clue that opens on those words
+#: ("Sign in to live with a Tory?", No 219).
+SMALL_PRINT = re.compile(r"(?i)register\s*once|\b(?:deadline|closing date|register\s*once|sign\s*(?:in|on)\s*to\s*(?:the\s*)?g[ua]|"
                          r"online competition|enter the competition|this grid was updated|click here for (?:the )?printable version|valid email address|resubmit your entry|competition (?:closes|not open)|monthly prize|one entry only|alternate winner|privacy policy|terms and conditions|promoter|name or location|eligible|prize draw|entries received|email you|£\d+|(?:one |the )winners?|winners? (?:will|are|must|of the)|personal data|don[’']t respond)\b")
 #: A section's heading, as the PDFs case it ("ACross", "DoWN" too).
 SECTION_AT = {"across": re.compile(r"\b(?:ACROSS|A[Cc]ross)\b(?=\s*\d)"),
