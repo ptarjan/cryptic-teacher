@@ -643,33 +643,43 @@
     ],
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 27,
+       "note": "with means alongside, so one piece is joined to another"
+      }
+     ],
      "parts": [
       {
        "op": "deletion",
        "indicators": [
         {
-         "text": "not initially",
-         "note": "not initially means without the opening letter of the next word"
+         "text": "not",
+         "at": 5,
+         "note": "not rules something out, so a letter is left out of the word"
         }
        ],
        "parts": [
         {
          "words": "Team",
+         "at": 0,
          "gives": "SQUAD",
-         "note": "a squad is a team"
+         "note": "a squad is a sports team"
         },
         {
          "op": "first",
          "indicators": [
           {
-           "text": "centre from",
-           "note": "centre from points to the middle letter of the name"
+           "text": "initially",
+           "at": 9,
+           "note": "initially means at the start, so only the opening letter is taken"
           }
          ],
          "parts": [
           {
            "words": "dealing",
-           "note": "the initial letter of dealing, which is taken away"
+           "at": 19
           }
          ]
         }
@@ -677,24 +687,30 @@
       },
       {
        "op": "middle",
+       "indicators": [
+        {
+         "text": "centre from",
+         "at": 32,
+         "note": "the centre of a word is its middle, so only the middle letter is taken"
+        }
+       ],
        "parts": [
         {
          "words": "Peter",
-         "note": "the middle letter of the five-letter name"
+         "at": 44
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A football squad handles Peter Crouch, the lanky England striker.",
-     "walkthrough": "Peter Crouch looks like one name; only the centre of Peter is used and Crouch is the definition.",
-     "definitionFit": "To squat is to crouch down low with the knees bent, so the verbs match."
+     "surface": "A football team at first ignores a cross from the striker Peter Crouch.",
+     "walkthrough": "Peter Crouch is a former England footballer, but his names must be split. 'not' drops the D that 'initially' takes from 'dealing'; 'with' adds T, the 'centre from' Peter.",
+     "definitionFit": "As verbs, both mean to bend the knees and lower the body close to the ground."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "joke": "pun",
+     "aptDefinition": false,
      "misdirectedWord": "Crouch"
     }
    }

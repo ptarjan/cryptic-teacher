@@ -227,52 +227,58 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
+     "op": "charade",
      "indicators": [
       {
-       "text": "quit",
-       "note": "something that has quit has left, so that letter goes out of the word"
+       "text": "Before",
+       "at": 0,
+       "note": "the setter reads 'before Y, X' as X put ahead of Y, so the second-named item leads"
       }
      ],
      "parts": [
       {
-       "op": "charade",
-       "indicators": [
-        {
-         "text": "Before",
-         "note": "the setter reads 'before Y, X' as X put ahead of Y, so the second-named item leads"
-        }
-       ],
-       "parts": [
-        {
-         "words": "Party's",
-         "gives": "CON",
-         "note": "CON is short for the Conservative Party"
-        },
-        {
-         "words": "Conservative",
-         "gives": "C",
-         "note": "standard abbreviation"
-        },
-        {
-         "words": "finished",
-         "gives": "ENDED",
-         "note": "finished means ended"
-        }
-       ]
+       "words": "Party's",
+       "at": 20,
+       "gives": "CON",
+       "note": "Con is short for the Conservative Party in Britain"
       },
       {
-       "op": "last",
+       "words": "Conservative",
+       "at": 7,
+       "gives": "C",
+       "note": "C is the political abbreviation for Conservative"
+      },
+      {
+       "op": "deletion",
        "indicators": [
         {
-         "text": "finally",
-         "note": "finally points at the very end of the name it follows, keeping only its closing letter"
+         "text": "quit",
+         "at": 54,
+         "note": "something that has quit has left, so a letter goes out of the word"
         }
        ],
        "parts": [
         {
-         "words": "Johnson",
-         "note": "the last letter of Johnson"
+         "words": "finished",
+         "at": 28,
+         "gives": "ENDED",
+         "note": "finished means ended"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "finally",
+           "at": 46,
+           "note": "finally points at the very end of a word, keeping only its closing letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Johnson",
+           "at": 38
+          }
+         ]
         }
        ]
       }
@@ -280,8 +286,8 @@
     },
     "explanation": {
      "surface": "Boris Johnson resigned in defeat before his party's time in government was over.",
-     "walkthrough": "The setter confirmed this parse, reading 'before Y, X' as X ahead of Y, so the party comes ahead of the single-letter Conservative; many solvers found that order hard.",
-     "definitionFit": "To concede is to admit defeat or surrender something, so conceded is a past-tense synonym for gave up."
+     "walkthrough": "'Before' is read as 'before Y, X', putting the party ahead of the single letter, an order many solvers found hard. 'quit' acts only on the word for 'finished', and 'finally' says which letter leaves.",
+     "definitionFit": "Both are past-tense verbs for admitting defeat or surrendering something."
     },
     "features": {
      "answerInScene": true,
