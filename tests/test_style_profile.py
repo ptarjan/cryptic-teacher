@@ -99,6 +99,12 @@ check("definedByPreamble: only the four preamble series, and only with a preambl
       and not any(S.of({"id": f"{s}-1"}).allows_flag("definedByPreamble") for s in ("azed", "genius", "listener", "mephisto"))
       and not any(S.of({"id": f"{s}-1", "preamble": "x"}).allows_flag("definedByPreamble")
                   for s in ("times", "cryptic", "telegraph", "ftcryptic", "independent", "nation", "guardian", "authored")))
+NODEF = "The Across solutions are thematic; their clues lack thematic definitions."
+check("definedByPreamble: any series whose preamble says clues lack a definition, none without (12-03)",
+      all(S.of({"id": f"{s}-1", "preamble": NODEF}).allows_flag("definedByPreamble") for s in ("ftcryptic", "cyclops", "guardian"))
+      and not S.of({"id": "guardian-1"}).allows_flag("definedByPreamble")
+      and S.preamble_lacks_definitions("One clue, lacking a definition, leads to the name")
+      and not S.preamble_lacks_definitions("Clues have the usual definitions; two answers are thematic"))
 check("a puzzle is read from its series key when the id says none", S.of({"series": "azed"}).level("enumeration.words") == "off")
 check("an undated puzzle never matches a dated band",
       not S._matches({"series": ["times"], "from": "1930-01-01", "to": "1949-12-31"}, "times", None, False)

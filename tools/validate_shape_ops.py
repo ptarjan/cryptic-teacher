@@ -723,11 +723,27 @@ def bare_in_charade(tree, ann=None):
                and not p.get("device") and not DEVICE_NOTE.search(p.get("note") or ""))
 
 
+def _plain_leaf(p):
+    return isinstance(p, dict) and "op" not in p and bool(p.get("words"))
+
+
+def _mixed_fodder(node, container):
+    """A container that is one more piece of a phrase the anagram mixes ("Well, well Corbyn!
+    EU's upset with Anne hogging energy": anagram of WELL WELL CORBYN EU and ANNE holding E):
+    the anagram has plain clue-word fodder beside it and the container holds only plain leaves,
+    so its letters just join the pool and the anagram is rightly the outer step. A container
+    that is the anagram's only fodder, or holds an operation, is the misordered tree this rule is for."""
+    parts = node.get("parts") or []
+    return (any(_plain_leaf(p) for p in parts)
+            and all(_plain_leaf(p) for p in container.get("parts") or []))
+
+
 def anagram_of_container(tree):
     """Anagrams whose fodder is a container's result: the container is the
     outer step in nearly every such clue, with the anagram its inner arm."""
     return sum(1 for node in _walk(tree) if node.get("op") == "anagram"
-               and any(isinstance(p, dict) and p.get("op") == "container" for p in node.get("parts") or []))
+               and any(isinstance(p, dict) and p.get("op") == "container" and not _mixed_fodder(node, p)
+                       for p in node.get("parts") or []))
 
 
 def _unchecked_ops(tree):

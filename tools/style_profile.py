@@ -96,7 +96,22 @@ def _day(date):
     return date if isinstance(date, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) else None
 
 
-def _matches(band, series, date, preamble):
+#: A preamble that says its clues lack a definition or are defined by the theme ("their clues lack
+#: thematic definitions", "One clue, lacking a definition", "defined thematically"): the puzzle's own
+#: convention for answers with no defining word in the clue.
+_NO_DEFINITION = re.compile(
+    r"\b(?:lack(?:s|ing)?|without|no|omit(?:s|ted|ting)?|missing|absent|minus)\b[^.;]{0,40}\bdefinitions?\b"
+    r"|\bdefinitions?\b[^.;]{0,30}\b(?:are|is)\s+(?:omitted|missing|absent|withheld|not given)\b"
+    r"|\bdefined\s+(?:thematically|by\s+(?:the\s+)?(?:theme|thematic))\b"
+    r"|\bthematic(?:ally)?\s+defin", re.I)
+
+
+def preamble_lacks_definitions(preamble):
+    """Does the printed preamble say some clues have no definition, or are defined by the theme."""
+    return bool(preamble) and bool(_NO_DEFINITION.search(str(preamble)))
+
+
+def _matches(band, series, date, preamble, no_defs=False):
     want = band.get("series", "*")
     if want != "*" and series not in want:
         return False
@@ -107,15 +122,18 @@ def _matches(band, series, date, preamble):
     when = band.get("when") or {}
     if "preamble" in when and bool(when["preamble"]) != bool(preamble):
         return False
+    if "preambleNoDefinitions" in when and bool(when["preambleNoDefinitions"]) != bool(no_defs):
+        return False
     return True
 
 
 @functools.lru_cache(maxsize=4096)
-def resolve(series, date, preamble):
-    """The merged Profile for (series, ISO date or None, has a preamble/themeClue)."""
+def resolve(series, date, preamble, no_defs=False):
+    """The merged Profile for (series, ISO date or None, has a preamble/themeClue, the preamble
+    says clues lack a definition or are defined by the theme)."""
     if series == "authored":
         return STRICT
-    hit = [b for b in bands() if _matches(b, series, date, preamble)]
+    hit = [b for b in bands() if _matches(b, series, date, preamble, no_defs)]
     if not hit:
         return STRICT
     relax = {}
@@ -141,7 +159,8 @@ def of(puzzle):
     whether it prints a preamble (or names a themeClue)."""
     puzzle = puzzle or {}
     series = puzzle.get("series") or series_of_id(puzzle.get("id"))
-    return resolve(series, _day(puzzle.get("date")), bool(puzzle.get("preamble") or puzzle.get("themeClue")))
+    return resolve(series, _day(puzzle.get("date")), bool(puzzle.get("preamble") or puzzle.get("themeClue")),
+                   preamble_lacks_definitions(puzzle.get("preamble")))
 
 
 def of_id(pid):

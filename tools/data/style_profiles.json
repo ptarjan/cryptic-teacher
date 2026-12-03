@@ -54,6 +54,21 @@
       "evidence": "docs 2.2, 2.4 and 6.2.4: the licence belongs to the preamble device (Genius, Listener, Azed, Mephisto). Step 3a corpus run (12-03): definedByPreamble stored outside this band is the model's, queued in shape_reannotate.json as 'definedByPreamble outside preamble device'. Step 3 proper (indicator.required warn here) is still to do."
     },
     {
+      "id": "preamble-no-definitions",
+      "series": "*",
+      "when": {
+        "preambleNoDefinitions": true
+      },
+      "label": "puzzle whose preamble says clues lack a definition",
+      "describe": "",
+      "relax": {},
+      "flags": [
+        "definedByPreamble"
+      ],
+      "note": "Any source whose printed preamble says some clues lack a definition or are defined by the theme (style_profile.preamble_lacks_definitions) may leave those answers to the preamble (definedByPreamble). Without such a preamble the source is strict.",
+      "evidence": "12-03 withdrawals ftcryptic-13952 ('The Across solutions are thematic; their clues lack thematic definitions.') and cyclops-589 ('One clue, lacking a definition, leads to the perpetrator's name'): the setter's own printed convention, with 9 of 10 flagged clues really having no defining word. Gated on the preamble text, not the series, so the Guardian requeue (no preamble) stays refused."
+    },
+    {
       "id": "letter-count-enumeration",
       "series": [
         "azed",

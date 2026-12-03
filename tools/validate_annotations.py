@@ -658,7 +658,8 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             if flag in ann and not style.allows_flag(flag) and (not authored or flag == "wordplayOnly"):
                 if flag == "definedByPreamble":
                     msg = (f"{tag}: definedByPreamble is not allowed for {style_profile.source(puzzle)}: only a Genius, "
-                           f"Listener, Azed or Mephisto puzzle that prints a preamble may leave an answer to it. "
+                           f"Listener, Azed or Mephisto puzzle that prints a preamble, or any puzzle whose preamble says "
+                           f"clues lack a definition or are defined by the theme, may leave an answer to it. "
                            f"The clue has a defining word: find it and write it as `def`")
                 else:
                     msg = (f"{tag}: {flag} is not allowed for {style_profile.source(puzzle)}: "

@@ -135,6 +135,11 @@ check("and refuses it on a leaf with a stray key", True, bool(_schema_problems({
 check("an anagram of a container is counted", 1, v.anagram_of_container(
     {"op": "anagram", "parts": [{"op": "container", "parts": [{"words": "a"}, {"words": "b"}]}]}))
 
+check("a container beside plain fodder in a mixed anagram is no fault (cyclops-589 7d)", 0, v.anagram_of_container(
+    {"op": "anagram", "parts": [{"words": "w"}, {"op": "container", "parts": [{"words": "a"}, {"words": "b"}]}]}))
+check("but one holding an operation still is", 1, v.anagram_of_container(
+    {"op": "anagram", "parts": [{"words": "w"}, {"op": "container", "parts": [{"words": "a"}, {"op": "reversal", "parts": [{"words": "b"}]}]}]}))
+
 check("a container with one part is counted", 1, v.arity_ins({"op": "container", "unchecked": True, "parts": [{"words": "a"}]}))
 check("a checked one is the arity rule's, not this", 0, v.arity_ins({"op": "container", "parts": [{"words": "a"}]}))
 check("a substitution with two parts is counted", 1, v.arity_other({"op": "substitution", "unchecked": True, "parts": [{"words": "a"}, {"words": "b"}]}))
