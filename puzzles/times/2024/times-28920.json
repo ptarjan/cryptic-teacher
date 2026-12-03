@@ -1301,7 +1301,7 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Place hosting final of competition?",
+      "text": "Place hosting final of competition",
       "at": 0
      }
     ],
@@ -1310,21 +1310,30 @@
      "indicators": [
       {
        "text": "hosting",
-       "note": "a host has guests within, so one piece is held inside another"
+       "at": 6,
+       "note": "a host takes guests in, so one part takes in another"
       }
      ],
      "parts": [
       {
        "words": "Place",
+       "at": 0,
        "gives": "AREA",
        "note": "an area is a place or region"
       },
       {
        "op": "last",
+       "indicators": [
+        {
+         "text": "final of",
+         "at": 14,
+         "note": "the final of a word is its closing letter"
+        }
+       ],
        "parts": [
         {
-         "words": "final of competition",
-         "note": "the last letter of the word"
+         "words": "competition",
+         "at": 23
         }
        ]
       }
@@ -1332,13 +1341,13 @@
     },
     "andLit": true,
     "explanation": {
-     "surface": "Where would a cup final be staged?",
-     "walkthrough": "The whole clue is both wordplay and definition: AREA hosts the last letter of 'competition', and an arena is where a final is staged.",
-     "definitionFit": "An arena is a stadium or enclosed venue for sporting contests, exactly where a cup final would be held."
+     "surface": "A venue stages the deciding match of a tournament.",
+     "walkthrough": "The whole clue serves twice: 'final of' gives N, 'hosting' puts it inside AREA, and the same words describe the answer.",
+     "definitionFit": "A sports venue with seats for spectators is where a tournament's deciding match may be held."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "final"
     }
    }

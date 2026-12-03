@@ -953,64 +953,69 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
+     "op": "charade",
      "indicators": [
       {
-       "text": "brief",
-       "note": "brief means cut short, so the word loses its last letter"
+       "text": "following",
+       "at": 52,
+       "note": "following means coming after, so it fixes which part stands later in the answer"
       }
      ],
      "parts": [
       {
-       "op": "charade",
+       "op": "deletion",
        "indicators": [
         {
-         "text": "following",
-         "note": "following means placed after the shortened check"
+         "text": "brief",
+         "at": 62,
+         "note": "brief means cut short, so a word loses its last letter"
         }
        ],
        "parts": [
         {
          "words": "check",
+         "at": 68,
          "gives": "AUDIT",
-         "note": "an audit is an inspection or check"
+         "note": "an audit is an official check, especially of accounts"
         },
         {
-         "words": "cricket match's",
-         "gives": "ODIS",
-         "note": "an ODI is a one-day international in cricket, with the possessive s"
-        },
-        {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "beginning",
-           "note": "beginning points to the first letter of commentary"
-          }
-         ],
-         "parts": [
-          {
-           "words": "commentary's",
-           "note": "its first letter"
-          }
-         ]
+         "gives": "T"
         }
        ]
       },
       {
-       "gives": "T"
+       "words": "cricket match's",
+       "at": 13,
+       "gives": "ODIS",
+       "note": "an ODI is a One Day International, a form of cricket match; the 's is kept"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning",
+         "at": 42,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "commentary's",
+         "at": 29
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A recording of the cricket commentary begins after a quick sound check.",
-     "walkthrough": "AUDI(t) + ODI + S + C.",
-     "definitionFit": "An audio disc is a compact disc or vinyl record holding sound, a recording."
+     "surface": "Someone has taped the opening of a cricket commentary after a quick check of the equipment.",
+     "walkthrough": "'following' puts the cricket match after the shortened word for a check, and 'beginning' supplies the last letter, C.",
+     "definitionFit": "A CD is one format in which recorded sound is sold, so this names an example of one."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "check"
+     "misdirectedWord": "brief"
     }
    }
   },

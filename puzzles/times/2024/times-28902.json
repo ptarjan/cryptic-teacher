@@ -456,43 +456,54 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "heading away from",
-       "note": "a word's heading is its first letter, and it going away means that letter is dropped"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "Victor",
-         "gives": "V",
-         "note": "Victor is V in the NATO phonetic alphabet"
-        },
-        {
-         "words": "Borge's",
-         "gives": "B",
-         "note": "the initial of the surname, the letter to be removed"
-        },
-        {
-         "words": "European",
-         "gives": "BULGARIAN",
-         "note": "a Bulgarian is one kind of European"
-        }
-       ]
+       "words": "Victor",
+       "at": 8,
+       "gives": "V",
+       "note": "Victor is the word for V in the NATO phonetic alphabet"
       },
       {
-       "gives": "BB"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "away from",
+         "at": 31,
+         "note": "away from means gone from, so something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "European",
+         "at": 41,
+         "gives": "BULGARIAN",
+         "note": "a Bulgarian is one example of a European"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "heading",
+           "at": 23,
+           "note": "the heading of a word is its first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Borge's",
+           "at": 15
+          }
+         ]
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Calling the Danish-American comic pianist Victor Borge lowbrow because he left Europe.",
-     "walkthrough": "Victor Borge was a famous comic pianist, but the name splits: Victor is a phonetic-alphabet letter and Borge only supplies the B that leaves the European.",
-     "definitionFit": "A vulgarian is a coarse person with unrefined tastes, which is what lowbrow means when used as a noun."
+     "surface": "The entertainer Victor Borge, being uncultured, is leaving a fellow European.",
+     "walkthrough": "Victor Borge, the Danish comedian and pianist, must be split up: 'heading' applies only to 'Borge's', and 'away from' removes that letter from the European.",
+     "definitionFit": "As a noun, a lowbrow is a person without refined taste; this one is usually rich too."
     },
     "features": {
      "answerInScene": false,

@@ -265,35 +265,39 @@
      "indicators": [
       {
        "text": "full of",
-       "note": "a thing full of something else holds it inside"
+       "at": 12,
+       "note": "something full of a thing has that thing inside it, so one part holds another"
       }
      ],
      "parts": [
       {
        "words": "book",
+       "at": 7,
        "gives": "TOME",
-       "note": "a tome is a large book"
+       "note": "a tome is a large, heavy book"
       },
       {
        "op": "charade",
-       "indicators": [
-        {
-         "text": "finally",
-         "note": "finally points to the last letter of the following word"
-        }
-       ],
        "parts": [
         {
          "words": "wrath",
+         "at": 20,
          "gives": "IRE",
-         "note": "ire is anger"
+         "note": "ire is a literary word for anger or wrath"
         },
         {
          "op": "last",
+         "indicators": [
+          {
+           "text": "finally",
+           "at": 26,
+           "note": "finally points to the letter at the close of a word"
+          }
+         ],
          "parts": [
           {
            "words": "palls",
-           "note": "the final letter of palls"
+           "at": 34
           }
          ]
         }
@@ -302,13 +306,14 @@
      ]
     },
     "explanation": {
-     "surface": "A dull book full of rage eventually becomes wearisome.",
-     "definitionFit": "Something tiresome wears you out with tedium, the same quality as being boring."
+     "surface": "A dull, angry book eventually loses its appeal.",
+     "walkthrough": "'full of' says what the book contains, and 'finally' applies only to 'palls', the word after it.",
+     "definitionFit": "Both describe something tedious that wears out your patience."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "palls"
+     "misdirectedWord": "finally"
     }
    }
   },

@@ -619,31 +619,49 @@
      }
     ],
     "wordplay": {
-     "op": "container",
+     "op": "charade",
      "parts": [
       {
-       "words": "ill-prepared for showers",
+       "words": "ill",
        "at": 8,
-       "gives": "NOMAC",
-       "note": "someone caught in the rain without a mackintosh has no mac"
+       "gives": "NO",
+       "note": "ill in front of 'prepared' says the needed item is missing, so there is no such thing"
       },
       {
-       "words": "CID man",
-       "at": 0,
-       "gives": "DI",
-       "note": "a Detective Inspector works in the Criminal Investigation Department"
+       "op": "container",
+       "indicators": [
+        {
+         "text": "prepared for",
+         "at": 12,
+         "note": "being prepared for weather means being dressed for it, and what you wear goes round you"
+        }
+       ],
+       "parts": [
+        {
+         "words": "showers",
+         "at": 25,
+         "gives": "MAC",
+         "note": "a mac, short for mackintosh, is a British raincoat worn in showers"
+        },
+        {
+         "words": "CID man",
+         "at": 0,
+         "gives": "DI",
+         "note": "a DI is a Detective Inspector in the CID, the British police's detective branch"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A detective unready for the rain seems out of sorts.",
-     "walkthrough": "CID MAN is one letter short of an anagram of the answer, a deliberate decoy; a mac is a British raincoat.",
-     "definitionFit": "Nomadic peoples move from place to place with no fixed home, so they are unsettled."
+     "surface": "A detective caught in the rain without proper clothing looks uneasy.",
+     "walkthrough": "'CID man' looks like anagram fodder but is one letter short. The detective is 'ill-prepared for showers', so is wearing no raincoat, and what is worn goes round the wearer.",
+     "definitionFit": "Both describe people who move from place to place with no fixed home."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "CID"
+     "misdirectedWord": "unsettled"
     }
    }
   },
