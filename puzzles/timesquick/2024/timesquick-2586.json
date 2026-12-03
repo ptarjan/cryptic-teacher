@@ -661,41 +661,46 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "mostly",
-       "note": "mostly means all but a little, so the last letter is dropped"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "Birds",
-         "gives": "LARKS",
-         "note": "larks are songbirds"
-        },
-        {
-         "words": "sound contented",
-         "gives": "PURR",
-         "note": "a cat purrs when contented"
-        }
-       ]
+       "words": "Birds",
+       "at": 0,
+       "gives": "LARKS",
+       "note": "larks are songbirds"
       },
       {
-       "gives": "R"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 22,
+         "note": "mostly means not quite all, so the last letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sound contented",
+         "at": 6,
+         "gives": "PURR",
+         "note": "a cat purrs when contented"
+        },
+        {
+         "gives": "R"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Birds making a happy noise in a garden among the blooms.",
-     "definitionFit": "Larkspur is a garden plant with spurred blue flowers, related to the delphinium."
+     "surface": "Birdsong sounding happy leads to a garden flower.",
+     "walkthrough": "PURR loses its final R to give PUR.",
+     "definitionFit": "Larkspur is a garden flower, a kind of delphinium."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
     }
    }
   },

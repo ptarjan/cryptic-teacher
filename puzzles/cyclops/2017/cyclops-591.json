@@ -833,64 +833,58 @@
      "indicators": [
       {
        "text": "Welcoming",
-       "note": "welcoming takes a guest in, so the outer letters hold the rest inside"
+       "at": 0,
+       "note": "to welcome is to take in, so one piece wraps round another"
       }
      ],
      "parts": [
       {
-       "op": "charade",
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the leading characters in",
+         "at": 25,
+         "note": "the leading characters are those at the front of each word"
+        }
+       ],
        "parts": [
         {
-         "op": "anagram",
-         "indicators": [
-          {
-           "text": "disaster",
-           "note": "a disaster leaves things in chaos, so the word's letters are thrown into disorder"
-          }
-         ],
-         "parts": [
-          {
-           "words": "next",
-           "note": "taken as written"
-          }
-         ]
+         "words": "election",
+         "at": 51
         },
         {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "the leading characters in",
-           "note": "leading characters are the first letters of the following words"
-          }
-         ],
-         "parts": [
-          {
-           "words": "debacle",
-           "note": "first letter of debacle"
-          }
-         ]
+         "words": "debacle",
+         "at": 60
         }
        ]
       },
       {
-       "op": "first",
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disaster",
+         "at": 15,
+         "note": "a disaster leaves things in disorder, so the letters are rearranged"
+        }
+       ],
        "parts": [
         {
-         "words": "election",
-         "note": "first letter of election"
+         "words": "next",
+         "at": 10
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "After an election debacle, a party braces for the next disaster and tries to reach out to voters.",
-     "definitionFit": "To stretch or stretch out a hand is to lengthen it toward something, so the verbs match."
+     "surface": "A satirical line on a political party bracing for another electoral rout.",
+     "walkthrough": "E and D, from 'election debacle', welcome XTEN, the rearranged NEXT.",
+     "definitionFit": "To extend is to stretch out or reach."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Welcoming"
+     "misdirectedWord": "disaster"
     }
    }
   },

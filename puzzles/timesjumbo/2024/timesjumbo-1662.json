@@ -605,26 +605,22 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "on",
-       "note": "in a down clue, one piece sitting on another is written above it, so it comes first"
-      }
-     ],
      "parts": [
       {
        "op": "deletion",
        "indicators": [
         {
          "text": "uselessly",
-         "note": "read as 'use-less-ly', it asks for the letters U, S, E to be left out"
+         "at": 9,
+         "note": "read as 'use-less', it says a run of letters spelling use is taken away"
         }
        ],
        "parts": [
         {
          "words": "Dwelling",
+         "at": 0,
          "gives": "HOUSE",
-         "note": "a house is a dwelling; the indicator removes its USE"
+         "note": "a house is a dwelling"
         },
         {
          "gives": "USE"
@@ -632,37 +628,35 @@
        ]
       },
       {
-       "op": "container",
+       "words": "health resorts",
+       "at": 22,
+       "gives": "SAN",
+       "note": "a san is short for sanatorium, a place to recover health"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 42,
+         "note": "in a down entry, raised means read upwards, so backwards"
+        }
+       ],
        "parts": [
         {
          "words": "health resorts",
-         "gives": "SANS",
-         "note": "a san is short for a sanatorium, a health resort"
-        },
-        {
-         "op": "reversal",
-         "indicators": [
-          {
-           "text": "raised",
-           "note": "in a down clue, raising a word writes it upwards, so its letters run backwards"
-          }
-         ],
-         "parts": [
-          {
-           "words": "one",
-           "gives": "AN",
-           "note": "'an' is the indefinite article, meaning one"
-          }
-         ]
+         "at": 22,
+         "gives": "SAN",
+         "note": "the second san, another sanatorium"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Someone dwelling pointlessly on spas finally lifts their voice in cheers.",
-     "walkthrough": "'Uselessly' is split as use-less: HOUSE without USE. The upturned article is tucked into the plural resorts before its final S; no word signals that insertion.",
-     "definitionFit": "Hosanna is a shout of praise or adoration, originally in Jewish and Christian worship, so the plural means acclamations."
+     "surface": "Lazy lingering at spas, before someone cheers.",
+     "walkthrough": "HOUSE without USE leaves HO; of the two SANs, 'one raised' is turned to NAS.",
+     "definitionFit": "Hosannas are shouts of praise and adoration."
     },
     "features": {
      "answerInScene": false,
