@@ -90,6 +90,8 @@ import provenance  # where each puzzle came from; tools/provenance.py
 import puzzle_schema  # tools/data/puzzle.schema.json
 import wordplay  # tools/wordplay.py
 import annotation  # the derived fields: view(), view_puzzle()
+import style_profile  # which conventions a source and era keeps; tools/style_profile.py
+from style_profile import emit
 from annotation import assembly, explanation, whole_anagram, wordplay_letters
 from fetch_puzzle import (  # one reader, one exemption
     blog_facts_for,
@@ -519,6 +521,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     annotated = 0
     authored = is_authored(puzzle)
+    style = style_profile.of(puzzle)
 
     for e in puzzle["entries"]:
         ann = e.get("annotation")
@@ -554,7 +557,12 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                               f"{' / '.join(definitions.texts(ann))!r} — the clue defines it or the "
                               f"preamble does, not both")
 
-        if "wordplayOnly" in ann:
+        for flag in style_profile.CLUE_FLAGS:
+            if flag in ann and not authored and not style.allows_flag(flag):
+                errors.append(f"{tag}: {flag} is not allowed for {style_profile.source(puzzle)}: "
+                              f"the clue has a defining word. Find it (it is at one end of the clue); "
+                              f"if the printed clue really has none, `annotate_check.py --withdraw`")
+        if "wordplayOnly" in ann and (authored or style.allows_flag("wordplayOnly")):
             errors += wordplay_only_errors(tag, ann, clue)
 
         check_type(tag, ann, errors)
@@ -635,7 +643,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         if row:
             errors += [f"{tag}: tools/data/setter_error.json's row: {p}"
                        for p in setter_error_problems(puzzle, entry_id(e), row, ann)]
-        check_anagram_has_fodder(tag, ann, warnings)
+        emit(style, "anagram.fodderFromClue", errors, warnings, check_anagram_has_fodder, tag, ann, warnings)
         for r in build.get("reversals", []):
             if letters(r["from"])[::-1] != letters(r["to"]):
                 errors.append(f"{tag}: reversal {r['from']} reversed != {r['to']}")
@@ -694,45 +702,44 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                               f"used as a mass noun for a pittance). Explain it or drop it")
 
         errors.extend(f"{tag}: {p}" for p in letter_problems(ann, e))
-        check_definition_fit(tag, ann, errors, warnings)
+        emit(style, "explanation.definitionFit", errors, warnings, check_definition_fit, tag, ann, errors, warnings)
         check_answer_matches_separators(tag, ann, e, errors)
-        check_sound_names_its_source(tag, ann, errors, warnings)
-        check_sound_is_not_a_letter_swap(tag, ann, errors, warnings)
-        check_indicators(tag, wann, wc, errors, warnings)
-        check_unmarked_hidden_word(tag, wann, wc, errors)
-        check_no_answer_in_early_rungs(tag, wann, wc, errors, warnings)
-        check_block_notes_dont_name_the_answer(tag, ann, errors, warnings,
-                                               light_solutions(e, by_id))
-        check_indicator_notes_name_no_block(tag, ann, errors)
-        check_no_two_end_letters(tag, ann, errors)
-        check_cryptic_definition_blocks(tag, ann, errors, warnings)
+        emit(style, "indicator.documented", errors, warnings, check_sound_names_its_source, tag, ann, errors, warnings)
+        emit(style, "indicator.documented", errors, warnings, check_sound_is_not_a_letter_swap, tag, ann, errors, warnings)
+        emit(style, "indicator.documented", errors, warnings, check_indicators, tag, wann, wc, errors, warnings)
+        emit(style, "indicator.required", errors, warnings, check_unmarked_hidden_word, tag, wann, wc, errors)
+        emit(style, "explanation.walkthrough", errors, warnings, check_no_answer_in_early_rungs, tag, wann, wc, errors, warnings)
+        emit(style, "explanation.blockNotes", errors, warnings, check_block_notes_dont_name_the_answer, tag, ann, errors, warnings, light_solutions(e, by_id))
+        emit(style, "indicator.documented", errors, warnings, check_indicator_notes_name_no_block, tag, ann, errors)
+        emit(style, "house.noTwoEndLetters", errors, warnings, check_no_two_end_letters, tag, ann, errors)
+        emit(style, "puzzle.cdefCap", errors, warnings, check_cryptic_definition_blocks, tag, ann, errors, warnings)
 
-        check_coverage(tag, wann, wc, warnings)
-        check_part_of_speech(tag, ann, warnings)
-        check_features(tag, ann, f"{clue} {wc}" if wc != clue else clue, errors, warnings)
-        check_surface(tag, wann, wc, warnings)
+        emit(style, "coverage.allWordsClaimed", errors, warnings, check_coverage, tag, wann, wc, warnings)
+        emit(style, "explanation.partOfSpeech", errors, warnings, check_part_of_speech, tag, ann, warnings)
+        emit(style, "explanation.features", errors, warnings, check_features, tag, ann, f"{clue} {wc}" if wc != clue else clue, errors, warnings)
+        emit(style, "explanation.surface", errors, warnings, check_surface, tag, wann, wc, warnings)
         # Not under `authored`. is_authored means WE wrote the clue; the
         # walkthrough is ours either way, and the faults these two find occur on
         # published grids. Gated, they would never fire.
-        check_walkthrough_opener(tag, ann, warnings)
-        check_walkthrough_closer(tag, ann, warnings)
+        emit(style, "explanation.walkthrough", errors, warnings, check_walkthrough_opener, tag, ann, warnings)
+        emit(style, "explanation.walkthrough", errors, warnings, check_walkthrough_closer, tag, ann, warnings)
         # Not under `authored` either, and for the same reason: the fault is in
         # OUR parse of a published clue, on somebody else's grid.
-        check_link_word_is_not_an_order(tag, wann, wc, warnings)
-        check_link_word_is_clear_of_other_marks(tag, wann, wc, errors)
+        emit(style, "link.notAnOrder", errors, warnings, check_link_word_is_not_an_order, tag, wann, wc, warnings)
+        emit(style, "link.clear", errors, warnings, check_link_word_is_clear_of_other_marks, tag, wann, wc, errors)
         # 895 published clues predate it: a corpus sweep warns, a run writing a
         # puzzle must fix it.
-        check_link_word_is_not_inside_a_block(tag, wann, wc, warnings if corpus else errors)
-        check_indicator_does_not_straddle_a_definition(tag, wann, wc, errors)
-        check_anagram_fodder_from_clue(tag, wann, wc, authored, errors, warnings)
+        emit(style, "link.clear", errors, warnings, check_link_word_is_not_inside_a_block, tag, wann, wc, warnings if corpus else errors)
+        emit(style, "indicator.straddle", errors, warnings, check_indicator_does_not_straddle_a_definition, tag, wann, wc, errors)
+        emit(style, "anagram.fodderFromClue", errors, warnings, check_anagram_fodder_from_clue, tag, wann, wc, authored, errors, warnings)
         if authored:
-            check_authored_surface(tag, ann, clue, errors)
-            check_two_pieces(tag, ann, errors)
-            check_walkthrough_budget(tag, ann, warnings)
-            check_link_words_are_equivalences(tag, ann, errors)
-            check_indicator_adjacency(tag, ann, clue, errors, warnings)
-            check_indicator_outside_fodder(tag, ann, clue, errors)
-            check_reversal_direction(tag, ann, e["direction"], errors)
+            emit(style, "authored.surface", errors, warnings, check_authored_surface, tag, ann, clue, errors)
+            emit(style, "authored.twoPieces", errors, warnings, check_two_pieces, tag, ann, errors)
+            emit(style, "explanation.walkthrough", errors, warnings, check_walkthrough_budget, tag, ann, warnings)
+            emit(style, "link.vocabulary", errors, warnings, check_link_words_are_equivalences, tag, ann, errors)
+            emit(style, "indicator.adjacent", errors, warnings, check_indicator_adjacency, tag, ann, clue, errors, warnings)
+            emit(style, "indicator.outsideFodder", errors, warnings, check_indicator_outside_fodder, tag, ann, clue, errors)
+            emit(style, "indicator.reversalDirection", errors, warnings, check_reversal_direction, tag, ann, e["direction"], errors)
         walk = explanation(ann).get("walkthrough") or ""
         for h in walkthrough_hedges(walk, wc):
             errors.append(f"{tag}: walkthrough hedges with {h!r} — parse the chunk "
@@ -779,21 +786,20 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                                       blind_misses(puzzle["id"]), corpus=corpus,
                                       reopened=(puzzle.get("solutions") or {}).get("reopened") or {},
                                       dropped=dropped, withheld=withheld)
-        check_model_answer_doubted(puzzle, errors, warnings, corpus=corpus)
-        check_cryptic_definition_cap(puzzle["entries"], errors, warnings,
-                                     authored=authored)
+        emit(style, "answer.doubted", errors, warnings, check_model_answer_doubted, puzzle, errors, warnings, corpus=corpus)
+        emit(style, "puzzle.cdefCap", errors, warnings, check_cryptic_definition_cap, puzzle["entries"], errors, warnings, authored=authored)
         if authored:
-            check_authored_puns(puzzle["entries"], errors)
-        check_definition_not_fodder(puzzle["entries"], errors, warnings)
+            emit(style, "authored.puns", errors, warnings, check_authored_puns, puzzle["entries"], errors)
+        emit(style, "andlit.flagged", errors, warnings, check_definition_not_fodder, puzzle["entries"], errors, warnings)
         if not corpus:
-            check_definition_against_blog(puzzle, warnings)
-            check_blocks_against_blog(puzzle, warnings)
-            check_cryptic_definition_against_blog(puzzle, warnings)
-            check_type_against_blog(puzzle, warnings)
-        check_blocks_account_for_answer(puzzle["entries"], errors, warnings)
-        check_blocks_decompose(puzzle["entries"], errors, warnings)
-        check_blocks_in_answer_order(puzzle["entries"], errors, warnings)
-        check_blocks_carry_notes(puzzle["entries"], warnings)
+            emit(style, "blog.compare", errors, warnings, check_definition_against_blog, puzzle, warnings)
+            emit(style, "blog.compare", errors, warnings, check_blocks_against_blog, puzzle, warnings)
+            emit(style, "blog.compare", errors, warnings, check_cryptic_definition_against_blog, puzzle, warnings)
+            emit(style, "blog.compare", errors, warnings, check_type_against_blog, puzzle, warnings)
+        emit(style, "blocks.account", errors, warnings, check_blocks_account_for_answer, puzzle["entries"], errors, warnings)
+        emit(style, "blocks.account", errors, warnings, check_blocks_decompose, puzzle["entries"], errors, warnings)
+        emit(style, "blocks.account", errors, warnings, check_blocks_in_answer_order, puzzle["entries"], errors, warnings)
+        emit(style, "blocks.note", errors, warnings, check_blocks_carry_notes, puzzle["entries"], warnings)
 
     return annotated, errors, warnings
 

@@ -446,6 +446,27 @@ mode printing every clue that carries a flag. Run once in CI (workflow_dispatch)
 the sample numbers above with full-corpus numbers. Bands in 3.2 are edited to match; the
 Times cut-off (1959 vs 1969 for labels) is decided from this run, not from a guess.
 
+**Step 0 result (full corpus, `docs/style_evidence.json`, 12-03).** Times, share of ALL clues
+with a "(anag" / "(rev" / "(hid" / "(&lit" label, and of annotated clues with `wordplayOnly`
+(`tools/style_evidence.py --series times --years 1930-1979 --per year`):
+
+| Times | label (all clues) | labelled, of annotated | wpOnly |
+|---|---|---|---|
+| 1930s | 3.9% | 4.6% | 10.8% |
+| 1940s | 2.9% | 2.7% | 9.8% |
+| 1950s | 1.9% | 0.3% | 0.0% |
+| 1960s | 0.1% | 0.0% | 0.0% |
+| 1970s | 0.0% | 0.0% | 0.0% |
+
+By year: `wordplayOnly` is 6-14% every year 1931-1948 and exactly 0 from 1949 on; the label is
+3-4% to 1945, 1.7-2.7% 1946-1953, 1.1-1.6% 1954-1959, 0.5% 1960, 0.1% 1961 and 1962, 0.0% from
+1963. So the label cut-off is the end of 1962 (the last year with any), not 1959 or 1969, and the
+`wordplayOnly` band is 1930-1948 on the evidence (strict: 1949 shows none stored, so the doc's 1930-1949 is
+one year wide). Added at the coordinator's request: "(hidden)" in clue text is 0.2% of Times
+1930s clues and 0.0% in every later decade; a bare-count enumeration over a multi-word annotated
+answer (the HOVE-TO (6) habit) is 0 stored in every Times decade 1930-1979, which is survivorship
+(the validator refuses it, 2.3), so that convention is evidenced by refusals, not by this table.
+
 ### 4.2 Step 1: profiles reproduce today (zero behaviour change)
 
 Add `style_profile.py`, the data file and the `emit` wrapper, with bands that reproduce

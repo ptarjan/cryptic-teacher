@@ -1,0 +1,48 @@
+# docs/STYLE_PROFILES.md step 0: measure, over the whole stored corpus, where setters
+# really break each convention (tools/style_evidence.py). Read-only: prints the
+# per-series/decade table and uploads docs/style_evidence.json as an artifact; it
+# changes no behaviour. Run by hand (workflow_dispatch) with optional drill-down.
+name: Style evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      series:
+        description: Only this series (blank = all)
+        default: ""
+      years:
+        description: YYYY or YYYY-YYYY (blank = all)
+        default: ""
+      per:
+        description: decade or year
+        default: decade
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Measure
+        env:
+          SERIES: ${{ inputs.series }}
+          YEARS: ${{ inputs.years }}
+          PER: ${{ inputs.per }}
+        run: |
+          args=(--per "${PER:-decade}")
+          [ -n "$SERIES" ] && args+=(--series "$SERIES")
+          [ -n "$YEARS" ] && args+=(--years "$YEARS")
+          python3 tools/style_evidence.py "${args[@]}" --out style_evidence.json | tee style_evidence.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: style-evidence
+          path: |
+            style_evidence.json
+            style_evidence.txt
+          if-no-files-found: ignore

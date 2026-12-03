@@ -8,6 +8,8 @@ import functools
 import re
 import unicodedata
 
+import style_profile
+
 
 def _parts(node):
     """An op's parts; a stored file has no empty list (see wordplay.parts_of)."""
@@ -235,7 +237,9 @@ def _enum_marks(enum):
 # Mephisto prints "(10, two words)" where Chambers has two words (filed as
 # 6,4 with separators) and a bare count for one word or a hyphenated one:
 # USED-UP (6), LOG-HOUSE (8), L-PLATES (7); hyphens in 2 of 15,459.
-LETTER_COUNT_ONLY = {"azed", "listener", "mephisto"}
+#
+# The set is data now: tools/data/style_profiles.json, band "letter-count-enumeration"
+# (rule enumeration.words off), read through style_profile.
 
 
 def answer_marks(entry, puzzle=None):
@@ -249,7 +253,7 @@ def answer_marks(entry, puzzle=None):
     if len(entry.get("group") or []) > 1:
         return None
     clue = entry.get("clue") or {}
-    if not clue.get("separators") and str((puzzle or {}).get("id", "")).rsplit("-", 1)[0] in LETTER_COUNT_ONLY:
+    if not clue.get("separators") and style_profile.of(puzzle).level("enumeration.words") == "off":
         # Its enumeration counts letters, not words: (8) says nothing about
         # LOVE-FEAT's hyphen (azed-1907), so the stored spelling stands.
         return None

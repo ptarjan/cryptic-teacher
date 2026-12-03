@@ -1,0 +1,40 @@
+{
+  "_why": "Strict by default. A band loosens named rules only where docs/STYLE_PROFILES.md shows the source used the convention. Step 1 (docs 4.2): these bands reproduce today's ad-hoc exceptions exactly; the Times era bands and the preamble relaxations arrive in steps 2-3.",
+  "profiles": [
+    {
+      "id": "clue-flags",
+      "series": "*",
+      "label": "every published series",
+      "describe": "",
+      "relax": {},
+      "flags": ["wordplayOnly", "definedByPreamble"],
+      "note": "Step 1: every published series may use both flags, as today. Step 2 narrows wordplayOnly to Times 1930-1949."
+    },
+    {
+      "id": "preamble-device",
+      "series": ["genius", "listener", "azed", "mephisto"],
+      "when": {"preamble": true},
+      "label": "puzzle with a preamble",
+      "describe": "",
+      "relax": {},
+      "flags": ["definedByPreamble"],
+      "note": "Step 1: relaxes nothing. Step 3 sets indicator.required to warn here (docs 2.2, 4.4)."
+    },
+    {
+      "id": "letter-count-enumeration",
+      "series": ["azed", "listener", "mephisto"],
+      "label": "letter-count enumeration",
+      "describe": "",
+      "relax": {"enumeration.words": {"level": "off", "evidence": "docs 2.4; annotation.answer_marks: Azed marks a word break in 23 of 19,690, the Listener in none, Mephisto hyphens in 2 of 15,459"}},
+      "flags": []
+    },
+    {
+      "id": "azed-genius-shape",
+      "series": ["azed", "genius"],
+      "label": "Azed and Genius shape rules",
+      "describe": "",
+      "relax": {"shape.*": {"level": "off", "evidence": "docs 2.3: their conventions make the judges accept the tree; step 4 narrows this to a named list"}},
+      "flags": []
+    }
+  ]
+}

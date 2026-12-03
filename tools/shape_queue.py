@@ -32,6 +32,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import style_profile
+
 PATH = Path(__file__).resolve().parent / "data" / "shape_reannotate.json"
 _cache = {}
 
@@ -321,13 +323,11 @@ WARN_ONLY = ("unindicatedBare", "bareInitial", "indFolded", "inDefinition", "cha
              # 10-20 redo audit: the model left 95-100% of these clues unchanged (107/32/30 sampled)
              "deletionInside", "deletionScope", "bareInCharade")
 
-#: Series whose own conventions make the judges accept the tree: no shape rule queues for them.
-CONVENTION_SERIES = ("azed", "genius")
-
-
 def exempt(pid):
-    """True for a puzzle id (azed-2482, genius-100) of a series whose conventions the shape rules do not fit."""
-    return str(pid).partition("-")[0] in CONVENTION_SERIES
+    """True for a puzzle id (azed-2482, genius-100) of a source whose conventions the shape rules do not
+    fit, so the judges accept the tree and no shape rule queues for it: its style profile
+    (tools/data/style_profiles.json, band azed-genius-shape) turns `shape.*` off."""
+    return style_profile.of_id(pid).level("shape.*") != "error"
 
 
 def reason_names(reason):
