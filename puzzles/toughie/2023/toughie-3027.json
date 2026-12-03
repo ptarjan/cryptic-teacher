@@ -1761,7 +1761,8 @@
      "indicators": [
       {
        "text": "in",
-       "note": "the plain preposition places one piece inside another"
+       "at": 12,
+       "note": "in means inside, so one piece goes within another"
       }
      ],
      "parts": [
@@ -1770,45 +1771,46 @@
        "indicators": [
         {
          "text": "missing",
-         "note": "whatever is missing has been taken out"
-        },
-        {
-         "text": "latest",
-         "note": "the latest part of a word is its final letter"
+         "at": 21,
+         "note": "missing means being without, so something is dropped"
         }
        ],
        "parts": [
         {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "time",
-           "gives": "IME",
-           "note": "the word time with the T gone"
-          },
-          {
-           "words": "post's",
-           "gives": "T",
-           "note": "the final letter of post, which is removed"
-          }
-         ]
+         "words": "time",
+         "at": 15,
+         "note": "taken as written"
         },
         {
-         "gives": "T"
+         "op": "last",
+         "indicators": [
+          {
+           "text": "latest",
+           "at": 36,
+           "note": "the latest is the one at the end, so the final letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "post's",
+           "at": 29
+          }
+         ]
         }
        ]
       },
       {
        "words": "Send packet",
+       "at": 0,
        "gives": "PING",
-       "note": "a ping sends a test packet across a network"
+       "note": "to ping a computer is to send it a small packet of data"
       }
      ]
     },
     "explanation": {
-     "surface": "Get the parcel off promptly, because the postal workers' walkout is coming.",
-     "walkthrough": "'Packet' suggests a parcel, but it is a data packet; 'post's latest' is the T at the end of post, which comes out of TIME.",
-     "definitionFit": "To impinge on something is to collide with or hit it, the older physical sense of the verb."
+     "surface": "Someone must get a parcel off promptly to avoid the newest walkout by postal workers.",
+     "walkthrough": "The packet is data sent over a network, not a parcel, and 'missing' removes the T of 'post' from 'time'.",
+     "definitionFit": "Both can mean to hit or collide with something, as light does on a surface."
     },
     "features": {
      "answerInScene": false,
