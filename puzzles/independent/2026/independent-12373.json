@@ -1601,47 +1601,45 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "away",
-       "note": "what is sent away is got rid of altogether, so the letter named just before it drops out"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "is",
-         "note": "the word taken down exactly as it stands"
-        },
-        {
-         "words": "certain",
-         "gives": "SUE",
-         "note": "certain is sure, and a letter is taken out of the middle of it"
-        },
-        {
-         "words": "right",
-         "gives": "R",
-         "note": "R is the standard short form of right, and this is the letter that goes"
-        }
-       ]
+       "words": "is",
+       "at": 7,
+       "gives": "IS"
       },
       {
-       "gives": "R"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "right away",
+         "at": 18,
+         "note": "R is right, and away means it is removed, so that letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "certain",
+         "at": 10,
+         "gives": "SURE",
+         "note": "certain means sure"
+        },
+        {
+         "gives": "R"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A result that is guaranteed straight away.",
-     "walkthrough": "Right away reads as at once and is really two instructions bolted together, a letter and its removal. Issue for result is the sense in the issue of the battle, and it is where issue for offspring comes from.",
-     "definitionFit": "The issue of an affair is the way it turns out once it has run its course, which is what a result is."
+     "surface": "A confident claim that the outcome is settled at once.",
+     "walkthrough": "'right away' looks like 'immediately', but it removes R from SURE.",
+     "definitionFit": "An issue is an outcome or consequence, as in 'the issue of the battle'."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "away"
+     "misdirectedWord": "right"
     }
    }
   },
@@ -1725,38 +1723,42 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "Finally",
-       "note": "what comes finally is the last of it, so only the closing letter of the word is taken"
-      }
-     ],
      "parts": [
       {
        "words": "unfashionable",
+       "at": 19,
        "gives": "OUT",
-       "note": "what is out is no longer in fashion"
+       "note": "something unfashionable is out"
       },
       {
        "op": "container",
        "indicators": [
         {
          "text": "gets brought in",
-         "note": "what is brought in is carried inside, so the letter just taken goes within the word named before it"
+         "at": 56,
+         "note": "what gets brought in is taken inside, so this letter sits within the other word"
         }
        ],
        "parts": [
         {
          "words": "dress",
+         "at": 33,
          "gives": "GOWN",
-         "note": "a gown is a dress, and the word opens after its first letter"
+         "note": "a gown is a long formal dress"
         },
         {
          "op": "last",
+         "indicators": [
+          {
+           "text": "Finally",
+           "at": 40,
+           "note": "finally points to the very last letter of the word"
+          }
+         ],
          "parts": [
           {
            "words": "tailor",
-           "note": "the closing letter of tailor"
+           "at": 49
           }
          ]
         }
@@ -1765,14 +1767,14 @@
      ]
     },
     "explanation": {
-     "surface": "A dress gone out of style, with the tailor called in at the last minute.",
-     "walkthrough": "The question mark after dress owns that a gown is only one sort of one. Out for unfashionable slips by because it reads as part of the description of the dress rather than as a piece of the answer.",
-     "definitionFit": "To outgrow a coat is to grow past the size that once fitted, so the answer describes anything you can no longer get into."
+     "surface": "A dress that no longer fits, so the tailor takes it in.",
+     "walkthrough": "'Finally' takes the last letter of 'tailor', and 'gets brought in' puts it inside the dress word, after the word for unfashionable.",
+     "definitionFit": "Children leave clothes behind when they become too large for them, having exceeded their size."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "tailor"
+     "misdirectedWord": "brought"
     }
    }
   },

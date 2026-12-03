@@ -1457,51 +1457,48 @@
        "indicators": [
         {
          "text": "contents",
-         "note": "the contents are what lies inside, so the outer letters are discarded"
+         "at": 12,
+         "note": "the contents of a word are what lies inside it, so each word loses its first and last letters"
         }
        ],
        "parts": [
         {
          "words": "Shore",
-         "note": "the word without its first and last letters"
-        }
-       ]
-      },
-      {
-       "op": "middle",
-       "indicators": [
-        {
-         "text": "end in",
-         "note": "the end of a word is its last letter"
-        }
-       ],
-       "parts": [
+         "at": 0
+        },
         {
          "words": "drift",
-         "note": "the word without its first and last letters"
+         "at": 6
         }
        ]
       },
       {
        "op": "last",
+       "indicators": [
+        {
+         "text": "end in",
+         "at": 21,
+         "note": "the end in a word is its final letter, so only that one letter is taken"
+        }
+       ],
        "parts": [
         {
          "words": "nasty",
-         "note": "last letter of the word"
+         "at": 28
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Material washed up on the beach has an unpleasant surprise inside.",
-     "walkthrough": "'Shore drift' reads as a geographical term, but each word is gutted separately.",
-     "definitionFit": "To horrify is to fill someone with fear or disgust, to appal them."
+     "surface": "Something unpleasant washed up along the shoreline gives a nasty fright.",
+     "walkthrough": "'contents' strips the outer letters of 'Shore' and 'drift', leaving HOR and RIF; 'end in' takes the last letter of 'nasty'.",
+     "definitionFit": "To horrify someone is to appal or frighten them badly, a verb of giving a fright."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "contents"
+     "misdirectedWord": "drift"
     }
    }
   },
