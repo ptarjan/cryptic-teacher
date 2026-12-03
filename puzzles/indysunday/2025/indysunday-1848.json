@@ -1378,56 +1378,60 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "opening",
-       "note": "The opening of a word is the letter it starts with, so only that one is taken."
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "first",
        "indicators": [
         {
-         "text": "wiping rear",
-         "note": "Wiping the rear of a word rubs out the letter at the end of it."
+         "text": "opening",
+         "at": 13,
+         "note": "an opening is the start of something, so the first letter is taken"
         }
        ],
        "parts": [
         {
-         "op": "first",
-         "parts": [
-          {
-           "words": "hole's",
-           "note": "The letter HOLE begins with."
-          }
-         ]
-        },
-        {
-         "words": "a",
-         "note": "Taken straight from the clue."
-        },
-        {
-         "words": "toilet",
-         "gives": "LOO",
-         "note": "A loo is a toilet, and the second O is rubbed off the end."
+         "words": "hole's",
+         "at": 6
         }
        ]
       },
       {
-       "gives": "O"
+       "words": "a",
+       "at": 29,
+       "gives": "A"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "wiping rear",
+         "at": 38,
+         "note": "wiping off the rear means the last letter is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "toilet",
+         "at": 31,
+         "gives": "LOO",
+         "note": "loo is British slang for a toilet"
+        },
+        {
+         "gives": "O"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "The door of a junk cupboard beside the lavatory.",
-     "walkthrough": "A glory hole is the British name for the cluttered cupboard under the stairs, so the first two words look like one thing and are two. 'Glory' on its own belongs to religious art.",
-     "definitionFit": "Glory is the term religious painters use for the ring of light round a saint's head, which is what the answer is."
+     "surface": "A crude picture of a glory hole next to a lavatory.",
+     "walkthrough": "'wiping rear' cuts the last O from LOO to leave LO.",
+     "definitionFit": "A halo is the ring of light round a saint's head, a sign of heavenly glory."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "Glory"
     }
    }
