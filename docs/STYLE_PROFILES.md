@@ -18,7 +18,7 @@ of the stored JSON.
 
 - **Stratified sample.** For each series and decade, every k-th file in id order, up to 150
   puzzles per band (up to 20 in a first pass; the two agree to within a point or two in
-  every band that matters). Small bands are read whole. 128 bands, 14,417 puzzles, 352,381 clues, 184,113 annotated.
+  every band that matters). Small bands are read whole. Current totals are on /progress/, not here.
   Script: a throwaway read-only script, not committed; phase 2 commits
   `tools/style_evidence.py` so the whole corpus can be measured in CI (see 4.1).
 - **"Annotated" = the clue has an `annotation`.** Early bands are only partly annotated
@@ -36,7 +36,7 @@ of the stored JSON.
 ## 1. Inventory: rules that encode a convention
 
 "Gate" says who is checked today. Everything is global unless stated. Function names are in
-`tools/` as of origin/master 9bb55f406e.
+`tools/` at the commit the sample was taken (10-18).
 
 Rule ids (right column) are the proposed stable names a profile can relax. Dotted by family.
 
@@ -174,7 +174,7 @@ Totals worth quoting:
 
 ### 2.2 Why `noInd` in preamble series is licensed, not sloppy
 
-The stored allowances for `wordplay.noIndicator` (2,428 clues in 1,608 puzzles) by series and
+The stored allowances for `wordplay.noIndicator` (stored in the validator backlog; totals on /progress/) by series and
 decade: Azed 2010s 230, Genius 2020s 230, Genius 2010s 167, Azed 2020s 115 (Azed 360 + Genius 424
 = 784 of 2,428, 32%), then Guardian 2000s 184, 2020s 168, Independent 2020s 113, Times 2020s 93 ...
 In Genius every sampled clue is a preamble-device clue ("The special instructions cut
@@ -351,7 +351,7 @@ Two mechanisms, chosen to keep the diff small and each rule's message unchanged:
 1. **Sink wrapper.** Each existing check already appends to `errors` / `warnings`. A tiny
    `emit(rule_id, check_fn, *args)` runs the check against scratch lists and routes what it
    produced by `style.level(rule_id)`: error -> errors, warn -> warnings, off -> dropped.
-   Existing check functions are unchanged; the call sites in `_validate_puzzle` (about 35 lines
+   Existing check functions are unchanged; the call sites in `_validate_puzzle` (a few dozen lines
    listed in 1) gain a rule id. A test (3.8) asserts every call is wrapped, so a new check
    cannot skip the profile.
 2. **Flag gate.** Before the "missing annotation field" loop:
@@ -507,8 +507,8 @@ Changes, in order:
 Key on the preamble, not the series alone: `indicator.required` is `warn` only while the
 puzzle has a preamble (or `themeClue`); a Genius puzzle with no preamble on file is strict
 and already withheld (the withdrawal reasons "no preamble on file" are this case).
-**Gate:** the 2,428 `wordplay.noIndicator` allowances (1,608 puzzles) are re-sorted: those in
-puzzles with a preamble keep their allowance; those without (everything outside Azed and Genius is ~1,640 clues, less any in
+**Gate:** the stored `wordplay.noIndicator` allowances are re-sorted: those in
+puzzles with a preamble keep their allowance; those without (everything outside Azed and Genius is the bulk, less any in
 preamble puzzles) become the
 **re-annotation list**: `tools/data/shape_reannotate.json` rows with reason "no indicator,
 no preamble device", worked by the burn last (it is already the last tier). The hand sample

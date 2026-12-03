@@ -55,7 +55,7 @@ def shape_flags(p):
     flags = []
     puzzle_integrity.check_digits(p, flags)
     shape = []
-    puzzle_integrity.check_shape(p, "2026-06-01", shape)
+    puzzle_integrity.check_shape(p, __import__("datetime").date(2026, 6, 1), shape)
     return flags, [f for f in shape if "is not bare" in f[2]]
 
 

@@ -38,7 +38,7 @@ def flagged(text, retrieved="blog"):
               "entries": [{"number": 1, "direction": "across", "position": {"x": 0, "y": 0},
                            "length": 4, "clue": {"text": text, "enumeration": "4"},
                            "solution": "ABCD"}]}
-    P.check_shape(puzzle, "2026-10-01", flags)
+    P.check_shape(puzzle, __import__("datetime").date(2026, 10, 1), flags)
     return "Y" if any("clue number" in f[2] for f in flags) else "n"
 
 
