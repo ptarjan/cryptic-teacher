@@ -2326,6 +2326,16 @@ PRINTED_COUNT_WRONG = {
         "the page's printed grid picture gives 1-across 13 cells, the mirror "
         "of the (1,5,7) across at the foot; ABSOLUTE PITCH (\"has it "
         "completely in the dark\": pitch dark)"),
+    ("nation-11", "6-across"): (
+        "7", "5",
+        "the page's own solution block (\"6 TIBER\") gives 6-across five "
+        "letters, \"Horatius' battle-line\"; the page's grid picture agrees "
+        "(5 cells), and the across lengths then mirror: 9,5,7,7,7,7,3,6,6,5,6,6,3,7,7,7,7,5,9"),
+    ("nation-11", "8-down"): (
+        "8", "9",
+        "the page's own solution block (\"8 RESERVOIR\") gives 8-down nine "
+        "letters, \"Damned up as the river rose\"; the page's grid picture "
+        "agrees (9 cells)"),
     ("nation-15", "6-down"): (
         "6", "5",
         "the page's printed grid picture gives 6-down five cells (row 5 blocks "

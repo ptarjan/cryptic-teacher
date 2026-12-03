@@ -448,6 +448,70 @@ def mirror_lengths(across, down, groups):
     return out
 
 
+# The Crossword Classic pages (2008) print their puzzle's own solution in a
+# hidden paragraph: "ACROSS--1 BRICABRAC; 6 TIBER; 9 ANDIRON: ... DOWN--1
+# BOAST; ... 15 and 20 EAST INDIA COMPANY; ...", typed from the 1947-48 issue
+# with a typo or two ("ANDIRON:", "lNWARDS", "6 DRAB" twice).
+SOLUTION_BLOCK = re.compile(r"ACROSS--(.*?)DOWN--(.*?)</p>", re.S)
+SOLUTION_ENTRY = re.compile(r"^(\d{1,2})((?:\s*(?:,|and|&)\s*\d{1,2})*)\s*,?\s*(?:(?:across|down)\s+)?"
+                            r"([A-Za-z][A-Za-z' \-]*)$", re.I)
+
+
+def solution_block(page):
+    """{"across": {number: letters}, "down": {...}} from the page's solution
+    paragraph, or None when it prints none. A linked answer is filed under its
+    leader's number with every letter of the group, and a number the block
+    prints twice is left out: a typo, so neither reading is the answer."""
+    m = SOLUTION_BLOCK.search(page)
+    if m is None:
+        return None
+    out = {}
+    for direction, part in (("across", m.group(1)), ("down", m.group(2))):
+        text = html.unescape(re.sub(r"<[^>]+>", " ", part))
+        seen, words = {}, {}
+        for item in re.split(r"\s*[;:]\s*|[.,]\s+(?=\d)|\.\s*$", re.sub(r"\s+", " ", text).strip()):
+            e = SOLUTION_ENTRY.match(item.strip())
+            if e is None:
+                continue
+            n = int(e.group(1))
+            seen[n] = seen.get(n, 0) + 1
+            words[n] = re.sub(r"[^A-Za-z]", "", e.group(3))
+        out[direction] = {n: w for n, w in words.items() if seen[n] == 1}
+    return out
+
+
+def solution_disagreements(page, across, down):
+    """[(light, direction, letters)]: each plain light whose printed count is
+    not the length of the answer the page's solution block gives it."""
+    block = solution_block(page)
+    out = []
+    for direction, lights in (("across", across), ("down", down)):
+        for lg in lights:
+            printed = (lg[3] or {}).get("enumeration") if len(lg) > 3 else None
+            letters = (block or {}).get(direction, {}).get(lg[0])
+            if lg[2] == "plain" and printed and letters and lg[1] != len(letters):
+                out.append((lg, direction, letters))
+    return out
+
+
+def apply_solution_counts(pid, page, across, down):
+    """Give each plain light the length its page's solution block spells,
+    where a fetch_puzzle.PRINTED_COUNT_WRONG row records that the page misprints
+    the count (the paper's, or its 2008 retyping). Returns the disagreements
+    no row covers: a misprint still to record, or the block's own typo (it has
+    them), which a person tells apart (`fetch_nation.py solutions`). Nothing
+    is rewritten without a row, and the clue text is never touched."""
+    unrecorded = []
+    for lg, direction, letters in solution_disagreements(page, across, down):
+        printed = lg[3]["enumeration"]
+        row = PRINTED_COUNT_WRONG.get((pid, f"{lg[0]}-{direction}"))
+        if row and row[0] == printed and sum(enumeration.counts(row[1])) == len(letters):
+            lg[1] = len(letters)
+        else:
+            unrecorded.append((lg[0], direction, printed, letters))
+    return unrecorded
+
+
 def read_page(page, known=None):
     """((meta, head, across, down, groups), None) or (None, why not): the
     page's clue list as light_spec lights, before any grid search."""
@@ -468,6 +532,7 @@ def read_page(page, known=None):
     across, down, notes, damage = light_spec.build_spec(lists)
     if damage:
         return None, "clue list damaged: " + "; ".join(damage)
+    apply_solution_counts(puzzle_id(SERIES, m["number"]), page, across, down)
     # A linked answer's count is by words, not by lights ("1 and 5 (4,3,3,4)"
     # may be 7+7 or 4+10), so its lights' lengths are left to the grid.
     for lg in across + down:
