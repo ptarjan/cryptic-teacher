@@ -133,4 +133,36 @@ with tempfile.TemporaryDirectory() as d:
 check({"sundaytimes-2167", "sundaytimes-3435"} <= F.reviewed_ok(os.path.join("tools", "data", "clue_answer_fit_ok.txt")),
       True, "the seeded ids are listed")
 
+# One guard for every route: a pinned wrong grid, a neighbour's whole grid, and the write gate.
+def lit(pid, rows):
+    return {"id": pid, "entries": [{"number": i + 1, "direction": "across", "solution": a,
+                                    "clue": {"text": t, "enumeration": str(len(a))}} for i, (t, a) in enumerate(rows)]}
+
+
+grid = [(f"clue number {i} about nothing", w) for i, w in enumerate(
+    ["OCEANS", "CANTO", "ANECDOTES", "SOCIAL", "IBSENITE", "SOLDIERS", "NYREN", "TRANSACTS", "UNMERCIFUL", "READ",
+     "CORDWAIN", "IONISE"])]
+pin = {"t-9": {"reason": "pinned", "answers": {f"{i + 1}-across": a for i, (_, a) in enumerate(grid)}}}
+check(F.pinned_misfit(lit("t-9", grid), pin), "pinned", "a pinned grid's answers are refused")
+check(F.pinned_misfit(lit("t-8", grid), pin), None, "another id is not pinned")
+check(F.pinned_misfit(lit("t-9", [(t, "ZZZZ" + a) for t, a in grid]), pin), None, "other answers under a pinned id pass")
+check(F.pinned_misfit(lit("t-9", [(t, None) for t, a in grid]), pin), None, "a blanked puzzle passes")
+lent = lit("t-1", [(f"other words entirely {i} here", a) for i, (_, a) in enumerate(grid)])
+home = lit("t-11", grid)
+check(F.borrowed_grid(lent, lambda off: home if off == 10 else None), "t-11", "a neighbour's whole grid under other clues is refused")
+check(F.borrowed_grid(lit("t-1", grid), lambda off: home if off == 10 else None), None, "the same clues twice are one puzzle read twice")
+check(F.borrowed_grid(lent, lambda off: None), None, "no neighbour, no finding")
+import puzzle_integrity as PI
+orig = F.pins
+F.pins = lambda path=None: pin
+try:
+    flags = []
+    PI.check_new_misfit(None, lit("t-9", grid), flags)
+    check([f[0] for f in flags], ["FIT"], "the write gate refuses a pinned grid")
+    flags = []
+    PI.check_new_misfit(lit("t-9", grid), lit("t-9", grid), flags)
+    check(flags, [], "a write that leaves the answers as held is not asked")
+finally:
+    F.pins = orig
+
 sys.exit(1 if fails else 0)

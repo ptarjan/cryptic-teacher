@@ -36431,7 +36431,7 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path):
         other = wrong_grid(old.get("entries"), {entry_id(e): e.get("solution") for e in puzzle["entries"]},
                            series, puzzle["number"], printed=sure_page(verdict["solutionFrom"], verdict.get("solution")))
         # A new file's own clues are the word counts to hold the grid's words to (held has none).
-        other = other or WRONG_GRID_PINS.get(puzzle["id"]) or clue_answer_fit.puzzle_misfit(puzzle)
+        other = other or WRONG_GRID_PINS.get(puzzle["id"]) or clue_answer_fit.pair_misfit(puzzle)
         if other:
             verdict["wrongGrid"] = other
             puzzle = copy.deepcopy(puzzle)

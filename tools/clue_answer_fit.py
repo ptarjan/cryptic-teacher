@@ -155,6 +155,65 @@ def puzzle_misfit(puzzle, words=None):
                             e.get("solution")) for e in entries if e.get("solution") and not e.get("group")], words)
 
 
+#: Wrong grids pinned by hand: {id: {"reason": why, "answers": {"1-across": ANSWER}}}. A puzzle whose
+#: answers repeat PIN_ALIKE of a pinned grid's is refused, whoever reads it, so a blanked puzzle is not
+#: refiled with the same wrong answers (the other half of a clue/answer misfit: the clues stand, the
+#: answers were another puzzle's). The right grid, whenever one is read, has other answers and passes.
+PINS_FILE = Path(__file__).parent / "data" / "wrong_grids.json"
+PIN_ALIKE = 3
+
+
+def pins(path=None):
+    path = Path(path or PINS_FILE)
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def pinned_misfit(puzzle, held=None):
+    """Why `puzzle`'s answers are a pinned wrong grid's (PINS_FILE), or None."""
+    pin = (held if held is not None else pins()).get(puzzle.get("id"))
+    if not pin:
+        return None
+    alike = sum(1 for e in puzzle.get("entries") or []
+                if e.get("solution") and pin["answers"].get(f"{e.get('number')}-{e.get('direction')}") == e["solution"])
+    return pin["reason"] if alike >= PIN_ALIKE else None
+
+
+def pair_misfit(puzzle, words=None):
+    """The one guard every route that files answers beside clues asks (importers' decide(), the write
+    gate, the burn's misfiled()): why the answers cannot be this puzzle's clues' answers, or None. A
+    pinned wrong grid, or words that cannot bear the clues' counts (puzzle_misfit)."""
+    return pinned_misfit(puzzle) or puzzle_misfit(puzzle, words)
+
+
+BORROW_MIN = 10   # lights answered alike at the same place for a grid to be another puzzle's
+
+
+def alike_text(a, b):
+    """Whether two clue texts are one clue read twice (an OCR variant): at least half their words shared."""
+    x, y = set(re.findall(r"[a-z]+", a.lower())), set(re.findall(r"[a-z]+", b.lower()))
+    return bool(x and y) and len(x & y) * 2 >= min(len(x), len(y))
+
+
+def borrowed_grid(puzzle, neighbours, span=12):
+    """The id of a held puzzle (`neighbours(offset)`, span places either side) whose answers this puzzle's
+    repeat at BORROW_MIN lights or more and more than half, while the clues differ: telegraph-21751 held
+    telegraph-21761's whole grid (32 of 32) over its own clues. Annotated puzzles are let through."""
+    if any(e.get("annotation") for e in puzzle.get("entries") or []):
+        return None
+    mine = clue_texts(puzzle)
+    if len(mine) < BORROW_MIN:
+        return None
+    for off in range(-span, span + 1):
+        other = neighbours(off) if off else None
+        if not other:
+            continue
+        theirs = clue_texts(other)
+        same = sum(1 for k, (t, a) in mine.items() if k in theirs and theirs[k][1] == a and not alike_text(theirs[k][0], t))
+        if same >= BORROW_MIN and same * 2 > len(mine):
+            return other.get("id") or f"{off:+d}"
+    return None
+
+
 def clue_texts(puzzle):
     """{(number, direction): (clue text, answer)} for every answered clue."""
     out = {}
@@ -212,9 +271,12 @@ def misfiled(puzzle, neighbours):
     entries = puzzle.get("entries") or []
     if any(e.get("annotation") for e in entries):
         return None
-    broken = puzzle_misfit(puzzle)
+    broken = pair_misfit(puzzle)
     if broken:
         return broken
+    lent = borrowed_grid(puzzle, neighbours)
+    if lent:
+        return f"its answers are {lent}'s (the same grid under other clues): refetch it"
     clues = clue_texts(puzzle)
     shown, counted = hit_count(clues, clues)
     if counted < MIN_CLUES or shown > MAX_HITS:

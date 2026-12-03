@@ -1599,6 +1599,23 @@ def check_new_cross_duplicates(old, new, flags):
                       f"on the light whose count and answer fit and leave the other missing"))
 
 
+def check_new_misfit(old, new, flags):
+    """A write that brings answers refuses a pair that cannot be one puzzle's: answers another puzzle's
+    under these clues (clue_answer_fit.pair_misfit: a pinned wrong grid, single words under phrase
+    counts) or the whole grid of a neighbour in the series (borrowed_grid). One guard for every filer,
+    so no route files a mismatched pair; a write that leaves the answers as held is not asked."""
+    import clue_answer_fit
+    held = {entry_id(e): e.get("solution") for e in (old or {}).get("entries") or []}
+    if all(e.get("solution") == held.get(entry_id(e)) for e in new.get("entries") or [] if e.get("solution")):
+        return
+    why = clue_answer_fit.pair_misfit(new)
+    if not why and new.get("id"):
+        why = clue_answer_fit.borrowed_grid(new, clue_answer_fit.neighbour_loader(new["id"]))
+        why = why and f"its answers are {why}'s, the same grid under other clues"
+    if why:
+        flags.append(("FIT", new.get("id"), f"the answers cannot be these clues': {why}"))
+
+
 def check_rewrite(old, new, flags):
     """What writing `new` over the file's `old` may not lose: a clue's words,
     and the puzzle itself (most of its answers gone is another puzzle).
@@ -1720,6 +1737,7 @@ def refuse_bad_write(puzzle, old=None):
     check_new_cross_duplicates(old, puzzle, flags)
     check_new_spaces(old, puzzle, flags)
     check_new_punctuation(old, puzzle, flags)
+    check_new_misfit(old, puzzle, flags)
     if flags:
         raise RefusedWrite(f"refusing to write {puzzle['id']}: "
                            + "; ".join(f"{flag} {what}" for flag, _, what in flags), flags)
