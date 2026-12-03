@@ -275,19 +275,46 @@
      }
     ],
     "wordplay": {
-     "words": "Where City must go to make decent",
-     "gives": "INDENT",
-     "note": "the City of London is EC; placing EC inside DENT, after its D, turns it into DECENT"
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Where",
+       "at": 0,
+       "gives": "IN",
+       "note": "the question is about position, and the reply is 'inside'"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "must go",
+         "at": 11,
+         "note": "something that must go has to leave, so letters are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "decent",
+         "at": 27
+        },
+        {
+         "words": "City",
+         "at": 6,
+         "gives": "EC",
+         "note": "EC is the postcode of the City of London"
+        }
+       ]
+      }
+     ]
     },
     "explanation": {
-     "surface": "A query about where a football club called City must play to make a respectable showing.",
-     "walkthrough": "EC is the City of London's postcode, a common crossword abbreviation. The answer is the location 'in dent' read as one word.",
-     "definitionFit": "To indent is to make a notch or a recess in something, which is a kind of cut."
+     "surface": "Manchester City has to find the right place to earn a good share of the money.",
+     "walkthrough": "The City is London's financial district, not a football club. Its postcode 'must go' from 'decent'; the place it left is where it has to be put back for 'decent' to be made.",
+     "definitionFit": "As verbs, both can mean to make a notch in an edge."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
      "misdirectedWord": "City"
     }
    }
