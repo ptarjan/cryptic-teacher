@@ -77,6 +77,82 @@ COUNTS_ARE_ANSWERS = {
 }
 
 
+# Barred grids, which neither the pixel reader (blocks) nor the search builds:
+# the bars of the page's grid picture, read once off the picture's ruled lines
+# (a thick bar is 7+ dark pixels across the line, a thin rule 2-5) and held to
+# the clue list by barred_lights(): every clue number must start a light of
+# the printed length. Same format as the puzzle's `bars` (puzzle.schema.json).
+BARRED_GRIDS = {
+    # grid3450.jpg, 11 x 10, with circled and shaded cells the schema has no
+    # field for (the preamble, filed verbatim, names them).
+    "nation-3450": ["....+..b...", "rrrrb..brr.", "....+r.b...", "..brb.bb..b",
+                    "+rr.b.rbb..", ".b.b+b..b+.", ".b.rrr...b.", ".b..r....+.",
+                    "rb...r+..b.", ".....r....."],
+}
+
+
+def barred_lights(bars):
+    """({number: (x, y, length)} across, {...} down) of a barred grid: every
+    cell holds a letter, a light is a run of two or more cells no bar cuts,
+    numbered row-major at the cells where one starts."""
+    rows, cols = len(bars), len(bars[0])
+    right = lambda x, y: x + 1 < cols and bars[y][x] in "r+"
+    below = lambda x, y: y + 1 < rows and bars[y][x] in "b+"
+    across, down, number = {}, {}, 0
+    for y in range(rows):
+        for x in range(cols):
+            a = (x == 0 or right(x - 1, y)) and x + 1 < cols and not right(x, y)
+            d = (y == 0 or below(x, y - 1)) and y + 1 < rows and not below(x, y)
+            if not (a or d):
+                continue
+            number += 1
+            if a:
+                n = 1
+                while x + n < cols and not right(x + n - 1, y):
+                    n += 1
+                across[number] = (x, y, n)
+            if d:
+                n = 1
+                while y + n < rows and not below(x, y + n - 1):
+                    n += 1
+                down[number] = (x, y, n)
+    return across, down
+
+
+def build_barred(pid, m, head, across, down, bars, url):
+    """(puzzle, None) or (None, why not): the barred grid `bars` married to the
+    clue list. A printed count must be its light's length; one the page
+    withholds (3450's across) is filed with none."""
+    ac, dn = barred_lights(bars)
+    entries = []
+    for direction, lights, found in (("across", across, ac), ("down", down, dn)):
+        if [lg[0] for lg in lights] != sorted(found):
+            return None, (f"the barred grid's {direction} lights {sorted(found)} are not "
+                          f"the clue list's {[lg[0] for lg in lights]}")
+        for lg in lights:
+            x, y, length = found[lg[0]]
+            printed = (lg[3] or {}).get("enumeration")
+            if printed and sum(enumeration.counts(printed)) != length:
+                return None, f"{lg[0]}-{direction} prints ({printed}) over {length} cells"
+            line = f"{lg[3]['clue']} ({printed})" if printed else lg[3]["clue"]
+            entries.append({"number": lg[0], "direction": direction,
+                            "position": {"x": x, "y": y}, "length": length,
+                            "clue": enumeration.clue(line), "solution": None})
+    entries.sort(key=lambda e: (e["number"], e["direction"] != "across"))
+    n = m["number"]
+    puzzle = {"id": pid, "number": n, "series": SERIES,
+              "name": f"The Nation cryptic crossword No {n}", "setter": m["setter"],
+              "date": m["date"], "preamble": preamble_of(head),
+              "dimensions": {"cols": len(bars[0]), "rows": len(bars)}, "bars": list(bars),
+              "source": {"publisher": "The Nation", "url": url, "retrievedFrom": "publisher",
+                         "acquiredBy": TOOL, "acquiredOn": datetime.date.today().isoformat(),
+                         "gridOrigin": "published"},
+              "entries": entries}
+    if not puzzle["preamble"]:
+        del puzzle["preamble"]
+    return puzzle, None
+
+
 def get(url):
     """The page as text; tools/http_fetch.py owns the UA, the gap between
     requests and the retries."""
@@ -756,6 +832,8 @@ def build(page, url, known=None, grid=None, origin="reconstructed"):
         return None, why
     m, head, across, down, groups = read
     pid = puzzle_id(SERIES, m["number"])
+    if pid in BARRED_GRIDS:
+        return build_barred(pid, m, head, across, down, BARRED_GRIDS[pid], url)
     if grid is None:
         import nation_images
         # The picture outranks the printed counts (nation_images.misprints):
