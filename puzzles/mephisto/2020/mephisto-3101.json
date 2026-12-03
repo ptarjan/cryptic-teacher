@@ -164,53 +164,56 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "mostly",
-       "note": "mostly means not quite all, so the last letter of the word is dropped"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "last",
+       "indicators": [
+        {
+         "text": "End of",
+         "at": 21,
+         "note": "the end of something is its final part, so only the last letter is wanted"
+        }
+       ],
        "parts": [
         {
-         "op": "last",
-         "indicators": [
-          {
-           "text": "End of",
-           "note": "the end of a word is its final letter, so only that one is kept"
-          }
-         ],
-         "parts": [
-          {
-           "words": "June",
-           "note": "the last letter of June"
-          }
-         ]
-        },
-        {
-         "words": "quiet",
-         "gives": "LULL",
-         "note": "a lull is a quiet period"
+         "words": "June",
+         "at": 28
         }
        ]
       },
       {
-       "gives": "L"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 39,
+         "note": "mostly means not completely, so a final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "quiet",
+         "at": 33,
+         "gives": "LULL",
+         "note": "a lull is a quiet spell"
+        },
+        {
+         "gives": "L"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Wondering about a month in Israel: by the end of June things go quiet.",
-     "walkthrough": "The question mark marks the definition as an example: Tel Aviv stands for Jewish usage.",
-     "definitionFit": "Elul is the sixth month of the Jewish civil calendar, around August and September, so a month as reckoned in Israel."
+     "surface": "A trip to Israel is suggested, since the last days of June are fairly peaceful there.",
+     "walkthrough": "The month is not a holiday: Tel Aviv is there to point to the Hebrew calendar.",
+     "definitionFit": "An example of a month in the Jewish calendar, falling around August and September."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": true,
-     "misdirectedWord": "June"
+     "misdirectedWord": "month"
     }
    }
   },

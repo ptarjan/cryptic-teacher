@@ -400,52 +400,64 @@
      "indicators": [
       {
        "text": "making return",
-       "note": "returning means going back, so the letters are reversed"
+       "at": 9,
+       "note": "making return means coming back, so everything so far is read backwards"
       }
      ],
      "parts": [
       {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "to sack",
-         "note": "to sack is to dismiss, so A is thrown out"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "op": "charade",
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "to sack",
+           "at": 23,
+           "note": "to sack means to dismiss, so a letter is thrown out"
+          }
+         ],
          "parts": [
           {
            "words": "Glory",
+           "at": 0,
            "gives": "HEAVEN",
-           "note": "glory = heaven, as in 'gone to glory'"
+           "note": "glory can mean heaven, as in gone to glory"
           },
           {
-           "words": "Assad's capital",
-           "gives": "HEVEN",
-           "note": "Assad's capital letter is A; remove it from HEAVEN"
-          },
-          {
-           "words": "in",
-           "note": "kept as it is"
+           "op": "first",
+           "indicators": [
+            {
+             "text": "capital",
+             "at": 39,
+             "note": "a capital is the letter that starts a name"
+            }
+           ],
+           "parts": [
+            {
+             "words": "Assad's",
+             "at": 31
+            }
+           ]
           }
          ]
         },
         {
-         "gives": "HEAVEN"
+         "words": "in",
+         "at": 6,
+         "note": "taken as written"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Revelling in the return of a sacked capital, Assad's.",
-     "walkthrough": "'Capital city' reads as one phrase; 'capital' belongs to Assad and means his first letter A, leaving just 'city' as the definition.",
-     "definitionFit": "A definition by example: the ancient Assyrian capital on the Tigris, near modern Mosul in Iraq."
+     "surface": "A conqueror is proud to come back and plunder Damascus, the Syrian capital under Assad.",
+     "walkthrough": "'Assad's capital city' looks like Damascus, but 'capital' is only his A, which 'to sack' removes; 'making return' then turns HEVEN and IN round together.",
+     "definitionFit": "An example of an ancient city, the Assyrian capital on the Tigris, near modern Mosul."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "capital"
     }
