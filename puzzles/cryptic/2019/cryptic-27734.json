@@ -1218,28 +1218,38 @@
      "op": "charade",
      "parts": [
       {
-       "op": "reversal",
+       "op": "container",
        "indicators": [
         {
-         "text": "going north",
-         "note": "in a down clue, going north means reading upwards, so the letters run backwards"
+         "text": "into",
+         "at": 5,
+         "note": "into shows that one part enters another, so it ends up inside"
         }
        ],
        "parts": [
         {
-         "op": "container",
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "going north",
+           "at": 17,
+           "note": "north is up on a map, so in a down entry the letters climb from bottom to top"
+          }
+         ],
          "parts": [
           {
            "words": "coach",
+           "at": 10,
            "gives": "BUS",
-           "note": "a bus is a coach"
-          },
-          {
-           "words": "Runs",
-           "gives": "R",
-           "note": "R is the cricket abbreviation for runs"
+           "note": "a coach is a bus"
           }
          ]
+        },
+        {
+         "words": "Runs",
+         "at": 0,
+         "gives": "R",
+         "note": "R is the cricket abbreviation for runs"
         }
        ]
       },
@@ -1248,27 +1258,28 @@
        "indicators": [
         {
          "text": "changing",
-         "note": "changing means altering, so the letters of the next word are altered in order"
+         "at": 34,
+         "note": "changing means altering, so the letters take a new order"
         }
        ],
        "parts": [
         {
          "words": "into",
-         "note": "the letters to rearrange"
+         "at": 29
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Someone bumps into a coach heading north towards a changing corner of London.",
-     "walkthrough": "The first 'into' puts R inside the upturned BUS; the second 'into' is itself the word to rearrange. Surbiton is a suburb in south-west London.",
-     "definitionFit": "It is a commuter suburb in the borough of Kingston upon Thames, so a district of the capital."
+     "surface": "Someone jogs into a bus that is heading north to an area of London under redevelopment.",
+     "walkthrough": "The two uses of 'into' do different jobs: the first is an insertion, the second is the material for 'changing'. 'going north' works because this is a down entry.",
+     "definitionFit": "An example: this is a suburb in the south-west of the city."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "into"
+     "misdirectedWord": "Runs"
     }
    }
   },
