@@ -190,6 +190,7 @@ from validate_shape_base import (
     _attested, _EXTRA_PAIRS, _known_pair, _POSITION_WORD, _owner_type, CUT_WORDS, _clue_words,
     CONNECTIVE_WORDS, _accounted_words,
 )
+from definitions import misplaced_definitions
 from validate_shape_ops import (
     preamble_ops, check_device_ops, UNCHECKED_STEP, ANAGRAM_CHARADE, _stand_in_piece, _pulled_edges, anagram_edge_pieces, anagram_charades,
     CHARADE_IN_CHARADE, NO_INDICATOR, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
@@ -423,11 +424,22 @@ def tree_view(puzzle):
             shape_clue = annotation.wordplay_clue(held, puzzle)[0]   # the clue the wordplay quotes
         except wordplay.WordplayError:
             shape_clue = (held.get("clue") or {}).get("text")    # the validator names the bad source
+        shape_ann = ann
+        if held.get("wordplaySource") and misplaced_definitions(puzzle):
+            # A misplaced-definition puzzle (the preamble says each clue as a whole belongs to another
+            # entry): the wordplay quotes the source's clue, and the definition it must not overlap is
+            # the one the source's own annotation marks there (wordplay_clue's second value), not this
+            # entry's own stray word in its own clue. Strict everywhere else.
+            try:
+                keep = annotation.wordplay_clue(held, puzzle)[1]
+            except wordplay.WordplayError:
+                keep = []
+            shape_ann = {**ann, "definitions": [{"text": t, "at": a} for a, t in keep]}
         for op in check_device_ops(ann, puzzle.get("preamble")):
             errors.append(f"{_tag_of(puzzle, where)}: wordplay: a `{op}` is marked device, but the puzzle's "
                           f"preamble states no such device (an op the preamble signs: 'mixture of the letters', "
                           f"'hidden in each clue'); name the op's indicator word from the clue")
-        warnings += shape_warnings(_tag_of(puzzle, where), ann, shape_clue, whole)
+        warnings += shape_warnings(_tag_of(puzzle, where), shape_ann, shape_clue, whole)
         warnings += lesson_warnings(_tag_of(puzzle, where), ann, held)
         warnings += follow_warnings(_tag_of(puzzle, where), ann, held, puzzle)
     return viewed, errors, warnings
