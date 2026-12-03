@@ -347,6 +347,23 @@ quoting = {"content": {"rendered": "<p>Across</p><p>7 Lives in abandon (6) ALIVE
 got, why = G.ocr_page(9997, page, quoting)
 emit("ocr-post", why, got["clues"][0]["clue"] if got else None)
 ocr_clues.read_words, ocr_clues.lines_of = real
+# A barred grid drawn with every line alike (No 45) shows no bar: its bars
+# come from the numbered cells (ink in the top-left corner) and the counts.
+from PIL import ImageDraw
+CW, CH, T = 44, 40, 3
+barless = Image.new("L", (5 * CW + T, 5 * CH + T), 255)
+pen = ImageDraw.Draw(barless)
+for i in range(6):
+    pen.rectangle([i * CW, 0, i * CW + T - 1, 5 * CH + T - 1], fill=0)
+    pen.rectangle([0, i * CH, 5 * CW + T - 1, i * CH + T - 1], fill=0)
+for y, x in [(0, 0), (0, 2), (0, 4), (1, 0), (2, 0), (3, 1), (4, 0)]:
+    pen.rectangle([x * CW + T + 3, y * CH + T + 3, x * CW + T + 8, y * CH + T + 11], fill=0)
+counted = [((1, "across"), "5"), ((4, "across"), "2,3"), ((5, "across"), "5"), ((6, "across"), "1-2"),
+           ((7, "across"), "5"), ((1, "down"), "5"), ((2, "down"), "3"), ((3, "down"), "5")]
+counted = [{"lights": [l], "clue": "C", "enumeration": e} for l, e in counted]
+emit("barless-grid", G.grid_of_images([barless], counted), G.numbered_grid([barless], counted))
+counted[3]["enumeration"] = "2"
+emit("barless-misfit", G.numbered_grid([barless], counted))
 emit("special-classes", sorted(G.SPECIAL_UNSOLVED), sorted(G.SPECIAL_UNSOLVED - G.GRID_MISFIT))
 z = clues_only.read("genius-280")
 if z:
@@ -495,6 +512,10 @@ check('a linked answer longer than any light fills two lights of the printed gri
 check('answers longer than their lights fit only where the preamble lets letters share a cell',
       get('fit-grid-squeeze'),
       "the answers fill no way of the printed grid's lights [(0, 0, 'ABCD'), (1, 0, 'WXY')] True False")
+check('a barred grid drawn with every line alike takes its bars from the numbered cells and counts',
+      get('barless-grid'), "None ['.b.b.', '.b.b.', '.bbb.', 'rbb+.', '.....']")
+check('a count that leaves a cell in no light reads no barred grid',
+      get('barless-misfit'), 'None')
 check('a held Genius jigsaw has a builder (queued); 280 is no longer in SCHEMA_GAP',
       get('jigsaw-builder'), 'True False')
 check('an unclued light the preamble declares files with a blank clue, unsolved',

@@ -663,6 +663,88 @@ def grid_of_images(images, clues=()):
     return first and first[1]
 
 
+def ruled_lines(ink, axis):
+    """The centres of the ruled lines across `ink` along `axis` (0: the
+    vertical lines' x, 1: the horizontal lines' y): runs of columns (rows)
+    more than half inked."""
+    full = ink.mean(axis=axis) > 0.5
+    lines, start = [], None
+    for i, on in enumerate(list(full) + [False]):
+        if on and start is None:
+            start = i
+        elif not on and start is not None:
+            lines.append((start, i))
+            start = None
+    return lines
+
+
+def numbered_grid(images, clues):
+    """The bars ["..r.b", ...] of a barred grid whose picture draws every line
+    equally thick (No 45: no bar shows, so grid_of_images reads nothing), or
+    None: the cells with ink in their top-left corner are the numbered ones,
+    numbered row by row; each clue's light runs from its number's cell for its
+    printed count, and a bar parts every two neighbours no light runs across.
+    Only a grid every cell of which some light covers, whose lights
+    (rg.light_cells) are the clue list's, light for light and cell for cell,
+    is returned. Every clue must be one light with a count."""
+    import numpy as np
+    best = None
+    for im in images:
+        a = np.asarray(on_white(im), dtype=np.float32) / 255
+        if min(a.shape) < 100 or abs(a.shape[0] - a.shape[1]) > 0.25 * max(a.shape):
+            continue
+        if best is None or a.size > best.size:
+            best = a
+    if best is None or not clues:
+        return None
+    lengths = {}
+    for c in clues:
+        if len(c["lights"]) != 1 or not clue_text.count_total(c["enumeration"]):
+            return None
+        lengths[c["lights"][0]] = clue_text.count_total(c["enumeration"])
+    ink = best < 0.5
+    xs, ys = ruled_lines(ink, 0), ruled_lines(ink, 1)
+    cols, rows = len(xs) - 1, len(ys) - 1
+    if not (5 <= cols <= 27 and 5 <= rows <= 27):
+        return None
+    numbered = []
+    for y in range(rows):
+        top, bottom = ys[y][1], ys[y + 1][0]
+        for x in range(cols):
+            left, right = xs[x][1], xs[x + 1][0]
+            h, w = bottom - top, right - left
+            if h < 8 or w < 8:
+                return None
+            corner = ink[top + max(1, h // 20):top + int(h * 0.45), left + max(1, w // 20):left + int(w * 0.45)]
+            if corner.size and corner.mean() > 0.01:
+                numbered.append((y, x))
+    lights = {}
+    for (n, d), length in lengths.items():
+        if not 1 <= n <= len(numbered):
+            return None
+        y, x = numbered[n - 1]
+        cells = [(y, x + i) if d == "across" else (y + i, x) for i in range(length)]
+        if cells[-1][0] >= rows or cells[-1][1] >= cols:
+            return None
+        lights[(n, d)] = cells
+    covered = {cell for cells in lights.values() for cell in cells}
+    if len(covered) != rows * cols:
+        return None
+    joined = {(a, b) for cells in lights.values() for a, b in zip(cells, cells[1:])}
+    bars = []
+    for y in range(rows):
+        row = ""
+        for x in range(cols):
+            r = x + 1 < cols and ((y, x), (y, x + 1)) not in joined
+            b = y + 1 < rows and ((y, x), (y + 1, x)) not in joined
+            row += "+" if r and b else "r" if r else "b" if b else "."
+        bars.append(row)
+    got = rg.light_cells(bars)
+    if got != lights or sorted({cells[0] for cells in got.values()}) != numbered:
+        return None
+    return bars
+
+
 def unstretched(rects):
     """The rectangles with the page's height rescaled until the grid's ruled
     frame is square: some PDFs print the grid stretched (No 157's 285 x 252
@@ -863,8 +945,15 @@ def read_article(number):
         except OSError:
             continue
     grid = grid_of_images(images, out["clues"])
+    origin = "the Guardian's article page and its grid picture"
+    if grid is None:
+        # A barred grid drawn with every line alike shows no bar to read:
+        # its bars come from the numbered cells and the printed counts.
+        grid = numbered_grid(images, out["clues"])
+        if grid:
+            origin += ", its bars from the numbered cells and each clue's count"
     out.update(grid=grid, kind="image" if grid else None, text=bool(text), article=True,
-               origin="the Guardian's article page and its grid picture")
+               origin=origin)
     if grid:
         turn_links(out["clues"], set(rg.light_cells(grid)))
         paired_counts(out["clues"], rg.light_cells(grid))
