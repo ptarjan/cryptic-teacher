@@ -339,10 +339,16 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
       rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json"
       # apply_annotations' own refusal first: the lines after it are the
       # validator's preview, which may not name what stopped the write.
-      alert "$WORKER_JOB solved $id but could not put its hints back on the fill, so nothing it wrote ships:"$'\n'"\`\`\`"$'\n'"$( { grep '^apply_annotations' "$verdict" | head -3; grep -v '^[[:space:]]*$' "$verdict" | tail -4; } | cut -c1-200)"$'\n'"\`\`\`"
+      # The refusal's own lines (the errors listed under its header, up to the
+      # blank line) are what stopped the write; the tail is the validator's
+      # advisory preview, which alone made cryptic-21452's alert read as if
+      # warnings had refused it.
+      alert "$WORKER_JOB solved $id but could not put its hints back on the fill, so nothing it wrote ships:"$'\n'"\`\`\`"$'\n'"$( { awk '/^apply_annotations/ { on = 1; n = 0 } on && NF { if (n++ < 6) print; next } { on = 0 }' "$verdict"; grep -v '^[[:space:]]*$' "$verdict" | tail -2; } | cut -c1-200)"$'\n'"\`\`\`"
       # A validator error is a verdict on what the run wrote, so the puzzle is
       # not solved again until its inputs change. A refusal with none (no
-      # session to land them as) is ours, and says nothing about the puzzle.
+      # session to land them as; an apply_annotations stop that is ours to
+      # fix, as cryptic-21452's was) is not recorded on purpose: the fill was
+      # good, so the next burn solves the puzzle again rather than parking it.
       error=$(grep -E '^  ERROR' "$verdict" | head -1)
       [ -z "$error" ] ||
         python3 tools/failed_inputs.py record annotate "$id" --judged --reason "$error" || true
@@ -430,7 +436,7 @@ worker_mend_hints() {   # id fill verdict sidfile notefile
   touch "$mark"
   printf '%s\n%s\n\n%s\n' "Your fill passed the check, but your annotations did not land on it, so nothing has been written:" \
     "$(grep -v '^[[:space:]]*$' "$verdict" | grep -v '^annotate_check ' | tail -20 | cut -c1-400)" \
-    "The puzzle file is back as committed. Apply your fill again with python3 tools/apply_solution.py $id --fill $fill --no-reindex, fix what is listed above in tools/_ann_$id.json (leave null only a clue you cannot parse), and run python3 tools/annotate_check.py $id until it reports clean. Do not commit." >"$notefile"
+    "The puzzle file is back as committed, and the clue corrections you filed (printedClue rows) went back with it: give each again as a printedClue in tools/_ann_$id.json. Apply your fill again with python3 tools/apply_solution.py $id --fill $fill --no-reindex, fix what is listed above in tools/_ann_$id.json (leave null only a clue you cannot parse), and run python3 tools/annotate_check.py $id until it reports clean. Do not commit." >"$notefile"
   echo "  [$id] its hints did not land on the fill — resuming its conversation once to mend them"
   return 0
 }

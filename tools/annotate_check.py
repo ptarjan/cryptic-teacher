@@ -765,6 +765,18 @@ def drop_noop_printed_clue(path, pending, data=DATA):
     return dropped
 
 
+def clue_to_mend(held, text):
+    """The clue mend_misprinted_clues reads the run's quotes against: the clue as already
+    corrected when a source_clue_wrong row is filed (`held`, [served, printed, why]), else the
+    file's `text`. The row's served text would have the mend re-derive a one-word fix from the
+    quotes and file it over the run's fuller correction: the check that filed a row said OK,
+    and the next check (the burn's own, on the _ann file with its printedClue already filed)
+    overwrote it and refused (cryptic-21452, 5A "Clevis, a Carolinglan" -> "Clovis, a
+    Carolingian": the second word alone came back). A held row's correction is the clue the
+    quotes are judged against; file_rows keeps its served text."""
+    return held[1] if held and held[1].strip() else text
+
+
 def mend_misprinted_clues(path, pending, data=DATA):
     """Give `printedClue` to each model-shaped entry of an OCR'd source whose quotes name a clue
     word the clue prints misspelt (mend_misprinted_clue: the quote a word, the clue's not); the
@@ -782,8 +794,7 @@ def mend_misprinted_clues(path, pending, data=DATA):
     for eid, a in ann.items():
         if not (isinstance(a, dict) and annotation.is_model(a) and eid in by_id):
             continue
-        held = clue_rows.get(f"{puzzle['id']}/{eid}")
-        shown = held[0] if held else (by_id[eid]["clue"].get("text") or "")
+        shown = clue_to_mend(clue_rows.get(f"{puzzle['id']}/{eid}"), by_id[eid]["clue"].get("text") or "")
         # a no-op printedClue (the clue as shown) is mended too, from its own evidence, so this
         # runs before drop_noop_printed_clue throws that evidence away
         row = mend_misprinted_clue.mend(a, shown, True)
