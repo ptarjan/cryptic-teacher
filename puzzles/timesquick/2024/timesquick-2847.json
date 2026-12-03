@@ -584,34 +584,35 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "in front of",
-       "note": "being in front of something means coming before it, so this piece leads the next"
-      }
-     ],
      "parts": [
       {
        "op": "first",
+       "indicators": [
+        {
+         "text": "front of",
+         "at": 20,
+         "note": "front of means the first letter of the word that follows"
+        }
+       ],
        "parts": [
         {
          "words": "supervised",
-         "note": "the opening letter of the word"
+         "at": 29
         }
        ]
       },
       {
        "words": "gateways",
+       "at": 40,
        "gives": "ENTRIES",
-       "note": "entries are ways in"
+       "note": "gateways are ways in, entries"
       }
      ]
     },
     "andLit": true,
     "explanation": {
-     "surface": "Someone wonders whether guards are the people posted outside watched gates.",
-     "walkthrough": "The whole clue describes guards at gates, and also tells you to put the initial of 'supervised' in front of a word for gateways; no first-letter signal is given, which is loose.",
-     "definitionFit": "Soldiers on guard duty stand at gates and doorways keeping watch, which is exactly what the whole clue pictures."
+     "surface": "A question about who stands guard at controlled gates.",
+     "definitionFit": "Sentries are guards posted at gates and entrances to control who goes in."
     },
     "features": {
      "answerInScene": true,
@@ -1271,49 +1272,30 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "section of",
+       "at": 9,
+       "note": "a section of something is a part cut from it, so the letters wanted are a run lying inside the words"
+      }
+     ],
      "parts": [
       {
-       "op": "hidden",
-       "indicators": [
-        {
-         "text": "section of",
-         "note": "a section is one part of a larger thing, so only a run of letters from the word is used"
-        }
-       ],
-       "parts": [
-        {
-         "words": "complex",
-         "gives": "EX",
-         "note": "the final two letters of the word"
-        }
-       ]
-      },
-      {
-       "words": "tract in",
-       "note": "taken as written"
-      },
-      {
-       "op": "hidden",
-       "parts": [
-        {
-         "words": "German",
-         "gives": "G",
-         "note": "G is the abbreviation for German"
-        }
-       ]
+       "words": "complex tract in German",
+       "at": 20,
+       "gives": "EXTRACTING"
       }
      ]
     },
     "explanation": {
-     "surface": "A surgeon cutting out part of a complicated passage in a German patient.",
-     "walkthrough": "'Complex' tempts as an anagram signal for 'tract in', but it gives only its own last two letters.",
-     "definitionFit": "Extracting means pulling something out, as a dentist does a tooth, so it is a synonym for removing."
+     "surface": "Cutting a passage out of a difficult German text.",
+     "walkthrough": "The run starts at the end of 'complEX' and stops after the G of 'German'.",
+     "definitionFit": "Extracting means pulling something out, so taking it away."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false,
-     "misdirectedWord": "complex"
+     "aptDefinition": false
     }
    }
   }

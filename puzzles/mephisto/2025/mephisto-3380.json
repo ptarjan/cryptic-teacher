@@ -697,17 +697,45 @@
      }
     ],
     "wordplay": {
-     "words": "two Richards?",
-     "gives": "ARDRI",
-     "note": "write the name twice, RICHARD RICHARD, and take the five letters at the join: the tail of one and the head of the other"
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "coming between",
+       "at": 15,
+       "note": "what comes between two things is the stretch in the middle, so the outer letters are cut away"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "two",
+         "at": 30,
+         "note": "two asks for the word to be written twice, side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Richards",
+         "at": 34,
+         "gives": "RICHARD",
+         "note": "each Richard is the name written in full"
+        }
+       ]
+      },
+      {
+       "gives": "RICHCHARD"
+      }
+     ]
     },
     "explanation": {
-     "surface": "A grand king sits between two men named Richard in a line of succession.",
-     "walkthrough": "The fodder is not printed: write the name twice, richARD RIchard, and the answer straddles the join, which is why there is a question mark.",
-     "definitionFit": "Ard-ri is Irish for high king, the overlord above Ireland's provincial kings."
+     "surface": "A great monarch steps in between two kings called Richard.",
+     "walkthrough": "Write the name twice as one run; what lies between the start of the first and the end of the second, crossing the join, is the answer.",
+     "definitionFit": "In early Ireland the high king, overlord of the lesser kings, bore this Gaelic title."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Richards"
     }
