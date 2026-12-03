@@ -1707,7 +1707,7 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Browned off",
+      "text": "Browned off? Yes, if two points ignored",
       "at": 0
      }
     ],
@@ -1717,7 +1717,7 @@
       {
        "text": "off",
        "at": 8,
-       "note": "off means wrong or awry, so the remaining letters are rearranged"
+       "note": "something off has gone wrong, so the letters are out of their proper order"
       }
      ],
      "parts": [
@@ -1725,9 +1725,9 @@
        "op": "deletion",
        "indicators": [
         {
-         "text": "if two points ignored",
-         "at": 18,
-         "note": "two compass points are dropped from the browned word"
+         "text": "ignored",
+         "at": 32,
+         "note": "what is ignored is paid no attention, so it is left out"
         }
        ],
        "parts": [
@@ -1736,19 +1736,23 @@
          "at": 0
         },
         {
-         "gives": "WN"
+         "words": "two points",
+         "at": 21,
+         "gives": "WN",
+         "note": "W and N are west and north, two points of the compass"
         }
        ]
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "Asked if they are fed up, someone says yes, with a quibble.",
-     "walkthrough": "Removing W and N (west and north) from BROWNED leaves BROED, and 'off' scrambles it. 'off' serves twice.",
-     "definitionFit": "Browned off is British slang for fed up, the state of being weary."
+     "surface": "Someone is fed up because a couple of their arguments were disregarded.",
+     "walkthrough": "'ignored' takes the compass points W and N from 'Browned', leaving BROED, which 'off' rearranges. 'Browned off' is British slang for fed up.",
+     "definitionFit": "Browned off is British slang for fed up, the state of someone who has lost interest."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "points"
     }
