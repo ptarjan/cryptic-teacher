@@ -620,7 +620,7 @@ def build_doc(c, v):
         w("")
     else:
         w(f"{tot:,} clues ({pct(tot, n)}) have a skeleton judged other than ok, in {len(bad)} groups, "
-          "ranked by clues. These are errors in the repair queue (`tools/data/shape_reannotate.json`), not a "
+          "ranked by clues. These are errors in the repair queue (`tools/data/shape_reannotate/`), not a "
           "standing statistic; the list shrinks to None as the queue drains. `right` is the shape the clue should have.")
         w("")
     for i, (name, g) in enumerate(bad, 1):

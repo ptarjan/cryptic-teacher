@@ -218,7 +218,7 @@ None: every skeleton of at least 150 clues has a verdict.
 
 ## Still being fixed
 
-12,242 clues (2.20%) have a skeleton judged other than ok, in 13 groups, ranked by clues. These are errors in the repair queue (`tools/data/shape_reannotate.json`), not a standing statistic; the list shrinks to None as the queue drains. `right` is the shape the clue should have.
+12,242 clues (2.20%) have a skeleton judged other than ok, in 13 groups, ranked by clues. These are errors in the repair queue (`tools/data/shape_reannotate/`), not a standing statistic; the list shrinks to None as the queue drains. `right` is the shape the clue should have.
 
 ### 1. unchecked node (parse not verified): 4,672 clues (0.84%), unverified
 

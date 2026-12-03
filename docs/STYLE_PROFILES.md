@@ -186,7 +186,7 @@ the preamble. That is keyable on `puzzle.preamble`, not just on series.
 ### 2.3 Withdrawals and first-check failures: model, not setter
 
 Sources: `.failed_inputs.json` (1,276 annotate rows), `~/.cache/annotate_cost_ledger.jsonl`
-(1,209 ledger rows, 56,914 sessions, 2026-10-20 to 12-03), tools/data/shape_reannotate.json
+(1,209 ledger rows, 56,914 sessions, 2026-10-20 to 12-03), tools/data/shape_reannotate/
 (112 rows), the stored `noIndicator` allowances (read by hand).
 
 - **1,276 failed annotate rows.** 1,200 of them (Times 767, Independent 215, Telegraph 134, FT
@@ -505,7 +505,7 @@ Changes, in order:
 **Step 2 result (12-03).** Done: the `wordplayOnly` flag gate, the label band, the mender gate. One
 corpus pass, `style_evidence --list-flag wordplayOnly` (nice/ionice, 35 s): 7,185 stored clues carry the
 flag. 7,081 are Times 1930-1948 (every year 1930-1948 has 140-635), which is the allowed band. The other
-**104 sit outside it and are queued** in `tools/data/shape_reannotate.json` with the reason
+**104 sit outside it and are queued** in `tools/data/shape_reannotate/` with the reason
 "wordplayOnly outside era": Times 1949 3, 1950 2, 1951 8, 1952 13, 1953 9, 1954 4, 1962 1 (40 in all);
 Nation 1947-48 54 (24 + 30); Listener 1930 6; Azed 2009, cryptic 1998, ftcryptic 1976, Telegraph 1970 one
 each. Unlike the step-0 sample (0 from 1949), these exist because the flag only arrived on 12-03 and the
@@ -527,7 +527,7 @@ and already withheld (the withdrawal reasons "no preamble on file" are this case
 **Gate:** the stored `wordplay.noIndicator` allowances are re-sorted: those in
 puzzles with a preamble keep their allowance; those without (everything outside Azed and Genius is the bulk, less any in
 preamble puzzles) become the
-**re-annotation list**: `tools/data/shape_reannotate.json` rows with reason "no indicator,
+**re-annotation list**: `tools/data/shape_reannotate/` rows with reason "no indicator,
 no preamble device", worked by the burn last (it is already the last tier). The hand sample
 (2.3) says these are model gaps, so the list is expected to shrink on re-annotation, not turn
 out to be setter violations. A clue that comes back as a genuine `&lit` hidden ("Some kimono
