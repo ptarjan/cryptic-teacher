@@ -1131,7 +1131,8 @@
      "indicators": [
       {
        "text": "in",
-       "note": "the pieces are placed inside the other word"
+       "at": 30,
+       "note": "in places one part inside another"
       }
      ],
      "parts": [
@@ -1140,47 +1141,51 @@
        "indicators": [
         {
          "text": "after retirement",
-         "note": "retiring means withdrawing or going back, so the word runs backwards"
+         "at": 38,
+         "note": "to retire is to withdraw or go back, so the letters run backwards"
         }
        ],
        "parts": [
         {
-         "op": "container",
-         "parts": [
-          {
-           "words": "room",
-           "gives": "RM",
-           "note": "rm is the abbreviation for room"
-          },
-          {
-           "op": "last",
-           "indicators": [
-            {
-             "text": "finally",
-             "note": "finally points to the very last letter of the preceding word"
-            }
-           ],
-           "parts": [
-            {
-             "words": "alone",
-             "note": "last letter of alone"
-            }
-           ]
-          }
-         ]
+         "words": "room",
+         "at": 33,
+         "gives": "RM"
         }
        ]
       },
       {
-       "words": "lives",
-       "gives": "IS",
-       "note": "is means exists or lives"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "lives",
+         "at": 10,
+         "gives": "IS",
+         "note": "to live is to exist, so lives means is"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "finally",
+           "at": 22,
+           "note": "finally points to the closing letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "alone",
+           "at": 16
+          }
+         ]
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A tight-fisted pensioner lives on his own in a single room.",
-     "definitionFit": "A miser hoards money and hates spending, exactly the character of a skinflint."
+     "surface": "A mean old person ends up by themselves in a bedsit once they stop work.",
+     "walkthrough": "'after retirement' turns only the room, giving MR; 'finally' acts on 'alone' alone, and 'in' does the rest.",
+     "definitionFit": "Both are names for a person who hoards money and hates spending it."
     },
     "features": {
      "answerInScene": true,

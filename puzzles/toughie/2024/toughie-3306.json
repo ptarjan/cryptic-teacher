@@ -1072,7 +1072,8 @@
      "indicators": [
       {
        "text": "covering",
-       "note": "covering means wrapping around, so one piece goes inside"
+       "at": 37,
+       "note": "covering means wrapping over, so one part encloses another"
       }
      ],
      "parts": [
@@ -1081,7 +1082,8 @@
        "indicators": [
         {
          "text": "Inaccurate",
-         "note": "inaccurate means not correct, so the letters are wrongly ordered"
+         "at": 0,
+         "note": "inaccurate means not correct, so the letters are not in their correct order"
         }
        ],
        "parts": [
@@ -1090,55 +1092,42 @@
          "indicators": [
           {
            "text": "overlooking",
-           "note": "overlooking means ignoring, so something is left out"
+           "at": 17,
+           "note": "to overlook something is to miss it out, so a letter is left out"
           }
          ],
          "parts": [
           {
            "words": "essay",
-           "note": "taken as written"
+           "at": 11
           },
           {
-           "gives": "A"
+           "words": "article",
+           "at": 29,
+           "gives": "A",
+           "note": "a is the indefinite article"
           }
          ]
         }
        ]
       },
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "article",
-           "gives": "A",
-           "note": "the indefinite article"
-          },
-          {
-           "words": "sleep",
-           "gives": "NAP",
-           "note": "a nap is a short sleep"
-          }
-         ]
-        },
-        {
-         "gives": "A"
-        }
-       ]
+       "words": "sleep",
+       "at": 46,
+       "gives": "NAP",
+       "note": "a nap is a short sleep"
       }
      ]
     },
     "explanation": {
-     "surface": "A sloppy essay on sleep's role in the nervous system.",
-     "walkthrough": "Take A out of ESSAY, rearrange the rest, and wrap it around NAP; the 's stands for 'is'.",
-     "definitionFit": "A synapse is the junction between two nerve cells across which signals pass."
+     "surface": "A faulty paper ignores research on the role of sleep in the nerves.",
+     "walkthrough": "'Inaccurate' works only after 'overlooking' has done its job, giving SYSE, and 'covering' then wraps that round the sleep.",
+     "definitionFit": "It is the junction where one nerve cell passes a signal to the next."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "covering"
+     "misdirectedWord": "article"
     }
    }
   },

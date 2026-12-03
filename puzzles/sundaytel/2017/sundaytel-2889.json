@@ -1691,56 +1691,67 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "mostly",
-       "note": "mostly means not quite all, so the last letter is dropped"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 7,
+         "note": "mostly means not completely, so the closing letter is left off"
+        }
+       ],
        "parts": [
         {
-         "op": "deletion",
-         "indicators": [
-          {
-           "text": "with no end of",
-           "note": "having no end of a word means its final letter is taken away from the other"
-          }
-         ],
-         "parts": [
-          {
-           "words": "told",
-           "note": "taken as written, then shortened"
-          },
-          {
-           "gives": "D"
-          }
-         ]
+         "words": "told",
+         "at": 14,
+         "gives": "TOLD",
+         "note": "taken as written"
         },
         {
-         "words": "story",
-         "note": "taken as written"
+         "gives": "D"
         }
        ]
       },
       {
-       "op": "last",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with no",
+         "at": 25,
+         "note": "with no means lacking, so a letter is taken out"
+        }
+       ],
        "parts": [
         {
-         "words": "flair",
-         "note": "the end of this word, taken away from the previous one"
+         "words": "story",
+         "at": 19
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 33,
+           "note": "the end of a word is its closing letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "flair",
+           "at": 40
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A writer narrated a tale, mostly, but without any real flair.",
-     "walkthrough": "TOLD loses its D; STORY loses R, the last letter of flair.",
-     "definitionFit": "Leo Tolstoy was the Russian novelist who wrote War and Peace and Anna Karenina."
+     "surface": "A writer generally narrated a tale that had endless style.",
+     "walkthrough": "'mostly' cuts TOLD to TOL. 'end of' picks R from 'flair', and 'with no' takes that R out of STORY, leaving STOY.",
+     "definitionFit": "Leo was the Russian novelist who wrote War and Peace."
     },
     "features": {
      "answerInScene": true,

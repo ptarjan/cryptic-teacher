@@ -894,7 +894,8 @@
      "indicators": [
       {
        "text": "entering",
-       "note": "letters entering go inside the other piece"
+       "at": 9,
+       "note": "entering means going in, so one part goes inside another"
       }
      ],
      "parts": [
@@ -903,42 +904,44 @@
        "indicators": [
         {
          "text": "over",
-         "note": "turning something over flips it end to end"
+         "at": 29,
+         "note": "something turned over faces the other way, so the letters run backwards"
         }
        ],
        "parts": [
         {
-         "op": "container",
-         "parts": [
-          {
-           "words": "board game",
-           "gives": "DARTS",
-           "note": "darts is played by throwing at a board"
-          },
-          {
-           "words": "Time",
-           "gives": "T",
-           "note": "the usual abbreviation for time"
-          }
-         ]
+         "words": "board game",
+         "at": 18,
+         "gives": "DARTS",
+         "note": "darts is a game played by throwing at a board"
         }
        ]
       },
       {
-       "words": "for",
-       "note": "taken as written"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Time",
+         "at": 0,
+         "gives": "T"
+        },
+        {
+         "words": "for",
+         "at": 5
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Time to play a board game while on holiday somewhere.",
-     "walkthrough": "'Board game' suggests chess; it is the pub game played at a dartboard. Stratford-upon-Avon is Shakespeare's birthplace.",
-     "definitionFit": "Stratford-upon-Avon, birthplace of Shakespeare, draws huge numbers of visitors, so it is a tourist town."
+     "surface": "It is too late to join a board game in a holiday town.",
+     "walkthrough": "The board hangs on a wall rather than lying on a table. 'over' acts on the game, making STRAD, before 'entering' fills it.",
+     "definitionFit": "Stratford-upon-Avon, Shakespeare's English birthplace, draws visitors from all over the world."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "board"
+     "misdirectedWord": "over"
     }
    }
   },

@@ -1403,50 +1403,55 @@
      "op": "charade",
      "parts": [
       {
-       "op": "first",
+       "op": "container",
        "indicators": [
         {
-         "text": "sides",
-         "note": "the sides of a word are its edges, so its first and last letters are used"
+         "text": "of",
+         "at": 7,
+         "note": "a choice of two lies between them, so one part goes between the others"
         }
        ],
        "parts": [
         {
-         "words": "chef",
-         "note": "the word's first letter"
-        }
-       ]
-      },
-      {
-       "words": "Choice",
-       "gives": "OR",
-       "note": "or offers a choice between alternatives"
-      },
-      {
-       "op": "last",
-       "parts": [
+         "op": "outer",
+         "indicators": [
+          {
+           "text": "sides from",
+           "at": 10,
+           "note": "the sides of a word are its outside letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "chef",
+           "at": 21
+          }
+         ]
+        },
         {
-         "words": "chef",
-         "note": "the word's last letter"
+         "words": "Choice",
+         "at": 0,
+         "gives": "OR",
+         "note": "a choice between two things is expressed by the word or"
         }
        ]
       },
       {
        "words": "united",
+       "at": 26,
        "gives": "U",
-       "note": "U is the abbreviation for united, as in football club names"
+       "note": "U is the abbreviation for United, as in Man U"
       }
      ]
     },
     "explanation": {
-     "surface": "A chef serving a united island community offers a choice of side dishes.",
-     "walkthrough": "'Choice of sides' reads as side dishes, but it is literally one end of the word or the other: C OR F.",
-     "definitionFit": "Corfu is a Greek island in the Ionian Sea, so it is an example of the general word."
+     "surface": "The cook's selection of accompaniments brought the islanders together.",
+     "walkthrough": "'Choice of sides from chef' offers one outside letter or the other, with the 'or' spelt out between them.",
+     "definitionFit": "It is a Greek holiday isle in the Ionian Sea."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
      "misdirectedWord": "sides"
     }
    }

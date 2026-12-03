@@ -684,35 +684,32 @@
     ],
     "wordplay": {
      "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in places one part inside another"
+      }
+     ],
      "parts": [
       {
-       "op": "anagram",
-       "indicators": [
-        {
-         "text": "in",
-         "note": "'in' puts the jumble inside the abbreviation for street"
-        }
-       ],
-       "parts": [
-        {
-         "words": "Wear this",
-         "note": "WEAR THIS jumbled"
-        }
-       ]
+       "words": "street",
+       "at": 21,
+       "gives": "ST"
       },
       {
        "op": "anagram",
        "indicators": [
         {
          "text": "running",
-         "note": "letters left running about are out of order, so they are rearranged"
+         "at": 10,
+         "note": "running suggests movement, so the letters move about into a new order"
         }
        ],
        "parts": [
         {
-         "words": "street",
-         "gives": "ST",
-         "note": "ST = street, the abbreviation, which goes round the jumble"
+         "words": "Wear this",
+         "at": 0
         }
        ]
       }
@@ -720,13 +717,14 @@
     },
     "andLit": true,
     "explanation": {
-     "surface": "Advice on what to put on for a jog along the road.",
-     "walkthrough": "The whole clue is both wordplay and definition: read straight, it recommends the answer as running gear.",
-     "definitionFit": "&lit: read straight, the clue describes a loose cotton top, the kind of thing worn for a run down the road."
+     "surface": "Advice on what to put on when jogging through town.",
+     "walkthrough": "The whole clue is both definition and wordplay: 'running' gives WEATSHIR, which 'in' places within the abbreviated road.",
+     "definitionFit": "It is a casual cotton top, a typical garment for someone out jogging."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": true
+     "aptDefinition": true,
+     "misdirectedWord": "running"
     }
    }
   },
