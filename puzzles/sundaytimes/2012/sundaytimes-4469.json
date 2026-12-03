@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,29 @@
     "text": "Give indication of not knowing how to get through exam",
     "enumeration": "4"
    },
-   "solution": "PASS"
+   "solution": "PASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give indication of not knowing",
+      "at": 0,
+      "meaning": "in a quiz, a contestant who has no idea says this word and moves on"
+     },
+     {
+      "text": "get through exam",
+      "at": 38,
+      "meaning": "to succeed in a test, reaching the required mark"
+     }
+    ],
+    "explanation": {
+     "surface": "A nervous student signals that they have no idea how to succeed in an exam.",
+     "definitionFit": "A quiz contestant stumped by a question says it to move on; a candidate who succeeds in a test is said to have done it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +69,48 @@
     "text": "Pleasant, but not loud, tune",
     "enumeration": "3"
    },
-   "solution": "AIR"
+   "solution": "AIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tune",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 14,
+       "note": "not means without, so the letters it points at are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pleasant",
+       "at": 0,
+       "gives": "FAIR",
+       "note": "fair weather is pleasant weather"
+      },
+      {
+       "words": "loud",
+       "at": 18,
+       "gives": "F",
+       "note": "F is forte, the musical abbreviation for loud"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune described as pleasant enough but quiet.",
+     "definitionFit": "Synonym: a melody or song is called an air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "loud"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +124,41 @@
     "text": "Guru made movements in water going against current",
     "enumeration": "5"
    },
-   "solution": "SWAMI"
+   "solution": "SWAMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guru",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "made movements in water",
+       "at": 5,
+       "gives": "SWAM",
+       "note": "a swimmer swam, moving through water"
+      },
+      {
+       "words": "current",
+       "at": 43,
+       "gives": "I",
+       "note": "I is the symbol for electric current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spiritual teacher swims upstream against the flow.",
+     "definitionFit": "A Hindu religious teacher is called a swami."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +172,61 @@
     "text": "Daughter hides between two trees following black bull",
     "enumeration": "10"
    },
-   "solution": "BALDERDASH"
+   "solution": "BALDERDASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bull",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 33,
+       "note": "following means coming after, so the next pieces are placed after what precedes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "black",
+       "at": 43,
+       "gives": "B",
+       "note": "B is the abbreviation for black, as on pencils"
+      },
+      {
+       "words": "two trees",
+       "at": 23,
+       "gives": "ALDER",
+       "note": "the alder is one of the two trees, a waterside tree of the birch family"
+      },
+      {
+       "words": "Daughter",
+       "at": 0,
+       "gives": "D"
+      },
+      {
+       "words": "two trees",
+       "at": 23,
+       "gives": "ASH",
+       "note": "the ash is the second tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A daughter hides between two trees after a black bull appears.",
+     "walkthrough": "'hides between' puts D between the two trees, and 'following' sets them after B. 'bull' is the definition in its slang sense of nonsense, not the animal.",
+     "definitionFit": "Slang: bull is short for a word meaning rubbish or nonsense talk, the same sense as drivel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bull"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +240,60 @@
     "text": "One leaves cheese and choice of chicken making tea",
     "enumeration": "7"
    },
-   "solution": "BREWING"
+   "solution": "BREWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making tea",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leaves",
+         "at": 4,
+         "note": "leaves means goes away from, so a letter is taken out of the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cheese",
+         "at": 11,
+         "gives": "BRIE",
+         "note": "Brie is a soft French cheese"
+        },
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "choice of chicken",
+       "at": 22,
+       "gives": "WING",
+       "note": "a wing is a choice cut of a chicken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone abandons the cheese and takes a chicken piece while putting the kettle on.",
+     "walkthrough": "'leaves' takes I (one) out of BRIE, giving BRE.",
+     "definitionFit": "Tea that is steeping in the pot is described as this, the same word used for beer production."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,7 +321,37 @@
      }
     ]
    },
-   "solution": "LETONESHAIRDOWN"
+   "solution": "LETONESHAIRDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If travelling is the Londoner with a party?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If travelling is the Londoner with a party?",
+       "at": 0,
+       "note": "a Cockney drops his aitches, so a Londoner's hair becomes 'air; picture that Londoner relaxing and enjoying a party"
+      }
+     ]
+    },
+    "spelling": "LET ONE'S HAIR DOWN",
+    "explanation": {
+     "surface": "A Londoner on a trip wonders about joining in a party.",
+     "walkthrough": "The Cockney accent of London drops the H at the start of words, so the clue plays on 'air and hair while defining relaxing and having fun.",
+     "definitionFit": "Idiom: to relax and enjoy oneself freely, casting off restraint, as at a party."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "travelling"
+    }
+   }
   },
   {
    "number": 6,
@@ -128,7 +365,59 @@
     "text": "Showed up old partner and daughter embracing model",
     "enumeration": "7"
    },
-   "solution": "EXPOSED"
+   "solution": "EXPOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showed up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 35,
+       "note": "embracing means holding inside, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "old partner",
+         "at": 10,
+         "gives": "EX",
+         "note": "an ex is a former partner"
+        },
+        {
+         "words": "daughter",
+         "at": 26,
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "model",
+       "at": 45,
+       "gives": "POSE",
+       "note": "to model is to pose, as for an artist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former partner and her daughter hug a model who has shown someone up.",
+     "walkthrough": "'embracing' has the former partner and the daughter hold the model between them, rather than one word wrapping another.",
+     "definitionFit": "Synonym: to reveal someone's faults or lies publicly is to unmask them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 7,
@@ -142,7 +431,57 @@
     "text": "Restored rear of dinghy after crashing — into this?",
     "enumeration": "9"
    },
-   "solution": "DESTROYER"
+   "solution": "DESTROYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restored rear of dinghy after crashing — into this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crashing",
+       "at": 30,
+       "note": "crashing means smashing up, so the letters are broken and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Restored",
+       "at": 0
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "rear of",
+         "at": 9,
+         "note": "the rear of a word is its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dinghy",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A dinghy's back end is mended after it collided with something large.",
+     "walkthrough": "'crashing' rearranges RESTORED plus Y, the last letter of 'dinghy'. Read whole, the clue asks what large warship a small boat might crash into.",
+     "definitionFit": "A small fast naval warship, the kind of vessel a dinghy might hit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -156,7 +495,35 @@
     "text": "From which ideas may be launched but many flop",
     "enumeration": "11"
    },
-   "solution": "SPRINGBOARD"
+   "solution": "SPRINGBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From which ideas may be launched but many flop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "From which ideas may be launched but many flop",
+       "at": 0,
+       "note": "reads like a forum for proposing ideas; really a diving board, from which divers launch themselves and many belly-flop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place where ideas are tried out, though most fail.",
+     "definitionFit": "A flexible board for diving, also used figuratively for a starting point for ideas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flop"
+    }
+   }
   },
   {
    "number": 9,
@@ -170,7 +537,70 @@
     "text": "Refined graduate with first from newnham jumps into river",
     "enumeration": "6"
    },
-   "solution": "URBANE"
+   "solution": "URBANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "jumps into",
+       "at": 41,
+       "note": "jumps into means goes inside, so these pieces are placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 52,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "graduate",
+         "at": 8,
+         "gives": "BA",
+         "note": "BA is a Bachelor of Arts"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first from",
+           "at": 22,
+           "note": "the first of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "newnham",
+           "at": 33
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cultured graduate from a Cambridge college leaps into a river.",
+     "walkthrough": "Newnham is a Cambridge college; the lower-case spelling in the clue hides that it is a proper name.",
+     "definitionFit": "Synonym: polished and suave in manner, cultured."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "jumps"
+    }
+   }
   },
   {
    "number": 10,
@@ -184,7 +614,40 @@
     "text": "It could be pretty as a picture",
     "enumeration": "8"
    },
-   "solution": "TAPESTRY"
+   "solution": "TAPESTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a picture",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 3,
+       "note": "could be signals that the letters may become something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pretty as",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something described as pretty as a picture.",
+     "walkthrough": "'could be' rearranges PRETTYAS.",
+     "definitionFit": "A woven wall hanging that shows a scene, a picture in thread."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -198,7 +661,57 @@
     "text": "Fancy venison cooked with juice in the middle",
     "enumeration": "8"
    },
-   "solution": "ENVISION"
+   "solution": "ENVISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fancy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooked",
+       "at": 14,
+       "note": "cooked means altered or prepared, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "venison",
+       "at": 6
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "in the middle",
+         "at": 32,
+         "note": "the middle letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "juice",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Venison cooked with juice running through it.",
+     "walkthrough": "'cooked' rearranges VENISON with I, the middle letter of 'juice'. 'Fancy' is a verb here, not an adjective.",
+     "definitionFit": "Synonym: to imagine or picture something in the mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fancy"
+    }
+   }
   },
   {
    "number": 12,
@@ -212,7 +725,68 @@
     "text": "An elephant wandering round front of hippodrome produces smelly stuff",
     "enumeration": "11"
    },
-   "solution": "NAPHTHALENE"
+   "solution": "NAPHTHALENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "smelly stuff",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 22,
+       "note": "round means surrounding, so one piece sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wandering",
+         "at": 12,
+         "note": "wandering means roaming, so the letters move into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "An elephant",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "front of",
+         "at": 28,
+         "note": "the front of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hippodrome",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elephant roams a circus arena and creates a stink.",
+     "walkthrough": "'wandering' rearranges ANELEPHANT, which goes 'round' H, the first letter of 'hippodrome'.",
+     "definitionFit": "A pungent white crystalline compound, used in mothballs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -226,7 +800,58 @@
     "text": "Initially solicitor takes an hour with writing material to make contract",
     "enumeration": "6"
    },
-   "solution": "SHRINK"
+   "solution": "SHRINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contract",
+      "at": 64
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Initially",
+         "at": 0,
+         "note": "initially means at the start, so a first letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "solicitor",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "an hour",
+       "at": 26,
+       "gives": "HR",
+       "note": "HR is the abbreviation for hour"
+      },
+      {
+       "words": "writing material",
+       "at": 39,
+       "gives": "INK",
+       "note": "ink is used in writing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer spends an hour with pen and paper drawing up a contract.",
+     "walkthrough": "'contract' looks like a legal document; it is a verb meaning to become smaller.",
+     "definitionFit": "Synonym: to become smaller or draw in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "contract"
+    }
+   }
   },
   {
    "number": 14,
@@ -240,7 +865,56 @@
     "text": "When pressed gaoled poisoner only half admitted faults",
     "enumeration": "10"
    },
-   "solution": "APOLOGISED"
+   "solution": "APOLOGISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "admitted faults",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "When pressed",
+       "at": 0,
+       "note": "pressed means squeezed out of shape, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gaoled",
+       "at": 13
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "only half",
+         "at": 29,
+         "note": "only half of a word is used, its first half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poisoner",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jailed poisoner under pressure owns up to half his crimes.",
+     "walkthrough": "'When pressed' rearranges GAOLED with POIS, the first half of 'poisoner'.",
+     "definitionFit": "Synonym: said sorry, expressing regret for wrongs done."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -260,7 +934,30 @@
      }
     ]
    },
-   "solution": "LIGHTSOUT"
+   "solution": "LIGHTSOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quickly leaves",
+      "at": 0,
+      "meaning": "slang for departs in a hurry, as one who heads off fast"
+     },
+     {
+      "text": "time for bed",
+      "at": 25,
+      "meaning": "the moment in a dormitory or barracks when lamps must be switched off"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone hurries off when bedtime comes.",
+     "definitionFit": "Slang phrase meaning dashes off swiftly; also the call in camps and barracks for switching off lamps at bedtime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +971,52 @@
     "text": "Young oafs — boorish and surly, primarily",
     "enumeration": "4"
    },
-   "solution": "YOBS"
+   "solution": "YOBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young oafs — boorish and surly, primarily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "primarily",
+       "at": 32,
+       "note": "primarily means firstly, so the first letters of the words are taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Young",
+       "at": 0
+      },
+      {
+       "words": "oafs",
+       "at": 6
+      },
+      {
+       "words": "boorish",
+       "at": 13
+      },
+      {
+       "words": "surly",
+       "at": 25
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Youthful louts described as rude and sullen.",
+     "definitionFit": "Slang for loutish young men, typically rude and aggressive."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -288,7 +1030,52 @@
     "text": "Extremely sweet silver deer",
     "enumeration": "4"
    },
-   "solution": "STAG"
+   "solution": "STAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deer",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "Extremely",
+         "at": 0,
+         "note": "extremely means at the extremes, so a word's first and last letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sweet",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "silver",
+       "at": 16,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deer described as really sweet and silvery.",
+     "walkthrough": "'Extremely' looks like an intensifier for sweet; it picks S and T, the first and last letters.",
+     "definitionFit": "A male deer, especially an adult red deer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Extremely"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,7 +1089,36 @@
     "text": "Met chap with a view to the future?",
     "enumeration": "10"
    },
-   "solution": "WEATHERMAN"
+   "solution": "WEATHERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Met chap with a view to the future?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Met chap with a view to the future?",
+       "at": 0,
+       "note": "the Met here is the Met Office, Britain's forecasting service, not the London police; its staff look ahead at tomorrow's conditions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Metropolitan police officer with foresight.",
+     "walkthrough": "'Met' suggests the Metropolitan Police in London; it is the Met Office, the UK's national forecasting service.",
+     "definitionFit": "A forecaster predicts the coming days' conditions, taking a view of the future."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Met"
+    }
+   }
   },
   {
    "number": 18,
@@ -316,7 +1132,45 @@
     "text": "After west Indies cheeky girl goes to a place in Kansas",
     "enumeration": "7"
    },
-   "solution": "WICHITA"
+   "solution": "WICHITA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place in Kansas",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "west Indies",
+       "at": 6,
+       "gives": "WI"
+      },
+      {
+       "words": "cheeky girl",
+       "at": 18,
+       "gives": "CHIT",
+       "note": "a chit is an impudent young girl"
+      },
+      {
+       "words": "a",
+       "at": 38,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheeky girl from the Caribbean heads for a town in Kansas.",
+     "definitionFit": "The largest city in the US state of Kansas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cheeky"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +1184,30 @@
     "text": "Rider showing lack of sleep",
     "enumeration": "7"
    },
-   "solution": "HAGGARD"
+   "solution": "HAGGARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rider",
+      "at": 0,
+      "meaning": "H. Rider ..., the English author of King Solomon's Mines"
+     },
+     {
+      "text": "showing lack of sleep",
+      "at": 6,
+      "meaning": "looking gaunt and exhausted"
+     }
+    ],
+    "explanation": {
+     "surface": "A horseman looking worn out from sleeplessness.",
+     "definitionFit": "Surname of the novelist whose middle name was Rider; also an adjective for a drawn, exhausted look."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rider"
+    }
+   }
   },
   {
    "number": 20,
@@ -344,7 +1221,42 @@
     "text": "More than 50% chew some sort of gum",
     "enumeration": "6"
    },
-   "solution": "MASTIC"
+   "solution": "MASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some sort of gum",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "More than 50%",
+       "at": 0,
+       "note": "more than half of a word is kept from its start, so its tail is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chew",
+       "at": 14,
+       "gives": "MASTICATE",
+       "note": "to masticate is to chew"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chewing more than half of some gum.",
+     "walkthrough": "'More than 50%' keeps the first six of the nine letters of MASTICATE.",
+     "definitionFit": "A resin from a Mediterranean tree, used as a gum and adhesive."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -358,7 +1270,62 @@
     "text": "What Macbeth did about soldier having lots of drink",
     "enumeration": "8"
    },
-   "solution": "REGICIDE"
+   "solution": "REGICIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Macbeth did",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 17,
+       "gives": "RE",
+       "note": "re means about or concerning"
+      },
+      {
+       "words": "soldier",
+       "at": 23,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lots of",
+         "at": 38,
+         "note": "lots of a word means most of it, so its last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 46,
+         "gives": "CIDER",
+         "note": "cider is an alcoholic drink"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Macbeth's deed recounted alongside a soldier drinking heavily.",
+     "walkthrough": "'lots of' takes the last letter off CIDER, leaving CIDE.",
+     "definitionFit": "Macbeth murdered King Duncan, the killing of a monarch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 22,
@@ -372,7 +1339,42 @@
     "text": "Boat about to lead another",
     "enumeration": "5"
    },
-   "solution": "CRAFT"
+   "solution": "CRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 5,
+       "gives": "C",
+       "note": "C is circa, Latin for about"
+      },
+      {
+       "words": "another",
+       "at": 19,
+       "gives": "RAFT",
+       "note": "another boat: a raft is a simple floating vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat about to lead another one.",
+     "walkthrough": "'another' means another boat, since the definition is Boat.",
+     "definitionFit": "Synonym: a vessel or boat of any kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 23,
@@ -386,7 +1388,62 @@
     "text": "Chief ordering more gin with leader of opposition",
     "enumeration": "8"
    },
-   "solution": "GERONIMO"
+   "solution": "GERONIMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ordering",
+         "at": 6,
+         "note": "ordering means arranging, so the letters are put into a new sequence"
+        }
+       ],
+       "parts": [
+        {
+         "words": "more gin",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader of",
+         "at": 29,
+         "note": "the leader of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "opposition",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boss orders more gin alongside the leader of the opposition.",
+     "walkthrough": "'ordering' rearranges MOREGIN; O, from 'leader of opposition', follows. 'ordering' suggests buying drinks.",
+     "definitionFit": "An Apache leader of the nineteenth century."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ordering"
+    }
+   }
   },
   {
    "number": 24,
@@ -400,7 +1457,45 @@
     "text": "A movable barrier in front of small gemstones",
     "enumeration": "6"
    },
-   "solution": "AGATES"
+   "solution": "AGATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gemstones",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "movable barrier",
+       "at": 2,
+       "gives": "GATE",
+       "note": "a gate is a barrier that swings open"
+      },
+      {
+       "words": "small",
+       "at": 30,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gate placed in front of some small gems.",
+     "definitionFit": "Banded varieties of chalcedony used as semiprecious stones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 25,
@@ -414,7 +1509,30 @@
     "text": "Some work shifting sand",
     "enumeration": "3"
    },
-   "solution": "ERG"
+   "solution": "ERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some work",
+      "at": 0,
+      "meaning": "a unit of work or energy in physics"
+     },
+     {
+      "text": "shifting sand",
+      "at": 10,
+      "meaning": "a sea of moving dunes in the Sahara"
+     }
+    ],
+    "explanation": {
+     "surface": "Some labour in moving sand.",
+     "definitionFit": "The physics unit of work in the CGS system; also an Arabic-derived term for a desert of drifting dunes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shifting"
+    }
+   }
   },
   {
    "number": 26,
@@ -428,7 +1546,49 @@
     "text": "Being limited went back to school and succeeded in it",
     "enumeration": "10"
    },
-   "solution": "RESTRAINED"
+   "solution": "RESTRAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being limited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 48,
+       "note": "in means inside, so one piece is put within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "went back to school",
+       "at": 14,
+       "gives": "RETRAINED",
+       "note": "to retrain is to study again, going back for training"
+      },
+      {
+       "words": "succeeded",
+       "at": 38,
+       "gives": "S",
+       "note": "S is the abbreviation for succeeded, as in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who returned to study and succeeded there, though within limits.",
+     "walkthrough": "'Being limited' is an adjective phrase here, meaning held in check.",
+     "definitionFit": "Synonym: held back or kept under control."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "school"
+    }
+   }
   },
   {
    "number": 27,
@@ -442,7 +1602,52 @@
     "text": "Took back a piece of old clothing",
     "enumeration": "4"
    },
-   "solution": "TOGA"
+   "solution": "TOGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "piece of old clothing",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 5,
+         "note": "back means backwards, so the word is read in reverse"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Took",
+         "at": 0,
+         "gives": "GOT",
+         "note": "took means got, as in obtaining"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone took back an antique garment.",
+     "definitionFit": "A loose robe worn by citizens of ancient Rome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   }
  ]
 }
