@@ -128,7 +128,12 @@ DEFAULT_CEILING = 28
 # and at ~11.4 GB used it swapped 0.11 MB/min in, 0 out. Width never drops below the
 # runs alive (they are counted, never killed), which is the hysteresis.
 MEM_HEADROOM_KB = 2 * 1024 * 1024
-RUN_RSS_KB = 250 * 1024
+# 12-03 (burn-memory): that 250 was VmRSS, which counts the ~95 MB of the 384 MB claude binary
+# every run maps and shares (file pages, already in the page cache MemAvailable counts). What a run
+# adds is its anonymous memory: 13 live runs, tree RssAnon mean 129 MB (claude alone 106-124, a run
+# with annotate_check/validator children up 178-236) against a VmRSS mean of 225 and a PSS of 131.
+# 160 MB = the 129 mean plus ~25% for the helper peaks and a run's growth.
+RUN_RSS_KB = 160 * 1024
 # The least a run is taken to hold: runs a few seconds old read ~7 MB each, and
 # averaging those 11-12 put the memory cap at 348 against a real ~16 (runs settle at 210-250 MB).
 RUN_RSS_FLOOR_KB = RUN_RSS_KB  # 11-11 19:11: 200 MB still let 3 young runs read 13 against a real 3
@@ -1040,12 +1045,16 @@ def _read(path):
 def burn_rss_kb():
     """RSS of each `claude -p` run working in this checkout, with the processes
     under it (its annotate_check, 40-120 MB a run on average): a run's cost is
-    the tree, and counting the session alone read ~20% low."""
+    the tree, and counting the session alone read ~20% low. Anonymous memory (RssAnon), not
+    VmRSS: the claude binary's ~95 MB of file pages is mapped once and shared by every run, so
+    VmRSS counted it per run and read ~75% high (225 vs 129 MB mean, 12-03)."""
     table, runs = {}, []
     for proc in Path("/proc").glob("[0-9]*"):
         try:
             stat = (proc / "stat").read_text()
-            m = re.search(r"^VmRSS:\s+(\d+) kB", (proc / "status").read_text(), re.MULTILINE)
+            status = (proc / "status").read_text()
+            m = (re.search(r"^RssAnon:\s+(\d+) kB", status, re.MULTILINE)
+                 or re.search(r"^VmRSS:\s+(\d+) kB", status, re.MULTILINE))
             table[int(proc.name)] = (int(stat[stat.rindex(")") + 2:].split()[1]), int(m[1]) if m else 0)
             args = (proc / "cmdline").read_bytes().split(b"\0")
             if (os.path.basename(args[0]) == b"claude" and b"-p" in args
@@ -1608,7 +1617,7 @@ MEM_CASES = [
 # (meminfo, RSS of runs in flight) -> the memory cap's inputs in words (mem_detail)
 MEM_DETAIL_CASES = [
     (f"MemAvailable: {6 * GB} kB\nSwapTotal: {4 * GB} kB\nSwapFree: 0 kB\n", [],
-     f"memory 6.0 GB available less {MEM_HEADROOM_KB / 1048576:g} GB kept free, 250 MB a run, swap 4.0/4.0 GB used"),
+     f"memory 6.0 GB available less {MEM_HEADROOM_KB / 1048576:g} GB kept free, 160 MB a run, swap 4.0/4.0 GB used"),
     (f"MemAvailable: {6 * GB} kB\n", [512000], f"memory 6.0 GB available less {MEM_HEADROOM_KB / 1048576:g} GB kept free, 500 MB a run"),
     ("garbage", [], None),
 ]
