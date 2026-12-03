@@ -1,4 +1,4 @@
-"""COLUMN_GLUE: glue_suspect and carried_ids (plain script, no pytest)."""
+"""COLUMN_GLUE: glue_suspect and the reason's due (plain script, no pytest)."""
 import sys
 from pathlib import Path
 
@@ -24,10 +24,12 @@ check("vlm alone", True, fa.glue_suspect(vlm_alone))
 check("loose with a count off its light", True, fa.glue_suspect(loose))
 check("a stray clue is no glue", False, fa.glue_suspect(stray))
 check("refused", False, fa.glue_suspect({**loose, "refused": "x"}))
-held = {"id": "times-1", "wrote": True, "complete": True, "answersOnly": True, "readings": ["held"]}
-check("verdict row", {"times-1"}, fa.carried_ids({"verdicts": [vlm_alone]}))
-check("answers-only row keeps the mark", {"times-1"}, fa.carried_ids({"verdicts": [held], "glueSuspect": ["times-1"]}))
-check("a full reread drops it", set(), fa.carried_ids({"verdicts": [{**vlm_alone, "unparsed": {}}], "glueSuspect": ["times-1"]}))
-check("no mark, no carry", set(), fa.carried_ids({"verdicts": [held]}))
+import importlib.util
+spec = importlib.util.spec_from_file_location("column_glue", Path(__file__).resolve().parent.parent / "tools" / "reasons" / "20261203_2359_column_glue.py")
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+names = mod._carried()
+check("list holds times-2185's edition", True, "GaleTimes1937UKEnglish/1937-02-16" in names)
+check("list is not empty", True, len(names) > 500)
 print("FAILED" if fails else "ok")
 sys.exit(1 if fails else 0)

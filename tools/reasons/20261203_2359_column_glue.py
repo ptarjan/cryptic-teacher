@@ -13,15 +13,30 @@ Second shape (times-2848, 1939-04-06): the readers' lists did parse, across colu
 list fitted the grid (imageDisagrees: "the enumeration reads as ['10'], the grid holds 8 letters") and the page was laid clue by
 clue (looseLaid). The VLM pass ignores imageDisagrees alone (crop_window.poor image_ok), so the page stood: a read with a loosely
 laid list and a clue count off its light is glue_suspect too (weak, and loses a tie to a window whose list fitted).
-Due: a filed Gale Times row (any year) with a written, complete verdict that is glue_suspect (VLM alone with every reader's list
-unparsed, or loosely laid with a count off its light), or an answers-only verdict of an id the row's "glueSuspect" names, no older
-specific reason. An answers-only reread keeps none of the read's readers (verdict readings ["held"]) and is the edition's last row,
-and due() sees only the last row (times-2185, -2736, -2848's later rows): edition_commit.row carries the mark forward
-(fa.carried_ids of the row before), and edition_queue.ledger_upkeep appends, once a ledger size, a copy of each last row that
-lacks the mark its history gives it (fa.backfill_carried: the 10-28..11-06 answers-only backlog). Cheap, from the ledger row alone."""
+Due: a filed Gale Times row (any year), no older specific reason, whose last row has a written, complete verdict that is glue_suspect
+(VLM alone with every reader's list unparsed, or loosely laid with a count off its light), or whose edition is in
+tools/data/column_glue_carried.json. An answers-only reread keeps none of the read's readers (verdict readings ["held"]) and is the
+edition's last row, and due() sees only the last row (times-2185, -2736). The list (sorted edition rels, 593) was made by a replay of
+each Gale Times edition's ledger rows in order (filed-gale.jsonl, 12-03): an edition is named when its last row holds an answers-only
+verdict of an id that an earlier row wrote from a VLM-alone read (vlm_carried; a later full verdict of the id clears it). Loosely laid
+writes followed by an answers-only row (751, times-2848 among them) are not named: that shape is not proven glue, and the 1930s
+rereads cost 30-40 CPU minutes each. Read-time glue_suspect stops new such writes. Cheap: the list loads once."""
 from fix_reasons import Reason
 
 TEXT = "Gale Times page read with no reader's list fitting its grid (the VLM alone, or lists glued across columns), the page's other column windows tried and glued clues replaced since"
+_CARRIED = []
+
+
+def _carried():
+    """The editions of tools/data/column_glue_carried.json, loaded once."""
+    if not _CARRIED:
+        import json
+        from pathlib import Path
+        path = Path(__file__).resolve().parent.parent / "data" / "column_glue_carried.json"
+        _CARRIED.append(frozenset(json.loads(path.read_text(encoding="utf-8"))))
+    return _CARRIED[0]
+
+
 REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
@@ -32,9 +47,8 @@ def due(row):
         return False
     if fa.specific_fix_reason(row):
         return False  # an older, specific reason makes the row due: it keeps the row and its rank
-    marked = set(row.get("glueSuspect") or ())
-    return any(v.get("wrote") and v.get("complete") and (fa.glue_suspect(v) or (v.get("answersOnly") and v.get("id") in marked))
-               for v in row.get("verdicts") or ())
+    return row["edition"] in _carried() or any(v.get("wrote") and v.get("complete") and fa.glue_suspect(v)
+                                               for v in row.get("verdicts") or ())
 
 
 REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, blanket=True, kept=True, due=due)
