@@ -430,6 +430,8 @@ def whole_answer(entry, entries=None):
     (HEAD OF + STATE on 2-down and 28-across), not the leader's own light, which is a part."""
     import annotation
     solution = entry.get("solution", "")
+    if built := annotation.alteration_from(entry):
+        return letters(built)   # the preamble alters the answer: the wordplay builds `from`, not the form entered
     if entries and entry.get("group") and solution:
         try:
             return letters(annotation.display_answer(entry, {"entries": entries})) or solution
@@ -446,6 +448,8 @@ def mend_rules(new, entry, entries=None, fired=None):
     clue = (entry.get("clue") or {}).get("text", "")
     if not isinstance(wp, dict) or not clue or sourced(new, entry):
         return new       # a wordplay quoted from another clue: the repairs read this clue's words
+    if isinstance(new.get("alteration"), dict):
+        entry = {**entry, "alteration": new["alteration"]}   # the redo's own alteration, not the one on file
     fixed = repairs.mend_fresh(new, clue, whole_answer(entry, entries), fired)
     return new if fixed is wp else {**new, "wordplay": fixed}
 
