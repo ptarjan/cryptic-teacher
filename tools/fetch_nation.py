@@ -75,6 +75,10 @@ PUZZLE_URL = re.compile(r"/article/[a-z0-9-]+/(?:[a-z-]*puzzle-(?:no-)?\d+(?:-\d
 COUNTS_ARE_ANSWERS = {
     "nation-3406": "the page's solution notes spell answers (CONSTELLATION, "
                    "[ant]ELOPE, [n]ATION) longer than the 15x15 grid's lights",
+    "nation-3373": "the next page's solution notes enter every across answer "
+                   "(FO(RCE)PS, [e]MAN + TRAP, P[a]INTER) with a letter the barred "
+                   "grid's light does not hold: each across light is one cell "
+                   "shorter than its printed count",
 }
 
 
@@ -155,7 +159,8 @@ def build_barred(pid, m, head, across, down, bars, url):
         for lg in lights:
             x, y, length = found[lg[0]]
             printed = (lg[3] or {}).get("enumeration")
-            if printed and sum(enumeration.counts(printed)) != length:
+            if (printed and sum(enumeration.counts(printed)) != length
+                    and pid not in COUNTS_ARE_ANSWERS):
                 return None, f"{lg[0]}-{direction} prints ({printed}) over {length} cells"
             line = f"{lg[3]['clue']} ({printed})" if printed else lg[3]["clue"]
             entries.append({"number": lg[0], "direction": direction,
@@ -912,6 +917,13 @@ def build(page, url, known=None, grid=None, origin="reconstructed"):
                 for lg in ls:
                     if lg[2].startswith("linked") and got.get((lg[0], d)) not in (None, lg[1]):
                         lg[1] = None
+    if grid is None and not misprinted:
+        # A barred picture reads no blocks (the pixel reader sees all white):
+        # its ruled bars are read, and held to the clue list's numbering.
+        import nation_images
+        got, _ = nation_images.printed_bars(page, across, down, pid in COUNTS_ARE_ANSWERS)
+        if got is not None:
+            return build_barred(pid, m, head, across, down, got, url)
     if grid is None:
         grid, why = search_grid(across, down, groups)
     if grid is None:

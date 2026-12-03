@@ -143,6 +143,83 @@ def blocks(data, size):
     return tuple(out)
 
 
+BAR = 5             # a bar is this many dark pixels across its line (5-11 over the Nation pictures); a thin rule is 1-4
+
+
+def bars(data, cols, rows):
+    """The barred grid as `rows` strings of `cols` cells in puzzle.schema.json's
+    `bars` form ("r" a bar to the cell's right, "b" below, "+" both, "." none),
+    or None. Each edge between two cells is sampled along its middle 80% and
+    the dark pixels counted across the line: 5-11 for a bar, 1-4 for the thin
+    rule between cells (tools/fetch_nation.py BARRED_GRIDS, read the same way
+    by hand off 3450's picture, is what the reading was checked against)."""
+    box = frame(data)
+    if box is None:
+        return None
+    img, px = _gray(data)
+    left, top, right, bottom = box
+    cw, ch = (right - left) / cols, (bottom - top) / rows
+    if min(cw, ch) < 12:
+        return None
+
+    def thick(x0, y0, horizontal):
+        run = 0
+        for k in range(-8, 9):
+            dark = 0
+            for s in range(10, 91, 2):
+                x = int(x0 + (cw * s / 100 if horizontal else k))
+                y = int(y0 + (k if horizontal else ch * s / 100))
+                dark += px[min(x, img.size[0] - 1), min(y, img.size[1] - 1)] < 150
+            run += dark > 0.5 * 41
+        return run
+    out = []
+    for y in range(rows):
+        row = ""
+        for x in range(cols):
+            r = x + 1 < cols and thick(left + (x + 1) * cw, top + y * ch, False) >= BAR
+            b = y + 1 < rows and thick(left + x * cw, top + (y + 1) * ch, True) >= BAR
+            row += "+" if r and b else "r" if r else "b" if b else "."
+        out.append(row)
+    return tuple(out)
+
+
+def printed_bars(page, across, down, counts_are_answers=False):
+    """(bars, None) from the page's blank grid picture read as a barred grid
+    that numbers exactly as the clue list does (every light's number and, where
+    the list prints one, its length), or (None, why not). The picture's size
+    is the one of cols x rows, 5 to 20 each, whose cells come out near square
+    and whose numbering is the list's: a misread bar is a refused grid. With
+    `counts_are_answers` (fetch_nation.COUNTS_ARE_ANSWERS) a reading that
+    numbers as the list, whatever the counts, is taken once none fits them."""
+    url = image_url(page, "grid")
+    if url is None:
+        return None, "the page prints no grid picture"
+    try:
+        data = fetch(url)
+    except OSError as e:
+        return None, f"grid picture not fetched: {e}"
+    box = frame(data)
+    if box is None:
+        return None, "no grid frame in the picture"
+    left, top, right, bottom = box
+    for strict in (True, False) if counts_are_answers else (True,):
+        for cols in range(5, 21):
+            for rows in range(5, 21):
+                ratio = ((right - left) / cols) / ((bottom - top) / rows)
+                if not 0.85 < ratio < 1.18:
+                    continue
+                got = bars(data, cols, rows)
+                if got is None:
+                    continue
+                ac, dn = fn.barred_lights(got)
+                if all(sorted(lg[0] for lg in lights) == sorted(found)
+                       and (not strict or all(lg[1] in (None, found[lg[0]][2])
+                                              or lg[2].startswith("linked") for lg in lights))
+                       for lights, found in ((across, ac), (down, dn))):
+                    return got, None
+    return None, "no barred reading of the picture numbers as the clue list"
+
+
 def _ink(px, left, top, cw, ch, x, y, xs, ys):
     """The dark share of cell (x, y)'s part xs x ys (fractions of the cell)."""
     x0, x1 = int(left + (x + xs[0]) * cw), int(left + (x + xs[1]) * cw)
