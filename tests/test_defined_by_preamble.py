@@ -14,7 +14,7 @@ def errors(ann, preamble=None):
             "assembly": {"pieces": ["TURNS", "TONE"]},
             "blocks": [{"clueFragment": "Changes", "gives": "TURNS"},
                        {"clueFragment": "colour", "gives": "TONE"}]}
-    puzzle = {"id": "t-1", "entries": [{"number": 1, "direction": "across",
+    puzzle = {"id": "azed-1", "entries": [{"number": 1, "direction": "across",
               "clue": {"text": "Changes colour", "enumeration": "9"}, "solution": "TURNSTONE",
               "annotation": {**base, **ann}}]}
     if preamble:
@@ -54,7 +54,7 @@ check("a puzzle with a preamble is the validator's", False,
 check("no puzzle given, nothing mended", False,
       [] if A.drop_spare_preamble_flag(defd, None) == defd else ["changed"])
 # the refusal says what to write
-msg = [e for e in v.validate_puzzle(puzzle_schema.order({"id": "t-1", "entries": [{"number": 1,
+msg = [e for e in v.validate_puzzle(puzzle_schema.order({"id": "azed-1", "entries": [{"number": 1,
        "direction": "across", "clue": {"text": "Changes colour", "enumeration": "9"},
        "solution": "TURNSTONE", "annotation": {"definedByPreamble": True}}]}))[1]
        if "has no preamble" in e]
@@ -63,6 +63,38 @@ check("refusal keeps the alert's prefix and names the way out", False,
 import discard_alert
 check("discard_alert still reads it as the silent kind", False,
       [] if discard_alert.silent({}, msg) else msg)
+# Step 3a (docs 4.4): only Genius, Listener, Azed and Mephisto puzzles that print a preamble may use it.
+import shape_queue
+
+
+def refused(pid, preamble=None, queued=False):
+    puzzle = {"id": pid, "entries": [{"number": 1, "direction": "across",
+              "clue": {"text": "Changes colour", "enumeration": "9"}, "solution": "TURNSTONE",
+              "annotation": {"type": ["charade"], "answer": "TURNSTONE", "definedByPreamble": True,
+                             "blocks": [{"clueFragment": "Changes", "gives": "TURNS"},
+                                        {"clueFragment": "colour", "gives": "TONE"}]}}]}
+    if preamble:
+        puzzle["preamble"] = preamble
+    real = shape_queue.rows
+    shape_queue.rows = lambda: [{"id": f"{pid}#1a", "reason": "definedByPreamble outside preamble device"}] if queued else []
+    try:
+        errs, warns = v.validate_puzzle(puzzle_schema.order(puzzle))[1:3]
+    finally:
+        shape_queue.rows = real
+    return ([m for m in errs if "definedByPreamble is not allowed" in m],
+            [m for m in warns if "definedByPreamble is not allowed" in m])
+
+
+for s in ("genius", "listener", "azed", "mephisto"):
+    check(f"{s} with a preamble may use it", False, refused(f"{s}-1", "Birds.")[0])
+    check(f"{s} with no preamble is refused (and says so)", True, refused(f"{s}-1")[0])
+for s in ("times", "cryptic", "telegraph", "ftcryptic", "independent", "nation", "authored"):
+    want = s != "authored"
+    check(f"{s} with a preamble is {'refused' if want else 'left to its own preamble check'}", want, refused(f"{s}-1", "Birds.")[0])
+e, w = refused("times-1", "Birds.", queued=True)
+check("a queued clue is a warning, not an error", False, e)
+check("a queued clue warns", True, w)
+
 if fails:
     raise SystemExit(fails)
 print("all definedByPreamble checks passed")

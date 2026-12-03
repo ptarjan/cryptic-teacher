@@ -1,17 +1,6 @@
 {
-  "_why": "Strict by default. A band loosens named rules only where docs/STYLE_PROFILES.md shows the source used the convention. Step 1 (docs 4.2) reproduced today's ad-hoc exceptions; step 2 (docs 4.3) narrows wordplayOnly to Times 1930-1948 and names the Times '(anag.)' label era; the preamble relaxations arrive in step 3.",
+  "_why": "Strict by default. A band loosens named rules only where docs/STYLE_PROFILES.md shows the source used the convention. Step 1 (docs 4.2) reproduced today's ad-hoc exceptions; step 2 (4.3) narrows wordplayOnly to Times 1930-1948 and names the Times '(anag.)' label era; the preamble-device band (4.4) is the only licence for definedByPreamble.",
   "profiles": [
-    {
-      "id": "clue-flags",
-      "series": "*",
-      "label": "every published series",
-      "describe": "",
-      "relax": {},
-      "flags": [
-        "definedByPreamble"
-      ],
-      "note": "Every published series may use definedByPreamble (the puzzle must still print a preamble); step 3 keys it further. wordplayOnly is NOT here: only the Times band below allows it (step 2)."
-    },
     {
       "id": "times-1930-1948",
       "series": [
@@ -61,7 +50,8 @@
       "flags": [
         "definedByPreamble"
       ],
-      "note": "Step 1: relaxes nothing. Step 3 sets indicator.required to warn here (docs 2.2, 4.4)."
+      "note": "Only these four series, and only while the puzzle prints a preamble (or names a themeClue), may leave an answer to the preamble's definition (definedByPreamble). Every other source, and these four with no preamble on file, are strict: the clue has a definition.",
+      "evidence": "docs 2.2, 2.4 and 6.2.4: the licence belongs to the preamble device (Genius, Listener, Azed, Mephisto). Step 3a corpus run (12-03): definedByPreamble stored outside this band is the model's, queued in shape_reannotate.json as 'definedByPreamble outside preamble device'. Step 3 proper (indicator.required warn here) is still to do."
     },
     {
       "id": "letter-count-enumeration",

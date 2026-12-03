@@ -77,7 +77,6 @@ import os
 import re
 import subprocess
 import sys
-import time
 import unicodedata
 import validate_base  # FORCE_AUTHORED_CHECKS lives there
 from pathlib import Path
@@ -192,7 +191,7 @@ from validate_shape_ops import (
     preamble_ops, UNCHECKED_STEP, ANAGRAM_CHARADE, _stand_in_piece, _pulled_edges, anagram_edge_pieces, anagram_charades,
     CHARADE_IN_CHARADE, NO_INDICATOR, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
     REPEATED_SELECTION, SINGLE_LEAF, BARE_IN_CHARADE, ANAGRAM_OF_CONTAINER, ARITY_INS, ARITY_OTHER,
-    DEL_SINGLE, IND_IN_LEAF, SCRAMBLED_LEAF, NEEDS_INDICATOR, SHAPE_GRACE_UNTIL, SHAPE_GRACE_FIELDS,
+    DEL_SINGLE, IND_IN_LEAF, SCRAMBLED_LEAF, NEEDS_INDICATOR,
     whole_rebus, _stored_arity, charade_in_charade, _bare_shape, _repeated_copies, _BOUNDARY_WORDS,
     _moved_letter_ops, _SUBSTITUTE_WORD, _CONTAINER_WORD, _self_signed_ops, _HOLDER_WORD,
     _self_holding_containers, _lone_implicit_op, _lone_bare_sound, _lone_bare_first, _leaf_words,
@@ -508,12 +507,22 @@ def _uncovered_hint(key, ann, clue):
     return f". The wordplay leaves these clue words uncovered, so the `def` is among them: {', '.join(left)}"
 
 
-def queued_outside_era(pid, tag, flag):
-    """True when the redo list holds this clue ("times-100#12a") with the reason "<flag> outside era":
-    a stored flag the style profile newly refused (docs/STYLE_PROFILES.md 4.3), awaiting re-annotation."""
+#: The redo list's reason for a stored clue a refused flag newly fails (docs/STYLE_PROFILES.md 4.3, 4.4).
+FLAG_REFUSAL_REASON = {"wordplayOnly": "wordplayOnly outside era",
+                       "definedByPreamble": "definedByPreamble outside preamble device"}
+
+
+def queued_for(pid, tag, why):
+    """True when the redo list holds this clue ("times-100#12a") with `why` in its reason: a stored
+    annotation a stricter rule newly fails, awaiting re-annotation (a warning until then, so CI stays green)."""
     import shape_queue
-    want, why = f"{pid}#{tag[:-1]}{tag[-1].lower()}", f"{flag} outside era"
+    want = f"{pid}#{tag[:-1]}{tag[-1].lower()}"
     return any(r.get("id") == want and why in str(r.get("reason", "")) for r in shape_queue.rows())
+
+
+def queued_outside_era(pid, tag, flag):
+    """queued_for the reason a refused flag is queued under (FLAG_REFUSAL_REASON)."""
+    return queued_for(pid, tag, FLAG_REFUSAL_REASON.get(flag, f"{flag} outside era"))
 
 
 def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
@@ -564,14 +573,21 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                               f"preamble does, not both")
 
         for flag in style_profile.CLUE_FLAGS:
-            if flag in ann and not authored and not style.allows_flag(flag):
-                msg = (f"{tag}: {flag} is not allowed for {style_profile.source(puzzle)}: "
-                       f"the clue has a defining word. Find it (it is at one end of the clue); "
-                       f"if the printed clue really has none, `annotate_check.py --withdraw`")
+            # An authored puzzle is refused wordplayOnly (we write every definition); its
+            # definedByPreamble stays under its own preamble check above.
+            if flag in ann and not style.allows_flag(flag) and (not authored or flag == "wordplayOnly"):
+                if flag == "definedByPreamble":
+                    msg = (f"{tag}: definedByPreamble is not allowed for {style_profile.source(puzzle)}: only a Genius, "
+                           f"Listener, Azed or Mephisto puzzle that prints a preamble may leave an answer to it. "
+                           f"The clue has a defining word: find it and write it as `def`")
+                else:
+                    msg = (f"{tag}: {flag} is not allowed for {style_profile.source(puzzle)}: "
+                           f"the clue has a defining word. Find it (it is at one end of the clue); "
+                           f"if the printed clue really has none, `annotate_check.py --withdraw`")
                 # A stored flag the profile newly refuses is queued for a redo (shape_reannotate.json,
-                # reason "<flag> outside era"): a warning until the redo lands, so CI stays green.
+                # reason FLAG_REFUSAL_REASON): a warning until the redo lands, so CI stays green.
                 (warnings if queued_outside_era(puzzle.get("id"), tag, flag) else errors).append(msg)
-        if "wordplayOnly" in ann and (authored or style.allows_flag("wordplayOnly")):
+        if "wordplayOnly" in ann and style.allows_flag("wordplayOnly"):
             errors += wordplay_only_errors(tag, ann, clue)
 
         check_type(tag, ann, errors)
@@ -1370,11 +1386,6 @@ def main(argv):
         # whole corpus's. A failure in any shard fails its step, so the deploy.
         paths = shard_slice(paths, shard)
         print(f"shard {shard[0] + 1} of {shard[1]}: {len(paths)} puzzle(s)")
-    if (deploy or full_run) and not tighten and time.time() < SHAPE_GRACE_UNTIL:
-        # The hooks and CI, not a run's own annotate_check, wait for the pushers
-        # still on code from before the shape rules (a pre-reset backfill cannot
-        # sync until its commits push): see SHAPE_GRACE_UNTIL.
-        allowed = {f: v for f, v in allowed.items() if f not in SHAPE_GRACE_FIELDS}
     observed = {}
     failed = False
     requeue, drift = (), {}

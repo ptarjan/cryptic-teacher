@@ -137,23 +137,6 @@ SCRAMBLED_LEAF = "leaf gives its clue words' letters out of order"
 NEEDS_INDICATOR = frozenset(wordplay.ARITY) - {"cryptic", "rebus", "reverse", "palindrome"}
 
 
-#: Until this time (epoch seconds) a push and CI let through a puzzle's shape
-#: findings that have no allowance yet, because a pusher on code from before the
-#: rules writes them without seeing the rule, and cannot sync onto the new code
-#: while its commits are refused. A run's own `annotate_check` still reports every
-#: one as an error. Before it passes, `tools/tidy_wordplay_shapes.py <puzzles>
-#: --write` records what the grace let in as allowances (it adds puzzles the
-#: list lacks), and the same commit sets this to 0.
-SHAPE_GRACE_UNTIL = 0
-SHAPE_GRACE_FIELDS = ("wordplay.anagramCharade", "wordplay.charadeInCharade", "wordplay.noIndicator",
-                      "wordplay.cdefRepeat", "wordplay.arity", "wordplay.spanOverlap",
-                      "wordplay.inDefinition", "wordplay.leafFold", "wordplay.repeatedSelection",
-                      "wordplay.singleLeaf", "wordplay.bareInCharade", "wordplay.anagramOfContainer",
-                      "wordplay.arityIns", "wordplay.arityOther", "wordplay.delSingle", "wordplay.indInLeaf", "wordplay.scrambledLeaf",
-                      "wordplay.indFolded", "wordplay.fakeParts", "wordplay.paddingLeaf",
-                      "wordplay.ddMissesWordplay", "spelling.unsaid")
-
-
 def whole_rebus(ann, clue):
     """True when a viewed annotation is a rebus of the whole clue (every
     letter and figure in it), which leaves no words to define the answer."""

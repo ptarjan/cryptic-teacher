@@ -35,8 +35,7 @@ check("a clue in a group is left", None,
 check("prose spellings are distinct and upper case", ["FLÂNEUR"],
       F.L.prose_spellings(prose("a flâneur; the flâneur again"), "FLANEUR", "7"))
 
-for field in ("wordplay.ddMissesWordplay", "spelling.unsaid"):
-    check(f"{field} is in the shape grace", True, field in v.SHAPE_GRACE_FIELDS)
+check("the shape grace window is gone", True, not hasattr(v, "SHAPE_GRACE_UNTIL") and not hasattr(v, "SHAPE_GRACE_FIELDS"))
 
 sh = open("prereset_backfill.sh").read()
 check("the burn skips spelling.unsaid", True,

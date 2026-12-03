@@ -83,8 +83,11 @@ check("azed: letter-count enumeration and shape rules off", azed.level("enumerat
 check("a family wildcard answers for its members", azed.level("shape.delStraddle") == "off")
 check("times keeps the enumeration and shape rules", S.of({"id": "times-9", "date": "1945-01-01"}).level("enumeration.words") == "error"
       and S.of({"id": "times-9"}).level("shape.*") == "error")
-check("every published series may still use definedByPreamble (step 3 keys it further)",
-      all(S.of({"id": f"{s}-1"}).allows_flag("definedByPreamble") for s in ("times", "azed", "genius", "cryptic")))
+check("definedByPreamble: only the four preamble series, and only with a preamble (step 3a)",
+      all(S.of({"id": f"{s}-1", "preamble": "x"}).allows_flag("definedByPreamble") for s in ("azed", "genius", "listener", "mephisto"))
+      and not any(S.of({"id": f"{s}-1"}).allows_flag("definedByPreamble") for s in ("azed", "genius", "listener", "mephisto"))
+      and not any(S.of({"id": f"{s}-1", "preamble": "x"}).allows_flag("definedByPreamble")
+                  for s in ("times", "cryptic", "telegraph", "ftcryptic", "independent", "nation", "guardian", "authored")))
 check("a puzzle is read from its series key when the id says none", S.of({"series": "azed"}).level("enumeration.words") == "off")
 check("an undated puzzle never matches a dated band",
       not S._matches({"series": ["times"], "from": "1930-01-01", "to": "1949-12-31"}, "times", None, False)
@@ -185,7 +188,9 @@ def flag_errors(pid, flag):
 
 got = flag_errors("times-1", "wordplayOnly")
 check("a refused flag is an error naming the source", len(got) == 1 and "times-1 (Test band)" in got[0] and "wordplayOnly" in got[0])
-check("authored puzzles skip the flag gate (step 1)", flag_errors("authored-1", "wordplayOnly") == [])
+check("authored puzzles are refused wordplayOnly (step 3b): we write every definition",
+      len(flag_errors("authored-1", "wordplayOnly")) == 1 and "authored-1" in flag_errors("authored-1", "wordplayOnly")[0])
+check("authored puzzles keep definedByPreamble under their own preamble check", flag_errors("authored-1", "definedByPreamble") == [])
 
 # Step 2 (docs 4.3): Times, early eras first ---------------------------------------------------
 def times(date):
@@ -208,8 +213,8 @@ check("no other published series allows wordplayOnly, with or without a preamble
       not any(S.of({"id": f"{s}-1", "date": d, "preamble": "x"}).allows_flag("wordplayOnly")
               for s in ("azed", "genius", "listener", "nation", "cryptic", "telegraph", "mephisto", "authored")
               for d in ("1935-01-01", "1947-06-01", "2010-03-07")))
-check("a Times 1930-1948 puzzle keeps definedByPreamble but a Times 1955 one too (step 3 not started)",
-      times("1940-01-01").allows_flag("definedByPreamble") and times("1955-01-01").allows_flag("definedByPreamble"))
+check("no Times puzzle of any era may use definedByPreamble, even with a preamble",
+      not any(S.of({"id": "times-1", "date": d, "preamble": "x"}).allows_flag("definedByPreamble") for d in ("1940-01-01", "1955-01-01", "2010-01-01")))
 check("indicator.label is allowed for Times to the end of 1959 only (the narrow cut-off, docs 5 Q1)",
       times("1930-01-01").level("indicator.label") == "allow" and times("1959-12-31").level("indicator.label") == "allow"
       and times("1960-01-01").level("indicator.label") == "error" and times("1962-06-01").level("indicator.label") == "error")
@@ -218,7 +223,7 @@ check("indicator.label stays strict outside the Times and undated",
 check("definition.required is never relaxed: the narrow option (docs 5 Q2), the flag is the only way out",
       all(times(d).level("definition.required") == "error" for d in ("1930-01-01", "1948-12-31", "1955-01-01")))
 check("the Times profile text reaches the view", "Times 1930-1948" in times("1940-01-01").labels
-      and "Times 1930-1959" in times("1940-01-01").labels and times("1955-01-01").labels == ("every published series", "Times 1930-1959"))
+      and "Times 1930-1959" in times("1940-01-01").labels and times("1955-01-01").labels == ("Times 1930-1959",))
 check("every Times band cites the corpus numbers", all("%" in (b.get("evidence") or next(iter(b["relax"].values()))["evidence"])
                                                        for b in BANDS if b["id"].startswith("times-")))
 
