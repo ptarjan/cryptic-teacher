@@ -91,6 +91,7 @@ import definitions
 import groups
 import mend_cryptic_definition
 import mend_misprinted_clue
+import mend_run_on_clues
 import repairs
 import provenance
 import puzzle_schema
@@ -992,6 +993,14 @@ def mend_stale_definition_offsets(path):
     return mended, refused
 
 
+def cut_run_on_clues(path):
+    """["7d (trailing)"] clues of the unannotated puzzle file at `path` that held another light's whole clue
+    (an OCR run-on), mended in the file where unambiguous (mend_run_on_clues). A puzzle with an annotation is
+    not touched: its quotes point into the text."""
+    done, _ = mend_run_on_clues.mend_file(path, write=True)
+    return [f"{lid} ({shape})" for lid, shape in done.items()]
+
+
 def mend_json(pending):
     """Mend stray closing braces or brackets in `pending`; what was done, or None.
 
@@ -1794,6 +1803,11 @@ def main(argv):
             return 2
         patched = Path(argv[2]).name
         print(f"merged {patched} into {pending.name} and deleted it\n")
+
+    run_on = cut_run_on_clues(path)
+    if run_on:
+        print(f"clues that held another light's whole clue (an OCR run-on), cut to their own words in "
+              f"{shown}: {', '.join(run_on)}\n")
 
     if pending.exists():
         mended = mend_json(pending)
