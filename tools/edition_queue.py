@@ -4366,7 +4366,7 @@ class _Poller:
         move to origin/master follows). With a handoff the main loop then hands
         the running units over and ends; without one they are waited for, and
         after CT_RELOAD_GRACE TERMed and left deferred, as a game does."""
-        if self.watcher is not None and self.watcher.hit and not self.reload:
+        if self.watcher is not None and self.watcher.hit and not self.reload and not self.plan_owed():
             self.reload.append(f"origin/master changed {hot_reload.summary(self.watcher.hit)}")
         if not self.reload:
             return
@@ -4436,7 +4436,15 @@ class _Poller:
     # its own first: changes landing faster than a plan takes still get plans
     # made on new code, and the chain re-execs without one at most once.
     def may_reexec(self):
-        return self.plan_done is not None or not os.environ.get(REEXEC_ENV)
+        return not self.plan_owed() and (self.plan_done is not None or not os.environ.get(REEXEC_ENV))
+
+    def plan_owed(self):
+        """Whether the plan in force is over PLAN_REUSE old and the next is being made while this run still starts
+        units: new code, on origin/master or in the tree, waits for it to land. A reload throws the half-made plan
+        away, and on 12-03 pushes came every few minutes against a plan of an hour: none landed for 6 h, so no new
+        reason was ever read. A SIGHUP, a stop and the slice's end do not wait."""
+        return (self.planner is not None and self.planner[0].is_alive() and self.may_start()
+                and self.plan_at is not None and time.time() - self.plan_at > PLAN_REUSE)
 
     def poll_units(self):
         self.reap()

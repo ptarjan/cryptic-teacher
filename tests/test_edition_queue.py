@@ -2729,6 +2729,16 @@ check("a slice's first image re-execs on a change to itself while its first plan
       (["p1", "p2"], True), ([l.split()[1] for l in freshed.stderr.splitlines() if l.startswith("parent ")],
                              time.monotonic() - t0 < 200))
 
+# New code waits for a plan being made only once the plan in force is old (12-03: pushes faster than a plan, none for 6 h).
+import types
+def owed(age, alive=True, starts=True):
+    run = types.SimpleNamespace(planner=(types.SimpleNamespace(is_alive=lambda: alive), {}), may_start=lambda: starts,
+                                plan_at=None if age is None else time.time() - age)
+    return eq._Poller.plan_owed(run)
+check("new code waits for the next plan only when the plan in force is old and one is being made",
+      [True, False, False, False, False],
+      [owed(eq.PLAN_REUSE + 60), owed(5), owed(None), owed(eq.PLAN_REUSE + 60, alive=False), owed(eq.PLAN_REUSE + 60, starts=False)])
+
 # ---- --handoff: a slice's end hands its running units to the next run,
 # which counts them in its pools and does not start them again.
 log.unlink(missing_ok=True)
