@@ -125,7 +125,7 @@ finally:
     S.resolve.cache_clear()
 
 # 3. Equivalence with the old ad-hoc exceptions (the no-op step) ---------------------------------------
-OLD_LETTER_COUNT_ONLY = {"azed", "listener", "mephisto"}
+OLD_LETTER_COUNT_ONLY = {"azed", "listener"}   # mephisto only to 2017-04-30 (step 5)
 OLD_CONVENTION_SERIES = {"azed", "genius"}
 every = set(series_meta.SERIES) | {"nosuchseries"}
 check("enumeration.words is off for exactly the old LETTER_COUNT_ONLY series",
@@ -152,7 +152,7 @@ check("the old constants are gone", not hasattr(annotation, "LETTER_COUNT_ONLY")
 entry = {"clue": {"text": "x", "enumeration": "4,3"}, "solution": "ABCDEFG"}
 check("answer_marks: an Azed's letter count stands, a Times answer reads its words",
       annotation.answer_marks(entry, {"id": "azed-1"}) is None and annotation.answer_marks(entry, {"id": "times-1"}) is not None
-      and annotation.answer_marks(entry, {"id": "mephisto-1"}) is None and annotation.answer_marks(entry, None) is not None)
+      and annotation.answer_marks(entry, {"id": "mephisto-1", "date": "2010-01-01"}) is None and annotation.answer_marks(entry, None) is not None)
 
 # emit ----------------------------------------------------------------------------------------
 def noisy(errors, warnings, tag="t"):
@@ -320,16 +320,10 @@ def gate_run(pid, rule_fn, queued_reason=None, links=None):
 
 
 for rule, chk in (("indicator.adjacent", "check_indicator_adjacency"), ("indicator.outsideFodder", "check_indicator_outside_fodder")):
+    e, w = gate_run("authored-7", chk)
+    check(f"{rule}: an authored clue that fails is an error", len(e) == 1 and not w)
     e, w = gate_run("times-7", chk)
-    check(f"{rule}: a published Times clue that fails is an error", len(e) == 1 and not w)
-    e, w = gate_run("azed-7", chk)
-    check(f"{rule}: a published Azed clue that fails is an error", len(e) == 1 and not w)
-    e, w = gate_run("times-7", chk, queued_reason=rule)
-    check(f"{rule}: a queued published clue is a warning", not e and len(w) == 1)
-    e, w = gate_run("times-7", chk, queued_reason="indicator.other")
-    check(f"{rule}: a clue queued for another reason is still an error", len(e) == 1)
-    e, w = gate_run("authored-7", chk, queued_reason=rule)
-    check(f"{rule}: an authored clue is never excused by the queue", len(e) == 1 and not w)
+    check(f"{rule}: a published clue is not checked (12-03: 1,703 / 7,387 hits on split fodder)", not e and not w)
 
 e, w = gate_run("times-7", "check_link_words_are_equivalences", links=["lives on"])
 check("link.vocabulary: a published Times clue gets a warning", not e and len(w) == 1)
@@ -351,7 +345,13 @@ def under_authored_if(fn_name):
 
 
 check("reversalDirection stays authored-only (25 of 2,087 published reversals fail it)", under_authored_if("check_reversal_direction"))
-check("adjacency and outsideFodder are no longer under `if authored`",
-      not under_authored_if("check_indicator_adjacency") and not under_authored_if("check_indicator_outside_fodder"))
+check("adjacency and outsideFodder stay authored-only until they read split fodder",
+      under_authored_if("check_indicator_adjacency") and under_authored_if("check_indicator_outside_fodder"))
+check("mephisto's letter-count exemption ends in April 2017; azed and listener keep it",
+      S.of({"id": "mephisto-1", "date": "2010-01-01"}).level("enumeration.words") == "off"
+      and S.of({"id": "mephisto-1", "date": "2017-05-07"}).level("enumeration.words") == "error"
+      and S.of({"id": "mephisto-1"}).level("enumeration.words") == "error"
+      and S.of({"id": "azed-1", "date": "2024-01-01"}).level("enumeration.words") == "off"
+      and S.of({"id": "listener-1"}).level("enumeration.words") == "off")
 
 raise SystemExit(1 if fails else 0)

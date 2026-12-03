@@ -778,17 +778,13 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             # reversalDirection stays authored-only: 25 of 2,087 published reversals fail it, readings the
             # setters' own wording allows (docs/STYLE_PROFILES.md 4.7).
             emit(style, "indicator.reversalDirection", errors, warnings, check_reversal_direction, tag, ann, e["direction"], errors)
-        # Soundness gates that hold for published clues too (docs 4.7): an anagram indicator touches its fodder
-        # and is not made of the letters it shuffles. A stored hit is queued for a redo (shape_reannotate.json,
-        # reason = the rule id): a warning until the redo lands, so CI stays green.
-        gate = errors if authored else []
-        emit(style, "indicator.adjacent", gate, warnings, check_indicator_adjacency, tag, ann, clue, gate, warnings, authored)
-        if not authored:
-            _file_queued(gate, errors, warnings, puzzle.get("id"), tag, "indicator.adjacent")
-        gate = errors if authored else []
-        emit(style, "indicator.outsideFodder", gate, warnings, check_indicator_outside_fodder, tag, ann, clue, gate)
-        if not authored:
-            _file_queued(gate, errors, warnings, puzzle.get("id"), tag, "indicator.outsideFodder")
+        # indicator.adjacent and indicator.outsideFodder stay authored-only. The 12-03 pass over published puzzles flagged
+        # 1,703 and 7,387 clues (not the ~24 the old calibration gave): a fodder split round its indicator
+        # ("A cut vein treated with oil") or cut by a deletion word ("endlessly") reads as a hit. Run on published
+        # clues only once the checks read split fodder (docs/STYLE_PROFILES.md 4.7).
+        if authored:
+            emit(style, "indicator.adjacent", errors, warnings, check_indicator_adjacency, tag, ann, clue, errors, warnings, authored)
+            emit(style, "indicator.outsideFodder", errors, warnings, check_indicator_outside_fodder, tag, ann, clue, errors)
         # A link word is an equals sign. Measured on published Times only (a warning there, docs 4.7); other
         # published sources run no such check.
         if authored or series_of(puzzle) == "times":

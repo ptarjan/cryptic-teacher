@@ -57,18 +57,33 @@
       "id": "letter-count-enumeration",
       "series": [
         "azed",
-        "listener",
-        "mephisto"
+        "listener"
       ],
       "label": "letter-count enumeration",
       "describe": "",
       "relax": {
         "enumeration.words": {
           "level": "off",
-          "evidence": "docs 2.4; annotation.answer_marks: Azed marks a word break in 23 of 19,690, the Listener in none, Mephisto hyphens in 2 of 15,459"
+          "evidence": "docs 2.4, 4.5 (step 5, 12-03 corpus pass): Azed prints (n, two words) and a bare count; 8 of 792 stored Azed puzzles show a comma or hyphen and none after 2019 (no era prints breaks). Listener: bare counts, 8 of 163 puzzles with a comma, none after 1979; annotation.answer_marks: Azed marks a word break in 23 of 19,690, the Listener in none"
         }
       },
       "flags": []
+    },
+    {
+      "id": "mephisto-letter-count-to-2017",
+      "series": [
+        "mephisto"
+      ],
+      "to": "2017-04-30",
+      "label": "Mephisto to April 2017",
+      "describe": "",
+      "flags": [],
+      "relax": {
+        "enumeration.words": {
+          "level": "off",
+          "evidence": "12-03 corpus pass: Mephisto prints (n, two words) or a bare count to 2006 and 2005-2016 puzzles have no commas; from mephisto-2958 (2017-05-07) every year has 36 to 44 of 42 to 49 puzzles with printed breaks such as (6,6), 241 of 3,720 clues in the 2010s and 841 of 12,026 in the 2020s (1,082 with separators). From May 2017 Mephisto prints its word breaks, so the exemption ends."
+        }
+      }
     },
     {
       "id": "azed-genius-shape",
@@ -148,7 +163,7 @@
       "relax": {
         "link.vocabulary": {
           "level": "warn",
-          "evidence": "docs 4.7: published-Times link.vocabulary starts as a warning; hit count and verdict in docs 4.7 results"
+          "evidence": "docs 4.7 (12-03 pass): 6,335 hits in 5,053 published Times puzzles, spread over every decade; mostly author and play names and verbs filed as link words, i.e. annotation faults. A warning until the annotator stops filing them."
         }
       },
       "flags": []

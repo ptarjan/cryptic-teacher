@@ -539,6 +539,22 @@ list (`cdefRepeat`, `deletionScattered`, `charadeInCharade`, ...) produce a list
 flagged stored clues (expected single digits, 2.3); those clues are queued
 (`tools/requeue_drift.py --write` already handles "a rule edit newly flags committed puzzles").
 
+**Step 3a/4 result (12-03, one corpus pass over 99,766 files, nice/ionice).**
+- `definedByPreamble` is allowed only for Genius, Listener, Azed and Mephisto while the puzzle prints a preamble
+  (or names a themeClue); the "every published series" band is gone. 1,250 stored uses are outside it and are queued in
+  `shape_reannotate.json` as "definedByPreamble outside preamble device" (a warning until redone): cryptic 1,194,
+  ftcryptic 50, independent 4, cyclops 2. `wordplayOnly` is now refused on authored puzzles too; the pass found one more
+  stored use outside the Times band (telegraph-20078, 2 clues), queued as "wordplayOnly outside era".
+- The Azed/Genius blanket `shape.*` exemption is replaced by the nine rules 2.3 names (`anagramOfContainer`, `delStraddle`,
+  `halvedAsDeletion`, `indLeafOverlap`, `repeatInLeaf`, `nestedSameOp`, `splitSharedIndicator`, `arityIns`, `paddingLeaf`;
+  each at least 10 stored and at least 25% of the rule's allowances), plus `noIndicator` while the puzzle has a preamble.
+  Every other rule applies. Rules with an Azed/Genius share but no convention behind them (`linkInLeaf` 58, `nestedContainer` 28,
+  `reversedCharadeOrder` 28, `poolGap` 27, `halfInLeaf` 24) were not added. Newly past their allowance (clues, all Azed or Genius):
+  `inDefinition` 119 (13 puzzles), `noIndicator` 9 (6 puzzles, no preamble), `bareInCharade` 7, `bareInitial` 4, `indFolded` 1,
+  `deletionInside` 1; the first, third to fifth are warning-only rules (no error, no queue). The 6 `noIndicator` puzzles (azed-120,
+  1816, 1835, 2367, 2542, 2635) had their allowance raised to the count (annotation_backlog.json); that rule is not in the redo gate
+  so no rows were queued. Stored allowances already held every other hit.
+
 ### 4.6 Step 5: prompt, view, site
 
 `style` key in the annotate view (3.5), the prompt bullets shrunk, build-time site note
@@ -550,6 +566,19 @@ byte-identical to today's.
 `definition.atEnd` and published-puzzle `link.vocabulary` as warnings with per-source bands
 (3.7), after 4.1's full-corpus numbers; promote to errors per series when the warnings are
 drained, through the existing ratchet (`annotation_backlog.json` fields).
+
+**Step 6 result (12-03).** `indicator.adjacent` and `indicator.outsideFodder` were tried on published puzzles and are
+**not enabled**: they flagged 1,703 and 7,387 stored clues, not the ~24 of the old calibration. The hits are split fodder
+(A CUT VEIN treated with OIL, the indicator sits between two fodder pieces) and fodder cut by a deletion word ("endlessly",
+"mostly"), which the checks read as a gap or an indicator inside the fodder. They stay authored-only until they read split fodder.
+`link.vocabulary` runs on published Times as a warning (band `times-link-vocabulary`): 6,335 hits in 5,053 puzzles (every decade 1930s-2020s,
+200 to 1,000 each). The common ones are author names and play titles filed as link words (Tennyson, Milton, Hamlet) and verbs
+(writes, reads, seeks): annotation faults, not setter faults, but too many to promote before the annotator is taught to file
+them as definitions or fodder. `reversalDirection` stays authored-only (25 of 2,087 published reversals fail it).
+**Enumeration (step 5).** Azed prints "(n, two words)" or a bare count (8 of 792 stored puzzles show a comma or hyphen, none after
+2019): the exemption stays. Listener: bare counts: stays. Mephisto prints "(n, two words)" or a bare count to 2016 but from
+mephisto-2958 (2017-05-07) 36 to 44 of every 42 to 49 puzzles a year print breaks such as (6,6): its exemption now ends 2017-04-30.
+`SHAPE_GRACE_UNTIL` and `SHAPE_GRACE_FIELDS` are removed (the window had been 0).
 
 ### 4.8 What "done" looks like per step
 
