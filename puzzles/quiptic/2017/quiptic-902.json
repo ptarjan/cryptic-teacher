@@ -1077,45 +1077,49 @@
      "indicators": [
       {
        "text": "in",
-       "note": "in places the preceding pieces inside the following word"
+       "at": 20,
+       "note": "in means inside, so one piece is put within another"
       }
      ],
      "parts": [
       {
        "words": "lower part",
+       "at": 23,
        "gives": "BASE",
-       "note": "the base is the bottom part"
+       "note": "the base is the lower part of something"
       },
       {
        "op": "reversal",
        "indicators": [
         {
          "text": "up",
-         "note": "in a down entry, up means read from bottom to top"
+         "at": 17,
+         "note": "up in a down clue means read from bottom to top, so the letters go backwards"
         }
        ],
        "parts": [
         {
-         "op": "container",
+         "op": "charade",
          "parts": [
-          {
-           "words": "lit",
-           "note": "taken as written"
-          },
           {
            "op": "last",
            "indicators": [
             {
              "text": "Foot of",
-             "note": "the foot of a word in a down entry is its bottom, final letter"
+             "at": 0,
+             "note": "the foot of a word is its last letter"
             }
            ],
            "parts": [
             {
              "words": "wall",
-             "note": "final letter"
+             "at": 8
             }
            ]
+          },
+          {
+           "words": "lit",
+           "at": 13
           }
          ]
         }
@@ -1124,14 +1128,13 @@
      ]
     },
     "explanation": {
-     "surface": "A lamp at the base of a wall lights the dungeon of an old Parisian jail.",
-     "walkthrough": "The reversed word comes before the final letter of the wall, together going inside the base.",
-     "definitionFit": "The Bastille was the Paris fortress-jail stormed in 1789 at the start of the French Revolution."
+     "surface": "Lights at the bottom of a wall shine on the old prison in Paris.",
+     "walkthrough": "'up' reverses L + LIT to give TILL, which goes 'in' BASE.",
+     "definitionFit": "The Bastille was the Paris fortress-prison stormed in 1789."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false,
-     "misdirectedWord": "lit"
+     "answerInScene": false,
+     "aptDefinition": false
     }
    }
   },

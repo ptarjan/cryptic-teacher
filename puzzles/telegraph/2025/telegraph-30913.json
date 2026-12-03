@@ -1409,17 +1409,30 @@
      }
     ],
     "wordplay": {
-     "words": "two hospital departments",
-     "gives": "ENTER",
-     "note": "ENT is ear, nose and throat; ER is the emergency room"
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two hospital departments",
+       "at": 12,
+       "gives": "ENT",
+       "note": "ENT is the ear, nose and throat department"
+      },
+      {
+       "words": "two hospital departments",
+       "at": 12,
+       "gives": "ER",
+       "note": "ER is the emergency room"
+      }
+     ]
     },
     "explanation": {
-     "surface": "Someone visits two wards of a hospital.",
+     "surface": "Stepping into a pair of wards at a hospital.",
      "definitionFit": "To set foot in a place is to go into it."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "departments"
     }
    }
   },

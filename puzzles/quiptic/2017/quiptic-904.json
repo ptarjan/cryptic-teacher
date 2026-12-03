@@ -912,45 +912,55 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "container",
      "indicators": [
       {
-       "text": "turned up",
-       "note": "in a down clue, turned up means read from bottom to top"
+       "text": "in",
+       "at": 41,
+       "note": "in means inside, so one piece is put within another"
       }
      ],
      "parts": [
       {
-       "op": "container",
+       "op": "anagram",
        "indicators": [
         {
          "text": "around",
-         "note": "around means surrounding, so the first word's letters enclose the rest"
+         "at": 5,
+         "note": "around means here and there, in no fixed order, so the letters are rearranged"
         }
        ],
        "parts": [
         {
-         "op": "anagram",
-         "parts": [
-          {
-           "words": "Cast",
-           "note": "taken as written, with its last two letters to be reordered"
-          }
-         ]
-        },
+         "words": "Cast",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 31,
+         "note": "turned up in a down clue means read from bottom to top, so the letters go backwards"
+        }
+       ],
+       "parts": [
         {
          "words": "a measure of gold",
+         "at": 13,
          "gives": "CARAT",
-         "note": "a carat is the unit of purity for gold"
+         "note": "a carat is a measure of the purity of gold"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Someone casts a fishing line around a gold-flecked torrent.",
-     "walkthrough": "The parse is loose: the outer letters needed are CA...TS, so the setter's 'Cast' must be read as its own letters rearranged, a shuffle no word signals.",
-     "definitionFit": "Cataracts are large, steep waterfalls or cascades, so the plural matches waterfalls."
+     "surface": "A spinner throws a line while weighing gold at a river.",
+     "walkthrough": "'Cast around' is read as an anagram, and 'turned up' fits because this is a down light read from the bottom.",
+     "definitionFit": "Cataracts are large steep waterfalls."
     },
     "features": {
      "answerInScene": false,

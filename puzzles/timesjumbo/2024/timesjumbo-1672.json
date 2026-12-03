@@ -2734,57 +2734,52 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "taking",
-       "note": "the word takes away the next part"
-      }
-     ],
      "parts": [
-      {
-       "words": "feral",
-       "gives": "FL",
-       "note": "FERAL with ERA taken out"
-      },
       {
        "op": "deletion",
        "indicators": [
         {
+         "text": "taking",
+         "at": 34,
+         "note": "taking with out means removing, so the named letters are lifted from the word"
+        },
+        {
          "text": "out",
-         "note": "the removed letters are taken out"
+         "at": 46,
+         "note": "out with taking means removing, so the named letters are lifted from the word"
         }
        ],
        "parts": [
         {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "time",
-           "gives": "ERA",
-           "note": "an era is a period of time"
-          },
-          {
-           "words": "cat",
-           "gives": "OUNCE",
-           "note": "the ounce is another name for the snow leopard"
-          }
-         ]
+         "words": "feral",
+         "at": 24,
+         "gives": "FERAL",
+         "note": "taken as written before trimming"
         },
         {
-         "gives": "ERA"
+         "words": "time",
+         "at": 41,
+         "gives": "ERA",
+         "note": "an era is a period of time"
         }
        ]
+      },
+      {
+       "words": "cat",
+       "at": 30,
+       "gives": "OUNCE",
+       "note": "an ounce is the snow leopard, a big cat"
       }
      ]
     },
     "explanation": {
-     "surface": "An angry wild cat takes some time out.",
-     "walkthrough": "'Feral cat' reads as one animal, but the deletion works on 'feral' alone. OUNCE, the snow leopard, is a crossword favourite.",
-     "definitionFit": "To flounce is to storm off with exaggerated movements, showing annoyance."
+     "surface": "A wild cat, irritated, pauses for a while.",
+     "walkthrough": "The definition needs its 'that's annoyed': a flounce is a movement made in a temper, and 'taking' and 'out' split round the word they act on.",
+     "definitionFit": "A flounce is a sudden exaggerated movement, like storming out, made in anger."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
+     "answerInScene": false,
+     "aptDefinition": false,
      "misdirectedWord": "feral"
     }
    }
@@ -3252,75 +3247,63 @@
      }
     ],
     "wordplay": {
-     "op": "container",
+     "op": "deletion",
      "indicators": [
       {
-       "text": "found in",
-       "at": 17,
-       "note": "found in tells us these pieces sit inside the shortened car"
+       "text": "with never an end",
+       "at": 30,
+       "note": "never having an end means each word loses its last letter"
       }
      ],
      "parts": [
       {
-       "op": "deletion",
+       "op": "container",
        "indicators": [
         {
-         "text": "with never an end",
-         "at": 30,
-         "note": "never an end means each of the words road, Tim and car loses its last letter"
+         "text": "found in",
+         "at": 17,
+         "note": "found in means located inside, so one piece sits within another"
         }
        ],
        "parts": [
         {
          "words": "car",
          "at": 26,
-         "gives": "CAR"
+         "gives": "CAR",
+         "note": "taken as written before trimming"
         },
         {
-         "gives": "R"
+         "op": "charade",
+         "parts": [
+          {
+           "words": "road",
+           "at": 8,
+           "gives": "ROAD",
+           "note": "taken as written before trimming"
+          },
+          {
+           "words": "Tim",
+           "at": 13,
+           "gives": "TIM",
+           "note": "taken as written before trimming"
+          }
+         ]
         }
        ]
       },
       {
-       "op": "charade",
-       "parts": [
-        {
-         "op": "deletion",
-         "parts": [
-          {
-           "words": "road",
-           "at": 8
-          },
-          {
-           "gives": "D"
-          }
-         ]
-        },
-        {
-         "op": "deletion",
-         "parts": [
-          {
-           "words": "Tim",
-           "at": 13
-          },
-          {
-           "gives": "M"
-          }
-         ]
-        }
-       ]
+       "gives": "DMR"
       }
      ]
     },
     "explanation": {
-     "surface": "Tim, on a country road, is in a car that keeps on going.",
-     "walkthrough": "The one phrase 'with never an end' acts on all three words, road, Tim and car, each losing its last letter.",
-     "definitionFit": "Croatia is a nation on the Adriatic coast of the Balkans."
+     "surface": "Tim, on the road, is in a car that keeps going on and on.",
+     "walkthrough": "One indicator, 'with never an end', trims all three words at once, so the deletion acts after the insertion.",
+     "definitionFit": "Croatia is a country in the Balkans on the Adriatic coast."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false,
-     "misdirectedWord": "Country"
+     "aptDefinition": false
     }
    }
   },

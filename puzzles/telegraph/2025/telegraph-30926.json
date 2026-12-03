@@ -46,30 +46,39 @@
      "parts": [
       {
        "words": "U-boat",
+       "at": 0,
        "gives": "SUB",
-       "note": "a U-boat is a submarine, a sub"
+       "note": "a U-boat is a submarine, sub for short"
       },
       {
        "op": "container",
        "indicators": [
         {
          "text": "boarded by",
-         "note": "something boarded by passengers has them climbing inside it"
+         "at": 18,
+         "note": "something boarded by another has that other climb inside it, so one piece goes within another"
         }
        ],
        "parts": [
         {
          "words": "plane",
+         "at": 12,
          "gives": "JET",
          "note": "a jet is a plane"
         },
         {
          "op": "first",
+         "indicators": [
+          {
+           "text": "principal",
+           "at": 37,
+           "note": "principal means first or chief, so the opening letter is taken"
+          }
+         ],
          "parts": [
           {
-           "words": "China's principal",
-           "gives": "CHINAPRINCIPAL",
-           "note": "the principal, leading letter of China"
+           "words": "China's",
+           "at": 29
           }
          ]
         }
@@ -78,8 +87,8 @@
      ]
     },
     "explanation": {
-     "surface": "A wartime passenger hops from submarine to aircraft, where a Chinese dignitary joins the flight.",
-     "definitionFit": "A subject is a member of a state owing allegiance to it, which is what a citizen is."
+     "surface": "A submarine and then an aircraft taken over by the Chinese leader.",
+     "definitionFit": "A subject is a member of a state owing allegiance to a monarch, a citizen."
     },
     "features": {
      "answerInScene": false,

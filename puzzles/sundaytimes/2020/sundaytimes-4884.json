@@ -1032,44 +1032,52 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "twice",
+       "at": 35,
+       "note": "twice means two times, so the whole piece is written out two times running"
+      }
+     ],
      "parts": [
       {
-       "op": "anagram",
-       "indicators": [
-        {
-         "text": "adjusted",
-         "note": "adjusted means altered, so the letters of the short word are moved about"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "words": "for uniform",
-         "gives": "FORU",
-         "note": "for is taken as written; U is Uniform in the NATO phonetic alphabet"
-        }
-       ]
-      },
-      {
-       "op": "anagram",
-       "parts": [
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "adjusted",
+           "at": 14,
+           "note": "adjusted means altered, so these letters are rearranged"
+          }
+         ],
+         "parts": [
+          {
+           "words": "for",
+           "at": 23
+          }
+         ]
+        },
         {
-         "words": "twice",
-         "gives": "FORU",
-         "note": "twice means the same pair is written a second time"
+         "words": "uniform",
+         "at": 27,
+         "gives": "U",
+         "note": "Uniform is U in the NATO phonetic alphabet"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Decoration on a uniform has been altered, and done twice over.",
-     "definitionFit": "Frou-frou is fussy frilly decoration, especially on dresses, so it is showy trimming."
+     "surface": "Fancy trimming altered on a uniform worn two times.",
+     "walkthrough": "'adjusted' turns FOR into FRO, U is added, and 'twice' repeats FROU.",
+     "definitionFit": "Frou-frou means fussy decoration on clothes, frills and flounces."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false,
-     "misdirectedWord": "uniform"
+     "answerInScene": false,
+     "aptDefinition": false
     }
    }
   },
