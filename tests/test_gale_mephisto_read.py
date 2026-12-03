@@ -635,12 +635,12 @@ check("a number past the column's last has no GAP_CLUE strip", [], gm.gap_crops(
 # GAP_EDGE: the strip below the column's last numbered line, and the one above its first
 _edge = gm.gap_crops(_blk, 9, _fake, _gj)
 check("a number past the column's last is cropped from the last line to the block's bottom", [300 - (260 - 6)], [c.height for c in _edge])
-_ws_low = [(20, 120 + 60 * _i, 36, 136 + 60 * _i, str(_n)) for _i, _n in enumerate((5, 6, 7))]
+_ws_low = [w for _i, _n in enumerate((5, 6, 7)) for w in ((20, 120 + 60 * _i, 36, 136 + 60 * _i, str(_n)), (44, 120 + 60 * _i, 120, 136 + 60 * _i, "Words here"))]
 _fake_low = type("G", (), {"figures": staticmethod(lambda w: w), "page_words": staticmethod(lambda im, k: _ws_low)})
 _top = gm.gap_crops(_blk, 2, _fake_low, _gj)
 check("a number below the column's first is cropped from the block's top to that line", [120 - 2], [c.height for c in _top])
 check("a number below the first has no GAP_CLUE strip", [], gm.gap_crops(_blk, 2, _fake_low, _gj, edges_too=False))
-_ws_near = [(20, y, 36, y + 16, str(n)) for y, n in ((20, 1), (58, 4), (200, 9))]
+_ws_near = [w for y, n in ((20, 1), (58, 4), (200, 9)) for w in ((20, y, 36, y + 16, str(n)), (44, y, 120, y + 16, "Words here"))]
 _fake_near = type("G", (), {"figures": staticmethod(lambda w: w), "page_words": staticmethod(lambda im, k: _ws_near)})
 check("two lines a hair under two lines apart bound a lost clue only with GAP_SLACK", [0, 1], [len(gm.gap_crops(_blk, 2, _fake_near, _gj, edges_too=False)), len(gm.gap_crops(_blk, 2, _fake_near, _gj))])
 check("every gap-edge name is a page the stamp rereads", True, len(gm.gap_edge_names()) == len(json.loads(gm.GAP_EDGE_FILE.read_text())))
@@ -659,7 +659,7 @@ check("a whole page is not due", False, gm.printed_due({**_pf, "whole": True}))
 _wn = sorted(gm.window_names())
 _wr = {"file": _wn[0] if _wn else "x", "version": gm.VERSION, "whole": False, "lights": 36, "clues": 7, "blank": ["1-across"] * 4,
        "columnFix": gm.COLUMN_FIX, "vlmColumns": 2, "stripFix": gm.STRIP_FIX, "numberless": gm.NUMBERLESS, "keepBest": gm.KEEP_BEST,
-       "renumber": gm.RENUMBER, "renumberGap": gm.RENUMBER_GAP}
+       "renumber": gm.RENUMBER, "renumberGap": gm.RENUMBER_GAP, "gapEdge": gm.GAP_EDGE}
 check("every window name is a page the stamp rereads", True, len(_wn) == len(json.loads(gm.WINDOW_FILE.read_text())) and bool(_wn))
 check("a named page read before WINDOW is due", True, bool(_wn) and not gm.read_done(_wr))
 check("a named page stamped windowFix is done", True, bool(_wn) and bool(gm.read_done({**_wr, "windowFix": gm.WINDOW})))
