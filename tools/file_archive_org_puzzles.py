@@ -32763,12 +32763,21 @@ def fix_reason(row):
     whole-corpus rank."""
     # A fix registered in tools/reasons/ (fix_reasons.py): the newest fixes, asked first.
     global _SPECIFIC_ASKED
-    _SPECIFIC_ASKED = [row, None, False]  # the registry's blanket reasons each ask specific_fix_reason of this row
     try:
-        registered = fix_reasons.due(row)
-        if registered:
-            return registered
-        return specific_fix_reason(row)
+        # A row whose last read is answers-only shows a fix reason none of the page's windows, readers or flags (its verdicts
+        # are the answers-only read's): it is asked again as of its last full read (full_row: "fullRead", carried by the
+        # row), after the row's own reasons (the answers-only ones need its own verdicts).
+        for asked in (row, edition_commit.full_row(row)):
+            _SPECIFIC_ASKED = [asked, None, False]  # the registry's blanket reasons each ask specific_fix_reason of this row
+            registered = fix_reasons.due(asked)
+            if registered:
+                return registered
+            why = specific_fix_reason(asked)
+            if why:
+                return why
+            if asked is row and edition_commit.full_row(row) is row:
+                break
+        return None
     finally:
         _SPECIFIC_ASKED = None
 
@@ -35802,6 +35811,7 @@ def _run(cache, write, ledger, out, puzzles, limit, source, paper, deadline, wor
             "puzzles": puzzles and str(puzzles), "source": str(source), "crops": str(CROPS), "found": found,
             "filesHash": fh, "solutionsSeen": sol_seen, "scanKey": scan_key(paper_of(d)), "solutionKey": solution_key(),
             "vlmVersion": vlm.version(), "solOnly": known[rels[d]].get("solOnly"),
+            "fullRead": None if d.name in _KEEP_VLM["names"] else edition_commit.full_read_of(known[rels[d]]),
             "reprints": read_with}
     fresh, read_now = 0, set()
     if unit is not None and unit.get("shed") and queue:
@@ -35854,7 +35864,10 @@ def _run(cache, write, ledger, out, puzzles, limit, source, paper, deadline, wor
             # mended no longer makes the edition due.
             h = inputs_of(fh, found, filing_series(paper), read_with)
             known[rel] = edition_commit.row(rel, h, found, fh, scan_key(paper_of(d)), sol_seen, verdicts, vlm_ok and seen_by,
-                                            solution_key(), known[rel].get("solOnly"))
+                                            solution_key(), known[rel].get("solOnly"),
+                                            # A fix reread (_KEEP_VLM) that again kept the held clues carries nothing: it was the
+                                            # page's chance, or the reason would stay due on the old full read for ever.
+                                            None if d.name in _KEEP_VLM["names"] else edition_commit.full_read_of(known[rel]))
             changed.add(rel)
             read_now.add(rel)
             flush()

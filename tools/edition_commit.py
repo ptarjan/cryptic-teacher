@@ -17,6 +17,7 @@ prepared, or a run holding the ledger.
 
 file_archive_org_puzzles imports the parts both paths share from here.
 """
+import functools
 import json
 import os
 import signal
@@ -162,8 +163,69 @@ def inputs(files_hash, reprints, series, numbers):
     return f"{files_hash}+{extra}" if extra else files_hash
 
 
+#: Verdict fields a fix reason's due() looks at, carried by an answers-only row from the full read before it ("fullRead"):
+#: every scalar field of a verdict (windows, readers, looseLaid, cut flags, ids, leaf, number), a nested one only when small.
+CARRY_MAX = 400
+
+
+def answers_only_row(row):
+    """Whether every verdict of ledger `row` kept the held clues unread: an answers-only read ("answersOnly"), or a full
+    reading merged into the held file whole ("heldWhole": its clues stand). Its verdicts show a fix reason nothing."""
+    vs = (row or {}).get("verdicts") or ()
+    return bool(vs) and all(isinstance(v, dict) and (v.get("answersOnly") or v.get("heldWhole")) for v in vs)
+
+
+def carried(verdict):
+    """`verdict` as an answers-only row carries it: its scalar fields, and its nested ones that serialise short."""
+    out = {}
+    for k, v in verdict.items():
+        if v is None or isinstance(v, (str, int, float, bool)) or len(json.dumps(v, default=str)) <= CARRY_MAX:
+            out[k] = v
+    return out
+
+
+def full_read_of(prev):
+    """The "fullRead" record ({"readAt", "verdicts"}) a row written after ledger row `prev` carries: `prev`'s own when it
+    was a full read (some verdict not answers-only), else the one `prev` itself carried (None: none known). A fix
+    reason asked of a row whose last read is answers-only sees nothing of the page's windows or readers, so
+    fa.fix_reason asks full_row(row) too."""
+    if not prev:
+        return None
+    if answers_only_row(prev) or not prev.get("verdicts"):
+        return prev.get("fullRead")
+    return {"readAt": prev.get("readAt"), "verdicts": [carried(v) for v in prev["verdicts"] if isinstance(v, dict)]}
+
+
+def full_row(row):
+    """`row` as of its last full read: when its last read is answers-only and carries a "fullRead" (or its edition is in
+    data/full_read_carried.json: rows written before the carry), a copy with that read's "readAt" and verdicts
+    ("answersOnlyAt": the real readAt); else `row` itself. Only the row and one small file read once: due() safe."""
+    if not answers_only_row(row):
+        return row
+    fr = row.get("fullRead")
+    if not fr:
+        # A row written before the carry: the file's record stands only for the very row it was replayed from ("rowAt"), so
+        # a later read (a fix reread that again kept the held clues) is not read as the old full read for ever.
+        fr = _carried_file().get(str(row.get("edition") or ""))
+        if fr and fr.get("rowAt") != row.get("readAt"):
+            fr = None
+    if not fr or not fr.get("verdicts"):
+        return row
+    return {**row, "readAt": fr.get("readAt"), "verdicts": fr["verdicts"], "answersOnlyAt": row.get("readAt")}
+
+
+@functools.lru_cache(maxsize=None)
+def _carried_file():
+    """{edition: fullRead record} of tools/data/full_read_carried.json: answers-only-last rows written before rows carried
+    "fullRead" (a ledger replay's, for the edge-cut reason's editions: ledger backfill over CIFS is refused)."""
+    try:
+        return json.loads((Path(__file__).parent / "data" / "full_read_carried.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
 def row(rel, inputs_key, found, files_hash, scan_key, sol_seen, verdicts, vlm=None, solution_key=None,
-        sol_only=None):
+        sol_only=None, full_read=None):
     """An edition's ledger row after a read; `vlm` the VLM version it was
     read with, `solution_key` its solution reader's code (solution_key()),
     `sol_only` the row's solutions_only read ("solOnly") before it, kept: a
@@ -176,6 +238,8 @@ def row(rel, inputs_key, found, files_hash, scan_key, sol_seen, verdicts, vlm=No
            "readAt": scan_queue.now()}
     if sol_only:
         out["solOnly"] = sol_only
+    if full_read and answers_only_row(out):
+        out["fullRead"] = full_read  # the last full read's readAt and verdicts (fa.fix_reason asks full_row too)
     if vlm:
         out["vlm"] = vlm
     else:
@@ -305,7 +369,8 @@ def main(spec):
             key = inputs(ctx["filesHash"], ctx["reprints"], series, [p["number"] for p in found["puzzles"]])
             seen_by = ctx["vlmVersion"] if vlm_up and got["vlm"] else None
             scan_queue.append(ledger, [row(rel, key, found, ctx["filesHash"], ctx["scanKey"], ctx["solutionsSeen"],
-                                           verdicts, seen_by, ctx.get("solutionKey"), ctx.get("solOnly"))])
+                                           verdicts, seen_by, ctx.get("solutionKey"), ctx.get("solOnly"),
+                                           ctx.get("fullRead"))])
         finally:
             signal.pthread_sigmask(signal.SIG_UNBLOCK, {signal.SIGTERM})
         progress(read_line(rel, verdicts))

@@ -207,4 +207,28 @@ check("kept: made afresh without a key", (2, 3), (ocr_remote.kept("t", lambda: N
 keys = iter(["k2", "k3"])
 ocr_remote.kept("t", lambda: next(keys), compute)
 check("kept: nothing kept when the key moved meanwhile", False, (ocr_remote.KEPT / "t-k2.json").exists())
+# full_row: an answers-only (or held-whole) last row is asked as of its last full read, carried by the row.
+full = {"edition": "E/1", "readAt": "2026-11-11T09:48:26+00:00",
+        "verdicts": [{"number": 7, "leaf": 0, "complete": False, "readings": ["ch", "en5"], "answered": {"1-down": "X" * 900}}]}
+carry = ec.full_read_of(full)
+check("full_read_of: a full row's readAt", "2026-11-11T09:48:26+00:00", carry["readAt"])
+check("full_read_of: keeps scalar fields, drops big nested", (7, False, False),
+      (carry["verdicts"][0]["number"], carry["verdicts"][0]["complete"], "answered" in carry["verdicts"][0]))
+held = ec.row("E/1", "k", {}, "f", "s", [], [{"number": 7, "answersOnly": True}], None, None, None, carry)
+check("row: an answers-only row carries fullRead", carry, held.get("fullRead"))
+check("row: a full row carries none", False, "fullRead" in ec.row("E/1", "k", {}, "f", "s", [], [{"number": 7}], None, None, None, carry))
+check("full_read_of: an answers-only prev passes its carry on", carry, ec.full_read_of(held))
+check("full_row: readAt and verdicts of the full read", ("2026-11-11T09:48:26+00:00", False),
+      (ec.full_row(held)["readAt"], ec.full_row(held)["verdicts"][0]["complete"]))
+check("full_row: a full row is itself", full, ec.full_row(full))
+whole = {**held, "verdicts": [{"number": 7, "heldWhole": True}]}
+check("full_row: a held-whole row too", "2026-11-11T09:48:26+00:00", ec.full_row(whole)["readAt"])
+bare = {"edition": "E/none", "readAt": "2026-12-02T20:55:45+00:00", "verdicts": [{"number": 7, "answersOnly": True}]}
+check("full_row: no carry, no file entry: itself", bare, ec.full_row(bare))
+ec._carried_file.cache_clear()
+ec._carried_file = lambda: {"E/none": {"readAt": "2026-11-11T00:00:00+00:00", "rowAt": bare["readAt"],
+                                                   "verdicts": [{"number": 7}]}}
+check("full_row: the file's record stands for its own row", "2026-11-11T00:00:00+00:00", ec.full_row(bare)["readAt"])
+check("full_row: not for a later row", "2026-12-05T00:00:00+00:00",
+      ec.full_row({**bare, "readAt": "2026-12-05T00:00:00+00:00"})["readAt"])
 sys.exit(1 if fails else 0)

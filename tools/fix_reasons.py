@@ -73,7 +73,9 @@ def ranks():
 
 
 def due(row):
-    """The text of the first registered reason whose `due(row)` holds, or None."""
+    """The text of the first registered reason whose `due(row)` holds, or None. Of the row as given: a row whose last
+    read kept the held clues (answers-only, held-whole) is also asked as of its last full read by
+    file_archive_org_puzzles.fix_reason (edition_commit.full_row), which calls this twice."""
     for r in registered().values():
         if r.due is not None and r.due(row):
             return r.text
