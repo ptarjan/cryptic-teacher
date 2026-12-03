@@ -575,7 +575,9 @@ def check_shape(puzzle, today, flags):
         # verdict. An unmarked blank clue is still a defect and still reported.
         clue = e["clue"].get("text", "")
         missing = e["clue"].get("missing", False)
-        if "$" in (e["clue"].get("text") or "") and not re.search(r"(?i)redact", puzzle.get("preamble") or ""):
+        # Only a Genius puzzle redacts words; elsewhere a `$` is a dollar sign, and "$1,000" is money.
+        if (str(pid).startswith("genius-") and "$" in re.sub(r"\$\d[\d,.]*", "", e["clue"].get("text") or "")
+                and not re.search(r"(?i)redact", puzzle.get("preamble") or "")):
             # A redacted word is a run of "$" (genius_puzzles.REDACTION): only a puzzle that says it redacts has one.
             flags.append(("SHAPE", pid, f"{eid}: clue text carries redaction marks, but the preamble does not say "
                                        f"the clues are redacted"))
