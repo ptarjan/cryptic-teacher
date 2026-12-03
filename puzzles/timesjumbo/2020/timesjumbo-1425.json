@@ -2219,7 +2219,7 @@
    "annotation": {
     "definitions": [
      {
-      "text": "what took her abroad?",
+      "text": "what took her abroad",
       "at": 39
      }
     ],
@@ -2228,52 +2228,64 @@
      "indicators": [
       {
        "text": "holds",
-       "note": "the broadcast and queen together hold the nothing word between them"
+       "at": 19,
+       "note": "to hold something is to have it inside, so one piece goes within the others"
       }
      ],
      "parts": [
       {
-       "words": "Broadcast",
-       "gives": "AIR",
-       "note": "to air a programme is to broadcast it"
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "by",
+         "at": 10,
+         "note": "by means next to, so the pieces stand side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Broadcast",
+         "at": 0,
+         "gives": "AIR",
+         "note": "to broadcast a programme is to air it"
+        },
+        {
+         "words": "queen",
+         "at": 13,
+         "gives": "ER",
+         "note": "ER stands for Elizabeth Regina, the late British queen"
+        }
+       ]
       },
       {
        "op": "reversal",
        "indicators": [
         {
          "text": "about",
-         "note": "turned about means facing the other way, so the nothing word is read backwards"
+         "at": 33,
+         "note": "about can mean turned round, so the letters run backwards"
         }
        ],
        "parts": [
         {
-         "op": "container",
-         "parts": [
-          {
-           "words": "queen",
-           "gives": "ER",
-           "note": "ER stands for Elizabeth Regina"
-          },
-          {
-           "words": "nothing",
-           "gives": "NIL",
-           "note": "nil means nothing"
-          }
-         ]
+         "words": "nothing",
+         "at": 25,
+         "gives": "NIL",
+         "note": "nothing is nil, as in a football score"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A broadcast reports that the Queen insists on nothing about how she travels abroad.",
-     "walkthrough": "The definition is cryptic: the 'her' is the queen of the surface, and the jet is what flew her overseas.",
-     "definitionFit": "A passenger jet is the obvious vehicle for a monarch's foreign tours."
+     "surface": "A monarch's televised speech says nothing of the transport used for a foreign trip.",
+     "walkthrough": "'About' seems to mean 'concerning', but it is a reversal signal. The queen is the late Elizabeth II, whose initials stood for Elizabeth Regina.",
+     "definitionFit": "A passenger plane is the kind of transport that carries a traveller overseas."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": true,
-     "misdirectedWord": "Broadcast"
+     "aptDefinition": false,
+     "misdirectedWord": "about"
     }
    }
   },

@@ -3164,44 +3164,64 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "unchecked": true,
-     "gives": "BACONLETTUCEANDTOMATO",
+     "op": "substitution",
      "indicators": [
       {
-       "text": "not",
-       "note": "not means without, so a letter is taken out"
-      },
-      {
-       "text": "at first",
-       "note": "only the opening letter of the word before is removed"
+       "text": "if expanded",
+       "at": 32,
+       "note": "to expand an abbreviation is to write out in full what its letters stand for"
       }
      ],
      "parts": [
       {
-       "words": "belt",
-       "note": "taken as written"
-      },
-      {
-       "op": "first",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 14,
+         "note": "not says that something is absent, so a letter is taken away"
+        }
+       ],
        "parts": [
         {
-         "words": "easy",
-         "note": "its first letter"
+         "words": "belt",
+         "at": 8
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "at first",
+           "at": 23,
+           "note": "at first points to the opening letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "easy",
+           "at": 18
+          }
+         ]
         }
        ]
+      },
+      {
+       "gives": "BLT"
+      },
+      {
+       "gives": "BACONLETTUCEANDTOMATO"
       }
      ]
     },
     "explanation": {
-     "surface": "A tight belt, not easy to fasten at first after a big meal has expanded you.",
-     "walkthrough": "Removing E from belt leaves BLT, the sandwich abbreviation; 'if expanded' asks for its full form.",
-     "definitionFit": "A BLT is a classic sandwich filling, its three initials standing for bacon, lettuce and tomato."
+     "surface": "A belt is getting tight, and will be hard to fasten at first if the waist grows.",
+     "walkthrough": "'Not' removes the E that 'at first' picks from 'easy', leaving BLT. 'If expanded' then writes that sandwich abbreviation out in full.",
+     "definitionFit": "These three ingredients together are a classic thing to put in a sandwich."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "expanded"
+     "misdirectedWord": "Filling"
     }
    }
   },
