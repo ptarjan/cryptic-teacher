@@ -1278,6 +1278,8 @@
       const pieces = blocks.map((b) => {
         let s = "<li>";
         if (b.clueFragment) s += `“${escClue(b.clueFragment)}”`;
+        // A block on a redacted word: its `gives` is the word the black block hides.
+        if (/^\$+$/.test(b.clueFragment || "") && b.gives) s += ` <span class="muted">the redacted word</span> <strong>${esc(b.gives)}</strong>`;
         // A homophone's whole mechanism is the word you say aloud: “Cockney mob”
         // → OARED needs HORDE and the dropped aitch shown. So the sounded form
         // gets its own arrow, ahead of the letters it turns into, and the

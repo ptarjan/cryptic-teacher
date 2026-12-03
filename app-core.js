@@ -45,7 +45,9 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // Words of a clue, as shown: stored straight, curled for the page (quotes.js).
-  const escClue = (s) => esc(CTQuotes.curl(s));
+  // A redacted word is a run of "$", one a letter (tools/genius_puzzles.py REDACTION): drawn as the black block.
+  const escClue = (s) => esc(CTQuotes.curl(s)).replace(/\$+/g,
+    (run) => `<span class="redacted" role="img" aria-label="redacted word, ${run.length} letters">${run}</span>`);
   const letterOf = (s) => (s || "").toUpperCase().replace(/[^A-Z]/g, "");
   // What a square of the open puzzle takes: A-Z; 0-9 only in a numerical puzzle
   // (`numeric: true`, Listener No 111: every light is a number); both where the

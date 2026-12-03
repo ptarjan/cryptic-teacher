@@ -2366,10 +2366,86 @@ def restore_from_post(pdf, post):
     return restored
 
 
+#: A clue's closing count as the paper prints it: "(8)", "(10, 1 word)", "(12, 2 words )".
+COUNT_TAIL = re.compile(r"\s*\(\s*\d+(?:\s*[,\-]\s*\d+)*(?:\s*,?\s*\d*\s*words?)?\s*\)\s*$")
+#: How a redacted word is printed in the clue text: a run of this mark, one per letter, as fifteensquared
+#: draws the black block (tools/puzzle_integrity.check_redaction_marks reads the same one).
+REDACTION = "$"
+
+
+def post_clue_pieces(post, number):
+    """[(is_mark, text)] of the clue the post prints for light `number` (its line "N", the answer's line, then the
+    clue's fragments to the count), the redacted blocks as marks; [] when no such entry is found."""
+    text = html.unescape(re.sub(r"<[^>]+>", "\n", post["content"]["rendered"])).replace("\xa0", " ")
+    lines = [ln for ln in text.split("\n") if ln.strip()]
+    for i, line in enumerate(lines):
+        if line.strip() != str(number):
+            continue
+        pieces, seen = [], ""
+        for raw in lines[i + 2:i + 40]:     # i + 1 is the answer's line
+            if re.fullmatch(r"\s*\$+\s*", raw):
+                pieces.append((True, raw.strip()))
+                seen += REDACTION
+            else:
+                pieces.append((False, raw))
+                seen += raw
+            if COUNT_TAIL.search(seen):
+                return pieces
+        return []
+    return []
+
+
+def marked_clue(pieces, pdf_clue):
+    """The clue text with its redacted words as marks, off the post's `pieces`, or None unless the words the post
+    prints are, letter for letter, the words the PDF prints (the PDF leaves a gap where a block is)."""
+    tail = COUNT_TAIL.search(pdf_clue)
+    body_pdf = pdf_clue[:tail.start()] if tail else pdf_clue
+    out = ""
+    for k, (is_mark, s) in enumerate(pieces):
+        if is_mark:
+            before = pieces[k - 1][1] if k else ""
+            after = pieces[k + 1][1] if k + 1 < len(pieces) else ""
+            glued = (len(s) == 1 and before[-1:].isalpha() and after[:1].isalpha())
+            out = out.rstrip(" ") if glued else out
+            out += s + ("" if glued else " ")
+        else:
+            out += (" " if out and not out.endswith((" ", REDACTION)) and not s.startswith((" ", ",", ";", ":", ".", "?", ")", "!", "’")) else "") + s
+    out = re.sub(r"\s+", " ", out).strip()
+    out = COUNT_TAIL.sub("", out).rstrip()
+    out = re.sub(r"\s+([,;:.?!)])", r"\1", out)
+    if REDACTION not in out:
+        return None
+    letters = lambda t: re.sub(r"[^A-Za-z]", "", t.replace(REDACTION, "")).lower()
+    if not letters(out) or letters(out) != letters(body_pdf):
+        return None
+    return out + (" " + tail.group().strip() if tail else "")
+
+
+def restore_redactions(pdf, post):
+    """Keep the black blocks of a puzzle whose preamble redacts clue words (Genius 265's D-notice): the PDF leaves
+    a gap there and its text loses them, fifteensquared draws each as a run of marks, one per letter. A clue is
+    changed only where the post's words match the PDF's letter for letter; a clue with no words left is not
+    touched (the whole-clue blank is clue.redacted). Returns the light numbers changed."""
+    if not post or not re.search(r"(?i)redact", pdf.get("preamble") or ""):
+        return []
+    changed = []
+    for c in pdf.get("clues") or []:
+        n = c["lights"][0][0]
+        pieces = post_clue_pieces(post, n)
+        if not pieces or not any(m for m, _ in pieces):
+            continue
+        new = marked_clue(pieces, c["clue"])
+        if new and new != c["clue"]:
+            c["clue"] = new
+            changed.append(n)
+    return changed
+
+
 def read_puzzle(n, post):
     """read_pdf or read_article of puzzle n, with restore_from_post's clues."""
     pdf = read_pdf(pdf_path(n), post) if have_file("pdf", n) else read_article(n)
     restore_from_post(pdf, post)
+    restore_redactions(pdf, post)
     return pdf
 
 

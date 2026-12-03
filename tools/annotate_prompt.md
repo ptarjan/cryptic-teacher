@@ -201,6 +201,13 @@ or `any`) naming the group the preamble finds the wordplay in.
 Letters the puzzle's preamble supplies are a bare piece with no clue words: `[can]LOO + E`.
 A puzzle's `themeClue` names the clue that states its theme; treat it as a preamble.
 
+A redacted word of a clue is printed as a run of `$`, one mark a letter (Genius 265's D-notice: "Gross, $$$$ $$ $$$
+live bird"). The words under it are not in any copy; fifteensquared's write-up says what it can. Quote the run
+whole as the clue words and give the word it hides as the letters, `[$$$$$$$]EXEMPLI`, then apply the op the
+wordplay needs (an initial, a letter dropped) as for any word. The word has exactly as many letters as the run has
+marks (the validator counts them). Give the blog's word where it names one, else the likeliest the answer's
+letters need; the hint reads "the redacted word X". Do not quote part of a run, or a run with other words.
+
 When the preamble hides a letter per clue that spells a phrase, give each such clue
 `"hiddenLetter": {"kind": "extra", "letter": "L"}`. Kinds: `extra` (the wordplay gives it
 beyond the answer: write that step `del(<the part>, L)` with no indicator), `omitted`

@@ -462,6 +462,49 @@ def wordplay_only_left(left):
     return [w for w in left if re.search(r"\w", w) and w.lower() not in WORDPLAY_ONLY_JOINERS]
 
 
+REDACTION_RUN = re.compile(r"\$+")
+
+
+def redacted_leaves(ann):
+    """Every block's `clueFragment` and every wordplay leaf's `words` of `ann` that holds a redaction mark,
+    as (where, text, gives)."""
+    out = [("block", b.get("clueFragment"), b.get("gives")) for b in ann.get("blocks") or []
+           if "$" in (b.get("clueFragment") or "")]
+
+    def walk(node):
+        if isinstance(node, dict):
+            if "$" in (node.get("words") or ""):
+                out.append(("leaf", node["words"], node.get("gives")))
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+    walk(ann.get("wordplay"))
+    return out
+
+
+def redacted_span_errors(tag, ann, clue):
+    """A block or leaf may point at a redacted word of the clue (a run of `$`, one mark a letter: genius_puzzles.
+    REDACTION): its text is exactly one such run the clue prints, and its `gives` is the word the run hides (the
+    one fifteensquared names, or the setter's likeliest), as many letters as the run has marks. The hint reads
+    "the redacted word X"."""
+    runs = REDACTION_RUN.findall(clue or "")
+    errors = []
+    for where, text, gives in redacted_leaves(ann):
+        if not REDACTION_RUN.fullmatch(text or ""):
+            errors.append(f"{tag}: {where} {text!r} mixes a redaction mark with other words: point at the "
+                          f"redacted word alone (its run of $)")
+        elif text not in runs:
+            errors.append(f"{tag}: {where} {text!r} is not a redacted word of the clue {clue!r}")
+        elif not letters(gives):
+            errors.append(f"{tag}: {where} {text!r} needs `gives`: the redacted word it stands for")
+        elif len(letters(gives)) != len(text):
+            errors.append(f"{tag}: {where} {text!r} hides {len(text)} letters, but its `gives` "
+                          f"{gives!r} has {len(letters(gives))}")
+    return errors
+
+
 def wordplay_only_errors(tag, ann, clue):
     """`wordplayOnly` says the clue has no defining word and its wordplay alone gives the
     answer. Objective test: no definition, and the wordplay's leaves and indicators account
@@ -605,6 +648,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             errors += wordplay_only_errors(tag, ann, clue)
 
         check_type(tag, ann, errors)
+        errors += redacted_span_errors(tag, ann, clue)
 
         # What letters must the wordplay produce?
         if e.get("group"):
