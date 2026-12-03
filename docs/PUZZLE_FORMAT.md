@@ -154,8 +154,9 @@ filed, and the expression cannot write one. The tree, in brief:
   `wordplay.wrongRole` (indicator filed on an op of another type),
   `wordplay.deletionInside` (deletion over a charade that takes letters from one piece, or a whole piece the charade added),
   `wordplay.containerInside` (container over a charade whose piece goes in inside one piece of it),
-  `wordplay.anaApart` (content words stand between an anagram's indicator and its fodder) and
-  `wordplay.anaIndInFodder` (the anagram's indicator overlaps a leaf of its own fodder).
+  `wordplay.anaApart` (content words stand between an anagram's indicator and its fodder),
+  `wordplay.anaIndInFodder` (the anagram's indicator overlaps a leaf of its own fodder) and
+  `wordplay.linkVocab` (the word filed as the link between definition and wordplay is not real link vocabulary: no equals sign such as is/gives/makes/for/from/'s; the model redoes it).
   Five more, one function and one message each: `wordplay.unindicatedBare` (op with no
   indicator of its own, or one indicator shared by several ops), `wordplay.sharedIndicator`
   (indicator words claimed twice), `wordplay.halfLeaf` (leaf giving half of its word with no op
