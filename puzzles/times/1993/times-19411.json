@@ -47,8 +47,19 @@
    "25-across": "HAIL",
    "26-across": "CHARTRES",
    "27-across": "STEEPLED"
-  }
+  },
+  "corrected": [
+   {
+    "entry": "4-down",
+    "was": "TOMHANKS",
+    "now": "TITHONUS",
+    "date": "2026-12-03"
+   }
+  ]
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +73,54 @@
     "text": "A person who's unpractical omits name of fragrant oil",
     "enumeration": "8"
    },
-   "solution": "AROMATIC"
+   "solution": "AROMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fragrant oil",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "omits",
+         "at": 27,
+         "note": "to omit is to leave out, so a letter is dropped from what comes before"
+        }
+       ],
+       "parts": [
+        {
+         "words": "person who's unpractical",
+         "at": 2,
+         "gives": "ROMANTIC",
+         "note": "a romantic is a dreamer with little practical sense"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dreamy, impractical type forgets what a scented oil is called.",
+     "walkthrough": "'omits' takes the N out of A ROMANTIC.",
+     "definitionFit": "As a noun the word names any sweet-smelling substance, such as the scented oils of perfumery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -76,7 +134,42 @@
     "text": "Bulk reduced through a gentle diet",
     "enumeration": "8"
    },
-   "solution": "ROUGHAGE"
+   "solution": "ROUGHAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bulk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "reduced",
+       "at": 5,
+       "note": "reduced means cut down, so the outer letters of the phrase are trimmed away to leave a run inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "through a gentle",
+       "at": 13,
+       "gives": "ROUGHAGE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cutting down on fibre by way of a mild diet.",
+     "walkthrough": "'reduced' trims TH and NTLE from 'through a gentle', leaving the run in the middle; 'diet' only completes the picture of eating.",
+     "definitionFit": "Bulk is the dietary name for fibre, the coarse plant matter that keeps food moving through the gut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reduced"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,7 +193,61 @@
      }
     ]
    },
-   "solution": "MANABOUTTOWN"
+   "solution": "MANABOUTTOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bertie Wooster, for instance",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chap",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a chap is a man"
+      },
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "fight",
+       "at": 14,
+       "gives": "BOUT",
+       "note": "a bout is a fight, as in boxing"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 25,
+         "note": "upset means knocked over or disturbed, so the letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wont",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow in a scrap won't trouble Wodehouse's hero.",
+     "walkthrough": "'upset' rearranges WONT into TOWN. Bertie Wooster is P. G. Wodehouse's idle young gentleman.",
+     "definitionFit": "Wodehouse's idle young gentleman is a classic fashionable idler who spends his days at clubs and parties in the city."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +261,63 @@
     "text": "After it rose, hot sun distressed Tennyson's old man",
     "enumeration": "8"
    },
-   "solution": "TOMHANKS"
+   "solution": "TITHONUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tennyson's old man",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rose",
+         "at": 9,
+         "note": "in a down clue, rose means went upward, so the letters read from the bottom up, backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 6,
+         "gives": "IT"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distressed",
+         "at": 23,
+         "note": "distressed means troubled or damaged, so the letters are shaken into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hot sun",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After sunrise, the scorching sun upset the poet's elderly father.",
+     "walkthrough": "'rose' turns IT into TI in this down clue, and 'distressed' rearranges HOT SUN into THONUS.",
+     "definitionFit": "Tennyson's poem of that name is spoken by the Trojan prince granted eternal life but not eternal youth, so he withers into extreme age."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rose"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +331,48 @@
     "text": "Decent about greeting a S. American",
     "enumeration": "7"
    },
-   "solution": "CHILEAN"
+   "solution": "CHILEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a S. American",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about means around, so one piece goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Decent",
+       "at": 0,
+       "gives": "CLEAN",
+       "note": "decent, as in a wholesome joke, means clean"
+      },
+      {
+       "words": "greeting",
+       "at": 13,
+       "gives": "HI",
+       "note": "hi is an informal greeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A respectable person says hello to someone from South America.",
+     "walkthrough": "'about' puts HI inside CLEAN, after its C.",
+     "definitionFit": "A native of Chile, a country on the Pacific coast of South America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -142,7 +386,52 @@
     "text": "Sort of descent alien novice might make",
     "enumeration": "6"
    },
-   "solution": "LINEAL"
+   "solution": "LINEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of descent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "might make",
+         "at": 29,
+         "note": "might make suggests the letters could be fashioned into something new, so they are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "alien",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "novice",
+       "at": 22,
+       "gives": "L",
+       "note": "L is the learner plate, so it stands for a novice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The kind of fall a green extraterrestrial could take.",
+     "walkthrough": "'might make' rearranges ALIEN into LINEA, and L follows.",
+     "definitionFit": "Lineal descent runs in a direct line from parent to child, one sort of ancestry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "descent"
+    }
+   }
   },
   {
    "number": 7,
@@ -156,7 +445,29 @@
     "text": "Drop into a nightclub",
     "enumeration": "4"
    },
-   "solution": "DIVE"
+   "solution": "DIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drop",
+      "at": 0,
+      "meaning": "to plunge sharply downwards, as a plane or a share price does"
+     },
+     {
+      "text": "a nightclub",
+      "at": 10,
+      "meaning": "a seedy, disreputable bar or club is slangily called this"
+     }
+    ],
+    "explanation": {
+     "surface": "Popping into a club for the night.",
+     "definitionFit": "A sudden plunge downwards and a sleazy drinking den share the same short word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -170,7 +481,30 @@
     "text": "Refused to accept listed cases",
     "enumeration": "8"
    },
-   "solution": "DECLINER"
+   "solution": "DECLINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refused to accept",
+      "at": 0,
+      "meaning": "turned down an offer or invitation"
+     },
+     {
+      "text": "listed cases",
+      "at": 18,
+      "meaning": "in grammar, recited a noun's forms such as nominative and accusative"
+     }
+    ],
+    "explanation": {
+     "surface": "Wouldn't take on the cases on the court list.",
+     "definitionFit": "Turning down an offer and reciting a noun's grammatical forms are both senses of the same verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cases"
+    }
+   }
   },
   {
    "number": 9,
@@ -184,7 +518,42 @@
     "text": "Crack horse-transport organisation",
     "enumeration": "8"
    },
-   "solution": "HAIRLINE"
+   "solution": "HAIRLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "horse",
+       "at": 6,
+       "gives": "H",
+       "note": "horse is slang for heroin, abbreviated H"
+      },
+      {
+       "words": "transport organisation",
+       "at": 12,
+       "gives": "AIRLINE",
+       "note": "an airline is a company that flies passengers and cargo"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm that moves racehorses is breaking up.",
+     "walkthrough": "'horse' is drug slang for heroin, H, not a hyphenated horse transporter.",
+     "definitionFit": "A very thin fracture, as in glass or bone, is named for its fineness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "horse"
+    }
+   }
   },
   {
    "number": 10,
@@ -198,7 +567,29 @@
     "text": "Yearn for water",
     "enumeration": "4"
    },
-   "solution": "BURN"
+   "solution": "BURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yearn",
+      "at": 0,
+      "meaning": "to long fiercely, to be consumed with desire"
+     },
+     {
+      "text": "water",
+      "at": 10,
+      "meaning": "a Scottish word for a small stream"
+     }
+    ],
+    "explanation": {
+     "surface": "Longing for a drink.",
+     "definitionFit": "To feel an intense longing, and in Scotland a small stream, share one word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +609,73 @@
      }
     ]
    },
-   "solution": "ACHILLESHEEL"
+   "solution": "ACHILLESHEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weak point",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "cold",
+       "at": 2,
+       "gives": "CHILL",
+       "note": "a chill is a cold"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "concealed",
+         "at": 27,
+         "note": "to conceal is to hide, so one piece is tucked inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fish",
+         "at": 7,
+         "gives": "EEL",
+         "note": "an eel is a fish"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "artfully",
+           "at": 18,
+           "note": "artfully means cunningly worked, so the letters are rearranged"
+          }
+         ],
+         "parts": [
+          {
+           "words": "he's",
+           "at": 13
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frigid fish cleverly hid its vulnerability.",
+     "walkthrough": "'artfully' turns HE'S into SHE, and 'concealed' puts it inside EEL; 'his' points to the Greek hero.",
+     "definitionFit": "The Greek hero of the Iliad could be wounded only at one spot on his foot, so the phrase means any fatal flaw."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -238,7 +695,35 @@
      }
     ]
    },
-   "solution": "HOSPITALSHIP"
+   "solution": "HOSPITALSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Presumably it has more than one wardroom?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Presumably it has more than one wardroom?",
+       "at": 0,
+       "note": "a wardroom is the officers' mess on a warship; read as 'ward room', the vessel in question carries several wards for patients"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval vessel with several officers' messes.",
+     "definitionFit": "A vessel fitted out as a floating infirmary has many wards for the sick and wounded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wardroom"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +737,29 @@
     "text": "Isolate explosive device",
     "enumeration": "6"
    },
-   "solution": "MAROON"
+   "solution": "MAROON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Isolate",
+      "at": 0,
+      "meaning": "to strand someone alone, as on a desert island"
+     },
+     {
+      "text": "explosive device",
+      "at": 8,
+      "meaning": "a loud rocket fired as a distress or warning signal"
+     }
+    ],
+    "explanation": {
+     "surface": "Cut off a bomb.",
+     "definitionFit": "Stranding someone on an island and a loud signal firework share one name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -266,7 +773,54 @@
     "text": "A magic trick won't start hint needed",
     "enumeration": "8"
    },
-   "solution": "ALLUSION"
+   "solution": "ALLUSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hint",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "won't start",
+         "at": 14,
+         "note": "won't start means the first letter is not there, so the opening is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "magic trick",
+         "at": 2,
+         "gives": "ILLUSION",
+         "note": "an illusion is a conjuring trick"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conjuror's trick fails to begin, so a prompt is needed.",
+     "walkthrough": "'won't start' drops the I from ILLUSION, leaving LLUSION after A.",
+     "definitionFit": "An indirect reference points at something without naming it outright."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -280,7 +834,35 @@
     "text": "Professional living a hand-to-mouth existence",
     "enumeration": "7"
    },
-   "solution": "DENTIST"
+   "solution": "DENTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Professional living a hand-to-mouth existence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Professional living a hand-to-mouth existence",
+       "at": 0,
+       "note": "hand-to-mouth usually means barely scraping by, but read literally it describes a working life spent putting hands into people's mouths"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A professional person who is barely getting by.",
+     "definitionFit": "A practitioner who treats teeth earns a living with hands in patients' mouths."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hand-to-mouth"
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +882,49 @@
      }
     ]
    },
-   "solution": "DRIFTICE"
+   "solution": "DRIFTICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Navigational hazard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bones",
+       "at": 37,
+       "gives": "DICE",
+       "note": "bones is old slang for dice, which were once carved from bone"
+      },
+      {
+       "words": "break",
+       "at": 28,
+       "gives": "RIFT",
+       "note": "a rift is a break or split"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A danger at sea that leads to fractured bones.",
+     "walkthrough": "'bones' looks like a skeleton but is gaming slang for dice.",
+     "definitionFit": "Loose floes carried by currents threaten shipping, so sailors must steer round them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bones"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +938,52 @@
     "text": "One physician I put to rest, drunk",
     "enumeration": "7"
    },
-   "solution": "IMBIBER"
+   "solution": "IMBIBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drunk",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral one"
+      },
+      {
+       "words": "physician",
+       "at": 4,
+       "gives": "MB",
+       "note": "MB, Bachelor of Medicine, is a doctor's qualification"
+      },
+      {
+       "words": "I",
+       "at": 14
+      },
+      {
+       "words": "rest",
+       "at": 23,
+       "gives": "BED",
+       "note": "a bed is where one rests"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor I laid down had been drinking.",
+     "walkthrough": "'put to' just joins I to BED, as a child is put to bed.",
+     "definitionFit": "Something swallowed, especially alcohol, has been taken in by the drinker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drunk"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +997,36 @@
     "text": "How one might get meat? — he'll share it",
     "enumeration": "8"
    },
-   "solution": "MESSMATE"
+   "solution": "MESSMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he'll share it",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "MESS + MATE",
+     "parts": [
+      {
+       "words": "How one might get meat",
+       "at": 0,
+       "note": "jumble the four letters of a word for a companion and they make the clue's last word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asking how to obtain some meat, from someone happy to split it.",
+     "walkthrough": "Read as an instruction, the answer tells you to scramble a word for a pal; doing so gives MEAT.",
+     "definitionFit": "A shipmate who eats at the same table shares the communal meals with you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +1040,40 @@
     "text": "Happening to fish when the light goes",
     "enumeration": "8"
    },
-   "solution": "EVENTIDE"
+   "solution": "EVENTIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when the light goes",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Happening",
+       "at": 0,
+       "gives": "EVENT",
+       "note": "an event is a happening"
+      },
+      {
+       "words": "fish",
+       "at": 13,
+       "gives": "IDE",
+       "note": "the ide is a freshwater fish, also called the orfe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something occurring to a fish at dusk.",
+     "definitionFit": "An old poetic word for evening, the time of dusk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +1087,40 @@
     "text": "Runs to exit to get back",
     "enumeration": "7"
    },
-   "solution": "REGRESS"
+   "solution": "REGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get back",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Runs",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for runs"
+      },
+      {
+       "words": "exit",
+       "at": 8,
+       "gives": "EGRESS",
+       "note": "egress is a way out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dashes for the door to return home.",
+     "definitionFit": "To return to an earlier, usually worse, state is to move backwards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +1134,31 @@
     "text": "Still, I have my own transport",
     "enumeration": "8"
    },
-   "solution": "IMMOBILE"
+   "solution": "IMMOBILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Still",
+      "at": 0,
+      "meaning": "motionless, not moving"
+     },
+     {
+      "text": "I have my own transport",
+      "at": 7,
+      "meaning": "read as a short statement, this says the speaker can get about under their own steam, split as two words"
+     }
+    ],
+    "explanation": {
+     "surface": "Even so, I've got my own car.",
+     "definitionFit": "Something motionless stays put; split after its first two letters, the word declares the speaker has wheels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Still"
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1172,29 @@
     "text": "Significance of what's brought in",
     "enumeration": "6"
    },
-   "solution": "IMPORT"
+   "solution": "IMPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Significance",
+      "at": 0,
+      "meaning": "meaning or consequence, as in a matter of great weight"
+     },
+     {
+      "text": "what's brought in",
+      "at": 16,
+      "meaning": "goods shipped into a country from abroad"
+     }
+    ],
+    "explanation": {
+     "surface": "The meaning of goods from abroad.",
+     "definitionFit": "Meaning or weight, and goods shipped in from overseas, share one word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1208,42 @@
     "text": "Bowler seen at Dover — and at Boulogne",
     "enumeration": "6"
    },
-   "solution": "SEAMER"
+   "solution": "SEAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bowler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "seen at Dover",
+       "at": 7,
+       "gives": "SEA",
+       "note": "the sea is what you see from Dover, the English port on the Channel"
+      },
+      {
+       "words": "at Boulogne",
+       "at": 27,
+       "gives": "MER",
+       "note": "mer is French for sea, what you would see from the French port of Boulogne"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket bowler spotted on both sides of the Channel.",
+     "walkthrough": "'and at Boulogne' carries 'seen' across the Channel, so the same view gets its French word.",
+     "definitionFit": "In cricket, a bowler who makes the ball deviate off its raised stitching."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bowler"
+    }
+   }
   },
   {
    "number": 23,
@@ -409,7 +1254,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Came to the rescue — discover winning card in bottom of trousers",
+    "text": "Come to the rescue — discover winning card in bottom of trousers",
     "enumeration": "4,2,6",
     "separators": [
      {
@@ -422,7 +1267,58 @@
      }
     ]
    },
-   "solution": "TURNUPTRUMPS"
+   "solution": "TURNUPTRUMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come to the rescue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "discover",
+       "at": 21,
+       "gives": "TURNUP",
+       "note": "to turn up something is to find or discover it"
+      },
+      {
+       "words": "winning card",
+       "at": 30,
+       "gives": "TRUMP",
+       "note": "a trump beats any card of another suit"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "bottom of",
+         "at": 46,
+         "note": "the bottom of a word is its end, so its last letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trousers",
+         "at": 56
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Saving the day by finding the winning card tucked in a trouser cuff.",
+     "walkthrough": "'bottom of' takes the S from 'trousers'; the surface plays on the folded cuff at a trouser hem, which British English calls by the first piece's name.",
+     "definitionFit": "The idiom means to deliver an unexpected success just when help is needed, like playing the card that wins the trick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bottom"
+    }
+   }
   },
   {
    "number": 24,
@@ -436,7 +1332,29 @@
     "text": "Grow back",
     "enumeration": "4"
    },
-   "solution": "REAL"
+   "solution": "REAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grow",
+      "at": 0,
+      "meaning": "to raise crops, livestock or children"
+     },
+     {
+      "text": "back",
+      "at": 5,
+      "meaning": "the hind part of something"
+     }
+    ],
+    "explanation": {
+     "surface": "Raise behind.",
+     "definitionFit": "Raising plants or animals and the hind part of something share one word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -450,7 +1368,34 @@
     "text": "Icy greeting?",
     "enumeration": "4"
    },
-   "solution": "HAIL"
+   "solution": "HAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Icy greeting?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Icy greeting?",
+       "at": 0,
+       "note": "frozen pellets falling from the sky share a name with a call of welcome, so a frosty salute"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frosty welcome.",
+     "definitionFit": "Frozen rain pellets and a shouted salute share one name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 26,
@@ -464,7 +1409,40 @@
     "text": "Cathedral map has item in Latin",
     "enumeration": "8"
    },
-   "solution": "CHARTRES"
+   "solution": "CHARTRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cathedral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "map",
+       "at": 10,
+       "gives": "CHART",
+       "note": "a chart is a map, especially a nautical one"
+      },
+      {
+       "words": "item in Latin",
+       "at": 18,
+       "gives": "RES",
+       "note": "res is Latin for thing or item"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plan of a cathedral includes an entry in Latin.",
+     "definitionFit": "The Gothic church of this French city near Paris, famed for its stained glass, is known by the city's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -478,7 +1456,47 @@
     "text": "Went first with a gradient ahead, having a tower",
     "enumeration": "8"
    },
-   "solution": "STEEPLED"
+   "solution": "STEEPLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having a tower",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "ahead",
+       "at": 27,
+       "note": "ahead means in front, so this piece is placed before the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a gradient",
+       "at": 16,
+       "gives": "STEEP",
+       "note": "a steep is a steep slope or incline"
+      },
+      {
+       "words": "Went first",
+       "at": 0,
+       "gives": "LED",
+       "note": "led means went first, at the front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Led the way up the slope towards the church tower.",
+     "definitionFit": "A building with a spire rising from its tower is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
