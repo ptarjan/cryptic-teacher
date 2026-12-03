@@ -114,7 +114,7 @@
       "pattern": "^[A-Z][A-Z ,.'!?:;-]*$"
      },
      "kind": {
-      "description": "The `hiddenLetter.kind` this phrase reads, or `alteration`: the letters the preamble moves between entries, each read off an entry's `alteration` as the one letter it drops or gains against the solution (no clue carries a `hiddenLetter`; `order` is `unordered`).",
+      "description": "The `hiddenLetter.kind` this phrase reads, or `alteration`: the letters the preamble moves between entries, each read off an entry's `alteration` as the one letter it drops or gains against the solution (no clue carries a `hiddenLetter`; `order` is `unordered`, or `clues` when the preamble says to read them in clue order). A same-length alteration gives the letter substituted in (the one the solution has where `from` differs).",
       "anyOf": [
        {"$ref": "#/$defs/hiddenLetterKind"},
        {"const": "alteration"}

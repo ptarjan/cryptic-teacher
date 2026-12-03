@@ -119,11 +119,15 @@ def clue_order(entries):
 
 def alteration_letter(entry):
     """The one letter an entry's `alteration` drops (from is longer than the
-    solution) or gains (the solution is longer), or None."""
+    solution), gains (the solution is longer) or substitutes (the two are the
+    same length and differ in one place: the letter entered), or None."""
     alt = entry.get("alteration")
     if not isinstance(alt, dict) or not alt.get("from"):
         return None
     a, b = letters(alt["from"]), letters(entry.get("solution"))
+    if len(a) == len(b):
+        diff = [y for x, y in zip(a, b) if x != y]
+        return diff[0] if len(diff) == 1 else None
     long, short = (a, b) if len(a) > len(b) else (b, a)
     if len(long) != len(short) + 1:
         return None
@@ -228,9 +232,9 @@ def message_problems(puzzle):
     """Each `messages` item must be spelt by its clues' hidden letters."""
     out = []
     for msg in puzzle.get("messages") or []:
-        if msg.get("kind") == ALTERATION and msg.get("order") != "unordered":
-            out.append(f"message {msg['text']!r}: alteration letters have no printed "
-                       f"order: give `order` unordered")
+        if msg.get("kind") == ALTERATION and msg.get("order") not in ("unordered", "clues"):
+            out.append(f"message {msg['text']!r}: alteration letters are read in clue order "
+                       f"or in no printed order: give `order` clues or unordered")
             continue
         if msg.get("printed") and msg.get("kind") != "misprint":
             out.append(f"message {msg['text']!r}: `printed` reads misprints, and it "
