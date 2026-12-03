@@ -1232,6 +1232,11 @@ _tv = f.linked_solutions(f.GALE_TELEGRAPH, {"puzzles": [{"number": 22696, "leaf"
 check("linked_solutions vets a Gale Telegraph heading: a number within a dozen issues of a title stands, a far misread "
       "mends onto that window or drops (22996 mends to the 22695 another heading holds: dropped), a non-number stands",
       [22695, 22696, "no.x"], [s["number"] for s in _tv])
+_fv = f.linked_solutions(f.FT, {"puzzles": [{"number": 3384, "leaf": 1}],
+                                "solutions": [{"number": "3.585", "leaf": 1}, {"number": 3382, "leaf": 1},
+                                              {"number": "no.x", "leaf": 1}]}, {})
+check("linked_solutions vets a Financial Times heading: 3.585 under title 3,384 (a misread 3,383, linked to puzzle 3585 "
+      "of another year) drops, 3382 stands, a non-number stands", [3382, "no.x"], [s["number"] for s in _fv])
 check("TELEGRAPH_CELLS is a rank 2 answers-only fix reason, evidence, LOW, a fix landed, in UNFILED_FIRST, due from a "
       "blanket reason, the solution key pinned",
       (2, True, True, True, True, True, f.TELEGRAPH_CELLS, "432a5818529a9b11"),

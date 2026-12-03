@@ -12242,6 +12242,8 @@ def linked_solutions(paper, found, held):
     read off a solution heading's own print (heading_titles) is no title."""
     if paper is GALE_TELEGRAPH and found["solutions"]:
         return telegraph_vetted(found)
+    if paper in (FT, GALE_FT) and found["solutions"]:
+        return ft_vetted(found)
     if paper not in (TIMES, GALE) or not found["solutions"]:
         return found["solutions"]
     expected = hosted(found, held)
@@ -12281,6 +12283,31 @@ def telegraph_vetted(found):
         if n is not None and not any(n == o["number"] or str(n) == clue_text.number_figures(str(o["number"]))
                                      for o in (*found["solutions"], *out)):
             out.append({**s, "number": n})
+    return out
+
+
+#: How many issues before one of a Financial Times page's own titles (and after, FT_HEADING_AFTER) a solution heading's number
+#: may be: the day before's, a Saturday's prize a week back. A heading read far from every title is a misread of another
+#: puzzle's ("Solution to No. 3,383" read 3.585 on 1977-05-19), and solution_sources took the first heading per number
+#: from any date, so ftcryptic-3585 (1978-02-04) was filed with 3,383's grid (DOVETAIL under its 3,5).
+FT_HEADING_REACH = 12
+FT_HEADING_AFTER = 2
+
+
+def ft_vetted(found):
+    """`found["solutions"]` (a Financial Times edition's) less each heading whose number is not within FT_HEADING_REACH
+    issues before, or FT_HEADING_AFTER after, one of the edition's own titles. Unlike telegraph_vetted a far one is
+    dropped, not mended onto the window: a 4-digit misread sits within a digit's cost of several window numbers
+    (3483 of 3585 mends to 3583 as readily). A number that is no digits, or an edition with no title, stands as read."""
+    own = [p["number"] for p in found["puzzles"] if "fromSolutions" not in p and isinstance(p["number"], int)]
+    if not own:
+        return found["solutions"]
+    window = {t + k for t in own for k in range(-FT_HEADING_REACH, FT_HEADING_AFTER + 1)}
+    out = []
+    for s in found["solutions"]:
+        read = clue_text.number_figures(str(s["number"]))
+        if not read.isdigit() or int(read) in window:
+            out.append(s)
     return out
 
 
