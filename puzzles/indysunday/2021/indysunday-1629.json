@@ -95,34 +95,65 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in says that one part sits inside the rest"
+      }
+     ],
      "parts": [
       {
-       "words": "party",
-       "gives": "SOCIAL",
-       "note": "a social is an informal party or gathering"
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "with",
+         "at": 13,
+         "note": "with joins one part to the next, side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party",
+         "at": 7,
+         "gives": "SOCIAL",
+         "note": "a social is an informal gathering or party"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "foremost of",
+           "at": 18,
+           "note": "foremost means at the front, so only initial letters are wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Soviet",
+           "at": 30
+          },
+          {
+           "words": "Trotskyites",
+           "at": 37
+          }
+         ]
+        }
+       ]
       },
       {
        "words": "One",
+       "at": 0,
        "gives": "I",
-       "note": "the Roman numeral for one"
-      },
-      {
-       "op": "first",
-       "parts": [
-        {
-         "words": "Soviet Trotskyites",
-         "note": "the leading letters of these two words"
-        }
-       ]
+       "note": "I is the Roman numeral for one"
       }
      ]
     },
     "andLit": true,
     "explanation": {
-     "surface": "A question about a party member who sits with the leading Soviet followers of Trotsky.",
-     "walkthrough": "The whole clue doubles as the definition: a socialist could well be in a party alongside Trotskyites, hence the question mark. Note the pieces follow party, then one, then the two initials.",
-     "definitionFit": "Trotskyites are a strand of the political left, so a party member among them is plausibly a socialist."
+     "surface": "A political member rubs shoulders with the leading followers of Trotsky in the USSR.",
+     "definitionFit": "An example: a left-wing party member might well keep company with leading Trotskyites."
     },
     "features": {
      "answerInScene": true,
