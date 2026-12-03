@@ -17089,6 +17089,81 @@ def vlm_carried(v):
         and not v.get("refused")
 
 
+def glue_suspect(v):
+    """COLUMN_GLUE: whether verdict `v` is a read no scan reader's list carried onto the grid: vlm_carried (every reader's list
+    unparsed), or a page whose lists parsed but fitted nowhere (imageDisagrees names a clue whose count is not its light's
+    length) and was laid clue by clue (looseLaid): a window cut across the print's columns gives lists whose clues took the
+    next column's words and count (times-2848, 1939-04-06: 1a read "Favourite value in" with 18a's "(10)" for a light of 8, 18a
+    ending "(Sussex)", 2d with "shillings" of 7d), which no reader's strict list can place. Such a read is not settled while
+    another window of the page can be read, and loses a tie in score to one whose list fitted."""
+    if not isinstance(v, dict) or v.get("refused"):
+        return False
+    return vlm_carried(v) or bool(v.get("looseLaid") and "enumeration reads as" in str(v.get("imageDisagrees") or ""))
+
+
+def carried_ids(row):
+    """The ids of the puzzles ledger `row` holds that were written from a glue_suspect read, whether this row's own verdict
+    says so or it carries the mark forward ("glueSuspect": an answers-only reread's verdict keeps none of the read's readers,
+    so the next row would not tell: times-2185 and -2736, 1937-38, read once by the VLM alone and their held files glued)."""
+    out = set((row or {}).get("glueSuspect") or ())
+    for v in (row or {}).get("verdicts") or ():
+        if v.get("id") and not v.get("answersOnly"):
+            out.discard(v["id"])
+            if v.get("wrote") and glue_suspect(v):
+                out.add(v["id"])
+    return out
+
+
+def backfill_carried(ledger):
+    """Append a copy of each Gale Times edition's last row that lacks the "glueSuspect" mark its history gives it (carried_ids
+    of the rows before it, its own verdict an answers-only one), once a ledger size: how many. The mark is only written by reads
+    since (edition_commit.row), and the ledger's earlier rows are not seen when a plan asks due() (only the last row of an
+    edition): the answers-only rows of 10-28..11-06 are the mark's backlog. The copy keeps its readAt and inputs, so nothing
+    else about the row moves. Under the ledger's lock, so no unit's row is overtaken; none when a run holds it."""
+    import fcntl
+    if not ledger.exists():
+        return 0
+    marker = Path(f"{ledger}.glue")
+    try:
+        size = ledger.stat().st_size
+        if marker.exists() and marker.read_text().strip() == str(size):
+            return 0
+    except OSError:
+        return 0
+    with open(scan_queue.lock_path(ledger), "w") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return 0
+        ids, due = {}, {}
+        for r in scan_queue.each_row(ledger):
+            e = r.get("edition")
+            if not e or "inputs" not in r or not str(e).startswith("GaleTimes"):
+                continue
+            before = ids.get(e) or set()
+            now = {v["id"] for v in r.get("verdicts") or () if v.get("answersOnly") and v.get("id") in before and v.get("wrote")}
+            ids[e] = carried_ids({**r, "glueSuspect": list(before | set(r.get("glueSuspect") or ()))}) \
+                if r.get("verdicts") is not None else before
+            if now and not set(r.get("glueSuspect") or ()) >= now:
+                due[e] = {**r, "glueSuspect": sorted(now | set(r.get("glueSuspect") or ()))}
+            else:
+                due.pop(e, None)
+            if not ids[e]:
+                ids.pop(e)
+        if due:
+            fd = os.open(ledger, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+            try:
+                os.write(fd, "".join(json.dumps(r) + "\n" for r in due.values()).encode())
+            finally:
+                os.close(fd)
+            scan_queue.stamp(ledger)
+        try:
+            marker.write_text(str(ledger.stat().st_size))
+        except OSError:
+            pass
+        return len(due)
+
+
 def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     """read_page's windows read and the best chosen: `vlm_for` False asks the VLM nothing; None
     asks it every column; a list of lights, the columns holding them.
@@ -17111,7 +17186,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         # HANG_BLANK: so has a page with a light blank whose cached window shows numbers cut off its first column (the default
         # read only; the windows after it are judged as before, so one measured hang costs one more window read).
         return crop_window.poor(v, image_ok=vlm_for is not False) or quarter_plain_short(v, d) or first_clue_cut(v, d) \
-            or indy_blank_clue(v, d) or (hang and hang_blank(v, d, hit)) or vlm_carried(v)
+            or indy_blank_clue(v, d) or (hang and hang_blank(v, d, hit)) or glue_suspect(v)
     # A window that left an ask for the VLM's drainer (vlm_reader.unanswered) is judged by
     # blanks that are only unanswered: another window is not read (each costs a full page of
     # asks, spooled in this same pass), and the read, deferred, runs again once the drainer has
@@ -17171,7 +17246,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         # Every light filled, none blank: no other window can score higher
         # (a tie keeps the earlier), so the VLM is not shown more of them.
         if vlm_for is not False and best[2] is not None and best[0] == (1, best[1].get("lights") or -1) \
-                and not vlm_carried(best[1]):
+                and not glue_suspect(best[1]):
             break
         # The VLM is not asked again for a clue the best window so far already has
         # (lend_laid): another window is read for the clues that one is still missing.
@@ -17192,8 +17267,8 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
                 alts.insert(i + 1, ("lead", wider))
         if vlm_for is False and not (v.get("agreed") or 0) and d is not None and paper_of(d).key == "ft":
             gone.append(alt)
-        # COLUMN_GLUE: a tie in score goes to the window a scan reader's own list parsed in (vlm_carried).
-        if (crop_window.score(v, p), not vlm_carried(v)) > (best[0], not vlm_carried(best[1])):
+        # COLUMN_GLUE: a tie in score goes to the window a scan reader's own list parsed in and fitted (glue_suspect).
+        if (crop_window.score(v, p), not glue_suspect(v)) > (best[0], not glue_suspect(best[1])):
             best, bestalt = (crop_window.score(v, p), v, p), alt
         if not weak(v, False):
             settled = alt
@@ -35782,6 +35857,7 @@ def _run(cache, write, ledger, out, puzzles, limit, source, paper, deadline, wor
             "puzzles": puzzles and str(puzzles), "source": str(source), "crops": str(CROPS), "found": found,
             "filesHash": fh, "solutionsSeen": sol_seen, "scanKey": scan_key(paper_of(d)), "solutionKey": solution_key(),
             "vlmVersion": vlm.version(), "solOnly": known[rels[d]].get("solOnly"),
+            "glueIds": sorted(carried_ids(known[rels[d]])),
             "reprints": read_with}
     fresh, read_now = 0, set()
     if unit is not None and unit.get("shed") and queue:
@@ -35834,7 +35910,7 @@ def _run(cache, write, ledger, out, puzzles, limit, source, paper, deadline, wor
             # mended no longer makes the edition due.
             h = inputs_of(fh, found, filing_series(paper), read_with)
             known[rel] = edition_commit.row(rel, h, found, fh, scan_key(paper_of(d)), sol_seen, verdicts, vlm_ok and seen_by,
-                                            solution_key(), known[rel].get("solOnly"))
+                                            solution_key(), known[rel].get("solOnly"), carried_ids(known[rel]))
             changed.add(rel)
             read_now.add(rel)
             flush()

@@ -6118,6 +6118,8 @@ def ledger_upkeep(papers, cache):
         done.add((key == "trove", str(ledger)))
         if key != "trove" and (n := fa.rekey_scans(ledger)):
             log(f"{ledger.name}: {n} scans re-keyed to the narrowed scan key")
+        if key != "trove" and (n := fa.backfill_carried(ledger)):
+            log(f"{ledger.name}: {n} answers-only rows given the glueSuspect mark their earlier read earned")
         if key == "trove" and (n := ftp.rekey_unchanged(ledger)):
             log(f"{ledger.name}: {n} articles re-keyed: their files are as they were read")
         # No fold here (scan_queue.compact, kept for a ledger no other machine writes): replacing a
