@@ -99,56 +99,62 @@
      "op": "charade",
      "parts": [
       {
-       "op": "anagram",
-       "indicators": [
-        {
-         "text": "poor",
-         "note": "something poor is in bad shape, so these letters are knocked out of order"
-        }
-       ],
-       "parts": [
-        {
-         "words": "professor",
-         "gives": "DON",
-         "note": "a don is a university teacher"
-        }
-       ]
-      },
-      {
-       "words": "University",
-       "gives": "U",
-       "note": "U is the standard abbreviation for university"
-      },
-      {
        "op": "reversal",
        "indicators": [
         {
          "text": "laid up",
-         "note": "in a down clue, something laid up is lifted upwards, so these letters are read from bottom to top"
+         "at": 21,
+         "note": "in a down clue, laid up tells you to write what it governs from the bottom to the top"
         }
        ],
        "parts": [
         {
-         "op": "anagram",
+         "op": "charade",
          "parts": [
           {
-           "words": "soul",
-           "note": "the four letters of soul rearranged"
+           "words": "University",
+           "at": 0,
+           "gives": "U"
+          },
+          {
+           "words": "professor",
+           "at": 11,
+           "gives": "DON",
+           "note": "a don is a university teacher"
           }
          ]
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 31,
+         "note": "poor means badly made, so the letters it governs need rebuilding in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soul's",
+         "at": 36,
+         "gives": "SOUL",
+         "note": "the letters S, O, U, L; the 's is short for 'is'"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A bedridden academic is so ill that his skin has broken out in bumps.",
-     "definitionFit": "A nodule is a small swelling or knot, so something nodulous has many of these bumps on it."
+     "surface": "An academic is ill in bed, with bumps all over the body.",
+     "walkthrough": "'laid up' turns U + DON together into NODU, and 'poor' rearranges SOUL into LOUS.",
+     "definitionFit": "An adjective for something knobbly, its surface bearing many small swellings."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "laid"
+     "misdirectedWord": "poor"
     }
    }
   },
