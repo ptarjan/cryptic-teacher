@@ -386,35 +386,49 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "burst",
        "at": 10,
-       "note": "burst means the letters of the phrase are broken up and rearranged"
+       "note": "burst means broken apart, so the letters fly into a new order"
       }
      ],
      "parts": [
       {
-       "words": "A gumboil",
-       "at": 0
-      },
-      {
-       "words": "one",
-       "at": 32,
-       "gives": "I",
-       "note": "I is the Roman numeral one"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "getting rid of",
+         "at": 17,
+         "note": "getting rid of something means losing it, so a letter is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A gumboil",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "one",
+         "at": 32,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "An abscess on the gum bursts and one ailment is cured.",
-     "walkthrough": "'getting rid of' removes I (one) from A GUMBOIL, and 'burst' rearranges the remaining AGUMBOL.",
-     "definitionFit": "Lumbago is lower back pain, a medical complaint or ailment."
+     "surface": "A swelling in the mouth pops, which leaves the patient with less to moan about.",
+     "walkthrough": "'Burst' mixes the letters left after 'getting rid of' has taken out the I.",
+     "definitionFit": "A complaint can be an ailment, and this one is pain in the lower back."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "complaint"
     }
    }
   },
@@ -914,9 +928,14 @@
      "op": "container",
      "indicators": [
       {
+       "text": "to dump",
+       "at": 8,
+       "note": "to dump something is to drop it into a place, so one piece is dropped into another"
+      },
+      {
        "text": "in",
        "at": 29,
-       "note": "in places the hero's name inside the river's name"
+       "note": "in says that one piece sits inside another"
       }
      ],
      "parts": [
@@ -924,25 +943,25 @@
        "words": "the river",
        "at": 32,
        "gives": "DEE",
-       "note": "the Dee is a river in Wales, England and Scotland"
+       "note": "the Dee is a river in Wales and England, and another in Scotland"
       },
       {
        "words": "El Campeador",
        "at": 16,
        "gives": "CID",
-       "note": "El Campeador, the Champion, was the title of El Cid, the Castilian hero"
+       "note": "El Campeador, the Champion, was a title of the Spanish hero El Cid"
       }
      ]
     },
     "explanation": {
-     "surface": "A decision to throw the Spanish hero's body into the river.",
-     "walkthrough": "El Campeador ('the Champion') was the title of El Cid, the medieval Castilian hero; the Dee is a British river. 'to dump' only colours the surface.",
-     "definitionFit": "To resolve is to make up your mind or settle a question."
+     "surface": "Plotters make up their minds to throw a Spanish hero into the water.",
+     "walkthrough": "El Campeador is Rodrigo Díaz, the eleventh-century Spanish knight. 'To dump' and 'in' put him inside the river's name.",
+     "definitionFit": "Both mean to make up your mind."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Resolve"
+     "misdirectedWord": "dump"
     }
    }
   },
