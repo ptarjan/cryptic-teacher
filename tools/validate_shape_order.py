@@ -46,7 +46,13 @@ def _plain_cut(d):
     """Whether the deletion `d`'s indicator is a plain truncation (endless, without finishing)."""
     said = " ".join(str(i.get("text") or "") for i in d.get("indicators") or [] if isinstance(i, dict))
     return bool(_DEL_END.search(said) or _DEL_HEAD.search(said)
-                or re.search(r"\b(?:losing|largely|mostly|most of|made|less)\b", said, re.I))
+                or re.search(r"\b(?:losing|largely|mostly|most of|made|less)\b", said, re.I)
+                or _PLAIN_CUT_SYNONYMS.search(said))
+
+
+#: Further plain-truncation words the _DEL_END list lacks: "diminished" HALL is HAL (toughie-3063 4d
+#: L + ET + del(HALL, L)), "tailed" MICE is MIC (ftcryptic-18118 2d). None says a letter travels.
+_PLAIN_CUT_SYNONYMS = re.compile(r"\b(?:diminish\w*|reduc\w*|lessen\w*|shrunk|shrinking|tailed|trimmed|pruned)\b", re.I)
 
 
 def _sibling_gives(kids, d, cut_part):

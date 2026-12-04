@@ -630,6 +630,17 @@ ALBINO = {"op": "charade", "parts": [{"op": "deletion", "indicators": [{"text": 
 check("a deletion whose letter a sibling leaf gives again is a moved letter (ALBINO)", 1, v.moved_letters(ALBINO))
 check("a deletion whose letter no sibling gives is not", 0, v.moved_letters(
     {**ALBINO, "parts": [ALBINO["parts"][0], {"words": "ball", "gives": "X"}]}))
+LETHAL = {"op": "charade", "parts": [{"words": "left", "gives": "L"}, {"words": "alien", "gives": "ET"},
+          {"op": "deletion", "indicators": [{"text": "diminished"}], "parts": [{"words": "chamber", "gives": "HALL"}, {"gives": "L"}]}]}
+check("a plain truncation by a synonym of 'shortened' beside the same letter is no move (toughie-3063 LETHAL)", 0,
+      v.moved_letters(LETHAL))
+check("the same deletion carrying a travel word is still a moved letter", 1, v.moved_letters(
+    {**LETHAL, "parts": [LETHAL["parts"][0], LETHAL["parts"][1], {**LETHAL["parts"][2], "indicators": [{"text": "dropping"}]}]}))
+for _w, _g in (("kampuchea", "K"), ("Cambodia", "K"), ("teaspoon", "T"), ("ninety", "N")):
+    check(f"{_w} is {_g} in a dictionary (Collins, Chambers): not a bare initial", 0, v.bare_initials(
+        {"op": "charade", "parts": [{"words": _w, "gives": _g}, {"words": "x", "gives": "AB"}]}))
+check("a long word with no such reading is still a bare initial", 1, v.bare_initials(
+    {"op": "charade", "parts": [{"words": "pachyderm", "gives": "P"}, {"words": "x", "gives": "AB"}]}))
 check("wordplay.movedLetter is a ratchet field the redo gate names", True,
       "wordplay.movedLetter" in v.BACKLOG_MARKERS and "movedLetter" in shape_queue._validator_rules())
 # round 15: four borderline classes judged fine (unindicatedBare, bareInitial, reversePhrase, anaSynonym)
