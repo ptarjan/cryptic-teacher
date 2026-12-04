@@ -59,8 +59,11 @@ assert run({"en5": PREAMBLE, "ch": PREAMBLE}, PREAMBLE) is None
 low = NOTICE + ["each answer is a word of five", "letters. Punctuation may mislead."]
 assert run({"en5": low, "ch": low}, low) is None
 assert run({"en5": NOTICE, "ch": NOTICE}, NOTICE) is None
-# A figure in brackets that may be a letter is not filed.
-amb = NOTICE + ["Diagonals (I and 7). Each is a word."]
+# A lone I beside a figure is the figure 1 (clue_text.one_beside_figure).
+paired = NOTICE + ["Diagonals (I and 7). Each is a word."]
+assert run({"en5": paired, "ch": paired}, paired) == "Diagonals (1 and 7). Each is a word."
+# A figure in brackets that may be a letter, with no figure beside it, is not filed.
+amb = NOTICE + ["Diagonals (I and O). Each is a word."]
 assert run({"en5": amb, "ch": amb}, amb) is None
 
 # The closing date alone ends the notice when the page prints no "decision is final".
