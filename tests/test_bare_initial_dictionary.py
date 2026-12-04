@@ -26,7 +26,19 @@ class BareInitialDictionary(unittest.TestCase):
             if (w, k) in set(ba.dictionary()) and w.upper().startswith(k):
                 self.assertEqual(V.bare_initials(leaf_tree(w, k)), 0, (w, k))
 
+    def test_dictionary_senses_added_with_a_source(self):
+        for w, k in (("rontgen", "R"), ("Raumur's", "R"), ("imaginary", "I"), ("incomplete", "I"),
+                     ("laevo-rotatory", "L")):
+            self.assertEqual(V.bare_initials(leaf_tree(w, k)), 0, (w, k))
+
+    def test_a_plural_reads_its_singular_letters(self):
+        for w, k in (("kronor", "K"), ("dinars", "D")):
+            self.assertEqual(V.bare_initials(leaf_tree(w, k)), 0, (w, k))
+
     def test_a_word_in_no_lexicon_is_still_flagged(self):
+        for w, k in (("humidity", "H"), ("distance", "D"), ("ungraded", "U"), ("southerner", "S"),
+                     ("follows", "F"), ("grande", "G"), ("runner", "R"), ("reversed", "R")):
+            self.assertEqual(V.bare_initials(leaf_tree(w, k)), 1, (w, k))
         self.assertEqual(V.bare_initials(leaf_tree("favourite", "F")), 1)
         self.assertEqual(V.bare_initials(leaf_tree("damnedest", "D")), 1)
 

@@ -90,17 +90,47 @@ _EXTRA_PAIRS = frozenset({("PLAYED", "P"), ("ELECTRONICALLY", "E"), ("ELECTRONIC
                           # round 20 (12-04), each in dictionary.com's Random House / Collins entries: "m"/"M" middle,
                           # "M." Marquis and meridian, "D." dinar(s), "T." tablespoon(ful), "p." population
                           ("MIDDLE", "M"), ("MARQUIS", "M"), ("MERIDIAN", "M"), ("DINAR", "D"), ("DINARS", "D"),
-                          ("TABLESPOON", "T"), ("TABLESPOONFUL", "T"), ("POPULATION", "P")})  # compass adjectives, "united" and "without" (w/o), judged fine
+                          ("TABLESPOON", "T"), ("TABLESPOONFUL", "T"), ("POPULATION", "P"),  # compass adjectives, "united" and "without" (w/o), judged fine
+                          # round 21 (12-04), each in a named dictionary: dictionary.com "r" roentgen (Random House) and
+                          # "R" roentgen or röntgen, Réaumur (Collins; "Raumur" is the accent-stripped scan form);
+                          # "i" imaginary unit / imaginary number (Random House, Collins); "l-" levorotatory
+                          # (Random House; laevorotatory is its British spelling); "I" incomplete (American Heritage)
+                          ("RONTGEN", "R"), ("ROENTGEN", "R"), ("REAUMUR", "R"), ("RAUMUR", "R"),
+                          ("IMAGINARY", "I"), ("LEVOROTATORY", "L"), ("LAEVOROTATORY", "L"),
+                          ("INCOMPLETE", "I")})
 
 
-def _known_pair(words, gives):
+#: The plural of a word the table holds as a reading reads the same letters (dinars D, kronor K, miles M):
+#: the table lists the singular, a clue pluralises it. "kronor" and "kroner" are the Swedish and Danish plurals.
+_IRREGULAR_PLURALS = {"KRONOR": "KRONA", "KRONER": "KRONE"}
+
+
+def _singulars(key):
+    """Candidate singular letter-keys of an upper-case word key: the regular -S / -ES plural and the
+    irregular krona/krone plurals; empty when the word does not look plural."""
+    if key in _IRREGULAR_PLURALS:
+        return [_IRREGULAR_PLURALS[key]]
+    out = []
+    if len(key) > 3 and key.endswith("S") and not key.endswith("SS"):
+        out.append(key[:-1])
+        if key.endswith("ES"):
+            out.append(key[:-2])
+    return out
+
+
+def _known_pair(words, gives, _plural=True):
     """Whether (clue words, letters) is an abbreviation the table holds or a reading the
-    usage lexicon has seen 3+ times (blocks.json keeps no rarer ones)."""
+    usage lexicon has seen 3+ times (blocks.json keeps no rarer ones). A plural of such a
+    word reads the same letters (kronor K from krona K)."""
     pairs, usage = _attested()
-    if (re.sub(r"[^A-Z]", "", str(words).upper()), gives) in _EXTRA_PAIRS:
-        return True
     # "volume's" (V) and "uranium's" (U): the possessive is the clue's, not part of the word
     bare = re.sub(r"['’]s\b", "", str(words), flags=re.I)
+    for text in (str(words), bare):
+        if (re.sub(r"[^A-Z]", "", text.upper()), gives) in _EXTRA_PAIRS:
+            return True
+    if _plural:
+        if any(_known_pair(s, gives, False) for s in _singulars(re.sub(r"[^A-Z]", "", bare.upper()))):
+            return True
     for text in (str(words), bare):
         key = re.sub(r"[^A-Z0-9]", "", text.upper())
         if (key, gives) in pairs or usage.get(key, {}).get(gives, 0) > 0:
