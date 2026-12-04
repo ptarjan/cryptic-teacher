@@ -413,6 +413,7 @@ jobs:
       # change that does move every card (a template redesign) drains over
       # later runs instead of holding this deploy past its budget.
       - name: Draw the social cards
+        id: cards_drawn
         run: bash tools/make_og.sh --all
         env:
           OG_LIMIT: "120"
@@ -581,8 +582,13 @@ jobs:
           CB_PACK: shims
           CB_PATH: .shim-cache.tar
         run: bash tools/cache_bg.sh bg save shims
+      # Only when this run drew 25 cards or more: the cache is 1.5GB and its
+      # upload ~80s of the build slot (the next build waits for it), while a
+      # store lacking fewer cards costs the next run under 25s of drawing. The
+      # number drawn is what the restored store lacked, so the store is never
+      # more than 24 cards behind (tests/test_pages_save_bars.py).
       - name: Save the social cards
-        if: ${{ !(steps.scope.outputs.fast == 'true' && fromJSON(steps.pages_fast.outputs.rendered || '0') <= 800) }}
+        if: ${{ fromJSON(steps.cards_drawn.outputs.drawn || '0') >= 25 }}
         env:
           CB_KEY: og-cards-${{ github.sha }}
           CB_GATE: "1"

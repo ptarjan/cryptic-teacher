@@ -137,7 +137,11 @@ case "${1:-}" in
     # indistinguishable from nothing being stale, and every puzzle after the one
     # it died on silently keeps a stale card while the run reports success.
     list="$(python3 "$REPO/tools/og_list.py" "${OG_LIMIT:-600}")"
-    echo "og_list: $(printf '%s\n' $list | grep -c . || true) card(s) to draw"
+    to_draw="$(printf '%s\n' $list | grep -c . || true)"
+    echo "og_list: $to_draw card(s) to draw"
+    # What the cards' cache lacks, for pages.yml's Save the social cards: a
+    # store missing fewer than CARD_SAVE_MIN cards is not worth ~80s of upload.
+    [ -z "${GITHUB_OUTPUT:-}" ] || echo "drawn=$to_draw" >> "$GITHUB_OUTPUT"
     batch=()
     for n in $list; do
       batch+=("$n")
