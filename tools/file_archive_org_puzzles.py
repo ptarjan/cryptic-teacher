@@ -3237,16 +3237,15 @@ def band_unglued(ws, gutters):
             for w in ws if not BAND_PUZZLE_NUMBER.fullmatch(w[4])]
 
 
-#: The fewest short marks that make a column of them left of the clue columns (without_edge_marks).
-EDGE_MARKS = 6
-
-
 def without_edge_marks(lines, win):
     """`lines` without the column of short marks (1-3 characters: "2", "1", "NN", "11") the scan holds just left of
     the first of four clue columns' numbers (Gale Times 1934-12-03: a strip of digits at x 2016-2039 down the page's
     whole column, the numbers starting at 2041), which each opened a line of its own text as a lost clue number.
-    A mark ends at least 2px left of where the column's clue numbers start (their median) and is as many as
-    EDGE_MARKS, else `lines` whole."""
+    A mark ends at least 2px left of where the column's clue numbers start (their median), however few there are:
+    no word of the column's own clues stands wholly left of its numbers, and the line a lone mark sits level with
+    ("ns" of the print left of the page's column, Gale Times 1935-09-28 x 2019-2034, numbers at 2047) took it as its
+    first word and the VLM's crop, drawn round every line's words, took in the print the mark is part of ("on us the
+    roof" for "on the roof", 13 across); else `lines` whole."""
     x0, x1, _, top = win[:4]
     opens = sorted(w[0] for ws in lines for w in ws if x0 <= w[0] < x1 and w[1] >= top and CLUE_OPENS.match(w[4]))
     if len(opens) < 3:
@@ -3254,7 +3253,7 @@ def without_edge_marks(lines, win):
     edge = opens[len(opens) // 2]
     def mark(w):
         return x0 <= w[0] and w[2] <= edge - 2 and w[1] >= top and len(w[4]) <= 3
-    if sum(mark(w) for ws in lines for w in ws) < EDGE_MARKS:
+    if not any(mark(w) for ws in lines for w in ws):
         return lines
     return [[w for w in ws if not mark(w)] for ws in lines]
 
@@ -37849,19 +37848,62 @@ def reread_clean(text, enum, cells, others, printed=()):
 def glued_run(was, now, others):
     """Whether the held clue `was` holds a run of words the reread `now` lacks (a deletion in the word diff, or a replace
     whose held side is longer) whose letters, spaces removed, are part of another clue's letters in `others` ({light: text}):
-    the words of a neighbouring column's line, a cut word's half ("in this establish" in "in this establishment") included."""
+    the words of a neighbouring column's line, a cut word's half ("in this establish" in "in this establishment") included.
+    A run that two neighbouring lines made ("bun taken in by them": the "bun" of one clue, the "taken in by them" of the
+    next) is covered by pieces, each a part of another clue's letters and holding a word that is no function word, one of
+    them two words or more: every piece is then a clue's own words, and no clue holds one run."""
     import difflib
     toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")]
     letters = lambda ws: "".join(re.sub(r"[\W_]+", "", w) for w in ws)
     pool = [letters(toks(t)) for t in others.values()]
+    plain = lambda w: not (DANGLING_END.match(w) or _REFERS.search(w))
     old, new = toks(was), toks(now)
     for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
         if op == "delete" or op == "replace" and i1 - i0 > j1 - j0:
-            run = letters(old[i0:i1])
+            ws = old[i0:i1]
+            run = letters(ws)
+            if op == "replace" and run == letters(new[j0:j1]):
+                continue  # the same letters spaced another way ("two words", "twowords"): no run is gone
             # Function words alone ("in", "the", "of") sit in every clue's letters: the run holds a word that is not one.
-            if run and any(not (DANGLING_END.match(w) or _REFERS.search(w)) for w in old[i0:i1]) and any(run in p for p in pool):
+            if run and any(plain(w) for w in ws) and any(run in p for p in pool):
+                return True
+            if len(ws) > 2 and covered_by_pieces(ws, pool, letters, plain):
+                return True
+            if op == "replace" and inside_replaced(ws, new[j0:j1], pool, letters, plain):
                 return True
     return False
+
+
+def inside_replaced(ws, came, pool, letters, plain):
+    """Whether the held words `ws` that the reread's `came` replaces hold a run of words (glued_run's test: part of another
+    clue's letters, a word that is no function word) whose removal leaves words that are the reread's, as clue_text.likeness
+    counts (REWRITE_LIKENESS): a neighbour's words set in the middle of a clue's own, whose last line the held read garbled
+    too ("transfer for the barrister nation" for "transformation": the "for the barrister" is 26 across's)."""
+    for a in range(len(ws)):
+        for b in range(a + 1, len(ws) + 1):
+            rest = ws[:a] + ws[b:]
+            if not rest or not any(plain(w) for w in ws[a:b]):
+                continue
+            part = letters(ws[a:b])
+            if any(part in p for p in pool) and clue_text.likeness(" ".join(rest), " ".join(came)) >= REWRITE_LIKENESS \
+                    and letters(rest) != letters(ws):
+                return True
+    return False
+
+
+def covered_by_pieces(ws, pool, letters, plain):
+    """Whether the words `ws` split into two pieces or more, each one's letters (`letters`) part of a string of `pool`
+    and holding a word `plain` accepts, one piece being two words or more (glued_run)."""
+    n = len(ws)
+    ok = lambda i, j: any(plain(w) for w in ws[i:j]) and any(letters(ws[i:j]) in p for p in pool)
+    # reach[j]: the longest piece of a cover of ws[:j] (0 when none)
+    reach = [None] * (n + 1)
+    reach[0] = 0
+    for j in range(1, n + 1):
+        for i in range(j):
+            if reach[i] is not None and ok(i, j):
+                reach[j] = max(reach[j] or 0, reach[i], j - i)
+    return reach[n] is not None and reach[n] >= 2 and not ok(0, n)
 
 
 def content_words(text):
@@ -37870,14 +37912,16 @@ def content_words(text):
             if ocr_clues.is_word(m.group().lower()) and not DANGLING_END.match(m.group().lower()) and not _REFERS.search(m.group())}
 
 
-def joined_replaced(old, now):
+def joined_replaced(old, now, by_run=None):
     """[lights] of the held file `old` whose clue the reread's `now` ({light: clue}) replaces because the held text came from
     a read that joined print columns' rows (JOINED_HELD): the reread clue passes reread_clean, shares a content word with the
-    held one, and either the held clue holds a run of words the reread lacks that another reread clue's letters hold
-    (glued_run), or the held clue itself fails reread_clean (an unknown word "ous", a cut end, an unpaired quote) where the
-    reread does not. Otherwise the held text stays. Not a clue with an annotation (written against the held words), nor one a
+    held one, and either the held clue holds a run of words the reread lacks that another clue's letters hold (glued_run: the
+    other clues of the reread and of the held file, since a clue the reread lost its tail of is the owner of that tail), or the
+    held clue itself fails reread_clean (an unknown word "ous", a cut end, an unpaired quote) where the reread does not.
+    Otherwise the held text stays. Not a clue with an annotation (written against the held words), nor one a
     source_clue_wrong / setter_error row names (a correction made against them). A reread clue equal to another light's goes to
-    the light whose held text it shares most words with; the other stays held."""
+    the light whose held text it shares most words with; the other stays held. `by_run`, a set, takes the lights replaced for
+    a glued run."""
     from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
     rows = set(SOURCE_CLUE_WRONG) | set(load_source_table("setter_error"))
     entries = {entry_id(e): e for e in old.get("entries") or ()}
@@ -37902,9 +37946,13 @@ def joined_replaced(old, now):
         if not reread_clean(c["text"], c.get("enumeration"), cells, others, c.get("asPrinted") or ()) \
                 or not content_words(was) & content_words(c["text"]):
             continue
-        if glued_run(was, c["text"], others) or not reread_clean(was, (e.get("clue") or {}).get("enumeration"), cells,
-                                                                 {k: (entries[k].get("clue") or {}).get("text") for k in entries if k != lid}):
+        held_others = {k: (entries[k].get("clue") or {}).get("text") for k in entries if k != lid}
+        pool = {**{("held", k): t for k, t in held_others.items()}, **others}
+        run = glued_run(was, c["text"], pool)
+        if run or not reread_clean(was, (e.get("clue") or {}).get("enumeration"), cells, held_others):
             out[lid] = c
+            if run and by_run is not None:
+                by_run.add(lid)
     return set(out)
 
 
@@ -37915,8 +37963,14 @@ def glue_mended(old, puzzle):
     held = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in old.get("entries") or ()}
     now = {entry_id(e): e["clue"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
     tails = count_tail_lights(old, now)
-    if JOINED_HELD.get():
-        return joined_replaced(old, now) | tails
+    by_run = set()
+    joined = joined_replaced(old, now, by_run)
+    # A reread's own evidence that it cut the columns (JOINED_HELD) is no part of what the held text shows: a held file
+    # that has COLUMN_GLUE_FILE clues or more with a neighbour's words in them, a clean reread lacking them, was read through a
+    # window that joined its columns (a VLM's crop of two columns, whose rows the recognisers' boxes keep apart: times-2396,
+    # "Flying officer? people", "Purer meat (anag the bee.)": no joinedRows on its verdict).
+    if JOINED_HELD.get() or len(by_run) >= COLUMN_GLUE_FILE:
+        return joined | tails
     glued = {lid for lid, was in held.items() if lid in now and glue_dropped(
         was, now[lid]["text"], [t for k, t in held.items() if k != lid] + [c["text"] for k, c in now.items() if k != lid],
         now[lid].get("asPrinted") or ())}

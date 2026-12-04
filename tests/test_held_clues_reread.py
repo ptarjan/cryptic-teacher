@@ -163,5 +163,31 @@ check("a held clue the reread merely drops a word of stays", "2-across" not in g
 check("a held clue the reread replaces with another line stays", "3-across" not in got, got)
 check("outside a joined file the three-clue rule stands", not fa.glue_mended(clued(JOINED_OLD), clued(JOINED_NEW)))
 
+# GLUE_PIECES (times-2396, 2848, 2160, 2185): a read with no joinedRows mends a file with COLUMN_GLUE_FILE clues that hold other
+# clues' words; a run two clues' lines made is covered by pieces; a run inside a replaced span is found; respacing is no run.
+PIECES_OLD = ["Made by forward people", "Flying officer? people", "Purer meat (anag the bee.)", "Bear gone without the bee",
+              "Talk nonsense that mice may get the sack", "Garment for she mice",
+              "Aim at eminence in bun taken in by them the Church", "The nippers are taken in by them", "Drug in a bun",
+              "An elk's transfer for the barrister nation", "Not enough cheese for the barrister",
+              "Made by accountants (two words)"]
+PIECES_NEW = ["Made by forward people", "Flying officer?", "Purer meat (anag.)", "Bear gone without the bee",
+              "Talk nonsense that may get the sack", "Garment for she mice",
+              "Aim at eminence in the Church", "The nippers are taken in by them", "Drug in a bun",
+              "An elk's transformation", "Not enough cheese for the barrister",
+              "Made by accountants (twowords)"]
+got = fa.glue_mended(clued(PIECES_OLD), clued(PIECES_NEW))
+check("a file holding several neighbours' words is mended with no joinedRows", {"2-across", "3-across", "5-across"} <= got, got)
+check("a run of two clues' pieces is the neighbours'", "7-across" in got, got)
+check("a replaced span holding a neighbour's run is mended", "10-across" in got, got)
+check("a respaced count is no run", "12-across" not in got, got)
+few = fa.glue_mended(clued(PIECES_OLD[:2] + PIECES_OLD[3:4]), clued(PIECES_NEW[:2] + PIECES_NEW[3:4]))
+check("a file with fewer glued clues than COLUMN_GLUE_FILE stays held", not few, few)
+
+# without_edge_marks: one short mark left of the numbers is the page's neighbouring print, not the line's first word.
+EDGE = [[(2047, y, 2200, y + 20, "13 Insect in a heap on")] for y in (100, 140, 180)] + \
+       [[(2019, 200, 2034, 210, "ns"), (2071, 198, 2168, 218, "the roof (7).")]]
+kept = fa.without_edge_marks(EDGE, (2000, 2220, 2220, 50))
+check("one margin mark is dropped", all(w[4] != "ns" for ws in kept for w in ws), kept)
+
 print("FAIL" if fails else "all ok")
 sys.exit(1 if fails else 0)
