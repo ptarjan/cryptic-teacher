@@ -345,7 +345,11 @@ Working here:
 - Withdraw only a puzzle that cannot be annotated as a whole: more than half its clues
   withheld, or a device (misplaced clues, letters added to every clue) the puzzle file
   does not describe. Run the check with `--withdraw "<why>"` and stop: the puzzle file is
-  put back and nothing you wrote ships. Never use git.
+  put back and nothing you wrote ships. Never use git. One unsound clue is never a reason
+  to withdraw: a word doing two jobs (cryptic-29757 10-across, 'across the channel' as both
+  container indicator and FRANCE) is `{"withheld": "<why>"}` for that clue, and the rest ships.
+  When the preamble makes one word of each clue redundant (Genius), file it as `removedWord`
+  and annotate the clue; do not withdraw over linkVocab on it.
 - Don't open `validate_annotations.py`. For a line you cannot act on,
   `python3 tools/validate_annotations.py --explain <check-name>` prints that check (a name like `check_coverage` from the [check_name] in a message; a JSON field such as `wordplay` lists the checks that read it, so pick one and ask again).
 
