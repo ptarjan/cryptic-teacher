@@ -177,6 +177,23 @@ _durable_stop() {
 }
 trap _durable_stop TERM INT HUP
 
+# Prints <file> as it grows until <pid> has ended, then what it wrote last. (`tail -f --pid` can
+# see the pid gone before it reads the final write, so a job that prints and exits at once lost
+# its last lines.)
+_durable_follow() {
+  local f="$1" pid="$2" n=0 s alive
+  while :; do
+    kill -0 "$pid" 2>/dev/null && alive=1 || alive=""
+    s=$(stat -c %s "$f")
+    if [ "$s" -gt "$n" ]; then
+      tail -c "+$((n + 1))" "$f" | head -c "$((s - n))"
+      n=$s
+    fi
+    [ -n "$alive" ] || break
+    sleep 0.2
+  done
+}
+
 durable_run() {  # durable_run <what> <command...>: its exit status; DURABLE_TEE=<file> also copies its output there
   local what="$1" last rc tailer=""
   shift
@@ -184,7 +201,7 @@ durable_run() {  # durable_run <what> <command...>: its exit status; DURABLE_TEE
   if [ -n "${DURABLE_TEE:-}" ]; then
     "$@" >"$DURABLE_TEE" 2>&1 &
     _durable_child=$!
-    tail -n +1 -f --pid="$_durable_child" "$DURABLE_TEE" &
+    _durable_follow "$DURABLE_TEE" "$_durable_child" &
     tailer=$!
   else
     "$@" &
