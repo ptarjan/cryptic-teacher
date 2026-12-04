@@ -186,7 +186,7 @@ def of_id(pid):
     if not need:
         return resolve(series, None, False)
     import puzzle_paths
-    path = puzzle_paths.find(pid)
+    path = puzzle_paths.find_listed(pid)
     if not path:
         return resolve(series, None, False)
     return of(json.loads(Path(path).read_text(encoding="utf-8")))

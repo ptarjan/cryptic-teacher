@@ -94,8 +94,10 @@ def auto(load=_load, stamp=None, every=AUTO_EVERY_S):
     with Q.locked():
         rs = Q.load_all()
         seed_pending(rs)
-        gone = stale_ids(rs, load)
-        gone |= {r["id"] for r in rs if Q.exempt_reason(r["id"].partition("#")[0], r.get("reason", ""))}
+        import puzzle_paths
+        with puzzle_paths.listed_once():   # each series listed once, not a find a clue
+            gone = stale_ids(rs, load)
+            gone |= {r["id"] for r in rs if Q.exempt_reason(r["id"].partition("#")[0], r.get("reason", ""))}
         if gone:
             Q.save_all([r for r in rs if r["id"] not in gone])
             note_pending(gone)

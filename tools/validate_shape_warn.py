@@ -682,7 +682,7 @@ def link_vocab_misuse(tree, ann, clue):
             base = low.split("'")[0]
             if low.endswith("n't") and (base[:-1] in vocab or base in CONJUNCTIONS):
                 continue
-            glued = any(low.startswith(v) and low[len(v):] in vocab for v in vocab if len(v) > 1)   # "fora": for a
+            glued = any(low[:i] in vocab and low[i:] in vocab for i in range(2, len(low) + 1))   # "fora": for a
             if (low in vocab or base in vocab or base in CONJUNCTIONS or tok[:1].isupper() or len(low) <= 2 or glued
                     or low in XREF_ALWAYS or re.search(r"(?:s|ed|ing)$", low)
                     or (pointer and low.rstrip(".") in XREF_WORDS)):

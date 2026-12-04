@@ -10,6 +10,7 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import copy
+from pathlib import Path
 import fetch_puzzle as fp
 import prereset_plan as pp
 import puzzle_style as ps
@@ -80,6 +81,11 @@ rows = [{"id": "listener-1", "series": "listener", "date": "1930-04-02", "style"
         {"id": "times-29000", "series": "times", "date": "2024-01-01", "annotated": False, "hasSolutions": True}]
 order = [p["id"] for p in pp.round_robin(rows)]
 check("round_robin puts a straight puzzle after LAST's lanes", order[-1] == "listener-1", order)
+# An empty shape redo list of its own: head_of_queue asks which hinted puzzles it flags (a read of
+# every queued puzzle in the corpus), and these four rows are no queued puzzle.
+import shape_queue, tempfile
+shape_queue.PATH = Path(tempfile.mkdtemp()) / "shape_reannotate"
+shape_queue.PATH.mkdir()
 queue, pinned, _ = pp.head_of_queue([r["id"] for r in rows], [], rows)
 check("head_of_queue pins no straight puzzle, though it is the listener's No 1 and oldest",
       "listener-1" not in pinned and "listener-2" in pinned, pinned)

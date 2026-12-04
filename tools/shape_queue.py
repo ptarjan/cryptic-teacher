@@ -342,7 +342,7 @@ def _still_flagged_here(pid):
     puzzle that cannot be read stays: the run's own checks decide."""
     try:
         import puzzle_paths
-        path = puzzle_paths.find(pid)
+        path = puzzle_paths.find_listed(pid)
         if path is None:
             return True
         # importlib, not `import`: the page build and filer units import this module, and a
@@ -360,20 +360,24 @@ def puzzle_ids():
     re-plan: the launch then skipped it ("already fully hinted"), every ~hour, ~90 times in
     a week. flagged() drops stale rows for a run, so the planner asks it too. Cached per
     version of the rows, the annotate code and each puzzle's file mtime."""
+    import puzzle_paths
     out = set()
-    for pid in pending():
-        try:
-            import puzzle_paths
-            path = puzzle_paths.find(pid)
-            stamp = path.stat().st_mtime_ns if path else None
-        except (OSError, SystemExit):
-            stamp = None
-        key = (id(rows()), code_sha(), stamp)
-        hit = _live_cache.get(pid)
-        if hit is None or hit[0] != key:
-            hit = _live_cache[pid] = (key, _still_flagged_here(pid))
-        if hit[1]:
-            out.add(pid)
+    # One listing of each series, one read of the list: a find per id was a stat per year
+    # folder, and rows() a stat of every shard, several times a puzzle.
+    with puzzle_paths.listed_once(), steady():
+        sha = code_sha()
+        for pid in pending():
+            try:
+                path = puzzle_paths.find_listed(pid)
+                stamp = path.stat().st_mtime_ns if path else None
+            except (OSError, SystemExit):
+                stamp = None
+            key = (id(rows()), sha, stamp)
+            hit = _live_cache.get(pid)
+            if hit is None or hit[0] != key:
+                hit = _live_cache[pid] = (key, _still_flagged_here(pid))
+            if hit[1]:
+                out.add(pid)
     return out
 
 
@@ -449,8 +453,11 @@ def _misplaced(entry, pid):
     import json
     import puzzle_paths
     from definitions import misplaced_definitions
-    path = puzzle_paths.find(pid)
+    path = puzzle_paths.find_listed(pid)
     return bool(path) and misplaced_definitions(json.loads(open(path, encoding="utf-8").read()))
+
+
+_running_cache = {}
 
 
 def _running_text(pid):
@@ -461,8 +468,20 @@ def _running_text(pid):
     import json
     import puzzle_paths
     from definitions import running_text_device
-    path = puzzle_paths.find(pid)
-    return bool(path) and running_text_device(json.loads(open(path, encoding="utf-8").read()))
+    path = puzzle_paths.find_listed(pid)
+    if not path:
+        return False
+    # Asked once a clue: the file is read once a version of it, not once a clue.
+    try:
+        mtime = os.stat(path).st_mtime_ns
+    except OSError:
+        mtime = None
+    hit = _running_cache.get(pid)
+    if mtime is None or hit is None or hit[0] != (str(path), mtime):
+        hit = (((str(path), mtime)), running_text_device(json.loads(open(path, encoding="utf-8").read())))
+        if mtime is not None:
+            _running_cache[pid] = hit
+    return hit[1]
 
 
 def _findings(entry, ann=None, misplaced=False, running_text=False):

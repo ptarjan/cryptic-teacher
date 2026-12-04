@@ -69,6 +69,7 @@ class _Module:
         self.defs = {}     # name: [module-level node]
         self.methods = {}  # class name: {method name: node}
         self.imports = {}  # local name: (module name, attribute or None)
+        self._memo = {}    # what reach() worked out of a definition, kept with the tree it read
         for node in self.tree.body:
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 self.defs.setdefault(node.name, []).append(node)
@@ -87,6 +88,12 @@ class _Module:
             elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
                 for a in node.names:
                     self.imports[a.asname or a.name] = (node.module, a.name)
+
+
+    def memo(self, key, make):
+        if key not in self._memo:
+            self._memo[key] = make()
+        return self._memo[key]
 
 
 def _tree(fresh=False):
@@ -207,6 +214,45 @@ def _stripped(node):
     return ast.dump(node)
 
 
+def _def_facts(m, name, nodes):
+    """(hashed text, the (module, name) pairs used, the attribute names used) of a module-level
+    definition's nodes, a class as its shell."""
+    found = [_class_shell(n) if isinstance(n, ast.ClassDef) else n for n in nodes]
+    seen, used = set(), []
+    for n in found:
+        used += _uses(m, name, n, seen)
+    return "\n".join(_stripped(n) for n in found), used, seen
+
+
+def _method_facts(m, name, node):
+    seen = set()
+    used = _uses(m, name, node, seen)
+    return _stripped(node), used, seen
+
+
+#: {(path, size, mtime_ns): _Module}: a file parsed once a process while it stands unchanged. reach()
+#: is asked again and again with the same tools/ (a cache key per unit), and each ask parsed and
+#: hashed every module it reached.
+_PARSED = {}
+
+
+def _parsed(path):
+    try:
+        st = path.stat()
+    except OSError:
+        return _Module(path)
+    k = (str(path), st.st_size, st.st_mtime_ns)
+    hit = _PARSED.get(k)
+    if hit is None:
+        hit = _Module(path)
+        # A file written within RACY seconds could change again, same size, in the same mtime tick.
+        if time.time_ns() - st.st_mtime_ns > RACY * 10**9:
+            for old in [o for o in _PARSED if o[0] == k[0]]:
+                del _PARSED[old]
+            _PARSED[k] = hit
+    return hit
+
+
 def _class_shell(node):
     """A class without its methods: its bases, decorators and class body."""
     shell = ast.ClassDef(name=node.name, bases=node.bases, keywords=node.keywords, decorator_list=node.decorator_list,
@@ -230,7 +276,10 @@ def reach(module_name, roots, texts=None, why=None, opaque=TRANSPORT):
             return None
         if name not in mods:
             path = _source(name)
-            mods[name] = (_Module(path, texts.get(name)) if path or name in texts else None)
+            if name in texts:
+                mods[name] = _Module(path, texts[name])
+            else:
+                mods[name] = _parsed(path) if path else None
         return mods[name]
 
     out, attrs, classes = {}, set(), set()
@@ -249,25 +298,24 @@ def reach(module_name, roots, texts=None, why=None, opaque=TRANSPORT):
         nodes = m.defs.get(what)
         if not nodes or (name, what) in out:
             continue
-        found = []
-        for node in nodes:
-            if isinstance(node, ast.ClassDef):
-                classes.add((name, what))
-                found.append(_class_shell(node))
-            else:
-                found.append(node)
-        out[(name, what)] = "\n".join(_stripped(n) for n in found)
+        if any(isinstance(node, ast.ClassDef) for node in nodes):
+            classes.add((name, what))
+        text, used, seen = m.memo(("def", what), lambda: _def_facts(m, name, nodes))
+        out[(name, what)] = text
         why.setdefault((name, what), by)
-        for node in found:
-            todo += [(*u, (name, what)) for u in _uses(m, name, node, attrs)]
+        attrs |= seen
+        todo += [(*u, (name, what)) for u in used]
         # A method of a reached class is in once its name is used anywhere.
         for cname, cwhat in list(classes):
             for meth, node in mod(cname).methods[cwhat].items():
                 key = (cname, f"{cwhat}.{meth}")
                 if key not in out and (meth in attrs or (meth.startswith("__") and meth.endswith("__"))):
-                    out[key] = _stripped(node)
+                    cm = mod(cname)
+                    text, used, seen = cm.memo(("meth", cwhat, meth), lambda: _method_facts(cm, cname, node))
+                    out[key] = text
                     why.setdefault(key, (cname, cwhat))
-                    todo += [(*u, key) for u in _uses(mod(cname), cname, node, attrs)]
+                    attrs |= seen
+                    todo += [(*u, key) for u in used]
     return out
 
 

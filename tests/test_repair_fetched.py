@@ -93,8 +93,14 @@ try:
     (work / cyclops).parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(REPO / cyclops, work / cyclops)
 
+    held = {}
+
     def at(pid):  # a fixture's path in the tree
-        return sh(["python3", "tools/puzzle_paths.py", pid], work)
+        # One interpreter start per id, not per look: asked again while the file is where it was
+        # (a repair that refiled it leaves nothing there, and is asked afresh).
+        if pid not in held or not (work / held[pid]).is_file():
+            held[pid] = sh(["python3", "tools/puzzle_paths.py", pid], work)
+        return held[pid]
 
     def run(*a):
         return sh(["python3", "tools/repair_fetched.py", *a], work)

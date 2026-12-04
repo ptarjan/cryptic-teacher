@@ -53,12 +53,44 @@ check "a blank clue is unreadable, a cross-reference is not" \
   "$out" "2/3"
 
 echo "and every puzzle on disk is counted the same way in puzzles/index.json"
-# Generated and untracked, so it is built before it is read: CI is a fresh clone.
-python3 tools/fetch_puzzle.py --reindex >/dev/null
-out=$(python3 - <<'EOF'
-import json, re, sys
+# A small corpus of its own, indexed by the same reindex(): the whole corpus is 57k files and a
+# full --reindex of it was a minute of this test, for what the field's meaning needs a few puzzles
+# to show. Real filed puzzles (tools/fixtures), and copies of two with a clue blank or a clue a
+# bare cross-reference, so each side of the count is met.
+fix=$(mktemp -d)
+out=$(python3 - "$fix" <<'EOF'
+import copy, json, os, re, sys
+from pathlib import Path
 sys.path.insert(0, "tools")
-from fetch_puzzle import puzzle_files, read_puzzle_file
+import puzzle_paths
+puzzle_paths.PUZZLE_DIR = Path(sys.argv[1]) / "puzzles"
+import fetch_puzzle as F
+from fetch_puzzle import read_puzzle_file
+
+
+def put(p):
+    path = puzzle_paths.file_for(p)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(p, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def blank(e):
+    e["clue"].pop("text", None)
+    e["clue"]["missing"] = True
+
+
+made = [json.load(open(f"tools/fixtures/{n}.json")) for n in ("times-18", "listener-9", "cryptic-12575")]
+for k, p in enumerate(made[:2]):
+    for tag, edit in (("blank", blank), ("xref", lambda e: e["clue"].update(text="␣␣ 9"))):
+        q = copy.deepcopy(p)
+        q["number"] = 90000 + 10 * k + (tag == "xref")
+        q["id"] = f"{p['id'].rsplit('-', 1)[0]}-{q['number']}"
+        edit(q["entries"][1])
+        made.append(q)
+for p in made:
+    put(p)
+os.environ["CT_REINDEX_IDS"] = ",".join(p["id"] for p in made)   # reindex(): just these
+F.reindex()
 
 
 # Counted here rather than imported: a test that asks the writer what the writer
@@ -70,14 +102,14 @@ def readable(e):
 
 
 want = {}
-for path in puzzle_files():
+for path in puzzle_paths.puzzle_files():
     p = read_puzzle_file(path)
     present, total = sum(1 for e in p["entries"] if readable(e)), len(p["entries"])
     if present < total:
         want[p["id"]] = {"present": present, "total": total}
-got = {p["id"]: p["clues"] for p in json.load(open("puzzles/index.json"))["puzzles"]
+got = {p["id"]: p["clues"] for p in json.load(open(puzzle_paths.PUZZLE_DIR / "index.json"))["puzzles"]
        if "clues" in p}
-if got == want:
+if got == want and len(want) == 2:   # the two blanks; a cross-reference is readable, the filed puzzles whole
     print(f"agreed on {len(want)}")
 else:
     missing = {k: v for k, v in want.items() if got.get(k) != v}
@@ -86,8 +118,9 @@ else:
           f"{dict(list(missing.items())[:4])} spurious: {dict(list(extra.items())[:4])}")
 EOF
 )
+rm -rf "$fix"
 check "the counts in the index are the counts in the files" \
-  "$(printf '%s' "$out" | grep -c '^index disagrees')" "0"
+  "$(printf '%s' "$out" | grep -c '^agreed on 2$')/$(printf '%s' "$out" | grep -c '^index disagrees')" "1/0"
 
 echo "the queue takes the readable grids and leaves the rest"
 # A sandbox index of its own, so nothing here depends on which puzzles the
