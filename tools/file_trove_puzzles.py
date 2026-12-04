@@ -598,8 +598,13 @@ def clues(text, see=True, tails=False):
     tail after a clue mid-list (lost_opening's `spaced`): a mend, as `see`, the archive.org reader's."""
     # The Independent prints a linked clue's numbers with slashes and a direction letter ("1/9", "17/5A/15":
     # INDY_LINKS), a slash glued to the numbers either side.
+    # LINKED_HEAD_TAIL: a head naming several lights ("18 and 25", "5&15", "6and6 down", "12,3,24ac,24dn") also ends
+    # where its last number or direction word is dashed or glued to the clue's first word ("25-No sudden", "5&15Do
+    # repeat", "11 & 12Raves", "downThis"): the clue opens there, not on its first number with "and 25-No ..." as
+    # words. Only a head with a second number: a lone number glued to a word stays glued_number's.
     start = re.compile(rf"\s*((?:{NUM}(?:(?-i:[AD])(?=/))?|{JUNK_NUM}(?-i:(?=\s+[\"']?[A-Z])))"
-                       rf"(?:(?:\s*(?:,|&|and)\s*|/)\d{{1,2}}(?:(?-i:[AD])\b|\s*(?:across|down|ac|dn))?)*)[.,*]?\s+(?=\S)",
+                       rf"(?P<links>(?:(?:\s*(?:,|&|and)\s*|/)\d{{1,2}}(?:(?-i:[AD])\b|\s*(?:across|down|ac|dn))?)+)?)"
+                       rf"(?:[.,*]?\s+(?=\S)|(?(links)(?:\s*[-\u2013\u2014]\s*(?=(?-i:[A-Z\"'\u2018\u201c]))|(?=(?-i:[A-Z][a-z])))|(?!)))",
                        re.IGNORECASE)
     text = clue_text.mend_between_clues(text)
     # A count before a capitalised word, at most a speck between ("(5). He",
@@ -646,8 +651,11 @@ def clues(text, see=True, tails=False):
         tokens = [readings(lead.group(0))] + [readings(t) for t in re.findall(NUM, links)]
         # The direction word a later number carries ("16, 4 Across") names THAT number's light: kept per token
         # ([None] for the lead), for lay_loose to place the tail on the light of that direction.
+        # "and" read as a comma and a direction letter ("20A") as a word, so each number carries its own direction.
         ways = [None] + [SHORT_WAYS.get(w.lower(), w.lower()) if w else None
-                         for _n, w in re.findall(rf"({NUM})(?:\s*(across|down|ac|dn)\b)?", head[lead.end():], flags=re.IGNORECASE)]
+                         for _n, w in re.findall(rf"({NUM})(?:\s*(across|down|ac|dn)\b)?",
+                                                 re.sub(r"(?i)and", ",", re.sub(r"(?<=\d)([AD])\b", lambda m: " across" if m[1] == "A" else " down",
+                                                                                head[lead.end():])), flags=re.IGNORECASE)]
         rest = text[body_from:]
         see_ref = SEE_RE.match(rest)
         tail = see_ref and re.match(r"s[ec]e\s+(?:[lI]\d|\d[lI]|\d+)(?:\s*(?:across|down|ac|dn)\b)?" + SEE_LINKED + r"\.?",

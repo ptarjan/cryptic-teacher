@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+# Does the clue list parser read a head naming several lights, however the print sets it?
+#
+#     python3 tests/test_linked_head_glue.py
+#
+# file_trove_puzzles.clues: "18 and 25-No sudden departure (9,5)" (ftcryptic-6924), "5&15Do repeat your visit"
+# (independent-3874), "11 & 12Raves", "6and6 downThis" (Times 1941) and "12,3,24ac,24dn", "7, 20A, 29" open on
+# every number of the head, with the clue's own words after it. A clue that really begins "and ...", figures
+# inside a clue's text and a lone number run into a word are read as before.
+import os
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import _path  # puts tools/ on sys.path
+os.chdir(REPO)
+import file_trove_puzzles as ftp
+
+fails = 0
+
+
+def check(what, ok):
+    global fails
+    print(("ok   " if ok else "FAIL ") + what)
+    fails += not ok
+
+
+def first(text):
+    got, _ = ftp.clues(text)
+    c = got[0]
+    return [sorted(t) for t in c["tokens"]], c["text"], c["ways"], c["enums"]
+
+
+nums, text, ways, enums = first("18 and 25-No sudden departure (9,5) 14 Possibly not in Adam (9)")
+check("a dash after the last number: both numbers, the clue's words", (nums, text) == ([[18], [25]], "No sudden departure"))
+check("and its count", enums == {"9,5"})
+nums, text, _, enums = first("5&15Do repeat your visit, what? (4,5) 6 A trickle in nasty vile rut (7)")
+check("the last number glued to the first word", (nums, text, enums) == ([[5], [15]], "Do repeat your visit, what?", {"4,5"}))
+nums, text, _, _ = first("24&25About to mislay state funding? (7,6) 8 What suggests (6)")
+check("& glued both sides", (nums, text) == ([[24], [25]], "About to mislay state funding?"))
+nums, text, _, _ = first("11 & 12Raves wildly after round (7) 13 Group of (4)")
+check("spaced & then a glued word", (nums, text) == ([[11], [12]], "Raves wildly after round"))
+nums, text, ways, _ = first("6and6 downThis does not (12) 7 Next (4)")
+check("and, a direction word glued to the clue", (nums, text, ways) == ([[6], [6]], "This does not", [None, "down"]))
+nums, text, ways, _ = first("12,3,24ac,24dn Children's story (6,6,4,4) 13 Next (4)")
+check("each number keeps its own direction", (nums, ways) == ([[12], [3], [24], [24]], [None, None, "across", "down"]))
+nums, text, ways, _ = first("7, 20A, 29 Dickens' stridulator (3,7,2,3,6) 8 Next (4)")
+check("a direction letter after a number names its way", (nums, ways) == ([[7], [20], [29]], [None, "across", None]))
+nums, text, _, _ = first("7 and 9 Venom envelops opening (6) 8 Next (4)")
+check("a spaced head stays read", (nums, text) == ([[7], [9]], "Venom envelops opening"))
+
+nums, text, _, _ = first("9 and so on (5) 10 Next (4)")
+check("a clue that begins 'and' keeps its words", (nums, text) == ([[9]], "and so on"))
+nums, text, _, _ = first("9 Add 5 & 15 Do repeat (4) 10 Next (4)")
+check("5 & 15 inside a clue's text stays text", (nums, text) == ([[9]], "Add 5 & 15 Do repeat"))
+nums, text, _, _ = first("9 Number 25-No sudden (5) 10 Next (4)")
+check("a dash inside the text stays text", (nums, text) == ([[9]], "Number 25-No sudden"))
+
+print(f"linked head glue: {'all checks passed' if not fails else f'{fails} FAILED'}")
+sys.exit(fails > 0)
