@@ -1137,7 +1137,8 @@
      "indicators": [
       {
        "text": "found in",
-       "note": "what is found in something lies inside it"
+       "at": 35,
+       "note": "something found in a place lies inside it, so one piece sits within another"
       }
      ],
      "parts": [
@@ -1146,7 +1147,8 @@
        "indicators": [
         {
          "text": "fuzzy",
-         "note": "something fuzzy is blurred out of shape, so the letters are rearranged"
+         "at": 44,
+         "note": "fuzzy means blurred or out of focus, so the letters lose their proper order"
         }
        ],
        "parts": [
@@ -1155,52 +1157,41 @@
          "indicators": [
           {
            "text": "not",
-           "note": "not means without, so that piece is removed"
+           "at": 51,
+           "note": "not rules something out, so a piece is taken away before the rest is used"
           }
          ],
          "parts": [
           {
            "words": "scenes",
+           "at": 63,
            "note": "taken as written"
           },
           {
-           "gives": "C"
+           "words": "cloudy",
+           "at": 55,
+           "gives": "C",
+           "note": "C is the weather-log abbreviation for cloudy"
           }
          ]
         }
        ]
       },
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "cloudy",
-           "gives": "C",
-           "note": "C is the weather-chart symbol for cloudy"
-          },
-          {
-           "words": "that is",
-           "gives": "IE",
-           "note": "i.e. is the abbreviation of Latin id est, that is"
-          }
-         ]
-        },
-        {
-         "gives": "C"
-        }
-       ]
+       "words": "that is",
+       "at": 27,
+       "gives": "IE",
+       "note": "i.e. is the abbreviation of the Latin id est, meaning that is"
       }
      ]
     },
     "explanation": {
-     "surface": "An art critic notes that blurry, sunny landscapes are characteristic of one school of painting.",
-     "definitionFit": "The Sienese school was a group of medieval Italian painters from Siena, so Sienese describes its style."
+     "surface": "An art critic describes a school of painting known for blurred views, though without clouds in the sky.",
+     "walkthrough": "The brackets read like an aside about the weather, but 'not cloudy' removes C from 'scenes'. 'fuzzy' rearranges what remains into SNESE, and 'found in' puts IE inside that.",
+     "definitionFit": "The adjective for Siena, the Tuscan city whose medieval painters, Duccio among them, formed a famous school."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cloudy"
     }
