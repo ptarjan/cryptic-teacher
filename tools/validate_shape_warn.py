@@ -12,7 +12,7 @@ import annotation
 import definitions
 
 from validate_base import letters, words_of, spelled_by_pieces
-from validate_link import link_vocabulary, redo_vocabulary
+from validate_link import link_vocabulary, redo_vocabulary, causing_verbs
 from validate_shape_base import _walk, _clue_words, CONNECTIVE_WORDS, _accounted_words
 from validate_shape_ops import (
     CHARADE_IN_CHARADE, NO_INDICATOR, NO_WORD_MARK, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
@@ -654,6 +654,21 @@ XREF_ALWAYS = frozenset({"dn", "ac", "dwn", "acr"})
 CONJUNCTIONS = frozenset({"whilst", "albeit", "tho", "till", "unless", "whereas", "shall", "won"})
 
 
+def _between_wordplay_and_definition(tree, ann, clue, lw):
+    """True when the link run `lw` sits in the gap after all of the wordplay and before a definition that follows
+    it ("Doctor takes time to induce contraction": "to induce" between the charade and the definition). A causing
+    verb (validate_link.causing_verbs) is a link word only there: with the definition first ("Sausage could provoke
+    British ire") the verb reads the other way round, and inside the wordplay it is a word of the wordplay."""
+    spans = annotation.tree_spans(tree) + annotation.also_spans(ann) + [tuple(s) for s in (ann or {}).get("_otherSpans") or ()]
+    defs = [d["at"] for d in (ann or {}).get("definitions") or []
+            if isinstance(d, dict) and isinstance(d.get("at"), int) and d.get("text")]
+    if not spans or not defs or not clue:
+        return False
+    wp_start, wp_end = min(a for a, _ in spans), max(a + len(t) for a, t in spans)
+    at = clue.find(lw, wp_end)
+    return at >= 0 and min(defs) >= at + len(lw) and min(defs) >= wp_end and at >= wp_end and wp_start < wp_end
+
+
 def link_vocab_misuse(tree, ann, clue):
     """The link words that are real misuse of the link slot, "'phrase' (word, word)"; "" when none. A link word
     is an equals sign (validate_link.CORE_LINKS plus the measured joints). Of the tokens outside that vocabulary
@@ -681,6 +696,7 @@ def link_vocab_misuse(tree, ann, clue):
         # hides each answer's definition and letter mixture in filler prose, whose words no field files.
         return ""
     vocab = link_vocabulary()
+    causing = causing_verbs()
     out = []
     # A letters-only leaf ("Researcher, not Roman Catholic": RC given, no words) stands for the clue words that
     # name it, and the leaf has no place to say which: each such leaf forgives one link-slot run, the shortest.
@@ -695,6 +711,8 @@ def link_vocab_misuse(tree, ann, clue):
             if low.endswith("n't") and (base[:-1] in vocab or base in CONJUNCTIONS):
                 continue
             glued = any(low[:i] in vocab and low[i:] in vocab for i in range(2, len(low) + 1))   # "fora": for a
+            if low in causing and _between_wordplay_and_definition(tree, ann, clue, lw):
+                continue
             if (low in vocab or base in vocab or base in CONJUNCTIONS or tok[:1].isupper() or len(low) <= 2 or glued
                     or low in XREF_ALWAYS or re.search(r"(?:s|ed|ing)$", low)
                     or (pointer and low.rstrip(".") in XREF_WORDS)):
