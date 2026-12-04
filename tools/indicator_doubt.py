@@ -74,17 +74,21 @@ def doubtful(tree, clue, taken=()):
     where this one does not. Leaves the tree as it found it."""
     if not repeated_indicators(tree, clue, taken):
         return False
-    movable = []
+    movable, held = [], []    # held: words that stay where they are, so no copy can be moved onto them
     for n in wordplay._walk(tree):
         for s, k in ([(i, "text") for i in n.get("indicators") or ()]
                      + ([(n, "words")] if "words" in n else [])):
             if "at" not in s:
                 return False
-            if s.get("pick"):
-                continue    # the model's own choice: fixed, never moved
-            copies = _copies(clue, s[k], taken)
+            copies = [] if s.get("pick") else _copies(clue, s[k], taken)    # a pick is the model's choice
             if s["at"] in copies and len(copies) > 1:
                 movable.append((s, k, copies))
+            else:
+                held.append((s["at"], s["at"] + len(s[k])))
+    # "in competition in Japan" read as hidden in [competition in Japan]: the second "in" is fodder
+    movable = [(s, k, [c for c in copies if c == s["at"]
+                       or not any(c < b and a < c + len(s[k]) for a, b in held)])
+               for s, k, copies in movable]
     combos = 1
     for _, _, c in movable:
         combos *= len(c)

@@ -46,6 +46,11 @@ tree = {"op": "container", "indicators": [{"text": "in"}],
         "parts": [{"words": "Boat", "gives": "B"}, {"words": "river", "gives": "R"}]}
 check("single copy", D.doubtful(located(tree, once), once), False)
 
+# ftcryptic-16385 9a: the second "in" is inside the hidden word's own letters, so only the first can signal.
+ninja = "Martial art expert in competition in Japan"
+tree = {"op": "hidden", "indicators": [{"text": "in", "at": 19}], "parts": [{"words": "competition in Japan"}]}
+check("a copy inside the fodder is no choice", D.doubtful(located(tree, ninja), ninja), False)
+
 # The run's side: a bare repeated indicator that doubtful() flags is refused by from_model,
 # naming both copies; `#1` and `#2` both pass, are stored as `pick`, and to_model writes them back.
 import annotation
