@@ -27,7 +27,7 @@ import quotes
 NOTICE_START = re.compile(r"^\W*Pr[il1]z?[ez]s?\b", re.IGNORECASE)
 #: ... and its last: "The Editor's decision is final." else the closing date's row ("Closing date: First post
 #: on Thursday, November 3").
-NOTICE_END = re.compile(r"decision\s+is\s+final|decision\s+final|decision\s+is$|^\W*final\W*$", re.IGNORECASE)
+NOTICE_END = re.compile(r"decision\s+is\s+final|decision\s+final|decision\s+is$|^\W*(?:is\s+)?final(?:\W+\d+)*\W*$", re.IGNORECASE)
 NOTICE_DATE = re.compile(r"closing\s*date\b", re.IGNORECASE)
 #: The words of the closing date that run on into a row of their own ("post on Friday, November 3").
 NOTICE_TAIL = re.compile(r"^\W*(?:first\s+)?post\s+on\b|^\W*on\W*$|^\W*on\s+\w+day\b|^\W*(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b|^\W*\w+day,?\s+\w+\s+\d+", re.IGNORECASE)
@@ -105,7 +105,10 @@ def column_of(lines, head):
     below = sorted((ln for ln in lines if ln[0] >= head[3] - 5), key=lambda ln: ln[0])[:8]
     if not below:
         return None
-    left = below[0][2]
+    # the column the heading stands over: the first line whose span is nearest the heading's (the first by y, of the
+    # lines in the heading's column)
+    near = min(below, key=lambda ln: max(0, ln[2] - head[2], head[0] - ln[3]))
+    left = near[2]
     same = [ln for ln in below if abs(ln[2] - left) <= 60] or below[:1]
     column = min(ln[2] for ln in same), max(ln[3] for ln in same)
     centre = (head[0] + head[2]) / 2
@@ -247,14 +250,14 @@ def left_column(boxes, geometry, bottom):
     return (start, edge), (across[0], across[1] + LEFT_DEPTH * h, across[2], across[3] + LEFT_DEPTH * h, across[4])
 
 
-def notice_bottom(words, geometry):
+def notice_bottom(words, geometry, local=False):
     """The y the competition's notice ends at on the page over the ACROSS heading, whatever column its rows stand
     in (a notice is set wider than the list's column, and a reader's rows of it cut at the column are partial):
     the foot of the lowest row with NOTICE_END, else of the lowest with the closing date (and the dates' words that
     run on under it), else of the lowest row that is the lists' CLUES heading alone, else of the lowest title or setter row (TITLE);
     None without any."""
     columns, across = geometry
-    wide = build_rows(*above(words, across))
+    wide = build_rows(*above(words, across, columns if local else None))
     narrow = build_rows(*above(words, across, columns))
     for found in (NOTICE_END, NOTICE_DATE, HEADING, TITLE):
         rows = narrow if found is HEADING else wide
@@ -292,6 +295,51 @@ def flush(rows, anchor, across):
 #: clear page before the lists' heading, ends the block there: a block cut off by the crop ends on a full row.
 OPEN_SHORT = 0.75
 OPEN_GAP = 1.0
+
+
+#: A notice's column stands apart from the lists' (the title and notice left of the ACROSS list's column, the lists
+#: beside them): the rows under the notice there run for at most this many row heights before the lists' heading is
+#: taken to be.
+APART_DEPTH = 15
+
+
+def apart(boxes):
+    """((x0, x1), heading) the column of the competition's notice as the boxes `boxes` of a reader whose boxes are
+    single words show it, for a page whose ACROSS list stands in another column (the notice's own rows are the anchor):
+    its first word is the one that opens NOTICE_START; the right edge is reach()'s (over APART_DEPTH row heights).
+    The heading is a stand-in at the page's foot: the block ends at its first gap (head()). None without a notice's first word."""
+    start = next((b for b in sorted(boxes, key=lambda b: (b[1], b[0])) if len(b[4].split()) == 1 and NOTICE_START.match(b[4])), None)
+    if start is None:
+        return None
+    h = start[3] - start[1]
+    top = start[1]
+    x1 = reach(boxes, (start[0], start[0] + 1), top, top + APART_DEPTH * h)
+    foot = max(b[3] for b in boxes)
+    return (start[0], x1), (start[0], foot, x1, foot + h, "ACROSS")
+
+
+def wide_first(boxes, columns, bottom):
+    """`columns` (x0, x1) widened to the first row under the notice's foot `bottom`, as the boxes `boxes` of a reader
+    whose boxes are single words show it: a centred block (a verse) opens on a row set wider than the lines under it,
+    which the columns the rows below stand in would cut at both ends. The row's words chain on while their gaps are
+    under a row's height."""
+    x0, x1 = columns
+    row = [b for b in boxes if bottom <= (b[1] + b[3]) / 2 <= bottom + 0.9 * (b[3] - b[1]) + (b[3] - b[1]) / 2
+           and len(b[4].split()) == 1 and x0 <= (b[0] + b[2]) / 2 <= x1]
+    if not row:
+        return columns
+    h = statistics.median(b[3] - b[1] for b in row)
+    mid = statistics.median((b[1] + b[3]) / 2 for b in row)
+    same = sorted((b for b in boxes if abs((b[1] + b[3]) / 2 - mid) < 0.3 * h and len(b[4].split()) == 1
+                  and any(c.isalpha() for c in b[4])), key=lambda b: b[0])
+    lo, hi = x0, x1
+    for b in reversed([b for b in same if b[2] <= lo + h]):
+        if lo - b[2] < h:
+            lo = min(lo, b[0])
+    for b in [b for b in same if b[0] >= hi - h]:
+        if b[0] - hi < h:
+            hi = max(hi, b[2])
+    return lo, hi
 
 
 def closes(words, rows, geometry):
@@ -774,13 +822,22 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
         why["why"] = "geometry"
         return None
     bottom = next((b for _, words, _ in readings if (b := notice_bottom(words, geometry)) is not None), None)
+    down = False
+    if bottom is None:
+        boxes = next((words for name, words, _ in readings if ocr_clues.family(name) == TESS), [])
+        geometry = apart(boxes)
+        bottom = geometry and next((b for _, words, _ in readings if (b := notice_bottom(words, geometry, local=True)) is not None), None)
+        down = True
     if bottom is None:
         why["why"] = "anchor"
         return None
     boxes = next((words for name, words, _ in readings if ocr_clues.family(name) == TESS), [])
-    geometry = ((reach_left(boxes, geometry[0], bottom, geometry[1][1]), reach(boxes, geometry[0], bottom, geometry[1][1])),
-                geometry[1])
-    left = left_column(boxes, geometry, bottom)
+    if not down:
+        geometry = ((reach_left(boxes, geometry[0], bottom, geometry[1][1]), reach(boxes, geometry[0], bottom, geometry[1][1])),
+                    geometry[1])
+    if not down:
+        geometry = (wide_first(boxes, geometry[0], bottom), geometry[1])
+    left = None if down else left_column(boxes, geometry, bottom)
     if left and not any((rows := rows_for(words, geometry, bottom)) and not OPENED.match(rows[0][2])
                         for _, words, _ in readings):
         left = None
@@ -789,7 +846,7 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
         fam = ocr_clues.family(name)
         if crop_words is not None and fam == TESS:
             continue
-        rows = rows_for(words, geometry, bottom, left=left)
+        rows = rows_for(words, geometry, bottom, left=left, down=down)
         texts.append(None if rows is None else (joined(rows) if rows else ""))
         fams.append(fam)
         rowsets.append(rows)
@@ -809,7 +866,7 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
         (x0, x1), across = geometry
         margin = min(150, max(40, 0.15 * (x1 - x0)))
         got = crop_words((min(x0, left[0][0] if left else x0) - margin, bottom, x1 + margin, left[1][1] if left else across[1]))
-        rows = rows_for(got, geometry, bottom, wordy=True, left=left)
+        rows = rows_for(got, geometry, bottom, wordy=True, left=left, down=down)
         texts.insert(1, None if rows is None else (joined(rows) if rows else ""))
         fams.insert(1, TESS)
         rowsets.insert(1, rows)
@@ -829,6 +886,10 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
             why["asked"] = True
     if text and img is not None:
         text = marked(text, rowsets, img, geometry)
+    if text:
+        # A lone I or l in brackets beside "and" and a figure is the figure 1 ("(I and 8)"), the old print's one.
+        text = re.sub(r"\(([Il])(?= and \d)", "(1", text)
+        text = re.sub(r"(?<=\d and )[Il]\)", "1)", text)
     why["text"] = text
     if not text:
         why["why"] = "disagree"

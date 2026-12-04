@@ -1096,13 +1096,36 @@ def headings(words):
 def list_heads(words):
     """(ACROSS, DOWN) heading words heading the lists, DOWN under ACROSS or
     in a column right of it; None without both."""
-    heads = headings(words)
+    return head_pair(headings(words))
+
+
+def head_pair(heads):
+    """(ACROSS, DOWN) of the heading words `heads` (list_heads' choice), None without both."""
     # heading(), not al.heading_word: a "CLUES—ACROSS." heads No 141's lists (1932).
     across = next((w for w in sorted(heads, key=lambda w: w[1]) if heading(w[4]) == "ACROSS"), None)
     down = across and next((w for w in sorted(heads, key=lambda w: (w[0] // 200, w[1]))
                             if heading(w[4]) == "DOWN"
                             and (w[1] > across[3] or w[0] > across[2])), None)
     return (across, down) if across and down else None
+
+
+def misread_down(words):
+    """(ACROSS, DOWN) where a reading has the ACROSS heading and the DOWN heading is read as a word one letter off
+    ("Dewn") that stands alone on its line under it or right of it, in no reading's right form: the pair, the
+    word's text made DOWN; None otherwise (every page with both headings read, and every page with no ACROSS
+    heading, is left as it is)."""
+    heads = [h for w in words.values() for h in headings(w)]
+    across = next((h for h in sorted(heads, key=lambda h: h[1]) if heading(h[4]) == "ACROSS"), None)
+    if not across:
+        return None
+    for w in words.values():
+        for o in sorted(w, key=lambda o: (o[0] // 200, o[1])):
+            if (len(o[4]) == 4 and o[4].isalpha() and not heading(o[4]) and sum(a != b for a, b in zip(o[4].upper(), "DOWN")) == 1
+                    and (o[1] > across[3] or o[0] > across[2])
+                    and not any(p is not o and abs((p[1] + p[3]) / 2 - (o[1] + o[3]) / 2) < (o[3] - o[1]) / 2
+                                and min(abs(p[0] - o[2]), abs(o[0] - p[2])) < ALONE for p in w)):
+                return across, (*o[:4], "DOWN")
+    return None
 
 
 def lend_heads(words):
@@ -1114,6 +1137,11 @@ def lend_heads(words):
     line set hard under "CLUES-ACROSS" ("monarch's doom.", 1px under it on
     No 254, 1935) is no heading's."""
     lent = next((p for w in words.values() if (p := list_heads(w))), None)
+    if not lent:
+        # No reading has both headings: each may have one the others lost (one reads ACROSS, another DOWN).
+        lent = head_pair([h for w in words.values() for h in headings(w)])
+    if not lent:
+        lent = misread_down(words)
     if not lent:
         return words
     out = {}
