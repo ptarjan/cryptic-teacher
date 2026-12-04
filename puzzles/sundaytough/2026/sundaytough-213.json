@@ -471,49 +471,65 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stolen by",
+       "at": 15,
+       "note": "what is stolen ends up in the thief's possession, so one part is held inside another"
+      }
+     ],
      "parts": [
       {
-       "words": "sister",
-       "gives": "NUN",
-       "note": "a nun is a sister in a religious order"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "sister",
+         "at": 25,
+         "gives": "NUN",
+         "note": "a nun is addressed as Sister"
+        },
+        {
+         "words": "I",
+         "at": 32,
+         "gives": "I",
+         "note": "taken as written"
+        },
+        {
+         "words": "love",
+         "at": 34,
+         "gives": "O",
+         "note": "love is a score of nothing in tennis, written as O"
+        }
+       ]
       },
       {
        "op": "middle",
        "indicators": [
         {
          "text": "Heart of",
-         "note": "the heart of a word is its middle letter"
+         "at": 0,
+         "note": "the heart of a thing is its centre, so only the central letter is taken"
         }
        ],
        "parts": [
         {
          "words": "local",
-         "gives": "LOCAL",
-         "note": "middle letter of loCal"
+         "at": 9
         }
        ]
-      },
-      {
-       "words": "I",
-       "note": "as printed"
-      },
-      {
-       "words": "love",
-       "gives": "O",
-       "note": "love = O, a zero score in tennis"
       }
      ]
     },
     "explanation": {
-     "surface": "A nun makes off with a local's heart.",
-     "walkthrough": "'Stolen by' here only joins pieces: C is taken by, and so follows, NUN.",
-     "definitionFit": "A nuncio is the Pope's ambassador to a foreign government."
+     "surface": "My beloved sibling, an envoy for the clergy, has won the affections of a villager.",
+     "walkthrough": "'Heart of' picks the C of 'local', and 'stolen by' puts it inside NUNIO, the sister, I and love together.",
+     "definitionFit": "The title of an ambassador sent by the Pope to a foreign government."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Heart"
+     "misdirectedWord": "sister"
     }
    }
   },
