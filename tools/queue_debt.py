@@ -94,7 +94,7 @@ def plan(surveyed, allowed, promote=()):
     """({field: {puzzle: [clue keys]}} to queue, {field: {puzzle: count}} to seed, {what: n} skipped)."""
     gated = {f"wordplay.{r}" if r not in ("anaCharade", "anaSynonym") else
              {"anaCharade": "wordplay.anagramCharade", "anaSynonym": "wordplay.anagramSynonym"}[r]
-             for r in Q.gated()}
+             for r in Q.gated() if r not in Q.MECHANICAL}
     promoted = {f"wordplay.{r}" for r in promote}
     over, seed, skipped = {}, {}, {"noIndicator in a preamble puzzle": 0}
     for pid, info in surveyed.items():
@@ -127,7 +127,7 @@ def plan_exempted(surveyed, allowed, fields=None):
       * every flagged clue is queued when the count passes the allowance (none stored = 0), and every noIndicator clue
         of a puzzle that has an allowance, as plan() does for the other series (the debt pass skipped Azed and Genius while
         they were exempt). Other fields within an allowance already held are left to the ordinary drain."""
-    gated = {"wordplay." + Q.FIELD_OF_RULE.get(r, r) for r in Q.gated()}
+    gated = {"wordplay." + Q.FIELD_OF_RULE.get(r, r) for r in Q.gated() if r not in Q.MECHANICAL}
     over, seed, skipped = {}, {}, {"within an allowance already held": 0}
     for pid, info in surveyed.items():
         if not Q.exempt(pid):

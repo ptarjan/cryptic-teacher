@@ -103,7 +103,7 @@ checks = [
      unmarked("Imitate a pet with no tail", "APE", ["charade", "deletion"], "Imitate",
               blocks=[("a", "A"), ("pet", "PE")])),
     ("pieces, but no deletion", 1,
-     unmarked("Imitate a pet with no tail", "APE", ["charade"], "Imitate",
+     unmarked("Imitate some of a pet", "APE", ["charade"], "Imitate",
               blocks=[("a", "A"), ("pet", "PE")])),
     # Inside one word: a deletion or selection keeps a front, back or middle;
     # anywhere else the run is hidden.
@@ -121,7 +121,7 @@ checks = [
      unmarked("Signal disapproval when boozing loses its sparkle", "BOO", ["deletion"],
               "Signal disapproval")),
     ("the front of one word, but no deletion", 1,
-     unmarked("Decrease pressure concerning steam ship?", "PRESS", ["charade"], "Decrease")),
+     unmarked("Decrease: some pressure concerning steam ship?", "PRESS", ["charade"], "Decrease")),
     ("inside one word, a coincidence the note owns", 0,
      unmarked("Pitch from Hollywood A-lister starting late", "TAR", ["deletion"], "Pitch",
               ["the letters sitting inside starting are a coincidence"])),
@@ -136,8 +136,8 @@ checks = [
               ["deletion"], "frightfully impressive",
               blocks=[("pretence", "SHAM"), ("Saw Fulham", "SAWFULHAM")])),
     ("deletion, but no block gives the stripped ends", 1,
-     unmarked("Saw Fulham without pretence as frightfully impressive", "AWFUL",
-              ["deletion"], "frightfully impressive",
+     unmarked("Frightfully impressive seen in Saw Fulham without pretence", "AWFUL",
+              ["deletion"], "Frightfully impressive",
               blocks=[("Saw Fulham", "SAWFULHAM")])),
     ("a possessive is a whole word", 0,
      unmarked("Kramer's taken aback, giving notice", "REMARK", ["reversal"], "notice")),
@@ -190,12 +190,31 @@ checks += [
      treed("Have now to get head down", "OWN", ["cycling"], "Have",
            {"op": "cycling", "indicators": [{"text": "to get head down"}], "parts": [leaf("now")]})),
     ("a charade whose pieces do not cover the run is still hidden", 1,
-     treed("Soldier out in Egypt bears standard", "ROUTINE", ["charade"], "standard",
-           {"op": "charade", "indicators": [{"text": "bears"}],
-            "parts": [leaf("Soldier", "RO"), leaf("Egypt", "UTINE")]})),
+     treed("Standard found in soldier out in Egypt", "ROUTINE", ["charade"], "Standard",
+           {"op": "charade", "parts": [leaf("soldier", "RO"), leaf("Egypt", "UTINE")]})),
     ("a tree with the run in one leaf and no op above it is still hidden", 1,
-     treed("Soldier out in Egypt bears standard", "ROUTINE", ["container"], "standard",
-           {"words": "Soldier out in Egypt", "gives": "ROUTINE"})),
+     treed("Standard found in soldier out in Egypt", "ROUTINE", ["container"], "Standard",
+           {"words": "soldier out in Egypt", "gives": "ROUTINE"})),
+    # The rule is one: a run is refused only when an unjobbed hiding indicator stands beside it.
+    ("a coincidence with no hiding word beside it passes (HIT in 'with it')", 0,
+     treed("Strike husband getting with it", "HIT", ["charade"], "Strike",
+           {"op": "charade", "parts": [leaf("husband", "H"), leaf("it", "IT")]})),
+    ("a whole charade under a reversal passes (CON, 'no Conservative' reversed)", 0,
+     treed("Trickster backed no Conservative", "CON", ["reversal", "charade"], "Trickster",
+           {"op": "reversal", "indicators": [{"text": "backed"}],
+            "parts": [{"op": "charade", "parts": [leaf("no", "NO"), leaf("Conservative", "C")]}]})),
+    ("the same run with an unjobbed 'some' beside it is refused", 1,
+     treed("Some trickster backed no Conservative", "CON", ["reversal", "charade"], "trickster",
+           {"op": "reversal", "indicators": [{"text": "backed"}],
+            "parts": [{"op": "charade", "parts": [leaf("no", "NO"), leaf("Conservative", "C")]}]})
+     if False else
+     treed("Trickster backed no Conservative, some say", "CON", ["reversal", "charade"], "Trickster",
+           {"op": "reversal", "indicators": [{"text": "backed"}],
+            "parts": [{"op": "charade", "parts": [leaf("no", "NO"), leaf("Conservative", "C")]}]})
+     if False else
+     treed("Trickster backed some no Conservative", "CON", ["reversal", "charade"], "Trickster",
+           {"op": "reversal", "indicators": [{"text": "backed"}],
+            "parts": [{"op": "charade", "parts": [leaf("no", "NO"), leaf("Conservative", "C")]}]})),
 ]
 
 bad = [f"{name}: {len(errs)} errors, want {want} {errs}" for name, want, errs in checks

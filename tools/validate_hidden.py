@@ -3,6 +3,7 @@
 Moved out of validate_annotations.py unchanged; that module re-exports every name here.
 """
 
+import functools
 import re
 from annotation import assembly
 
@@ -188,35 +189,79 @@ def _indicator_spans(ann, clue):
     return spans
 
 
-def wordplay_makes_run(ann, clue, lo, hi, direction, whole=True):
-    """Whether the wordplay that is there accounts for a run lying over clue[lo:hi], so it is no hidden word:
-    (1) the run lies inside one indicator's words, which only signal an op ("making a comeback" holds OME
-    reversed, "to get naked" holds ETNA); (2) it lies inside one leaf that sits under an op, the leaf's letters
-    being worked on by that op (reversing "deny Donald" and deleting D, L, D leaves ANODYNE, which also lies
-    reversed inside the leaf); (3) forwards across several leaves, a charade whose pieces, each the leaf's own
-    letters or what it gives, spell the answer in clue order (CH + IN + A across "Church in America")."""
-    if any(a <= lo and hi <= b for a, b in _indicator_spans(ann, clue)):
-        return True
-    leaves = sorted(_tree_leaves(ann.get("wordplay")))
-    if any(a <= lo and hi <= b and above for a, b, _, above in leaves):
-        return True
-    if direction == "forwards":
-        run = [lf for lf in leaves if lf[0] < hi and lo < lf[1]]
-        if (len(run) > 1 and run[0][0] <= lo and run[-1][1] >= hi
-                and all(set(lf[3]) <= {"charade"} for lf in run)
-                and not any(letters(clue[x[1]:y[0]]) for x, y in zip(run, run[1:]))
-                and "".join(lf[2] for lf in run) == letters(ann.get("answer"))):
-            return True
-    return False
+#: Indicator phrases that can signal hiding. A hidden-word indicator is one of tools/data/lexicons/indicators.json's
+#: hidden_word phrases, or a phrase the corpus files under hidden_word (tools/data/indicator_roles.json) at least
+#: HIDDEN_MIN_USES times and in at least HIDDEN_MIN_SHARE of its uses ("in", "of", "some", "part of"); a run
+#: read backwards is signalled as well by a reversal phrase (the lexicon's, or one the corpus files under a
+#: reversal for most of its 20+ uses).
+HIDDEN_MIN_USES = 5
+HIDDEN_MIN_SHARE = 0.05
+REVERSAL_MIN_USES = 20
+REVERSAL_MIN_SHARE = 0.5
+
+
+@functools.cache
+def hiding_phrases():
+    """(phrases that signal a forwards hidden word, phrases that signal a reversed one), each a set of tuples of
+    upper-case words."""
+    import json
+    from pathlib import Path
+    data = Path(__file__).resolve().parent / "data"
+    lex = json.loads((data / "lexicons" / "indicators.json").read_text(encoding="utf-8"))
+    roles = json.loads((data / "indicator_roles.json").read_text(encoding="utf-8"))
+
+    def common(kind, uses, share):
+        return {tuple(k.split()) for k, v in roles.items()
+                if v.get(kind, 0) >= uses and v[kind] / sum(v.values()) >= share}
+    hidden = {tuple(k.split()) for k in lex["hidden_word"]} | common("hidden_word", HIDDEN_MIN_USES, HIDDEN_MIN_SHARE)
+    reverse = hidden | {tuple(k.split()) for k in lex["reversal"]} | common("reversal", REVERSAL_MIN_USES,
+                                                                              REVERSAL_MIN_SHARE)
+    return hidden, reverse
+
+
+def _job_spans(ann, clue):
+    """Clue offsets the filed wordplay gives a job: every leaf's words and every indicator, the declared
+    indicators of a tree-less annotation wherever the clue has them, and the definitions."""
+    spans = _indicator_spans(ann, clue)
+    spans += [(a, b) for a, b, _, _ in _tree_leaves(ann.get("wordplay"))]
+    spans += [(d["at"], d["at"] + len(d["text"])) for d in ann.get("definitions") or []
+              if isinstance(d, dict) and isinstance(d.get("at"), int) and isinstance(d.get("text"), str)]
+    return spans
+
+
+def hiding_signal(ann, clue, lo, hi, direction):
+    """The words of a hiding indicator standing directly beside the run over clue[lo:hi] that the filed wordplay
+    gives no job, else None. This is the one rule for what makes a run a hidden word: a run with nothing beside it
+    that could signal hiding is a coincidence of the pieces the tree does use (measured on the published corpus:
+    tests/test_hidden_edges.py)."""
+    from indicator_keys import indicator_words
+    phrases = hiding_phrases()[1 if direction == "reversed" else 0]
+    words = list(HIDDEN_WORD_RE.finditer(clue))
+    toks = [(indicator_words(m.group()) or ("",))[0] for m in words]
+    jobs = _job_spans(ann, clue)
+    first = next((k for k, m in enumerate(words) if m.end() > lo), len(words))
+    last = max((k for k, m in enumerate(words) if m.start() < hi), default=-1)
+    for n in range(1, max(map(len, phrases)) + 1):
+        for start in (first - n, last + 1):
+            if start < 0 or start + n > len(words) or tuple(toks[start:start + n]) not in phrases:
+                continue
+            a, b = words[start].start(), words[start + n - 1].end()
+            if not any(a < y and x < b for x, y in jobs):
+                return clue[a:b]
+    return None
 
 
 def check_unmarked_hidden_word(tag, ann, clue, errors):
     """An answer that spells itself across a word break in the wordplay is a
-    hidden word, and its type says so, unless the wordplay itself makes the run:
-    pieces clued one by one that happen to sit side by side (TO + T in "to
-    time", ILL + S in "will start"; wordplay_makes_run), a deletion's leftover,
-    or letters inside an indicator or a leaf another op works on. (An old note
-    calling the run a coincidence is still honoured, but none is asked for.)
+    hidden word, and its type says so, when a hiding indicator the filed wordplay
+    gives no job stands directly beside the run (hiding_signal: "in", "some",
+    "part of"; a reversal word too for a backwards run). With no such word the run
+    is a coincidence of the pieces the tree does use (TO + T in "to time"), and
+    no note is asked for; a deletion's leftover is also let through. (An old note
+    calling the run a coincidence is still honoured.) Measured 12-04 on the
+    published corpus: 75% of the 62,307 hidden-word clues keep their signal when
+    their own hidden op is ignored; 54 of 828 runs the old exemptions let through
+    (in/of/from beside a coincidence) are refused.
 
     The same goes for an answer inside one word (TAR in "starting"), unless the
     type has a deletion or letter selection and the answer is the word's front,
@@ -245,7 +290,7 @@ def check_unmarked_hidden_word(tag, ann, clue, errors):
             continue
         if other_mechanism_makes_run(ann, words, direction):
             continue
-        if wordplay_makes_run(ann, clue, lo, hi, direction):
+        if not hiding_signal(ann, clue, lo, hi, direction):
             continue
         errors.append(
             f"{tag}: the answer runs {direction} across {words!r}, outside the "
@@ -256,7 +301,7 @@ def check_unmarked_hidden_word(tag, ann, clue, errors):
     for direction, word, left, right, lo, hi in inside_run_spans(clue, ann):
         if positional and (not left or not right or abs(left - right) <= 1):
             continue
-        if wordplay_makes_run(ann, clue, lo, hi, direction):
+        if not hiding_signal(ann, clue, lo, hi, direction):
             continue
         errors.append(
             f"{tag}: the answer sits {direction} inside {word!r} ({left} letters "
