@@ -45,6 +45,14 @@ check("definition not in the clue refused",
 answers, defs = apply_solution.split_fill({"15-across": "HALLWAY"})
 check("bare answer string needs a definition",
       apply_solution.check_definitions(hw, defs) == ["15-across: no definition given"])
+# cryptic-21071 COLLYWOBBLES: only who says the spoonerism follows the definition.
+sp = lambda text: {**hw, "entries": [{**hw["entries"][0], "clue": {"text": text}}]}
+check("a definition before 'said Spooner' passes", not apply_solution.check_definitions(
+    sp('"A fool mends boots for butterflies" said Spooner'), {"15-across": "butterflies"}))
+check("Spooner's own wordplay is no definition", "sits in the middle" in "".join(apply_solution.check_definitions(
+    sp("Butterflies for a fool who mends a boot, said Spooner"), {"15-across": "boot"})))
+check("nor are words with more than Spooner after them", "sits in the middle" in "".join(apply_solution.check_definitions(
+    sp("A fool for butterflies said Spooner mends boots"), {"15-across": "butterflies"})))
 see = {**hw, "entries": [{**hw["entries"][0], "clue": {"text": "See 5"}}]}
 check("a See clue needs none", not apply_solution.check_definitions(see, {}))
 

@@ -342,6 +342,20 @@ def _only_links(s):
     return len(words) <= MAX_LINK and all(w in LINK_WORDS for w in words)
 
 
+#: The words of "said Spooner", "according to Rev Spooner": who says the swapped sounds.
+SPOONER_SAYS = set("said says saying say would according to for by per as from the rev reverend dr doctor".split())
+#: What leads from the wordplay into a definition. Not every LINK_WORDS: "a boot, said Spooner" is wordplay.
+LEADS_IN = {"for", "from", "is", "are", "as", "gives", "giving", "makes", "make", "making", "gets", "get"}
+
+
+def _spooner_after(before, after):
+    """Whether only an attribution to Spooner follows the definition, and a link word leads into it ("A fool
+    mends boots for butterflies, said Spooner"). With no link word, the words before Spooner are his wordplay."""
+    words, lead = re.findall(r"[a-z]+", after.replace("'", "")), re.findall(r"[a-z]+", before.replace("'", ""))
+    return (len(words) <= 5 and words.count("spooner") == 1 and set(words) - {"spooner"} <= SPOONER_SAYS
+            and bool(lead) and lead[-1] in LEADS_IN)
+
+
 def check_definitions(puzzle, definitions):
     """Every answer's stated definition as problems: missing, not words of its
     clue, or in the middle of it. A definition sits at one end of a cryptic
@@ -382,7 +396,8 @@ def check_definitions(puzzle, definitions):
                     f"{eid}: the preamble says each clue holds a ONE-word definition of its own "
                     f"entry, but {definitions[eid]!r} is more than one word: give that one word, "
                     "verbatim from the clue, wherever it sits in it")
-        elif not any(_only_links(text[:i]) or _only_links(text[i + len(d):]) for i in spots):
+        elif not any(_only_links(text[:i]) or _only_links(text[i + len(d):])
+                     or _spooner_after(text[:i], text[i + len(d):]) for i in spots):
             problems.append(
                 f"{eid}: the definition {definitions[eid]!r} sits in the middle of "
                 f"{clue!r}, but a definition sits at one end. Middle words are wordplay, "
