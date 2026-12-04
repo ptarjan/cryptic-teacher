@@ -888,13 +888,31 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to host",
+       "at": 23,
+       "note": "a host takes a guest in, so one part is received inside the rest"
+      }
+     ],
      "parts": [
       {
-       "words": "writer",
-       "at": 11,
-       "gives": "PEN",
-       "note": "a pen is a writing instrument"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "writer",
+         "at": 11,
+         "gives": "PEN",
+         "note": "a pen is a thing that writes"
+        },
+        {
+         "words": "I've",
+         "at": 18,
+         "gives": "IVE",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
       },
       {
        "op": "first",
@@ -902,7 +920,7 @@
         {
          "text": "1st",
          "at": 41,
-         "note": "1st points to the first letter of the month named"
+         "note": "1st points to the opening letter only, not to a date"
         }
        ],
        "parts": [
@@ -911,18 +929,13 @@
          "at": 31
         }
        ]
-      },
-      {
-       "words": "I've",
-       "at": 18,
-       "gives": "IVE"
       }
      ]
     },
     "explanation": {
-     "surface": "An author plans to entertain on the first of September.",
-     "walkthrough": "'September 1st' reads as a date but means S.",
-     "definitionFit": "Someone pensive is deep in thought."
+     "surface": "I am due to entertain a considerate author at the start of autumn.",
+     "walkthrough": "'September 1st' looks like a date, but '1st' picks the opening letter. 'To host' then places that letter inside PENIVE.",
+     "definitionFit": "Both describe someone deep in reflection, often a little sadly."
     },
     "features": {
      "answerInScene": false,

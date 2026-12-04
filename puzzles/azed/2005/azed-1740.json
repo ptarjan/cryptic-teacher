@@ -1360,9 +1360,8 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Car makes little progress",
-      "at": 0,
-      "note": "loose: a con-rod is a car engine part that shuttles to and fro without going anywhere"
+      "text": "Car makes little progress on thoroughfare without one",
+      "at": 0
      }
     ],
     "wordplay": {
@@ -1370,15 +1369,23 @@
      "parts": [
       {
        "op": "first",
+       "indicators": [
+        {
+         "text": "makes little progress",
+         "at": 4,
+         "note": "making little progress means not getting far, so the word stops after its opening letter"
+        }
+       ],
        "parts": [
         {
          "words": "Car",
-         "note": "C is the opening letter of Car; how the setter means this letter to be taken is uncertain"
+         "at": 0
         }
        ]
       },
       {
        "words": "on",
+       "at": 26,
        "note": "taken as written"
       },
       {
@@ -1386,33 +1393,37 @@
        "indicators": [
         {
          "text": "without",
-         "note": "without means lacking, so the word that follows loses the letter for one"
+         "at": 42,
+         "note": "without means lacking, so something is taken away"
         }
        ],
        "parts": [
         {
          "words": "thoroughfare",
+         "at": 29,
          "gives": "ROAD",
-         "note": "a road is a thoroughfare"
+         "note": "a thoroughfare is a public road"
         },
         {
          "words": "one",
+         "at": 50,
          "gives": "A",
-         "note": "a means one"
+         "note": "a and one both mean a single thing, as in 'a dozen'"
         }
        ]
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "A car crawls along a road that is empty of other traffic.",
-     "walkthrough": "This parse is uncertain. 'On thoroughfare without one' clearly gives ON and ROAD minus A; where C comes from and how the definition works are unclear, and only the crossings support the third letter.",
-     "definitionFit": "A con-rod links piston to crankshaft, moving up and down endlessly while staying in place, so it makes little progress itself."
+     "surface": "A vehicle hardly moves along the street if it lacks a certain item.",
+     "walkthrough": "'Makes little progress' stops 'Car' at C, and 'without' takes A from ROAD. The whole clue also describes the answer.",
+     "definitionFit": "It links an engine's piston to its crankshaft, so a vehicle lacking this part goes nowhere."
     },
     "features": {
-     "answerInScene": false,
-     "aptDefinition": false,
-     "misdirectedWord": "progress"
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "one"
     }
    }
   },
