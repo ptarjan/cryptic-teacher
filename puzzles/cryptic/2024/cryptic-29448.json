@@ -863,56 +863,62 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 30,
+       "pick": 2,
+       "note": "over can mean covering, so one piece wraps round the other"
+      }
+     ],
      "parts": [
       {
-       "op": "container",
+       "op": "reversal",
        "indicators": [
         {
          "text": "over",
-         "note": "a word placed over another covers it on both sides, so it wraps around"
+         "at": 21,
+         "pick": 1,
+         "note": "over can mean turned over, so the letters are read backwards"
         }
        ],
        "parts": [
         {
-         "op": "reversal",
-         "indicators": [
-          {
-           "text": "over",
-           "note": "turned over means upside down, so the letters run the other way"
-          }
-         ],
+         "op": "charade",
          "parts": [
           {
+           "words": "small",
+           "at": 6,
+           "gives": "S",
+           "note": "S is the abbreviation for small on clothes labels"
+          },
+          {
            "words": "garments",
+           "at": 12,
            "gives": "TOPS",
-           "note": "tops are upper-body garments"
+           "note": "tops are garments for the upper body"
           }
          ]
-        },
-        {
-         "words": "right",
-         "gives": "R",
-         "note": "R is the abbreviation for right"
         }
        ]
       },
       {
-       "words": "small",
-       "gives": "S",
-       "note": "S is the abbreviation for small, as on clothing labels"
+       "words": "right",
+       "at": 36,
+       "gives": "R"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone keeps putting on tiny clothes again and again, and that's fine.",
-     "walkthrough": "'Over and over' looks like repetition, but each 'over' does a job: S+TOPS is turned over to SPOTS, which then goes over R to give SPO-R-TS.",
-     "definitionFit": "To sport a garment is to wear it with a bit of show, as in 'sporting a new hat'."
+     "surface": "Someone keeps putting on the same little clothes, is that correct?",
+     "walkthrough": "'Over and over' reads as 'repeatedly', but each 'over' gives its own instruction: the first a reversal, the second a container.",
+     "definitionFit": "Both mean has on and shows off, as a person does with a new hat or a beard."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "over"
+     "misdirectedWord": "right"
     }
    }
   },

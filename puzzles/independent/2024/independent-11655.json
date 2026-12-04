@@ -1439,39 +1439,67 @@
      }
     ],
     "wordplay": {
-     "op": "substitution",
-     "unchecked": true,
-     "gives": "ILLICIT",
-     "indicators": [
-      {
-       "text": "Not",
-       "note": "not here rejects one word in favour of another, so that pair of letters is swapped for a replacement"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "words": "proposition",
-       "gives": "SOLICIT",
-       "note": "to proposition someone is to solicit them"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not",
+         "at": 0,
+         "pick": 1,
+         "note": "not rules something out, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "foul",
+         "at": 7,
+         "gives": "SOIL",
+         "note": "to foul something is to make it dirty, or soil it"
+        },
+        {
+         "words": "so",
+         "at": 4,
+         "gives": "SO",
+         "note": "the letters to take away, used as written"
+        }
+       ]
       },
       {
-       "words": "so",
-       "note": "taken as written, the letters to be replaced"
-      },
-      {
-       "words": "foul",
-       "gives": "ILL",
-       "note": "foul in the sense of bad, ill"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 26,
+         "pick": 2,
+         "note": "not again rules something out, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "proposition",
+         "at": 12,
+         "gives": "SOLICIT",
+         "note": "to proposition someone is to solicit them, offering sex"
+        },
+        {
+         "words": "so",
+         "at": 30,
+         "gives": "SO",
+         "note": "the letters to take away, used as written"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "An indecent suggestion that is less offensive is also less sinful.",
-     "walkthrough": "Read the first part as 'not so, (but) foul': in the word for proposition, SO gives way to ILL. The repeated 'not so' just softens the definition in the surface.",
-     "definitionFit": "Illicit means forbidden by law or morality, hence improper or wrong."
+     "surface": "Someone decides an indecent offer was not all that terrible after all.",
+     "walkthrough": "Both times, 'not so' is an instruction to remove the letters SO.",
+     "definitionFit": "Both describe conduct that is forbidden by law or by accepted morals."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "so"
     }
