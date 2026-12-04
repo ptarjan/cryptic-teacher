@@ -129,6 +129,29 @@ check("two lights fit equally: the printed label picks", [p["group"] for p in re
 two[0]["clue"]["text"] = "Freedom for the fiend"
 check("two lights fit equally and no label: nothing is moved", not regroup(two))
 
+# A right group whose words still open on the print's label: the label is cut and the hint's offsets move with it.
+def labelled(text, defn, at):
+    return [light(19, "down", 6, text, group=["19-down", "21-across"], enumeration="13",
+                  annotation={"definitions": [{"text": defn, "at": at}]}),
+            light(21, "across", 7, "See 19")]
+
+
+puzzle = {"entries": labelled("Across After a negative plea", "negative plea", 15)}
+shifted, cleared = L.apply_strip(puzzle, L.strip_plans(puzzle))
+head = puzzle["entries"][0]
+check("a label is cut and the definition's offset moves by its length",
+      head["clue"]["text"] == "After a negative plea" and head["annotation"]["definitions"][0]["at"] == 8 and shifted == ["19-down"] and not cleared)
+puzzle = {"entries": labelled("Across After a negative plea", "Across After", 0)}
+shifted, cleared = L.apply_strip(puzzle, L.strip_plans(puzzle))
+check("a hint marking the label itself is cleared, not guessed", cleared == ["19-down"] and "annotation" not in puzzle["entries"][0])
+check("a label naming another direction than the group's is left", not L.strip_plans({"entries": [
+    light(19, "down", 6, "Down After a negative plea", group=["19-down", "21-across"], enumeration="13"), light(21, "across", 7, "See 19")]}))
+check("a clue opening on 'Down' and a lower-case word is its own", not L.strip_plans({"entries": [
+    light(19, "down", 6, "Down in the dumps", group=["19-down", "21-down"], enumeration="13"), light(21, "down", 7, "See 19")]}))
+check("a two-word label cuts as one", L.strip_plans({"entries": [
+    light(1, "across", 4, "Across down Father William", group=["1-across", "18-across", "1-down"], enumeration="9"),
+    light(18, "across", 3, "See 1"), light(1, "down", 2, "See 1")]})[0]["cut"] == len("Across down "))
+
 # The filer reads the direction word after a later number as that number's light.
 try:
     import file_trove_puzzles as ftp

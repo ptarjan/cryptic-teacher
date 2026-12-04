@@ -181,6 +181,69 @@ def stray_way(text):
     return m and m.group(1).lower()
 
 
+#: The print's direction words at the head of a linked clue's words: "Down", or "Across down" for a label naming two
+#: later lights ("1, 18 across, 1 down"), followed by a capitalised word.
+LABEL_WORDS = re.compile(r"^((?:Across|Down)(?:\s+(?:across|down))*)\s+(?=[A-Z][a-z]|[A-Z]\s|[\"'(])")
+
+
+def label_of(text):
+    """([directions], the length the label and its space take) for a clue whose words open on the print's label, else ([], 0)."""
+    m = LABEL_WORDS.match(text or "")
+    return ([w.lower() for w in m.group(1).split()], m.end()) if m else ([], 0)
+
+
+def strip_plans(puzzle):
+    """[{leader, cut, label}] for each leader whose group is right and whose words still open with the print's label.
+
+    The label is the directions of the group's lights after the leader, in order ("Down" over a group whose second
+    light is a down light): then it is the print's, not the clue's. A label naming other directions is left."""
+    by_id = {entry_id(e): e for e in puzzle.get("entries") or []}
+    out = []
+    for e in puzzle.get("entries") or []:
+        group = e.get("group")
+        words, cut = label_of(e["clue"].get("text"))
+        if not group or len(group) < 2 or group[0] != entry_id(e) or not words:
+            continue
+        way = [by_id[g]["direction"] for g in group[1:1 + len(words)] if g in by_id]
+        if way == words:
+            out.append({"leader": entry_id(e), "cut": cut, "label": e["clue"]["text"][:cut].strip()})
+    return out
+
+
+def apply_strip(puzzle, plans):
+    """Cut each plan's label from the words, moving the hint's offsets with them (enumeration.rewrite_entry).
+    A hint that marks a span over the label has nothing sound to move to: it is cleared, so the clue is hinted
+    again. Returns (shifted leaders, cleared leaders)."""
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    shifted, cleared = [], []
+    for plan in plans:
+        e = by_id[plan["leader"]]
+        cut = plan["cut"]
+        was = e["clue"]["text"]
+        covered = False
+        if e.get("annotation"):
+            for holder, key in enumeration._quoted_strings(e):
+                start = holder.get("at") if isinstance(holder, dict) and isinstance(holder.get("at"), int) else None
+                if start is None or was[start:start + len(holder[key])] != holder[key]:
+                    start = enumeration.find_words(was, holder[key])
+                covered |= 0 <= start < cut
+            hidden = e["annotation"].get("hiddenLetter")
+            covered |= isinstance(hidden, dict) and isinstance(hidden.get("at"), int) and hidden["at"] < cut
+        if covered:
+            e.pop("annotation")
+            cleared.append(plan["leader"])
+        def mapper(text, cut=cut):
+            return text[cut:], [max(0, i - cut) for i in range(len(text) + 1)]
+        had = bool(e.get("annotation"))
+        enumeration.rewrite_entry(e, mapper)
+        if had:
+            shifted.append(plan["leader"])
+        held = e.get("annotationWithheld")
+        if isinstance(held, dict) and held.get("clue") == was:
+            held["clue"] = e["clue"]["text"]
+    return shifted, cleared
+
+
 def regroup_plans(puzzle, breaks=None, mixed=None):
     """[{leader, group, was, strip, queue}] for each leader whose group names the wrong light and the data proves which.
 
@@ -361,6 +424,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("ids", nargs="+")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--strip", action="store_true", help="cut the print's direction label left at the head of a linked clue's words")
     ap.add_argument("--regroup", action="store_true", help="correct a group naming the wrong light instead of linking")
     ap.add_argument("--allow", action="append", default=[], help="puzzle-id/pointer-id whose leader's clue names it")
     args = ap.parse_args(argv)
@@ -371,6 +435,15 @@ def main(argv=None):
         path = puzzle_paths.find(pid)
         puzzle = fetch_puzzle.read_puzzle_file(path)
         by_id = {entry_id(e): e for e in puzzle["entries"]}
+        if args.strip:
+            fixes = strip_plans(puzzle)
+            for p in fixes:
+                print(f"{pid} {p['leader']} label {p['label']!r} {'HINT' if by_id[p['leader']].get('annotation') else ''}")
+            if fixes and args.write:
+                shifted, cleared = apply_strip(puzzle, fixes)
+                print(f"{pid}: {len(shifted)} hints shifted, {len(cleared)} cleared")
+                write_linked(path, puzzle)
+            continue
         if args.regroup:
             fixes = regroup_plans(puzzle)
             for p in fixes:
