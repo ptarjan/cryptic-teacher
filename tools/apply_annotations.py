@@ -474,8 +474,10 @@ def keep_spelling(new, entry, was):
 # changed nothing a learner can use.
 PROSE_KEYS = frozenset({"note", "meaning", "walkthrough", "surface", "definitionFit",
                         "joke", "misdirectedWord", "explanation", "features"})
-# A listed clue whose reason is about the prose is redone for the prose.
-PROSE_REASONS = ("walkthrough", "ddMisses", "model-fixable")
+# A listed clue whose reason is about the prose is redone for the prose. metaDraft is one: the
+# explanation narrates "the draft", and the true redo is the same tree with that sentence
+# rewritten (12-04: 149 clues of ~140 puzzles redone cleanly, refused as "unchanged").
+PROSE_REASONS = ("walkthrough", "ddMisses", "model-fixable", "metaDraft")
 
 
 def bones(ann):
