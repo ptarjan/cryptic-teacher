@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-fable-5-2"
+  "claude-fable-5-2",
+  "claude-opus-5-5"
  ],
  "entries": [
   {
@@ -374,34 +375,45 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to protect",
+       "at": 15,
+       "note": "to protect something is to shield it on both sides, so one part goes around another"
+      }
+     ],
      "parts": [
       {
-       "words": "Covered",
-       "at": 0,
-       "gives": "SECRET",
-       "note": "something covered is hidden or secret"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Covered",
+         "at": 0,
+         "gives": "SECRET",
+         "note": "covered means hidden from view, or secret"
+        },
+        {
+         "words": "tracks",
+         "at": 8,
+         "gives": "RY",
+         "note": "RY is the abbreviation for railway, which runs on tracks"
+        }
+       ]
       },
       {
        "words": "a",
-       "at": 26,
-       "gives": "A"
-      },
-      {
-       "words": "tracks",
-       "at": 8,
-       "gives": "RY",
-       "note": "Ry is the abbreviation for railway, which is tracks"
+       "at": 26
       }
      ]
     },
     "explanation": {
-     "surface": "Someone hid the evidence to shield a high-ranking official.",
-     "walkthrough": "'to protect' puts A inside RY. 'Covered tracks' reads as one phrase but splits into two pieces.",
-     "definitionFit": "In Britain the top official of a government department is a Permanent one of these."
+     "surface": "Someone hid the evidence to save a high-ranking official.",
+     "walkthrough": "'Covered tracks' reads as hiding evidence, but the tracks are a railway. 'to protect' makes the two words of that phrase stand either side of 'a'.",
+     "definitionFit": "In Britain, the permanent holder of this title is the top official of a government department."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "tracks"
     }
