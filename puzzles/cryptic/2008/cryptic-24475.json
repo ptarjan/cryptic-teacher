@@ -419,30 +419,47 @@
    "annotation": {
     "definedByPreamble": true,
     "wordplay": {
-     "op": "charade",
+     "op": "deletion",
      "indicators": [
       {
-       "text": "inverted",
-       "note": "turning the phrase over swaps the order of its two words before you read across the join"
+       "text": "inclusion",
+       "at": 24,
+       "note": "an inclusion is something held within, so only an inner run is kept and both outsides fall away"
       }
      ],
      "parts": [
       {
-       "words": "Saxe",
-       "gives": "XE",
-       "note": "the tail of the name, which comes first once the words swap"
+       "op": "cycling",
+       "indicators": [
+        {
+         "text": "inverted",
+         "at": 15,
+         "note": "to invert an order is to put what came second first, so the two halves change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Marshal Saxe's",
+         "at": 0,
+         "gives": "MARSHALSAXE",
+         "note": "the rank and name of an 18th-century French general, taken without the possessive ending"
+        }
+       ]
       },
       {
-       "words": "Marshal",
-       "gives": "MA",
-       "note": "the head of the rank, which follows straight on"
+       "gives": "SA",
+       "note": "the outside letters at the front, which are not part of the inner run"
+      },
+      {
+       "gives": "RSHAL",
+       "note": "the outside letters at the back, which are not part of the inner run"
       }
      ]
     },
     "explanation": {
-     "surface": "A historical note on something included by the famous French general.",
-     "walkthrough": "Marshal Saxe was an 18th-century French general. Swap his rank and name to 'Saxe Marshal' and the letters spanning the join, saXE MArshal, are the included word. The X of the bird alphabet.",
-     "definitionFit": "Xema is the genus name of Sabine's gull, one of very few bird names beginning with X, hence its place here."
+     "surface": "A French general has put something in upside down.",
+     "walkthrough": "'inverted' changes the order of the words, not of the letters: Saxe Marshal. 'inclusion' then keeps the run across the join, saXE MArshal. The preamble's set supplies the definition.",
+     "definitionFit": "Xema is the genus of Sabine's gull, which makes it one of the few bird names that can stand for X."
     },
     "features": {
      "answerInScene": false,
@@ -1112,42 +1129,51 @@
    },
    "solution": "HERON",
    "annotation": {
-    "definitions": [
-     {
-      "text": "Horse",
-      "at": 0
-     }
-    ],
+    "definedByPreamble": true,
     "wordplay": {
      "op": "deletion",
      "indicators": [
       {
-       "text": "losing by 100",
+       "text": "losing",
        "at": 6,
-       "note": "losing by a hundredth part, so one is shed: the letter I, the Roman one, goes from the word"
+       "note": "to lose something is to be left without it, so some letters are taken away"
       }
      ],
      "parts": [
       {
        "words": "Horse",
        "at": 0,
-       "gives": "HEROIN",
-       "note": "horse is slang for heroin"
+       "gives": "PERCHERON",
+       "note": "a Percheron is a heavy draught horse from northern France"
       },
       {
-       "gives": "I"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "by",
+         "at": 13,
+         "gives": "PER",
+         "note": "per can mean by, as in 'per post'"
+        },
+        {
+         "words": "100",
+         "at": 16,
+         "gives": "C",
+         "note": "C is the Roman numeral for 100"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A racehorse is beaten by a hundred lengths.",
-     "walkthrough": "This is one of the alphabet clues the preamble calls partial: the definition is the bird hidden in the theme, and 'Horse' is slang for heroin, which drops its I (one).",
-     "definitionFit": "The heron is a long-legged wading bird, the H member of the puzzle's bird alphabet."
+     "surface": "A racehorse is being beaten by a huge margin.",
+     "walkthrough": "'by 100' looks like the margin of defeat, but it is what 'losing' removes. The clue has no definition of its own: the preamble's set supplies it.",
+     "definitionFit": "A long-legged wading bird that fishes in shallow water, so it belongs in the preamble's alphabet under H."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Horse"
+     "misdirectedWord": "by"
     }
    }
   },
