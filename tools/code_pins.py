@@ -42,5 +42,5 @@ STANDS = {
     "81c518f4d7ada2e9": "286e728875b34dcc",  # file_gale_listener's join_key
     # file_gale_listener.build files the preamble a reading carries (gale_preamble): no reading saved before has one,
     # so refused numbers are not rejoined for it.
-    "a9b039acaec1c9a4": "0946bcca1ed2325d",  # file_gale_listener's join_key
+    "839dc51a5430911a": "0946bcca1ed2325d",  # file_gale_listener's join_key
 }
