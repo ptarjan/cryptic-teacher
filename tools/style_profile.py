@@ -29,8 +29,9 @@ import series as series_meta
 
 DATA = Path(__file__).resolve().parent / "data" / "style_profiles.json"
 
-#: Per-clue flags a profile may allow or refuse (a subset of annotation.MODEL_PASS).
-CLUE_FLAGS = ("wordplayOnly", "definedByPreamble")
+#: Per-clue flags a profile may allow or refuse (a subset of annotation.MODEL_PASS). definedByPreamble is
+#: none of them: the puzzle's own preamble allows it, clue by clue (preamble_grants).
+CLUE_FLAGS = ("wordplayOnly",)
 
 #: Severity order: a stricter level wins when two bands name one rule.
 _ORDER = {"error": 0, "warn": 1, "allow": 2, "off": 3}
@@ -115,55 +116,7 @@ def _day(date):
     return date if isinstance(date, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) else None
 
 
-#: A preamble that says its clues lack a definition or are defined by the theme ("their clues lack
-#: thematic definitions", "One clue, lacking a definition", "defined thematically"): the puzzle's own
-#: convention for answers with no defining word in the clue. Also the Guardian prize wordings: clues
-#: that "may be partial", "are partially clued", "are incomplete", solutions "not further defined",
-#: "may not be fully clued", "otherwise undefined" ("is not defined" alone is left out: cryptic-21909
-#: says a word associated with the answers is not defined, not the answers).
-_NO_DEFINITION = re.compile(
-    r"\b(?:lack(?:s|ing)?|without|no|omit(?:s|ted|ting)?|missing|absent|minus)\b[^.;]{0,40}\bdefinitions?\b"
-    r"|\bdefinitions?\b[^.;]{0,30}\b(?:are|is)\s+(?:omitted|missing|absent|withheld|not given)\b"
-    r"|\bdefined\s+(?:thematically|by\s+(?:the\s+)?(?:theme|thematic))\b"
-    r"|\bthematic(?:ally)?\s+defin"
-    r"|\bpartial(?:ly)?\b[^.;()]{0,25}\bclue[ds]?\b"
-    r"|\bclues?\b[^.;]{0,30}\b(?:are|be)\s+(?:usually\s+|often\s+|mostly\s+)?(?:partial|incomplete)\b"
-    r"|\b(?:not|never)\s+(?:be\s+)?(?:(?:any\s+)?(?:further|fully|otherwise|separately)\s+)(?:defined|clued)\b"
-    r"|\b(?:may|might|can|could|will|would)\s+not\s+be\s+(?:defined|clued)\b"
-    r"|\bnone\b[^.;]{0,30}\b(?:is|are)\s+(?:(?:any\s+)?(?:further|fully|otherwise)\s+)?(?:defined|clued)\b"
-    r"|\bnot\s+(?:be\s+)?(?:include|given|have)\s+(?:an?\s+)?(?:\w+\s+)?definitions?\b"
-    r"|\bneither\b[^.;]{0,30}\bforming\s+(?:any\s+)?part\s+of\s+the\s+(?:\w+\s+)?clues?\b"
-    r"|(?<!\bis )\bnot\s+defined\b"
-    r"|\bundefined\b"
-    # Clues said to be wordplay only (cryptic-29858 "Eleven clues consist of wordplay only", ftcryptic-15776,
-    # genius-257 "Each answer is clued by wordplay only", genius-176 "clues ... contain only wordplay"), or
-    # "purely cryptic" (cryptic-28010 "All the other clues are purely cryptic"). The subject must be the
-    # clues or their answers: "letters are omitted in wordplay only" or "cryptic clues" says nothing of the kind.
-    r"|\b(?:clues?|answers?|entries|solutions?)\b[^.;]{0,40}?\b(?:consist(?:s|ing)?\s+of|comprises?(?:\s+of)?|"
-    r"(?:is|are)\s+clued\s+by)\s+wordplay\s+(?:only|alone)\b"
-    r"|\b(?:clues?|answers?|entries|solutions?)\b[^.;]{0,40}?\bcontain\s+(?:only|just)\s+wordplay\b"
-    r"|\bclues\b[^.;]{0,20}?\b(?:are|is)\s+(?:purely|entirely|wholly|simply)\s+cryptic\b", re.I)
-
-
-def preamble_lacks_definitions(preamble):
-    """Does the printed preamble say some clues have no definition, or are defined by the theme."""
-    return bool(preamble) and bool(_NO_DEFINITION.search(str(preamble)))
-
-
-#: A preamble that opens with entry numbers and a colon ("1 5: thus did 12 16 ...") is the printed
-#: statement of those entries' answer: the numbers stand for the answer itself, and what follows
-#: describes it (cryptic-21772: "E=MC squared: thus did Albert Einstein ..."). It supplies the
-#: definition for exactly the entries it names, whichever series printed it.
-_OPENS_WITH_ENTRIES = re.compile(r"^\s*(\d+(?:\s*,?\s*\d+)*)\s*:\s*(\S+(?:\s+\S+){4,})")
-
-
-def preamble_defines_entry(preamble, number):
-    """Does the preamble open by naming entry `number` as the thing it then describes."""
-    m = _OPENS_WITH_ENTRIES.match(str(preamble or ""))
-    return bool(m) and str(number) in re.findall(r"\d+", m.group(1))
-
-
-def _matches(band, series, date, preamble, no_defs=False):
+def _matches(band, series, date, preamble):
     want = band.get("series", "*")
     if want != "*" and series not in want:
         return False
@@ -174,18 +127,15 @@ def _matches(band, series, date, preamble, no_defs=False):
     when = band.get("when") or {}
     if "preamble" in when and bool(when["preamble"]) != bool(preamble):
         return False
-    if "preambleNoDefinitions" in when and bool(when["preambleNoDefinitions"]) != bool(no_defs):
-        return False
     return True
 
 
 @functools.lru_cache(maxsize=4096)
-def resolve(series, date, preamble, no_defs=False):
-    """The merged Profile for (series, ISO date or None, has a preamble/themeClue, the preamble
-    says clues lack a definition or are defined by the theme)."""
+def resolve(series, date, preamble):
+    """The merged Profile for (series, ISO date or None, has a preamble/themeClue)."""
     if series == "authored":
         return STRICT
-    hit = [b for b in bands() if _matches(b, series, date, preamble, no_defs)]
+    hit = [b for b in bands() if _matches(b, series, date, preamble)]
     if not hit:
         return STRICT
     relax = {}
@@ -211,8 +161,7 @@ def of(puzzle):
     whether it prints a preamble (or names a themeClue)."""
     puzzle = puzzle or {}
     series = puzzle.get("series") or series_of_id(puzzle.get("id"))
-    return resolve(series, _day(puzzle.get("date")), bool(puzzle.get("preamble") or puzzle.get("themeClue")),
-                   preamble_lacks_definitions(puzzle.get("preamble")))
+    return resolve(series, _day(puzzle.get("date")), bool(puzzle.get("preamble") or puzzle.get("themeClue")))
 
 
 def of_id(pid):

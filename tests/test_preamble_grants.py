@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+# preambleGrants: what a preamble lets its clues leave out, to which clues, in whose words
+# (tools/preamble_grants.py), who may write it, and how a new one is read (tools/read_preamble.py).
+import _path  # puts tools/ on sys.path
+import copy
+import sys
+from pathlib import Path
+
+import apply_annotations
+import apply_solution
+import fetch_puzzle
+import preamble_grants as G
+import puzzle_integrity
+import puzzle_schema
+import read_preamble
+import validate_committed as VC
+
+fails = []
+
+
+def same(what, got, want):
+    print("  ok: " if got == want else "  FAIL:", what, "" if got == want else f"got {got!r}, want {want!r}")
+    if got != want:
+        fails.append(what)
+
+
+SAYS = "Two across clues are undefined. Wordplay in each down clue omits a letter."
+TWO = {"grants": ["noDefinition"], "clues": ["across"], "count": 2, "words": "Two across clues are undefined"}
+DOWN = {"grants": ["letterStep"], "clues": ["down"], "words": "Wordplay in each down clue omits a letter"}
+
+
+def puzzle(*undefined, grants=(TWO, DOWN), preamble=SAYS):
+    ids = ("1-across", "4-across", "5-across", "2-down")
+    return {"id": "t-1", "preamble": preamble, "preambleGrants": list(grants), "entries": [
+        {"number": int(i.split("-")[0]), "direction": i.split("-")[1], "clue": {"text": "Some words here", "enumeration": "4"},
+         **({"annotation": {"definedByPreamble": True}} if i in undefined else {})} for i in ids]}
+
+
+p = puzzle()
+same("a grant reaches the direction it names", [G.allows(p, "noDefinition", i) for i in ("1-across", "2-down")], [True, False])
+same("a grant reaches the entry it names", [G.allows(puzzle(grants=[{**TWO, "clues": ["4-across"]}]), "noDefinition", i)
+                                            for i in ("4-across", "1-across")], [True, False])
+same("another kind is not granted by it", G.allows(p, "letterStep", "1-across"), False)
+same("no reading grants nothing", G.allows({"preamble": SAYS}, "noDefinition", "1-across"), False)
+same("a preamble with no reading is unread; [] is read", (G.unread({"preamble": SAYS}), G.unread(puzzle(grants=()))), (True, False))
+
+same("as many clues as the preamble counts pass", G.over_count(puzzle("1-across", "4-across")), [])
+same("one more is refused", len(G.over_count(puzzle("1-across", "4-across", "5-across"))), 1)
+both = [{**TWO, "count": 1, "clues": ["1-across", "4-across"]}, {**TWO, "count": 1, "clues": ["1-across"]}]
+same("two grants share their clues out", G.over_count(puzzle("1-across", "4-across", grants=both)), [])
+
+same("a true reading has no problem", G.problems(p), [])
+same("words the preamble does not print are refused", len(G.problems(puzzle(grants=[{**TWO, "words": "All clues are undefined"}]))), 1)
+same("a clue the puzzle lacks is refused", len(G.problems(puzzle(grants=[{**TWO, "clues": ["9-down"]}]))), 1)
+same("grants with no preamble are refused", len(G.problems(puzzle(preamble=""))), 1)
+flags = []
+puzzle_integrity.check_preamble(puzzle(grants=[{**TWO, "words": "All clues are undefined"}]), flags)
+same("the corpus check reads every quote", len(flags), 1)
+same("the schema takes a reading", [m for m in puzzle_schema.validate(p) if "preambleGrants" in m], [])
+same("the schema refuses an unknown grant",
+     bool([m for m in puzzle_schema.validate(puzzle(grants=[{**TWO, "grants": ["anything"]}])) if "preambleGrants" in m]), True)
+
+# The run that writes the hints may not write the reading.
+real = VC.committed_top
+try:
+    VC.committed_top = lambda path: {"preambleGrants": [TWO]}
+    for what, now, want in (("kept", [TWO], 0), ("widened", [{**TWO, "count": 9}], 1), ("dropped", None, 1)):
+        errs = []
+        VC.check_hand_filed_unchanged({} if now is None else {"preambleGrants": now}, Path("x"), errs)
+        same(f"a run's file with the reading {what}", len(errs), want)
+finally:
+    VC.committed_top = real
+try:
+    read = apply_annotations.read_puzzle_file
+    apply_annotations.read_puzzle_file = lambda path: puzzle()
+    apply_annotations.apply(Path("t-1.json"), {"preambleGrants": []})
+    same("apply refuses the key", "accepted", "refused")
+except SystemExit as e:
+    same("apply refuses the key", "preambleGrants" in str(e), True)
+finally:
+    apply_annotations.read_puzzle_file = read
+
+# A cold solve may leave out the definition the preamble supplies (nation-3331's colours), and no other.
+told = {"5-across": "Some", "2-down": "Some"}
+same("a fill leaves the granted definitions out", apply_solution.check_definitions(puzzle(), told), [])
+same("but not more than the preamble counts", len(apply_solution.check_definitions(puzzle(), {"2-down": "Some"})), 1)
+same("nor one it does not cover", apply_solution.check_definitions(puzzle(), {"5-across": "Some"}), ["2-down: no definition given"])
+
+# A rewrite keeps the reading of the same preamble and drops a changed one's.
+held, new = {"preamble": "a", "preambleGrants": [TWO]}, {"preamble": "a"}
+fetch_puzzle.keep_reading(held, new)
+same("a re-fetch keeps the reading", new.get("preambleGrants"), [TWO])
+new = {"preamble": "b", "preambleGrants": [TWO]}
+fetch_puzzle.keep_reading(held, new)
+same("a changed preamble is read again", "preambleGrants" in new, False)
+
+# The reader: a quote that is not in the preamble goes back once, and is never filed.
+raw = {k: v for k, v in copy.deepcopy(p).items() if k != "preambleGrants"}
+replies = [{"grants": [{**TWO, "words": "invented words"}]}, {"grants": [TWO]}]
+asked = []
+same("a refused reading is asked for again",
+     read_preamble.ask(raw, lambda prompt: (asked.append(prompt), replies.pop(0))[1])["preambleGrants"], [TWO])
+same("with what was wrong", "invented words" in asked[1], True)
+try:
+    read_preamble.ask(raw, lambda prompt: {"grants": [{**TWO, "words": "invented words"}]})
+    same("a second bad quote is no reading", "filed", "refused")
+except ValueError:
+    same("a second bad quote is no reading", "refused", "refused")
+
+sys.exit(1 if fails else 0)

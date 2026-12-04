@@ -30,13 +30,15 @@ import re
 import sys
 
 import annotation
+import preamble_grants
 import puzzle_paths
 import puzzle_schema
 import validate_annotations
 from fetch_puzzle import read_puzzle_file, write_puzzle_file
 
-# Says what licenses leaving an answer to it (style_profile.preamble_lacks_definitions).
+# Grants what licenses leaving an answer to it (preamble_grants).
 STAND_IN = "The paper's preamble, which we do not hold: some clues lack a definition."
+STAND_IN_GRANTS = [{"grants": [preamble_grants.NO_DEFINITION], "words": "some clues lack a definition"}]
 
 # A clue left blank ("29A: no annotation. ..."), the shape puzzle_worker.sh's
 # worker_only_blanks matches.
@@ -62,7 +64,7 @@ def which(path, puzzle):
     tags = left_to_preamble(puzzle)
     if puzzle.get("preamble") or not tags:
         return []
-    given = puzzle_schema.order(dict(copy.deepcopy(puzzle), preamble=STAND_IN))
+    given = puzzle_schema.order(dict(copy.deepcopy(puzzle), preamble=STAND_IN, preambleGrants=STAND_IN_GRANTS))
     errors = [e for e in validate_annotations.run_errors(path, given) if not BLANK.match(e)]
     return [] if errors else tags
 

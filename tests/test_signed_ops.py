@@ -51,17 +51,14 @@ class SignedOps(unittest.TestCase):
             self.assertEqual(counts(fixed), (0, 0), word)
 
     def test_a_preamble_that_picks_initials_signs_the_pick(self):
-        # ftcryptic-15000 2d INBRIEF; a preamble whose wordplay ignores the initial letter signs nothing
-        says = ("Each clue includes the pseudonym of one of the crossword compilers. The initial letter (NOT letters) "
-                "of the pseudonym contributes to part of the word-play in the clues.")
+        # ftcryptic-15000 2d INBRIEF
+        says = [{"grants": ["first"]}]
         tree = {"op": "charade", "parts": [{"op": "first", "parts": [{"words": "Bradman"}]},
                                            {"words": "king", "gives": "ROI"}]}
         self.assertGreater(V.unindicated_ops(tree), 0)
         stamped = ops.stamp_device_ops({"wordplay": tree}, says)["wordplay"]
         self.assertTrue(stamped["parts"][0]["device"])
         self.assertEqual(counts(stamped), (0, 0))
-        self.assertNotIn("first", ops.preamble_device_ops(
-            "All 28 subsidiary parts of these clues ignore the initial letter of the solution."))
 
     def test_a_preamble_pick_shares_no_indicator(self):
         # ftcryptic-15000 7d NECTAR: "first tempted" is T, Alberich's A is the preamble's pick

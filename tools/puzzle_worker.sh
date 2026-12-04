@@ -211,6 +211,34 @@ worker_misfiled() {   # id
   return 0
 }
 
+# Read what the preambles of these puzzles let their clues leave out, where none
+# is read yet (tools/read_preamble.py: a model run of its own), and commit that
+# before the hint run starts: a hint run may not change what is committed, so it
+# never grants itself an exception. Non-zero when a reading could not be had or
+# committed; its puzzle then waits for the next run, rather than be withdrawn
+# for a rule its preamble lifts.
+worker_read_preambles() {   # ids...
+  local read id rc=0
+  local -a specs all=()
+  read=$(python3 tools/read_preamble.py --model "$WORKER_MODEL" --effort "$WORKER_EFFORT" "$@") || rc=1
+  [ -n "$read" ] || return "$rc"
+  for id in $read; do
+    puzzle_specs "$id" specs
+    all+=("${specs[@]}")
+  done
+  index_lock
+  if ! git add -A -- "${all[@]}"; then
+    git reset -q -- "${all[@]}"
+    index_unlock
+    rc=1
+  else
+    worker_commit "Read the preamble of $(echo $read)" "${all[@]}" || rc=1
+  fi
+  # shellcheck disable=SC2086  # one id per word
+  [ "$rc" = 0 ] || for id in $read; do restore_puzzle "$id"; done
+  return "$rc"
+}
+
 # Annotate $1, transcript to $2, in the conversation sid file $3 names.
 #   $4 the task, worded for a fresh run
 #   $5 a note to resume with instead (a retry after a cut-off), or empty

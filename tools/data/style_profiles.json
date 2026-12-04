@@ -1,5 +1,5 @@
 {
-  "_why": "Strict by default. A band loosens named rules only where docs/STYLE_PROFILES.md shows the source used the convention. Step 1 (docs 4.2) reproduced today's ad-hoc exceptions; step 2 (4.3) narrows wordplayOnly to Times 1930-1948 and names the Times '(anag.)' label era; the preamble-device band (4.4) is the only licence for definedByPreamble; step 4 (4.5) narrows the Azed/Genius shape exemption to a named list.",
+  "_why": "Strict by default. A band loosens named rules only where docs/STYLE_PROFILES.md shows the source used the convention. Step 1 (docs 4.2) reproduced today's ad-hoc exceptions; step 2 (4.3) narrows wordplayOnly to Times 1930-1948 and names the Times '(anag.)' label era; definedByPreamble is no band's business: the puzzle's preambleGrants allow it (4.4); step 4 (4.5) narrows the Azed/Genius shape exemption to a named list.",
   "profiles": [
     {
       "id": "times-1930-1959-wordplay",
@@ -43,41 +43,6 @@
       "relax": {},
       "flags": ["wordplayOnly"],
       "evidence": "style_evidence 12-03, Nation 1947-48 (the first Crossword Classic run, Nos 1-26): 17 of 621 annotated clues carry wordplayOnly (2.7%: 3.6% in 1947, 2.1% in 1948), and every one read by hand has no defining word, e.g. 'Revised, revised.' DERIVES, 'Of, of, of, of, of, of, of, of, of, of.' OFTENTIMES, 'Monkey doctor? Quite the opposite.' DRAPE, 'Call back before you've dined.' EMANATE, 'Timeless average.' AVER. Rarer than Times 1930-48 (6-14%) but the same convention. No flagged clue in any other Nation year, so the band stops at 1948."
-    },
-    {
-      "id": "preamble-device",
-      "series": [
-        "genius",
-        "listener",
-        "azed",
-        "mephisto"
-      ],
-      "when": {
-        "preamble": true
-      },
-      "label": "puzzle with a preamble",
-      "describe": "",
-      "relax": {},
-      "flags": [
-        "definedByPreamble"
-      ],
-      "note": "Only these four series, and only while the puzzle prints a preamble (or names a themeClue), may leave an answer to the preamble's definition (definedByPreamble). Every other source, and these four with no preamble on file, are strict: the clue has a definition.",
-      "evidence": "docs 2.2, 2.4 and 6.2.4: the licence belongs to the preamble device (Genius, Listener, Azed, Mephisto). Step 3a corpus run (12-03): definedByPreamble stored outside this band is the model's, queued in shape_reannotate.json as 'definedByPreamble outside preamble device'. Step 3 proper (indicator.required warn here) is still to do."
-    },
-    {
-      "id": "preamble-no-definitions",
-      "series": "*",
-      "when": {
-        "preambleNoDefinitions": true
-      },
-      "label": "puzzle whose preamble says clues lack a definition",
-      "describe": "",
-      "relax": {},
-      "flags": [
-        "definedByPreamble"
-      ],
-      "note": "Any source whose printed preamble says some clues lack a definition or are defined by the theme (style_profile.preamble_lacks_definitions) may leave those answers to the preamble (definedByPreamble). Without such a preamble the source is strict.",
-      "evidence": "12-03 withdrawals ftcryptic-13952 ('The Across solutions are thematic; their clues lack thematic definitions.') and cyclops-589 ('One clue, lacking a definition, leads to the perpetrator's name'): the setter's own printed convention, with 9 of 10 flagged clues really having no defining word. Gated on the preamble text, not the series, so the Guardian requeue (no preamble) stays refused."
     },
     {
       "id": "letter-count-enumeration",

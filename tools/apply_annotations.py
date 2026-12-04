@@ -65,6 +65,7 @@ import definitions
 import groups  # linked answers
 from groups import entry_id
 import lesson_checks
+import preamble_grants
 import repairs
 import validate_annotations
 import validate_annotations as V
@@ -405,7 +406,7 @@ def landed(ann, entry, entries, eid, errors, puzzle=None, fired=None):
         new = drop_spare_preamble_flag(
             carry_indicators(mend_rules(normalize(ann, entry, entries), entry, entries, rules), entry), puzzle)
         # an op the puzzle's preamble itself signs (a "mixture of the letters" puzzle) is marked device
-        new = stamp_device_ops(new, (puzzle or {}).get("preamble"), puzzle_solutions(puzzle))
+        new = stamp_device_ops(new, preamble_grants.of_entry(puzzle, entry_id(entry)), puzzle_solutions(puzzle))
         if fired is not None:
             for name in rules:
                 fired.setdefault(name, []).append(eid)
@@ -588,6 +589,11 @@ def apply(path, annotations, by=None, only=None, partial=False):
             f"apply_annotations: {path.name}: themeClue is the puzzle's, filed at "
             f"filing or review, and no annotation sets or changes it. Drop the key; "
             f"if a clue states the theme and the puzzle names none, withdraw and say which")
+    # Nor does it say what the preamble allows (tools/read_preamble.py reads that first).
+    if "preambleGrants" in annotations:
+        raise SystemExit(
+            f"apply_annotations: {path.name}: preambleGrants is the puzzle's, read off the preamble before "
+            f"the hints, and no annotation sets or changes it. Drop the key")
     continuations = groups.leader_of(puzzle["entries"])
     ids = [entry_id(e) for e in puzzle["entries"] if entry_id(e) not in continuations]
     # A further answer a light starts (alsoLeads) is a clue of its own.

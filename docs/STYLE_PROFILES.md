@@ -521,14 +521,8 @@ is a declared band, no pass/fail change; item 3 (`definition.required`) is kept 
 
 ### 4.4 Step 3: preamble-device series (Genius, Listener, Azed, Mephisto)
 
-Any other source whose printed preamble says clues lack a definition or are defined by the theme
-(`style_profile.preamble_lacks_definitions`; band `preamble-no-definitions`, 12-03: ftcryptic-13952,
-cyclops-589) may use `definedByPreamble`; without that preamble it stays refused.
-
-Per entry, in any source: a preamble that opens with entry numbers and a colon and then describes them
-("1 5: thus did 12 16, in his 4 18 6, link ...", cryptic-21772) is the printed statement of those entries'
-answer, so `definedByPreamble` is allowed on exactly the entries it names
-(`style_profile.preamble_defines_entry`, checked in validate_annotations and shape_queue.flag_refused).
+`definedByPreamble` is no band's business since 12-04: in every source, a clue may use it only where the
+puzzle's own `preambleGrants` gives that clue `noDefinition` (`tools/preamble_grants.py`, docs/PUZZLE_FORMAT.md).
 
 Key on the preamble, not the series alone: `indicator.required` is `warn` only while the
 puzzle has a preamble (or `themeClue`); a Genius puzzle with no preamble on file is strict

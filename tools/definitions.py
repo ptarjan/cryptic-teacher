@@ -19,6 +19,7 @@ guess.
 """
 import re
 import groups
+import preamble_grants
 from groups import entry_id
 
 
@@ -100,31 +101,11 @@ def extra_word_span(ann, clue):
     return None
 
 
-#: A preamble that omits letters from answers before entry and says the clues' subsidiary
-#: indications (anagrams, hidden words) work on the forms entered, not the full answers
-#: (Azed's Letters Latent; a misprints puzzle: "the subsidiary indication refers to the misprinted form to be entered"): "definitions ... refer to the full unmutilated answers;
-#: subsidiary indications (such as anagrams, etc) refer to the mutilated forms to be entered".
-WORDPLAY_BUILDS_ENTRY = re.compile(
-    r"(?is)\bsubsidiary\s+indications?\b.{0,60}?\brefers?\s+to\s+the\s+"
-    r"(?:mutilated|shortened|truncated|abbreviated|misprinted|entered)\s+forms?\b"
-    # Genius 158: "some of them require a positive/negative switch before entry in the grid, as indicated in
-    # their clue's wordplay": the wordplay itself carries the switch, so it builds what is entered.
-    # Azed 2397: "Definitions ... refer to untreated answers; cryptic indications in both refer to the answers as
-    # they appear in the diagram". Only the cryptic indications: definitions "as they appear" would not.
-    r"|\bcryptic\s+indications?\b[^.;]{0,40}?\brefers?\s+to\s+the\s+answers?\s+as\s+they\s+appear\s+in\s+the\s+"
-    r"(?:diagram|grid)\b"
-    r"|\b(?:before|prior\s+to)\s+entry\b[^.]{0,60}?\bindicated\s+in\s+(?:their|its|the|each)\s+clue[’']?s?\s+wordplay\b"
-    # Genius 232: "have two adjacent letters replaced before entry in the grid. The wordplay of their clues leads
-    # to the altered version to be entered." The wordplay builds the altered form, named as the one entered.
-    r"|\bwordplay\s+of\s+(?:their|its|the|each)\s+clues?\s+leads?\s+to\s+the\s+(?:altered|mutilated|misprinted|modified)\s+"
-    r"(?:version|form)s?\s+to\s+be\s+entered\b")
-
-
-def wordplay_builds_entry(puzzle):
-    """Whether the puzzle's preamble says the wordplay builds the form entered in the grid,
-    not the full answer the definition and enumeration refer to. Only then does an entry's
-    alteration carry `builds: entered`; without such a preamble the wordplay builds `from`."""
-    return bool(WORDPLAY_BUILDS_ENTRY.search((puzzle or {}).get("preamble") or ""))
+def wordplay_builds_entry(puzzle, eid):
+    """Whether the puzzle's preamble says the wordplay of clue `eid` builds the form entered in the
+    grid (preamble_grants), not the full answer the definition and enumeration refer to. Only then
+    does an entry's alteration carry `builds: entered`; otherwise the wordplay builds `from`."""
+    return preamble_grants.allows(puzzle, preamble_grants.BUILDS_ENTRY, eid)
 
 
 def span_ok(d, clue):

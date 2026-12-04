@@ -30,7 +30,7 @@ if not problems(unchecked):
 
 # What stamping writes is what the schema takes.
 ann = {"wordplay": tree}
-PRE = "Each answer is a mixture of the letters of a word in its clue"
+PRE = [{"grants": ["anagram"]}]
 new = stamp_device_ops(ann, PRE)
 if new is ann or not new["wordplay"].get("device"):
     fails.append("stamping did not mark the preamble-signed op")

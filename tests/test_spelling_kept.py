@@ -50,7 +50,7 @@ vc.committed_entries = real
 errs = []
 vc.committed_entries = lambda path: {"22-down": puzzle(spelling="APERÇU")["entries"][0]}
 vc.committed_top = lambda path: {}
-v.check_clue_unchanged = v.check_theme_clue_unchanged = v.check_clue_rows_held = lambda *a: None
+v.check_clue_unchanged = v.check_hand_filed_unchanged = v.check_clue_rows_held = lambda *a: None
 v.check_selectors_are_indicators = v.check_no_new_abbreviation_notes = lambda *a: None
 v.check_against_committed(puzzle(), Path("x"), errs)
 check("check_against_committed runs it", any("spells the answer" in e for e in errs), errs)

@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Read a puzzle's preamble for what it lets its clues leave out, before any hint is written.
+
+    python3 tools/read_preamble.py ID [ID ...] [--model M] [--effort E]
+
+Each named puzzle that prints a preamble and has no `preambleGrants` yet gets one, from a fresh,
+tool-less model run that sees only the preamble, the clues and any published answers. The reading is refused unless every
+phrase it quotes is in the preamble (tools/preamble_grants.py problems), and asked for again once.
+The ids written are printed, one a line, for tools/puzzle_worker.sh to commit: a hint run may not
+change what is committed (validate_committed.check_hand_filed_unchanged), so the run that writes the hints
+is never the one that says what they may leave out. Exits 1 when a reading could not be had; the
+puzzle then waits for the next run.
+"""
+import argparse
+import json
+import sys
+
+import preamble_grants
+import puzzle_paths
+import puzzle_schema
+from enumeration import printed
+from fetch_puzzle import read_puzzle_file, write_puzzle_file
+from groups import entry_id
+
+ASK = """A cryptic crossword's preamble may change the rules for some of its clues. Say which of these it does:
+
+- "noDefinition": the clue has no word defining its answer (it is undefined, partial, incomplete, unclued, wordplay only, or the preamble defines it).
+- "letterStep": the clue's wordplay lacks letters of the answer, or builds extra ones, and no clue word says so. Add "letters": "any" when that is not exactly one letter. A word or letter printed in the clue that the solver removes first is not this.
+- "buildsEntry": the answer is altered before entry and the clue's wordplay builds the ALTERED form, not the full answer.
+- "anagram", "hidden", "reversal", "first", "last", "homophone", "deletion", "container": the preamble says every such clue works that way, so no clue word need signal it.
+
+Reply with one JSON object and nothing else:
+
+{"grants": [{"grants": ["noDefinition"], "clues": ["across"], "count": 7, "words": "Seven across clues are undefined"}]}
+
+- "words": the preamble's own words that say so, copied exactly, as few as say it.
+- "clues": the clues it covers, when the preamble picks them out by number, direction, length, or a mark printed in the clue: "across", "down", or ids such as "7-down". Leave it out when the preamble does not say which.
+- "count": how many clues, when the preamble gives a number and not which. Leave it out otherwise.
+- A preamble often supplies a definition or a signal without saying the clue lacks it: "each across solution is one of a kind, an anagram of which is hidden in the clue", "answers to the asterisked clues are characters in a play". When it says what the answers to some clues are, or how those clues work, read several of those clues against their answers: where they print no word that defines the answer, or none that signals the anagram, grant it, for those clues only. Where they do, grant nothing.
+- When such a preamble marks its clues (an asterisk, italics) and the mark is lost below, name the clues it must mean.
+- Grant nothing else. A jigsaw, altered entries with normal clues, a misprint in the definition, an anniversary, a theme whose clues define their answers: most preambles give {"grants": []}.
+"""
+
+
+def ask(puzzle, read):
+    """The grants `read` (prompt -> reply object) finds in `puzzle`'s preamble, checked."""
+    clues = "\n".join(f"{entry_id(e)}: {printed(e['clue'])}{' = ' + e['solution'] if e.get('solution') else ''}"
+                      for e in puzzle["entries"])
+    prompt = f"{ASK}\nPreamble:\n{puzzle['preamble']}\n\nClues:\n{clues}\n"
+    wrong = []
+    for _ in range(2):
+        grants = read(prompt + ("\nYour last reply was refused:\n" + "\n".join(wrong) if wrong else "")).get("grants")
+        new = puzzle_schema.order({**puzzle, "preambleGrants": grants})
+        wrong = [p for p in puzzle_schema.validate(new) if "preambleGrants" in p] or preamble_grants.problems(new)
+        if not wrong:
+            return new
+    raise ValueError("; ".join(wrong))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("ids", nargs="+")
+    ap.add_argument("--model", default="sonnet")
+    ap.add_argument("--effort", default="medium")
+    args = ap.parse_args(argv)
+    failed = 0
+    for pid in args.ids:
+        path = puzzle_paths.find(pid)
+        # A blind run is hiding this puzzle's answers: its file is not the one to write back.
+        if path is None or (puzzle_paths.ROOT / ".blind" / f"{pid}.json").exists():
+            continue
+        puzzle = read_puzzle_file(path)
+        if not preamble_grants.unread(puzzle):
+            continue
+        from author_trial import claude, parse_object
+        try:
+            new = ask(puzzle, lambda p: parse_object(claude(p, args.model, args.effort, timeout=600)))
+        except (ValueError, RuntimeError, OSError, TimeoutError) as e:
+            print(f"read_preamble: {pid}: {e}", file=sys.stderr)
+            failed = 1
+            continue
+        write_puzzle_file(path, new)
+        print(pid)
+        print(f"read_preamble: {pid}: {json.dumps(new['preambleGrants'], ensure_ascii=False)}", file=sys.stderr)
+    return failed
+
+
+if __name__ == "__main__":
+    sys.exit(main())

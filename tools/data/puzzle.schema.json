@@ -75,10 +75,52 @@
    "minLength": 1,
    "description": "The paper's note above the clues: a themed puzzle's instructions, or an erratum."
   },
+  "preambleGrants": {
+   "description": "What the preamble lets clues leave out, one item per statement (tools/preamble_grants.py). [] is a preamble read and found to grant nothing; absent, it is not read yet. Read before the hints, by a run of its own (tools/read_preamble.py), never by an annotator.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["grants", "words"],
+    "additionalProperties": false,
+    "properties": {
+     "grants": {
+      "description": "`noDefinition`: the clue may have no defining word. `letterStep`: its wordplay gains or loses letters no clue word moves. `buildsEntry`: its wordplay builds the altered form entered. An op's name: the clue needs no indicator for that op.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "enum": ["noDefinition", "letterStep", "buildsEntry", "anagram", "hidden", "reversal", "first", "last", "homophone", "deletion", "container"]
+      }
+     },
+     "clues": {
+      "description": "The clues it covers: entry ids, `across` or `down`. Absent: any clue.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string",
+       "pattern": "^([0-9]+-)?(across|down)$"
+      }
+     },
+     "count": {
+      "description": "The most clues it covers, for a preamble that counts them without saying which.",
+      "type": "integer",
+      "minimum": 1
+     },
+     "letters": {
+      "description": "Which letters a letterStep moves, when not one letter: `any` number; the letters of one `solution`; the letter by which two solutions differ (`difference`); the run `count` solutions hold (`shared`).",
+      "enum": ["any", "solution", "difference", "shared"]
+     },
+     "words": {
+      "description": "The preamble's own phrase that says so, verbatim.",
+      "type": "string",
+      "minLength": 8
+     }
+    }
+   }
+  },
   "themeClue": {
    "type": "string",
    "pattern": "^[0-9]+-(across|down)$",
-   "description": "The entry whose clue states the puzzle's theme, for a themed puzzle that prints no preamble (\"30-across says five Across answers start with a fish their wordplay omits\"): its id, \"<number>-<direction>\". Filed by hand at filing or review, never by an annotator (validate_annotations.check_theme_clue_unchanged refuses a run that adds, changes or drops it). It stands in for a preamble in one rule only: a block with no clueFragment (letters the theme supplies) is allowed, with this clue as their source. It names an entry with clue words (puzzle_integrity.check_theme_clue)."
+   "description": "The entry whose clue states the puzzle's theme, for a themed puzzle that prints no preamble (\"30-across says five Across answers start with a fish their wordplay omits\"): its id, \"<number>-<direction>\". Filed by hand at filing or review, never by an annotator (validate_annotations.check_hand_filed_unchanged refuses a run that adds, changes or drops it). It stands in for a preamble in one rule only: a block with no clueFragment (letters the theme supplies) is allowed, with this clue as their source. It names an entry with clue words (puzzle_integrity.check_theme_clue)."
   },
   "awaitsPreamble": {
    "description": "The puzzle cannot be explained without the preamble the paper printed, which we do not hold: an annotation run left answers to it (definedByPreamble) and failed on nothing else (tools/await_preamble.py). No annotator is sent it (puzzle_integrity.awaits_preamble). Never beside `preamble`: write_puzzle_file drops it once one is filed.",

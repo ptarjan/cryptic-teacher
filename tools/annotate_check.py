@@ -188,7 +188,7 @@ def is_blind(puzzle):
 # stuck, and not before. A whitelist, so a new top-level field stays hidden
 # until someone decides the run should see it.
 VIEW_KEYS = ("id", "number", "series", "name", "setter", "dimensions", "preamble",
-             "themeClue", "cluesUnplaced", "sharedLights", "entries")
+             "preambleGrants", "themeClue", "cluesUnplaced", "sharedLights", "entries")
 
 
 def blog_due(puzzle):

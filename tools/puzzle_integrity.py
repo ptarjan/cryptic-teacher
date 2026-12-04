@@ -206,6 +206,7 @@ import groups  # linked answers
 import leading_quote
 import ocr_clues
 import parallel
+import preamble_grants
 import provenance
 import punctuation
 import puzzle_paths
@@ -1167,9 +1168,9 @@ def check_alterations(puzzle, flags):
         if not e.get("solution"):
             flags.append(("ALTERED", pid, f"{where}: an alteration with no solution to end on"))
             continue
-        if alt.get("builds") == "entered" and not definitions.wordplay_builds_entry(puzzle):
-            flags.append(("ALTERED", pid, (f"{where}: `builds: entered`, but the preamble does not say the "
-                          f"subsidiary indications refer to the forms entered")))
+        if alt.get("builds") == "entered" and not definitions.wordplay_builds_entry(puzzle, where):
+            flags.append(("ALTERED", pid, (f"{where}: `builds: entered`, but the preamble, as read in "
+                          f"preambleGrants, does not say this clue's wordplay builds the form entered")))
         word = _alpha(alt.get("from"))
         steps = alt.get("steps") or []
         for n, step in enumerate(steps, 1):
@@ -1280,6 +1281,7 @@ def check_preamble(puzzle, flags):
     if puzzle.get("preamble") and "awaitsPreamble" in puzzle:
         flags.append(("SHAPE", puzzle.get("id"), "awaitsPreamble beside a preamble: the "
                       "preamble it awaited is here (write_puzzle_file drops the flag)"))
+    flags += [("SHAPE", puzzle.get("id"), p) for p in preamble_grants.problems(puzzle)]
     for found in errata.find(puzzle.get("preamble")):
         flags.append(("SHAPE", puzzle.get("id"), f"preamble holds an erratum, not "
                       f"instructions: {found[:120]!r} (tools/errata.py applies it)"))

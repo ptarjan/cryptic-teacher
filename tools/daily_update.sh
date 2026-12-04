@@ -606,6 +606,7 @@ unit_annotate() {  # id [solve]
       worker_put_back "$num" Annotate "$work_dir/$num.resume" "$sidfile" &&
         ann_resume=$(cat "$work_dir/$num.resume")
       [ "$(worker_kind "$sidfile")" = solve ] && unsolved="$unsolved $num"
+      worker_read_preambles "$num" || continue
       # An answerless puzzle is solved in the run that annotates it, and
       # nowhere else (see unit_annotate's header). That run writes the copy it annotates
       # (annotate_check.py --view) once its fill is in.

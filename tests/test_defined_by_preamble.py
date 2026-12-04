@@ -19,6 +19,7 @@ def errors(ann, preamble=None):
               "annotation": {**base, **ann}}]}
     if preamble:
         puzzle["preamble"] = preamble
+        puzzle["preambleGrants"] = [{"grants": ["noDefinition"], "words": preamble}]
     return [e for e in v.validate_puzzle(puzzle_schema.order(puzzle))[1]
             if "missing annotation field 'blocks'" not in e
             and ("definition" in e or "Preamble" in e or "preamble" in e)]
@@ -34,10 +35,10 @@ check("flag with a preamble replaces the definition", False,
       errors({"definedByPreamble": True}, "Unclued answers are birds."))
 check("flag without a preamble", True, errors({"definedByPreamble": True}))
 check("flag beside a definition", True,
-      errors({"definedByPreamble": True, "definitions": [{"text": "colour", "at": 8}]}, "Birds."))
+      errors({"definedByPreamble": True, "definitions": [{"text": "colour", "at": 8}]}, "Undefined birds."))
 check("flag false is not a spelling of absent", True,
-      errors({"definedByPreamble": False, "definitions": [{"text": "colour", "at": 8}]}, "Birds."))
-check("no flag, no definition", True, errors({}, "Birds."))
+      errors({"definedByPreamble": False, "definitions": [{"text": "colour", "at": 8}]}, "Undefined birds."))
+check("no flag, no definition", True, errors({}, "Undefined birds."))
 
 # The first check mends a flag that sits beside a definition in a puzzle with no preamble
 # (annotate audit 10-30), and leaves every other shape to the validator.
@@ -63,11 +64,11 @@ check("refusal keeps the alert's prefix and names the way out", False,
 import discard_alert
 check("discard_alert still reads it as the silent kind", False,
       [] if discard_alert.silent({}, msg) else msg)
-# Step 3a (docs 4.4): only Genius, Listener, Azed and Mephisto puzzles that print a preamble may use it.
+# Only a clue the preamble's reading covers may use it, whatever the series (preamble_grants).
 import shape_queue
 
 
-def refused(pid, preamble=None, queued=False):
+def refused(pid, preamble=None, grants=None, queued=False):
     puzzle = {"id": pid, "entries": [{"number": 1, "direction": "across",
               "clue": {"text": "Changes colour", "enumeration": "9"}, "solution": "TURNSTONE",
               "annotation": {"type": ["charade"], "answer": "TURNSTONE", "definedByPreamble": True,
@@ -77,6 +78,8 @@ def refused(pid, preamble=None, queued=False):
         puzzle["series"] = "authored"  # is_authored reads the field, never the id
     if preamble:
         puzzle["preamble"] = preamble
+    if grants is not None:
+        puzzle["preambleGrants"] = grants
     real = shape_queue.rows
     shape_queue.rows = lambda: [{"id": f"{pid}#1a", "reason": "definedByPreamble outside preamble device"}] if queued else []
     try:
@@ -87,12 +90,14 @@ def refused(pid, preamble=None, queued=False):
             [m for m in warns if "definedByPreamble is not allowed" in m])
 
 
-for s in ("genius", "listener", "azed", "mephisto"):
-    check(f"{s} with a preamble may use it", False, refused(f"{s}-1", "Birds.")[0])
-    check(f"{s} with no preamble is refused (and says so)", True, refused(f"{s}-1")[0])
-for s in ("times", "cryptic", "telegraph", "ftcryptic", "independent", "nation", "authored"):
-    want = s != "authored"
-    check(f"{s} with a preamble is {'refused' if want else 'left to its own preamble check'}", want, refused(f"{s}-1", "Birds.")[0])
+SAYS = "The answers across are birds, undefined."
+YES = [{"grants": ["noDefinition"], "clues": ["across"], "words": "across are birds, undefined"}]
+for s in ("genius", "azed", "times", "cryptic"):
+    check(f"{s}: a clue the preamble covers may use it", False, refused(f"{s}-1", SAYS, YES)[0])
+    check(f"{s}: a clue it does not cover is refused", True, refused(f"{s}-1", SAYS, [{**YES[0], "clues": ["down"]}])[0])
+    check(f"{s}: a preamble that grants nothing is refused", True, refused(f"{s}-1", SAYS, [])[0])
+    check(f"{s}: a preamble not read yet is refused", True, refused(f"{s}-1", SAYS)[0])
+check("an authored puzzle is left to its own preamble check", False, refused("authored-1", SAYS)[0])
 e, w = refused("times-1", "Birds.", queued=True)
 check("a queued clue is a warning, not an error", False, e)
 check("a queued clue warns", True, w)

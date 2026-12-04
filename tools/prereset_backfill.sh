@@ -550,6 +550,9 @@ run_claude() {
     sleep 1
     return 0
   fi
+  m=$(worker_bag_ids "$RUNS/$tag.sid")
+  # shellcheck disable=SC2086  # one id per word
+  worker_read_preambles ${m:-$tag} >"$log" 2>&1 || return 1
   # The note is deleted below, so the fact of the resume is kept in a marker
   # for handle_failed_run -> worker_flagged.
   rm -f "/tmp/ct-prereset-$tag.resumed"

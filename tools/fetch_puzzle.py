@@ -1027,6 +1027,16 @@ def committed_copy(puzzle):
         return None
 
 
+def keep_reading(old, puzzle):
+    """Give `puzzle` the held file's `preambleGrants` while its preamble is the one they were read from."""
+    if old is None or "preambleGrants" not in old:
+        return
+    if puzzle.get("preamble") == old.get("preamble"):
+        puzzle.setdefault("preambleGrants", old["preambleGrants"])
+    elif puzzle.get("preambleGrants") == old["preambleGrants"]:
+        puzzle.pop("preambleGrants")
+
+
 def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     """Write `puzzle` and its shim; return the path written.
 
@@ -1081,6 +1091,9 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     # its clue, whoever wrote the file: tools/boilerplate.py, tools/errata.py.
     boilerplate.apply(puzzle)
     errata.apply(puzzle)
+    # The reading of a preamble stays with that preamble, whatever writer rewrites the file; a
+    # changed one is read again (tools/read_preamble.py).
+    keep_reading(old, puzzle)
     # A puzzle awaiting its preamble awaits it until one is filed, whatever
     # writer rewrites it; then it is annotated again.
     # A themeClue stands in for the preamble (tools/file_preambles.py).

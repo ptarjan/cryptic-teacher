@@ -89,6 +89,7 @@ import enumeration  # a clue's printed counts; tools/enumeration.py
 import groups  # linked answers; tools/groups.py
 from redaction import REDACTION_RUN, CURRENCY_AMOUNT, has_redaction  # tools/redaction.py: one "$" test
 import lesson_checks  # findings read off a second annotation run; tools/lesson_checks.py
+import preamble_grants  # what a preamble lets a clue leave out
 import provenance  # where each puzzle came from; tools/provenance.py
 import puzzle_schema  # tools/data/puzzle.schema.json
 import wordplay  # tools/wordplay.py
@@ -180,7 +181,7 @@ from validate_blocks import (
 )
 from validate_committed import (
     MARKUP_RE, CP1252_C1, C1_RE, verbatim_hint, respelt_words, skipped_words, is_pointer_text, check_groups,
-    check_no_markup, text_errors, committed_entries, committed_top, check_theme_clue_unchanged,
+    check_no_markup, text_errors, committed_entries, committed_top, check_hand_filed_unchanged,
     check_spelling_kept, OCR_MISREAD_EDITS, edit_distance, ocr_misread_edits, SCAN_READ, clue_row_problems, clue_row_disk_problems,
     scan_read, check_clue_unchanged, check_clue_rows_held, letters_given_in,
     check_indicator_notes_name_no_block, TWO_END_LETTERS, check_no_two_end_letters, SELECT_NOUNS, SELECT_ADVERBS, _select_groups, SELECTOR_LEADS,
@@ -451,10 +452,10 @@ def tree_view(puzzle):
                 shape_ann = {**shape_ann, "definitions": swapped, "_sourceDefinition": True}
         if running_text_device(puzzle):
             shape_ann = {**shape_ann, "_runningText": True}   # the preamble's filler prose is no link word
-        for op in check_device_ops(ann, puzzle.get("preamble"), puzzle_solutions(puzzle)):
+        for op in check_device_ops(ann, preamble_grants.of_entry(puzzle, entry_id(held)), puzzle_solutions(puzzle)):
             errors.append(f"{_tag_of(puzzle, where)}: wordplay: a `{op}` is marked device, but the puzzle's "
-                          f"preamble states no such device (an op the preamble signs: 'mixture of the letters', "
-                          f"'hidden in each clue'); name the op's indicator word from the clue")
+                          f"preamble signs no such op for this clue (preambleGrants); name the op's indicator "
+                          f"word from the clue")
         for msg in phrase_recut(ann.get("wordplay"), (held.get("clue") or {}).get("enumeration"), ann.get("definitions") or ()):
             errors.append(f"{_tag_of(puzzle, where)}: wordplay: {msg}")
         warnings += shape_warnings(_tag_of(puzzle, where), shape_ann, shape_clue, whole)
@@ -609,6 +610,14 @@ def _file_queued(msgs, errors, warnings, pid, tag, why):
         (warnings if queued_for(pid, tag, why) else errors).append(m)
 
 
+def preamble_flag_refused(puzzle, entry):
+    """Whether `entry`'s hint leaves its definition to a preamble that does not supply it (preamble_grants). An
+    authored puzzle and one with no preamble are left to the checks of their own."""
+    return ((entry.get("annotation") or {}).get("definedByPreamble") is True and bool(puzzle.get("preamble"))
+            and not is_authored(puzzle)
+            and not preamble_grants.allows(puzzle, preamble_grants.NO_DEFINITION, entry_id(entry)))
+
+
 def series_of(puzzle):
     """The series a puzzle file names, or its id's."""
     return puzzle.get("series") or style_profile.series_of_id(puzzle.get("id"))
@@ -625,6 +634,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
     # write anything that breaks it, and this catches a file written any other way.
     if schema:
         errors.extend(f"schema: {p}" for p in puzzle_schema.validate(puzzle))
+        errors.extend(preamble_grants.over_count(puzzle))
     check_no_markup(puzzle, errors)
     check_groups(puzzle, errors)
     by_id = {entry_id(e): e for e in puzzle["entries"]}
@@ -667,24 +677,18 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                               f"preamble does, not both")
 
         for flag in style_profile.CLUE_FLAGS:
-            # An authored puzzle is refused wordplayOnly (we write every definition); its
-            # definedByPreamble stays under its own preamble check above.
-            if (flag == "definedByPreamble" and not authored
-                    and style_profile.preamble_defines_entry(puzzle.get("preamble"), e["number"])):
-                continue    # the preamble opens by naming this entry and describing its answer
-            if flag in ann and not style.allows_flag(flag) and (not authored or flag == "wordplayOnly"):
-                if flag == "definedByPreamble":
-                    msg = (f"{tag}: definedByPreamble is not allowed for {style_profile.source(puzzle)}: only a Genius, "
-                           f"Listener, Azed or Mephisto puzzle that prints a preamble, or any puzzle whose preamble says "
-                           f"clues lack a definition or are defined by the theme, may leave an answer to it. "
-                           f"The clue has a defining word: find it and write it as `def`")
-                else:
-                    msg = (f"{tag}: {flag} is not allowed for {style_profile.source(puzzle)}: "
-                           f"the clue has a defining word. Find it (it is at one end of the clue); "
-                           f"if the printed clue really has none, `annotate_check.py --withdraw`")
+            # An authored puzzle is refused wordplayOnly (we write every definition).
+            if flag in ann and not style.allows_flag(flag):
+                msg = (f"{tag}: {flag} is not allowed for {style_profile.source(puzzle)}: "
+                       f"the clue has a defining word. Find it (it is at one end of the clue); "
+                       f"if the printed clue really has none, `annotate_check.py --withdraw`")
                 # A stored flag the profile newly refuses is queued for a redo (shape_reannotate.json,
                 # reason FLAG_REFUSAL_REASON): a warning until the redo lands, so CI stays green.
                 (warnings if queued_outside_era(puzzle.get("id"), tag, flag) else errors).append(msg)
+        if preamble_flag_refused(puzzle, e):
+            msg = (f"{tag}: definedByPreamble is not allowed for this clue: the preamble, as read in the puzzle's "
+                   f"preambleGrants, does not say it lacks a definition. Find the defining word and write it as `def`")
+            (warnings if queued_outside_era(puzzle.get("id"), tag, "definedByPreamble") else errors).append(msg)
         if "wordplayOnly" in ann and style.allows_flag("wordplayOnly"):
             errors += wordplay_only_errors(tag, ann, clue)
 
@@ -1359,7 +1363,7 @@ def backlog_errors(stem, warnings, allowed=None, style=None):
 def check_against_committed(puzzle, path, errors):
     """The checks a run's own puzzle gets against the file as committed."""
     check_clue_unchanged(puzzle, path, errors)
-    check_theme_clue_unchanged(puzzle, path, errors)
+    check_hand_filed_unchanged(puzzle, path, errors)
     check_spelling_kept(puzzle, path, errors)
     check_clue_rows_held(puzzle, errors)
     check_selectors_are_indicators(puzzle, path, errors)

@@ -69,7 +69,7 @@ for head, now, want in ((None, "1-across", True), ("1-across", None, True),
                         ("1-across", "1-across", False), (None, None, False)):
     vc.committed_top = lambda path, h=head: puzzle(**({"themeClue": h} if h else {}))
     errs = []
-    v.check_theme_clue_unchanged(puzzle(**({"themeClue": now} if now else {})), Path("x"), errs)
+    v.check_hand_filed_unchanged(puzzle(**({"themeClue": now} if now else {})), Path("x"), errs)
     check(f"HEAD {head} -> run {now} refused={want}", bool(errs) == want, errs)
 vc.committed_top = real
 

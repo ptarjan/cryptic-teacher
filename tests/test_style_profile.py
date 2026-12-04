@@ -94,59 +94,6 @@ check("no other series is exempt from any shape rule (a preamble or not)",
           for s in ("times", "listener", "mephisto", "cryptic", "telegraph", "authored") for r in NAMED + ("noIndicator",)))
 check("times keeps the enumeration and shape rules", S.of({"id": "times-9", "date": "1945-01-01"}).level("enumeration.words") == "error"
       and S.of({"id": "times-9"}).level("shape.delStraddle") == "error")
-check("definedByPreamble: only the four preamble series, and only with a preamble (step 3a)",
-      all(S.of({"id": f"{s}-1", "preamble": "x"}).allows_flag("definedByPreamble") for s in ("azed", "genius", "listener", "mephisto"))
-      and not any(S.of({"id": f"{s}-1"}).allows_flag("definedByPreamble") for s in ("azed", "genius", "listener", "mephisto"))
-      and not any(S.of({"id": f"{s}-1", "preamble": "x"}).allows_flag("definedByPreamble")
-                  for s in ("times", "cryptic", "telegraph", "ftcryptic", "independent", "nation", "guardian", "authored")))
-NODEF = "The Across solutions are thematic; their clues lack thematic definitions."
-check("definedByPreamble: any series whose preamble says clues lack a definition, none without (12-03)",
-      all(S.of({"id": f"{s}-1", "preamble": NODEF}).allows_flag("definedByPreamble") for s in ("ftcryptic", "cyclops", "guardian"))
-      and not S.of({"id": "guardian-1"}).allows_flag("definedByPreamble")
-      and S.preamble_lacks_definitions("One clue, lacking a definition, leads to the name")
-      and not S.preamble_lacks_definitions("Clues have the usual definitions; two answers are thematic"))
-PARTIAL = ("Asterisked solutions are of a kind and their clues may be partial",          # cryptic-24252
-           "Six lengthy across solutions are 17 11s and their clues are partial.",       # cryptic-24267
-           "Solutions to all partial and some complete clues are members (in some cases partial) of a single body of work.",
-           "Solutions to the three starred clues are literally identical and not further defined",
-           "Four down solutions are partially clued and connected with a comma.",        # cryptic-23933
-           "Twelve solutions are cloth hats and may be partially clued.",                # cryptic-24219
-           "3 2 1 22 9 7 (whose clues may be partial) begins a limerick",                # cryptic-23813
-           "Some solutions are followers of 24 21 and may not be fully clued",
-           "These are otherwise undefined.", "If it's 15, it's not defined",
-           "Thirteen solutions are of a kind and their clues are incomplete.",
-           "Seven solutions, not defined, are linked in this 50th anniversary puzzle",    # cryptic-27944
-           "Solutions to 1, 2 and 6 are (perhaps apocryphally) 7 of a kind. None of the four is further defined.",
-           "Four related solutions are undefined.", "Names of a distinguished family have only partial clues",
-           "Clues to these may be partial.",
-           "Four solutions share the same definition and four other clues share another definition, "
-           "neither forming part of the clues involved.",                                 # cryptic-26328
-           "Four solutions share the same definition and another four also share a definition, "
-           "neither of them forming any part of the eight clues involved.",               # cryptic-25328
-           "Each across clue is broadly thematic and may not include a definition of the solution.",
-           "Eight solutions are individuals of a kind, not further defined in their clues",
-           "The solutions may not be defined or clued directly.")
-check("preamble wordings for partial / not further defined clues count as lacking a definition (12-03)",
-      all(S.preamble_lacks_definitions(p) for p in PARTIAL)
-      and not S.preamble_lacks_definitions("One word is commonly associated with each of the across solutions, "
-                                           "but is not defined in the clues")
-      and not S.preamble_lacks_definitions("All solutions are wholly or partly 8, which is unclued")
-      and not S.preamble_lacks_definitions("Each clue has a definition; the answers are not further changed")
-      and not S.preamble_lacks_definitions("Two definitions are not part of the clues, which are all cryptic")
-      and not S.preamble_lacks_definitions("The theme word is not defined; the answers have the usual definitions")
-      and not S.preamble_lacks_definitions("Clues contain a partial anagram of the answer"))
-WORDPLAY_ONLY = ("Eleven clues consist of wordplay only, their entries defined by the puzzle itself.",   # cryptic-29858
-                 "The clues for eight 1 acrosses consist of wordplay only",                                # ftcryptic-15776
-                 "32 of the clues include a reference to their solutions. All the other clues are purely cryptic.",
-                 "Each answer is clued by wordplay only.",                                                 # genius-257
-                 "Six of the 11 clues marked * contain only wordplay, their solutions being 21.")          # genius-176
-check("preambles saying clues are wordplay only or purely cryptic count as lacking a definition (12-04)",
-      all(S.preamble_lacks_definitions(p) for p in WORDPLAY_ONLY)
-      and not S.preamble_lacks_definitions("A letter is dropped in wordplay only, never elsewhere in the clue")
-      and not S.preamble_lacks_definitions("Clues are cryptic; wordplay and definition are normal")
-      and not S.preamble_lacks_definitions("Each cryptic clue has its definition at the start")
-      and not S.preamble_lacks_definitions("The wordplay only partly builds the answer, as the definition says")
-      and not S.preamble_lacks_definitions("Answers are purely cryptic in origin"))
 check("a puzzle is read from its series key when the id says none", S.of({"series": "azed"}).level("enumeration.words") == "off")
 check("an undated puzzle never matches a dated band",
       not S._matches({"series": ["times"], "from": "1930-01-01", "to": "1949-12-31"}, "times", None, False)
@@ -155,8 +102,6 @@ check("an undated puzzle never matches a dated band",
 check("a band keyed on a preamble matches only a puzzle that prints one",
       S._matches({"series": ["genius"], "when": {"preamble": True}}, "genius", None, True)
       and not S._matches({"series": ["genius"], "when": {"preamble": True}}, "genius", None, False))
-check("a themeClue counts as a preamble", "preamble-device" in S.of({"id": "genius-1", "themeClue": "30-across"}).ids
-      and "preamble-device" not in S.of({"id": "genius-1"}).ids)
 check("of_id agrees with of for an id alone", S.of_id("azed-1962").level("shape.delStraddle") == "off"
       and S.of_id("times-1").level("shape.delStraddle") == "error" and S.of_id("authored-1") is S.STRICT)
 
@@ -295,8 +240,6 @@ check("nation 1947-1948 allows wordplayOnly; Nation 1946, 1949 and later, undate
       all(S.of({"id": "nation-5", "date": d}).allows_flag("wordplayOnly") for d in ("1947-11-15", "1948-12-31"))
       and not any(S.of({"id": "nation-5", "date": d}).allows_flag("wordplayOnly")
                   for d in ("1946-12-31", "1949-01-01", "1956-05-05", "2019-01-01", None)))
-check("no Times puzzle of any era may use definedByPreamble, even with a preamble",
-      not any(S.of({"id": "times-1", "date": d, "preamble": "x"}).allows_flag("definedByPreamble") for d in ("1940-01-01", "1955-01-01", "2010-01-01")))
 check("indicator.label is allowed for Times to the end of 1959 only (the narrow cut-off, docs 5 Q1)",
       times("1930-01-01").level("indicator.label") == "allow" and times("1959-12-31").level("indicator.label") == "allow"
       and times("1960-01-01").level("indicator.label") == "error" and times("1962-06-01").level("indicator.label") == "error")
@@ -439,30 +382,5 @@ check("mephisto's letter-count exemption ends in April 2017; azed and listener k
       and S.of({"id": "mephisto-1"}).level("enumeration.words") == "error"
       and S.of({"id": "azed-1", "date": "2024-01-01"}).level("enumeration.words") == "off"
       and S.of({"id": "listener-1"}).level("enumeration.words") == "off")
-
-# cryptic-21772: the preamble opens "1 5: thus did 12 16 ..." and so defines entries 1 and 5 only.
-P21772 = "1 5: thus did 12 16, in his 4 18 6, link 22 down and 24 down of a 2 to the 9 21."
-check("a preamble that opens by naming an entry defines it",
-      S.preamble_defines_entry(P21772, 1) and S.preamble_defines_entry(P21772, 5))
-check("...and no other entry",
-      not S.preamble_defines_entry(P21772, 12) and not S.preamble_defines_entry(P21772, 2)
-      and not S.preamble_defines_entry(P21772, 22))
-check("a number inside the text, a bare colon or a short remark does not define",
-      not S.preamble_defines_entry("Solve 1 5: thus did Einstein link energy and mass", 1)
-      and not S.preamble_defines_entry("1: ok", 1)
-      and not S.preamble_defines_entry(None, 1))
-def _flag_errors(number):
-    ann = {"definedByPreamble": True}
-    puzzle = {"id": "cryptic-1", "series": "cryptic", "preamble": P21772,
-              "entries": [{"number": number, "direction": "down",
-                           "clue": {"text": "Version of Sequel A", "enumeration": "5"},
-                           "solution": "ABCDE", "annotation": ann}]}
-    return [e for e in V.validate_puzzle(puzzle)[1] if "not allowed for" in e]
-
-
-check("strict source: definedByPreamble stays refused on an entry the preamble does not name",
-      bool(_flag_errors(2)))
-check("strict source: definedByPreamble allowed on an entry the preamble opens with",
-      not _flag_errors(1))
 
 raise SystemExit(1 if fails else 0)

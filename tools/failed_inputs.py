@@ -192,6 +192,9 @@ def puzzle_inputs(pid, held=None):
     # fish its Across wordplay omits): it lets clue-word-less blocks stand.
     if puzzle.get("themeClue"):
         inputs["themeClue"] = puzzle["themeClue"]
+    # And a reading of the preamble that lets clues do without a definition or an indicator.
+    if puzzle.get("preambleGrants"):
+        inputs["preambleGrants"] = puzzle["preambleGrants"]
     # A setter's slip filed since the failure is what lets its clue validate,
     # so the row is an input; absent, the hash is what it always was.
     slips = {k: v for k, v in json.loads(SETTER_ERROR.read_text(encoding="utf-8")).items()

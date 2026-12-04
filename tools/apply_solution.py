@@ -57,6 +57,7 @@ import clues_only
 import corroborate
 import puzzle_paths
 import definitions
+import preamble_grants
 from definitions import LOOKALIKES, misplaced_definitions
 import provenance
 import groups
@@ -355,20 +356,26 @@ def check_definitions(puzzle, definitions):
     # A preamble that misplaces each clue (its definition of its own entry is one word
     # from anywhere in a clue that belongs to another) leaves no end to hold it to.
     misplaced = misplaced_definitions(puzzle)
+    # Nor does one that defines the answer itself leave a definition to state (nation-3331's colours).
+    left_out, or_none = [], "; if the preamble defines this answer and the clue does not, give none"
     for entry in puzzle["entries"]:
         eid = entry_id(entry)
         clue = LINKED_PREFIX.sub("", entry["clue"].get("text", ""))
         if not clue.strip() or SEE_CLUE.match(clue):
             continue
         d = _fold(definitions.get(eid) or "")
+        undefined = preamble_grants.allows(puzzle, preamble_grants.NO_DEFINITION, eid)
         if not d:
-            problems.append(f"{eid}: no definition given")
+            if undefined:
+                left_out.append(eid)
+            else:
+                problems.append(f"{eid}: no definition given")
             continue
         text = _fold(clue)
         spots = [m.start() for m in re.finditer(re.escape(d), text)]
         if not spots:
             problems.append(f"{eid}: the definition {definitions[eid]!r} is not "
-                            f"words of the clue {clue!r}; give them verbatim")
+                            f"words of the clue {clue!r}; give them verbatim{or_none if undefined else ''}")
         elif misplaced:
             if len(re.findall(r"[a-z0-9]+", d.replace("'", ""))) != 1:
                 problems.append(
@@ -381,8 +388,8 @@ def check_definitions(puzzle, definitions):
                 f"{clue!r}, but a definition sits at one end. Middle words are wordplay, "
                 "so this answer is probably the word the wordplay starts from: reparse "
                 "until every clue word has a job. If the definition does reach an end, "
-                "state all of it")
-    return problems
+                f"state all of it{or_none if undefined else ''}")
+    return problems + preamble_grants.over(puzzle, {preamble_grants.NO_DEFINITION: left_out})
 
 
 def split_fill(fill):
@@ -433,7 +440,7 @@ def promote_clues_only(record, fill):
                 if not steps:
                     return None, None, [f"{entry_id(e)}: no alteration turns {frm} into {entered}"]
                 e["alteration"] = {"from": frm, "steps": steps,
-                                   **({"builds": "entered"} if definitions.wordplay_builds_entry(puzzle) else {})}
+                                   **({"builds": "entered"} if definitions.wordplay_builds_entry(puzzle, entry_id(e)) else {})}
     return puzzle, by_id, []
 
 
@@ -585,7 +592,7 @@ def main():
             if not steps:
                 raise SystemExit(f"{entry_id(entry)}: no alteration turns {frm} into {new}")
             entry["alteration"] = {"from": frm, "steps": steps,
-                                   **({"builds": "entered"} if definitions.wordplay_builds_entry(puzzle) else {})}
+                                   **({"builds": "entered"} if definitions.wordplay_builds_entry(puzzle, entry_id(entry)) else {})}
     for cid, item in groups.off_grid(puzzle):
         item["solution"] = normalise(fill[cid])
     detail = {

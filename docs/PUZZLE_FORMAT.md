@@ -420,14 +420,16 @@ tree.
   Financial Times puzzle filed from its fifteensquared write-up has none until
   the FT's own PDF is read (`ft_pdf_puzzles.py preambles`: the PDF's JOTTER PAD
   note, verbatim, its URL appended to `solutions.check`); the PDFs exist to 2018.
-- `"device": true` on an indicator-less op: stamped by code (never the annotator) where the preamble signs
-  the op (`validate_shape_ops.PREAMBLE_DEVICE_OPS`: "mixture of the letters", "hidden in each clue", "each
-  clue contains a hidden anagram", "the initial letter of the pseudonym contributes to the word-play"), or, when the preamble has the wordplay add, drop or omit a letter
-  ("added to the wordplay", "wordplay omits a letter", "wrongly included in their wordplay"), on a deletion
-  taking one bare letter or a container holding one bare letter (`letter_step_ops`). A preamble that names the
-  letters ("the letters of one of the original nine", "the difference between the groups", Genius 168) allows
-  those only (`letter_step_allowed`: all the letters of one solution, or copies of the one letter by which a
-  solution exceeds another), more than one at a time. `check_device_ops` refuses it anywhere else.
+- `preambleGrants` (puzzle level) is what the preamble lets clues leave out, one item per statement:
+  `grants` (`noDefinition`, `letterStep`, `buildsEntry`, or the name of an op that needs no indicator),
+  `words` (the preamble's phrase that says so, verbatim), and the clues it covers: `clues` (entry ids,
+  `across`, `down`; absent, any clue) and `count` (the most it can cover, when the preamble gives a number and
+  not which). `letters` on a `letterStep` says which letters, when not one. `[]`: read, grants nothing; absent:
+  not read yet, strict. `tools/read_preamble.py` reads a new preamble before its puzzle is hinted; a person may
+  file or correct one. An annotator may not (`check_hand_filed_unchanged`). `tools/preamble_grants.py` reads it.
+- `"device": true` on an indicator-less op: stamped by code (never the annotator) where `preambleGrants` signs
+  the op for that clue, or, under a `letterStep`, on a deletion taking only bare letters or a container holding
+  them (`validate_shape_ops.letter_step_ops`, `letter_step_allowed`). `check_device_ops` refuses it anywhere else.
 - `"device": true` (on a wordplay leaf with no clue words) says its letters come
   from a puzzle-level device that `preamble` or `themeClue` declares, not from a
   clue word: a Genius edge letter, the shared letters of an Azed collision, a
@@ -444,8 +446,8 @@ tree.
   names the group each wordplay is found in. `puzzle_integrity` flag SWAPPED holds the
   sources to a permutation within that group.
 - `"definedByPreamble": true` replaces `definitions` on an answer the preamble
-  defines and the clue does not. It is valid only when the puzzle has a
-  `preamble`, and never beside `definitions`.
+  defines and the clue does not. It is valid only where `preambleGrants` gives
+  the clue `noDefinition`, and never beside `definitions`.
 - `"wordplayOnly": true` replaces `definitions` on a clue with no defining word
   at all (old Times clues: "Charles X" = CHAS + TEN). The validator accepts it
   only with no `definitions` and when the wordplay's leaves and indicators
@@ -456,7 +458,7 @@ tree.
   with a fish their wordplay omits). Someone sets it by hand at filing or
   review, after reading the puzzle. The annotator sees it and may not set,
   change or drop it: apply_annotations refuses the key and
-  `check_theme_clue_unchanged` refuses a file whose value differs from HEAD's.
+  `check_hand_filed_unchanged` refuses a file whose value differs from HEAD's.
   It counts as a preamble in one rule only. A block with no `clueFragment`,
   letters the theme supplies, is allowed, and that clue is their source.
   `puzzle_integrity.check_theme_clue` requires an entry of the puzzle with

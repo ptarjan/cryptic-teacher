@@ -176,22 +176,15 @@ same("an op outside the enum is refused", grep("BADOPNAME"), "BADOPNAME ALTERED 
 same("pieces building the clue's word pass", grep("PIECES FROM"), "PIECES FROM False")
 same("pieces building the entry fail", grep("PIECES ENTRY"), "PIECES ENTRY True")
 
-# A preamble that says the subsidiary indications refer to the mutilated forms to be entered
-# (azed-2324, Letters Latent) has the wordplay build the entry, not `from`: `builds: entered`.
+# A preamble read as having the wordplay build the form entered (`preambleGrants`, azed-2324's Letters
+# Latent) has it build the entry, not `from`: `builds: entered`.
 import clue_peek
 import definitions as D
 
 AZED_2324 = fetcher.read_puzzle_file(fetcher.resolve_puzzle("azed-2324"))
-same("azed-2324's preamble has the wordplay build the entered forms", D.wordplay_builds_entry(AZED_2324), True)
-same("a preamble without it stays strict", D.wordplay_builds_entry({"preamble": "Answers are entered reversed."}), False)
-same("no preamble stays strict", D.wordplay_builds_entry({}), False)
-same("genius-232's altered version to be entered is built by the wordplay", D.wordplay_builds_entry({"preamble": (
-    "Solutions to eight of the across clues must have two adjacent letters replaced before entry in the grid. "
-    "The wordplay of their clues leads to the altered version to be entered.")}), True)
-same("wordplay leading to the full answer, then altered, stays strict", D.wordplay_builds_entry({"preamble": (
-    "Two letters are replaced before entry in the grid. The wordplay of their clues leads to the original word.")}), False)
-same("a definition leading to the version entered stays strict", D.wordplay_builds_entry({"preamble": (
-    "The definition of their clues leads to the altered version to be entered.")}), False)
+same("azed-2324's preamble has the wordplay build the entered forms", D.wordplay_builds_entry(AZED_2324, "1-across"), True)
+same("a preamble that does not grant it stays strict", D.wordplay_builds_entry({"preamble": "x", "preambleGrants": []}, "1-across"), False)
+same("no preamble stays strict", D.wordplay_builds_entry({}, "1-across"), False)
 cabbalist = {"preamble": AZED_2324["preamble"], "entries": [{
     "number": 1, "direction": "across", "solution": "CBBLIST",
     "alteration": {"from": "CABBALIST", "steps": [{"op": "deletion"}], "builds": "entered"},
@@ -220,7 +213,7 @@ same("and `from` without it", grep("BUILDS strict"), "BUILDS strict True")
 flagged = copy.deepcopy(good)
 alt(flagged)["builds"] = "entered"
 same("`builds: entered` is refused where the preamble does not say so", verdict(flagged), "ALTERED")
-flagged["preamble"] = AZED_2324["preamble"]
+flagged.update({k: AZED_2324[k] for k in ("preamble", "preambleGrants")})
 same("and accepted where it does", verdict(flagged), "accepted")
 
 if fails:

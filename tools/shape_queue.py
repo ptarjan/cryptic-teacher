@@ -977,17 +977,14 @@ _ENTRY_RULES = {"model-fixable": lambda e, a: _bad_tree(e, a),
 
 def flag_refused(entry, flag, puzzle):
     """True when the stored `flag` (wordplayOnly, definedByPreamble) on `entry` is still refused: the hint
-    holds it, the puzzle's style profile does not allow it, and the puzzle is not an authored one (which is
-    refused wordplayOnly only). The same test validate_annotations files as an error (a warning while the
+    holds it, and the puzzle's style profile (wordplayOnly) or its preamble (definedByPreamble) does not allow
+    it. The same test validate_annotations files as an error (a warning while the
     row is queued), so a row for it is stale exactly when this is False."""
     import style_profile
     import validate_annotations as V
-    ann = entry.get("annotation") or {}
-    if (flag == "definedByPreamble" and not V.is_authored(puzzle)
-            and style_profile.preamble_defines_entry((puzzle or {}).get("preamble"), entry.get("number"))):
-        return False
-    return (flag in ann and not style_profile.of(puzzle).allows_flag(flag)
-            and (not V.is_authored(puzzle) or flag == "wordplayOnly"))
+    if flag == "definedByPreamble":
+        return V.preamble_flag_refused(puzzle or {}, entry)
+    return flag in (entry.get("annotation") or {}) and not style_profile.of(puzzle).allows_flag(flag)
 
 
 def _run_on_clean(entry, puzzle):

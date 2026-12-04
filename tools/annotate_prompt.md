@@ -161,7 +161,8 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
   deletion, `del<without limits>([jumps]BOUNCES, B, S)`, never `middle`/`first`/`last`
   (those say the letters are printed in the clue). A halving stays `first<half of>`.
 - **Defined by the preamble**: an answer the preamble defines (a theme list) has no
-  `def`: set `"definedByPreamble": true`, only where the clue has no defining word. A puzzle
+  `def`: set `"definedByPreamble": true`, only where the clue has no defining word and the
+  puzzle's `preambleGrants` (what its preamble allows, and to which clues) says `noDefinition`. A puzzle
   file with no `preamble` still takes the flag for such a clue (never a made-up `def`): the
   check then says the puzzle is held for its preamble; end the run, do not search or withdraw.
 - **Wordplay only** (old Times clues such as "Charles X" = CHAS + TEN): no defining word at

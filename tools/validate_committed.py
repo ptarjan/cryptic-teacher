@@ -286,11 +286,11 @@ def committed_top(path):
     return None if shown.returncode else json.loads(shown.stdout)
 
 
-def check_theme_clue_unchanged(puzzle, path, errors):
-    """`themeClue` is filed at filing or review, never by an annotator: it is
-    what lets a run's clue-word-less blocks stand, so a run that wrote it
-    would be granting itself the exception. A file whose themeClue differs
-    from HEAD's (added, changed or dropped) is refused."""
+def check_hand_filed_unchanged(puzzle, path, errors):
+    """`themeClue` and `preambleGrants` are filed apart from the hints, never by an annotator:
+    they are what lets a run's clue-word-less blocks and definition-less clues stand, so a run that
+    wrote one would be granting itself the exception. A file where either differs from HEAD's
+    (added, changed or dropped) is refused."""
     was = committed_top(path)
     if was is None:
         return
@@ -300,6 +300,11 @@ def check_theme_clue_unchanged(puzzle, path, errors):
             f"{puzzle.get('themeClue')!r}. It names the clue that states the theme "
             f"and is filed by hand, not by the annotator: put it back. If a clue "
             f"states the theme and none is filed, withdraw and say which")
+    if was.get("preambleGrants") != puzzle.get("preambleGrants"):
+        errors.append(
+            "preambleGrants changed. It is the reading of the preamble, made and committed before the "
+            "hints (tools/read_preamble.py): put it back. If it misreads the preamble, withdraw and quote "
+            "the words it misreads")
 
 
 def check_spelling_kept(puzzle, path, errors):
