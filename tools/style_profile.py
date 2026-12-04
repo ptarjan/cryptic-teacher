@@ -109,7 +109,11 @@ _NO_DEFINITION = re.compile(
     r"|\bthematic(?:ally)?\s+defin"
     r"|\bpartial(?:ly)?\b[^.;()]{0,25}\bclue[ds]?\b"
     r"|\bclues?\b[^.;]{0,30}\b(?:are|be)\s+(?:usually\s+|often\s+|mostly\s+)?(?:partial|incomplete)\b"
-    r"|\bnot\s+(?:be\s+)?(?:further|fully|otherwise)\s+(?:defined|clued)\b"
+    r"|\b(?:not|never)\s+(?:be\s+)?(?:(?:any\s+)?(?:further|fully|otherwise|separately)\s+)(?:defined|clued)\b"
+    r"|\b(?:may|might|can|could|will|would)\s+not\s+be\s+(?:defined|clued)\b"
+    r"|\bnone\b[^.;]{0,30}\b(?:is|are)\s+(?:(?:any\s+)?(?:further|fully|otherwise)\s+)?(?:defined|clued)\b"
+    r"|\bnot\s+(?:be\s+)?(?:include|given|have)\s+(?:an?\s+)?(?:\w+\s+)?definitions?\b"
+    r"|\bneither\b[^.;]{0,30}\bforming\s+(?:any\s+)?part\s+of\s+the\s+(?:\w+\s+)?clues?\b"
     r"|(?<!\bis )\bnot\s+defined\b"
     r"|\bundefined\b", re.I)
 

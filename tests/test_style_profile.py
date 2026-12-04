@@ -114,12 +114,26 @@ PARTIAL = ("Asterisked solutions are of a kind and their clues may be partial", 
            "3 2 1 22 9 7 (whose clues may be partial) begins a limerick",                # cryptic-23813
            "Some solutions are followers of 24 21 and may not be fully clued",
            "These are otherwise undefined.", "If it's 15, it's not defined",
-           "Thirteen solutions are of a kind and their clues are incomplete.")
+           "Thirteen solutions are of a kind and their clues are incomplete.",
+           "Seven solutions, not defined, are linked in this 50th anniversary puzzle",    # cryptic-27944
+           "Solutions to 1, 2 and 6 are (perhaps apocryphally) 7 of a kind. None of the four is further defined.",
+           "Four related solutions are undefined.", "Names of a distinguished family have only partial clues",
+           "Clues to these may be partial.",
+           "Four solutions share the same definition and four other clues share another definition, "
+           "neither forming part of the clues involved.",                                 # cryptic-26328
+           "Four solutions share the same definition and another four also share a definition, "
+           "neither of them forming any part of the eight clues involved.",               # cryptic-25328
+           "Each across clue is broadly thematic and may not include a definition of the solution.",
+           "Eight solutions are individuals of a kind, not further defined in their clues",
+           "The solutions may not be defined or clued directly.")
 check("preamble wordings for partial / not further defined clues count as lacking a definition (12-03)",
       all(S.preamble_lacks_definitions(p) for p in PARTIAL)
       and not S.preamble_lacks_definitions("One word is commonly associated with each of the across solutions, "
                                            "but is not defined in the clues")
       and not S.preamble_lacks_definitions("All solutions are wholly or partly 8, which is unclued")
+      and not S.preamble_lacks_definitions("Each clue has a definition; the answers are not further changed")
+      and not S.preamble_lacks_definitions("Two definitions are not part of the clues, which are all cryptic")
+      and not S.preamble_lacks_definitions("The theme word is not defined; the answers have the usual definitions")
       and not S.preamble_lacks_definitions("Clues contain a partial anagram of the answer"))
 check("a puzzle is read from its series key when the id says none", S.of({"series": "azed"}).level("enumeration.words") == "off")
 check("an undated puzzle never matches a dated band",
