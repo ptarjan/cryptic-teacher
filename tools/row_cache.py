@@ -288,8 +288,8 @@ VERDICTS = {("fetch_puzzle", "index_row"): ("shape_queue.verdict", "row_cache.ve
 #: (and the tools/data/style_profiles.json it reads) is left out of their key: an edit to a
 #: band re-makes only the rows of the series it names, plus a band naming none re-makes all.
 #: The deps functions of exactly these maps must call series_hash (tests/test_style_deps.py).
-STYLE = {("fetch_puzzle", "index_row"), ("difficulty", "difficulty_row"), ("difficulty", "check_row"),
-         ("og_list", "card_row")}
+#: Only the view reads the bands, so only its digests do: the VIEWED maps carry those.
+STYLE = {("view_digest", "digest_row")}
 
 
 #: Maps whose rows read each puzzle through annotation.view_puzzle (read_puzzle_view) and nothing

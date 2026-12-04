@@ -80,7 +80,7 @@ import dashes  # and one spelling of a dash and an ellipsis; see tools/dashes.py
 import leading_quote  # and no stray quote or leaked number at an OCR clue's start; see tools/leading_quote.py
 import puzzle_tags  # what is unusual about a puzzle; see tools/puzzle_tags.py
 import puzzle_style  # whether a puzzle is a cryptic at all
-import style_profile  # series_hash: the style bands an index row depends on
+import style_profile  # its bands, which the views in an index row depend on
 from puzzle_paths import (  # re-exported for the tools that ask here
     puzzle_path, puzzle_files, resolve_puzzle as resolve_puzzle, shim_path)
 
@@ -3339,16 +3339,12 @@ def index_row_deps(path, row):
 
     For a puzzle the queue lists, also the key of the code and data that decide whether
     a listed clue is still flagged (row_cache.verdict_code): that code is not in the row's
-    code key (row_cache.VERDICTS), so a rule edit re-makes these rows and no others.
-
-    And the style bands that can match the puzzle (style_profile.series_hash): the bands are
-    no part of the row's code key (row_cache.STYLE), so an edit to a band re-makes only the
-    rows of the series it names."""
+    code key (row_cache.VERDICTS), so a rule edit re-makes these rows and no others."""
     import row_cache
     import shape_queue
     listed = shape_queue.listed_ids(row["id"])
     return (sidecar_blob(path), row["id"] in puzzle_tags.blogged_ninas(), shim_record.md5(shim_path(path)),
-            style_profile.series_hash(row["id"]), listed, row_cache.verdict_code() if listed else None)
+            listed, row_cache.verdict_code() if listed else None)
 
 
 #: A map over more puzzle files than this lists the sidecars' blob ids off
@@ -3706,7 +3702,8 @@ def _rows_code():
     # index_row's key leaves the view's code out (row_cache.VIEWED; each row's deps hold the view's
     # digest instead): a deployed index made by other view code has other views in its rows.
     return (row_cache.code_for("fetch_puzzle", "index_row", {"index_row_deps"}) + "+" + row_cache.verdict_code()
-            + "+" + row_cache.code_for("view_digest", "digest_row"))
+            + "+" + row_cache.code_for("view_digest", "digest_row")
+            + "+" + hashlib.sha1(style_profile.DATA.read_bytes()).hexdigest()[:16])
 
 
 def _git(*args):

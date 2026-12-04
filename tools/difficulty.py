@@ -227,7 +227,6 @@ import puzzle_paths
 import puzzle_style
 import row_cache
 import series as series_meta
-import style_profile
 from groups import entry_id
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -999,7 +998,7 @@ def difficulty_row(path):
 def difficulty_row_deps(path, row):
     """What difficulty_row() read besides its file and the lexicon and wordnet
     (tools/row_cache.py): the puzzle's blog facts."""
-    return blog_fact_hashes().get(row[1][0]), style_profile.series_hash(row[1][0])
+    return blog_fact_hashes().get(row[1][0])
 
 
 def difficulty_rows(paths=None):
@@ -1032,7 +1031,7 @@ def check_row(path):
 def check_row_deps(path, row):
     """What check_row() read besides its file, the lexicon and wordnet: the
     puzzle's blog facts."""
-    return blog_fact_hashes().get(row["pid"]), style_profile.series_hash(row["pid"])
+    return blog_fact_hashes().get(row["pid"])
 
 
 def checked(paths):

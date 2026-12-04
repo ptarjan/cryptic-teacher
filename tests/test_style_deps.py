@@ -5,7 +5,7 @@
 #
 # tools/data/style_profiles.json was hashed whole into every row key of the maps
 # that reach it, so each of the 9 edits in 33 hours re-made ~100,000 rows. For
-# the maps in row_cache.STYLE the bands are left out of the code key
+# the map in row_cache.STYLE (view_digest, which the row maps carry) the bands are left out of the code key
 # (style_profile.bands is opaque) and each row carries style_profile.series_hash
 # of its own id in its deps. Here:
 #   - every band is selected by series alone (a band is a series list or "*"),
@@ -14,7 +14,7 @@
 #     for a map not listed it still is
 #   - editing a Times band moves a Times row's hash and no Guardian row's;
 #     editing a no-series band moves both
-#   - each listed map's deps function carries the hash of its own row's id
+#   - the row maps reach no style code but through the view, whose digest they carry
 import json
 import shutil
 import sys
@@ -23,12 +23,10 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import code_reach
-import difficulty
-import fetch_puzzle
-import og_list
 import row_cache
 import series as series_meta
 import style_profile as S
+import view_digest
 
 fails = 0
 
@@ -48,17 +46,14 @@ def by_series(b, series):
 
 
 every_series = sorted(series_meta.SERIES) + ["authored", "unknown"]
-leaks = [(b["id"], s, d, p, n) for b in BANDS for s in every_series
+leaks = [(b["id"], s, d, p) for b in BANDS for s in every_series
          for d in (None, "1930-06-01", "1950-01-01", "2016-01-01", "2020-01-01")
-         for p in (False, True) for n in (False, True)
-         if S._matches(b, s, d, p, n) and not by_series(b, s)]
+         for p in (False, True)
+         if S._matches(b, s, d, p) and not by_series(b, s)]
 check("every band that matches a puzzle is one series_hash covers", not leaks)
 
 # 2. The JSON is no part of the key of a listed map, and still is of the others.
-MAPS = {("fetch_puzzle", "index_row"): {"index_row", "index_row_deps"},
-        ("difficulty", "difficulty_row"): {"difficulty_row", "difficulty_row_deps", "_load_clue_inputs"},
-        ("difficulty", "check_row"): {"check_row", "check_row_deps", "_load_clue_inputs"},
-        ("og_list", "card_row"): {"card_row", "blog_deps"}}
+MAPS = {("view_digest", "digest_row"): {"digest_row"}}
 check("the maps tested are the maps listed", set(MAPS) == row_cache.STYLE)
 for (module, fn), roots in MAPS.items():
     keyed = {p.name for p in row_cache.keyed_inputs(module, roots)[0]}
@@ -104,27 +99,14 @@ finally:
     S._series_hash.cache_clear()
     shutil.rmtree(tmp, ignore_errors=True)
 
-# 4. Each listed map's deps carry the hash of its own row's id.
-real_hash = S.series_hash
-S.series_hash = lambda pid: f"style:{pid}"
-fetch_puzzle.sidecar_blob = lambda path: "blob"
-fetch_puzzle.puzzle_tags.blogged_ninas = lambda: set()
-fetch_puzzle.shim_path = lambda path: path
-fetch_puzzle.shim_record.md5 = lambda path: "md5"
-import shape_queue
-shape_queue.listed_ids = lambda pid: ()
-difficulty.blog_fact_hashes = lambda: {}
-og_list._blog_hashes = lambda: {}
-try:
-    for pid in ("times-1", "cryptic-2"):
-        path = Path(f"{pid}.json")
-        for name, deps in {
-                "index_row": fetch_puzzle.index_row_deps(path, {"id": pid}),
-                "difficulty_row": difficulty.difficulty_row_deps(path, (None, (pid, False, None))),
-                "check_row": difficulty.check_row_deps(path, {"pid": pid}),
-                "card_row": og_list.blog_deps(path, None)}.items():
-            check(f"{name}: the deps of {pid} carry its series hash", f"style:{pid}" in deps)
-finally:
-    S.series_hash = real_hash
+# 4. The row maps carry the view's digest and no more of the style code: none reaches it by another route.
+for module, roots in (("fetch_puzzle", {"index_row", "index_row_deps"}), ("og_list", {"card_row", "blog_deps"}),
+                      ("difficulty", {"difficulty_row", "difficulty_row_deps", "_load_clue_inputs"}),
+                      ("difficulty", {"check_row", "check_row_deps", "_load_clue_inputs"})):
+    reached = code_reach.reach(module, roots, opaque=row_cache.opaque_for(module, roots))
+    check(f"{module} {sorted(roots)[0]}: no style code outside the view", not [n for m, n in reached if m == "style_profile"])
+
+# 5. A digest's deps carry the hash of its own puzzle's id.
+check("a digest's deps are its series' hash", view_digest.digest_deps(Path("times-1.json"), None) == S.series_hash("times-1"))
 
 sys.exit(1 if fails else 0)

@@ -36,7 +36,6 @@ import fetch_puzzle
 import make_og_card
 import puzzle_paths
 import row_cache
-import style_profile
 
 
 @functools.cache
@@ -45,7 +44,7 @@ def _blog_hashes():
 
 
 def blog_deps(path, row):
-    return _blog_hashes().get(path.stem), style_profile.series_hash(path.stem)
+    return _blog_hashes().get(path.stem)
 
 
 def annotated_row(path):

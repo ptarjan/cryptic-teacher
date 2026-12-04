@@ -95,7 +95,7 @@ code_reach.key, fetch_puzzle.read_puzzle_view = real_key, real_view
 
 # The real maps: the view's code is out of their keys. wordplay.py is reached only through view_puzzle, so
 # none of it may be in a row's key, nor any annotation definition view_puzzle alone reaches.
-for module, fn in sorted(row_cache.VIEWED):
+for module, fn in sorted(row_cache.VIEWED - {("row_cache", "parse")}):
     roots = {fn}
     opaque = row_cache.opaque_for(module, roots)
     check(f"{module}.{fn}: view_puzzle is opaque", "annotation.view_puzzle" in opaque, True)

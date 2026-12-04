@@ -23,6 +23,7 @@ import json
 
 import fetch_puzzle
 import row_cache
+import style_profile
 
 
 def digest_of(view):
@@ -35,7 +36,13 @@ def digest_row(path):
     return digest_of(fetch_puzzle.read_puzzle_view(path))
 
 
+def digest_deps(path, row):
+    """The style bands that can match the puzzle: no part of the digest's code key (row_cache.STYLE),
+    so an edit to a band makes again only the digests of the series it names."""
+    return style_profile.series_hash(path.stem)
+
+
 def digests(paths, listed=None):
     """{path: digest of its view}, rows reused for a file and view code unchanged."""
     paths = list(paths)
-    return dict(zip(paths, row_cache.cached_map("view_digest", digest_row, paths, listed=listed)))
+    return dict(zip(paths, row_cache.cached_map("view_digest", digest_row, paths, deps=digest_deps, listed=listed)))
