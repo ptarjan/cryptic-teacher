@@ -3777,6 +3777,30 @@ def block_try(img, grid, lead, margin):
     return block_wide(img, grid, lead, margin) or quarter_gutters(img, grid)
 
 
+#: JOINED_ROWS (columns() of a window under the grid, any page): a window's lines that hold a second clue's number after
+#: other text are two print columns' rows read as one line (1935-09-28's "Pledge the confes- (5,.10). 17 It sounds like
+#: the"): the window holds two columns' worth of print. At least JOINED_LINES such lines in every RapidOCR reading, in at
+#: least JOINED_SHARE of the lines that open on a number, and the four columns the words' own gutters cut (under_quarters)
+#: each of the first two holding at least JOINED_OPENS numbered lines: then that cut is the page's default window and the
+#: two-column one its first alternative (read, scored and kept only if better).
+JOINED_LINES, JOINED_SHARE, JOINED_OPENS = 4, 0.2, 2
+
+
+def joined_window(readings, gbox, cut, every):
+    """Whether the window's `readings` (each RapidOCR reader's lines) run two print columns' rows into one line in every
+    reading (JOINED_ROWS), and the four columns cut at the words' own gutters (`every`: all readings' lines) hold clues.
+    `cut(lines, split=None)` is columns() of the window."""
+    def joined(lines):
+        rows = [ln[4] for col in cut(lines) for ln in col]
+        both = [t for t in rows if any(m.start() > 0 for m in NEXT_CLUE.finditer(t))]
+        opens = [t for t in rows if re.match(r"\W*\d{1,2}\b", t)]
+        return len(both) >= JOINED_LINES and len(both) >= JOINED_SHARE * max(len(opens), 1)
+    if not readings or not all(joined(r) for r in readings):
+        return False
+    four = cut(readings[0], under_quarters(every, gbox))
+    return len(four) == 4 and all(sum(bool(re.match(r"\W*\d{1,2}\b", ln[4])) for ln in col) >= JOINED_OPENS for col in four[:2])
+
+
 def under_quarters(lines, grid):
     """(first, second, third gutter, right edge) of four clue columns under the grid (QUARTER_DAYS): each
     gutter where the fewest words (`lines`, every reading's) cross in its QUARTER_SPANS share."""
@@ -20926,7 +20950,16 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             elif kind == "under":
                 split = alt_x
             elif alts is not None:
-                if quartered:
+                two = split
+                if kind is None and paper.key == "gale" and joined_window([rapid[w] for w in READERS if w not in ocr_clues.TESS_MODELS], gbox,
+                                                  lambda ls, sp=None: columns(ls, gbox, third, m, above, left, sp if sp else split,
+                                                                              lead, right, strip), every):
+                    # JOINED_ROWS: the window's own lines run across a gutter inside it (two print columns' rows read as
+                    # one line): the four columns cut at their word gutters are the default read, the two-column window
+                    # the first alternative.
+                    alts.insert(0, ("under", two))
+                    split = under_quarters(every, gbox)
+                if quartered and not isinstance(split, tuple):
                     # The four columns the print sets under the grid, tried before the other windows.
                     alts.insert(0, ("quarters", None))
                 if lead and blocks and block_wide(img, gbox, lead, m):
@@ -20938,7 +20971,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                     alts.append(("halves", None))
                 bottom = gbox[3] + int(1.8 * gw)
                 alts.extend(("under", x) for x in crop_window.edge_candidates(
-                    img, (gbox[0], gbox[3], gbox[2], min(img.height, bottom)), split, reach=int(UNDER_SPAN * gw))[1:])
+                    img, (gbox[0], gbox[3], gbox[2], min(img.height, bottom)), two, reach=int(UNDER_SPAN * gw))[1:])
         if far_right and not right and not wide:
             alts.append(("farright", None))
         if alts is not None and kind is None and paper.key == "gale" and "1950" <= d.name[:4] <= "1959" \
