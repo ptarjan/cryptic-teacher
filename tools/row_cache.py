@@ -26,7 +26,8 @@ the older rows while fresh ones are made, deadline by deadline.
 The store is one sqlite file under the git common dir, shared by every
 worktree of the checkout and by nothing else (a fresh clone, CI, starts
 empty). Outside a git checkout, or when the store cannot be opened, the map
-runs in full and says why on stderr. Rows unused for PRUNE_DAYS are dropped.
+runs in full and says why on stderr. Rows unused for PRUNE_DAYS are dropped; under CI
+(KEEP_NEWEST) a map that makes rows under a new code key also deletes the key it made before.
 """
 import hashlib
 import json
@@ -130,6 +131,40 @@ def _prune(conn, cutoff):
             conn.execute("INSERT INTO prune_at VALUES(?,?)", (cutoff, hi))
         conn.execute("PRAGMA wal_checkpoint(PASSIVE)")
         lo = hi
+
+
+#: Keep only the newest code key's rows of each map (see _note_newest). On under CI, where one
+#: checkout runs one code and the store is saved to a cache after every run; a developer's store is
+#: shared by worktrees on different code, each of which would delete the others' rows.
+KEEP_NEWEST = bool(os.environ.get("CI"))
+
+
+def _note_newest(conn, marker, prefix, today):
+    """Record `prefix` as the newest code key of the map `marker` names (row `C:<map>:<roots>`,
+    in the caller's transaction); the key it replaces, or None.
+
+    A cold code made ~100k rows a map and every deploy of a changing hint code made one: the saved
+    store held 91 older keys (1985 of 2764 MB) that nothing reads again, and each job restored and
+    saved them (~75 s). The pruning by age (PRUNE_DAYS) cannot tell them from a key in use. A
+    `stale_ok` map keeps its older rows on purpose and writes no marker."""
+    row = conn.execute("SELECT val, used FROM rows WHERE key=?", (marker,)).fetchone()
+    old = pickle.loads(row[0]) if row else None
+    if old != prefix or row[1] != today:
+        conn.execute("INSERT OR REPLACE INTO rows VALUES(?,?,?,?)", (marker, pickle.dumps(prefix), b"", today))
+    return old if old != prefix else None
+
+
+def _drop_prefix(conn, prefix):
+    """Delete every row stored under the code key `prefix`, PRUNE_BATCH keys per transaction
+    (as _prune does, so the WAL stays small)."""
+    lo = prefix + ":"
+    while True:
+        with conn:
+            n = conn.execute("DELETE FROM rows WHERE key IN (SELECT key FROM rows WHERE key >= ? AND key < ?"
+                             " LIMIT ?)", (lo, lo[:-1] + ";", PRUNE_BATCH * 10)).rowcount
+        conn.execute("PRAGMA wal_checkpoint(PASSIVE)")
+        if n == 0:
+            return
 
 
 def _blobs(paths, listed=None):
@@ -569,6 +604,10 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
             conn.executemany("UPDATE rows SET used=? WHERE key=?",
                              ((today, keys[p]) for p in paths
                               if p not in missed and keys[p] not in moved and stored[keys[p]][2] != today))
+            gone = None if stale_ok or not KEEP_NEWEST else _note_newest(
+                conn, f"C:{ns}:{','.join(sorted(roots))}", _prefix(code), today)
+        if gone:
+            _drop_prefix(conn, gone)
         # The prune is a full scan (`used` has no index, and the store is
         # gigabytes: 2.6GB re-read per call, three calls a reindex, under
         # memory pressure), yet its cutoff moves only when the day does,

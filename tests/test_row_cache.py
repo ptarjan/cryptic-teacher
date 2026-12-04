@@ -38,6 +38,7 @@ tmp = Path(tempfile.mkdtemp())
 atexit.register(shutil.rmtree, tmp, True)
 puzzle_paths.PUZZLE_DIR = tmp / "puzzles"
 row_cache.STORE = tmp / "rows.sqlite"
+row_cache.KEEP_NEWEST = False  # CI sets it; the older codes' rows are reused below
 files = []
 for i, name in enumerate(["a-1", "b-2", "c-3"]):
     f = puzzle_paths.PUZZLE_DIR / "2020" / "01" / f"{name}.json"
@@ -74,6 +75,33 @@ code_reach.key = lambda *a, **k: "other code"
 check("a changed code key re-parses every file", run(), ([0, 9, 2], ["a-1", "b-2", "c-3"]))
 code_reach.key = key
 check("back on the first code, its rows are still stored", run(), ([0, 9, 2], []))
+
+# KEEP_NEWEST (on under CI; off above, where older codes' rows are reused): a map that makes rows
+# under a new code deletes those of the code its marker names, and no other map's.
+import pickle
+import sqlite3
+row_cache.KEEP_NEWEST = True
+code_reach.key = lambda *a, **k: "newest A"
+check("a first code under KEEP_NEWEST makes its rows", run(), ([0, 9, 2], ["a-1", "b-2", "c-3"]))
+check("and keeps them", run(), ([0, 9, 2], []))
+code_reach.key = lambda *a, **k: "newest B"
+check("a newer code makes its own", run(), ([0, 9, 2], ["a-1", "b-2", "c-3"]))
+code_reach.key = lambda *a, **k: "newest A"
+check("the code it replaced has lost its rows", run(), ([0, 9, 2], ["a-1", "b-2", "c-3"]))
+with sqlite3.connect(row_cache.STORE) as db:
+    code_reach.key = lambda *a, **k: "newest A"
+    code = row_cache.code_for("row_cache", "parse")
+    mark = db.execute("SELECT val FROM rows WHERE key LIKE 'C:row_cache.parse:%'").fetchone()
+    check("one marker names the newest", mark and pickle.loads(mark[0]), row_cache._prefix(code))
+    lo = row_cache._prefix(code) + ":"
+    check("with its rows beside it", db.execute("SELECT count(*) FROM rows WHERE key >= ? AND key < ?",
+                                                (lo, lo[:-1] + ";")).fetchone()[0], 3)
+    other = row_cache._prefix(row_cache.code_for("row_cache", "parse").replace("newest A", "newest B"))
+    check("and none under the one it replaced", db.execute("SELECT count(*) FROM rows WHERE key >= ? AND key < ?",
+                                                           (other + ":", other + ";")).fetchone()[0], 0)
+    db.execute("DELETE FROM rows WHERE key LIKE 'C:%'")  # the legacy-key test below counts keys with a colon
+row_cache.KEEP_NEWEST = False
+code_reach.key = key
 
 # Under a unit's deadline (tools/budget.py), a cold map makes a batch, stores
 # it and stops cleanly (budget.Stopped, the unit marked "backlog left"); the
