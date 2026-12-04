@@ -1776,6 +1776,7 @@ def ah_probs(word, other=None):
     return out
 
 
+f.trove_solution_ocr.corpus_words = lambda: frozenset({"DUSK"})  # the one corpus answer BOPED's crossing swap makes
 check("agreed_held: the reading's dropped word spelled alike by the VLM stands; a reply that differs, a phrase "
       "piece unlisted, the classifier reading an open cell otherwise, a crossing's corpus swap: not",
       ["CARIBS", None, None, None, None],
@@ -1784,6 +1785,7 @@ check("agreed_held: the reading's dropped word spelled alike by the VLM stands; 
        f.agreed_held("BEAGREEN", "BEAGREEN", "?E?G?E?N", [3, 5], ah_probs("BEAGREEN"), {}),
        f.agreed_held("CARIBS", "CARIBS", "C?R?B?", [6], ah_probs("CARIBS", {3: "O"}), {}),
        f.agreed_held("BOPED", "BOPED", "B?P?D", [5], ah_probs("BOPED"), {0: ("BUSK", 0)})])
+f.trove_solution_ocr.corpus_words = lambda: frozenset()
 # AGREED_HELD: a row read before REREAD_AGREED_HELD whose cached strip reply spells a misread-dropped word
 # (agreed_short), due nothing else: due; read since, or none so: not.
 f.filed_state = lambda series, n: (False, True)
@@ -1806,6 +1808,7 @@ check("a held file short whose cached strip reply spells a misread-dropped word,
 # (DOE: WOE, the held crossing the misread the VLM copied), an open cell there, or a listed word: not.
 vn_grid = ["DEDLOCK", ".######", ".######"]
 vn_en = {(1, "across"): "7", (1, "down"): "3"}
+f.trove_solution_ocr.corpus_words = lambda: frozenset({"WOE"})  # the corpus answer DOE's swapped letter makes; WUO is none
 check("vlm_named: a name one crossed letter off a listed word stands; that crossing a corpus answer swapped, the "
       "letter on an open cell, a listed word: not; held_agreed joins agreedHeld and vlmNamed",
       [{"1-across"}, set(), set(), set(), {"1-down", "2-across"}],
@@ -1814,6 +1817,7 @@ check("vlm_named: a name one crossed letter off a listed word stands; that cross
        f.vlm_named({"1-across": "DEDLOCK"}, {}, vn_grid, vn_en),
        f.vlm_named({"1-across": "WEDLOCK"}, {"1-down": "WUO"}, vn_grid, vn_en),
        f.held_agreed({"agreedHeld": ["1-down"], "vlmNamed": ["2-across"]})])
+f.trove_solution_ocr.corpus_words = lambda: frozenset()
 # checked_answers spares a vlm_named light from misread_word (agreed); without it the name goes as a misread.
 vn_es = [{"number": 1, "direction": "across", "solution": None}, {"number": 1, "direction": "down", "solution": "DUO"}]
 vn_kept = f.checked_answers(vn_es, {"1-across": "DEDLOCK", "1-down": "DUO"}, vn_grid, vn_en, {}, crossed=False,
@@ -7583,12 +7587,14 @@ check("a name no lexicon lists is not taken even where the classifier reads it a
       f.vlm_word("BALINITY", "?ALINITY", [8], [cell_p(c) for c in "BALINITY"]))
 check("a listed word the classifier finds possible is taken", "SALINITY",
       f.vlm_word("SALINITY", "?ALINITY", [8], [cell_p(c) for c in "SALINITY"]))
+f.trove_solution_ocr.corpus_words = lambda: frozenset({"CASCA"})  # a past answer; the word lists do not hold it
 check("a VLM reply a letter short or long and no word is mended to the one listed word of the light that "
       "agrees with its crossings (HORPIPE, CASCAS); a real word of the wrong length is not (BASIS for PASS)",
       ["HORNPIPE", "CASCA", None, "HORNPIPE", "CASCA"],
       [f.near_word("HORPIPE", "??R?P?P?"), f.near_word("CASCAS", "C?S?A"), f.near_word("BASIS", "?A?S"),
        f.vlm_word("HORPIPE", "??R?P?P?", [8], [cell_p(c) for c in "HORNPIPE"]),
        f.vlm_word("CASCAS", "C?S?A", [5], [cell_p(c) for c in "CASCA"], "5")])
+f.trove_solution_ocr.corpus_words = lambda: frozenset()
 check("a mended word stands on vlm_word's checks: EANS mends to EANES, but the classifier reads ERNES' R "
       "(a 1989 print's 22-down), so it is not taken", ("EANES", None),
       (f.near_word("EANS", "E?N?S"), f.vlm_word("EANS", "E?N?S", [5], [cell_p(c) for c in "ERNES"])))
@@ -7597,6 +7603,7 @@ check("a reply of the light's length with a square it could not read (?) is fill
       [("HORNPIPE", {3}), "ORFE", None, "ORFE"],
       [f.mend_word("HOR?PIPE", "??R?P?P?"), f.near_word("?RFE", "?R?E"), f.mend_word("?RFA", "?R?E"),
        f.vlm_word("?RFE", "?R?E", [4], [cell_p(c) for c in "ORFE"])])
+f.trove_solution_ocr.corpus_words = lambda: frozenset({"BARSAC"})  # a past answer; the word lists do not hold it
 check("a mended word whose own letter, as the VLM read it, the classifier reads under the floor in an open cell is "
       "not taken (OFISH mended to OFFISH for \"Like Jabberwocky thought\": its O read U, UFFISH); the letter the "
       "mend added may be (BARSAC's B)",
@@ -7604,6 +7611,7 @@ check("a mended word whose own letter, as the VLM read it, the classifier reads 
       [f.vlm_word("OFISH", "?F?I?H", [6], [cell_p(c) for c in "UFFISH"]),
        f.vlm_word("OFISH", "?F?I?H", [6], [cell_p(c) for c in "OFFISH"]),
        f.vlm_word("ARSAC", "?A?S?C", [6], [cell_p("O")] + [cell_p(c) for c in "ARSAC"])])
+f.trove_solution_ocr.corpus_words = lambda: frozenset()
 check("a clue's wordplay: an anagram of two or more of its words in a row (ADVERTISER, \"TV is dearer\"), not of "
       "one word (SHRUB for \"Drop clean brush\"'s SCRUB); a word hidden across its word breaks (CHAMP in \"picnic "
       "hamper\"), or reversed",
@@ -8069,8 +8077,10 @@ check("a light whose crossings are mostly unread is not swapped", {}, settled(ts
 # numbered cell's glyph match refused it (16684 MOWGLI, 15870 REALLY), unless
 # another letter in that cell makes a listed word too (16777 BINNER for
 # DINNER, 17469 BOUR for DOUR), or half its crossings are unread.
+tso.corpus_words = lambda: frozenset({"MOWGLI"})  # a past answer (16684); the word lists do not hold it
 check("a sure listed read whose numbered cell no other letter fits stands",
       {(2, "across"): "MOWGLI"}, settled(tso.listed_reads, "MOWGLI", True))
+tso.corpus_words = lambda: frozenset()
 check("a sure listed read whose numbered cell another letter makes a word of is unread",
       {}, settled(tso.listed_reads, "BINNER", True))
 check("a sure listed read whose crossings are mostly unread is unread", {}, settled(tso.listed_reads, "MOWGLI", False))
