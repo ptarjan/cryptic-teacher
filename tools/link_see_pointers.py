@@ -104,6 +104,16 @@ def prints_counts(entries):
     return bool(own) and sum(1 for e in own if _own_count(e)) >= COUNTED_SHARE * len(own)
 
 
+def _solved_pair(lead, ptr, breaks):
+    """May the one pointer at a clue that lost its count be linked? Only when both lights' answers are known
+    (an unsolved pair has nothing to tell a continuation from a thematic answer of its own) and they are not
+    two whole phrases the corpus holds: times-5210's SILVERWEDDING and GOLDENWEDDING are two answers to one clue."""
+    sols = [lead.get("solution"), ptr.get("solution")]
+    if not all(sols) or any(_letters(s) != s for s in sols):
+        return False
+    return not all(s in breaks for s in sols)
+
+
 def _proof(lead, order, breaks, mixed, lexicon):
     """(kind, enumeration) when the lights `order` (leader first) are proved one answer, else None."""
     lengths = [e["length"] for e in order]
@@ -164,7 +174,7 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
         for perm in itertools.permutations(ptrs):
             got = _proof(lead, [lead, *perm], breaks, mixed, lexicon)
             if not got and len(ptrs) == 1 and counted and not _own_count(lead) \
-                    and (lead["clue"].get("text") or "").strip():
+                    and (lead["clue"].get("text") or "").strip() and _solved_pair(lead, ptrs[0], breaks):
                 got = "uncounted", None     # the one pointer at a clue that lost its count, in a puzzle that prints them
             if got:
                 found[tuple(entry_id(p) for p in perm)] = got

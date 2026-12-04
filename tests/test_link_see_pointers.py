@@ -89,7 +89,21 @@ check("of two lights numbered 13 the one the answers prove leads", [p["group"] f
 # A clue that lost its count, in a puzzle that prints one on every clue: the one pointer at it continues it
 # (times-4666's "A heated exchange..." over 9-down, "See 9" at 6-down). No answers, no count: the shape is the proof.
 def counted_puzzle(*lights):
-    return [light(n, "across", 5, f"Plain clue {n} (5)") for n in range(31, 41)] + list(lights)
+    solved = [{**e, "solution": e.get("solution") or "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[:e["length"]]} for e in lights]
+    return [light(n, "across", 5, f"Plain clue {n} (5)") for n in range(31, 41)] + solved
+
+
+check("a pair with no answers known is left alone: nothing tells a continuation from an answer of its own", not plans(
+    [light(n, "across", 5, f"Plain clue {n} (5)") for n in range(31, 41)]
+    + [light(9, "down", 14, "A heated exchange"), light(6, "down", 14, "See 9")]))
+check("a pair with one answer known is left alone", not plans(
+    [light(n, "across", 5, f"Plain clue {n} (5)") for n in range(31, 41)]
+    + [light(9, "down", 14, "A heated exchange", "OUTOFTHEFRYING"), light(6, "down", 14, "See 9")]))
+check("two whole phrases the corpus holds are two answers (times-5210's silver and golden wedding), not one",
+      not L.proposals({"id": "x-1", "entries": [light(n, "across", 5, f"Plain clue {n} (5)") for n in range(31, 41)]
+                       + [light(7, "down", 12, "Nuptial aspects of bimetallism", "SILVERWEDDING"),
+                          light(9, "down", 13, "See 7", "GOLDENWEDDING")]},
+                      breaks={"SILVERWEDDING": "6,7", "GOLDENWEDDING": "6,7"}, mixed=MIXED, lexicon=WORDS))
 
 
 got = plans(counted_puzzle(light(9, "down", 14, "A heated exchange, which becomes more heated"), light(6, "down", 14, "See 9")))
