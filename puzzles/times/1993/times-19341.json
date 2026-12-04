@@ -893,29 +893,39 @@
      "parts": [
       {
        "words": "Caution",
+       "at": 0,
        "gives": "AMBER",
-       "note": "the amber traffic light warns drivers"
+       "note": "amber is the traffic light that warns drivers to take care"
       },
       {
        "op": "container",
        "indicators": [
         {
          "text": "about",
-         "note": "about means around, so the soldiers surround what follows"
+         "at": 17,
+         "note": "about can mean surrounding, so one piece wraps round another"
         }
        ],
        "parts": [
         {
          "words": "soldiers",
+         "at": 8,
          "gives": "GIS",
          "note": "GIs are American soldiers"
         },
         {
          "op": "first",
+         "indicators": [
+          {
+           "text": "head",
+           "at": 26,
+           "note": "the head of a word is its front, so only the opening letter is taken"
+          }
+         ],
          "parts": [
           {
-           "words": "redhead",
-           "note": "the head of red, its first letter"
+           "words": "red",
+           "at": 23
           }
          ]
         }
@@ -924,13 +934,13 @@
      ]
     },
     "explanation": {
-     "surface": "A warning about troops near a red-haired woman, and a hint at what's in her scent.",
-     "walkthrough": "'Redhead' looks like one word for a woman, but splits into red and its head; R goes inside GIS.",
-     "definitionFit": "Ambergris is a waxy substance from sperm whales, long used as a fixative in fine fragrances."
+     "surface": "Troops are warned of a red-haired woman with an alluring scent.",
+     "walkthrough": "'redhead' splits into 'red' and 'head', giving R; 'about' puts that inside the soldiers.",
+     "definitionFit": "An example of an ingredient: this waxy substance from sperm whales is used to fix scents."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
+     "answerInScene": false,
+     "aptDefinition": false,
      "misdirectedWord": "redhead"
     }
    }

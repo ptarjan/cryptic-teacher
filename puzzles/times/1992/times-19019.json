@@ -490,28 +490,37 @@
      "parts": [
       {
        "words": "sick",
+       "at": 19,
        "gives": "ILL",
-       "note": "ill means sick"
+       "note": "ill means sick or unwell"
       },
       {
        "op": "container",
        "indicators": [
         {
          "text": "in",
-         "note": "in places the letter inside the bed"
+         "at": 16,
+         "note": "in puts one piece inside another"
         }
        ],
        "parts": [
         {
          "words": "bed",
-         "note": "taken as written"
+         "at": 24
         },
         {
          "op": "first",
+         "indicators": [
+          {
+           "text": "head",
+           "at": 11,
+           "note": "the head of a word is its front, so only the opening letter is taken"
+          }
+         ],
          "parts": [
           {
-           "words": "redhead",
-           "note": "the head, or first letter, of red"
+           "words": "red",
+           "at": 8
           }
          ]
         }
@@ -520,12 +529,12 @@
      ]
     },
     "explanation": {
-     "surface": "A rude ginger-haired patient lies in his hospital bed.",
-     "walkthrough": "Redhead reads as one word for a ginger person, but splits into red and its head.",
-     "definitionFit": "Ill-bred describes someone badly brought up, showing poor manners, which is what uncouth means."
+     "surface": "A rude person with ginger hair is laid up unwell.",
+     "walkthrough": "'redhead' splits into 'red' and 'head', giving R; 'in' puts it inside 'bed' alone, not the whole of 'sick-bed'.",
+     "definitionFit": "Synonyms as adjectives: both describe someone with coarse manners."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "redhead"
     }
