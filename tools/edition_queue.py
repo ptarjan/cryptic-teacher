@@ -670,6 +670,7 @@ import file_trove_puzzles as ftp
 import gale_jumbo_read
 import gale_mephisto_read
 import gale_tls_read
+import first_reads
 import gale_listener
 import hot_reload
 import media_manifest
@@ -949,7 +950,7 @@ def plan(papers, cache=fa.CACHE, reread=None, out=None):
     try:
         # One scope for the whole plan: each series is listed and the VLM probed once, not per paper.
         with fa.held_once(), plan_fast.scope(fa):
-            return _plan_kept(papers, cache, reread, out)
+            return arrange_first_reads(_plan_kept(papers, cache, reread, out), out)
     finally:
         # The listings are a hint for the next process (each stands only while its dir_key does), and
         # pickling them is ~1s CPU a plan: written at most every DIR_SAVE_EVERY seconds, first plan included.
@@ -962,6 +963,30 @@ def plan(papers, cache=fa.CACHE, reread=None, out=None):
             scan_queue.save_count_left(COUNT_LEFT_CACHE)
             _DIR_SAVED[0] = time.monotonic()
         give_back_memory()
+
+
+FIRST_READS_TALLY = first_reads.Tally()
+
+
+def arrange_first_reads(planned, out=None):
+    """`planned` (scans, reads) with the never-read reads scouted and ordered by measured yield (first_reads),
+    one log line in `out`. Only a small json file is read: no scan, no ledger. The Times and the
+    CT_NEWEST_FIRST papers keep their own order; any failure leaves the plan as it was."""
+    scans, reads = planned[0], planned[1]
+    try:
+        counts = FIRST_READS_TALLY.counts(plan_saved.identity())
+        new, scouts, held = first_reads.arrange(reads, counts, newest_first_papers() | {"times"})
+        if scouts or held:
+            line = first_reads.log_line(new, scouts, held)
+            if out is not None and line:
+                out.append(line)
+        if scouts:
+            scans = first_reads.scouts_scans(scans, scouts)
+        return (scans, new, *planned[2:])
+    except Exception as e:
+        if out is not None:
+            out.append(f"first reads: left in plan order ({type(e).__name__}: {e})")
+        return planned
 
 
 class PlanDeferred(Exception):
@@ -2335,10 +2360,12 @@ class BandYield:
             got = json.loads(path.read_text())
             path.unlink()
         except (OSError, ValueError):
-            return
+            return 0
         self.noted(unit, got.get("puzzles", 0), got.get("filed", 0), got.get("whole"))
+        wrote = max(got.get("filed", 0) or 0, got.get("whole") or 0)
         if secs is not None:
-            CLASS_YIELD.note(unit, max(got.get("filed", 0) or 0, got.get("whole") or 0), secs)
+            CLASS_YIELD.note(unit, wrote, secs)
+        return wrote
 
     def dropped(self, pid):
         """Remove what the unit `pid` left (YieldTee.save) when its end is not taken as a yield (deferred,
@@ -4914,13 +4941,16 @@ class _Children:
                     EXITS["vlm"]: "deferred (spooled)" if rc == EXITS["vlm"] and spooled_end
                     else "deferred: VLM spool full" if rc == EXITS["vlm"] and full_end else "deferred (the VLM is down)"}.get(rc, f"failed (rc={rc})")
             if rc == 0 and unit["kind"] in ("scan", "read"):
-                BANDS.reaped(unit, pid, time.monotonic() - t0)
+                wrote = BANDS.reaped(unit, pid, time.monotonic() - t0)
+                FIRST_READS_TALLY.note(unit, wrote, plan_saved.identity())  # a first read that left no tally filed nothing
             elif unit["kind"] in ("scan", "read"):
                 BANDS.dropped(pid)
                 if (unit["kind"] == "read" and not media_retry
                         and rc not in (EXITS["deferred"], EXITS["lost"], EXITS["vlm"], EXITS["media"])):
                     # A failed or killed read spent its unit time and wrote nothing: its class pays for it.
                     CLASS_YIELD.note(unit, 0, time.monotonic() - t0)
+                    if rc not in (3, 4, 5, 7):  # not "busy", "held", "source down", "disk full": those say nothing of the page
+                        FIRST_READS_TALLY.note(unit, 0, plan_saved.identity())
             if unit["kind"] == "fetch":
                 self.fetch_ended(unit, rc)
             self.outcomes[what.split(" ")[0]] = self.outcomes.get(what.split(" ")[0], 0) + 1
@@ -4945,7 +4975,7 @@ class _Children:
                 if unit["kind"] in ("scan", "read"):
                     # Its exit code is not ours to read; its yield tally (if it left one) is, so units handed
                     # over at a reload (most long reads) count for their band, reason and class too.
-                    BANDS.reaped(unit, pid, time.monotonic() - t0)
+                    FIRST_READS_TALLY.note(unit, BANDS.reaped(unit, pid, time.monotonic() - t0), plan_saved.identity())
                 log(f"end {unit['kind']} {unit['rel']}: ended (taken over) in {time.monotonic() - t0:.0f}s")
 
     def limit_of(self, unit):

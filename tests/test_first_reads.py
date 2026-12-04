@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+# Does first_reads scout every big group early and order the rest by what its first reads filed?
+#
+#     python3 tests/test_first_reads.py
+#
+# Pure: units are dicts, the tally rows are lists. Each paper keeps its turns; unit kinds other than
+# never-read reads keep their places; a failure of an older code or past FAIL_HOURS no longer counts.
+import _path  # puts tools/ on sys.path
+import first_reads as F
+
+fails = []
+
+
+def check(name, ok, *detail):
+    if not ok:
+        fails.append(name)
+        print("FAIL", name, *detail)
+
+
+def page(paper, series, date, reason="never read", kind="read"):
+    return {"kind": kind, "paper": paper, "rel": f"{series}/{date}", "reason": reason, "date": date, "needs": [f"{series}/{date}"]}
+
+
+def days(series, year, n, paper):
+    return [page(paper, series, f"{year}-{1 + i // 28:02d}-{1 + i % 28:02d}") for i in range(n)]
+
+
+tele50 = days("GaleTelegraph1950UKEnglish", 1950, 90, "telegraph")
+tele60 = days("GaleTelegraph1960UKEnglish", 1960, 60, "telegraph")
+indy80 = days("GaleIndependent1988UKEnglish", 1988, 50, "galeindependent")
+fix = page("telegraph", "GaleTelegraph1951UKEnglish", "1951-01-01", reason="some fix reread")
+tele = tele50[:60] + tele60
+reads = []
+for i in range(len(tele)):  # paper turns: telegraph, indy, telegraph ...
+    reads.append(tele[i])
+    if i < len(indy80):
+        reads.append(indy80[i])
+reads.insert(3, fix)
+
+check("group_of", F.group_of("GaleTelegraph1950UKEnglish/1950-01-01") == "GaleTelegraph 1950s")
+
+NOW, CODE = 1_000_000.0, "c1"
+rows = [[NOW - 60, "GaleTelegraph 1950s", 0, CODE]] * 9 + [[NOW - 60, "GaleTelegraph 1960s", 1, CODE]] * 12
+counts = F.valid_counts(rows, NOW, CODE)
+check("valid_counts", counts == {"GaleTelegraph 1950s": [0, 9], "GaleTelegraph 1960s": [12, 12]}, counts)
+check("a failure of an older code is dropped, a filed one kept",
+      F.valid_counts(rows, NOW, "c2") == {"GaleTelegraph 1960s": [12, 12]})
+check("a failure past FAIL_HOURS is dropped", F.valid_counts([[NOW - 7 * 3600, "g", 0, CODE]], NOW, CODE) == {})
+check("a filed one past FAIL_HOURS stands", F.valid_counts([[NOW - 7 * 3600, "g", 1, CODE]], NOW, CODE) == {"g": [1, 1]})
+
+out, scouts, held = F.arrange(reads, counts)
+check("same units", sorted(map(id, out)) == sorted(map(id, reads)) and len(out) == len(reads))
+check("fix reread keeps its place", out.index(fix) == reads.index(fix))
+by = {}
+for u in scouts:
+    by.setdefault(F.group_of(u["rel"]), []).append(u)
+check("only the unmeasured group is scouted, 1950s has 9 outcomes: 4 more", len(by.get("GaleTelegraph 1950s", [])) == 4, by.keys())
+check("indy 1980s (no outcomes) gets a handful", len(by.get("GaleIndependent 1980s", [])) == 4)
+check("1960s (12 outcomes, 60 pages) gets 4 too", len(by.get("GaleTelegraph 1960s", [])) == 4)
+check("scouts spread over the dates", len({u["date"][:7] for u in by["GaleTelegraph 1950s"]}) >= 2,
+      [u["date"] for u in by["GaleTelegraph 1950s"]])
+lead = [u for u in out if F.is_first_read(u)][:len(scouts)]
+check("scouts lead the never-read reads", {id(u) for u in lead} == {id(u) for u in scouts})
+rest = [u for u in out if F.is_first_read(u)][len(scouts):]
+order = []
+for u in rest:
+    g = F.group_of(u["rel"])
+    if g not in order:
+        order.append(g)
+check("within telegraph the filing 1960s go before the failing 1950s",
+      [g for g in order if g.startswith("GaleTelegraph")] == ["GaleTelegraph 1960s", "GaleTelegraph 1950s"], order)
+check("held names the failing group", [h[0] for h in held] == ["GaleTelegraph 1950s"] and held[0][1:3] == (0, 9), held)
+check("papers keep their slots", [u["paper"] for u in out] == [u["paper"] for u in reads])
+check("exempt paper not moved", F.arrange(reads, counts, {"telegraph", "galeindependent"})[0] == reads)
+check("log line names both", "scouting" in F.log_line(out, scouts, held) and "0 of 9 filed, held behind others" in F.log_line(out, scouts, held),
+      F.log_line(out, scouts, held))
+
+done = {k: [20, 20] for k in ("GaleTelegraph 1950s", "GaleTelegraph 1960s", "GaleIndependent 1980s")}
+check("measured groups are not scouted", F.arrange(reads, done)[1] == [])
+
+need = {(u["paper"], r) for u in scouts for r in [u["rel"]]}
+scans = [{"kind": "scan", "paper": "telegraph", "rel": f"x/{i}"} for i in range(5)] + [{"kind": "scan", "paper": scouts[0]["paper"], "rel": scouts[0]["rel"]}]
+check("scouts' scans lead", F.scouts_scans(scans, scouts)[0]["rel"] == scouts[0]["rel"] and len(F.scouts_scans(scans, scouts)) == 6)
+
+print("first reads:", "all checks passed" if not fails else f"FAILED {fails}")
+raise SystemExit(1 if fails else 0)
