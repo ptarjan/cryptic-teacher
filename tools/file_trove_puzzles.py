@@ -1134,12 +1134,13 @@ def near_guesses(parsed):
     return out
 
 
-def rebuild_near(parsed, evidence, nodes=NEAR_NODES):
+def rebuild_near(parsed, evidence, nodes=NEAR_NODES, blank=()):
     """(grid, None) when, over the sides of `evidence` ({side: near_cost list}), exactly one grid that the clue list's numbers and
     counts allow disagrees least with the picture's cells and every other grid disagrees by NEAR_MARGIN cells more, else (None,
     why). The search (rg.reconstruct_near) is bounded by a cap on the disagreement, raised through NEAR_CAPS until a grid fits and
     then to the best's cost plus the margin, so every grid that could stand beside it is found; a search that ran out of budget
-    below that cap, or a clue list that lost more than MOST_LOST numbers, gives none."""
+    below that cap, or a clue list that lost more than MOST_LOST numbers, gives none. The lengths of the directions in `blank` are
+    left to the search, as rebuild's are."""
     guesses = near_guesses(parsed)
     if not guesses:
         return None, "numbers lost from the clue list"
@@ -1150,7 +1151,7 @@ def rebuild_near(parsed, evidence, nodes=NEAR_NODES):
         nonlocal left
         if left <= 0 or ((side, i) in ran and ran[side, i][0] >= cap):
             return
-        spec = clue_spec(guesses[i])
+        spec = [(n, d, None if d in blank else length) for n, d, length in clue_spec(guesses[i])]
         try:
             found, info = rg.reconstruct_near(spec, evidence[side], cap, cols=side, rows=side, limit=40, max_nodes=left)
         except ValueError:
@@ -1184,6 +1185,34 @@ def rebuild_near(parsed, evidence, nodes=NEAR_NODES):
     if len(ranked) > 1 and ranked[1][1] < ranked[0][1] + NEAR_UNIT * NEAR_MARGIN:
         return None, "several grids fit about equally near the picture"
     return list(ranked[0][0]), None
+
+
+def refused_picture(unread):
+    """Whether a grid picture's `unread` reason (trove_grid.read_grid's) names measured cells that are no crossword's."""
+    return str(unread or "").startswith(("the lights are not one connected patch", "the light at "))
+
+
+def rebuild_picture(parsed, patterns):
+    """(grid, None) or (None, why): the grid of rebuild_near over the picture `patterns` (equal square block patterns, rows of "#"
+    and ".") the page's own lattice measured, the one the clue list's numbers and counts allow that the picture disagrees with
+    least. A picture refused as no crossword's ("the lights are not one connected patch") has a few cells misread, say a
+    numeral's ink on a light; the clue list says which. Tried with the printed counts, and when the search over them finished
+    with no grid (a count misread besides) with one direction's counts left to it (UNSURE_STAGES, as rebuild_unsure), a grid
+    standing only when match() lays the page's clues on it."""
+    if not patterns or len({(len(p), len(p[0])) for p in patterns}) != 1 or len(patterns[0]) != len(patterns[0][0]):
+        return None, "no picture"
+    side = len(patterns[0])
+    evidence = {side: near_cost(patterns)}
+    why = "no grid"
+    for blank in ((),) + UNSURE_STAGES:
+        grid, why = rebuild_near(parsed, evidence, blank=blank)
+        if grid is not None:
+            if match(parsed, grid)[0] is not None:
+                return grid, None
+            return None, "the clues do not lie on the grid nearest the picture"
+        if why != "no grid the clue list allows lies near the picture":
+            return None, why
+    return None, why
 
 
 def counts_off(parsed, image):

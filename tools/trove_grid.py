@@ -267,13 +267,15 @@ def lattice(img, width=LATTICE_WIDTH):
     return False
 
 
-def read_grid(path, cuts=None, partial=None):
+def read_grid(path, cuts=None, partial=None, refused=None):
     """(rows, None) or (None, why): see the module docstring. `cuts`, a list, is given each other
     grid the lattice's scores split into (every gap between pair scores, as the widest is the one read; a grid
     the checks below pass, fewest blocks first, the read one left out), for a caller with a clue count to choose by.
     `partial`, a list, is given the cell pattern ("#" and ".", rows of strings) of a lattice whose white cells span a
     row or column short of a square (the grid_symmetry module completes it by the print's 180-degree symmetry); the
-    read is still refused as before."""
+    read is still refused as before. `refused`, a list, is given the grid (rows of "#" and ".", a full square) whose
+    cells were measured but which unchecked() turns away (a light with no neighbour, lights in separate patches): a
+    picture with a few cells misread, evidence for a caller that has the clue list (file_trove_puzzles.rebuild_near)."""
     got, why = white_cells(np.asarray(Image.open(path).convert("L"), dtype=np.uint8))
     if got is None:
         return None, why
@@ -419,9 +421,13 @@ def read_grid(path, cuts=None, partial=None):
         if short:
             return grid, None
         why = unchecked(grid)
+        if why and refused is not None and not refused and not main_done:
+            refused.append(grid)
         return (None, why) if why else (grid, None)
 
+    main_done = False
     got = finish((vals[i] + vals[i + 1]) / 2)
+    main_done = True
     if short:
         if got[0]:
             partial.append(got[0])

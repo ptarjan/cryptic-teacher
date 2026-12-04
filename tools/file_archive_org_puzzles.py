@@ -21814,6 +21814,13 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             if sg is not None:
                 g, why = sg, None
                 verdict["gridFromSolution"] = True
+        if g is None and not image and not backsolve and ftp.refused_picture(verdict.get("imageUnread")):
+            # PICTURE_NEAR: the lattice was measured but its cells are no crossword's (a light cut off, the lights in two
+            # patches): a few cells misread, so the picture is evidence, not discarded.
+            sg = picture_grid(parsed, gpath, solutions.get(n), paper_of(solutions[n]["dir"]).solution_above if solutions.get(n) else False)
+            if sg is not None:
+                g, why = sg, None
+                verdict["gridFromPicture"] = True
         if g is None and image and not backsolve:
             # No grid fits the clues, so the misreads are the clues': the
             # scan's grid stands, its unlaid lights blank for the clue
@@ -22057,9 +22064,10 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         verdict["solutionFrom"] = solution_source(sol)
         verdict["solution"] = info
         verdict["answers"] = trove_solution_ocr.fill(puzzle, answers)
-    if verdict.get("gridFromSolution") and not (answers and not info.get("refused")):
+    if sol and (verdict.get("gridFromSolution") or verdict.get("gridFromPicture")) and not (answers and not info.get("refused")):
         # SOLUTION_GRID: a pattern taken off the solution's picture stands only when that picture reads answers on it
-        # (their letters cross, their counts fit): otherwise it is no grid the evidence allows.
+        # (their letters cross, their counts fit): otherwise it is no grid the evidence allows. PICTURE_NEAR's grid, where the
+        # page has a solution, is held to the same.
         verdict["pending"] = "grid from the solution reads no answers"
         return verdict, None
     return verdict, puzzle
@@ -23112,6 +23120,35 @@ def solution_grid(sol, parsed, above=False):
     if not evidence:
         return None
     grid, _ = ftp.rebuild_near(parsed, evidence)
+    if grid is None or rg.conventions_broken(grid):
+        return None
+    laid, _ = ftp.match(parsed, grid)
+    if laid is None or len(rg.light_cells(grid)) - len(laid) > ftp.MOST_LOST:
+        return None
+    return grid
+
+
+def picture_grid(parsed, gpath, sol=None, above=False):
+    """The one grid the clue list allows that the page's own refused grid picture disagrees with least, or None (PICTURE_NEAR). The
+    lattice of `gpath` measured but its cells are no crossword's (trove_grid.unchecked): trove_grid.read_grid's `refused` cells,
+    with the printed solution's block pattern on the same side where it was read, are the evidence ftp.rebuild_picture searches
+    with. As solution_grid: the grid must keep reconstruct_grid's conventions and ftp.match must lay the kept clues on it, with
+    at most ftp.MOST_LOST lights clueless."""
+    refused = []
+    try:
+        trove_grid.read_grid(gpath, refused=refused)
+    except Exception:
+        return None
+    if not refused:
+        return None
+    side = len(refused[0])
+    patterns = [tuple(refused[0])]
+    if sol is not None and sol.get("box") is not None and paper_of(sol["dir"]).key != "galeindysunday":
+        try:
+            patterns += [p for p in solution_patterns(sol, above).get(side, ()) if len(p) == side]
+        except Exception:
+            pass
+    grid, _ = ftp.rebuild_picture(parsed, patterns)
     if grid is None or rg.conventions_broken(grid):
         return None
     laid, _ = ftp.match(parsed, grid)
