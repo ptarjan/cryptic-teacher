@@ -855,31 +855,40 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
-     "parts": [
+     "op": "deletion",
+     "indicators": [
       {
-       "words": "Evil",
-       "at": 0,
-       "gives": "SIN",
-       "note": "evil as a noun is sin"
+       "text": "said",
+       "at": 14,
+       "note": "said tells you the sentence is to be given as a certain speaker would put it"
       },
       {
-       "words": "evil",
-       "at": 8,
-       "gives": "BAD",
-       "note": "evil as an adjective is bad"
+       "text": "in pidgin English",
+       "at": 31,
+       "note": "pidgin is a simplified form of a language, which often leaves out the linking verb"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Evil is evil",
+       "at": 0,
+       "gives": "SINISBAD",
+       "note": "evil the noun is sin and evil the adjective is bad, with the verb between them"
+      },
+      {
+       "gives": "IS"
       }
      ]
     },
     "explanation": {
-     "surface": "A seaman, speaking pidgin, declares that wickedness is wicked.",
-     "walkthrough": "In pidgin English 'evil is evil' could be put as 'sin bad'; the sailor is the one of the Arabian Nights tales.",
-     "definitionFit": "Sinbad is the seafarer of the Arabian Nights stories."
+     "surface": "A seaman gives his blunt view of wickedness in broken English.",
+     "walkthrough": "'said' and 'in pidgin English' together drop IS, the verb, from the sentence.",
+     "definitionFit": "He is the voyager of the Arabian Nights, famous for seven adventures at sea."
     },
     "features": {
-     "answerInScene": false,
+     "answerInScene": true,
      "aptDefinition": false,
-     "joke": "absurd"
+     "misdirectedWord": "said"
     }
    }
   },
