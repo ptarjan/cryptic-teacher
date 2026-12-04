@@ -136,6 +136,17 @@ try:
     check("withheld beside other fields still withholds",
           "annotation" not in by_id(F.read_puzzle_file(path))[a])
 
+    # A bare null is "not done yet", not "no longer withheld": the record of a clue outside the
+    # run's task stands (times-8473: a bag run for 27-across filled 31 keys with null and the
+    # file lost its 14 withheld records).
+    A.apply(path, {**copy.deepcopy(full), a: None}, by="human")
+    e = by_id(F.read_puzzle_file(path))[a]
+    check("a bare null keeps the withheld record", "annotation" not in e
+          and e.get(F.WITHHELD, {}).get("why") == WHY)
+    # and a withheld clue is not asked for again by the shape queue.
+    check("a withheld clue is settled for a queued redo",
+          shape_queue.settled(e, "bareInitial: a leaf gives the first letter", F.read_puzzle_file(path)))
+
     # The clue mended (a re-read, a source_clue_wrong row): the record lapses.
     p = F.read_puzzle_file(path)
     by_id(p)[a]["clue"]["text"] += " mended"

@@ -73,7 +73,7 @@ from validate_shape_ops import puzzle_solutions, stamp_device_ops
 import wordplay
 from validate_annotations import committed_entries
 from fetch_puzzle import (WITHHELD, corrected_clue, read_puzzle_file, reconstructed_clue, resolve_puzzle,
-                          source_clue, write_puzzle_file)
+                          source_clue, withheld_stands, write_puzzle_file)
 
 yield_cpu.yield_autogroup()  # idempotent; the import already did it
 TOOLS = Path(__file__).resolve().parent
@@ -753,7 +753,10 @@ def apply(path, annotations, by=None, only=None, partial=False):
             if entry_id(entry) in withheld:
                 entry[WITHHELD] = {"why": withheld[entry_id(entry)],
                                    "clue": entry["clue"].get("text", "")}
-            else:
+            elif not withheld_stands(entry):
+                # A bare null is "not done yet": it keeps a record that still stands (same clue text),
+                # as it keeps a committed hint. times-8473: a bag run for one clue filled the other
+                # 31 keys with null and dropped the 14 withheld records among them.
                 entry.pop(WITHHELD, None)
         else:
             new = landed(ann, entry, puzzle["entries"], entry_id(entry), errors, puzzle, mended)

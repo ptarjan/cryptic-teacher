@@ -1037,6 +1037,10 @@ def settled(entry, reason, puzzle=None):
         # once the mender finds nothing left to cut from this clue (the text was cleaned since, by hand or
         # by a later mend). No detector runs on the tree for this reason, so it is judged on the text alone.
         return puzzle is not None and _run_on_clean(entry, puzzle)
+    if not ann and importlib.import_module("fetch_puzzle").withheld_stands(entry):
+        # A clue the run withheld has no hint to redo: the row names a tree that is gone, and a
+        # redo of it only re-asks what was already decided (times-8473 27a, SAMEL).
+        return True
     if ann and puzzle is not None:
         # A stored flag the style profile refuses (validate_annotations.FLAG_REFUSAL_REASON): stale once the
         # hint no longer holds the flag, or the profile (its preamble wording, its band) now allows it.
