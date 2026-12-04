@@ -35,9 +35,12 @@ for r in rows:
         # A band widened after the row was queued (Times 1949-1959, 12-04): the row is stale, and
         # shape_queue.settled must say so, or the redo list would buy it again.
         entry = next((e for e in puzzle["entries"] if _Q.clue_key(e) == r["id"].partition("#")[2]), None)
-        if entry is None or not _Q.settled(entry, r.get("reason"), puzzle):
+        # A clue with no hint now is still to be hinted, so its row stands whatever the profile says.
+        if entry is None or (entry.get("annotation") and not _Q.settled(entry, r.get("reason"), puzzle)):
             bad.append(r["id"])
-check(f"every 'wordplayOnly outside era' row ({len(rows)}) is a puzzle whose profile refuses the flag, or is settled", rows and not bad)
+# No rows at all is the redo finished, not a failure.
+check(f"every 'wordplayOnly outside era' row ({len(rows)}) is a puzzle whose profile refuses the flag, or is settled"
+      + (f": {bad}" if bad else ""), not bad)
 
 
 raise SystemExit(1 if fails else 0)
