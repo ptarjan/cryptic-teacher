@@ -15,8 +15,39 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-04",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
+  "printed": {
+   "1-across": "UNIFORM",
+   "1-down": "USURPER",
+   "2-down": "IMPROVISE",
+   "4-down": "MESMERISE",
+   "5-down": "DRAWS",
+   "7-down": "GRIMM",
+   "8-down": "REGNANT",
+   "9-across": "UNPEN",
+   "10-across": "STARTLING",
+   "11-across": "PRONENESS",
+   "12-across": "RUMBA",
+   "14-down": "SPRIGHTLY",
+   "15-across": "INTRANSIT",
+   "17-down": "STATIONER",
+   "18-across": "SPEARHEAD",
+   "18-down": "STAUNCH",
+   "20-down": "NONPLUS",
+   "23-across": "SITUATION",
+   "23-down": "SALAD",
+   "24-down": "AWASH",
+   "26-across": "ANNAL",
+   "27-across": "HONEYED",
+   "28-across": "EXHORTS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +61,30 @@
     "text": "All the same, this suits a lot of people",
     "enumeration": "7"
    },
-   "solution": "UNIFORM"
+   "solution": "UNIFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All the same",
+      "at": 0,
+      "meaning": "every one alike, with no variation, as in rows of identical houses"
+     },
+     {
+      "text": "this suits a lot of people",
+      "at": 14,
+      "meaning": "the standard outfit that clothes a whole group, such as soldiers or pupils"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Identical things show no variation, and soldiers or schoolchildren are all dressed in the one standard outfit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suits"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +98,49 @@
     "text": "Money-lender holding cash he's misappropriated",
     "enumeration": "7"
    },
-   "solution": "USURPER"
+   "solution": "USURPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's misappropriated",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 13,
+       "note": "holding means having something in one's grasp, so one part contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Money-lender",
+       "at": 0,
+       "gives": "USURER",
+       "note": "a usurer lends money at a very high rate of interest"
+      },
+      {
+       "words": "cash",
+       "at": 21,
+       "gives": "P",
+       "note": "P is the abbreviation for pence, British small change"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loan shark is keeping money that they have stolen.",
+     "walkthrough": "The cash seems to be what was misappropriated, but the definition does not say what was taken: typically it is a throne.",
+     "definitionFit": "Read 'he's' as 'he has': a person who has wrongly seized something, typically a throne."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cash"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +154,48 @@
     "text": "It would be better accepting one's to make do somehow",
     "enumeration": "9"
    },
-   "solution": "IMPROVISE"
+   "solution": "IMPROVISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make do somehow",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 19,
+       "note": "accepting means taking in, so one part takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "be better",
+       "at": 9,
+       "gives": "IMPROVE",
+       "note": "to improve is to get better"
+      },
+      {
+       "words": "one's",
+       "at": 29,
+       "gives": "IS",
+       "note": "I is the Roman numeral for one, and the 's is kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is wiser to accept that one has to get by.",
+     "definitionFit": "Without the proper materials or a plan, you get by with whatever is to hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "accepting"
+    }
+   }
   },
   {
    "number": 3,
@@ -71,6 +208,41 @@
    "clue": {
     "text": "A cat, some state in no uncertain terms!",
     "enumeration": "5"
+   },
+   "solution": "OUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 7,
+       "note": "some means only part of what is there, so a portion of the text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "state in no uncertain terms",
+       "at": 12,
+       "note": "the text to search, ignoring the gaps between words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people declare very firmly that the animal is a cat.",
+     "definitionFit": "Another name for the snow leopard, better known as a unit of weight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
    }
   },
   {
@@ -85,7 +257,66 @@
     "text": "Many seem upset over Increase for entrance",
     "enumeration": "9"
    },
-   "solution": "MESMERISE"
+   "solution": "MESMERISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entrance",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 16,
+       "note": "in a down answer, over means one part is written above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000, a large number"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 10,
+         "note": "upset means disturbed, so the letters are thrown into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seem",
+         "at": 5,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "Increase",
+       "at": 21,
+       "gives": "RISE",
+       "note": "a rise is an increase, for instance in pay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of people are apparently unhappy that admission costs more.",
+     "walkthrough": "'Entrance' looks like the noun for admission; it is the verb, stressed on its second syllable.",
+     "definitionFit": "Said with the stress on '-trance', the verb means to hold spellbound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "entrance"
+    }
+   }
   },
   {
    "number": 5,
@@ -98,6 +329,42 @@
    "clue": {
     "text": "Old lady given fare pledge",
     "enumeration": "7"
+   },
+   "solution": "DOWAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fare",
+       "at": 15,
+       "gives": "DO",
+       "note": "to fare is to do, as in 'how did you fare?'"
+      },
+      {
+       "words": "pledge",
+       "at": 20,
+       "gives": "WAGER",
+       "note": "a wager is a stake pledged on a result"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly woman is promised the money for her journey.",
+     "walkthrough": "'Fare' looks like the price of a bus ride, but it is the verb meaning to get on.",
+     "definitionFit": "A titled widow is the strict sense, but the word is used loosely of any dignified elderly woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fare"
+    }
    }
   },
   {
@@ -112,7 +379,29 @@
     "text": "Pulls out ties",
     "enumeration": "5"
    },
-   "solution": "DRAWS"
+   "solution": "DRAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pulls out",
+      "at": 0,
+      "meaning": "takes from a holder, as with a gun or a sword"
+     },
+     {
+      "text": "ties",
+      "at": 10,
+      "meaning": "games that finish level"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A gunslinger does this to a pistol, and matches that finish level share the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ties"
+    }
+   }
   },
   {
    "number": 6,
@@ -125,6 +414,11 @@
    "clue": {
     "text": "Barrier raised all round dreadful downpour",
     "enumeration": "9"
+   },
+   "solution": "WATERFALL",
+   "annotationWithheld": {
+    "why": "'Barrier raised all round dreadful downpour' (the scan prints the same words): WALL round an anagram of AFTER would fit, but no clue word supplies AFTER, so a word seems to be missing from the clue as printed",
+    "clue": "Barrier raised all round dreadful downpour"
    }
   },
   {
@@ -139,7 +433,43 @@
     "text": "A teller of stories distressing to hear",
     "enumeration": "5"
    },
-   "solution": "GRIMM"
+   "solution": "GRIMM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A teller of stories",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GRIMM",
+     "indicators": [
+      {
+       "text": "to hear",
+       "at": 32,
+       "note": "to hear points to the ear, so a word is taken as it sounds and not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "distressing",
+       "at": 20,
+       "gives": "GRIM",
+       "note": "grim means upsetting or bleak, as in grim news"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is upsetting to listen to a certain storyteller.",
+     "definitionFit": "Jacob and Wilhelm were the German brothers who published famous fairy tales."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "distressing"
+    }
+   }
   },
   {
    "number": 8,
@@ -153,7 +483,54 @@
     "text": "Ruling to infuriate retired preservationists",
     "enumeration": "7"
    },
-   "solution": "REGNANT"
+   "solution": "REGNANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retired",
+         "at": 20,
+         "note": "retired can mean withdrawn or gone back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "infuriate",
+         "at": 10,
+         "gives": "ANGER",
+         "note": "to anger is to infuriate"
+        }
+       ]
+      },
+      {
+       "words": "preservationists",
+       "at": 28,
+       "gives": "NT",
+       "note": "NT is the National Trust, the British charity that looks after historic houses and land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A court decision is going to enrage elderly conservation campaigners.",
+     "walkthrough": "'Retired' seems to describe the preservationists, but it acts on the word before it.",
+     "definitionFit": "The adjective is used of a monarch who reigns in their own right, as in 'queen ...'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ruling"
+    }
+   }
   },
   {
    "number": 9,
@@ -167,7 +544,49 @@
     "text": "A French writer gaining release from Imprisonment",
     "enumeration": "5"
    },
-   "solution": "UNPEN"
+   "solution": "UNPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "release from Imprisonment",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gaining",
+       "at": 16,
+       "note": "gaining means acquiring something extra, so one part has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A French",
+       "at": 0,
+       "gives": "UN",
+       "note": "un is the French word for 'a'"
+      },
+      {
+       "words": "writer",
+       "at": 9,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author from France is being let out of jail.",
+     "walkthrough": "'A French writer' looks like one person, perhaps Voltaire, but it splits after 'French'.",
+     "definitionFit": "To pen is to shut in an enclosure, so undoing that sets the captive free."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "writer"
+    }
+   }
   },
   {
    "number": 10,
@@ -181,7 +600,47 @@
     "text": "Offering small pastry with fish Is most surprising",
     "enumeration": "9"
    },
-   "solution": "STARTLING"
+   "solution": "STARTLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most surprising",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "small",
+       "at": 9,
+       "gives": "S",
+       "note": "S is the clothing-size abbreviation for small"
+      },
+      {
+       "words": "pastry",
+       "at": 15,
+       "gives": "TART",
+       "note": "a tart is a pastry case with a filling"
+      },
+      {
+       "words": "fish",
+       "at": 27,
+       "gives": "LING",
+       "note": "ling is a long-bodied sea fish related to cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone unexpectedly serves up a little pastry alongside some fish.",
+     "definitionFit": "'Most' here means 'very', and something very surprising makes you jump."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 11,
@@ -195,7 +654,60 @@
     "text": "Lying reporters admitting one point",
     "enumeration": "9"
    },
-   "solution": "PRONENESS"
+   "solution": "PRONENESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admitting",
+       "at": 16,
+       "note": "admitting means letting in, so one part takes other letters inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reporters",
+       "at": 6,
+       "gives": "PRESS",
+       "note": "the press is journalists as a body"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 26,
+         "gives": "ONE",
+         "note": "taken as written"
+        },
+        {
+         "words": "point",
+         "at": 30,
+         "gives": "N",
+         "note": "N is north, a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dishonest journalists concede a single point in an argument.",
+     "walkthrough": "'Lying' suggests telling untruths, but here it is about posture, and it is a noun.",
+     "definitionFit": "The noun for being stretched out flat, usually face down, rather than for telling untruths."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lying"
+    }
+   }
   },
   {
    "number": 12,
@@ -209,7 +721,42 @@
     "text": "Dance that's unconventional to a degree!",
     "enumeration": "5"
    },
-   "solution": "RUMBA"
+   "solution": "RUMBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unconventional",
+       "at": 13,
+       "gives": "RUM",
+       "note": "rum is an old-fashioned British word for odd"
+      },
+      {
+       "words": "a degree",
+       "at": 31,
+       "gives": "BA",
+       "note": "a BA is a Bachelor of Arts degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some dancing is slightly out of the ordinary.",
+     "walkthrough": "'To a degree' reads as 'somewhat', but the degree is a university one.",
+     "definitionFit": "A rhythmic ballroom style that came from Cuba."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
+   }
   },
   {
    "number": 13,
@@ -222,6 +769,29 @@
    "clue": {
     "text": "Upbraids some fence",
     "enumeration": "5"
+   },
+   "solution": "RAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upbraids",
+      "at": 0,
+      "meaning": "scolds or complains bitterly, usually followed by 'at' or 'against'"
+     },
+     {
+      "text": "some fence",
+      "at": 9,
+      "meaning": "the horizontal bars that make up part of a fence"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who scolds bitterly does this against a target, and the horizontal bars of a barrier share the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fence"
+    }
    }
   },
   {
@@ -236,7 +806,59 @@
     "text": "Active Tories and the Left taken in by an agent",
     "enumeration": "9"
    },
-   "solution": "SPRIGHTLY"
+   "solution": "SPRIGHTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Active",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 27,
+       "note": "taken in by means received inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an agent",
+       "at": 39,
+       "gives": "SPY",
+       "note": "a spy is a secret agent"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Tories",
+         "at": 7,
+         "gives": "RIGHT",
+         "note": "the Tories, Britain's Conservatives, are the political right"
+        },
+        {
+         "words": "Left",
+         "at": 22,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campaigning politicians of both sides are fooled by a spy.",
+     "walkthrough": "'Taken in' suggests being deceived, but here it is literal.",
+     "definitionFit": "Full of energy and nimble, often said of a lively older person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 15,
@@ -256,7 +878,42 @@
      }
     ]
    },
-   "solution": "INTRANSIT"
+   "solution": "INTRANSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moving",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrecked",
+       "at": 4,
+       "note": "something wrecked is broken up, so the letters end up in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "train isn't",
+       "at": 12,
+       "note": "the letters to be rearranged, ignoring the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After a crash on the railway, the engine and carriages are stuck.",
+     "walkthrough": "The surface says the train 'isn't moving', but 'isn't' belongs to the wordplay, leaving 'moving' alone to define.",
+     "definitionFit": "Goods being carried from one place to another are on their way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "isn't"
+    }
+   }
   },
   {
    "number": 16,
@@ -275,6 +932,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TIDETABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A chart showing the current changes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A chart showing the current changes",
+       "at": 0,
+       "note": "'current' is not 'present-day' but moving water, and the chart lists when the sea turns"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Current' looks like an adjective meaning 'up to date', but it is a noun about the sea.",
+     "definitionFit": "Sailors consult it for the times of high and low water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
    }
   },
   {
@@ -286,10 +972,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Place Her Majesty's given a on tradesman",
+    "text": "Place Her Majesty's given a tradesman",
     "enumeration": "9"
    },
-   "solution": "STATIONER"
+   "solution": "STATIONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tradesman",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Place",
+       "at": 0,
+       "gives": "STATION",
+       "note": "a station is a place or post where someone is put"
+      },
+      {
+       "words": "Her Majesty",
+       "at": 6,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the Queen when this clue was printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Queen has granted a position to a shopkeeper.",
+     "definitionFit": "A shopkeeper who sells paper, pens and envelopes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Place"
+    }
+   }
   },
   {
    "number": 18,
@@ -303,7 +1023,35 @@
     "text": "Front men with belligerent intentions",
     "enumeration": "9"
    },
-   "solution": "SPEARHEAD"
+   "solution": "SPEARHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Front men with belligerent intentions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Front men with belligerent intentions",
+       "at": 0,
+       "note": "not the singers of aggressive bands but the troops who go first in an attack"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'front man' is usually a band's singer or a public face; here the men are at the battle front.",
+     "definitionFit": "The leading troops of an attack are named after the pointed tip of a weapon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Front"
+    }
+   }
   },
   {
    "number": 18,
@@ -317,7 +1065,29 @@
     "text": "Reliable way to stop bleeding",
     "enumeration": "7"
    },
-   "solution": "STAUNCH"
+   "solution": "STAUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reliable",
+      "at": 0,
+      "meaning": "firm and loyal, as of a supporter"
+     },
+     {
+      "text": "way to stop bleeding",
+      "at": 9,
+      "meaning": "to stem the flow of blood from a wound"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A loyal supporter is described this way, and as a verb it means to stem the flow from a wound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Reliable"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,6 +1100,48 @@
    "clue": {
     "text": "Con but depend on outside right",
     "enumeration": "5"
+   },
+   "solution": "LEARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Con",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 18,
+       "note": "outside means one part stands around another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "depend",
+       "at": 8,
+       "gives": "LEAN",
+       "note": "to lean on someone is to depend on them"
+      },
+      {
+       "words": "right",
+       "at": 26,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team tricks its winger yet still relies on them.",
+     "walkthrough": "'Outside right' is an old name for a football winger, but the two words do separate jobs here.",
+     "definitionFit": "'Con' is an old verb meaning to study or commit to memory, nothing to do with swindling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Con"
+    }
    }
   },
   {
@@ -341,10 +1153,39 @@
    },
    "length": 7,
    "clue": {
-    "text": "Puzzle one needs nothing more!",
+    "text": "Puzzle — one needs nothing more!",
     "enumeration": "7"
    },
-   "solution": "NONPLUS"
+   "solution": "NONPLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puzzle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NON PLUS",
+     "parts": [
+      {
+       "words": "one needs nothing more",
+       "at": 9,
+       "note": "in Latin, the words for 'not' and 'more' together say that nothing further is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is content with a crossword and wants no other entertainment.",
+     "walkthrough": "'Puzzle' looks like a noun, a game to enjoy, but it is a verb.",
+     "definitionFit": "As a verb, to perplex someone so much that they do not know what to say or do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Puzzle"
+    }
+   }
   },
   {
    "number": 21,
@@ -357,6 +1198,46 @@
    "clue": {
     "text": "A Scotsman, note, is in the middle",
     "enumeration": "5"
+   },
+   "solution": "AMONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the middle",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "Scotsman",
+       "at": 2,
+       "gives": "MON",
+       "note": "mon is a Scots form of 'man'"
+      },
+      {
+       "words": "note",
+       "at": 12,
+       "gives": "G",
+       "note": "G is a note in the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Observe that a man from Scotland is standing at the centre.",
+     "walkthrough": "'Note' looks like an instruction to pay attention, but it is a musical one.",
+     "definitionFit": "A person in the middle of a crowd is surrounded by it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -370,6 +1251,29 @@
    "clue": {
     "text": "Means to get a musical instrument",
     "enumeration": "5"
+   },
+   "solution": "ORGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means",
+      "at": 0,
+      "meaning": "a medium or agency through which something is done, as a newspaper is for a party's views"
+     },
+     {
+      "text": "musical instrument",
+      "at": 15,
+      "meaning": "the keyboard with pipes found in many churches"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A body or medium through which something is done shares its name with the church keyboard with pipes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Means"
+    }
    }
   },
   {
@@ -384,7 +1288,42 @@
     "text": "It could be made up into a suit, though that might be a Job",
     "enumeration": "9"
    },
-   "solution": "SITUATION"
+   "solution": "SITUATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Job",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made up",
+       "at": 12,
+       "note": "made up means put together, so the letters are assembled in a new way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "into a suit",
+       "at": 20,
+       "note": "the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some cloth could be tailored into an outfit, though it would be hard work.",
+     "walkthrough": "'Into' looks like a joining word, but it is part of the letters that are made up afresh.",
+     "definitionFit": "A post of employment, as in the 'vacant' column of a newspaper's small ads."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 23,
@@ -398,7 +1337,57 @@
     "text": "Far from happy about a trainee being served cold food",
     "enumeration": "5"
    },
-   "solution": "SALAD"
+   "solution": "SALAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cold food",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Far from happy",
+       "at": 0,
+       "gives": "SAD",
+       "note": "sad is the opposite of happy"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 21
+        },
+        {
+         "words": "trainee",
+         "at": 23,
+         "gives": "L",
+         "note": "L is for learner, from the L-plates on a British learner driver's car"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is upset that an apprentice has been given an unheated meal.",
+     "definitionFit": "A dish of raw leaves and vegetables, not cooked or heated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 24,
@@ -412,7 +1401,51 @@
     "text": "\"Swamped\", a Shaw play",
     "enumeration": "5"
    },
-   "solution": "AWASH"
+   "solution": "AWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swamped",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "play",
+         "at": 18,
+         "note": "play can mean free movement, so the letters move about into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Shaw",
+         "at": 13,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "'Swamped' sounds like the title of a drama by George Bernard Shaw.",
+     "walkthrough": "'Play' looks like a work for the theatre, but it signals an anagram.",
+     "definitionFit": "A ship's deck covered by the sea is flooded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 25,
@@ -425,6 +1458,52 @@
    "clue": {
     "text": "Unusual thing, wallop, to find in such a place of entertainment",
     "enumeration": "9"
+   },
+   "solution": "NIGHTCLUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place of entertainment",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Unusual",
+         "at": 0,
+         "note": "unusual means out of the ordinary, so the letters are not in their normal order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thing",
+         "at": 8,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "wallop",
+       "at": 15,
+       "gives": "CLUB",
+       "note": "to club someone is to hit them hard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A violent blow is a strange thing to come across on an evening out.",
+     "definitionFit": "A late-opening venue for drinking and dancing is one example."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "wallop"
+    }
    }
   },
   {
@@ -439,7 +1518,49 @@
     "text": "Before fifty a woman can make the entry of the year",
     "enumeration": "5"
    },
-   "solution": "ANNAL"
+   "solution": "ANNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entry of the year",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Before",
+       "at": 0,
+       "note": "before means one part comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a woman",
+       "at": 13,
+       "gives": "ANNA",
+       "note": "Anna is a woman's name"
+      },
+      {
+       "words": "fifty",
+       "at": 7,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman in her forties can still produce a prize-winning competition entry.",
+     "walkthrough": "'Fifty' looks like the woman's age, but it is a Roman numeral.",
+     "definitionFit": "Chronicles are kept year by year, and this rare singular is the record of just one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "fifty"
+    }
+   }
   },
   {
    "number": 27,
@@ -453,7 +1574,49 @@
     "text": "Got quite sharp about the old-fashioned sweet",
     "enumeration": "7"
    },
-   "solution": "HONEYED"
+   "solution": "HONEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sweet",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Got quite sharp",
+       "at": 0,
+       "gives": "HONED",
+       "note": "honed means sharpened to a fine edge"
+      },
+      {
+       "words": "the old-fashioned",
+       "at": 22,
+       "gives": "YE",
+       "note": "ye is the mock-antique spelling of 'the', as in 'Ye Olde Tea Shoppe'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone became rather irritable over a traditional piece of confectionery.",
+     "walkthrough": "'Old-fashioned' seems to describe the sweet, but it goes with 'the'.",
+     "definitionFit": "Sugary or flattering, like words or tones that sound as if bees had made them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sharp"
+    }
+   }
   },
   {
    "number": 28,
@@ -464,10 +1627,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Urges others perhaps' to retain an unknown quantity",
+    "text": "Urges others perhaps to retain an unknown quantity",
     "enumeration": "7"
    },
-   "solution": "EXHORTS"
+   "solution": "EXHORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Urges",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to retain",
+       "at": 21,
+       "note": "to retain is to keep hold of something, so one part keeps another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 13,
+         "note": "perhaps suggests another possibility, so the letters may be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "others",
+         "at": 6,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "an unknown quantity",
+       "at": 31,
+       "gives": "X",
+       "note": "X stands for an unknown quantity in algebra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone encourages other people to hold on to an unspecified amount.",
+     "definitionFit": "Both verbs describe strongly encouraging someone to act."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "others"
+    }
+   }
   }
  ]
 }
