@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+# The index, difficulty and card rows are keyed on the digest of each puzzle's view, not on the code
+# that makes the view (tools/view_digest.py, row_cache.VIEWED): does a hint-code edit remake exactly the
+# rows whose view it changed?
+#
+#     python3 tests/test_view_digest.py
+#
+# A scratch corpus of three files, a stand-in view (read_puzzle_view) and stand-in code keys: an edit to
+# the view's code that changes no view remakes no row, one that changes one puzzle's view remakes that
+# puzzle's row alone, an edit to the row function remakes every row. Then the real maps: view_puzzle's
+# code (the hint evaluator) is out of their keys, other code they reach is not, and a digest is the same
+# in processes of different hash seeds.
+import atexit
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+os.environ["CT_JOBS"] = "1"
+os.chdir(Path(__file__).resolve().parent.parent)
+import _path  # puts tools/ on sys.path
+import code_reach
+import fetch_puzzle
+import puzzle_paths
+import row_cache
+import view_digest
+
+fails = []
+
+
+def check(what, got, want):
+    if got != want:
+        fails.append(f"{what}: got {got!r}, want {want!r}")
+
+
+tmp = Path(tempfile.mkdtemp())
+atexit.register(shutil.rmtree, tmp, True)
+puzzle_paths.PUZZLE_DIR = tmp / "puzzles"
+row_cache.STORE = tmp / "rows.sqlite"
+row_cache.KEEP_NEWEST = False
+files = []
+for name in ("a-1", "b-2", "c-3"):
+    f = puzzle_paths.PUZZLE_DIR / "2020" / "01" / f"{name}.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"id": name}))
+    files.append(f)
+
+# What the view says of each puzzle, and the code keys of the row function and of the view's code.
+VIEW = {"a-1": {"id": "a-1", "hint": "x"}, "b-2": {"id": "b-2", "hint": "y"}, "c-3": {"id": "c-3", "hint": "z"}}
+CODE = {"row_cache": "row v1", "view_digest": "view v1"}
+viewed, made = [], []
+real_key, real_view = code_reach.key, fetch_puzzle.read_puzzle_view
+code_reach.key = lambda module, *a, **k: CODE[module if isinstance(module, str) else module.__name__]
+fetch_puzzle.read_puzzle_view = lambda path: viewed.append(path.stem) or dict(reversed(list(VIEW[path.stem].items())))
+row_cache.VIEWED = row_cache.VIEWED | {("row_cache", "parse")}
+
+
+def parse(path):
+    made.append(path.stem)
+    return {"id": path.stem, "hint": fetch_puzzle.read_puzzle_view(path)["hint"]}
+
+
+def run():
+    made.clear()
+    viewed.clear()
+    rows = row_cache.cached_map("row_cache", parse, files)
+    return [r["hint"] for r in rows], sorted(made)
+
+
+check("a cold map makes every row", run(), (["x", "y", "z"], ["a-1", "b-2", "c-3"]))
+check("a warm map makes none", run(), (["x", "y", "z"], []))
+
+CODE["view_digest"] = "view v2"
+check("an edit to the view's code that changes no view remakes no row", run(), (["x", "y", "z"], []))
+check("(every view was made again, once, for its digest)", sorted(viewed), ["a-1", "b-2", "c-3"])
+
+CODE["view_digest"] = "view v3"
+VIEW["b-2"] = {"id": "b-2", "hint": "changed"}
+check("an edit that changes one puzzle's view remakes that puzzle's row alone", run(),
+      (["x", "changed", "z"], ["b-2"]))
+check("and a map after it makes none", run(), (["x", "changed", "z"], []))
+
+CODE["row_cache"] = "row v2"
+check("an edit to the row function remakes every row", run(), (["x", "changed", "z"], ["a-1", "b-2", "c-3"]))
+
+# A digest does not depend on the order a view's keys were made in.
+a = view_digest.digest_of({"x": [1, {"b": 1, "a": 2}], "y": "é"})
+check("a digest ignores key order", view_digest.digest_of({"y": "é", "x": [1, {"a": 2, "b": 1}]}), a)
+check("but not a value", view_digest.digest_of({"y": "é", "x": [1, {"a": 2, "b": 2}]}) != a, True)
+
+code_reach.key, fetch_puzzle.read_puzzle_view = real_key, real_view
+
+# The real maps: the view's code is out of their keys. wordplay.py is reached only through view_puzzle, so
+# none of it may be in a row's key, nor any annotation definition view_puzzle alone reaches.
+for module, fn in sorted(row_cache.VIEWED):
+    roots = {fn}
+    opaque = row_cache.opaque_for(module, roots)
+    check(f"{module}.{fn}: view_puzzle is opaque", "annotation.view_puzzle" in opaque, True)
+    reach = code_reach.reach(module, roots, opaque=opaque)
+    check(f"{module}.{fn}: no wordplay definition in the key", sorted(n for m, n in reach if m == "wordplay"), [])
+    check(f"{module}.{fn}: annotation.view is not in the key", ("annotation", "view") in reach, False)
+    full = code_reach.reach(module, roots, opaque=code_reach.TRANSPORT)
+    check(f"{module}.{fn}: reached through view_puzzle it would be", ("wordplay", "evaluate") in full, True)
+
+# The digest of a real puzzle is the same in processes of different hash seeds (sets, dicts of sets).
+real = sorted(Path("puzzles").resolve().glob("*/*/*-[0-9]*.json"))
+sample = real[::max(1, len(real) // 40)]
+if sample:
+    script = ("import sys, json; sys.path.insert(0, 'tools'); import view_digest, fetch_puzzle; "
+              "print(json.dumps([view_digest.digest_row(__import__('pathlib').Path(p)) for p in sys.argv[1:]]))")
+    got = []
+    for seed in ("1", "2"):
+        out = subprocess.run([sys.executable, "-c", script, *map(str, sample)], capture_output=True, text=True,
+                             env={**os.environ, "PYTHONHASHSEED": seed})
+        got.append(out.stdout if out.returncode == 0 else out.stderr[-500:])
+    check("digests of real puzzles under two hash seeds", got[0] == got[1], True)
+    check("(and are digests)", len(json.loads(got[0])), len(sample))
+
+for f in fails:
+    print("FAIL", f)
+print("ok" if not fails else f"{len(fails)} failed")
+sys.exit(1 if fails else 0)

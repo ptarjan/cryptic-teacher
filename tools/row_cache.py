@@ -292,10 +292,27 @@ STYLE = {("fetch_puzzle", "index_row"), ("difficulty", "difficulty_row"), ("diff
          ("og_list", "card_row")}
 
 
+#: Maps whose rows read each puzzle through annotation.view_puzzle (read_puzzle_view) and nothing
+#: else of the hint code: view_puzzle's code (the evaluator, ~100 wordplay and 60 annotation
+#: definitions) is left out of their key, and each row carries the digest of its puzzle's view in
+#: its deps (view_digest.py), so an edit to a hint rule remakes the rows of the puzzles whose view
+#: it changed. A map joins only if view_puzzle's output is all it takes from that code: the others
+#: reached by name (annotation.display_answer, ...) stay in the key.
+VIEWED = {("fetch_puzzle", "index_row"), ("difficulty", "difficulty_row"), ("difficulty", "check_row"),
+          ("og_list", "card_row")}
+VIEW_OPAQUE = ("annotation.view_puzzle",)
+
+
+def is_viewed(name, roots):
+    return any(module == name and fn in roots for module, fn in VIEWED)
+
+
 def opaque_for(name, roots):
     """The `opaque` definitions of a map over `roots` in module `name`: the transport
-    modules, the VERDICTS its rows carry in their deps, and the style bands (STYLE)."""
+    modules, the VERDICTS its rows carry in their deps, the style bands (STYLE) and
+    the view (VIEWED)."""
     return (*code_reach.TRANSPORT,
+            *(VIEW_OPAQUE if is_viewed(name, roots) else ()),
             *(v for (module, fn), vs in sorted(VERDICTS.items()) if module == name and fn in roots for v in vs),
             *(("style_profile.bands",) if any(module == name and fn in roots for module, fn in STYLE) else ()))
 
@@ -460,6 +477,9 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
         conn = _open()
         code = code_for(name, fn.__name__, roots, salt)
         marks.append(("code key", time.monotonic()))
+        if listed is None and is_viewed(name, {fn.__name__, *roots}):
+            import puzzle_integrity  # read once, for the rows and for the view digests
+            listed = puzzle_integrity.listing()
         blobs = _blobs(paths, listed)
         keys = {p: _key(code, p, b) for p, b in blobs.items()}
         marks.append(("blobs", time.monotonic()))
@@ -472,6 +492,12 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
         rows = parallel.pmap(fn, paths)
         return iter(rows) if lazy else rows
     deps = deps or (lambda path, row: None)
+    if is_viewed(name, {fn.__name__, *roots}):
+        import view_digest  # lazy: it imports fetch_puzzle, which imports this
+        views = view_digest.digests(paths, listed)
+
+        def deps(path, row, own=deps):
+            return own(path, row), views[path]
     out, miss = {}, []
     for p in paths:
         hit = stored.get(keys[p])

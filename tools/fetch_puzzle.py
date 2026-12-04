@@ -3690,7 +3690,10 @@ def _rows_code():
     of the shape verdict that key leaves to each listed puzzle's deps (row_cache.VERDICTS). A
     deployed index is taken whole, so it must be the same on both."""
     import row_cache
-    return row_cache.code_for("fetch_puzzle", "index_row", {"index_row_deps"}) + "+" + row_cache.verdict_code()
+    # index_row's key leaves the view's code out (row_cache.VIEWED; each row's deps hold the view's
+    # digest instead): a deployed index made by other view code has other views in its rows.
+    return (row_cache.code_for("fetch_puzzle", "index_row", {"index_row_deps"}) + "+" + row_cache.verdict_code()
+            + "+" + row_cache.code_for("view_digest", "digest_row"))
 
 
 def _git(*args):
