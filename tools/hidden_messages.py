@@ -57,6 +57,31 @@ def base_letters(ann, entry):
     return letters(ann.get("answer") or (entry or {}).get("solution"))
 
 
+def swapped_base(ann, entry):
+    """The answer's letters before the tree's outermost substitution swaps one in, as a Counter, or None
+    when the tree does not end in a one-letter swap the answer shows. The blocks hold the word the clue
+    builds before the swap (genius-211's JUNCTURE, its J made P in PUNCTURE), so a surplus read off them
+    is measured against that word, not the answer."""
+    tree = ann.get("wordplay")
+    if not isinstance(tree, dict) or tree.get("op") != "substitution" or tree.get("unchecked"):
+        return None
+    import wordplay
+    parts = wordplay.parts_of(tree)
+    if len(parts) != 3:
+        return None
+    try:
+        old, new = wordplay.values(parts[1]), wordplay.values(parts[2])
+    except (wordplay.WordplayError, wordplay._NeedTarget):
+        return None
+    if len(old) != 1 or len(new) != 1:
+        return None
+    (old,), (new,) = old, new
+    base = base_letters(ann, entry)
+    if len(old) != 1 or len(new) != 1 or old == new or new not in base:
+        return None
+    return collections.Counter(base.replace(new, old, 1))
+
+
 def letter_problems(ann, entry):
     """What is wrong with this annotation's `hiddenLetter`, as sentences."""
     hl = ann.get("hiddenLetter")
@@ -82,7 +107,9 @@ def letter_problems(ann, entry):
         blocks = collections.Counter(letters("".join(
             b.get("gives") or "" for b in ann.get("blocks") or [])))
         base = collections.Counter(base_letters(ann, entry))
-        if blocks - base != collections.Counter(letter) or base - blocks:
+        swapped = swapped_base(ann, entry)
+        if not any(b is not None and blocks - b == collections.Counter(letter) and not b - blocks
+                   for b in (base, swapped)):
             out.append(f"hiddenLetter extra {letter}: the blocks give "
                        f"{''.join(sorted(blocks.elements()))} and the answer is "
                        f"{base_letters(ann, entry)}, so the surplus is not exactly {letter}")

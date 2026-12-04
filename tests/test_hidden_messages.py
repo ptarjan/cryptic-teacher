@@ -109,6 +109,22 @@ om = copy.deepcopy(whole); om["annotation"]["hiddenLetter"]["kind"] = "omitted"
 check("only an extra element may be several letters", True, hm.letter_problems(seen(om), om))
 check("whole-name element read by a message", False, problems(puzzle(
     [whole], [{"text": "ETA", "kind": "extra", "order": "clues"}], preamble="Each clue has a surplus element. In order, these spell a word.")))
+# genius-211 17d PUNCTURE: the surplus NU is in the clue word (moNUment), the blocks give JUNCTURE (the
+# word before its J becomes P), so the surplus is read against that word, not the answer.
+punct = entry(8, "down", "Flat monument gets a new character on top", "PUNCTURE",
+              {"op": "substitution", "parts": [
+                  {"op": "deletion", "parts": [{"words": "monument", "gives": "JUNCTURENU"}, {"gives": "NU"}]},
+                  {"gives": "J"}, {"gives": "P"}]},
+              {"kind": "extra", "letter": "NU"})
+check("surplus element beside a one-letter swap", False, hm.letter_problems(seen(punct), punct))
+wrong_el = copy.deepcopy(punct); wrong_el["annotation"]["hiddenLetter"]["letter"] = "XI"
+check("a surplus the blocks do not hold stays refused", True, hm.letter_problems(seen(wrong_el), wrong_el))
+no_swap = copy.deepcopy(punct)
+del no_swap["annotation"]["wordplay"]["parts"][1:]
+no_swap["annotation"]["wordplay"]["op"] = "deletion"
+no_swap["annotation"]["wordplay"]["parts"] = punct["annotation"]["wordplay"]["parts"][0]["parts"]
+check("with no swap the same blocks are not the answer's letters plus NU", True,
+      hm.letter_problems({**seen(punct), "wordplay": no_swap["annotation"]["wordplay"]}, punct))
 # Letters Latent (genius-263): a letter dropped wherever it occurs is supplied
 # once per occurrence, each in its own leaf with no clue words.
 latent = entry(5, "across", "Gamma ian scholar", "GRAMMARIAN",
