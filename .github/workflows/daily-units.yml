@@ -215,6 +215,11 @@ jobs:
             fi
             [ -e /tmp/azed-more ] && [ "$rc" = 0 ] && [ $((SECONDS - start)) -lt 2700 ] || break
           done
+      # audit-grants: by name only (never in the default list or the schedule). Read only: it prints.
+      - name: audit-grants
+        if: contains(steps.due.outputs.units, ' audit-grants ')
+        shell: bash
+        run: python3 tools/audit_empty_grants.py
       - name: Push, rebasing when master moved
         if: always()
         shell: bash
