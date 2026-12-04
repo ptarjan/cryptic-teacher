@@ -37985,7 +37985,7 @@ def reread_clean(text, enum, cells, others, printed=()):
 
 
 def glued_run(was, now, others):
-    """Whether the held clue `was` holds a run of words the reread `now` lacks (a deletion in the word diff, or a replace
+    """0, or the strength (2 strong, 1 weak: see `strength`) of the run when the held clue `was` holds a run of words the reread `now` lacks (a deletion in the word diff, or a replace
     whose held side is longer) whose letters, spaces removed, are part of another clue's letters in `others` ({light: text}):
     the words of a neighbouring column's line, a cut word's half ("in this establish" in "in this establishment") included.
     A run that two neighbouring lines made ("bun taken in by them": the "bun" of one clue, the "taken in by them" of the
@@ -37994,9 +37994,12 @@ def glued_run(was, now, others):
     import difflib
     toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")]
     letters = lambda ws: "".join(re.sub(r"[\W_]+", "", w) for w in ws)
-    pool = [letters(toks(t)) for t in others.values()]
+    toked = [toks(t) for t in others.values()]
+    pool = [letters(ws) for ws in toked]
     plain = lambda w: not (DANGLING_END.match(w) or _REFERS.search(w))
     old, new = toks(was), toks(now)
+    # 2 for a run of two words or more that the reread replaces with words of its own, 1 for any other, which a clue may share with another by chance.
+    strength = lambda ws, end: 2 if len(ws) > 1 else 1
     for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
         if op == "delete" or op == "replace" and i1 - i0 > j1 - j0:
             ws = old[i0:i1]
@@ -38005,12 +38008,22 @@ def glued_run(was, now, others):
                 continue  # the same letters spaced another way ("two words", "twowords"): no run is gone
             # Function words alone ("in", "the", "of") sit in every clue's letters: the run holds a word that is not one.
             if run and any(plain(w) for w in ws) and any(run in p for p in pool):
-                return True
+                return 1
             if len(ws) > 2 and covered_by_pieces(ws, pool, letters, plain):
-                return True
+                return 1
             if op == "replace" and inside_replaced(ws, new[j0:j1], pool, letters, plain):
-                return True
-    return False
+                return 1
+        elif op == "replace" and any(plain(w) for w in old[i0:i1]) and any(token_run(old[i0:i1], t) for t in toked):
+            # The reread has as many words or more where the held clue has a neighbour's own words, whole ("one better than the
+            # talking" for "one" of 27 across, "for one version" for "version", 26 across's last word): the held words are
+            # another clue's, not a misreading of this one's.
+            return strength(old[i0:i1], i1)
+    return 0
+
+
+def token_run(ws, tokens):
+    """Whether the words `ws` stand together, in order and whole, in the list `tokens`."""
+    return any(tokens[k:k + len(ws)] == ws for k in range(len(tokens) - len(ws) + 1))
 
 
 def inside_replaced(ws, came, pool, letters, plain):
@@ -38051,7 +38064,7 @@ def content_words(text):
             if ocr_clues.is_word(m.group().lower()) and not DANGLING_END.match(m.group().lower()) and not _REFERS.search(m.group())}
 
 
-def joined_replaced(old, now, by_run=None):
+def joined_replaced(old, now, by_run=None, strong=None):
     """[lights] of the held file `old` whose clue the reread's `now` ({light: clue}) replaces because the held text came from
     a read that joined print columns' rows (JOINED_HELD): the reread clue passes reread_clean, shares a content word with the
     held one, and either the held clue holds a run of words the reread lacks that another clue's letters hold (glued_run: the
@@ -38060,7 +38073,7 @@ def joined_replaced(old, now, by_run=None):
     Otherwise the held text stays. Not a clue with an annotation (written against the held words), nor one a
     source_clue_wrong / setter_error row names (a correction made against them). A reread clue equal to another light's goes to
     the light whose held text it shares most words with; the other stays held. `by_run`, a set, takes the lights replaced for
-    a glued run."""
+    a glued run, `strong` the lights of them whose run is glued_run's 2."""
     from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
     rows = set(SOURCE_CLUE_WRONG) | set(load_source_table("setter_error"))
     entries = {entry_id(e): e for e in old.get("entries") or ()}
@@ -38092,6 +38105,8 @@ def joined_replaced(old, now, by_run=None):
             out[lid] = c
             if run and by_run is not None:
                 by_run.add(lid)
+                if run > 1 and strong is not None:
+                    strong.add(lid)
     return set(out)
 
 
@@ -38102,16 +38117,16 @@ def glue_mended(old, puzzle):
     held = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in old.get("entries") or ()}
     now = {entry_id(e): e["clue"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
     tails = count_tail_lights(old, now)
-    by_run = set()
-    joined = joined_replaced(old, now, by_run)
+    by_run, strong = set(), set()
+    joined = joined_replaced(old, now, by_run, strong)
     # A reread's own evidence that it cut the columns (JOINED_HELD) is no part of what the held text shows: a held file
     # that has COLUMN_GLUE_FILE clues or more with a neighbour's words in them, a clean reread lacking them, was read through a
     # window that joined its columns (a VLM's crop of two columns, whose rows the recognisers' boxes keep apart: times-2396,
     # "Flying officer? people", "Purer meat (anag the bee.)": no joinedRows on its verdict).
     if JOINED_HELD.get():
         return joined | tails
-    if len(by_run) < COLUMN_GLUE_FILE:
-        joined = set()
+    if len(by_run) < COLUMN_GLUE_FILE and not strong:
+        joined = set()  # one lone word shared with another clue may be chance; a run of words is not (a file mended before)
     glued = {lid for lid, was in held.items() if lid in now and glue_dropped(
         was, now[lid]["text"], [t for k, t in held.items() if k != lid] + [c["text"] for k, c in now.items() if k != lid],
         now[lid].get("asPrinted") or ())}

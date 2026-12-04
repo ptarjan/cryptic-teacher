@@ -183,6 +183,18 @@ check("a respaced count is no run", "12-across" not in got, got)
 few = fa.glue_mended(clued(PIECES_OLD[:2] + PIECES_OLD[3:4]), clued(PIECES_NEW[:2] + PIECES_NEW[3:4]))
 check("a file with fewer glued clues than COLUMN_GLUE_FILE stays held", not few, few)
 
+# times-2160 16a: a neighbour's words standing whole where the reread has other words of its own ("better than" of 27 across for
+# "with punishments"), however many clues of the file hold such words: the run is strong, a lone word is not (times-2396 14a).
+SPLICE_OLD = ['"It matters not how strait the to gate, How charged better than the" (with)', "This competition seems to go one better than the talking mongoose",
+              "Before the time is changed for one version", "By Tosti; French version"]
+SPLICE_NEW = ['"It matters not how strait the gate, How charged with punishments the" (Henley)', "This competition seems to go one better than the talking mongoose",
+              "Before the time is changed for one alone ?", "By Tosti; French version"]
+got = fa.glue_mended(clued(SPLICE_OLD), clued(SPLICE_NEW))
+check("a replaced span of a neighbour's whole words is mended in a file with one such clue", "1-across" in got, got)
+check("a lone word shared with a neighbour's last line goes with the file's strong run", "3-across" in got, got)
+alone = fa.glue_mended(clued(SPLICE_OLD[2:]), clued(SPLICE_NEW[2:]))
+check("a lone word alone in a file is not enough", not alone, alone)
+
 # without_edge_marks: one short mark left of the numbers is the page's neighbouring print, not the line's first word.
 EDGE = [[(2047, y, 2200, y + 20, "13 Insect in a heap on")] for y in (100, 140, 180)] + \
        [[(2019, 200, 2034, 210, "ns"), (2071, 198, 2168, 218, "the roof (7).")]]
