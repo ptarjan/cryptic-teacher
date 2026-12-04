@@ -33,7 +33,7 @@ def check(name, ok, detail=""):
 
 
 def puzzle(pid, date, words):
-    entries = [{"position": {"x": 0, "y": i}, "direction": "across", "length": len(w),
+    entries = [{"number": i + 1, "position": {"x": 0, "y": i}, "direction": "across", "length": len(w),
                 "solution": w, "clue": {"text": f"Clue {i}", "separators": []}}
                for i, w in enumerate(words)]
     out = {"id": pid, "series": "cryptic", "number": int(pid.split("-")[1]), "entries": entries}

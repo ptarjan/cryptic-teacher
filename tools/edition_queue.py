@@ -5120,7 +5120,12 @@ class _SlotBalancer:
         self.begun_now = self.charged = 0
         self.costs = None  # unit_costs, measured at this pass's first start
         self.held_back = self.cpu_held = self.idle_held = False
-        self.local_now = 0  # local_cpu units begun this pass, a core each
+        # local_cpu units begun this pass, a core each, and those begun within the idle window before it: the
+        # measured idle figure averages IDLE_SPAN_S, so a unit started a pass ago has not yet shown as load there
+        # (a second would start on the same idle core).
+        now = time.monotonic()
+        self.local_now = sum(1 for _, (v, began) in self.units_running()
+                             if local_cpu(v) and now - began < mem_gate.IDLE_SPAN_S)
         self.idle_read = {}
         self.starved = mem_gate.burn_starved(burn_gate_reader)
         if self.starved and not self.burn_bound:
