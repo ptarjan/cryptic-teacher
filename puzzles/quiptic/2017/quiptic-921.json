@@ -1233,19 +1233,28 @@
     ],
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 11,
+       "note": "after means following, so what comes before it in the clue goes later"
+      }
+     ],
      "parts": [
       {
        "op": "first",
        "indicators": [
         {
          "text": "1",
-         "note": "the number one before a word marks its first letter"
+         "at": 17,
+         "pick": 2,
+         "note": "1 stands for first, so only the opening letter is taken"
         }
        ],
        "parts": [
         {
          "words": "March",
-         "note": "the opening letter of the month"
+         "at": 19
         }
        ]
       },
@@ -1254,35 +1263,32 @@
        "indicators": [
         {
          "text": "new",
-         "note": "a new version is a remade one, so these letters are reordered"
+         "at": 4,
+         "note": "new can mean made afresh, so the letters are put in a fresh order"
         }
        ],
        "parts": [
         {
          "words": "Use",
-         "note": "taken as written before being rearranged"
+         "at": 0
         }
        ]
       },
       {
-       "words": "£",
-       "gives": "L",
-       "note": "the pound sign is a stylised L, from Latin libra"
-      },
-      {
-       "words": "1",
-       "gives": "I",
-       "note": "the Roman numeral for one"
+       "words": "£1",
+       "at": 8,
+       "gives": "LI",
+       "note": "L stands for pound, from the Latin libra, and I is the Roman numeral one"
       }
      ]
     },
     "explanation": {
-     "surface": "Spend a new pound coin after the first of March on something for breakfast.",
-     "walkthrough": "'£1' and '1 March' look like a sum and a date; the pound sign gives L, 1 gives I, and the first of March is its initial M.",
-     "definitionFit": "Muesli is a cereal mixture of oats, nuts and dried fruit eaten in the morning meal."
+     "surface": "From the start of spring, pay for your morning meal with the latest British coin.",
+     "walkthrough": "'1 March' is not a date: the '1' means 'first of'. 'new' makes UES, and 'after' puts that and the pound behind the opening letter.",
+     "definitionFit": "A mix of oats, nuts and dried fruit is a common morning meal."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "March"
     }

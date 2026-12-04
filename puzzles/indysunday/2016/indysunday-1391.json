@@ -373,7 +373,9 @@
      "indicators": [
       {
        "text": "About",
-       "note": "the first About means turn around, so everything after it is read from right to left"
+       "at": 0,
+       "pick": 1,
+       "note": "about can mean turned round, so the letters are read backwards"
       }
      ],
      "parts": [
@@ -382,33 +384,38 @@
        "indicators": [
         {
          "text": "about",
-         "note": "the third about means surrounding, so the word before it goes around the word after"
+         "at": 12,
+         "pick": 3,
+         "note": "about can mean surrounding, so one part goes round the other"
         }
        ],
        "parts": [
         {
          "words": "about",
+         "at": 6,
          "gives": "ON",
-         "note": "on means about, as in a talk on a subject"
+         "note": "on means about, as in a talk on history"
         },
         {
          "words": "about",
+         "at": 18,
          "gives": "RE",
-         "note": "re means concerning, as in a letter heading"
+         "note": "re means about, as in the heading of a letter"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Someone stammering helplessly, repeating one word while trying to discuss a Roman ruler.",
-     "walkthrough": "Every 'about' plays a different role: ON wrapped about RE makes OREN, and the leading About reverses it to NERO.",
-     "definitionFit": "Nero was the Roman emperor famous for fiddling while Rome burned."
+     "surface": "Someone stammers while trying to say what their book on a Roman ruler covers.",
+     "walkthrough": "Each 'about' has its own job: two give letters, the third is the container signal, and the first turns the result round.",
+     "definitionFit": "He ruled Rome from AD 54 to 68 and is said to have fiddled while it burned."
     },
     "features": {
-     "answerInScene": false,
+     "answerInScene": true,
      "aptDefinition": false,
-     "joke": "absurd"
+     "joke": "absurd",
+     "misdirectedWord": "About"
     }
    }
   },

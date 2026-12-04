@@ -1383,32 +1383,43 @@
       {
        "text": "In",
        "at": 0,
-       "note": "the French word goes in among the middle letters of eclipse"
+       "pick": 1,
+       "note": "in means inside, so one part is set within the other"
       }
      ],
      "parts": [
       {
-       "words": "middle of eclipse",
-       "at": 3,
-       "gives": "LIP",
-       "note": "the middle three letters of eclipse are LIP"
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle of",
+         "at": 3,
+         "note": "the middle is the centre, so only the central letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eclipse",
+         "at": 13
+        }
+       ]
       },
       {
-       "words": "Paris you",
-       "at": 24,
+       "words": "in Paris you",
+       "at": 21,
        "gives": "TU",
-       "note": "tu is the French familiar word for you"
+       "note": "tu is the French word for you"
       }
      ]
     },
     "explanation": {
-     "surface": "During an eclipse in Paris, you seemed to glow.",
-     "definitionFit": "When a face lights up it seems to shine with happiness, a figurative sense of looking radiant."
+     "surface": "While the sun was hidden over the French capital, you were glowing.",
+     "walkthrough": "The first 'In' is the container signal, and 'middle of' picks three letters. 'In Paris' asks for a French word.",
+     "definitionFit": "A face that did this suddenly shone with happiness."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false,
-     "misdirectedWord": "eclipse"
+     "answerInScene": false,
+     "aptDefinition": false
     }
    }
   },

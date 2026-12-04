@@ -1721,7 +1721,9 @@
      "indicators": [
       {
        "text": "in",
-       "note": "in means inside, so the episode and initials go within the control word"
+       "at": 66,
+       "pick": 3,
+       "note": "in means inside, so one part is set within the other"
       }
      ],
      "parts": [
@@ -1730,14 +1732,16 @@
        "indicators": [
         {
          "text": "retreating",
-         "note": "something retreating moves backwards, so the control word is read right to left"
+         "at": 78,
+         "note": "retreating means going back, so the letters are read backwards"
         }
        ],
        "parts": [
         {
          "words": "control",
+         "at": 69,
          "gives": "RULE",
-         "note": "to rule is to control"
+         "note": "control is rule, as in a country under foreign rule"
         }
        ]
       },
@@ -1746,21 +1750,31 @@
        "parts": [
         {
          "words": "episode",
+         "at": 15,
          "gives": "EVENT",
-         "note": "an event is an incident or episode"
+         "note": "an episode is an event, something that happens"
         },
         {
          "op": "first",
          "indicators": [
           {
-           "text": "leaders",
-           "note": "leaders are those at the front, so the first letters of the following words are kept"
+           "text": "leaders in",
+           "at": 28,
+           "note": "leaders come at the front, so only the opening letters are taken"
           }
          ],
          "parts": [
           {
-           "words": "historic hostilities, once",
-           "note": "first letters of historic, hostilities and once"
+           "words": "historic",
+           "at": 39
+          },
+          {
+           "words": "hostilities",
+           "at": 48
+          },
+          {
+           "words": "once",
+           "at": 61
           }
          ]
         }
@@ -1769,14 +1783,14 @@
      ]
     },
     "explanation": {
-     "surface": "A historic war episode, once under control, falling back at the last minute.",
-     "walkthrough": "Apt for a remembrance puzzle: the First World War armistice took effect at the eleventh hour of the eleventh day of the eleventh month.",
-     "definitionFit": "The eleventh hour is an idiom for the latest possible time before it is too late."
+     "surface": "In a war's closing scene, commanders who used to have the upper hand are pulling back.",
+     "walkthrough": "'retreating' makes ELUR, 'leaders in' picks HHO, and the last 'in' is the container signal. The first 'in' only joins the definition to the wordplay.",
+     "definitionFit": "Both mean the latest possible time, just before a deadline."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "episode"
+     "misdirectedWord": "leaders"
     }
    }
   }
