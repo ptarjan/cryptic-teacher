@@ -1315,29 +1315,43 @@
      }
     ],
     "wordplay": {
-     "op": "alternate",
+     "op": "first",
      "indicators": [
       {
-       "text": "regularly",
-       "at": 21,
-       "note": "regularly means taking every other letter of the words or cheetah"
+       "text": "twice",
+       "at": 48,
+       "note": "twice says the letters come out as the same word two times over, so the first half is enough"
       }
      ],
      "parts": [
       {
-       "words": "or cheetah",
-       "at": 10
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "regularly seeing",
+         "at": 21,
+         "note": "seeing things regularly means looking at every other one, so alternate letters are read"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Are hyena or cheetah",
+         "at": 0,
+         "note": "start from the second letter and take every other one to the end"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A question about seeing a bird among hyenas and cheetahs.",
-     "walkthrough": "Every other letter of 'Are hyena' also gives the bird, which is why the clue says 'twice'.",
-     "definitionFit": "The rhea is a large flightless South American bird like a small ostrich."
+     "surface": "Do these African predators often spot the same bird on two occasions?",
+     "walkthrough": "'regularly seeing' picks every other letter of all four words, and 'twice' warns that the bird's name appears two times in the result; only one copy is entered.",
+     "definitionFit": "It is a large flightless South American relative of the ostrich."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "regularly"
     }
    }
   },

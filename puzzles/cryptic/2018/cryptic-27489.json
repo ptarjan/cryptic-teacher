@@ -595,22 +595,39 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
+     "op": "container",
      "indicators": [
       {
-       "text": "unfortunately",
-       "at": 41,
-       "note": "unfortunately suggests things gone wrong, so the letters are jumbled"
+       "text": "amid",
+       "at": 26,
+       "note": "amid means in the middle of, so one piece goes inside another"
       }
      ],
      "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unfortunately",
+         "at": 41,
+         "note": "unfortunately means things have gone wrong, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "much ire",
+         "at": 31,
+         "note": "taken as written"
+        }
+       ]
+      },
       {
        "op": "first",
        "indicators": [
         {
          "text": "beginning to",
          "at": 7,
-         "note": "beginning to means the first letter of the next word"
+         "note": "the beginning is the opening, so only the initial letter is taken"
         }
        ],
        "parts": [
@@ -619,23 +636,19 @@
          "at": 20
         }
        ]
-      },
-      {
-       "words": "much ire",
-       "at": 31
       }
      ]
     },
     "explanation": {
-     "surface": "Heavenly beings start to burp in the middle of a great rage, awkwardly.",
-     "walkthrough": "'beginning to' gives B from 'belch'; it joins MUCH IRE and 'unfortunately' rearranges the lot.",
-     "definitionFit": "Cherubim are an order of angels in Christian tradition, the plural of cherub."
+     "surface": "Heavenly beings start burping, to general fury.",
+     "walkthrough": "'beginning to' takes an initial, 'unfortunately' rearranges 'much ire', and 'amid' puts the initial inside the result.",
+     "definitionFit": "They are winged heavenly beings, shown in art as chubby children."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd",
-     "misdirectedWord": "belch"
+     "misdirectedWord": "beginning"
     }
    }
   },
