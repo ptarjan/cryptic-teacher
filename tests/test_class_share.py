@@ -28,6 +28,7 @@ scan = {"kind": "scan", "paper": "gale", "reason": fix_reason, "rank": 2}
 check("fix class", eq.reads_class(fix), "fix")
 check("new class", eq.reads_class(new), "new")
 check("scan no class", eq.reads_class(scan), None)
+check("a reread annotation asked for is a fix reread", eq.reads_class({**new, "reason": "annotation asked"}), "fix")
 
 # Current yields: fix ~0 writes in 30 unit-hours, never-read ~4 writes per unit-hour: fix keeps its 1-slot floor.
 now = 1_000_000.0

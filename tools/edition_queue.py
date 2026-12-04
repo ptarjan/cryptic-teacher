@@ -2409,11 +2409,13 @@ FIRST_READS = 3
 
 def reads_class(unit):
     """"fix" for a fix reread (is_fix_reread, or a Listener-pool reread of a page read before its fix: those
-    rereads yield like any fix reread, ~0.7 writes per unit-hour against ~7.7 for a never-read page), "new" for
-    any other read, None for scans and fetches."""
+    rereads yield like any fix reread, ~0.7 writes per unit-hour against ~7.7 for a never-read page) and for a reread
+    annotation asked for, "new" for any other read, None for scans and fetches. 12-04: rereads for waiting hints
+    (6 of 128 wrote) counted as new held ~1,100 scanned, never-read pages of other papers to two slots."""
     if unit.get("kind") != "read":
         return None
-    return "fix" if is_fix_reread(unit) or listener_stamp_reread(unit) else "new"
+    return ("fix" if is_fix_reread(unit) or listener_stamp_reread(unit) or unit.get("reason") == "annotation asked"
+            else "new")
 
 
 def first_read_work(unit):
@@ -3725,13 +3727,13 @@ def overruns_save(store, path=None):
         pass
 
 
-def scan_share(ceiling, reads_due, pair=None, reread=None, redo_reads=0):
+def scan_share(ceiling, reads_due, pair=None, reread=None, ready_first=0):
     """The most scans at once while reads are due; None when no read waits (scans keep their whole pool).
     Unmeasured (`pair` None: scan_pair_rate of all decades, `reread`: reread_rate): a third of the unit ceiling, at least 1.
     Measured: the ceiling in proportion to a never-scanned page's new files per unit-hour (scan plus read) and the
     waiting rereads', at least 1 and at most what leaves the reads their measured share of the time (the pair's
-    read_fraction, at least 1 slot). While `redo_reads` hint-redo reads are ready, which go first, scans hold no more
-    than the unmeasured third. 12-04 20:03-21:05 UTC: scans held to a third while never-read reads ran out (3.0 against 0.8)."""
+    read_fraction, at least 1 slot). While more scanned pages wait for their first read, or for a hint-redo one
+    (`ready_first`), than there are slots, scans hold no more than the unmeasured third: those reads need no scan. 12-04 20:03-21:05 UTC: scans held to a third while never-read reads ran out (3.0 against 0.8)."""
     if not reads_due:
         return None
     if pair is None or reread is None:
@@ -3739,7 +3741,7 @@ def scan_share(ceiling, reads_due, pair=None, reread=None, redo_reads=0):
     rate, read_fraction = pair
     keep = max(1, math.ceil(ceiling * read_fraction - 1e-9))
     share = ceiling * rate / (rate + reread) if rate + reread > 0 else ceiling / 3
-    return max(1, min(round(share), ceiling - keep, ceiling // 3 if redo_reads else ceiling))
+    return max(1, min(round(share), ceiling - keep, ceiling // 3 if ready_first > ceiling else ceiling))
 
 
 def times_scans_pending(scan_lists, tried, busy, scanned):
@@ -5320,9 +5322,9 @@ class _SlotBalancer:
                        and not self.waits(u)) if named_now else 0
         reads_due = not self.vlm_full and not self.yielding and (
             tf_ready > 0 or (not tf_pending and any(k not in self.tried and not self.waits(u) for u, k in self.read_cands)))
-        redo_reads = sum(1 for u, k in self.read_cands if (u["paper"], u["rel"]) in _REDO and k not in self.tried
-                         and k not in self.busy and not self.waits(u)) if reads_due and _REDO else 0
-        share = scan_share(mem_gate.unit_ceiling(), reads_due, CLASS_YIELD.scan_value(), CLASS_YIELD.reread_rate(), redo_reads)
+        ready_first = sum(1 for u, k in self.read_cands if (u.get("reason") == "never read" or (u["paper"], u["rel"]) in _REDO)
+                          and k not in self.tried and k not in self.busy and not self.waits(u)) if reads_due else 0
+        share = scan_share(mem_gate.unit_ceiling(), reads_due, CLASS_YIELD.scan_value(), CLASS_YIELD.reread_rate(), ready_first)
         if self.free.get("scan", 0) > 0 and share is not None:
             live = sum(1 for _, (v, _) in self.units_running() if v["kind"] == "scan")
             if live + self.free["scan"] > share:
@@ -5600,7 +5602,7 @@ class _RankPicker:
                                        and (u["rank"] < fa.BLANKET or newest_first(u))),
                              frozenset(k for k, sl in zip(self.qkeys, self.qslots) if sl == "listener"),
                              {k: u.get("reason") for u, k, sl in zip(q, self.qkeys, self.qslots) if sl in ("read", "scan")
-                              and u["paper"] in self.times_papers and not is_fix_reread(u)}]
+                              and u["paper"] in self.times_papers and not is_fix_reread(u) and reads_class(u) != "fix"}]
         (_, self.queue, self.qkeys, self.qslots, self.last_of, self.urgent_cands, self.read_cands, _, self.urgent_keys, self.urgent_first,
          self.other_keys, self.listener_keys, self.times_reasons) = self.queue_memo
 
