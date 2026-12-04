@@ -140,3 +140,12 @@ def words_of(s):
     """
     s = re.sub(r"<[^>]*>", " ", s or "")
     return re.findall(r"[a-z]+", re.sub(r"\([^)]*\)", " ", s.lower()))
+
+def spelled_by_pieces(word, pieces):
+    """True when `word` is two or more of `pieces`, in order and exactly, and not one piece alone
+    ("egghead" = egg + head, "Newcastle" = New + castle): the split-word device. One definition,
+    for the redo gate (validate_shape_warn.split_kept_words) and the coverage check."""
+    ok = [True] + [False] * len(word)     # ok[i]: word[:i] is a run of pieces
+    for i in range(1, len(word) + 1):
+        ok[i] = any(ok[j] and word[j:i] in pieces for j in range(i) if (j, i) != (0, len(word)))
+    return ok[len(word)]

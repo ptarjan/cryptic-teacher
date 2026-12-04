@@ -11,7 +11,7 @@ import wordplay
 import annotation
 import definitions
 
-from validate_base import letters, words_of
+from validate_base import letters, words_of, spelled_by_pieces
 from validate_link import link_vocabulary
 from validate_shape_base import _walk, _clue_words, CONNECTIVE_WORDS, _accounted_words
 from validate_shape_ops import (
@@ -117,12 +117,7 @@ def split_kept_words(words, new, clue):
     whole = _clue_words(clue)
     pieces = _accounted_words(new) - whole
 
-    def splits(w):
-        ok = [True] + [False] * len(w)     # ok[i]: w[:i] is a run of pieces
-        for i in range(1, len(w) + 1):
-            ok[i] = any(ok[j] and w[j:i] in pieces for j in range(i) if (j, i) != (0, len(w)))
-        return ok[len(w)]
-    return {w for w in words if splits(w)}
+    return {w for w in words if spelled_by_pieces(w, pieces)}
 
 
 def redo_lost_words(old, new, clue):

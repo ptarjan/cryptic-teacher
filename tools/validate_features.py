@@ -7,7 +7,7 @@ import re
 import definitions
 import quotes
 
-from validate_base import indicator_texts, WORDS, letters, _whole_word, words_of
+from validate_base import indicator_texts, WORDS, letters, _whole_word, words_of, spelled_by_pieces
 from validate_walkthrough import FILLER_WORDS
 
 # A clue may hide its answer across the join between its own words and another
@@ -104,7 +104,9 @@ def check_coverage(tag, ann, clue, warnings):
         claimed |= set(words_of(b.get("clueFragment")))
     if isinstance(ann.get("removedWord"), str):     # the preamble's redundant word (definitions.REMOVED_WORD)
         claimed |= set(words_of(ann["removedWord"]))
-    loose = [w for w in words_of(clue) if w not in claimed and w not in FILLER_WORDS]
+    pieces = claimed - set(words_of(clue))      # a split word (egg + head) is claimed by its pieces
+    loose = [w for w in words_of(clue) if w not in claimed and w not in FILLER_WORDS
+             and not spelled_by_pieces(w, pieces)]
     if loose:
         warnings.append(
             f"{tag}: clue word(s) {', '.join(sorted(set(loose)))} belong to neither the "

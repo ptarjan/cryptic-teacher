@@ -177,6 +177,15 @@ check("Newcastle as ana<New>([castle]) keeps Newcastle", [], redo(
         {"text": "New", "at": 0}], "parts": [{"words": "castle", "at": 3}]}},
     old={"definitions": [{"text": "wedges", "at": 10}], "wordplay": {"op": "anagram", "parts": [
         {"words": "Newcastle", "gives": "CASTLE"}]}}, clue="Newcastle wedges (6)"))
+# The coverage warning allows the same split word: egghead as the leaf egg and the indicator head.
+cov_ann = {"definitions": [{"text": "The lot"}], "indicators": [{"text": "head"}],
+           "blocks": [{"clueFragment": "well-fed"}, {"clueFragment": "egg"}]}
+cov = []
+v.check_coverage("t", cov_ann, "The lot of a well-fed egghead (4)", cov)
+check("coverage: a word spelled by a leaf and an indicator is claimed", [], cov)
+cov = []
+v.check_coverage("t", {**cov_ann, "indicators": []}, "The lot of a well-fed egghead (4)", cov)
+check("coverage: one piece alone does not claim the word", 1, len(cov))
 egg_part = copy.deepcopy(egg_new)
 egg_part["wordplay"]["parts"][1]["indicators"] = []
 check("one part alone does not keep the word", ["dropped_words"], redo(egg_part, old=egg_old, clue=CLUE8))

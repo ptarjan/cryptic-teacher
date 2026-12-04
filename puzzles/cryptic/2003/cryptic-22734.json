@@ -1275,10 +1275,20 @@
      "op": "charade",
      "parts": [
       {
-       "words": "Dumbhead",
-       "at": 0,
-       "gives": "D",
-       "note": "the head of dumb is its first letter D"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 4,
+         "note": "the head of a word is its front, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dumb",
+         "at": 0
+        }
+       ]
       },
       {
        "op": "container",
@@ -1286,7 +1296,7 @@
         {
          "text": "Covering",
          "at": 16,
-         "note": "covering says the exclamation wraps round the point"
+         "note": "covering means wrapped over something, so one piece goes round another"
         }
        ],
        "parts": [
@@ -1294,7 +1304,7 @@
          "words": "What",
          "at": 10,
          "gives": "EH",
-         "note": "eh? is an exclamation meaning what?"
+         "note": "eh is a way of saying what? when you have not heard"
         },
         {
          "words": "point",
@@ -1306,13 +1316,14 @@
      ]
     },
     "explanation": {
-     "surface": "An idiot asks whether something with deep meaning is covered.",
-     "walkthrough": "'Dumbhead' is printed as one word but reads as the head of 'Dumb', its first letter.",
-     "definitionFit": "Depth and profundity both mean deepness, literal or intellectual."
+     "surface": "An idiot is asked whether they are dealing with the matter seriously.",
+     "walkthrough": "'Dumbhead' splits into 'Dumb' and 'head', which picks the opening letter; 'Covering' signals the insertion.",
+     "definitionFit": "Both nouns describe how far down something goes, in water or in thought."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "Dumbhead"
     }
    }
   },

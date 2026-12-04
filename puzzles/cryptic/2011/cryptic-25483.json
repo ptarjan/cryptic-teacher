@@ -737,7 +737,7 @@
       {
        "text": "after",
        "at": 26,
-       "note": "after places the A and L pieces behind the service and the H"
+       "note": "after says which part follows which, so the order in the clue is not the order in the grid"
       }
      ],
      "parts": [
@@ -745,37 +745,45 @@
        "words": "cancelled service",
        "at": 32,
        "gives": "LET",
-       "note": "in tennis a let is a serve that does not count and is replayed"
+       "note": "a let in tennis is a serve that does not count and is played again"
       },
       {
-       "words": "Hatchback",
-       "at": 51,
-       "gives": "H",
-       "note": "the back of the word hatch is its final letter, H"
+       "op": "last",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 56,
+         "note": "the back of something is its rear, so only the final letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hatch",
+         "at": 51
+        }
+       ]
       },
       {
        "words": "A",
-       "at": 0,
-       "gives": "A"
+       "at": 0
       },
       {
        "words": "display of inexperience",
        "at": 2,
        "gives": "L",
-       "note": "L is the learner plate shown by an inexperienced driver"
+       "note": "an L-plate is displayed on a British learner driver's car"
       }
      ]
     },
     "explanation": {
-     "surface": "A learner driver's hatchback after a botched service proves deadly.",
-     "walkthrough": "'Hatchback' reads as a car, fitting the L-plate picture, but it is the back letter of hatch.",
-     "definitionFit": "Lethal means capable of causing death, a direct synonym of deadly."
+     "surface": "A novice driver takes out a car that missed its garage check, and it is a death trap.",
+     "walkthrough": "'Hatchback' splits into 'Hatch' and 'back', giving H. 'after' sends 'A display of inexperience' to the end. The service is in tennis, not at a garage.",
+     "definitionFit": "Synonyms: both mean able to kill."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
-     "misdirectedWord": "Hatchback"
+     "misdirectedWord": "service"
     }
    }
   },
