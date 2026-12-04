@@ -171,7 +171,11 @@ function* puzzles() {
   if (!names.length) throw new Error("no puzzle shims in puzzles/: run python3 tools/fetch_puzzle.py --reindex");
   for (const n of names) {
     const window = { CRYPTIC_PUZZLES: {} };
-    new Function("window", fs.readFileSync(path.join(dir, n), "utf8"))(window);
+    const src = fs.readFileSync(path.join(dir, n), "utf8");
+    // Only an annotated clue (blocks) or a "Put together" line (assembly.pieces) is checked below:
+    // a shim holding neither cannot fail, so it is not evaluated.
+    if (!src.includes("blocks") && !src.includes("pieces")) continue;
+    new Function("window", src)(window);
     yield* Object.values(window.CRYPTIC_PUZZLES);
   }
 }
@@ -270,6 +274,7 @@ if (require.main === module) {
       (unchecked(ann.wordplay) || treeMissesAnswer(ann) ? badData : failures).push(row);
     }
   }
+  if (!clues) failures.push({ why: "no clue with blocks was found: did the shim skip (puzzles() in this file) or the shim format change?" });
   if (list) for (const f of failures.concat(badData)) console.log(JSON.stringify(f));
   // --out <file>: the bad-data clues as re-annotation rows, the shape of
   // tools/data/shape_reannotate.json ({id: "<puzzle>#<number><a|d>", reason}).
