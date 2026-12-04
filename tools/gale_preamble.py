@@ -27,10 +27,12 @@ import quotes
 NOTICE_START = re.compile(r"^\W*Pr[il1]z?[ez]s?\b", re.IGNORECASE)
 #: ... and its last: "The Editor's decision is final." else the closing date's row ("Closing date: First post
 #: on Thursday, November 3").
-NOTICE_END = re.compile(r"decision\s+is\s+final|decision\s+final", re.IGNORECASE)
+NOTICE_END = re.compile(r"decision\s+is\s+final|decision\s+final|decision\s+is$|^\W*final\W*$", re.IGNORECASE)
 NOTICE_DATE = re.compile(r"closing\s*date\b", re.IGNORECASE)
 #: The words of the closing date that run on into a row of their own ("post on Friday, November 3").
 NOTICE_TAIL = re.compile(r"^\W*(?:first\s+)?post\s+on\b|^\W*on\W*$|^\W*on\s+\w+day\b|^\W*(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b|^\W*\w+day,?\s+\w+\s+\d+", re.IGNORECASE)
+#: The same row with other readers' words before it (the grid's letters it stands beside): it ends on the date.
+NOTICE_TAIL_END = re.compile(r"\bon\s+\w+day,?\s+\w+\s+\d+\W*$", re.IGNORECASE)
 #: The lists' heading "CLUES" alone on a row (the 1930s pages print the preamble under it, with no notice).
 HEADING = re.compile(r"^\W*CLUES\W*$")
 #: The title row ("Crossword No. 522. By Sirius", "Crossword 2,946") or the setter's alone ("by Amicus") the preamble stands
@@ -156,6 +158,12 @@ def rows_over(words, geometry):
     return build_rows(*above(words, across, (x0, x1)))
 
 
+#: A block of fewer rows than FEW_ROWS has no channel between its words to tell a gutter by (one row's word gaps are
+#: all there is): only a gap this many row heights wide ends it.
+FEW_ROWS = 3
+FEW_CHANNEL = 1.0
+
+
 def reach(boxes, columns, top, bottom):
     """The right edge of the text block that starts in `columns` over the rows between `top` and `bottom` (page y):
     the first channel at least a fifth of a row's height wide, free of the word boxes `boxes` of a reader whose
@@ -167,9 +175,12 @@ def reach(boxes, columns, top, bottom):
     if not inside:
         return x1
     h = statistics.median(b[3] - b[1] for b in inside)
+    mids = sorted((b[1] + b[3]) / 2 for b in inside)
+    rows = 1 + sum(1 for a, b in zip(mids, mids[1:]) if b - a > 0.5 * h)
+    channel = 0.2 * h if rows >= FEW_ROWS else FEW_CHANNEL * h
     edge, spans = x0, sorted((b[0], b[2]) for b in inside)
     while True:
-        more = [s for s in spans if s[0] <= edge + 0.2 * h]
+        more = [s for s in spans if s[0] <= edge + channel]
         if not more or max(s[1] for s in more) <= edge:
             break
         edge = max(s[1] for s in more)
@@ -239,10 +250,31 @@ def notice_bottom(words, geometry):
         hits = [i for i, r in enumerate(rows) if found.search(r[2]) and (found is not TITLE or not NOT_TITLE.search(r[2]))]
         if hits:
             i = hits[-1]
-            while found is NOTICE_DATE and i + 1 < len(rows) and NOTICE_TAIL.match(rows[i + 1][2]):
+            while found is NOTICE_DATE and i + 1 < len(rows) and (NOTICE_TAIL.match(rows[i + 1][2]) or NOTICE_TAIL_END.search(rows[i + 1][2])):
                 i += 1
             return rows[i][1]
     return None
+
+
+#: A block's last row that stands this share of the block's width or less, or is followed by this many row heights of
+#: clear page before the lists' heading, ends the block there: a block cut off by the crop ends on a full row.
+OPEN_SHORT = 0.75
+OPEN_GAP = 1.0
+
+
+def closes(words, rows, geometry):
+    """Whether the block of `rows` (one reader's, `words` its words) ends where the print does though it ends on no
+    stop ("... entered in the diagram"): its last row is short of the block's width, or the clear page under it down to
+    the ACROSS heading is OPEN_GAP row heights or more."""
+    if not rows:
+        return False
+    (x0, x1), across = geometry
+    last = rows[-1]
+    pitch = statistics.median(r[1] - r[0] for r in rows)
+    if across[1] - last[1] >= OPEN_GAP * pitch:
+        return True
+    right = [cx for cx, y0, y1, _ in tokens(words) if last[0] <= (y0 + y1) / 2 <= last[1] and x0 <= cx <= x1]
+    return bool(right) and max(right) < x0 + OPEN_SHORT * (x1 - x0)
 
 
 def stack(rows):
@@ -719,7 +751,7 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
     if left and not any((rows := rows_for(words, geometry, bottom)) and not OPENED.match(rows[0][2])
                         for _, words, _ in readings):
         left = None
-    texts, fams, rowsets = [], [], []
+    texts, fams, rowsets, wordsets = [], [], [], []
     for name, words, _ in readings:
         fam = ocr_clues.family(name)
         if crop_words is not None and fam == TESS:
@@ -728,6 +760,7 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
         texts.append(None if rows is None else (joined(rows) if rows else ""))
         fams.append(fam)
         rowsets.append(rows)
+        wordsets.append(words)
     if crop_words is not None:
         rapid = [t for t, f in zip(texts, fams) if t]
         if not rapid:
@@ -747,6 +780,7 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
         texts.insert(1, None if rows is None else (joined(rows) if rows else ""))
         fams.insert(1, TESS)
         rowsets.insert(1, rows)
+        wordsets.insert(1, got)
     got = [(t, f) for t, f in zip(texts, fams) if t is not None]
     if not got or sum(1 for t, _ in got if not t) * 2 > len(got):
         why["why"] = "empty" if got else "rapid"
@@ -766,7 +800,8 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
     if not text:
         why["why"] = "disagree"
         return None
-    if (len(text.split()) < MIN_WORDS or NOT_PREAMBLE.search(text) or not ENDED.search(text)
+    shut = sum(1 for words, rows in zip(wordsets, rowsets) if closes(words, rows, geometry)) * 2 > len(rowsets)
+    if (len(text.split()) < MIN_WORDS or NOT_PREAMBLE.search(text) or not (ENDED.search(text) or shut)
             or AMBIGUOUS.search(text) or not OPENED.match(text) or CAPITAL_INSIDE.search(text)
             or COMMA_CAPITAL.search(text) or HANGING.search(text)):
         why["why"] = "guard"
