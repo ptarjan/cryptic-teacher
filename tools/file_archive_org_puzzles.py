@@ -19349,6 +19349,87 @@ def sunday_times_band(img, gbox, title, key, paper):
     return out
 
 
+#: RINGED_COLUMNS: a clues-above page whose clue lists run on in a column right of the grid (Gale Telegraph 1941-11 and 1942-01:
+#: "No. 5,058 ACROSS" over four narrow justified columns, the fourth standing right of the grid, the DOWN heading in it, its list
+#: beside the grid; every reader "no ACROSS and DOWN lists under the grid": the window over the grid ended at the grid's right edge,
+#: a few px into the fourth column). The window "ringed" reads the block from the title down to the grid's foot, the grid blanked,
+#: one window to each column the page's own words gutter into. Its evidence: an ACROSS heading over the grid, a DOWN heading at or
+#: right of the grid's right edge, three or more columns, the last standing right of the grid. The probe's crop reaches
+#: RING_REACH of the grid's width past it; a DOWN heading counts from RING_DOWN_AT of that width left of the grid's edge; a column
+#: right of the grid starts no further than RING_BESIDE of it left of that edge; a gap between columns wider than half the median
+#: column ends the block, a span under half the median is a speck, not a column.
+RING_REACH, RING_DOWN_AT, RING_BESIDE, RING_FOOT, RING_MIN_COLUMNS = 0.5, 0.05, 0.25, 5, 3
+#: The alternative window's kind (_read_window_routed's alt).
+RING_ALT = "ringed"
+
+
+def clues_above_page(paper):
+    """Whether `paper` sets its clue lists over its grid (the layout RINGED_COLUMNS reads)."""
+    return bool(paper.clues_above)
+
+
+def window_cut(readings, edge):
+    """Whether one of `readings` (lists of word-box lists) has crop_window.CUT or more boxes cut by a window's right `edge`
+    (ending at it, starting inside it): the window ends inside a print column."""
+    return any(sum(1 for ws in r for w in ws if w[2] >= edge - crop_window.EDGE and w[0] < edge - crop_window.EDGE)
+               >= crop_window.CUT for r in readings)
+
+
+def ringed_columns(img, gbox, title, key, paper):
+    """The BandLeft of a clues-above page whose clue columns stand over the grid and run on right of it (RINGED_COLUMNS), or
+    None: its edges are the columns' gutters, its crop the block from the title down to the grid's foot, the grid blanked."""
+    gx0, gy0, gx1, gy1 = gbox
+    gw = gx1 - gx0
+    if not 0 <= gy0 - title[3] <= gw:
+        return None
+    top = max(0, int(title[1]) - 10)
+    x0 = max(0, int(gx0 - paper.margin))
+    reach = min(img.width, int(gx1 + RING_REACH * gw))
+    crop = BandCrop((x0, int(gy1 + RING_FOOT), reach))
+    crop.top = top
+    probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.{reader_key('ch')}.json", None, paper.margin, None,
+                        crop, None, None, None)
+    words = [w for ws in probe for w in ws]
+    across = [w for w in words if w[1] < gy0 - 5 and w[0] < gx0 + 0.5 * gw
+              and re.match(r"\W*(ACR[O0U]SS|AC\w{1,2}\W{0,2}SS\W*$)", w[4], re.I)]
+    downs = [w for w in words if top <= w[1] <= gy1 and w[0] >= gx1 - RING_DOWN_AT * gw and re.match(r"\W*D[O0]WN\W*$", w[4], re.I)]
+    if not across or not downs:
+        return None
+    cover = [0] * (reach - x0)
+    for w in words:
+        if top <= w[1] < gy1:
+            for x in range(max(x0, int(w[0])), min(reach, int(w[2]))):
+                cover[x - x0] += 1
+    runs, start = [], None
+    for k, c in enumerate(cover + [2]):
+        if c <= 1 and start is None:
+            start = k
+        elif c > 1 and start is not None:
+            runs.append((x0 + start, x0 + k))
+            start = None
+    inked = [(a, b) for a, b in zip([x0] + [r[1] for r in runs], [r[0] for r in runs] + [reach]) if b > a]
+    if not inked:
+        return None
+    widths = sorted(b - a for a, b in inked)
+    median = widths[len(widths) // 2]
+    spans, last = [], None
+    for a, b in inked:
+        if b - a < median / 2:
+            continue
+        if last is not None and a - last > median / 2:
+            break
+        spans.append((a, b))
+        last = b
+    if len(spans) < RING_MIN_COLUMNS or spans[-1][0] < gx1 - RING_BESIDE * gw:
+        return None
+    if not any(a - RING_FOOT <= w[0] < b + RING_FOOT for w in downs for a, b in spans[-1:]):
+        return None
+    edges = [x0, *[(a[1] + b[0]) // 2 for a, b in zip(spans, spans[1:])], spans[-1][1] + RING_FOOT]
+    out = BandLeft((x0, None, crop[1]))
+    out.edges, out.top, out.crop = tuple(edges), top, crop
+    return out
+
+
 #: The Gale Sunday Times 1983-84 pages with the grid at the page's top left and the title right of it, level with the
 #: grid's top (1984-02-12: page 3296x2944, grid x 328-1048 y 285-1025, title x 1074-2006 y 289-398, the cryptic list in
 #: two columns right of the grid at x 1074 and 1455, ACROSS at y 368 and DOWN at 1182, the DOWN list on to y 1460 and the
@@ -20541,6 +20622,13 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 verdict["gridBox"] = "between its headed columns"
         elif row is not None:
             alts.append(("headrow", None))
+    # RINGED_COLUMNS: the window "ringed" (the clue block over and right of the grid, a column to each gutter of the page's own words).
+    if kind == RING_ALT:
+        ring = ringed_columns(img, gbox, hit["box"], key, paper) if top is not None and headed is None else None
+        if ring is None:
+            return refuse(verdict, "no-reading-parses", "no clue columns over and right of the grid"), None
+        sides, headed = None, (gbox, ring)
+        verdict["gridBox"] = "its clue columns over and right of it"
     if headed is not None:
         gbox, headed = headed
         gw, gh = gbox[2] - gbox[0], gbox[3] - gbox[1]
@@ -20882,6 +20970,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         span = min(gbox[0], x0 + m)
         mid = (span + 0.3 * (gbox[2] - span), span + 0.75 * (gbox[2] - span)) if span < gbox[0] else (None, None)
         above = (top, gutter(every, gbox, top, *mid), gutter(every, gbox, top, gbox[2] - OVERHANG, gbox[2] + OVERHANG), x0)
+        # RINGED_COLUMNS: a window whose right edge runs through print (a column of the page right of the grid) is read again as
+        # the block over and right of the grid, first of the other windows, kept only if _read_best scores it better.
+        if alts is not None and kind is None and clues_above_page(paper) and window_cut(
+                [lines, *rapid.values()], gbox[2] + OVERHANG):
+            alts.insert(0, (RING_ALT, None))
     if beside:
         left = left_columns(every, gbox)
         if sunday_times_beside(paper, side):
