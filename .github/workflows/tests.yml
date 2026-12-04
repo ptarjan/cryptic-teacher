@@ -106,7 +106,9 @@ jobs:
     name: generated files are current
     runs-on: ubuntu-latest
     # Python over files already in the clone; the corpus check is most of it.
-    timeout-minutes: 10
+    # 25, not 10: a cold row cache after a mass rewrite ran past 10 minutes twice
+    # and was cut off; the cache save below keeps what each run read.
+    timeout-minutes: 25
     defaults:
       run:
         shell: bash .github/offline.sh {0}
@@ -173,7 +175,10 @@ jobs:
           fi
           echo "generated files are current"
       - name: Save the integrity row cache
-        if: ${{ (!cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/master') }}
+        # always(), not !cancelled(): a timeout counts as cancelled, and the
+        # integrity check stores each 500-row batch, so a cut-off run's partial
+        # cache still saves the next run the rows it read.
+        if: ${{ (always() && github.event_name == 'push' && github.ref == 'refs/heads/master') }}
         uses: actions/cache/save@v5
         with:
           path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
