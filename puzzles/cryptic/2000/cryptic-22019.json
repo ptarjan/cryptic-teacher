@@ -524,15 +524,28 @@
      }
     ],
     "wordplay": {
-     "words": "1,001 duets",
-     "gives": "MIMI",
-     "note": "1,001 in Roman numerals is M plus I, and a duet makes two of it"
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "duets",
+       "at": 21,
+       "note": "a duet needs two performers, so one piece appears a second time"
+      }
+     ],
+     "parts": [
+      {
+       "words": "1,001",
+       "at": 15,
+       "gives": "MI",
+       "note": "in Roman numerals M is 1,000 and I is 1"
+      }
+     ]
     },
     "spelling": "MIMÌ",
     "explanation": {
-     "surface": "An opera singer's part involves a thousand and one duets.",
-     "walkthrough": "M is 1,000 and I is 1, so 1,001 is MI; 'duets' asks for it twice.",
-     "definitionFit": "Mimì is the consumptive seamstress heroine of Puccini's La Bohème, sung by a soprano."
+     "surface": "An opera part demands that the singer perform a huge number of duets.",
+     "walkthrough": "'duets' is not part of the count: it doubles the Roman numeral for 1,001.",
+     "definitionFit": "An example: the seamstress heroine of Puccini's opera La Boheme."
     },
     "features": {
      "answerInScene": true,
@@ -893,12 +906,14 @@
        "indicators": [
         {
          "text": "round",
-         "note": "turning something round sends it back the other way, so the seats word runs backwards"
+         "at": 8,
+         "note": "round means turned about, so what it points at is read backwards"
         }
        ],
        "parts": [
         {
          "words": "seats",
+         "at": 14,
          "gives": "PEWS",
          "note": "pews are the bench seats in a church"
         }
@@ -906,24 +921,31 @@
       },
       {
        "op": "first",
+       "indicators": [
+        {
+         "text": "top",
+         "at": 29,
+         "note": "the top of a word in a down column is its opening letter"
+        }
+       ],
        "parts": [
         {
-         "words": "tabletop",
-         "note": "the top of table, read as its opening letter"
+         "words": "table",
+         "at": 24
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Someone tidying a church hall brushed around the seating and the table surface.",
-     "walkthrough": "'Tabletop' looks like one word for a surface, but it splits into a word and its top letter.",
-     "definitionFit": "Swept is the past tense of sweep, cleaning with a broom, so it matches brushed."
+     "surface": "Someone cleaned up the crumbs near the chairs and on the table.",
+     "walkthrough": "'Brushed round' looks like one phrase, but 'round' belongs to the seats, which are church ones. 'tabletop' must be split in two, with 'top' asking for a first letter.",
+     "definitionFit": "A synonym: cleaned with a broom."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "tabletop"
+     "misdirectedWord": "round"
     }
    }
   },
