@@ -1197,36 +1197,49 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
-       "text": "absurd",
-       "at": 19,
-       "note": "absurd signals that the letters of my dear chap are jumbled, here after one letter is taken out"
+       "text": "it's absurd",
+       "at": 14,
+       "note": "something absurd makes no sense as it stands, so the letters need a new arrangement"
       }
      ],
      "parts": [
       {
-       "words": "My dear chap",
-       "at": 0,
-       "note": "the full pool of letters"
-      },
-      {
-       "words": "a",
-       "at": 36,
-       "note": "the letter taken away from the pool, signalled by remove"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to remove",
+         "at": 26,
+         "note": "to remove is to take away, so something is lost from the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "My dear chap",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "a",
+         "at": 36,
+         "gives": "A",
+         "note": "taken as written"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Someone tells a friend it would be ridiculous to try shifting a huge animal.",
-     "walkthrough": "'absurd' with 'to remove a' is a composite anagram: take the A out of MY DEAR CHAP and rearrange the remaining nine letters.",
-     "definitionFit": "Elephants, rhinos and hippos are thick-skinned mammals, all of them very big animals."
+     "surface": "A friend is told how silly it is to shift something like an elephant.",
+     "walkthrough": "'to remove' takes one A out of MY DEAR CHAP, and 'it's absurd' rearranges the nine letters left.",
+     "definitionFit": "It is a thick-skinned animal such as an elephant, rhinoceros or hippopotamus."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "chap"
+     "misdirectedWord": "remove"
     }
    }
   },
