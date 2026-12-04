@@ -144,8 +144,10 @@ try:
         scan_crop.clue_box(d, 99999, crops)
     except scan_crop.NoCrop:
         pass
+    n_all = len(listed)
 finally:
     os.listdir = real_listdir
+check("a lookup that finds no reading does not list the folder again", n_all <= 1)
 check("a second box lookup does not list the readings folder again", len({b for b, _ in boxes}) == 1 and n_hit <= 1)
 late = crops / "rapid" / f"{d.name}_99999.ch.json"
 late.write_text(json.dumps({"box": [1, 2, 3, 4], "words": []}))

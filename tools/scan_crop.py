@@ -155,34 +155,39 @@ def verdict(pid, cache):
     return found
 
 
-#: The names in each readings folder this process has listed.
-#: The file names of each readings folder this process has listed (tens of thousands, over a run of many ids).
+#: The file names of each readings folder this process has listed (tens of thousands on the network share) and
+#: when: {folder: (names, time.monotonic() of the listing)}.
 _LISTINGS = {}
+#: A held listing is listed again, on a miss, only when it is older than this many seconds: a run over many
+#: puzzles that lack a reading listed the whole folder again for each (12-04: it stalled the machine's disk).
+RELIST_AFTER = 600
 
 
 def _rapid_matches(rapid, pattern, fresh):
-    """The files of folder `rapid` matching `pattern`, in name order, from the listing this
-    process holds; `fresh` lists the folder again."""
-    """The files of `rapid` named like `pattern`, sorted, from the listing this process holds; `fresh` lists it again."""
-    if fresh or rapid not in _LISTINGS:
+    """The files of folder `rapid` named like `pattern`, sorted, from the listing this process holds. The
+    folder is listed once per process; `fresh` lists it again only when the held listing is older than
+    RELIST_AFTER seconds (a name written since is found by clue_box's own name probe)."""
+    held = _LISTINGS.get(rapid)
+    if held is None or (fresh and time.monotonic() - held[1] > RELIST_AFTER):
         try:
-            _LISTINGS[rapid] = os.listdir(rapid)
+            held = (os.listdir(rapid), time.monotonic())
         except FileNotFoundError:
             return []
-            _LISTINGS[rapid] = []
-    return [rapid / name for name in sorted(fnmatch.filter(_LISTINGS[rapid], pattern))]
+        _LISTINGS[rapid] = held
+    return [rapid / name for name in sorted(fnmatch.filter(held[0], pattern))]
 
 
 def clue_box(d, number, crops):
     """(box, cache file) the filer's RapidOCR read the clues of `number` in."""
     rapid = crops / "rapid"
     pattern = f"{d.name}_{number}.*.json"
-    for fresh in (False, True):  # a name the kept listing lacks (or lost) is looked for in a new one
-        for path in _rapid_matches(rapid, pattern, fresh):
+    for fresh in (False, True):  # a name the kept listing lacks (or lost) is looked for by name, then in an old listing's new one
+        named = [rapid / f"{d.name}_{number}.{filer.reader_key('ch')}.json"] if fresh else []
+        for path in named + _rapid_matches(rapid, pattern, fresh):
             try:
                 cached = json.loads(path.read_text())
             except FileNotFoundError:
-                break
+                continue  # the name is not there (or went since it was listed): the next one
             if isinstance(cached, dict):
                 return tuple(cached["box"]), path
     raise NoCrop(f"no RapidOCR reading of {d.name} No {number} under {crops / 'rapid'}")
