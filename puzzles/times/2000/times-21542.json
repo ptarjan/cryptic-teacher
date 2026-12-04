@@ -157,34 +157,52 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
+     "op": "container",
      "indicators": [
       {
-       "text": "new",
-       "at": 31,
-       "note": "new signals the letters are made into something fresh, a rearrangement"
+       "text": "With",
+       "at": 0,
+       "note": "with means having, so one piece has another inside it"
+      },
+      {
+       "text": "component",
+       "at": 11,
+       "note": "a component is a part found within a larger whole, so one piece sits inside another"
       }
      ],
      "parts": [
       {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 31,
+         "note": "the letters are to be put into a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "he built",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
        "words": "right",
        "at": 5,
        "gives": "R"
-      },
-      {
-       "words": "he built",
-       "at": 22
       }
      ]
     },
     "explanation": {
-     "surface": "A craftsman makes a fresh church vessel, adding a correct part.",
-     "walkthrough": "'new' rearranges R plus HEBUILT. 'component' is only a link: R is one part of the fodder.",
-     "definitionFit": "A thurible is the metal censer swung on chains to burn incense during services."
+     "surface": "Having found the correct part, a man constructed a boat for a parish.",
+     "definitionFit": "It is a censer, the metal container on chains in which incense is burned during services."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
     }
    }
   },
