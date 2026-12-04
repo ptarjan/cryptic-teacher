@@ -8,7 +8,7 @@ seeing it. The rule (no paper or year named):
   group   a series' decade ("GaleTelegraph 1950s"), as tools_local/backlog_value.py groups.
   scout   a group with many unread pages (more than TARGET) and fewer than TARGET first reads with an outcome gets
           up to BATCH of its pages, spread evenly over its dates, ahead of every other never-read read (and the
-          scans they wait on, scouts_scans).
+          scans they wait on, scouts_scans), one page of each group in turn.
   order   the other never-read reads of a paper go by their group's measured share of first reads that filed
           ((ok + 1) / (n + 2): an unmeasured group 0.5), best first, date order kept inside a group. The papers
           keep their turns (each slot of the old order keeps its paper), so only the order inside a paper moves,
@@ -132,7 +132,18 @@ def scouts_scans(scans, scouts):
     need = {(u.get("paper"), r) for u in scouts for r in [u["rel"], *(u.get("needs") or ())]}
     if not need:
         return scans
+    # One scout of every group first, then each group's second: a scout's scans (its own edition and its solution's
+    # hosts, about 7) run together, so no group waits for the whole of the groups before it (12-04: in date order the
+    # newest groups' 70 scans ran first and no 1920s-40s Telegraph page was tried).
+    turn, seen = {}, {}
+    for u in scouts:
+        g = group_of(u["rel"])
+        k = seen[g] = seen.get(g, -1) + 1
+        for r in [u["rel"], *(u.get("needs") or ())]:
+            key = (u.get("paper"), r)
+            turn[key] = min(turn.get(key, (k, g)), (k, g))
     mine = [{**s, "scout": True} for s in scans if (s.get("paper"), s.get("rel")) in need]
+    mine.sort(key=lambda s: turn[(s.get("paper"), s.get("rel"))])
     return mine + [s for s in scans if (s.get("paper"), s.get("rel")) not in need]
 
 

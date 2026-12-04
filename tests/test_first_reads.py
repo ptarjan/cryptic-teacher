@@ -94,5 +94,11 @@ check("only the scouts' scans are marked, the plan's own units untouched",
       all(("scout" in u) == (u["rel"] in {r for s in scouts for r in [s["rel"], *(s.get("needs") or ())]})
           for u in F.scouts_scans(scans, scouts)) and not any("scout" in u for u in scans))
 
+two = [{"kind": "read", "paper": "p", "rel": f"GalePaper19{d}{i}UKEnglish/19{d}{i}-01-0{i + 1}", "needs": [f"h/{d}{i}"]}
+       for d in (6, 5) for i in range(2)]
+turns = F.scouts_scans([{"kind": "scan", "paper": "p", "rel": r} for u in two for r in (u["rel"], *u["needs"])], two)
+check("each group's first scout is scanned before any group's second, its hosts with it",
+      [s["rel"][-2:] for s in turns if s["rel"].startswith("h/")] == ["50", "60", "51", "61"])
+
 print("first reads:", "all checks passed" if not fails else f"FAILED {fails}")
 raise SystemExit(1 if fails else 0)
