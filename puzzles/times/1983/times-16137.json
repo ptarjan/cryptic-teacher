@@ -158,7 +158,8 @@
      "indicators": [
       {
        "text": "in",
-       "note": "one piece placed in another means it sits inside the following letters"
+       "at": 8,
+       "note": "in places one part of the wordplay within the letters that follow it"
       }
      ],
      "parts": [
@@ -167,11 +168,13 @@
        "parts": [
         {
          "words": "deep",
+         "at": 11,
          "gives": "OCEAN",
          "note": "the deep is a poetic name for the sea"
         },
         {
          "words": "South",
+         "at": 16,
          "gives": "S",
          "note": "S is the compass abbreviation for South"
         }
@@ -179,19 +182,26 @@
       },
       {
        "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 2,
+         "note": "the start of a word is its opening letter, so only that letter is kept"
+        }
+       ],
        "parts": [
         {
-         "words": "Upstart",
-         "note": "the start of the word up"
+         "words": "Up",
+         "at": 0
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Some brash newcomer in the American South is rumoured to be travelling round the world.",
-     "walkthrough": "'Upstart' splits into 'up' and 'start': the start of 'up' is U.",
-     "definitionFit": "In Greek myth Oceanus was the Titan personifying the great river believed to encircle the whole flat earth."
+     "surface": "A brash newcomer in the American South is rumoured to be travelling round the world.",
+     "walkthrough": "'Upstart' has to be split into 'Up' and 'start' before it gives a letter; 'in' then places that letter inside OCEANS.",
+     "definitionFit": "In Greek myth this Titan personified the great river believed to encircle the whole flat earth."
     },
     "features": {
      "answerInScene": false,
@@ -482,9 +492,44 @@
    },
    "length": 7,
    "clue": {
-    "missing": true
+    "text": "… unseen actors abandoned"
    },
-   "solution": "CASTOFF"
+   "solution": "CASTOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abandoned",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "actors",
+       "at": 9,
+       "gives": "CAST",
+       "note": "the actors in a play are its company of players"
+      },
+      {
+       "words": "unseen",
+       "at": 2,
+       "gives": "OFF",
+       "note": "an actor who is not on stage is out of the audience's sight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Performers nobody came to watch have been left to their fate.",
+     "walkthrough": "The dots only carry the theatrical picture on from the previous clue. 'Unseen' describes the actors, so it comes after them in the answer.",
+     "definitionFit": "Something thrown aside as no longer wanted, like an old coat or a former lover, has been abandoned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "abandoned"
+    }
+   }
   },
   {
    "number": 10,
@@ -652,9 +697,49 @@
    },
    "length": 5,
    "clue": {
-    "missing": true
+    "text": "Gives one an edge that's not quite above board"
    },
-   "solution": "HONES"
+   "solution": "HONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gives one an edge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not quite",
+       "at": 25,
+       "note": "not quite means falling just short, so the word stops before its final letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "above board",
+       "at": 35,
+       "gives": "HONEST",
+       "note": "above board means open and free of deceit"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something slightly shady gives a person an advantage over rivals.",
+     "walkthrough": "The 'edge' sounds like a competitive advantage, but it is the cutting edge of a blade. 'Not quite' removes the final T.",
+     "definitionFit": "Sharpening a blade on a whetstone puts a keen cutting edge on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "edge"
+    }
+   }
   },
   {
    "number": 14,
@@ -956,9 +1041,38 @@
    },
    "length": 7,
    "clue": {
-    "missing": true
+    "text": "4 could be an instrument in making his joke"
    },
-   "solution": "PUNSTER"
+   "solution": "PUNSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "4 could be an instrument in making his joke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "4 could be an instrument in making his joke",
+       "at": 0,
+       "note": "surface reading: a tool helps someone to make a joke; setter's reading: the answer at 4 down, said aloud, is a musical instrument, and this person jokes by such likenesses of sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four of something might serve as a tool for a joker.",
+     "walkthrough": "'4' is the answer at 4 down, not a number. Say it aloud and it matches the short name of a brass-bodied wind instrument played in jazz.",
+     "definitionFit": "Someone who makes wordplay jokes relies on words that sound alike but differ in meaning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "instrument"
+    }
+   }
   },
   {
    "number": 20,
