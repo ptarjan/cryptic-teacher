@@ -455,13 +455,22 @@ _LETTER_STEP = re.compile(
     r"\b(?:added\s+to|removed\s+from|omitted\s+from|taken\s+(?:from|out\s+of)|missing\s+from|left\s+out\s+of)"
     + _WORDPLAY_OF
     + r"|\bwrongly\s+(?:includ\w*|added|present)\s+(?:in|to)" + _WORDPLAY_OF
-    + r"|\bwordplays?\s+(?:omits?|lacks?|misses|is\s+missing)\s+(?:a|an|one|the)\s+(?:single\s+)?letter\b", re.I)
+    + r"|\bwordplays?\s+(?:omits?|lacks?|misses|is\s+missing)\s+(?:a|an|one|the)\s+(?:single\s+)?letter\b"
+    # Genius 156: "Eleven clues are identically deficient in their cryptic component": the same letters (MM,
+    # the solution of the puzzle's own clue) are missing from each of them.
+    + r"|\bclues\s+(?:are\s+)?identically\s+deficient\s+in\s+their\s+(?:cryptic\s+component|wordplays?)\b", re.I)
 
 # What a letter-step preamble says the letters are, when it says (Genius 168: "the letters of one of the original
 # nine", "the difference between the original groups of four and five"): then the letters one clue may add or
 # drop are those and no others (letter_step_allowed), more than one at a time.
 _STEP_ENTRY = re.compile(r"\bthe\s+letters\s+of\s+one\s+of\b", re.I)
 _STEP_DIFFERENCE = re.compile(r"\bthe\s+difference\s+between\b", re.I)
+# A preamble that counts the clues "identically deficient" (Genius 156): the missing letters are the same in
+# each, so they are the run that exactly that many of the puzzle's solutions hold.
+_STEP_IDENTICAL = re.compile(r"\b(\w+)\s+clues\s+(?:are\s+)?identically\s+deficient\b", re.I)
+_COUNT_WORDS = {w: n for n, w in enumerate(
+    "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+    "seventeen eighteen nineteen twenty".split(), 1)}
 
 
 def preamble_letter_step(preamble):
@@ -474,9 +483,16 @@ def letter_step_allowed(preamble, solutions=None):
     predicate on the bare letters a clue's step adds or drops. A preamble that says "the letters of one of"
     the puzzle's entries allows the letters of one solution, all of them (an anagram of it); one that says "the
     difference between" groups allows copies of the one letter by which a solution exceeds another of the same
-    letters. `solutions` are the puzzle's entries' answers; with none, nothing is allowed."""
+    letters; one that says N clues are "identically deficient" allows the run of letters that exactly N
+    solutions hold (Genius 156: MM, in eleven). `solutions` are the puzzle's entries' answers; with none, nothing is allowed."""
     text = " ".join(str(preamble or "").split())
     entry, diff = bool(_STEP_ENTRY.search(text)), bool(_STEP_DIFFERENCE.search(text))
+    same = _STEP_IDENTICAL.search(text)
+    count = (_COUNT_WORDS.get(same.group(1).lower()) or (int(same.group(1)) if same.group(1).isdigit() else 0)) \
+        if same else 0
+    if preamble_letter_step(text) and count and not (entry or diff):
+        runs = [wordplay.letters(s) for s in solutions or [] if s]
+        return lambda got: bool(got) and sum(got in r for r in runs) == count
     if not (preamble_letter_step(text) and (entry or diff)):
         return None
     keys = {tuple(sorted(wordplay.letters(s))) for s in solutions or [] if s}

@@ -432,11 +432,46 @@ def tree_extra(ann, entry):
     return None
 
 
+def builds_entered(entry):
+    """Whether the entry's wordplay builds the form entered in the grid (`alteration.builds: entered`), not
+    the full answer its definition refers to."""
+    alt = (entry or {}).get("alteration")
+    return isinstance(alt, dict) and alt.get("builds") == "entered"
+
+
+def entered_letter(entry):
+    """The extra or omitted letter of an entry whose wordplay builds the entered form, as (kind, letter), or
+    None: the blocks give the entered form, so the letter is what the alteration took from `from` (every
+    occurrence of one letter: "omitted") or put into it (one letter at any point: "extra")."""
+    alt = (entry or {}).get("alteration")
+    if not builds_entered(entry) or not alt.get("from"):
+        return None
+    frm, entered = letters(alt["from"]), letters(entry.get("solution"))
+    if len(entered) < len(frm):
+        gone = collections.Counter(frm) - collections.Counter(entered)
+        if len(gone) == 1:
+            (letter,) = gone
+            if frm.replace(letter, "") == entered:
+                return "omitted", letter
+    elif len(entered) == len(frm) + 1:
+        more = collections.Counter(entered) - collections.Counter(frm)
+        if len(more) == 1:
+            (letter,) = more
+            if any(entered[:k] + entered[k + 1:] == frm for k in range(len(entered)) if entered[k] == letter):
+                return "extra", letter
+    return None
+
+
 def entry_letter(ann, entry):
     """The extra or omitted letter the blocks give, as (kind, letter), or None.
     Extra: the blocks give the answer's letters and one more. Omitted: they give
     one fewer, or supply it in the clue's one single-letter block with no clue
-    words (letters the preamble supplies), once for each place it occurs."""
+    words (letters the preamble supplies), once for each place it occurs. Where
+    the wordplay builds the entered form (azed-2397: "cryptic indications refer
+    to the answers as they appear in the diagram") the blocks give the entered
+    letters and the alteration shows the letter (entered_letter)."""
+    if builds_entered(entry):
+        return entered_letter(entry)
     hit = tree_extra(ann, entry)
     if hit:
         return hit
@@ -461,12 +496,13 @@ def entry_letter(ann, entry):
     return None
 
 
-def block_letters(ann, built):
+def block_letters(ann, built, entry=None):
     """The letters `ann`'s blocks should give when the wordplay builds `built`:
     one more for an extra letter, one fewer for an omitted one the blocks do
-    not supply themselves."""
+    not supply themselves. An entry whose wordplay builds the entered form is
+    built already: its blocks give exactly `built`."""
     hl = ann.get("hiddenLetter")
-    if not isinstance(hl, dict) or hl.get("kind") not in ("extra", "omitted"):
+    if not isinstance(hl, dict) or hl.get("kind") not in ("extra", "omitted") or builds_entered(entry):
         return built
     if hl["kind"] == "extra":
         return built + (hl.get("letter") or "")

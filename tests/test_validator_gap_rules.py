@@ -88,6 +88,12 @@ check("a word moved into a definition is not dropped", [], redo(
 check("a tree replaced by none is refused", ["no_tree"], redo({"definitions": good["definitions"], "wordplay": None}))
 check("a double definition covering the clue replaces a tree", [], redo(
     {"definitions": [{"text": "Moral tale"}, {"text": "displayed, in part"}]}, clue="Moral tale displayed, in part"))
+check("a double definition may leave its link word", [], redo(
+    {"definitions": [{"text": "Moral tale"}, {"text": "part"}]}, clue="Moral tale in part"))
+check("a double definition that leaves a content word is still refused", ["no_tree"], redo(
+    {"definitions": [{"text": "Moral tale"}, {"text": "part"}]}, clue="Moral tale displayed, in part"))
+check("a single definition that leaves only a link word is still refused", ["no_tree"], redo(
+    {"definitions": [{"text": "Moral tale"}], "wordplay": None}, clue="Moral tale in"))
 check("no old tree means no loss", [], redo({"definitions": [], "wordplay": None}, old={"definitions": []}))
 bare = {"definitions": good["definitions"], "wordplay": {
     "op": "cryptic", "parts": [{"words": "part", "at": 25}, {"words": "Moral tale, displayed, in", "at": 0}]}}

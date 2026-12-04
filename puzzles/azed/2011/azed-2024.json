@@ -35,7 +35,8 @@
   "check": "34 entries, 91 crossings, 0 conflicts"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
  ],
  "entries": [
   {
@@ -1026,22 +1027,20 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Actor in court formerly",
-      "at": 0
+      "text": "Actor",
+      "at": 0,
+      "meaning": "John ... is a Scottish actor, known by his surname"
+     },
+     {
+      "text": "court formerly",
+      "at": 9,
+      "meaning": "... were the sittings of a court, as the old Quarter ... were"
      }
     ],
-    "wordplay": {
-     "op": "cryptic",
-     "parts": [
-      {
-       "words": "Actor in court formerly",
-       "note": "surface reading: a performer at a royal court in times past; setter's reading, not worked out: the legal sense of court"
-      }
-     ]
-    },
     "explanation": {
-     "walkthrough": "UNCONFIRMED GUESS: crossing letters give ?ESSI?NS and this fits, but how 'Actor' works here is not parsed; CESSIONS and HESSIANS fit those letters too. Await the published solution.",
-     "definitionFit": "Sessions were sittings of a court, and the Quarter Sessions were English local criminal courts that no longer exist."
+     "surface": "An actor appears in a court of the past.",
+     "walkthrough": "'in' is only the link joining the two meanings.",
+     "definitionFit": "Sessions names the actor John Sessions and, in the plural, the sittings of a court, such as the former Quarter Sessions."
     },
     "features": {
      "answerInScene": false,
@@ -1134,6 +1133,7 @@
        "indicators": [
         {
          "text": "transforming",
+         "at": 49,
          "note": "transforming changes the form, so the collected letters are rebuilt in a new order"
         }
        ],
@@ -1143,14 +1143,19 @@
          "indicators": [
           {
            "text": "limitless",
+           "at": 20,
            "note": "limitless means without its limits, the first and last letters cut off"
           }
          ],
          "parts": [
           {
            "words": "disaster",
+           "at": 30,
            "gives": "CALAMITY",
            "note": "a calamity is a disaster"
+          },
+          {
+           "gives": "C"
           },
           {
            "gives": "Y"
@@ -1159,33 +1164,26 @@
         },
         {
          "words": "act is",
+         "at": 42,
          "note": "taken as written"
         }
        ]
       },
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "words": "Civil Service",
-         "gives": "CS",
-         "note": "CS is the standard abbreviation for Civil Service"
-        },
-        {
-         "gives": "C"
-        }
-       ]
+       "words": "Civil Service",
+       "at": 62,
+       "gives": "CS"
       }
      ]
     },
     "spelling": "SALAMI TACTICS",
     "explanation": {
-     "surface": "A complaint that cuts to the Civil Service, made bit by bit, amount to a catastrophe.",
-     "walkthrough": "'In' is only a link here, not a container signal; every letter after it, 'Civil Service' abbreviated included, goes into the mix.",
+     "surface": "A complaint that cuts into the Civil Service bit by bit amounts to a catastrophe.",
+     "walkthrough": "'in' only links the two fodder pieces; 'limitless' cuts CALAMITY to ALAMIT, which with ACT IS and CS is rearranged into SALAMI TACTICS.",
      "definitionFit": "Salami tactics achieve a large aim by many thin slices, like cutting a sausage, a fair picture of reducing something by degrees."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "transforming"
     }
@@ -1869,9 +1867,17 @@
     ],
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "from obscurity",
+       "at": 23,
+       "note": "the second half of the phrase that began with Rescue, closing it round the fodder"
+      }
+     ],
      "parts": [
       {
        "words": "Rescue",
+       "at": 0,
        "gives": "DISINTER",
        "note": "with the later words 'from obscurity' this means to dig up and bring back into view"
       },
@@ -1880,12 +1886,14 @@
        "indicators": [
         {
          "text": "knackered",
+         "at": 7,
          "note": "knackered means worn out and broken down, so these letters are knocked into a different order"
         }
        ],
        "parts": [
         {
          "words": "steed",
+         "at": 17,
          "note": "taken as written"
         }
        ]
@@ -1894,7 +1902,7 @@
     },
     "explanation": {
      "surface": "Saving an exhausted old horse from the knacker's yard would be a kind act.",
-     "walkthrough": "A knacker's yard is where worn-out horses are slaughtered, which makes 'knackered steed' read naturally. The two halves of 'Rescue ... from obscurity' surround the fodder.",
+     "walkthrough": "The phrase 'rescue from obscurity' is broken in two by 'knackered steed'; the second half closes it and joins the two pieces.",
      "definitionFit": "Disinterested means acting without selfish motive, free of personal gain, which is the unselfish sense of generous."
     },
     "features": {

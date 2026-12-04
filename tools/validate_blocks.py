@@ -37,7 +37,7 @@ def blocks_miss_letters(ann, entry):
     if any(x in atype for x in UNBALANCED_TYPES) or atype in UNBALANCED_EXACT_TYPES:
         return False
     got = "".join(letters(b.get("gives")) for b in ann.get("blocks") or [] if isinstance(b, dict))
-    want = block_letters(ann, wordplay_letters(ann, entry))
+    want = block_letters(ann, wordplay_letters(ann, entry), entry)
     # A repeat shows one copy as its blocks (annotation.repeat_copy_letters).
     got2 = got + annotation.repeat_copy_letters(ann.get("wordplay"), wordplay_letters(ann, entry))
     if bool(got) and sorted(got) != sorted(want) and sorted(got2) != sorted(want):
@@ -146,7 +146,7 @@ def check_blocks_account_for_answer(entries, errors, warnings):
             continue
         if blocks_miss_letters(ann, e):
             got = "".join(letters(b.get("gives")) for b in ann.get("blocks", []))
-            want = block_letters(ann, wordplay_letters(ann, e))
+            want = block_letters(ann, wordplay_letters(ann, e), e)
             tag = f"{e['number']}{'A' if e['direction'] == 'across' else 'D'}"
             hits.append(tag)
             extra, missing = multiset_diff(got, want)

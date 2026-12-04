@@ -109,6 +109,10 @@ WORDPLAY_BUILDS_ENTRY = re.compile(
     r"(?:mutilated|shortened|truncated|abbreviated|misprinted|entered)\s+forms?\b"
     # Genius 158: "some of them require a positive/negative switch before entry in the grid, as indicated in
     # their clue's wordplay": the wordplay itself carries the switch, so it builds what is entered.
+    # Azed 2397: "Definitions ... refer to untreated answers; cryptic indications in both refer to the answers as
+    # they appear in the diagram". Only the cryptic indications: definitions "as they appear" would not.
+    r"|\bcryptic\s+indications?\b[^.;]{0,40}?\brefers?\s+to\s+the\s+answers?\s+as\s+they\s+appear\s+in\s+the\s+"
+    r"(?:diagram|grid)\b"
     r"|\b(?:before|prior\s+to)\s+entry\b[^.]{0,60}?\bindicated\s+in\s+(?:their|its|the|each)\s+clue[’']?s?\s+wordplay\b")
 
 

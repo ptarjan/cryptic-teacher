@@ -220,6 +220,17 @@ checks += [
      treed("Measure piece of tile removed from lake", "MERE", ["deletion"], "lake",
            {"op": "deletion", "indicators": [{"text": "piece of tile removed"}],
             "parts": [leaf("Measure", "METRE"), {"gives": "T"}]})),
+    # "in" right after the run is a link ("Tree leaves in ..."), not a hiding signal; before the run, or any
+    # other signal after it, still refuses.
+    ("'in' after the run is a link, not a signal", 0,
+     treed("Style always in motion", "WAY", ["charade"], "Style",
+           {"op": "charade", "parts": [leaf("always", "WAY")]})),
+    ("'in' before the run still signals hiding", 1,
+     treed("Style in always motion", "WAY", ["charade"], "Style",
+           {"op": "charade", "parts": [leaf("always", "WAY")]})),
+    ("'some' after the run still signals hiding", 1,
+     treed("Style always some motion", "WAY", ["charade"], "Style",
+           {"op": "charade", "parts": [leaf("always", "WAY")]})),
 ]
 
 bad = [f"{name}: {len(errs)} errors, want {want} {errs}" for name, want, errs in checks

@@ -222,6 +222,32 @@ check("alteration message needs an order of clues or unordered", True,
 check("alteration kind passes the schema", False,
       [m for m in puzzle_schema.validate(puzzle_schema.order(puzzle(moved, [{**amsg[0], "text": "SES"}]))) if "messages" in str(m)])
 
+# azed-2397: the wordplay builds the entered form (CHCHLIC), so the blocks give the entered letters and the
+# letter the preamble drops (every O of CHOCOHOLIC) is read off the alteration, not the blocks.
+def entered(answer, frm, hidden, direction="across", builds="entered"):
+    e = entry(1, direction, "Aaa bbb", answer, {"words": "Aaa", "gives": answer}, hidden)
+    e["alteration"] = {"from": frm, "steps": [{"op": "deletion" if direction == "across" else "insertion"}]}
+    if builds:
+        e["alteration"]["builds"] = builds
+    return e
+
+ent = entered("CHCHLIC", "CHOCOHOLIC", {"kind": "omitted", "letter": "O"})
+check("an entered form's omitted letter is the alteration's", False, hm.letter_problems(seen(ent), ent))
+check("it reads as omitted O", True, hm.entry_letter(seen(ent), ent) == ("omitted", "O") or [])
+check("the blocks are held to the entered form, not the full answer", False,
+      [1 for a in [seen(ent)] if a["blocks"] and
+       hm.block_letters(a, "CHCHLIC", ent) != "CHCHLIC"])
+wrong = entered("CHCHLIC", "CHOCOHOLIC", {"kind": "omitted", "letter": "H"})
+check("a wrong omitted letter on an entered form is refused", True, hm.letter_problems(seen(wrong), wrong))
+partial = entered("CHCHOLIC", "CHOCOHOLIC", {"kind": "omitted", "letter": "O"})
+check("an entered form that dropped only some Os is no omission", True, hm.entered_letter(partial) is None or [])
+unbuilt = entered("CHCHLIC", "CHOCOHOLIC", {"kind": "omitted", "letter": "O"}, builds=None)
+check("without builds: entered the old blocks rule still holds", True, hm.entered_letter(unbuilt) is None or [])
+ext = entered("HALEXIA", "ALEXIA", {"kind": "extra", "letter": "H"}, "down")
+check("an entered form's extra letter is the alteration's", False, hm.letter_problems(seen(ext), ext))
+badext = entered("HALEXIA", "ALEXIA", {"kind": "extra", "letter": "A"}, "down")
+check("a wrong extra letter on an entered form is refused", True, hm.letter_problems(seen(badext), badext))
+
 if fails:
     raise SystemExit(fails)
 print("all hidden-message checks passed")

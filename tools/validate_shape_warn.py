@@ -208,7 +208,8 @@ def redo_regressions(old, new, clue):
     if not wp or not (wp.get("op") or wp.get("words")):
         if old.get("wordplay"):
             defs = new.get("definitions") or []
-            if not (len(defs) >= 2 and _clue_words(clue) <= _accounted_words(new)):
+            # The link word between two definitions ("Actor in court formerly") is no unexplained word.
+            if not (len(defs) >= 2 and _clue_words(clue) - CONNECTIVE_WORDS <= _accounted_words(new)):
                 out.append("no_tree: the new annotation has no wordplay tree where the old one had one")
             return out
     elif "spooner" in (clue or "").lower() and not any(n.get("op") == "spoonerism" for n in _walk(wp)):

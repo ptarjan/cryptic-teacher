@@ -92,6 +92,27 @@ got, tree = step168("TT")
 same("a plain preamble signs no multi-letter removal", stamp_device_ops({"wordplay": tree}, PLAIN, SOL168)["wordplay"].get("device"), None)
 same("194's one-letter step does not stretch to two", stamp_device_ops({"wordplay": tree}, G194, SOL168)["wordplay"].get("device"), None)
 
+# Genius 156: eleven clues are "identically deficient": the letters missing (MM) are the run eleven solutions hold.
+G156 = ("Eleven clues are identically deficient in their cryptic component, reflecting the passing of the "
+        "solution to one of them. Obstruction has been removed for walking encyclopaedia (4-3)")
+SOL156 = ["SLAMMAKIN", "SUMMON", "MIDSUMMER", "INCOMMODE", "RAMMER", "MAMMARIES", "COMMUNION", "EMMER",
+          "PERSIMMON", "STEMMER", "RECOMMEND", "MISERY", "DANISH", "NURMI", "CORFU"]
+same("156 reads as a letter step", preamble_letter_step(G156), True)
+ok156 = letter_step_allowed(G156, SOL156)
+same("156: MM is the run eleven solutions hold", ok156("MM"), True)
+same("156: M is in more solutions than eleven", ok156("M"), False)
+same("156: a run no solution holds", (ok156("XY"), ok156("")), (False, False))
+same("156: a run too rare to be the eleven", ok156("SLAM"), False)
+same("156: nothing without the puzzle's solutions", letter_step_allowed(G156, [])("MM"), False)
+same("156: eleven that is not the stated count", letter_step_allowed(G156.replace("Eleven", "Twelve"), SOL156)("MM"), False)
+tree156 = {"op": "container", "parts": [
+    {"op": "reversal", "indicators": [{"text": "elevated", "at": 9}], "parts": [{"words": "intelligence", "at": 18, "gives": "NOUS"}]},
+    {"gives": "MM"}]}
+same("156: the container of bare MM is signed", stamp_device_ops({"wordplay": tree156}, G156, SOL156)["wordplay"].get("device"), True)
+bad156 = {**tree156, "parts": [tree156["parts"][0], {"gives": "M"}]}
+same("156: a bare M is not licensed", stamp_device_ops({"wordplay": bad156}, G156, SOL156)["wordplay"].get("device"), None)
+same("156: a plain preamble signs no bare MM", stamp_device_ops({"wordplay": tree156}, PLAIN, SOL156)["wordplay"].get("device"), None)
+
 # A hidden anagram the preamble announces.
 ARAU = "Each clue contains both a definition and a hidden anagram of the solution; they may overlap."
 same("a hidden anagram signs both ops", preamble_device_ops(ARAU), {"anagram", "hidden"})
@@ -121,6 +142,17 @@ G158 = {"preamble": "Definitions for all the solutions are normal, but some of t
 same("158 builds the entry", definitions.wordplay_builds_entry(G158), True)
 same("a switch before entry with no wordplay clause stays strict",
      definitions.wordplay_builds_entry({"preamble": "Some answers require a switch before entry in the grid."}), False)
+
+# Azed 2397: "cryptic indications in both refer to the answers as they appear in the diagram".
+A2397 = ("Definitions in both across and down clues refer to untreated answers; cryptic indications in both "
+         "refer to the answers as they appear in the diagram. Numbers in brackets show the length of untreated "
+         "answers, both across and down.")
+same("2397 builds the entry", definitions.wordplay_builds_entry({"preamble": A2397}), True)
+same("definitions alone referring to the diagram's answers stay strict", definitions.wordplay_builds_entry(
+    {"preamble": "Definitions refer to the answers as they appear in the diagram."}), False)
+same("cryptic indications referring to the untreated answers stay strict", definitions.wordplay_builds_entry(
+    {"preamble": "Definitions refer to the answers as they appear in the diagram; cryptic indications "
+                 "refer to the untreated answers."}), False)
 
 # Azed 2250: a letter added to each printed clue.
 A2250 = ("Each clue requires the addition (at any point) of a single letter before it can be satisfactorily "

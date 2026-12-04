@@ -239,7 +239,10 @@ def hiding_signal(ann, clue, lo, hi, direction):
     of 153 runs in the earlier leftover/chance list refused). With it: catches 0.722 of the same 2,182 (a
     reversal word such as "over" or "around" that the corpus does not file as reversal is the loss); refuses 4
     of those 153 (21428 OVAL, which is hidden, and 3 chance runs: IRIS, WHOOP, NOR), where 29430 BILL,
-    independent-11801 WAY and indysunday-1303 MERE, all correct, passed. tests/test_hidden_edges.py."""
+    independent-11801 WAY and indysunday-1303 MERE, all correct, passed. These rates predate the fix that made the
+    "in"-after-the-run rule apply (it compared an upper-case token with "in" and never fired) and were not
+    re-measured: the fix only stops refusing, so the catch rates can only have fallen a little.
+    tests/test_hidden_edges.py."""
     phrases = hiding_phrases()[1 if direction == "reversed" else 0]
     words = list(HIDDEN_WORD_RE.finditer(clue))
     toks = [letters(m.group()) for m in words]  # not indicator_keys': it loads blog_facts, and every OCR unit loads this
@@ -250,7 +253,7 @@ def hiding_signal(ann, clue, lo, hi, direction):
         for start in (first - n, last + 1):
             if start < 0 or start + n > len(words) or tuple(toks[start:start + n]) not in phrases:
                 continue
-            if n == 1 and start > last and toks[start] == "in":
+            if n == 1 and start > last and toks[start] == "IN":
                 continue            # "in" after the run is a link ("Tree leaves in ..."), not a signal
             a, b = words[start].start(), words[start + n - 1].end()
             if any(a < y and x < b for x, y in jobs):
