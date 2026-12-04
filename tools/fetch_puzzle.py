@@ -80,6 +80,7 @@ import dashes  # and one spelling of a dash and an ellipsis; see tools/dashes.py
 import leading_quote  # and no stray quote or leaked number at an OCR clue's start; see tools/leading_quote.py
 import puzzle_tags  # what is unusual about a puzzle; see tools/puzzle_tags.py
 import puzzle_style  # whether a puzzle is a cryptic at all
+import style_profile  # series_hash: the style bands an index row depends on
 from puzzle_paths import (  # re-exported for the tools that ask here
     puzzle_path, puzzle_files, resolve_puzzle as resolve_puzzle, shim_path)
 
@@ -3325,12 +3326,16 @@ def index_row_deps(path, row):
 
     For a puzzle the queue lists, also the key of the code and data that decide whether
     a listed clue is still flagged (row_cache.verdict_code): that code is not in the row's
-    code key (row_cache.VERDICTS), so a rule edit re-makes these rows and no others."""
+    code key (row_cache.VERDICTS), so a rule edit re-makes these rows and no others.
+
+    And the style bands that can match the puzzle (style_profile.series_hash): the bands are
+    no part of the row's code key (row_cache.STYLE), so an edit to a band re-makes only the
+    rows of the series it names."""
     import row_cache
     import shape_queue
     listed = shape_queue.listed_ids(row["id"])
     return (sidecar_blob(path), row["id"] in puzzle_tags.blogged_ninas(), shim_record.md5(shim_path(path)),
-            listed, row_cache.verdict_code() if listed else None)
+            style_profile.series_hash(row["id"]), listed, row_cache.verdict_code() if listed else None)
 
 
 #: A map over more puzzle files than this lists the sidecars' blob ids off

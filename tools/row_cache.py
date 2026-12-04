@@ -241,11 +241,20 @@ DERIVED = {"build_abbreviations.table": lambda: __import__("build_abbreviations"
 VERDICTS = {("fetch_puzzle", "index_row"): ("shape_queue.verdict", "row_cache.verdict_code")}
 
 
+#: Maps whose rows carry style_profile.series_hash(id) in their deps, so style_profile.bands
+#: (and the tools/data/style_profiles.json it reads) is left out of their key: an edit to a
+#: band re-makes only the rows of the series it names, plus a band naming none re-makes all.
+#: The deps functions of exactly these maps must call series_hash (tests/test_style_deps.py).
+STYLE = {("fetch_puzzle", "index_row"), ("difficulty", "difficulty_row"), ("difficulty", "check_row"),
+         ("og_list", "card_row")}
+
+
 def opaque_for(name, roots):
     """The `opaque` definitions of a map over `roots` in module `name`: the transport
-    modules and the VERDICTS its rows carry in their deps."""
+    modules, the VERDICTS its rows carry in their deps, and the style bands (STYLE)."""
     return (*code_reach.TRANSPORT,
-            *(v for (module, fn), vs in sorted(VERDICTS.items()) if module == name and fn in roots for v in vs))
+            *(v for (module, fn), vs in sorted(VERDICTS.items()) if module == name and fn in roots for v in vs),
+            *(("style_profile.bands",) if any(module == name and fn in roots for module, fn in STYLE) else ()))
 
 
 def verdict_code():

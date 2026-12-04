@@ -19,6 +19,7 @@ exceptions the code had (annotation.LETTER_COUNT_ONLY, shape_queue.CONVENTION_SE
 flags every series may use). tests/test_style_profile.py proves it.
 """
 import functools
+import hashlib
 import json
 import re
 from dataclasses import dataclass
@@ -89,6 +90,24 @@ STRICT = Profile()
 @functools.lru_cache(maxsize=1)
 def bands():
     return tuple(json.loads(DATA.read_text(encoding="utf-8"))["profiles"])
+
+
+@functools.lru_cache(maxsize=None)
+def _series_hash(series):
+    mine = [b for b in bands() if b.get("series", "*") == "*" or series in b["series"]]
+    return hashlib.sha1(json.dumps(mine, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+def series_hash(pid):
+    """A hash of the bands that can match a puzzle of id `pid`: those naming its
+    series, and those naming none ("series": "*", or no `series`), exactly the
+    bands _matches() lets through on the series alone. A row cached over a
+    puzzle carries this in its deps, with style_profile.bands left out of the
+    row's code key (row_cache.STYLE), so an edit to a Times band makes the
+    Times rows again and no other series'. Every band is selected by series
+    alone here: the date and preamble tests inside _matches() only narrow a
+    band that already matched."""
+    return _series_hash(series_of_id(pid))
 
 
 def _day(date):
