@@ -34,7 +34,9 @@ check() {  # check <what> <expected> <got>
 tree="$(mktemp -d)"
 # Fail fast, not at the CI job's 30-minute cut: a pool that never finishes
 # (a stub bypassed, a loop that does not end) is killed here with a verdict.
-( sleep "${POOL_TEST_SECS:-420}"; echo "FAIL the pool test did not finish in ${POOL_TEST_SECS:-420}s (hung)"; kill -TERM $$ ) &
+# The sleep holds no output: killing this subshell at exit leaves it running, and one
+# holding the runner's pipe keeps the script "running" until it ends (420 s in CI).
+( sleep "${POOL_TEST_SECS:-420}" >/dev/null 2>&1; echo "FAIL the pool test did not finish in ${POOL_TEST_SECS:-420}s (hung)"; kill -TERM $$ ) &
 WATCHDOG=$!
 trap 'kill $WATCHDOG 2>/dev/null; rm -rf "$tree" /tmp/ct-prereset-pooltest-$$-*' EXIT
 EVENTS="$tree/events"

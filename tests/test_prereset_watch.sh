@@ -59,7 +59,9 @@ check "a quiet log with no finished run (long runs in flight) is not stuck" "" "
 # A burn whose child is the startup reindex: a quiet log and a finished run are
 # the reindex being slow, so it is said once in the log and alerted only past
 # WATCH_REINDEX_MIN.
-printf '%s\n' 'bash -c '"'"'exec -a "python3 tools/fetch_puzzle.py --reindex" sleep 300'"'"' &' 'wait' >"$tree/burn2.sh"
+# The reindex stand-in holds no output: killing burn2 leaves it running, and one holding
+# the runner's pipe keeps the script "running" for its 300 s (300 s in CI).
+printf '%s\n' 'bash -c '"'"'exec -a "python3 tools/fetch_puzzle.py --reindex" sleep 300'"'"' >/dev/null 2>&1 &' 'wait' >"$tree/burn2.sh"
 bash -c 'exec -a prereset_backfill.sh bash "$0"' "$tree/burn2.sh" &
 burn2=$!; pids="$pids $burn2"
 echo "$burn2" >"$tree/lock/pid"
