@@ -86,7 +86,11 @@ _EXTRA_PAIRS = frozenset({("PLAYED", "P"), ("ELECTRONICALLY", "E"), ("ELECTRONIC
                           ("RUBLE", "R"), ("RUBLES", "R"), ("LITER", "L"), ("LITERS", "L"), ("KILOMETER", "K"),
                           ("KILOGRAMME", "K"), ("SULFUR", "S"),
                           # the symbols of physics and statistics, and the Australian state's letter
-                          ("CAPACITANCE", "C"), ("PROBABILITY", "P"), ("QUEENSLAND", "Q")})  # compass adjectives, "united" and "without" (w/o), judged fine
+                          ("CAPACITANCE", "C"), ("PROBABILITY", "P"), ("QUEENSLAND", "Q"),
+                          # round 20 (12-04), each in dictionary.com's Random House / Collins entries: "m"/"M" middle,
+                          # "M." Marquis and meridian, "D." dinar(s), "T." tablespoon(ful), "p." population
+                          ("MIDDLE", "M"), ("MARQUIS", "M"), ("MERIDIAN", "M"), ("DINAR", "D"), ("DINARS", "D"),
+                          ("TABLESPOON", "T"), ("TABLESPOONFUL", "T"), ("POPULATION", "P")})  # compass adjectives, "united" and "without" (w/o), judged fine
 
 
 def _known_pair(words, gives):
