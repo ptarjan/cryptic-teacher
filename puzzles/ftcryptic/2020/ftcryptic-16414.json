@@ -1822,33 +1822,48 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "Dismantle",
        "at": 0,
-       "note": "the canape is taken apart, its letters to be reassembled once the a has gone"
+       "note": "to dismantle something is to take it to pieces, so the letters can be put together in a new order"
       }
      ],
      "parts": [
       {
-       "words": "canape",
-       "at": 10
-      },
-      {
-       "words": "a",
-       "at": 28
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "and remove",
+         "at": 17,
+         "note": "to remove something is to take it away, so a letter is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "canape",
+         "at": 10,
+         "note": "taken as written"
+        },
+        {
+         "words": "a",
+         "at": 28,
+         "note": "taken as written"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Instructions to pull apart a canape and pick out a nut.",
-     "walkthrough": "'remove' takes A out of CANAPE before 'Dismantle' reshuffles CANPE.",
-     "definitionFit": "The pecan is the edible kernel of a North American hickory tree, a type of nut."
+     "surface": "Take a party snack apart and pick out a nut.",
+     "walkthrough": "'a nut' looks like one phrase, but the 'a' is what 'remove' takes out of CANAPE. 'Dismantle' then rearranges the letters left, CNAPE.",
+     "definitionFit": "It is the smooth-shelled kernel of a North American hickory tree, popular in pies."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "a"
     }
    }
   },
