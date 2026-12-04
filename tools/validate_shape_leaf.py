@@ -444,13 +444,24 @@ def own_ind_in_leaf(tree):
     for node in _walk(tree):
         if "op" not in node or node.get("unchecked") or node["op"] == "anagram":
             continue
-        inds = [re.findall(r"[a-z']+", str(i.get("text") or "").lower()) for i in node.get("indicators") or [] if isinstance(i, dict)]
+        inds = [(re.findall(r"[a-z']+", str(i.get("text") or "").lower()), i) for i in node.get("indicators") or [] if isinstance(i, dict)]
         for p in (q for q in node.get("parts") or [] if isinstance(q, dict) and "op" not in q and q.get("gives")):
             words = re.findall(r"[a-z']+", str(p.get("words") or "").lower())
+            # Both located: the indicator is inside the leaf only if its place lies within the leaf's. A second copy
+            # of the same words elsewhere in the clue ("Letting one escape? Letting one escape") is no overlap.
+            inside = [iw for iw, i in inds if not _apart(i, p)]
             n += any(iw and len(words) > len(iw) and (words[-len(iw):] == iw or (
-                words[:len(iw)] == iw and node["op"] not in wordplay.SELECT)) for iw in inds)
-            n += node["op"] == "deletion" and any(iw and words == iw and len(iw) > 1 for iw in inds)  # r30 FN: leaf "not at first" under the indicator "not at first"
+                words[:len(iw)] == iw and node["op"] not in wordplay.SELECT)) for iw in inside)
+            n += node["op"] == "deletion" and any(iw and words == iw and len(iw) > 1 for iw in inside)  # r30 FN: leaf "not at first" under the indicator "not at first"
     return n
+
+
+def _apart(ind, leaf):
+    """True when the indicator and the leaf are both located and the indicator does not lie within the leaf."""
+    a, b = ind.get("at"), leaf.get("at")
+    if not isinstance(a, int) or not isinstance(b, int) or isinstance(a, bool) or isinstance(b, bool):
+        return False
+    return not (b <= a and a + len(str(ind.get("text") or "")) <= b + len(str(leaf.get("words") or "")))
 
 
 DOUBLED_APOSTROPHE = "a quoted word has a doubled apostrophe inside it (Guardian''s for Guardian's)"

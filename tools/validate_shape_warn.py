@@ -729,6 +729,16 @@ def ana_spans(tree):
     return leaves, nested, own
 
 
+def _without_removed(clue, a, b, removed):
+    """clue[a:b] with the span of the preamble's `removedWord` (definitions.removed_word_span: (at, text) or None)
+    blanked, so that word is no content word of the gap."""
+    gap = clue[a:b]
+    if removed:
+        s, t = removed[0], removed[0] + len(removed[1])
+        gap = "".join(" " if s <= a + k < t else c for k, c in enumerate(gap))
+    return gap
+
+
 def ana_apart(tree, ann, clue):
     """The words between an anagram's indicator and its fodder that are no link word or definition word:
     "'text': word, word"; "" when the indicator touches. The fodder is its pieces (ana_spans), so an indicator
@@ -757,11 +767,13 @@ def ana_apart(tree, ann, clue):
     pieces = sorted(leaves + nested)
     if max(e for _, e, _ in pieces + own) > len(clue):
         return ""
+    removed = definitions.removed_word_span(ann, clue)   # the preamble's redundant word: no word of any gap
     best = None
     for s, e, text in own:
         right = [p for p in pieces if p[0] >= e]
         left = [p for p in pieces if p[1] <= s]
-        gaps = ([clue[e:min(right)[0]]] if right else []) + ([clue[max(left, key=lambda p: p[1])[1]:s]] if left else [])
+        spans = ([(e, min(right)[0])] if right else []) + ([(max(left, key=lambda p: p[1])[1], s)] if left else [])
+        gaps = [_without_removed(clue, a, b, removed) for a, b in spans]
         if any(p[0] < e and s < p[1] for p in pieces):
             gaps.append("")         # sits on a piece: touching (anaIndInFodder reads that)
         bad = [[w for w in words_of(g) if w not in allowed] for g in gaps]

@@ -252,6 +252,20 @@ check("'briefly' with a note saying the word was shortened is counted", 1, v.tru
     {"op": "container", "parts": [{"words": "party briefly", "gives": "RAV", "note": "RAVE, shortened"}]}) if v._lexicon_letters() else 1)
 check("a leaf that is exactly the indicator's words is counted", 1, v.own_ind_in_leaf({"op": "deletion", "indicators": [
     {"text": "not at first"}], "parts": [{"words": "Idle", "gives": "SLACKING"}, {"words": "not at first", "gives": "S"}]}))
+# Located on both sides, the places decide (toughie-1414 5a): the second "escape" is no part of the first leaf's words.
+spring = {"op": "deletion", "indicators": [{"text": "Letting", "at": 28}, {"text": "escape", "at": 40}], "parts": [
+    {"words": "letting one escape", "gives": "SPARING", "at": 8}, {"words": "one", "gives": "A", "at": 36}]}
+check("ownIndInLeaf: an indicator that is a second copy of the leaf's words, placed elsewhere, is not inside it", 0,
+      v.own_ind_in_leaf(spring))
+spring["indicators"][1]["at"] = 20
+check("ownIndInLeaf: the same words placed at the end of the leaf are inside it", 1, v.own_ind_in_leaf(spring))
+del spring["indicators"][1]["at"]
+check("ownIndInLeaf: unlocated, the text decides as before", 1, v.own_ind_in_leaf(spring))
+rotator = {"op": "palindrome", "indicators": [{"text": "may swivel", "at": 17}], "parts": [
+    {"words": "What may swivel", "gives": "ROTATOR", "at": 0}]}
+check("ownIndInLeaf: cryptic-24240 28a, the repeated words after the comma are the indicator", 0, v.own_ind_in_leaf(rotator))
+rotator["indicators"][0]["at"] = 5
+check("ownIndInLeaf: the indicator inside the leaf is still counted", 1, v.own_ind_in_leaf(rotator))
 check("a deletion removing a lone selection word is counted", 1, v.selector_as_cut({"op": "deletion", "parts": [
     {"words": "step", "gives": "PACE"}, {"words": "leader", "gives": "P"}]}) if v._owner_type("leader") == "letter_selection" else 1)
 shah = {"op": "charade", "parts": [{"op": "last", "indicators": [{"text": "finally"}], "parts": [{"words": "enemies"}]},

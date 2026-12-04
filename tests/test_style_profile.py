@@ -391,6 +391,17 @@ removed = {"op": "anagram", "indicators": [{"text": "arranged", "at": 32}], "par
     {"text": "not", "at": 12}], "parts": [{"words": "Researcher", "at": 0}, {"gives": "RC"}]}]}
 check("ana_apart: the words a deletion removes (a letters-only leaf) are the fodder's, not a gap",
       VA.ana_apart(removed, {}, "Researcher, not Roman Catholic, arranged run through") == "")
+# genius-278 5d: the preamble's redundant word ("horse") stands between the indicator and its fodder
+enth = {"op": "anagram", "indicators": [{"text": "Broken", "at": 0}], "parts": [{"words": "has minutes", "at": 13}]}
+enth_clue = "Broken horse has minutes to find spirit"
+enth_ann = {"definitions": [{"text": "spirit", "at": 33}]}
+check("ana_apart: a word the preamble removes is no gap word (genius-278 5d)",
+      VA.ana_apart(enth, dict(enth_ann, removedWord="horse"), enth_clue) == "")
+check("ana_apart: the same word with no removedWord is still a gap word", "'Broken': horse" in VA.ana_apart(enth, enth_ann, enth_clue))
+check("ana_apart: a removedWord does not excuse another content word in the gap",
+      "'Broken': horse" in VA.ana_apart(enth, dict(enth_ann, removedWord="minutes"), enth_clue))
+check("ana_apart: removedWord blanks only its own word",
+      "'mixed': lovely" in VA.ana_apart(gap, {"removedWord": "and"}, "mixed lovely and oil"))
 check("linkVocab: names and verb forms are no misuse; a lowercase noun is",
       _links(0, "Hamlet oil") == "" and _links(0, "writes oil") == "" and _links(0, "seeking oil") == ""
       and "tree" in _links(0, "is a tree oil") and _links(0, "is oil") == "")
