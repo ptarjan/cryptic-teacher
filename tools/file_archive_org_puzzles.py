@@ -175,7 +175,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 import clue_repair, fix_reasons
 import byline as byline_mod
-import clue_text
+import clue_text, gale_citation
 import quotes
 import crop_window
 from clue_text import (CAPS_HEADING, COUNT_END, HEADING_ALONE, NUMBERED_HEADING, OPENING_NUMBER, OPENING_SPECK,
@@ -6767,6 +6767,9 @@ def scan_anywhere(d):
     found = lattice_titled(d, found)
     # Still none on a Gale FT or Telegraph page: its one clue block in the cached whole-page reads, numbered by its date (GALE_CLUE_DATED).
     found = gale_clue_dated_titled(d, found)
+    # Still none on a page of a Gale paper whose citations carry puzzle numbers: Gale's own title of the page, the number vouched by the
+    # neighbouring issues, its box off the page's lattice block and the headings round it (CITED_TITLE).
+    found = cited_titled(d, found)
     # Read whole and no title found (grid_first_scan reads such a page whole): a GF_TITLE rescan is done.
     if not found.get("failed") and not any(not p.get("fromSolutions") for p in found["puzzles"]):
         found = {**found, WHOLE_UNTITLED: True}
@@ -8950,6 +8953,215 @@ def gale_clue_dated_titled(d, found):
     leaf, box = blocks[0]
     return {**stamped, "puzzles": [{"number": n, "leaf": leaf, "box": centred(box, FT_GRID_SPAN), "titleReadBy": ["dated"]}],
             "solutions": [s for s in found.get("solutions") or () if s["number"] != n]}
+
+
+#: CITED_TITLE: the stamp of a scan (scan_anywhere's) of a Gale page of a CITED paper no title was read on, looked over by cited_titled
+#: (titled by it or not): its CITED_TITLE rescan is done.
+CITED_READ = "citedRead"
+#: How many days either side a page's issue the neighbouring issues that vouch its cited number are taken from (cited_neighbours).
+CITED_NEAR_DAYS = 10
+#: How like the cited number's figures a heading's must read to be that number's heading (SequenceMatcher ratio): a misread digit
+#: or one figure more or less ("5478" read "54178", "9154" for 9153) stands, another number does not.
+CITED_FIGURES_LIKE = 0.75
+#: A title line's words: "CROSSWORD PUZZLE No. 2,341", "TO-DAY'S CROSSWORD PUZZLE", "Daily Telegraph Crossword Puzzle No. 3,616"; and
+#: its figures after "No".
+CITED_TITLE_WORDS = re.compile(r"cr[o0]ss\s?w[o0]rd|puzz", re.IGNORECASE)
+CITED_TITLE_NUMBER = re.compile(r"n[o0x]\W{0,3}\s*([\dTIlSO][\dTIlSO,.\s]{1,7}[\dTIlSO])", re.IGNORECASE)
+CITED_NOT_TITLE = re.compile(r"solution|yesterday|quick|concise|winners|prize\W{0,3}comp", re.IGNORECASE)
+#: {edition dir: (number, has_grid)}: Gale's citation of the page (gale_citation.of_rows), read once.
+_CITED_PAGES = {}
+
+
+def cited_paper(paper):
+    """Whether Gale `paper`'s citations are a puzzle's number: its measured agreement with the numbers the puzzles file as
+    (gale_citation.TRUST) is at least gale_citation.TRUST_MIN."""
+    agree = gale_citation.TRUST.get(getattr(paper, "key", None))
+    return agree is not None and agree[0] >= gale_citation.TRUST_MIN * agree[1]
+
+
+def page_citation(d):
+    """(number or None, has_grid) Gale's citation of edition directory `d`'s page gives (its sources-*.json "cited"), memoized."""
+    d = Path(d)
+    if d not in _CITED_PAGES:
+        rows = []
+        for p in sorted(dir_cache.listed(d)):
+            if p.startswith("sources-") and p.endswith(".json"):
+                try:
+                    got = json.loads((d / p).read_text())
+                except (OSError, ValueError):
+                    continue
+                rows += got if isinstance(got, list) else []
+        _CITED_PAGES[d] = gale_citation.of_rows(rows)
+    return _CITED_PAGES[d]
+
+
+def cited_neighbours(d, day, paper):
+    """[(day, number)] of the other issues within CITED_NEAR_DAYS of `day`: the numbers their pages cite (the edition directories of d's
+    item and of the years' items either side) and those the series files for them. What vouches a citation or pins a number."""
+    d = Path(d)
+    out = []
+    held = held_dates(filing_series(paper))
+    for k in range(-CITED_NEAR_DAYS, CITED_NEAR_DAYS + 1):
+        other = day + datetime.timedelta(days=k)
+        if not k or other.weekday() == 6:
+            continue
+        item = re.sub(r"(?:19|20)\d\d(?=UKEnglish$)", str(other.year), d.parent.name)
+        edition = d.parent.with_name(item) / other.isoformat()
+        if edition.name in set(dir_cache.listed(edition.parent)):
+            n, _ = page_citation(edition)
+            if n is not None:
+                out.append((other, n))
+        out += [(other, m) for m in held.on_day.get(other, ())]
+    return out
+
+
+def cited_settled(d, day, paper):
+    """(number, how) Gale's citation of `d`'s page makes it (gale_citation.settled: the number the neighbouring issues pin, else the
+    citation they vouch), or (None, why): a page of a CITED paper, a weekday, citing a page with a grid on it."""
+    if d is None or not cited_paper(paper) or day.weekday() == 6:
+        return None, "not a cited paper's weekday page"
+    n, grid = page_citation(d)
+    if not grid:
+        return None, "its citation names no grid"
+    return gale_citation.settled(day, n, cited_neighbours(d, day, paper))
+
+
+def cited_placed(n, day, held, paper):
+    """(number, None) a cited number `n` (vouched by the neighbouring issues) files as for `day`, or (None, why): not the number of a
+    puzzle filed for another day. Its order among the filed ones and its step with them are telegraph_number_off's / ft_count_off's."""
+    if n in held and held[n] != day:
+        return None, f"No {n} is already filed for {held[n]}, not {day}"
+    return n, None
+
+
+def cited_figures_agree(digits, number):
+    """Whether a heading's `digits` read as cited `number`'s figures, loosely (CITED_FIGURES_LIKE)."""
+    digits = re.sub(r"\D", "", digits or "")
+    return len(digits) >= 2 and SequenceMatcher(None, digits, str(number)).ratio() >= CITED_FIGURES_LIKE
+
+
+def cited_headings(lines, number):
+    """[(box, kind, agrees)] the headings printed `lines` hold: the Telegraph's cryptic row "No. N ACROSS" (telegraph_loose_heading; kind
+    "across") and a title line "CROSSWORD PUZZLE No. N" (kind "title", the figures none when the page prints none); `agrees` whether
+    the figures read as cited `number`'s."""
+    out = []
+    found = telegraph_loose_heading(lines)
+    if found is not None and found[1]:
+        out.append((found[0], "across", cited_figures_agree(found[1], number)))
+    elif found is not None:
+        out.append((found[0], "across", False))
+    for ws in lines:
+        text = " ".join(w[4] for w in ws)
+        if not CITED_TITLE_WORDS.search(text) or CITED_NOT_TITLE.search(text) or len(text) > 80:
+            continue
+        m = CITED_TITLE_NUMBER.search(text)
+        figures = clue_text.number_figures(m.group(1)) if m else ""
+        out.append((box_of(ws), "title", bool(figures) and cited_figures_agree(figures, number)))
+    return out
+
+
+def title_over_box(block, img):
+    """A title box over lattice `block` when the page prints none: a line's height, as wide as the block, standing just clear over it
+    (locate_grid wants a grid wholly under its title)."""
+    h = max(24, img.width // 90)
+    return (block[0], max(0, block[1] - 8 - h), block[2], max(1, block[1] - 8))
+
+
+def cited_box(d, leaf, number, paper):
+    """(box, how) the title box of the page `d` leaf `leaf` whose puzzle is cited `number`, or (None, None) with no lattice block on it. In
+    turn: a heading whose figures read as the number (the cached whole-page reads', else the bands round each ruled lattice block,
+    lattice_blocks / title_bands, the reads lattice_titled left in the cache); an ACROSS heading or title line round a block, its
+    figures unread; the largest lattice block (the cryptic's, the Quick's and the solution's being smaller), a title's box over it."""
+    for words in gale_page_reads(d, leaf):
+        for box, kind, agrees in cited_headings(printed_lines(words), number):
+            if agrees:
+                return box, f"the {kind} heading its cited number's figures agree with"
+    img = page(d, leaf)
+    blocks = lattice_blocks(img)
+    if not blocks:
+        return None, None
+    key = f"{d.parent.name}_{d.name}_{leaf}"
+    loose = []
+    for g in blocks:
+        for bi, band in enumerate(title_bands(img, g, False, paper.title_heights) + title_bands(img, g, True, paper.title_heights)[3:]):
+            for which in READERS:
+                path = CROPS / "titles" / f"{key}_{'_'.join(map(str, band))}.{reader_key(which)}.json"
+                for box, kind, agrees in cited_headings(printed_lines(band_words(img, band, which, path)), number):
+                    if kind == "title" and bi == 0:
+                        box = (min(box[0], g[0]), box[1], max(box[2], g[2]), box[3])
+                    if agrees:
+                        return box, f"the {kind} heading its cited number's figures agree with"
+                    loose.append((kind != "across", bi, box, kind))
+    if loose:
+        _, _, box, kind = min(loose, key=lambda c: c[:2])
+        return box, f"the {kind} heading beside a ruled lattice block"
+    g = max(blocks, key=lambda b: ((b[2] - b[0]) * (b[3] - b[1]), -b[1]))
+    return title_over_box(g, img), "a title's width over the largest ruled lattice block"
+
+
+def cited_titled(d, found):
+    """Scan `found` of edition directory `d` with its puzzle titled by Gale's citation of the page (CITED_TITLE), where it is a page of a
+    Gale paper whose citations carry puzzle numbers (cited_paper) with no title read and no failure, stamped CITED_READ. The number
+    is cited_settled's (the citation, vouched by the neighbouring issues' own numbers, or the number they pin), its box cited_box's.
+    The page cites a puzzle it holds a grid of (the citation's "grid") or it is not titled. Outside scan(), whose key a change here
+    would move: it titles only pages scan() titled none on; `d` None (a test) gives the page back."""
+    paper = paper_of(d) if d is not None else None
+    if d is None or found.get("failed") or any(not p.get("fromSolutions") for p in found.get("puzzles") or ()) \
+            or not cited_paper(paper):
+        return found
+    try:
+        day = datetime.date.fromisoformat(found["date"])
+        leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())
+                         if (d / f"leaf_{p['leaf']:04d}.jpg").exists()})
+    except (OSError, ValueError, KeyError, TypeError):
+        return found
+    stamped = {**found, CITED_READ: True}
+    number, how = cited_settled(d, day, paper)
+    if number is None:
+        return stamped
+    for leaf in leaves:
+        box, label = cited_box(d, leaf, number, paper)
+        if box is not None:
+            return {**stamped, "puzzles": [{"number": number, "leaf": leaf, "box": box, "titleReadBy": ["cited"],
+                                            "citedHow": how, "citedBox": label}],
+                    "solutions": [s for s in found.get("solutions") or () if s["number"] != number]}
+    return stamped
+
+
+def title_over_paper(paper):
+    """`paper` read with its clue lists under its grid (clues_above off): a copy, the one Paper never changed."""
+    import copy
+    other = copy.copy(paper)
+    other.clues_above = False
+    return other
+
+
+def title_heads_grid(img, title):
+    """Whether a grid-shaped patch of ink stands right under `title` (locate_grid's under-crop, shaped_on): the title heads the grid, the
+    lists under it, not the lists over the grid."""
+    try:
+        box, side = locate_grid(img, tuple(title))
+    except (ValueError, TypeError):
+        return False
+    return side == "below" and box is not None and shaped_on(img, box)
+
+
+def cited_stale(row):
+    """Whether Gale ledger `row` holds a scan under a current key of a page of a CITED paper that titled none (not failed, no verdict,
+    read) and was not looked over by cited_titled, whose citation settles a number (cited_settled): scanned again once."""
+    scan = (row or {}).get("scan") or {}
+    rel = (row or {}).get("edition") or ""
+    if scan.get(CITED_READ) or scan.get("failed") or "inputs" not in row or row.get("verdicts") \
+            or any(not p.get("fromSolutions") for p in scan.get("puzzles") or ()) or not rel.startswith("Gale"):
+        return False
+    paper = paper_of(rel)
+    if not cited_paper(paper) or row.get("scanKey") not in current_keys(paper):
+        return False
+    try:
+        day = datetime.date.fromisoformat(str(scan.get("date"))[:10])
+    except ValueError:
+        return False
+    return cited_settled(CACHE / rel, day, paper)[0] is not None
 
 
 #: The key of a Gale Times scan (scan_anywhere's) of a SMALL_YEARS page no title was read on whose cached
@@ -12613,7 +12825,7 @@ TELEGRAPH_COUNT_DAYS = 60
 TELEGRAPH_COUNT_TOLERANCE = 10
 
 
-def telegraph_number_off(n, day, held, paper=None):
+def telegraph_number_off(n, day, held, paper=None, cited=False):
     """Why No `n` cannot be the Telegraph of `day`, or None: the one check every number a Telegraph title settles on
     passes (filed_number). It must lie within the paper's slack of the number the date implies; sit in date order
     among the steady filed numbers (puzzle_integrity.order_flags, the rule the DATE check and the write gate hold);
@@ -12623,7 +12835,9 @@ def telegraph_number_off(n, day, held, paper=None):
     import puzzle_integrity  # imported here as in the write path: it imports this module back
     paper = paper or GALE_TELEGRAPH
     want = paper.expected(day)
-    if abs(n - want) > paper.slack:
+    # CITED_TITLE: a number Gale's citation gives and the neighbouring issues vouch (cited_settled) needs no date-implied count (40-70 off by
+    # 1970, far off before 1930): its order among the filed numbers and its step with the nearest of them are what is weighed.
+    if abs(n - want) > paper.slack and not cited:
         return f"No {n} on {day} is not within {paper.slack} of the {want} the date implies: a misread title"
     steady = Held.of(held).steady(paper.expected)
     below = max((m for m in steady.numbers if m < n), default=None)
@@ -12931,6 +13145,19 @@ def _filed_number(d, found, hit):
     if paper in (TIMES, GALE) and day.weekday() == 6:
         return None, day, f"{day} is a Sunday and the Times prints no daily cryptic on it: a Sunday paper's puzzle"
     held = held_dates(filing_series(paper))
+    # CITED_TITLE: a title read off Gale's citation (titleReadBy "cited") whose number the neighbouring issues still vouch (cited_settled)
+    # is weighed by its place among the filed numbers alone: the date-implied count it would otherwise be held to is wrong before 1970.
+    if "cited" in (hit.get("titleReadBy") or ()) and paper.key in gale_citation.TRUST:
+        settled, _ = cited_settled(d, day, paper)
+        if settled is not None:
+            number, why = cited_placed(settled, day, held, paper)
+            if number is not None and paper.series == "telegraph":
+                why = telegraph_number_off(number, day, held, paper, cited=True)
+            elif number is not None and paper is GALE_FT:
+                why = ft_count_off(number, day, held)
+            if number is not None and not why:
+                why = same_scan(number, page_url(d, found, hit["leaf"]), day, filing_series(paper))
+            return (None if why else number), day, why
     if paper is FT:
         moved, why = ft_dated(n, day, held, sure)
         if why:
@@ -19894,10 +20121,15 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # CENTRED_WORDS: the layout's own window, its words assigned to the clue columns by their centres (centred_lines).
     centred = kind == "centred"
     tidied = kind == "tidied"
-    if centred or tidied:
+    # TITLE_OVER_GRID: the layout the paper's own (clues over the grid, the title heading the lists) is not: the title over the grid, the
+    # lists under it. The window is read as that layout, the clue lists of a clues_above paper under the grid like the Times's.
+    titleover = kind == "titleover"
+    if centred or tidied or titleover:
         kind = None
     n, leaf = hit["number"], hit["leaf"]
     paper = paper_of(d)
+    if titleover:
+        paper = title_over_paper(paper)
     vlm_on = vlm_for is not False and not hostless_sunday_tel(paper, solutions, n)
     verdict = {"number": n, "leaf": leaf}
     number, day, why = filed_number(d, found, hit)
@@ -19933,6 +20165,10 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             verdict["titleBox"] = "its numbered heading over the clue lists"
         kind = None
     gbox, side = (grid_under_clues(img, hit["box"]), "below") if paper.clues_above else located_grid(d, leaf, img, hit["box"], paper.key in GRID_RIGHT)
+    # TITLE_OVER_GRID: a clues-above paper's title that has a grid right under it (the 1925-39 Telegraph's "CROSSWORD PUZZLE No. N" over
+    # its grid, the lists under it) is read as that layout too, first of the other windows, kept only if it reads better.
+    if paper.clues_above and kind is None and alts is not None and title_heads_grid(img, hit["box"]):
+        alts.insert(0, ("titleover", None))
     if kind == "latticegrid" and not paper.four:
         # LATTICE_GRID: the located grid read no lattice; the lattice block standing where locate_grid looks for the title's grid is it.
         held = lattice_near_title(img, hit["box"])
@@ -35849,7 +36085,8 @@ def solutions_only(d, titles=()):
         return None
     day = datetime.date.fromisoformat(pages["date"])
     paper = paper_of(d)
-    expected = paper.expected(day)
+    # CITED_TITLE: where the page's citation settles its number (cited_settled), the headings are judged against that, not the date-implied count (far off before 1970).
+    expected = cited_settled(d, day, paper)[0] or paper.expected(day)
     voted = list(range(expected - paper.slack, expected + paper.slack + 1))
     found = {"date": pages["date"], "item": pages["item"], "puzzles": [], "solutions": []}
     # A Monday's "Solution to Crossword 22,845" (2004-12-20: no "Prize" word, so neither PRIZE_SOLUTION
