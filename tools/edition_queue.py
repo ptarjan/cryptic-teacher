@@ -3649,6 +3649,14 @@ def non_times_unit(unit, times_papers):
             and unit["paper"] not in ("listener", "trove"))
 
 
+def times_startable(times_reasons, taken, reason_live, cap):
+    """Whether a Times unit could start now: one of `times_reasons` (key -> reason) not in `taken` (tried or
+    running) whose reason runs under `cap` units (0 = no cap). 12-04: five slow withdrawn-puzzle rereads running,
+    the rest of their reason held by its cap, kept 13,000 never-read pages of other papers to two slots."""
+    return any(k not in taken and not (cap and reason and reason_live.get(reason, 0) >= cap)
+               for k, reason in times_reasons.items())
+
+
 def non_times_held(unit, times_papers, times_due, live, cap):
     """Whether `unit` waits for Times work: Times work is `times_due`, the non-Times units running
     (`live`) are at `cap`, and `unit` is another one."""
@@ -5141,8 +5149,8 @@ class _SlotBalancer:
         # LISTENER_BESIDE_TIMES units.
         # 12-02: Times fix rereads (hard failed pages, ~0 writes) are not "Times work due": only its answer-fill
         # and never-read work holds the other papers to NON_TIMES_BESIDE_TIMES (fix rereads share by yield).
-        self.times_due = bool(self.times_keys - self.tried) or any(v["paper"] in self.times_papers and slot_of(v) in ("read", "scan")
-                                                    and not is_fix_reread(v) for _, (v, _) in self.units_running())
+        # 12-04: nor is Times work that is running already or that its reason's cap holds: no slot kept for it fills.
+        self.times_due = times_startable(self.times_reasons, self.tried | self.busy, self.reason_live, self.reason_cap)
         self.non_times_live = sum(1 for _, (v, _) in self.units_running() if non_times_unit(v, self.times_papers))
         self.non_times_capped = False
         if self.times_due:
@@ -5411,10 +5419,10 @@ class _RankPicker:
                              frozenset(k for u, k, sl in zip(q, self.qkeys, self.qslots) if sl != "listener" and not sl.startswith("fetch ")
                                        and (u["rank"] < fa.BLANKET or newest_first(u))),
                              frozenset(k for k, sl in zip(self.qkeys, self.qslots) if sl == "listener"),
-                             frozenset(k for u, k, sl in zip(q, self.qkeys, self.qslots) if sl in ("read", "scan") and u["paper"] in self.times_papers
-                                       and not is_fix_reread(u))]
+                             {k: u.get("reason") for u, k, sl in zip(q, self.qkeys, self.qslots) if sl in ("read", "scan")
+                              and u["paper"] in self.times_papers and not is_fix_reread(u)}]
         (_, self.queue, self.qkeys, self.qslots, self.last_of, self.urgent_cands, self.read_cands, _, self.urgent_keys, self.urgent_first,
-         self.other_keys, self.listener_keys, self.times_keys) = self.queue_memo
+         self.other_keys, self.listener_keys, self.times_reasons) = self.queue_memo
 
     def find_urgent(self):
         # Whether an untried urgent unit is not waiting for the VLM. The untried keys come from one set
@@ -5985,6 +5993,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
             self.gate_vlm()
             self.gate_host()
             self.load_queue()
+            self.count_reasons()  # cap_listener asks which Times reads their reason's cap holds
             self.cap_listener()
             self.find_urgent()
             self.start_reads()

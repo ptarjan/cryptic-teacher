@@ -78,6 +78,12 @@ with tempfile.TemporaryDirectory() as d:
 check("held when due", eq.non_times_held(new, {"times"}, True, 2, 2), True)
 check("free when only fix rereads", eq.non_times_held(new, {"times"}, False, 2, 2), False)
 
+# Times work is due only while one of its units could start: not tried or running, its reason under its cap.
+check("a Times read can start", eq.times_startable({"k": "asked"}, set(), {"asked": 2}, 3), True)
+check("its reason is at its cap", eq.times_startable({"k": "asked"}, set(), {"asked": 3}, 3), False)
+check("no reason cap", eq.times_startable({"k": "asked"}, set(), {"asked": 3}, 0), True)
+check("already running", eq.times_startable({"k": None}, {"k"}, {}, 3), False)
+
 if fails:
     print("\n".join(fails))
     sys.exit(1)
