@@ -905,8 +905,8 @@
    "annotation": {
     "definitions": [
      {
-      "text": "wheeled vehicle",
-      "at": 18
+      "text": "vehicle",
+      "at": 26
      }
     ],
     "wordplay": {
@@ -914,36 +914,46 @@
      "indicators": [
       {
        "text": "about",
-       "note": "about means surrounding, so the row word goes round the other, which also turns about to face backwards"
+       "at": 4,
+       "note": "about means around, so one thing surrounds another"
       }
      ],
      "parts": [
       {
        "words": "Row",
+       "at": 0,
        "gives": "LINE",
-       "note": "a row is a line"
+       "note": "a row is a set of things arranged one beside another"
       },
       {
        "op": "reversal",
+       "indicators": [
+        {
+         "text": "wheeled",
+         "at": 18,
+         "note": "to wheel is to turn round and face the other way, so letters run backwards"
+        }
+       ],
        "parts": [
         {
          "words": "Finnish",
+         "at": 10,
          "gives": "SUOMI",
-         "note": "Suomi is the Finnish name for Finland and its language"
+         "note": "Suomi is what Finns call both their country and their language"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "An argument breaks out over a Finnish car.",
-     "walkthrough": "Row suggests a quarrel, but it is a line. Suomi is the Finns' own word for their country, here turned round inside LINE.",
-     "definitionFit": "A limousine is a large luxurious car, a wheeled vehicle often driven by a chauffeur."
+     "surface": "People argue over a car or cart from Finland.",
+     "walkthrough": "'wheeled' looks like a description of the vehicle, but it turns the Finnish word into IMOUS, and 'about' puts the row around that.",
+     "definitionFit": "An example: a long, luxurious, usually chauffeur-driven car."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Row"
+     "misdirectedWord": "wheeled"
     }
    }
   },
@@ -1356,38 +1366,48 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 13,
+       "note": "something holding an object has it inside"
+      }
+     ],
      "parts": [
       {
-       "op": "container",
+       "op": "reversal",
        "indicators": [
         {
-         "text": "upholding",
-         "note": "in a down clue upholding reads as holding while going up, so the word is turned bottom to top as it wraps the zero"
+         "text": "up",
+         "at": 11,
+         "note": "in a down entry, up means reading from the bottom to the top"
         }
        ],
        "parts": [
         {
          "words": "left",
+         "at": 6,
          "gives": "PORT",
          "note": "port is the left-hand side of a ship"
-        },
-        {
-         "words": "nothing",
-         "gives": "O",
-         "note": "O looks like zero, nothing"
         }
        ]
+      },
+      {
+       "words": "nothing",
+       "at": 21,
+       "gives": "O",
+       "note": "O looks like a zero"
       }
      ]
     },
     "explanation": {
-     "surface": "A band of people stays behind supporting nothing at all.",
-     "walkthrough": "'Upholding' looks like one word for supporting, but it splits into up and holding.",
-     "definitionFit": "A troop is a band or company of people or soldiers, a group."
+     "surface": "A political faction on the left stands for no principles at all.",
+     "walkthrough": "'upholding' has to be split: 'up' turns the nautical left into TROP, and 'holding' puts the zero inside.",
+     "definitionFit": "A synonym: a body of soldiers, scouts or performers."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "upholding"
     }

@@ -1596,21 +1596,30 @@
        "indicators": [
         {
          "text": "in",
-         "note": "a thing in another is placed inside it, so the selected letter goes within the store"
+         "at": 8,
+         "note": "in places one thing inside another"
         }
        ],
        "parts": [
         {
          "words": "store",
+         "at": 11,
          "gives": "SILO",
-         "note": "a silo is a store for grain"
+         "note": "a silo is a tower where grain is kept"
         },
         {
          "op": "first",
+         "indicators": [
+          {
+           "text": "head",
+           "at": 3,
+           "note": "the head of a word is its opening letter"
+          }
+         ],
          "parts": [
           {
-           "words": "Redhead",
-           "note": "the head of the word red is its first letter"
+           "words": "Red",
+           "at": 0
           }
          ]
         }
@@ -1618,18 +1627,19 @@
       },
       {
        "words": "popular",
+       "at": 22,
        "gives": "IN",
-       "note": "in means fashionable or popular"
+       "note": "in means fashionable"
       }
      ]
     },
     "explanation": {
-     "surface": "A ginger-haired person in a shop buys a favourite joint of beef.",
-     "walkthrough": "'Redhead' suggests a person with red hair but splits into red and head.",
-     "definitionFit": "Sirloin is the choice joint of beef from the upper loin, a prized cut."
+     "surface": "A ginger-haired shopper picks up a favourite joint at the shop.",
+     "walkthrough": "'Redhead' has to be split: 'head' takes one letter from 'Red', and 'in' puts it inside the grain store.",
+     "definitionFit": "An example: a prime joint of beef from the upper back of the animal."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Redhead"
     }

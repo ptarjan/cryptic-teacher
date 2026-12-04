@@ -1307,28 +1307,38 @@
      "parts": [
       {
        "words": "Good",
-       "gives": "G",
-       "note": "G is the abbreviation for good"
+       "at": 0,
+       "gives": "G"
       },
       {
        "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 5,
+         "note": "back means going the other way, so letters are read from right to left"
+        }
+       ],
        "parts": [
         {
          "op": "deletion",
          "indicators": [
           {
            "text": "not finished",
-           "note": "not finished means the word stops short of its last letter"
+           "at": 13,
+           "note": "something not finished stops before its end, so the final letter is missing"
           }
          ],
          "parts": [
           {
-           "words": "backlog",
+           "words": "log",
+           "at": 9,
            "gives": "RECORD",
-           "note": "the surface word split in two: back is the turning signal, and a log is a written record"
+           "note": "a log is a written account of events, as on a ship"
           },
           {
-           "gives": "D"
+           "gives": "D",
+           "note": "the final letter, left off"
           }
          ]
         }
@@ -1337,12 +1347,12 @@
      ]
     },
     "explanation": {
-     "surface": "A merchant has a fine pile of unfinished orders.",
-     "walkthrough": "'Backlog' is one word on the surface, split here into back and log.",
-     "definitionFit": "A grocer is a shopkeeper selling food and household goods, a kind of tradesman."
+     "surface": "A workman still has a healthy queue of jobs to complete.",
+     "walkthrough": "'backlog' has to be split: 'not finished' shortens the word for 'log' to RECOR, and 'back' turns that into ROCER.",
+     "definitionFit": "An example: a shopkeeper who sells food and household goods."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "backlog"
     }
