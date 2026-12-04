@@ -280,7 +280,9 @@ def _whole_reversal_needed(node):
     kids = [p for p in node.get("parts") or [] if isinstance(p, dict)]
     if len(kids) == 1 and kids[0].get("op") == "charade" and not kids[0].get("indicators"):
         kids = [p for p in kids[0].get("parts") or [] if isinstance(p, dict)]
-    pieces = [wordplay.letters(p.get("gives")) for p in kids]
+    # a homophone or spoonerism piece gives the letters it is spelt with, in "spelt" and not "gives"
+    pieces = [wordplay.letters(p.get("spelt") if p.get("op") in ("homophone", "spoonerism") and p.get("spelt") else p.get("gives"))
+              for p in kids]
     if len(pieces) < 2 or len(pieces) > 5 or not all(pieces):
         return False
     target = wordplay.letters(node.get("gives")) or "".join(pieces)[::-1]

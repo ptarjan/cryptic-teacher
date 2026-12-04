@@ -749,6 +749,13 @@ check("a reversal indicator between its pieces is counted (DEGAS)", 1, v.reversa
 check("one that must turn every piece is not (SAG+ED reversed whole)", 0, v.reversal_split(
     {"op": "reversal", "gives": "DEGAS", "indicators": [{"text": "repelled"}], "parts": [{"op": "charade", "parts": [lf("flatulence", "SAG"), lf("editor", "ED")]}]},
     "Painter editor repelled with flatulence"))
+def _homrev(spelt, gives):
+    return {"op": "reversal", "gives": gives, "indicators": [{"text": "back"}], "parts": [
+        lf("German air", "LUFT"), {"op": "homophone", "spelt": spelt, "indicators": [{"text": "vulgarly"}], "parts": [lf("talks", "SAYS")]}]}
+check("a homophone piece (spelt, no gives) in a reversal that must turn every piece is not counted (ZESTFUL)", 0,
+      v.reversal_split(_homrev("SEZ", "ZESTFUL"), "German air back talks vulgarly"))
+check("a homophone piece where turning one piece alone gives the answer is still counted", 1,
+      v.reversal_split(_homrev("ZES", "ZESTFUL"), "German air back talks vulgarly"))
 check("one at the edge is not", 0, v.reversal_split(
     {"op": "reversal", "indicators": [{"text": "repelled"}], "parts": [lf("editor", "ED")]}, "Painter editor repelled with flatulence"))
 check("a cut word opening a leaf that gives less is counted (IDEA)", 1, v.cut_in_leaf(
