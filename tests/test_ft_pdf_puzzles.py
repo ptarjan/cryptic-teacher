@@ -367,6 +367,32 @@ check("glyph ids: capital lead", "Those left behind when crossing road speak on 
 plain = "Those left behind when crossing the road speak on record in the clue today and so on for twenty words " * 2
 check("glyph ids: plain text untouched", F.glyph_ids_read(plain), plain)
 
+# The listing's links over the years: media.ft.com, im.ft-static.com, and the
+# extensionless prod-upp-image-read.ft.com PDF (2018).
+listing = (
+    '<li><a href="http://web.archive.org/web/20131105193128/http://media.ft.com/cms/'
+    '683f975e-3746-11e3-b42e-00144feab7de.pdf">\nOctober 30 2013: Puzzle 14,457</a></li>'
+    '<li><a href="http://web.archive.org/web/20150530162625/http://im.ft-static.com/content/images/'
+    '7554a8c4-f371-11e4-8141-00144feab7de.pdf">\nMay 14 2015: Puzzle 14,930</a></li>'
+    '<li><a href="http://web.archive.org/web/20180218054322/http://prod-upp-image-read.ft.com/'
+    'dffdde88-07fb-11e8-9650-9c0ad2d7c5b5" data-trackable="link">February 14 2018: Puzzle 15,782</a></li>'
+    '<li><a href="http://x.ft.com/other/aaaaaaaa-07fb-11e8-9650-9c0ad2d7c5b5">'
+    'February 13 2018: Puzzle 15,781</a></li>')
+check("listing links of three eras",
+      [(n, d, u.split("/")[2]) for n, d, u in F.page_links(listing)],
+      [(14457, "2013-10-30", "media.ft.com"), (14930, "2015-05-14", "im.ft-static.com"),
+       (15782, "2018-02-14", "prod-upp-image-read.ft.com")])
+
+# Only the puzzle's own note is a preamble, not clue text the note's lines swept up.
+check("printed note: kept", F.printed_note("Each across clue ignores a first element in the wordplay"),
+      "Each across clue ignores a first element in the wordplay")
+check("printed note: across in lower case is words", F.printed_note("Each of the across clues is a composite anagram."),
+      "Each of the across clues is a composite anagram.")
+check("printed note: clue text", F.printed_note("ACROSSs 1 Compelling attractiveness I found (8) 6 A bird"), None)
+check("printed note: enumeration", F.printed_note("1 Gunners get support weapon (6)"), None)
+check("printed note: heading", F.printed_note("Christmas Crossword  Set by Cinephile"), None)
+check("printed note: none", F.printed_note(None), None)
+
 if not fails:
     print("all passed")
 else:

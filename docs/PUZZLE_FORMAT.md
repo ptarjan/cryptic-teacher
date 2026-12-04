@@ -390,7 +390,10 @@ tree.
   puzzle's special instructions ("Seven solutions, not defined, are linked"),
   or an erratum. The Guardian fetcher takes it from the page's `instructions`,
   the Independent's from `<metadata><description>`. A puzzle filed from a
-  blog carries the write-up's account of the instructions, set by hand.
+  blog carries the write-up's account of the instructions, set by hand. A
+  Financial Times puzzle filed from its fifteensquared write-up has none until
+  the FT's own PDF is read (`ft_pdf_puzzles.py preambles`: the PDF's JOTTER PAD
+  note, verbatim, its URL appended to `solutions.check`); the PDFs exist to 2018.
 - `"device": true` on an indicator-less op: stamped by code (never the annotator) where the preamble signs
   the op (`validate_shape_ops.PREAMBLE_DEVICE_OPS`: "mixture of the letters", "hidden in each clue", "each
   clue contains a hidden anagram"), or, when the preamble has the wordplay add, drop or omit a letter

@@ -68,7 +68,14 @@ GENERATOR = "tools/ft_pdf_puzzles.py"
 GENERATOR_WAYBACK = "tools/ft_pdf_puzzles.py --wayback"
 UA = {"User-Agent": "Mozilla/5.0 (cryptic-teacher; github.com/ptarjan/cryptic-teacher)"}
 CDX = "https://web.archive.org/cdx/search/cdx"
-PAGES = ("ft.com/arts/crossword", "www.ft.com/arts/crossword*")
+#: The listing's address changed with the site: /arts/crossword to 2013, then
+#: /life-arts/crossword, then /crossword, which listed PDFs to early 2018 and
+#: after that only article pages (no PDF to link).
+PAGES = ("ft.com/arts/crossword", "www.ft.com/arts/crossword*",
+         "ft.com/life-arts/crossword", "ft.com/crossword")
+#: The listing links no PDF once the puzzles went interactive: its 2019 and
+#: later captures list article pages only (checked at 2019-06, 2021-05, 2023-06).
+LISTING_UNTIL = "20190101"
 #: Seconds between Wayback requests; faster than this it starts refusing.
 WAYBACK_PAUSE = 10
 
@@ -76,8 +83,12 @@ WAYBACK_PAUSE = 10
 #: (/cms/s/2/<id>.html) that carries the PDF's link; from 2010, to the PDF.
 #: The Polymath and the weekend specials are their own numbering and are not
 #: listed.
+#: From 2013 the PDF sits on im.ft-static.com (content/images/<uuid>.pdf) and,
+#: from 2018, on prod-upp-image-read.ft.com/<uuid> (a PDF with no extension).
 LINK = re.compile(r'href="(?:https?://web\.archive\.org/web/\d+/)?((?:https?://[a-z.]*ft\.com(?::80)?)?'
-                  r'/cms/[^"]+?\.(?:pdf|html))"[^>]*>\s*([A-Z][a-z]+ \d{1,2},? \d{4})\s*:\s*'
+                  r'/cms/[^"]+?\.(?:pdf|html)|https?://(?:im\.ft-static\.com/content/images/|'
+                  r'prod-upp-image-read\.ft\.com/)[0-9a-f-]{36}(?:\.pdf)?)"[^>]*>\s*'
+                  r'([A-Z][a-z]+ \d{1,2},? \d{4})\s*:\s*'
                   r'Puzzle\s+(?:No\.?\s*)?(\d{1,2},?\d{3})\s*<')
 #: The same PDF files sit on both hosts under one UUID; Wayback captured the
 #: second (im.ft-static.com) in later years too.
@@ -161,7 +172,7 @@ def captures():
     seen, out = set(), []
     for page in PAGES:
         rows = json.loads(get(f"{CDX}?url={page}&output=json&filter=statuscode:200"
-                              f"&collapse=digest&limit=20000", timeout=180) or b"[]")
+                              f"&collapse=digest&limit=20000&to={LISTING_UNTIL}", timeout=180) or b"[]")
         for ts, orig in ((r[1], r[2]) for r in rows[1:]):
             if (ts, orig) not in seen:
                 seen.add((ts, orig))
@@ -169,18 +180,27 @@ def captures():
     return sorted(out)
 
 
-def index(log=print):
+def index(log=print, stride_days=0):
     """Read every capture into index.json: {number: {date, url}}. Captures
-    already read are skipped on a rerun."""
+    already read are skipped on a rerun. A page lists three weeks or more of
+    PDFs, so `stride_days` skips a capture that comes less than that many days
+    after the last one read or already held: one request per stride, not per
+    capture. A number the strided run leaves out is read by a rerun at 0."""
     CACHE.mkdir(parents=True, exist_ok=True)
     idx = json.loads(INDEX.read_text()) if INDEX.exists() else {"puzzles": {}, "read": []}
     done = set(idx["read"])
     caps = captures()
     log(f"{len(caps)} capture(s) of the crossword page, {len(done)} already read")
+    last = None
     for ts, orig in caps:
         key = f"{ts} {orig}"
+        when = datetime.datetime.strptime(ts[:8], "%Y%m%d")
         if key in done:
+            last = when
             continue
+        if stride_days and last and (when - last).days < stride_days:
+            continue
+        last = when
         try:
             page = get(f"https://web.archive.org/web/{ts}id_/{orig}", timeout=90).decode("utf-8", "replace")
         except Exception as e:                    # one dead capture is one capture
@@ -427,6 +447,8 @@ def fetch_one(number, url):
     why, cause = [], "pdf-not-archived"
     for how, u in tries:
         try:
+            if how == "wayback":
+                time.sleep(WAYBACK_PAUSE)
             data = get(u, timeout=60, tries=2)
         except Exception as e:
             why.append(f"{how}: {getattr(e, 'code', type(e).__name__)}")
@@ -442,11 +464,14 @@ def fetch_one(number, url):
     return None, {"cause": cause, "how": "; ".join(why)}
 
 
-def fetch(limit=None, numbers=None, log=print):
+def fetch(limit=None, numbers=None, log=print, only=None):
+    """Download the indexed PDFs not yet held: those in `only` when given."""
     idx = json.loads(INDEX.read_text())["puzzles"]
     todo = sorted((int(n) for n in idx), reverse=True)
     if numbers:
         todo = [n for n in todo if numbers[0] <= n <= numbers[1]]
+    if only is not None:
+        todo = [n for n in todo if n in only]
     failed = json.loads((CACHE / "fetch_failed.json").read_text()) \
         if (CACHE / "fetch_failed.json").exists() else {}
     got = 0
@@ -1181,16 +1206,90 @@ def file(write=True, limit=None, numbers=None, log=print):
     return filed, skipped
 
 
+# ------------------------------------------------------------------ preambles
+
+#: Clue text or a heading that the note's lines swept up, not a preamble: a tab,
+#: a clue's enumeration, a section heading, "Crossword ... Set by".
+NOT_A_NOTE = re.compile(r"\t|\bACROSSs?\b|\bDOWN\b|\(\d+(?:[,-]\d+)*\)|(?i:^(?:\w+ )?crossword\b.*\bset by\b)")
+
+
+def printed_note(note):
+    """The PDF's note when it is the puzzle's own preamble, verbatim, else None."""
+    note = (note or "").strip()
+    return None if not note or NOT_A_NOTE.search(note) else note
+
+
+def preamble_backlog():
+    """{number: path}: the stored FT puzzles read off fifteensquared's write-up,
+    which never carries the paper's note, and so have no preamble."""
+    out = {}
+    for path in (TOOLS.parent / "puzzles" / SERIES).glob("*/ftcryptic-*.json"):
+        head = path.read_text()
+        if '"retrievedFrom": "blog"' in head and '"preamble"' not in head:
+            out[int(path.stem.rsplit("-", 1)[1])] = path
+    return out
+
+
+def fill_preambles(write=True, numbers=None, log=print):
+    """Give each backlog puzzle whose PDF is cached the note that PDF prints.
+    (filled ids, {why not: count}). The note is read as the puzzle's own only
+    when the PDF is this puzzle's number and it is no clue text."""
+    idx = json.loads(INDEX.read_text())["puzzles"] if INDEX.exists() else {}
+    filled, skipped = [], collections.Counter()
+    for n, path in sorted(preamble_backlog().items()):
+        if numbers and not numbers[0] <= n <= numbers[1]:
+            continue
+        if not pdf_path(n).exists():
+            skipped["no PDF held"] += 1
+            continue
+        try:
+            pdf = read_pdf(pdf_path(n))
+        except Exception as e:
+            skipped[f"unreadable: {type(e).__name__}"] += 1
+            continue
+        if pdf["number"] != n:
+            skipped["PDF is another number"] += 1
+            continue
+        note = printed_note(pdf.get("preamble"))
+        if note is None:
+            skipped["PDF prints no note" if not pdf.get("preamble") else "note is clue text"] += 1
+            continue
+        puzzle = json.loads(path.read_text())
+        url = idx.get(str(n), {}).get("url") or "the FT's PDF"
+        puzzle["preamble"] = note
+        puzzle["solutions"]["check"] += f"; preamble read from the FT's PDF {url}"
+        try:
+            write_puzzle_file(path, puzzle, dry_run=not write)
+        except ValueError as e:
+            skipped[f"refused on write: {str(e).split(': ', 1)[-1][:100]}"] += 1
+            continue
+        filled.append(puzzle["id"])
+        log(f"  {puzzle['id']}: {note[:100]}")
+    return filled, skipped
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("step", choices=("index", "orphans", "fetch", "file", "all"))
+    ap.add_argument("step", choices=("index", "orphans", "fetch", "file", "all", "preambles"))
+    ap.add_argument("--stride-days", type=int, default=0,
+                    help="index: skip a capture this close after the last read")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--numbers", help="A-B: only puzzle numbers in this range")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     numbers = tuple(int(x) for x in a.numbers.split("-")) if a.numbers else None
+    if a.step == "preambles":
+        # One pass over the backlog: index the listing pages (strided), fetch the
+        # PDFs of the puzzles that lack a preamble, then fill what they print.
+        index(stride_days=a.stride_days or 21)
+        fetch(a.limit, numbers, only=set(preamble_backlog()))
+        filled, skipped = fill_preambles(write=not a.dry_run, numbers=numbers)
+        print(f"{'would fill' if a.dry_run else 'filled'} {len(filled)}")
+        for why, k in skipped.most_common():
+            print(f"  skipped {k}: {why}")
+        return 0
     if a.step in ("index", "all"):
-        index()
+        index(stride_days=a.stride_days)
     if a.step in ("orphans", "all"):
         orphans()
     if a.step in ("fetch", "all"):
