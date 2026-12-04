@@ -58,7 +58,7 @@ Rule ids (right column) are the proposed stable names a profile can relax. Dotte
 
 | Convention | Where | Gate today | id |
 |---|---|---|---|
-| Anagram / hidden / reversal / container / deletion / selection / homophone ... op has an indicator word | `unindicated_ops`, `NEEDS_INDICATOR`, `NO_INDICATOR` (ratchet `wordplay.noIndicator`), `preamble_ops` (the op the preamble signals is exempt), `check_unmarked_hidden_word` (hidden answer must be typed `hidden_word` unless a note calls it coincidence) | all; shape rules exempt for azed, genius via `shape_queue.exempt` | `indicator.required` |
+| Anagram / hidden / reversal / container / deletion / selection / homophone ... op has an indicator word | `unindicated_ops`, `NEEDS_INDICATOR`, `NO_INDICATOR` (ratchet `wordplay.noIndicator`), `preamble_ops` (the op the preamble signals is exempt), `check_unmarked_hidden_word` (hidden answer must be typed `hidden_word` unless the wordplay itself makes the run) | all; shape rules exempt for azed, genius via `shape_queue.exempt` | `indicator.required` |
 | Every indicator named, typed, explained | `check_indicators` (`for`, `note`, thin note) | all | `indicator.documented` |
 | Anagram indicator touches its fodder; not made of fodder letters | `ana_apart`, `ana_ind_in_fodder` (shape rules, tree-based) | every puzzle, counted by the ratchet | `shape.anaApart`, `shape.anaIndInFodder` |
 | Indicator does not straddle a definition | `check_indicator_does_not_straddle_a_definition` | all | `indicator.straddle` |

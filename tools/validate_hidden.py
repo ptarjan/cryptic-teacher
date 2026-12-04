@@ -21,6 +21,12 @@ def hidden_runs(clue, ann):
     direction "forwards" or "reversed" and the words the run crosses. A run of
     whole words is not hidden (ASTI reverses "It's a" outright), so it is not
     reported."""
+    return list(dict.fromkeys((d, w) for d, w, _, _ in hidden_run_spans(clue, ann)))
+
+
+def hidden_run_spans(clue, ann):
+    """hidden_runs with each run's place: (direction, words, lo, hi), lo and hi the clue offsets where its first
+    word starts and its last word ends. Every occurrence is listed once."""
     answer = letters(ann.get("answer"))
     if len(answer) < 3:
         return []
@@ -32,11 +38,13 @@ def hidden_runs(clue, ann):
     cuts = sorted(spans) + [(len(clue), len(clue))]
     start = 0
     for a, b in cuts:
+        base = start
         stretch = clue[start:a] if a > start else ""
         start = max(start, b)
-        text, word, words = [], [], []
+        text, word, words, where = [], [], [], []
         for n, m in enumerate(HIDDEN_WORD_RE.finditer(stretch)):
             words.append(m.group())
+            where.append((base + m.start(), base + m.end()))
             for ch in letters(m.group()):
                 text.append(ch)
                 word.append(n)
@@ -50,7 +58,8 @@ def hidden_runs(clue, ann):
                 whole = ((i == 0 or word[i - 1] != word[i])
                          and (j + 1 == len(text) or word[j + 1] != word[j]))
                 if text.startswith(target, i) and word[i] != word[j] and not whole:
-                    run = (direction, " ".join(words[word[i]:word[j] + 1]))
+                    run = (direction, " ".join(words[word[i]:word[j] + 1]),
+                           where[word[i]][0], where[word[j]][1])
                     if run not in runs:
                         runs.append(run)
     return runs
@@ -62,6 +71,11 @@ def inside_runs(clue, ann):
     tuples, left and right the counts of the word's letters on either side.
     A possessive's 's is not part of the word, so REMARK reversing "Kramer's"
     is a whole-word reversal."""
+    return list(dict.fromkeys(r[:4] for r in inside_run_spans(clue, ann)))
+
+
+def inside_run_spans(clue, ann):
+    """inside_runs with each word's place: (direction, word, left, right, lo, hi)."""
     answer = letters(ann.get("answer"))
     if len(answer) < 3:
         return []
@@ -78,7 +92,7 @@ def inside_runs(clue, ann):
                 continue
             k = word.find(target)
             while k >= 0 and len(target) < len(word):
-                run = (direction, m.group(), k, len(word) - k - len(target))
+                run = (direction, m.group(), k, len(word) - k - len(target), m.start(), m.end())
                 if run not in runs:
                     runs.append(run)
                 k = word.find(target, k + 1)
@@ -122,21 +136,87 @@ def other_mechanism_makes_run(ann, words, direction="forwards"):
         frag, gives = letters(b.get("clueFragment")), letters(b.get("gives"))
         if "anagram" in types and frag in whole and sorted(gives) == sorted(answer):
             return True
-    if direction == "forwards" and "deletion" in types and answer in run:
-        for k in range(run.find(answer), -1, -1):
-            if run[k:k + len(answer)] != answer:
+    target = answer if direction == "forwards" else answer[::-1]
+    if "deletion" in types and target in run:
+        for k in range(run.find(target), -1, -1):
+            if run[k:k + len(target)] != target:
                 continue
-            ends = {run[:k] + run[k + len(answer):], run[:k], run[k + len(answer):]} - {""}
-            if any(letters(b.get("gives")) in ends for b in blocks):
+            ends = {run[:k] + run[k + len(target):], run[:k], run[k + len(target):]} - {""}
+            if any(g in ends or g[::-1] in ends for g in (letters(b.get("gives")) for b in blocks) if g):
                 return True
+    return False
+
+
+def _tree_leaves(node, above=()):
+    """The located leaves of a wordplay tree as (start, end, gives, ops above): the clue offsets of its words, the
+    letters it supplies (its own letters when it gives none) and the ops it sits under, outermost first."""
+    if not isinstance(node, dict):
+        return []
+    if "op" not in node:
+        at, words = node.get("at"), node.get("words")
+        if not isinstance(at, int) or not isinstance(words, str):
+            return []
+        return [(at, at + len(words), letters(node.get("gives")) or letters(words), tuple(above))]
+    out = []
+    for part in node.get("parts") or []:
+        out += _tree_leaves(part, (*above, node["op"]))
+    return out
+
+
+def _indicator_spans(ann, clue):
+    """Clue offsets of every indicator the annotation declares: located ones where the tree says, otherwise
+    wherever the clue has the text."""
+    spans, seen = [], set()
+    def tree_inds(node):
+        if isinstance(node, dict):
+            for i in node.get("indicators") or []:
+                if isinstance(i, dict) and isinstance(i.get("at"), int) and isinstance(i.get("text"), str):
+                    spans.append((i["at"], i["at"] + len(i["text"])))
+                    seen.add(i["text"])
+            for p in node.get("parts") or []:
+                tree_inds(p)
+    tree_inds(ann.get("wordplay"))
+    low = clue.lower()
+    for i in ann.get("indicators") or []:
+        t = i.get("text") if isinstance(i, dict) else None
+        if not isinstance(t, str) or not t or t in seen:
+            continue
+        k = low.find(t.lower())
+        while k >= 0:
+            spans.append((k, k + len(t)))
+            k = low.find(t.lower(), k + 1)
+    return spans
+
+
+def wordplay_makes_run(ann, clue, lo, hi, direction, whole=True):
+    """Whether the wordplay that is there accounts for a run lying over clue[lo:hi], so it is no hidden word:
+    (1) the run lies inside one indicator's words, which only signal an op ("making a comeback" holds OME
+    reversed, "to get naked" holds ETNA); (2) it lies inside one leaf that sits under an op, the leaf's letters
+    being worked on by that op (reversing "deny Donald" and deleting D, L, D leaves ANODYNE, which also lies
+    reversed inside the leaf); (3) forwards across several leaves, a charade whose pieces, each the leaf's own
+    letters or what it gives, spell the answer in clue order (CH + IN + A across "Church in America")."""
+    if any(a <= lo and hi <= b for a, b in _indicator_spans(ann, clue)):
+        return True
+    leaves = sorted(_tree_leaves(ann.get("wordplay")))
+    if any(a <= lo and hi <= b and above for a, b, _, above in leaves):
+        return True
+    if direction == "forwards":
+        run = [lf for lf in leaves if lf[0] < hi and lo < lf[1]]
+        if (len(run) > 1 and run[0][0] <= lo and run[-1][1] >= hi
+                and all(set(lf[3]) <= {"charade"} for lf in run)
+                and not any(letters(clue[x[1]:y[0]]) for x, y in zip(run, run[1:]))
+                and "".join(lf[2] for lf in run) == letters(ann.get("answer"))):
+            return True
     return False
 
 
 def check_unmarked_hidden_word(tag, ann, clue, errors):
     """An answer that spells itself across a word break in the wordplay is a
-    hidden word, and its type says so, unless a block or indicator note says the
-    run is a coincidence: pieces clued one by one that happen to sit side by
-    side (TO + T in "to time", ILL + S in "will start").
+    hidden word, and its type says so, unless the wordplay itself makes the run:
+    pieces clued one by one that happen to sit side by side (TO + T in "to
+    time", ILL + S in "will start"; wordplay_makes_run), a deletion's leftover,
+    or letters inside an indicator or a leaf another op works on. (An old note
+    calling the run a coincidence is still honoured, but none is asked for.)
 
     The same goes for an answer inside one word (TAR in "starting"), unless the
     type has a deletion or letter selection and the answer is the word's front,
@@ -160,26 +240,30 @@ def check_unmarked_hidden_word(tag, ann, clue, errors):
         return ("`hidden_word` and `reversal`" if direction == "reversed"
                 else "`hidden_word`")
     positional = POSITIONAL_TYPES & types
-    for direction, words in hidden_runs(clue, ann):
+    for direction, words, lo, hi in hidden_run_spans(clue, ann):
         if positional and direction == "forwards" and trimmed_pieces(ann, words):
             continue
         if other_mechanism_makes_run(ann, words, direction):
             continue
+        if wordplay_makes_run(ann, clue, lo, hi, direction):
+            continue
         errors.append(
             f"{tag}: the answer runs {direction} across {words!r}, outside the "
             f"definition, but `type` has no hidden_word. Add {fix(direction)} to "
-            f"`type` if the setter hid it there, or say in the note of the block "
-            f"holding those words that it is a coincidence")
-    for direction, word, left, right in inside_runs(clue, ann):
+            f"`type` if the setter hid it there; otherwise the wordplay in the tree "
+            f"has to be what makes those letters (pieces clued word by word, a "
+            f"deletion's leftover, a reversal), not these words")
+    for direction, word, left, right, lo, hi in inside_run_spans(clue, ann):
         if positional and (not left or not right or abs(left - right) <= 1):
+            continue
+        if wordplay_makes_run(ann, clue, lo, hi, direction):
             continue
         errors.append(
             f"{tag}: the answer sits {direction} inside {word!r} ({left} letters "
             f"before it, {right} after), outside the definition, but `type` has no "
             f"hidden_word. A deletion or letter selection keeps a word's front, back "
             f"or middle; a run anywhere else is a hidden word. Add {fix(direction)} "
-            f"to `type` with {word!r} as the block, or say in that block's note "
-            f"that it is a coincidence")
+            f"to `type` with {word!r} as the block")
 
 
 # A reversal runs along the entry, so the indicator has to name the entry's own

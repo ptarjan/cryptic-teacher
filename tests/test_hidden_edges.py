@@ -142,6 +142,62 @@ checks = [
     ("a possessive is a whole word", 0,
      unmarked("Kramer's taken aback, giving notice", "REMARK", ["reversal"], "notice")),
 ]
+# The wordplay that is there makes the run: no hidden_word, and no note is needed. Each tree is the
+# located tree annotation.view hands the check; a leaf sits under the op it is a part of.
+def treed(clue, answer, types, definition, tree):
+    def loc(n):
+        n = dict(n)
+        if "words" in n and "at" not in n:
+            n["at"] = clue.index(n["words"])
+        n["indicators"] = [{**i, "at": clue.index(i["text"])} for i in n.get("indicators") or []]
+        if not n["indicators"]:
+            del n["indicators"]
+        if "parts" in n:
+            n["parts"] = [loc(p) for p in n["parts"]]
+        return n
+    ann = {"answer": answer, "type": list(types), "wordplay": loc(tree),
+           "definitions": [{"text": definition, "at": clue.index(definition)}], "blocks": []}
+    errors = []
+    v.check_unmarked_hidden_word("1A", ann, clue, errors)
+    return errors
+
+def leaf(words, gives=None):
+    return {"words": words, **({"gives": gives} if gives else {})}
+
+checks += [
+    ("times-29715 ANODYNE: deletion leftover of a reversed leaf", 0,
+     treed("Missing early Democrat and Liberal days, deny Donald returning is dull", "ANODYNE",
+           ["deletion", "reversal", "charade"], "dull",
+           {"op": "deletion", "indicators": [{"text": "Missing early"}], "parts": [
+               {"op": "reversal", "indicators": [{"text": "returning"}], "parts": [leaf("deny Donald")]},
+               {"op": "charade", "parts": [leaf("Democrat", "D"), leaf("Liberal", "L"), leaf("days", "D")]}]})),
+    ("quiptic-1366 CHINA: a charade of CH + IN + A", 0,
+     treed("Church in America or another country", "CHINA", ["charade"], "another country",
+           {"op": "charade", "parts": [leaf("Church", "CH"), leaf("in"), leaf("America", "A")]})),
+    ("times-29671 EMO: the run sits inside the reversal indicator", 0,
+     treed("Music from Cockney's place of origin making a comeback", "EMO", ["reversal", "deletion"], "Music",
+           {"op": "reversal", "indicators": [{"text": "making a comeback"}], "parts": [
+               {"op": "deletion", "indicators": [{"text": "Cockney's"}],
+                "parts": [leaf("place of origin", "HOME"), {"gives": "H"}]}]})),
+    ("timesquick-3430 ETNA: the run sits inside the selection indicator", 0,
+     treed("Smoker from the south wanted to get naked", "ETNA", ["reversal", "letter_selection"], "Smoker",
+           {"op": "reversal", "indicators": [{"text": "from the south"}], "parts": [
+               {"op": "middle", "indicators": [{"text": "to get naked"}], "parts": [leaf("wanted")]}]})),
+    ("cryptic-29837 INCA: IN + CA", 0,
+     treed("One-time Quechua speaker in California", "INCA", ["charade"], "One-time Quechua speaker",
+           {"op": "charade", "parts": [leaf("in"), leaf("California", "CA")]})),
+    ("timesquick-3025 OWN: inside an indicator word", 0,
+     treed("Have now to get head down", "OWN", ["cycling"], "Have",
+           {"op": "cycling", "indicators": [{"text": "to get head down"}], "parts": [leaf("now")]})),
+    ("a charade whose pieces do not cover the run is still hidden", 1,
+     treed("Soldier out in Egypt bears standard", "ROUTINE", ["charade"], "standard",
+           {"op": "charade", "indicators": [{"text": "bears"}],
+            "parts": [leaf("Soldier", "RO"), leaf("Egypt", "UTINE")]})),
+    ("a tree with the run in one leaf and no op above it is still hidden", 1,
+     treed("Soldier out in Egypt bears standard", "ROUTINE", ["container"], "standard",
+           {"words": "Soldier out in Egypt", "gives": "ROUTINE"})),
+]
+
 bad = [f"{name}: {len(errs)} errors, want {want} {errs}" for name, want, errs in checks
        if len(errs) != want]
 for f in bad:

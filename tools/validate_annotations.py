@@ -18,7 +18,7 @@ Checks, for every annotated entry:
   - hidden answers actually occur in the clue's letters, and an answer that
     runs across a word break in the wordplay, or sits inside one word other
     than at the front, back or middle a deletion or selection keeps, is typed
-    hidden_word unless a note calls it a coincidence (check_unmarked_hidden_word)
+    hidden_word unless the wordplay itself makes the run (check_unmarked_hidden_word)
   - a linked answer's `group` sits on its leader alone, leader first, and its
     other lights carry no annotation (check_groups)
 
