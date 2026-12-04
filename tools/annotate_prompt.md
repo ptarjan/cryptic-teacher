@@ -275,10 +275,11 @@ go in `--withdraw`, never in prose. "Worth knowing now" is advice, not failure.
 Four first runs in ten fail, mostly on these:
 
 - `definitionFit` needs a content word in neither the definition nor
-  the answer. Name the relation (synonym, example, crossword-only sense, idiom); don't
-  read the definition back with the answer in it. Start with the relation itself: the page
-  already prints "definition → ANSWER:" before your sentence, so never begin with
-  "definition -> ANSWER:" yourself.
+  the answer. Explain why they match (a synonym, an example, a crossword-only sense, an
+  idiom shows in what you say); don't read the definition back with the answer in it.
+  Begin with the explanation itself, never a label such as "Synonym:" or "Example:", and
+  never "definition -> ANSWER:": the page already prints "definition → ANSWER:" before
+  your sentence.
 - An indicator's note needs 25+ characters and words beyond the indicator's own: why
   these words signal that operation, in the word's own sense. One hint buys one unit, so
   an earlier step never names, defines or hints at a later one: the indicator step comes

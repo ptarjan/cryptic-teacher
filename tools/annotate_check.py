@@ -100,6 +100,7 @@ from groups import entry_id
 import series
 import style_profile
 import validate_annotations
+import validate_definition
 from validate_walkthrough import walkthrough_hedges
 import wordplay
 from apply_annotations import (
@@ -1467,6 +1468,35 @@ def mend_wordplay_only(path, pending):
     return changed
 
 
+def mend_fit_labels(path, pending):
+    """Drop the relation label ("A plain synonym:", "Example:") a clue's definitionFit opens with,
+    where what is left still passes check_definition_fit; the entry ids changed. Noise for the
+    solver, and the prompt no longer asks for it (validate_definition.DEFINITION_FIT_HOW)."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+        entries = read_puzzle_file(path)["entries"]
+    except (ValueError, OSError, KeyError):
+        return []
+    by_id = {entry_id(e): e for e in entries}
+    changed = []
+    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
+        if not (isinstance(a, dict) and eid in by_id):
+            continue
+        holder = a if isinstance(a.get("definitionFit"), str) else (a.get("explanation") or {})
+        if not (isinstance(holder, dict) and validate_definition.fit_label_dropped(holder.get("definitionFit"))):
+            continue
+        try:
+            seen = seen_as(a, by_id[eid], entries)
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if validate_definition.drop_fit_label(eid, seen):
+            holder["definitionFit"] = seen["explanation"]["definitionFit"]
+            changed.append(eid)
+    if changed:
+        write_pending(pending, ann)
+    return changed
+
+
 def unname_block_notes(path, pending):
     """Rewrite each block note that names its answer, where find_answer_leaks.unname
     can do it without judgement, or else blank the answer's words in the note
@@ -1880,6 +1910,9 @@ def main(argv):
         if wpo:
             print(f"clues with no `def` whose wordplay covers every clue word, flagged "
                   f"wordplayOnly in {pending.name}: {', '.join(wpo)}\n")
+        fl = mend_fit_labels(path, pending)
+        if fl:
+            print(f"definitionFit relation labels dropped in {pending.name}: {', '.join(fl)}\n")
         flipped = fix_directions(path, pending)
         if flipped:
             print(f"keys naming a clue in the wrong direction, renamed in {pending.name}: "

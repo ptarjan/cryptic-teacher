@@ -271,7 +271,8 @@ device is never handed back by another.
   `tools/annotate_prompt.md`.
 - **The walkthrough ends by saying why the answer means the definition.** This
   is `explanation.definitionFit`. It is required on every annotation and rendered just
-  before the answer. Name the relation: plain synonym, definition by example, a
+  before the answer. Explain the relation without a label ("Synonym:" is noise,
+  and annotate_check drops it): plain synonym, definition by example, a
   sense mostly found in crosswords, a technical or regional use, a whole-phrase
   idiom. Restating the definition with the answer substituted in ("an army ant
   is a crawler") is a validator error. `check_definition_fit` catches it: the

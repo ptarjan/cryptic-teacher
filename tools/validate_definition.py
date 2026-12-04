@@ -62,12 +62,59 @@ def check_answer_matches_separators(tag, ann, entry, errors):
 DEFINITION_FIT_MAX = 30
 DEFINITION_FIT_MIN = 15
 DEFINITION_FIT_HOW = (
-    "Name the relation rather than asserting it: a plain synonym, a definition by "
-    "example, a crossword-only sense, a regional use, an idiom. Never read the "
+    "Explain rather than assert, and begin with the explanation itself, never a "
+    "label for the relation ('Synonym:', 'Example:', 'An idiom:'): a synonym, a "
+    "definition by example, a crossword-only sense, a regional use or an idiom shows "
+    "in what you say. Never read the "
     "definition back — 'army ants move in a crawling column, and crawler also "
     "carries the grovelling sense the surface points at', not 'an army ant is a "
     "crawler'. A double definition covers both senses; an &lit says why the whole "
     "clue reads straight")
+
+
+# A relation label some writers open definitionFit with ("A plain synonym: to own a
+# thing is to possess it"; "Example: ...", "Two senses: ..."): noise for the solver,
+# who is told which kind of definition it is by the sentence itself. A label is
+# only words of this vocabulary, with at least one core word, ending in a colon.
+_FIT_LABEL_CORE = frozenset(
+    "synonym synonyms near-synonym near-synonyms example idiom description definition "
+    "category class kind sense senses literal slang loanword function membership "
+    "cryptic meaning meanings".split())
+_FIT_LABEL_WORDS = _FIT_LABEL_CORE | frozenset(
+    "a an the it is are plain near direct informal descriptive double by both two three "
+    "one word spelling share shares fit fits standard dictionary relation noun verb "
+    "adjective as specific in past tense of &lit regional crossword".split())
+_FIT_LABEL = re.compile(r"^\s*([A-Za-z&' -]{3,60}?):\s+(\S.*)$", re.S)
+
+
+def fit_label_dropped(fit):
+    """`fit` without its leading relation label, first letter capitalised; None when it has none."""
+    if not isinstance(fit, str):
+        return None
+    m = _FIT_LABEL.match(fit)
+    if not m:
+        return None
+    words = m.group(1).lower().split()
+    if not 1 <= len(words) <= 7 or not set(words) <= _FIT_LABEL_WORDS or not set(words) & _FIT_LABEL_CORE:
+        return None
+    rest = m.group(2).strip()
+    return rest[:1].upper() + rest[1:]
+
+
+def drop_fit_label(tag, ann):
+    """Drop the relation label from ann's definitionFit when what remains still passes
+    check_definition_fit with no error; True when it changed. A labelled fit that would
+    fail without its label is left alone (the check, not this, decides what is refused)."""
+    exp = ann.get("explanation") if isinstance(ann.get("explanation"), dict) else None
+    new = fit_label_dropped(exp.get("definitionFit") if exp else None)
+    if new is None:
+        return False
+    errors = []
+    check_definition_fit(tag, {**ann, "explanation": {**exp, "definitionFit": new}}, errors, [])
+    if errors:
+        return False
+    exp["definitionFit"] = new
+    return True
 
 
 def check_definition_fit(tag, ann, errors, warnings):
