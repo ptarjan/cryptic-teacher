@@ -9,6 +9,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 import annotation
 import wordplay
 import validate_annotations as v
+import validate_shape_ops as shape_ops
 
 fails = 0
 
@@ -87,9 +88,9 @@ check("a route that is one leaf is refused", True, any("bare leaf" in e for e in
 check("a cryptic route is refused", True, any("cryptic" in e for e in v.also_route_errors(
     {**ann2, "alsoWordplay": [{"op": "cryptic", "parts": [{"words": "city", "at": 40}]}]}, PERM, "METROPOLIS")))
 check("a leaf that is no clue word, abbreviation or lexicon word is refused",
-      True, "no clue word" in v._route_leaf_problem({"words": "angered", "at": 0, "gives": "QXZVK"}))
-check("a clue word as written is fine", "", v._route_leaf_problem({"words": "angered", "at": 0, "gives": "ANGERED"}))
-check("a table abbreviation is fine", "", v._route_leaf_problem({"words": "soft", "at": 0, "gives": "P"}))
+      True, "no clue word" in shape_ops._route_leaf_problem({"words": "angered", "at": 0, "gives": "QXZVK"}))
+check("a clue word as written is fine", "", shape_ops._route_leaf_problem({"words": "angered", "at": 0, "gives": "ANGERED"}))
+check("a table abbreviation is fine", "", shape_ops._route_leaf_problem({"words": "soft", "at": 0, "gives": "P"}))
 
 try:
     annotation.from_model({"def": "x", "wp": ["a", "b", "c", "d"], "notes": {}}, entry("x a b c d", "X", "1"), None)
