@@ -391,24 +391,6 @@ removed = {"op": "anagram", "indicators": [{"text": "arranged", "at": 32}], "par
     {"text": "not", "at": 12}], "parts": [{"words": "Researcher", "at": 0}, {"gives": "RC"}]}]}
 check("ana_apart: the words a deletion removes (a letters-only leaf) are the fodder's, not a gap",
       VA.ana_apart(removed, {}, "Researcher, not Roman Catholic, arranged run through") == "")
-# Causing verbs (clue_joints.json causingVerbs, from WordNet): a link word only between the wordplay and a definition after it
-import validate_link as VL
-check("causingVerbs: induce, engender, evince, furnish are in; filch, steal, merit, prefer, satisfy are not",
-      {"induce", "engender", "evince", "furnish"} <= VL.causing_verbs()
-      and not ({"filch", "steal", "merit", "prefer", "satisfy"} & VL.causing_verbs()))
-check("causingVerbs: a measured indicator (raise, move, return) is not one", not ({"raise", "move", "return"} & VL.causing_verbs()))
-shrink = {"op": "charade", "parts": [{"words": "Doctor", "at": 0, "gives": "SHRINK"}, {"words": "time", "at": 13, "gives": "AGE"}]}
-check("linkVocab: 'to induce' between the wordplay and its definition passes (ftcryptic-15300 11a)",
-      VA2.link_vocab_misuse(shrink, {"definitions": [{"text": "contraction", "at": 28}]}, "Doctor takes time to induce contraction") == "")
-sure = {"op": "anagram", "indicators": [{"text": "unlikely", "at": 12}], "parts": [{"words": "A Sun scare", "at": 0}]}
-check("linkVocab: 'to engender' passes after an anagram (toughie-861 7d)",
-      VA2.link_vocab_misuse(sure, {"definitions": [{"text": "feeling of confidence", "at": 33}]},
-                            "A Sun scare unlikely to engender feeling of confidence") == "")
-check("linkVocab: the same sentence with a verb outside the list is still a fault",
-      "filch" in VA2.link_vocab_misuse(shrink, {"definitions": [{"text": "contraction", "at": 27}]}, "Doctor takes time to filch contraction"))
-banger = {"op": "charade", "parts": [{"words": "British", "at": 22, "gives": "B"}, {"words": "ire", "at": 30, "gives": "ANGER"}]}
-check("linkVocab: a causing verb with the definition first stays refused (toughie-2767 22d)",
-      "provoke" in VA2.link_vocab_misuse(banger, {"definitions": [{"text": "Sausage", "at": 0}]}, "Sausage could provoke British ire"))
 # genius-278 5d: the preamble's redundant word ("horse") stands between the indicator and its fodder
 enth = {"op": "anagram", "indicators": [{"text": "Broken", "at": 0}], "parts": [{"words": "has minutes", "at": 13}]}
 enth_clue = "Broken horse has minutes to find spirit"

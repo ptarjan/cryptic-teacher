@@ -53,15 +53,7 @@ def joints():
     return json.loads(JOINTS_FILE.read_text())
 
 
-def causing_verbs():
-    """The base forms of the verbs that mean "cause" or "show" ("Doctor takes time to induce contraction": induce,
-    engender, evince, furnish), measured from WordNet by tools/build_clue_joints.py (`causingVerbs`). Not link
-    vocabulary: validate_shape_warn.link_vocab_misuse reads one as a link word only in the gap between the
-    wordplay and a definition that follows it."""
-    return frozenset(joints().get("causingVerbs", ()))
-
-
-GRANDFATHERED_FILE =Path(__file__).resolve().parent / "data" / "link_vocab_grandfathered.json"
+GRANDFATHERED_FILE = Path(__file__).resolve().parent / "data" / "link_vocab_grandfathered.json"
 
 
 @functools.cache
