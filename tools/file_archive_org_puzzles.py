@@ -9743,10 +9743,12 @@ def grid_first_scan(d):
     _grid_first_install()
     with ocr_remote.local_slot():
         _GRID_FIRST.paper = paper_of(d)
+        _GRID_FIRST.cited = cited_printed_number(d)
         try:
             found = _scan(d)
         finally:
             _GRID_FIRST.paper = None
+            _GRID_FIRST.cited = None
             _GRID_FIRST.windows = _GRID_FIRST.detected = None
         # No title read (none, or only one solution_titled gave): the page is read whole, as scan() reads it.
         # Its windows are those of the grids grid_lined passes, and a page whose puzzle grid none is (a photo
@@ -9878,6 +9880,21 @@ def grid_first_words(img, band, which, cache_path):
             return [tuple(w) for w in cached["words"]]
     except (OSError, ValueError, KeyError, TypeError):
         pass
+    number = getattr(_GRID_FIRST, "cited", None)
+    if number is not None and len(wins) == 1 and tuple(wins[0]) == tuple(band) and sys._getframe(2).f_code.co_name == "ocr_titles":
+        # A title band read for the page's title (ocr_titles): its likeliest heading lines first, the rest only if none is the cited number's.
+        paper = _GRID_FIRST.paper
+        got, whole = early_band_words(
+            img.crop(band), which, _GRID_FIRST,
+            lambda ws: any(t[0] == number for t in paper.headings(printed_lines(ws))[0]))
+        words = [(x0 + band[0], y0 + band[1], x1 + band[0], y1 + band[1], t) for x0, y0, x1, y1, t in got]
+        if not whole:
+            return words  # a part of the band's read: not kept as its read
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps({"box": list(band), "windows": [list(w) for w in wins], "words": words}))
+        os.replace(tmp, path)
+        return words
     words = [(x0 + band[0], y0 + band[1], x1 + band[0], y1 + band[1], t)
              for x0, y0, x1, y1, t in ocr_clues.windowed_words(
                  img.crop(band), which, [(w[0] - band[0] - GRID_FIRST_PAD, w[1] - band[1] - GRID_FIRST_PAD,
@@ -9888,6 +9905,92 @@ def grid_first_words(img, band, which, cache_path):
     tmp.write_text(json.dumps({"box": list(band), "windows": [list(w) for w in wins], "words": words}))
     os.replace(tmp, path)
     return words
+
+
+def cited_printed_number(d):
+    """The number Gale's citation of `d`'s page gives, when the neighbouring issues vouch it (cited_settled gives that very number),
+    else None. It only confirms what the page prints (early_band_words): no title is ever numbered from it."""
+    try:
+        paper = paper_of(d)
+        day = datetime.date.fromisoformat(Path(d).name)
+        if not cited_paper(paper):
+            return None
+        n, _ = page_citation(d)
+        return n if n is not None and cited_settled(d, day, paper)[0] == n else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def early_band_words(img, which, state, stop):
+    """(words, whole) of ocr_clues.windowed_words(img, which, [the whole of img], state), read in the likeliest heading lines' order
+    (the tallest first, then the narrowest: a title is set larger than the clues round it, and short) in small groups, each line
+    padded to the widest of the batch it belongs to in the whole read, so each reads as it does there. Stops once `stop(words so
+    far)` holds: (those words, False). Else all of them, (the whole read's words, True). The order changes only when a read ends."""
+    import numpy as np
+    crop = img.convert("RGB")
+    if not crop.width or not crop.height:
+        return [], True
+    crop = crop.resize((crop.width * ocr_clues.UPSCALE, crop.height * ocr_clues.UPSCALE))
+    if ocr_clues.too_thin(crop.width, crop.height, which):
+        return [], True
+    up = ocr_clues.UPSCALE
+    det = ocr_clues.engine("ch")
+    import hashlib
+    key = hashlib.sha1(crop.tobytes()).hexdigest()
+    seen = getattr(state, "detected", None)
+    if seen is None or seen[0] != key:
+        im = det.load_img(np.asarray(crop))
+        raw_h, raw_w = im.shape[:2]
+        im, ratio_h, ratio_w = det.preprocess(im)
+        op = {"preprocess": {"ratio_h": ratio_h, "ratio_w": ratio_w}}
+        im, op = det.maybe_add_letterbox(im, op)
+        boxes, _ = det.auto_text_det(im)
+        seen = state.detected = (key, im, boxes, None if boxes is None else det._get_origin_points(boxes, op, raw_h, raw_w))
+    _, im, boxes, origin = seen
+    if boxes is None:
+        return [], True
+    sizes = []
+    for p in boxes:
+        w = int(max(np.linalg.norm(p[0] - p[1]), np.linalg.norm(p[2] - p[3])))
+        h = int(max(np.linalg.norm(p[0] - p[3]), np.linalg.norm(p[1] - p[2])))
+        sizes.append((h, w) if h * 1.0 / w >= 1.5 else (w, h))
+    ratios = [w / float(h) for w, h in sizes]
+    eng = ocr_clues.engine(which)
+    rec = eng.text_rec
+    order = np.argsort(np.array(ratios))
+    num = rec.rec_batch_num
+    _, height, width = rec.rec_image_shape[:3]
+    batch_of, widest = {}, {}
+    for beg in range(0, len(boxes), num):
+        batch = [int(i) for i in order[beg:beg + num]]
+        for i in batch:
+            batch_of[i] = beg
+        widest[beg] = max([width / height] + [ratios[i] for i in batch])
+    read = {}
+
+    def words_of():
+        out = []
+        for i in sorted(read):
+            text, score = read[i][0], read[i][1]
+            if float(score) >= eng.text_score:
+                xs, ys = origin[i][:, 0].tolist(), origin[i][:, 1].tolist()
+                out.append((int(min(xs) / up), int(min(ys) / up), int(max(xs) / up), int(max(ys) / up), text))
+        return out
+    tall = sorted(range(len(boxes)), key=lambda i: (-(origin[i][:, 1].max() - origin[i][:, 1].min()),
+                                                    origin[i][:, 0].max() - origin[i][:, 0].min()))
+    for beg in range(0, len(tall), 4):
+        group = tall[beg:beg + 4]
+        for b in sorted({batch_of[i] for i in group}):
+            mine = [i for i in group if batch_of[i] == b]
+            crops = eng.get_crop_img_list(im, [boxes[i] for i in mine])
+            norm = np.concatenate([rec.resize_norm_img(c, widest[b])[np.newaxis, :] for c in crops]).astype(np.float32)
+            preds = rec.session(norm)[0]
+            for i, res in zip(mine, rec.postprocess_op(preds, False, wh_ratio_list=[ratios[i] for i in mine],
+                                                       max_wh_ratio=widest[b])):
+                read[i] = res
+        if beg + 4 < len(tall) and stop(words_of()):
+            return words_of(), False
+    return words_of(), True
 
 
 FT_SMALL_LINES = 20
