@@ -1345,60 +1345,54 @@
      "indicators": [
       {
        "text": "getting stuck in",
-       "note": "getting stuck in means lodging inside the other letters"
+       "at": 50,
+       "note": "getting stuck in something means ending up inside it, so one part goes within another"
       }
      ],
      "parts": [
       {
-       "op": "charade",
+       "op": "first",
+       "indicators": [
+        {
+         "text": "abbreviated",
+         "at": 18,
+         "note": "abbreviated means cut short, here to the opening letters"
+        }
+       ],
        "parts": [
         {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "abbreviated",
-           "note": "abbreviated cuts each of the two words before it down to an initial"
-          }
-         ],
-         "parts": [
-          {
-           "words": "Afternoon",
-           "note": "the opening letter"
-          }
-         ]
+         "words": "Afternoon",
+         "at": 0
         },
         {
-         "op": "anagram",
-         "indicators": [
-          {
-           "text": "wretchedly",
-           "note": "something done wretchedly is botched, so the letters come out jumbled"
-          }
-         ],
-         "parts": [
-          {
-           "words": "sir",
-           "note": "the three letters rearranged"
-          }
-         ]
+         "words": "special",
+         "at": 10
         }
        ]
       },
       {
-       "op": "first",
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wretchedly",
+         "at": 39,
+         "note": "wretchedly means in a sorry state, so the letters are out of order"
+        }
+       ],
        "parts": [
         {
-         "words": "special",
-         "note": "the opening letter"
+         "words": "sir",
+         "at": 35,
+         "note": "taken as written"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A gentleman stuck in a lift during an afternoon special, a sorry state.",
-     "walkthrough": "The definition is the last word; the jumbled sir sits between the two initials.",
-     "definitionFit": "Arsis is the stressed or raised part of a metrical foot, from the Greek for lifting, so a lift of the voice or beat."
+     "surface": "An afternoon treat is cut short when a teacher is miserably trapped in an elevator.",
+     "walkthrough": "'Abbreviated' leaves AS, and 'getting stuck in' puts RSI, the anagram signalled by 'wretchedly', inside it. 'Lift' suggests an elevator, but it is a term from verse.",
+     "definitionFit": "In verse it is the stressed part of a metrical foot, from the Greek for raising."
     },
     "features": {
      "answerInScene": false,
@@ -2094,51 +2088,49 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking any aspiration",
+       "at": 27,
+       "note": "an aspiration is the breathy sound of H, so every H is dropped"
+      }
+     ],
      "parts": [
       {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "lacking any aspiration",
-         "note": "an aspirate is the breathy H sound, so both words lose every H"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
          "words": "male",
+         "at": 7,
          "gives": "HE",
-         "note": "he is the male pronoun"
+         "note": "a he is a male"
         },
         {
-         "gives": "H"
+         "words": "enormous",
+         "at": 13,
+         "gives": "HUGE",
+         "note": "huge means enormous"
         }
        ]
       },
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "words": "enormous",
-         "gives": "HUGE",
-         "note": "a plain synonym"
-        },
-        {
-         "gives": "H"
-        }
-       ]
+       "gives": "H",
+       "note": "the aspirated letter, dropped each time it occurs"
+      },
+      {
+       "gives": "H"
       }
      ]
     },
     "explanation": {
-     "surface": "A huge brave man who has no ambition at all.",
-     "walkthrough": "'Aspiration' reads as ambition but means the aspirate, the letter H.",
-     "definitionFit": "Euge is a Latin interjection of praise, an old cry of 'well done!' used as bravo is."
+     "surface": "Someone cheers a giant of a man who has no ambition.",
+     "walkthrough": "'Lacking any aspiration' reads as 'without ambition', but it removes both Hs from HEHUGE.",
+     "definitionFit": "It is an old exclamation of approval, from the Greek for 'well done'."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
      "misdirectedWord": "aspiration"
     }
    }
