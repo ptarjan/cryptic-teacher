@@ -17905,6 +17905,51 @@ def resolve_alts(alts):
     alts[:] = out
 
 
+def alt_ready(alts, j):
+    """LATE_ON_REACH: alts[j] made (a LateAlt replaced by its edge, the entry dropped when it gives None, the next taking its place)
+    until one stands at index j; False when none is left. resolve_alts' result, one entry at a time and in the same order."""
+    while j < len(alts):
+        a = alts[j]
+        if not isinstance(a[1], LateAlt):
+            return True
+        edge = a[1].make()
+        if edge is None:
+            del alts[j]
+            continue
+        alts[j] = (a[0], edge)
+        return True
+    return False
+
+
+def alts_any(alts):
+    """LATE_ON_REACH: whether a window stands in `alts` (`alts` truthy once resolve_alts had made them all): a window already known
+    settles it, else the hunts are made one at a time up to the first that gives a window."""
+    return any(not isinstance(a[1], LateAlt) for a in alts) or alt_ready(alts, 0)
+
+
+def alts_reached(alts):
+    """LATE_ON_REACH: (i, alt) for each window of `alts` in turn, a heading hunt made when its window is reached and not before
+    (alts may grow or shrink under the loop: the entries ahead are read as they stand). A page whose window after the default's
+    reads whole never makes the hunts of the windows behind it."""
+    i = 0
+    while alt_ready(alts, i):
+        yield i, alts[i]
+        i += 1
+
+
+def alts_after(alts, i, first):
+    """LATE_ON_REACH: whether a window other than `first` stands after alts[i]. A window already known (not a LateAlt) settles it
+    at once; only when none is are the hunts that decide it made, one at a time, up to the first that gives a window."""
+    if any(not isinstance(a[1], LateAlt) and a != first for a in alts[i + 1:]):
+        return True
+    j = i + 1
+    while alt_ready(alts, j):
+        if alts[j] != first:
+            return True
+        j += 1
+    return False
+
+
 def read_page(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     outer = getattr(_BUDGET, "start", None) is None
     if outer:
@@ -18083,9 +18128,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     # LATE_HEADING: a page that reads whole (not weak) never uses its alts, so the hunts they hold are made only for a weak one.
     if not weak(verdict) or vlm.unanswered() != waiting:
         alts.clear()
-    else:
-        resolve_alts(alts)
-    if not (alts or hang_blank(verdict, d, hit)) or not weak(verdict) or vlm.unanswered() != waiting:
+    if not (alts_any(alts) or hang_blank(verdict, d, hit)) or not weak(verdict) or vlm.unanswered() != waiting:
         verdict.pop("_laid", None)
         verdict.pop("_deferred", None)
         return verdict, puzzle
@@ -18108,7 +18151,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         for a in reversed(hang_alts(d, hit)):
             if a not in alts:
                 alts.insert(0, a)
-    for i, alt in enumerate(alts):
+    for i, alt in alts_reached(alts):
         if alt == first:
             continue
         if optional_spent():
@@ -18132,9 +18175,8 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         # The VLM is not asked again for a clue the best window so far already has
         # (lend_laid): another window is read for the clues that one is still missing.
         lent = best[1].get("_laid") if vlm_for is not False or alt == ("halves", None) else None
-        more = any(a != first for a in alts[i + 1:])
-        if vlm_for is not False and VLM_WINDOWS and judged + 1 >= VLM_WINDOWS:
-            more = False  # the last window shown: its picks are not deferred to a window that will not come
+        # the last window shown: its picks are not deferred to a window that will not come (so the hunts behind it are not made for it)
+        more = not (vlm_for is not False and VLM_WINDOWS and judged + 1 >= VLM_WINDOWS) and alts_after(alts, i, first)
         v, p = _read_page(d, found, hit, solutions, vlm_for, alt, None, **({"lent": lent} if lent else {}), defer=more)
         if vlm.unanswered() != waiting:
             break  # this window's asks are spooled: the read defers; the windows after it wait
