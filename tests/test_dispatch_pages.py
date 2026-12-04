@@ -20,7 +20,7 @@ def job(name, *steps, conclusion="success"):
 
 BUILDING = [job("build", ("Upload the site", "success"))]
 SITE_UP = [job("build", ("Wait for the site checks", "success"))]
-DEPLOYED = [job("build", ("Wait for the site checks", "success"), ("Deploy to Pages", "success"))]
+DEPLOYED = [job("build", ("Wait for the site checks", "success"), (last_deploy.LIVE_STEP, "success"))]
 FULL_SITE_UP = SITE_UP + [job("annotate (0)"), job("annotate (1)")]
 INCREMENTAL_SITE_UP = SITE_UP + [job("annotate (0)", conclusion="skipped")]
 

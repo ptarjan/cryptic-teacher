@@ -10,7 +10,7 @@ the last deploy, so "what is live" is no longer "the last push's run". The
 github-pages deployments say it directly: one call, and the newest one with a
 success status is the live site (deploy-pages records the built commit as the
 deployment's sha). A deployment still in flight, or a failed one, is skipped. A failure after the
-deploy step flips the deployment too, so deployed_by_run (the Deploy to Pages
+deploy step flips the deployment too, so deployed_by_run (the LIVE_STEP
 step's own conclusion) is asked first and the deployments are the fallback.
 
 Needs a token with `deployments: read` (the workflows grant it) and, for
@@ -20,6 +20,9 @@ import json
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 import sys
+
+#: The pages.yml step that runs only once a deploy landed. A deploy attempt that timed out shows as a success too.
+LIVE_STEP = "Site is live"
 
 
 def gh(path):
@@ -51,7 +54,7 @@ def last_deployed(repo, look=60):
 
 
 def deployed_by_run(repo, look=30):
-    """The head_sha of the newest pages.yml run whose Deploy to Pages step
+    """The head_sha of the newest pages.yml run whose LIVE_STEP
     succeeded, or ''. A job failing after that step (a blown step budget, run
     43235745415) leaves the deployment marked failed though the site is live,
     so the deployment list alone names an older commit; the step's own
@@ -61,8 +64,7 @@ def deployed_by_run(repo, look=30):
 
     def live(run):
         jobs = gh(f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=100").get("jobs", [])
-        return any(st["name"] in ("Deploy to Pages", "Deploy to Pages (retry)")
-                   and st.get("conclusion") == "success"
+        return any(st["name"] == LIVE_STEP and st.get("conclusion") == "success"
                    for job in jobs for st in job.get("steps") or ())
 
     with ThreadPoolExecutor(max_workers=16) as pool:

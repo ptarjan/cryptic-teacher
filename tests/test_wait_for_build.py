@@ -54,7 +54,7 @@ def test_an_incremental_check_is_validate_alone():
 
 
 def test_the_deploy_steps_run_only_on_a_passed_check():
-    for name in ("Deploy to Pages", "Ping IndexNow"):
+    for name in ("Deploy to Pages", "Site is live", "Ping IndexNow"):
         at = PAGES.index(f"      - name: {name}\n")
         assert "if: ${{ steps.checked.outputs.ready == 'true' }}" in PAGES[at:at + 250]
     assert PAGES.index("- name: Wait for the annotation check\n") < PAGES.index("- name: Deploy to Pages\n")

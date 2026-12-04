@@ -57,7 +57,7 @@ def run_state(repo, run_id):
                    for job in jobs if job["name"] == "build" for st in job.get("steps") or ())
 
     full = any(job["name"].startswith("annotate") and job.get("conclusion") != "skipped" for job in jobs)
-    return steps(SITE_UP_STEP), steps("Deploy to Pages", "Deploy to Pages (retry)"), full
+    return steps(SITE_UP_STEP), steps(last_deploy.LIVE_STEP), full
 
 
 def decide(repo, run_id, after_build=False):
