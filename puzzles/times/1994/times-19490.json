@@ -757,7 +757,9 @@
      "indicators": [
       {
        "text": "in",
-       "note": "in puts the river inside the letters taken from the country"
+       "at": 18,
+       "pick": 2,
+       "note": "in places one part inside another part of the answer"
       }
      ],
      "parts": [
@@ -765,30 +767,32 @@
        "op": "outer",
        "indicators": [
         {
-         "text": "borders of",
-         "note": "borders are the edges, so only the outermost letters of the word are kept"
+         "text": "the borders of",
+         "at": 21,
+         "note": "borders are outer edges, so only the first and last letters are wanted"
         }
        ],
        "parts": [
         {
          "words": "Hungary",
-         "note": "the first and last letters of the country's name"
+         "at": 36
         }
        ]
       },
       {
        "words": "river",
+       "at": 12,
        "gives": "USK",
        "note": "the Usk is a river in Wales"
       }
      ]
     },
     "explanation": {
-     "surface": "A dog spotted swimming in a river near the Hungarian frontier.",
-     "definitionFit": "A husky is a sturdy Arctic sled dog with a thick coat."
+     "surface": "An animal is spotted swimming near the Hungarian frontier.",
+     "definitionFit": "This thick-coated breed pulls sledges in the Arctic."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "borders"
     }
