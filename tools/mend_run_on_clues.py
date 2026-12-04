@@ -31,6 +31,14 @@ first word, "28A scheme"), a garbled clue number ("181", "1$", a lone capital "S
 (two lights' clues one after the other). A bare run of at least MIN_UNCOUNTED_WORDS words must be left when no
 count closes it.
 
+COUNT-CLOSED (a puzzle read off a newspaper scan only, `closed_range`): a clue's printed count is its last item, so
+the one count in the text that fills the light (or the stored enumeration's total), with no count before it, ends the
+clue; what follows it is other print (a neighbour's line wrapped under it, the next clue, a footer, a notice) and is
+cut, the count kept as the clue's enumeration when it has none. A count the reader never read (countFrom "grid") with
+all-capital words ending the text ("... lawyer JOTTER PAD": a box heading) is cut the same way ("count-lost+caps").
+A count that does not fill the light with text after it, a bracketed note after the count, a count before it: refused,
+listed. An `annotationWithheld` written against the old text goes, and the clue is queued with the annotated ones.
+
 COINCIDENTAL matches (Coincidental, not reported): a copy of three words or fewer, or a fragment that opens
 on a lower-case word, or one that leaves what remains stopping mid-sentence, with nothing marking the join, is
 a phrase two clues share. `--annotated` mends an annotated puzzle too (rewrite_entry moves what the annotation
@@ -333,14 +341,113 @@ def mend_range(text, enum, others, number=None, rel=None):
     return (start, end), shape
 
 
+#: A bracket holding a clue's count as the OCR kept it: figures and the marks between them, nothing else.
+COUNT_IN = re.compile(r"\(\s*(\d{1,2}(?:\s*[,.\-–]\s*\d{1,2})*)\s*\)")
+#: A run of all-capital words closing a clue, after lower-case ones: a box heading, a notice or a solution's words.
+CAPS_RUN = re.compile(r"(?<=[a-z.,;:?!'’”)])\s+((?:[A-Z][A-Z'’\-]+[,.]?(?:\s+|$)){2,})$")
+
+
+def _scanned(puzzle):
+    """Whether the puzzle was read off a newspaper scan (the filer's, or a Gale page): only there is a count in the
+    middle of a clue's text the reader's, and not the paper's own."""
+    src = puzzle.get("source") or {}
+    return src.get("acquiredBy") == "tools/file_archive_org_puzzles.py" or "gale" in str(src).lower()
+
+
+#: A table's figure ("169.64"): the stock prices printed beside a column of clues.
+FIGURE = re.compile(r"(?<![\w.])\d{2,3}\.\d{2}(?![\w.])\s?")
+
+
+def closed_range(text, enum, cells, count_from=None, others=None):
+    """((0, end), shape) of the clue `text` cut where its own count closes it, or None when nothing follows the count.
+    The paper prints a clue's count last, so a count that fills the light (`cells`, or the stored `enum`'s total) ends
+    the clue, and what the reader put after it is other print: a neighbour's line wrapped under it ("for sound"), the
+    next clue's number and words, a page footer's figures, a TV listing. Only where that count is the one count in
+    the text that fills the light and no other count stands before it (two that fill leave a copy of another light's
+    clue, which `mend_range` reads). A count the reader never read (`count_from` "grid") with all-capital words ending
+    the text is the same: the box or notice under the last clue, not the clue. Raises Refused where a count stands
+    inside the text with other text after it and this is not clear."""
+    fits = {cells} if cells else set()
+    if enum:
+        fits.add(sum(enumeration.counts(enum)))
+    found = [(m, sum(enumeration.counts(m.group(1)))) for m in COUNT_IN.finditer(text)]
+    found = [(m, n) for m, n in found if 0 < n <= enumeration.JUNK_LIMIT]
+    if not found:
+        caps = CAPS_RUN.search(text) if count_from == "grid" else None
+        if not caps:
+            return None
+        head = text[:caps.start()].rstrip()
+        if len(tokens(head)) < MIN_REMAIN_WORDS + 1 or not any(w.islower() for w in head.split()):
+            raise Refused("capital words end a clue whose count was never read, but too little is left of it")
+        if not _balanced(head):
+            raise Refused("a bracket is left unpaired")
+        _whole(head, others)
+        return (0, len(head)), "count-lost+caps"
+    fitting = [(m, n) for m, n in found if n in fits]
+    if len(fitting) > 1:
+        return None
+    if not fitting:
+        for m, n in found:
+            if not AFTER_COPY.match(text[m.end():]):
+                raise Refused(f"a count ({m.group(1)}) that does not fill the light ({cells}) has more text after it")
+        return None
+    m = fitting[0][0]
+    tail = text[m.end():]
+    if AFTER_COPY.match(tail):
+        return None
+    if any(o.start() < m.start() for o, _ in found):
+        raise Refused(f"another count stands before the count ({m.group(1)}) that fills the light")
+    if tail.lstrip().startswith("(") and re.search(r"[A-Za-z]", tail):
+        raise Refused(f"a bracketed note follows the count ({m.group(1)}), which may be the clue's own")
+    head = text[:m.start()].rstrip()
+    head = re.sub(r"(?<=[?!])\.$", "", head)
+    if len(tokens(head)) < MIN_REMAIN_WORDS or _letters(head) < MIN_REMAIN_LETTERS:
+        raise Refused(f"too little is left of it before the count ({m.group(1)})")
+    if not _balanced(head):
+        raise Refused("a bracket is left unpaired")
+    _whole(head, others)
+    drops = []
+    if len(FIGURE.findall(tail)) >= 3:
+        # a table's figures run on after the count: the same figures standing inside the clue are the table's too
+        drops = [f.span() for f in FIGURE.finditer(head)]
+    return ((0, len(head), *drops) if drops else (0, len(head))), "count-closed"
+
+
+def _whole(head, others):
+    """Raises Refused unless `head` can be a whole clue: it does not stop on a word no clue closes on, and it is not
+    the words of a neighbouring light's clue (the reader laid that clue's own words here, not this clue's)."""
+    toks = [t[0] for t in tokens(head)]
+    if toks[-1] in DANGLING | OPEN_ENDED or (len(toks[-1]) == 1 and toks[-1] not in ("a", "i")):
+        raise Refused("what is left stops mid-sentence")
+    words = [w for w in toks if len(w) > 1]
+    if len(words) >= 3:
+        for lid, (otext, _) in (others or {}).items():
+            theirs = {t[0] for t in tokens(otext)}
+            if sum(w in theirs for w in words) >= 0.8 * len(words):
+                raise Refused(f"what is left is the words of {lid}'s clue")
+
+
 def cutter(keep, whole=None):
     """The mapper rewrite_entry takes: `whole` text cut to `keep`; any other string (a phrase an annotation
     quotes) goes through unchanged."""
-    start, end = keep
+    start, end, *drops = keep
 
     def mapper(text):
         if whole is not None and text != whole:
             return text, list(range(len(text) + 1))
+        if drops:
+            # spans inside the kept text that go too (a table's figures), the spaces round them closed
+            gone = set()
+            for a, b in drops:
+                gone.update(range(a, b))
+            kept, at = [], []
+            for i in range(len(text) + 1):
+                at.append(len(kept))
+                if start <= i < end and i not in gone:
+                    kept.append(text[i])
+            new = "".join(kept).strip()
+            new = re.sub(r" {2,}", " ", new)
+            return new, [min(a, len(new)) for a in at]
         new = text[start:end]
         return new, [max(0, min(i - start, len(new))) for i in range(len(text) + 1)]
     return mapper
@@ -368,23 +475,40 @@ def plan(puzzle, annotated=False, skipped=None):
     mends, refused = {}, {}
     order = [ids[id(e)] for d in ("across", "down") for e in sorted(
         (e for e in entries if id(e) in ids and e.get("direction") == d), key=lambda e: e.get("number") or 0)]
+    scanned = _scanned(puzzle)
+    lengths = {_lid(e): e.get("length") or 0 for e in entries}
     for e in entries:
         lid = ids.get(id(e))
         if lid is None:
             continue
         others = {k: v for k, v in texts.items() if k != lid}
+        # a linked clue's count fills all its lights (group: "5-across", ...)
+        cells = sum(lengths.get(re.sub(r"^(\d+)-(\w)\w*$", r"\1\2", str(g)), 0) for g in (e.get("group") or ())) \
+            or e.get("length")
         try:
             got = mend_range(texts[lid][0], e["clue"].get("enumeration"), others, e.get("number"),
                              {k: order.index(k) - order.index(lid) for k in others})
-        except Coincidental as why:
-            if skipped is not None:
-                skipped[lid] = str(why)
-            continue
-        except Refused as why:
-            refused[lid] = str(why)
-            continue
+            why = None
+        except Coincidental as why_:
+            got, why = None, why_
+        except Refused as why_:
+            got, why = None, why_
+        if got is None and scanned:
+            # No other light's whole clue to cut (or none the copy rules would): the clue's own count closes it
+            try:
+                got = closed_range(texts[lid][0], e["clue"].get("enumeration"), cells, e["clue"].get("countFrom"), others)
+                if got:
+                    why = None
+            except Refused as why_:
+                if not isinstance(why, Refused) or isinstance(why, Coincidental):
+                    why = why_
         if got:
             mends[lid] = got
+        elif isinstance(why, Coincidental):
+            if skipped is not None:
+                skipped[lid] = str(why)
+        elif why is not None:
+            refused[lid] = str(why)
     return mends, refused
 
 
@@ -397,6 +521,16 @@ def _quotes_cut(entry, keep):
         if i >= 0 and (i < keep[0] or i + len(phrase) > keep[1]):
             return True
     return False
+
+
+def _keep_count(clue, was, end):
+    """The count a cut made at `end` of `was` took out of the text, kept as the clue's own when it holds none."""
+    m = COUNT_IN.search(was, end)
+    if m and not clue.get("enumeration"):
+        got = enumeration.clue(f"x ({m.group(1)})")
+        for key in ("enumeration", "separators"):
+            if key in got:
+                clue[key] = got[key]
 
 
 def mend_puzzle(puzzle, annotated=False, skipped=None, queued=None):
@@ -418,7 +552,16 @@ def mend_puzzle(puzzle, annotated=False, skipped=None, queued=None):
                         continue
                     if queued is not None and lid not in queued:
                         queued.append(lid)
-                enumeration.rewrite_entry(e, cutter(mends[lid][0], e["clue"]["text"]))
+                was = e["clue"]["text"]
+                enumeration.rewrite_entry(e, cutter(mends[lid][0], was))
+                if mends[lid][1] == "count-closed":
+                    _keep_count(e["clue"], was, mends[lid][0][1])
+                withheld = e.get("annotationWithheld")
+                if isinstance(withheld, dict) and withheld.get("clue") == was:
+                    # a note written against the text that held the other print: the clue is read again
+                    del e["annotationWithheld"]
+                    if queued is not None and lid not in queued:
+                        queued.append(lid)
                 done[lid] = mends[lid][1]
     return done, refused
 
@@ -436,8 +579,8 @@ def mend_file(path, write=False, annotated=False, queued=None, skipped=None):
     return done, refused
 
 
-UNMENDED_HEAD = ("# Clues that hold another light's whole clue (an OCR run-on) which tools/mend_run_on_clues.py would not cut, "
-                 "and why.\n# puzzle id, light, reason. A snapshot of the last pass (`--unmended`): delete a row once the clue "
+UNMENDED_HEAD = ("# Clues that hold another light's whole clue, or print on after a bracketed count (an OCR run-on), which "
+                 "tools/mend_run_on_clues.py would not cut, and why.\n# puzzle id, light, reason. A snapshot of the last pass (`--unmended`): delete a row once the clue "
                  "is read again.\n")
 
 
@@ -462,9 +605,12 @@ def main(argv):
                     help="mend an annotated puzzle too; a clue whose annotation stays is queued (--write)")
     ap.add_argument("--report", help="write {path: {done, refused}} here")
     ap.add_argument("--unmended", help="write the refusals here as a tsv (puzzle id, light, reason)")
+    ap.add_argument("--skip", nargs="*", default=[], help="puzzle ids left alone (another fix is reading them again)")
     args = ap.parse_args(argv)
     report, queue, dropped = {}, {}, 0
     for p in args.paths:
+        if Path(p).stem in args.skip:
+            continue
         queued, skipped = [], {}
         done, refused = mend_file(p, args.write, args.annotated, queued, skipped)
         dropped += len(skipped)
