@@ -1336,29 +1336,39 @@
      }
     ],
     "wordplay": {
-     "op": "hidden",
-     "indicators": [
-      {
-       "text": "In",
-       "at": 0,
-       "note": "the answer sits in the run of letters of the words that follow"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "words": "main, Born-holm",
-       "at": 7
+       "words": "In",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the main",
+         "at": 3,
+         "note": "the main part of something is its leading part, so only the opening stretch is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Born-holm disease",
+         "at": 13
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Bornholm disease, as found in the main, is present from birth.",
-     "walkthrough": "Bornholm disease is a viral illness named after a Danish island; the answer runs across 'main, Born'.",
-     "definitionFit": "Congenital and inborn both describe traits present from birth."
+     "surface": "A medical note says that a disease is usually present from birth.",
+     "walkthrough": "'In the main' reads as 'mostly', but it splits: 'In' is used as written and 'the main' keeps only the leading part of the disease's name. Bornholm disease is a real viral illness.",
+     "definitionFit": "Both describe a quality or condition that someone has had since birth."
     },
     "features": {
-     "answerInScene": false,
-     "aptDefinition": false
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
     }
    }
   },
