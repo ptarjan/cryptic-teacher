@@ -1917,7 +1917,8 @@
      "indicators": [
       {
        "text": "round",
-       "note": "round means surrounding, so those letters enclose the next piece"
+       "at": 35,
+       "note": "round means surrounding, so one part goes outside another"
       }
      ],
      "parts": [
@@ -1926,7 +1927,8 @@
        "indicators": [
         {
          "text": "changed",
-         "note": "what is changed is altered, so the remaining letters are reordered"
+         "at": 27,
+         "note": "changed means altered, so the letters are put in a new order"
         }
        ],
        "parts": [
@@ -1935,58 +1937,49 @@
          "indicators": [
           {
            "text": "without",
-           "note": "without means lacking, so the named letters are removed"
+           "at": 10,
+           "note": "without means lacking, so some letters are taken away"
           }
          ],
          "parts": [
           {
            "words": "A pianist",
-           "note": "taken as written"
+           "at": 0
           },
           {
-           "gives": "PI"
+           "op": "charade",
+           "parts": [
+            {
+             "words": "piano",
+             "at": 18,
+             "gives": "P",
+             "note": "p is the musical abbreviation for piano, meaning quietly"
+            },
+            {
+             "words": "I",
+             "at": 25
+            }
+           ]
           }
          ]
         }
        ]
       },
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "piano",
-           "gives": "P",
-           "note": "p is the musical abbreviation for piano, softly"
-          },
-          {
-           "words": "I",
-           "note": "taken as written"
-          },
-          {
-           "words": "on",
-           "note": "taken as written"
-          }
-         ]
-        },
-        {
-         "gives": "PI"
-        }
-       ]
+       "words": "on",
+       "at": 41
       }
      ]
     },
     "explanation": {
-     "surface": "A pianist, playing without the softer touch, has me turning to a brief piece.",
-     "walkthrough": "Both P and one I come out of 'A pianist'; the rest is rearranged around ON.",
-     "definitionFit": "A sonatina is a short or simplified sonata, a brief musical composition."
+     "surface": "A musician with no instrument has switched to working on a little piece.",
+     "walkthrough": "'without' removes P and I, 'changed' makes SATINA, the anagram of the letters left, and 'round' puts that outside 'on'.",
+     "definitionFit": "A sonatina is a brief or simple sonata, so it is a little piece of music."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "piano"
+     "misdirectedWord": "round"
     }
    }
   },
