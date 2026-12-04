@@ -155,6 +155,21 @@ def verdict(pid, cache):
     return found
 
 
+#: The names in each readings folder this process has listed.
+_LISTINGS = {}
+
+
+def _rapid_matches(rapid, pattern, fresh):
+    """The files of folder `rapid` matching `pattern`, in name order, from the listing this
+    process holds; `fresh` lists the folder again."""
+    if fresh or rapid not in _LISTINGS:
+        try:
+            _LISTINGS[rapid] = os.listdir(rapid)
+        except FileNotFoundError:
+            return []
+    return [rapid / name for name in sorted(fnmatch.filter(_LISTINGS[rapid], pattern))]
+
+
 def clue_box(d, number, crops):
     """(box, cache file) the filer's RapidOCR read the clues of `number` in."""
     rapid = crops / "rapid"
