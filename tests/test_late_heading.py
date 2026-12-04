@@ -52,8 +52,11 @@ if __name__ == "__main__":
     alts = [("plain", None), ("heading", hunt("h", 500)), ("above", hunt("a", None)), ("lead", 7)]
     fa.resolve_alts(alts)
     assert alts == [("plain", None), ("heading", 500), ("lead", 7)], alts
-    alts = [("heading", hunt("h", None)), ("above", hunt("a", 9)), ("lead", 7)]
-    assert fa.alts_any(alts) and alts == [("above", 9), ("lead", 7)], alts
+    alts = [("heading", hunt("h", None)), ("above", hunt("a", 9))]
+    assert fa.alts_any(alts) and alts == [("above", 9)], alts
+    alts = [("heading", hunt("h", None)), ("lead", 7)]
+    CALLS.clear()
+    assert fa.alts_any(alts) and CALLS == [], "a window already known settles it: no hunt is made"
     alts = [("plain", None), ("heading", hunt("h2", 500))]
     CALLS.clear()
     assert fa.alts_after(alts, 0, None) and CALLS == ["h2"] and alts == [("plain", None), ("heading", 500)]
