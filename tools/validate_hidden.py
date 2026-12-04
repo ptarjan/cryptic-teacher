@@ -231,9 +231,15 @@ def _job_spans(ann, clue):
 
 def hiding_signal(ann, clue, lo, hi, direction):
     """The words of a hiding indicator standing directly beside the run over clue[lo:hi] that the filed wordplay
-    gives no job, else None. This is the one rule for what makes a run a hidden word: a run with nothing beside it
-    that could signal hiding is a coincidence of the pieces the tree does use (measured on the published corpus:
-    tests/test_hidden_edges.py)."""
+    gives no job, else None, and only when the hidden reading accounts for the whole clue (_clue_left_over): a
+    clue word the wordplay uses outside the definition, run and signal makes the run a coincidence. "in" after
+    the run is a link, not a signal. This is the one rule for what makes a run a hidden word: a run with nothing
+    beside it that could signal hiding is a coincidence of the pieces the tree does use. Measured 12-04 (before
+    the whole-clue condition: catches 0.744 of 2,182 sampled hidden clues with their own hidden op ignored; 33
+    of 153 runs in the earlier leftover/chance list refused). With it: catches 0.722 of the same 2,182 (a
+    reversal word such as "over" or "around" that the corpus does not file as reversal is the loss); refuses 4
+    of those 153 (21428 OVAL, which is hidden, and 3 chance runs: IRIS, WHOOP, NOR), where 29430 BILL,
+    independent-11801 WAY and indysunday-1303 MERE, all correct, passed. tests/test_hidden_edges.py."""
     from indicator_keys import indicator_words
     phrases = hiding_phrases()[1 if direction == "reversed" else 0]
     words = list(HIDDEN_WORD_RE.finditer(clue))
@@ -245,10 +251,40 @@ def hiding_signal(ann, clue, lo, hi, direction):
         for start in (first - n, last + 1):
             if start < 0 or start + n > len(words) or tuple(toks[start:start + n]) not in phrases:
                 continue
+            if n == 1 and start > last and toks[start] == "in":
+                continue            # "in" after the run is a link ("Tree leaves in ..."), not a signal
             a, b = words[start].start(), words[start + n - 1].end()
-            if not any(a < y and x < b for x, y in jobs):
-                return clue[a:b]
+            if any(a < y and x < b for x, y in jobs):
+                continue
+            if _clue_left_over(ann, clue, words, toks, lo, hi, a, b, direction, phrases):
+                continue
+            return clue[a:b]
     return None
+
+
+def _clue_left_over(ann, clue, words, toks, lo, hi, a, b, direction, phrases):
+    """Whether the filed wordplay uses a clue word the hidden reading would leave over: a hidden clue is
+    definition + signal + host words, so a word outside the definitions, the run and the signal that the
+    wordplay gives a job (a leaf, an indicator) belongs to another device, and the run is a coincidence
+    (cryptic-29430 "Over \u00a3501 billion in account?": Over reverses and \u00a3501 is LLI). A leftover word the
+    tree leaves unused is a host word or a link, as in "A server of drinks entered in the beauty contest"."""
+    defs = [(d["at"], d["at"] + len(d["text"])) for d in ann.get("definitions") or []
+            if isinstance(d, dict) and isinstance(d.get("at"), int) and isinstance(d.get("text"), str)]
+    used = _indicator_spans(ann, clue) + [(x, y) for x, y, _, _ in _tree_leaves(ann.get("wordplay"))]
+    spare = set()               # a backwards run is signalled by a reversal word too
+    if direction == "reversed":
+        for n in range(1, max(map(len, phrases)) + 1):
+            for k in range(len(words) - n + 1):
+                if tuple(toks[k:k + n]) in phrases:
+                    spare.update(range(k, k + n))
+    for k, m in enumerate(words):
+        if lo <= m.start() and m.end() <= hi or a <= m.start() and m.end() <= b or k in spare:
+            continue
+        if any(x <= m.start() and m.end() <= y for x, y in defs):
+            continue
+        if any(x < m.end() and m.start() < y for x, y in used):
+            return True
+    return False
 
 
 def check_unmarked_hidden_word(tag, ann, clue, errors):
@@ -260,8 +296,9 @@ def check_unmarked_hidden_word(tag, ann, clue, errors):
     no note is asked for; a deletion's leftover is also let through. (An old note
     calling the run a coincidence is still honoured.) Measured 12-04 on the
     published corpus: 75% of the 62,307 hidden-word clues keep their signal when
-    their own hidden op is ignored; 54 of 828 runs the old exemptions let through
-    (in/of/from beside a coincidence) are refused.
+    their own hidden op is ignored (72% once the whole-clue condition of hiding_signal is added, sample
+    of 2,182); 54 of 828 runs the old exemptions let through (in/of/from beside a
+    coincidence) were refused before it, and 4 of a 153-run list after.
 
     The same goes for an answer inside one word (TAR in "starting"), unless the
     type has a deletion or letter selection and the answer is the word's front,

@@ -204,17 +204,22 @@ checks += [
            {"op": "reversal", "indicators": [{"text": "backed"}],
             "parts": [{"op": "charade", "parts": [leaf("no", "NO"), leaf("Conservative", "C")]}]})),
     ("the same run with an unjobbed 'some' beside it is refused", 1,
-     treed("Some trickster backed no Conservative", "CON", ["reversal", "charade"], "trickster",
-           {"op": "reversal", "indicators": [{"text": "backed"}],
-            "parts": [{"op": "charade", "parts": [leaf("no", "NO"), leaf("Conservative", "C")]}]})
-     if False else
-     treed("Trickster backed no Conservative, some say", "CON", ["reversal", "charade"], "Trickster",
-           {"op": "reversal", "indicators": [{"text": "backed"}],
-            "parts": [{"op": "charade", "parts": [leaf("no", "NO"), leaf("Conservative", "C")]}]})
-     if False else
-     treed("Trickster backed some no Conservative", "CON", ["reversal", "charade"], "Trickster",
-           {"op": "reversal", "indicators": [{"text": "backed"}],
-            "parts": [{"op": "charade", "parts": [leaf("no", "NO"), leaf("Conservative", "C")]}]})),
+     treed("Some no Conservative, trickster", "CON", ["charade"], "trickster",
+           {"op": "charade", "parts": [leaf("no", "NO"), leaf("Conservative", "C")]})),
+    # A hiding word beside the run refuses it only when the hidden reading accounts for the whole clue:
+    # a clue word the filed wordplay uses (a leaf, an indicator) outside the definition, run and signal
+    # belongs to another device, so the run is a coincidence.
+    ("cryptic-29430 BILL: 'Over' reverses and the pound figure is LLI", 0,
+     treed("Over \u00a3501 billion in account?", "BILL", ["reversal", "charade"], "account",
+           {"op": "reversal", "indicators": [{"text": "Over"}], "parts": [
+               {"op": "charade", "parts": [leaf("\u00a3501", "LLI"), leaf("billion", "B")]}]})),
+    ("independent-11801 WAY: W + AY", 0,
+     treed("Wife always shows style", "WAY", ["charade"], "style",
+           {"op": "charade", "parts": [leaf("Wife", "W"), leaf("always", "AY")]})),
+    ("indysunday-1303 MERE: METRE less its T", 0,
+     treed("Measure piece of tile removed from lake", "MERE", ["deletion"], "lake",
+           {"op": "deletion", "indicators": [{"text": "piece of tile removed"}],
+            "parts": [leaf("Measure", "METRE"), {"gives": "T"}]})),
 ]
 
 bad = [f"{name}: {len(errs)} errors, want {want} {errs}" for name, want, errs in checks
