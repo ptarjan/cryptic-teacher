@@ -434,28 +434,47 @@ jobs:
         run: python3 tools/wait_for_build.py "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
       # GitHub's deploy sometimes stalls (deployment_in_progress, syncing_files,
       # then nothing until the action's 600s timeout) while a fresh attempt
-      # succeeds: of 68 runs (2026-12), 23 first attempts passed 300s and 14 of
-      # their retries then took 2-4 min. So two attempts give up at 300s without
-      # failing the run, and a third that fails leaves it red. An attempt that
-      # gave up still shows as a success (continue-on-error): "Site is live" is
-      # the step that says a deploy landed, and what the tools ask for.
+      # succeeds. Over 63 runs (2026-12) a fresh attempt finished within 300s
+      # about half the time after a stall; one left running past 300s finished by
+      # 600s (the action's maximum) in 3 of 11. So every attempt gives up at 300s
+      # and starts over, and only the last one failing leaves the run red. An
+      # attempt that gave up still shows as a success (continue-on-error): "Site
+      # is live" is the step that says a deploy landed, and what the tools ask for.
       - name: Deploy to Pages
-        id: deploy_first
+        id: deploy_1
         if: ${{ steps.checked.outputs.ready == 'true' }}
         continue-on-error: true
         uses: actions/deploy-pages@v5
-        with:
+        with: &deploy-timeout
           timeout: 300000
-      - name: Deploy to Pages (retry)
-        id: deploy_second
-        if: ${{ steps.deploy_first.outcome == 'failure' }}
+      - name: Deploy to Pages (try 2)
+        id: deploy_2
+        if: ${{ steps.deploy_1.outcome == 'failure' }}
         continue-on-error: true
         uses: actions/deploy-pages@v5
-        with:
-          timeout: 300000
-      - name: Deploy to Pages (last try)
-        if: ${{ steps.deploy_second.outcome == 'failure' }}
+        with: *deploy-timeout
+      - name: Deploy to Pages (try 3)
+        id: deploy_3
+        if: ${{ steps.deploy_2.outcome == 'failure' }}
+        continue-on-error: true
         uses: actions/deploy-pages@v5
+        with: *deploy-timeout
+      - name: Deploy to Pages (try 4)
+        id: deploy_4
+        if: ${{ steps.deploy_3.outcome == 'failure' }}
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with: *deploy-timeout
+      - name: Deploy to Pages (try 5)
+        id: deploy_5
+        if: ${{ steps.deploy_4.outcome == 'failure' }}
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with: *deploy-timeout
+      - name: Deploy to Pages (last try)
+        if: ${{ steps.deploy_5.outcome == 'failure' }}
+        uses: actions/deploy-pages@v5
+        with: *deploy-timeout
       - name: Site is live
         if: ${{ steps.checked.outputs.ready == 'true' }}
         run: echo "deployed $GITHUB_SHA"
