@@ -58,7 +58,7 @@ def card_row(path):
     The puzzle is read once and pick()'s clue handed on: the key used to read
     it again for pick() and a third time to build, and that read (the
     annotation view of every clue) was ~75% of the row (13ms of 17ms)."""
-    puz = make_og_card.load(path.stem)
+    puz = make_og_card.load(path.stem, path)
     wanted = make_og_card.pick(path.stem, puz)[0]
     return bool(wanted), make_og_card.card_key(path.stem, wanted, puz) if wanted else None
 

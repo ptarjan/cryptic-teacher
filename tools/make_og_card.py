@@ -92,14 +92,24 @@ def puzzle_file(pid):
     return path
 
 
-def load(pid):
-    """The puzzle, with a blog's marked-up facts standing in for any clue we
-    have not annotated, so a puzzle the blogs explain gets a card of its own."""
-    puz = with_blog_facts(read_puzzle_view(puzzle_file(pid)))
-    for e in puz["entries"]:
-        if not e.get("annotation") and e.get("blog"):
-            e["annotation"] = blog_annotation(e, puz)
-    return puz
+def with_blog_standins(puz):
+    """A COPY of an already viewed puzzle (with_blog_facts applied) in which a
+    blog's marked-up facts stand in for any clue we have not annotated, so a
+    puzzle the blogs explain gets a card of its own.
+
+    A copy, not the puzzle itself: the static page tells our hints from a
+    blog's by whether `annotation` is set, so the caller's puzzle must keep
+    it unset."""
+    entries = [{**e, "annotation": blog_annotation(e, puz)} if not e.get("annotation") and e.get("blog") else e
+               for e in puz["entries"]]
+    return {**puz, "entries": entries}
+
+
+def load(pid, path=None):
+    """The puzzle as a card is drawn from it: viewed, with blog facts and their
+    stand-in annotations (with_blog_standins). `path` is its file where the
+    caller has it, else found from the id."""
+    return with_blog_standins(with_blog_facts(read_puzzle_view(path or puzzle_file(pid))))
 
 
 #: How many of the newest blog-only puzzles get a card of their own. The cards
@@ -642,20 +652,25 @@ def build(number, wanted=None, puz=None):
     return compose(next(e for e in entries if entry_id(e) == wanted), p, number)
 
 
-def alt_text(number, wanted=None):
+def alt_text(number, wanted=None, puz=None):
     """What a screen reader gets. Describes the card, so it is generated beside
-    it — an alt text that has drifted from the picture is worse than none."""
+    it — an alt text that has drifted from the picture is worse than none.
+
+    `puz` is the puzzle as the page has it (viewed, with_blog_facts applied):
+    reading it again was most of a page's cost once its card was on disk. It is
+    copied, never changed."""
+    puz = load(number) if puz is None else with_blog_standins(puz)
     if wanted is None:
-        wanted, p = pick(number)
+        wanted, p = pick(number, puz)
     else:
-        p = plan(next(e for e in load(number)["entries"] if entry_id(e) == wanted))
+        p = plan(next(e for e in puz["entries"] if entry_id(e) == wanted))
     if not p:
         return None
     shown = ("the answer's letters underlined where they hide in the clue" if p["hidden"] else
              "the letters to rearrange spelled out" if p["fodder"] else
              "the instruction words highlighted" if len(p["indicators"]) > 1 else
              "the instruction word highlighted")
-    entry = next(e for e in load(number)["entries"] if entry_id(e) == wanted)
+    entry = next(e for e in puz["entries"] if entry_id(e) == wanted)
     return (f'The cryptic clue "{quotes.curl(entry["clue"].get("text", ""))}" explained in three steps: the definition '
             f'highlighted, {shown}, and the answer left as empty boxes.')
 
