@@ -901,6 +901,9 @@ def build(reading, rows):
     if reading.get("setter"):
         puzzle["setter"] = reading["setter"]
     puzzle["date"] = reading["date"]
+    # The setter's instructions, where two OCR engines read the same words off the page (gale_preamble).
+    if reading.get("preamble"):
+        puzzle["preamble"] = reading["preamble"]
     puzzle["dimensions"] = {"cols": len(rows[0]), "rows": len(rows)}
     # A block is no light's cell (the entries say so); "bars" holds bars only.
     bars = [r.replace("#", ".") for r in rows]

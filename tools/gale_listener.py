@@ -72,6 +72,7 @@ import media_manifest as mm
 import clue_text
 import downloads
 import ocr_clues
+import gale_preamble
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
@@ -2107,7 +2108,27 @@ def read_page(img, key, lengths=None, keep=None):
         laid = greek_mended(img, key, words, verdict, laid)
     if laid and (theme := theme_lights(words)):
         verdict["theme"] = theme
+    if laid and (text := page_preamble(img, words)):
+        verdict["preamble"] = text
     return verdict, laid
+
+
+def page_preamble(img, words):
+    """The setter's preamble the page prints, word for word where two OCR engines agree (gale_preamble), else None:
+    the readers' words as voted on, and a Tesseract read of just the crop the RapidOCR readers find it in (a
+    cheap CPU read; no crop read without the page's image)."""
+    def lists(w):
+        pair = list_heads(w)
+        cols = page_columns(w) if pair else None
+        return (pair, cols) if pair and cols else None
+
+    readings = [(k, words[k], lists(words[k])) for k in ("en5", "times", "ch") if k in words]
+
+    def crop_words(box):
+        box = tuple(max(0, int(v)) for v in box)
+        found = read_words_safe(img.crop(box), "times")
+        return [(a + box[0], b + box[1], c + box[0], d + box[1], t) for a, b, c, d, t in found]
+    return gale_preamble.preamble(readings, crop_words if img is not None else None)
 
 
 #: A theme line names at least this many lights...
@@ -2621,6 +2642,7 @@ def reading(m, row, verdict, laid):
     "clues"' shape."""
     alts = verdict.pop("alternatives", None)
     alike = verdict.get("asPrinted", {})
+    preamble = verdict.pop("preamble", None)
     suspects = {lid: s for lid, (t, _, _) in laid.items() if t and (s := ocr_clues.suspect(t, printed=alike.get(lid, ())))}
     if suspects:
         verdict["suspect"] = {lid: [tok for tok, _ in s] for lid, s in suspects.items()}
@@ -2639,6 +2661,7 @@ def reading(m, row, verdict, laid):
                    "file": m["file"],
                    "url": (gi.DOC_URL if m.get("times") else DOC_URL).format(m["docId"]) if m.get("docId") else PORTAL},
         "unfiled": "clues only: the grid and answers are still to be rebuilt",
+        **({"preamble": preamble} if preamble else {}),
         "verdict": verdict,
         "clues": {lid: {"text": t, "enumeration": e, **({"asPrinted": alike[lid]} if lid in alike else {}),
                         **({"group": grp} if grp else {})}

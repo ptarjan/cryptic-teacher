@@ -29,8 +29,10 @@ NOTICE_END = re.compile(r"decision\s+is\s+final|decision\s+final", re.IGNORECASE
 NOTICE_DATE = re.compile(r"closing\s+date\b", re.IGNORECASE)
 #: The words of the closing date that run on into a row of their own ("post on Friday, November 3").
 NOTICE_TAIL = re.compile(r"^\W*(?:first\s+)?post\s+on\b|^\W*\w+day,?\s+\w+\s+\d+", re.IGNORECASE)
-#: The closing date stands within this many rows of the notice's first.
-NOTICE_ROWS = 4
+#: The lists' heading "CLUES" alone on a row (the 1930s pages print the preamble under it, with no notice).
+HEADING = re.compile(r"^\W*CLUES\W*$")
+#: The preamble's first row stands within this many row heights under the notice.
+NOTICE_GAP = 3
 #: A row this many times taller than the stack's median is the title's, and a gap this many row heights ends the
 #: stack (the grid, an advertisement, another article).
 TITLE_TALL = 1.5
@@ -40,6 +42,9 @@ SPECK = 0.5
 #: The shortest preamble (words) and the words a preamble never holds (the notice's, the rules').
 MIN_WORDS = 3
 NOT_PREAMBLE = re.compile(r"\b(?:closing\s+date|book\s+tokens?|Editor|marked\s+.?Crossword)\b", re.IGNORECASE)
+#: What a preamble opens on (a capital, a figure, a bracket or a quote): a text that opens on a lower-case word
+#: lost its first lines (it runs on from another column).
+OPENED = re.compile(r"^[A-Z0-9(\[\u2018\u201c'\"]")
 #: What a finished sentence ends on.
 ENDED = re.compile(r"[.!?:)\"'’”]$")
 
@@ -85,23 +90,9 @@ def column_of(lines, head):
     return min(ln[2] for ln in same), max(ln[3] for ln in same)
 
 
-def rows_over(words, geometry):
-    """[(y0, y1, text)] the page's rows over the ACROSS heading in the columns (`geometry`: columns_of), top to
-    bottom: each word standing in them (a little to spare), the row's words left to right. A mark a reader gives
-    apart from its word joins the word before it, and a speck (a mark or letter a fraction of the words' height)
-    is no word."""
-    (x0, x1), across = geometry
-    heights = [t[2] - t[1] for t in tokens(words)]
-    usual = statistics.median(heights) if heights else 0
-    kept, marks = [], []
-    for cx, y0, y1, w in tokens(words):
-        spare = 0.4 * (y1 - y0)
-        if not (x0 - spare <= cx <= x1 + spare and (y0 + y1) / 2 < across[1] + 0.3 * (across[3] - across[1])):
-            continue
-        if not any(c.isalnum() for c in w):
-            marks.append((cx, y0, y1, w))
-        elif y1 - y0 >= SPECK * usual or len(w) > 2:
-            kept.append((cx, y0, y1, w))
+def build_rows(kept, marks=()):
+    """[(y0, y1, text)] rows of tokens (tokens()' shape), top to bottom, each row's words left to right; `marks`
+    (tokens with no letter or figure) join the word before them in the row they stand in."""
     rows = []
     for t in sorted(kept, key=lambda t: (t[1] + t[2]) / 2):
         mid = (t[1] + t[2]) / 2
@@ -125,6 +116,72 @@ def rows_over(words, geometry):
     return out
 
 
+def above(words, across, columns=None):
+    """The tokens of `words` over the ACROSS heading, in the columns (x0, x1) when given (a little to spare), as
+    (words, marks): a mark a reader gives apart from its word is kept for build_rows, and a speck (a word of two
+    letters or fewer under SPECK of the page's usual height) is no word."""
+    heights = [t[2] - t[1] for t in tokens(words)]
+    usual = statistics.median(heights) if heights else 0
+    kept, marks = [], []
+    for cx, y0, y1, w in tokens(words):
+        spare = 0.4 * (y1 - y0)
+        if columns and not columns[0] - spare <= cx <= columns[1] + spare:
+            continue
+        if (y0 + y1) / 2 >= across[1] + 0.3 * (across[3] - across[1]):
+            continue
+        if not any(c.isalnum() for c in w):
+            marks.append((cx, y0, y1, w))
+        elif y1 - y0 >= SPECK * usual or len(w) > 2:
+            kept.append((cx, y0, y1, w))
+    return kept, marks
+
+
+def rows_over(words, geometry):
+    """[(y0, y1, text)] the page's rows over the ACROSS heading in the columns (`geometry`: columns_of)."""
+    (x0, x1), across = geometry
+    return build_rows(*above(words, across, (x0, x1)))
+
+
+def reach(boxes, columns, top, bottom):
+    """The right edge of the text block that starts in `columns` over the rows between `top` and `bottom` (page y):
+    the first channel at least a fifth of a row's height wide, free of the word boxes `boxes` of a reader whose
+    boxes are single words, right of the columns' left edge; the columns' own right edge at least. Lists' clue
+    lines are narrower than a preamble's rows (No 2062's run on past them), and a neighbouring column or a grid's
+    cell numbers stand past a channel like that."""
+    x0, x1 = columns
+    inside = [b for b in boxes if top <= (b[1] + b[3]) / 2 <= bottom and b[2] > x0 and len(b[4].split()) == 1]
+    if not inside:
+        return x1
+    h = statistics.median(b[3] - b[1] for b in inside)
+    edge, spans = x0, sorted((b[0], b[2]) for b in inside if b[0] <= x1 + h)
+    while True:
+        more = [s for s in spans if s[0] <= edge + 0.2 * h]
+        if not more or max(s[1] for s in more) <= edge:
+            break
+        edge = max(s[1] for s in more)
+        spans = [s for s in spans if s[1] > edge]
+    return max(x1, edge)
+
+
+def notice_bottom(words, geometry):
+    """The y the competition's notice ends at on the page over the ACROSS heading, whatever column its rows stand
+    in (a notice is set wider than the list's column, and a reader's rows of it cut at the column are partial):
+    the foot of the lowest row with NOTICE_END, else of the lowest with the closing date (and the dates' words that
+    run on under it), else of the lowest row that is the lists' CLUES heading alone; None without any."""
+    columns, across = geometry
+    wide = build_rows(*above(words, across))
+    narrow = build_rows(*above(words, across, columns))
+    for found in (NOTICE_END, NOTICE_DATE, HEADING):
+        rows = narrow if found is HEADING else wide
+        hits = [i for i, r in enumerate(rows) if found.search(r[2])]
+        if hits:
+            i = hits[-1]
+            while found is NOTICE_DATE and i + 1 < len(rows) and NOTICE_TAIL.match(rows[i + 1][2]):
+                i += 1
+            return rows[i][1]
+    return None
+
+
 def stack(rows):
     """The rows of `rows` (top to bottom) that run unbroken down to the last: up from it, until a row taller than
     the others (the title) or a gap of STACK_GAP row heights."""
@@ -140,26 +197,6 @@ def stack(rows):
     return out
 
 
-def after_notice(rows):
-    """The rows of a stack that follow the competition's notice, None when none can be told. The notice ends at
-    the last row with NOTICE_END ("The Editor's decision is final."); else at the closing date's row (and the
-    dates' words that run on from it: NOTICE_TAIL) when that row stands within NOTICE_ROWS of a row opening on
-    NOTICE_START."""
-    ends = [i for i, r in enumerate(rows) if NOTICE_END.search(r[2])]
-    if ends:
-        return rows[ends[-1] + 1:]
-    dated = [i for i, r in enumerate(rows) if NOTICE_DATE.search(r[2])]
-    if not dated:
-        return None
-    i = dated[-1]
-    if not any(NOTICE_START.match(r[2]) for r in rows[max(0, i - NOTICE_ROWS):i + 1]):
-        return None
-    i += 1
-    while i < len(rows) and NOTICE_TAIL.match(rows[i][2]):
-        i += 1
-    return rows[i:]
-
-
 def joined(rows):
     """The rows' text, a word hyphenated over a row's end made whole as the print meant it
     (ocr_clues.line_end_hyphen)."""
@@ -168,13 +205,18 @@ def joined(rows):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def reading_of(words, geometry):
+def reading_of(words, geometry, bottom):
     """One reader's text of the preamble (a possibly empty string), None when it cannot tell: `words` its words,
-    `geometry` where the page's columns are (columns_of)."""
-    if not geometry:
+    `geometry` where the page's columns are (columns_of), `bottom` where the notice ends (notice_bottom)."""
+    if not geometry or bottom is None:
         return None
-    rows = after_notice(stack(rows_over(words, geometry)))
-    return None if rows is None else joined(rows)
+    rows = stack([r for r in rows_over(words, geometry) if (r[0] + r[1]) / 2 > bottom])
+    if not rows:
+        return ""
+    heights = [r[1] - r[0] for r in rows]
+    if rows[0][0] - bottom > NOTICE_GAP * statistics.median(heights):
+        return None
+    return joined([r for r in rows if not HEADING.match(r[2])])
 
 
 # ------------------------------------------------------------ the vote
@@ -194,6 +236,20 @@ def slice_key(words):
     return "".join(key(w) for w in words)
 
 
+def letters(words):
+    """A stretch's letters and figures alone."""
+    return re.sub(r"[\W_]", "", slice_key(words))
+
+
+def sound(stretch):
+    """Whether every word of a stretch is a dictionary word or has a figure in it."""
+    for w in stretch:
+        bare = re.sub(r"[^A-Za-z]", "", w)
+        if bare and not any(c.isdigit() for c in w) and not ocr_clues.is_word(bare):
+            return False
+    return True
+
+
 def anchors(base, others):
     """[(base index, [each other's index])] of the words every reading prints alike, in order."""
     maps = []
@@ -207,53 +263,127 @@ def anchors(base, others):
     return [(i, [m[i] for m in maps]) for i in sorted(set.intersection(*(set(m) for m in maps)))] if maps else []
 
 
-def vote(texts):
-    """The text two or more of `texts` (one per reading, the reader's order the preference) agree on word for word,
-    else None: the readings' words aligned, each stretch between the words all print alike taken as the stretch at
-    least two readings print (spacing and the kind of quote or dash aside); a stretch no two readings share, or
-    fewer than two readings, is no vote."""
-    texts = [t for t in texts if t]
-    if len(texts) < 2:
+def stretch_vote(stretches):
+    """The stretch (a word list) the readings `stretches` ((words, engine) in the preferred reader's order)
+    settle on, None when they do not. The letters two engines print alike stand, in the form most readings print
+    (quotes and dashes aside; the first reader's spacing); else what one engine alone prints stands only where
+    its words are all in the dictionary and the other engine's are not (a misread), or where the RapidOCR
+    readings agree word for word against Tesseract's blank (words it lost)."""
+    groups = {}
+    for st, f in stretches:
+        groups.setdefault(letters(st), []).append((st, f))
+    best = max(groups.values(), key=lambda g: len({f for _, f in g}))
+    if len({f for _, f in best}) >= 2:
+        forms = {}
+        for st, f in best:
+            forms.setdefault(re.sub(r"-+", "", slice_key(st)), []).append(st)
+        top = max(forms.values(), key=len)
+        return top[0] if len(top) >= 2 else None
+    ours = {slice_key(st): st for st, f in stretches if f != TESS}
+    theirs = [st for st, f in stretches if f == TESS]
+    if len(ours) == 1 and sum(1 for _, f in stretches if f != TESS) >= 2 and all(not t for t in theirs):
+        return next(iter(ours.values()))
+    good = [st for st, _ in stretches if sound(st) and st]
+    keys = {letters(st) for st, _ in stretches}
+    if (len(keys) >= 2 and len({letters(g) for g in good}) == 1 and any(not sound(st) for st, _ in stretches)
+            and all(abs(len(k) - len(letters(good[0]))) <= 1 for k in keys)):
+        return good[0]
+    return None
+
+
+#: A lone I, l or O in brackets: a figure or a letter, which no reading can tell.
+AMBIGUOUS = re.compile(r"\([IlO]\b|\b[IlO]\)")
+
+
+def vote(texts, families):
+    """The text readings of two engines (`families`, one name per text, the first text the base) agree on word
+    for word, else None: the readings' words aligned, each stretch between the words all print alike settled by
+    stretch_vote; a stretch it cannot settle is no vote."""
+    pairs = [(t, f) for t, f in zip(texts, families) if t]
+    if len({f for _, f in pairs}) < 2:
         return None
-    words = [t.split() for t in texts]
+    words = [t.split() for t, _ in pairs]
+    names = [f for _, f in pairs]
     base, others = words[0], words[1:]
     marks = [(-1, [-1] * len(others))] + anchors(base, others) + [(len(base), [len(o) for o in others])]
     out = []
     for (a, ja), (b, jb) in zip(marks, marks[1:]):
-        stretches = [base[a + 1:b]] + [o[j + 1:k] for o, j, k in zip(others, ja, jb)]
-        counts = {}
-        for s in stretches:
-            counts.setdefault(slice_key(s), []).append(s)
-        best = max(counts.values(), key=len)
-        if len(best) < 2:
+        got = stretch_vote([(base[a + 1:b], names[0])] + [(o[j + 1:k], f) for o, j, k, f in zip(others, ja, jb, names[1:])])
+        if got is None:
             return None
-        # The spacing a reader that parts words has: the most words.
-        out += max(best, key=len)
+        out += got
         if b < len(base):
             out.append(base[b])
     return " ".join(out)
 
 
 def typeset(text):
-    """The text with the print's curly quotes for the straight ones a reader gave: an apostrophe or a closing
-    single quote, an opening one, double quotes either way."""
-    text = re.sub(r"(?<=\w)'", "’", text)
-    text = re.sub(r"(?<![\w’])'(?=\w)", "‘", text)
-    text = re.sub(r"'", "’", text)
-    text = re.sub(r'(?<![\w.,;:!?)’])"(?=\w)', "“", text)
-    return re.sub(r'"', "”", text)
+    """The text with the print's curly quotes for the straight ones a reader gave: an apostrophe inside a word, a
+    single quote at a word's edge opening or closing in turn (one a reader left on the word before the quotation,
+    "Thus' Hardy's", goes to the word it opens), double quotes either way."""
+    text = re.sub(r"\s*--+\s*", "\u2014", text)
+    text = re.sub(r"(?<=\w)'(?=\w)", "\u2019", text)
+    text = re.sub(r"(?<![\w'])'(?=(?:tis|twas|twere|twill|em)\b)", "\u2019", text)
+    toks, inside, carry = text.split(" "), False, ""
+    for i, tok in enumerate(toks):
+        tok = carry + tok
+        carry = ""
+        if re.match(r"^[(\[]*'", tok):
+            tok, inside = tok.replace("'", "\u2018", 1), True
+        elif re.search(r"'[^\w']*$", tok):
+            if inside:
+                tok, inside = re.sub(r"'(?=[^\w']*$)", "\u2019", tok), False
+            elif i + 1 < len(toks) and toks[i + 1][:1].isalnum():
+                tok, carry, inside = re.sub(r"'(?=[^\w']*$)", "", tok), "\u2018", True
+        toks[i] = tok
+    text = re.sub(r"'", "\u2019", " ".join(toks))
+    text = re.sub(r'(?<![\w.,;:!?)\u2019])"(?=\w)', "\u201c", text)
+    return re.sub(r'"', "\u201d", text)
 
 
-def preamble(readings):
-    """The page's preamble, word for word as at least two readings print it, or None when none is printed or the
-    readings disagree: `readings` [(words, lists)] in the preferred reader's order, each reader's lists as
-    columns_of takes them (None where it found no heading); the first reader's lists give every reader's columns."""
-    geometry = next((g for _, lists in readings if (g := columns_of(lists))), None)
-    texts = [reading_of(words, geometry) for words, _ in readings]
-    got = [t for t in texts if t is not None]
-    if not got or sum(1 for t in got if not t) * 2 > len(got):
+#: The engine of each reader (ocr_clues.FAMILIES).
+TESS = "tesseract"
+#: The RapidOCR readings agree to this ratio before a crop is read again (a page they disagree on is no
+#: preamble to file).
+RAPID_ALIKE = 0.93
+
+
+def preamble(readings, crop_words=None):
+    """The page's preamble, word for word as two engines print it, or None when none is printed or the engines
+    disagree: `readings` [(reader, words, lists)] in the preferred reader's order, each reader's lists as
+    columns_of takes them (None where it found no heading); the first reader with lists gives every reader's
+    columns. `crop_words(box)` reads a crop of the page with Tesseract ((x0, y0, x1, y1) in page pixels, words in
+    page pixels): the engine's reading, called once the RapidOCR readers have found a text, in place of any
+    cached Tesseract one."""
+    geometry = next((g for _, _, lists in readings if (g := columns_of(lists))), None)
+    if not geometry:
         return None
-    text = vote([t for t in got if t])
-    if not text or len(text.split()) < MIN_WORDS or NOT_PREAMBLE.search(text) or not ENDED.search(text):
+    bottom = next((b for _, words, _ in readings if (b := notice_bottom(words, geometry)) is not None), None)
+    if bottom is None:
+        return None
+    boxes = next((words for name, words, _ in readings if ocr_clues.family(name) == TESS), [])
+    geometry = ((geometry[0][0], reach(boxes, geometry[0], bottom, geometry[1][1])), geometry[1])
+    texts, fams = [], []
+    for name, words, _ in readings:
+        fam = ocr_clues.family(name)
+        if crop_words is not None and fam == TESS:
+            continue
+        texts.append(reading_of(words, geometry, bottom))
+        fams.append(fam)
+    if crop_words is not None:
+        rapid = [t for t, f in zip(texts, fams) if t]
+        if not rapid or any(SequenceMatcher(None, letters(rapid[0].split()), letters(t.split()), autojunk=False).ratio()
+                            < RAPID_ALIKE for t in rapid[1:]):
+            return None
+        (x0, x1), across = geometry
+        got = crop_words((x0 - 20, bottom, x1 + 20, across[1]))
+        texts.insert(1, reading_of(got, geometry, bottom))
+        fams.insert(1, TESS)
+    got = [(t, f) for t, f in zip(texts, fams) if t is not None]
+    if not got or sum(1 for t, _ in got if not t) * 2 > len(got):
+        return None
+    text = vote([t for t, _ in got if t], [f for t, f in got if t])
+    if (not text or len(text.split()) < MIN_WORDS or NOT_PREAMBLE.search(text) or not ENDED.search(text)
+            or AMBIGUOUS.search(text) or not OPENED.match(text)):
         return None
     return typeset(text)
