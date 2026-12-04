@@ -37190,7 +37190,7 @@ def keep_held_clues(puzzle, old):
     was = {entry_id(e): e for e in old["entries"]}
     kept = []
     publisher = (old.get("source") or {}).get("publisher")
-    swapped = run_on_lights(old, puzzle)
+    swapped, glued = run_on_lights(old, puzzle), glue_mended(old, puzzle)
     for e in puzzle["entries"]:
         lid, h = entry_id(e), was.get(entry_id(e))
         held, now = (h or {}).get("clue") or {}, e.get("clue") or {}
@@ -37204,8 +37204,7 @@ def keep_held_clues(puzzle, old):
         # stands (tools/audit_updates.py's g:enum-structure and f:rewrite). A lone
         # count read off the print ("5,2" to "7") is the print's: it is taken.
         # COLUMN_GLUE_DROPPED: a held clue the file's other clues' lines were glued into is no clue to keep.
-        glue = glue_dropped(held["text"], now.get("text"), [(x.get("clue") or {}).get("text") for x in puzzle["entries"] + old["entries"]
-                                                             if x is not e and x is not h], now.get("asPrinted") or ())
+        glue = lid in glued
         runon = lid in swapped and not count_slipped(held, now, h.get("solution") or e.get("solution"))
         slipped = count_slipped(held, now, h.get("solution") or e.get("solution")) \
             or (rewritten(held["text"], now.get("text")) and not glue and not runon)
@@ -37459,11 +37458,49 @@ def glue_dropped(was, now, others, printed=()):
             continue
         gone, came = old[i0:i1], new[j0:j1]
         gained += len(came)
+        # A word cut at a line's end with the neighbour's line inside it ("sub the pace (two words) division" for
+        # "subdivision", times-1756): the run between its two halves is the glue.
+        if len(came) == 1 and len(gone) > 3 and gone[0] + gone[-1] == came[0]:
+            gone = gone[1:-1]
         # A fragment a gained word completes ("frater" for "fraternize"), or a run the file's other clues have.
         if gone and not inside(gone) and not (came and all(any(c.startswith(g) or c.endswith(g) for c in came) for g in gone)):
             return False
         long_run = long_run or inside(gone) and (len(gone) >= 2 or len(gone) == 1 and len(gone[0]) >= 5)
     return long_run and gained <= COLUMN_GLUE_GAIN
+
+
+#: A held file this many of whose clues drop other clues' lines on a reread (glue_dropped) was read through a window that
+#: joined its columns: its line ends were cut by the same window (end_completed).
+COLUMN_GLUE_FILE = 3
+
+
+def end_completed(was, now, printed=()):
+    """Whether the clue `now` is the held clue `was` with its last word, cut at a line's end, whole ("A terrific come" to
+    "A terrific comedown", "They're so crush" to "They're so crushing"): every word before it the same, the last a
+    dictionary word the held one starts, `now` clean. tail_restored() asks a lost word besides, since a held word can be
+    a word itself; the caller asks a file known to be cut (COLUMN_GLUE_FILE) instead."""
+    if not (was or "").strip() or not (now or "").strip() or ocr_clues.suspect(now, printed=printed) \
+            or ocr_clues.bled(now, printed) or ocr_clues.stray(now) or punctuation.faults(now):
+        return False
+    old = [m.group().lower() for m in CLUE_TOKEN.finditer(was)]
+    new = [m.group().lower() for m in CLUE_TOKEN.finditer(now)]
+    return len(old) == len(new) > 1 and old[:-1] == new[:-1] and old[-1] != new[-1] \
+        and new[-1].startswith(old[-1]) and ocr_clues.is_word(new[-1])
+
+
+def glue_mended(old, puzzle):
+    """[lights] of the held file `old` whose clue the reread `puzzle`'s replaces as the print's own, the neighbouring
+    columns' lines out of it (glue_dropped), and, in a file with COLUMN_GLUE_FILE such clues, those whose cut last word
+    is whole again (end_completed)."""
+    held = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in old.get("entries") or ()}
+    now = {entry_id(e): e["clue"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
+    glued = {lid for lid, was in held.items() if lid in now and glue_dropped(
+        was, now[lid]["text"], [t for k, t in held.items() if k != lid] + [c["text"] for k, c in now.items() if k != lid],
+        now[lid].get("asPrinted") or ())}
+    if len(glued) >= COLUMN_GLUE_FILE:
+        glued |= {lid for lid, was in held.items()
+                  if lid in now and end_completed(was, now[lid]["text"], now[lid].get("asPrinted") or ())}
+    return glued
 
 
 #: RUN_ON_REPLACED: a held clue that holds another light's whole clue (an OCR run-on that
@@ -37925,11 +37962,12 @@ def corrected_clues(puzzle, old, skip=()):
     books = book_clues(reprint_readings(old["number"], series_meta.of(old))) if old.get("number") and series_meta.of(old) else {}
     now = {entry_id(e): e["clue"] for e in puzzle["entries"] if (e.get("clue") or {}).get("text")}
     fixed, lights = {}, {e["number"] for e in old["entries"]}
-    swapped = run_on_lights(old, puzzle)
+    swapped, glued = run_on_lights(old, puzzle), glue_mended(old, puzzle)
     for e in old["entries"]:
         lid, was = entry_id(e), e.get("clue") or {}
         # RUN_ON_REPLACED: the held clue holds another light's clue; the reread's clean one replaces it, annotation and all.
-        runon = lid in swapped and not count_slipped(was, now[lid], e.get("solution"))
+        # COLUMN_GLUE_DROPPED: so does one whose neighbours' lines the reread leaves out (glue_mended).
+        runon = lid in glued or lid in swapped and not count_slipped(was, now[lid], e.get("solution"))
         if lid in skip or lid not in now or (e.get("annotation") and not runon) or (old.get("id"), lid) in rows \
                 or not (runon or corrects(was.get("text"), now[lid]["text"], now[lid].get("asPrinted") or ())
                         or ft_cut_restored((old.get("source") or {}).get("publisher"), was.get("text"), now[lid]["text"],

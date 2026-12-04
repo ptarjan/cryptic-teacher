@@ -121,5 +121,26 @@ check("ft_cut_restored still restores lost words",
 check("ft_cut_restored still restores a cut word",
       fa.ft_cut_restored(FT, "Fool pickpockets ment", "Fool pickpockets with deferred payment"))
 
+# times-1756: the held clues hold the neighbouring column's lines; the reread's clean clues replace them in a file the
+# reread does not improve whole, and a last word cut at a line's end is whole again only in a file so joined.
+GLUED = [("Why Jones, may be, standing order in is entertained", "Why Jones, may be, is entertained"),
+         ("It sounds like the chessman way the country is governed", "It sounds like the way the country is governed"),
+         ("Make a minute sub the pace (two words) division", "Make a minute subdivision"),
+         ("Material for a top", "Material for a topcoat")]
+OTHERS = ["Comply with a standing order in the Army", "Pledge the chessman way of it", "Sea dogs, who go the pace (two words)"]
+
+
+def clued(texts):
+    return {"id": "times-9999", "number": 9999, "source": {"publisher": "Times", "acquiredBy": fa.TOOL},
+            "entries": [{"number": n, "direction": "across", "position": {"x": 0, "y": n}, "length": 7,
+                         "clue": {"text": t, "enumeration": "7"}} for n, t in enumerate(texts, 1)]}
+
+
+now = clued([n for _, n in GLUED] + OTHERS)
+mended = fa.glue_mended(clued([w for w, _ in GLUED] + OTHERS), now)
+check("joined clues and a cut end are the reread's", mended == {f"{n}-across" for n in (1, 2, 3, 4)}, mended)
+held = clued([GLUED[0][1], GLUED[1][1], GLUED[2][1], GLUED[3][0]] + OTHERS)
+check("a lone cut end is not", not fa.glue_mended(held, now), fa.glue_mended(held, now))
+
 print("FAIL" if fails else "all ok")
 sys.exit(1 if fails else 0)

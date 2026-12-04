@@ -18,7 +18,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale Times page whose four clue columns were read as two, rows of neighbouring columns joined into one clue, read in four columns since"
-REREAD = "2026-12-04T08:30:00+00:00"  # past the push that stopped JOINED_ROWS crashing (UTC), stamped by hand
+REREAD = "2026-12-04T09:50:00+00:00"  # read before the held file could take the reread's clean clues (glue_mended)
 EDITIONS = Path(__file__).resolve().parent.parent / "data" / "joined_rows_editions.json"
 
 
