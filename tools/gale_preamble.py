@@ -12,8 +12,9 @@ preamble is worse than none). A page whose notice is the last text over the
 lists has none printed, which is no failure.
 
 The functions are pure (words in, text out); tools/gale_listener.py's read_page
-calls preamble() on the words it voted the clues on, and
-tools/gale_preamble_backfill.py applies it to pages already read.
+calls preamble() on the words it voted the clues on. Where the two engines differ,
+a third reader (the VLM, vlm_third: its asks spooled for the queue's drainer, never
+asked while the desktop is busy) breaks the tie, two of three agreeing word for word.
 """
 import re
 import statistics
@@ -28,9 +29,13 @@ NOTICE_START = re.compile(r"^\W*Pr[il1]z?[ez]s?\b", re.IGNORECASE)
 NOTICE_END = re.compile(r"decision\s+is\s+final|decision\s+final", re.IGNORECASE)
 NOTICE_DATE = re.compile(r"closing\s+date\b", re.IGNORECASE)
 #: The words of the closing date that run on into a row of their own ("post on Friday, November 3").
-NOTICE_TAIL = re.compile(r"^\W*(?:first\s+)?post\s+on\b|^\W*\w+day,?\s+\w+\s+\d+", re.IGNORECASE)
+NOTICE_TAIL = re.compile(r"^\W*(?:first\s+)?post\s+on\b|^\W*(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b|^\W*\w+day,?\s+\w+\s+\d+", re.IGNORECASE)
 #: The lists' heading "CLUES" alone on a row (the 1930s pages print the preamble under it, with no notice).
 HEADING = re.compile(r"^\W*CLUES\W*$")
+#: The title row ("Crossword No. 522. By Sirius", "Crossword 2,946") or the setter's alone ("by Amicus") the preamble stands
+#: under when the page prints no notice over it, and the words of the notice's own rows that are not.
+TITLE = re.compile(r"Crossword\W+(?:No\W+)?\d|^\W*by\s+[A-Z]\w+(?:\s+\w+){0,2}\W*$|^\W*No\W+[\d,]{3,6}\b")
+NOT_TITLE = re.compile(r"marked|corner|envelope|Editor|solutions?\s+of|Report|Solution", re.IGNORECASE)
 #: The preamble's first row stands within this many row heights under the notice.
 NOTICE_GAP = 3
 #: A row this many times taller than the stack's median is the title's, and a gap this many row heights ends the
@@ -171,13 +176,14 @@ def notice_bottom(words, geometry):
     """The y the competition's notice ends at on the page over the ACROSS heading, whatever column its rows stand
     in (a notice is set wider than the list's column, and a reader's rows of it cut at the column are partial):
     the foot of the lowest row with NOTICE_END, else of the lowest with the closing date (and the dates' words that
-    run on under it), else of the lowest row that is the lists' CLUES heading alone; None without any."""
+    run on under it), else of the lowest row that is the lists' CLUES heading alone, else of the lowest title or setter row (TITLE);
+    None without any."""
     columns, across = geometry
     wide = build_rows(*above(words, across))
     narrow = build_rows(*above(words, across, columns))
-    for found in (NOTICE_END, NOTICE_DATE, HEADING):
+    for found in (NOTICE_END, NOTICE_DATE, HEADING, TITLE):
         rows = narrow if found is HEADING else wide
-        hits = [i for i, r in enumerate(rows) if found.search(r[2])]
+        hits = [i for i, r in enumerate(rows) if found.search(r[2]) and (found is not TITLE or not NOT_TITLE.search(r[2]))]
         if hits:
             i = hits[-1]
             while found is NOTICE_DATE and i + 1 < len(rows) and NOTICE_TAIL.match(rows[i + 1][2]):
@@ -209,12 +215,16 @@ def joined(rows):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def reading_of(words, geometry, bottom):
+def reading_of(words, geometry, bottom, wordy=False):
     """One reader's text of the preamble (a possibly empty string), None when it cannot tell: `words` its words,
-    `geometry` where the page's columns are (columns_of), `bottom` where the notice ends (notice_bottom)."""
+    `geometry` where the page's columns are (columns_of), `bottom` where the notice ends (notice_bottom). `wordy`: a row of which under half the words are words or
+    figures is a speck of the page's grain (a Tesseract read's), left out."""
     if not geometry or bottom is None:
         return None
-    rows = stack([r for r in rows_over(words, geometry) if (r[0] + r[1]) / 2 > bottom])
+    rows = [r for r in rows_over(words, geometry) if (r[0] + r[1]) / 2 > bottom]
+    if wordy:
+        rows = [r for r in rows if 2 * suspects(r[2].split()) <= len(r[2].split())]
+    rows = stack(rows)
     if not rows:
         return ""
     heights = [r[1] - r[0] for r in rows]
@@ -245,13 +255,24 @@ def letters(words):
     return re.sub(r"[\W_]", "", slice_key(words))
 
 
-def sound(stretch):
-    """Whether every word of a stretch is a dictionary word or has a figure in it."""
+def suspects(stretch):
+    """How many words of a stretch no reading of print can be trusted on: an alphabetic word that is no dictionary
+    word, or one that mixes figures and letters ("1s", "1D"), or one with a stray symbol."""
+    n = 0
     for w in stretch:
         bare = re.sub(r"[^A-Za-z]", "", w)
-        if bare and not any(c.isdigit() for c in w) and not ocr_clues.is_word(bare):
-            return False
-    return True
+        if re.search(r"\d", w) and bare and not re.fullmatch(r"\W*\d[\d,.]*(?:st|nd|rd|th)?\W*", w):
+            n += 1
+        elif bare and not re.search(r"\d", w) and not ocr_clues.is_word(bare):
+            n += 1
+        elif re.search(r"[^\w\s.,;:!?'\"()\[\]\u2018\u2019\u201c\u201d\u2014\u2013&*=+/-]", w):
+            n += 1
+    return n
+
+
+def real_words(stretch):
+    """The dictionary words of a stretch, lower case."""
+    return {w.lower() for t in stretch if (w := re.sub(r"[^A-Za-z]", "", t)) and len(w) > 1 and ocr_clues.is_word(w)}
 
 
 def anchors(base, others):
@@ -287,11 +308,19 @@ def stretch_vote(stretches):
     theirs = [st for st, f in stretches if f == TESS]
     if len(ours) == 1 and sum(1 for _, f in stretches if f != TESS) >= 2 and all(not t for t in theirs):
         return next(iter(ours.values()))
-    good = [st for st, _ in stretches if sound(st) and st]
-    keys = {letters(st) for st, _ in stretches}
-    if (len(keys) >= 2 and len({letters(g) for g in good}) == 1 and any(not sound(st) for st, _ in stretches)
-            and all(abs(len(k) - len(letters(good[0]))) <= 1 for k in keys)):
-        return good[0]
+    # Where the readings differ: the one reading with fewest suspect words stands, when each other reading's real
+    # words are all in it (a real word that only the other print has is a word the one lost).
+    distinct = {}
+    for st, _ in stretches:
+        distinct.setdefault(letters(st), st)
+    if len(distinct) < 2:
+        return None
+    ranked = sorted(distinct.values(), key=suspects)
+    first, rest = ranked[0], ranked[1:]
+    if suspects(first) < min(suspects(r) for r in rest) and first and all(real_words(r) <= real_words(first) for r in rest) \
+            and all(max(len(letters(first)), len(letters(r))) <= 3
+                    or SequenceMatcher(None, letters(first), letters(r)).ratio() >= 0.6 for r in rest):
+        return first
     return None
 
 
@@ -357,18 +386,23 @@ TESS = "tesseract"
 RAPID_ALIKE = 0.93
 
 
-def preamble(readings, crop_words=None):
+def preamble(readings, crop_words=None, why=None, third=None):
     """The page's preamble, word for word as two engines print it, or None when none is printed or the engines
     disagree: `readings` [(reader, words, lists)] in the preferred reader's order, each reader's lists as
     columns_of takes them (None where it found no heading); the first reader with lists gives every reader's
     columns. `crop_words(box)` reads a crop of the page with Tesseract ((x0, y0, x1, y1) in page pixels, words in
     page pixels): the engine's reading, called once the RapidOCR readers have found a text, in place of any
-    cached Tesseract one."""
+    cached Tesseract one. `third(box)`: a third engine's text of the same
+    crop (None while unanswered), asked only where the first two disagree. `why`, a dict, is given where it stopped: "geometry", "anchor", "empty" (no row under the
+    anchor: none printed), "rapid", "disagree" or "guard"."""
+    why = {} if why is None else why
     geometry = next((g for _, _, lists in readings if (g := columns_of(lists))), None)
     if not geometry:
+        why["why"] = "geometry"
         return None
     bottom = next((b for _, words, _ in readings if (b := notice_bottom(words, geometry)) is not None), None)
     if bottom is None:
+        why["why"] = "anchor"
         return None
     boxes = next((words for name, words, _ in readings if ocr_clues.family(name) == TESS), [])
     geometry = ((geometry[0][0], reach(boxes, geometry[0], bottom, geometry[1][1])), geometry[1])
@@ -381,20 +415,69 @@ def preamble(readings, crop_words=None):
         fams.append(fam)
     if crop_words is not None:
         rapid = [t for t, f in zip(texts, fams) if t]
-        if not rapid or any(SequenceMatcher(None, letters(rapid[0].split()), letters(t.split()), autojunk=False).ratio()
-                            < RAPID_ALIKE for t in rapid[1:]):
+        if not rapid:
+            why["why"] = "empty" if all(t == "" for t in texts if t is not None) and any(t == "" for t in texts) else "rapid"
             return None
+        if any(SequenceMatcher(None, letters(rapid[0].split()), letters(t.split()), autojunk=False).ratio()
+               < RAPID_ALIKE for t in rapid[1:]):
+            # The RapidOCR readings differ: the first alone stands as that engine's (a model that runs lines
+            # together or loses some is no second opinion), and the other engines must carry the vote.
+            why["why"] = "rapid"
+            keep = next(i for i, t in enumerate(texts) if t)
+            texts = [t if i == keep or fams[i] != fams[keep] else None for i, t in enumerate(texts)]
         (x0, x1), across = geometry
-        got = crop_words((x0 - 20, bottom, x1 + 20, across[1]))
-        texts.insert(1, reading_of(got, geometry, bottom))
+        margin = min(150, max(40, 0.15 * (x1 - x0)))
+        got = crop_words((x0 - margin, bottom, x1 + margin, across[1]))
+        texts.insert(1, reading_of(got, geometry, bottom, wordy=True))
         fams.insert(1, TESS)
     got = [(t, f) for t, f in zip(texts, fams) if t is not None]
     if not got or sum(1 for t, _ in got if not t) * 2 > len(got):
+        why["why"] = "empty" if got else "rapid"
         return None
     text = vote([t for t, _ in got if t], [f for t, f in got if t])
-    if (not text or len(text.split()) < MIN_WORDS or NOT_PREAMBLE.search(text) or not ENDED.search(text)
+    if not text and third is not None:
+        (x0, x1), across = geometry
+        margin = min(150, max(40, 0.15 * (x1 - x0)))
+        asked = third((x0 - margin, bottom, x1 + margin, across[1]))
+        if asked:
+            text = vote([t for t, _ in got if t] + [asked], [f for t, f in got if t] + ["vlm"])
+        else:
+            why["asked"] = True
+    why["text"] = text
+    if not text:
+        why["why"] = "disagree"
+        return None
+    if (len(text.split()) < MIN_WORDS or NOT_PREAMBLE.search(text) or not ENDED.search(text)
             or AMBIGUOUS.search(text) or not OPENED.match(text) or CAPITAL_INSIDE.search(text)
             or COMMA_CAPITAL.search(text)):
+        why["why"] = "guard"
         return None
     typed = typeset(text)
-    return None if unclosed(typed) else typed
+    if unclosed(typed):
+        why["why"] = "guard"
+        return None
+    return typed
+
+
+PROMPT = "vlm_preamble_prompt.md"
+
+
+def vlm_third(img, vlm, keys=None):
+    """A `third` reader for preamble(): the VLM's text of a crop of the page image `img` (`vlm`: the vlm_reader
+    module), from its cache, else None with the ask spooled for the queue's drainer (put_spool directly: an ask
+    through ask_png would yield to a busy desktop without spooling, and this never starts the GPU). The spooled
+    asks' keys go to the list `keys`."""
+    import os
+    prompt = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), PROMPT), encoding="utf-8").read()
+
+    def third(box):
+        data = vlm.png(vlm.crop(img, tuple(max(0, int(v)) for v in box)))
+        key = vlm.ask_key(data, prompt)
+        path = vlm.CACHE / f"{key}.txt"
+        if path.exists():
+            return vlm.unhyphen(path.read_text().strip())
+        vlm.put_spool(key, data, prompt, 1500)
+        if keys is not None:
+            keys.append(key)
+        return None
+    return third

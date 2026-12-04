@@ -33,10 +33,10 @@ PREAMBLE = ["Each answer is a word of five", "letters. Punctuation may mislead."
 TEXT = "Each answer is a word of five letters. Punctuation may mislead."
 
 
-def run(rows_by_reader, crop_rows=None):
+def run(rows_by_reader, crop_rows=None, third=None, why=None):
     readings = [(k, page(rows), LISTS) for k, rows in rows_by_reader.items()]
     crop = (lambda box: page(crop_rows)) if crop_rows is not None else None
-    return gp.preamble(readings, crop)
+    return gp.preamble(readings, crop, why, third)
 
 
 same = NOTICE + PREAMBLE
@@ -69,6 +69,18 @@ assert run({"en5": dated, "ch": dated}, dated) == TEXT
 # A word hyphenated over a line end is whole.
 split = NOTICE + ["Each answer is a word of five let-", "ters. Punctuation may mislead."]
 assert run({"en5": split, "ch": split}, split) == TEXT
+
+# A misread Tesseract word (no dictionary word) gives way to the RapidOCR readings' word, which loses nothing.
+misread = NOTICE + ["Each answcr is a word of five", PREAMBLE[1]]
+assert run({"en5": same, "ch": same}, misread) == TEXT
+# A third reader breaks a tie the two engines leave: two of three agreeing word for word; unanswered, no text.
+asked = {}
+assert run({"en5": same, "ch": same}, other, third=lambda box: TEXT) == TEXT
+assert run({"en5": same, "ch": same}, other, third=lambda box: None, why=asked) is None and asked["asked"]
+
+# The closing date's weekday on a row of its own belongs to the notice.
+tail = [NOTICE[0], "Closing date first post on", "Wednesday, May 1"] + PREAMBLE
+assert run({"en5": tail, "ch": tail}, tail) == TEXT
 
 # The print's curly quotes.
 assert gp.typeset("Thus' Hardy's strange tale' would") == "Thus ‘Hardy’s strange tale’ would"
