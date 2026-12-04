@@ -169,6 +169,119 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
     return out
 
 
+#: A direction word the print sets after a linked clue's second number ("19, 21 Across After a negative plea") and a
+#: reader left at the head of the clue's words: it names the direction of the group's second light.
+STRAY_WAY = re.compile(r"^(Across|Down)\s+(?=[A-Z][a-z]|[A-Z]\s|[\"'(])")
+
+
+def stray_way(text):
+    """"across" or "down" when a clue's words open with the print's direction label, else None.
+    "Down in the mouth" opens on a lower-case word and is the clue's own."""
+    m = STRAY_WAY.match(text or "")
+    return m and m.group(1).lower()
+
+
+def regroup_plans(puzzle, breaks=None, mixed=None):
+    """[{leader, group, was, strip, queue}] for each leader whose group names the wrong light and the data proves which.
+
+    A leader that holds a group and a count, and "See N" lights that name it. The group is right when it
+    cuts the count (the cells of its lights add up, at word breaks). Where it does not, or where the leader's
+    words open with a direction label naming another light than the group's second, the corrected group is the
+    leader and the pointers whose cells cut the count and whose first is the labelled direction. One
+    arrangement fits, or the leader is left (two lights that fit equally are told apart only by the label, or by
+    the answers joining into a phrase the corpus holds). Nothing is proposed for a leader whose label names no
+    pointer's direction: that clue may really open on the word."""
+    import fetch_puzzle
+    if breaks is None:
+        breaks, mixed = fetch_puzzle.answer_breaks()
+    mixed = mixed or frozenset()
+    entries = puzzle.get("entries") or []
+    by_id = {entry_id(e): e for e in entries}
+    out = []
+    for lead in entries:
+        group = lead.get("group")
+        text = lead["clue"].get("text") or ""
+        if not group or len(group) < 2 or group[0] != entry_id(lead) or groups.is_pointer(text) or lead.get("alsoLeads"):
+            continue
+        counts = enumeration.counts(_own_count(lead))
+        if not counts:
+            continue
+        way = stray_way(text)
+        lengths = [by_id[g]["length"] for g in group if g in by_id]
+        # a group is sound when its cells add up to the count and every light but the leader is a bare pointer
+        # back at it (a light with a clue of its own is an answer, and has been grouped by mistake)
+        own_clues = [g for g in group[1:] if g in by_id and not groups.is_pointer(by_id[g]["clue"].get("text"))]
+        sound = len(lengths) == len(group) and sum(counts) == sum(lengths) and not own_clues
+        if sound and not way:
+            continue
+        pool = []
+        for e in entries:
+            t = e["clue"].get("text") or ""
+            if e is lead or groups.pointer_target(t) != lead["number"] or len(re.findall(r"\d+", t)) != 1:
+                continue
+            if e.get("group") and entry_id(e) not in group:
+                continue
+            pool.append(e)
+        if not pool or len(pool) > MAX_POINTERS + 2:
+            continue
+        found, adds = {}, {}
+        for size in range(1, MAX_POINTERS + 1):
+            for subset in itertools.combinations(pool, size):
+                for perm in itertools.permutations(subset):
+                    order = [lead, *perm]
+                    lens = [e["length"] for e in order]
+                    if sum(lens) != sum(counts):
+                        continue
+                    if way and perm[0]["direction"] != way:
+                        continue
+                    # a count with a word across two lights (one word, "13" over 6 + 7) adds up and cuts nowhere:
+                    # it settles the lights only when no arrangement cuts (fetch_puzzle.reconstruct_groups)
+                    (found if fetch_puzzle._cuts_into(counts, lens) else adds)[tuple(entry_id(e) for e in perm)] = order
+        found = found or adds
+        if len(found) > 1:
+            held = {k: v for k, v in found.items()
+                    if _proof(lead, v, breaks, mixed, frozenset()) and _proof(lead, v, breaks, mixed, frozenset())[0] == "phrase"}
+            found = held or found
+        if len(found) != 1:
+            continue
+        (perm, order), = found.items()
+        new = [entry_id(e) for e in order]
+        if new == group:
+            continue        # the group is right: a label left in the words is a text defect, not a wrong light
+        out.append({"leader": entry_id(lead), "group": new, "was": list(group),
+                    "strip": way if way and by_id[perm[0]]["direction"] == way else None,
+                    "queue": bool(lead.get("annotation"))})
+    return out
+
+
+def apply_regroup(puzzle, plans):
+    """Write `plans` (regroup_plans) into `puzzle`; return the leaders whose hint is to be redone."""
+    import fetch_puzzle
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    redo = []
+    for plan in plans:
+        ids = plan["group"]
+        lead = by_id[ids[0]]
+        if plan["strip"]:
+            lead["clue"]["text"] = STRAY_WAY.sub("", lead["clue"]["text"], count=1)
+        lead["group"] = list(ids)
+        seps = fetch_puzzle.separators(lead["clue"]["enumeration"], [by_id[i]["length"] for i in ids]) \
+            if lead["clue"].get("enumeration") else []
+        for i, s in zip(ids, seps):
+            if s:
+                by_id[i]["clue"]["separators"] = s
+        for i in ids:
+            by_id[i].pop("annotationWithheld", None)
+        for i in ids[1:]:
+            by_id[i].pop("annotation", None)
+        for i in plan["was"]:
+            if i not in ids:
+                by_id[i]["clue"].pop("separators", None)
+        if plan["queue"]:
+            redo.append(ids[0])
+    return redo
+
+
 def counted_groups(laid, lengths):
     """{leader id: its group} for the answers a filer's clues prove by count alone (no solutions yet).
 
@@ -248,6 +361,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("ids", nargs="+")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--regroup", action="store_true", help="correct a group naming the wrong light instead of linking")
     ap.add_argument("--allow", action="append", default=[], help="puzzle-id/pointer-id whose leader's clue names it")
     args = ap.parse_args(argv)
     import fetch_puzzle
@@ -256,8 +370,21 @@ def main(argv=None):
     for pid in args.ids:
         path = puzzle_paths.find(pid)
         puzzle = fetch_puzzle.read_puzzle_file(path)
-        plans = proposals(puzzle, allow=set(args.allow))
         by_id = {entry_id(e): e for e in puzzle["entries"]}
+        if args.regroup:
+            fixes = regroup_plans(puzzle)
+            for p in fixes:
+                lead = by_id[p["leader"]]
+                print(f"{pid} {' + '.join(p['was'])} -> {' + '.join(p['group'])} strip={p['strip']} "
+                      f"{''.join(by_id[i].get('solution') or '?' for i in p['group'])} "
+                      f"{lead['clue'].get('text')!r}{' HINT' if p['queue'] else ''}")
+            if fixes and args.write:
+                redo = apply_regroup(puzzle, fixes)
+                write_linked(path, puzzle)
+                if redo:
+                    queued[pid] = redo
+            continue
+        plans = proposals(puzzle, allow=set(args.allow))
         for p in plans:
             lead = by_id[p["leader"]]
             print(f"{pid} {' + '.join(p['group'])} ({p['enumeration']}) [{p['kind']}] "

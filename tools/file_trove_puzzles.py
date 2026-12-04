@@ -582,6 +582,10 @@ def head_tail_end(text, start):
     return None
 
 
+#: A direction word as the lights name it.
+SHORT_WAYS = {"ac": "across", "dn": "down"}
+
+
 def clues(text, see=True, tails=False):
     """The clues of one list in printed order: [{"tokens": [number readings
     of each light it names], "text", "enums": {readings}, "see": n}].
@@ -640,6 +644,10 @@ def clues(text, see=True, tails=False):
         links = re.sub(r"(?:across|down|and|ac|dn)\b", " ", head[lead.end():], flags=re.IGNORECASE)
         links = re.sub(r"(?<=\d)[AD]\b", " ", links)  # a direction letter after a slashed number ("5A"), not a digit slip
         tokens = [readings(lead.group(0))] + [readings(t) for t in re.findall(NUM, links)]
+        # The direction word a later number carries ("16, 4 Across") names THAT number's light: kept per token
+        # ([None] for the lead), for lay_loose to place the tail on the light of that direction.
+        ways = [None] + [SHORT_WAYS.get(w.lower(), w.lower()) if w else None
+                         for _n, w in re.findall(rf"({NUM})(?:\s*(across|down|ac|dn)\b)?", head[lead.end():], flags=re.IGNORECASE)]
         rest = text[body_from:]
         see_ref = SEE_RE.match(rest)
         tail = see_ref and re.match(r"s[ec]e\s+(?:[lI]\d|\d[lI]|\d+)(?:\s*(?:across|down|ac|dn)\b)?" + SEE_LINKED + r"\.?",
@@ -653,7 +661,7 @@ def clues(text, see=True, tails=False):
                 and not (see and not see_count and not see_specks and see_own_text(
                     text, see_pos, start, tails, max(out[-1]["tokens"][0], default=0) if out and out[-1]["tokens"] else 0)):
             # "See 12" (and maybe "Across."), then the next clue's number.
-            out.append({"tokens": tokens, "text": tail.group(0).rstrip("."),
+            out.append({"tokens": tokens, "ways": ways, "text": tail.group(0).rstrip("."),
                         "enums": set(), "see": see_number(see_ref.group(1))})
             pos = see_pos
             # The 1950s Times prints a count after its See ("3 See 27 (4)."): not the
@@ -695,7 +703,7 @@ def clues(text, see=True, tails=False):
         enums = enum_readings(raw)
         if end.group(2) and re.search(r"[1lI]$", raw):
             enums |= enum_readings(raw[:-1])
-        out.append({"tokens": tokens, "text": rest[:end.start()].strip(),
+        out.append({"tokens": tokens, "ways": ways, "text": rest[:end.start()].strip(),
                     "enums": enums, "see": None})
         pos = body_from + end.end()
     return out, None

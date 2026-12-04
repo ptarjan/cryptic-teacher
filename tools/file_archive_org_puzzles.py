@@ -6553,7 +6553,15 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=Fa
                 # across list's "30 See 26": Gale 1966-12-24, 1964-11-24).
                 other = "down" if direction == "across" else "across"
                 names = []
+                ways = clue.get("ways") or []
                 for t, tok in enumerate(clue["tokens"]):
+                    # LABEL_WAY: a direction word after a later number ("16, 4 Across") names that number's light, so a
+                    # number both directions carry is not taken for the list's own direction.
+                    way = ways[t] if t and t < len(ways) else None
+                    if way and way != direction:
+                        ns = [(n, way) for n in tok if (n, way) in lights and f"{n}-{way}" not in out]
+                        names.append(ns)
+                        continue
                     ns = [(n, direction) for n in tok if (n, direction) in lights and f"{n}-{direction}" not in out]
                     if t and not ns and not any((n, direction) in lights for n in tok):
                         ns = [(n, other) for n in tok if (n, other) in lights and f"{n}-{other}" not in out]

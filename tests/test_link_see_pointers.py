@@ -94,4 +94,50 @@ laid = {"13-across": ("Novel", "9", None), "16-down": ("See 13", None, None)}
 check("a filer's laid clues: a count of the light alone links nothing",
       L.counted_groups(laid, {"13-across": 9, "16-down": 7}) == {})
 
+# A group that names the wrong light: times-3682's "19, 21 Across After a negative plea (13)" was grouped with
+# 21-down, which has a clue of its own, though 21-across is the "See 19" light.
+def regroup(entries):
+    return L.regroup_plans({"id": "x-2", "entries": entries}, breaks={}, mixed=MIXED)
+
+
+def stray(extra_text="Across After a negative plea", group=("19-down", "21-down"), own="Where they put polish"):
+    return [light(19, "down", 6, extra_text, enumeration="13", group=list(group)),
+            light(21, "across", 7, "See 19"), light(21, "down", 7, own, enumeration="7")]
+
+
+got = regroup(stray())
+check("a group naming a light with a clue of its own is moved to the See light, the label dropped",
+      [(p["group"], p["strip"]) for p in got] == [(["19-down", "21-across"], "across")])
+puzzle = {"entries": stray()}
+L.apply_regroup(puzzle, regroup(stray()))
+check("the label leaves the words and the group is the corrected one",
+      puzzle["entries"][0]["clue"]["text"] == "After a negative plea" and puzzle["entries"][0]["group"] == ["19-down", "21-across"])
+check("a clue that really opens on 'Down' keeps its words (lower case follows): only the group is moved",
+      [(p["group"], p["strip"]) for p in regroup(stray("Down in the mouth, one has plea"))] == [(["19-down", "21-across"], None)])
+check("a label naming no pointer's direction is a clue's own word: nothing is moved",
+      not regroup(stray("Down After a negative plea")))
+check("a group that is right is left alone", not regroup(
+    [light(19, "down", 6, "After a negative plea", enumeration="13", group=["19-down", "21-across"]),
+     light(21, "across", 7, "See 19"), light(21, "down", 7, "Where they put polish", enumeration="7")]))
+check("cells that do not add up to the count move nothing", not regroup(
+    [light(19, "down", 6, "After a plea", enumeration="14", group=["19-down", "21-down"]),
+     light(21, "across", 7, "See 19"), light(21, "down", 7, "Where they put polish", enumeration="7")]))
+# Two pointers fit equally: the printed label chooses (ftcryptic-12528 19-across / 19-down).
+two = [light(13, "down", 10, "Across Freedom for the fiend", enumeration="10,7", group=["13-down", "19-down"]),
+       light(19, "across", 7, "See 13"), light(19, "down", 7, "See 13")]
+check("two lights fit equally: the printed label picks", [p["group"] for p in regroup(two)] == [["13-down", "19-across"]])
+two[0]["clue"]["text"] = "Freedom for the fiend"
+check("two lights fit equally and no label: nothing is moved", not regroup(two))
+
+# The filer reads the direction word after a later number as that number's light.
+try:
+    import file_trove_puzzles as ftp
+except ImportError:         # no imaging library on this box: the rest above stands alone
+    ftp = None
+if ftp:
+    got, err = ftp.clues("19, 21 Across After a negative plea, it almost breaks (13)", see=False)
+    check("a label after the second number is kept per number, not left in the words",
+          err is None and len(got[0]["tokens"]) == 2 and got[0]["ways"] == [None, "across"]
+          and got[0]["text"] == "After a negative plea, it almost breaks")
+
 sys.exit(1 if fails else 0)
