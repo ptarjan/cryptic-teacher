@@ -378,18 +378,6 @@ UNLINKED_IN_SOURCE = dict([
     # lights reads "See" and one number, so it sits in that one leader's group,
     # and these are the answers left over. (RIGHT AS RAIN is no longer one:
     # 22-across leads it from its second light, 23-down named in selfClued.)
-    (("cryptic-23731",
-      "3-down + 16-down + 4-down + 5-down + 11-across + 21-across: "
-      "clue says (2,2,4,4,4,3,4,4,5,4,2,4,4,7) = 53, answer holds 4 alone or 49 "
-      "linked"),
-     "the Macbeth line repeats WERE, DONE and IT; the grid holds each only once, "
-     "so no light can supply the repeats"),
-    (("cryptic-23651",
-      "8-down + 16-down + 1-across + 4-across + 15-across + 25-across: "
-      "clue says (3,3,4,3,3,3,6,6,2,1,4,4,4) = 46, answer holds 13 alone or 40 "
-      "linked"),
-     "the song lyric repeats SHE WAS; the grid holds it only once, so no light "
-     "can supply the repeat"),
     (("cryptic-23541",
       "4-down + 19-down + 8-down: clue says (6,1,5 and 4,2,6,3) = 27, "
       "answer holds 6 alone or 23 linked"),
