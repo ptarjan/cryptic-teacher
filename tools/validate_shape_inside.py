@@ -8,7 +8,7 @@ import itertools
 import re
 import wordplay
 
-from validate_shape_base import _walk, _attested, _EXTRA_PAIRS, _known_pair, _POSITION_WORD
+from validate_shape_base import _walk, _attested, _dictionary_pairs, _EXTRA_PAIRS, _known_pair, _POSITION_WORD
 from validate_shape_ops import (
     NEEDS_INDICATOR, _repeated_copies, _moved_letter_ops, _self_signed_ops, _self_holding_containers,
     _lone_implicit_op, _lone_bare_sound, _lone_bare_first, _paired_ends, _picks_with_indicator,
@@ -120,6 +120,7 @@ def bare_initials(tree):
     pairs, usage = _attested()
     if not usage:
         return 0  # no usage lexicon here: stand down
+    listed = _dictionary_pairs()  # the dictionary's own senses, used by a clue yet or not
     n = 0
     for leaf, anc in _word_leaves(tree):
         gives = wordplay.letters(leaf["gives"])
@@ -142,7 +143,7 @@ def bare_initials(tree):
         forms = {words, bare, re.sub(r"GRAMS?$", "", bare)}
         forms |= {wordplay.letters(h) for h in re.split(r"[-‐-―]", str(leaf["words"]))}  # gravity-force -> G
         if not any(len(k) == 1 for w in forms for k in usage.get(w, {})) and not _known_pair(leaf["words"], gives) \
-                and not any((w, gives) in pairs for w in forms):
+                and not any((w, gives) in pairs or (w, gives) in listed for w in forms):
             n += 1
     return n
 

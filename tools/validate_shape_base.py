@@ -56,6 +56,19 @@ def _attested():
     return pairs, {ba.letters_of(w): v for w, v in usage.items()}
 
 
+@functools.lru_cache(maxsize=1)
+def _dictionary_pairs():
+    """{(WORD, LETTERS)} of the abbreviation dictionary itself (abbreviations.json), every sense it lists.
+    _attested()'s table keeps only the senses a clue in blocks.json uses, so a listed abbreviation no
+    clue has yet used (farad F, father F, denarius D, dimensional D, ketamine K, substantive N) is
+    missing there; a rule asking "is this an abbreviation" reads the dictionary, the one source."""
+    try:
+        import build_abbreviations as ba
+        return {(ba.letters_of(w), k) for w, k in ba.dictionary()}
+    except (OSError, ValueError, ImportError):
+        return set()
+
+
 #: Standard one-letter readings the tables lack (round 10: PRMAN "Played" P, EYING "electronically" E-).
 _EXTRA_PAIRS = frozenset({("PLAYED", "P"), ("ELECTRONICALLY", "E"), ("ELECTRONIC", "E"),
                           ("KOSHER", "K"), ("LITTLE", "L"), ("QUALITY", "Q"),  # round 11

@@ -1,0 +1,35 @@
+"""bareInitial reads the abbreviation dictionary itself, not only the table of the senses a clue has used."""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import validate_annotations as V
+import build_abbreviations as ba
+
+
+def leaf_tree(word, letter):
+    return {"op": "charade", "parts": [{"words": word, "gives": letter}, {"words": "cat", "gives": "CAT"}]}
+
+
+class BareInitialDictionary(unittest.TestCase):
+    def test_every_listed_one_letter_sense_of_six_letters_passes(self):
+        listed = [(w, k) for w, k in ba.dictionary()
+                  if len(k) == 1 and len(w) >= V.BARE_INITIAL_MIN_LETTERS and " " not in w and w.upper().startswith(k)]
+        self.assertTrue(listed)
+        for w, k in listed:
+            self.assertEqual(V.bare_initials(leaf_tree(w, k)), 0, (w, k))
+
+    def test_named_senses(self):
+        for w, k in (("ketamine", "K"), ("denarius", "D"), ("substantive", "N"), ("dimensional", "D"), ("father", "F")):
+            if (w, k) in set(ba.dictionary()) and w.upper().startswith(k):
+                self.assertEqual(V.bare_initials(leaf_tree(w, k)), 0, (w, k))
+
+    def test_a_word_in_no_lexicon_is_still_flagged(self):
+        self.assertEqual(V.bare_initials(leaf_tree("favourite", "F")), 1)
+        self.assertEqual(V.bare_initials(leaf_tree("damnedest", "D")), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
