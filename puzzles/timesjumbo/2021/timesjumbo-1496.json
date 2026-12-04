@@ -3027,20 +3027,50 @@
      }
     ],
     "wordplay": {
-     "words": "which end of shoe?",
-     "gives": "SORE",
-     "note": "the answer to the question is the first letter or the last letter of the word shoe, said as a phrase"
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 28,
+         "note": "a word has an end on each side, so its outermost letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shoe",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "words": "which",
+       "at": 22,
+       "gives": "OR",
+       "note": "asking which offers a choice between two things, the job of the word 'or'"
+      },
+      {
+       "op": "last",
+       "parts": [
+        {
+         "words": "shoe",
+         "at": 35
+        }
+       ]
+      }
+     ]
     },
     "explanation": {
-     "surface": "Someone with a blister asks which end of the shoe is to blame.",
-     "walkthrough": "The question is answered literally: S OR E, the two ends of the word shoe.",
-     "definitionFit": "A painful, tender patch on the skin, such as a blister, is called this as a noun."
+     "surface": "Someone wonders whether the toe or the heel of a shoe has rubbed their foot.",
+     "walkthrough": "'Which end of shoe?' is read as a question about letters: is it S OR E?",
+     "definitionFit": "A noun for a painful, inflamed place on the skin."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
-     "misdirectedWord": "shoe"
+     "misdirectedWord": "end"
     }
    }
   },
