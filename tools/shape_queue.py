@@ -629,7 +629,11 @@ def shape_finding(name):
 
 
 WHY = {"noIndicator": "noIndicator debt: an op has no indicator word (docs/STYLE_PROFILES.md 2.3: a model gap, "
-                      "not the setter's): name the indicator the clue gives it, or parse the clue another way",
+                      "not the setter's): name the indicator the clue gives it, or parse the clue another way. "
+                      "If the clue word itself means 'in X' (canned = in a tin, retired = in bed, owing money = "
+                      "in debt) or 'X over' (collapse = keel over), file a bare ins()/rev() and spell the phrase "
+                      "in that leaf's note: \"canned means in a tin\". Each cut of two deletions needs its own "
+                      "word; a '?' is no indicator",
        "anaSynonym": "a synonym is scrambled inside an anagram: only the clue's own words are "
                      "the fodder, the synonym joins the result in a charade",
        "nestedContainer": "a container holds another container as its holder: join the pieces "
