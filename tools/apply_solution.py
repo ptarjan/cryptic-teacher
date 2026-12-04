@@ -56,6 +56,8 @@ from series import official_key, of as series_of
 import clues_only
 import corroborate
 import puzzle_paths
+import answer_typo
+import sharded_table
 import definitions
 import preamble_grants
 from definitions import LOOKALIKES, misplaced_definitions
@@ -265,14 +267,72 @@ def check_off_grid(puzzle, fill):
     return problems
 
 
-def check_printed(puzzle, fill):
+def check_printed(puzzle, fill, typos=()):
     """Problems for every answer the fill gives that differs from one the paper
     printed (provenance.printed_answers). A previous model fill's own answers
-    may be replaced; the printed ones it was filled around may not."""
+    may be replaced; the printed ones it was filled around may not, except an
+    entry id in `typos` (answer_typos: a misprint the fill corrects)."""
     return [f"{eid}: the paper printed {answer}, the fill has "
             f"{normalise(fill.get(eid, '')) or 'nothing'}"
             for eid, answer in provenance.printed_answers(puzzle).items()
-            if normalise(fill.get(eid, "")) != normalise(answer)]
+            if eid not in typos and normalise(fill.get(eid, "")) != normalise(answer)]
+
+
+def answer_typos(puzzle, raw, fill):
+    """({entry id: (printed, corrected, evidence)}, problems) for the `answerTypo`
+    fields of the fill `raw` (entry id -> {"answer", "definition", "answerTypo":
+    [corrected, evidence]}), `fill` being its answers: a held answer read wrong
+    off a scan is corrected in the fill, judged by answer_typo.judge as an
+    annotation's is. Only a scan's (provenance.OCR_CHANNELS) held answers can be
+    misread; the answer must equal the correction; the crossings are judged
+    against the fill's letters where the light is blank. Writes nothing."""
+    claims = {eid: v["answerTypo"] for eid, v in raw.items()
+              if isinstance(v, dict) and "answerTypo" in v}
+    if not claims:
+        return {}, []
+    source = (puzzle.get("source") or {}).get("retrievedFrom")
+    if source not in provenance.OCR_CHANNELS:
+        return {}, [f"{eid}: answerTypo is for an answer misread off a scan; this puzzle's source "
+                    f"is {source}, whose printed answers are not misread" for eid in claims]
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    rows = sharded_table.load("source_answer_wrong")
+    printed = provenance.printed_answers(puzzle)
+    problems, fixes = [], {}
+    for eid, v in claims.items():
+        if eid not in by_id:
+            problems.append(f"{eid}: answerTypo names no entry of {puzzle['id']}")
+        elif not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, str) and x.strip() for x in v)):
+            problems.append(f'{eid}: answerTypo must be ["<letters the wordplay builds>", "<evidence>"]')
+        else:
+            fixes[eid] = answer_typo.letters(v[0])
+    filled = {**puzzle, "entries": [
+        {**e, "solution": e.get("solution") or normalise(fill.get(entry_id(e), ""))}
+        for e in puzzle["entries"]]}
+    accepted = {}
+    for eid, fixed in fixes.items():
+        if normalise(fill.get(eid, "")) != fixed:
+            problems.append(f"{eid}: the answer {normalise(fill.get(eid, '')) or 'nothing'} is not its "
+                            f"answerTypo's {fixed}: the fill gives the corrected letters")
+            continue
+        key = f"{puzzle['id']}/{eid}"
+        served = rows[key][0] if key in rows else answer_typo.letters(printed.get(eid))
+        found = answer_typo.judge(filled, eid, claims[eid], served, fixes)
+        problems += [f"{eid}: answerTypo {p}" for p in found]
+        if not found:
+            accepted[eid] = (served, fixed, claims[eid][1])
+    return accepted, problems
+
+
+def file_typos(puzzle, typos):
+    """File what answer_typos accepted: the corrected letters into the grid
+    and the rows of source_answer_wrong, through answer_typo.file_row as
+    annotate_check does. Returns the table, for the caller to save once the
+    puzzle file is written."""
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    rows = sharded_table.load("source_answer_wrong")
+    for eid, (served, fixed, why) in typos.items():
+        answer_typo.file_row(puzzle["id"], by_id[eid], served, fixed, why, rows)
+    return rows
 
 
 def check_filed(puzzle, fill):
@@ -598,6 +658,8 @@ def main():
     # "from", as promote_clues_only reads it.
     froms = {eid: normalise(v["from"]) for eid, v in fill.items()
              if isinstance(v, dict) and v.get("from")}
+    typos, typo_problems = ({}, []) if waiting is not None else answer_typos(
+        puzzle, fill, split_fill(fill)[0])
     fill, defs = split_fill(fill)
 
     cells, crossings, problems = check_fill(puzzle, fill)
@@ -606,7 +668,7 @@ def main():
     rest = check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill)
     middle = []
     refused = check_definitions(puzzle, defs, middle)
-    rest += check_printed(puzzle, fill) + check_filed(puzzle, fill)
+    rest += check_printed(puzzle, fill, typos) + check_filed(puzzle, fill) + typo_problems
     retry = bool(provenance.model_partial(puzzle))
     left_out = [] if retry else partial_plan(puzzle, rest, refused, middle)
     problems = rest + refused
@@ -664,6 +726,8 @@ def main():
                                    **({"builds": "entered"} if definitions.wordplay_builds_entry(puzzle, entry_id(entry)) else {})}
     for cid, item in groups.off_grid(puzzle):
         item["solution"] = normalise(fill[cid])
+    answer_rows = file_typos(puzzle, typos) if typos else None
+    kept.update({eid: fixed for eid, (_, fixed, _) in typos.items()})
     # A "See N" light whose answer joins its leader's into a phrase the corpus holds is linked to it
     # (tools/link_see_pointers.py): a filing that lost the link is mended as soon as the answers say so.
     import link_see_pointers
@@ -713,6 +777,9 @@ def main():
         print("so a model fill never goes into the puzzle file. The fill checked clean:")
         print("the lights the blog left out stay blank there; give their answers in the _ann file.")
         return
+    if answer_rows is not None:
+        sharded_table.save("source_answer_wrong", answer_rows)
+        print(f"filed {', '.join(typos)} as the paper's misprint (source_answer_wrong)")
     print(f"wrote {len(puzzle['entries'])} solutions into {path} (marked unofficial)")
     if not args.no_reindex:
         reindex()

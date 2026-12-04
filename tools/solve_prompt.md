@@ -27,15 +27,17 @@ Where the preamble alters an answer before entry, `answer` is as entered, the gr
 length, and `from` as clued:
 `{"answer": "FORCES", "from": "FORCEPS"}`.
 
-Spaces, hyphens, apostrophes are stripped. Write it after every pass, cold pass
-first: a run ending without it is discarded. A fill missing an entry or with a wrong
-length is refused: every entry gets an answer of the grid's length;
+A printed answer one letter misread off a scan: give the right one, plus
+`"answerTypo": ["DOPE", "<evidence, 40+ characters>"]`.
+
+Spaces, hyphens, apostrophes are stripped. Write it after each pass; a run ending
+without it is discarded. Every entry gets an answer of the grid's length;
 one that beats you gets your best crossing fit, `"guess": true`.
 Then run the check:
 
     python3 tools/apply_solution.py <number> --fill <path> --check-only
 
-It writes nothing. Fix what it reports and rerun; nothing ships until it passes.
+It writes nothing. Fix what it reports and rerun.
 
 Once it passes, write the fill in and make the copy to annotate:
 
@@ -56,8 +58,7 @@ end with the confidence line: no summary, no further pass.
 
 The check misses two wrong answers sharing a crossing letter, and an answer
 fitting letters without wordplay: an unparsed answer is suspect. A half-parse counts as unparsed: each half of a double
-definition must define the answer alone. Doubt matters most on unchecked cells.
-
+definition must define the answer alone.
 ## Confidence
 
 Your final message is one line naming each non-CONFIDENT entry with its grade (e.g. `LIKELY: 20D CHEAT; GUESS: 11D TOFFEES`), or `all CONFIDENT`:

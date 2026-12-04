@@ -82,13 +82,13 @@ import sys
 from pathlib import Path
 from annotate_audit import load_templates, rule_name, validator_source
 import annotation
+import answer_typo
 import apply_annotations
 import await_preamble
 import blog_post
 import discard_alert
 import fetch_puzzle
 import clue_types
-import corroborate
 import definitions
 import groups
 import mend_cryptic_definition
@@ -727,36 +727,6 @@ FILED = {
     "blogDisagree": ("blog_disagree", '["<definition|type|blocks, comma separated>", "<why ours stands>"]',
                      '["definition", "the blog underlines Drink, which is the wordplay\'s DRAG; the definition is painter"]'),
 }
-# A key's misprint is a slipped letter or two; more is a different answer.
-TYPO_LETTERS = 2
-
-
-def answer_typo_problems(puzzle, eid, corrected, served, fixes):
-    """What stops `served` at `eid` being filed as the paper's misprint of
-    `corrected`, with `fixes` ({entry id: letters}) the batch's corrections."""
-    entry = {entry_id(e): e for e in puzzle["entries"]}[eid]
-    if not served:
-        return ["names an answer the paper never printed: a model's fill is "
-                "corrected through `answer`"]
-    if len(served) != entry.get("length"):
-        return [f"the printed {served} spans more than its light: file it by hand"]
-    if len(corrected) != len(served):
-        return [f"{corrected} is {len(corrected)} letters; the printed {served} is {len(served)}"]
-    changed = [i for i, (a, b) in enumerate(zip(served, corrected, strict=True)) if a != b]
-    if not changed:
-        return [f"{corrected} is what the grid already holds"]
-    if len(changed) > TYPO_LETTERS:
-        return [(f"{corrected} changes {len(changed)} letters of the printed {served}; a "
-                 f"misprint is at most {TYPO_LETTERS}, so re-read the wordplay")]
-    grid = {}
-    for e in puzzle["entries"]:
-        word = fixes.get(entry_id(e)) or letters(e.get("solution"))
-        if entry_id(e) != eid and len(word) == e.get("length"):
-            for cell, ch in zip(corroborate.cells(e), word, strict=True):
-                grid.setdefault(cell, []).append((entry_id(e), ch))
-    mine = corroborate.cells(entry)
-    return [f"its letter {i + 1} becomes {corrected[i]}, but crossing {other} has {ch} there"
-            for i in changed for other, ch in grid.get(mine[i], ()) if ch != corrected[i]]
 
 
 def drop_noop_printed_clue(path, pending, data=DATA):
@@ -943,12 +913,7 @@ def file_rows(path, pending, data=DATA):
             key = f"{puzzle['id']}/{eid}"
             served[eid] = (answer_rows[key][0] if key in answer_rows
                            else letters(printed.get(eid)))
-            problems = answer_typo_problems(puzzle, eid, fixes[eid], served[eid], fixes)
-            # tests/test_source_answer_wrong.py's floor, held at filing so a
-            # short note is sent back to the run instead of turning CI red.
-            if len(v[1].strip()) < 40:
-                problems.append(f"the evidence {v[1]!r} is under 40 characters: say what the "
-                                f"grid prints and why the wordplay builds {fixes[eid]}")
+            problems = answer_typo.judge(puzzle, eid, v, served[eid], fixes)
         elif field == "printedClue":
             key = f"{puzzle['id']}/{eid}"
             held = clue_rows.get(key)
@@ -987,9 +952,9 @@ def file_rows(path, pending, data=DATA):
             row = ["" if validate_annotations.is_blank_clue(shown) else shown] + row
             fetch_puzzle.SOURCE_CLUE_WRONG[(puzzle["id"], eid)] = tuple(row)
         elif field == "answerTypo":
-            row = [served[eid], fixes[eid], row[1]]
-            fetch_puzzle.SOURCE_ANSWER_WRONG[(puzzle["id"], eid)] = tuple(row)
-            by_id[eid]["solution"] = fixes[eid]
+            answer_typo.file_row(puzzle["id"], by_id[eid], served[eid], fixes[eid], row[1], rows)
+            del ann[eid][field]
+            continue
         elif field == "blogDisagree":
             row[0] = ",".join(x.strip() for x in row[0].split(","))
             validate_annotations.BLOG_DISAGREE[(puzzle["id"], eid)] = tuple(row)
