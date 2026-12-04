@@ -348,7 +348,7 @@
    "annotation": {
     "definitions": [
      {
-      "text": "In the middle",
+      "text": "In the middle of the action",
       "at": 0
      }
     ],
@@ -358,7 +358,7 @@
       {
        "text": "after",
        "at": 55,
-       "note": "after places the reversed pieces behind the coin"
+       "note": "after tells you which piece stands earlier and which follows it"
       }
      ],
      "parts": [
@@ -369,28 +369,33 @@
        "note": "a cent is a US coin"
       },
       {
-       "op": "reversal",
-       "indicators": [
-        {
-         "text": "back",
-         "at": 50,
-         "note": "came back tells us the two following pieces are read in reverse"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "op": "charade",
+         "words": "right",
+         "at": 44,
+         "gives": "R"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "came",
+           "at": 39,
+           "note": "came belongs with the word of return, giving the movement its verb"
+          },
+          {
+           "text": "back",
+           "at": 50,
+           "note": "back means going the other way, so what it governs is read from right to left"
+          }
+         ],
          "parts": [
           {
            "words": "the French",
            "at": 28,
            "gives": "LA",
-           "note": "la is French for the"
-          },
-          {
-           "words": "right",
-           "at": 44,
-           "gives": "R"
+           "note": "la is a French word for the"
           }
          ]
         }
@@ -399,13 +404,14 @@
      ]
     },
     "explanation": {
-     "surface": "A tale of action in which the French returned after a dollar payment.",
-     "walkthrough": "'back' turns LA plus R into RAL.",
-     "definitionFit": "Being at the centre or core of something means being in its middle."
+     "surface": "French troops returned to the thick of the fighting in pursuit of US dollars.",
+     "walkthrough": "'right back' is not one phrase: 'right' is a piece of its own and 'came back' turns it round with the French article. 'after' sets that pair behind the money.",
+     "definitionFit": "Someone or something at the heart of events has this position, not one on the edge."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "right"
     }
    }
   },
@@ -1365,26 +1371,27 @@
       {
        "text": "Some of",
        "at": 0,
-       "note": "Some of says the answer is a run of letters hidden inside the words that follow"
+       "note": "some of means only a portion is wanted, taken as one unbroken run of letters"
       }
      ],
      "parts": [
       {
-       "words": "decor Gilda",
-       "at": 12,
+       "words": "the decor Gilda chose",
+       "at": 8,
        "gives": "CORGI",
-       "note": "the letters run across the end of one word into the next"
+       "note": "the run crosses from the second word into the name"
       }
      ]
     },
     "explanation": {
-     "surface": "Gilda picked part of the décor for her pet.",
-     "walkthrough": "The draft took 'chose for the dog' as definition; 'chose for' is the surface verb and link, so only 'the dog' defines.",
-     "definitionFit": "A short-legged Welsh herding breed, an example of a dog."
+     "surface": "Gilda picked out furnishings for her pet's quarters.",
+     "walkthrough": "'Some of' marks the hidden word, which spans the join between 'decor' and 'Gilda'.",
+     "definitionFit": "This short-legged Welsh breed was a favourite of Queen Elizabeth II."
     },
     "features": {
-     "answerInScene": false,
-     "aptDefinition": false
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
     }
    }
   },
