@@ -837,6 +837,7 @@ def parse_clues(text):
     setter = m and m.group(2).strip()
     setter = setter.title() if setter and setter.isupper() else setter
     clues, direction, last, current, note = [], None, 0, None, None
+    headed = False      # a clue section's heading has been read: the note is over
 
     def finished(c):
         return c is None or ENUM.search(c["clue"]) or pointer_target(c["clue"], counted=True)
@@ -847,11 +848,14 @@ def parse_clues(text):
             break       # a second puzzle's header (a yesterday's-solution page): not this puzzle's clues
         if clue_text.exact_heading(ln):
             direction, last, current = clue_text.exact_heading(ln).lower(), 0, None
+            headed = True
             continue
         if direction is None:
             # Above the first section, past the header and the grid's numbers
             # (no lowercase letter), is the puzzle's note: its preamble.
-            if not clues and re.search(r"[a-z]", ln) and not HEADER.search(ln):
+            # A prize puzzle whose clues carry no numbers has none of them
+            # "placed", and its clue lines and prize text come after the heading.
+            if not clues and not headed and re.search(r"[a-z]", ln) and not HEADER.search(ln):
                 note = join_lines(note, ln) if note else ln
             continue
         h = CLUE_HEAD.match(ln)
@@ -1212,7 +1216,8 @@ def file(write=True, limit=None, numbers=None, log=print):
 
 #: Clue text or a heading that the note's lines swept up, not a preamble: a tab,
 #: a clue's enumeration, a section heading, "Crossword ... Set by".
-NOT_A_NOTE = re.compile(r"\t|\bACROSSs?\b|\bDOWN\b|\(\d+(?:[,-]\d+)*\)|(?i:^(?:\w+ )?crossword\b.*\bset by\b)")
+NOT_A_NOTE = re.compile(r"\t|\bACROSSs?\b|\bDOWN\b|\(\d+(?:[,-]\d+)*\)|(?i:^(?:\w+ )?crossword\b.*\bset by\b"
+                        r"|\bName\s*\.{3,}|^Solution [\d,]+\b|\bwinner.s name\b|\bprize of\b|\bsolutions? (?:by|on) \w+day\b|\bSouthwark Bridge\b)")
 
 
 def printed_note(note):

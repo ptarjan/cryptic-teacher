@@ -392,6 +392,13 @@ check("printed note: clue text", F.printed_note("ACROSSs 1 Compelling attractive
 check("printed note: enumeration", F.printed_note("1 Gunners get support weapon (6)"), None)
 check("printed note: heading", F.printed_note("Christmas Crossword  Set by Cinephile"), None)
 check("printed note: none", F.printed_note(None), None)
+check("printed note: solutions-page coupon", F.printed_note("Solution 14,919 Solution 14,908 Name.............."), None)
+check("printed note: prize text", F.printed_note("The winner’s name will be published in Weekend FT on January 4"), None)
+check("printed note: prize award", F.printed_note("A prize of a book will be awarded for the first correct solution"), None)
+# Unnumbered clues after the heading (a prize puzzle) are not the note.
+unnumbered = F.parse_clues("MONDAY PRIZE CROSSWORD\nNo. 14,503 Set by DANTE\n1 2 3\nCarte rosée\nSolvers fill the blanks.\n"
+                           "ACROSS\nOne abandoned by actors\nA sin that’s understood\n")
+check("note ends at the first heading", unnumbered["preamble"], "Carte rosée Solvers fill the blanks.")
 
 # No. 14,930's page also carries another puzzle's clues (yesterday's solution
 # page, "No. 14,845"): the reader stops at that second header, so 5 clues, not 10.
