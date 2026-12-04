@@ -62,13 +62,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+import app_src
 import puzzle_paths
 
 ROOT = puzzle_paths.ROOT
 #: The store; gitignored, carried between deploys by the workflow's cache.
 STORE = ROOT / ".page-cache.pickle"
 #: Bump to drop every stored page (a change to how keys are made).
-VERSION = "6"
+VERSION = "7"
 
 PUZZLE_FILE = re.compile(r"puzzles/[^/]+/[0-9]{4}/[^/]+\.json")
 #: A puzzle's blog-facts sidecar, beside its file: a per-page input like it.
@@ -85,7 +86,10 @@ PER_PUZZLE = {"tools/data/setter_error.json"}
 NOT_GLOBAL_FILES = {"index.html"} | PER_ENTRY | PER_PUZZLE
 #: Where a puzzle page's code starts, in build_seo_pages: what outputs() runs
 #: per page in its workers, and the list and pager those pages are made from.
-ROOTS = ("puzzle_page_job", "page_key", "puzzles", "series_neighbours")
+#: render_page is the page-writing half of puzzle_page_job: the job's reuse, timing and
+#: bookkeeping are not fingerprinted. write_output asserts on every page it writes, so a new
+#: assertion must run on all of them; restamp rewrites a reused page.
+ROOTS = ("render_page", "write_output", "restamp", "page_key", "puzzles", "series_neighbours")
 #: Definitions whose output a stored page is checked against before reuse,
 #: so neither their code nor the data they read is in the build-wide key.
 OPAQUE = ("stamp_assets.asset_url", "annotation.abbreviation_pairs",
@@ -103,6 +107,8 @@ OPAQUE = ("stamp_assets.asset_url", "annotation.abbreviation_pairs",
           # it hashes is compared per stored page above. In the fingerprint, one such edit
           # (a67681bfb9) re-rendered all 74k pages: 887 s instead of 61.
           "code_reach.key",
+          # Laps of render timing inside render_page: they time a page, never change it.
+          "build_seo_pages._lap",
           # The row machinery behind puzzles(): its code moves rows, not pages.
           "row_cache.cached_map", "puzzle_integrity", "budget", "unit_more")
 #: A file name (the last part of a path) in a string constant, as ast.dump
@@ -112,7 +118,7 @@ NAMED = re.compile(r"Constant\(value='(?:[^'\\]*/)?([\w.\-]+\.(?:json|tsv|txt|md
 #: Data files read only through a parser that keeps part of them: the page is
 #: made from that part, so it (not the file's bytes) is in the key. An edit to
 #: app.js's comments or its browser code leaves every page reusable.
-DERIVED = {"app.js"}
+DERIVED = {"app.js", *app_src.FILES}
 TOOLS_PY = re.compile(r"tools/[^/]+\.py")
 #: Files a puzzle page only links, by a stamped URL (build_seo_pages.asset()):
 #: the page is made from the URL, which each stored entry records and

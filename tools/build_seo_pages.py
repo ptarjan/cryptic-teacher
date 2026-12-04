@@ -3237,7 +3237,6 @@ def puzzle_page_job(i):
     (key, entry, reused) for the store, or None with the store off.
     The text stays in the worker, so no page crosses a pipe.
     """
-    global _ASKED
     solved, neighbours, meta, check, fp, stored = _PAGES
     path = puzzle_paths.PUZZLE_DIR / solved[i][1]["id"] / "index.html"
     mark = (time.perf_counter(), time.process_time())
@@ -3248,6 +3247,25 @@ def puzzle_page_job(i):
     if reused:
         _save_times()
         return reused
+    puz, text, blocks, found, file_facts, entry, mark = render_page(i, mark)
+    assert path == puzzle_paths.PUZZLE_DIR / puz["id"] / "index.html"
+    row = meta.get(solved[i][1]["id"])
+    result = (path, write_output(path, text, check), blocks, found,
+              showcase.with_meta(file_facts, row),
+              (key, entry, False, why) if key else None)
+    _lap("write", mark)
+    _save_times()
+    return result
+
+
+def render_page(i, mark):
+    """Everything that decides puzzle page i's text and its stored entry, apart from reuse, timing
+    and the write (puzzle_page_job). tools/page_cache.py fingerprints this, not the job: an edit
+    here re-renders every page, an edit to the job's timing or reuse does not.
+
+    Returns (puzzle, text, blocks, found, file facts, entry, lap mark); `mark` is the lap clock."""
+    global _ASKED
+    solved, neighbours, meta = _PAGES[:3]
     row = meta.get(solved[i][1]["id"])
     # The list is newest-first, so "next" is the older neighbour.
     prev_p, next_p = neighbours[i]
@@ -3269,18 +3287,12 @@ def puzzle_page_job(i):
     cands = indicator_candidates(puz, page)
     found = indicator_found(cands)
     mark = _lap("blocks-and-indicators", mark)
-    assert path == puzzle_paths.PUZZLE_DIR / puz["id"] / "index.html"
     text = relative_links(page, PUZZLE_ROOT)
     file_facts = showcase.file_facts(puz)
     entry = (asked, page_cache.text_hash(text), blocks, cands, indicator_lexicon_hash(), found,
              file_facts, abbrs)
     mark = _lap("links-and-hash", mark)
-    result = (path, write_output(path, text, check), blocks, found,
-              showcase.with_meta(file_facts, row),
-              (key, entry, False, why) if key else None)
-    _lap("write", mark)
-    _save_times()
-    return result
+    return puz, text, blocks, found, file_facts, entry, mark
 
 
 def write_output(p, text, check):

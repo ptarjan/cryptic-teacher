@@ -57,6 +57,23 @@ same("a comment", fp({"build_seo_pages": src + "\n# a comment\n"}))
 same("the hub page's code", fp(edit("def hub_page(idx):", "def hub_page(idx, unused=None):")))
 same("a fetcher nothing reaches", fp({"fetch_telegraph": "def nothing():\n    return 1\n"}))
 moved("the puzzle page's code", fp(edit("def puzzle_page(puz, meta, prev_p, next_p):", "def puzzle_page(puz, meta, prev_p, next_p, unused=None):")))
+# Only the page-writing half of puzzle_page_job is fingerprinted (render_page); the job's reuse,
+# timing and bookkeeping, and the laps inside render_page, change no page.
+same("render timing: _lap", fp(edit("    t[0] += now[0] - last[0]", "    t[0] += 0 + now[0] - last[0]")))
+same("render timing: _save_times", fp(edit('    _TIMES["jobs"] += 1', '    _TIMES["jobs"] += 1 + 0')))
+same("puzzle_page_job's reuse step", fp(edit('mark = _lap("reuse-check", mark)', 'mark = _lap("reuse-check", mark) or mark')))
+same("reuse_first", fp(edit("def reuse_first(n):", "def reuse_first(n, unused=None):")))
+# A real edit to the code that writes a page re-renders every page.
+moved("render_page's code", fp(edit("    text = relative_links(page, PUZZLE_ROOT)\n    file_facts", "    text = relative_links(page, PUZZLE_ROOT) + ' '\n    file_facts")))
+moved("a new signature on render_page", fp(edit("def render_page(i, mark):", "def render_page(i, mark, unused=None):")))
+moved("write_output's assertions", fp(edit("    assert_no_root_relative(p, text)", "    assert_no_root_relative(p, text + '')")))
+moved("restamp", fp(edit("def restamp(path, moved, check):", "def restamp(path, moved, check, unused=None):")))
+moved("clue_html", fp(edit("def clue_html(e, blog_note=True, pid=None, puz=None):", "def clue_html(e, blog_note=True, pid=None, puz=None, unused=None):")))
+# The app is the seven app-*.js files: pages are keyed on the ladder parsed from them, not their bytes.
+import app_src
+Z0 = "0" * 40
+for f in app_src.FILES:
+    same(f"{f}, whose bytes a page does not print", fp(blob_of={f: Z0}))
 # The solver's code is not in the key: a page is keyed by what the solver made
 # of its puzzle (the index row's pageView), so a solver-only commit moves no key
 # and only a puzzle whose view changed re-renders.
