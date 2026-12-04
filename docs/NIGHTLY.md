@@ -143,9 +143,8 @@ shape: one loan or one book's read a unit (`tools/book_units.py`).
 
 The frequent ticks check for work before their worktree setup (a fetch, the
 main checkout's follow, a `reset --hard` of the whole tree: ~3 s of CPU each):
-`cryptic-gale-inbox` asks `tools/gale_idle.py` and `cryptic-vlm-health` asks
-`tools/vlm_health.py --quick`, and a tick with nothing to do exits there. Each
-still runs a full tick every 15 minutes (gale) or hour (vlm), which is what
+`cryptic-gale-inbox` asks `tools/gale_idle.py`, and a tick with nothing to do
+exits there. It still runs a full tick every 15 minutes, which is what
 carries a pushed fix into its worktree.
 
 `cryptic-books` and `cryptic-daily` do the same through `python3

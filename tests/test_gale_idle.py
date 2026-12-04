@@ -3,8 +3,7 @@
 # setup only when the tick would do nothing: the progress page rendered
 # within the hour and no download since (or one, but the page under
 # RENDER_MIN old), and no fresh edition waiting with no full pass running;
-# and does it force a full tick MAX_SKIP after the last? Does
-# tools/vlm_health.py --quick skip only an up VLM that was not down?
+# and does it force a full tick MAX_SKIP after the last?
 #
 #     python3 tests/test_gale_idle.py
 #
@@ -21,7 +20,7 @@ tmp = tempfile.mkdtemp()
 atexit.register(shutil.rmtree, tmp, True)
 sys.argv[1:] = [tmp]
 
-import json, os, sys, types
+import json, os, sys
 from pathlib import Path
 import gale_idle as g
 
@@ -66,16 +65,4 @@ at(g.FULL, g.MAX_SKIP)
 check("no full tick in MAX_SKIP: run", "no full tick in MAX_SKIP", g.why_run(now))
 g.FULL.unlink()
 check("never a full tick: run", "no full tick in MAX_SKIP", g.why_run(now))
-
-# vlm_health.py --quick, its imports stubbed (watchlib is household's).
-seen = []
-sys.modules["watchlib"] = types.SimpleNamespace(Watcher=lambda name: types.SimpleNamespace(seen=list(seen)))
-import vlm_health as v
-v.serving = lambda: True
-check("vlm up, was up: skip", 0, v.quick())
-seen[:] = ["vlm-health\t" + json.dumps({"down_since": 5})]
-check("vlm up, was down: full tick (says it is back)", 1, v.quick())
-seen[:] = []
-v.serving = lambda: False
-check("vlm down: full tick", 1, v.quick())
 sys.exit(1 if fails else 0)
