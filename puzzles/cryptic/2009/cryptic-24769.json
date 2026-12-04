@@ -1040,35 +1040,49 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "in comedy",
        "at": 28,
-       "note": "a comedy turns things upside down, so these letters are put in a new arrangement"
+       "note": "comedy is funny business, so the letters behave in a funny, disordered way"
       }
      ],
      "parts": [
       {
-       "words": "Polite British",
-       "at": 0
-      },
-      {
-       "words": "nothing",
-       "at": 20,
-       "gives": "O",
-       "note": "O is nought, nothing"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lack",
+         "at": 15,
+         "note": "to lack something is to be without it, so a letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Polite British",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "nothing",
+         "at": 20,
+         "gives": "O",
+         "note": "nothing is zero, which looks like the letter O"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Polite Britons who lack something feature in a comic play.",
-     "walkthrough": "Remove O from POLITEBRITISH and rearrange the rest; 'lack nothing' says the O goes. The play is Noel Coward's ghost comedy.",
-     "definitionFit": "Blithe Spirit is a 1941 comedy play by Noel Coward about a séance."
+     "surface": "Well-mannered people from the UK are perfectly good at humorous theatre.",
+     "walkthrough": "'lack' removes O, leaving PLITE BRITISH. 'in comedy' signals the anagram, so it is separate from 'play'.",
+     "definitionFit": "It is a 1941 stage work by Noël Coward, in which a séance calls up a man's dead first wife."
     },
     "features": {
-     "answerInScene": false,
-     "aptDefinition": false
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
     }
    }
   },
