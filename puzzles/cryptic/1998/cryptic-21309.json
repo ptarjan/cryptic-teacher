@@ -16,8 +16,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-04",
+  "check": "32 entries, 64 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,6 +42,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HOLDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Last",
+      "at": 0,
+      "meaning": "a verb here: to keep going or survive, as supplies do"
+     },
+     {
+      "text": "offer",
+      "at": 5,
+      "meaning": "to extend something towards somebody, such as a hand or a hope"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Supplies that last keep going without running short, and a person who offers a hand extends it to someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Last"
+    }
    }
   },
   {
@@ -49,6 +78,60 @@
    "clue": {
     "text": "Animal consuming one firm vegetable",
     "enumeration": "7"
+   },
+   "solution": "HARICOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vegetable",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "consuming",
+       "at": 7,
+       "note": "consuming means eating, so one part swallows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Animal",
+       "at": 0,
+       "gives": "HART",
+       "note": "a hart is a male deer"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 17,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "firm",
+         "at": 21,
+         "gives": "CO",
+         "note": "Co is short for company, a business firm"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature munches a crunchy item from the garden.",
+     "walkthrough": "'firm' looks like an adjective describing a crisp vegetable, but it is a business, and 'consuming' acts on it as well as on 'one'.",
+     "definitionFit": "It is a type of bean, the kind used for baked beans."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
    }
   },
   {
@@ -62,6 +145,41 @@
    "clue": {
     "text": "Teach girl in a form showing little interest",
     "enumeration": "9"
+   },
+   "solution": "LETHARGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "showing little interest",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a form",
+       "at": 11,
+       "note": "in a form means in some shape or other, so the letters are reshaped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Teach girl",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher has a bored pupil in class.",
+     "walkthrough": "'in a form' rearranges TEACH GIRL. A form is also a British school class, which is the sense the surface uses.",
+     "definitionFit": "Someone sluggish and lacking energy seems not to care about anything."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -73,8 +191,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Bracing ar round the region",
+    "text": "Bracing air round the region",
     "enumeration": "5"
+   },
+   "solution": "OZONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bracing air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "round",
+       "at": 12,
+       "gives": "O",
+       "note": "the letter O is a round shape"
+      },
+      {
+       "words": "region",
+       "at": 22,
+       "gives": "ZONE",
+       "note": "a region is a zone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The local atmosphere is fresh and healthy.",
+     "walkthrough": "'round' looks like a preposition, or a signal to put one part about another, but it supplies a letter.",
+     "definitionFit": "Fresh seaside air was popularly given this name, though strictly it is a form of oxygen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -94,6 +248,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TABLEGAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chess, say",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Playing",
+       "at": 0,
+       "note": "playing suggests moving about freely, so the letters shift position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mabel at eg",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone faces Mabel over a board.",
+     "walkthrough": "'Playing' rearranges MABEL AT EG.",
+     "definitionFit": "Chess is an example of a pastime played on a flat surface indoors, as 'say' signals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Playing"
+    }
    }
   },
   {
@@ -113,6 +302,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CAGEDIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not free",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 12,
+         "note": "possibly suggests one arrangement among several, so the letters may be reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "GCE aid",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "New",
+       "at": 0,
+       "gives": "N",
+       "note": "N is the abbreviation for new, as in NZ"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Extra help for pupils sitting school exams may have to be paid for.",
+     "walkthrough": "'possibly' rearranges GCE AID into CAGEDI, and the N goes at the end although 'New' comes first. The GCE was a British school exam.",
+     "definitionFit": "Someone behind bars or penned like a zoo animal has lost their liberty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
    }
   },
   {
@@ -126,6 +361,51 @@
    "clue": {
     "text": "Beginning of century soon (as a general rule)",
     "enumeration": "5"
+   },
+   "solution": "CANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a general rule",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Beginning of",
+         "at": 0,
+         "note": "beginning of asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "century",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "soon",
+       "at": 21,
+       "gives": "ANON",
+       "note": "anon is an old word for soon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new century usually seems to be just around the corner.",
+     "definitionFit": "It means an accepted principle or standard, originally a church law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
    }
   },
   {
@@ -139,6 +419,64 @@
    "clue": {
     "text": "Bird showing remorse grabbing most of fruit",
     "enumeration": "9"
+   },
+   "solution": "GUILLEMOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grabbing",
+       "at": 21,
+       "note": "grabbing means seizing, so one part holds another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "remorse",
+       "at": 13,
+       "gives": "GUILT",
+       "note": "remorse is a feeling of guilt"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 30,
+         "note": "most of means nearly all, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fruit",
+         "at": 38,
+         "gives": "LEMON",
+         "note": "a lemon is a citrus fruit"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feathered thief feels sorry as it steals nearly all the berries.",
+     "definitionFit": "It is a black and white seabird of the auk family that nests on cliffs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "showing"
+    }
    }
   },
   {
@@ -150,8 +488,61 @@
    },
    "length": 5,
    "clue": {
-    "text": "After disaster initially, & significant blow remained",
+    "text": "After disaster initially, a significant blow remained",
     "enumeration": "5"
+   },
+   "solution": "DWELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remained",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after tells you the order: one part follows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 15,
+         "note": "initially asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "disaster",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "significant blow",
+       "at": 28,
+       "gives": "WELT",
+       "note": "a welt can be a heavy blow, as well as the mark it leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once the catastrophe had struck, people still had a serious setback to face.",
+     "walkthrough": "'initially' takes the D of 'disaster', and 'After' puts the blow behind it.",
+     "definitionFit": "To dwell in a place is to stay or live there, and this is its past tense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -165,6 +556,47 @@
    "clue": {
     "text": "North American society row is not so pleasant",
     "enumeration": "7"
+   },
+   "solution": "NASTIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not so pleasant",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "North American",
+       "at": 0,
+       "gives": "NA"
+      },
+      {
+       "words": "society",
+       "at": 15,
+       "gives": "S",
+       "note": "S is the abbreviation for society, as in RS for the Royal Society"
+      },
+      {
+       "words": "row",
+       "at": 23,
+       "gives": "TIER",
+       "note": "a row of seats in a theatre or stadium is a tier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A public quarrel across the Atlantic is turning ugly.",
+     "walkthrough": "'row' reads as a quarrel in the surface, but it is a line of seats.",
+     "definitionFit": "The comparative of an adjective meaning disagreeable, so it describes something more unkind or offensive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
    }
   },
   {
@@ -178,6 +610,41 @@
    "clue": {
     "text": "Some preparation for the term in mathematics",
     "enumeration": "5"
+   },
+   "solution": "RATIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "term in mathematics",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means a portion only, so just part of what follows is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "preparation",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A maths teacher or pupil gets a little work done before the school term starts.",
+     "walkthrough": "'Some' takes a run of letters from inside 'preparation'. The surface makes 'term' a stretch of the school year; here it is a word.",
+     "definitionFit": "Mathematicians use this word for the proportion between two quantities, such as 3:1."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "term"
+    }
    }
   },
   {
@@ -197,6 +664,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BINLINERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're on the inside and receive the dirt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're on the inside and receive the dirt",
+       "at": 0,
+       "note": "sounds like well-placed informers hearing gossip, but the inside is that of a rubbish container and the dirt is real"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These plastic bags sit within a dustbin and catch the household rubbish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dirt"
+    }
    }
   },
   {
@@ -210,6 +705,58 @@
    "clue": {
     "text": "One meal prepared after church. It's subject to change",
     "enumeration": "9"
+   },
+   "solution": "CHAMELEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's subject to change",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 18,
+       "note": "after tells you the order: one part follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 24,
+       "gives": "CH"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "prepared",
+         "at": 9,
+         "note": "prepared means made ready, so the letters are worked into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One meal",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single lunch is cooked for when the service ends, though plans may alter.",
+     "walkthrough": "'prepared' makes AMELEON, and 'after' says where it goes. The definition sounds like a warning about plans, but the change is one of colour.",
+     "definitionFit": "This lizard is famous for altering its skin colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "subject"
+    }
    }
   },
   {
@@ -223,6 +770,47 @@
    "clue": {
     "text": "Police weapon for which the city has time to call",
     "enumeration": "5"
+   },
+   "solution": "LATHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Police weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the city",
+       "at": 24,
+       "gives": "LA",
+       "note": "LA is Los Angeles, a city known by its initials"
+      },
+      {
+       "words": "time",
+       "at": 37,
+       "gives": "T",
+       "note": "T is the abbreviation for time, as in physics"
+      },
+      {
+       "words": "call",
+       "at": 45,
+       "gives": "HI",
+       "note": "hi is a call used to greet someone or catch their attention"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "City authorities find a moment to summon officers' special equipment.",
+     "definitionFit": "It is the long heavy stick, often of bamboo, carried by officers in India."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
    }
   },
   {
@@ -236,6 +824,29 @@
    "clue": {
     "text": "Drunk showing tension?",
     "enumeration": "5"
+   },
+   "solution": "TIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drunk",
+      "at": 0,
+      "meaning": "an informal word for having had too much alcohol"
+     },
+     {
+      "text": "showing tension",
+      "at": 6,
+      "meaning": "stretched taut, like a rope pulled hard at both ends"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Informally it describes someone who has had too much alcohol, and literally a rope that is stretched taut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tension"
+    }
    }
   },
   {
@@ -249,6 +860,54 @@
    "clue": {
     "text": "Temporary accommodation putting up musical in experimental attempt",
     "enumeration": "9"
+   },
+   "solution": "TENTATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "experimental attempt",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Temporary accommodation",
+       "at": 0,
+       "gives": "TENT",
+       "note": "a tent is somewhere to stay for a short time"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "putting up",
+         "at": 24,
+         "note": "putting up means raising, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "musical",
+         "at": 35,
+         "gives": "EVITA",
+         "note": "Evita is the Lloyd Webber and Rice musical about Eva Peron"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre company tries out staging a show in a makeshift venue.",
+     "walkthrough": "'putting up' turns EVITA into ATIVE. The definition is a noun phrase, and the answer is used as a noun too.",
+     "definitionFit": "As a noun, now rare, it means something done as a trial."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "putting"
+    }
    }
   },
   {
@@ -262,6 +921,58 @@
    "clue": {
     "text": "Aircraft instrument I came across in shift",
     "enumeration": "9"
+   },
+   "solution": "ALTIMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aircraft instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in places one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shift",
+       "at": 37,
+       "gives": "ALTER",
+       "note": "to shift something is to alter it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 20
+        },
+        {
+         "words": "came across",
+         "at": 22,
+         "gives": "MET",
+         "note": "came across means met, as with a person encountered by chance"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker finds a piece of cockpit equipment while on duty.",
+     "walkthrough": "'shift' looks like a spell of work, but it is a verb meaning change. 'in' puts I and MET inside it.",
+     "definitionFit": "Pilots read this cockpit dial to learn their height."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shift"
+    }
    }
   },
   {
@@ -281,6 +992,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOTTINGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "finding the sum",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "work",
+       "at": 11,
+       "note": "to work something is to shape or manipulate it, so the letters are reshaped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Putting to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone raises the money needed to give a person a job.",
+     "walkthrough": "'work' rearranges PUTTING TO. 'Putting to work' reads as one phrase, but its last word is the signal.",
+     "definitionFit": "An informal British phrase for adding numbers together to get the total."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -294,6 +1040,47 @@
    "clue": {
     "text": "Sailor to take meal on ship, producing delay",
     "enumeration": "9"
+   },
+   "solution": "TARDINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "delay",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "TAR",
+       "note": "tar is an old nickname for a sailor"
+      },
+      {
+       "words": "take meal",
+       "at": 10,
+       "gives": "DINE",
+       "note": "to take a meal is to dine"
+      },
+      {
+       "words": "ship",
+       "at": 23,
+       "gives": "SS",
+       "note": "SS stands for steamship, as in SS Great Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman eats aboard and holds up the departure.",
+     "definitionFit": "Both can mean lateness, a failure to act or arrive on time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "producing"
+    }
    }
   },
   {
@@ -305,8 +1092,54 @@
    },
    "length": 9,
    "clue": {
-    "text": "A winter month, so gent pre-prepared to clear the passage",
+    "text": "A winter month, so gent prepared to clear the passage",
     "enumeration": "9"
+   },
+   "solution": "DECONGEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clear the passage",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A winter month",
+       "at": 0,
+       "gives": "DEC",
+       "note": "Dec is the short form of December"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "prepared",
+         "at": 24,
+         "note": "prepared means made ready, so the letters are worked into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "so gent",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In cold weather a man gets ready to shovel snow from a path.",
+     "walkthrough": "'prepared' rearranges SO GENT into ONGEST. The passage may be a nasal one.",
+     "definitionFit": "To do this is to unblock something, such as a stuffy nose or a jammed road."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "passage"
+    }
    }
   },
   {
@@ -318,8 +1151,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Take away part of i-made traction engine",
+    "text": "Take away part of ill-made traction engine",
     "enumeration": "7"
+   },
+   "solution": "DETRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 10,
+       "note": "part of means a portion only, so just some of the letters that follow are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ill-made traction engine",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mechanic removes a component from a badly built steam vehicle.",
+     "walkthrough": "'part of' takes a run of letters crossing from 'made' into 'traction'.",
+     "definitionFit": "Both mean to lessen: a flaw can do this from a building's beauty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -333,6 +1201,41 @@
    "clue": {
     "text": "Snappy during the winter season?",
     "enumeration": "5"
+   },
+   "solution": "TERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snappy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 7,
+       "note": "during means in the course of, so look within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "winter season",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gets irritable in the cold months.",
+     "walkthrough": "'during' points to a run of letters crossing the gap between 'winter' and 'season'.",
+     "definitionFit": "A curt reply is brief and to the point, sometimes rudely so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Snappy"
+    }
    }
   },
   {
@@ -344,8 +1247,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "Eastern bird one left forever",
+    "text": "Eastern bird one left for ever",
     "enumeration": "7"
+   },
+   "solution": "ETERNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for ever",
+      "at": 22,
+      "note": "the phrase is adverbial, while the answer is an adjective: something that is for ever has this quality"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eastern",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "words": "bird",
+       "at": 8,
+       "gives": "TERN",
+       "note": "a tern is a seabird with a forked tail"
+      },
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "A",
+       "note": "one can be the article a, as in one or a hundred"
+      },
+      {
+       "words": "left",
+       "at": 17,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody abandoned an exotic bird and never came back.",
+     "definitionFit": "Something that lasts for ever has no end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -359,6 +1308,54 @@
    "clue": {
     "text": "Outstanding part of bridle reflected bone",
     "enumeration": "5"
+   },
+   "solution": "TIBIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bone",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reflected",
+       "at": 27,
+       "note": "reflected means seen as in a mirror, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Outstanding",
+         "at": 0,
+         "gives": "AI",
+         "note": "AI stands for A1, meaning first-class, with the figure one written as I"
+        },
+        {
+         "words": "part of bridle",
+         "at": 12,
+         "gives": "BIT",
+         "note": "the bit is the metal mouthpiece of a horse's bridle"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid piece of a horse's harness gleamed like ivory.",
+     "walkthrough": "'reflected' turns the whole run AIBIT round.",
+     "definitionFit": "It is the shin's larger one, running from knee to ankle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reflected"
+    }
    }
   },
   {
@@ -370,8 +1367,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Act as a burrow kir badger?",
+    "text": "Act as a burrow for badger?",
     "enumeration": "5"
+   },
+   "solution": "BESET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "badger",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Act as",
+       "at": 0,
+       "gives": "BE",
+       "note": "to act as something is to be it"
+      },
+      {
+       "words": "a burrow",
+       "at": 7,
+       "gives": "SET",
+       "note": "a set, also spelt sett, is the burrow of a striped animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is asked to serve as an animal's underground home.",
+     "walkthrough": "'badger' looks like the animal, whose burrow is a set, but the definition is the verb.",
+     "definitionFit": "As verbs, both can mean to harass or trouble someone persistently."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "badger"
+    }
    }
   },
   {
@@ -391,6 +1424,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STILLLIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a very moving piece of art",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a very moving piece of art",
+       "at": 0,
+       "note": "sounds like a work that stirs no emotion, but moving is meant physically: the objects shown stay where they are"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A painting of fruit, flowers or other motionless objects goes by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "moving"
+    }
    }
   },
   {
@@ -404,6 +1465,29 @@
    "clue": {
     "text": "Cheese roll?",
     "enumeration": "5"
+   },
+   "solution": "SWISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheese",
+      "at": 0,
+      "meaning": "a type with holes in it, such as Emmental"
+     },
+     {
+      "text": "roll",
+      "at": 7,
+      "meaning": "a British sponge cake, spread with jam and rolled up, has this word before 'roll'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It names a holey cheese such as Emmental, and the kind of roll that is a jam-filled sponge cake."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "roll"
+    }
    }
   },
   {
@@ -415,8 +1499,60 @@
    },
    "length": 5,
    "clue": {
-    "text": "Drink, mainly to give — pleasure, coming up",
+    "text": "Drink, mainly to give pleasure, coming up",
     "enumeration": "5"
+   },
+   "solution": "LAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 32,
+       "note": "coming up means rising, so in a down clue the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mainly",
+         "at": 7,
+         "note": "mainly means for the most part, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to give pleasure",
+         "at": 14,
+         "gives": "REGALE",
+         "note": "to regale people is to delight or entertain them"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A round is on its way, chiefly for enjoyment.",
+     "walkthrough": "'mainly' trims REGALE to REGAL, and 'coming up' turns that round.",
+     "definitionFit": "It is a pale, fizzy beer, usually served cold."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "coming"
+    }
    }
   },
   {
@@ -430,6 +1566,56 @@
    "clue": {
     "text": "Making ropy descent, Jack's travelling on ship, we hear",
     "enumeration": "9"
+   },
+   "solution": "ABSEILING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making ropy descent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jack",
+       "at": 21,
+       "gives": "AB",
+       "note": "a jack is a sailor, and AB is the abbreviation for able seaman"
+      },
+      {
+       "op": "homophone",
+       "spelt": "SEILING",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 48,
+         "note": "we hear means a word is taken by its sound, not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "travelling on ship",
+         "at": 28,
+         "gives": "SAILING",
+         "note": "travelling on ship is sailing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Jack is reported to be at sea, climbing down shakily.",
+     "walkthrough": "'we hear' applies only to the second part, SAILING, which sounds like SEILING. 'ropy' usually means poor in quality; here it means using a rope.",
+     "definitionFit": "Climbers going down a rock face on a rope are doing this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ropy"
+    }
    }
   },
   {
@@ -443,6 +1629,41 @@
    "clue": {
     "text": "Pick up a new angle",
     "enumeration": "5"
+   },
+   "solution": "GLEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pick up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 10,
+       "note": "new suggests a fresh version, so the letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "angle",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist finds a fresh way into a story.",
+     "walkthrough": "'new' rearranges ANGLE.",
+     "definitionFit": "Both can mean to gather bit by bit, whether leftover corn or scraps of information."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "angle"
+    }
    }
   },
   {
@@ -456,6 +1677,49 @@
    "clue": {
     "text": "Everyone leaves the checked fabric rags",
     "enumeration": "7"
+   },
+   "solution": "TATTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rags",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 9,
+       "note": "leaves means goes away, so some letters depart"
+      }
+     ],
+     "parts": [
+      {
+       "words": "checked fabric",
+       "at": 20,
+       "gives": "TATTERSALL",
+       "note": "tattersall is a cloth with a pattern of coloured checks, often used for country shirts"
+      },
+      {
+       "words": "Everyone",
+       "at": 0,
+       "gives": "ALL",
+       "note": "everyone means all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody wants the old scraps of patterned cloth, so all walk away from them.",
+     "walkthrough": "'leaves' removes ALL from the end of TATTERSALL.",
+     "definitionFit": "Both words describe torn, ragged strips of cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
    }
   },
   {
@@ -469,6 +1733,77 @@
    "clue": {
     "text": "Back girl in short game. It's held over in summer",
     "enumeration": "7"
+   },
+   "solution": "PARASOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's held over in summer",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in places one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 13,
+         "note": "short means not full length, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "game",
+         "at": 19,
+         "gives": "POLO",
+         "note": "polo is a game played on horseback"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Back",
+         "at": 0,
+         "note": "back means in the reverse direction, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 5,
+         "gives": "SARA",
+         "note": "Sara is a girl's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Support a young woman in a brief match that has been postponed until the warm months.",
+     "walkthrough": "'Back' makes ARAS, 'short' trims the game and 'in' joins the two. 'held over' suggests a postponed match, but here it means carried overhead.",
+     "definitionFit": "This sunshade is carried above the head on hot days."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "held"
+    }
    }
   }
  ]
