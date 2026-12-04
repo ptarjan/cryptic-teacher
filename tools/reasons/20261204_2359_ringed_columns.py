@@ -13,7 +13,7 @@ Due: a clues-above Gale row read before the cutoff, refused "no reading parses" 
 from fix_reasons import Reason
 
 TEXT = "clues-above page whose clue lists run on in a column right of the grid (DOWN beside it), read since as the block over and right of the grid"
-REREAD = "2026-12-04T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-04T14:16:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def no_lists(unparsed):
