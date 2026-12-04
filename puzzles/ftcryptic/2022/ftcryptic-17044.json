@@ -302,7 +302,7 @@
       {
        "text": "going north",
        "at": 21,
-       "note": "going north says the hidden letters are read backwards"
+       "note": "north is up on a map, so in a down entry the letters are read from bottom to top"
       }
      ],
      "parts": [
@@ -312,24 +312,22 @@
         {
          "text": "to host",
          "at": 33,
-         "note": "to host means to hold inside, so the answer is contained in these words"
+         "note": "a host has guests inside, so the words have a run of letters inside them"
         }
        ],
        "parts": [
         {
          "words": "Trattoria fed artist",
-         "at": 0,
-         "gives": "RIAFEDART",
-         "note": "the letters run across the end of one word into the next"
+         "at": 0
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A restaurant-fed painter heads north to stage an exhibition.",
-     "walkthrough": "The draft took 'host an expo' as the definition, but 'to host' is the hidden indicator and 'an expo' alone defines the answer; trattoRIA FED ARTist read upwards gives it.",
-     "definitionFit": "An expo is an exhibition, and a trade fair is a commercial exhibition of goods."
+     "surface": "An Italian restaurant gave a meal to a painter travelling north to run an exhibition.",
+     "walkthrough": "'to host' marks RIAFEDART, which crosses three words, and 'going north' sends it up the column.",
+     "definitionFit": "An expo is an exhibition where companies in one industry show their products."
     },
     "features": {
      "answerInScene": false,
@@ -1292,30 +1290,41 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "poor",
        "at": 9,
-       "note": "poor coaching is badly done, so the letters are mixed up"
+       "note": "poor means badly done, so the letters are in bad order and need rearranging"
       }
      ],
      "parts": [
       {
-       "words": "Coaching",
-       "at": 0
-      },
-      {
-       "words": "American",
-       "at": 14,
-       "gives": "A"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to quit",
+         "at": 23,
+         "note": "to quit is to leave, so something goes out of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Coaching",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "gives": "A"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Bad coaching drives an American away from carb-heavy meals.",
-     "walkthrough": "'poor' scrambles COACHING once A has been taken out ('to quit').",
-     "definitionFit": "Gnocchi are small Italian dumplings made from potato and flour."
+     "surface": "Bad training makes someone from the US give up stodgy meals.",
+     "walkthrough": "'to quit' takes an A out to leave COCHING, and 'poor' rearranges that.",
+     "definitionFit": "They are small Italian dumplings made from potato or semolina."
     },
     "features": {
      "answerInScene": false,
