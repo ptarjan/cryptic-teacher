@@ -13,7 +13,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page whose clue rows bridged two printed rows (a count of the clue above inside the clue), read with the rows split since"
-REREAD = "2026-12-04T23:59:00+00:00"  # read before the held file could take the reread's clean clues
+REREAD = "2026-12-04T19:30:00+00:00"  # read before the held file could take the reread's clean clues
 EDITIONS = Path(__file__).resolve().parent.parent / "data" / "bridged_rows_editions.json"
 
 
