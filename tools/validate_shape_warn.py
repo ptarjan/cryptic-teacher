@@ -12,7 +12,7 @@ import annotation
 import definitions
 
 from validate_base import letters, words_of, spelled_by_pieces
-from validate_link import link_vocabulary
+from validate_link import link_vocabulary, redo_vocabulary
 from validate_shape_base import _walk, _clue_words, CONNECTIVE_WORDS, _accounted_words
 from validate_shape_ops import (
     CHARADE_IN_CHARADE, NO_INDICATOR, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
@@ -104,7 +104,7 @@ def forgiven_dropped_words(old, new, clue):
     for d in old.get("definitions") or []:
         for i in d.get("indicators") or []:
             hard |= _clue_words(i.get("text") if isinstance(i, dict) else i)
-    return lost & (CONNECTIVE_WORDS | (_accounted_words(old) - hard)) & link_vocabulary()
+    return lost & (CONNECTIVE_WORDS | (_accounted_words(old) - hard)) & redo_vocabulary()
 
 
 def split_kept_words(words, new, clue):

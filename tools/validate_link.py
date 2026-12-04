@@ -53,9 +53,29 @@ def joints():
     return json.loads(JOINTS_FILE.read_text())
 
 
-def link_vocabulary():
-    """Every word that may stand for an equals sign: the core plus measured use."""
+GRANDFATHERED_FILE = Path(__file__).resolve().parent / "data" / "link_vocab_grandfathered.json"
+
+
+@functools.cache
+def grandfathered():
+    """The 12-03 file's link words (tools/data/link_vocab_grandfathered.json), measured by use count and wider
+    than the share rule keeps. The link-slot checks still read them: dropping them would flag an estimated
+    30,000 stored clues at once, and of 40 such hits read (600-puzzle sample) 24 were fair joinery. The redo
+    gate does not read them."""
+    return json.loads(GRANDFATHERED_FILE.read_text())
+
+
+def redo_vocabulary():
+    """The words a redo may drop as link words (validate_shape_warn.forgiven_dropped_words): the core plus the
+    words measured by share (tools/build_clue_joints.py LINK_MIN_SHARE). It flags no stored clue, so it takes
+    the strict cut and not the grandfathered words."""
     return CORE_LINKS | set(joints()["linkWords"])
+
+
+def link_vocabulary():
+    """Every word that may stand for an equals sign in a stored clue: the redo vocabulary plus the
+    grandfathered words."""
+    return redo_vocabulary() | set(grandfathered()["linkWords"])
 
 
 def check_link_words_are_equivalences(tag, ann, errors):
