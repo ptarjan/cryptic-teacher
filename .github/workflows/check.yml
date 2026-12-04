@@ -107,6 +107,7 @@ jobs:
             git fetch --no-tags --depth=1 --filter=blob:none origin "$BEFORE"
           fi
           echo "diff base: $BEFORE"
+          echo "before=$BEFORE" >> "$GITHUB_OUTPUT"
           python3 tools/ci_scope.py decide "$BEFORE" | tee "$RUNNER_TEMP/verdict.txt"
           # Exit 3: more puzzles than the fast path checks (the verdict above is `full`
           # then). No per-file checks run; tests.yml has the whole suite.
@@ -139,11 +140,19 @@ jobs:
             # Non-cone patterns: each folder (its .blog sidecar comes with it).
             sed 's|/[^/]*$|/|; s|^|/|' "$RUNNER_TEMP/changed.txt" | sort -u | xargs git sparse-checkout add
           fi
+      # A big file many jobs rewrite is the costliest thing in the repository (the two
+      # source ledgers were ~18 MB a day): a file outside puzzles/ over 512 KB is split
+      # or named, with a reason, in tools/data/large_file_allowlist.json. Only the files
+      # this push changed, in this job: a job of its own took a runner on every burn push.
+      # The nightly weighs the whole tree. Has the network: git fetches a blob to size it.
+      - name: No big file outside puzzles/ unless allowlisted
+        shell: bash
+        run: python3 tools/check_file_sizes.py --range "${{ steps.base.outputs.before }}" HEAD
       - name: Puzzle schema
         run: |
           [ -s "$RUNNER_TEMP/changed.txt" ] || { echo "no puzzle changed"; exit 0; }
           xargs python3 tools/puzzle_schema.py < "$RUNNER_TEMP/changed.txt"
-      # The one step with the network: a row-cache miss reads the blob, and git
+      # Has the network: a row-cache miss reads the blob, and git
       # fetches it on demand.
       - name: Puzzle integrity
         shell: bash
@@ -179,28 +188,6 @@ jobs:
         shell: bash
         run: |
           grep -q '^full' "$RUNNER_TEMP/verdict.txt" && echo "::notice::$(cat "$RUNNER_TEMP/verdict.txt"): the full suite is tests.yml's" || echo "data-only push"
-
-  # A big file many jobs rewrite is the costliest thing in the repository (the two
-  # source ledgers were ~18 MB a day): every tracked file outside puzzles/ over 512 KB
-  # is split or named, with a reason, in tools/data/large_file_allowlist.json. The
-  # sparse tree holds all but puzzles/, so the sizes come from one batched fetch.
-  sizes:
-    name: file sizes
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          filter: blob:none
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/puzzles/
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - name: No big file outside puzzles/ unless allowlisted
-        run: python3 tools/check_file_sizes.py
 
   # Its own job so that actions: write goes to these steps and not to the checks.
   dispatch:

@@ -250,3 +250,5 @@ jobs:
       # `checks` unit's copy moved here, and tests.yml's fast path (puzzle-only
       # pushes) checks only the changed files.
       - run: python3 tools/puzzle_integrity.py --quiet
+      # The whole tree, and the allowlist's stale entries; check.yml weighs only a push's files.
+      - run: python3 tools/check_file_sizes.py
