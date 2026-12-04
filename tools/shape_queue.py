@@ -415,6 +415,15 @@ def hidden(puzzle):
     got = listed(puzzle)
     if not got:
         return got
+    return verdict(puzzle, got)
+
+
+def verdict(puzzle, got):
+    """hidden()'s answer for a puzzle with listed clues `got`: which of them are still flagged.
+    The detectors it runs are no part of an index row's code key (row_cache.VERDICTS): a row
+    of a puzzle with listed clues carries verdict_code() in its deps instead, so an edit to a
+    rule re-makes the rows of the puzzles the queue lists and no other. hidden() never calls
+    this for a puzzle with none, so those rows cannot depend on it."""
     by_id = {f"{e['number']}-{e['direction']}": e for e in puzzle.get("entries") or []}
     pid = puzzle.get("id")
     return {k: why for k, why in got.items()

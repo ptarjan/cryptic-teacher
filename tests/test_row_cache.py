@@ -260,6 +260,39 @@ for module, fn, kw in [("fetch_puzzle", fetch_puzzle.index_row, {"roots": {"inde
     for when in ("cold", "warm"):
         check(f"{module}.{fn.__name__} rows through the cache, {when}", row_cache.cached_map(module, fn, few, **kw), want)
 
+# The shape detectors (about 400 definitions: shape_queue.verdict and what it runs) are not in an index
+# row's code key: only a puzzle the repair queue lists can have a verdict, and its row carries their
+# key in its deps. So a rule edit moves the verdict's key and the listed rows' deps, never the row key.
+import shape_queue
+sq_text = Path("tools/shape_queue.py").read_text(encoding="utf-8")
+sig = "def exempt_reason(pid, reason, puzzle=None):"
+check("shape_queue.exempt_reason is where this test edits it", sq_text.count(sig), 1)
+edited = {"shape_queue": sq_text.replace(sig, "def exempt_reason(pid, reason, puzzle=None, unused=None):")}
+idx_roots = IDX[1]
+opaque = row_cache.opaque_for(*IDX)
+check("an edit to a shape rule leaves the index row's code key",
+      code_reach.key("fetch_puzzle", idx_roots, edited, opaque=opaque), code_reach.key("fetch_puzzle", idx_roots, opaque=opaque))
+check("it moves the verdict's key",
+      code_reach.key("shape_queue", {"verdict"}, edited) != code_reach.key("shape_queue", {"verdict"}), True)
+check("(and would have moved the row key before: the edit is reached through the verdict)",
+      code_reach.key("fetch_puzzle", idx_roots, edited) != code_reach.key("fetch_puzzle", idx_roots), True)
+check("an edit to the index row's own code still moves its key",
+      code_reach.key("fetch_puzzle", idx_roots, {"fetch_puzzle": Path("tools/fetch_puzzle.py").read_text(encoding="utf-8").replace(
+          'def view_hash(view):', 'def view_hash(view, unused=None):')}, opaque=opaque)
+      != code_reach.key("fetch_puzzle", idx_roots, opaque=opaque), True)
+check("the verdict's data files are keyed through verdict_code, not the row key",
+      {p.name for p in row_cache.keyed_inputs("shape_queue", {"verdict"})[0]} - {p.name for p in row_cache.keyed_inputs(*IDX)[0]} != set(), True)
+real_listed = shape_queue.listed_ids
+try:
+    shape_queue.listed_ids = lambda _pid: ()
+    check("a puzzle the queue does not list carries no verdict code in its deps",
+          fetch_puzzle.index_row_deps(few[0], {"id": few[0].stem})[-1], None)
+    shape_queue.listed_ids = lambda _pid: (("1a", "reason"),)
+    check("a listed puzzle carries it",
+          fetch_puzzle.index_row_deps(few[0], {"id": few[0].stem})[-1], row_cache.verdict_code())
+finally:
+    shape_queue.listed_ids = real_listed
+
 # difficulty.checked(), the rows tools/difficulty_check.py and
 # tools/snitch_report.py read, rates a file as score() and raw() rate it,
 # cold and warm, and carries the fields those reports read off the file.

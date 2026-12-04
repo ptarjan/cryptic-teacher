@@ -3319,10 +3319,16 @@ def index_row_deps(path, row):
     written again. The shim's hash comes off tools/shim_record.py, which
     reads only the shims whose stat moved. And the puzzle's rows of the repair queue
     (shape_queue.hidden reads them): a folder of shards is no keyed data file, so a
-    queue change re-makes only the rows of the puzzles it touched."""
+    queue change re-makes only the rows of the puzzles it touched.
+
+    For a puzzle the queue lists, also the key of the code and data that decide whether
+    a listed clue is still flagged (row_cache.verdict_code): that code is not in the row's
+    code key (row_cache.VERDICTS), so a rule edit re-makes these rows and no others."""
+    import row_cache
     import shape_queue
+    listed = shape_queue.listed_ids(row["id"])
     return (sidecar_blob(path), row["id"] in puzzle_tags.blogged_ninas(), shim_record.md5(shim_path(path)),
-            shape_queue.listed_ids(row["id"]))
+            listed, row_cache.verdict_code() if listed else None)
 
 
 #: A map over more puzzle files than this lists the sidecars' blob ids off
@@ -3500,7 +3506,7 @@ def reindex(unless_cold=False):
     """Rebuild puzzles/index.json and puzzles/idx/ from the puzzle files on disk.
     `unless_cold`: exit COLD_EXIT, making nothing, when more than
     FULL_SCAN_MISSES index rows are missing (tests.yml's `pages` jobs then
-    make the rows between them, tools/row_share.py).
+    make the rows between them).
 
     Both are generated and untracked, so this is the one entry point: every
     local tool rebuilds through it before reading the index, rather than each
@@ -3690,12 +3696,19 @@ def index_build():
     """{"commit": the checkout's HEAD, "rows": the row cache's code key for
     index_row}: what reindex_from_deploy() needs to tell whether this index is
     the one another checkout would build."""
-    import row_cache
     try:
         head = _git("rev-parse", "HEAD").strip()
     except (OSError, subprocess.CalledProcessError):
         head = None
-    return {"commit": head, "rows": row_cache.code_for("fetch_puzzle", "index_row", {"index_row_deps"})}
+    return {"commit": head, "rows": _rows_code()}
+
+
+def _rows_code():
+    """What a row of the index is made by: the row cache's key for index_row, and the code
+    of the shape verdict that key leaves to each listed puzzle's deps (row_cache.VERDICTS). A
+    deployed index is taken whole, so it must be the same on both."""
+    import row_cache
+    return row_cache.code_for("fetch_puzzle", "index_row", {"index_row_deps"}) + "+" + row_cache.verdict_code()
 
 
 def _git(*args):
@@ -3735,11 +3748,10 @@ def _deployed_usable(index):
                       cwd=puzzle_paths.PUZZLE_DIR.parent).returncode:
         print(f"deployed index: {' / '.join(INDEX_SHAPE_FILES)} moved since {commit[:11]}")
         return None
-    import row_cache
     # The repair queue drains every few minutes, so the deploy is nearly always
     # behind on it. It is no part of the key: a row's deps carry the puzzle's own
     # queue rows (index_row_deps), and _queue_moved_ids() names the rows to re-make.
-    if build["rows"] != row_cache.code_for("fetch_puzzle", "index_row", {"index_row_deps"}):
+    if build["rows"] != _rows_code():
         print(f"deployed index: index_row's code or data moved since {commit[:11]}")
         return None
     return commit

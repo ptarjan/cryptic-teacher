@@ -90,35 +90,6 @@ def _open():
     return conn
 
 
-#: Set to a path, every row a map makes is also written to a store there: what
-#: one CI job made, for the jobs beside and after it to take (tools/row_share.py).
-MADE_ENV = "CT_ROWS_MADE"
-
-
-def _keep_made(made):
-    """Write `made` (rows of the store) to the MADE_ENV store as well."""
-    conn = sqlite3.connect(os.environ[MADE_ENV], timeout=600)
-    try:
-        with conn:
-            conn.execute(ROWS_TABLE)
-            conn.executemany("INSERT OR REPLACE INTO rows VALUES(?,?,?,?)", made)
-    finally:
-        conn.close()
-
-
-def take(path):
-    """Put the rows of the store at `path` (a MADE_ENV one) in this checkout's
-    store; how many. A row is found only under the code, file and content it
-    was made from, so a store from other code costs its space and nothing else."""
-    conn = _open()
-    try:
-        conn.execute("ATTACH ? AS made", (str(path),))
-        with conn:
-            return conn.execute("INSERT OR REPLACE INTO main.rows SELECT * FROM made.rows").rowcount
-    finally:
-        conn.close()
-
-
 PRUNE_BATCH = 2000
 
 
@@ -259,14 +230,44 @@ def data_files(name, roots):
 DERIVED = {"build_abbreviations.table": lambda: __import__("build_abbreviations").table()}
 
 
+#: Definitions a map's rows reach whose code is left out of the row key, because each row
+#: carries their code key in its deps() instead, and only where they can run: {(module,
+#: function): the definitions}. fetch_puzzle.index_row reaches the shape detectors (about
+#: 400 definitions, the rules that edit most) through shape_queue.hidden, which runs them
+#: only for a puzzle the repair queue lists, a few hundred of ~70k. index_row_deps adds
+#: verdict_code() to the deps of exactly those rows, so a rule edit re-makes their rows and
+#: leaves every other row as it was (a puzzle with no listed clue has no verdict to change).
+#: row_cache.verdict_code is the machinery that finds that key, not what a row is made of.
+VERDICTS = {("fetch_puzzle", "index_row"): ("shape_queue.verdict", "row_cache.verdict_code")}
+
+
+def opaque_for(name, roots):
+    """The `opaque` definitions of a map over `roots` in module `name`: the transport
+    modules and the VERDICTS its rows carry in their deps."""
+    return (*code_reach.TRANSPORT,
+            *(v for (module, fn), vs in sorted(VERDICTS.items()) if module == name and fn in roots for v in vs))
+
+
+def verdict_code():
+    """The code key of what shape_queue.verdict runs: its code and the data files it reads."""
+    if _verdict_code[0] is None:
+        _verdict_code[0] = code_for("shape_queue", "verdict")
+    return _verdict_code[0]
+
+
+#: verdict_code()'s answer for this process (the code does not move under a run).
+_verdict_code = [None]
+
+
 def reach_past_derived(name, roots):
     """(what `roots` reach short of any DERIVED definition, the DERIVED
     definitions they reach)."""
-    full = code_reach.reach(name, set(roots))
+    opaque = opaque_for(name, roots)
+    full = code_reach.reach(name, set(roots), opaque=opaque)
     derived = sorted(d for d in DERIVED if tuple(d.split(".", 1)) in full)
     if not derived:
         return full, []
-    return code_reach.reach(name, set(roots), opaque=(*code_reach.TRANSPORT, *derived)), derived
+    return code_reach.reach(name, set(roots), opaque=(*opaque, *derived)), derived
 
 
 def keyed_inputs(name, roots):
@@ -339,7 +340,7 @@ def code_for(name, fn_name, roots=(), salt="", as_bytes=None):
     checkouts with the same answer make the same row from the same file, so
     an index another machine built for that answer is the one this machine
     would build (fetch_puzzle.reindex_from_deploy)."""
-    code_key = code_reach.key(name, {fn_name, *roots})
+    code_key = code_reach.key(name, {fn_name, *roots}, opaque=opaque_for(name, {fn_name, *roots}))
     return f"{name}.{fn_name}:{code_key}:{salt}:{_data_salt(name, {fn_name, *roots}, code_key, as_bytes)}"
 
 
@@ -476,9 +477,6 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
 
         keep = [p for p in made if unchanged(p)]
         new = ((keys[p], pickle.dumps(out[p]), pickle.dumps(deps(p, out[p])), today) for p in keep)
-        if os.environ.get(MADE_ENV):
-            new = list(new)
-            _keep_made(new)
         conn.executemany("INSERT OR REPLACE INTO rows VALUES(?,?,?,?)", new)
         if stale_ok:
             conn.executemany("INSERT OR REPLACE INTO rows VALUES(?,?,?,?)", point(keep))
