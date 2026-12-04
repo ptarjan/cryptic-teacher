@@ -6774,6 +6774,13 @@ def build(number, day, grid, how, laid, edition, leaf, series=SERIES, name=None,
         entries.append(e)
         by_id[entry_id(e)] = e
     seps, groups = {}, {}
+    # LINK_BY_COUNT: a clue laid with a count longer than its light and no group (its "13,16down" head not read as a
+    # linked clue) is the head of the "See N" lights that count cuts into: the link is made here, before the
+    # separators below drop a count that does not fit its own light (tools/link_see_pointers.py).
+    import link_see_pointers
+    laid = dict(laid)
+    for lead, order in link_see_pointers.counted_groups(laid, {i: e["length"] for i, e in by_id.items() if i in laid}).items():
+        laid[lead] = (laid[lead][0], laid[lead][1], order)
     # The counts the grid gave (ocr_clues.GridCount): no reader's survived.
     from_grid = {lid for lid, (_, enum, _) in laid.items() if isinstance(enum, ocr_clues.GridCount)}
     for lid, (text, enum, group) in list(laid.items()):

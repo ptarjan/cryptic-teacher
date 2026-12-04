@@ -648,6 +648,12 @@ def main():
                                    **({"builds": "entered"} if definitions.wordplay_builds_entry(puzzle, entry_id(entry)) else {})}
     for cid, item in groups.off_grid(puzzle):
         item["solution"] = normalise(fill[cid])
+    # A "See N" light whose answer joins its leader's into a phrase the corpus holds is linked to it
+    # (tools/link_see_pointers.py): a filing that lost the link is mended as soon as the answers say so.
+    import link_see_pointers
+    for plan in link_see_pointers.proposals(puzzle):
+        link_see_pointers.apply(puzzle, [plan])
+        print(f"linked {' + '.join(plan['group'])} ({plan['enumeration']}) on the answers: {plan['kind']}")
     detail = {
         "model": args.model,
         **({"effort": args.effort} if args.effort else {}),

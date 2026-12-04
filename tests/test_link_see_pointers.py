@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+# A pure "See N" light is linked to the clue that leads its answer only when the data proves it
+# (tools/link_see_pointers.py): a count that cuts into the lights, a phrase the corpus holds, or
+# a split word. Near misses stay unlinked.
+#
+#     python3 tests/test_link_see_pointers.py
+import _path  # puts tools/ on sys.path
+import os
+import sys
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import link_see_pointers as L
+
+fails = 0
+def check(name, ok):
+    global fails
+    print(("  ok: " if ok else "  FAIL: ") + name)
+    fails += not ok
+
+
+def light(number, direction, length, text, solution=None, enumeration=None, **more):
+    clue = {"text": text}
+    if enumeration:
+        clue["enumeration"] = enumeration
+    return {"number": number, "direction": direction, "length": length, "clue": clue,
+            **({"solution": solution} if solution else {}), **more}
+
+
+BREAKS = {"GULLIVERSTRAVELS": "9,7", "CAMPBELL": "4,4"}
+MIXED = frozenset()
+WORDS = frozenset({"SHOPLIFTING", "CAMPBELL", "CAMP", "BELL", "SHOP", "LIFT", "ING", "TRAVELS"})
+
+
+def plans(entries, breaks=BREAKS, words=WORDS):
+    return L.proposals({"id": "x-1", "entries": entries}, breaks=breaks, mixed=MIXED, lexicon=words)
+
+
+# The phrase the corpus holds: cryptic-21115 GULLIVERS + TRAVELS, the leader printing no count.
+got = plans([light(13, "across", 9, "Novel form of satire", "GULLIVERS", annotationWithheld={"why": "x", "clue": "y"}),
+             light(16, "down", 7, "See 13", "TRAVELS", annotationWithheld={"why": "x", "clue": "y"})])
+check("a phrase the corpus holds links the pair", [(p["group"], p["enumeration"], p["kind"]) for p in got]
+      == [(["13-across", "16-down"], "9,7", "phrase")])
+
+# Writing it: group and whole count on the leader, withheld records gone, nothing on the continuation.
+puzzle = {"id": "x-1", "entries": [light(13, "across", 9, "Novel form of satire", "GULLIVERS", annotationWithheld={"why": "x"}),
+                                    light(16, "down", 7, "See 13", "TRAVELS", annotationWithheld={"why": "x"})]}
+L.apply(puzzle, L.proposals(puzzle, breaks=BREAKS, mixed=MIXED, lexicon=WORDS))
+lead, tail = puzzle["entries"]
+check("the leader holds the group and the whole count",
+      lead["group"] == ["13-across", "16-down"] and lead["clue"]["enumeration"] == "9,7")
+check("the continuation holds neither", "group" not in tail and "enumeration" not in tail["clue"])
+check("the withheld records go", "annotationWithheld" not in lead and "annotationWithheld" not in tail)
+check("a leader with no hint is not queued", not any(p["queue"] for p in got))
+
+# A count that cuts: ftcryptic-5762's "(2, 3, 7, 2, 3, 3.)" left in the words over 5 + 15 cells.
+got = plans([light(7, "down", 5, ". not to mention their friend (2, 3, 7, 2, 3, 3.)"), light(3, "down", 15, "See 7")])
+check("a count that cuts into the lights links them", [(p["group"], p["enumeration"], p["kind"]) for p in got]
+      == [(["7-down", "3-down"], "2,3,7,2,3,3", "count")])
+puzzle = {"entries": [light(7, "down", 5, ". not to mention their friend (2, 3, 7, 2, 3, 3.)"), light(3, "down", 15, "See 7")]}
+L.apply(puzzle, L.proposals(puzzle, breaks={}, mixed=MIXED, lexicon=frozenset()))
+check("the count left in the words becomes the enumeration",
+      puzzle["entries"][0]["clue"] == {"text": ". not to mention their friend", "enumeration": "2,3,7,2,3,3",
+                                       "separators": puzzle["entries"][0]["clue"].get("separators")})
+check("a count with the right total that cuts no light boundary links nothing",
+      not plans([light(7, "down", 5, "Clue (4,6)"), light(3, "down", 5, "See 7")], {}, frozenset()))
+
+# A split word: SHOPLIF + TING is one lexicon word, and neither piece is.
+got = plans([light(18, "down", 7, "Strong man's larceny ?", "SHOPLIF"), light(24, "down", 4, "See 18", "TING")])
+check("a word cut across two lights links them", [(p["kind"], p["enumeration"]) for p in got] == [("word", "11")])
+
+# Near misses.
+check("two whole words that happen to join are not proof", not plans(
+    [light(26, "across", 4, "Soldiers' home", "CAMP"), light(27, "down", 4, "See 26", "BELL")], {}, WORDS))
+check("a leader whose clue names the pointer's number is a cross-reference, left alone", not plans(
+    [light(13, "across", 9, "Not a 27, 13 almanack", "GULLIVERS"), light(27, "across", 7, "See 13", "TRAVELS")]))
+check("a leader that counts its own light and has no answer to join proves nothing", not plans(
+    [light(13, "across", 9, "Novel (9)"), light(16, "down", 7, "See 13")]))
+check("a phrase the corpus does not hold links nothing", not plans(
+    [light(13, "across", 9, "Novel", "GULLIVERS"), light(16, "down", 7, "See 13", "TRAVELLED")]))
+check("a pointer naming two lights is not read", not plans(
+    [light(13, "across", 9, "Novel", "GULLIVERS"), light(16, "down", 7, "See 13, 14", "TRAVELS")]))
+check("a leader already in a group is left alone", not plans(
+    [light(13, "across", 9, "Novel", "GULLIVERS", group=["13-across", "5-down"]), light(16, "down", 7, "See 13", "TRAVELS")]))
+
+# Two lights carry the number: the answers say which leads.
+got = plans([light(13, "across", 9, "Novel", "GULLIVERS"), light(13, "down", 5, "Fruit", "LEMON"), light(16, "down", 7, "See 13", "TRAVELS")])
+check("of two lights numbered 13 the one the answers prove leads", [p["group"] for p in got] == [["13-across", "16-down"]])
+
+# The filer's count-only route (no answers yet).
+laid = {"13-across": ("Novel", "9,7", None), "16-down": ("See 13", None, None), "1-across": ("Plain (5)", "5", None)}
+check("a filer's laid clues: a long count over a pointer is a group",
+      L.counted_groups(laid, {"13-across": 9, "16-down": 7, "1-across": 5}) == {"13-across": ["13-across", "16-down"]})
+laid = {"13-across": ("Novel", "9", None), "16-down": ("See 13", None, None)}
+check("a filer's laid clues: a count of the light alone links nothing",
+      L.counted_groups(laid, {"13-across": 9, "16-down": 7}) == {})
+
+sys.exit(1 if fails else 0)

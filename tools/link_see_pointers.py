@@ -123,10 +123,10 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
     `allow` lists pointer ids ("times-5061/26-across") whose leader's clue names them yet which
     are one answer: they are proposed on the same evidence."""
     import fetch_puzzle
-    import wordplay
     if breaks is None:
         breaks, mixed = fetch_puzzle.answer_breaks()
     if lexicon is None:
+        import wordplay
         lexicon = wordplay._lexicon_words()
     mixed = mixed or frozenset()
     entries = puzzle.get("entries") or []
@@ -167,6 +167,23 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
         out.append({"leader": lid, "group": [lid, *perm], "enumeration": enum, "kind": kind,
                     "queue": bool(lead.get("annotation"))})
     return out
+
+
+def counted_groups(laid, lengths):
+    """{leader id: its group} for the answers a filer's clues prove by count alone (no solutions yet).
+
+    `laid` is {light id: (text, enumeration, group)} as a reader laid the print, `lengths` {light id:
+    cells}. A leader laid with no group whose count is longer than its light and exactly the cells of
+    itself and the "See N" lights that cut it (the print's "13,16down" head not read as a linked clue):
+    the group it is. Only the count proves it here, since a filer holds no answers."""
+    entries = []
+    for lid, (text, enum, group) in laid.items():
+        number, direction = lid.split("-")
+        entries.append({"number": int(number), "direction": direction, "length": lengths[lid],
+                        "clue": {"text": text or "", "enumeration": str(enum) if enum else None},
+                        **({"group": list(group)} if group else {})})
+    plans = proposals({"entries": entries}, breaks={}, mixed=frozenset(), lexicon=frozenset())
+    return {p["leader"]: p["group"] for p in plans if p["kind"] == "count"}
 
 
 def apply(puzzle, plans):
