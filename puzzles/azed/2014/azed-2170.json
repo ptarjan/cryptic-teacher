@@ -1312,34 +1312,49 @@
      "parts": [
       {
        "words": "A",
-       "note": "taken as written"
+       "at": 0
       },
       {
        "op": "deletion",
        "indicators": [
         {
          "text": "identically cut",
-         "note": "both words are trimmed the same way, each losing its last letter"
+         "at": 25,
+         "note": "cut means trimmed, and identically says the same trim is made more than once"
         }
        ],
        "parts": [
         {
-         "words": "lady",
-         "gives": "DAME",
-         "note": "a dame is a lady"
+         "op": "charade",
+         "indicators": [
+          {
+           "text": "with",
+           "at": 7,
+           "note": "with means accompanied by, so another piece is placed alongside"
+          },
+          {
+           "text": "on",
+           "at": 21,
+           "note": "on means attached, so one piece is fixed to the next"
+          }
+         ],
+         "parts": [
+          {
+           "words": "lady",
+           "at": 2,
+           "gives": "DAME",
+           "note": "a dame is a titled lady"
+          },
+          {
+           "words": "diamonds",
+           "at": 12,
+           "gives": "ICE",
+           "note": "ice is slang for diamonds"
+          }
+         ]
         },
         {
          "gives": "E"
-        }
-       ]
-      },
-      {
-       "op": "deletion",
-       "parts": [
-        {
-         "words": "diamonds",
-         "gives": "ICE",
-         "note": "ice is slang for diamonds"
         },
         {
          "gives": "E"
@@ -1349,15 +1364,13 @@
      ]
     },
     "explanation": {
-     "surface": "A woman wearing her diamonds, matched cut for cut, and nothing else.",
-     "walkthrough": "'Cut' hints at cut gems, but it means both words are shortened by one letter.",
-     "definitionFit": "Adamic means like Adam before the Fall, naked; starkers is British slang for naked."
+     "surface": "A woman wears nothing but matching jewels.",
+     "walkthrough": "'with' and 'on' join the two pieces, and 'identically cut' takes the final E off each.",
+     "definitionFit": "Like the first man in Eden before the fig leaf, so naked; 'starkers' is British slang for that."
     },
     "features": {
-     "answerInScene": false,
-     "aptDefinition": true,
-     "joke": "pun",
-     "misdirectedWord": "cut"
+     "answerInScene": true,
+     "aptDefinition": true
     }
    }
   },

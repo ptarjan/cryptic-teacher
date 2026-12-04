@@ -918,31 +918,44 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "sadly",
        "at": 11,
-       "note": "sadly here means badly, so the letters of the schoolmate are jumbled"
+       "note": "sadly means in a sorry state, so the letters are put in a new order"
       }
      ],
      "parts": [
       {
-       "words": "Schoolmate",
-       "at": 0,
-       "note": "taken as written: its letters are the pool"
-      },
-      {
-       "words": "sham",
-       "at": 36,
-       "note": "taken as written: these letters are removed from the pool"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "abandoning",
+         "at": 17,
+         "note": "abandoning means leaving behind, so some letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Schoolmate",
+         "at": 0,
+         "note": "taken as written, as the starting letters"
+        },
+        {
+         "words": "scruffy sham",
+         "at": 28,
+         "gives": "SHMA",
+         "note": "'scruffy' means untidy, so the letters of 'sham' are out of order"
+        }
+       ]
       }
      ]
     },
     "explanation": {
      "surface": "A school friend is upset at giving up a shabby imitation fur.",
-     "walkthrough": "Composite anagram: SCHOOLMATE holds the letters of SHAM plus the answer; 'abandoning' removes SHAM and 'scruffy' also signals that the remaining letters are mixed.",
-     "definitionFit": "The ocelot is a spotted wild cat of the Americas whose pelt was prized as a fur."
+     "walkthrough": "'abandoning' takes S, H, M and A out of 'Schoolmate', leaving COOLTE, and 'sadly' rearranges those.",
+     "definitionFit": "The spotted coat of this American wild cat was once prized by furriers."
     },
     "features": {
      "answerInScene": true,
