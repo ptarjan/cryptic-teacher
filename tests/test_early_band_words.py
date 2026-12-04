@@ -1,6 +1,7 @@
 """early_band_words (a title band read in the likeliest heading lines' order, stopping at the cited heading) and cited_printed_number.
 A plain script; the OCR engine is a stand-in whose lines are known, so only the order, the stop and the whole read are checked."""
 import datetime
+import json
 import os
 import sys
 import tempfile
@@ -91,6 +92,15 @@ asked.clear()
 words, whole = fa.early_band_words(img, "ch", state, lambda ws: False)
 assert whole and sorted(asked) == [0, 1, 2, 3, 4, 5] and len(words) == len(LINES), (asked, words)
 assert [w[4] for w in words] == [l[4] for l in LINES], "the whole read gives every line, in the page's order"
+
+# PageRead: the lines in a window first, the rest at finish(), kept as the whole read's cache: the whole read's own words.
+cache = Path(tempfile.mkdtemp()) / "page.json"
+part = fa.PageRead(img, (0, 0, 310, 190), "ch", cache, type("S", (), {})())
+part.read_inside([(0, 0, 310, 36)])
+assert [w[4] for w in part.words()] == ["clue one"], part.words()
+part.finish()
+kept = json.loads(cache.read_text())
+assert kept["box"] == [0, 0, 310, 190] and [w[4] for w in kept["words"]] == [l[4] for l in LINES], kept
 
 # cited_printed_number: the citation only confirms; a number the neighbours pin that the citation is not is none.
 fa.cited_paper = lambda p: True

@@ -9775,6 +9775,7 @@ def grid_first_scan(d):
     with ocr_remote.local_slot():
         _GRID_FIRST.paper = paper_of(d)
         _GRID_FIRST.cited = cited_printed_number(d)
+        _GRID_FIRST.resume = []
         try:
             found = _scan(d)
         finally:
@@ -9788,7 +9789,13 @@ def grid_first_scan(d):
         # reads holding the title ("THE TIMES CROSSWORD PUZZLE NO. 7,875" at y 3,952 of 1955-07-20, its
         # windows at 118-718, 1,550-1,850 and 4,851-4,944), 56 of them puzzles filed before (GF_TITLE).
         if not any(not p.get("fromSolutions") for p in found["puzzles"]):
+            # The whole read of the page is the windowed one finished: the lines it left are recognised and kept as the whole read's own
+            # (the same detector boxes, each line padded as in the whole read), not the page detected and read again.
+            for part in _GRID_FIRST.resume:
+                part.finish()
+            _GRID_FIRST.resume = []
             return _scan(d)
+        _GRID_FIRST.resume = []
     # Two grids' bands (a patch of ink round the real grid) can read one title:
     # the title is one, its box twice a pixel apart.
     kept = []
@@ -9926,6 +9933,17 @@ def grid_first_words(img, band, which, cache_path):
         tmp.write_text(json.dumps({"box": list(band), "windows": [list(w) for w in wins], "words": words}))
         os.replace(tmp, path)
         return words
+    if f"_page.{reader_key(which)}." in cache_path.name and getattr(_GRID_FIRST, "resume", None) is not None:
+        part = PageRead(img.crop(band), band, which, cache_path, _GRID_FIRST)
+        part.read_inside([(w[0] - band[0] - GRID_FIRST_PAD, w[1] - band[1] - GRID_FIRST_PAD,
+                           w[2] - band[0] + GRID_FIRST_PAD, w[3] - band[1] + GRID_FIRST_PAD) for w in wins])
+        _GRID_FIRST.resume.append(part)
+        words = part.words()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps({"box": list(band), "windows": [list(w) for w in wins], "words": words}))
+        os.replace(tmp, path)
+        return words
     words = [(x0 + band[0], y0 + band[1], x1 + band[0], y1 + band[1], t)
              for x0, y0, x1, y1, t in ocr_clues.windowed_words(
                  img.crop(band), which, [(w[0] - band[0] - GRID_FIRST_PAD, w[1] - band[1] - GRID_FIRST_PAD,
@@ -9936,6 +9954,96 @@ def grid_first_words(img, band, which, cache_path):
     tmp.write_text(json.dumps({"box": list(band), "windows": [list(w) for w in wins], "words": words}))
     os.replace(tmp, path)
     return words
+
+
+class PageRead:
+    """One reader's windowed read of a page band (ocr_clues.windowed_words, line for line: the detector's boxes, each batch padded to
+    its own widest) kept resumable: read_inside() recognises the lines in the windows as windowed_words does, finish() the rest as
+    the whole read would, and writes it as the whole read's cache (`cache_path`, band_words' own file). So a page read windowed
+    first and whole after is not detected and read again."""
+
+    def __init__(self, img, band, which, cache_path, state):
+        import hashlib
+        import numpy as np
+        self.np, self.band, self.which, self.cache_path = np, band, which, cache_path
+        self.read, self.boxes = {}, None
+        crop = img.convert("RGB")
+        if not crop.width or not crop.height:
+            return
+        crop = crop.resize((crop.width * ocr_clues.UPSCALE, crop.height * ocr_clues.UPSCALE))
+        if ocr_clues.too_thin(crop.width, crop.height, which):
+            return
+        det = ocr_clues.engine("ch")
+        key = hashlib.sha1(crop.tobytes()).hexdigest()
+        seen = getattr(state, "detected", None)
+        if seen is None or seen[0] != key:
+            im = det.load_img(np.asarray(crop))
+            raw_h, raw_w = im.shape[:2]
+            im, ratio_h, ratio_w = det.preprocess(im)
+            op = {"preprocess": {"ratio_h": ratio_h, "ratio_w": ratio_w}}
+            im, op = det.maybe_add_letterbox(im, op)
+            boxes, _ = det.auto_text_det(im)
+            seen = state.detected = (key, im, boxes, None if boxes is None else det._get_origin_points(boxes, op, raw_h, raw_w))
+        _, self.im, self.boxes, self.origin = seen
+        if self.boxes is None:
+            return
+        sizes = []
+        for p in self.boxes:
+            w = int(np.max([np.linalg.norm(p[0] - p[1]), np.linalg.norm(p[2] - p[3])]))
+            h = int(np.max([np.linalg.norm(p[0] - p[3]), np.linalg.norm(p[1] - p[2])]))
+            sizes.append((h, w) if h * 1.0 / w >= 1.5 else (w, h))
+        self.ratios = [w / float(h) for w, h in sizes]
+        self.eng = ocr_clues.engine(which)
+        self.rec = self.eng.text_rec
+        self.order = np.argsort(np.array(self.ratios))
+
+    def recognise(self, wanted):
+        """Recognise the lines of `wanted` (indexes) not yet read, batch by batch as the whole read batches them."""
+        np, rec = self.np, self.rec
+        _, height, width = rec.rec_image_shape[:3]
+        for beg in range(0, len(self.boxes), rec.rec_batch_num):
+            batch = self.order[beg:beg + rec.rec_batch_num]
+            mine = [int(i) for i in batch if int(i) in wanted and int(i) not in self.read]
+            if not mine:
+                continue
+            widest = max([width / height] + [self.ratios[int(i)] for i in batch])
+            crops = self.eng.get_crop_img_list(self.im, [self.boxes[i] for i in mine])
+            norm = np.concatenate([rec.resize_norm_img(c, widest)[np.newaxis, :] for c in crops]).astype(np.float32)
+            preds = rec.session(norm)[0]
+            for i, res in zip(mine, rec.postprocess_op(preds, False, wh_ratio_list=[self.ratios[i] for i in mine], max_wh_ratio=widest)):
+                self.read[i] = res
+
+    def read_inside(self, windows):
+        """Recognise the lines whose detected box meets one of `windows` ((x0, y0, x1, y1) in the band's pixels)."""
+        if self.boxes is None:
+            return
+        up = ocr_clues.UPSCALE
+        self.recognise({i for i, o in enumerate(self.origin)
+                        if any(o[:, 0].min() / up < w[2] and o[:, 0].max() / up > w[0]
+                               and o[:, 1].min() / up < w[3] and o[:, 1].max() / up > w[1] for w in windows)})
+
+    def words(self):
+        """The words read so far, in page coordinates, as band_words gives them."""
+        if self.boxes is None:
+            return []
+        up, out = ocr_clues.UPSCALE, []
+        for i in sorted(self.read):
+            text, score = self.read[i][0], self.read[i][1]
+            if float(score) >= self.eng.text_score:
+                xs, ys = self.origin[i][:, 0].tolist(), self.origin[i][:, 1].tolist()
+                out.append((int(min(xs) / up) + self.band[0], int(min(ys) / up) + self.band[1],
+                            int(max(xs) / up) + self.band[0], int(max(ys) / up) + self.band[1], text))
+        return out
+
+    def finish(self):
+        """Recognise every line left and keep the band's words as band_words' cache of the whole read."""
+        if self.boxes is not None:
+            self.recognise(set(range(len(self.boxes))))
+        words = self.words()
+        self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.cache_path.with_name(f"{self.cache_path.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps({"box": list(self.band), "words": words}))
+        os.replace(tmp, self.cache_path)
 
 
 def cited_printed_number(d):
