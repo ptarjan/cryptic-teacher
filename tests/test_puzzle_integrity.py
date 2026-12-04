@@ -281,7 +281,7 @@ def block_out_cover():
     for name, pid, ahead in (("TLS2", "tls-1620", 2), ("TLSLEAD", "tls-1620", series.cover_date_lead("tls")),
                              ("TLSPAST", "tls-1620", series.cover_date_lead("tls") + 1),
                              ("DAILY1", "cryptic-24104", 1)):
-        p = copy.deepcopy(pi.read_puzzle_file(frozen(pid) if pid == "cryptic-24104" else pi.puzzle_paths.find(pid)))
+        p = copy.deepcopy(pi.read_puzzle_file(frozen(pid)))
         p["date"] = (today + timedelta(days=ahead)).isoformat()
         flags = []
         pi.check_shape(p, today, flags)
@@ -297,7 +297,7 @@ def block_out_await():
     import puzzle_integrity as pi
     import puzzle_paths
 
-    path = puzzle_paths.find("cryptic-24319")
+    path = frozen("cryptic-24319")
     real = pi.read_puzzle_file(path)
     bare = copy.deepcopy(real)
     del bare["preamble"]
@@ -722,7 +722,7 @@ def block_out9():
 
     # cryptic-23115 prints "Big hitting" on 16 and 17 down (THUMPING, WHOPPING):
     # the Guardian's own feed serves each light's clue, so that is the setter's.
-    held = pi.read_puzzle_file(pi.puzzle_paths.find("cryptic-23115"))
+    held = pi.read_puzzle_file(frozen("cryptic-23115"))
     ocr = copy.deepcopy(held)
     ocr["source"]["retrievedFrom"] = "newspaper"
 
@@ -810,7 +810,7 @@ def block_out11():
     import puzzle_integrity as pi
     import puzzle_paths
 
-    real = {n: pi.read_puzzle_file(puzzle_paths.find(f"ftcryptic-{n}")) for n in (8021, 8029, 8034)}
+    real = {n: pi.read_puzzle_file(frozen(f"ftcryptic-{n}")) for n in (8021, 8029, 8034)}
     puzzle_paths.PUZZLE_DIR = Path(os.environ["SCRATCH"]) / "puzzles"
     for p in real.values():
         dest = puzzle_paths.file_for(p)
