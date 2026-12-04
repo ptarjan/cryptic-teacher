@@ -1003,45 +1003,53 @@
      "parts": [
       {
        "words": "in",
-       "at": 8,
-       "gives": "IN"
+       "at": 8
       },
       {
-       "op": "composite",
+       "op": "anagram",
        "indicators": [
         {
          "text": "agitated",
          "at": 11,
-         "note": "agitated stirs up the letters of the liquid mixture"
-        },
-        {
-         "text": "to extract",
-         "at": 41,
-         "note": "to extract signals that the letters of the second word are taken out of the fodder"
+         "note": "something agitated is shaken up, so the letters change their order"
         }
        ],
        "parts": [
         {
-         "words": "solution",
-         "at": 20
-        },
-        {
-         "words": "too",
-         "at": 29
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "to extract",
+           "at": 41,
+           "note": "to extract is to take out, so some letters are removed"
+          }
+         ],
+         "parts": [
+          {
+           "words": "solution",
+           "at": 20
+          },
+          {
+           "words": "too complex",
+           "at": 29,
+           "gives": "OTO",
+           "note": "complex says the letters of too are mixed up, so they come out as O, T, O"
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A hormone dissolved in a shaken liquid is too tricky to recover.",
-     "walkthrough": "'Solution' looks like the liquid the hormone is in; it is the anagram fodder. 'To extract' takes out T, O, O, leaving S, L, U, I, N for 'agitated' to rearrange.",
-     "definitionFit": "The pancreas makes this hormone, which regulates blood sugar."
+     "surface": "A chemist cannot separate a body chemical from a shaken liquid because the process is too complicated.",
+     "walkthrough": "Nothing here is too complicated: 'complex' jumbles the letters of 'too', 'to extract' takes them out, and 'agitated' shakes up what is left into SULIN. The little word 'in' is used as it stands.",
+     "definitionFit": "The pancreas releases it to control the level of sugar in the blood."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "solution"
+     "misdirectedWord": "too"
     }
    }
   },
