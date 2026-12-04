@@ -1462,41 +1462,47 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "Nasty",
        "at": 0,
-       "note": "nasty means unpleasant, so the letters of hedonistic are rearranged"
-      },
-      {
-       "text": "ignored",
-       "at": 27,
-       "note": "ignored says the letters of sot are left out of the mix"
+       "note": "nasty suggests something in a bad state, so the letters are put in a new order"
       }
      ],
      "parts": [
       {
-       "words": "hedonistic",
-       "at": 6,
-       "note": "taken as written"
-      },
-      {
-       "words": "sot",
-       "at": 17,
-       "note": "taken as written"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "ignored",
+         "at": 27,
+         "note": "what is ignored is left out, so some letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hedonistic",
+         "at": 6
+        },
+        {
+         "words": "sot sadly",
+         "at": 17,
+         "gives": "OST",
+         "note": "sadly suggests a sorry state, so the letters of sot come in another order"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A sad old drunk who loves pleasure neglected his duty.",
-     "walkthrough": "The answer is German for 'I serve', the motto of the Prince of Wales.",
-     "definitionFit": "The German motto meaning 'I serve' expresses a pledge of service, carried on the Prince of Wales's badge."
+     "surface": "An unpleasant, pleasure-seeking drunkard failed to honour a pledge of duty.",
+     "walkthrough": "'ignored' drops the letters of SOT, which 'sadly' says may come out in any order, from HEDONISTIC; 'Nasty' then rearranges the remaining HEDNIIC.",
+     "definitionFit": "It is the German motto of the Prince of Wales, meaning 'I serve'."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "misdirectedWord": "commitment"
+     "aptDefinition": true
     }
    }
   },

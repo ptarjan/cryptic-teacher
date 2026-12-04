@@ -956,24 +956,48 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
+     "op": "container",
      "indicators": [
       {
-       "text": "version of",
-       "at": 9,
-       "note": "a version is a reworking, so these letters are rearranged"
+       "text": "with separate",
+       "at": 45,
+       "note": "with separate means having another item as well, put in at a place of its own"
       }
      ],
      "parts": [
       {
-       "words": "gene pool",
-       "at": 20
-      },
-      {
-       "words": "one",
-       "at": 41,
-       "gives": "I",
-       "note": "I is the Roman numeral one"
+       "op": "container",
+       "indicators": [
+        {
+         "text": "including",
+         "at": 31,
+         "note": "including means containing, so something goes inside"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "version of",
+           "at": 9,
+           "note": "a version is a different form of something, so the letters are rearranged"
+          }
+         ],
+         "parts": [
+          {
+           "words": "gene pool",
+           "at": 20
+          }
+         ]
+        },
+        {
+         "words": "one",
+         "at": 41,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
       },
       {
        "op": "first",
@@ -981,7 +1005,7 @@
         {
          "text": "source of",
          "at": 59,
-         "note": "the source of a word is its first letter"
+         "note": "the source of something is where it begins, so take the opening letter"
         }
        ],
        "parts": [
@@ -994,14 +1018,14 @@
      ]
     },
     "explanation": {
-     "surface": "A geneticist sorting a variant gene pool, including a distinct origin of inheritance.",
-     "walkthrough": "'version of' rearranges GENEPOOL with I and H (the 'source of' HEREDITY) added in; 'including' and 'with separate' bring those two letters into the mix.",
-     "definitionFit": "To put something in a category, as letters go in compartments, is to classify it."
+     "surface": "A biologist sorts a set of genes, one of which was inherited from elsewhere.",
+     "walkthrough": "'version of' rearranges GENE POOL into PGEONOLE. 'including' puts in I, and 'with separate' puts in H, which 'source of' takes from the start of heredity, at another point.",
+     "definitionFit": "Both mean to assign someone or something to a category, often too rigidly."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "version"
+     "misdirectedWord": "source"
     }
    }
   },
