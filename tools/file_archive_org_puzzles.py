@@ -18228,6 +18228,8 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         v.pop("_deferred", None)
     if best[1] is not verdict:
         best[1]["cropFrom"] = "gutter"
+        if bestalt is not None:
+            best[1]["window"] = bestalt[0]  # WINDOW_KIND: which alt window the page's reading came from (absent: the default's)
     # The readers' own pass notes the window that held the columns (not
     # necessarily the best scored: the layout's may score higher while the
     # readers disagree with the grid), for the VLM pass to try first.
