@@ -111,35 +111,53 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "Changed",
        "at": 0,
-       "note": "changed means altered in form, so these letters are rearranged, and the letters of the second group are taken away from the pool"
+       "note": "changed means altered, so the letters are put into a different order"
       }
      ],
      "parts": [
       {
-       "words": "fresher attitude",
-       "at": 9,
-       "note": "the anagram fodder, fifteen letters"
-      },
-      {
-       "words": "it",
-       "at": 31,
-       "note": "taken as written: 'made it unnecessary' says these letters are not needed"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "made",
+         "at": 26,
+         "note": "made introduces what is done to some of the letters: they are rendered surplus"
+        },
+        {
+         "text": "unnecessary",
+         "at": 34,
+         "note": "what is unnecessary can be thrown away, so some letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fresher attitude",
+         "at": 9,
+         "note": "the letters are taken as written"
+        },
+        {
+         "words": "it",
+         "at": 31,
+         "note": "the letters are taken as written"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A new outlook on housework meant the household no longer needed to employ a cleaner.",
-     "walkthrough": "'Changed' rearranges FRESHER ATTITUDE; 'made it unnecessary' removes the letters I and T, and the thirteen left spell the two-word answer.",
-     "definitionFit": "A feather duster is a household tool for removing dust, so it is a cleaner."
+     "surface": "Someone's livelier outlook meant a cleaner was no longer needed.",
+     "walkthrough": "'made' and 'unnecessary' throw IT out of FRESHER ATTITUDE, and 'Changed' rearranges what is left.",
+     "definitionFit": "It is a household tool, a bunch of plumes on a handle, for brushing dirt off surfaces."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cleaner"
     }
    }
   },
@@ -1322,31 +1340,39 @@
    },
    "solution": "ERNESTHEMINGWAY",
    "annotation": {
-    "wordplayOnly": true,
+    "definitions": [
+     {
+      "text": "Gay men weren't his novel",
+      "at": 0
+     }
+    ],
     "wordplay": {
      "op": "anagram",
      "indicators": [
       {
        "text": "novel",
        "at": 20,
-       "note": "novel means new or unusual, so these letters are made into something new"
+       "note": "novel means new, so the letters are put into a new order"
       }
      ],
      "parts": [
       {
        "words": "Gay men weren't his",
        "at": 0,
-       "note": "the anagram fodder, fifteen letters"
+       "note": "the letters are taken as written"
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "A remark about the kind of men a novelist wrote about.",
-     "walkthrough": "'novel' rearranges GAY MEN WEREN'T HIS. The novelist is the American author of A Farewell to Arms."
+     "surface": "A novelist did not write about homosexual men.",
+     "walkthrough": "The whole clue also describes the writer. 'novel' looks like a book but tells you to rearrange the other words.",
+     "definitionFit": "The American author of A Farewell to Arms filled his fiction with soldiers, hunters and bullfighters in love with women."
     },
     "features": {
-     "answerInScene": false,
-     "aptDefinition": false
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "novel"
     }
    }
   },
