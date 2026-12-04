@@ -89,6 +89,7 @@ import time
 from pathlib import Path
 
 import awake
+import check_slot
 import mem_gate
 import mem_pressure
 import series
@@ -935,10 +936,10 @@ def room_meminfo(meminfo, root="/sys/fs/cgroup", selfcg="/proc/self/cgroup"):
     leaves, when it (or an ancestor) has a limit: min(memory.high, memory.max) less used, the
     tightest level winning, where used = memory.current - file + min(file, CACHE_RESERVE) (page
     cache is reclaimable, so all of it but a 1 GiB working-cache reserve counts as free). The burn runs in a room capped at memory.high 6.8 GB (the kernel
-    throttles past it), memory.max 10.2 GB (OOM) and memory.swap.max 0, so the host's MemAvailable
+    throttles past it) and memory.max 10.2 GB (OOM), so the host's MemAvailable
     (12-03: 9 GB free while the room thrashed with ~105 sessions at memory full-stall 98%) and its
-    free swap are not room for it. Swap counts only where memory.swap.max is above 0 (its room is
-    max less current); a 0 anywhere up the tree, or none readable, leaves none. The text is
+    free swap are not room for it. Nor is the room's own swap: it has none, but for what is lent
+    to drain it when it is over its limit (12-04). The text is
     unchanged without any limit (no cgroup v2, or unlimited)."""
     try:
         rel = next(l.split(":", 2)[2] for l in Path(selfcg).read_text().splitlines()
@@ -946,7 +947,7 @@ def room_meminfo(meminfo, root="/sys/fs/cgroup", selfcg="/proc/self/cgroup"):
     except (OSError, StopIteration, IndexError):
         return meminfo
     parts = rel.split("/") if rel else []
-    room = swap = None
+    room = None
     for n in range(len(parts) + 1):
         d = Path(root).joinpath(*parts[:n])
         lims = [v for v in (_cg_num(d / "memory.high"), _cg_num(d / "memory.max")) if v is not None]
@@ -955,31 +956,28 @@ def room_meminfo(meminfo, root="/sys/fs/cgroup", selfcg="/proc/self/cgroup"):
             f = _cg_file(d / "memory.stat")
             r = (min(lims) - (cur - f + min(f, CACHE_RESERVE))) // 1024
             room = r if room is None else min(room, r)
-        sm = _cg_num(d / "memory.swap.max")
-        if sm is not None:
-            sc = _cg_num(d / "memory.swap.current") or 0
-            r = max(0, sm - sc) // 1024
-            swap = r if swap is None else min(swap, r)
     if room is None:
         return meminfo
     out = [l for l in (meminfo or "").splitlines()
            if not l.startswith(("MemAvailable:", "SwapFree:", "SwapTotal:"))]
     out.append(f"MemAvailable: {max(0, room)} kB")
-    out.append(f"SwapFree: {swap or 0} kB")
+    out.append("SwapFree: 0 kB")
     return "\n".join(out) + "\n"
 
 
-def mem_cap(meminfo, rss_kb):
+def mem_cap(meminfo, rss_kb, reserve_kb=0):
     """Runs memory can hold: those in flight plus MemAvailable less
     MEM_HEADROOM_KB over their average RSS (RUN_RSS_KB when none runs).
+    `reserve_kb` is kept for the checks the runs start (check_slot.reserve_kb): when
+    it is not free the cap is under the runs in flight, so the pool shrinks to it.
     None when MemAvailable cannot be read."""
     m = re.search(r"^MemAvailable:\s+(\d+) kB", meminfo or "", re.MULTILINE)
     if not m:
         return None
     sf = re.search(r"^SwapFree:\s+(\d+) kB", meminfo or "", re.MULTILINE)
-    room = int(m[1]) + (int(sf[1]) if sf else 0) - MEM_HEADROOM_KB
+    room = max(0, int(m[1]) + (int(sf[1]) if sf else 0) - MEM_HEADROOM_KB) - reserve_kb
     each = max(sum(rss_kb) / len(rss_kb), RUN_RSS_FLOOR_KB) if rss_kb else RUN_RSS_KB
-    return len(rss_kb) + max(0, room) // max(1, int(each))
+    return max(0, len(rss_kb) + room // max(1, int(each)))
 
 
 def mem_detail(meminfo, rss_kb):
@@ -1343,7 +1341,8 @@ def show_resets():
     slots = [] if natural else spendable(capped_slots(reset_slots(used, now, until), anchor))
     bridge, rate = bridge_spend()
     rate = capped_rate(rate, per_run_rate((_read(home / ".prereset.debug.log") or "").splitlines()))
-    cap = capacity_rate(mem_cap(room_meminfo(_read("/proc/meminfo")), burn_rss_kb()), rate, bridge)
+    cap = capacity_rate(mem_cap(room_meminfo(_read("/proc/meminfo")), burn_rss_kb(),
+                                check_slot.reserve_kb()), rate, bridge)
     sleep = awake.load(home, now)
     k, fill, need_rate = reset_plan(pct, now, until, slots, cap, sleep)
     night = night_guard(pct, now, hours_left, (k, fill, need_rate), rate, bridge, sleep,
@@ -1454,7 +1453,7 @@ def width(arg=None, floor=1):
     choice = None
     rss = burn_rss_kb()
     meminfo = room_meminfo(_read("/proc/meminfo"))
-    mem = mem_cap(meminfo, rss)
+    mem = mem_cap(meminfo, rss, check_slot.reserve_kb())
     try:
         now = time.time()
         bridge, rate = bridge_spend()
@@ -1765,7 +1764,7 @@ WHY_CASES = [
 
 def room_self_test():
     """room_meminfo over a fake cgroup tree: the room's limit less its current use replaces the
-    host's MemAvailable, swap counts only above a memory.swap.max of 0, no limit leaves the text."""
+    host's MemAvailable, swap lent to the room is no room for runs, no limit leaves the text."""
     import tempfile
     host = "MemAvailable: 9000000 kB\nSwapFree: 4000000 kB\n"
     with tempfile.TemporaryDirectory() as t:
@@ -1785,7 +1784,7 @@ def room_self_test():
             bad += 1
         (room / "memory.swap.max").write_text(f"{2 * 1048576 * 1024}\n")
         (room / "memory.swap.current").write_text(f"{1048576 * 1024}\n")
-        if "SwapFree: 1048576 kB" not in room_meminfo(host, t / "cg", t / "self"):
+        if "SwapFree: 0 kB" not in room_meminfo(host, t / "cg", t / "self"):
             print("FAIL room_meminfo swap room", file=sys.stderr)
             bad += 1
         for n in ("memory.high", "memory.max"):
@@ -1813,6 +1812,10 @@ def width_self_test():
     checks = ([(width_for, a, w) for a, w in WIDTH_CASES]
               + [(paced_need, a, w) for a, w in NEED_CASES]
               + [(mem_cap, (m, r), w) for m, r, w in MEM_CASES]
+              # the checks' reserve: off the free memory, and off the runs when it is not free
+              + [(mem_cap, (f"MemAvailable: {10 * RUN_RSS_KB} kB\n", [], 4 * RUN_RSS_KB), 6),
+                 (mem_cap, ("MemAvailable: 0 kB\n", [RUN_RSS_KB] * 10, 4 * RUN_RSS_KB), 6),
+                 (mem_cap, ("MemAvailable: 0 kB\n", [RUN_RSS_KB], 4 * RUN_RSS_KB), 0)]
               + [(mem_detail, (m, r), w) for m, r, w in MEM_DETAIL_CASES]
               + [(cpu_cap, (o, b, c, r), w) for o, b, c, r, w in CPU_CASES]
               + [(load_cap, (l, c, w), x) for l, c, w, x in LOAD_CASES]

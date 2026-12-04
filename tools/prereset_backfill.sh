@@ -1160,11 +1160,19 @@ pool_topup_room() {
   awk -v n="$w" -v e="$EXHAUSTED" 'BEGIN{exit !(n != "" && n < e)}'
 }
 POOL_HOLD=0          # 1 while the pool drains or stops: nothing new starts
+# Whether runs are in flight and every task stalls on memory (PSI full avg10 over
+# mem_pressure.HOT_PSI): nothing new starts then, for as long as it lasts. pool_launch's own
+# wait gives up after POOL_PSI_MAX_SECS and launched into a room that had stopped (12-04). With
+# nothing in flight the pressure is not ours to end, and that bounded wait is all there is.
+pool_pressed() {
+  [ ${#POOL_RUNS[@]} -gt 0 ] &&
+    awk -v max="${POOL_PSI_HOT:-10}" '/^full/ { split($2, a, "="); hot = a[2] > max } END { exit !hot }' /proc/pressure/memory 2>/dev/null
+}
 pool_topup() {
   [ "$POOL_HOLD" = 1 ] && return
   case "${wide:-}" in ''|*[!0-9]*) return ;; esac
   while [ ${#POOL_RUNS[@]} -lt "$wide" ] && [ "$at" -lt "${#queue[@]}" ] &&
-        pool_topup_room && ! past_deadline; do
+        pool_topup_room && ! past_deadline && ! pool_pressed; do
     pool_launch "${queue[$at]}"
     at=$((at + 1))
   done
@@ -1284,7 +1292,9 @@ run_pool() {
     # waiting on commits at ~15 a minute, the launcher idle). Up to twice the width may be held
     # in all, so a long commit backlog still stops the launching.
     while [ "$stop" = 0 ] && [ ${#POOL_RUNS[@]} -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] &&
-          [ "$at" -lt "${#queue[@]}" ]; do
+          [ "$at" -lt "${#queue[@]}" ] && ! pool_pressed; do
+      # A pause made during the fill (each launch can wait minutes) stops it here.
+      [ "$launched" = 0 ] || ! past_deadline || break
       pool_launch "${queue[$at]}"
       at=$((at + 1))
       # A run that has ended is committed between launches, not after the pool is full: at a

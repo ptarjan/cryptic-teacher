@@ -140,6 +140,7 @@ wave_width() {  # runs in a $(...) subshell: the schedule's state is kept in fil
 after_wave() { echo "after failed=$4 avg=$3 hours=$2 pool=$5" >>"$EVENTS"; return 0; }
 sync_wave() { echo "sync inflight=${#POOL_RUNS[@]}" >>"$EVENTS"; }
 past_deadline() { false; }
+pool_pressed() { false; }   # the machine's own memory pressure is not the test's
 alert() { echo "ALERT $*" >>"$EVENTS"; }
 python3() {
   case "$1" in
@@ -454,6 +455,7 @@ sync_wave() {
 after_wave() { return 0; }
 wave_width() { echo 3; }
 past_deadline() { false; }
+pool_pressed() { false; }   # the machine's own memory pressure is not the test's
 needs_solve() { false; }
 worker_put_back() { :; }
 worker_kind() { echo; }

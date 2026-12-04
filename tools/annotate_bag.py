@@ -26,6 +26,7 @@ bag has ONE view and ONE annotations file:
          one its full report. A puzzle already reported clean is not run again.
          Fix a failing puzzle by Editing its part of FILE.
 """
+import check_slot  # first: waits for a slot before anything heavy loads
 import contextlib
 import io
 import json
@@ -300,6 +301,7 @@ def check(path):
     for pid, part in data.items():
         if pid in done:
             continue
+        check_slot.leave_if_orphaned()  # between puzzles: no file is half written
         part = dict(part)
         kept_msgs = file_keeps(pid, part.pop("_keep", None) or {})
         (TOOLS / f"_ann_{pid}.json").write_text(json.dumps(part, ensure_ascii=False, indent=1) + "\n",
@@ -321,6 +323,8 @@ def check(path):
             worst = max(worst, rc or 1)
         else:
             done.add(pid)
+            # Now, not at the end: a check that ends early leaves the next one only the rest.
+            done_path(first).write_text("\n".join(sorted(done)) + "\n")
             print(f"{pid}: {state}")
     done_path(first).write_text("\n".join(sorted(done)) + "\n")
     if failing:

@@ -70,6 +70,7 @@ audit hits are worth fixing and do not fail the build. 2 when the annotations
 were not applied at all (STOPPED), so the puzzle file is as it was.
 """
 import yield_cpu  # a nice-19 burn's session yields too
+import check_slot  # run as the program, waits for a slot before the heavy imports below
 import contextlib
 import io
 import json
@@ -114,6 +115,7 @@ from find_renarration import scan
 import hint_leaks
 
 yield_cpu.yield_autogroup()  # idempotent; the import already did it
+check_slot.leave_if_orphaned()  # the imports can outlast the command on a slow box
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 # Printed under a clean report: the run's whole remaining job is one line.
