@@ -315,4 +315,41 @@ check "the row keeps three fields, the replayed side's" \
   "['SERVED', 'PRINTED', 'replayed why']"
 git rebase --abort 2>/dev/null; git checkout -q -f master
 
+# annotationWithheld is one value per clue, like annotation (cryptic-28650 would
+# not publish: two reasons for one clue). Merged or replayed, two reasons keep
+# origin's, and an entry never ends holding both an annotation and a withheld
+# reason (it stands only while the clue has no annotation).
+wcheck() { python3 -c '
+import sys, json
+sys.path.insert(0, sys.argv[1] + "/tools")
+import json_merge as J
+def pz(**kw):
+    e = {"number": 1, "direction": "down", "solution": "AB", "clue": {"text": "Clue"}}
+    e.update(kw)
+    return {"id": "x-9", "entries": [e, {"number": 2, "direction": "down", "solution": "CD", "clue": {"text": "Two"}}]}
+W = lambda why: {"annotationWithheld": {"why": why, "clue": "Clue"}}
+A = lambda by: {"annotation": {"by": by}}
+def keys(p): return sorted(k for k in p["entries"][0] if k.startswith("annotation"))
+def why(p): return p["entries"][0].get("annotationWithheld", {}).get("why")
+o = pz()
+print("both withheld differently, merge keeps origin:", why(J.merge_puzzle(o, pz(**W("origin")), pz(**W("replayed")))))
+r, _ = J.reapply(o, pz(**W("origin")), pz(**W("replayed")))
+print("both withheld differently, reapply keeps origin:", why(r))
+print("origin annotates, replay withholds:", keys(J.merge_puzzle(o, pz(**A("o")), pz(**W("r")))))
+print("origin withholds, replay annotates:", keys(J.merge_puzzle(o, pz(**W("o")), pz(**A("r")))))
+print("changed reason over annotated origin:", keys(J.merge_puzzle(pz(**W("w")), pz(**A("o")), pz(**W("w2")))))
+r, _ = J.reapply(pz(**W("w")), pz(**A("o")), pz(**W("w2")))
+print("reapply withheld over annotated origin:", keys(r))
+r, _ = J.reapply(o, pz(**W("o")), pz(**A("r")))
+print("reapply annotation over withheld origin:", keys(r))
+' "$ROOT"; }
+check "annotationWithheld merges as one value, never beside an annotation" "$(wcheck)" \
+"both withheld differently, merge keeps origin: origin
+both withheld differently, reapply keeps origin: origin
+origin annotates, replay withholds: ['annotation']
+origin withholds, replay annotates: ['annotation']
+changed reason over annotated origin: ['annotation']
+reapply withheld over annotated origin: ['annotation']
+reapply annotation over withheld origin: ['annotation']"
+
 [ "$fails" = 0 ] && echo "json_merge: all checks passed" || { echo "json_merge: $fails FAILED"; exit 1; }

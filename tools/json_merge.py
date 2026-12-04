@@ -36,7 +36,9 @@ merge cannot place them. Here the merge is the same three-way walk, except that
 order), an entry's `annotation` is one value (two annotations are never spliced
 together; when both sides wrote one, %A's is kept, which in a rebase and in
 push_puzzle_commit.sh's merge-tree is the one already on origin and so already
-on the site) and survives only beside the clue words it was written for, `annotatedBy` is a union, and anything else both sides changed
+on the site) and survives only beside the clue words it was written for, an entry's
+`annotationWithheld` is one value the same way and never stays beside an annotation
+(it stands only on an unannotated clue), `annotatedBy` is a union, and anything else both sides changed
 differently is a real conflict, written with conflict markers by
 `git merge-file` so no caller can stage it as resolved. The result is written in
 write_puzzle_file's layout.
@@ -157,6 +159,14 @@ def is_backlog(held):
     return "_why" in held and all(isinstance(v, dict) for k, v in held.items() if k != "_why")
 
 
+#: Entry keys that are one value per clue, never spliced: two different values
+#: keep %A's. `annotationWithheld` ({why, clue}) is the run's reason for a clue
+#: it left without an annotation (fetch_puzzle.withheld_stands: it stands only
+#: while the entry holds no annotation), so annotated_for_clue drops it from any
+#: entry the merge leaves annotated.
+ONE_VALUE = ("annotation", "annotationWithheld")
+
+
 class Conflict(Exception):
     pass
 
@@ -173,7 +183,7 @@ def merge_puzzle(o, a, b, path=""):
     if b == o:
         return a
     key = path.rsplit("/", 1)[-1]
-    if key == "annotation":
+    if key in ONE_VALUE:
         return a
     if isinstance(a, dict) and isinstance(b, dict):
         base = o if isinstance(o, dict) else {}
@@ -207,6 +217,8 @@ def reapply_puzzle(o, a, b, notes, path=""):
     if a == o:
         return b
     key = path.rsplit("/", 1)[-1]
+    if key == "annotationWithheld":
+        return a
     if key == "annotation":
         return b if b is not MISSING else a
     if isinstance(a, dict) and isinstance(b, dict):
@@ -244,6 +256,14 @@ def new_annotations(o, b):
             and e["annotation"] != olds.get(entry_key(e))}
 
 
+def new_withheld(o, b):
+    """The lights whose annotationWithheld `b` wrote or changed from `o`."""
+    olds = {entry_key(e): (e or {}).get("annotationWithheld") for e in (o or {}).get("entries") or []}
+    return {entry_key(e): e["annotationWithheld"] for e in (b or {}).get("entries") or []
+            if isinstance(e, dict) and e.get("annotationWithheld")
+            and e["annotationWithheld"] != olds.get(entry_key(e))}
+
+
 def reapply(o, a, b):
     """(merged puzzle, notes) with `b`'s annotation re-applied onto `a`; raises
     Conflict when `b` annotated no light (not an annotation, so not ours to
@@ -253,13 +273,20 @@ def reapply(o, a, b):
     notes = []
     merged = puzzle_schema.order(reapply_puzzle(o, a, b, notes))
     wanted = new_annotations(o, b)
+    withheld = new_withheld(o, b)
+    if not wanted and not withheld:
+        raise Conflict("the replayed side wrote no annotation")
     got = {entry_key(e): e.get("annotation") for e in merged.get("entries") or []
            if isinstance(e, dict)}
+    held = {entry_key(e) for e in merged.get("entries") or []
+            if isinstance(e, dict) and ("annotation" in e or "annotationWithheld" in e)}
     lost = [k for k in wanted if got.get(k) != wanted[k]]
-    if not wanted:
-        raise Conflict("the replayed side wrote no annotation")
-    if len(lost) == len(wanted):
+    # a withheld reason is settled once the light holds either record: origin's
+    # reason or annotation stands over it (one value per clue)
+    lost_withheld = [k for k in withheld if k not in held]
+    if len(lost) + len(lost_withheld) == len(wanted) + len(withheld):
         raise Conflict("every annotation the replayed side wrote")
+    lost += lost_withheld
     notes += [f"{k}: annotation dropped, origin's clue words differ" for k in lost]
     return merged, notes
 
@@ -273,11 +300,13 @@ def annotated_for_clue(merged, a, b):
     holds the merged clue's words too: one side re-reading a clue and the
     other annotating the old words must not combine into an annotation of
     words the entry no longer has."""
-    if not isinstance(merged, dict) or "annotation" not in merged:
+    if not isinstance(merged, dict):
+        return merged
+    if "annotation" not in merged:
         return merged
     if any(isinstance(s, dict) and s.get("annotation") == merged["annotation"]
            and clue_text(s) == clue_text(merged) for s in (a, b)):
-        return merged
+        return {k: v for k, v in merged.items() if k != "annotationWithheld"}
     return {k: v for k, v in merged.items() if k != "annotation"}
 
 
