@@ -3522,31 +3522,38 @@
      "op": "charade",
      "parts": [
       {
-       "words": "large",
-       "gives": "L",
-       "note": "L is the abbreviation for large, as on clothing labels"
-      },
-      {
-       "words": "empty",
-       "gives": "E",
-       "note": "E marks empty on a fuel gauge"
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "empty",
+         "at": 14,
+         "note": "something empty has had its contents taken out, so only the outside letters stay"
+        }
+       ],
+       "parts": [
+        {
+         "words": "large",
+         "at": 7
+        }
+       ]
       },
       {
        "words": "vessel",
+       "at": 20,
        "gives": "SS",
-       "note": "SS stands for steamship; the reversed run inside the word is a coincidence"
+       "note": "SS stands for steamship"
       }
      ]
     },
     "explanation": {
-     "surface": "A container that is smaller when empty.",
-     "walkthrough": "'Not as large' reads as the whole definition; 'Not as' alone defines the answer and 'large' gives a letter.",
-     "definitionFit": "Placed before an adjective, less works like not as: less large means not as large, a smaller degree."
+     "surface": "A smaller container has nothing in it.",
+     "walkthrough": "'Not as large' wants to be the definition, but 'Not as' does that alone; 'empty' works on 'large', across the comma.",
+     "definitionFit": "Before an adjective the two are interchangeable: each marks a smaller degree of a quality."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "misdirectedWord": "large"
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
     }
    }
   },
