@@ -8424,14 +8424,17 @@ def failing_write(path, puzzle, generator):
     wrote.append(path.parent.name + "/" + path.name)
 wrote.clear()
 fetch_puzzle.write_puzzle_file = failing_write
-summary = io.StringIO()
-rows = f.run(cache=ed_dir.parent.parent, puzzles=Path(os.environ["TMP"]) / "unfiled",
-             ledger=Path(os.environ["TMP"]) / "l3.jsonl", source=Path(os.environ["TMP"]) / "src", out=summary)
+summary, logged = io.StringIO(), io.StringIO()
+with contextlib.redirect_stderr(logged):  # the run logs the expected traceback: kept out of the passing output
+    rows = f.run(cache=ed_dir.parent.parent, puzzles=Path(os.environ["TMP"]) / "unfiled",
+                 ledger=Path(os.environ["TMP"]) / "l3.jsonl", source=Path(os.environ["TMP"]) / "src", out=summary)
 failed = [v for r in rows for v in r["verdicts"] if v.get("writeFailed")]
 check("a puzzle whose write raises is logged, counted and skipped; the rest are filed",
       (["corpus/times-18180.json"], [18179], True, True),
       (wrote, [v["number"] for v in failed], "is not in the clue" in failed[0]["writeFailed"],
        "1  write failed: ValueError" in summary.getvalue()))
+check("...and the log names the failure with its traceback", True,
+      "Traceback" in logged.getvalue() and "is not in the clue" in logged.getvalue())
 # --edition limits the scans as well as the reads: the named edition and
 # the days after it (its solution) are scanned, no other edition.
 eds = [ed_dir.parent / n for n in ("1990-01-01_1", "1990-01-02_2", "1990-03-01_50")] + \

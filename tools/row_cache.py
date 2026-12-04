@@ -64,11 +64,19 @@ def batch_size(left, per_row):
     return max(1, min(BATCH, int(max(left, 0) / per_row)))
 #: The store; None finds it under the git common dir. Tests set it.
 STORE = None
+#: Env naming the store file when it is not under the git common dir.
+STORE_ENV = "CT_ROWS_STORE"
 
 
 def _store():
     if STORE is not None:
         return Path(STORE)
+    if os.environ.get(STORE_ENV):
+        # CI: a fresh clone has no store under .git, so the integrity job keeps its own in the
+        # cache directory its workflow saves (without it every run made all ~55k rows afresh, 217 s).
+        path = Path(os.environ[STORE_ENV]).expanduser()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        return path
     root = puzzle_paths.ROOT
     out = subprocess.run(["git", "-C", str(root), "rev-parse", "--path-format=absolute", "--git-common-dir"],
                          check=False, capture_output=True, text=True)

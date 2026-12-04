@@ -157,6 +157,9 @@ jobs:
       - name: Check the puzzle files' integrity
         env:
           CT_CHECK_TIMES: "1"   # seconds of each phase, on stderr (puzzle_integrity.audit)
+          # The per-puzzle rows (row_cache) live in the cache folder the steps here restore and save; under
+          # .git a fresh clone has none, and each run made all of them (217 s of 229).
+          CT_ROWS_STORE: ~/.cache/cryptic-teacher/integrity-rows-judged.sqlite
         run: |
           t0=$SECONDS; rc=0
           python3 tools/puzzle_integrity.py --quiet || rc=$?

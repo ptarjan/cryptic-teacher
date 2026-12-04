@@ -2220,6 +2220,11 @@ def _fingerprint():
     return h.hexdigest()
 
 
+#: The name (in CACHE's folder) of the store CI keeps the per-puzzle rows in (row_cache's CT_ROWS_STORE): it
+#: matches the workflows' cache glob, and _prune leaves it to row_cache's own pruning.
+JUDGED_STORE = "integrity-rows-judged"
+
+
 def cache_path(fp):
     return CACHE.with_name(f"{CACHE.stem}-{fp[:16]}{CACHE.suffix}")
 
@@ -2229,7 +2234,7 @@ def _prune(keep, days=3):
     old single-file cache."""
     cutoff = time.time() - days * 86400
     for old in [CACHE, *CACHE.parent.glob(f"{CACHE.stem}-*{CACHE.suffix}*")]:
-        if old.name.startswith(keep.name):
+        if old.name.startswith(keep.name) or old.name.startswith(JUDGED_STORE):
             continue
         try:
             if old == CACHE or old.stat().st_mtime < cutoff:
