@@ -71,19 +71,19 @@ def _load_index(path, f):
     every check then read both ledgers (~220 MB) over the share to index them again.
     Written tmp + rename, so concurrent checks are safe."""
     idx_path = _index_dir() / (hashlib.sha1(str(path.resolve()).encode()).hexdigest()[:16] + ".json")
-    sig = [_hash_at(f, 0)]
     size = os.fstat(f.fileno()).st_size
     idx = None
     try:
         idx = json.loads(idx_path.read_text())
         # sig was [inode, head hash] before the tail was kept: the head hash is its last item
         tail = _hash_at(f, max(0, idx["len"] - 4096), min(4096, idx["len"]))
-        if idx["sig"][-1] != sig[-1] or idx["len"] > size or tail != idx.setdefault("tail", tail):
+        head = _hash_at(f, 0, min(4096, idx["len"]))  # of the indexed bytes alone: an append to a short ledger leaves it
+        if idx["sig"][-1] != head or idx["len"] > size or tail != idx.setdefault("tail", tail):
             idx = None
     except (OSError, ValueError, KeyError, TypeError, IndexError):
         idx = None
     if idx is None:
-        idx = {"sig": sig, "len": 0, "ids": {}}
+        idx = {"len": 0, "ids": {}}
     if idx["len"] == size:
         return idx
     ids, pos = idx["ids"], idx["len"]
@@ -96,6 +96,7 @@ def _load_index(path, f):
             ids.setdefault(m.decode("utf-8", "replace"), []).append(pos)
         pos += len(line)
     idx["len"] = pos
+    idx["sig"] = [_hash_at(f, 0, min(4096, pos))]
     idx["tail"] = _hash_at(f, max(0, pos - 4096), min(4096, pos))
     try:
         idx_path.parent.mkdir(parents=True, exist_ok=True)

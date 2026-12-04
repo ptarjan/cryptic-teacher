@@ -20,6 +20,7 @@ here needs something this checkout lacks (the corpus, the index, the pages).
 import argparse
 import concurrent.futures
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -57,6 +58,19 @@ def run(item):
     return item, status, time.monotonic() - began, out
 
 
+#: A line of a failed script's output that names what failed.
+FAIL_LINE = re.compile(r"^\s*(?:FAIL(?!S \d|ED: \d)|not ok\b|✗|##\[error\]|\w*(?:Error|Exception)\b)", re.M)
+
+
+def why_failed(out, most=15):
+    """The lines that say why a script failed, for the summary at the log's end: its FAIL lines
+    and the exceptions that ended it, else its last lines."""
+    lines = out.rstrip().splitlines()
+    hits = [x for x in lines if FAIL_LINE.match(x)] or lines[-5:]
+    more = [f"... and {len(hits) - most} more"] if len(hits) > most else []
+    return [x.strip()[:400] for x in hits[:most]] + more
+
+
 def tree_state():
     return subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout
 
@@ -72,7 +86,7 @@ def main():
     corpus = ROOT / "puzzles"
     had_corpus = corpus.exists()
     before = tree_state()
-    failed, passed = [], []
+    failed, passed, why = [], [], {}
     # A script that makes a puzzles/ directory in a checkout that has none lets
     # every script after it read an empty corpus and pass. Which one did it
     # is not knowable from the directory, so a watcher notes who was running
@@ -94,6 +108,8 @@ def main():
             print(out.rstrip()[-20000:])
             print("::endgroup::", flush=True)
             (passed if status == 0 else failed).append(item)
+            if status:
+                why[item] = why_failed(out)
     stop.set()
     if not args.probe and not had_corpus and corpus.exists():
         print("puzzles/ appeared in a checkout that has none, so later scripts read an empty corpus. "
@@ -114,6 +130,8 @@ def main():
         print(f"FAILED: {len(failed)}")
         for item in failed:
             print(f"  - {item}")
+            for line in why.get(item, ()):
+                print(f"      {line}")
         return 1
     print(f"{len(items)} script(s) passed")
     return 0
