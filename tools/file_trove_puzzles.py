@@ -445,17 +445,17 @@ def enum_readings(raw):
     """Every enumeration an OCR'd bracket can be, as printed strings: "S, 4"
     -> {"5,4", "8,4"}. Periods read as commas; spaces between counts too.
     A count of one is no light's: "(X)" read for (8) is a count lost."""
-    raw = re.sub(r"\s*([,.\-'])\s*", r"\1", raw.strip()).replace(".", ",")
+    raw = re.sub(r"\s*([,.;\-'])\s*", r"\1", raw.strip()).replace(".", ",")
     raw = re.sub(r"\s+", ",", raw)
     opts = [""]
     for ch in raw:
-        if (ch.isdecimal() and ch.isascii()) or ch in ",-'":
+        if (ch.isdecimal() and ch.isascii()) or ch in ",-';":
             opts = [o + ch for o in opts]
         elif ch in SLIPS:
             opts = [o + d for o in opts for d in SLIPS[ch]]
         else:
             return set()
-    return {o for o in opts if re.fullmatch(r"\d+(?:[,\-']\d+)*", o)
+    return {o for o in opts if re.fullmatch(r"\d+(?:[,\-';]\d+)*", o)
             and all(0 < int(n) <= 23 for n in re.findall(r"\d+", o)) and count(o) > 1}
 
 
@@ -857,14 +857,17 @@ def match(parsed, grid):
             i = j + 1
             lid = f"{n}-{direction}"
             group = [lid]
-            for t in clue["tokens"][1:]:
+            ways = clue.get("ways") or []
+            for ti, t in enumerate(clue["tokens"][1:], 1):
                 if len(t) != 1:
                     return None, f"{lid}: unreadable linked number"
                 m = next(iter(t))
                 other = [f"{m}-{d}" for d in ("across", "down") if f"{m}-{d}" in length]
                 if not other:
                     return None, f"{lid} links to {m}, which the grid does not number"
-                group.append(other[0] if len(other) == 1 else
+                # LINKED_WAY: the head's own direction word for this number ("24dn", "20A") names its light.
+                way = ways[ti] if ti < len(ways) else None
+                group.append(f"{m}-{way}" if way and f"{m}-{way}" in other else other[0] if len(other) == 1 else
                              (f"{m}-{direction}" if f"{m}-{direction}" in other else other[0]))
             if clue["see"] is not None:
                 if not any(f"{clue['see']}-{d}" in length for d in ("across", "down")):

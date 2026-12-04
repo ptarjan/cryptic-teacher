@@ -37986,6 +37986,8 @@ def keep_held_clues(puzzle, old):
         held, now = (h or {}).get("clue") or {}, e.get("clue") or {}
         if h is None or lid in lost or not (held.get("text") or "").strip() or ocr_clues.bled(held["text"]):
             continue
+        if linked_head_mended(h, e, was):
+            continue  # LINKED_HEAD_MENDED: the reading's linked clue (head, words, count) replaces the held clue's
         # A count that trades word breaks the answer bears out for other breaks
         # ("2,3,2,3,2" to "5,7"), a count no reader printed (countFrom "grid": the
         # light's length) over a held count with breaks ("4,2,3,6" to "15")
@@ -38918,6 +38920,52 @@ def corrects(was, now, printed=()):
     return True
 
 
+#: LINKED_HEAD_MENDED: the head a held clue's words still open with when its number list was not read whole:
+#: "and 25-No sudden departure", "and 15: They deceive", "& 1 down Their", "7, 27 across Where", "A,29 Dickens'".
+LEFTOVER_HEAD = re.compile(r"^(?:(?:and|&)\s*\d{1,2}\b|\d{1,2}\s*(?:and|&|,)\s*\d{1,2}\b|[A-Za-z],\s?\d{1,2}\b|\d{1,2}-(?=[A-Z]))"
+                           r"(?:\s*\(?(?:across|down|ac|dn)\b\)?)?[\s.:\-]*", re.IGNORECASE)
+
+
+def linked_head_mended(old_entry, new_entry, lights):
+    """Whether the reread's `new_entry` (a lead light, `lights` {id: held entry}) reads the linked head the held
+    `old_entry` lost: the reading's clue is a group of two or more lights of the held file that holds this one, its
+    count fills those lights exactly, and the held clue has no count, no group and (when it opens on leftover head
+    text) the words that follow it are the reading's. Every paper; same grid and same answers where known (the
+    callers' checks, and the lights' held answers must not contradict the reading's). The held clue's own words
+    stand where it has none of that head text and the reading's are the same words."""
+    clue, now = old_entry.get("clue") or {}, new_entry.get("clue") or {}
+    group = new_entry.get("group") or []
+    if old_entry.get("group") or clue.get("enumeration") or not now.get("enumeration") or len(group) < 2 \
+            or entry_id(old_entry) not in group or any(g not in lights for g in group) \
+            or sum(lights[g]["length"] for g in group) != clue_text.count_total(now["enumeration"]):
+        return False
+    for g in group:
+        a, b = lights[g].get("solution"), (new_entry if g == entry_id(new_entry) else {}).get("solution")
+        if a and b and a != b:
+            return False
+    was = clue.get("text") or ""
+    rest = LEFTOVER_HEAD.sub("", was, count=1)
+    norm = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+    return norm(rest) == norm(now.get("text") or "") or (rest != was and corrects(rest, now.get("text") or ""))
+
+
+def link_group(entry, new_entry, lights):
+    """Give the held lead `entry` the reading's group, and the tail lights the marks of its count, in place."""
+    entry["group"] = list(new_entry["group"])
+    try:
+        seps = separators(entry["group"], lights, entry["clue"]["enumeration"])
+    except SystemExit:
+        return
+    for g in entry["group"]:
+        target = lights[g].get("clue") if isinstance(lights[g].get("clue"), dict) else None
+        if target is None:
+            continue
+        if seps.get(g):
+            target["separators"] = seps[g]
+        else:
+            target.pop("separators", None)
+
+
 def count_dropped(was, now, cells, lights, printed=()):
     """Whether `now` reads the held `was` with its misread count dropped
     (count_left), the rest as corrects() lets a reading change it: the
@@ -39067,8 +39115,15 @@ def corrected_clues(puzzle, old, skip=()):
     now = {entry_id(e): e["clue"] for e in puzzle["entries"] if (e.get("clue") or {}).get("text")}
     fixed, lights = {}, {e["number"] for e in old["entries"]}
     swapped, glued = run_on_lights(old, puzzle), glue_mended(old, puzzle)
+    held_lights, new_entries = by_light(old), by_light(puzzle)
     for e in old["entries"]:
         lid, was = entry_id(e), e.get("clue") or {}
+        if lid not in skip and not e.get("annotation") and (old.get("id"), lid) not in rows and lid in new_entries \
+                and linked_head_mended(e, new_entries[lid], held_lights):
+            e["clue"] = {**now[lid]} if lid in now else was
+            link_group(e, new_entries[lid], held_lights)
+            fixed[lid] = e["clue"].get("text") or ""
+            continue
         # RUN_ON_REPLACED: the held clue holds another light's clue; the reread's clean one replaces it, annotation and all.
         # COLUMN_GLUE_DROPPED: so does one whose neighbours' lines the reread leaves out (glue_mended).
         runon = lid in glued or lid in swapped and not count_slipped(was, now[lid], e.get("solution"))

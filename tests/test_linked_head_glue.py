@@ -14,6 +14,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import _path  # puts tools/ on sys.path
 os.chdir(REPO)
 import file_trove_puzzles as ftp
+import file_archive_org_puzzles as fa
 
 fails = 0
 
@@ -54,6 +55,21 @@ nums, text, _, _ = first("9 Add 5 & 15 Do repeat (4) 10 Next (4)")
 check("5 & 15 inside a clue's text stays text", (nums, text) == ([[9]], "Add 5 & 15 Do repeat"))
 nums, text, _, _ = first("9 Number 25-No sudden (5) 10 Next (4)")
 check("a dash inside the text stays text", (nums, text) == ([[9]], "Number 25-No sudden"))
+
+check("a count with a semicolon is read", ftp.enum_readings("6, 7; 6, 7") == {"6,7;6,7"})
+
+lights = {"13-across": {"number": 13, "direction": "across", "length": 9, "solution": "LINGERING", "clue": {"text": "and 25-No sudden departure"}},
+          "25-across": {"number": 25, "direction": "across", "length": 5, "clue": {"text": "See 13"}}}
+new = {"number": 13, "direction": "across", "solution": "LINGERING", "group": ["13-across", "25-across"],
+       "clue": {"text": "No sudden departure", "enumeration": "9,5"}}
+check("a held lead with the head's words and no count takes the linked clue", fa.linked_head_mended(lights["13-across"], new, lights))
+lights["13-across"]["clue"] = {"text": "No sudden departure", "enumeration": "9,5"}
+check("a held clue with a count is left", not fa.linked_head_mended(lights["13-across"], new, lights))
+lights["13-across"]["clue"] = {"text": "Something else entirely"}
+check("other words are left", not fa.linked_head_mended(lights["13-across"], new, lights))
+lights["13-across"]["clue"] = {"text": "and 25-No sudden departure"}
+new["clue"]["enumeration"] = "9,4"
+check("a count that does not fill the lights is left", not fa.linked_head_mended(lights["13-across"], new, lights))
 
 print(f"linked head glue: {'all checks passed' if not fails else f'{fails} FAILED'}")
 sys.exit(fails > 0)
