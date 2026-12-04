@@ -137,7 +137,15 @@ python3() {
     tools/prereset_plan.py)
       case "$2" in
         --cover-first) echo "replan deadline=${CT_DEADLINE:-} now=$(date +%s)" >>"$EVENTS"
-          [ -z "${PLAN_SLEEP:-}" ] || sleep "$PLAN_SLEEP"
+          # PLAN_UNTIL_START: a slow re-plan, slow by an event: once runs are under
+          # way it works until the pool has started one more (the first re-plan
+          # comes before any width is read and answers at once). A pool that
+          # starts nothing while it re-plans holds it to POOL_PLAN_SECS, where it
+          # is stopped and the verdict fails.
+          if [ -n "${PLAN_UNTIL_START:-}" ] && grep -q '^start ' "$EVENTS"; then
+            seen=$(grep -c '^start ' "$EVENTS")
+            until [ "$(grep -c '^start ' "$EVENTS")" -gt "$seen" ]; do sleep 0.05; done
+          fi
           # PLAN_HANG: a planner that hangs once the pool has a run under way (the
           # first re-plan comes before any width is read and starts nothing). Its
           # sleep is for a length no run waits out, so the verdict never rests on
@@ -283,7 +291,7 @@ grep -q '^ALERT' "$EVENTS" && { echo "FAIL alert raised: $(grep '^ALERT' "$EVENT
 # for what is still unlaunched when it lands.
 replan_pool() {  # replan_pool <tag>: run a reordering pool of 8, re-planning each second
   : >"$EVENTS"
-  POOL_SYNC_SECS=1 POOL_REPLANNED_US=0 handled=0
+  POOL_SYNC_SECS=${SYNC_SECS:-1} POOL_REPLANNED_US=0 handled=0
   echo 2 >"$WIDTH_FILE"
   queue=(); for i in $(seq 1 "${POOL_N:-8}"); do queue+=("pooltest-$$-$1$i"); done
   [ -z "${QUEUE_DUP:-}" ] || queue+=("pooltest-$$-$1$QUEUE_DUP")
@@ -300,7 +308,7 @@ replan_verdict() {  # starts while a plan ran, launches over the width, ids not 
        END { bad = 0; for (i in s) if (s[i] != 1) bad++; for (i in h) if (h[i] != 1) bad++
              print over + 0, length(h), bad }' "$EVENTS"
 }
-PLAN_SLEEP=1.5 PLAN_REVERSE=1 POOL_PLAN_SECS=60 replan_pool s
+PLAN_UNTIL_START=1 PLAN_REVERSE=1 POOL_PLAN_SECS=60 POOL_PLAN_POLL=0.1 replan_pool s
 check "a slow re-plan: runs start while it works, within the width, each id once" \
   "1 0 8 0" "$(replan_verdict)"
 check "the background re-plan's order is the one launched" "pooltest-$$-s8" \
@@ -324,15 +332,15 @@ check "the re-plan's planner runs under a deadline 42s out of 60" 1 \
   "$(awk '$1 == "replan" { sub("deadline=", "", $2); sub("now=", "", $3); d = $2 - $3; print (d >= 40 && d <= 42); exit }' "$EVENTS")"
 # A run that fails mid re-plan failed on its own puzzle: the pool goes on filling
 # its slots (10-15 it sank from 7 runs to 2 through one re-plan). The first
-# re-plan starts nothing (no width read yet) and outlasts POOL_SYNC_SECS, so
-# the second begins at the checkpoint after the first run ends, with f3 just
+# re-plan starts nothing (no width read yet); with a sync interval of 0 the
+# second begins at the checkpoint after the first run ends, with f3 just
 # launched, and lasts until a run starts after f3's failure: the failure always
 # lands inside it.
 starts_after_fail() {  # runs started after $1 failed, before the next width read
   awk -v id="$1" '$1 == "fail" && $2 == id { f = 1; next } f && $1 == "width" { exit }
        f && $1 == "start" { n++ } END { print n + 0 }' "$EVENTS"
 }
-PLAN_UNTIL_REFILL=1 FAIL_ID="pooltest-$$-f3" PLAN_SLEEP=1.5 POOL_PLAN_SECS=30 replan_pool f
+SYNC_SECS=0 PLAN_UNTIL_REFILL=1 FAIL_ID="pooltest-$$-f3" POOL_PLAN_SECS=30 POOL_PLAN_POLL=0.1 replan_pool f
 check "a failure mid re-plan: the pool keeps filling its slots" 1 \
   "$(( $(starts_after_fail "pooltest-$$-f3") > 0 ))"
 # A re-plan that hangs is killed at POOL_PLAN_SECS (5: a run lasts up to 0.9s and
