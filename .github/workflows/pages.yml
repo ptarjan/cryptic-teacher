@@ -726,6 +726,7 @@ jobs:
     timeout-minutes: 30
     outputs:
       mode: ${{ steps.scope.outputs.mode }}
+      live: ${{ steps.live.outputs.sha }}
     # A job's permissions replace the workflow's, so this restates contents.
     permissions:
       contents: write  # the requeue step pushes the allowance raises
@@ -742,10 +743,19 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      # The commit the live site was deployed from (empty when there is none): the
+      # diff base below, and the base the annotate shards compare stored puzzles to.
+      - name: Find the live commit
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: echo "sha=$(python3 tools/last_deploy.py "$REPO" || true)" >> "$GITHUB_OUTPUT"
       - name: Choose what to check
         id: scope
         env:
           GH_TOKEN: ${{ github.token }}
+          LIVE: ${{ steps.live.outputs.sha }}
           EVENT: ${{ github.event_name }}
           REPO: ${{ github.repository }}
           FULL: ${{ inputs.full || github.event.schedule == '41 9 * * *' }}
@@ -762,7 +772,8 @@ jobs:
           # The diff base is the commit the live site was built from: everything up
           # to it has been checked, and the diff covers all that came since. No
           # live commit to be found: the full check.
-          base=$(python3 tools/last_deploy.py "$REPO") || full "no live deploy to diff against"
+          base="$LIVE"
+          [ -n "$base" ] || full "no live deploy to diff against"
           echo "diff base: $base"
           git fetch --no-tags --depth=1 --filter=blob:none origin "$base" || full "could not fetch $base"
           python3 tools/validate_scope.py "$base" > "$RUNNER_TEMP/scope.txt" || full "could not work out what changed"
@@ -813,6 +824,14 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      # The live commit's trees, to tell a puzzle the site already holds from one
+      # changed since: see --live-base below. Without them every refusal fails.
+      - name: Fetch the live commit's trees
+        if: ${{ needs.validate.outputs.live != '' }}
+        continue-on-error: true
+        env:
+          LIVE: ${{ needs.validate.outputs.live }}
+        run: git fetch --no-tags --depth=1 --filter=blob:none origin "$LIVE"
       # The build job's clue index (see Restore the clue index there): without it
       # the authored puzzle's copy check parses every puzzle file.
       - name: Restore the clue index
@@ -838,8 +857,13 @@ jobs:
       # Beside the check, tools/drop_superseded.py cancels the run when its build
       # was replaced in the "pages" group and so can never deploy: the shards and
       # requeue stop holding runners.
+      # --live-base: a puzzle byte-identical to the live commit that a rule now
+      # refuses is a warning and goes to the redo queue (the requeue job), so a
+      # rule change cannot stop the deploy for a hint that was already live. A
+      # puzzle changed since the live commit still fails.
       - name: Check a sixteenth of the annotations
         env:
+          LIVE: ${{ needs.validate.outputs.live }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
@@ -848,7 +872,9 @@ jobs:
           python3 tools/drop_superseded.py "$REPO" "$RUN_ID" "$ATTEMPT" --watch &
           watcher=$!
           trap 'kill "$watcher" 2>/dev/null || true' EXIT
-          python3 tools/validate_annotations.py --shard ${{ matrix.shard }}/16 --drift-out "$RUNNER_TEMP/drift.${{ matrix.shard }}.json"
+          base=""
+          if [ -n "$LIVE" ] && git cat-file -e "$LIVE^{commit}" 2>/dev/null; then base="$LIVE"; fi
+          python3 tools/validate_annotations.py --shard ${{ matrix.shard }}/16 ${base:+--live-base "$base"} --drift-out "$RUNNER_TEMP/drift.${{ matrix.shard }}.json"
       - name: Keep what the shard flagged
         uses: actions/upload-artifact@v6
         with:

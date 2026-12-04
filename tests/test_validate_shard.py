@@ -57,4 +57,25 @@ assert part[f1] == {"a-1": 1}, part[f1]                       # observed 4 > all
 assert set(part) == {f0, f1}, "a scoped run adds no field the file lacks"
 assert va.ratchet_backlog({"a-2": dict(zero)}, allowed, False)[f0] == {"a-1": 5, "a-3": 2}   # drained to 0: entry leaves
 
+# A stored puzzle (byte-identical to the live commit) whose errors are all storable ships as warnings and is
+# handed to the requeue; a changed one, or one with any other error, still fails.
+import pathlib
+clue_err, order_err = "19A: definition '*' is only an asterisk; x", "schema: $: keys in the order a, b"
+assert va.storable(clue_err) and va.storable(order_err) and not va.storable("schema: $: missing id")
+assert not va.storable("2 clue(s) missing wordplay.noIndicator") and not va.storable("markup: <b> in a clue")
+assert va.refusal_label(clue_err) == "definition \u2026 is only an asterisk"
+va.LIVE_BASE, was = "base", va.unchanged_since_live
+try:
+    va.unchanged_since_live = lambda path: True
+    p0 = pathlib.Path("puzzles/x-1.json")
+    assert va.stored_refusals(p0, [clue_err, order_err]) == {"19a": clue_err[5:], "": order_err}
+    assert va.stored_refusals(p0, [clue_err, "schema: $: missing id"]) == {}, "one hard error fails the puzzle"
+    va.unchanged_since_live = lambda path: False
+    assert va.stored_refusals(p0, [clue_err]) == {}, "a puzzle changed since the live commit fails"
+    va.unchanged_since_live = lambda path: True
+    va.LIVE_BASE = None
+    assert va.stored_refusals(p0, [clue_err]) == {}, "no live base: every refusal fails"
+finally:
+    va.unchanged_since_live, va.LIVE_BASE = was, None
+
 print(f"test_validate_shard: ok ({len(paths)} puzzles)")

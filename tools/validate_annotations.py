@@ -1358,6 +1358,47 @@ def flagged_clues(warnings, fields):
             for f in fields}
 
 
+#: The commit the live site was built from (--live-base, the deploy's full check). A puzzle file
+#: byte-identical to it was already live: a rule it newly fails is queued for a redo and warned, not a
+#: failure, so a rule change cannot stop the whole site's deploy for a hint that shipped before it.
+LIVE_BASE = None
+STORED_NOTE = "live and unchanged, queued for a redo: "
+STORED = "stored"        # the drift file's key for those: {puzzle: {clue key: the refusal}}
+STORED_REASON = "storedRefusal"    # the class of the queue row, tools/shape_queue.py reads it as a model redo
+_CLUE_ERROR = re.compile(r"^(\d+[AD]): ")
+_KEY_ORDER = re.compile(r"^schema: \$: keys in the order ")
+
+
+def storable(error):
+    """Whether a stored puzzle's error may ship while queued: an error about one clue's hint, or the
+    key order of the file. Anything else (markup, groups, any other schema error, an allowance)
+    stays a failure, stored or not."""
+    return bool(_CLUE_ERROR.match(error) or _KEY_ORDER.match(error))
+
+
+def unchanged_since_live(path):
+    """Whether `path` holds the same blob at HEAD and at LIVE_BASE; False when either cannot be read."""
+    rel = Path(path).resolve().relative_to(Path(__file__).resolve().parent.parent).as_posix()
+    blobs = [subprocess.run(["git", "rev-parse", "--verify", "-q", f"{ref}:{rel}"], capture_output=True, text=True,
+                            cwd=Path(__file__).resolve().parent.parent)
+             for ref in (LIVE_BASE, "HEAD")]
+    return all(b.returncode == 0 for b in blobs) and blobs[0].stdout == blobs[1].stdout
+
+
+def stored_refusals(path, errors):
+    """{clue key ("19a", "" for the file): the refusal} when every error of a live, unchanged puzzle
+    is storable; {} when it is to fail as it is."""
+    if not (LIVE_BASE and errors and all(storable(e) for e in errors) and unchanged_since_live(path)):
+        return {}
+    return {(m.group(1).lower() if (m := _CLUE_ERROR.match(e)) else ""): _CLUE_ERROR.sub("", e) for e in errors}
+
+
+def refusal_label(error):
+    """A refusal without the clue, the quoted words and the ids: what the summary groups by."""
+    text = re.split(r"[;:]|\. ", _CLUE_ERROR.sub("", re.sub(r"'[^']*'", "\u2026", error)))[0]
+    return " ".join(w for w in text.split() if not any(c.isdigit() for c in w))[:70]
+
+
 def check_one(path, corpus, allowed, requeue=()):
     """One puzzle's report: (its printed text, (stem, backlog counts) or None,
     whether it failed). Prints nothing itself, so a pool of workers can run it
@@ -1366,7 +1407,9 @@ def check_one(path, corpus, allowed, requeue=()):
     `requeue` (the backlog fields tools/requeue_drift.py queues): a puzzle past its
     allowance in one of them is not an error here; the clues it flags come back as
     a third item of `seen`, {field: clue keys}, for the CI step that raises the
-    allowance and queues them (requeue_drift.py --publish)."""
+    allowance and queues them (requeue_drift.py --publish). With LIVE_BASE set, a puzzle the live site
+    already holds, whose errors are all storable, passes with those errors as warnings and under
+    STORED in that dict."""
     out = []
     if not path.exists():
         return f"MISSING {path}\n", None, True
@@ -1381,6 +1424,9 @@ def check_one(path, corpus, allowed, requeue=()):
         # dropping them here would exempt exactly the puzzles nobody has
         # looked at.
         out.append(f"{puzzle['id']}: unannotated ({total} clues) — skipped\n")
+        if stored := stored_refusals(path, errors):
+            out += [f"{WARN_PREFIX}{STORED_NOTE}{err}\n" for err in errors]
+            return "".join(out), (path.stem, None, {STORED: stored}), False
         out += [f"{ERROR_PREFIX}{err}\n" for err in errors]
         return "".join(out), None, bool(errors)
     seen = (path.stem, count_backlog(warnings))
@@ -1391,6 +1437,10 @@ def check_one(path, corpus, allowed, requeue=()):
             seen += (over,)
             allowed = {**allowed, **{f: {**allowed[f], path.stem: len(keys)} for f, keys in over.items()}}
     errors += backlog_errors(path.stem, warnings, allowed, style_profile.of(puzzle))
+    if stored := stored_refusals(path, errors):
+        warnings += [STORED_NOTE + e for e in errors]
+        errors = []
+        seen = (*seen, {**(seen[2] if len(seen) > 2 else {}), STORED: stored})
     status = "OK" if not errors else "FAIL"
     by = f" ({puzzle['setter']})" if puzzle.get("setter") else ""
     out.append(f"{puzzle['id']}{by}: {annotated}/{total} annotated — {status}\n")
@@ -1470,6 +1520,11 @@ def main(argv):
     if "--drift-out" in argv:
         at = argv.index("--drift-out")
         drift_out, argv = argv[at + 1], argv[:at] + argv[at + 2:]
+    # --live-base SHA (the deploy's full check): see LIVE_BASE.
+    global LIVE_BASE
+    if "--live-base" in argv:
+        at = argv.index("--live-base")
+        LIVE_BASE, argv = argv[at + 1], argv[:at] + argv[at + 2:]
     if shard and "--tighten" in argv:
         raise SystemExit("--shard cannot --tighten: only an unsharded run has seen every puzzle")
     if "--tighten" in argv and "--deploy" in argv:
@@ -1514,10 +1569,12 @@ def main(argv):
     for text, seen, bad in check_all(paths, corpus, allowed, requeue):
         sys.stdout.write(text)
         if seen is not None:
-            observed[seen[0]] = seen[1]
+            if seen[1] is not None:
+                observed[seen[0]] = seen[1]
             for field, keys in (seen[2] if len(seen) > 2 else {}).items():
                 drift.setdefault(field, {})[seen[0]] = keys
-                print(f"{WARN_PREFIX}{seen[0]}: {len(keys)} {field} clue(s) past the allowance: queued for the burn")
+                if field != STORED:
+                    print(f"{WARN_PREFIX}{seen[0]}: {len(keys)} {field} clue(s) past the allowance: queued for the burn")
         failed = failed or bad
     if drift_out:
         Path(drift_out).write_text(json.dumps(drift, indent=1) + "\n")

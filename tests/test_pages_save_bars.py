@@ -17,6 +17,12 @@ def test_the_draw_step_reports_how_many_cards_it_drew():
     assert 'echo "drawn=$to_draw" >> "$GITHUB_OUTPUT"' in MAKE_OG
 
 
+def test_no_cache_path_globs_the_puzzle_folder():
+    # puzzles/ holds ~140k entries; a glob over it blew the cache action's stack (tools/cache_tar.sh)
+    for line in re.findall(r"(?:CB_PATH:|path:)\s*(.*)", PAGES):
+        assert not re.search(r"puzzles/.*\*", line), line
+
+
 def test_the_cards_save_is_gated_on_the_drawn_count():
     step = PAGES[PAGES.index("- name: Save the social cards"):]
     cond = re.search(r"if: \$\{\{ (.*?) \}\}", step).group(1)
