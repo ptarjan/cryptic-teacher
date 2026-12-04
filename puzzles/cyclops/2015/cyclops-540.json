@@ -567,43 +567,76 @@
     ],
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 10,
+       "note": "after means what is to come follows another piece"
+      },
+      {
+       "text": "on",
+       "at": 66,
+       "note": "on means one piece is attached to the next"
+      }
+     ],
      "parts": [
       {
-       "words": "being rejected",
-       "gives": "N",
-       "note": "a rejection is a no, and N is the usual shorthand for no on a voting form"
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "being rejected",
+         "at": 28,
+         "note": "being rejected means sent back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "big knock",
+         "at": 16,
+         "gives": "TON",
+         "note": "a knock is an innings in cricket, and a ton is a score of a hundred"
+        }
+       ]
+      },
+      {
+       "words": "hot",
+       "at": 46,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on a tap"
       },
       {
        "op": "anagram",
        "indicators": [
         {
          "text": "staggers",
-         "note": "someone who staggers lurches about unsteadily, so these letters are thrown into a new order"
+         "at": 57,
+         "note": "to stagger is to move unsteadily, so the letters lurch into a new order"
         }
        ],
        "parts": [
         {
-         "words": "'hot' Nigel",
-         "note": "the letters taken as written"
-        },
-        {
-         "words": "feet",
-         "gives": "FT",
-         "note": "FT is the abbreviation for feet"
+         "words": "Nigel",
+         "at": 51
         }
        ]
+      },
+      {
+       "words": "feet",
+       "at": 69,
+       "gives": "FT",
+       "note": "ft is the abbreviation for feet, the unit of length"
       }
      ]
     },
     "explanation": {
-     "surface": "Nigel Farage, rejected by voters, reels about punch-drunk after a heavy blow.",
-     "walkthrough": "The parse is loose: the anagram needs one more N than the hot Nigel letters supply, best taken as the no of rejection. Nigel is Nigel Farage, then leader of UKIP.",
-     "definitionFit": "When there is nothing left, all is used up or spent, so someone or something is utterly exhausted."
+     "surface": "A politician reels about, worn out, after a heavy rejection.",
+     "walkthrough": "'being rejected' turns back a cricket score, and 'staggers' is the anagram signal. 'After' and 'on' only join the pieces.",
+     "definitionFit": "When a supply is completely finished, there is no more of it remaining."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "staggers"
+     "misdirectedWord": "knock"
     }
    }
   },

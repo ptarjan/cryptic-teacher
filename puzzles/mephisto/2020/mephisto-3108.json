@@ -1336,39 +1336,56 @@
      "indicators": [
       {
        "text": "up",
-       "note": "in a down entry up means read from bottom to top"
+       "at": 23,
+       "note": "in a down entry, up means the letters are written from bottom to top"
       }
      ],
      "parts": [
       {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "will make a break for it",
-         "note": "making a break for it means escaping, so the word and leaves"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "words": "is to stand",
-         "note": "the words taken as written; the letters left once one word escapes run backwards in the clue only by coincidence, so this is not a hidden word"
+         "words": "is",
+         "at": 11
         },
         {
-         "gives": "AND"
+         "words": "to",
+         "at": 14
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "will make a break for it",
+           "at": 30,
+           "note": "to make a break for it is to escape, so some letters run away and are lost"
+          }
+         ],
+         "parts": [
+          {
+           "words": "stand",
+           "at": 17
+          },
+          {
+           "words": "and",
+           "at": 26,
+           "note": "taken as written: these are the letters that leave"
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A young hoodlum is told to get to his feet and duly tries to escape.",
-     "walkthrough": "The letters AND escape from IS TO STAND, leaving ISTOST, which then reads upwards. A tsotsi is a South African township gangster.",
-     "definitionFit": "Tsotsi is South African slang for a young urban criminal or gang member, a thug."
+     "surface": "A young criminal in court is about to get to his feet and bolt.",
+     "walkthrough": "'will make a break for it' sends AND out of STAND, leaving ST. 'up' then turns the whole run IS + TO + ST upwards.",
+     "definitionFit": "A South African word for a young street criminal from the townships."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "and"
+     "misdirectedWord": "break"
     }
    }
   },
