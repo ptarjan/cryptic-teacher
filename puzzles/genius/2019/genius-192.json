@@ -854,14 +854,15 @@
      "parts": [
       {
        "words": "A",
-       "note": "taken as written"
+       "at": 0
       },
       {
        "op": "container",
        "indicators": [
         {
          "text": "eaten by",
-         "note": "something eaten by another ends up inside it"
+         "at": 16,
+         "note": "something eaten ends up inside the eater, so one piece goes within another"
         }
        ],
        "parts": [
@@ -870,14 +871,17 @@
          "indicators": [
           {
            "text": "tailless",
-           "note": "tailless means the last letter is cut off, for both the fish and the dog"
+           "at": 25,
+           "pick": 2,
+           "note": "again the rear end is missing, so the final letter is dropped"
           }
          ],
          "parts": [
           {
            "words": "dog",
+           "at": 34,
            "gives": "FIDO",
-           "note": "Fido is the stock name for a pet dog"
+           "note": "Fido is a traditional name for a pet dog"
           },
           {
            "gives": "O"
@@ -886,11 +890,20 @@
         },
         {
          "op": "deletion",
+         "indicators": [
+          {
+           "text": "tailless",
+           "at": 2,
+           "pick": 1,
+           "note": "an animal's tail is its rear end, so having none means losing the final letter"
+          }
+         ],
          "parts": [
           {
            "words": "fish",
+           "at": 11,
            "gives": "RAY",
-           "note": "a ray is a flat sea fish"
+           "note": "a ray is a flat-bodied fish"
           },
           {
            "gives": "Y"
@@ -902,15 +915,12 @@
      ]
     },
     "explanation": {
-     "surface": "A grim pet-shop scene: a fish with no tail swallowed by a dog that has lost its tail too.",
-     "walkthrough": "The preamble defines this title, Afraid by Terry Fide and Sophia Full (terrified, so fearful). Tailless applies to both RAY and FIDO.",
-     "definitionFit": "The preamble names this as a work of fiction by the co-authors, so no words in the clue define it."
+     "surface": "A fish with no tail is gobbled up by a dog that has no tail either.",
+     "definitionFit": "The preamble supplies the meaning: this is the title of an invented book, whose co-authors have punning names that suit it."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false,
-     "joke": "absurd",
-     "misdirectedWord": "dog"
+     "aptDefinition": false
     }
    }
   },
