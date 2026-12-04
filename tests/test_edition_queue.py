@@ -52,6 +52,9 @@ vlm_reader.reachable = lambda *a, **k: False
 vlm_reader._SLOTS[0] = vlm_reader.SLOTS_FALLBACK
 import file_archive_org_puzzles as f
 import edition_queue as eq
+# Hermetic and fast: no puzzle is filed here. The listing of the checkout's puzzles/ (~15k Times files parsed,
+# ~50 s on a CI runner at the first plan) is empty; the cases that want a held puzzle set _held_list or held_dates.
+f._held_folders = lambda series: {}
 eq.cpu_gate_reader = lambda: 0.0  # this host's load must not gate the tests' starts
 eq.idle_gate_reader = lambda: 1e6  # nor its idle cores
 # nor its free memory: mem_gate.room's real MemAvailable (3 GB floor + 600 MB a unit) held starts on a
