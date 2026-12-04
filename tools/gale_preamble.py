@@ -42,7 +42,7 @@ DATE_ROW = re.compile(r"^\W*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[
 HEADING = re.compile(r"^\W*CLUES\W*$")
 #: The title row ("Crossword No. 522. By Sirius", "Crossword 2,946") or the setter's alone ("by Amicus") the preamble stands
 #: under when the page prints no notice over it, and the words of the notice's own rows that are not.
-TITLE = re.compile(r"Crossword\W+(?:No\W+)?\d|^\W*by\s+[A-Z]\w+(?:\s+\w+){0,2}\W*$|^\W*No\W+[\d,]{3,6}\b")
+TITLE = re.compile(r"Crossword\W+(?:No\W+)?\d|^\W*THE\s+LISTENER\W*$|^\W*by\s+[A-Z]\w+(?:\s+\w+){0,2}\W*$|^\W*No\W+[\d,]{3,6}\b")
 NOT_TITLE = re.compile(r"marked|corner|envelope|Editor|solutions?\s+of|Report|Solution", re.IGNORECASE)
 #: A row of a coupon's lines (the entry form printed under the grid), no text of a preamble's.
 FORM = re.compile(r"^\W*(?:name|address|alternative\s*prize)\W*$", re.IGNORECASE)
@@ -110,6 +110,14 @@ def column_of(lines, head):
     below = sorted((ln for ln in lines if ln[0] >= head[3] - 5), key=lambda ln: ln[0])[:8]
     if not below:
         return None
+    # A list runs down from its heading: lines that start more than STACK_GAP row heights under it are another
+    # column's (a reading that lost the list's own lines).
+    if below[0][0] - head[3] > STACK_GAP * (head[3] - head[1]):
+        return None
+    # A "line" several rows tall is a block of text a reader boxed whole (a clue run on over the gutter into the
+    # neighbouring article), no line of the column's: its edges say nothing of where the column stands.
+    usual = statistics.median(ln[1] - ln[0] for ln in below)
+    below = [ln for ln in below if ln[1] - ln[0] <= TITLE_TALL * usual] or below
     # the column the heading stands over: the first line whose span is nearest the heading's (the first by y, of the
     # lines in the heading's column)
     near = min(below, key=lambda ln: max(0, ln[2] - head[2], head[0] - ln[3]))
@@ -272,7 +280,7 @@ def notice_bottom(words, geometry, local=False):
     wide = build_rows(*above(words, across, columns if local else None))
     narrow = build_rows(*above(words, across, columns))
     for found in (NOTICE_END, NOTICE_DATE, HEADING, TITLE):
-        rows = narrow if found is HEADING else wide
+        rows = narrow if found in (HEADING, TITLE) else wide
         hits = [i for i, r in enumerate(rows) if found.search(r[2]) and (found is not TITLE or not NOT_TITLE.search(r[2]))]
         if hits:
             i = hits[-1]
