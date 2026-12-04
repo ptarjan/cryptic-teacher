@@ -21,6 +21,7 @@ import copy
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import wordplay
@@ -86,6 +87,22 @@ _DASHES = str.maketrans({"\u2013": "-", "\u2014": "-", "\u2212": "-"})
 def folded(text):
     """What two readings of a text compare on: its quotes straight and its dashes hyphens. Never stored."""
     return straight(text).translate(_DASHES)
+
+
+#: Marks a reader gives for another's: a prime for a quote, the CJK plus for a plus sign.
+_LOOKALIKE = str.maketrans({"′": "'", "″": '"', "十": "+", "➕": "+"})
+
+
+def unwide(text):
+    """`text` with the full-width forms a CJK-trained reader gives for ASCII marks ("（" for "(", "？" for "?")
+    made ASCII, and a prime or a CJK plus made the quote or plus sign it stands for."""
+    return unicodedata.normalize("NFKC", text).translate(_LOOKALIKE) if isinstance(text, str) else text
+
+
+def compared(text):
+    """What two readings of a preamble compare on: folded() with each full-width or lookalike mark made the ASCII
+    one (unwide). Never stored."""
+    return unwide(folded(text))
 
 
 def typeset(text):

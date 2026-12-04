@@ -30,7 +30,7 @@ NOTICE_START = re.compile(r"^\W*Pr[il1]z?[ez]s?\b", re.IGNORECASE)
 NOTICE_END = re.compile(r"decision\s+is\s+final|decision\s+final", re.IGNORECASE)
 NOTICE_DATE = re.compile(r"closing\s+date\b", re.IGNORECASE)
 #: The words of the closing date that run on into a row of their own ("post on Friday, November 3").
-NOTICE_TAIL = re.compile(r"^\W*(?:first\s+)?post\s+on\b|^\W*(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b|^\W*\w+day,?\s+\w+\s+\d+", re.IGNORECASE)
+NOTICE_TAIL = re.compile(r"^\W*(?:first\s+)?post\s+on\b|^\W*on\W*$|^\W*on\s+\w+day\b|^\W*(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b|^\W*\w+day,?\s+\w+\s+\d+", re.IGNORECASE)
 #: The lists' heading "CLUES" alone on a row (the 1930s pages print the preamble under it, with no notice).
 HEADING = re.compile(r"^\W*CLUES\W*$")
 #: The title row ("Crossword No. 522. By Sirius", "Crossword 2,946") or the setter's alone ("by Amicus") the preamble stands
@@ -216,6 +216,23 @@ def joined(rows):
     return re.sub(r"\s+", " ", text).strip()
 
 
+#: A row that starts within this share of the usual row height under the notice's foot, and is shorter than CUT_ROW of it,
+#: is the notice's own last row cut by a crop's top edge (its descenders, read as "Gut He a tie or"), no preamble's.
+CUT_NEAR = 0.5
+CUT_ROW = 0.7
+
+
+def uncut(rows, bottom):
+    """`rows` (top to bottom) without the rows at their head that are a slice of the notice's last row: they start
+    within CUT_NEAR row heights of `bottom` and stand under CUT_ROW of the usual row's height (the median)."""
+    if len(rows) < 3:
+        return rows
+    usual = statistics.median(r[1] - r[0] for r in rows)
+    while rows and rows[0][0] - bottom < CUT_NEAR * usual and rows[0][1] - rows[0][0] < CUT_ROW * usual:
+        rows = rows[1:]
+    return rows
+
+
 def reading_of(words, geometry, bottom, wordy=False):
     """One reader's text of the preamble (a possibly empty string), None when it cannot tell: `words` its words,
     `geometry` where the page's columns are (columns_of), `bottom` where the notice ends (notice_bottom). `wordy`: a row of which under half the words are words or
@@ -223,6 +240,7 @@ def reading_of(words, geometry, bottom, wordy=False):
     if not geometry or bottom is None:
         return None
     rows = [r for r in rows_over(words, geometry) if (r[0] + r[1]) / 2 > bottom]
+    rows = uncut(rows, bottom)
     if wordy:
         rows = [r for r in rows if 2 * suspects(r[2].split()) <= len(r[2].split())]
     rows = stack(rows)
@@ -238,7 +256,7 @@ def reading_of(words, geometry, bottom, wordy=False):
 
 def key(word):
     """What two readings of a word compare on: its letters and marks, the quotes' and dashes' kinds not."""
-    return quotes.folded(word).lower()
+    return quotes.compared(word).lower()
 
 
 def slice_key(words):
@@ -285,6 +303,26 @@ def anchors(base, others):
     return [(i, [m[i] for m in maps]) for i in sorted(set.intersection(*(set(m) for m in maps)))] if maps else []
 
 
+def mark_majority(forms):
+    """The stretch of `forms` ({form: [stretch]}, readings whose letters agree but that all print their marks
+    (quotes, brackets, stops) differently) whose every mark between two letters at least two of the readings print
+    as it does: a reading that has them all, else None (no mark is taken on one reading's word, and no text is
+    made up that no reading prints)."""
+    readings = [(re.split(r"[^\W_]", form), st) for form, sts in forms.items() for st in sts]
+    if len(readings) < 3:
+        return None
+    best = []
+    for i in range(len(readings[0][0])):
+        counts = {}
+        for gaps, _ in readings:
+            counts[gaps[i]] = counts.get(gaps[i], 0) + 1
+        gap, n = max(counts.items(), key=lambda kv: kv[1])
+        if n < 2:
+            return None
+        best.append(gap)
+    return next((st for gaps, st in readings if gaps == best), None)
+
+
 def stretch_vote(stretches):
     """The stretch (a word list) the readings `stretches` ((words, engine) in the preferred reader's order)
     settle on, None when they do not. The letters two engines print alike stand, in the form most readings print
@@ -300,7 +338,7 @@ def stretch_vote(stretches):
         for st, f in best:
             forms.setdefault(re.sub(r"-+", "", slice_key(st)), []).append(st)
         top = max(forms.values(), key=len)
-        return top[0] if len(top) >= 2 else None
+        return top[0] if len(top) >= 2 else mark_majority(forms)
     ours = {slice_key(st): st for st, f in stretches if f != TESS}
     theirs = [st for st, f in stretches if f == TESS]
     if len(ours) == 1 and sum(1 for _, f in stretches if f != TESS) >= 2 and all(not t for t in theirs):
@@ -330,6 +368,32 @@ def unclosed(text):
 AMBIGUOUS = re.compile(r"\([IlO]\b|\b[IlO]\)")
 
 
+def respaced(text, base):
+    """`text` with a space put in at each place `base` has a word end that `text` runs together (the RapidOCR
+    Chinese model's "Eachof14clues", "light,the"): where the two texts' characters (spaces aside) agree on both
+    sides of the break. No character is changed, so the readings still must agree on every one."""
+    ref, own = base.split(), text.split()
+    r, s = "".join(ref), "".join(own)
+    if not r or not s:
+        return text
+    cuts, at = set(), 0
+    for w in own[:-1]:
+        at += len(w)
+        cuts.add(at)
+    ends, at = [], 0
+    for w in ref[:-1]:
+        at += len(w)
+        ends.append(at)
+    for i, j, n in SequenceMatcher(None, r, s, autojunk=False).get_matching_blocks():
+        cuts.update(j + (p - i) for p in ends if i < p < i + n)
+    out, last = [], 0
+    for c in sorted(cuts):
+        out.append(s[last:c])
+        last = c
+    out.append(s[last:])
+    return " ".join(out)
+
+
 def vote(texts, families):
     """The text readings of two engines (`families`, one name per text, the first text the base) agree on word
     for word, else None: the readings' words aligned, each stretch between the words all print alike settled by
@@ -337,7 +401,7 @@ def vote(texts, families):
     pairs = [(t, f) for t, f in zip(texts, families) if t]
     if len({f for _, f in pairs}) < 2:
         return None
-    words = [t.split() for t, _ in pairs]
+    words = [pairs[0][0].split()] + [respaced(t, pairs[0][0]).split() for t, _ in pairs[1:]]
     names = [f for _, f in pairs]
     base, others = words[0], words[1:]
     marks = [(-1, [-1] * len(others))] + anchors(base, others) + [(len(base), [len(o) for o in others])]
@@ -425,7 +489,7 @@ def preamble(readings, crop_words=None, why=None, third=None):
             or COMMA_CAPITAL.search(text)):
         why["why"] = "guard"
         return None
-    typed = quotes.typeset(text)
+    typed = quotes.typeset(quotes.unwide(text))
     if unclosed(typed):
         why["why"] = "guard"
         return None
