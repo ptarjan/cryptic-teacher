@@ -1722,15 +1722,17 @@ def held_mended(old, puzzle, cut=None):
         b = new.split()
         bare = re.sub(r"\s*\(\s*\)", "", was).split()
         empty = "()" in was and bare == b
+        dashed = bool(re.search(r"[\u2014\u2013]", new)) and not re.search(r"[\u2014\u2013]", was) \
+            and re.sub(r"\s*[\u2014\u2013]\s*", " ", new).split() == was.split()
         longer = len(bare) > len(b) and bare[:len(b)] == b
-        if not empty and not (longer and cut and cut.get(f"{key[0]}-{key[1]}") and cut_alike(bare[len(b):], cut[f"{key[0]}-{key[1]}"])):
+        if not empty and not dashed and not (longer and cut and cut.get(f"{key[0]}-{key[1]}") and cut_alike(bare[len(b):], cut[f"{key[0]}-{key[1]}"])):
             continue
         clue = now[key]
         if fa.ocr_clues.suspect(new, printed=clue.get("asPrinted") or ()) or fa.ocr_clues.fault(
                 new, clue.get("enumeration"), e.get("length"), clue.get("asPrinted") or ()):
             continue
         e["clue"] = {**e["clue"], "text": new}
-        if not empty:
+        if not empty and not dashed:
             e.pop("annotation", None)
         out[f"{key[0]}-{key[1]}"] = new
     return out

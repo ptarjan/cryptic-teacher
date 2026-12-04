@@ -20,6 +20,8 @@ paper "listener", rel "tls:NAME"), after the Jumbo's pages.
 """
 import contextlib
 import datetime
+import functools
+import itertools
 import json
 import os
 import re
@@ -1246,6 +1248,7 @@ def tail_cut(laid, readings, lengths, cuts=None):
     (footer_cut) is cut too, and a "()" goes. A clue with no count, or a count that does not fill its light, is left
     as it is. `cuts`, a dict, is given {light: the words cut} (a "()" is not a cut)."""
     import difflib
+
     import file_trove_puzzles as ftp
     out = dict(laid)
     for lid, (text, enum, group) in laid.items():
@@ -1273,6 +1276,50 @@ def tail_cut(laid, readings, lengths, cuts=None):
     return out
 
 
+#: Where a reading puts a dash: spaced, an em or en dash, or a hyphen glued between letters ("of the-with").
+DASH_AT = re.compile(r"\s+[\u2014\u2013-]{1,2}\s+|[\u2014\u2013]|(?<=[A-Za-z])-(?=[A-Za-z])")
+#: Readings that must put a dash between the same two words for it to go back (DASH_VOTES).
+DASH_VOTES = 2
+
+
+#: A dash set apart or an em or en dash: the marks no compound word holds.
+DASH_MARK = re.compile(r"\s+[\u2014\u2013-]{1,2}\s+|[\u2014\u2013]")
+
+
+def pairs_split(text, pattern, norm):
+    """{(last word, first word)} of each two pieces `text` splits into at `pattern`, the words normalised by `norm`."""
+    pieces = [p.split() for p in pattern.split(text) if p.strip()]
+    return {(norm(a[-1]), norm(b[0])) for a, b in itertools.pairwise(pieces)}
+
+
+def dash_back(laid, readings):
+    """`laid` with the dash a quotation prints for its blanked answer ("I am always of the \u2014 with the learned")
+    put back between two words where DASH_VOTES readings (`readings`: [({light: (text, enum, group)}, raw text)]) set
+    one between those words and the voted clue has none there, the readers having dropped a lone dash the vote
+    outnumbered. Only a quotation's, and only a mark is added, never a word."""
+    norm = lambda w: re.sub(r"\W", "", w.lower())
+    out = dict(laid)
+    for lid, (text, enum, group) in laid.items():
+        if not text or not QUOTE_MARK.search(text) or re.search(r"[\u2014\u2013]", text):
+            continue
+        words = text.split()
+        pairs = [(norm(a), norm(b)) for a, b in itertools.pairwise(words)]
+        votes, strong = [0] * len(pairs), [0] * len(pairs)
+        for lay, _ in readings:
+            got = (lay.get(lid) or ("",))[0]
+            seen = pairs_split(got, DASH_AT, norm)
+            marked = pairs_split(got, DASH_MARK, norm)
+            for i, pair in enumerate(pairs):
+                votes[i] += pair in seen and "" not in pair
+                strong[i] += pair in marked and "" not in pair
+        # a hyphen glued between letters is a real compound's as often as a lost dash's: one reading must mark it
+        at = [i for i, v in enumerate(votes) if v >= DASH_VOTES and strong[i]]
+        if len(at) == 1:
+            words[at[0]] += " \u2014"
+            out[lid] = (" ".join(words), enum, group)
+    return out
+
+
 @contextlib.contextmanager
 def tail_cutting(cuts=None):
     """al.vote with tail_cut applied to what it lays, for the length of one TLS page's read; `cuts` is given the
@@ -1290,7 +1337,7 @@ def tail_cutting(cuts=None):
                 parsed, _ = al.parse(t, per_list=figures) if t.strip() else (None, None)
                 if parsed:
                     lays.append((al.lay(parsed), t))
-            laid = tail_cut(laid, lays, lengths, cuts)
+            laid = dash_back(tail_cut(laid, lays, lengths, cuts), lays)
         return verdict, laid
     al.vote = vote
     try:
@@ -1314,10 +1361,9 @@ def tail_due(row):
     return row["file"] in tail_pages()
 
 
-def tail_pages(_cache={}):
-    if "pages" not in _cache:
-        _cache["pages"] = frozenset(json.loads(TAIL_PAGES.read_text()))
-    return _cache["pages"]
+@functools.cache
+def tail_pages():
+    return frozenset(json.loads(TAIL_PAGES.read_text()))
 
 
 #: Bumped to read once more the pages whose suspect clue a lost space glues (glue_due). r62.

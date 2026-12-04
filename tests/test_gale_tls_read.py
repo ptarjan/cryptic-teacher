@@ -155,6 +155,20 @@ assert jr.held_mended(_lost, _short, {"1-down": "Entries submitted from the webs
 assert jr.held_mended(_lost, _short, {"1-down": "here and there"}) == {"1-down": "Governess in grey and good attire"}
 _h2 = _pz("A clue with a tail here ()")
 assert jr.held_mended(_h2, {"entries": [{**_pz("A clue")["entries"][0], "length": 6}]}) == {}
+# a quotation's lone dash the vote dropped goes back where two readings set one between the same words, one marking it
+_q = "\u201cI am always of the with the learned if they speak first\u201d (William Congreve)"
+_ql = {"18-down": (_q, "7", None)}
+_rd = [({"18-down": ("I am always of the \u2014 with the learned if they speak first\u201d", "7", None)}, ""),
+       ({"18-down": ("I am always of the-with the learmed if they speak first\u201d", "7", None)}, ""),
+       ({"18-down": (_q, None, None)}, "")]
+assert t.dash_back(_ql, _rd)["18-down"][0].startswith("\u201cI am always of the \u2014 with the learned")
+# a glued hyphen alone (a compound word) or one reading's dash is no evidence; no quotation is touched
+assert t.dash_back(_ql, _rd[1:])["18-down"] == _ql["18-down"] and t.dash_back(_ql, _rd[:1])["18-down"] == _ql["18-down"]
+_plain = {"1-down": ("I am always of the with", "7", None)}
+assert t.dash_back(_plain, _rd[:2]) == _plain
+_hd = _pz("\u201cI am always of the with the learned\u201d")
+assert jr.held_mended(_hd, _pz("\u201cI am always of the \u2014 with the learned\u201d")) == {
+    "1-down": "\u201cI am always of the \u2014 with the learned\u201d"} and "annotation" in _hd["entries"][0]
 # TAIL_FIX: a page whose filed clues hold a glued tail or a "()" (tools/data/tls_tail_glue.json) is read once more
 _page = sorted(t.tail_pages())[0]
 _tr = {"file": _page, "version": t.VERSION, "whole": True, "blank": [], "clues": 28, "agreed": 28}
