@@ -112,7 +112,9 @@ def dd_misses_wordplay(ann, clue, answer):
             while i >= 0:
                 ws = own[i:i + len(ans)]
                 if any(i < c < i + len(ans) for c in ({len(flat) - c for c in cuts} if rev else cuts)) \
-                        and not inside(min(ws), max(ws)):
+                        and not inside(min(ws), max(ws)) and (min(ws), max(ws)) != (0, len(words) - 1):
+                    # A run over every word of the clue leaves no word to say "hidden": "Bell island?"
+                    # (times-18223 ELLIS: Ellis Bell, Ellis Island) holds ELLIS across bELL ISland by chance.
                     return "hidden"
                 i = text.find(ans, i + 1)
     if len(ans) >= MIN_ANAGRAM:

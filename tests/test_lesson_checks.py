@@ -24,6 +24,9 @@ check("an anagram with no indicator among the other clue words is a bonus, not a
       L.dd_misses_wordplay(DD, "Strip, like piles do", "DESPOIL"))
 check("a word hidden across clue words", "hidden", L.dd_misses_wordplay(DD, "Lift off is no longer early", "REAR"))
 check("a word hidden backwards", "hidden", L.dd_misses_wordplay(DD, "Is pinching more than just a dram", "NIPS"))
+check("a run over every word of the clue has no word to signal it (times-18223 ELLIS)", None,
+      L.dd_misses_wordplay(DD, "Bell island?", "ELLIS"))
+check("one more word, and the hidden word is flagged again", "hidden", L.dd_misses_wordplay(DD, "Some bell island?", "ELLIS"))
 check("a hidden word inside one clue word is chance", None, L.dd_misses_wordplay(DD, "One who is offering", "RING"))
 check("the answer as a whole clue word is the definition", None, L.dd_misses_wordplay(DD, "Good news", "GOOD"))
 check("a parsed clue is not a double definition", None, L.dd_misses_wordplay(
