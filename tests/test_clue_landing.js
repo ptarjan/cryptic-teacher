@@ -157,8 +157,8 @@ for n, d, t, a in ((5, "across", "Test clue (4)", "TEST"), (3, "down", "Other cl
 for (const ref of ["5A", "3D"])
   assert(new RegExp('<a rel="nofollow" href="[^"]*\\?p=everyman-4172&amp;c=' + ref + '">Try with hints</a></p>').test(rows),
     "clue " + ref + " has its own Try with hints link");
-assert(/<article id="5-across"><h3>Test clue \(4\)<\/h3><p><span>5 across<\/span> <b>TEST<\/b>/.test(rows),
-  "the clue is the row's heading, the number and answer under it: " + rows);
+assert(/<article id="5-across"><h3>Test clue \(4\)<\/h3><p><span>5 across<\/span> <a [^>]*>Try with hints<\/a><\/p>.*<details class="s-ans"><summary>Reveal answer<\/summary><p><b>TEST<\/b><\/p>/.test(rows),
+  "the clue is the row's heading, the number under it, the answer behind Reveal answer: " + rows);
 
 if (fails.length) { console.error(fails.join("\n")); process.exit(1); }
 console.log("ok");
