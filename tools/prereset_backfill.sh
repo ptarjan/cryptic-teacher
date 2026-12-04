@@ -288,12 +288,17 @@ WORKER_JOB="pre-reset backfill"
 # by it, since by the time the re-plan is done most of those runs have exited
 # and the few still alive would each look like the whole burn's CPU.
 wave_width() {
-  local w err said="${RUNS:-/tmp}/.width_said" key
+  local w err said="${RUNS:-/tmp}/.width_said" key wline
   err=$(mktemp)
   weekly_read >/dev/null   # the pacing loop lives on this call: keep the landing current
   w=$(CT_SPAN_RUNS="${POOL_SPAN_RUNS:-}" python3 tools/prereset_plan.py --may-pause --width ${wide:-} 2>"$err")
   # One line when the width or its caps change, not at every checkpoint.
-  key=$(head -1 "$err" | grep '^width ' | sed 's/ · .*//')
+  # The width line is the planner's LAST stderr line: a throttled meter read (HTTP 429) puts
+  # "note:" lines before it, and reading only the first line dropped it from the log for as
+  # long as the reads were throttled (12-04 20:20: the status stayed at "waiting: nothing may
+  # start right now · usage pace" while 40 bags ran).
+  wline=$(grep -m1 '^width ' "$err")
+  key=${wline%% · *}
   # Printed when the width changes (its caps move with the load every minute). stderr: this
   # function's stdout IS the width.
   # The width, and the rush decision (prereset_plan.rush_choice: rushing, or pacing
@@ -304,11 +309,14 @@ wave_width() {
     printf '%s\n' "$said_key" >"$said"
     printf '%s · %s in flight · %s committed last hour\n' "$key" "${#POOL_RUNS[@]}" \
       "$(git log --since='1 hour ago' --format=%s 2>/dev/null | grep -c '^Annotate')" >&2
-    head -1 "$err" | sed -n 's/^[^·]*· /  why: /p' >&2
+    sed -n 's/^[^·]*· /  why: /p' <<<"$wline" >&2
   fi
   grep -v '^width ' "$err" >&2
   rm -f "$err"
-  case "$w" in ''|*[!0-9]*) echo "${wide:-14}" ;; *) echo "$w" ;; esac
+  case "$w" in
+    ''|*[!0-9]*) echo "width: the planner gave no width; keeping ${wide:-14}" >&2; echo "${wide:-14}" ;;
+    *) echo "$w" ;;
+  esac
 }
 # Above this the weekly window really is gone and a failing run means it. The
 # meter sits at 99 when the week is spent, which is also what the reset ping
