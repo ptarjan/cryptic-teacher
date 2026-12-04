@@ -343,36 +343,49 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "about",
        "at": 13,
-       "note": "about signals the remaining letters are moved around into a new order"
+       "note": "about can mean moving around here and there, so the letters are rearranged"
       }
      ],
      "parts": [
       {
-       "words": "Restlessness",
-       "at": 0
-      },
-      {
-       "words": "Len's",
-       "at": 19,
-       "gives": "LENS",
-       "note": "the name Len with its possessive s, taken as the letters to remove"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "absence",
+         "at": 25,
+         "note": "absence means something is missing, so letters are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Restlessness",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "Len's",
+         "at": 19,
+         "gives": "LENS",
+         "note": "taken as written, with the S counted"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Fidgeting while Len is away causes anxiety and pressure.",
-     "walkthrough": "'Absence' tells you to strike out L, E, N and S from RESTLESSNESS; 'about' rearranges the remaining eight letters.",
-     "definitionFit": "Pressures and strains on a person or material are both called by this plural noun."
+     "surface": "People are uneasy because Len is away, and the mood is getting fraught.",
+     "walkthrough": "'absence' takes out four letters, which are not side by side, and 'about' rearranges the eight that remain.",
+     "definitionFit": "A plural noun for pressures, whether on the mind or on a structure."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "absence"
+     "misdirectedWord": "about"
     }
    }
   },
