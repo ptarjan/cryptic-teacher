@@ -1806,12 +1806,12 @@
      }
     ],
     "wordplay": {
-     "op": "substitution",
+     "op": "container",
      "indicators": [
       {
        "text": "later",
        "at": 36,
-       "note": "later says the second letter goes in further along the word than the first, so the drink from the wine goes in at a second, later point"
+       "note": "later places a second addition further along, after the point where the first one went in"
       }
      ],
      "parts": [
@@ -1821,7 +1821,7 @@
         {
          "text": "imbibing",
          "at": 6,
-         "note": "to imbibe is to drink in, so the word for drunk takes the following letters into itself"
+         "note": "imbibing is drinking in, so one part swallows another and holds it inside"
         }
        ],
        "parts": [
@@ -1829,7 +1829,7 @@
          "words": "Drunk",
          "at": 0,
          "gives": "LEGLESS",
-         "note": "legless is British slang for very drunk, too drunk to stand"
+         "note": "legless is British slang for very drunk"
         },
         {
          "op": "last",
@@ -1837,58 +1837,47 @@
           {
            "text": "last of",
            "at": 15,
-           "note": "the last of Martini is its final letter, I"
+           "pick": 1,
+           "note": "last of asks for only the closing letter of the word that follows"
           }
          ],
          "parts": [
           {
            "words": "Martini",
-           "at": 23,
-           "note": "final letter taken"
+           "at": 23
           }
          ]
         }
        ]
       },
       {
-       "gives": "GL"
-      },
-      {
-       "op": "container",
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last of",
+         "at": 43,
+         "pick": 2,
+         "note": "last of again asks for only the closing letter of the word that follows"
+        }
+       ],
        "parts": [
         {
-         "gives": "GL"
-        },
-        {
-         "op": "last",
-         "indicators": [
-          {
-           "text": "last of",
-           "at": 43,
-           "note": "the last of wine is its final letter, E"
-          }
-         ],
-         "parts": [
-          {
-           "words": "wine",
-           "at": 51,
-           "note": "final letter taken"
-          }
-         ]
+         "words": "wine",
+         "at": 51
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A drinker downs a Martini and then some wine, ending up legless and answerable to nobody.",
-     "walkthrough": "LEGLESS (British slang for very drunk) takes in I and E at two separate points: I after the first L, and, 'later', E after the G, giving LIEGE-LESS.",
-     "definitionFit": "A liege is a feudal lord, so someone liegeless owes allegiance to no superior."
+     "surface": "A drinker finishes the Martini, then the wine, with nobody in charge of them.",
+     "walkthrough": "'imbibing' takes in one letter and 'later' adds another further along, so the two 'last of' letters go into separate gaps of the British slang word for drunk.",
+     "definitionFit": "A liege was a feudal lord, so someone without one owes allegiance to nobody."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Drunk"
+     "misdirectedWord": "later"
     }
    }
   },
