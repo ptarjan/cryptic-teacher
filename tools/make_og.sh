@@ -59,15 +59,31 @@ trap 'rm -rf "$TMP"' EXIT
 #
 # Chrome's own diagnosis is kept and printed only when the shot fails: a card
 # that did not get drawn is exactly when you want to know why.
+#
+# Each Chrome gets a profile directory of its own (--user-data-dir): two
+# headless Chromes sharing the default profile lock it and one of them fails,
+# which is what lets draw() run four at once.
 shot() {  # shot <html> <png>
-  local err
+  local err profile
+  profile="$(mktemp -d "$TMP/chrome-XXXXXX")"
   if ! err=$("$CHROME" --headless --no-sandbox --disable-gpu \
-      --disable-dev-shm-usage --hide-scrollbars \
+      --disable-dev-shm-usage --hide-scrollbars --user-data-dir="$profile" \
       --screenshot="$2" --window-size=1200,630 "file://$1" 2>&1); then
+    rm -rf "$profile"
     echo "make_og.sh: $CHROME could not draw $2: $err" >&2
     return 1
   fi
+  rm -rf "$profile"
 }
+
+# One card's shot, run by xargs below in a shell of its own: <puzzle number>.
+shot_card() {
+  shot "$TMP/$1.html" "$REPO/og/$1.png" && echo "wrote og/$1.png"
+}
+export -f shot shot_card
+export CHROME TMP REPO
+#: Chromes at once; a runner has 4 cores, and a shot is one Chrome start.
+OG_JOBS="${OG_JOBS:-4}"
 
 page() {  # page <slug>
   local out="$REPO/og/page/$1.png"
@@ -120,11 +136,10 @@ draw() {  # draw <puzzle number>...
   [ $# -gt 0 ] || return 0
   python3 "$REPO/tools/make_og_card.py" --out-dir "$TMP" "$@"
   local n pairs=()
-  for n in "$@"; do
-    shot "$TMP/$n.html" "$REPO/og/$n.png"
-    pairs+=("$n" "$TMP/$n.html")
-    echo "wrote og/$n.png"
-  done
+  for n in "$@"; do pairs+=("$n" "$TMP/$n.html"); done
+  # xargs exits 123 when any shot failed (each returns 1), and set -e then stops
+  # the run here, before --record: a card that was not drawn is never recorded.
+  printf '%s\0' "$@" | xargs -0 -n1 -P"$OG_JOBS" bash -c 'shot_card "$1"' _
   python3 "$REPO/tools/make_og_card.py" --record "${pairs[@]}"
 }
 
