@@ -746,7 +746,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Relating to enzymes not found in beer? Fine",
+    "text": "Relating to enzymes not found in beer, full-flavoured mostly",
     "enumeration": "10"
    },
    "solution": "ALLOSTERIC",
@@ -765,17 +765,20 @@
        "indicators": [
         {
          "text": "in",
-         "note": "being in something means sitting inside it, so one word goes inside the other"
+         "at": 30,
+         "note": "being in something means sitting inside it, so one part goes within another"
         }
        ],
        "parts": [
         {
          "words": "beer",
+         "at": 33,
          "gives": "ALE",
          "note": "ale is a kind of beer"
         },
         {
          "words": "not found",
+         "at": 20,
          "gives": "LOST",
          "note": "something lost has not been found"
         }
@@ -783,28 +786,36 @@
       },
       {
        "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 54,
+         "note": "mostly means nearly all of it, so the last letter is dropped"
+        }
+       ],
        "parts": [
         {
-         "words": "Fine",
-         "gives": "ERIC",
-         "note": "an eric was a blood-fine in old Irish law"
+         "words": "full-flavoured",
+         "at": 39,
+         "gives": "RICH",
+         "note": "a rich sauce or stew is full of flavour"
         },
         {
-         "gives": "E"
+         "gives": "H"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A biochemist reports, with relief, no enzymes in the beer.",
-     "walkthrough": "As published online the parse gives one E too many: ALLOSTE plus ERIC. The newspaper version ended 'full-flavoured mostly', RIC(H), which works exactly.",
-     "definitionFit": "Allosteric describes enzymes whose activity changes when a molecule binds at a site other than the active one."
+     "surface": "A chemist describes proteins that are missing from a strong-tasting drink.",
+     "walkthrough": "'In' signals the container and 'mostly' drops a final letter. 'Not found' looks like a deletion signal, but it supplies letters of its own.",
+     "definitionFit": "It describes proteins whose activity changes when a molecule binds away from the active site."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Fine"
+     "misdirectedWord": "found"
     }
    }
   },
