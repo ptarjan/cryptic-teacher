@@ -2560,15 +2560,7 @@ class ClassYield:
             now = self.clock()
             self.rows.append([now, cls, unit.get("reason") or "", wrote, secs])
             self.rows = [r for r in self.rows if now - r[0] <= CLASS_HOURS * 3600]
-            if self.path is not None:
-                try:
-                    path = Path(self.path())
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
-                    tmp.write_text(json.dumps(self.rows))
-                    os.replace(tmp, path)
-                except OSError:
-                    pass
+            self.save()
 
     def note_scan(self, unit, found, secs):
         """A finished never-scanned scan: a row of class "scan" for its paper-decade (scan_band_key), `found` 1 when it
@@ -3738,16 +3730,16 @@ def scan_share(ceiling, reads_due, pair=None, reread=None, redo_reads=0):
     Unmeasured (`pair` None: scan_pair_rate of all decades, `reread`: reread_rate): a third of the unit ceiling, at least 1.
     Measured: the ceiling in proportion to a never-scanned page's new files per unit-hour (scan plus read) and the
     waiting rereads', at least 1 and at most what leaves the reads their measured share of the time (the pair's
-    read_fraction, at least 1 slot) and the `redo_reads` hint-redo reads ready (they go first and must not wait for
-    a scan to end). 12-04 20:03-21:05 UTC: scans held to a third while never-read reads ran out (3.0 against 0.8)."""
+    read_fraction, at least 1 slot). While `redo_reads` hint-redo reads are ready, which go first, scans hold no more
+    than the unmeasured third. 12-04 20:03-21:05 UTC: scans held to a third while never-read reads ran out (3.0 against 0.8)."""
     if not reads_due:
         return None
     if pair is None or reread is None:
         return max(1, ceiling // 3)
     rate, read_fraction = pair
-    keep = max(1, math.ceil(ceiling * read_fraction - 1e-9)) + max(0, redo_reads)
+    keep = max(1, math.ceil(ceiling * read_fraction - 1e-9))
     share = ceiling * rate / (rate + reread) if rate + reread > 0 else ceiling / 3
-    return max(1, min(round(share), ceiling - keep))
+    return max(1, min(round(share), ceiling - keep, ceiling // 3 if redo_reads else ceiling))
 
 
 def times_scans_pending(scan_lists, tried, busy, scanned):
