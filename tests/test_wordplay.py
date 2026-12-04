@@ -202,6 +202,26 @@ try:
     check("a note naming no span is refused", False, "accepted")
 except w.WordplayError as e:
     check("a note naming no span is refused", "name no span" in str(e), str(e))
+# A null note names no span and says nothing: it goes, even when another span still wants a note
+# (quiptic-1084 'throwback': null, toughie-378 'on': null).
+tree = w.translate({"wp": "[a]A + [b]B", "notes": {"a": "the letter", "throwback": None}}, "a b", "AB")
+check("a leftover null note is dropped", "throwback" not in str(tree), tree)
+try:
+    w.translate({"wp": "[a]A + [b]B", "notes": {"a": "the letter", "zzz": "real text"}}, "a b", "AB")
+    check("a leftover note with text is still refused", False, "accepted")
+except w.WordplayError as e:
+    check("a leftover note with text is still refused", "name no span" in str(e), str(e))
+# A compound word giving its first letter by its tail is the split word it is (nation-3270 dogface).
+tree = w.translate({"wp": "[Accomplished]DID + [dogface]D + [moved to the front]LED",
+                    "notes": {"dogface": "the face of dog is its first letter"}},
+                   "Accomplished dogface moved to the front and wasted time", "DIDDLED")
+mid = tree["parts"][1]
+check("[dogface]D becomes first<face>([dog])",
+      mid.get("op") == "first" and mid["indicators"][0]["text"] == "face" and mid["parts"][0]["words"] == "dog"
+      and mid["indicators"][0].get("note") == "the face of dog is its first letter", tree)
+tree = w.translate({"wp": "first<head>([Hothead])"}, "Hothead", "H")
+check("first<head>([Hothead]) becomes first<head>([Hot])",
+      tree.get("op") == "first" and tree["parts"][0]["words"] == "Hot" and tree["indicators"][0]["text"] == "head", tree)
 tree = w.translate({"wp": "[a]A", "notes": {"a": "the letter", "frail numb": "stray"}}, "a", "A")
 check("a stray note when every span has one is dropped", "the letter" in str(tree) and "stray" not in str(tree), tree)
 

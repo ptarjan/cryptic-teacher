@@ -2527,6 +2527,52 @@ def _with_rule_mends(tree, clue, answer):
     return None
 
 
+#: Words that, ending a compound clue word, say "its first letter" (dogface: the face of dog).
+SPLIT_FIRST_TAILS = ("head", "face", "front", "top", "start")
+_BARE_INITIAL_LEAF = re.compile(r"\[([A-Za-z]+)\]([A-Z])(?![A-Za-z])")
+
+
+_FIRST_OVER_COMPOUND = re.compile(r"first<([A-Za-z]+)>\(\[([A-Za-z]+)\]\)")
+
+
+def _first_over_prefix(m, clue_words):
+    """`first<head>([Hothead])` as `first<head>([Hot])`: the indicator is the tail of the very word it
+    picks from, so the leaf and the indicator would share letters (span_overlap). The one correction
+    is the word without its tail; only when the clue prints the word whole and the rest is 3+ letters."""
+    tail, word = m.group(1), m.group(2)
+    head = word[:-len(tail)]
+    if (tail.lower() in SPLIT_FIRST_TAILS and word.lower().endswith(tail.lower()) and len(head) >= 3
+            and word.lower() in clue_words and head.lower() not in clue_words):
+        return f"first<{word[-len(tail):]}>([{head}])"
+    return m.group(0)
+
+
+def _split_initial_mended(clue_out, clue):
+    """`clue_out` with a compound clue word that gives its first letter by a tail indicator
+    written as the split word it is: `[dogface]D` becomes `first<face>([dog])` (the pieces dog +
+    face spell the clue word exactly, the standard split-word device the redo gate already keeps).
+    The one correction the bare-initial rule leaves: the tail names the pick, the rest is what
+    is picked from. The model's note on the whole word moves to the indicator. Only a word the
+    clue prints whole, a 3+ letter remainder, and a leaf whose letter is the word's first."""
+    wp = clue_out.get("wp") or ""
+    notes = dict(clue_out.get("notes") or {})
+    clue_words = {w.lower() for w in re.findall(r"[A-Za-z]+", clue)}
+
+    def mend(m):
+        word, letter = m.group(1), m.group(2)
+        for tail in SPLIT_FIRST_TAILS:
+            head = word[:-len(tail)]
+            if (word.lower().endswith(tail) and len(head) >= 3 and word.lower() in clue_words
+                    and head.lower() not in clue_words and notes.get(tail) is None and letter == word[0].upper()):
+                if word in notes:
+                    notes[tail] = notes.pop(word)
+                return f"first<{word[-len(tail):]}>([{head}])"
+        return m.group(0)
+    mended = _BARE_INITIAL_LEAF.sub(mend, wp)
+    mended = _FIRST_OVER_COMPOUND.sub(lambda m: _first_over_prefix(m, clue_words), mended)
+    return clue_out if mended == wp else {**clue_out, "wp": mended, "notes": notes}
+
+
 def translate(clue_out, clue, answer, taken=(), respell=None):
     """The stored tree for one clue of model output ({"wp", "notes"}),
     checked against `answer`. Notes are keyed by span words (`#2` for a
@@ -2534,6 +2580,7 @@ def translate(clue_out, clue, answer, taken=(), respell=None):
     `taken` are (start, end) clue spans already used (the definitions), so a
     word in both picks another copy; `respell(text, clue)` spells each span's
     words as the clue prints them first (a retyped apostrophe or capital)."""
+    clue_out = _split_initial_mended(clue_out, clue)
     tree = parse(clue_out["wp"])
     _split_ellipsis(tree, clue)
     if respell:
@@ -2556,6 +2603,8 @@ def translate(clue_out, clue, answer, taken=(), respell=None):
                 break
     if notes:
         _rekey(notes, tree)
+    for k in [k for k, v in notes.items() if v is None]:
+        del notes[k]    # a null note says nothing and names no span: dropping it loses nothing
     if notes and not _spans_owed_a_note(tree):
         # Every span that needs a note has one: a leftover is a stray extra (the commonest
         # 'name no span' refusal in the annotate bag), and dropping it loses nothing.

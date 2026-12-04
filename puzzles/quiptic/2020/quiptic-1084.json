@@ -1606,27 +1606,24 @@
      "indicators": [
       {
        "text": "nursing",
-       "note": "nursing means cradling something in one's arms, so the scrambled letters hold the rest"
+       "at": 14,
+       "note": "nursing means holding close, so one set of letters cradles another"
       }
      ],
      "parts": [
       {
-       "op": "reversal",
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Foreign",
+         "at": 0,
+         "note": "foreign means strange or alien, so these letters are made strange by rearrangement"
+        }
+       ],
        "parts": [
         {
-         "op": "anagram",
-         "indicators": [
-          {
-           "text": "Foreign",
-           "note": "foreign means strange and unfamiliar, so the word after it is rearranged"
-          }
-         ],
-         "parts": [
-          {
-           "words": "nanny",
-           "note": "the letters to rearrange"
-          }
-         ]
+         "words": "nanny",
+         "at": 8
         }
        ]
       },
@@ -1635,32 +1632,45 @@
        "parts": [
         {
          "words": "European",
-         "gives": "E",
-         "note": "E is the abbreviation for European"
+         "at": 22,
+         "gives": "E"
         },
         {
-         "words": "throwback",
-         "gives": "BOL",
-         "note": "a throw is a lob, and back turns it round"
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 36,
+           "note": "back means in the reverse direction, so the letters are read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "throw",
+           "at": 31,
+           "gives": "LOB",
+           "note": "to lob is to throw high"
+          }
+         ]
         },
         {
          "words": "English",
-         "gives": "E",
-         "note": "E is the abbreviation for English"
+         "at": 44,
+         "gives": "E"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "An overseas nanny cares for a European child who resembles an English queen of old.",
-     "walkthrough": "'throwback' looks like one word for an ancestral likeness, but it splits into a throw and a reversal signal.",
-     "definitionFit": "Anne Boleyn was the second wife of Henry VIII and Queen of England until her execution in 1536."
+     "surface": "A nanny from abroad looks after a European child who is a throwback to an English queen.",
+     "walkthrough": "'Foreign' rearranges NANNY as ANNYN; 'nursing' places E, BOL ('throw', LOB, turned 'back') and E inside it.",
+     "definitionFit": "Henry VIII's second wife, mother of Elizabeth I, beheaded in 1536."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "throwback"
+     "misdirectedWord": "nursing"
     }
    }
   },
