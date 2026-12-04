@@ -706,7 +706,7 @@ def check_length(puzzle, checkable, flags):
         legs = [by_id.get(gid, {}).get("solution") for gid in group]
         if any(not s for s in legs):
             continue  # part of the answer is unpublished; nothing to compare yet
-        held = sum(len(normalise(s)) for s in legs)
+        held = sum(len(normalise(s, digits=digits_waived(puzzle))) for s in legs)
         # A counted continuation counts its own light, in any paper. "See 2 (6)"
         # has no wordplay to count anything else with: cryptic-23578's 7-down is
         # that exactly, six cells of IGNATIUS LOYOLA whose "(8,6)" is printed

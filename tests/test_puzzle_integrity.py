@@ -447,6 +447,18 @@ def block_combo():
 
     print("RESTORED", length_count())
 
+def block_digit_count():
+    import puzzle_integrity as pi
+
+    entry = {"number": 1, "direction": "across", "length": 5, "solution": "THE22",
+             "clue": {"text": "Teams on the pitch", "enumeration": "3,2"}}
+    for name, extra in (("WAIVED", {"digits": True, "preamble": "One answer holds numbers."}),
+                        ("PLAIN", {})):
+        flags = []
+        pi.check_length({"id": "sundaytel-2500", "entries": [entry], **extra}, [entry], flags)
+        print(name, len(flags))
+
+
 def block_unheld():
     import puzzle_integrity as pi
 
@@ -1015,6 +1027,12 @@ try:
     same(f"dropping PUBLISHED_WRONG alone reproduces its own {n_pw} finding(s), not UNLINKED_IN_SOURCE's", field("DROP_PUBLISHED_WRONG", combo), n_pw)
     same(f"dropping UNLINKED_IN_SOURCE alone reproduces its own {n_uis} finding(s), not PUBLISHED_WRONG's", field("DROP_UNLINKED_IN_SOURCE", combo), n_uis)
     same("both tables restored, clean again", field("RESTORED", combo), "0")
+
+    print("a digit counts towards the enumeration only where the preamble waives digits")
+    digit_count, _ = run_block(block_digit_count)
+    died(digit_count, "the digit count check")
+    same("THE22 is (3,2) under digits: true", field("WAIVED", digit_count), "0")
+    same("without the waiver the digits are not counted", field("PLAIN", digit_count), "1")
 
     print("a table key naming a puzzle not filed is a FILED finding, not a crash")
     unheld, _ = run_block(block_unheld)
