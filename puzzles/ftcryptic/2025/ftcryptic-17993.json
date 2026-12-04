@@ -1418,40 +1418,50 @@
        "indicators": [
         {
          "text": "periodically",
-         "note": "periodically means at regular intervals, so every other letter is kept"
+         "at": 5,
+         "note": "periodically means at regular intervals, so every other letter is taken"
         }
        ],
        "parts": [
         {
          "words": "rainy",
-         "note": "the first, third and fifth letters of rainy"
-        },
-        {
-         "words": "and",
-         "note": "the first and third letters of and"
+         "at": 18
         }
        ]
       },
       {
-       "op": "first",
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "periodically",
+         "at": 28,
+         "note": "the same signal again: letters are taken at regular intervals"
+        }
+       ],
        "parts": [
         {
-         "words": "hot",
-         "note": "the first of the alternate letters of hot"
+         "words": "and",
+         "at": 24
         }
        ]
+      },
+      {
+       "words": "hot",
+       "at": 41,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on a tap"
       }
      ]
     },
     "explanation": {
-     "surface": "A city where the weather is now wet and now scorching.",
-     "walkthrough": "The alternate letters of each word are taken; from hot only the first one is needed, a slight looseness.",
-     "definitionFit": "Riyadh is the capital of Saudi Arabia, so it is an example of a city."
+     "surface": "A town's weather switches between wet spells and heat.",
+     "walkthrough": "'And' looks like a joining word, but it supplies letters: each 'periodically' picks from one word, the first from 'rainy' and the second from 'and'.",
+     "definitionFit": "The capital of Saudi Arabia, so it is an example of a city."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "periodically"
+     "misdirectedWord": "and"
     }
    }
   },

@@ -67,7 +67,12 @@ _EXTRA_PAIRS = frozenset({("PLAYED", "P"), ("ELECTRONICALLY", "E"), ("ELECTRONIC
                           ("METERS", "M"), ("METRES", "M"), ("INSTITUTE", "I"),  # round 18 (judged fine)
                           # round 19, each in a named dictionary: Collins K "Cambodia (international car registration)"
                           # (Kampuchea is its former name), Collins t. "teaspoon(ful)", Chambers N "90" (the old numeral)
-                          ("KAMPUCHEA", "K"), ("CAMBODIA", "K"), ("TEASPOON", "T"), ("NINETY", "N")})  # compass adjectives, "united" and "without" (w/o), judged fine
+                          ("KAMPUCHEA", "K"), ("CAMBODIA", "K"), ("TEASPOON", "T"), ("NINETY", "N"),
+                          # other spellings of readings the table holds (rouble, litre, kilometre, kilogram, sulphur)
+                          ("RUBLE", "R"), ("RUBLES", "R"), ("LITER", "L"), ("LITERS", "L"), ("KILOMETER", "K"),
+                          ("KILOGRAMME", "K"), ("SULFUR", "S"),
+                          # the symbols of physics and statistics, and the Australian state's letter
+                          ("CAPACITANCE", "C"), ("PROBABILITY", "P"), ("QUEENSLAND", "Q")})  # compass adjectives, "united" and "without" (w/o), judged fine
 
 
 def _known_pair(words, gives):

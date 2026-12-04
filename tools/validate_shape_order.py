@@ -32,6 +32,10 @@ def moved_letters(tree):
             ps = [p for p in d.get("parts") or [] if isinstance(p, dict)]
             if d.get("op") != "deletion" or d.get("unchecked") or len(ps) != 2 or "op" in ps[1]:
                 continue
+            # The clue names the letter taken out in words of its own, and the sibling's letter in others:
+            # two letters, not one that travels ([old]O + [island]I + del<expressing>([cat]LIONESS, [love]O)).
+            if ps[1].get("words"):
+                continue
             cut = wordplay.letters(ps[1].get("gives"))
             # A plain truncation beside a leaf of the same letter is a coincidence, as in
             # _sibling_gives (cryptic-30087 11a: [Old]O + ... + del<without finishing>([too]ALSO, O)).
@@ -52,7 +56,7 @@ def _plain_cut(d):
 
 #: Further plain-truncation words the _DEL_END list lacks: "diminished" HALL is HAL (toughie-3063 4d
 #: L + ET + del(HALL, L)), "tailed" MICE is MIC (ftcryptic-18118 2d). None says a letter travels.
-_PLAIN_CUT_SYNONYMS = re.compile(r"\b(?:diminish\w*|reduc\w*|lessen\w*|shrunk|shrinking|tailed|trimmed|pruned)\b", re.I)
+_PLAIN_CUT_SYNONYMS = re.compile(r"\b(?:diminish\w*|reduc\w*|lessen\w*|shrunk|shrinking|tailed|trimmed|pruned|docking)\b", re.I)
 
 
 def _sibling_gives(kids, d, cut_part):

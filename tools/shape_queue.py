@@ -557,6 +557,11 @@ WARN_ONLY = ("indFolded", "charadeOrder", "cutInLeaf", "nonWordOperand", "select
 MECHANICAL = ("metaCoincidence",)
 
 
+#: A clue whose printed text was mended under its hint (tools/mend_run_on_clues.py queues it). No detector
+#: tests it: a redo that reads the mended clue and comes out the same tree confirms the hint, and settles the row.
+CLUE_MENDED = "clue had next clue run on"
+
+
 def model_reason(reason):
     """`reason` without the MECHANICAL classes' parts ("a: why; metaCoincidence: why" -> "a: why"); ""
     when nothing else is named. A hint may hold "; " itself: a part starts only at "<class>:"."""

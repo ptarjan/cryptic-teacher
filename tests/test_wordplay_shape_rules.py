@@ -636,7 +636,17 @@ check("a plain truncation by a synonym of 'shortened' beside the same letter is 
       v.moved_letters(LETHAL))
 check("the same deletion carrying a travel word is still a moved letter", 1, v.moved_letters(
     {**LETHAL, "parts": [LETHAL["parts"][0], LETHAL["parts"][1], {**LETHAL["parts"][2], "indicators": [{"text": "dropping"}]}]}))
-for _w, _g in (("kampuchea", "K"), ("Cambodia", "K"), ("teaspoon", "T"), ("ninety", "N")):
+check("a deletion whose cut letter has clue words of its own is no move (telegraph-30310 OILINESS)", 0, v.moved_letters(
+    {"op": "charade", "parts": [{"words": "old", "gives": "O"}, {"words": "island", "gives": "I"}, {
+        "op": "deletion", "indicators": [{"text": "expressing"}],
+        "parts": [{"words": "cat", "gives": "LIONESS"}, {"words": "love", "gives": "O"}]}]}))
+_capital = lambda at, w: {"op": "first", "indicators": [{"text": "capital of", "at": at}], "parts": [{"words": w}]}
+check("two picks signalled by two printed copies of the same words are two picks (cryptic-22076 ATHENS)", 0,
+      v.repeated_selections({"op": "charade", "parts": [_capital(30, "Albania"), _capital(65, "Serbia")]}))
+check("two picks under one printed copy are one acrostic", 1,
+      v.repeated_selections({"op": "charade", "parts": [_capital(30, "Albania"), _capital(30, "Serbia")]}))
+for _w, _g in (("kampuchea", "K"), ("Cambodia", "K"), ("teaspoon", "T"), ("ninety", "N"), ("rubles", "R"),
+               ("liters", "L"), ("sulfur", "S"), ("Queensland", "Q")):
     check(f"{_w} is {_g} in a dictionary (Collins, Chambers): not a bare initial", 0, v.bare_initials(
         {"op": "charade", "parts": [{"words": _w, "gives": _g}, {"words": "x", "gives": "AB"}]}))
 check("a long word with no such reading is still a bare initial", 1, v.bare_initials(

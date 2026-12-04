@@ -805,10 +805,12 @@ def apply(path, annotations, by=None, only=None, partial=False):
     # A refused redo (a bag run writes the rest, --partial) is not a written clue:
     # done() would judge the old hint on file and prune a row whose reason no
     # detector re-checks (sundaytimes-4689 23a, "unchecked_step", 11-03), so it
-    # is marked tried like a held one.
+    # is marked tried like a held one. A redo that came out the same over a mended clue
+    # confirms the hint (shape_queue.CLUE_MENDED): its row is settled.
+    same = {k for k in unchanged if relisted.get(k) != shape_queue.CLUE_MENDED}
     shape_queue.done(puzzle, {k for k, v in annotations.items() if v is not None and k not in held
-                      and k not in unchanged and k not in refused and (only is None or k in only)},
-                     {k for k in [*held, *unchanged, *refused] if k in relisted})
+                      and k not in same and k not in refused and (only is None or k in only)},
+                     {k for k in [*held, *same, *refused] if k in relisted})
     for eid, new in fixes.items():
         print(f"apply_annotations: {eid} corrected to {new} — it agrees with every "
               f"crossing and printed answer (solutions.corrected)")

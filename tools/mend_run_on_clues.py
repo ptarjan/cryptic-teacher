@@ -436,7 +436,6 @@ def mend_file(path, write=False, annotated=False, queued=None, skipped=None):
     return done, refused
 
 
-QUEUE_REASON = "clue had next clue run on"
 UNMENDED_HEAD = ("# Clues that hold another light's whole clue (an OCR run-on) which tools/mend_run_on_clues.py would not cut, "
                  "and why.\n# puzzle id, light, reason. A snapshot of the last pass (`--unmended`): delete a row once the clue "
                  "is read again.\n")
@@ -451,7 +450,7 @@ def queue_clues(rows):
         for pid, lids in sorted(rows.items()):
             for lid in lids:
                 if f"{pid}#{lid}" not in known:
-                    have.append({"id": f"{pid}#{lid}", "reason": QUEUE_REASON})
+                    have.append({"id": f"{pid}#{lid}", "reason": shape_queue.CLUE_MENDED})
         shape_queue.save_all(have)
 
 
