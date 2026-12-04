@@ -1699,45 +1699,40 @@
      "indicators": [
       {
        "text": "Send back",
-       "note": "sending something back returns it the other way, so the letters are read in reverse"
+       "at": 0,
+       "note": "to send something back is to return it, so the letters run in the opposite direction"
       }
      ],
      "parts": [
       {
-       "op": "charade",
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "initial",
+         "at": 26,
+         "note": "initial means at the beginning, so only the opening run of letters is used"
+        }
+       ],
        "parts": [
         {
-         "words": "Anne",
-         "note": "taken as written; the run on into the next word is not a hidden word, since the setter signals only its initial"
-        },
-        {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "initial",
-           "note": "an initial is a first letter, so only the start of the surname is used"
-          }
-         ],
-         "parts": [
-          {
-           "words": "Hathaway's",
-           "note": "the opening letter of Hathaway, as initial directs; the reversed run across both words is a coincidence of this parse"
-          }
-         ]
+         "words": "Anne Hathaway's",
+         "at": 10,
+         "gives": "ANNEH",
+         "note": "the run goes from the first name into the surname"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Returning a monogrammed dye with Shakespeare's wife's initial on it.",
-     "walkthrough": "'Anne Hathaway's initial' wants to be A or AH; it is the full first name plus the surname's initial, all turned round.",
-     "definitionFit": "Henna is a reddish-brown dye made from a plant's leaves, used on hair and skin."
+     "surface": "Someone is told to return the first hair colouring used by a film star.",
+     "walkthrough": "'initial' stops the run at the H of the surname, giving ANNEH, and 'Send back' reverses it.",
+     "definitionFit": "This is a reddish-brown colouring from a plant, used on hair and skin."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Send"
+     "misdirectedWord": "initial"
     }
    }
   },
