@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-04",
+  "check": "28 entries, 48 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-down": "DINOSAUR",
+   "2-down": "USER",
+   "3-down": "ERRAND",
+   "4-down": "HAIRLINE",
+   "5-down": "CATTLEPENS",
+   "6-down": "LAYOUT",
+   "7-across": "AIRSTRIP",
+   "8-down": "POTMAN",
+   "9-across": "ABADAN",
+   "10-across": "BOAR",
+   "11-across": "ALTERATION",
+   "12-across": "MAIMED",
+   "13-down": "MANCHESTER",
+   "14-across": "ANISETTE",
+   "15-across": "RANCID",
+   "16-down": "IDEALIST",
+   "17-across": "CEMENT",
+   "18-down": "THEATRES",
+   "19-down": "REPEAL",
+   "20-across": "CASHMERE",
+   "21-down": "ASHLAR",
+   "22-across": "RESTED",
+   "22-down": "RISING",
+   "23-across": "CHISELLERS",
+   "24-across": "PATE",
+   "24-down": "PASS",
+   "25-across": "CARESS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +65,41 @@
     "text": "An old creature lumbering around is confused",
     "enumeration": "8"
    },
-   "solution": "DINOSAUR"
+   "solution": "DINOSAUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An old creature lumbering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 36,
+       "note": "something confused has lost its proper order, so letters here are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "around is",
+       "at": 26,
+       "note": "taken as written, as the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clumsy, aged animal is wandering about, bewildered.",
+     "definitionFit": "The great extinct reptiles are popularly pictured as ponderous, heavy-footed beasts from prehistory."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +113,11 @@
     "text": "He spends some time in the House raising various points",
     "enumeration": "4"
    },
-   "solution": "USER"
+   "solution": "USER",
+   "annotationWithheld": {
+    "why": "Scan confirms the clue 'He spends some time in the House raising various points' for USER: the letters run through 'House raising' and 'He spends' could define it, but 'various points' is left with no job, and no other parse gives the letters.",
+    "clue": "He spends some time in the House raising various points"
+   }
   },
   {
    "number": 3,
@@ -58,7 +131,41 @@
     "text": "Go astray and there'll be a charge made",
     "enumeration": "6"
    },
-   "solution": "ERRAND"
+   "solution": "ERRAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a charge made",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go astray",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to err is to go astray"
+      },
+      {
+       "words": "and",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wander off the route and you will have to pay a fee.",
+     "walkthrough": "The surface suggests money, but this charge is a task someone is given to carry out.",
+     "definitionFit": "A charge can be a task entrusted to someone, such as a trip to deliver a message."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +179,34 @@
     "text": "What determines how much a person has up top",
     "enumeration": "8"
    },
-   "solution": "HAIRLINE"
+   "solution": "HAIRLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What determines how much a person has up top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What determines how much a person has up top",
+       "at": 0,
+       "note": "'up top' usually refers to brains, but here it is what grows on the scalp"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Where it sits on the forehead shows how far someone has gone bald."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 5,
@@ -83,7 +217,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "They imprison neat writers",
+    "text": "They imprison neat writers!",
     "enumeration": "6-4",
     "separators": [
      {
@@ -92,7 +226,43 @@
      }
     ]
    },
-   "solution": "CATTLEPENS"
+   "solution": "CATTLEPENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They imprison",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "neat",
+       "at": 14,
+       "gives": "CATTLE",
+       "note": "neat is an old word for cows and oxen"
+      },
+      {
+       "words": "writers",
+       "at": 19,
+       "gives": "PENS",
+       "note": "pens are things that write"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tidy authors are being locked up by some harsh regime.",
+     "walkthrough": "'Neat' looks like 'tidy', but it is the old farming noun. It also tells you which prisoners the definition has in mind.",
+     "definitionFit": "These are enclosures that keep farm animals shut in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "neat"
+    }
+   }
   },
   {
    "number": 6,
@@ -112,7 +282,28 @@
      }
     ]
    },
-   "solution": "LAYOUT"
+   "solution": "LAYOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrange",
+      "at": 0,
+      "meaning": "to set things in order, as with goods on a table"
+     },
+     {
+      "text": "invest",
+      "at": 11,
+      "meaning": "to put money into something, to spend it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The same phrasal verb covers spreading items in order and spending a sum of money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -132,7 +323,44 @@
      }
     ]
    },
-   "solution": "AIRSTRIP"
+   "solution": "AIRSTRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for down-to-earth travellers",
+      "at": 16,
+      "note": "describes the place by who uses it: people who come down to earth in a plane"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Publicises",
+       "at": 0,
+       "gives": "AIRS",
+       "note": "to air an opinion is to make it public"
+      },
+      {
+       "words": "tour",
+       "at": 11,
+       "gives": "TRIP",
+       "note": "a tour is a trip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company advertises a holiday aimed at sensible, unpretentious people.",
+     "walkthrough": "'Down-to-earth' suggests sensible people, but it is literal: these travellers are landing.",
+     "definitionFit": "It is the runway where people on a plane come down to the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down-to-earth"
+    }
+   }
   },
   {
    "number": 8,
@@ -146,7 +374,34 @@
     "text": "A snooker-player at the bar?",
     "enumeration": "6"
    },
-   "solution": "POTMAN"
+   "solution": "POTMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A snooker-player at the bar?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A snooker-player at the bar?",
+       "at": 0,
+       "note": "a snooker player sinks balls in pockets, and the word for doing that also suggests a job in a pub"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This pub worker collects empty glasses, and snooker players score by knocking balls into pockets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "snooker-player"
+    }
+   }
   },
   {
    "number": 9,
@@ -160,7 +415,58 @@
     "text": "A man of learning and potential in Iran",
     "enumeration": "6"
    },
-   "solution": "ABADAN"
+   "solution": "ABADAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Iran",
+      "at": 32,
+      "note": "gives the location of the place rather than naming what it is"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "man of learning",
+       "at": 2,
+       "gives": "BA",
+       "note": "a BA is a Bachelor of Arts, someone with a degree"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "potential",
+         "at": 22,
+         "note": "potential means capable of becoming something else, so letters here take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and",
+         "at": 18,
+         "note": "taken as written, as the letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A promising scholar is living in the Middle East.",
+     "definitionFit": "This is a city with a large oil refinery, near the head of the Persian Gulf."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "potential"
+    }
+   }
   },
   {
    "number": 10,
@@ -174,7 +480,49 @@
     "text": "The beast advocates accommodating none",
     "enumeration": "4"
    },
-   "solution": "BOAR"
+   "solution": "BOAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The beast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accommodating",
+       "at": 20,
+       "note": "accommodating means giving room to, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "advocates",
+       "at": 10,
+       "gives": "BAR",
+       "note": "the bar is the collective name for barristers"
+      },
+      {
+       "words": "none",
+       "at": 34,
+       "gives": "O",
+       "note": "none is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unpleasant person recommends being helpful to nobody.",
+     "walkthrough": "'Advocates' reads as a verb, but it is a plural noun: lawyers.",
+     "definitionFit": "This is a male pig, wild or farmed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "advocates"
+    }
+   }
   },
   {
    "number": 11,
@@ -188,7 +536,42 @@
     "text": "Change the blend of tea on trial",
     "enumeration": "10"
    },
-   "solution": "ALTERATION"
+   "solution": "ALTERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Change",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the blend of",
+       "at": 7,
+       "note": "a blend is a mixture, so the letters concerned are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea on trial",
+       "at": 20,
+       "note": "taken as written, as the letters to be mixed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tasting a new brew is told to adjust the mixture.",
+     "walkthrough": "'Change' reads as an instruction, but the definition is the noun.",
+     "definitionFit": "Both are nouns for a modification, such as taking in a dress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blend"
+    }
+   }
   },
   {
    "number": 12,
@@ -202,7 +585,42 @@
     "text": "A large number trained, though disabled",
     "enumeration": "6"
    },
-   "solution": "MAIMED"
+   "solution": "MAIMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disabled",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A large number",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      },
+      {
+       "words": "trained",
+       "at": 15,
+       "gives": "AIMED",
+       "note": "to train a gun on something is to aim it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many people completed a course in spite of their disabilities.",
+     "walkthrough": "'Trained' suggests being taught, but it is the sense used of guns and cameras.",
+     "definitionFit": "Both describe someone left with a lasting, serious injury."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trained"
+    }
+   }
   },
   {
    "number": 13,
@@ -216,7 +634,46 @@
     "text": "The cars men get adapted for city use",
     "enumeration": "10"
    },
-   "solution": "MANCHESTER"
+   "solution": "MANCHESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "city",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get adapted for",
+       "at": 13,
+       "note": "to be adapted is to be altered to suit a new purpose, so letters are rearranged"
+      },
+      {
+       "text": "use",
+       "at": 34,
+       "note": "completes the phrase about adapting: the letters are put to a new purpose"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The cars men",
+       "at": 0,
+       "note": "taken as written, as the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vehicles driven by males are modified to suit urban roads.",
+     "definitionFit": "This is a large urban centre in north-west England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "adapted"
+    }
+   }
   },
   {
    "number": 14,
@@ -230,7 +687,63 @@
     "text": "This drink is put into a bag, note",
     "enumeration": "8"
    },
-   "solution": "ANISETTE"
+   "solution": "ANISETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 23,
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "put into",
+         "at": 14,
+         "note": "to put something into another is to place it inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bag",
+         "at": 25,
+         "gives": "NET",
+         "note": "to bag something is to catch or net it"
+        },
+        {
+         "words": "is",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "note",
+       "at": 30,
+       "gives": "TE",
+       "note": "te is a note in the sol-fa scale, as in do, re, mi"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told that a bottle is being packed in a carrier.",
+     "definitionFit": "This is a French liqueur flavoured with aniseed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 15,
@@ -244,7 +757,42 @@
     "text": "Directed police offensive",
     "enumeration": "6"
    },
-   "solution": "RANCID"
+   "solution": "RANCID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "offensive",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Directed",
+       "at": 0,
+       "gives": "RAN",
+       "note": "to direct a business is to run it, so directed gives ran"
+      },
+      {
+       "words": "police",
+       "at": 9,
+       "gives": "CID",
+       "note": "the CID is the Criminal Investigation Department, the detective branch of British police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was in charge of a police campaign against crime.",
+     "walkthrough": "'Offensive' reads as a noun, a campaign, but the definition is the adjective.",
+     "definitionFit": "Both can describe something foul, such as the smell of butter that has gone off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "offensive"
+    }
+   }
   },
   {
    "number": 16,
@@ -258,7 +806,42 @@
     "text": "No practical individual wants a fancy catalogue",
     "enumeration": "8"
    },
-   "solution": "IDEALIST"
+   "solution": "IDEALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No practical individual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fancy",
+       "at": 32,
+       "gives": "IDEA",
+       "note": "a fancy is a notion or idea"
+      },
+      {
+       "words": "catalogue",
+       "at": 38,
+       "gives": "LIST",
+       "note": "a catalogue is a list"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody sensible would ask for a glossy, elaborate brochure.",
+     "walkthrough": "'Fancy' reads as an adjective, but it is a noun here: a notion.",
+     "definitionFit": "This is a dreamer, guided by high principles instead of by what will work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fancy"
+    }
+   }
   },
   {
    "number": 17,
@@ -272,7 +855,59 @@
     "text": "Join people in going wrong etc",
     "enumeration": "6"
    },
-   "solution": "CEMENT"
+   "solution": "CEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Join",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "going wrong",
+         "at": 15,
+         "note": "something going wrong is out of its proper order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "etc",
+         "at": 27,
+         "note": "taken as written, as the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "people",
+       "at": 5,
+       "gives": "MEN",
+       "note": "men can mean people in general"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Become part of a group that is misbehaving, and so on.",
+     "definitionFit": "As verbs, both mean to bond things firmly together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Join"
+    }
+   }
   },
   {
    "number": 18,
@@ -283,10 +918,54 @@
    },
    "length": 8,
    "clue": {
-    "text": "Places of entertainment ' causing the shedding of ' tears",
+    "text": "Places of entertainment causing the shedding of tears",
     "enumeration": "8"
    },
-   "solution": "THEATRES"
+   "solution": "THEATRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Places of entertainment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 32,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shedding of",
+         "at": 36,
+         "note": "shedding is scattering or letting fall, so letters land in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tears",
+         "at": 48,
+         "note": "taken as written, as the letters to be scattered"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some venues put on shows so sad that the audience weeps.",
+     "definitionFit": "These are buildings where audiences watch plays."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "shedding"
+    }
+   }
   },
   {
    "number": 19,
@@ -300,7 +979,48 @@
     "text": "Certain about exercise being responsible for remission",
     "enumeration": "6"
    },
-   "solution": "REPEAL"
+   "solution": "REPEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remission",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Certain",
+       "at": 0,
+       "gives": "REAL",
+       "note": "something certain is real, not in doubt"
+      },
+      {
+       "words": "exercise",
+       "at": 14,
+       "gives": "PE",
+       "note": "PE is physical education, exercise lessons at school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is convinced that working out has made an illness retreat.",
+     "definitionFit": "Both can mean cancelling something in force, such as a law or a penalty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "remission"
+    }
+   }
   },
   {
    "number": 20,
@@ -314,7 +1034,48 @@
     "text": "Cold remains — simple stuff",
     "enumeration": "8"
    },
-   "solution": "CASHMERE"
+   "solution": "CASHMERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stuff",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cold",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "remains",
+       "at": 5,
+       "gives": "ASH",
+       "note": "ash is what remains after a fire"
+      },
+      {
+       "words": "simple",
+       "at": 15,
+       "gives": "MERE",
+       "note": "mere means simple, nothing more than"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leftovers from the fridge make an easy meal.",
+     "walkthrough": "'Stuff' looks vague, but it is an old word for cloth.",
+     "definitionFit": "Stuff is an old word for fabric, and this is a soft wool from goats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
+   }
   },
   {
    "number": 21,
@@ -328,7 +1089,42 @@
     "text": "Dressed stone and wood god",
     "enumeration": "6"
    },
-   "solution": "ASHLAR"
+   "solution": "ASHLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dressed stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wood",
+       "at": 18,
+       "gives": "ASH",
+       "note": "ash is a kind of wood"
+      },
+      {
+       "words": "god",
+       "at": 23,
+       "gives": "LAR",
+       "note": "a lar was a Roman household god"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two idols, one carved from rock and one from timber.",
+     "walkthrough": "'Dressed' has nothing to do with clothes: a mason dresses stone by cutting it smooth.",
+     "definitionFit": "This is masonry cut into squared blocks for building."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dressed"
+    }
+   }
   },
   {
    "number": 22,
@@ -342,7 +1138,59 @@
     "text": "Took things easy the Oriental way when in debt",
     "enumeration": "6"
    },
-   "solution": "RESTED"
+   "solution": "RESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Took things easy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 39,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "debt",
+       "at": 42,
+       "gives": "RED",
+       "note": "to be in debt is to be in the red"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Oriental",
+         "at": 21,
+         "gives": "E",
+         "note": "Oriental means eastern, and E is the abbreviation"
+        },
+        {
+         "words": "way",
+         "at": 30,
+         "gives": "ST",
+         "note": "a way is a street, abbreviated to St"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who owed money stayed calm, in the manner of an Eastern sage.",
+     "definitionFit": "Both mean relaxed, stopping work to recover."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 22,
@@ -356,7 +1204,48 @@
     "text": "Phone about one's appearing",
     "enumeration": "6"
    },
-   "solution": "RISING"
+   "solution": "RISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appearing",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Phone",
+       "at": 0,
+       "gives": "RING",
+       "note": "to phone someone is to ring them"
+      },
+      {
+       "words": "one's",
+       "at": 12,
+       "gives": "IS",
+       "note": "one is the Roman numeral I, and the 's adds an S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must make a call to discuss a public engagement.",
+     "definitionFit": "Both describe the sun as it comes into view at dawn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 23,
@@ -370,7 +1259,31 @@
     "text": "Masons, yet they're not to be trusted",
     "enumeration": "10"
    },
-   "solution": "CHISELLERS"
+   "solution": "CHISELLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Masons",
+      "at": 0,
+      "meaning": "workers who cut stone with a sharp-edged tool"
+     },
+     {
+      "text": "they're not to be trusted",
+      "at": 12,
+      "meaning": "a slang sense: people who cheat others"
+     }
+    ],
+    "explanation": {
+     "surface": "Members of a secretive brotherhood are said to be unreliable.",
+     "definitionFit": "Stoneworkers carve with a bladed tool, and the same word is slang for swindlers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Masons"
+    }
+   }
   },
   {
    "number": 24,
@@ -384,7 +1297,28 @@
     "text": "It's savoury food for the head",
     "enumeration": "4"
    },
-   "solution": "PATE"
+   "solution": "PATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "savoury food",
+      "at": 5,
+      "meaning": "a spread made of minced meat or fish, often eaten on toast"
+     },
+     {
+      "text": "the head",
+      "at": 22,
+      "meaning": "an old or humorous word for the crown of the skull, as in a bald one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "With accents it is a meat spread; without them it is the top of the skull."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -398,7 +1332,28 @@
     "text": "Permit to overtake",
     "enumeration": "4"
    },
-   "solution": "PASS"
+   "solution": "PASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Permit",
+      "at": 0,
+      "meaning": "a document that lets you in or through"
+     },
+     {
+      "text": "overtake",
+      "at": 10,
+      "meaning": "to go by another vehicle on the road"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A ticket allowing entry and the act of going by a slower car share one word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -412,7 +1367,42 @@
     "text": "Show warm feeling and be solicitous with some craft",
     "enumeration": "6"
    },
-   "solution": "CARESS"
+   "solution": "CARESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show warm feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "be solicitous",
+       "at": 22,
+       "gives": "CARE",
+       "note": "to be solicitous is to care, to show concern"
+      },
+      {
+       "words": "some craft",
+       "at": 41,
+       "gives": "SS",
+       "note": "SS stands for steamship, a kind of craft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Be kind and attentive, using a little skill.",
+     "walkthrough": "'Craft' suggests skill, but it is a vessel.",
+     "definitionFit": "Both mean to be tender towards someone, here by a loving touch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 26,
@@ -425,6 +1415,41 @@
    "clue": {
     "text": "A painter finding the country diviner",
     "enumeration": "8"
+   },
+   "solution": "LANDSEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the country",
+       "at": 18,
+       "gives": "LAND",
+       "note": "a country is a land"
+      },
+      {
+       "words": "diviner",
+       "at": 30,
+       "gives": "SEER",
+       "note": "a diviner foretells the future, as a seer does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist tracks down a rural water-dowser.",
+     "definitionFit": "Sir Edwin was a Victorian artist known for animals, including The Monarch of the Glen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   }
  ]
