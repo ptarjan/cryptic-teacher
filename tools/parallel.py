@@ -16,6 +16,7 @@ waits forever for a task whose process is gone.
 
   pmap(fn, items)   # [fn(x) for x in items]; fn must be a module-level function
 """
+import gc
 import math
 import multiprocessing
 import os
@@ -61,11 +62,15 @@ def pmap(fn, items, chunksize=64):
     if n <= 1 or multiprocessing.current_process().daemon:
         return [fn(x) for x in items]
     _FN = fn
+    # What the parent holds now is moved out of the collector's generations before the fork: a
+    # worker's collections then never walk it, and so never write to (copy) its pages.
+    gc.freeze()
     try:
         with multiprocessing.get_context("fork").Pool(n) as pool:
             out = pool.map(_call, items, chunksize)
     finally:
         _FN = None
+        gc.unfreeze()
     for r in out:
         if isinstance(r, _Exit):
             raise SystemExit(r.code)

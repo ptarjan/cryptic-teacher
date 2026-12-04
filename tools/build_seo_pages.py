@@ -3163,6 +3163,69 @@ def carry_stale(missed, limit, first):
     return {i: reused_from_store(i, adoptable[i]) for i in carry}, render
 
 
+#: Where each render worker leaves its running totals (set by render_timed() before the fork; None
+#: elsewhere, and nothing is recorded): one json file a worker, read back by the parent.
+_TIMES_DIR = None
+#: This worker's {phase: [wall s, cpu s]}, its job count and when its first job began.
+_TIMES = {"phases": {}, "jobs": 0, "began": None}
+
+
+def _lap(name, last):
+    """Charge the time since `last` ((wall, cpu) of the previous lap) to phase `name`; the new mark."""
+    now = (time.perf_counter(), time.process_time())
+    t = _TIMES["phases"].setdefault(name, [0.0, 0.0])
+    t[0] += now[0] - last[0]
+    t[1] += now[1] - last[1]
+    return now
+
+
+def _save_times(every=16):
+    """Every `every` jobs, this worker's totals and what the kernel counted for it, to its file."""
+    _TIMES["jobs"] += 1
+    if not _TIMES_DIR or _TIMES["jobs"] % every:
+        return
+    import resource
+    ru = resource.getrusage(resource.RUSAGE_SELF)
+    out = {"phases": _TIMES["phases"], "jobs": _TIMES["jobs"], "wall": time.perf_counter() - _TIMES["began"],
+           "cpu": ru.ru_utime + ru.ru_stime, "maxrss_mb": ru.ru_maxrss / 1024, "majflt": ru.ru_majflt,
+           "minflt": ru.ru_minflt, "nvcsw": ru.ru_nvcsw, "nivcsw": ru.ru_nivcsw, "load": os.getloadavg()[0]}
+    tmp = Path(_TIMES_DIR) / f"{os.getpid()}.tmp"
+    tmp.write_text(json.dumps(out), encoding="utf-8")
+    os.replace(tmp, Path(_TIMES_DIR) / f"{os.getpid()}.json")
+
+
+def render_timed(missed):
+    """parallel.pmap(puzzle_page_job, missed), and on stderr what the workers spent: seconds of
+    wall and CPU by phase summed over the workers, their own wall against CPU, peak resident
+    size, major page faults, context switches, and the load average before and after."""
+    global _TIMES_DIR
+    import shutil
+    import tempfile
+    _TIMES_DIR = tempfile.mkdtemp(prefix="page-times-")
+    load0, began = os.getloadavg()[0], time.monotonic()
+    try:
+        out = parallel.pmap(puzzle_page_job, missed)
+        mine = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(Path(_TIMES_DIR).glob("*.json"))]
+    finally:
+        shutil.rmtree(_TIMES_DIR, ignore_errors=True)
+        _TIMES_DIR = None
+    if mine:
+        phases = collections.defaultdict(lambda: [0.0, 0.0])
+        for w in mine:
+            for name, (wall, cpu) in w["phases"].items():
+                phases[name][0] += wall
+                phases[name][1] += cpu
+        print(f"build_seo_pages: render workers: {len(mine)} workers, {sum(w['jobs'] for w in mine)} of "
+              f"{len(missed)} jobs counted, in {time.monotonic() - began:.0f}s; by phase (wall/cpu seconds, "
+              "summed): " + ", ".join(f"{k} {v[0]:.0f}/{v[1]:.0f}" for k, v in phases.items()), file=sys.stderr)
+        print("build_seo_pages: render workers: " + "; ".join(
+            f"wall {w['wall']:.0f}s cpu {w['cpu']:.0f}s maxrss {w['maxrss_mb']:.0f}MB majflt {w['majflt']} "
+            f"minflt {w['minflt']} vcsw {w['nvcsw']} ivcsw {w['nivcsw']}" for w in mine), file=sys.stderr)
+        print(f"build_seo_pages: render load average {load0:.1f} before, {os.getloadavg()[0]:.1f} after, "
+              f"{os.cpu_count()} cpus", file=sys.stderr)
+    return out
+
+
 def puzzle_page_job(i):
     """Render, check and write puzzle page i of the solved list, in a worker,
     or reuse last build's (tools/page_cache.py).
@@ -3177,8 +3240,13 @@ def puzzle_page_job(i):
     global _ASKED
     solved, neighbours, meta, check, fp, stored = _PAGES
     path = puzzle_paths.PUZZLE_DIR / solved[i][1]["id"] / "index.html"
+    mark = (time.perf_counter(), time.process_time())
+    if _TIMES["began"] is None:
+        _TIMES["began"] = mark[0]
     reused, key, why = reuse_page(i)
+    mark = _lap("reuse-check", mark)
     if reused:
+        _save_times()
         return reused
     row = meta.get(solved[i][1]["id"])
     # The list is newest-first, so "next" is the older neighbour.
@@ -3187,10 +3255,12 @@ def puzzle_page_job(i):
     annotation.ABBR_ASKED = set()  # view() glosses leaves as the file is read
     try:
         puz = with_blog_facts(read_puzzle_view(solved[i][0]))
+        mark = _lap("read-and-view", mark)
         page = puzzle_page(puz, row, prev_p, next_p)
         asked = tuple((rel, _asset(rel)) for rel in sorted(_ASKED))
         abbrs = tuple((pair, pair in annotation.abbreviation_pairs())
                       for pair in sorted(annotation.ABBR_ASKED))
+        mark = _lap("page", mark)
     finally:
         _ASKED = None
         annotation.ABBR_ASKED = None
@@ -3198,14 +3268,19 @@ def puzzle_page_job(i):
     clue_blocks(blocks, puz, page)
     cands = indicator_candidates(puz, page)
     found = indicator_found(cands)
+    mark = _lap("blocks-and-indicators", mark)
     assert path == puzzle_paths.PUZZLE_DIR / puz["id"] / "index.html"
     text = relative_links(page, PUZZLE_ROOT)
     file_facts = showcase.file_facts(puz)
     entry = (asked, page_cache.text_hash(text), blocks, cands, indicator_lexicon_hash(), found,
              file_facts, abbrs)
-    return (path, write_output(path, text, check), blocks, found,
-            showcase.with_meta(file_facts, row),
-            (key, entry, False, why) if key else None)
+    mark = _lap("links-and-hash", mark)
+    result = (path, write_output(path, text, check), blocks, found,
+              showcase.with_meta(file_facts, row),
+              (key, entry, False, why) if key else None)
+    _lap("write", mark)
+    _save_times()
+    return result
 
 
 def write_output(p, text, check):
@@ -3346,7 +3421,7 @@ def outputs(check=False, shard=None, shards=None, first=False, limit=None, first
             carried, missed = carry_stale(missed, limit, first_ids)
             got.update(carried)
             took(f"carrying {len(carried)} page(s)", started)
-        got.update(zip(missed, parallel.pmap(puzzle_page_job, missed)))
+        got.update(zip(missed, render_timed(missed)))
         took(f"the render of {len(missed)} page(s)", started)
         results = [got[j] for j in range(len(solved))]
     else:
