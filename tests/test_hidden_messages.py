@@ -260,7 +260,8 @@ cube = entry(23, "across", "Power line for telephone", "CUBE",
 check("homophone plus a supplied letter is an omission", False, hm.letter_problems(seen(cube), cube))
 cube_x = copy.deepcopy(cube); cube_x["annotation"]["hiddenLetter"]["letter"] = "E"
 check("a wrong letter beside a homophone is still refused", True, hm.letter_problems(seen(cube_x), cube_x))
-cube_n = copy.deepcopy(cube); cube_n["annotation"]["wordplay"]["parts"].pop()
+cube_n = entry(23, "across", "Power line for telephone", "CUE",
+               copy.deepcopy(cube["annotation"]["wordplay"]["parts"][0]), {"kind": "omitted", "letter": "B"})
 check("a homophone alone gives no letter", True, hm.entry_letter(seen(cube_n), cube_n) is None or [])
 
 if fails:
