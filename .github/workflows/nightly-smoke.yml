@@ -13,6 +13,11 @@ on:
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
+    inputs:
+      ratings_only:
+        description: "Run only the ratings job (builds and commits tools/data/clue_joints.json and the other measures); the 30 smoke slices, the shapes check and reconstruct skip"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -20,6 +25,7 @@ permissions:
 jobs:
   smoke:
     name: smoke slice ${{ matrix.slice }}
+    if: ${{ !inputs.ratings_only }}
     runs-on: ubuntu-latest
     # A slice walks every annotated clue of its share of the corpus through the
     # app's hint ladder, so its time is (puzzles in the slice) x (what a puzzle
@@ -105,7 +111,7 @@ jobs:
   shapes:
     name: corpus shapes
     needs: smoke
-    if: always()
+    if: ${{ always() && !inputs.ratings_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -232,6 +238,7 @@ jobs:
   # The full-corpus pass of the script tests.yml runs on a sample.
   reconstruct:
     name: reconstruct_grid over the whole corpus
+    if: ${{ !inputs.ratings_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:

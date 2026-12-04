@@ -8,9 +8,13 @@ typed:
 
   linkWords   words published clues use as link words, beyond the equals-sign
               core the validator states itself (CORE_LINKS). A word qualifies
-              when LINK_MIN_USES annotated clues by LINK_MIN_SETTERS different
-              setters declare it. The same vocabulary is what may stand between
-              an anagram indicator and its fodder.
+              when at least LINK_MIN_SHARE of the annotated clues that print it
+              declare it a link word, and LINK_MIN_SETTERS different setters do.
+              A share and a setter count, never a use count, so the list does
+              not move when the corpus only grows: a use count let ordinary words
+              (translation, hides, london) in once the corpus was big enough.
+              The same vocabulary is what may stand between an anagram indicator
+              and its fodder.
   horizontal  reversal-indicator words bound to across entries: seen in at
   vertical    least AXIS_MIN reversal clues, at most AXIS_MAX_CROSS of them on
               the other axis. A word bound to neither axis is neutral.
@@ -33,10 +37,16 @@ from puzzle_paths import puzzle_files
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "tools" / "data" / "clue_joints.json"
 
-# Set where the qualifying words are still joinery (then, but, seen, using,
-# needing) and words that are not (lives, mistake, spent, would) stay out;
-# at 5 uses by 3 setters `would` gets in.
-LINK_MIN_USES = 10
+# The share of a word's clues that declare it a link word. Measured on two samples
+# of 12,000 annotated puzzles: real joinery sits at 0.32 (seen) to 0.76 (producing),
+# for 0.49, then 0.58, using 0.41, making 0.45; the words that slipped past the old
+# use count sit at 0.00 to 0.03 (translation, hides, conceals, london, child, unusual,
+# reportedly), and so do the indicator and content words (perhaps, about, river, wife).
+# Between 0.05 and 0.15 the words are mostly content words and loose verbs; from
+# 0.15 up they are mostly joinery (found, become, join, made, take, give). At 0.15 a
+# word is a link word in one clue of every seven that print it.
+LINK_MIN_SHARE = 0.15
+# A word several setters use as a link, not one setter's habit.
 LINK_MIN_SETTERS = 5
 # `back` sits on down entries in 14% of its reversal clues and `returning` in
 # 23%, so neither binds; `up` crosses in 3 of 571 and `west` in 0 of 47.
@@ -46,47 +56,64 @@ AXIS_MAX_CROSS = 0.05
 
 def joint_row(path):
     """One file's part of derive(): None for an authored puzzle, else (its
-    setter, [the words of each link word], [(the words of each reversal
-    indicator, the entry's direction)]). Kept per file by tools/row_cache.py,
-    so a run parses only the files that moved (and, under a unit's deadline,
-    a cold cache stops cleanly and resumes: tools/budget.py)."""
+    setter, {word: annotated clues that declare it a link word}, {word:
+    annotated clues that print it}, [(the words of each reversal indicator, the
+    entry's direction)]). Each clue counts a word once. Kept per file by
+    tools/row_cache.py, so a run parses only the files that moved (and, under a
+    unit's deadline, a cold cache stops cleanly and resumes: tools/budget.py)."""
     import validate_annotations as va  # its own tokeniser and readers, so counts match its checks
     p = view_puzzle(json.loads(Path(path).read_text()))
     if p.get("series") == "authored":
         return None
-    links, revs = [], []
+    linked, printed, revs = collections.Counter(), collections.Counter(), []
     for e in p.get("entries") or []:
         a = e.get("annotation")
         if not a:
             continue
+        clue = e.get("clue")
+        words = set(va.words_of(clue.get("text") if isinstance(clue, dict) else clue))
+        printed.update(words)
+        links = set()
         for lw in a.get("linkWords") or []:
-            links.append(sorted(set(va.words_of(lw))))
+            links |= set(va.words_of(lw))
+        linked.update(links & words)
         if "reversal" in va.types_of(a) or va.assembly(a).get("reversals"):
             for ind in a.get("indicators") or []:
                 if ind.get("for") != "reversal":
                     continue  # an untyped indicator may be the clue's positional one
                 revs.append((sorted(set(va.words_of(ind.get("text")))), e["direction"]))
-    return p.get("setter"), links, revs
+    return p.get("setter"), dict(linked), dict(printed), revs
+
+
+def link_words(rows, core):
+    """{word: its share} for the words rows (joint_row's, authored ones None) qualify
+    as link words: declared by clues of LINK_MIN_SETTERS setters, and by LINK_MIN_SHARE of
+    all the clues that print them. Counts enter only as a ratio, so a corpus twice as big
+    with the same habits gives the same words."""
+    linked, printed = collections.Counter(), collections.Counter()
+    setters = collections.defaultdict(set)
+    for row in rows:
+        if row is None:
+            continue
+        setter, links, seen, _ = row
+        for t, n in links.items():
+            linked[t] += n
+            setters[t].add(setter)
+        printed.update(seen)
+    return {t: round(linked[t] / printed[t], 3) for t in sorted(linked)
+            if len(setters[t]) >= LINK_MIN_SETTERS and linked[t] / printed[t] >= LINK_MIN_SHARE
+            and t not in core}
 
 
 def derive():
     import row_cache
     import validate_annotations as va
-    link_uses = collections.Counter()
-    link_setters = collections.defaultdict(set)
+    rows = list(row_cache.cached_map("build_clue_joints", joint_row, puzzle_files()))
+    links = link_words(rows, va.CORE_LINKS)
     reversal_indicators = []  # (words, direction)
-    for row in row_cache.cached_map("build_clue_joints", joint_row, puzzle_files()):
-        if row is None:
-            continue
-        setter, links, revs = row
-        for ts in links:
-            for t in ts:
-                link_uses[t] += 1
-                link_setters[t].add(setter)
-        reversal_indicators += [(set(ws), d) for ws, d in revs]
-    links = sorted(t for t, n in link_uses.items()
-                   if n >= LINK_MIN_USES and len(link_setters[t]) >= LINK_MIN_SETTERS
-                   and t not in va.CORE_LINKS)
+    for row in rows:
+        if row is not None:
+            reversal_indicators += [(set(ws), d) for ws, d in row[3]]
 
     # Two passes, so a word is not bound for its company: single-word indicators
     # bind first (`up`), then multi-word ones that hold none of those words
@@ -108,7 +135,7 @@ def derive():
     axis = tally([i for i in reversal_indicators if len(i[0]) == 1 or not i[0] & first])
     return {
         "_about": "Generated by tools/build_clue_joints.py from published annotations; do not edit.",
-        "linkWords": {t: link_uses[t] for t in links},
+        "linkWords": links,
         "horizontal": {t: dict(axis[t]) for t in sorted(bound(axis, "across", "down"))},
         "vertical": {t: dict(axis[t]) for t in sorted(bound(axis, "down", "across"))},
     }
