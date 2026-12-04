@@ -1134,18 +1134,30 @@
      "op": "charade",
      "parts": [
       {
-       "op": "anagram",
+       "op": "container",
        "indicators": [
         {
-         "text": "Doctor",
-         "at": 0,
-         "note": "to doctor something is to tamper with it, so its letters are rearranged"
+         "text": "to restrain",
+         "at": 13,
+         "note": "to restrain someone is to hold them in, so one piece is held inside another"
         }
        ],
        "parts": [
         {
-         "words": "helps",
-         "at": 7
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "Doctor",
+           "at": 0,
+           "note": "to doctor something is to tamper with it, so the letters are altered in order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "helps",
+           "at": 7
+          }
+         ]
         },
         {
          "words": "a",
@@ -1156,17 +1168,18 @@
       {
        "words": "second",
        "at": 27,
-       "gives": "S"
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
       }
      ]
     },
     "explanation": {
-     "surface": "A doctor helps to hold back a second unlucky patient.",
-     "walkthrough": "'Doctor' rearranges HELPS; 'to restrain' says A and S go within, but they land in separate places, so the parse shows one anagram of all seven letters.",
-     "definitionFit": "Hapless means luckless, without fortune, a synonym of unfortunate."
+     "surface": "A medic assists in holding down another poor patient.",
+     "walkthrough": "'Doctor', a verb here, rearranges HELPS into HPLES, and 'to restrain' puts A inside that.",
+     "definitionFit": "Both describe a person dogged by bad luck."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Doctor"
     }

@@ -139,39 +139,62 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
+     "op": "container",
      "indicators": [
       {
-       "text": "shifty",
-       "at": 8,
-       "note": "the second shifty tells us the letters of the word clue move about shiftily"
+       "text": "undergoing divorce",
+       "at": 38,
+       "note": "a divorce splits a couple up, so two letters go in separately and not side by side"
       }
      ],
      "parts": [
       {
-       "words": "clue",
-       "at": 15
-      },
-      {
-       "words": "old",
-       "at": 26,
-       "gives": "O"
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 20,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "shifty",
+           "at": 8,
+           "note": "shifty can mean apt to shift, so the letters move about"
+          }
+         ],
+         "parts": [
+          {
+           "words": "clue",
+           "at": 15
+          }
+         ]
+        },
+        {
+         "words": "old",
+         "at": 26,
+         "gives": "O"
+        }
+       ]
       },
       {
        "words": "husband",
        "at": 30,
-       "gives": "H",
-       "note": "H is the abbreviation for husband in genealogies"
+       "gives": "H"
       }
      ]
     },
     "explanation": {
-     "surface": "A dodgy hint concerning a former spouse going through a split.",
-     "walkthrough": "'about old husband undergoing divorce' says O and H go round about the shuffled CLUE, split apart: L(O)UC(H)E.",
-     "definitionFit": "Louche means disreputable or of dubious character, so a shifty sort fits."
+     "surface": "A dodgy piece of evidence concerns an elderly man whose marriage is ending.",
+     "walkthrough": "'shifty' turns CLUE into LUCE, 'about' puts it round O and H, and 'undergoing divorce' keeps those two letters apart.",
+     "definitionFit": "Both suggest someone disreputable, in a rakish sort of way."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "divorce"
     }
