@@ -14,6 +14,7 @@
 # Temp dirs only; no OCR, no VLM, no network.
 import atexit
 import os
+import _slices; _slices.start(__file__, globals())  # three slices side by side; the fenced "ci-part" clusters run in one each
 os.environ.setdefault("CT_VLM_BLIP_SECONDS", "0")  # no link-blip waits on a fake unreachable VLM
 
 # The desktop the code reaches is a fake one: the real addresses live in an untracked local config.
@@ -2609,6 +2610,7 @@ eq.media_reachable, eq.MEDIA_NAP, eq.MEDIA_PROBE_EVERY = real_reachable, real_na
 log.unlink(missing_ok=True)
 fake()
 
+# ci-part: 1
 # ---- fresh code: a unit started after a code change runs the new code.
 # The first unit changes the unit script as it runs (master moved under
 # the tree); every unit started after it runs the changed script.
@@ -2803,6 +2805,7 @@ check("new code waits for the next plan only when the plan in force is old and o
       [True, False, False, False, False],
       [owed(eq.PLAN_REUSE + 60), owed(5), owed(None), owed(eq.PLAN_REUSE + 60, alive=False), owed(eq.PLAN_REUSE + 60, starts=False)])
 
+# ci-part-end
 # ---- --handoff: a slice's end hands its running units to the next run,
 # which counts them in its pools and does not start them again.
 log.unlink(missing_ok=True)
@@ -4222,6 +4225,7 @@ with open(lock_path, "a") as lk:
     fcntl.flock(lk, fcntl.LOCK_UN)
 check("a start waits while the tree moves, then runs", (True, 0), (blocked, waiting.wait(timeout=120)))
 
+# ci-part: 2
 # ---- hot reload (tools/hot_reload.py): which pushes trigger it, and the drain
 import hot_reload as hr
 check("a tools/ change is code; puzzles, tests, docs are not",
@@ -4645,6 +4649,7 @@ _ord = eq.share_local(_ents, {"listener": 0, "trove": 0}, tried={("l", 0)})
 check("share_local: tried units take no turn", ("l", 1), [e[1] for e in _ord if e[2] == "listener"][0])
 check("share_local: one pool alone unchanged", _ents[:5], eq.share_local(_ents[:5], {}))
 
+# ci-part-end
 print("FAILS", fails)
 
 print("test_edition_queue: all passed" if not fails else "test_edition_queue: FAILED")
