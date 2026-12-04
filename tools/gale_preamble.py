@@ -28,7 +28,7 @@ NOTICE_START = re.compile(r"^\W*Pr[il1]z?[ez]s?\b", re.IGNORECASE)
 #: ... and its last: "The Editor's decision is final." else the closing date's row ("Closing date: First post
 #: on Thursday, November 3").
 NOTICE_END = re.compile(r"decision\s+is\s+final|decision\s+final", re.IGNORECASE)
-NOTICE_DATE = re.compile(r"closing\s+date\b", re.IGNORECASE)
+NOTICE_DATE = re.compile(r"closing\s*date\b", re.IGNORECASE)
 #: The words of the closing date that run on into a row of their own ("post on Friday, November 3").
 NOTICE_TAIL = re.compile(r"^\W*(?:first\s+)?post\s+on\b|^\W*on\W*$|^\W*on\s+\w+day\b|^\W*(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b|^\W*\w+day,?\s+\w+\s+\d+", re.IGNORECASE)
 #: The lists' heading "CLUES" alone on a row (the 1930s pages print the preamble under it, with no notice).
@@ -47,15 +47,19 @@ STACK_GAP = 4.0
 SPECK = 0.5
 #: The shortest preamble (words) and the words a preamble never holds (the notice's, the rules').
 MIN_WORDS = 3
-NOT_PREAMBLE = re.compile(r"\b(?:closing\s+date|book\s+tokens?|Editor|marked\s+.?Crossword)\b", re.IGNORECASE)
+NOT_PREAMBLE = re.compile(r"\b(?:closing\s*date|book\s+tokens?|Editor|marked\s+.?Crossword)\b", re.IGNORECASE)
 #: What a preamble opens on (a capital, a figure, a bracket or a quote): a text that opens on a lower-case word
 #: lost its first lines (it runs on from another column).
 OPENED = re.compile(r"^[A-Z0-9(\[\u2018\u201c'\"]")
 #: A word with a capital after a lower-case letter ("develOped"): a misread, or a printer's trick no reader can vouch for.
 CAPITAL_INSIDE = re.compile(r"\b\w*[a-z][A-Z]\w*")
 #: A comma before a capitalised function word ("WF, For two letters"): a stop read as a comma, which no reader can vouch for.
-COMMA_CAPITAL = re.compile(r",\s+(?:For|The|This|These|Each|All|A|An|It|If|When|Thus|There|They|In|On|But|And|Solvers)\b")
+COMMA_CAPITAL = re.compile(r",\s+(?:For|The|This|These|Each|All|A|An|It|If|When|Thus|There|They|In|On|But|And|Solvers)\b(?!\s+[A-Z]{2,}\b)")
 #: What a finished sentence ends on.
+#: A hyphen or an equals sign with a space on one side only ("SPECTRE- PECTR", "rasher= faster"): a printed dash or a spaced sign
+#: the readers made something else of, which no reading can vouch for. And a stop between a word and a lower-case one
+#: ("animal. each"): a comma read as a stop.
+HANGING = re.compile(r"\w-\s+\w|\w\s+-\w|\w=\s|\s=\w|\b[a-z]{4,}\. [a-z]")
 ENDED = re.compile(r"[.!?:)\"'’”]$")
 
 
@@ -163,7 +167,7 @@ def reach(boxes, columns, top, bottom):
     if not inside:
         return x1
     h = statistics.median(b[3] - b[1] for b in inside)
-    edge, spans = x0, sorted((b[0], b[2]) for b in inside if b[0] <= x1 + h)
+    edge, spans = x0, sorted((b[0], b[2]) for b in inside)
     while True:
         more = [s for s in spans if s[0] <= edge + 0.2 * h]
         if not more or max(s[1] for s in more) <= edge:
@@ -171,6 +175,25 @@ def reach(boxes, columns, top, bottom):
         edge = max(s[1] for s in more)
         spans = [s for s in spans if s[1] > edge]
     return max(x1, edge)
+
+
+def reach_left(boxes, columns, top, bottom):
+    """The left edge of the text block that runs on left of `columns` over the rows between `top` and `bottom`,
+    as reach() finds the right one (a preamble set across both columns starts left of the ACROSS list's, so its
+    first words stand outside it); the columns' own left edge at least when nothing runs on."""
+    x0, x1 = columns
+    inside = [b for b in boxes if top <= (b[1] + b[3]) / 2 <= bottom and b[0] < x1 and len(b[4].split()) == 1]
+    if not inside:
+        return x0
+    h = statistics.median(b[3] - b[1] for b in inside)
+    edge, spans = x0, sorted(((b[0], b[2]) for b in inside), key=lambda s: -s[1])
+    while True:
+        more = [s for s in spans if s[1] >= edge - 0.2 * h and s[0] < edge]
+        if not more:
+            break
+        edge = min(s[0] for s in more)
+        spans = [s for s in spans if s[0] < edge]
+    return min(x0, edge)
 
 
 def notice_bottom(words, geometry):
@@ -442,7 +465,8 @@ def preamble(readings, crop_words=None, why=None, third=None):
         why["why"] = "anchor"
         return None
     boxes = next((words for name, words, _ in readings if ocr_clues.family(name) == TESS), [])
-    geometry = ((geometry[0][0], reach(boxes, geometry[0], bottom, geometry[1][1])), geometry[1])
+    geometry = ((reach_left(boxes, geometry[0], bottom, geometry[1][1]), reach(boxes, geometry[0], bottom, geometry[1][1])),
+                geometry[1])
     texts, fams = [], []
     for name, words, _ in readings:
         fam = ocr_clues.family(name)
@@ -486,7 +510,7 @@ def preamble(readings, crop_words=None, why=None, third=None):
         return None
     if (len(text.split()) < MIN_WORDS or NOT_PREAMBLE.search(text) or not ENDED.search(text)
             or AMBIGUOUS.search(text) or not OPENED.match(text) or CAPITAL_INSIDE.search(text)
-            or COMMA_CAPITAL.search(text)):
+            or COMMA_CAPITAL.search(text) or HANGING.search(text)):
         why["why"] = "guard"
         return None
     typed = quotes.typeset(quotes.unwide(text))
