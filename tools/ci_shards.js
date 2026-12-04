@@ -15,18 +15,20 @@
 // Runner seconds of the slow scripts. Written by tools/ci_costs.py from a run's
 // log, never by hand. Re-measure when a shard drifts from its siblings.
 const COST = {
-  "tests/test_edition_queue.py": 489,
-  "tests/test_file_archive_org_puzzles.py": 277,
-  "tests/test_formula_math.js": 226,
-  "tests/test_reconstruct_grid.py": 161,
-  "tests/test_scan_queue.py": 129,
+  // Run 47351170133 (4 scripts at once on a runner); edition_queue is three slices side by side
+  // (tests/_slices.py), archive_org after its corpus readers were stubbed (estimates, re-measure).
+  "tests/test_edition_queue.py": 180,
+  "tests/test_file_archive_org_puzzles.py": 120,
+  "tests/test_formula_math.js": 123,
+  "tests/test_reconstruct_grid.py": 143,
+  "tests/test_repair_fetched.py": 139,
+  "tests/test_source_answer_wrong.py": 122,
+  "tests/test_scan_queue.py": 118,
   "tests/test_solve_queue_clues.sh": 106,
-  "tests/test_file_trove_puzzles.sh": 99,
-  "tests/test_acquire_book.py": 87,
-  "tests/test_repair_fetched.py": 86,
+  "tests/test_file_trove_puzzles.sh": 74,
+  "tests/test_acquire_book.py": 58,
   "tests/test_no_media_scans.py": 85,
   "tests/test_row_cache.py": 75,
-  "tests/test_source_answer_wrong.py": 75,
   "tests/test_validate_scope.py": 71,
   "tests/test_paper_mode.js": 68,
   "tests/test_prereset_pool.sh": 66,
