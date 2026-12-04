@@ -670,32 +670,45 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "Sick",
        "at": 0,
-       "note": "being sick, the letters of the word relation are disordered, with the a deficient in them taken away"
+       "note": "sick means out of order, so letters are put in a different order"
       }
      ],
      "parts": [
       {
-       "words": "relation",
-       "at": 5
-      },
-      {
-       "words": "a",
-       "at": 27
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "deficient in",
+         "at": 14,
+         "note": "deficient in means lacking, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "relation",
+         "at": 5
+        },
+        {
+         "words": "a",
+         "at": 27,
+         "gives": "A"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "An ill relative is lacking in some vitamin.",
-     "walkthrough": "'deficient in a' removes A from RELATION; 'Sick' rearranges what remains, RELTION.",
-     "definitionFit": "This compound is a form of vitamin A, often used in skin creams."
+     "surface": "An ailing family member is not getting enough of one nutrient.",
+     "walkthrough": "'deficient in' removes the A from RELATION, and 'Sick' rearranges what is left, RELTION.",
+     "definitionFit": "It is the chemical name for vitamin A, found in liver, eggs and skin creams."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "relation"
     }
