@@ -903,6 +903,9 @@ def flag_refused(entry, flag, puzzle):
     import style_profile
     import validate_annotations as V
     ann = entry.get("annotation") or {}
+    if (flag == "definedByPreamble" and not V.is_authored(puzzle)
+            and style_profile.preamble_defines_entry((puzzle or {}).get("preamble"), entry.get("number"))):
+        return False
     return (flag in ann and not style_profile.of(puzzle).allows_flag(flag)
             and (not V.is_authored(puzzle) or flag == "wordplayOnly"))
 

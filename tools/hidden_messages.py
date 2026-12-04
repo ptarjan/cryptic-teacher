@@ -476,18 +476,20 @@ def entry_letter(ann, entry):
     if hit:
         return hit
     blocks = ann.get("blocks") or []
+    supplied = [letters(b.get("gives")) for b in blocks
+                if not b.get("clueFragment") and len(letters(b.get("gives"))) == 1]
+    # A letter dropped wherever it occurs (genius-263's Letters Latent) is
+    # supplied once per occurrence, each block the same letter. A homophone in
+    # the wordplay does not hide it: the supplied leaf has no clue words, whatever
+    # sounds around it (genius-211's CUE + B = CUBE).
+    if supplied and len(set(supplied)) == 1:
+        return "omitted", supplied[0]
     if any(b.get("soundsLike") for b in blocks):
         return None
     got = collections.Counter(letters("".join(b.get("gives") or "" for b in blocks)))
     base = collections.Counter(base_letters(ann, entry))
     if not got or not base:
         return None
-    supplied = [letters(b.get("gives")) for b in blocks
-                if not b.get("clueFragment") and len(letters(b.get("gives"))) == 1]
-    # A letter dropped wherever it occurs (genius-263's Letters Latent) is
-    # supplied once per occurrence, each block the same letter.
-    if supplied and len(set(supplied)) == 1:
-        return "omitted", supplied[0]
     more, fewer = got - base, base - got
     if sum(more.values()) == 1 and not fewer:
         return "extra", next(iter(more))

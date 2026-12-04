@@ -657,6 +657,9 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         for flag in style_profile.CLUE_FLAGS:
             # An authored puzzle is refused wordplayOnly (we write every definition); its
             # definedByPreamble stays under its own preamble check above.
+            if (flag == "definedByPreamble" and not authored
+                    and style_profile.preamble_defines_entry(puzzle.get("preamble"), e["number"])):
+                continue    # the preamble opens by naming this entry and describing its answer
             if flag in ann and not style.allows_flag(flag) and (not authored or flag == "wordplayOnly"):
                 if flag == "definedByPreamble":
                     msg = (f"{tag}: definedByPreamble is not allowed for {style_profile.source(puzzle)}: only a Genius, "

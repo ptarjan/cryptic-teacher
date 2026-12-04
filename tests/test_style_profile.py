@@ -415,4 +415,29 @@ check("mephisto's letter-count exemption ends in April 2017; azed and listener k
       and S.of({"id": "azed-1", "date": "2024-01-01"}).level("enumeration.words") == "off"
       and S.of({"id": "listener-1"}).level("enumeration.words") == "off")
 
+# cryptic-21772: the preamble opens "1 5: thus did 12 16 ..." and so defines entries 1 and 5 only.
+P21772 = "1 5: thus did 12 16, in his 4 18 6, link 22 down and 24 down of a 2 to the 9 21."
+check("a preamble that opens by naming an entry defines it",
+      S.preamble_defines_entry(P21772, 1) and S.preamble_defines_entry(P21772, 5))
+check("...and no other entry",
+      not S.preamble_defines_entry(P21772, 12) and not S.preamble_defines_entry(P21772, 2)
+      and not S.preamble_defines_entry(P21772, 22))
+check("a number inside the text, a bare colon or a short remark does not define",
+      not S.preamble_defines_entry("Solve 1 5: thus did Einstein link energy and mass", 1)
+      and not S.preamble_defines_entry("1: ok", 1)
+      and not S.preamble_defines_entry(None, 1))
+def _flag_errors(number):
+    ann = {"definedByPreamble": True}
+    puzzle = {"id": "cryptic-1", "series": "cryptic", "preamble": P21772,
+              "entries": [{"number": number, "direction": "down",
+                           "clue": {"text": "Version of Sequel A", "enumeration": "5"},
+                           "solution": "ABCDE", "annotation": ann}]}
+    return [e for e in V.validate_puzzle(puzzle)[1] if "not allowed for" in e]
+
+
+check("strict source: definedByPreamble stays refused on an entry the preamble does not name",
+      bool(_flag_errors(2)))
+check("strict source: definedByPreamble allowed on an entry the preamble opens with",
+      not _flag_errors(1))
+
 raise SystemExit(1 if fails else 0)

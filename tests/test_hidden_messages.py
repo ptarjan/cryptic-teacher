@@ -248,6 +248,21 @@ check("an entered form's extra letter is the alteration's", False, hm.letter_pro
 badext = entered("HALEXIA", "ALEXIA", {"kind": "extra", "letter": "A"}, "down")
 check("a wrong extra letter on an entered form is refused", True, hm.letter_problems(seen(badext), badext))
 
+# genius-211 23-across CUBE: a homophone (QUEUE heard as CUE) and a supplied B.
+# The soundsLike block must not hide the supplied letter.
+cube = entry(23, "across", "Power line for telephone", "CUBE",
+             {"op": "container", "parts": [
+                 {"op": "homophone", "spelt": "CUE",
+                  "indicators": [{"text": "for telephone", "at": 11}],
+                  "parts": [{"words": "line", "at": 6, "gives": "QUEUE"}]},
+                 {"gives": "B", "note": "supplied"}]},
+             {"kind": "omitted", "letter": "B"})
+check("homophone plus a supplied letter is an omission", False, hm.letter_problems(seen(cube), cube))
+cube_x = copy.deepcopy(cube); cube_x["annotation"]["hiddenLetter"]["letter"] = "E"
+check("a wrong letter beside a homophone is still refused", True, hm.letter_problems(seen(cube_x), cube_x))
+cube_n = copy.deepcopy(cube); cube_n["annotation"]["wordplay"]["parts"].pop()
+check("a homophone alone gives no letter", True, hm.entry_letter(seen(cube_n), cube_n) is None or [])
+
 if fails:
     raise SystemExit(fails)
 print("all hidden-message checks passed")

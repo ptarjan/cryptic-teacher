@@ -123,6 +123,19 @@ def preamble_lacks_definitions(preamble):
     return bool(preamble) and bool(_NO_DEFINITION.search(str(preamble)))
 
 
+#: A preamble that opens with entry numbers and a colon ("1 5: thus did 12 16 ...") is the printed
+#: statement of those entries' answer: the numbers stand for the answer itself, and what follows
+#: describes it (cryptic-21772: "E=MC squared: thus did Albert Einstein ..."). It supplies the
+#: definition for exactly the entries it names, whichever series printed it.
+_OPENS_WITH_ENTRIES = re.compile(r"^\s*(\d+(?:\s*,?\s*\d+)*)\s*:\s*(\S+(?:\s+\S+){4,})")
+
+
+def preamble_defines_entry(preamble, number):
+    """Does the preamble open by naming entry `number` as the thing it then describes."""
+    m = _OPENS_WITH_ENTRIES.match(str(preamble or ""))
+    return bool(m) and str(number) in re.findall(r"\d+", m.group(1))
+
+
 def _matches(band, series, date, preamble, no_defs=False):
     want = band.get("series", "*")
     if want != "*" and series not in want:
