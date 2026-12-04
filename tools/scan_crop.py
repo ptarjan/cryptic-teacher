@@ -57,26 +57,30 @@ def _index_dir():
     return pathlib.Path(os.environ.get("CT_LEDGER_INDEX_DIR") or pathlib.Path.home() / ".cache" / "ct-ledger-index")
 
 
-def _signature(f):
-    st = os.fstat(f.fileno())
-    f.seek(0)
-    return [st.st_ino, hashlib.sha1(f.read(4096)).hexdigest()]
+def _hash_at(f, start, n=4096):
+    f.seek(start)
+    return hashlib.sha1(f.read(n)).hexdigest()
 
 
 def _load_index(path, f):
-    """{'sig', 'len', 'ids': {id: [offsets]}} brought up to date with the ledger.
+    """{'sig', 'len', 'tail', 'ids': {id: [offsets]}} brought up to date with the ledger.
     The ledger is append-only: only the bytes past the indexed length are read (up
-    to the last newline); a shrunk or rewritten file (inode / first-bytes signature
-    changed) is indexed afresh. Written tmp + rename, so concurrent checks are safe."""
+    to the last newline); a shrunk or rewritten file (first bytes, or the bytes the
+    index ends at, changed) is indexed afresh. The inode is no part of the check: a
+    ledger on a network mount gets a new one at each mount (see scan_queue._kept), and
+    every check then read both ledgers (~220 MB) over the share to index them again.
+    Written tmp + rename, so concurrent checks are safe."""
     idx_path = _index_dir() / (hashlib.sha1(str(path.resolve()).encode()).hexdigest()[:16] + ".json")
-    sig = _signature(f)
+    sig = [_hash_at(f, 0)]
     size = os.fstat(f.fileno()).st_size
     idx = None
     try:
         idx = json.loads(idx_path.read_text())
-        if idx["sig"] != sig or idx["len"] > size:
+        # sig was [inode, head hash] before the tail was kept: the head hash is its last item
+        tail = _hash_at(f, max(0, idx["len"] - 4096), min(4096, idx["len"]))
+        if idx["sig"][-1] != sig[-1] or idx["len"] > size or tail != idx.setdefault("tail", tail):
             idx = None
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
         idx = None
     if idx is None:
         idx = {"sig": sig, "len": 0, "ids": {}}
@@ -92,6 +96,7 @@ def _load_index(path, f):
             ids.setdefault(m.decode("utf-8", "replace"), []).append(pos)
         pos += len(line)
     idx["len"] = pos
+    idx["tail"] = _hash_at(f, max(0, pos - 4096), min(4096, pos))
     try:
         idx_path.parent.mkdir(parents=True, exist_ok=True)
         tmp = idx_path.with_name(f"{idx_path.name}.{os.getpid()}.tmp")

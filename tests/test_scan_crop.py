@@ -100,6 +100,24 @@ led.write_text(vrow("B/1", "times-1"))  # rewritten shorter, then a different fi
 check("a shrunk ledger is indexed afresh", len(scan_crop._rows_for_id(led, "times-1")) == 1 and same("times-1"))
 led.write_text(vrow("C/1", "times-7") + vrow("C/2", "times-1") * 3)
 check("a rewritten ledger is indexed afresh", same("times-1") and len(scan_crop._rows_for_id(led, "times-7")) == 1)
+led.write_text(vrow("D/1", "times-3") * 40)
+scan_crop._rows_for_id(led, "times-3")
+class Counting:
+    seen = 0
+    def findall(self, line):
+        Counting.seen += 1
+        return real_id.findall(line)
+real_id, scan_crop._ID = scan_crop._ID, Counting()
+copy = led.with_name("copy.jsonl")
+copy.write_bytes(led.read_bytes())
+os.replace(copy, led)  # a new inode, the same bytes: a remount of the share
+check("a ledger with a new inode is not read again", len(scan_crop._rows_for_id(led, "times-3")) == 40 and Counting.seen == 0)
+with open(led, "a") as fh:
+    fh.write(vrow("D/2", "times-3"))
+check("only the appended line is read after it", len(scan_crop._rows_for_id(led, "times-3")) == 41 and Counting.seen == 1)
+led.write_text(vrow("D/1", "times-3") + vrow("E/1", "times-3") * 39 + vrow("E/2", "times-3") * 2)  # the same first bytes, other later ones
+check("a rewrite that keeps the first bytes is indexed afresh", len(scan_crop._rows_for_id(led, "times-3")) == 42 and Counting.seen > 41)
+scan_crop._ID = real_id
 
 print(f"scan_crop: {'all checks passed' if not fails else f'{fails} FAILED'}")
 sys.exit(fails > 0)
