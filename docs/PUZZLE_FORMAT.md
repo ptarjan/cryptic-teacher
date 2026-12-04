@@ -386,6 +386,11 @@ tree.
   or an erratum. The Guardian fetcher takes it from the page's `instructions`,
   the Independent's from `<metadata><description>`. A puzzle filed from a
   blog carries the write-up's account of the instructions, set by hand.
+- `"device": true` on an indicator-less op: stamped by code (never the annotator) where the preamble signs
+  the op (`validate_shape_ops.PREAMBLE_DEVICE_OPS`: "mixture of the letters", "hidden in each clue", "each
+  clue contains a hidden anagram"), or, when the preamble has the wordplay add, drop or omit a letter
+  ("added to the wordplay", "wordplay omits a letter"), on a deletion taking one bare letter or a container
+  holding one bare letter (`letter_step_ops`). `check_device_ops` refuses it anywhere else.
 - `"device": true` (on a wordplay leaf with no clue words) says its letters come
   from a puzzle-level device that `preamble` or `themeClue` declares, not from a
   clue word: a Genius edge letter, the shared letters of an Azed collision, a
@@ -424,7 +429,9 @@ tree.
   run is due again.
 - Hidden-letter devices (`tools/hidden_messages.py`). An annotation's
   `hiddenLetter` is the letter its clue gives to a device the preamble
-  describes: `{"kind": "extra" | "omitted" | "misprint" | "clue", "letter"}`,
+  describes: `{"kind": "extra" | "omitted" | "misprint" | "clue" | "added", "letter"}`
+  (`added`: a letter the preamble has the solver add to the printed clue, Azed 2250; no
+  block or clue word shows it, so only the message checks it),
   plus `printed` and `at` for a misprint (the wrong letter the clue prints and
   its code-point offset in `clue.text`; `letter` is the correct one) and `at`
   for a letter read off the clue. An `extra` `letter` may be several letters when the

@@ -68,13 +68,32 @@ def removed_word_span(ann, clue):
     return None
 
 
+def extra_word_span(ann, clue):
+    """(at, text) of the clue word a `hiddenLetter` of kind `clue` reads its letter off (a preamble's "each
+    clue contains an extra word"): that word is no link word, the preamble claims it. The whole word holding
+    the offset `at`; None for any other annotation."""
+    hl = (ann or {}).get("hiddenLetter")
+    if not isinstance(hl, dict) or hl.get("kind") != "clue" or not clue:
+        return None
+    at = hl.get("at")
+    if not isinstance(at, int) or isinstance(at, bool) or not 0 <= at < len(clue):
+        return None
+    for m in re.finditer(r"[^\W_][\w'’]*", clue):
+        if m.start() <= at < m.end():
+            return m.start(), m.group(0)
+    return None
+
+
 #: A preamble that omits letters from answers before entry and says the clues' subsidiary
 #: indications (anagrams, hidden words) work on the forms entered, not the full answers
 #: (Azed's Letters Latent; a misprints puzzle: "the subsidiary indication refers to the misprinted form to be entered"): "definitions ... refer to the full unmutilated answers;
 #: subsidiary indications (such as anagrams, etc) refer to the mutilated forms to be entered".
 WORDPLAY_BUILDS_ENTRY = re.compile(
     r"(?is)\bsubsidiary\s+indications?\b.{0,60}?\brefers?\s+to\s+the\s+"
-    r"(?:mutilated|shortened|truncated|abbreviated|misprinted|entered)\s+forms?\b")
+    r"(?:mutilated|shortened|truncated|abbreviated|misprinted|entered)\s+forms?\b"
+    # Genius 158: "some of them require a positive/negative switch before entry in the grid, as indicated in
+    # their clue's wordplay": the wordplay itself carries the switch, so it builds what is entered.
+    r"|\b(?:before|prior\s+to)\s+entry\b[^.]{0,60}?\bindicated\s+in\s+(?:their|its|the|each)\s+clue[’']?s?\s+wordplay\b")
 
 
 def wordplay_builds_entry(puzzle):

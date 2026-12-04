@@ -518,7 +518,8 @@
     "extra",
     "omitted",
     "misprint",
-    "clue"
+    "clue",
+    "added"
    ]
   },
   "string": {
@@ -946,7 +947,7 @@
      "minLength": 1
     },
     "hiddenLetter": {
-     "description": "The letter this clue gives to a puzzle's hidden-letter device, which the preamble describes; a puzzle-level `messages` item reads it (tools/hidden_messages.py checks both). By `kind`: `extra`, the blocks give the answer's letters and `letter` once more; `omitted`, the blocks give the answer's letters less one `letter`, or supply it in a block with no clue words; `misprint`, the clue prints `printed` at `at` where its sense needs `letter`; `clue`, `letter` is the clue's own letter at `at` (its first letter, an extra word's initial). The site highlights it once the clue is solved.",
+     "description": "The letter this clue gives to a puzzle's hidden-letter device, which the preamble describes; a puzzle-level `messages` item reads it (tools/hidden_messages.py checks both). By `kind`: `extra`, the blocks give the answer's letters and `letter` once more; `omitted`, the blocks give the answer's letters less one `letter`, or supply it in a block with no clue words; `misprint`, the clue prints `printed` at `at` where its sense needs `letter`; `clue`, `letter` is the clue's own letter at `at` (its first letter, an extra word's initial); `added`, `letter` is the letter the preamble has the solver add to the printed clue, which no clue word or block shows (only the message checks it). The site highlights it once the clue is solved.",
      "type": "object",
      "required": [
       "kind",

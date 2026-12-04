@@ -624,6 +624,8 @@ def stored_link_words(tree, ann, clue):
             spans.append((n["at"], n["words"]))
     if removed := definitions.removed_word_span(ann, clue):   # the preamble's redundant word: no link
         spans.append(removed)
+    if extra := definitions.extra_word_span(ann, clue):   # a preamble's extra word, read off by letter: no link either
+        spans.append(extra)
     # Every span must be the clue's own words: an annotation filed for another clue's text (a puzzle whose wordplay is
     # printed at another entry, `wordplaySwap`) places its words where this clue has others, and the runs between
     # them are nothing a link word can be said of.

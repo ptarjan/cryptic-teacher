@@ -29,7 +29,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent
 
 #: $defs/hiddenLetterKind in tools/data/puzzle.schema.json copies this list.
-KINDS = ["extra", "omitted", "misprint", "clue"]
+KINDS = ["extra", "omitted", "misprint", "clue", "added"]
 
 #: A message kind that is no clue's `hiddenLetter`: the letters a preamble moves
 #: between entries (each across drops one on entry, each down gains one). They
@@ -98,6 +98,11 @@ def letter_problems(ann, entry):
                     "they do not differ by one letter")
                 + (". An extra letter is in the blocks and not the answer; an omitted one "
                    "is in the answer and not the blocks, or in a block with no clueFragment"))
+    elif kind == "added":
+        # The letter a preamble has the solver add to the printed clue (Azed 2250): no clue word or block
+        # shows it, so only the message, once every clue is annotated, can check it.
+        if not re.fullmatch(r"[A-Z]", letter):
+            out.append(f"hiddenLetter added {letter!r}: one letter A-Z")
     else:
         at = hl["at"]
         printed = hl["printed"] if kind == "misprint" else letter
@@ -286,6 +291,7 @@ DEVICE_PATTERNS = {
     "clue": (r"\b(first|initial|last|final)\s+letters?\s+of\s+(the\s+|each\s+|these\s+|all\s+)?"
              r"(clues|extra\s+words|superfluous\s+words|redundant\s+words)\b"
              r"|\bletter\s+has\s+(somehow\s+)?moved\b"),
+    "added": r"\b(?:each|every)\s+clues?\s+requires?\s+the\s+addition\b[^.]{0,40}\bletter\b",
 }
 #: The letters are read together: "in clue order", "these letters", "the
 #: omissions". Without it a device word only discards letters ("answers lose a

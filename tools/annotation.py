@@ -930,6 +930,8 @@ def view(ann, entry, puzzle=None):
     import definitions
     if removed := definitions.removed_word_span(ann, clue):    # the preamble's redundant word is no link word
         spans.append(removed)
+    if extra := definitions.extra_word_span(ann, clue):    # a preamble's extra word, read off by letter
+        spans.append(extra)
     if sourced:
         # Own clue: only the definition's words matter. Source clue: the wordplay's spans, and
         # the source's definition (another answer's, so not a link word either).

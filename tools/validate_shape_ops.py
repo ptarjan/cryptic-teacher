@@ -419,13 +419,18 @@ def _substituting_containers(tree):
 _SEQUENCE_ARRANGES = (r"\beach\s+(?:has|contains)\s+(?:a\s+)?sequences?\s+of\s+letters\s+that\s+can\s+be\s+"
                       r"(?:re)?arranged\s+to\s+(?:form|give|make|spell)\s+its\s+(?:entry|answer|solution)\b")
 
+# Araucaria's "each clue contains both a definition and a hidden anagram of the solution": the clue holds the
+# entry's letters as a run (hidden) and rearranges them (anagram), neither signed by a clue word (cryptic-24355).
+_HIDDEN_ANAGRAM = r"\b(?:each|every|all)\s+clues?\s+(?:contains?|has|have|holds?)\b[^.]{0,60}\bhidden\s+anagrams?\b"
+
 PREAMBLE_DEVICE_OPS = {
     "anagram": re.compile(r"\b(?:mixtures?|anagrams?|jumbles?|scrambles?)\s+(?:or\s+\w+\s+)?of\s+(?:the\s+)?letters\b"
-                          r"|\bletter\s+(?:mixtures?|anagrams?|jumbles?)\b|" + _SEQUENCE_ARRANGES, re.I),
+                          r"|\bletter\s+(?:mixtures?|anagrams?|jumbles?)\b|" + _SEQUENCE_ARRANGES
+                          + "|" + _HIDDEN_ANAGRAM, re.I),
     "reversal": re.compile(r"\breversals?\s+of\s+(?:the\s+)?letters\b|\bmixtures?\s+or\s+reversals?\b", re.I),
     "hidden": re.compile(r"\bhidden\s+(?:in|within)\s+(?:each|every|its|their)\s+clues?\b"
                          r"|\b(?:answers?|solutions?|words?)\s+(?:is |are )?hidden\s+(?:in|within)\s+(?:the\s+)?clues?\b"
-                         r"|" + _SEQUENCE_ARRANGES, re.I),
+                         r"|" + _SEQUENCE_ARRANGES + "|" + _HIDDEN_ANAGRAM, re.I),
 }
 
 
@@ -436,19 +441,54 @@ def preamble_device_ops(preamble):
     return {op for op, rx in PREAMBLE_DEVICE_OPS.items() if rx.search(text)}
 
 
+# A preamble that has the wordplay gain or lose one letter, no clue word saying where (Genius 194: "a single
+# letter ... must be added to the wordplay", "removed from their wordplay"; Genius 279: "wordplay omits a letter").
+_LETTER_STEP = re.compile(
+    r"\b(?:added\s+to|removed\s+from|omitted\s+from|taken\s+(?:from|out\s+of)|missing\s+from|left\s+out\s+of)"
+    r"\s+(?:the\s+|their\s+|its\s+|each\s+|every\s+)?(?:clues?[’']?s?\s+)?wordplays?\b"
+    r"|\bwordplays?\s+(?:omits?|lacks?|misses|is\s+missing)\s+(?:a|an|one|the)\s+(?:single\s+)?letter\b", re.I)
+
+
+def preamble_letter_step(preamble):
+    """Whether the preamble has the wordplay add, drop or omit a letter (_LETTER_STEP)."""
+    return bool(_LETTER_STEP.search(" ".join(str(preamble or "").split())))
+
+
+def letter_step_ops(tree):
+    """ids of the unindicated ops that are only a preamble's letter step: a deletion that takes one bare
+    letter (no clue words) off its first part, or a container holding one bare letter (no clue words) and one
+    other part. The bare letter is the preamble's, so the op has no clue word to name."""
+    def bare(p):
+        return isinstance(p, dict) and "op" not in p and not p.get("words") and len(wordplay.letters(p.get("gives") or "")) == 1
+    out = set()
+    for n in _walk(tree):
+        parts = n.get("parts") or []
+        if n.get("unchecked") or n.get("indicators") or len(parts) != 2:
+            continue
+        if n.get("op") == "deletion" and bare(parts[1]) and isinstance(parts[0], dict):
+            out.add(id(n))
+        elif n.get("op") == "container" and (bare(parts[0]) != bare(parts[1])):
+            out.add(id(n))
+    return out
+
+
 def stamp_device_ops(ann, preamble):
     """`ann` with `"device": true` set on each checked, indicator-less op the puzzle's preamble signs
-    (preamble_device_ops), so the rules that want an indicator per op count it as indicated. The
+    (preamble_device_ops, and letter_step_ops where the preamble has a letter step), so the rules that want
+    an indicator per op count it as indicated. The
     stamp is added by code, never by the annotator, and only where the preamble states the device;
     check_device_ops refuses it anywhere else. `ann` is returned as it was when nothing is stamped."""
     ops = preamble_device_ops(preamble)
     tree = ann.get("wordplay") if isinstance(ann, dict) else None
-    if not ops or not isinstance(tree, dict):
+    step = preamble_letter_step(preamble)
+    if not (ops or step) or not isinstance(tree, dict):
         return ann
     new = copy.deepcopy(tree)
     hit = False
+    stepped = letter_step_ops(new) if step else set()
     for n in _walk(new):
-        if n.get("op") in ops and not n.get("unchecked") and not n.get("indicators") and not n.get("device"):
+        if (n.get("op") in ops or id(n) in stepped) and not n.get("unchecked") and not n.get("indicators") \
+                and not n.get("device"):
             n["device"] = True
             hit = True
     return {**ann, "wordplay": new} if hit else ann
@@ -456,12 +496,15 @@ def stamp_device_ops(ann, preamble):
 
 def check_device_ops(ann, preamble):
     """Names of the ops marked `"device": true` that the puzzle's preamble does not sign (an error:
-    the marker is a claim about the preamble, never a blanket exemption)."""
+    the marker is a claim about the preamble, never a blanket exemption). A deletion or container that is
+    just the preamble's letter step (letter_step_ops) is signed when the preamble has one."""
     ops = preamble_device_ops(preamble)
     tree = ann.get("wordplay") if isinstance(ann, dict) else None
     if not isinstance(tree, dict):
         return []
-    return sorted({n.get("op") for n in _walk(tree) if n.get("op") and n.get("device") and n.get("op") not in ops})
+    step = letter_step_ops(tree) if preamble_letter_step(preamble) else set()
+    return sorted({n.get("op") for n in _walk(tree) if n.get("op") and n.get("device") and n.get("op") not in ops
+                   and id(n) not in step})
 
 
 def preamble_ops(tree, ann=None):

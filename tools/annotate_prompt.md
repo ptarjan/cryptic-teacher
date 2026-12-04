@@ -216,7 +216,8 @@ When the preamble hides a letter per clue that spells a phrase, give each such c
 beyond the answer: write that step `del(<the part>, L)` with no indicator), `omitted`
 (a bare `L` piece supplies it), `misprint` (add `"printed"`, the wrong letter, and
 `"at"`, its offset in the clue; `letter` is the correct one), `clue` (a letter of the
-clue itself, with `"at"`). Beside the entry ids, give the phrase: `"messages":
+clue itself, with `"at"`), `added` (a letter the preamble has the solver add to the printed
+clue, as in a leaf `[cot]COAT`; give just `letter`). Beside the entry ids, give the phrase: `"messages":
 [{"text": "SUM TO FINAL", "kind": "omitted", "direction": "across", "order": "clues",
 "placement": "belowGrid"}]` (`direction` only when one direction spells it, `placement`
 only when the preamble says where).
