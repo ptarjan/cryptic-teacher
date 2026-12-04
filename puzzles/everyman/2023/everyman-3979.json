@@ -43,37 +43,48 @@
      }
     ],
     "wordplay": {
-     "op": "container",
+     "op": "charade",
      "parts": [
       {
-       "op": "outer",
+       "op": "first",
        "indicators": [
         {
          "text": "side of",
-         "note": "each side of a word is one of its ends, so only the outermost letters are kept"
+         "at": 7,
+         "note": "a side of a word is one of its ends, its first or its last letter"
         }
        ],
        "parts": [
         {
          "words": "dayroom",
-         "note": "the two outside letters of the word"
+         "at": 15
         }
        ]
       },
       {
        "words": "Either",
+       "at": 0,
        "gives": "OR",
-       "note": "either ... or: the partner word of the pair"
+       "note": "either pairs with or, as in 'either this or that'"
+      },
+      {
+       "op": "last",
+       "parts": [
+        {
+         "words": "dayroom",
+         "at": 15
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A hospital or care-home dayroom with a bed in it for anyone who needs a nap.",
-     "walkthrough": "'Either side of' reads as one phrase, but 'Either' supplies OR, which sits between the two sides of the dayroom.",
-     "definitionFit": "A dorm, short for dormitory, is a shared bedroom in a school or hostel, a place where people sleep."
+     "surface": "Each end of a lounge is said to provide a place to nap.",
+     "walkthrough": "Either side of dayroom reads as 'D or M', its first letter, then OR, then its last letter.",
+     "definitionFit": "A dormitory, shortened, is a shared bedroom in a school or hostel."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Either"
     }
