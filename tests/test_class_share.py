@@ -84,6 +84,18 @@ check("its reason is at its cap", eq.times_startable({"k": "asked"}, set(), {"as
 check("no reason cap", eq.times_startable({"k": "asked"}, set(), {"asked": 3}, 0), True)
 check("already running", eq.times_startable({"k": None}, {"k"}, {}, 3), False)
 
+# A walk that began nothing with slots empty lifts the caps that refused units: the non-Times cap and the
+# reason cap first (never-read work), the fix share only if a walk at that level still left the slots empty.
+irl = eq.idle_relax_level
+check("idle: non-Times cap gives way first", irl(0, 0, 4, {"non-Times cap": 9, "fix share": 3}), 1)
+check("idle: still idle with the fix share refusing", irl(1, 0, 4, {"fix share": 3, "memory": 1}), 2)
+check("idle: fix share alone has nothing to wait for", irl(0, 0, 1, {"fix share": 3}), 2)
+check("idle: a start puts every cap back", irl(2, 1, 1, {"fix share": 3}), 0)
+check("idle: full ceiling puts every cap back", irl(1, 0, 0, {"non-Times cap": 3}), 0)
+check("idle: memory alone relaxes nothing", irl(0, 0, 2, {"memory": 3}), 0)
+check("idle: reason cap gives way", irl(0, 0, 1, {"reason cap": 3}), 1)
+check("idle: level 1 stays while nothing starts", irl(1, 0, 1, {"memory": 3}), 1)
+
 if fails:
     print("\n".join(fails))
     sys.exit(1)

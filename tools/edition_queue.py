@@ -3671,6 +3671,27 @@ def times_startable(times_reasons, taken, reason_live, cap):
                for k, reason in times_reasons.items())
 
 
+#: Gates that only order who gets a slot while it is contended, in the order they give way (idle_relax_level).
+RELAX_FIRST = ("non-Times cap", "reason cap")
+RELAX_LAST = "fix share"
+
+
+def idle_relax_level(level, begun, ceiling_left, gate_hits):
+    """The give-way level for the next walk: 0 every cap holds; 1 the non-Times cap and the reason cap give way;
+    2 the fix share gives way too. A walk that begins nothing with unit slots empty means no unit those caps let
+    through could start, so what they hold back would only leave the slots empty: the next walk lifts the caps that
+    refused units, never-read work first (level 1: the non-Times cap held never-read Telegraph reads for Times
+    work that could not start), the fix share only if a walk with level 1 still left the slots empty, so a fix
+    reread never takes a slot a never-read read could. Any start or a full ceiling returns to 0, so the caps
+    hold again as soon as the slots are contended. 12-04: 4 of 8 slots sat empty for 63 s under the non-Times
+    cap (Times work 'due' that the full spool kept from starting), and the pass's walk was skipped as unchanged."""
+    if begun or ceiling_left <= 0 or not gate_hits:
+        return 0
+    if level < 1 and any(g in gate_hits for g in RELAX_FIRST):
+        return 1
+    return 2 if RELAX_LAST in gate_hits else (level if level else 0)
+
+
 def non_times_held(unit, times_papers, times_due, live, cap):
     """Whether `unit` waits for Times work: Times work is `times_due`, the non-Times units running
     (`live`) are at `cap`, and `unit` is another one."""
@@ -5279,9 +5300,14 @@ class _SlotBalancer:
         startable = startable_fills(fills, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES)
         self.reserve = min(startable, max(1, mem_gate.unit_ceiling() // 3)) if startable else 0
 
+    def non_times_gate(self, v):
+        """Whether the non-Times cap refuses unit `v` now (the walk's gate); it gives way once a walk left slots empty."""
+        return (self.idle_relax < 1 and non_times_held(v, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES)
+                and not (first_read_work(v) and self.fix_live >= self.fix_quota))
+
     def fix_held(self, v):
         """Whether the fix share refuses unit `v` now (the walk's fix-share gate)."""
-        return (reads_class(v) == "fix" and self.fix_live >= self.fix_quota
+        return (self.idle_relax < 2 and reads_class(v) == "fix" and self.fix_live >= self.fix_quota
                 and fix_capped(v, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(v),
                                self.fix_exploring))
 
@@ -5326,7 +5352,11 @@ class _SlotBalancer:
         # cap among its refusals proves nothing else could start (some gate others_wait cannot see held it),
         # so the next pass lets the capped reason take the empty slots. 12-03: after gate_refuses landed, 4 of 8
         # slots still sat empty with 13,900 never-read units refused by the reason cap.
-        self.reason_cap_idle = bool(not self.begun_now and self.ceiling_left > 0 and "reason cap" in self.gate_hits)
+        # The same for the non-Times cap (Times work that cannot start keeps no slots) and then the fix share
+        # (idle_relax_level); idle_walked is the level this walk ran at, which its idle_key must name.
+        self.idle_walked = self.idle_relax
+        self.idle_relax = idle_relax_level(self.idle_relax, self.begun_now, self.ceiling_left, self.gate_hits)
+        self.reason_cap_idle = self.idle_relax >= 1
         if self.begun_now or self.ceiling_left <= 0 or not self.gate_hits:
             self.idle_slots_logged[0] = None
             return
@@ -5588,8 +5618,7 @@ class _RankPicker:
         'never read' units (cap 2) while the only other units queued were Times fix rereads the fix share
         refused (and Gale-fetch ones at their own cap): the cap counted them as waiting work, the fix share
         held them, and 4 slots stayed empty for an hour. A held-back class that cannot start holds nothing."""
-        if non_times_held(v, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES) \
-                and not (first_read_work(v) and self.fix_live >= self.fix_quota):
+        if self.non_times_gate(v):
             return True
         if self.fix_held(v):
             return True
@@ -5616,7 +5645,7 @@ class _RankPicker:
                 for v, k, slot in zip(self.queue, self.qkeys, self.qslots))
         return self.reads_wait
 
-    def idle_key(self, gates):
+    def idle_key(self, gates, relax=None):
         """What a walk of the queue (~12k units) that begins nothing
         depends on: the plan, the units running and tried, the gates it
         read (`gates`: the (mem, cpu, idle) readings by their arguments),
@@ -5626,7 +5655,7 @@ class _RankPicker:
         return (self.planned, self.plan_done, self.fresh_at, len(self.queue), len(self.first), len(self.tried), len(self.scanned), len(self.scan_failed),
                 sum(self.losses.values()), len(self.vlm_held), len(self.spool_wait), len(self.full_wait), self.spool_cap_hit, self.vlm_full, tuple(self.running), tuple(self.adopted), tuple(sorted(self.free.items())),
                 len(self.stopped), self.urgent, tuple(self.fill_keys), bool(self.starved), bool(self.yielding), self.desk_mem, len(self.opened), len(self.closed),
-                int(time.monotonic() // IDLE_WALK), gates)
+                int(time.monotonic() // IDLE_WALK), self.idle_relax if relax is None else relax, gates)
 
     def gates_again(self, gates):
         """The gates the last idle walk read, read again with the same
@@ -5668,8 +5697,7 @@ class _RankPicker:
                     log(f"overrun hold: {u['kind']} {u['rel']} was killed at its limit {self.overruns[overrun_key(u)][0]} time(s); "
                         f"not started again for {wait / 3600:.1f} h ({u.get('reason') or 'no reason'})")
                     continue
-            if (non_times_held(u, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES)
-                    and not (first_read_work(u) and self.fix_live >= self.fix_quota)):
+            if self.non_times_gate(u):
                 # Times first: the slots left are for its scans and reads. A never-read read of another paper
                 # passes once the fix rereads (the Times' included) hold the share their yield earns: the
                 # slots past that share are the never-read reads', whichever paper.
@@ -5677,9 +5705,7 @@ class _RankPicker:
                 self.gate_hits["non-Times cap"] = self.gate_hits.get("non-Times cap", 0) + 1
                 continue
             # (Fill picks too: a GPU-fill fix reread starts only inside the share, or as the one exploring read.)
-            if (reads_class(u) == "fix" and self.fix_live >= self.fix_quota
-                    and fix_capped(u, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(u),
-                               self.fix_exploring)):
+            if self.fix_held(u):
                 self.fix_capped_n += 1  # the fix rereads hold their share of slots by yield; never-read reads start
                 self.gate_hits["fix share"] = self.gate_hits.get("fix share", 0) + 1
                 continue
@@ -5806,7 +5832,7 @@ class _RankPicker:
     def remember_idle_walk(self):
         if self.walked and not self.skip_walk and not self.begun_now:
             self.idle_walk[:] = [self.idle_key((tuple(sorted(self.mem_read.items())), tuple(sorted(self.cpu_read.items())),
-                                      tuple(sorted(self.idle_read.items())))),
+                                      tuple(sorted(self.idle_read.items()))), self.idle_walked),
                             (self.held_back, self.desk_held, self.cpu_held, self.idle_held, self.vlm_deferred)]
         elif not self.skip_walk:
             self.idle_walk[:] = [None, None]
@@ -5926,6 +5952,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         self.stage_seen = [None, float("-inf")]  # the "vlm stage" line's last (spooled, waiting) and when
         self.reason_cap_logged = [None]  # (running, reason) last logged by the per-reason cap
         self.idle_slots_logged = [None]  # (gate names, when) of the last "idle slots" line
+        self.idle_relax = self.idle_walked = 0  # idle_relax_level now, and the level the last walk ran at
         self.reason_cap_idle = False  # the last walk left slots empty with the reason cap refusing (others_wait)
         self.fix_cap_logged = [False]  # logged once each time the fix share holds fix rereads back
         self.non_times_bound = [False]  # logged once each time the non-Times cap holds a start back
