@@ -28,7 +28,7 @@ class BareInitialDictionary(unittest.TestCase):
 
     def test_dictionary_senses_added_with_a_source(self):
         for w, k in (("rontgen", "R"), ("Raumur's", "R"), ("imaginary", "I"), ("incomplete", "I"),
-                     ("laevo-rotatory", "L")):
+                     ("laevo-rotatory", "L"), ("Quartermaster's", "Q"), ("Quiller-Couch", "Q")):
             self.assertEqual(V.bare_initials(leaf_tree(w, k)), 0, (w, k))
 
     def test_only_a_units_plural_reads_its_symbol(self):

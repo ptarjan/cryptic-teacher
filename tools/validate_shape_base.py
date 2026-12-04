@@ -99,7 +99,10 @@ _EXTRA_PAIRS = frozenset({("PLAYED", "P"), ("ELECTRONICALLY", "E"), ("ELECTRONIC
                           ("IMAGINARY", "I"), ("LEVOROTATORY", "L"), ("LAEVOROTATORY", "L"),
                           ("INCOMPLETE", "I"),
                           # units whose plural is written with the same symbol; no rule for plurals at large ("kings" is not K)
-                          ("KRONOR", "K"), ("KRONER", "K")})
+                          ("KRONOR", "K"), ("KRONER", "K"),
+                          # round 22 (12-04): Collins (via dictionary.com) "Q." quartermaster; English Wiktionary "Q",
+                          # proper noun (literature, pseudonym) Arthur Quiller-Couch
+                          ("QUARTERMASTER", "Q"), ("QUILLERCOUCH", "Q")})
 
 
 def _known_pair(words, gives):
