@@ -557,6 +557,8 @@ def plan(saved=SAVED, store=STORE, solutions=SOLUTIONS, docs=DOCS):
 # ------------------------------------------------------------ the solution pages
 
 _LISTED = {}
+#: The citations read off the solution PDFs, in the store (load_titles).
+TITLES = "solution_titles.json"
 
 
 def citation(cite):
@@ -594,10 +596,29 @@ def doc_titles(docs=DOCS):
     return out
 
 
-def solution_files(folder=SOLUTIONS, docs=DOCS):
+def load_titles(store):
+    """{solution PDF name: [size, ISO date or None, title]} of the citations read off the PDFs before."""
+    try:
+        held = json.loads((Path(store) / TITLES).read_text())
+    except (OSError, ValueError):
+        return {}
+    return held if isinstance(held, dict) else {}
+
+
+def save_titles(titles, store):
+    """Keep `titles` (load_titles' shape) for the next process, over whatever another wrote meanwhile."""
+    path = Path(store) / TITLES
+    path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_name(f"{TITLES}.{os.getpid()}")
+    part.write_text(json.dumps({**load_titles(store), **titles}))
+    os.replace(part, path)
+
+
+def solution_files(folder=SOLUTIONS, docs=DOCS, store=None):
     """[(name, issue date, title)] of the solution PDFs, by date. The folder is listed once per
     process (again only when its mtime moves: the fetch is still adding files), the date and title
-    from docs.json, else the PDF's own citation (read once)."""
+    from docs.json, else the PDF's own citation, read once and kept in `store` (None: this process only):
+    every restart of the queue read hundreds of whole PDFs off the share again."""
     folder = Path(folder)
     try:
         stamp = folder.stat().st_mtime_ns
@@ -608,18 +629,26 @@ def solution_files(folder=SOLUTIONS, docs=DOCS):
         names = sorted(p.name for p in folder.iterdir() if p.suffix.lower() == ".pdf" and not p.name.startswith("."))
         held = _LISTED[str(folder)] = (stamp, names, {})
     titled = doc_titles(docs)
+    kept = load_titles(store) if store and len(held[2]) < len(held[1]) else {}
+    fresh = {}
     out = []
     for name in held[1]:
         if name not in held[2]:
             m = DOC_ID.search(name.upper())
             found = titled.get(m.group(0)) if m else None
             if found is None:
-                data = (folder / name).read_bytes()
-                cite = citation(gi.pdf_text(data, pages=4))  # the citation sits on a later page of a Gale PDF
-                found = (cite[1], cite[0]) if cite else None
+                size = (folder / name).stat().st_size  # a PDF caught half written is read again once it has grown
+                row = kept.get(name)
+                if not row or row[0] != size:
+                    data = (folder / name).read_bytes()
+                    cite = citation(gi.pdf_text(data, pages=4))  # the citation sits on a later page of a Gale PDF
+                    row = fresh[name] = [len(data), cite[1].isoformat() if cite else None, cite[0] if cite else ""]
+                found = (datetime.date.fromisoformat(row[1]), row[2]) if row[1] else None
             held[2][name] = found
         if held[2][name]:
             out.append((name, *held[2][name]))
+    if fresh and store:
+        save_titles(fresh, store)
     return sorted(out, key=lambda r: (r[1], r[0]))
 
 
@@ -675,7 +704,7 @@ def plan_solutions(store=STORE, solutions=SOLUTIONS, docs=DOCS):
     rows = filed_rows(store)
     if not rows:
         return []
-    files = solution_files(solutions, docs)
+    files = solution_files(solutions, docs, store)
     if not files:
         return []
     done = load_solved(store)
@@ -796,7 +825,7 @@ def solve_unit(rel, store=STORE, solutions=SOLUTIONS, docs=DOCS):
     import copy
     n = int(rel[len(SOLUTION_PREFIX):])
     row = next((r for r in filed_rows(store) if r["number"] == n), None)
-    names = candidates(row, solution_files(solutions, docs)) if row else []
+    names = candidates(row, solution_files(solutions, docs, store)) if row else []
     last = load_solved(store).get(n) or {}
     todo = [x for x in names if x not in (last.get("tried") or ())] if last.get("version") == SOLVED_VERSION else names
     if not todo:
@@ -1660,7 +1689,7 @@ def main(argv=None):
         print(len(plan()))
         return 0
     if argv[:1] == ["link"]:
-        files = solution_files()
+        files = solution_files(store=STORE)
         dated = {r["number"]: datetime.date.fromisoformat(r["date"]) for r in load_ledger().values()
                  if r.get("number") and r.get("date")}
         linked = links(files, dated)

@@ -69,6 +69,18 @@ check("pages dated from docs.json, an unreadable untitled one left out",
        ("GALE_AITKPZ288054937.pdf", D(2014, 11, 15), "Answers.")], files)
 check("the folder is listed once", True, gj._LISTED[str(sols)] is gj._LISTED[str(sols)] and len(gj._LISTED) == 1)
 
+# a citation read off a PDF is kept for the next process; a PDF that has grown since is read again
+kept, pdf_text, opened = root / "titles", gj.gi.pdf_text, []
+gj.gi.pdf_text = lambda data, pages=None: opened.append(len(data)) or '"Solution to Jumbo 500." Times, 13 Jan. 2001, p. 9.'
+late = ("GALE_ZZGPAS115349261.pdf", D(2001, 1, 13), "Solution to Jumbo 500.")
+for what, reads in (("read off the PDF", 1), ("kept", 1), ("read again once it has grown", 2)):
+    if reads == 2:
+        (sols / late[0]).write_bytes(b"not a pdf, and longer")
+    gj._LISTED.clear()  # a new process
+    check(f"an untitled page's citation, {what}", (True, reads), (late in gj.solution_files(sols, docs, kept), len(opened)))
+gj.gi.pdf_text = pdf_text
+gj._LISTED.clear()
+
 # --- linking
 dated = {477: D(1998, 3, 7), 569: D(2014, 11, 1), 500: D(2001, 1, 6)}
 check("a numbered page links to its number, an Answers page to the puzzles just before it",
