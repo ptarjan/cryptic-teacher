@@ -260,7 +260,7 @@
         {
          "text": "injects",
          "at": 16,
-         "note": "to inject is to put something inside, so the first word is opened up to take the next"
+         "note": "to inject is to put something inside, so one piece is opened up to take another"
         }
        ],
        "parts": [
@@ -282,20 +282,21 @@
        "words": "performs",
        "at": 30,
        "gives": "DOES",
-       "note": "to do a part is to perform it"
+       "note": "someone who performs a task does it"
       }
      ]
     },
     "explanation": {
-     "surface": "A drug-taking sister at home does her work erratically and slurs her words.",
-     "walkthrough": "'unreliably' looks like an anagram signal but is the extra word.",
-     "definitionFit": "Innuendoes are oblique hints, usually disparaging, so they are veiled slurs on someone."
+     "surface": "A drug-taking sister at home works erratically and slurs her words.",
+     "walkthrough": "'unreliably' looks like an anagram signal but is the extra word. 'injects' puts E inside NUN.",
+     "definitionFit": "Both are disparaging remarks about someone; these are the kind made by hint rather than openly."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "slurs"
     },
+    "removedWord": "unreliably",
     "hiddenLetter": {
      "kind": "clue",
      "letter": "U",
@@ -571,7 +572,7 @@
       {
        "text": "over",
        "at": 27,
-       "note": "lying over something covers it, so the first word is spread round the next"
+       "note": "lying over something covers it, so one piece is spread round another"
       }
      ],
      "parts": [
@@ -584,20 +585,22 @@
       {
        "words": "time",
        "at": 32,
-       "gives": "T"
+       "gives": "T",
+       "note": "T is the usual abbreviation for time, as in physics"
       }
      ]
     },
     "explanation": {
-     "surface": "Defections from the faith are rising with each assessment.",
-     "walkthrough": "To rat is to desert a cause.",
-     "definitionFit": "Ratting is deserting one's party or principles, so rattings are betrayals, like an apostate's renunciation."
+     "surface": "Defections from the faith keep growing in number as the years pass.",
+     "walkthrough": "'increase' is the extra word. 'over' wraps RATINGS round T. To rat is to desert a cause.",
+     "definitionFit": "Ratting is deserting one's party or principles, so these are betrayals, like an apostate's renunciation."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "increase"
+     "misdirectedWord": "over"
     },
+    "removedWord": "increase",
     "hiddenLetter": {
      "kind": "clue",
      "letter": "I",
@@ -838,7 +841,8 @@
       {
        "words": "Royal",
        "at": 0,
-       "gives": "R"
+       "gives": "R",
+       "note": "R is short for Royal, as in RN for Royal Navy"
       },
       {
        "op": "container",
@@ -846,7 +850,7 @@
         {
          "text": "over",
          "at": 20,
-         "note": "lying over something covers it, so the mixed letters wrap round the next piece"
+         "note": "lying over something covers it, so one piece wraps round another"
         }
        ],
        "parts": [
@@ -878,15 +882,16 @@
      ]
     },
     "explanation": {
-     "surface": "A royal is upset to see enemy troops in their distinctive uniforms.",
-     "walkthrough": "'enemy' seems to own the soldiers, but it is the extra word; the soldiers stand alone.",
-     "definitionFit": "Rifle green is the dark green worn by British rifle regiments, a colour named after that uniform."
+     "surface": "A royal is distressed by the colour the enemy troops are wearing.",
+     "walkthrough": "'enemy' seems to own the soldiers, but it is the extra word. 'upset' makes IFLEGEN, and 'over' wraps that round the soldiers.",
+     "definitionFit": "A dark shade named after the dress of British rifle regiments, so it is literally a military uniform's colour."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "enemy"
+     "misdirectedWord": "upset"
     },
+    "removedWord": "enemy",
     "hiddenLetter": {
      "kind": "clue",
      "letter": "E",
@@ -1165,53 +1170,59 @@
       {
        "text": "in",
        "at": 42,
-       "note": "in puts the letters inside the turned-round word"
+       "note": "in places one piece inside another, which is opened up to hold it"
       }
      ],
      "parts": [
       {
        "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 49,
+         "note": "split off from the word it is joined to, back says to read from the end to the start"
+        }
+       ],
        "parts": [
         {
-         "op": "container",
-         "parts": [
-          {
-           "words": "cashback",
-           "at": 45,
-           "gives": "CASH",
-           "note": "split as cash-back: the word cash, with back telling the solver to read it from its end"
-          },
-          {
-           "op": "last",
-           "indicators": [
-            {
-             "text": "last bit of",
-             "at": 24,
-             "note": "the last bit of a word is its final letter alone"
-            }
-           ],
-           "parts": [
-            {
-             "words": "money",
-             "at": 36,
-             "note": "the final letter"
-            }
-           ]
-          }
-         ]
+         "words": "cash",
+         "at": 45,
+         "gives": "CASH",
+         "note": "taken as written, once the printed word is split in two"
         }
        ]
       },
       {
-       "gives": "ONE",
-       "note": "a number left out of the wordplay, as the hidden instruction says"
+       "op": "charade",
+       "parts": [
+        {
+         "gives": "ONE",
+         "note": "a number left out of the wordplay, as the hidden instruction says"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "last bit",
+           "at": 24,
+           "note": "the last bit of a word is its final letter alone"
+          }
+         ],
+         "parts": [
+          {
+           "words": "money",
+           "at": 36
+          }
+         ]
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A leaflet advertises getting money back as a cashback offer.",
-     "walkthrough": "'flyer' looks like a leaflet but is a bee.",
-     "definitionFit": "The honey sac is the crop in a bee's body where nectar is stored, so it is part of an insect that flies."
+     "surface": "A leaflet promises customers the rest of their money in a cashback offer.",
+     "walkthrough": "'flyer' looks like a leaflet but is a bee; 'Receive' is the extra word. Split 'cashback': 'back' turns CASH into HSAC, 'in' puts the rest inside, and 'last bit' gives Y.",
+     "definitionFit": "The pouch in a bee's body where nectar is stored, so it belongs to an insect that flies."
     },
     "features": {
      "answerInScene": false,
@@ -1219,6 +1230,7 @@
      "joke": "pun",
      "misdirectedWord": "flyer"
     },
+    "removedWord": "Receive",
     "hiddenLetter": {
      "kind": "clue",
      "letter": "R",
@@ -1753,7 +1765,8 @@
       {
        "words": "Second",
        "at": 0,
-       "gives": "S"
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
       },
       {
        "words": "woman",
@@ -1765,7 +1778,7 @@
        "words": "managed",
        "at": 13,
        "gives": "RAN",
-       "note": "to run something is to manage it"
+       "note": "someone who managed a business ran it"
       },
       {
        "words": "church's",
@@ -1776,15 +1789,16 @@
      ]
     },
     "explanation": {
-     "surface": "A second woman ran the church's nativity play before a break.",
+     "surface": "Another woman was in charge of the church's Christmas holiday.",
      "walkthrough": "'nativity' suits the church scene but is the extra word.",
-     "definitionFit": "Severance is the act of cutting off or ending a connection, a clean break."
+     "definitionFit": "Both name the cutting off or ending of a connection, as when ties are cut."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "nativity"
+     "misdirectedWord": "Second"
     },
+    "removedWord": "nativity",
     "hiddenLetter": {
      "kind": "clue",
      "letter": "N",
