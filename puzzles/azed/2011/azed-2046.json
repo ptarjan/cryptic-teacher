@@ -958,7 +958,8 @@
      "indicators": [
       {
        "text": "about",
-       "note": "about means surrounding, so the turned word goes around the short time"
+       "at": 29,
+       "note": "about means around, so one part goes round another"
       }
      ],
      "parts": [
@@ -967,40 +968,43 @@
        "indicators": [
         {
          "text": "flipped",
-         "note": "flipped means turned over, so the word for one is read backwards"
+         "at": 21,
+         "note": "something flipped is turned over, so its letters run the other way"
         }
        ],
        "parts": [
         {
-         "op": "container",
-         "parts": [
-          {
-           "words": "one",
-           "gives": "UNIT",
-           "note": "a unit is a single one"
-          },
-          {
-           "words": "a",
-           "note": "taken as written"
-          }
-         ]
+         "words": "one",
+         "at": 15,
+         "gives": "UNIT",
+         "note": "a unit is a single thing, the number one"
         }
        ]
       },
       {
-       "words": "second",
-       "gives": "MO",
-       "note": "a mo is a moment"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 6
+        },
+        {
+         "words": "second",
+         "at": 8,
+         "gives": "MO",
+         "note": "a mo, short for moment, is a very short time"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A bird does a quick somersault.",
-     "walkthrough": "'one' wants to be I or A; here it is a whole word meaning a single thing.",
-     "definitionFit": "The tinamou is a ground-dwelling South American bird, rather like a partridge."
+     "surface": "Of two birds, another one is being tossed around.",
+     "walkthrough": "'flipped' turns UNIT into TINU, and 'about' puts that round the rest.",
+     "definitionFit": "It is a partridge-like ground-dweller of Central and South America."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "second"
     }
@@ -1784,56 +1788,54 @@
    "annotation": {
     "definitions": [
      {
-      "text": "supplying most of one's needs?",
+      "text": "supplying most of one's needs",
       "at": 39
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Heads away from",
+       "at": 0,
+       "note": "a head is a first letter, and the plural says each word loses its own"
+      }
+     ],
      "parts": [
       {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "Heads away from",
-         "note": "heads away means each word loses its first letter"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
          "words": "unpretentious",
+         "at": 16,
          "gives": "HONEST",
-         "note": "honest can mean plain and unpretentious"
+         "note": "honest can mean plain and without pretence, as in honest home cooking"
         },
         {
-         "gives": "H"
+         "words": "knees-up",
+         "at": 30,
+         "gives": "HOP",
+         "note": "a hop is an informal dance, and a knees-up is a lively British party with dancing"
         }
        ]
       },
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "words": "knees-up",
-         "gives": "HOP",
-         "note": "a hop is an informal dance, a knees-up"
-        },
-        {
-         "gives": "H"
-        }
-       ]
+       "gives": "H"
+      },
+      {
+       "gives": "H"
       }
      ]
     },
     "spelling": "ONE-STOP",
     "explanation": {
-     "surface": "A down-to-earth party where nobody is pompous, and it has everything you need.",
-     "walkthrough": "A knees-up is a British word for a lively party or dance.",
-     "definitionFit": "A one-stop shop provides almost everything a customer wants in a single place."
+     "surface": "Someone leaves a simple party that offered nearly everything a person could want.",
+     "walkthrough": "'Heads' looks like a verb of motion, but 'Heads away from' takes the initial H off both words.",
+     "definitionFit": "A shop of this kind sells nearly everything a customer wants in a single place."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "Heads"
     }
    }
