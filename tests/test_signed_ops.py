@@ -43,5 +43,44 @@ class SignedOps(unittest.TestCase):
         self.assertEqual(V.unindicated_ops({"op": "anagram", "parts": [{"words": "Beg idol"}]}), 1)
 
 
+class RealFaultsStayFlagged(unittest.TestCase):
+    """Four clues the shared definition let go on 12-04 though nothing signs the op: noIndicator, the
+    strict reading, flags them; unindicatedBare, the lenient one, keeps its old allowances."""
+
+    def test_two_deletions_do_not_share_an_indicator(self):
+        # cryptic-29669 25a UNSHEATHE: "some of" cuts one piece; the repeated HEAT has no word
+        tree = {"op": "charade", "parts": [
+            {"op": "deletion", "indicators": [{"text": "some of"}],
+             "parts": [{"words": "sun's heat"}, {"gives": "S"}]},
+            {"op": "deletion", "parts": [{"words": "twice", "gives": "HEAT"}, {"gives": "AT"}]}]}
+        self.assertEqual(V.unindicated_ops(tree), 1)
+        self.assertEqual(V.unindicated_uncovered(tree), 0)
+
+    def test_two_deletions_either_side_of_one_word_each_want_a_word(self):
+        # timesclub-20266 14a THYMI
+        tree = {"op": "charade", "indicators": [{"text": "directly alongside"}], "parts": [
+            {"op": "deletion", "indicators": [{"text": "sandwiches"}],
+             "parts": [{"words": "unhealthy"}, {"gives": "UNHEAL"}]},
+            {"op": "deletion", "parts": [{"words": "mincemeat"}, {"gives": "NCEMEAT"}]}]}
+        self.assertEqual(V.unindicated_ops(tree), 1)
+
+    def test_a_question_mark_is_no_indicator(self):
+        # nation-3303 8d CORONATION: first<?>(Chad) + first(Oman)
+        tree = {"op": "charade", "parts": [
+            {"op": "first", "indicators": [{"text": "?"}], "parts": [{"words": "Chad"}]},
+            {"op": "first", "parts": [{"words": "Oman"}]}]}
+        self.assertEqual(V.unindicated_ops(tree), 2)
+        self.assertEqual(V.unindicated_uncovered(tree), 0)
+
+    def test_a_long_indicator_inside_the_fodder_word_is_flagged(self):
+        # cryptic-21668 25a DEPRIVE: ana([prefabrication]PRE); outrage -> RAGE stays signed
+        def tree(word, gives):
+            return {"op": "container", "indicators": [{"text": "in"}], "parts": [
+                {"words": "place of disrepute", "gives": "DIVE"},
+                {"op": "anagram", "parts": [{"words": word, "gives": gives}]}]}
+        self.assertEqual(V.unindicated_ops(tree("prefabrication", "PRE")), 1)
+        self.assertEqual(V.unindicated_ops(tree("outrage", "RAGE")), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -416,7 +416,11 @@ def unindicated_uncovered(tree, ann=None, lone=False):
     adjacent pair of one selection or homophone op whose twin carries the indicator
     (round 7, 12 of 300 passing clues wrong: VIOLA, mid<essentially> shared by three middles; MARACA, one
     "all names withheld" over three deletions; ETUI, CHATE, the insertion and the hidden
-    word nothing signals). With `lone` (unindicated_ops), also the one unsigned op of a clue.
+    word nothing signals). With `lone` (unindicated_ops, the strict reading), also the one unsigned op of a clue,
+    and three fewer allowances (12-04: each let a real fault go, cryptic-29669 25a, timesclub-20266 14a,
+    nation-3303 8d, cryptic-21668 25a): two deletions never share one indicator (each cut has its own
+    word, or a list run); a mark with no letter ("?") is no indicator; an anagram indicator folded into its
+    fodder word is a word of 3-8 letters (outrage, outdated), not a long one ("prefabrication").
 
     Not counted: the op the preamble signals, and a sound under a Spoonerism. An older tree may still file
     spoon<Spooner's>(sound([word]HEARD, SPELT), b) (the prompt now teaches
@@ -431,6 +435,7 @@ def unindicated_uncovered(tree, ann=None, lone=False):
         | _diagonal_picks(tree) | _phrase_signed(tree) | preamble_ops(tree, ann)
     if not lone:
         copies |= _lone_implicit_op(tree) | _lone_bare_sound(tree) | _lone_bare_first(tree)
+    shared_ok = _SHARED_OK - {"deletion"} if lone else _SHARED_OK
     for parent in [{"parts": [tree]}] + list(_walk(tree)):
         groups = {}
         kids = [p for p in parent.get("parts") or [] if isinstance(p, dict)]
@@ -439,13 +444,13 @@ def unindicated_uncovered(tree, ann=None, lone=False):
                     and id(p) not in spoken and id(p) not in copies:
                 groups.setdefault(p["op"], []).append(p)
         for op, ns in groups.items():
-            bare = [x for x in ns if not x.get("indicators") and not _folded_signal(x, len(ns) == 1)]
+            bare = [x for x in ns if not _worded(x, lone) and not _folded_signal(x, len(ns) == 1, lone)]
             if op == "deletion" and parent.get("op") == "deletion" and parent.get("indicators"):
                 # del(del(Variety, five), lines) "taken from": one indicator over both cuts (EAUDEVIE)
                 bare = [x for x in bare if x is not kids[0]]
             if bare and (op in wordplay.SELECT or op == "deletion") and len(ns) > 2 and _list_run(kids, ns):
                 continue  # initials of a list: the one indicator stands at the run's end (GARB)
-            if bare and not (op in _SHARED_OK and len(ns) == 2 and len(bare) == 1 and _pair_adjacent(ns)):
+            if bare and not (op in shared_ok and len(ns) == 2 and len(bare) == 1 and _pair_adjacent(ns)):
                 n += len(bare)
     return n
 
@@ -500,7 +505,15 @@ _FOLD_POSS = {op: re.compile(r"^\S+['\u2019]s?\s+(?:%s)$" % words, re.I) for op,
     ("nth", "second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth"))}
 
 
-def _folded_signal(node, alone=True):
+def _worded(node, strict=False):
+    """Whether `node` carries an indicator. Strictly (the noIndicator count), one with no letter in it ("?")
+    is a mark, not a word, and signs nothing (nation-3303 8d CORONATION: first<?>(Chad) + first(Oman))."""
+    inds = node.get("indicators") or []
+    return any(re.search(r"[^\W\d_]", str(i.get("text") if isinstance(i, dict) else i or "")) for i in inds) \
+        if strict else bool(inds)
+
+
+def _folded_signal(node, alone=True, strict=False):
     """Whether bare op `node` holds one leaf whose single clue word is a compound with the op's
     indicator at an edge and 3+ letters of the other word left (Oversell for a reversal), or a
     pick the leaf's own words name (final of competition, champion's top), or a pick of a word
@@ -526,7 +539,7 @@ def _folded_signal(node, alone=True):
         for p in ps:
             w, g = wordplay.letters(p.get("words")), wordplay.letters(p.get("gives"))
             if "op" not in p and len(str(p.get("words") or "").split()) == 1 and len(g) >= 2 and w != g and any(
-                    len(k) >= 3 and ((w.startswith(k) and w[len(k):] == g) or (w.endswith(k) and w[:-len(k)] == g))
+                    3 <= len(k) <= (8 if strict else 99) and ((w.startswith(k) and w[len(k):] == g) or (w.endswith(k) and w[:-len(k)] == g))
                     for k in said):
                 return True
     if len(ps) == 1 and "op" not in ps[0] and node.get("op") in _FOLD_PHRASE:
