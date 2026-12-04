@@ -13287,7 +13287,7 @@ REREAD_REFUSED = {"not-a-grid": "2026-10-19T02:29:00+00:00", "no-reading-parses"
                   # out-of-date-order message unpacked a missing neighbour (the first or last filed puzzle of
                   # a series, Gale Independent 1999-02..03 newly fetched: cannot unpack non-iterable NoneType).
                   # 12-04: JOINED_ROWS' window check used `strip` before it was set (NameError, under-grid Times pages).
-                  "crashed": "2026-12-04T08:30:00+00:00"}
+                  "crashed": "2026-12-04T13:05:00+00:00"}
 
 #: {writeFailed message: ISO time}: an edition a puzzle of which failed to
 #: write with that message and was read before that time is read again
@@ -21078,14 +21078,14 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     texts.update(reprints)
     if _UNGLUE["on"]:
         texts, split = split_glued(texts)
-        texts, spaced = respace_flagged(texts)
+        texts, respaced = respace_flagged(texts)
         # NUMBER_RESTORED: a reader's clue-opening line whose number only another reader read there gets that number.
         renumbered, restored = number_restored(cols)
         for k, c in renumbered.items():
             if k in texts and k != "vlm":
                 fixed = ocr_clues.unworn(column_text(c))
                 texts[k] = first_clue_set(fixed) if sunday else fixed
-        _UNGLUE["n"] += split + spaced + restored
+        _UNGLUE["n"] += split + respaced + restored
     if paper.key == "galesundaytimes":
         texts = {k: sunday_footer_cut(t) for k, t in texts.items()}
     if paper.key == "galeindependent":
@@ -21269,11 +21269,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         # The slips one clue's own text shows (its count left after its words,
         # a drop capital, a word broken by a space): tools/clue_repair.mend_text.
         laid = {lid: (clue_repair.mend_text(t, e) if t else t, e, g) for lid, (t, e, g) in laid.items()}
-        spaced = set()
+        quoted = set()
         if paper.key in ("times", "gale") and not paper.four:
             # A lost space before an opening quote put back (DOWN_HALF: quote_spaced).
-            spaced = {lid for lid, (t, _, _) in laid.items() if t and quote_spaced(t) != t}
-            laid = {lid: (quote_spaced(t), e, g) if lid in spaced else (t, e, g) for lid, (t, e, g) in laid.items()}
+            quoted = {lid for lid, (t, _, _) in laid.items() if t and quote_spaced(t) != t}
+            laid = {lid: (quote_spaced(t), e, g) if lid in quoted else (t, e, g) for lid, (t, e, g) in laid.items()}
         laid = book_marked(laid, book_clues(reprints))
         # A word no lexicon knows, or a bracket never shut, that the readings
         # print alike is the print's own ("ignis"): filed as its asPrinted.
@@ -21281,7 +21281,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             got := ocr_clues.printed_alike(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)])
             + held_strays(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)])
             + agreed_tokens(t, {who: [r for r, _ in ocr_clues.readings_for({who: tx}, lid, parse)] for who, tx in read.items()})
-            or (name_held(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)]) if lid in spaced else []))}
+            or (name_held(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)]) if lid in quoted else []))}
         laid, blank = unfit_blanked(laid, blank, lengths, alike)
         alike = {lid: got for lid, got in alike.items() if lid not in blank}
         if paper.four:
@@ -37465,7 +37465,14 @@ def glue_dropped(was, now, others, printed=()):
         # A fragment a gained word completes ("frater" for "fraternize"), or a run the file's other clues have.
         if gone and not inside(gone) and not (came and all(any(c.startswith(g) or c.endswith(g) for c in came) for g in gone)):
             return False
-        long_run = long_run or inside(gone) and (len(gone) >= 2 or len(gone) == 1 and len(gone[0]) >= 5)
+        # What a clean clue gains is words: "frena" for "from a", "42" for a held word are a worse reading (12-04 sample).
+        if came and not all(ocr_clues.is_word(c) for c in came):
+            return False
+        # A clue's last words ("in tins", "three words") that another clue has too are its own: glue sits inside a line.
+        if i1 == len(old) and len(gone) <= 2 and j1 == len(new) and not came:
+            return False
+        # Two words or more in a row: a lone word another clue has too ("5down", "hidden", "recipe") is the clue's own.
+        long_run = long_run or inside(gone) and len(gone) >= 2
     return long_run and gained <= COLUMN_GLUE_GAIN
 
 
@@ -37490,17 +37497,17 @@ def end_completed(was, now, printed=()):
 
 def glue_mended(old, puzzle):
     """[lights] of the held file `old` whose clue the reread `puzzle`'s replaces as the print's own, the neighbouring
-    columns' lines out of it (glue_dropped), and, in a file with COLUMN_GLUE_FILE such clues, those whose cut last word
-    is whole again (end_completed)."""
+    columns' lines out of it (glue_dropped), and those whose cut last word is whole again (end_completed): none in a file
+    with fewer than COLUMN_GLUE_FILE glued clues."""
     held = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in old.get("entries") or ()}
     now = {entry_id(e): e["clue"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
     glued = {lid for lid, was in held.items() if lid in now and glue_dropped(
         was, now[lid]["text"], [t for k, t in held.items() if k != lid] + [c["text"] for k, c in now.items() if k != lid],
         now[lid].get("asPrinted") or ())}
-    if len(glued) >= COLUMN_GLUE_FILE:
-        glued |= {lid for lid, was in held.items()
-                  if lid in now and end_completed(was, now[lid]["text"], now[lid].get("asPrinted") or ())}
-    return glued
+    if len(glued) < COLUMN_GLUE_FILE:
+        return set()  # a joined window glues many clues: one or two are a worse reading ("a lion" to "alien", times-816)
+    return glued | {lid for lid, was in held.items()
+                    if lid in now and end_completed(was, now[lid]["text"], now[lid].get("asPrinted") or ())}
 
 
 #: RUN_ON_REPLACED: a held clue that holds another light's whole clue (an OCR run-on that

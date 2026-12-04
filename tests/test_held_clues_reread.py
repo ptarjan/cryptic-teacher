@@ -124,7 +124,7 @@ check("ft_cut_restored still restores a cut word",
 # times-1756: the held clues hold the neighbouring column's lines; the reread's clean clues replace them in a file the
 # reread does not improve whole, and a last word cut at a line's end is whole again only in a file so joined.
 GLUED = [("Why Jones, may be, standing order in is entertained", "Why Jones, may be, is entertained"),
-         ("It sounds like the chessman way the country is governed", "It sounds like the way the country is governed"),
+         ("It sounds like the pledge the chessman way the country is governed", "It sounds like the way the country is governed"),
          ("Make a minute sub the pace (two words) division", "Make a minute subdivision"),
          ("Material for a top", "Material for a topcoat")]
 OTHERS = ["Comply with a standing order in the Army", "Pledge the chessman way of it", "Sea dogs, who go the pace (two words)"]
