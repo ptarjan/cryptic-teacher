@@ -15853,7 +15853,8 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
                        grid, enums) | (paired & set(by_vlm))) if by_vlm else set()
     answers, info, clash = checked_answers(es, answers, grid, enums, info, solution_crop(sol, number),
                                            crossed=crossed, every=every,
-                                           blog="blog" in (old.get("solutions") or {}), agreed=named, vlm=set(by_vlm))
+                                           blog="blog" in (old.get("solutions") or {}), agreed=named, vlm=set(by_vlm),
+                                           pid=old.get("id"))
     if any(answers.get(k) for k in named):
         info = {**info, "vlmNamed": sorted(k for k in named if answers.get(k))}
     t0 = _stage("checked", t0)
@@ -16958,13 +16959,15 @@ def solution_crop(sol, number):
 
 
 def checked_answers(entries, answers, grid, enums, info, crop=None, crossed=True, every=False, blog=False, agreed=(),
-                    vlm=()):
+                    vlm=(), pid=None):
     """(answers, info, clash) of a solution grid's reading `answers` ({"12-across": word}) of a puzzle
     whose held file's `entries` (or, with none held, the reading's own, answerless) lie on `grid`, past
     the checks every answer read off a grid takes before it files, answers_only's and the full read's
     (full_read_answers) alike:
     - misread_word: an answer no word that one letter's change makes one goes ("misread"); a held answer
-      the grid reads alike goes with it ("heldMisread", held_drops);
+      the grid reads alike goes with it ("heldMisread", held_drops), unless the held answer is vouched
+      for beyond the grid's reading (vouched_held: an annotation written against it, or a
+      source_answer_wrong row's corrected word for `pid`), which stands: the read word is dropped, not it;
     - with `crossed`, uncrossed: an answer with a letter no other answer checks goes when the classifier
       reads one such letter off `crop` (cell_probs) as another making a listed word (misread_rival), that
       word taken for it where rival_stands ("rivals"), or, with `every` (a held title, HELD_TITLE), whenever uncrossed names it ("uncrossed");
@@ -16984,7 +16987,8 @@ def checked_answers(entries, answers, grid, enums, info, crop=None, crossed=True
         # A held answer the grid reads alike is the same misread: it goes too (heldMisread, merge_answers drop).
         # Every other held answer the reading does not give stands (decide: no reread drop).
         was = {entry_id(e): e.get("solution") for e in entries}
-        held_misread = sorted(k for k in misread if was.get(k) and was[k] == answers[k])
+        vouched = vouched_held(pid, entries)
+        held_misread = sorted(k for k in misread if was.get(k) and was[k] == answers[k] and k not in vouched)
         answers = {k: a for k, a in answers.items() if k not in misread}
         info = {**info, "misread": sorted(misread), "accepted": info.get("accepted", 0) - len(misread)}
         if held_misread:
@@ -17125,7 +17129,8 @@ def full_read_answers(paper, number, puzzle, sol, grid, answers, info):
     enums.update({(e["number"], e["direction"]): (e.get("clue") or {}).get("enumeration")
                   for e in puzzle["entries"] if (e.get("clue") or {}).get("enumeration")})
     answers, info, _ = checked_answers(es, answers, grid, enums, info, solution_crop(sol, number),
-                                       blog=held and "blog" in (old.get("solutions") or {}))
+                                       blog=held and "blog" in (old.get("solutions") or {}),
+                                       pid=old.get("id") if held else None)
     return answers, info
 
 
@@ -37022,6 +37027,7 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
             kept = []
         else:
             kept = keep_held_clues(puzzle, held_file)
+            keep_held_annotations(puzzle, held_file)
         if kept:
             verdict["heldClues"] = kept
     old = json.loads(target.read_text()) if target.exists() and not better else None
@@ -37047,6 +37053,46 @@ def far_lag_ids():
     return frozenset(json.loads((Path(__file__).resolve().parent / "data" / "solution_far_lag.json").read_text()))
 
 
+def vouched_held(pid, entries):
+    """{light: held answer} of the `entries`' answers that something besides a grid's reading stands behind,
+    which no reading of a grid may drop for not giving it back (a misread filter, a far-lag clear):
+    - an annotation: written against the clue's words and this answer, its wordplay and definition built the
+      word (a stale one never reaches disk, fetch_puzzle.drop_stale_annotations);
+    - a source_answer_wrong row's corrected word for puzzle `pid` (fetch_puzzle.SOURCE_ANSWER_WRONG: evidence
+      that settles it, the paper's key or a scan being the wrong one).
+    An answer that row lists as served (the wrong word) is vouched by neither. Hand-read lights are the
+    merge's (provenance.hand_lights); a word whose length is not its light's is no answer."""
+    from fetch_puzzle import SOURCE_ANSWER_WRONG
+    out = {}
+    for e in entries or ():
+        lid, a = entry_id(e), e.get("solution")
+        if not a or len(a) != e.get("length"):
+            continue
+        served, corrected = (SOURCE_ANSWER_WRONG.get((pid, lid)) or (None, None, None))[:2]
+        if a != served and (a == corrected or isinstance(e.get("annotation"), dict) and e["annotation"]):
+            out[lid] = a
+    return out
+
+
+def keep_held_annotations(puzzle, old):
+    """[lights] whose held annotation `puzzle` (a reading that improves() the held file `old` and lays itself over
+    it whole) takes back: the clue's words and the answer the same as the held entry's, the reading having no
+    annotation of its own. A whole-file replace had dropped every annotation of the file (the reading has none);
+    a changed clue or answer loses it as ever (the annotation was written against them)."""
+    from fetch_puzzle import clue_words
+    was = {entry_id(e): e for e in old.get("entries") or ()}
+    kept = []
+    for e in puzzle["entries"]:
+        h = was.get(entry_id(e))
+        if h is None or e.get("annotation") or not h.get("annotation") or not e.get("solution") \
+                or e["solution"] != h.get("solution") \
+                or clue_words((e.get("clue") or {}).get("text") or "") != clue_words((h.get("clue") or {}).get("text") or ""):
+            continue
+        e["annotation"] = h["annotation"]
+        kept.append(entry_id(e))
+    return kept
+
+
 def far_lag_cleared(verdict, puzzle, series, held_path, before=None):
     """The held file of `puzzle` (a SOLUTION_FAR_LAG id: far_lag_ids) with its answers cleared, or None,
     once, whether or not this reading found a heading that fits (solution_reach): the held answers were read off
@@ -37066,11 +37112,14 @@ def far_lag_cleared(verdict, puzzle, series, held_path, before=None):
     old = json.loads(held_path.read_text())
     if (old.get("source") or {}).get("acquiredBy") != TOOL or "blog" in (old.get("solutions") or {}):
         return None
+    # A held answer vouched for beyond the far grid's reading (vouched_held) is not that grid's: it stays, its
+    # annotation with it (times-20778, 10-across CARBON; every annotated light of eight Times files, 12-04).
     hand = provenance.hand_lights(old)
+    vouched = vouched_held(puzzle["id"], old["entries"])
     changed = {}
     for e in old["entries"]:
         lid = entry_id(e)
-        if e.get("solution") and lid not in hand:
+        if e.get("solution") and lid not in hand and lid not in vouched:
             e["solution"] = None
             e.pop("annotation", None)
             changed[lid] = None
@@ -37246,6 +37295,7 @@ def guard_held(puzzle, path, verdict, tool=TOOL):
     if quick_held(puzzle, held_file, tool):
         return []
     kept = keep_held_clues(puzzle, held_file)
+    keep_held_annotations(puzzle, held_file)
     if kept:
         verdict["heldClues"] = sorted({*verdict.get("heldClues", ()), *kept})
     return kept
