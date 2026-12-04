@@ -16,8 +16,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-04",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "STOKER",
+   "2-down": "TRUNCHEON",
+   "3-down": "KITTEN",
+   "4-down": "REFORMIST",
+   "5-across": "UNSAFE",
+   "5-down": "UKASE",
+   "6-down": "SARACENS",
+   "7-down": "FANGO",
+   "8-across": "COURTOF",
+   "8-down": "CONJUNCTIVA",
+   "9-across": "ACRONYM",
+   "10-down": "MISCARRIAGE",
+   "11-across": "NUCLEARREACTORS",
+   "12-across": "USED",
+   "13-across": "HISPANIOLA",
+   "14-down": "PROGNOSIS",
+   "15-down": "OFJUSTICE",
+   "16-down": "MIGRAINE",
+   "17-across": "CONVICTION",
+   "18-across": "AJAR",
+   "19-down": "CHORAL",
+   "21-down": "PLUMP",
+   "22-down": "LEGAL",
+   "23-across": "AMUSING",
+   "24-across": "SERVICE",
+   "25-across": "APPEAL",
+   "26-across": "SILVER"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -28,10 +63,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Fireman and vamp",
+    "text": "Fireman and vampirologist",
     "enumeration": "6"
    },
-   "solution": "STOKER"
+   "solution": "STOKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fireman",
+      "at": 0,
+      "meaning": "on a steam engine or ship, the fireman is the worker who feeds the furnace with coal"
+     },
+     {
+      "text": "vampirologist",
+      "at": 12,
+      "meaning": "an expert on vampires: here Bram, the author of Dracula"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The man shovelling coal into a steam engine's furnace shares his job title with the surname of Dracula's author, Bram."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Fireman"
+    }
+   }
   },
   {
    "number": 2,
@@ -45,7 +102,61 @@
     "text": "Move at speed that's revolutionary — 100 mph, about — held by police",
     "enumeration": "9"
    },
-   "solution": "TRUNCHEON"
+   "solution": "TRUNCHEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "held by police",
+      "at": 54,
+      "note": "a phrase standing for the object it describes: something police officers hold"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 46,
+       "note": "about means around, so one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "100 mph",
+       "at": 37,
+       "gives": "TON",
+       "note": "a ton is British slang for a speed of 100 mph"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Move at speed",
+         "at": 0,
+         "gives": "RUN",
+         "note": "to move at speed is to run"
+        },
+        {
+         "words": "revolutionary",
+         "at": 21,
+         "gives": "CHE",
+         "note": "Che Guevara was a famous revolutionary"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fast-moving rebel doing about 100 mph has been arrested.",
+     "walkthrough": "'held by police' suggests an arrest, but it describes something an officer carries. 'about' is not 'roughly': it wraps the slang for 100 mph round the other pieces.",
+     "definitionFit": "A British police officer's baton is carried in the hand, so it is literally held by police."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 3,
@@ -59,7 +170,41 @@
     "text": "Christopher X's pet",
     "enumeration": "6"
    },
-   "solution": "KITTEN"
+   "solution": "KITTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pet",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Christopher",
+       "at": 0,
+       "gives": "KIT",
+       "note": "Kit is a short form of Christopher, as in Kit Marlowe"
+      },
+      {
+       "words": "X",
+       "at": 12,
+       "gives": "TEN",
+       "note": "X is the Roman numeral for ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal belongs to a man whose surname is being kept secret.",
+     "definitionFit": "A young cat is an example of a household pet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "X"
+    }
+   }
   },
   {
    "number": 4,
@@ -73,7 +218,49 @@
     "text": "He'd move more slowly with top class among others",
     "enumeration": "9"
    },
-   "solution": "REFORMIST"
+   "solution": "REFORMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'd move more slowly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 37,
+       "note": "among means in the midst of, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "others",
+       "at": 43,
+       "gives": "REST",
+       "note": "the others are the rest"
+      },
+      {
+       "words": "top class",
+       "at": 27,
+       "gives": "FORMI",
+       "note": "a school class is a form, and the top one is number one, written with the Roman numeral I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A first-rate man would go at a gentler pace when in company.",
+     "walkthrough": "'more slowly' is a comparison with a revolutionary, who wants everything changed at once.",
+     "definitionFit": "Someone who wants gradual political change moves more slowly than a revolutionary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 5,
@@ -84,10 +271,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "A French strong-box Is not to be relied on",
+    "text": "A French strong-box is not to be relied on",
     "enumeration": "6"
    },
-   "solution": "UNSAFE"
+   "solution": "UNSAFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not to be relied on",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A French",
+       "at": 0,
+       "gives": "UN",
+       "note": "the French word for 'a' is un"
+      },
+      {
+       "words": "strong-box",
+       "at": 9,
+       "gives": "SAFE",
+       "note": "a strong-box for valuables is a safe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secure chest made in France cannot be trusted to protect your valuables.",
+     "definitionFit": "Something you cannot rely on is risky to trust, like a shaky ladder or a doubtful verdict."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +322,53 @@
     "text": "We have sway of the sea by order",
     "enumeration": "5"
    },
-   "solution": "UKASE"
+   "solution": "UKASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "order",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "We",
+       "at": 0,
+       "gives": "UK",
+       "note": "the Guardian's British readers are 'we', the UK"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sway of",
+         "at": 8,
+         "note": "sway means swing about, so the letters move into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our nation has been commanded to rule the waves.",
+     "walkthrough": "'sway' reads as power, recalling 'Rule, Britannia!', but it is the anagram signal, moving the letters of 'sea'.",
+     "definitionFit": "This was a decree issued by the Russian tsar, so it is an official command."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sway"
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +382,48 @@
     "text": "Old Turks, without including the ethnic factor",
     "enumeration": "8"
    },
-   "solution": "SARACENS"
+   "solution": "SARACENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Turks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 19,
+       "note": "including means containing, so one piece holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "without",
+       "at": 11,
+       "gives": "SANS",
+       "note": "sans is a French word for without, also used in English by Shakespeare"
+      },
+      {
+       "words": "the ethnic factor",
+       "at": 29,
+       "gives": "RACE",
+       "note": "the ethnic factor is race"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly people from Turkey are described with no mention of their ethnicity.",
+     "definitionFit": "Christians at the time of the Crusades used this name for their Muslim opponents, Turks among them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 7,
@@ -129,7 +437,47 @@
     "text": "I leave racing driver in mud that's therapeutic",
     "enumeration": "5"
    },
-   "solution": "FANGO"
+   "solution": "FANGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mud that's therapeutic",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leave",
+       "at": 2,
+       "note": "leave means go away, so something departs from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "racing driver",
+       "at": 8,
+       "gives": "FANGIO",
+       "note": "Juan Manuel Fangio was an Argentine Formula One champion of the 1950s"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody abandons a motor racing star in a health spa's mud bath.",
+     "definitionFit": "Italian spas use this hot volcanic clay to treat rheumatism and aching joints."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
+   }
   },
   {
    "number": 8,
@@ -157,7 +505,42 @@
    "group": [
     "8-across",
     "25-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in 22 matters",
+      "at": 25,
+      "note": "22 stands for the answer to 22 down, so this describes a body that works in matters of law"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disquiet",
+       "at": 16,
+       "note": "to disquiet is to disturb, so the letters are unsettled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To face popular",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has to confront public unease over certain issues.",
+     "walkthrough": "'disquiet' reads as a noun, public unease, but it is the anagram signal. The whole clue also hints at the answer's role, hearing complaints about verdicts.",
+     "definitionFit": "This senior tribunal reviews the decisions of lower judges, so its business lies in matters of law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disquiet"
+    }
+   }
   },
   {
    "number": 8,
@@ -171,7 +554,62 @@
     "text": "Eye shield? Most of the link's opposed to one",
     "enumeration": "11"
    },
-   "solution": "CONJUNCTIVA"
+   "solution": "CONJUNCTIVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eye shield",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Most of",
+         "at": 12,
+         "note": "most of means not the whole, so a word loses its ending"
+        }
+       ],
+       "parts": [
+        {
+         "words": "link",
+         "at": 24,
+         "gives": "CONJUNCTION",
+         "note": "a conjunction is a linking word, such as 'and'"
+        },
+        {
+         "gives": "ON"
+        }
+       ]
+      },
+      {
+       "words": "opposed to",
+       "at": 31,
+       "gives": "V",
+       "note": "v is short for versus, meaning opposed to"
+      },
+      {
+       "words": "one",
+       "at": 42,
+       "gives": "A",
+       "note": "one can be replaced by 'a', as in 'one hundred'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nearly all of a connected group objects to a piece of protective eyewear.",
+     "definitionFit": "This thin membrane covers the front of the eyeball and protects it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "link"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,7 +623,46 @@
     "text": "A chum with a number of pronounceable initials",
     "enumeration": "7"
    },
-   "solution": "ACRONYM"
+   "solution": "ACRONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pronounceable initials",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "chum",
+       "at": 2,
+       "gives": "CRONY",
+       "note": "a chum is a close friend, or crony"
+      },
+      {
+       "words": "a number",
+       "at": 12,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend has several sets of initials that can be said as words.",
+     "walkthrough": "'a number of' reads as 'several', but 'a number' is one particular Roman numeral and 'of' only joins.",
+     "definitionFit": "NATO is an example: first letters of a name that are spoken as a single word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +686,58 @@
    "group": [
     "10-down",
     "15-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "should go to the 8 across 25",
+      "at": 47,
+      "note": "a verb phrase standing for the thing it describes: something to be taken to the judges at 8/25"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Road's",
+       "at": 0,
+       "gives": "MIS",
+       "note": "the M1 is a British motorway; its 1 is read as the letter I, and the 's is kept"
+      },
+      {
+       "words": "transportation",
+       "at": 7,
+       "gives": "CARRIAGE",
+       "note": "the carriage of goods is their transportation"
+      },
+      {
+       "words": "of",
+       "at": 22
+      },
+      {
+       "words": "nothing but",
+       "at": 25,
+       "gives": "JUST",
+       "note": "nothing but means only, or just"
+      },
+      {
+       "words": "the rocks",
+       "at": 37,
+       "gives": "ICE",
+       "note": "rocks is slang for the ice in a drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A road used for hauling only stone ought to be taken before the judges.",
+     "definitionFit": "When a trial convicts an innocent person, the case should go before higher judges to be put right."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rocks"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +757,66 @@
      }
     ]
    },
-   "solution": "NUCLEARREACTORS"
+   "solution": "NUCLEARREACTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "must have great power",
+      "at": 45,
+      "note": "a verb phrase standing for the things it describes: 'these must have great power'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "North",
+       "at": 3,
+       "gives": "N",
+       "note": "N is the compass abbreviation for north"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "In",
+         "at": 0,
+         "note": "in says that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yorkshire river",
+         "at": 9,
+         "gives": "URE",
+         "note": "the Ure is a river in Yorkshire, a county in northern England"
+        },
+        {
+         "words": "obvious",
+         "at": 30,
+         "gives": "CLEAR",
+         "note": "something obvious is clear"
+        }
+       ]
+      },
+      {
+       "words": "a cast",
+       "at": 38,
+       "gives": "ACTORS",
+       "note": "the cast of a play is its actors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Throwing a fishing line in a northern English river plainly takes a lot of strength.",
+     "definitionFit": "These machines split atoms to generate electricity, so they produce an enormous amount of energy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cast"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +830,28 @@
     "text": "Familiar with being exploited",
     "enumeration": "4"
    },
-   "solution": "USED"
+   "solution": "USED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Familiar",
+      "at": 0,
+      "meaning": "accustomed to something, as in 'familiar with the noise'"
+     },
+     {
+      "text": "being exploited",
+      "at": 14,
+      "meaning": "taken advantage of by somebody selfish"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A person accustomed to the cold is familiar with it; a person taken advantage of is being exploited."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +865,60 @@
     "text": "Divided island has oil paint but no model, sadly",
     "enumeration": "10"
    },
-   "solution": "HISPANIOLA"
+   "solution": "HISPANIOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divided island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sadly",
+       "at": 43,
+       "note": "sadly means in a sorry state, so the letters are left in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but no",
+         "at": 29,
+         "note": "but no means something is lacking, so it has to be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "has oil paint",
+         "at": 15,
+         "note": "taken as written"
+        },
+        {
+         "words": "model",
+         "at": 36,
+         "gives": "T",
+         "note": "the Model T was a famous Ford car"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A partitioned island has the materials for an artist but, unfortunately, nobody to pose.",
+     "walkthrough": "'no model' reads as an artist with nobody to pose, but 'but no' removes a letter: the T of Ford's Model T. 'sadly' then makes an anagram of what is left.",
+     "definitionFit": "This Caribbean island is split between two countries, Haiti and the Dominican Republic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 14,
@@ -271,7 +932,58 @@
     "text": "Expert — reverse of lay — is what one should expect",
     "enumeration": "9"
    },
-   "solution": "PROGNOSIS"
+   "solution": "PROGNOSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what one should expect",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Expert",
+       "at": 0,
+       "gives": "PRO",
+       "note": "a pro, or professional, is an expert"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reverse of",
+         "at": 9,
+         "note": "reverse of means turned the other way, so a word is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lay",
+         "at": 20,
+         "gives": "SONG",
+         "note": "a lay is an old word for a ballad or song"
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Expertise, the opposite of amateurism, is what people are entitled to demand.",
+     "walkthrough": "'lay' seems to mean 'not professional', the opposite of 'expert', but it is a noun for a ballad. 'reverse of' turns it into GNOS.",
+     "definitionFit": "A doctor's forecast of how an illness will develop tells the patient what to expect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lay"
+    }
+   }
   },
   {
    "number": 15,
@@ -304,7 +1016,40 @@
     "text": "Sickness of the false imaginer",
     "enumeration": "8"
    },
-   "solution": "MIGRAINE"
+   "solution": "MIGRAINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sickness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "false",
+       "at": 16,
+       "note": "false means not true, so the letters are not in their true order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "imaginer",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hypochondriac suffers from an illness that is all in the mind.",
+     "definitionFit": "This severe recurring headache, often with nausea, is one kind of illness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -315,10 +1060,31 @@
    },
    "length": 10,
    "clue": {
-    "text": "Moral certainty 5 across in a 1015",
+    "text": "Moral certainty 5 across in a 10 15",
     "enumeration": "10"
    },
-   "solution": "CONVICTION"
+   "solution": "CONVICTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moral certainty",
+      "at": 0,
+      "meaning": "a firm belief that something is right"
+     },
+     {
+      "text": "5 across in a 10 15",
+      "at": 16,
+      "meaning": "put in the answers to 5 across and 10/15: a guilty verdict that cannot be relied on when the courts have got it wrong"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A firmly held belief is a moral certainty; a guilty verdict is the thing that proves unsound when justice goes wrong."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +1098,39 @@
     "text": "Allowing access is a shock",
     "enumeration": "4"
    },
-   "solution": "AJAR"
+   "solution": "AJAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allowing access",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 19
+      },
+      {
+       "words": "shock",
+       "at": 21,
+       "gives": "JAR",
+       "note": "a shock or jolt is a jar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is startling that somebody is letting people in.",
+     "definitionFit": "A door left slightly open lets people in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shock"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +1144,39 @@
     "text": "At church, said or sung",
     "enumeration": "6"
    },
-   "solution": "CHORAL"
+   "solution": "CHORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sung",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "church",
+       "at": 3,
+       "gives": "CH"
+      },
+      {
+       "words": "said",
+       "at": 11,
+       "gives": "ORAL",
+       "note": "something said rather than written is oral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parts of a religious service may be spoken or set to music.",
+     "definitionFit": "Music for a choir is performed by voices, so it is sung."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -377,6 +1207,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INPERILONTHESEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "5 across as with 26 in the 13, in the words of the hymn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "5 across as with 26 in the 13, in the words of the hymn",
+       "at": 0,
+       "note": "put in the answers to 5 across, 26 and 13: in danger, like those who sail with the pirate Long John on the ship in Treasure Island, as the sailors' hymn 'Eternal Father, Strong to Save' puts it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "13 is an island in its own clue, but here it is the ship in Treasure Island, where 26 is the pirate Long John.",
+     "definitionFit": "The hymn 'Eternal Father, Strong to Save' prays for sailors in danger, and a voyage with Long John's pirates is just that."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -391,7 +1248,29 @@
     "text": "Go for the buxom?",
     "enumeration": "5"
    },
-   "solution": "PLUMP"
+   "solution": "PLUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go for",
+      "at": 0,
+      "meaning": "choose, as in 'I'll go for the red one'"
+     },
+     {
+      "text": "buxom",
+      "at": 11,
+      "meaning": "having a full, rounded figure"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To choose decisively is to go for something; a person with a full, rounded figure is buxom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
+    }
+   }
   },
   {
    "number": 22,
@@ -405,7 +1284,41 @@
     "text": "The French girl's OK",
     "enumeration": "5"
    },
-   "solution": "LEGAL"
+   "solution": "LEGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "OK",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      },
+      {
+       "words": "girl",
+       "at": 11,
+       "gives": "GAL",
+       "note": "gal is an informal word for a girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman from France is all right.",
+     "definitionFit": "Something the law permits is allowed, so it is OK to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 23,
@@ -419,7 +1332,56 @@
     "text": "A misdemeanour in a fool is comic",
     "enumeration": "7"
    },
-   "solution": "AMUSING"
+   "solution": "AMUSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comic",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 15,
+         "note": "in says that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a fool",
+         "at": 18,
+         "gives": "MUG",
+         "note": "a mug is British slang for a fool who is easily tricked"
+        },
+        {
+         "words": "misdemeanour",
+         "at": 2,
+         "gives": "SIN",
+         "note": "a misdemeanour is a wrongdoing, or sin"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When an idiot misbehaves slightly, people laugh.",
+     "definitionFit": "Both describe something funny that makes people laugh."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -430,10 +1392,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "Kowtowing to teacher (say) very nasty",
+    "text": "Kowtowing to teacher (say) — very nasty",
     "enumeration": "7"
    },
-   "solution": "SERVICE"
+   "solution": "SERVILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kowtowing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "SER",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 22,
+         "note": "say means speak it, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "teacher",
+         "at": 13,
+         "gives": "SIR",
+         "note": "British pupils call a male teacher 'sir'"
+        }
+       ]
+      },
+      {
+       "words": "very nasty",
+       "at": 29,
+       "gives": "VILE",
+       "note": "something very nasty is vile"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sucking up to the schoolmaster is a horrible way to behave.",
+     "definitionFit": "Kowtowing means grovelling, behaving in a fawning way towards someone more powerful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1469,34 @@
     "text": "A second is precious: this is an age",
     "enumeration": "6"
    },
-   "solution": "SILVER"
+   "solution": "SILVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A second",
+      "at": 0,
+      "meaning": "the medal given for second place"
+     },
+     {
+      "text": "precious",
+      "at": 12,
+      "meaning": "describes a valuable metal, ranked after gold"
+     },
+     {
+      "text": "an age",
+      "at": 30,
+      "meaning": "in Greek myth, the age that followed the golden one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The medal for coming second is made of a precious metal, which also names the mythical age after the golden one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   }
  ]
 }
