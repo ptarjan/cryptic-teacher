@@ -21527,6 +21527,12 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             if sym is not None:
                 g, why = sym, None
                 verdict["gridSymmetry"] = True
+        if g is None and (backsolve or not image) and solutions.get(n) and filing_series(paper) not in HOSTLESS_ASKS:
+            # SOLUTION_GRID: the printed solution's picture, where it is the one pattern the clue list lies on.
+            sg = solution_grid(solutions[n], parsed, paper_of(solutions[n]["dir"]).solution_above)
+            if sg is not None:
+                g, why = sg, None
+                verdict["gridFromSolution"] = True
         if g is None and image and not backsolve:
             # No grid fits the clues, so the misreads are the clues': the
             # scan's grid stands, its unlaid lights blank for the clue
@@ -21764,6 +21770,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         verdict["solutionFrom"] = solution_source(sol)
         verdict["solution"] = info
         verdict["answers"] = trove_solution_ocr.fill(puzzle, answers)
+    if verdict.get("gridFromSolution") and not (answers and not info.get("refused")):
+        # SOLUTION_GRID: a pattern taken off the solution's picture stands only when that picture reads answers on it
+        # (their letters cross, their counts fit): otherwise it is no grid the evidence allows.
+        verdict["pending"] = "grid from the solution reads no answers"
+        return verdict, None
     return verdict, puzzle
 
 
@@ -22743,6 +22754,82 @@ def read_solution(img, sol, grid, above=False, lean=False, enums=None):
             return {}, {**stats, "refused": "its blocks are not the puzzle's"}
         stats = {**stats, "near": True}
     return {f"{n}-{d}": w for (n, d), w in answers.items()}, stats
+
+
+#: {(edition dir, leaf, heading box, above): {side: the block pattern of the solution picture on that side}}, per process.
+_SOLUTION_PATTERNS = {}
+
+
+def solution_patterns(sol, above=False):
+    """{side: [the block pattern (rows of "#" and ".") of each candidate box of `sol`'s solution picture read as a
+    side x side lattice]}: the crop read_solution takes, its cells' blocks as trove_solution_ocr reads them, for
+    every side of ftp.SIDE and ftp.SIDE_LADDER. No judgement of the pattern is made here (solution_grid)."""
+    import numpy as np
+    d = sol["dir"]
+    key = (str(d), sol["leaf"], tuple(sol["box"]), bool(above))
+    if key in _SOLUTION_PATTERNS:
+        return _SOLUTION_PATTERNS[key]
+    out = {}
+    x0, y0, x1, y1 = sol["box"]
+    img = page(d, sol["leaf"])
+    w = x1 - x0
+    crop = (max(0, x0 - 80), y1, min(img.width, x1 + 140), min(img.height, y1 + int(1.4 * w) + 60))
+    if above:
+        crop = (max(0, x0 - 80), max(0, y0 - int(1.4 * w) - 60), min(img.width, x1 + 140), y0)
+    window = img.crop(crop)
+    box = ink_box(window, SOLUTION_CLOSE)
+    boxes = [] if box is None else [box] + squares(window, box, above, (x0 + x1) / 2 - crop[0])
+    boxes = [b for b in boxes if 200 <= b[2] - b[0] <= 800
+             and SQUARE_MIN <= (b[2] - b[0]) / max(b[3] - b[1], 1) <= SQUARE_MAX]
+    for b in boxes:
+        cut = window.crop(b)
+        gray = np.asarray(cut.resize((cut.width * 3, cut.height * 3)).convert("L"), dtype=np.uint8)
+        for n in dict.fromkeys((ftp.SIDE, *ftp.SIDE_LADDER)):
+            try:
+                seen = trove_solution_ocr.blocks_read(gray, trove_solution_ocr.lattice(gray, n, tight=True), n)
+            except (ValueError, IndexError):
+                continue
+            if None in seen.values():
+                continue
+            out.setdefault(n, []).append(tuple("".join("#" if seen[(r, c)] else "." for c in range(n)) for r in range(n)))
+            # The same cells split at the widest gap of their paper shares, each averaged with its half-turn twin's (a
+            # letter inks a light's cell, a block's paper is speckled: one cut for every print does not fit).
+            paper = trove_solution_ocr.cell_paper(gray, trove_solution_ocr.lattice(gray, n, tight=True), n)
+            mean = {(r, c): (paper[(r, c)] + paper[(n - 1 - r, n - 1 - c)]) / 2 for r in range(n) for c in range(n)}
+            vals = sorted(mean.values())
+            gap, at = max(((b - a, (a + b) / 2) for a, b in zip(vals, vals[1:])), default=(0, None))
+            if at is not None:
+                cut = tuple("".join("#" if mean[(r, c)] < at else "." for c in range(n)) for r in range(n))
+                if cut not in out[n]:
+                    out[n].append(cut)
+    if len(_SOLUTION_PATTERNS) > 64:
+        _SOLUTION_PATTERNS.clear()
+    _SOLUTION_PATTERNS[key] = out
+    return out
+
+
+def solution_grid(sol, parsed, above=False):
+    """The one grid the printed solution's picture and the clue list agree on, or None. The solution grid prints
+    the puzzle's blocks too, and is read where the puzzle's own picture was not (its lattice unmeasured, its
+    cells a row short); a clue list the backsolve found no unique grid for (several fit, out of budget, a number
+    misread) is laid on the picture's pattern. A pattern stands only as a crossword's grid (reconstruct_grid's
+    conventions: half-turn symmetric, connected, no empty line) on which every clue the OCR kept names a light of
+    its number and count (ftp.match) and that leaves at most ftp.MOST_LOST of its lights without a clue; the
+    boxes and sides tried that give such a pattern must all give the same one (a second, different one ends it).
+    The page's answers are then read on it, and a grid whose solution reads none is not filed (_read_window)."""
+    if paper_of(sol["dir"]).key == "galeindysunday" or sol.get("box") is None:
+        return None
+    found = set()
+    for n, grids in solution_patterns(sol, above).items():
+        if n not in (ftp.SIDE, *ftp.ladder_sides(parsed)):
+            continue
+        for grid in grids:
+            if rg.conventions_broken(grid):
+                continue
+            laid, _ = ftp.match(parsed, grid)
+            if laid is not None and len(rg.light_cells(grid)) - len(laid) <= ftp.MOST_LOST:
+                found.add(grid)
+    return list(found.pop()) if len(found) == 1 else None
 
 
 # ------------------------------------------------------------ the run
