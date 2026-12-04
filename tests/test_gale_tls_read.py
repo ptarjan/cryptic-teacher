@@ -140,4 +140,10 @@ assert _held["entries"][1]["clue"]["text"] == "Sound off the rail" and "annotati
 assert _held["entries"][2]["clue"]["text"] == "Plain old clue"  # a longer reread is no mend
 _h2 = _pz("A clue with a tail here ()")
 assert jr.held_mended(_h2, {"entries": [{**_pz("A clue")["entries"][0], "length": 6}]}) == {}
+# TAIL_FIX: a page whose filed clues hold a glued tail or a "()" (tools/data/tls_tail_glue.json) is read once more
+_page = sorted(t.tail_pages())[0]
+_tr = {"file": _page, "version": t.VERSION, "whole": True, "blank": [], "clues": 28, "agreed": 28}
+assert t.tail_due(_tr) and not t.read_done(_tr)
+assert not t.tail_due({**_tr, "tailFix": t.TAIL_FIX})
+assert not t.tail_due({**_tr, "file": "GALE_NOT_LISTED.pdf"}) and not t.tail_due({**_tr, "file": "tlsback-1337"})
 print("ok")

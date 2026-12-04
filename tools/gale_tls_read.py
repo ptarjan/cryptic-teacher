@@ -123,7 +123,7 @@ def read_done(row):
     whose blank lights the VLM may still fill, vlm_due)."""
     return bool(row) and not jr.down_row(row) and row.get("version") == VERSION and not (
         row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX)) \
-        and not vlm_due(row) and not cite_due(row) and not glue_due(row) and not names_due(row) \
+        and not vlm_due(row) and not cite_due(row) and not glue_due(row) and not tail_due(row) and not names_due(row) \
         and not dash_due(row) and not printed_due(row) and not jr.resume_due(row) and not jr.window_read_due(row) and not jr.lost_due(row) and not jr.lost_many_due(row) and not jr.dispute_due(row) and not jr.lost_short_due(row)
 
 
@@ -1265,6 +1265,27 @@ def tail_cutting():
         al.vote = real
 
 
+#: Bumped to read once more the pages whose held clue text shows a glued tail or a "()" (tail_due). Only the pages in
+#: tools/data/tls_tail_glue.json (a committed list nothing writes: one scan of puzzles/tls for a clue holding "()" or
+#: the footer note's words, and tls-531 whose boxed erratum had no marker), the ledger's page file names.
+TAIL_FIX = 1
+TAIL_PAGES = Path(__file__).resolve().parent / "data" / "tls_tail_glue.json"
+
+
+def tail_due(row):
+    """Whether `row` (a verdict of this VERSION) is a page whose filed clues hold a glued tail or a "()" (TAIL_PAGES)
+    and was not read since TAIL_FIX."""
+    if row.get("tailFix") == TAIL_FIX or not str(row.get("file", "")).startswith("GALE"):
+        return False
+    return row["file"] in tail_pages()
+
+
+def tail_pages(_cache={}):
+    if "pages" not in _cache:
+        _cache["pages"] = frozenset(json.loads(TAIL_PAGES.read_text()))
+    return _cache["pages"]
+
+
 #: Bumped to read once more the pages whose suspect clue a lost space glues (glue_due). r62.
 GLUE_FIX = 1
 
@@ -1680,7 +1701,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
     tries = (before or {}).get("vlmTries", 0) + 1
     # a read that asked the VLM (or left nothing for it to lay) is the page's retry; else it is due again
     asked = bool(verdict.get("vlmColumns")) or not verdict.get("blank")
-    append_row({**verdict, "version": VERSION, "citeFix": CITE_FIX, "glueFix": GLUE_FIX, "namesFix": NAMES_FIX, "dashFix": DASH_FIX, "vlmTries": tries,**({"vlmFix": VLM_FIX} if asked else {})}, store)
+    append_row({**verdict, "version": VERSION, "citeFix": CITE_FIX, "glueFix": GLUE_FIX, "tailFix": TAIL_FIX, "namesFix": NAMES_FIX, "dashFix": DASH_FIX, "vlmTries": tries,**({"vlmFix": VLM_FIX} if asked else {})}, store)
     print(json.dumps(verdict))
     return "read"
 
