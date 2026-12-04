@@ -1311,35 +1311,52 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "wild",
        "at": 35,
-       "note": "wild means the letters are scrambled"
+       "note": "wild means out of control, so the letters are put in a different order"
       }
      ],
      "parts": [
       {
-       "words": "orgies",
-       "at": 40
-      },
-      {
-       "words": "one",
-       "at": 22,
-       "gives": "I",
-       "note": "one is the Roman numeral I"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dispose of",
+         "at": 11,
+         "note": "to dispose of something is to get rid of it, so a letter is taken away"
+        },
+        {
+         "text": "in their",
+         "at": 26,
+         "note": "in their says that what is thrown out is found inside the word that follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "orgies",
+         "at": 40
+        },
+        {
+         "words": "one",
+         "at": 22,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Cannibals throw out one of their number at their riotous parties.",
-     "walkthrough": "'dispose of one' removes I from ORGIES before 'wild' rearranges what remains.",
-     "definitionFit": "In fairy tales ogres are giants who eat people."
+     "surface": "Cannibals kill a victim at each of their frenzied parties.",
+     "definitionFit": "In fairy tales these giants feed on human beings."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "one"
     }
    }
   },

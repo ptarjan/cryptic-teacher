@@ -437,33 +437,51 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "Rough",
-       "at": 0,
-       "note": "rough means roughly handled, so the letters of the two words are thrown into disorder"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "words": "set",
-       "at": 6
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Rough",
+         "at": 0,
+         "note": "rough means disordered or unfinished, so the letters are not yet in their proper places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 6
+        }
+       ]
       },
       {
-       "words": "ask",
-       "at": 10
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cook",
+         "at": 14,
+         "note": "to cook something is to change or falsify it, as in cooking the books, so letters are reworked"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ask",
+         "at": 10
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A coarse group asks someone to cook their meat.",
-     "walkthrough": "'Rough' rearranges SET and ASK; 'cook' supports it in the surface and reads as a second anagram signal.",
-     "definitionFit": "Steaks are thick slices of beef or other meat."
+     "surface": "An unruly gang want the kitchen staff to give them something to eat.",
+     "walkthrough": "'Rough' rearranges SET to STE, and 'cook' rearranges ASK to AKS: each signal has its own three letters.",
+     "definitionFit": "These are thick slices of beef, a kind of food from an animal."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cook"
     }
    }
   },
