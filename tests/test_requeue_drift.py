@@ -45,20 +45,6 @@ class RequeueDrift(unittest.TestCase):
         self.assertEqual(added, 0)
 
 
-class Stored(unittest.TestCase):
-    def test_stored_refusals_become_queue_rows_once_and_are_summarised(self):
-        stored = {"a-1": {"19a": "definition '*' is only an asterisk; x", "": "schema: $: keys in the order a"},
-                  "a-2": {"8d": "definition '*' is only an asterisk; x"}}
-        rows, added = R.queue_stored(stored, [{"id": "a-2#8d", "reason": "r"}])
-        self.assertEqual(added, 1)
-        self.assertEqual([r["id"] for r in rows], ["a-2#8d", "a-1#19a"])
-        self.assertTrue(rows[1]["reason"].startswith(R.V.STORED_REASON + ": definition"))
-        self.assertEqual(R.queue_stored(stored, rows)[1], 0)
-        line = R.stored_summary(stored)
-        self.assertIn("2 live puzzle(s)", line)
-        self.assertIn("2 x definition \u2026 is only an asterisk", line)
-
-
 class Publish(unittest.TestCase):
     """The deploy's step: the shards' drift files become one commit on origin/master."""
 

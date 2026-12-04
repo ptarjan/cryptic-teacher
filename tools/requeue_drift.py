@@ -37,7 +37,6 @@ instead of in a bag of ~30 clues (tools/clue_bag.py). Allowances are set to the 
 which never raises one (a puzzle within its allowance has at most that many hits).
 """
 import argparse
-import collections
 import json
 import multiprocessing
 import os
@@ -129,31 +128,6 @@ def requeue(over, fields, rows):
     return out, added
 
 
-def queue_stored(stored, rows):
-    """The queue's rows with a row for every clue of `stored` ({puzzle: {clue key: refusal}}): a hint
-    the live site holds that a rule now refuses, redone by the burn (reason class
-    V.STORED_REASON; the site hides a listed clue's walkthrough meanwhile). A refusal of the file
-    itself (clue key "") has no clue to queue. Returns (rows, number added)."""
-    have = {r["id"] for r in rows}
-    out, added = list(rows), 0
-    for stem, refusals in sorted(stored.items()):
-        for key, why in sorted(refusals.items()):
-            if key and f"{stem}#{key}" not in have:
-                out.append({"id": f"{stem}#{key}", "reason": f"{V.STORED_REASON}: {why}"})
-                added += 1
-    return out, added
-
-
-def stored_summary(stored):
-    """One line: how many live puzzles a rule refused, and which rules, or ""."""
-    if not stored:
-        return ""
-    rules = collections.Counter(V.refusal_label(why) for refusals in stored.values() for why in refusals.values())
-    clues = sum(1 for refusals in stored.values() for key in refusals if key)
-    return (f"{len(stored)} live puzzle(s) refused by a rule, kept on the site and queued for a redo "
-            f"({clues} clue(s)); " + "; ".join(f"{n} x {label}" for label, n in rules.most_common()))
-
-
 QUEUE_FILE = "tools/data/shape_reannotate"   # a folder of shards (tools/shape_queue.py)
 BACKLOG_FILE = "tools/annotation_backlog.json"
 
@@ -197,7 +171,7 @@ def backlog_paths(fields, allowed):
     return out
 
 
-def publish(over, fields, tries=30, sleep=time.sleep, why=DEPLOY_WHY, stored=None):
+def publish(over, fields, tries=30, sleep=time.sleep, why=DEPLOY_WHY):
     """Push the allowance raises and queue rows for `over` as a commit of their own on origin/master,
     built on its tip from its copies of the two files (a plumbing commit: the checkout is the deploy's
     and stays as it is). A push that loses the race to the burn is built again on the new tip.
@@ -215,7 +189,6 @@ def publish(over, fields, tries=30, sleep=time.sleep, why=DEPLOY_WHY, stored=Non
             sleep(5)
             continue
         rows, _ = requeue(over, fields, old_rows)
-        rows, _ = queue_stored(stored or {}, rows)
         new = Q.changed_files(old_rows, rows, folder=bool(_git("ls-tree", "origin/master", "--", Q.REL).stdout.strip()))
         if (backlog := raised_backlog(old_backlog, over)) != old_backlog:
             new[BACKLOG_FILE] = backlog
@@ -239,8 +212,7 @@ def publish(over, fields, tries=30, sleep=time.sleep, why=DEPLOY_WHY, stored=Non
         commit = _git("commit-tree", tree, "-p", "origin/master", "-m", msg, env=index).stdout.strip()
         pushed = _git("push", "-q", "origin", f"{commit}:refs/heads/master")
         if pushed.returncode == 0:
-            print(f"requeue_drift: pushed {commit[:10]}: {sum(map(len, over.values()))} puzzle-field(s) raised, "
-                  f"{len(stored or {})} stored puzzle(s) queued")
+            print(f"requeue_drift: pushed {commit[:10]}: {sum(map(len, over.values()))} puzzle-field(s) raised")
             return 0
         print(f"requeue_drift: push {n + 1} lost the race ({pushed.stderr.strip()[-120:]}); building again")
         sleep(random.uniform(1, 6))
@@ -266,13 +238,9 @@ def main():
     fields = rule_fields()
     if a.publish:
         over = merged_drift(a.publish)
-        stored = over.pop(V.STORED, {})
         for field, puzzles in over.items():
             print(f"{field}: {len(puzzles)} puzzle(s), {sum(len(k) for k in puzzles.values())} clue(s) to queue")
-        if line := stored_summary(stored):
-            print(line)
-            print(f"::warning title=Stored hints refused::{line}")
-        return publish(over, fields, why=a.why, stored=stored) if over or stored else 0
+        return publish(over, fields, why=a.why) if over else 0
     if a.backlog == ["all"]:
         a.backlog = sorted(fields)
     bad = [f for f in a.all + a.backlog if f not in fields]
