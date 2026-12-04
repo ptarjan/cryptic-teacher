@@ -123,7 +123,7 @@ def run():
           card_salt == m._salt().hexdigest())
     data = {p.name for p in row_cache.data_files("og_list", {"card_row"})}
     check("a sidecar no card reads keys no row (setter_error.json, blog_disagree.json)",
-          not data & {"setter_error.json", "blog_disagree.json", "deploy_budgets.json"})
+          not data & {"setter_error.json", "blog_disagree.json"})
 
 
 try:

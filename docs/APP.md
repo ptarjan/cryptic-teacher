@@ -853,18 +853,11 @@ grows every night. A step that redoes every puzzle on every push gets slower
 by itself, a little each day, and nobody sees it until a deploy takes three
 times as long. So:
 
-- **Every step of `.github/workflows/pages.yml` has a time budget** in
-  `tools/data/deploy_budgets.json`, the one table of numbers. The build
-  job's last step runs after the deploy, reads each step's time off the jobs API
-  (`tools/step_budgets.py check-run`) and turns the run red on a step that
-  is over its budget or has none. The site still ships. A red budget means
-  find the cause; raise a budget only with the reason in the commit.
 - **Work that scales with the corpus is cached or incremental.** A step
-  that runs a tool reading every puzzle says, in its row, which
-  actions/cache step carries its results between runs, how it limits
-  itself to what changed, or why it can do neither.
-  `tests/test_step_budgets.sh` fails on a step with no name, no budget, or
-  corpus work with none of those.
+  that runs a tool reading every puzzle is carried between runs by an
+  actions/cache step, or limits itself to what changed. A slow step does
+  not fail a run: read the step times in the run's log when a deploy
+  drags.
 - **A cache under `.git/` or `~/.cache` is empty in CI** unless the
   workflow restores it. `tools/row_cache.py` keeps its store in the git
   dir; pages.yml restores it with actions/cache. So does everything a

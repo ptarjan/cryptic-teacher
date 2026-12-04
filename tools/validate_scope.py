@@ -14,7 +14,7 @@ puzzle's builder) reach, and the data files are the names those modules'
 sources mention. A tools/*.py edit that leaves every reached definition's
 syntax tree alone (a comment, a helper nothing reached calls, a script that is
 not imported) leaves the check incremental; so does any file no reached module
-names (tests, other workflows, the budgets table).
+names (tests, other workflows).
 
 A backlog allowance and an entry-table row each name one puzzle, so a change to
 either (raised or lowered) adds just that puzzle's file to the list, found in
@@ -65,7 +65,7 @@ def queue_state(path):
 PROMPTS = ("tools/annotate_prompt.md", "tools/annotate_bag_prompt.md")
 WORKFLOW = ".github/workflows/pages.yml"
 #: The jobs of WORKFLOW that run the check. An edit of any other job (the
-#: build, the deploy, the budgets) cannot change a puzzle's answer.
+#: build, the deploy) cannot change a puzzle's answer.
 CHECK_JOBS = ("validate", "annotate")
 _HEAD = []
 

@@ -12,7 +12,7 @@
 # failed with "Maximum call stack size exceeded" and the next run started
 # cold: every puzzle page rendered again (runs 38498612588, 38499371632).
 # find lists the directory instead; the cache's path is just TAR.
-# tools/step_budgets.py lint refuses a cache path that globs puzzles/ again.
+# Keep a glob over puzzles/ out of any cache path.
 #
 # The tar is zstd-compressed (the file keeps its .tar name). The cache service
 # then wraps one file it cannot shrink, and a restore writes that file, not an

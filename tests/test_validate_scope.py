@@ -40,9 +40,7 @@ expect("the puzzles are named", v.decide([("A", P), ("M", "docs/NIGHTLY.md")]), 
 assert v.decide([("A", P), ("M", "docs/NIGHTLY.md")])[1] == [P]
 expect("a rename-looking status", v.decide([("R", P)]), "full", "R " + P)
 expect("a fetcher nothing reaches", v.decide([("M", "tools/fetch_telegraph.py")]), "files")
-expect("a test and the budgets", v.decide([("M", "tests/test_step_budgets.sh"),
-                                            ("M", "tools/data/deploy_budgets.json"),
-                                            ("M", "README.md")]), "files")
+expect("a test and a doc", v.decide([("M", "tests/test_row_handover.py"), ("M", "README.md")]), "files")
 expect("the burn's queue state", v.decide([("A", P), ("M", "tools/data/shape_reannotate.json")]), "files")
 expect("the annotator's prompts", v.decide([("M", "tools/annotate_prompt.md"),
                                              ("M", "tools/annotate_bag_prompt.md")]), "files")

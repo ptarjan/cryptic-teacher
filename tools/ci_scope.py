@@ -54,8 +54,7 @@ DERIVED_DATA = {"tools/data/blog_compare.json", "tools/data/blog_facts/inputs.sh
                 "tools/data/corroboration_ledger.json"}
 MAX_FILES = 1500
 #: Paths the site build never reads: the test suite, the docs, the workflows
-#: other than pages.yml (not .github/actions/, which pages.yml runs), and the
-#: step budgets (read only by pages.yml's budgets job, from its own checkout).
+#: other than pages.yml (not .github/actions/, which pages.yml runs).
 #: pages.yml's build asks with --site, so a push that adds only these to puzzle
 #: data keeps the puzzle fast path. A full build path costs ~7 minutes more
 #: (run 43254092994, full for tests/test_burn_log.py alone: 15.1 minutes to the
@@ -67,7 +66,7 @@ SITE_INERT_FILES = {
     ".github/workflows/check.yml", ".github/workflows/codeql.yml",
     ".github/workflows/fetch-puzzles.yml", ".github/workflows/nightly-smoke.yml",
     ".github/workflows/prune-branches.yml",
-    ".github/workflows/tests.yml", "tools/data/deploy_budgets.json",
+    ".github/workflows/tests.yml",
 }
 
 

@@ -3,7 +3,7 @@
 # something a puzzle page is made from moved. The build-wide part of that key
 # is the code build_seo_pages' puzzle-page path reaches (tools/code_reach.py)
 # plus the data files that code names: a fetcher, a test, the hub page's code,
-# a comment or the budgets table leaves every page reusable; an edit to the
+# a comment or a doc leaves every page reusable; an edit to the
 # page's code or to a table it reads re-renders them all.
 import os
 import sys
@@ -104,15 +104,14 @@ same("the indicator lexicon, re-matched per stored page",
 same("the blocks lexicon, read only to stamp an asset each page re-checks",
      fp(blob_of={"tools/data/lexicons/blocks.json": Z, "tools/data/lexicons/abbreviations.json": Z}))
 same("the stylesheet, linked by a stamp the stored pages are rewritten for", fp(blob_of={"style.css": Z}))
-same("the budgets table, a test, a doc", fp(blob_of={"tools/data/deploy_budgets.json": Z,
-                                                      "tests/test_validate_scope.sh": Z, "docs/APP.md": Z}))
+same("a test, a doc", fp(blob_of={"tests/test_validate_scope.sh": Z, "docs/APP.md": Z}))
 same("setter_error.json, keyed per puzzle in page_key", fp(blob_of={"tools/data/setter_error.json": Z}))
 same("the homepage, restamped by every reindex", fp(blob_of={"index.html": Z}))
 
 code = pc.reached()
 paths = ["tools/data/lexicons/indicators.json", "style.css", "index.html", "docs/indicators.json",
          "puzzles/times/2002/times-21965.json", "puzzles/times/2002/times-21965.blog", "tools/fetch_puzzle.py",
-         "tools/data/deploy_budgets.json", "tools/data/clue_types.json", "tools/data/lexicons/blocks.json"]
+         "tools/data/clue_types.json", "tools/data/lexicons/blocks.json"]
 got = pc.inputs(code, paths)
 assert got == ["tools/data/clue_types.json"], f"test_page_cache: inputs {got}"
 

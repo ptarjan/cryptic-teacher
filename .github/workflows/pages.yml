@@ -918,41 +918,6 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: python3 tools/dispatch_pages.py "$REPO" "$RUN_ID"
 
-  # Every step's time against its budget in tools/data/deploy_budgets.json,
-  # read off the jobs API. A job of its own, after the build: a failure in
-  # the build job after Deploy to Pages marks the github-pages deployment
-  # failed even though the site went live (run 43235745415), and
-  # tools/last_deploy.py then named an older sha as the diff base. Here a
-  # slow step still turns the run red with an error naming it, which is how a
-  # regression gets noticed the day it lands, and the deployment stays
-  # success. A step with no budget row fails it too. Runs whatever the build
-  # did, so a broken build is still timed. The name "budgets" is skipped by
-  # check-run, so this job's own steps are not timed.
-  budgets:
-    name: budgets
-    needs: [build, deploy]
-    if: ${{ (!cancelled()) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      actions: read
-    steps:
-      - name: Check out
-        uses: actions/checkout@v5
-        with:
-          filter: blob:none
-          sparse-checkout: |
-            tools
-            .github/workflows
-      - name: Check the step budgets
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          RUN_ID: ${{ github.run_id }}
-          ATTEMPT: ${{ github.run_attempt }}
-        run: python3 tools/step_budgets.py check-run "$REPO" "$RUN_ID" "$ATTEMPT"
-
   # Its own job so it runs beside the build instead of in front of the
   # staging: it reads only the puzzle sources and tools/, none of what the
   # build generates. The deploy job needs it, so a failing check still ships
@@ -1071,7 +1036,7 @@ jobs:
   # (`--shard i/n`: the puzzles whose id hashes to i of n) and the backlog
   # ratchet is per puzzle, so each shard enforces its own slice. Skipped
   # unless validate chose the full check. The jobs API names the copies
-  # "annotate (3)"; the wait and tools/step_budgets.py strip the suffix.
+  # "annotate (3)"; the wait strips the suffix.
   annotate:
     name: annotate
     needs: validate

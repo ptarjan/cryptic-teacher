@@ -29,8 +29,7 @@ class Decide(unittest.TestCase):
             self.assertEqual(verdict([("M", P), ("M", path)]), "full", path)
 
     def test_site_skips_only_what_the_build_never_reads(self):
-        for path in ("tests/test_burn_log.py", "docs/APP.md", ".github/workflows/tests.yml",
-                     "tools/data/deploy_budgets.json"):
+        for path in ("tests/test_burn_log.py", "docs/APP.md", .github/workflows/tests.yml"):
             self.assertEqual(S.decide([("M", P), ("M", path)], site=True)[0], "fast", path)
             self.assertEqual(verdict([("M", P), ("M", path)]), "full", path)
         for path in (".github/workflows/pages.yml", ".github/actions/setup/action.yml", "app.js",
