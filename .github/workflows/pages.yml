@@ -634,6 +634,25 @@ jobs:
           path: indexnow-urls.txt
           retention-days: 1
           if-no-files-found: error
+      # The site is up for the deploy job, which is its own job in its own
+      # group: the next run need not wait for GitHub's Pages deploy (2-9
+      # minutes, 14 in a stalled one) to start, only for this job to end. So
+      # the puzzles pushed while this run built or deploys are asked for now
+      # (tools/dispatch_pages.py --after-build), not when the deploy has
+      # ended: the build slot sat idle for the length of the deploy with a
+      # push waiting. It starts nothing when master is what this run ships,
+      # and nothing after a full annotation check, whose live commit the
+      # next run's validate would diff against before this deploy landed
+      # (the chain job asks again once it has). The run's own deploy is not
+      # touched; a step that fails here leaves the run green.
+      - name: Start the next run
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: python3 tools/dispatch_pages.py "$REPO" "$RUN_ID" --after-build
       # What this run's caches carry to the next. The saves were steps here,
       # ~90s in series after the site was up, with the job still holding the
       # "pages" group: the next build waited for them. They start right after
