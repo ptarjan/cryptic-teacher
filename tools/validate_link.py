@@ -34,6 +34,9 @@ CORE_LINKS = frozenset({
     "need", "reveals", "reveal", "revealing", "finds", "find", "finding",
     "locate", "locates", "locating", "indicates", "indicate", "indicating",
     "denotes", "denote", "denoting",
+    # the same derivation, said as a causing verb ("... to induce trance", "furnish home of ...": 12-04, four
+    # all-null redos of clues whose hints were sound and whose link word was only one of these)
+    "induce", "induces", "engender", "engenders", "elicit", "elicits", "furnish", "furnishes",
     # prepositional joining
     "for", "from", "in", "of", "with", "to", "into", "as", "by", "at", "on",
     "after", "and", "or",

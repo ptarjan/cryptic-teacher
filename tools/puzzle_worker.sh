@@ -516,9 +516,12 @@ worker_salvage() {
   p=$(git ls-files -m -o --exclude-standard -- "$(puzzle_spec "$id")" 2>/dev/null | head -1)
   [ -n "$p" ] && [ -s "$p" ] && cp -p "$p" "$dir/puzzle.json"
   runs=$(worker_runs_root 2>/dev/null)
+  # The session id is kept even when the run wrote nothing else: a run that exits cleanly with no
+  # annotation left no trace, and its transcript is the only way to say why (12-04: 451 of 453 such
+  # records had nothing to read).
+  for p in "$runs"/*/"$id.sid"; do [ -s "$p" ] && worker_sid "$p" >"$dir/session"; done
   if [ -n "$(ls -A "$dir")" ]; then
     for p in "$runs"/*/"$id.fill"; do [ -s "$p" ] && cp -p "$p" "$dir/fill.json"; done
-    for p in "$runs"/*/"$id.sid"; do [ -s "$p" ] && worker_sid "$p" >"$dir/session"; done
   fi
   last=$(find "$SALVAGE_ROOT/$id" -mindepth 1 -maxdepth 1 -type d ! -path "$dir" | sort | tail -1)
   if [ -z "$(ls -A "$dir")" ] || { [ -n "$last" ] && diff -rq "$last" "$dir" >/dev/null 2>&1; }; then
