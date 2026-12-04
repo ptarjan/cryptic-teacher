@@ -443,7 +443,8 @@ def column_lines(runs, size, skip):
             else:
                 merged.append((y, list(cols[c][y])))
         for y, parts in merged:
-            out.append((c, y, re.sub(r"\s+", " ", " ".join(t for _x, t in sorted(parts))).strip()))
+            out.append((c, y, clue_text.mac_ligatures(
+                re.sub(r"\s+", " ", " ".join(t for _x, t in sorted(parts))).strip())))
     return out
 
 
@@ -685,10 +686,7 @@ def pdf_preamble(runs, lines, size, xs, ys):
         else:
             text = f"{text} {t}" if text else t
     text = re.sub(r"\s+", " ", text).strip()
-    # The Observer's 2006 fonts set the fl and fi ligatures as ß and Þ, each
-    # followed by a gap ("superß uous", "Þrst").
-    text = re.sub(r"ß ?(?=[a-z])", "fl", text)
-    text = re.sub(r"Þ ?(?=[a-z])", "fi", text)
+    # (the fl and fi ligatures set as ß and Þ are read in column_lines)
     return text + "".join("\n" + r.replace(" ", "") for r in square) if text else ""
 
 
@@ -819,9 +817,9 @@ def review_clues(clues, lights):
             for k in group:
                 gap = "" if text.endswith("-") and not text.endswith(" -") else " "
                 text = f"{text}{gap}{clues[k]}" if text else clues[k]
-            # The joined text skips the importer's clue tidying: a PDF's "ß" is its
-            # "fl" ligature, and quotes and dashes are stored straight and house.
-            text = dashes.normal(quotes.straight(text.replace("ß", "fl")))
+            # The joined text skips the importer's clue tidying: quotes and
+            # dashes are stored straight and house.
+            text = dashes.normal(quotes.straight(text))
             out.update({k: text for k in group})
     return out
 

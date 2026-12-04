@@ -1234,6 +1234,32 @@ def mac_punctuation(text):
     return text.translate(MAC_PUNCTUATION)
 
 
+#: The Observer PDFs' Mac Roman fonts set the fi and fl ligatures as the bytes
+#: cp1252 reads as Þ and ß ("deÞnition", "ßuster"), sometimes followed by a gap.
+MAC_LIGATURES = {"Þ": "fi", "ß": "fl"}
+_LIGATURE_RUN = re.compile(r"(?<=[A-Za-z])([Þß]) ?(?=[a-z])|(?<![A-Za-z])([Þß])(?=[a-z])")
+
+
+def mac_ligatures(text):
+    """`text` with each Þ or ß inside a lower-case word read as the ligature
+    it is: "deÞnition" is "definition". A bare Þ or ß, or one the letters
+    around do not run on from, stays (see garbled_ligatures)."""
+    return _LIGATURE_RUN.sub(lambda m: MAC_LIGATURES[m.group(1) or m.group(2)], text)
+
+
+def garbled_ligatures(text, words):
+    """The words of `text` that hold a Þ or ß which is a garbled ligature: the
+    word is no lexicon word as printed and is one with fi or fl put back, so a
+    real thorn or a German ß ("Straße") is never taken for one. `words` is the
+    set of upper-case lexicon words."""
+    out = []
+    for w in re.findall(r"[A-Za-zÞß]*[Þß][A-Za-zÞß]*", text):
+        read = "".join(MAC_LIGATURES.get(c, c) for c in w)
+        if read.upper() in words and w.upper() not in words:
+            out.append(w)
+    return out
+
+
 def enum_figures(printed):
     """A printed count's figures with spaces dropped and an en dash made a
     hyphen: "5 – 3" is "5-3"."""

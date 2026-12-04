@@ -294,6 +294,11 @@ assert ct.NEXT_NUMBER.search("Close up (4) 3 A tangle of hair")
 # fixes moved out of per-source readers (see test_ocr_text_central.py)
 assert ct.mac_punctuation("SantaÕs helpers Ð seamen") == "Santa’s helpers – seamen"
 assert ct.mac_punctuation("Ð alone") == "Ð alone"
+assert ct.mac_ligatures("de\u00denition of a \u00dfuster, \u00derst") == "definition of a fluster, first"
+assert ct.mac_ligatures("super\u00df uous") == "superfluous" and ct.mac_ligatures("\u00de is bare") == "Þ is bare"
+LEX = {"DEFINITION", "FLUSTER", "FIRST", "STRASSE"}
+assert ct.garbled_ligatures("a de\u00denition, \u00dfuster and Stra\u00dfe", LEX) == ["de\u00denition", "\u00dfuster"]
+assert ct.garbled_ligatures("\u00deor and wei\u00df", LEX) == []
 assert ct.enum_figures("5 \u2013 3") == "5-3"
 assert ct.same_text_key("Ann\u2019s \u2014 clue") == "Ann'sclue"
 assert ct.mend_list_start("1.Religion (5)") == "1 Religion (5)" and ct.mend_list_start("1-Chinese") == "1 Chinese"
