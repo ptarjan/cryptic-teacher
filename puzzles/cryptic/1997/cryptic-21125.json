@@ -15,8 +15,35 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-04",
+  "check": "28 entries, 48 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
+  "printed": {
+   "1-down": "SNOWSHOE",
+   "5-down": "OMISSION",
+   "6-down": "STANDSTILL",
+   "7-down": "OYSTER",
+   "8-across": "ANARCHIC",
+   "11-across": "THOUSANDTH",
+   "12-across": "CHITTY",
+   "13-down": "TAILORMADE",
+   "14-across": "SCISSORS",
+   "15-across": "MELISSA",
+   "16-down": "SKIPANTS",
+   "17-across": "INLIMBO",
+   "18-down": "BIENNIAL",
+   "19-down": "CARWASH",
+   "20-across": "MAJOLICA",
+   "22-down": "WORKER",
+   "23-across": "CRIMEANWAR",
+   "25-across": "AUDIT",
+   "26-across": "STEINWAY"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +57,42 @@
     "text": "One shows off with a racket, perhaps?",
     "enumeration": "8"
    },
-   "solution": "SNOWSHOE"
+   "solution": "SNOWSHOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a racket, perhaps?",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 10,
+       "note": "something off is not in its proper state, so these letters are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One shows",
+       "at": 0,
+       "note": "these eight letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is displaying their skill on the tennis court.",
+     "walkthrough": "'Shows off' reads as boasting, but 'off' is the anagram signal. The racket is the kind strapped to a boot, not swung at a ball.",
+     "definitionFit": "Racket is an old name for the netted frame strapped to a boot for walking on deep drifts; 'perhaps' marks it as one example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "racket"
+    }
+   }
   },
   {
    "number": 2,
@@ -43,6 +105,28 @@
    "clue": {
     "text": "Worm food",
     "enumeration": "4"
+   },
+   "solution": "GRUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worm",
+      "at": 0,
+      "meaning": "a soft, legless larva, such as a maggot"
+     },
+     {
+      "text": "food",
+      "at": 5,
+      "meaning": "a slang word for something to eat, as in pub meals"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An insect larva looks like a small worm, and the same word is slang for a meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -55,6 +139,11 @@
    "length": 6,
    "clue": {
     "text": "See 12"
+   },
+   "solution": "CHITTY",
+   "annotationWithheld": {
+    "why": "Held as 'See 12' with no group: the scan prints the clue at '12,3,24ac,24dn' (6,6,4,4), so this light continues 12-across, and the puzzle file is missing that link.",
+    "clue": "See 12"
    }
   },
   {
@@ -68,6 +157,57 @@
    "clue": {
     "text": "Onomatopoeic vocabulary virtually all mice show is barking",
     "enumeration": "7"
+   },
+   "solution": "ECHOISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Onomatopoeic vocabulary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "barking",
+       "at": 51,
+       "note": "barking is British slang for mad, so the letters behave wildly and change places"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "virtually all",
+         "at": 24,
+         "note": "virtually all means not quite the whole, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mice show",
+         "at": 38,
+         "note": "taken as written, before it is cut short"
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nearly every mouse turns out to have a word that imitates a dog.",
+     "walkthrough": "'Barking' looks like the animal noise but is British slang for mad, the anagram signal. 'Virtually all' trims the final W first.",
+     "definitionFit": "It is the forming of words that imitate sounds, such as buzz or cuckoo."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "barking"
+    }
    }
   },
   {
@@ -82,7 +222,52 @@
     "text": "Order is in, so change something neglected",
     "enumeration": "8"
    },
-   "solution": "OMISSION"
+   "solution": "OMISSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something neglected",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Order",
+       "at": 0,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a British honour"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 16,
+         "note": "to change letters is to put them into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is in, so",
+         "at": 6,
+         "note": "these six letters are the raw material"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The instruction has arrived, so a thing nobody looked after must be altered.",
+     "definitionFit": "A thing left out or not done has been neglected."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Order"
+    }
+   }
   },
   {
    "number": 6,
@@ -96,7 +281,43 @@
     "text": "Support for brewing apparatus often seen as a bottleneck",
     "enumeration": "10"
    },
-   "solution": "STANDSTILL"
+   "solution": "STANDSTILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "often seen as a bottleneck",
+      "at": 30,
+      "note": "a description of traffic that has stopped moving where the road narrows"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Support",
+       "at": 0,
+       "gives": "STAND",
+       "note": "a stand is a support, such as one for a cake or a music score"
+      },
+      {
+       "words": "brewing apparatus",
+       "at": 12,
+       "gives": "STILL",
+       "note": "a still is the vessel used to make spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frame for beer-making equipment often looks like the top of a bottle.",
+     "walkthrough": "'Bottleneck' suits the brewing story, but here it is a narrow stretch of road where traffic jams.",
+     "definitionFit": "Traffic squeezed into a narrow stretch of road often comes to a complete halt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "bottleneck"
+    }
+   }
   },
   {
    "number": 7,
@@ -110,7 +331,57 @@
     "text": "Sort of pink or white rose, yet without English variety",
     "enumeration": "6"
    },
-   "solution": "OYSTER"
+   "solution": "OYSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of pink or white",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety",
+       "at": 48,
+       "note": "a variety is a different form of something, so the letters take a different form"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 32,
+         "note": "without means lacking, so something is taken away from the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rose, yet",
+         "at": 22,
+         "note": "taken as written, before anything is removed"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener describes a pale rose that is not an English type.",
+     "walkthrough": "'Rose' wants to be part of the definition, which stops at 'white'. One E is removed before the rest is rearranged by 'variety'.",
+     "definitionFit": "As a colour name it covers a pale greyish white or a pale pinkish shade, like the inside of the shell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rose"
+    }
+   }
   },
   {
    "number": 8,
@@ -124,7 +395,53 @@
     "text": "Disorderly Latin frog repelled by style in France",
     "enumeration": "8"
    },
-   "solution": "ANARCHIC"
+   "solution": "ANARCHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disorderly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "repelled",
+         "at": 22,
+         "note": "repelled means driven back, so the word is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Latin frog",
+         "at": 11,
+         "gives": "RANA",
+         "note": "rana is the Latin word for a frog"
+        }
+       ]
+      },
+      {
+       "words": "style in France",
+       "at": 34,
+       "gives": "CHIC",
+       "note": "chic is a French word for stylishness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unruly foreigner is put off by French fashion.",
+     "definitionFit": "Both describe a state with no rule or control."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "frog"
+    }
+   }
   },
   {
    "number": 9,
@@ -136,7 +453,8 @@
    "length": 5,
    "clue": {
     "text": "See 22"
-   }
+   },
+   "solution": "MITTY"
   },
   {
    "number": 10,
@@ -147,8 +465,54 @@
    },
    "length": 4,
    "clue": {
-    "text": "Surgical cloth was tom and black",
+    "text": "Surgical cloth was torn and black",
     "enumeration": "4"
+   },
+   "solution": "SWAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surgical cloth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "torn",
+         "at": 19,
+         "note": "something torn is ripped apart, so the letters are pulled out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "was",
+         "at": 15,
+         "note": "taken as written, before it is rearranged"
+        }
+       ]
+      },
+      {
+       "words": "black",
+       "at": 28,
+       "gives": "B",
+       "note": "B is the abbreviation for black, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of fabric from the operating theatre was ripped and dirty.",
+     "definitionFit": "It is the absorbent pad a surgeon uses to mop up blood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "torn"
+    }
    }
   },
   {
@@ -163,7 +527,78 @@
     "text": "0.1% hadn't changed, so nothing invested before",
     "enumeration": "10"
    },
-   "solution": "THOUSANDTH"
+   "solution": "THOUSANDTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "0.1%",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 41,
+       "note": "before says that one part stands ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "invested",
+         "at": 32,
+         "note": "invested means put into something, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "so",
+         "at": 21,
+         "gives": "THUS",
+         "note": "thus means so, as in 'and so it was proved'"
+        },
+        {
+         "words": "nothing",
+         "at": 24,
+         "gives": "O",
+         "note": "O looks like a zero"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changed",
+         "at": 12,
+         "note": "changed means altered, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hadn't",
+         "at": 5,
+         "note": "taken as written, without its apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An interest rate had stayed at a tiny level, so nobody had put money in earlier.",
+     "walkthrough": "'Hadn't changed' reads as staying the same, but it is an anagram: 'changed' turns HADNT into ANDTH. 'Invested' puts O inside THUS, and 'before' places that first.",
+     "definitionFit": "One tenth of one per cent is one part in 1,000."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "invested"
+    }
+   }
   },
   {
    "number": 12,
@@ -176,7 +611,11 @@
    "clue": {
     "text": "Children's story calling the shots after titchy twins got upset"
    },
-   "solution": "CHITTY"
+   "solution": "CHITTY",
+   "annotationWithheld": {
+    "why": "Held as a lone 6-letter clue, but the scan prints '12,3,24ac,24dn Children's story calling the shots after titchy twins got upset (6,6,4,4)': the group linking 12-across, 3-down, 24-across and 24-down is missing from the puzzle file. The wordplay (TITCHY rearranged, twice, then BANG BANG) builds the whole linked answer, not this light alone.",
+    "clue": "Children's story calling the shots after titchy twins got upset"
+   }
   },
   {
    "number": 13,
@@ -196,7 +635,47 @@
      }
     ]
    },
-   "solution": "TAILORMADE"
+   "solution": "TAILORMADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fitting perfectly",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Make",
+       "at": 0,
+       "note": "to make something is to construct it, so a new word is built from these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "do",
+       "at": 5,
+       "note": "taken as written, part of the raw material"
+      },
+      {
+       "words": "material",
+       "at": 13,
+       "note": "taken as written, part of the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Get by with cloth that happens to be exactly the right size.",
+     "walkthrough": "'Make do' reads as getting by, but the phrase splits: 'Make' is the anagram signal and 'do' is part of its letters.",
+     "definitionFit": "A suit cut to one person's measurements sits exactly right on them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Make"
+    }
+   }
   },
   {
    "number": 14,
@@ -210,7 +689,29 @@
     "text": "Legs sportingly crossed for the snip?",
     "enumeration": "8"
    },
-   "solution": "SCISSORS"
+   "solution": "SCISSORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legs sportingly crossed",
+      "at": 0,
+      "meaning": "a wrestling hold, or a style of high jump, in which the legs cross"
+     },
+     {
+      "text": "for the snip",
+      "at": 24,
+      "meaning": "the tool used for cutting paper, cloth or hair"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It names a wrestling hold or jump made with crossing legs, and also the two-bladed tool that snips."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "snip"
+    }
+   }
   },
   {
    "number": 15,
@@ -224,7 +725,40 @@
     "text": "Girl's aimless shenanigans",
     "enumeration": "7"
    },
-   "solution": "MELISSA"
+   "solution": "MELISSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shenanigans",
+       "at": 15,
+       "note": "shenanigans are mischief or trickery, so the letters are played about with"
+      }
+     ],
+     "parts": [
+      {
+       "words": "aimless",
+       "at": 7,
+       "note": "these seven letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman gets up to pointless mischief.",
+     "definitionFit": "It is a female first name, from the Greek for a honey bee."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -244,7 +778,41 @@
      }
     ]
    },
-   "solution": "SKIPANTS"
+   "solution": "SKIPANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tight sportswear",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Avoid",
+       "at": 0,
+       "gives": "SKIP",
+       "note": "to skip something is to avoid it, as with a class or a meal"
+      },
+      {
+       "words": "insects",
+       "at": 6,
+       "gives": "ANTS",
+       "note": "ants are insects that live in colonies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wear close-fitting athletic clothes to keep the bugs away.",
+     "walkthrough": "The wordplay breaks at a different place from the two words of the answer.",
+     "definitionFit": "They are the close-fitting stretchy trousers worn on snowy slopes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -264,7 +832,60 @@
      }
     ]
    },
-   "solution": "INLIMBO"
+   "solution": "INLIMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "neither here nor there",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entering",
+         "at": 11,
+         "note": "entering means going in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "negative response",
+         "at": 20,
+         "gives": "NO",
+         "note": "no is the reply of someone who refuses"
+        },
+        {
+         "words": "member",
+         "at": 4,
+         "gives": "LIMB",
+         "note": "a limb is a member of the body, an arm or a leg"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single club member putting in a refusal makes no difference.",
+     "walkthrough": "'Neither here nor there' usually means unimportant; here it is taken literally, as being between two places.",
+     "definitionFit": "Someone stuck in an uncertain state between two places is in neither of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 18,
@@ -278,7 +899,54 @@
     "text": "Parisian well placed to rise every two years",
     "enumeration": "8"
    },
-   "solution": "BIENNIAL"
+   "solution": "BIENNIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "every two years",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Parisian well",
+       "at": 0,
+       "gives": "BIEN",
+       "note": "bien is the French word for well"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to rise",
+         "at": 21,
+         "note": "in a down clue, rising means the letters run up the grid"
+        }
+       ],
+       "parts": [
+        {
+         "words": "placed",
+         "at": 14,
+         "gives": "LAIN",
+         "note": "lain means placed or situated, as in 'it had lain there'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from the French capital is in a good position for regular promotion.",
+     "walkthrough": "'Well placed' reads as one phrase, but 'well' is translated into French and 'placed' is a separate piece.",
+     "definitionFit": "An event held at two-year intervals, such as an art show, is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 19,
@@ -298,7 +966,60 @@
      }
     ]
    },
-   "solution": "CARWASH"
+   "solution": "CARWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perhaps a reason to wind the windows up?",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "notes",
+       "at": 19,
+       "gives": "CASH",
+       "note": "banknotes are cash"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "performance",
+         "at": 4,
+         "note": "a performance is an act put on, so the letters act out a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Raw",
+         "at": 0,
+         "note": "taken as written, before it is rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician plays so roughly that people might shut the windows.",
+     "walkthrough": "The 'notes' are money, not music, and the windows belong to a vehicle, not a house.",
+     "definitionFit": "A driver going through the brushes and spray closes the windows to stay dry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 20,
@@ -312,7 +1033,81 @@
     "text": "A notorious acquittal overturned, caught by bogus claim for pots",
     "enumeration": "8"
    },
-   "solution": "MAJOLICA"
+   "solution": "MAJOLICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pots",
+      "at": 60
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught by",
+       "at": 34,
+       "note": "caught by means held by, so one piece is inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bogus",
+         "at": 44,
+         "note": "bogus means false, so the letters are not in their true order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "claim",
+         "at": 50,
+         "note": "taken as written, before it is rearranged"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "overturned",
+           "at": 22,
+           "note": "overturned means turned over, so the letters run backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "notorious acquittal",
+           "at": 2,
+           "gives": "OJ",
+           "note": "OJ Simpson, the American footballer cleared of murder in 1995"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An infamous not-guilty verdict is reversed when a false claim for pots is exposed.",
+     "walkthrough": "'Overturned' suits a court verdict, but it reverses OJ to JO. 'Caught by' puts A and JO inside MLIC, the anagram of CLAIM signalled by 'bogus'.",
+     "definitionFit": "It is a kind of brightly glazed earthenware, made into pots and dishes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "overturned"
+    }
+   }
   },
   {
    "number": 21,
@@ -325,6 +1120,42 @@
    "clue": {
     "text": "Pilot's showpiece",
     "enumeration": "6"
+   },
+   "solution": "AIRMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pilot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "show",
+       "at": 8,
+       "gives": "AIR",
+       "note": "to air something is to show it, as with a programme or a view"
+      },
+      {
+       "words": "piece",
+       "at": 12,
+       "gives": "MAN",
+       "note": "a man is a piece in chess or draughts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aviator has a prize exhibit.",
+     "walkthrough": "'Showpiece' is printed as one word but splits into two, each giving a part of the answer.",
+     "definitionFit": "Someone who flies an aircraft, especially in the forces, is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "showpiece"
+    }
    }
   },
   {
@@ -345,10 +1176,54 @@
      }
     ]
    },
+   "solution": "WALTER",
    "group": [
     "22-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dreamer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "spoonerism",
+     "spelt": "WALTERMITTY",
+     "indicators": [
+      {
+       "text": "Spooner's",
+       "at": 13,
+       "note": "the Reverend Spooner was known for swapping the opening sounds of words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "island",
+       "at": 23,
+       "gives": "MALTA",
+       "note": "Malta is an island in the Mediterranean"
+      },
+      {
+       "words": "funny and clever",
+       "at": 31,
+       "gives": "WITTY",
+       "note": "witty means amusing in a clever way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An amusing, bright idealist comes from an island belonging to Spooner.",
+     "walkthrough": "The swap works by sound, so the spelling of the first word changes.",
+     "definitionFit": "James Thurber's short story is about a meek man who lives in heroic daydreams."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "funny"
+    }
+   }
   },
   {
    "number": 22,
@@ -362,7 +1237,49 @@
     "text": "A bee's function is to overlook the Queen",
     "enumeration": "6"
    },
-   "solution": "WORKER"
+   "solution": "WORKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bee",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to overlook",
+       "at": 20,
+       "note": "in a down clue, overlooking something means standing above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "function",
+       "at": 8,
+       "gives": "WORK",
+       "note": "to work is to function, as a machine does"
+      },
+      {
+       "words": "the Queen",
+       "at": 32,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the late Queen Elizabeth II"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The job of one insect in the hive is to watch over its ruler.",
+     "walkthrough": "The Queen is not the one in the hive but Elizabeth II, whose royal initials were ER.",
+     "definitionFit": "Most of the bees in a hive are sterile females that gather food and do the chores."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Queen"
+    }
+   }
   },
   {
    "number": 23,
@@ -382,7 +1299,42 @@
      }
     ]
    },
-   "solution": "CRIMEANWAR"
+   "solution": "CRIMEANWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "during which Sebastopol fell",
+      "at": 17,
+      "note": "a description of the conflict, with the noun left out"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Misdeed",
+       "at": 0,
+       "gives": "CRIME",
+       "note": "a crime is a misdeed against the law"
+      },
+      {
+       "words": "Sadat",
+       "at": 11,
+       "gives": "ANWAR",
+       "note": "Anwar Sadat was President of Egypt from 1970 to 1981"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Egyptian president did something wrong as a Black Sea port was captured.",
+     "walkthrough": "The wordplay breaks at a different place from the two words of the answer.",
+     "definitionFit": "Sebastopol, a Russian naval base, fell in 1855 to British and French forces in this conflict."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -394,6 +1346,11 @@
    "length": 4,
    "clue": {
     "text": "See 12"
+   },
+   "solution": "BANG",
+   "annotationWithheld": {
+    "why": "Held as 'See 12' with no group: the scan prints the clue at '12,3,24ac,24dn' (6,6,4,4), so this light continues 12-across, and the puzzle file is missing that link.",
+    "clue": "See 12"
    }
   },
   {
@@ -406,6 +1363,11 @@
    "length": 4,
    "clue": {
     "text": "See 12"
+   },
+   "solution": "BANG",
+   "annotationWithheld": {
+    "why": "Held as 'See 12' with no group: the scan prints the clue at '12,3,24ac,24dn' (6,6,4,4), so this light continues 12-across, and the puzzle file is missing that link.",
+    "clue": "See 12"
    }
   },
   {
@@ -420,7 +1382,42 @@
     "text": "Books inspection for German car (Ford model)",
     "enumeration": "5"
    },
-   "solution": "AUDIT"
+   "solution": "AUDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Books inspection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "German car",
+       "at": 21,
+       "gives": "AUDI",
+       "note": "Audi is a German make of car"
+      },
+      {
+       "words": "Ford model",
+       "at": 33,
+       "gives": "T",
+       "note": "the Model T was Ford's famous early mass-produced car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reserves a check-up for a German vehicle based on a Ford.",
+     "walkthrough": "'Books' looks like a verb meaning reserves, but the books are a company's accounts.",
+     "definitionFit": "An official examination of a company's accounts is an inspection of its books."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Books"
+    }
+   }
   },
   {
    "number": 26,
@@ -434,7 +1431,41 @@
     "text": "Yes, I want to play the piano",
     "enumeration": "8"
    },
-   "solution": "STEINWAY"
+   "solution": "STEINWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the piano",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to play",
+       "at": 12,
+       "note": "to play with letters is to move them about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yes, I want",
+       "at": 0,
+       "note": "these eight letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone eagerly agrees to have a go on a musical instrument.",
+     "definitionFit": "It is a famous make of grand, named after the firm's German-born founder."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   }
  ]
 }
