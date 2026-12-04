@@ -16,6 +16,7 @@ it found sits beside it as <id>.json, so a later run does not read the ledgers
 Prints why there is no crop (not filed off a scan, the edition or its reading
 no longer cached) and exits 1.
 """
+import fnmatch
 import hashlib
 import json
 import os
@@ -62,6 +63,12 @@ def _hash_at(f, start, n=4096):
     return hashlib.sha1(f.read(n)).hexdigest()
 
 
+#: The id indexes this process has read or built, by index file: a run over many ids parsed
+#: the same ~100 MB JSON again for each (the disk checks below still run, so a grown or
+#: rewritten ledger is caught up or indexed afresh as before).
+_INDEXES = {}
+
+
 def _load_index(path, f):
     """{'sig', 'len', 'tail', 'ids': {id: [offsets]}} brought up to date with the ledger.
     The ledger is append-only: only the bytes past the indexed length are read (up
@@ -74,7 +81,7 @@ def _load_index(path, f):
     size = os.fstat(f.fileno()).st_size
     idx = None
     try:
-        idx = json.loads(idx_path.read_text())
+        idx = _INDEXES.get(idx_path) or json.loads(idx_path.read_text())
         # sig was [inode, head hash] before the tail was kept: the head hash is its last item
         tail = _hash_at(f, max(0, idx["len"] - 4096), min(4096, idx["len"]))
         head = _hash_at(f, 0, min(4096, idx["len"]))  # of the indexed bytes alone: an append to a short ledger leaves it
@@ -84,6 +91,7 @@ def _load_index(path, f):
         idx = None
     if idx is None:
         idx = {"len": 0, "ids": {}}
+    _INDEXES[idx_path] = idx
     if idx["len"] == size:
         return idx
     ids, pos = idx["ids"], idx["len"]
@@ -149,10 +157,16 @@ def verdict(pid, cache):
 
 def clue_box(d, number, crops):
     """(box, cache file) the filer's RapidOCR read the clues of `number` in."""
-    for path in sorted((crops / "rapid").glob(f"{d.name}_{number}.*.json")):
-        cached = json.loads(path.read_text())
-        if isinstance(cached, dict):
-            return tuple(cached["box"]), path
+    rapid = crops / "rapid"
+    pattern = f"{d.name}_{number}.*.json"
+    for fresh in (False, True):  # a name the kept listing lacks (or lost) is looked for in a new one
+        for path in _rapid_matches(rapid, pattern, fresh):
+            try:
+                cached = json.loads(path.read_text())
+            except FileNotFoundError:
+                break
+            if isinstance(cached, dict):
+                return tuple(cached["box"]), path
     raise NoCrop(f"no RapidOCR reading of {d.name} No {number} under {crops / 'rapid'}")
 
 

@@ -119,5 +119,37 @@ led.write_text(vrow("D/1", "times-3") + vrow("E/1", "times-3") * 39 + vrow("E/2"
 check("a rewrite that keeps the first bytes is indexed afresh", len(scan_crop._rows_for_id(led, "times-3")) == 42 and Counting.seen > 41)
 scan_crop._ID = real_id
 
+# A second lookup in one process reads neither the index file nor lists the readings folder again.
+led2 = tmp / "second.jsonl"
+led2.write_text(vrow("E/1", "times-5") * 3)
+first = len(scan_crop._rows_for_id(led2, "times-5"))
+for idx_file in scan_crop._index_dir().glob("*.json"):
+    idx_file.unlink()  # a re-read of the file would find none and index the ledger again
+Counting.seen = 0
+scan_crop._ID = Counting()
+second = len(scan_crop._rows_for_id(led2, "times-5"))
+scan_crop._ID = real_id
+check("a second lookup uses the index the process holds, not the file", (first, second, Counting.seen) == (3, 3, 0))
+with open(led2, "a") as fh:
+    fh.write(vrow("E/2", "times-5"))
+check("and still catches up a ledger that grew", len(scan_crop._rows_for_id(led2, "times-5")) == 4)
+
+listed = []
+real_listdir = os.listdir
+os.listdir = lambda p=".": listed.append(str(p)) or real_listdir(p)
+try:
+    boxes = [scan_crop.clue_box(d, 18826, crops) for _ in range(3)]
+    n_hit = len(listed)
+    try:
+        scan_crop.clue_box(d, 99999, crops)
+    except scan_crop.NoCrop:
+        pass
+finally:
+    os.listdir = real_listdir
+check("a second box lookup does not list the readings folder again", len({b for b, _ in boxes}) == 1 and n_hit <= 1)
+late = crops / "rapid" / f"{d.name}_99999.ch.json"
+late.write_text(json.dumps({"box": [1, 2, 3, 4], "words": []}))
+check("a reading made after the listing is found by a new listing", scan_crop.clue_box(d, 99999, crops)[0] == (1, 2, 3, 4))
+
 print(f"scan_crop: {'all checks passed' if not fails else f'{fails} FAILED'}")
 sys.exit(fails > 0)
