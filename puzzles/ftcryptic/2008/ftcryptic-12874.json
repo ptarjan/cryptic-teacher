@@ -603,34 +603,48 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "welcome",
+       "at": 11,
+       "note": "to welcome is to take in, so one piece is taken inside the others"
+      }
+     ],
      "parts": [
       {
-       "words": "A",
-       "at": 0,
-       "gives": "A"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "gives": "A"
+        },
+        {
+         "words": "majority",
+         "at": 2,
+         "gives": "MOST",
+         "note": "most of a group is the greater part of it"
+        }
+       ]
       },
       {
        "words": "the Left",
        "at": 19,
        "gives": "L",
-       "note": "L is the abbreviation for left"
-      },
-      {
-       "words": "majority",
-       "at": 2,
-       "gives": "MOST",
-       "note": "most means the majority"
+       "note": "L is the standard abbreviation for left"
       }
      ]
     },
     "explanation": {
-     "surface": "Most voters, nearly all of them, welcome a party of the Left.",
-     "definitionFit": "Nearly or very nearly, a synonym of just about."
+     "surface": "More than half the voters are happy to see socialists in power.",
+     "walkthrough": "'welcome' makes A and MOST take in L.",
+     "definitionFit": "Very nearly, but not quite."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
     }
    }
   },
