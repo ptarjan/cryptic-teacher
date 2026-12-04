@@ -40,6 +40,16 @@ scratch = Path(tempfile.mkdtemp())
 fails = 0
 
 
+def frozen(pid):
+    """The file of a base puzzle these fixtures mutate: a copy of the filed puzzle in tools/fixtures/, so a corpus edit or a burn
+    annotation cannot turn a per-file case red. cryptic-24104, cryptic-24447, times-15602 and times-29329 are frozen; to freeze
+    another, copy its file from puzzles/ to tools/fixtures/<id>.json."""
+    path = REPO / "tools" / "fixtures" / f"{pid}.json"
+    if not path.is_file():
+        raise SystemExit(f"{pid} is not frozen: copy its filed file to {path.relative_to(REPO)}")
+    return path
+
+
 def run_block(fn, merge=True, **env):
     """Run fn in a forked child, as the old python3 heredoc was its own process.
 
@@ -159,7 +169,7 @@ def block_out1():
     # cryptic-24447 holds the corpus's three-plus-light group ALL AND SUN DRY.
     # times-29329 is annotated, so its clue can be edited out from under its annotation.
     # times-15602 is an OCR (newspaper) file, for the checks only those get.
-    base = {pid: pi.read_puzzle_file(pi.puzzle_paths.find(pid))
+    base = {pid: pi.read_puzzle_file(frozen(pid))
             for pid in ("cryptic-24104", "cryptic-24447", "times-29329", "times-15602")}
 
 
@@ -235,7 +245,7 @@ def block_out_pre():
     from datetime import date
     import puzzle_integrity as pi
 
-    real = pi.read_puzzle_file(pi.puzzle_paths.find("cryptic-24104"))
+    real = pi.read_puzzle_file(frozen("cryptic-24104"))
     for name, pre in (("BARE", None), ("WITH", "1 Across is unclued.")):
         p = copy.deepcopy(real)
         p["entries"][0].pop("annotation", None)
@@ -271,7 +281,7 @@ def block_out_cover():
     for name, pid, ahead in (("TLS2", "tls-1620", 2), ("TLSLEAD", "tls-1620", series.cover_date_lead("tls")),
                              ("TLSPAST", "tls-1620", series.cover_date_lead("tls") + 1),
                              ("DAILY1", "cryptic-24104", 1)):
-        p = copy.deepcopy(pi.read_puzzle_file(pi.puzzle_paths.find(pid)))
+        p = copy.deepcopy(pi.read_puzzle_file(frozen(pid) if pid == "cryptic-24104" else pi.puzzle_paths.find(pid)))
         p["date"] = (today + timedelta(days=ahead)).isoformat()
         flags = []
         pi.check_shape(p, today, flags)
@@ -334,7 +344,7 @@ def block_out2():
     import puzzle_integrity as pi
     import puzzle_paths
 
-    real = pi.read_puzzle_file(puzzle_paths.find("cryptic-24447"))
+    real = pi.read_puzzle_file(frozen("cryptic-24447"))
     root = Path(os.environ["SCRATCH"])
     puzzle_paths.PUZZLE_DIR = root / "puzzles"
     pi.CACHE = root / "integrity-rows.pickle"
@@ -479,7 +489,7 @@ def block_out3():
     from groups import entry_id
 
     today = datetime.now(timezone.utc).date()
-    path = pi.puzzle_paths.find("cryptic-24104")
+    path = frozen("cryptic-24104")
     puzzle = copy.deepcopy(pi.read_puzzle_file(path))
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     target = by_id["1-across"]
@@ -509,7 +519,7 @@ def block_out4():
     # clue.missing on every entry is the state the 2005-2008 Saturday prize puzzles are
     # in: answers scraped, clue text never fetched. Per-entry forgiveness finds nothing
     # wrong with any single one of them, which is the whole reason the puzzle is asked.
-    puzzle = copy.deepcopy(pi.read_puzzle_file(pi.puzzle_paths.find("cryptic-24104")))
+    puzzle = copy.deepcopy(pi.read_puzzle_file(frozen("cryptic-24104")))
 
 
     def blank(p, entries):
@@ -534,7 +544,7 @@ def block_out5():
     from groups import entry_id
 
     # A real 15x15, so the fixture cannot drift out of the shape the checker reads.
-    puzzle = pi.read_puzzle_file(pi.puzzle_paths.find("cryptic-24104"))
+    puzzle = pi.read_puzzle_file(frozen("cryptic-24104"))
     print("PRISTINE", len(check_geometry(puzzle)))
 
     # 1-across is 15 cells of a 15-wide grid. Shifted one column right it is the
@@ -605,7 +615,7 @@ def block_out7():
     import puzzle_integrity as pi
     import puzzle_paths
 
-    real = puzzle_paths.find("cryptic-24104")
+    real = frozen("cryptic-24104")
     puzzle = pi.read_puzzle_file(real)
     puzzle_paths.PUZZLE_DIR = Path(os.environ["SCRATCH"]) / "puzzles"
     pi.CACHE = Path(os.environ["SCRATCH"]) / "integrity-rows.pickle"
@@ -642,7 +652,7 @@ def block_out_rows():
     import row_cache
 
     d = Path(os.environ["SCRATCH"])
-    reals = [puzzle_paths.find(pid) for pid in ("cryptic-24104", "times-29329", "times-15602")]
+    reals = [frozen(pid) for pid in ("cryptic-24104", "times-29329", "times-15602")]
     puzzle_paths.PUZZLE_DIR = d / "puzzles"
     pi.CACHE = d / "integrity-rows.sqlite"
     row_cache.STORE = d / "rows.sqlite"
@@ -684,7 +694,7 @@ def block_out8():
     import copy
     import puzzle_integrity as pi
 
-    held = pi.read_puzzle_file(pi.puzzle_paths.find("cryptic-24104"))
+    held = pi.read_puzzle_file(frozen("cryptic-24104"))
     other = copy.deepcopy(held)
     for e in other["entries"]:
         e["solution"] = "Q" * e["length"]
@@ -780,7 +790,7 @@ def block_out10():
     import puzzle_integrity as pi
     from groups import entry_id
 
-    p0 = pi.read_puzzle_file(pi.puzzle_paths.find("cryptic-24104"))
+    p0 = pi.read_puzzle_file(frozen("cryptic-24104"))
 
 
     def shape(clue):

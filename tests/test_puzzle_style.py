@@ -27,12 +27,14 @@ def check(name, ok, got=""):
 FROZEN = {"times-18": "fixtures/times-18.json",
           # listener-9 as filed, before the burn annotated it: the judgement is of its unannotated short clues.
           "listener-9": "fixtures/listener-9.json"}
+# Every other puzzle judged below is frozen the same way (tools/fixtures/<id>.json, a copy of the filed file as judged):
+# a burn annotation or a corpus edit must not move a verdict that was read by eye.
+FROZEN.update({pid: f"fixtures/{pid}.json" for pid in (
+    "listener-1", "listener-3", "cryptic-12575", "times-5", "canberra-670909", "azed-2291", "cryptic-28519", "listener-121")})
 
 def real(pid):
-    if pid in FROZEN:
-        from pathlib import Path
-        return fp.read_puzzle_file(Path(FROZEN[pid]))
-    return fp.read_puzzle_file(fp.resolve_puzzle(pid))
+    from pathlib import Path
+    return fp.read_puzzle_file(Path(FROZEN[pid]))   # a KeyError: freeze the puzzle first (copy its file to tools/fixtures/)
 
 # Straight, by eye: general knowledge, plain definitions, puns with nothing to take apart.
 for pid, why in [("listener-1", "'Quickly' = PRESTO"), ("listener-3", "towns of India"),
