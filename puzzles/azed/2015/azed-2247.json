@@ -1042,37 +1042,46 @@
     ],
     "wordplay": {
      "op": "container",
+     "indicators": [
+      {
+       "text": "where",
+       "at": 24,
+       "note": "where gives a location, so one part is to be found inside another"
+      }
+     ],
      "parts": [
       {
-       "words": "where patient is",
+       "words": "patient is",
+       "at": 30,
        "gives": "BED",
-       "note": "a patient is in bed"
+       "note": "a patient is typically in a bed"
       },
       {
        "op": "first",
        "indicators": [
         {
          "text": "half ignored",
-         "note": "half of the word is disregarded, keeping its first half"
+         "at": 10,
+         "note": "ignoring half of a word leaves only the other half to use"
         }
        ],
        "parts": [
         {
          "words": "left",
-         "note": "taken as written"
+         "at": 4
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A hospital scene: a cup left beside the patient's bed, half finished.",
-     "walkthrough": "The half of 'left' sits inside the patient's place. 'Cup' looks like a drinking vessel but is a verb from old medicine.",
-     "definitionFit": "Cupping was an old medical practice of drawing blood with heated glass cups, so to cup a patient is to draw blood."
+     "surface": "Someone has left a drinking cup, barely noticed, by a patient's side.",
+     "walkthrough": "'half ignored' keeps LE from 'left', and 'where' puts it inside the place a patient occupies. The cup looks like a drinking vessel, but here it is a verb.",
+     "definitionFit": "Cupping was an old medical treatment that drew blood from a patient using heated glass vessels."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "Cup"
     }
    }
