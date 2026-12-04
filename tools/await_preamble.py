@@ -34,11 +34,15 @@ import preamble_grants
 import puzzle_paths
 import puzzle_schema
 import validate_annotations
+import validate_committed
 from fetch_puzzle import read_puzzle_file, write_puzzle_file
 
 # Grants what licenses leaving an answer to it (preamble_grants).
 STAND_IN = "The paper's preamble, which we do not hold: some clues lack a definition."
 STAND_IN_GRANTS = [{"grants": [preamble_grants.NO_DEFINITION], "words": "some clues lack a definition"}]
+
+#: The start of validate_committed.check_hand_filed_unchanged's refusal of a changed preambleGrants.
+GRANTS_CHANGED = "preambleGrants changed"
 
 # A clue left blank ("29A: no annotation. ..."), the shape puzzle_worker.sh's
 # worker_only_blanks matches.
@@ -65,7 +69,11 @@ def which(path, puzzle):
     if puzzle.get("preamble") or not tags:
         return []
     given = puzzle_schema.order(dict(copy.deepcopy(puzzle), preamble=STAND_IN, preambleGrants=STAND_IN_GRANTS))
-    errors = [e for e in validate_annotations.run_errors(path, given) if not BLANK.match(e)]
+    # The stand-in grants are ours, so HEAD's file always differs from `given` in them: that refusal is
+    # judged on the run's own file instead.
+    errors = [e for e in validate_annotations.run_errors(path, given)
+              if not BLANK.match(e) and not e.startswith(GRANTS_CHANGED)]
+    validate_committed.check_hand_filed_unchanged(puzzle, path, errors)
     return [] if errors else tags
 
 

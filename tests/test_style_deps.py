@@ -87,9 +87,9 @@ try:
     edited = hashes(lambda bands: next(b for b in bands if b["id"] == times_band["id"]).update(label="edited"))
     check("a Times band edit moves a Times row's hash", edited["times-30000"] != base["times-30000"])
     check("and no other series'", all(edited[p] == base[p] for p in base if not p.startswith("times")))
-    free = next(b for b in BANDS if b.get("series", "*") == "*")
-    edited = hashes(lambda bands: next(b for b in bands if b["id"] == free["id"]).update(label="edited"))
-    check("a no-series band edit moves every row's hash", all(edited[p] != base[p] for p in base))
+    # no band in the data is for every series today, so one is added
+    edited = hashes(lambda bands: bands.append({"id": "x", "series": "*", "flags": []}))
+    check("a band for every series moves every row's hash", all(edited[p] != base[p] for p in base))
     added = hashes(lambda bands: bands.append({"id": "x", "series": ["nation"], "flags": []}))
     check("a band added for one series moves that series' rows only",
           added["nation-100"] != base["nation-100"] and all(added[p] == base[p] for p in base if not p.startswith("nation")))

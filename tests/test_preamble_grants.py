@@ -134,7 +134,7 @@ own = {"definitions": [{"text": "depress", "at": RTCLUE.index("depress")}],
 stray = VW.stored_link_words(own["wordplay"], own, RTCLUE)
 same("without the grant the partner's words are link words", any("viewer" in w for w in stray), True)
 held = VW.stored_link_words(own["wordplay"], {**own, "_partnerSpans": spans}, RTCLUE)
-same("with it the partner's stretch is no link word", held, [])
+same("with it the partner's stretch is no link word, and the words outside it still are", held, ["returns", "to"])
 # near miss: an ordinary clue whose stray word is not the partner's keeps it, whatever the grant says
 plain = "10 returns in time to depress viewer, but lately"
 held = VW.stored_link_words(own["wordplay"], {**own, "_partnerSpans": []}, plain)
