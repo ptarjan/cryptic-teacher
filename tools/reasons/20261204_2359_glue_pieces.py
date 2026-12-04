@@ -20,7 +20,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale Times page whose filed clues hold the neighbouring column's words, the clean reread's clues taken over them since"
-REREAD = "2026-12-04T23:59:00+00:00"  # placeholder: land_batch stamps the push time, then it is hand-set ~25 min past it
+REREAD = "2026-12-04T17:21:00+00:00"  # placeholder: land_batch stamps the push time, then it is hand-set ~25 min past it
 EDITIONS = Path(__file__).resolve().parent.parent / "data" / "joined_rows_editions.json"
 
 
