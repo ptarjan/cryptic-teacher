@@ -3758,10 +3758,12 @@ check("gpu_fill: CPU-only reads waiting on scans pull none forward", [],
       _fs([(u, eq.key_of(u)) for u in _tm], set(), set(), lambda u: True, _none, 0, False, 0, 2,
           lambda u: {**u, "kind": "scan"}, frozenset(), 2))
 # Times first (Paul 10-21): the named papers' pending scans take every slot their ready reads will not.
-_ms = lambda paper, rel: {"kind": "scan", "paper": paper, "rel": rel, "rank": 2, "reason": "scan stale"}
+_ms = lambda paper, rel: {"kind": "scan", "paper": paper, "rel": rel, "rank": 2, "reason": "never scanned"}
 _tsc = [_ms("gale", "a"), _ms("ft", "f"), _ms("gale", "b"), _ms("gale", "c"), _ms("gale", "d")]
 check("times_scans_pending: the named papers' scans, not FT's, not tried, running or done", ["a"],
       [u["rel"] for u in eq.times_scans_pending([_tsc], {eq.key_of(_tsc[2])}, {eq.key_of(_tsc[3])}, {("gale", "d")})])
+check("times_scans_pending: a scan of a page already scanned is no Times work to wait for", [],
+      eq.times_scans_pending([[dict(_tsc[0], reason="scan stale")]], set(), set(), set()))
 check("times_scan_room: all but the ready reads' slots, capped at the pending scans", (10, 3, 7, 7),
       (eq.times_scan_room(40, 5, 2, 12, 15), eq.times_scan_room(3, 0, 1, 12, 20), eq.times_scan_room(40, 5, 2, 3, 10),
        eq.times_scan_room(40, 0, 7, 12, 4)))

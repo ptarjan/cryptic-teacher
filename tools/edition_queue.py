@@ -2418,6 +2418,12 @@ def reads_class(unit):
             else "new")
 
 
+def stale_rescan(unit):
+    """Whether `unit` scans a page again only because its scan is by older code. 12-04 21:37-21:50 UTC: 129 such Times
+    rescans counted as Times work due, filled 9 of 11 slots and held ~1,000 scanned, never-read pages to two."""
+    return unit.get("kind") == "scan" and (unit.get("reason") or "").startswith("scan stale")
+
+
 def first_read_work(unit):
     """Whether `unit` is a never-read read, or the scan a scouted one waits on (first_reads.scouts_scans). 12-04:
     the non-Times cap let never-read reads past but none of their scans, so no scan began for 2 hours and the
@@ -3752,7 +3758,7 @@ def times_scans_pending(scan_lists, tried, busy, scanned):
     if not named:
         return []
     return [u for us in scan_lists for u in us
-            if u["paper"] in named and key_of(u) not in tried and key_of(u) not in busy
+            if u["paper"] in named and not stale_rescan(u) and key_of(u) not in tried and key_of(u) not in busy
             and (u["paper"], u["rel"]) not in scanned]
 
 
@@ -5602,7 +5608,8 @@ class _RankPicker:
                                        and (u["rank"] < fa.BLANKET or newest_first(u))),
                              frozenset(k for k, sl in zip(self.qkeys, self.qslots) if sl == "listener"),
                              {k: u.get("reason") for u, k, sl in zip(q, self.qkeys, self.qslots) if sl in ("read", "scan")
-                              and u["paper"] in self.times_papers and not is_fix_reread(u) and reads_class(u) != "fix"}]
+                              and u["paper"] in self.times_papers and not is_fix_reread(u) and reads_class(u) != "fix"
+                              and not stale_rescan(u)}]
         (_, self.queue, self.qkeys, self.qslots, self.last_of, self.urgent_cands, self.read_cands, _, self.urgent_keys, self.urgent_first,
          self.other_keys, self.listener_keys, self.times_reasons) = self.queue_memo
 
