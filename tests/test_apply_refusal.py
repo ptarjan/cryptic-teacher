@@ -129,5 +129,18 @@ with tempfile.TemporaryDirectory() as tmp:
     check("names a regression refusal", "6-down: shape_queue.py regressions: downgraded: the old" in said)
     check("leaves out a refusal from before the run", "9-down" not in said)
     check("a puzzle with no log says nothing", A.refusal_summary("p-2", "") == "")
+# --try runs apply's own redo gate (redo_refusal), so a session sees the refusal before it files.
+import clue_peek
+fx = fetch_puzzle.read_puzzle_file(Path("tools/fixtures/quiptic-619.json"))
+ent = next(e for e in fx["entries"] if ((e.get("annotation") or {}).get("wordplay") or {}).get("op") not in (None, "cryptic")
+           and (e.get("annotation") or {}).get("definitions"))
+fid = groups.entry_id(ent)
+bare = "cd([" + ent["clue"]["text"].split(" (")[0] + "])"
+tried = clue_peek.try_wp(fx, fid, bare)
+check("--try says apply would refuse a downgrade to a bare cryptic op",
+      "BUT apply would refuse this tree" in tried and "downgraded" in tried)
+check("apply's gate says the same of it", "downgraded" in (A.redo_refusal(
+    ent, {**ent["annotation"], "wordplay": {"op": "cryptic", "parts": [{"words": "x", "at": 0}]}}, {}, fx.get("id")) or ""))
+check("the clue's own annotation passes the gate", A.redo_refusal(ent, ent["annotation"], {}, fx.get("id")) is None)
 print("apply_refusal: all checks passed" if not fails else "apply_refusal: FAILED")
 raise SystemExit(1 if fails else 0)

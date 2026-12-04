@@ -392,6 +392,34 @@ def refusal_summary(pid, since):
     return " | ".join(out)
 
 
+def redo_refusal(entry, new, relisted, pid):
+    """Why a redo `new` of `entry` is refused, in the words apply prints after the clue id; None when it
+    passes. The one gate apply and `annotate_check --try` both run (a draft that passes --try is not then
+    refused for a reason --try could have said). `relisted` is shape_queue.listed_for_run(puzzle).
+    A listed clue is held to the detectors, and to what the old hint had; any other annotated clue, to
+    what the old hint had (timesjumbo-1784 6d: a redo dropped "displayed, in"): the comparison is
+    validate_annotations.redo_regressions."""
+    eid = entry_id(entry)
+    if eid in relisted:
+        detected = shape_queue.findings(entry, new, pid)
+        found = detected + shape_queue.regressions(entry, new)
+        if not detected and found:   # only what the redo lost: not the old fault
+            return ("this redo gives up what the annotation on file had: "
+                    f"{'; '.join(found)}. Or give null to keep the old hint.")
+        if found:
+            same = new.get("wordplay") == (entry.get("annotation") or {}).get("wordplay")
+            return (f"is on the shape re-annotation list ({relisted[eid]}) "
+                    f"and this {'is the same tree as the one on file' if same else 'tree is still flagged'}: "
+                    f"{'; '.join(found)}. Write the wordplay tree again so no step has those faults "
+                    f"(changing only the prose does not settle it), or give null to keep the old hint.")
+    elif entry.get("annotation"):
+        if lost := shape_queue.regressions(entry, new):
+            return ("this redo gives up what the annotation on file had: "
+                    f"{'; '.join(lost)}. Keep every clue word explained and the wordplay tree "
+                    f"as real as it was, or give null to keep the old hint.")
+    return None
+
+
 def refusal(path, puzzle, err):
     """One line per finding, keyed by the id the _ann file uses, not entries[N]."""
     lines = []
@@ -794,32 +822,8 @@ def apply(path, annotations, by=None, only=None, partial=False):
             new = landed(ann, entry, puzzle["entries"], entry_id(entry), errors, puzzle, mended)
             if new is not None:
                 keep_spelling(new, entry, was)
-            found = []
-            if new is not None and entry_id(entry) in relisted:
-                detected = shape_queue.findings(entry, new, puzzle.get("id"))
-                found = detected + shape_queue.regressions(entry, new)
-                if not detected and found:   # only what the redo lost: not the old fault
-                    errors.append(f"{entry_id(entry)}: this redo gives up what the annotation on file had: "
-                                  f"{'; '.join(found)}. Or give null to keep the old hint.")
-                    found, new = [], None
-            elif new is not None and entry.get("annotation"):
-                # Every redo of an annotated clue, listed or not, may not give up
-                # what the old one had (timesjumbo-1784 6d: a redo dropped
-                # "displayed, in"); the one comparison is
-                # validate_annotations.redo_regressions.
-                if lost := shape_queue.regressions(entry, new):
-                    errors.append(
-                        f"{entry_id(entry)}: this redo gives up what the annotation on file had: "
-                        f"{'; '.join(lost)}. Keep every clue word explained and the wordplay tree "
-                        f"as real as it was, or give null to keep the old hint.")
-                    new = None
-            if found:
-                same = (new.get("wordplay") == (entry.get("annotation") or {}).get("wordplay"))
-                errors.append(
-                    f"{entry_id(entry)}: is on the shape re-annotation list ({relisted[entry_id(entry)]}) "
-                    f"and this {'is the same tree as the one on file' if same else 'tree is still flagged'}: "
-                    f"{'; '.join(found)}. Write the wordplay tree again so no step has those faults "
-                    f"(changing only the prose does not settle it), or give null to keep the old hint.")
+            if new is not None and (why := redo_refusal(entry, new, relisted, puzzle.get("id"))):
+                errors.append(f"{entry_id(entry)}: {why}")
                 new = None
             old = (was.get("annotation") if (
                 was.get("solution") == entry.get("solution")

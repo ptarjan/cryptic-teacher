@@ -57,4 +57,25 @@ def try_wp(puzzle, eid, wp):
         tree = wordplay.translate({"wp": wp, "notes": {}}, clue, want)
     except wordplay.WordplayError as err:
         return f"{eid} {answer}: {err}"
-    return f"{eid} {answer}: ok, the letters come out\n" + json.dumps(tree, ensure_ascii=False, indent=1)
+    said = f"{eid} {answer}: ok, the letters come out\n" + json.dumps(tree, ensure_ascii=False, indent=1)
+    if refused := _redo_gate(puzzle, e, wp):
+        said += f"\n\nBUT apply would refuse this tree: {refused}"
+    return said
+
+
+def _redo_gate(puzzle, entry, wp):
+    """What apply_annotations' redo gate (redo_refusal: the shape-list detectors, and what the old hint had)
+    says of `wp` on a clue that already has a hint, with the definitions on file; None when it passes, or
+    the clue has no hint to judge by. The gate apply runs, so a draft that passes here is not refused
+    there for a reason this could have said."""
+    old = entry.get("annotation")
+    if not old or not old.get("definitions"):
+        return None
+    import apply_annotations
+    import shape_queue
+    errors = []
+    new = apply_annotations.landed({"def": [dict(d) for d in old["definitions"]], "wp": wp, "notes": {}},
+                                   entry, puzzle["entries"], annotation.entry_id(entry), errors, puzzle)
+    if new is None:
+        return None   # the tree does not check; translate has said so above
+    return apply_annotations.redo_refusal(entry, new, shape_queue.listed_for_run(puzzle), puzzle.get("id"))
