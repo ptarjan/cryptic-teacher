@@ -27,7 +27,7 @@ Due: a Gale row of a CITED paper read before the cutoff, scanned under a current
 from fix_reasons import Reason
 
 TEXT = "Gale page whose Gale citation gives its puzzle number (vouched by the neighbouring issues) titles it, its box off the page's lattice and headings, since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-04T01:54:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def rescan(row):
