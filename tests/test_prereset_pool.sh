@@ -138,6 +138,11 @@ python3() {
       case "$2" in
         --cover-first) echo "replan deadline=${CT_DEADLINE:-} now=$(date +%s)" >>"$EVENTS"
           [ -z "${PLAN_SLEEP:-}" ] || sleep "$PLAN_SLEEP"
+          # PLAN_HANG: a planner that hangs once the pool has a run under way (the
+          # first re-plan comes before any width is read and starts nothing). Its
+          # sleep is for a length no run waits out, so the verdict never rests on
+          # how long it lasts: only the pool's own stop ends it.
+          [ -z "${PLAN_HANG:-}" ] || ! grep -q '^start ' "$EVENTS" || sleep "$PLAN_HANG"
           # PLAN_UNTIL_REFILL: a re-plan with runs under way works until the pool
           # has started a run after FAIL_ID failed, so that failure is reaped,
           # and its slot refilled, while this planner still runs. A pool that
@@ -330,14 +335,16 @@ starts_after_fail() {  # runs started after $1 failed, before the next width rea
 PLAN_UNTIL_REFILL=1 FAIL_ID="pooltest-$$-f3" PLAN_SLEEP=1.5 POOL_PLAN_SECS=30 replan_pool f
 check "a failure mid re-plan: the pool keeps filling its slots" 1 \
   "$(( $(starts_after_fail "pooltest-$$-f3") > 0 ))"
-# A re-plan that hangs is killed at POOL_PLAN_SECS (3: a run lasts up to 0.9s, so runs end and
-# start inside the window however loaded the runner), everything under it too (a
-# survivor would hold this test's output open for its 30s), and the queue keeps
-# its order.
-t0=$SECONDS
-PLAN_SLEEP=30 POOL_PLAN_SECS=3 replan_pool h
-check "a hung re-plan is stopped at its deadline, its sleep killed with it" 1 \
-  "$(( SECONDS - t0 < 20 ))"
+# A re-plan that hangs is killed at POOL_PLAN_SECS (5: a run lasts up to 0.9s and
+# the pool looks every 0.1s, so runs end and start inside the window however
+# loaded the runner), everything under it too, and the queue keeps its order.
+# The hang has a length of its own (1000.<pid>s): a survivor holds this test's
+# output open until the watchdog calls the run hung, so the pass is the pool's
+# stop, not a stopwatch, and no process of that length is left afterwards.
+HANG="1000.$$"
+PLAN_HANG=$HANG POOL_PLAN_SECS=5 POOL_PLAN_POLL=0.1 replan_pool h
+check "a hung re-plan is stopped at its deadline, its sleep killed with it" 0 \
+  "$(ps -eo args= | grep -c "[s]leep $HANG")"
 check "after a hung re-plan the pool goes on, within the width, each id once" \
   "1 0 8 0" "$(replan_verdict)"
 check "a stopped re-plan is logged and leaves the order as it was" \
@@ -351,6 +358,12 @@ grep -q '^ALERT' "$EVENTS" && { echo "FAIL alert raised: $(grep '^ALERT' "$EVENT
 # --backlog does for a puzzle repaired after its run failed, and only once, as
 # the ledger or the annotation then holds it out.
 readmit_backlog() {
+  # This runs in the re-plan's subshell, which holds the pool's state as it was at
+  # the fork, while the pool goes on committing: a finished run still in that
+  # state's POOL_RUNS is held, and the event log may already show it handled.
+  # Listing it then spends the one listing on an id the plan drops as in flight
+  # (12-03: three red runs). It is listed once the fork's state has it out.
+  case " ${POOL_RUNS[*]} " in *" pooltest-$$-r1 "*) return 0 ;; esac
   grep -qE "^(ok|fail) pooltest-$$-r1( |$)" "$EVENTS" || return 0
   [ -e "$EVENTS.readmitted" ] && return 0
   : >"$EVENTS.readmitted"
