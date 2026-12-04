@@ -72,6 +72,7 @@ with plan_fast.scope(fa) as fast:
     check("a repeated ask lists nothing", [], listed)
     # suntel_title_of once a row
     calls = []
+    # (the scope puts fast.orig back on exit, so the real one is returned to it below)
     fast.orig["suntel_title_of"] = lambda rel: (calls.append(rel), 1500)[1]
     check("suntel_title_of answers", 1500, fa.suntel_title_of("item/1990-01-28"))
     fa.suntel_title_of("item/1990-01-28")
@@ -79,6 +80,7 @@ with plan_fast.scope(fa) as fast:
     check("... asked of the page once a row", ["item/1990-01-28", "item/1990-02-04"], calls)
     with plan_fast.scope(fa) as inner:
         check("a nested scope changes nothing", None, inner)
+    fast.orig["suntel_title_of"] = orig_titled
 check("the originals are back after it", (orig_alts, orig_edge, orig_titled), (fa.hang_alts, fa.ft_hang_edge, fa.suntel_title_of))
 check("... and the memos went", [], plan_fast._ACTIVE)
 

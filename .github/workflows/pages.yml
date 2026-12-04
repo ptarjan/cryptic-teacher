@@ -357,35 +357,49 @@ jobs:
       # renamed since) is removed, so the site ships what a clean build would.
       # A cold row cache (any change to the code a row reaches) makes the
       # rows of the whole corpus, ~320s of one step (run 39187912295: four
-      # slices of 79-81s each). So they are made in 8 slices, one step
+      # slices of 79-81s each). So they are made in 12 slices, one step
       # each (`--warm-rows i/n`: every n-th puzzle file), and the reindex
       # below finds them all and only merges. Each slice ends cleanly, so the
       # cache is saved even when the code moved; on a warm cache they are
-      # eight lookups.
-      - name: Warm the row cache, slice 1 of 8
+      # twelve lookups. 12, not 8: at 99.9k puzzle files a cold slice of 8 took
+      # 135-150s (run 47242968234, cold after the repair queue's row-key change),
+      # ~11ms a row; a slice of 12 is ~8.3k rows, ~95s.
+      - name: Warm the row cache, slice 1 of 12
         if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/fetch_puzzle.py --warm-rows 0/8
-      - name: Warm the row cache, slice 2 of 8
+        run: python3 tools/fetch_puzzle.py --warm-rows 0/12
+      - name: Warm the row cache, slice 2 of 12
         if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/fetch_puzzle.py --warm-rows 1/8
-      - name: Warm the row cache, slice 3 of 8
+        run: python3 tools/fetch_puzzle.py --warm-rows 1/12
+      - name: Warm the row cache, slice 3 of 12
         if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/fetch_puzzle.py --warm-rows 2/8
-      - name: Warm the row cache, slice 4 of 8
+        run: python3 tools/fetch_puzzle.py --warm-rows 2/12
+      - name: Warm the row cache, slice 4 of 12
         if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/fetch_puzzle.py --warm-rows 3/8
-      - name: Warm the row cache, slice 5 of 8
+        run: python3 tools/fetch_puzzle.py --warm-rows 3/12
+      - name: Warm the row cache, slice 5 of 12
         if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/fetch_puzzle.py --warm-rows 4/8
-      - name: Warm the row cache, slice 6 of 8
+        run: python3 tools/fetch_puzzle.py --warm-rows 4/12
+      - name: Warm the row cache, slice 6 of 12
         if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/fetch_puzzle.py --warm-rows 5/8
-      - name: Warm the row cache, slice 7 of 8
+        run: python3 tools/fetch_puzzle.py --warm-rows 5/12
+      - name: Warm the row cache, slice 7 of 12
         if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/fetch_puzzle.py --warm-rows 6/8
-      - name: Warm the row cache, slice 8 of 8
+        run: python3 tools/fetch_puzzle.py --warm-rows 6/12
+      - name: Warm the row cache, slice 8 of 12
         if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/fetch_puzzle.py --warm-rows 7/8
+        run: python3 tools/fetch_puzzle.py --warm-rows 7/12
+      - name: Warm the row cache, slice 9 of 12
+        if: steps.scope.outputs.fast != 'true'
+        run: python3 tools/fetch_puzzle.py --warm-rows 8/12
+      - name: Warm the row cache, slice 10 of 12
+        if: steps.scope.outputs.fast != 'true'
+        run: python3 tools/fetch_puzzle.py --warm-rows 9/12
+      - name: Warm the row cache, slice 11 of 12
+        if: steps.scope.outputs.fast != 'true'
+        run: python3 tools/fetch_puzzle.py --warm-rows 10/12
+      - name: Warm the row cache, slice 12 of 12
+        if: steps.scope.outputs.fast != 'true'
+        run: python3 tools/fetch_puzzle.py --warm-rows 11/12
       # The reindex is a few dozen seconds of the four cores. It takes rows,
       # shims and the puzzle files, and the cards and the IndexNow manifest,
       # which may still be downloading, are none of its business. So it starts

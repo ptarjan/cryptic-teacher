@@ -3724,36 +3724,13 @@ def _deployed_usable(index):
         print(f"deployed index: {' / '.join(INDEX_SHAPE_FILES)} moved since {commit[:11]}")
         return None
     import row_cache
+    # The repair queue drains every few minutes, so the deploy is nearly always
+    # behind on it. It is no part of the key: a row's deps carry the puzzle's own
+    # queue rows (index_row_deps), and _queue_moved_ids() names the rows to re-make.
     if build["rows"] != row_cache.code_for("fetch_puzzle", "index_row", {"index_row_deps"}):
-        # The repair queue drains every few minutes, so the deploy is nearly
-        # always behind on it. It reaches a row only through that puzzle's own
-        # entries (shape_queue.hidden), so when the queue is the one input that
-        # moved, the deploy stands and _queue_moved_ids() names the rows to
-        # re-make. Any other input, or the code, moving still falls back.
-        old = _queue_at(commit)
-        if old is None or build["rows"] != row_cache.code_for(
-                "fetch_puzzle", "index_row", {"index_row_deps"}, as_bytes={QUEUE_FILE.name: old}):
-            print(f"deployed index: index_row's code or data moved since {commit[:11]}")
-            return None
-    return commit
-
-
-#: The repair queue's one-file form of old, which keyed every index row by its
-#: bytes; now a folder of shards (tools/shape_queue.py) keyed per row
-#: (index_row_deps). Kept for a build stamped before the split.
-QUEUE_FILE = Path(__file__).resolve().parent / "data" / "shape_reannotate.json"
-
-
-def _queue_at(commit):
-    """The repair queue's one-file bytes at `commit`, None when git cannot say
-    or the commit holds the folder instead."""
-    try:
-        rel = QUEUE_FILE.relative_to(puzzle_paths.PUZZLE_DIR.parent).as_posix()
-        out = subprocess.run(["git", "show", f"{commit}:{rel}"], cwd=puzzle_paths.PUZZLE_DIR.parent,
-                             check=True, capture_output=True, timeout=120).stdout
-    except (OSError, ValueError, subprocess.CalledProcessError):
+        print(f"deployed index: index_row's code or data moved since {commit[:11]}")
         return None
-    return out
+    return commit
 
 
 def _queue_by_puzzle(rows):

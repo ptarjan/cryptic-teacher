@@ -198,8 +198,10 @@ check("sidecars in another series' folder", sorted(strays)[:3], [])
 
 # Every tools/data path the cached functions reach must be in their keys:
 # blog facts and ninas (folders) through deps(); every file (books, lexicon,
-# wordnet...) is hashed into the key by row_cache.data_files() itself.
-KEYED = {("puzzle_tags", "NINAS")}
+# wordnet...) is hashed into the key by row_cache.data_files() itself. The repair
+# queue is a folder of shards read through shape_queue.hidden: the row's deps
+# carry the puzzle's own rows (shape_queue.listed_ids).
+KEYED = {("puzzle_tags", "NINAS"), ("shape_queue", "PATH"), ("shape_queue", "DATA"), ("shape_queue", "FOLDER")}
 for module, roots in [("fetch_puzzle", {"index_row", "index_row_deps"}),
                       ("difficulty", {"history_row", "history_row_deps"}),
                       ("difficulty", {"clue_row", "clue_row_deps", "_load_clue_inputs"}),

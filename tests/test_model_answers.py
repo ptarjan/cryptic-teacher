@@ -16,7 +16,10 @@ from groups import entry_id
 import shape_queue, shutil, tempfile
 from pathlib import Path
 _shape_tmp = tempfile.mkdtemp()
-shutil.copy(shape_queue.PATH, _shape_tmp)
+if shape_queue.PATH.is_dir():   # a folder of shards (tools/shape_queue.py)
+    shutil.copytree(shape_queue.PATH, Path(_shape_tmp) / shape_queue.PATH.name)
+else:
+    shutil.copy(shape_queue.PATH, _shape_tmp)
 shape_queue.PATH = Path(_shape_tmp) / shape_queue.PATH.name
 
 fails = 0
