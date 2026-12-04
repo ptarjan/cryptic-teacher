@@ -54,6 +54,10 @@ jobs:
       - run: |
           bash tools/cache_tar.sh unpack .page-cache.tar
           python3 tools/build_seo_pages.py --reuse-first
+      # Every page is rendered here (no --render-limit), so the pages a push carried
+      # from the deploy are checked once, by one shard.
+      - if: ${{ matrix.shard == 0 }}
+        run: node tests/test_og_tags.js
       - &push-passes
         uses: actions/cache/restore@v5
         with:

@@ -67,6 +67,10 @@ if (SLICE.i === 0) {
     && fams.filter((f) => f.picker).every((f) => fams.some((g) => g.name === f.picker && !g.picker)),
     "every clue family in clue_types.json declares its corpus count: " + JSON.stringify(fams.map((f) => [f.name, f.n])));
 
+  // Every puzzle file read: minutes, on slice 0 alone, which held the push's
+  // job past its limit (run 47343227569). The shares move with the corpus, not
+  // with a push, so the nightly (CT_FULL) reads it and a push does not.
+  if (FULL) {
   const seen = {};
   // A puzzle that is not a cryptic (index style "straight") is left out, as
   // tools/clue_types.py --recount leaves it out: its definitions are not a cryptic's.
@@ -92,6 +96,7 @@ if (SLICE.i === 0) {
       `clue_types.json says ${f.label} is ${(got * 100).toFixed(1)}% of family hits; the corpus `
       + `now says ${(want * 100).toFixed(1)}% (${seen[f.name] || 0}) — run python3 tools/clue_types.py --recount, then python3 tools/fetch_puzzle.py --reindex`);
   });
+  }
 }
 
 // --- every series in the index must have a badge in app.js ---

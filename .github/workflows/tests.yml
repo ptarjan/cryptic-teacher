@@ -136,7 +136,7 @@ jobs:
   smoke:
     name: smoke test and pages
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20   # a cold index (6 min) + bounded pages (2) + the smoke deadline (7) + setup
     defaults:
       run:
         shell: bash .github/offline.sh {0}
@@ -160,10 +160,6 @@ jobs:
           path: .page-cache.tar
           key: seo-pages-${{ github.sha }}
           restore-keys: seo-pages-
-      - name: Build the pages
-        run: |
-          bash tools/cache_tar.sh unpack .page-cache.tar
-          python3 tools/build_seo_pages.py --reuse-first
       # The passes of earlier pushes and of the nightly: read together, and only this
       # job's own kind is written, so neither overwrites the other's.
       - uses: actions/cache/restore@v5
@@ -176,15 +172,25 @@ jobs:
           path: ~/smoke-night.json
           key: smoke-night-${{ github.sha }}
           restore-keys: smoke-night-
+      # Bounded: a code change re-renders the puzzles the smoke test is about to
+      # sweep, new ones and the newest 4000; every other page stays as the deploy
+      # wrote it and the nightly renders it (the og test skips those).
+      - name: Build the pages
+        run: |
+          bash tools/cache_tar.sh unpack .page-cache.tar
+          node tools/smoke_run.js plan --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 2 --owed 30 > "$RUNNER_TEMP/first-ids"
+          python3 tools/build_seo_pages.py --reuse-first --render-limit 4000 --first-ids "$RUNNER_TEMP/first-ids"
+      # --deadline: the report and the cache save after it always run, so what the
+      # slices that finished passed is kept even when one is cut off.
       - name: Run the smoke test and the social-card test
         run: |
           fails=()
           before=$(git status --porcelain)   # the index build restamped index.html
           node tests/test_og_tags.js > "$RUNNER_TEMP/og.log" 2>&1 & og=$!
-          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 3 --owed 100
+          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 2 --owed 30 --deadline 420
           wait "$og" || fails+=("tests/test_og_tags.js")
           cat "$RUNNER_TEMP/og.log"
-          node tools/smoke_run.js report "$RUNNER_TEMP/smoke" --slices 3 \
+          node tools/smoke_run.js report "$RUNNER_TEMP/smoke" --slices 2 \
             --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --save "$HOME/smoke-push.json" || fails+=("tools/smoke_test.js")
           if [ "$(git status --porcelain)" != "$before" ]; then git status --short | head -20; fails+=("a test left the working tree dirty"); fi
           if [ "${#fails[@]}" -gt 0 ]; then

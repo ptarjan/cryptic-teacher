@@ -56,11 +56,19 @@ const spec = path.join(ROOT, "og/page/cards.json");
 if (fs.existsSync(spec)) cards = JSON.parse(fs.readFileSync(spec, "utf8"));
 else fails.push("og/page/cards.json is missing: build_seo_pages.py writes it");
 
+// A bounded build (build_seo_pages.py --render-limit, the push's) leaves the pages
+// it did not re-render as the last build wrote them, and lists their ids here:
+// they are checked against the rules of the code that wrote them, which is the
+// nightly's job, where every page is rendered (nightly-smoke.yml).
+const carriedFile = path.join(ROOT, ".pages-carried.txt");
+const carried = new Set(fs.existsSync(carriedFile) ? fs.readFileSync(carriedFile, "utf8").split("\n").filter(Boolean) : []);
 const files = [path.join(ROOT, "index.html"), ...["puzzles", "learn", "abbreviations", "indicators", "difficulty"]
   .flatMap((d) => pages(path.join(ROOT, d)))];
 let checked = 0;
 for (const file of files) {
   const rel = path.relative(ROOT, file);
+  const own_id = /^puzzles\/([^/]+)\/index\.html$/.exec(rel);
+  if (own_id && carried.has(own_id[1])) continue;
   const h = head(file);
   const canonical = (h.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
   const own = BASE + (path.dirname(rel) === "." ? "" : path.dirname(rel) + "/");
@@ -105,4 +113,4 @@ if (fails.length) {
   for (const f of fails.slice(0, 40)) console.log("  " + f);
   process.exit(1);
 }
-console.log(`social cards: ${checked} pages ok`);
+console.log(`social cards: ${checked} pages ok` + (carried.size ? ` (${carried.size} carried from the last build, checked by the nightly)` : ""));

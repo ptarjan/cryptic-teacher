@@ -12,14 +12,41 @@
 const fs = require("fs");
 const path = require("path");
 const { spawn } = require("child_process");
-const { readCaches } = require("./ci_cache.js");
+const { codeKey, inSlice, owed, readCaches, shimHash } = require("./ci_cache.js");
 
 const EXAMPLES = 5;
 
+/* The ids `run` with these options takes from the cache's owed list, slice by
+   slice, as tools/smoke/corpus.js takes them (the same owed(), the same cap):
+   what tools/build_seo_pages.py --first-ids renders whatever its limit, so a new
+   or edited puzzle is swept on a page made by this push's code. */
+function plan(opt) {
+  const procs = +opt.procs || 4;
+  const [shard, shards] = (opt.shard || "0/1").split("/").map(Number);
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "puzzles", "index.json"), "utf8"));
+  const all = (manifest.puzzles || []).concat(manifest.unlisted || []).filter((p) => p.file).map((p) => [p.id, shimHash(p.file)]);
+  const cache = readCaches((opt.cache || "").split(","));
+  const code = codeKey();
+  const ids = [];
+  for (let k = 0; k < procs; k++) {
+    const mine = all.filter(([id]) => inSlice(id, shard * procs + k, shards * procs));
+    ids.push(...owed(cache, mine, code).slice(0, +opt.owed || 25).map(([id]) => id));
+  }
+  return ids;
+}
+
+/* `run` stops its slices after `opt.deadline` seconds (none: when they end), so
+   that the report after it always runs and the cache is always saved. A slice
+   cut off leaves no results, which the report counts as a failure. */
 function run(dir, opt) {
   fs.mkdirSync(dir, { recursive: true });
   const procs = +opt.procs || 4;
   const [shard, shards] = (opt.shard || "0/1").split("/").map(Number);
+  const children = [];
+  const timer = +opt.deadline > 0 ? setTimeout(() => {
+    console.log(`(smoke: ${opt.deadline} s is up, stopping the slices still running)`);
+    for (const c of children) c.kill("SIGKILL");
+  }, +opt.deadline * 1000) : null;
   return Promise.all(Array.from({ length: procs }, (_, k) => new Promise((done) => {
     const i = shard * procs + k;
     const log = path.join(dir, `slice-${i}.log`);
@@ -30,6 +57,7 @@ function run(dir, opt) {
       env: { ...process.env, CI: "1", CI_SLICE: `${i}/${shards * procs}`, CT_CACHE: opt.cache || "",
         CT_OWED: opt.owed || "25", CT_RESULTS_OUT: out },
     });
+    children.push(child);
     child.on("close", (code, signal) => {
       const text = fs.readFileSync(log, "utf8");
       console.log(`::group::smoke slice ${i} (exit ${signal || code})\n${text}\n::endgroup::`);
@@ -40,7 +68,7 @@ function run(dir, opt) {
       }
       done();
     });
-  })));
+  }))).then(() => clearTimeout(timer));
 }
 
 /* [site, failures, puzzles, message] for each failing assertion, most failures first. */
@@ -91,13 +119,14 @@ function report(dir, opt) {
   return lines.length ? 1 : 0;
 }
 
-module.exports = { grouped, merge, lostShapes, report };
+module.exports = { grouped, merge, lostShapes, plan, report };
 
 if (require.main === module) {
   const [what, dir, ...rest] = process.argv.slice(2);
   const opt = {};
   for (let i = 0; i < rest.length; i += 2) opt[rest[i].replace(/^--/, "")] = rest[i + 1];
-  if (what === "run" && dir) run(dir, opt);
+  if (what === "plan") { console.log(plan(opt).join("\n")); process.exit(0); }
+  else if (what === "run" && dir) run(dir, opt);
   else if (what === "report" && dir && opt.save && opt.slices) process.exit(report(dir, opt));
   else { console.error("usage: node tools/smoke_run.js run DIR --cache A,B [...] | report DIR --slices N --cache A,B --save OUT"); process.exit(2); }
 }

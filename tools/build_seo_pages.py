@@ -3114,6 +3114,55 @@ def reuse_first(n):
     return got, missed
 
 
+def disk_digest(i):
+    """The hash of puzzle page i's file on disk, None when there is none: what
+    a stored entry's digest says the page it describes is."""
+    return page_cache.file_hash(puzzle_paths.PUZZLE_DIR / _PAGES[0][i][1]["id"] / "index.html")
+
+
+def budget_split(missed, ids, adoptable, first, limit):
+    """(render, carry): which of the pages `missed` (indexes of the solved list,
+    newest first) a bounded build renders, and which it carries as they are.
+
+    A page with no stored page on disk to carry (`adoptable`: {index: stored
+    key}) is rendered whatever the limit: it is new, or the store is cold. A
+    page whose id is in `first` (the puzzles the smoke test owes a first check)
+    is rendered too, so an edited puzzle is never carried. Of the rest the
+    newest are rendered until `limit` pages are, and the others carried: the
+    nightly renders them all (nightly-smoke.yml)."""
+    render = [i for i in missed if i not in adoptable or ids[i] in first]
+    chosen = set(render)
+    for i in missed:
+        if len(chosen) >= limit:
+            break
+        chosen.add(i)
+    return sorted(chosen), [i for i in missed if i not in chosen]
+
+
+#: The ids of the puzzle pages a bounded build carried from last build's
+#: render, one a line, for tests/test_og_tags.js: those pages were made by older
+#: code, so a rule that moved with the code is checked on them by the nightly.
+CARRIED_FILE = ROOT / ".pages-carried.txt"
+
+
+def carry_stale(missed, limit, first):
+    """(results, still_missed): a bounded build's carried pages, as the stored
+    entry that wrote each file on disk describes it, and the indexes to render.
+    Writes CARRIED_FILE."""
+    solved, _, _, _, _, stored = _PAGES
+    by_digest = {entry[1]: key for key, entry in stored.items()}
+    adoptable = {}
+    for i, digest in zip(missed, parallel.pmap(disk_digest, missed, chunksize=256)):
+        if digest in by_digest:
+            adoptable[i] = by_digest[digest]
+    ids = [stub["id"] for _, stub in solved]
+    render, carry = budget_split(missed, ids, adoptable, first, limit)
+    CARRIED_FILE.write_text("".join(f"{ids[i]}\n" for i in carry), encoding="utf-8")
+    print(f"page cache: carrying {len(carry)} of {len(missed)} page(s) the code moved "
+          f"(limit {limit}); the nightly renders them", file=sys.stderr)
+    return {i: reused_from_store(i, adoptable[i]) for i in carry}, render
+
+
 def puzzle_page_job(i):
     """Render, check and write puzzle page i of the solved list, in a worker,
     or reuse last build's (tools/page_cache.py).
@@ -3217,7 +3266,7 @@ def read_shards(n, solved):
     return got
 
 
-def outputs(check=False, shard=None, shards=None, first=False):
+def outputs(check=False, shard=None, shards=None, first=False, limit=None, first_ids=frozenset()):
     """Every generated file as (path, stale): the puzzle pages first, written
     across the cores by puzzle_page_job(), then the rest, one at a time.
 
@@ -3228,7 +3277,11 @@ def outputs(check=False, shard=None, shards=None, first=False):
     first=True (`--reuse-first`) checks the pages the store can reuse in this
     process and sends only the rest to the workers (reuse_first); it is the
     deploy's fast path for a push that only added puzzles, in place of the
-    shards.
+    shards. `limit` (`--render-limit N`, with first) bounds the render: of the
+    pages whose key moved, those whose id is in `first_ids` and those with no
+    stored page on disk are rendered, then the newest up to N pages, and the
+    rest stay as the last build wrote them (carry_stale), their facts read from
+    the stored entry. That build's store is then not saved.
 
     Pages are written as they are made and only their paths kept, because the
     site does not fit in memory: tens of thousands of puzzle pages.
@@ -3288,6 +3341,11 @@ def outputs(check=False, shard=None, shards=None, first=False):
     elif first:
         got, missed = reuse_first(len(solved))
         took("the reuse check", started)
+        CARRIED_FILE.unlink(missing_ok=True)
+        if limit is not None and not check and fp:
+            carried, missed = carry_stale(missed, limit, first_ids)
+            got.update(carried)
+            took(f"carrying {len(carried)} page(s)", started)
         got.update(zip(missed, parallel.pmap(puzzle_page_job, missed)))
         took(f"the render of {len(missed)} page(s)", started)
         results = [got[j] for j in range(len(solved))]
@@ -3319,7 +3377,8 @@ def outputs(check=False, shard=None, shards=None, first=False):
                 # In Save the puzzle pages' cache key, where the next build's
                 # tools/cache_warmth.py reads it back.
                 out.write(f"fingerprint={fp}\n")
-        if not check and not page_cache.may_skip_save(len(solved) - reused, fp):
+        # A bounded build's entries are not all this fingerprint's: not saved.
+        if not check and limit is None and not page_cache.may_skip_save(len(solved) - reused, fp):
             page_cache.save(keep)
             took("the page store's save", started)
     took("the puzzle pages", started)
@@ -3506,6 +3565,14 @@ def orphans(files):
     return sorted(dead), sorted(unexpected)
 
 
+def option(argv, name):
+    """The word after `name` in argv, or None."""
+    try:
+        return argv[argv.index(name) + 1] if name in argv else None
+    except IndexError:
+        raise SystemExit(f"{name} takes a value")
+
+
 def shard_arg(argv):
     """(i, n) from `--shard i/n`, or None."""
     if "--shard" not in argv:
@@ -3537,7 +3604,12 @@ def main():
     # Each file is compared, written and dropped as it is made; only the paths
     # are kept, for orphans().
     files, stale = set(), []
-    for p, changed in outputs(check, shards=shards, first="--reuse-first" in sys.argv):
+    limit, first_ids = option(sys.argv, "--render-limit"), option(sys.argv, "--first-ids")
+    if limit is not None and not (limit.isdigit() and "--reuse-first" in sys.argv):
+        raise SystemExit("--render-limit takes a page count, and goes with --reuse-first")
+    ids = set(Path(first_ids).read_text(encoding="utf-8").split()) if first_ids else frozenset()
+    for p, changed in outputs(check, shards=shards, first="--reuse-first" in sys.argv,
+                              limit=None if limit is None else int(limit), first_ids=ids):
         files.add(p)
         if changed:
             stale.append(p)
