@@ -1803,46 +1803,57 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "new",
        "at": 56,
-       "note": "new means the remaining letters are given a fresh arrangement"
+       "note": "something new is freshly arranged, so letters go into a different order"
       }
      ],
      "parts": [
       {
-       "words": "takeout",
-       "at": 60
-      },
-      {
-       "op": "charade",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "having neither",
+         "at": 21,
+         "note": "having neither means being without two things, so letters are removed"
+        },
+        {
+         "text": "nor",
+         "at": 41,
+         "note": "nor adds a second thing to be without, so another letter is removed"
+        }
+       ],
        "parts": [
         {
-         "words": "time",
-         "at": 36,
+         "words": "takeout",
+         "at": 60,
+         "note": "taken as written"
+        },
+        {
          "gives": "T"
         },
         {
          "words": "energy",
          "at": 45,
          "gives": "E",
-         "note": "E is short for energy in physics"
+         "note": "E is the abbreviation for energy in physics"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Young Japanese nerds skip both their rest and their energy for a fresh takeaway.",
-     "walkthrough": "Take T and E from TAKEOUT and rearrange A, K, O, U, T.",
-     "definitionFit": "In Japan the word names obsessive young fans of anime, manga or computers, the local geeks."
+     "surface": "Tired, busy computer fans in Tokyo cannot face trying a different takeaway.",
+     "walkthrough": "'Having neither' and 'nor' remove one T and the E from TAKEOUT, and 'new' rearranges the five letters left.",
+     "definitionFit": "The Japanese word describes people obsessed with computers, anime or manga."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "takeout"
+     "misdirectedWord": "new"
     }
    }
   },

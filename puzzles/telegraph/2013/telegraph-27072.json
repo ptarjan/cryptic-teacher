@@ -473,33 +473,45 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "as protection for",
+       "at": 24,
+       "note": "to protect something is to surround it, so pieces go on either side of another"
+      }
+     ],
      "parts": [
       {
-       "words": "Central heating",
-       "at": 0,
-       "gives": "CH",
-       "note": "CH is the usual estate-agent abbreviation for central heating"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Central heating",
+         "at": 0,
+         "gives": "CH",
+         "note": "CH is the abbreviation for central heating in property adverts"
+        },
+        {
+         "words": "allowed",
+         "at": 16,
+         "gives": "LET",
+         "note": "let means permitted"
+        }
+       ]
       },
       {
        "words": "a",
-       "at": 42,
-       "gives": "A"
-      },
-      {
-       "words": "allowed",
-       "at": 16,
-       "gives": "LET",
-       "note": "to let is to allow"
+       "at": 42
       }
      ]
     },
     "explanation": {
-     "surface": "An estate-agent listing: central heating permitted to protect the property.",
-     "definitionFit": "A chalet is a type of house, typically a wooden Alpine one."
+     "surface": "A home is permitted radiators to keep it from harm.",
+     "walkthrough": "'As protection for' puts CH and LET on either side of A.",
+     "definitionFit": "It is a wooden Alpine home with a sloping roof."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "protection"
     }
