@@ -594,7 +594,7 @@ and enumeration pointers, run-together words ("fora"), the conjunctions the voca
 annotations filed for another clue's text (`wordplaySwap` puzzles), and the link runs a letters-only leaf stands for. Real-fault share of the hits left,
 read by hand (clue, definition and tree): Times 1960+ 57 of 60 (95%), Times 1930-1959 about 39 of 45 (87%), Telegraph 54 of 55 (98%), Azed about 41 of 50
 (82%), Genius, Cyclops, Mephisto, Listener and book puzzles about 38 of 45 (85%), the other newspapers about 41 of 45 (90%): every band is above 50%,
-so the rule applies to all of them and the `times-link-vocabulary` band is gone. 6,447 stored clues in 5,811 puzzles are queued for redo
+so the rule applies to all of them and the `times-link-vocabulary` band is gone. On 12-03, 6,447 stored clues in 5,811 puzzles were queued for redo
 (`shape_reannotate.json`, reason `linkVocab`), allowances seeded at the survey's count. The mechanical fixer is `r_link_indicator` (`repairs.RULES["linkVocab"]`,
 run on every fresh annotation by `apply_annotations.landed`, so by annotate_check): a link-slot word that touches an op's indicator and makes with it a phrase the
 corpus files under that op's type (20+ uses, 80%) joins the indicator. It changes 0 of 2,246 stored hits: the other faults (an unfiled content word, a definition cut short)

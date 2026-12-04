@@ -213,8 +213,12 @@ check("alteration message spelt by moved letters", False,
       hm.message_problems(puzzle(moved, [{**amsg[0], "text": "SES"}])))
 check("alteration message with the wrong letters", True,
       hm.message_problems(puzzle(moved, [{**amsg[0], "text": "SEA"}])))
-check("alteration message needs unordered", True,
+check("alteration message may read in clue order", False,
       hm.message_problems(puzzle(moved, [{**amsg[0], "text": "SES", "order": "clues"}])))
+check("alteration message in clue order must match in order", True,
+      hm.message_problems(puzzle(moved, [{**amsg[0], "text": "SSE", "order": "clues"}])))
+check("alteration message needs an order of clues or unordered", True,
+      hm.message_problems(puzzle(moved, [{**amsg[0], "text": "SES", "order": "alphabetical"}])))
 check("alteration kind passes the schema", False,
       [m for m in puzzle_schema.validate(puzzle_schema.order(puzzle(moved, [{**amsg[0], "text": "SES"}]))) if "messages" in str(m)])
 

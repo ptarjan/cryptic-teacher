@@ -38,11 +38,16 @@ class Plan(unittest.TestCase):
         over, _, _ = D.plan(surveyed, allowed)
         self.assertEqual(over, {"wordplay.singleLeaf": {"times-1": ["1a"]}})
 
-    def test_a_promoted_rule_is_queued_and_seeded_at_its_count_outside_azed_genius(self):
-        surveyed = {"times-1": info(year=1960, bareInitial=["1a", "2a"]), "azed-1": info(bareInitial=["1a"])}
-        over, seed, _ = D.plan(surveyed, {}, promote=["bareInitial"])
-        self.assertEqual(over, {"wordplay.bareInitial": {"times-1": ["1a", "2a"]}})
-        self.assertEqual(seed, {"wordplay.bareInitial": {"times-1": 2}})
+    def test_a_promoted_rule_is_queued_and_seeded_at_its_count_unless_the_profile_exempts_the_puzzle(self):
+        # bareInitial is no longer in the azed-genius-shape band (12-03 re-measure), so azed-1 is queued too;
+        # a rule the band still exempts (anagramOfContainer) is left out for it.
+        surveyed = {"times-1": info(year=1960, bareInitial=["1a", "2a"], anagramOfContainer=["3a"]),
+                    "azed-1": info(bareInitial=["1a"], anagramOfContainer=["3a"])}
+        over, seed, _ = D.plan(surveyed, {}, promote=["bareInitial", "anagramOfContainer"])
+        self.assertEqual(over, {"wordplay.bareInitial": {"times-1": ["1a", "2a"], "azed-1": ["1a"]},
+                                "wordplay.anagramOfContainer": {"times-1": ["3a"]}})
+        self.assertEqual(seed, {"wordplay.bareInitial": {"times-1": 2, "azed-1": 1},
+                                "wordplay.anagramOfContainer": {"times-1": 1}})
 
     def test_a_warn_only_rule_is_left_alone(self):
         surveyed = {"times-1": info(indFolded=["1a"])}
