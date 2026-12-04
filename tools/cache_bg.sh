@@ -53,12 +53,24 @@ run() {  # run restore|save NAME: the foreground body of a background job
   : > "$out"
   : > "$out.state"
   echo "cache_bg: $mode $CB_KEY with node $("$node" --version)"
+  # A restore's archive (cache.tzst, ~3.4GB across the first four restores) goes
+  # to RAM, not the disk: the runner's disk is the limit of the restore phase
+  # (~140MB/s read, and the extraction of ~200k small files writes beside it),
+  # and the action deletes the archive once it has unpacked it. Only when
+  # /dev/shm has room for it; else the runner's own temp folder, as before.
+  local scratch=""
+  if [ "$mode" = restore ] && [ -d /dev/shm ] && [ -w /dev/shm ] \
+     && [ "$(df -m --output=avail /dev/shm | tail -n 1 | tr -d ' ')" -gt "${CB_SHM_MIN_MB:-4000}" ]; then
+    scratch="/dev/shm/cache-$name.$$"
+    mkdir -p "$scratch"
+  fi
   local t0=$SECONDS
-  env "INPUT_PATH=${CB_PATH:?}" "INPUT_KEY=${CB_KEY:?}" "INPUT_RESTORE-KEYS=${CB_RESTORE_KEYS:-}" \
+  env ${scratch:+"RUNNER_TEMP=$scratch"} "INPUT_PATH=${CB_PATH:?}" "INPUT_KEY=${CB_KEY:?}" "INPUT_RESTORE-KEYS=${CB_RESTORE_KEYS:-}" \
     INPUT_ENABLECROSSOSARCHIVE=false "INPUT_FAIL-ON-CACHE-MISS=false" "INPUT_LOOKUP-ONLY=false" \
     "GITHUB_OUTPUT=$out" "GITHUB_STATE=$out.state" \
-    "$node" "$entry"
+    "$node" "$entry" || { [ -z "$scratch" ] || rm -rf "$scratch"; return 1; }
   local t1=$SECONDS
+  [ -z "$scratch" ] || rm -rf "$scratch"
   if [ "$mode" = restore ] && [ -n "${CB_UNPACK:-}" ]; then
     bash "$here/cache_tar.sh" unpack "$CB_PATH"
   fi

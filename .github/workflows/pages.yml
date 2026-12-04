@@ -144,9 +144,6 @@ jobs:
       - name: Expose the cache credentials
         uses: ./.github/actions/cache-env
       # No Set up Node: nothing this job runs calls node.
-      # Pillow is for tools/og_palette.py, which make_og.sh runs on every card.
-      - name: Install Pillow
-        run: pip install pillow
       # tools/row_cache.py's store: each puzzle's index row, difficulty inputs and
       # card facts, keyed on its file's git blob and the code that made them, so
       # the reindex re-reads only the puzzles a push changed. Per-commit key so
@@ -169,6 +166,23 @@ jobs:
           CB_RESTORE_KEYS: clue-index-
           CB_PATH: ~/.cache/cryptic-teacher/clue-keys-*.sqlite*
         run: bash tools/cache_bg.sh bg restore clue
+      # Last run's puzzles/<id>.js shims. A stored index row is reused only when
+      # the shim on disk is the one it wrote (fetch_puzzle.index_row_deps hashes
+      # it, by stat off tools/shim_record.py's record, which travels in the same
+      # tar); a fresh checkout has none, so every row would be made again. One
+      # tar, not a glob over puzzles/ (see tools/cache_tar.sh). Started with the
+      # first: it is the longest restore, and the reindex waits for it.
+      - name: Restore the puzzle shims
+        env:
+          CB_KEY: puzzle-shims-${{ github.sha }}
+          CB_RESTORE_KEYS: puzzle-shims-
+          CB_PATH: .shim-cache.tar
+          CB_UNPACK: "1"
+        run: bash tools/cache_bg.sh bg restore shims
+      # Pillow is for tools/og_palette.py, which make_og.sh runs on every card.
+      # After the restores have started: they are the job's longest wait.
+      - name: Install Pillow
+        run: pip install pillow
       # The puzzle pages' key names this checkout's page fingerprint, computed here
       # so the restore and the save share one key.
       - name: Name the puzzle pages' key
@@ -186,19 +200,6 @@ jobs:
           CB_PATH: .page-cache.tar
           CB_UNPACK: "1"
         run: bash tools/cache_bg.sh bg restore pages
-      # Last run's puzzles/<id>.js shims. A stored index row is reused only when
-      # the shim on disk is the one it wrote (fetch_puzzle.index_row_deps hashes
-      # it, by stat off tools/shim_record.py's record, which travels in the same
-      # tar); a fresh checkout has none, so every row would be made again. One
-      # tar, not a glob over puzzles/ (see tools/cache_tar.sh). Started first: it
-      # is the longest restore, and the reindex waits for it.
-      - name: Restore the puzzle shims
-        env:
-          CB_KEY: puzzle-shims-${{ github.sha }}
-          CB_RESTORE_KEYS: puzzle-shims-
-          CB_PATH: .shim-cache.tar
-          CB_UNPACK: "1"
-        run: bash tools/cache_bg.sh bg restore shims
       # The clue index is what the authored puzzle's write reads.
       - name: Wait for the row, clue and page caches
         id: restored
@@ -262,6 +263,21 @@ jobs:
       # would.
       - name: Start the reindex
         run: bash tools/bg_job.sh start reindex python3 tools/fetch_puzzle.py --reindex
+      # The git store is final once the checkout is (nothing after it adds an
+      # object), so it is saved here, beside the reindex and the cards' restore,
+      # not as a step of its own after the deploy, where it held the job ~10s
+      # (run 47420394732). Paths and key as in the restore: the cache's
+      # version is a hash of its paths. A build that stops before this step
+      # still saves it, in Save the git store below.
+      - name: Start the git store's save
+        id: gitsave
+        env:
+          CB_KEY: git-store-${{ github.sha }}
+          CB_PATH: |
+            .git/objects
+            .git/shallow
+            .git/refs/ct
+        run: bash tools/cache_bg.sh bg save gitstore
       # Restored since the shims arrived, beside the reindex.
       - name: Wait for the social cards and the IndexNow manifest
         run: bash tools/cache_bg.sh wait restore cards indexnow
@@ -325,6 +341,17 @@ jobs:
         run: |
           free -m | sed -n 2p
           df -h /dev/shm | tail -n 1
+          # tar reads the ~250k files one after another, and run 47420394732
+          # took 42s for 5.8GB (~140MB/s): the disk's read latency, not tar's
+          # CPU. Three readers start a quarter, a half and three quarters of the
+          # way down the list and only fill the page cache, so by the time tar
+          # gets there its reads are memory copies. They write nothing and the
+          # archive's bytes are tar's alone.
+          n=$(wc -l < "$RUNNER_TEMP/site.list")
+          for q in 1 2 3; do
+            ( tail -n +$(( n * q / 4 + 1 )) "$RUNNER_TEMP/site.list" | head -n $(( n / 4 )) \
+              | tr '\n' '\0' | xargs -0 -n 256 cat > /dev/null 2>&1 || true ) &
+          done
           tar_path=/dev/shm/artifact.tar
           if ! tar --dereference --no-recursion -cf "$tar_path" -T "$RUNNER_TEMP/site.list"; then
             echo "the site does not fit in /dev/shm; archiving it to the disk"
@@ -332,6 +359,7 @@ jobs:
             tar_path="$RUNNER_TEMP/artifact.tar"
             tar --dereference --no-recursion -cf "$tar_path" -T "$RUNNER_TEMP/site.list"
           fi
+          wait
           echo "artifact.tar: $(( $(stat -c %s "$tar_path") / 1000000 ))MB in $tar_path"
           echo "tar=$tar_path" >> "$GITHUB_OUTPUT"
       - name: Upload the site
@@ -531,12 +559,12 @@ jobs:
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
         run: python3 tools/dispatch_pages.py "$REPO" "$RUN_ID" --after-build
-      # The git store is the one cache that stays a step. Saved even when an
-      # earlier step failed: it is the checkout's, and good once the checkout
-      # succeeded. (Gated on the deploy it was never saved while the build was
-      # failing.)
+      # Saved even when an earlier step failed: it is the checkout's, and good
+      # once the checkout succeeded. (Gated on the deploy it was never saved
+      # while the build was failing.) Start the git store's save does it in the
+      # background; this is for a build that stopped before that step.
       - name: Save the git store
-        if: ${{ (!cancelled() && steps.checkout.outcome == 'success') }}
+        if: ${{ (!cancelled() && steps.checkout.outcome == 'success' && steps.gitsave.outcome != 'success') }}
         uses: actions/cache/save@v5
         with:
           path: |
