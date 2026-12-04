@@ -12,7 +12,7 @@ Due: a row read before the cutoff whose verdicts name one of the puzzles below."
 from fix_reasons import Reason
 
 TEXT = "filed clue that took print beside it (an ad, a graphic's letter, words after its count), re-read with that print left out"
-REREAD = "2026-12-04T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-04T15:45:00+00:00"  # past the push, so old-code reads stay due
 PUZZLES = frozenset(("times-21877", "times-23264", "times-23318", "independent-5647", "independent-5676", "independent-7323",
                      "ftcryptic-10902", "independent-7497", "telegraph-20503"))
 
