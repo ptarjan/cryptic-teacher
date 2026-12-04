@@ -769,8 +769,15 @@ jobs:
     permissions:
       contents: write  # pushes the allowance raises
     steps:
+      # Only the code: --publish reads the drift files and builds its commit from
+      # origin/master with git plumbing (publish() fetches blob:none itself), so
+      # the puzzle files are never opened. The full checkout took 2 of its 2.3 minutes.
       - name: Check out
         uses: actions/checkout@v5
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            tools
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
