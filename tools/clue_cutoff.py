@@ -20,7 +20,9 @@ counts. The signals:
                scraps like "tr", "ta", "mai"
   repeated     two lights hold the same clue words (fetch_puzzle.duplicated_clues):
                the source served one light's clue on another (sundaytel-2540's
-               25-across); "See N" pointers never count
+               25-across); "See N" pointers never count, nor does a puzzle
+               from the publisher's own feed, an answer held by every light
+               of the repeat, or "Unclued" (repeated_lights)
   blog         the puzzle's .blog file quotes a clue fragment ("clueFragment")
                with a word the held clue does not contain: the blog saw words
                the file lost (toughie-144's "cad")
@@ -129,6 +131,34 @@ def blog_fragments(puzzle):
     return out
 
 
+#: A word a light's clue is when the puzzle prints none ("Unclued", genius's).
+UNCLUED_TEXT = re.compile(r"[\W_]*unclued[\W_]*", re.IGNORECASE)
+
+
+def repeated_lights(puzzle):
+    """[[entry id, ...]] of lights that hold the same clue words where that
+    means a source lost one light's clue. Not: a puzzle the publisher's own feed
+    serves as text (provenance: each light's clue is the setter's, as
+    puzzle_integrity.check_duplicated_clues says: genius-151's paired
+    clues, "Trim dealer?" twice in cryptic-29142), lights that all
+    hold one answer (toughie-233's two parts of DEJAVU read under one clue),
+    and "Unclued" / "[See instructions]" stubs."""
+    import fetch_puzzle
+    from groups import entry_id
+    if (puzzle.get("source") or {}).get("retrievedFrom") == "publisher":
+        return []
+    entries = [e for e in puzzle.get("entries", ())
+               if not UNCLUED_TEXT.fullmatch(((e.get("clue") or {}).get("text") or "").strip())]
+    by_id = {entry_id(e): e for e in entries}
+    out = []
+    for ids in fetch_puzzle.duplicated_clues(entries):
+        sols = {(by_id[i].get("solution") or "") for i in ids}
+        if len(sols) == 1 and "" not in sols:
+            continue
+        out.append(ids)
+    return out
+
+
 def raw_suspects(puzzle):
     """{entry id: why} for the lights of `puzzle` whose clue looks cut short,
     exempt lights included: suspects() drops those after, so a change to the
@@ -148,8 +178,7 @@ def raw_suspects(puzzle):
                 why = f"the blog quotes {miss[:3]} which the held clue lacks"
         if why:
             out[eid] = why
-    import fetch_puzzle
-    for ids in fetch_puzzle.duplicated_clues(puzzle.get("entries", ())):
+    for ids in repeated_lights(puzzle):
         for eid in ids:
             out.setdefault(eid, f"its clue repeats {', '.join(i for i in ids if i != eid)}'s")
     return out
