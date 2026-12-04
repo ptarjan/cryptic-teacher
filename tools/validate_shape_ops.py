@@ -379,6 +379,25 @@ def _indicator_inside_run(picks):
     return not words or not inds or all(min(words) <= a <= max(words) for a in inds)
 
 
+def _shared_piece_containers(tree):
+    """ids of the bare one of two containers in one charade that share their inserted piece while one
+    indicator signs both (W(IS)H + L(IS)T, "Married couple and lieutenant cuddling is": WISHLIST;
+    TOA(S)T + MA(S)TER from "two sons"; WA(ALL) twice, WALLAWALLA). The one phrase holds the piece twice,
+    so it names both holdings. Only two sibling containers, exactly one carrying an indicator, and the
+    same inner letters in both: two unrelated insertions each want a word."""
+    out = set()
+    for parent in _walk(tree):
+        cs = [p for p in parent.get("parts") or [] if isinstance(p, dict) and p.get("op") == "container"
+              and not p.get("unchecked") and len(p.get("parts") or []) == 2]
+        if len(cs) != 2 or sum(1 for c in cs if c.get("indicators")) != 1:
+            continue
+        inner = [c["parts"][1] for c in cs]
+        if all(isinstance(q, dict) and "op" not in q and wordplay.leaf_letters(q) for q in inner) \
+                and wordplay.leaf_letters(inner[0]) == wordplay.leaf_letters(inner[1]):
+            out.update(id(c) for c in cs if not c.get("indicators"))
+    return out
+
+
 def _picks_with_indicator(tree):
     """ids of bare picks in a run of 3+ picks under one parent when one of them carries an indicator (round 18,
     "initially ... heading for" over five initials, "in successive locations" over nth letters): one phrase

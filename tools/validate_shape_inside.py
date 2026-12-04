@@ -13,7 +13,7 @@ from validate_shape_ops import (
     NEEDS_INDICATOR, _repeated_copies, _moved_letter_ops, _self_signed_ops, _self_holding_containers,
     _lone_implicit_op, _lone_bare_sound, _lone_bare_first, _paired_ends, _picks_with_indicator,
     _outer_in_boundary_container, _chained_deletions, _substituting_containers, preamble_ops,
-    _diagonal_picks, _phrase_signed,
+    _diagonal_picks, _phrase_signed, _shared_piece_containers,
 )
 from validate_shape_folds import _indicator_lexicon
 
@@ -444,7 +444,7 @@ def unindicated_nodes(tree, ann=None, lone=False, marks=False):
     copies = _repeated_copies(tree) | _moved_letter_ops(tree) | _self_signed_ops(tree) \
         | _self_holding_containers(tree) | _chained_deletions(tree) | _substituting_containers(tree) \
         | _paired_ends(tree) | _picks_with_indicator(tree) | _outer_in_boundary_container(tree) \
-        | _diagonal_picks(tree) | _phrase_signed(tree) | preamble_ops(tree, ann)
+        | _diagonal_picks(tree) | _phrase_signed(tree) | _shared_piece_containers(tree) | preamble_ops(tree, ann)
     if not lone:
         copies |= _lone_implicit_op(tree) | _lone_bare_sound(tree) | _lone_bare_first(tree)
     shared_ok = _SHARED_OK - {"deletion"} if lone else _SHARED_OK

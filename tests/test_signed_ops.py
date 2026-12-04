@@ -152,6 +152,19 @@ class MarksThatSign(unittest.TestCase):
         tree = {"op": "anagram", "indicators": [{"text": "?"}], "parts": [{"words": "Sunlit"}]}
         self.assertTrue(shape_queue._validator_rules()["noIndicator"](tree, {}, ""))
 
+    def test_one_indicator_signs_two_containers_that_share_a_piece(self):
+        # independent-11829 1a WISHLIST, timesjumbo-1610 35d TOASTMASTER, nation-3260 19a WALLAWALLA
+        def box(outer, ind=None, inner="is"):
+            return {"op": "container", **({"indicators": [{"text": ind}]} if ind else {}),
+                    "parts": [{"words": outer, "gives": "WH"}, {"words": inner, "gives": "IS"}]}
+        tree = {"op": "charade", "parts": [box("Married couple", "cuddling"), box("lieutenant")]}
+        self.assertEqual(counts(tree), (0, 0))
+        # near misses: unrelated insertions, or neither signed, or both a different inner piece
+        other = box("lieutenant"); other["parts"][1] = {"words": "xs", "gives": "XS"}
+        self.assertGreater(V.unindicated_ops({"op": "charade", "parts": [box("Married couple", "cuddling"), other]}), 0)
+        self.assertGreater(V.unindicated_ops({"op": "charade", "parts": [box("Married couple"), box("lieutenant")]}), 0)
+        self.assertGreater(V.unindicated_ops({"op": "charade", "parts": [box("a", "in"), box("b"), box("c")]}), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
