@@ -1136,7 +1136,8 @@ class _NearSolver(_Solver):
 def reconstruct_near(spec, cost, cap, cols=15, rows=15, limit=DEFAULT_LIMIT, max_nodes=DEFAULT_MAX_NODES):
     """reconstruct(spec, symmetry=True)'s grids that disagree with a picture by at most `cap`: `cost` is one
     (cost of a block, cost of a letter) pair per cell, row-major (cols * rows of them). Returns (grids, info)
-    as reconstruct() does; info["truncated"] is a search that ran out of budget or reached `limit`."""
+    as reconstruct() does; info["truncated"] is a search that ran out of budget or reached `limit`, info["nodes"] the share of
+    max_nodes it used."""
     across, down, anum, dnum = parse_lights(spec)
     if not across and not down:
         raise ValueError("no lights given")
@@ -1147,7 +1148,7 @@ def reconstruct_near(spec, cost, cap, cols=15, rows=15, limit=DEFAULT_LIMIT, max
     solver = _NearSolver(across, down, anum, dnum, cols, rows, limit, True, max_nodes, True, None,
                          None, None, 2, False, 1, cost=cost, cap=cap)
     found = solver.run()
-    return found, {"nodes": solver.nodes, "truncated": solver.hit_cap or len(found) >= limit}
+    return found, {"nodes": max(solver.nodes, solver.steps // STEP_RATIO), "truncated": solver.hit_cap or len(found) >= limit}
 
 
 def grid_cost(grid, cost):

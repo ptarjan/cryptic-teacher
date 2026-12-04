@@ -11,7 +11,7 @@ Due: a row read before the cutoff, unfiled, whose verdict is pending "no grid" w
 from fix_reasons import Reason
 
 TEXT = "page unfiled because no grid could be rebuilt from its clue list, the block pattern now read off the printed solution's picture and kept when the clue list lies on it, for every paper"
-REREAD = "2026-12-04T17:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-04T18:45:00+00:00"  # hand-set past the push: old code reads on until the queue reloads
 
 
 def due(row):

@@ -1095,6 +1095,7 @@ def rebuild_unsure(parsed, got):
 NEAR_UNIT = 60
 NEAR_MARGIN = 4
 NEAR_CAPS = (32, 16, 8, 4)
+#: NEAR_NODES: what all of one page's searches may use together (12-04: a list with three clues lost ran 437 s without it).
 NEAR_NODES = REBUILD_NODES // 4
 
 
@@ -1135,15 +1136,18 @@ def rebuild_near(parsed, evidence, nodes=NEAR_NODES):
     if not guesses:
         return None, "numbers lost from the clue list"
     ran = {}   # (side, guess index) -> (cap run, {grid: cost}, truncated)
+    left = nodes
 
     def run(side, i, cap):
-        if (side, i) in ran and ran[side, i][0] >= cap:
+        nonlocal left
+        if left <= 0 or ((side, i) in ran and ran[side, i][0] >= cap):
             return
         spec = clue_spec(guesses[i])
         try:
-            found, info = rg.reconstruct_near(spec, evidence[side], cap, cols=side, rows=side, limit=40, max_nodes=nodes)
+            found, info = rg.reconstruct_near(spec, evidence[side], cap, cols=side, rows=side, limit=40, max_nodes=left)
         except ValueError:
-            found, info = [], {"truncated": False}
+            found, info = [], {"nodes": 0, "truncated": False}
+        left -= info["nodes"]
         ran[side, i] = (cap, {tuple(g): rg.grid_cost(g, evidence[side]) for g in found}, info["truncated"])
 
     def found():
@@ -1156,6 +1160,8 @@ def rebuild_near(parsed, evidence, nodes=NEAR_NODES):
         for side in evidence:
             for i in range(len(guesses)):
                 run(side, i, NEAR_UNIT * (side * side // share))
+        if left <= 0:
+            return None, "the search ran out of budget"
         if found():
             break
     else:
@@ -1164,7 +1170,7 @@ def rebuild_near(parsed, evidence, nodes=NEAR_NODES):
     for side in evidence:
         for i in range(len(guesses)):
             run(side, i, best + NEAR_UNIT * NEAR_MARGIN)
-    if any(trunc for _, _, trunc in ran.values()):
+    if left <= 0 or any(trunc for _, _, trunc in ran.values()):
         return None, "the search ran out of budget"
     ranked = sorted(found().items(), key=lambda kv: kv[1])
     if len(ranked) > 1 and ranked[1][1] < ranked[0][1] + NEAR_UNIT * NEAR_MARGIN:
