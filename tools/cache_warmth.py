@@ -7,6 +7,8 @@
                          every puzzle file, and the page store was saved under
                          this checkout's page fingerprint
     -> "cold <reason>"   one of them does not
+    python3 tools/cache_warmth.py --rows
+    -> the same answer for the row store alone (the cold build's annotate hand-over asks it)
 
 PAGE_FINGERPRINT is the fingerprint (tools/page_cache.py) the restored page
 store was saved under: Save the puzzle pages puts it in the cache key, and the
@@ -51,8 +53,9 @@ def stored_rows(conn, code):
                         (lo, lo[:-1] + ";")).fetchone()[0]
 
 
-def check(page_fp):
-    import page_cache
+def rows_cold():
+    """"" when the row store holds this code's rows for (nearly) every puzzle
+    file, else why not."""
     import puzzle_paths
     files = len(puzzle_paths.puzzle_files())
     conn = row_cache._open()
@@ -63,6 +66,13 @@ def check(page_fp):
                 return f"cold {name}.{fn}: {have} stored row(s) for {files} puzzle file(s)"
     finally:
         conn.close()
+    return ""
+
+
+def check(page_fp):
+    import page_cache
+    if why := rows_cold():
+        return why
     fp = page_cache.fingerprint()
     if not fp or fp != page_fp:
         return f"cold the page store was saved under {page_fp[:12] or 'no fingerprint'}, this code's is {(fp or 'none')[:12]}"
@@ -81,6 +91,12 @@ def main(argv):
             print(page_cache.fingerprint() or "none")
         except UNREADABLE:
             print("none")
+        return 0
+    if argv == ["--rows"]:
+        try:
+            print(rows_cold() or "warm")
+        except UNREADABLE as err:
+            print(f"cold {type(err).__name__}: {err}")
         return 0
     if len(argv) != 1:
         print(__doc__)

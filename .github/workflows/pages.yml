@@ -353,6 +353,39 @@ jobs:
           CB_RESTORE_KEYS: indexnow-
           CB_PATH: .indexnow
         run: bash tools/cache_bg.sh bg restore indexnow
+      # A cold row store (the row maps' code moved: below, the slices make
+      # every row in series, ~17 minutes) has its rows made by the annotate
+      # shards of a full check, each one a sixteenth, in parallel: the shards
+      # hand them over (their last steps), these four steps take them, and the
+      # slices then make only what did not arrive. The shards need no runner
+      # this job holds, so the wait cannot deadlock; it is bounded, and a shard
+      # that failed, never started or died hands over nothing and costs only
+      # the slices' own work. Rows are keyed on the code and the file's blob,
+      # so one made for other code or another file is never found.
+      - name: Ask whether the row store is cold
+        id: rowwarmth
+        if: steps.scope.outputs.fast != 'true'
+        run: |
+          state=$(python3 tools/cache_warmth.py --rows) || state="cold unreadable"
+          echo "$state"
+          case "$state" in warm*) ;; *) echo "cold=true" >> "$GITHUB_OUTPUT" ;; esac
+      - name: Wait for the annotate shards' rows
+        if: ${{ steps.rowwarmth.outputs.cold == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/row_share.py wait-checks "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+      - name: Download the annotate shards' rows
+        if: ${{ steps.rowwarmth.outputs.cold == 'true' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v7
+        with:
+          pattern: rows-*
+          path: ${{ runner.temp }}/rows
+          merge-multiple: true
+      - name: Take the annotate shards' rows
+        if: ${{ steps.rowwarmth.outputs.cold == 'true' }}
+        continue-on-error: true
+        run: python3 tools/row_share.py take "$RUNNER_TEMP/rows"
       # Then a restored shim the index no longer names (its puzzle deleted or
       # renamed since) is removed, so the site ships what a clean build would.
       # A cold row cache (any change to the code a row reaches) makes the
@@ -580,6 +613,18 @@ jobs:
             .git/ct-rows.sqlite*
             ~/.cache/cryptic-teacher/code_reach
         run: bash tools/cache_bg.sh bg save rows
+      # What the annotate shards read to learn whether this store holds the
+      # code's rows (their Restore the row cache's code): saved exactly when
+      # the store is, and under the same gate.
+      - name: Save the row cache's code
+        if: ${{ !(steps.scope.outputs.fast == 'true' && fromJSON(steps.pages_fast.outputs.rendered || '0') <= 800) }}
+        env:
+          CB_KEY: row-code-${{ github.sha }}
+          CB_GATE: "1"
+          CB_PATH: .row-code
+        run: |
+          python3 tools/row_code.py --write .row-code
+          bash tools/cache_bg.sh bg save rowcode
       - name: Save the clue index
         if: ${{ !(steps.scope.outputs.fast == 'true' && fromJSON(steps.pages_fast.outputs.rendered || '0') <= 800) }}
         env:
@@ -1053,6 +1098,61 @@ jobs:
           path: ${{ runner.temp }}/drift.${{ matrix.shard }}.json
           if-no-files-found: error
           retention-days: 1
+      # A cold row cache (a change to the code an index row reaches) makes the
+      # build's 12 warming slices ~17 minutes of one runner, in series. So a
+      # shard whose check passed makes 1/16 of the rows and hands them over
+      # (tools/row_share.py; the build waits for them, takes them and its
+      # slices make what is missing), as tests.yml's `pages` jobs do. Only
+      # when the row store the last build saved lacks this code's rows: that
+      # build saved its code (Save the row cache's code) beside the store, and
+      # tools/row_code.py says whether it is this checkout's. A warm run
+      # costs these steps ~15s (the marker's restore and one hash); a
+      # cold one ~1-1.5 minutes more of the shard, which the deploy waits
+      # for, though the build behind it cannot finish sooner.
+      # Nothing here can fail the shard (the check already passed and it is
+      # what the deploy waits for): a row that does not arrive is made by the
+      # build, and one that is wrong is never found, keyed on code and file.
+      - name: Restore the row cache's code
+        id: rowcode
+        continue-on-error: true
+        uses: actions/cache/restore@v5
+        with:
+          path: .row-code
+          key: row-code-${{ github.sha }}
+          restore-keys: row-code-
+      # A file the row code reaches (tools/row_cache.py keys a row on the data
+      # files its code names), generated, so the build makes it before its slices
+      # and so must the shard before it hashes the code or makes a row.
+      - name: Build the glossary table
+        continue-on-error: true
+        run: python3 tools/build_abbreviations.py
+      - name: Ask whether the build has these rows
+        id: rowstate
+        continue-on-error: true
+        run: |
+          state=$(python3 tools/row_code.py --is .row-code || echo "cold unreadable")
+          echo "$state"
+          case "$state" in warm*) ;; *) echo "cold=true" >> "$GITHUB_OUTPUT" ;; esac
+      - name: Make this shard's rows
+        id: rowsmade
+        if: ${{ steps.rowstate.outputs.cold == 'true' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          CT_ROW_TIMES: "1"
+          CT_ROWS_MADE: ${{ runner.temp }}/rows-${{ matrix.shard }}.sqlite
+        run: |
+          pip install pillow
+          python3 tools/fetch_puzzle.py --warm-rows ${{ matrix.shard }}/${{ strategy.job-total }}
+      - name: Hand over this shard's rows
+        if: ${{ steps.rowstate.outputs.cold == 'true' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v6
+        with:
+          name: rows-${{ matrix.shard }}
+          path: ${{ runner.temp }}/rows-${{ matrix.shard }}.sqlite
+          retention-days: 1
+          if-no-files-found: ignore
 
   # What the shards flagged: raises those allowances and queues the clues as a
   # commit of its own on master, so the deploy stays green without a local
