@@ -49,12 +49,17 @@ check("every line once", list(range(14)), sorted(i for g in parts for i in g))
 
 seen = []
 threads_used = set()
+# The first two batches each wait for the other: only two threads reading at once get past.
+meet = threading.Barrier(2)
+first_two = threading.Semaphore(2)
 
 
 def read(images):
     """The fake recogniser: one batch per call, as the library does it for <= rec_batch_num lines."""
     seen.append(sorted(i.shape[1] for i in images))
     threads_used.add(threading.get_ident())
+    if first_two.acquire(blocking=False):
+        meet.wait(60)
     return [(f"w{i.shape[1]}", 1.0) for i in images], 0.5 * len(images)
 
 
@@ -66,6 +71,20 @@ check("more than one thread read", True, len(threads_used) > 1)
 
 res, elapse = P.run_groups(read, imgs, 6, 0)
 check("no extra thread: same results", [(f"w{w}", 1.0) for w in widths], res)
+
+
+# A batch's lines shared between threads: the outputs joined in the batch's order.
+met_rows = threading.Barrier(3)
+
+
+def rows(batch):
+    met_rows.wait(60)
+    return [batch * 2, batch[:, :1]]
+
+
+batch = np.arange(7 * 3).reshape(7, 3)
+out = P.run_rows(rows, batch, 2)
+check("lines shared: outputs whole and in order", [(batch * 2).tolist(), batch[:, :1].tolist()], [o.tolist() for o in out])
 
 
 def boom(images):

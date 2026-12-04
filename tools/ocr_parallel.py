@@ -40,6 +40,8 @@ CORES_DIR = Path(os.environ.get("CT_OCR_CORES_DIR") or Path.home() / ".cache" / 
 
 _STATE = {"unit": None, "pid": None, "count": (0.0, 0), "off": False}
 _LOCK = threading.Lock()
+#: .busy on a thread already reading a group for run_groups: its batch is not split again.
+_LOCAL = threading.local()
 
 
 def _forked():
@@ -160,6 +162,13 @@ def run_groups(read, img_list, batch_num, extra):
     lock = threading.Lock()
 
     def work():
+        was, _LOCAL.busy = getattr(_LOCAL, "busy", False), True
+        try:
+            turns()
+        finally:
+            _LOCAL.busy = was
+
+    def turns():
         while True:
             with lock:
                 if done["err"] is not None or not todo:
@@ -187,6 +196,44 @@ def run_groups(read, img_list, batch_num, extra):
     return res, done["elapse"]
 
 
+def run_rows(run, batch, extra):
+    """run(batch)'s outputs, the batch's lines (its rows) shared between the
+    caller's thread and `extra` more. The model reads each line by itself, at
+    the width the batch was padded to, so the outputs joined are the whole's."""
+    from concurrent.futures import ThreadPoolExecutor
+    import numpy as np
+    parts = np.array_split(batch, min(extra + 1, len(batch)))
+    with ThreadPoolExecutor(max(1, len(parts) - 1)) as pool:
+        others = [pool.submit(run, part) for part in parts[1:]]
+        out = [run(parts[0])] + [o.result() for o in others]
+    return [np.concatenate(column) for column in zip(*out)]
+
+
+def install_rows(session_class):
+    """Wrap the model session's call once, for the readers that run the
+    recogniser's batches themselves (ocr_clues.windowed_words, narrow_words)."""
+    original = session_class.__call__
+    if getattr(original, "parallel_original", None):
+        return
+
+    def call(self, batch):
+        if (os.environ.get("CT_OCR_PARALLEL") == "0" or getattr(_LOCAL, "busy", False)
+                or getattr(batch, "ndim", 0) != 4 or len(batch) < 2
+                or self.session.get_providers() != ["CPUExecutionProvider"]):
+            return original(self, batch)
+        held = take(min(MAX_EXTRA, len(batch) - 1))
+        if not held:
+            return original(self, batch)
+        try:
+            return run_rows(lambda rows: original(self, rows), batch, len(held))
+        finally:
+            for fd in held:
+                os.close(fd)
+
+    call.parallel_original = original
+    session_class.__call__ = call
+
+
 def install():
     """Wrap rapidocr_onnxruntime's TextRecognizer.__call__ once (a no-op where
     it is missing)."""
@@ -199,6 +246,8 @@ def install():
             text_recognize = importlib.import_module(TARGET)
         except ImportError:
             return
+    if getattr(text_recognize, "OrtInferSession", None) is not None:
+        install_rows(text_recognize.OrtInferSession)
     cls = text_recognize.TextRecognizer
     if getattr(cls.__call__, "parallel_original", None):
         return
