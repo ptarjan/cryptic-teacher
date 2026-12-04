@@ -33,10 +33,10 @@ def puzzle(source="newspaper"):
             "entries": [entry(1, "across", 4, "COPE"), entry(1, "down", 3, "")]}
 
 
-def fill(across="DOPE", down="DIG", typo=(("DOPE", WHY),), **extra):
+def fill(across="DOPE", down="DIG", typo=("DOPE", WHY), **extra):
     value = {"answer": across, "definition": "drug"}
     if typo:
-        value["answerTypo"] = list(typo)
+        value["answerTypo"] = typo if isinstance(typo, str) else list(typo)
     return {"1-across": {**value, **extra}, "1-down": {"answer": down, "definition": "x"}}
 
 
@@ -66,14 +66,14 @@ typos, problems = run(puzzle(), fill(across="COPE"))
 check("an answerTypo whose answer is not the correction is refused",
       not typos and any("not its answerTypo's DOPE" in x for x in problems))
 
-typos, problems = run(puzzle(), fill(across="MALE", typo=(("MALE", WHY),)))
+typos, problems = run(puzzle(), fill(across="MALE", typo=("MALE", WHY)))
 check("a rewrite of more than a slip is refused", not typos and any("at most 2" in x for x in problems))
 
 typos, problems = run(puzzle(), fill(down="CAT"))
 check("a correction the fill's blank crossing contradicts is refused",
       not typos and any("crossing 1-down has C there" in x for x in problems))
 
-typos, problems = run(puzzle(), fill(typo=(("DOPE", "OCR misread"),)))
+typos, problems = run(puzzle(), fill(typo=("DOPE", "OCR misread")))
 check("evidence under 40 characters is refused", not typos and any("40 characters" in x for x in problems))
 
 typos, problems = run(puzzle(), fill(typo="DOPE"))
