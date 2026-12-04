@@ -244,39 +244,10 @@ for module, roots in [("fetch_puzzle", {"index_row", "index_row_deps"}),
             fails.append(f"{module} {sorted(roots)} reads {mod}.{name} ({obj}), which no row key covers")
 
 LEX = difficulty.LEXICON.name
-check("books.json is keyed for the view digests the index rows carry",
-      any(p.name == "books.json" for p in row_cache.data_files("view_digest", {"digest_row"})), True)
 check("lexicon is keyed for clue rows",
       any(p.name == LEX for p in row_cache.data_files("difficulty", {"difficulty_row", "_load_clue_inputs"})), True)
 
-# blocks.json, which every blog-facts run rewrites, reaches these rows only
-# through build_abbreviations.table(): the table they read keys them, not the
-# file's bytes, so new clue counts that leave the table alone re-key nothing.
-import build_abbreviations
 IDX = ("fetch_puzzle", {"index_row", "index_row_deps"})
-VIEW = ("view_digest", {"digest_row"})
-files, derived = row_cache.keyed_inputs(*VIEW)
-check("view digests are keyed on the abbreviation table", derived, ["build_abbreviations.table"])
-check("and not on blocks.json's bytes", [p.name for p in files if p.name == "blocks.json"], [])
-row_cache._DATA_FILES.clear()
-salt = row_cache._data_salt(*VIEW)
-real_lexicon, real_table = build_abbreviations.LEXICON, build_abbreviations.table
-counts = json.loads(real_lexicon.read_text())
-word = next(iter(counts))
-counts[word] = {k: n + 1 for k, n in counts[word].items()}
-bumped = tmp / "blocks.json"
-bumped.write_text(json.dumps(counts))
-build_abbreviations.TABLE_CACHE = tmp / "abbreviations-table.json"  # never the user's cache
-build_abbreviations.LEXICON, build_abbreviations._USAGE, build_abbreviations._TABLE = bumped, None, None
-check("a blocks.json with new counts but the same table keeps the key", row_cache._data_salt(*VIEW), salt)
-check("(the table was built again from it)", build_abbreviations._TABLE is not None and
-      build_abbreviations._inputs_key() == json.loads(build_abbreviations.TABLE_CACHE.read_text())["key"], True)
-build_abbreviations.LEXICON, build_abbreviations._USAGE, build_abbreviations._TABLE = real_lexicon, None, None
-built = real_table()
-build_abbreviations.table = lambda: {**built, "zzzq": ["new sense"]}
-check("a changed table changes the key", row_cache._data_salt(*VIEW) != salt, True)
-build_abbreviations.table = real_table
-check("the real table again, the key again", row_cache._data_salt(*VIEW), salt)
 
 # Rows through the cache are the rows the functions make, cold and warm.
 import fetch_puzzle

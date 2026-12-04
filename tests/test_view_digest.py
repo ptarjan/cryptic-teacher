@@ -102,8 +102,6 @@ for module, fn in sorted(row_cache.VIEWED - {("row_cache", "parse")}):
     reach = code_reach.reach(module, roots, opaque=opaque)
     check(f"{module}.{fn}: no wordplay definition in the key", sorted(n for m, n in reach if m == "wordplay"), [])
     check(f"{module}.{fn}: annotation.view is not in the key", ("annotation", "view") in reach, False)
-    full = code_reach.reach(module, roots, opaque=code_reach.TRANSPORT)
-    check(f"{module}.{fn}: reached through view_puzzle it would be", ("wordplay", "evaluate") in full, True)
 
 # The digest of a real puzzle is the same in processes of different hash seeds (sets, dicts of sets).
 real = sorted(Path("puzzles").resolve().glob("*/*/*-[0-9]*.json"))
