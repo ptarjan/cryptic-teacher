@@ -423,6 +423,12 @@ _SEQUENCE_ARRANGES = (r"\beach\s+(?:has|contains)\s+(?:a\s+)?sequences?\s+of\s+l
 # entry's letters as a run (hidden) and rearranges them (anagram), neither signed by a clue word (cryptic-24355).
 _HIDDEN_ANAGRAM = r"\b(?:each|every|all)\s+clues?\s+(?:contains?|has|have|holds?)\b[^.]{0,60}\bhidden\s+anagrams?\b"
 
+# Azed's couplets and mini-reviews: a "mixture of the letters (beginning at the beginning or ending at the
+# end of a word in the clue)" of each answer. The letters are a run of the clue (hidden) that is then
+# mixed (anagram, or reversal where the preamble allows one), neither signed by a clue word.
+_RUN_OF_LETTERS = (r"\bletters\s*\(\s*beginning\s+at\s+the\s+beginning\s+or\s+ending\s+at\s+the\s+end\s+of\s+"
+                   r"(?:a|the)\s+word\s+in\s+the\s+clue\s*\)")
+
 PREAMBLE_DEVICE_OPS = {
     "anagram": re.compile(r"\b(?:mixtures?|anagrams?|jumbles?|scrambles?)\s+(?:or\s+\w+\s+)?of\s+(?:the\s+)?letters\b"
                           r"|\bletter\s+(?:mixtures?|anagrams?|jumbles?)\b|" + _SEQUENCE_ARRANGES
@@ -430,7 +436,7 @@ PREAMBLE_DEVICE_OPS = {
     "reversal": re.compile(r"\breversals?\s+of\s+(?:the\s+)?letters\b|\bmixtures?\s+or\s+reversals?\b", re.I),
     "hidden": re.compile(r"\bhidden\s+(?:in|within)\s+(?:each|every|its|their)\s+clues?\b"
                          r"|\b(?:answers?|solutions?|words?)\s+(?:is |are )?hidden\s+(?:in|within)\s+(?:the\s+)?clues?\b"
-                         r"|" + _SEQUENCE_ARRANGES + "|" + _HIDDEN_ANAGRAM, re.I),
+                         r"|" + _SEQUENCE_ARRANGES + "|" + _HIDDEN_ANAGRAM + "|" + _RUN_OF_LETTERS, re.I),
 }
 
 

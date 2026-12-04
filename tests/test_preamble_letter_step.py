@@ -58,6 +58,9 @@ same("a container of two bare letters is no letter step", letter_step_ops(BOTH),
 ARAU = "Each clue contains both a definition and a hidden anagram of the solution; they may overlap."
 same("a hidden anagram signs both ops", preamble_device_ops(ARAU), {"anagram", "hidden"})
 same("a preamble that only mentions an anagram signs none", preamble_device_ops("Anagram indicators are omitted."), set())
+AZED_COUPLET = ("Each couplet contains both a definition and a mixture of the letters (beginning at the beginning "
+                "or ending at the end of a word in the clue) of the two answers.")
+same("an Azed couplet's letter run is hidden and mixed", preamble_device_ops(AZED_COUPLET), {"anagram", "hidden"})
 HA = {"op": "anagram", "parts": [{"op": "hidden", "parts": [{"words": "x y", "at": 0}]}]}
 got = tree_of({"wordplay": HA}, ARAU)
 same("both ops stamped", (got.get("device"), got["parts"][0].get("device")), (True, True))
