@@ -20,6 +20,7 @@ import re
 import statistics
 from difflib import SequenceMatcher
 
+import clue_text
 import ocr_clues
 import quotes
 
@@ -887,9 +888,7 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
     if text and img is not None:
         text = marked(text, rowsets, img, geometry)
     if text:
-        # A lone I or l in brackets beside "and" and a figure is the figure 1 ("(I and 8)"), the old print's one.
-        text = re.sub(r"\(([Il])(?= and \d)", "(1", text)
-        text = re.sub(r"(?<=\d and )[Il]\)", "1)", text)
+        text = clue_text.one_beside_figure(text)
     why["text"] = text
     if not text:
         why["why"] = "disagree"

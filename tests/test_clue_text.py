@@ -404,4 +404,9 @@ assert ct.open_ellipsis_bracket("Fool (a ...) in") == "Fool (a ...) in"
 assert ct.glyph_fold("Al") == ct.glyph_fold("A1") == ct.glyph_fold("Ai") == "al" and ct.glyph_fold("tum") == ct.glyph_fold("turn")
 assert ct.glyph_fold("4") == "a" and ct.glyph_fold("5") == "s" and ct.glyph_fold("4bc") == ct.glyph_fold("Abc")
 assert ct.glyph_fold("Bo0") == "boo" and ct.glyph_fold("cat") != ct.glyph_fold("cot")
+# one_beside_figure: a lone I or l in brackets beside "and" and a figure is 1
+assert ct.one_beside_figure("rows (I and 8)") == ct.one_beside_figure("rows (l and 8)") == "rows (1 and 8)"
+assert ct.one_beside_figure("rows (8 and I)") == "rows (8 and 1)"
+for text in ("You and I (8)", "(I and you)", "(Ida and 8)"):
+    assert ct.one_beside_figure(text) == text, text
 print("clue_text ok")

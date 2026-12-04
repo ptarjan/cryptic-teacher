@@ -545,6 +545,13 @@ REV_GLUED = re.compile(r"^(\W{0,2}\d{1,2})\s*rev\.\s*(?:,\s*(\d{1,2})\.)?\s*")
 HEAD_NUMBER = re.compile(r"^[\dIlJ!|oO]{1,3}[.,:]?\s+")
 
 
+def one_beside_figure(text):
+    """A lone I or l in brackets beside "and" and a figure is the figure 1, as
+    the old print sets it: "(I and 8)" is "(1 and 8)"."""
+    text = re.sub(r"\(([Il])(?= and \d)", "(1", text)
+    return re.sub(r"(?<=\d and )[Il]\)", "1)", text)
+
+
 def head_off(text):
     """A line's text without the clue number its first line opens on (HEAD_NUMBER)."""
     return HEAD_NUMBER.sub("", (text or "").strip())
