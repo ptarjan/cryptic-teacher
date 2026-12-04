@@ -18,7 +18,15 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-10-13",
-  "check": "29 entries, 52 crossings, 0 conflicts"
+  "check": "29 entries, 52 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "20-down",
+    "was": "CASTER",
+    "now": "CASTOR",
+    "date": "2026-12-04"
+   }
+  ]
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -1059,7 +1067,7 @@
      }
     ]
    },
-   "solution": "CASTER",
+   "solution": "CASTOR",
    "group": [
     "20-down",
     "4-across"
@@ -1072,23 +1080,49 @@
      }
     ],
     "wordplay": {
-     "op": "homophone",
-     "spelt": "CASTERWEIGHS",
+     "op": "charade",
      "parts": [
       {
-       "words": "whose tragic ships finally capsized?",
-       "gives": "CASTAWAYS",
-       "note": "describes people stranded after shipwreck, which is what castaways are"
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "capsized",
+         "at": 37,
+         "note": "a capsized boat is overturned, so the letters are upset and fall in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "whose tragic",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 29,
+         "note": "finally points to the end of a word, so its last letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ships",
+         "at": 23
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A lament for a people whose vessels all went down.",
-     "walkthrough": "CASTER WEIGHS is a pun: said aloud it is castaways, people left stranded after their ship went down.",
-     "definitionFit": "Castaways are shipwrecked people marooned far from help, so they are lost to the world."
+     "surface": "Sailors went missing after their doomed vessels overturned at last.",
+     "definitionFit": "Said together, the two words sound like 'castaways', people stranded after a shipwreck."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }

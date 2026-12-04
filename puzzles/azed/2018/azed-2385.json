@@ -1891,48 +1891,56 @@
     ],
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 21,
+       "note": "with puts one thing beside another, so the two are set side by side"
+      }
+     ],
      "parts": [
       {
-       "op": "deletion",
+       "op": "last",
        "indicators": [
         {
          "text": "junction of",
-         "note": "at a junction only the meeting ends of the two roads count, so the far parts are dropped"
+         "at": 2,
+         "note": "a junction is where one thing ends by meeting another, so the closing letters are taken"
         }
        ],
        "parts": [
         {
          "words": "routes",
-         "note": "taken as written; only its tail survives at the join"
-        },
-        {
-         "gives": "ROU"
+         "at": 14
         }
        ]
       },
       {
-       "op": "deletion",
+       "op": "first",
+       "indicators": [
+        {
+         "text": "is spanned by it",
+         "at": 31,
+         "note": "to span a join is to reach just over it, so only the opening letters beyond it are taken"
+        }
+       ],
        "parts": [
         {
          "words": "lane",
-         "note": "taken as written; only its head survives at the join"
-        },
-        {
-         "gives": "NE"
+         "at": 26
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A T-shaped road junction where a route meets a lane is crossed by something.",
-     "walkthrough": "'T junction' reads as a road layout, but T stands alone as the definition. Butt the two road words together, routes then lane, and the answer bridges the join.",
-     "definitionFit": "T is the SI symbol for the tesla, the unit of magnetic flux density."
+     "surface": "Something stretches over a three-way meeting of roads and a narrow street.",
+     "walkthrough": "The answer bridges the gap between two words: 'junction of' takes the last half of one, 'with' sets the other beside it, and 'is spanned by it' takes that one's first half.",
+     "definitionFit": "T is the symbol for this unit of magnetic flux density."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "joke": "pun",
+     "aptDefinition": false,
      "misdirectedWord": "T"
     }
    }
