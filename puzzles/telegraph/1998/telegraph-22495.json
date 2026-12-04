@@ -1640,46 +1640,70 @@
      }
     ],
     "wordplay": {
-     "op": "container",
+     "op": "charade",
      "indicators": [
       {
-       "text": "about",
-       "at": 22,
-       "note": "about means around, so the shuffled letters go round the noon letter"
+       "text": "After",
+       "at": 0,
+       "note": "one piece follows another, so this says which comes first"
       }
      ],
      "parts": [
       {
-       "op": "anagram",
+       "words": "ten",
+       "at": 6,
+       "gives": "TEN",
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
        "indicators": [
         {
-         "text": "maybe",
-         "at": 16,
-         "note": "maybe says the letters might be arranged otherwise"
+         "text": "about",
+         "at": 22,
+         "note": "to be about something is to surround it, so one piece goes round another"
         }
        ],
        "parts": [
         {
-         "words": "ten meet",
-         "at": 6
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "maybe",
+           "at": 16,
+           "note": "maybe suggests another possible version, so the letters may stand in a different order"
+          },
+          {
+           "text": "to arrange",
+           "at": 34,
+           "note": "arranging things puts them in order, so the letters are set out afresh"
+          }
+         ],
+         "parts": [
+          {
+           "words": "meet",
+           "at": 10
+          }
+         ]
+        },
+        {
+         "words": "noon",
+         "at": 28,
+         "gives": "N"
         }
        ]
-      },
-      {
-       "words": "noon",
-       "at": 28,
-       "gives": "N"
       }
      ]
     },
     "explanation": {
-     "surface": "Once ten people meet around midday, lodgings must be sorted out.",
-     "walkthrough": "'maybe' turns TEN MEET into TENEMET, and 'about' puts N inside it.",
-     "definitionFit": "A tenement is a building of rented flats, a form of housing."
+     "surface": "People are to get together late in the morning to sort out somewhere to stay.",
+     "walkthrough": "'maybe' and 'to arrange' make EMET, the anagram; 'about' wraps it round N, and 'After' puts the result behind TEN.",
+     "definitionFit": "It is a large building divided into rented flats, so it provides places to live."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "about"
     }
    }
   }
