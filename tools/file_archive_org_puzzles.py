@@ -37977,6 +37977,10 @@ def inside(text, at):
 ORDINAL = re.compile(r"\d+(?:st|nd|rd|th)$", re.I)
 
 
+#: Two or more single letters each followed by a dot: an abbreviation ("A.B.", "R.N.").
+DOTTED_INITIALS = re.compile(r"(?<![A-Za-z])(?:[A-Za-z]\.){2,}")
+
+
 def regressions(was, now, printed=()):
     """[(kind, held token, new token)] where the clue text `now` reads worse
     than the held `was`, a word the print gave and the reread loses:
@@ -37989,6 +37993,8 @@ def regressions(was, now, printed=()):
     seen = " ".join(printed or ()).lower()
     old_t = [m.group() for m in CLUE_TOKEN.finditer(was or "")]
     new_t = [m.group() for m in CLUE_TOKEN.finditer(now or "")]
+    # The letters of a dotted abbreviation ("A.B.", "R.N.") are no word cut at an edge: "and" to "A.B." (times-2396 24d).
+    initials = {t.group() for run in DOTTED_INITIALS.finditer(now or "") for t in CLUE_TOKEN.finditer(run.group())}
     found = []
     for op, i1, i2, j1, j2 in SequenceMatcher(None, [w.lower() for w in old_t], [w.lower() for w in new_t],
                                               autojunk=False).get_opcodes():
@@ -38003,7 +38009,7 @@ def regressions(was, now, printed=()):
             # A word glued to its neighbour ("fora a" to "for a", "pre prehistoric" to "pre historic") is mended, not cut.
             after = old_t[i1 + k + 1].lower() if i1 + k + 1 < len(old_t) else None
             before = old_t[i1 + k - 1].lower() if i1 + k >= 1 else None
-            hit = next((("edge", a, b) for b in gained if 0 < len(b) < len(a)
+            hit = next((("edge", a, b) for b in gained if 0 < len(b) < len(a) and not (len(b) == 1 and b in initials)
                         and (la.startswith(b.lower()) or la.endswith(b.lower()))
                         and la[len(b):] != after and la[:len(la) - len(b)] != before
                         and not any(ocr_clues.within_one(la, (b + c).lower()) or ocr_clues.within_one(la, (c + b).lower())

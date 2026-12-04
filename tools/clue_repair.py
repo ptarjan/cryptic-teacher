@@ -51,12 +51,18 @@ def letters(text):
 
 
 def slide(hay, near, least, backward=False):
+    """slide_off's place alone."""
+    got = slide_off(hay, near, least, backward)
+    return got[0] if got else None
+
+
+def slide_off(hay, near, least, backward=False):
     """Where `near` (letters from one reading, `near[0]` the edge of the
     span) begins in `hay` (the other reading), letting a few letters at the
     edge differ: the first ANCHOR-letter window of near found once in hay
     places it, shifted back by its offset, when that is at least `least`.
     backward: near runs leftward from the span's end, and the result is
-    the end. None when no window places it."""
+    the end. None when no window places it. (place, offset) here; slide() gives the place."""
     for off in range(SLIDE + 1):
         w = near[off:off + ANCHOR]
         if len(w) < ANCHOR:
@@ -64,11 +70,11 @@ def slide(hay, near, least, backward=False):
         if backward:
             at = find_once(hay, w[::-1])
             if at is not None:
-                return at + ANCHOR + off
+                return at + ANCHOR + off, off
         else:
             at = find_once(hay, w)
             if at is not None and at - off >= least:
-                return at - off
+                return at - off, off
     return None
 
 
@@ -132,10 +138,12 @@ def split_lost(direction, parsed, stream, s_letters, s_idx, notes):
             continue
         c = out[k]
         c_letters, c_idx = letters(c["text"])
-        pos = slide(c_letters, s_letters[at:at + ANCHOR + SLIDE], 1)
-        if not pos:
+        got = slide_off(c_letters, s_letters[at:at + ANCHOR + SLIDE], 1)
+        if not got or not got[0]:
             continue
+        pos, off = got
         cut = c_idx[pos]
+        cut = count_passed(c["text"], cut, off)
         before = c["text"][:cut].rstrip()
         # The junk the list read for the number ("tfl", "6."), then the bracket.
         before = re.sub(rf"\s*(?:{ftp.NUM}|{ftp.JUNK_NUM}|\S{{1,3}})[.,]?$", "", before)
@@ -163,6 +171,24 @@ def split_lost(direction, parsed, stream, s_letters, s_idx, notes):
                 notes.append(f"{n} {direction}: split off {c_number(c)} {direction} at the list's own number")
                 break
         k += 1
+
+
+#: A bracketed count: figures and the marks between them.
+COUNT_BRACKET = re.compile(r"\(\s*\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*\s*\)")
+
+
+def count_passed(text, cut, off):
+    """`cut`, the place slide_off put a missing clue number's words in `text`, moved past a clue's count that
+    lies just after it. The anchor is matched by letters, the other reading's "I'll" for the number "3" and
+    its first word against this reading's "311" (no letters), so the place is `off` letters early, back among
+    the last letters of the clue before ("VlI (6) 311 stick around": the cut fell before "VlI", and the count
+    "(6)" and "VlI" went to the next clue). A count closes a clue: where only letters the shift put there (at
+    most `off`) stand between the cut and a count, and more words follow it, the clue before ends at the count."""
+    m = COUNT_BRACKET.search(text, cut)
+    if not m or not off or sum(ch.isalpha() for ch in text[cut:m.start()]) > off \
+            or sum(ch.isalpha() for ch in text[m.end():]) < ANCHOR:
+        return cut
+    return m.end()
 
 
 def split(out, k, cut, before, enums, n):
