@@ -436,7 +436,7 @@ def findings(entry, ann=None, pid=None):
     """The precise detectors' findings on `ann` (default: the entry's own
     annotation) as "detector: what" strings; [] when they pass it. Given the
     puzzle id `pid`, the findings of a shape rule its profile exempts (a few Azed/Genius ones) are dropped."""
-    got = _findings(entry, ann, _misplaced(entry, pid))
+    got = _findings(entry, ann, _misplaced(entry, pid), _running_text(pid))
     return [f for f in got if not exempt(pid, f.split(":")[0])] if pid else got
 
 
@@ -452,7 +452,19 @@ def _misplaced(entry, pid):
     return bool(path) and misplaced_definitions(json.loads(open(path, encoding="utf-8").read()))
 
 
-def _findings(entry, ann=None, misplaced=False):
+def _running_text(pid):
+    """True for a puzzle whose preamble hides each answer's definition and letter mixture in filler prose
+    (definitions.running_text_device): its clues' unfiled words are no link words."""
+    if not pid:
+        return False
+    import json
+    import puzzle_paths
+    from definitions import running_text_device
+    path = puzzle_paths.find(pid)
+    return bool(path) and running_text_device(json.loads(open(path, encoding="utf-8").read()))
+
+
+def _findings(entry, ann=None, misplaced=False, running_text=False):
     import clue_shapes as cs
     import shape_suspects as ss
     ann = entry.get("annotation") if ann is None else ann
@@ -473,7 +485,7 @@ def _findings(entry, ann=None, misplaced=False):
     rules = _validator_rules()
     clue = (entry.get("clue") or {}).get("text", "")
     import annotation
-    ann = {**ann, "_answer": _answer(entry), **({"_insertedAlteration": True} if annotation.inserted_alteration(entry) else {}), **({"definitions": [], "_sourceDefinition": True} if misplaced else {})}
+    ann = {**ann, "_answer": _answer(entry), **({"_insertedAlteration": True} if annotation.inserted_alteration(entry) else {}), **({"definitions": [], "_sourceDefinition": True} if misplaced else {}), **({"_runningText": True} if running_text else {})}
     # One finding once: a validator rule whose detector (indInLeaf / ind_in_leaf) already fired is not repeated.
     seen = {f.split(":")[0] for f in found}
     snake = lambda k: re.sub(r"(?<!^)([A-Z])", r"_\1", k).lower()

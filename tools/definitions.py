@@ -31,6 +31,22 @@ MISPLACED_DEFINITION = re.compile(
     r"|\bclue\b.{0,60}?\bbelongs?\s+as\s+a\s+whole\s+to\s+(?:a|another)\s+(?:word|answer|entry|solution)\b")
 
 
+#: A preamble whose clues are running text (a "mini-review", a "couplet") that holds, for each of several
+#: answers named by the clue numbers, a definition and a mixture of letters, with every other word filler
+#: (Azed's mini-reviews and couplets): "Each 'mini-review' contains both a definition (one word or more) and
+#: a mixture or reversal of the letters ... of the three answers indicated by the clue numbers". The
+#: words between those indications are no link, so linkVocab has nothing to judge there.
+RUNNING_TEXT_DEVICE = re.compile(
+    r"(?is)\bcontains?\s+both\s+a\s+definition\b.{0,200}?\b(?:mixtures?|reversals?|anagrams?|jumbles?)\b"
+    r".{0,160}?\bof\s+(?:the\s+)?(?:two|three|four|five|six|\d+)\s+answers\b")
+
+
+def running_text_device(puzzle):
+    """Whether the puzzle's preamble says each clue is running text hiding a definition and a letter mixture
+    of every answer it names (RUNNING_TEXT_DEVICE). Only then are the clue's unfiled words no link words."""
+    return bool(RUNNING_TEXT_DEVICE.search((puzzle or {}).get("preamble") or ""))
+
+
 def misplaced_definitions(puzzle):
     """Whether the puzzle's preamble says each clue's definition of its own entry is a stray
     word inside a clue that belongs to another entry. Such a definition is not at an end of

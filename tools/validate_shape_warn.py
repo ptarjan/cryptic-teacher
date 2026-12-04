@@ -663,6 +663,10 @@ def link_vocab_misuse(tree, ann, clue):
         # A misplaced-definition puzzle's sourced entry: the source clue also holds a full definition of this
         # answer, which no field files, so its words are not link words (validate_annotations, shape_queue).
         return ""
+    if (ann or {}).get("_runningText"):
+        # A running-text puzzle (Azed's mini-reviews and couplets, definitions.running_text_device): the preamble
+        # hides each answer's definition and letter mixture in filler prose, whose words no field files.
+        return ""
     vocab = link_vocabulary()
     out = []
     # A letters-only leaf ("Researcher, not Roman Catholic": RC given, no words) stands for the clue words that

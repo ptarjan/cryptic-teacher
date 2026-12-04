@@ -191,7 +191,7 @@ from validate_shape_base import (
     _attested, _EXTRA_PAIRS, _known_pair, _POSITION_WORD, _owner_type, CUT_WORDS, _clue_words,
     CONNECTIVE_WORDS, _accounted_words,
 )
-from definitions import misplaced_definitions
+from definitions import misplaced_definitions, running_text_device
 from validate_shape_ops import (
     preamble_ops, check_device_ops, UNCHECKED_STEP, ANAGRAM_CHARADE, _stand_in_piece, _pulled_edges, anagram_edge_pieces, anagram_charades,
     CHARADE_IN_CHARADE, NO_INDICATOR, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
@@ -439,6 +439,8 @@ def tree_view(puzzle):
             # `_sourceDefinition`: the source clue also holds a full definition of this entry's answer, which no
             # field files (linkVocab reads its words as link words), so that rule has no link slot to judge.
             shape_ann = {**shape_ann, "definitions": [], "_sourceDefinition": True}   # see wann below: that stray word is wordplay here
+        if running_text_device(puzzle):
+            shape_ann = {**shape_ann, "_runningText": True}   # the preamble's filler prose is no link word
         for op in check_device_ops(ann, puzzle.get("preamble")):
             errors.append(f"{_tag_of(puzzle, where)}: wordplay: a `{op}` is marked device, but the puzzle's "
                           f"preamble states no such device (an op the preamble signs: 'mixture of the letters', "
