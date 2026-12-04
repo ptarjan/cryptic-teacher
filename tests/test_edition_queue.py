@@ -3049,14 +3049,14 @@ check("cool_store/cool_left: a stored cool-down goes on; over, absurd or missing
       (500, 0, 0, 0),
       (mg.cool_left(1100, _cool), mg.cool_left(1700, _cool), mg.cool_left(1000 - mg.SWAP_COOL, _cool), mg.cool_left(0, _cool + ".none")))
 check("clamp_ceiling_start: a stored 32 is lowered to the start value and logged",
-      (True, 12), (bool(mg.clamp_ceiling_start(12)), mg.unit_ceiling()))
+      (True, 12), (bool(mg.clamp_ceiling_start(12, avail=64 << 30)), mg.unit_ceiling()))
 with open(_cf, "w") as _f:
     _f.write("20\n")
 check("clamp_ceiling_start: with 18 units taken over a stored 20 is lowered to 18, not the start value",
-      (True, 18), ("18 units taken over" in mg.clamp_ceiling_start(12, running=18), mg.unit_ceiling()))
+      (True, 18), ("18 units taken over" in mg.clamp_ceiling_start(12, running=18, avail=64 << 30), mg.unit_ceiling()))
 with open(_cf, "w") as _f:
     _f.write("12\n")
-check("clamp_ceiling_start: a stored value at or under the start is left", (None, 12), (mg.clamp_ceiling_start(12), mg.unit_ceiling()))
+check("clamp_ceiling_start: a stored value at or under the start is left", (None, 12), (mg.clamp_ceiling_start(12, avail=64 << 30), mg.unit_ceiling()))
 del os.environ["CT_UNIT_CEILING_FILE"]
 check("vm_short: low MemAvailable or busy swap", (True, True, False),
       (mg.vm_short(2 << 30, 0), mg.vm_short(8 << 30, mg.SWAP_DOWN_MB + 1), mg.vm_short(8 << 30, 0)))
