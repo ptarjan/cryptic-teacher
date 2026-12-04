@@ -1259,6 +1259,9 @@ ledger_tick() {
   # to once an hour. Same detached, niced, time-boxed shape.
   ( setsid nice -n 19 timeout 120 python3 "$REPO/tools/security_alert_watch.py" \
       </dev/null >>"${CT_MAIN_CHECKOUT:-$REPO}/.prereset.debug.log" 2>&1 & ) 2>/dev/null || true
+  # The OCR machine reads its re-read requests off the shared drive; also once an hour.
+  ( setsid nice -n 19 timeout 120 python3 "$REPO/tools/share_reread_requests.py" \
+      </dev/null >>"${CT_MAIN_CHECKOUT:-$REPO}/.prereset.debug.log" 2>&1 & ) 2>/dev/null || true
 }
 
 run_pool() {
