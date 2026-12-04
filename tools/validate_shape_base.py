@@ -97,39 +97,19 @@ _EXTRA_PAIRS = frozenset({("PLAYED", "P"), ("ELECTRONICALLY", "E"), ("ELECTRONIC
                           # (Random House; laevorotatory is its British spelling); "I" incomplete (American Heritage)
                           ("RONTGEN", "R"), ("ROENTGEN", "R"), ("REAUMUR", "R"), ("RAUMUR", "R"),
                           ("IMAGINARY", "I"), ("LEVOROTATORY", "L"), ("LAEVOROTATORY", "L"),
-                          ("INCOMPLETE", "I")})
+                          ("INCOMPLETE", "I"),
+                          # units whose plural is written with the same symbol; no rule for plurals at large ("kings" is not K)
+                          ("KRONOR", "K"), ("KRONER", "K")})
 
 
-#: The plural of a word the table holds as a reading reads the same letters (dinars D, kronor K, miles M):
-#: the table lists the singular, a clue pluralises it. "kronor" and "kroner" are the Swedish and Danish plurals.
-_IRREGULAR_PLURALS = {"KRONOR": "KRONA", "KRONER": "KRONE"}
-
-
-def _singulars(key):
-    """Candidate singular letter-keys of an upper-case word key: the regular -S / -ES plural and the
-    irregular krona/krone plurals; empty when the word does not look plural."""
-    if key in _IRREGULAR_PLURALS:
-        return [_IRREGULAR_PLURALS[key]]
-    out = []
-    if len(key) > 3 and key.endswith("S") and not key.endswith("SS"):
-        out.append(key[:-1])
-        if key.endswith("ES"):
-            out.append(key[:-2])
-    return out
-
-
-def _known_pair(words, gives, _plural=True):
+def _known_pair(words, gives):
     """Whether (clue words, letters) is an abbreviation the table holds or a reading the
-    usage lexicon has seen 3+ times (blocks.json keeps no rarer ones). A plural of such a
-    word reads the same letters (kronor K from krona K)."""
+    usage lexicon has seen 3+ times (blocks.json keeps no rarer ones)."""
     pairs, usage = _attested()
     # "volume's" (V) and "uranium's" (U): the possessive is the clue's, not part of the word
     bare = re.sub(r"['’]s\b", "", str(words), flags=re.I)
     for text in (str(words), bare):
         if (re.sub(r"[^A-Z]", "", text.upper()), gives) in _EXTRA_PAIRS:
-            return True
-    if _plural:
-        if any(_known_pair(s, gives, False) for s in _singulars(re.sub(r"[^A-Z]", "", bare.upper()))):
             return True
     for text in (str(words), bare):
         key = re.sub(r"[^A-Z0-9]", "", text.upper())

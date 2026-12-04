@@ -31,7 +31,7 @@ class BareInitialDictionary(unittest.TestCase):
                      ("laevo-rotatory", "L")):
             self.assertEqual(V.bare_initials(leaf_tree(w, k)), 0, (w, k))
 
-    def test_a_plural_reads_its_singular_letters(self):
+    def test_only_a_units_plural_reads_its_symbol(self):
         for w, k in (("kronor", "K"), ("dinars", "D")):
             self.assertEqual(V.bare_initials(leaf_tree(w, k)), 0, (w, k))
 
