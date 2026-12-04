@@ -1038,14 +1038,35 @@ def layout_block(img, words, grid, ocr=None, wide=False):
                     item.paste(head, (0, 0))
                     item.paste(p, (20, 60))
                     items.append(item)
-        gap = 80
-        out = Image.new("RGB", (sum(p.width for p in items) + gap * len(items), max(p.height for p in items) + 40),
-                        "white")
-        x = gap // 2
-        for p in items:
-            out.paste(p, (x, 20))
-            x += p.width + gap
+        out = row_of_columns(items)
     return out, gl.image_key(out)
+
+
+#: Tesseract refuses an image wider than this ("Image too large: (34008, 896)", a Jumbo page's set of columns stood side by side).
+TESSERACT_WIDE = 32767
+
+
+def row_of_columns(items, gap=80, limit=TESSERACT_WIDE):
+    """`items` (images) stood in a row with `gap` px between them; where the row would pass `limit` wide it
+    breaks at a gap between two items into rows stood one under another, so no item is cut and the image
+    is one tesseract takes."""
+    from PIL import Image
+    rows, row, used = [], [], gap // 2
+    for p in items:
+        if row and used + p.width + gap > limit:
+            rows.append(row)
+            row, used = [], gap // 2
+        row.append(p)
+        used += p.width + gap
+    rows.append(row)
+    tall = max(p.height for p in items) + 40
+    out = Image.new("RGB", (max(gap // 2 + sum(p.width + gap for p in r) for r in rows), tall * len(rows)), "white")
+    for k, r in enumerate(rows):
+        x = gap // 2
+        for p in r:
+            out.paste(p, (x, k * tall + 20))
+            x += p.width + gap
+    return out
 
 
 #: Figures a scan's OCR reads for each other (a 9's loop open, an 8's closed up): a count read with one of them
