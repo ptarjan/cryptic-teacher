@@ -37,6 +37,16 @@ same("211 reads as a letter step", preamble_letter_step(
     "recent versions of each of these six letters are lacking from their wordplay."), True)
 same("161 reads as a letter step", preamble_letter_step(
     "The solution indicated by the wordplay in each of the 26 clues is lacking a required letter."), True)
+same("232 reads as a letter step", preamble_letter_step(
+    "Wordplay in the other eight across clues contains a superfluous letter that should be ignored."), True)
+same("wordplay of each clue with an extra letter is a step", preamble_letter_step(
+    "The wordplay of each clue contains an extra letter, not required for its solution."), True)
+same("an extra letter in the clue, not its wordplay, is none", preamble_letter_step(
+    "Every clue contains an extra letter at some point, which must be removed for the clue to work."), False)
+same("a jumble with a superfluous letter is none", preamble_letter_step(
+    "Each clue contains a definition and a jumble of the letters. Seven of these jumbles contain one superfluous letter."), False)
+same("wordplay that leads to a letter is none", preamble_letter_step(
+    "Wordplay in each clue leads to a letter, and the letters spell a word."), False)
 same("a clue lacking a definition is none", preamble_letter_step("One clue, lacking a definition, leads to the name."), False)
 same("a plain preamble is none", preamble_letter_step(PLAIN), False)
 same("no preamble is none", preamble_letter_step(None), False)

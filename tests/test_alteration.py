@@ -185,6 +185,13 @@ AZED_2324 = fetcher.read_puzzle_file(fetcher.resolve_puzzle("azed-2324"))
 same("azed-2324's preamble has the wordplay build the entered forms", D.wordplay_builds_entry(AZED_2324), True)
 same("a preamble without it stays strict", D.wordplay_builds_entry({"preamble": "Answers are entered reversed."}), False)
 same("no preamble stays strict", D.wordplay_builds_entry({}), False)
+same("genius-232's altered version to be entered is built by the wordplay", D.wordplay_builds_entry({"preamble": (
+    "Solutions to eight of the across clues must have two adjacent letters replaced before entry in the grid. "
+    "The wordplay of their clues leads to the altered version to be entered.")}), True)
+same("wordplay leading to the full answer, then altered, stays strict", D.wordplay_builds_entry({"preamble": (
+    "Two letters are replaced before entry in the grid. The wordplay of their clues leads to the original word.")}), False)
+same("a definition leading to the version entered stays strict", D.wordplay_builds_entry({"preamble": (
+    "The definition of their clues leads to the altered version to be entered.")}), False)
 cabbalist = {"preamble": AZED_2324["preamble"], "entries": [{
     "number": 1, "direction": "across", "solution": "CBBLIST",
     "alteration": {"from": "CABBALIST", "steps": [{"op": "deletion"}], "builds": "entered"},

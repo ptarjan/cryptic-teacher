@@ -135,6 +135,18 @@ check("preamble wordings for partial / not further defined clues count as lackin
       and not S.preamble_lacks_definitions("Two definitions are not part of the clues, which are all cryptic")
       and not S.preamble_lacks_definitions("The theme word is not defined; the answers have the usual definitions")
       and not S.preamble_lacks_definitions("Clues contain a partial anagram of the answer"))
+WORDPLAY_ONLY = ("Eleven clues consist of wordplay only, their entries defined by the puzzle itself.",   # cryptic-29858
+                 "The clues for eight 1 acrosses consist of wordplay only",                                # ftcryptic-15776
+                 "32 of the clues include a reference to their solutions. All the other clues are purely cryptic.",
+                 "Each answer is clued by wordplay only.",                                                 # genius-257
+                 "Six of the 11 clues marked * contain only wordplay, their solutions being 21.")          # genius-176
+check("preambles saying clues are wordplay only or purely cryptic count as lacking a definition (12-04)",
+      all(S.preamble_lacks_definitions(p) for p in WORDPLAY_ONLY)
+      and not S.preamble_lacks_definitions("A letter is dropped in wordplay only, never elsewhere in the clue")
+      and not S.preamble_lacks_definitions("Clues are cryptic; wordplay and definition are normal")
+      and not S.preamble_lacks_definitions("Each cryptic clue has its definition at the start")
+      and not S.preamble_lacks_definitions("The wordplay only partly builds the answer, as the definition says")
+      and not S.preamble_lacks_definitions("Answers are purely cryptic in origin"))
 check("a puzzle is read from its series key when the id says none", S.of({"series": "azed"}).level("enumeration.words") == "off")
 check("an undated puzzle never matches a dated band",
       not S._matches({"series": ["times"], "from": "1930-01-01", "to": "1949-12-31"}, "times", None, False)

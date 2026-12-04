@@ -134,7 +134,15 @@ _NO_DEFINITION = re.compile(
     r"|\bnot\s+(?:be\s+)?(?:include|given|have)\s+(?:an?\s+)?(?:\w+\s+)?definitions?\b"
     r"|\bneither\b[^.;]{0,30}\bforming\s+(?:any\s+)?part\s+of\s+the\s+(?:\w+\s+)?clues?\b"
     r"|(?<!\bis )\bnot\s+defined\b"
-    r"|\bundefined\b", re.I)
+    r"|\bundefined\b"
+    # Clues said to be wordplay only (cryptic-29858 "Eleven clues consist of wordplay only", ftcryptic-15776,
+    # genius-257 "Each answer is clued by wordplay only", genius-176 "clues ... contain only wordplay"), or
+    # "purely cryptic" (cryptic-28010 "All the other clues are purely cryptic"). The subject must be the
+    # clues or their answers: "letters are omitted in wordplay only" or "cryptic clues" says nothing of the kind.
+    r"|\b(?:clues?|answers?|entries|solutions?)\b[^.;]{0,40}?\b(?:consist(?:s|ing)?\s+of|comprises?(?:\s+of)?|"
+    r"(?:is|are)\s+clued\s+by)\s+wordplay\s+(?:only|alone)\b"
+    r"|\b(?:clues?|answers?|entries|solutions?)\b[^.;]{0,40}?\bcontain\s+(?:only|just)\s+wordplay\b"
+    r"|\bclues\b[^.;]{0,20}?\b(?:are|is)\s+(?:purely|entirely|wholly|simply)\s+cryptic\b", re.I)
 
 
 def preamble_lacks_definitions(preamble):

@@ -547,7 +547,12 @@ _LETTER_STEP = re.compile(
     r"\s+(?:a|an|one|the)\s+(?:single\s+|required\s+)?letter\b"
     # Genius 156: "Eleven clues are identically deficient in their cryptic component": the same letters (MM,
     # the solution of the puzzle's own clue) are missing from each of them.
-    + r"|\bclues\s+(?:are\s+)?identically\s+deficient\s+in\s+their\s+(?:cryptic\s+component|wordplays?)\b", re.I)
+    + r"|\bclues\s+(?:are\s+)?identically\s+deficient\s+in\s+their\s+(?:cryptic\s+component|wordplays?)\b"
+    # Genius 232: "Wordplay in the other eight across clues contains a superfluous letter that should be ignored";
+    # genius 178 "The wordplay of each clue contains an extra letter". The wordplay (not the clue, not a jumble
+    # or a word) holds the letter, and it is one letter.
+    + r"|\bwordplay\s+(?:in|of|for)\s+(?:the\s+|each\s+|every\s+|all\s+)?(?:\w+\s+){0,4}?clues?\s+"
+    r"contains?\s+(?:a|an|one)\s+(?:cryptically\s+)?(?:superfluous|extra|redundant)\s+letter\b", re.I)
 
 # What a letter-step preamble says the letters are, when it says (Genius 168: "the letters of one of the original
 # nine", "the difference between the original groups of four and five"): then the letters one clue may add or

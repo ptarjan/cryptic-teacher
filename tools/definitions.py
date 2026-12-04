@@ -113,7 +113,11 @@ WORDPLAY_BUILDS_ENTRY = re.compile(
     # they appear in the diagram". Only the cryptic indications: definitions "as they appear" would not.
     r"|\bcryptic\s+indications?\b[^.;]{0,40}?\brefers?\s+to\s+the\s+answers?\s+as\s+they\s+appear\s+in\s+the\s+"
     r"(?:diagram|grid)\b"
-    r"|\b(?:before|prior\s+to)\s+entry\b[^.]{0,60}?\bindicated\s+in\s+(?:their|its|the|each)\s+clue[’']?s?\s+wordplay\b")
+    r"|\b(?:before|prior\s+to)\s+entry\b[^.]{0,60}?\bindicated\s+in\s+(?:their|its|the|each)\s+clue[’']?s?\s+wordplay\b"
+    # Genius 232: "have two adjacent letters replaced before entry in the grid. The wordplay of their clues leads
+    # to the altered version to be entered." The wordplay builds the altered form, named as the one entered.
+    r"|\bwordplay\s+of\s+(?:their|its|the|each)\s+clues?\s+leads?\s+to\s+the\s+(?:altered|mutilated|misprinted|modified)\s+"
+    r"(?:version|form)s?\s+to\s+be\s+entered\b")
 
 
 def wordplay_builds_entry(puzzle):
