@@ -142,20 +142,16 @@
      ],
      "parts": [
       {
-       "words": "I trade",
+       "words": "I trade sunflower oil",
        "at": 0,
-       "note": "taken as written"
-      },
-      {
-       "words": "oil",
-       "at": 18,
-       "note": "taken as written"
+       "gives": "ITRADEOIL",
+       "note": "the preamble says one word must be removed before solving: 'sunflower' goes, and the rest is taken as written"
       }
      ]
     },
     "explanation": {
      "surface": "A merchant boasts of selling sunflower oil everywhere to become the market leader.",
-     "walkthrough": "A themed clue: 'sunflower' is removed first, since sunflower seed heads grow in Fibonacci spirals. The rest is an exact anagram of I TRADE OIL.",
+     "walkthrough": "This is one of the eight clues with a word to remove: 'sunflower' goes first. 'All over the place' then signals an exact anagram of what is left.",
      "definitionFit": "A leader, or leading article, is a newspaper's main opinion piece, which is exactly what an editorial is."
     },
     "features": {
@@ -1419,10 +1415,10 @@
        "words": "Sauce",
        "at": 0,
        "gives": "LIP",
-       "note": "sauce is cheek, impudence, as is lip"
+       "note": "sauce is cheek or impudence, and so is lip"
       },
       {
-       "op": "first",
+       "op": "alternate",
        "indicators": [
         {
          "text": "regularly",
@@ -1432,19 +1428,10 @@
        ],
        "parts": [
         {
-         "words": "in",
+         "words": "in pineapple dish",
          "at": 6,
-         "note": "the first letter of the short word, the start of the regular run"
-        }
-       ]
-      },
-      {
-       "op": "alternate",
-       "parts": [
-        {
-         "words": "dish",
-         "at": 19,
-         "note": "the first and third letters, continuing the same regular run"
+         "gives": "INDISH",
+         "note": "the preamble says one word must be removed before solving: 'pineapple' goes, and the rest is taken as written"
         }
        ]
       }
@@ -1452,7 +1439,7 @@
     },
     "explanation": {
      "surface": "A sweet-and-sour pineapple dish produces chemicals in the body.",
-     "walkthrough": "A themed clue: 'pineapple' is removed first, as its scales spiral in Fibonacci numbers. 'Sauce' is not a condiment but cheek.",
+     "walkthrough": "This is one of the eight clues with a word to remove: 'pineapple' goes first. 'Regularly' then takes alternate letters of 'in dish', IDS. 'Sauce' is cheek, not a condiment.",
      "definitionFit": "Lipids are fats, oils and related organic compounds found in living cells."
     },
     "features": {
@@ -2148,63 +2135,56 @@
      }
     ],
     "wordplay": {
-     "op": "container",
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "New",
+         "at": 24,
+         "note": "something new has been made afresh, so the letters are put in a different order"
+        }
+       ],
        "parts": [
         {
-         "op": "anagram",
-         "indicators": [
-          {
-           "text": "New",
-           "at": 24,
-           "note": "a new version is a remake, so the city's letters are rearranged"
-          }
-         ],
-         "parts": [
-          {
-           "words": "Delhi's",
-           "at": 28,
-           "note": "the city with its possessive S, taken as written"
-          }
-         ]
-        },
-        {
-         "words": "latitude",
-         "at": 36,
-         "gives": "L",
-         "note": "L is the map abbreviation for latitude"
-        },
-        {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "starts to",
-           "at": 46,
-           "note": "only the starting letters of the next two words are taken"
-          }
-         ],
-         "parts": [
-          {
-           "words": "suffer sunburn",
-           "at": 56,
-           "note": "the opening letters of the two words"
-          }
-         ]
+         "words": "Delhi's latitude",
+         "at": 28,
+         "gives": "DELHISL",
+         "note": "the city with its possessive S is taken as written, and L is the map abbreviation for latitude"
         }
        ]
       },
       {
        "gives": "E",
        "note": "the letter the wordplay omits, as the preamble warns"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts to",
+         "at": 46,
+         "note": "only the starting letters of the words that follow are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "suffer",
+         "at": 56
+        },
+        {
+         "words": "sunburn",
+         "at": 63
+        }
+       ]
       }
      ]
     },
     "explanation": {
      "surface": "At Delhi's latitude, anyone without cover soon burns in the sun.",
-     "walkthrough": "SHIELD, L and SS lack an E, which ends SEQUENCE and the across message FIBONACCI SEQUENCE.",
-     "definitionFit": "Shieldless means having no shield, and so being without any protection or defence."
+     "walkthrough": "'New' rearranges DELHIS and L into SHIELDL, and 'starts to' gives S and S; the omitted E goes between them.",
+     "definitionFit": "Shieldless means having no shield, and so being exposed to attack."
     },
     "features": {
      "answerInScene": true,
