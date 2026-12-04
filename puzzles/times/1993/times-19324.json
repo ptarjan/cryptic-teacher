@@ -704,6 +704,13 @@
     ],
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 40,
+       "note": "before tells you which piece comes earlier in the order"
+      }
+     ],
      "parts": [
       {
        "op": "first",
@@ -711,7 +718,7 @@
         {
          "text": "initially",
          "at": 24,
-         "note": "initially means take the first letter of each of English and League"
+         "note": "initially means at the start, so only opening letters are used"
         }
        ],
        "parts": [
@@ -729,25 +736,35 @@
        "words": "level",
        "at": 34,
        "gives": "EVEN",
-       "note": "level means even, as in a level score"
+       "note": "even means level, as with scores"
       },
       {
-       "words": "substitute",
-       "at": 63,
-       "gives": "S",
-       "note": "S is a common abbreviation for substitute on team sheets"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "introduction of",
+         "at": 47,
+         "note": "an introduction is an opening, so only the opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "substitute",
+         "at": 63
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Football teams in an English league start level before a sub comes on.",
-     "walkthrough": "'before introduction of' simply places S after EVEN.",
-     "definitionFit": "Football and cricket teams of eleven players are called elevens."
+     "surface": "Two football teams are drawing until a replacement player comes on.",
+     "walkthrough": "'initially' and 'introduction of' each take opening letters, and 'before' sets the order.",
+     "definitionFit": "Football and cricket teams have that many players, so each team is called by the number."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "Sides"
+     "misdirectedWord": "introduction"
     }
    }
   },
