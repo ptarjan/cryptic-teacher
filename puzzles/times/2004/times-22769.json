@@ -620,30 +620,48 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
+     "op": "container",
      "indicators": [
       {
-       "text": "explosion",
-       "at": 21,
-       "note": "an explosion scatters things, so these letters are blown into a new order"
+       "text": "separately",
+       "at": 60,
+       "note": "separately means in different places, so two things go in at two points"
       }
      ],
      "parts": [
       {
-       "words": "in",
-       "at": 12,
-       "note": "taken as written"
-      },
-      {
-       "words": "after",
-       "at": 15,
-       "note": "taken as written"
-      },
-      {
-       "words": "hydrogen",
-       "at": 40,
-       "gives": "H",
-       "note": "H is the chemical symbol for hydrogen"
+       "op": "container",
+       "indicators": [
+        {
+         "text": "storing",
+         "at": 32,
+         "note": "storing means keeping inside, so something is placed within"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "explosion",
+           "at": 21,
+           "note": "an explosion blows things apart, so the letters are scattered into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "in after",
+           "at": 12
+          }
+         ]
+        },
+        {
+         "words": "hydrogen",
+         "at": 40,
+         "gives": "H",
+         "note": "H is the chemical symbol for hydrogen"
+        }
+       ]
       },
       {
        "words": "helium",
@@ -654,9 +672,9 @@
      ]
     },
     "explanation": {
-     "surface": "A scientist caught up in the aftermath of a lab blast involving two gases.",
-     "walkthrough": "'after' looks like a time word but is part of the fodder; 'storing' and 'separately' say H and HE are added to INAFTER as two pieces before the shuffle.",
-     "definitionFit": "Daniel Gabriel Fahrenheit was the German-born physicist who devised the temperature scale bearing his name."
+     "surface": "A scientist enters the lab following a blast, keeping two gases apart.",
+     "walkthrough": "'explosion' makes FARENIT from IN AFTER; 'storing' puts the two gases' symbols inside it, and 'separately' says in different places.",
+     "definitionFit": "Gabriel, born in Danzig, invented the mercury thermometer and a temperature scale."
     },
     "features": {
      "answerInScene": true,
