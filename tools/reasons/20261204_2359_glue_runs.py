@@ -13,7 +13,7 @@ from fix_reasons import Reason
 
 EDITIONS = Path(__file__).resolve().parent.parent / "data" / "joined_rows_editions.json"
 TEXT = "Gale Times page whose filed clues hold the neighbouring column's words or a cut last word, the clean reread's clues taken over them since"
-REREAD = "2026-12-04T23:59:01+00:00"  # placeholder: land_batch stamps the push time, then it is hand-set ~25 min past it
+REREAD = "2026-12-04T19:25:00+00:00"  # ~25 min past the push: old code keeps reading for minutes after it
 
 
 def editions():
