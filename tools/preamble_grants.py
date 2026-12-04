@@ -17,12 +17,25 @@ the first hint is written, apply_annotations refuses the key in a run's answers,
 validate_committed.check_hand_filed_unchanged refuses a run that edits it. They stay on the puzzle,
 not in a table of their own, so one new reading remakes that puzzle's cached rows and no other's.
 """
+import re
 
 #: What can be granted besides a wordplay op (tools/wordplay.py), whose name means "this op needs
 #: no indicator of its own".
 NO_DEFINITION, LETTER_STEP, BUILDS_ENTRY = "noDefinition", "letterStep", "buildsEntry"
+#: "Clues to the pairs of across answers have been run together": one entry's printed text holds its partner's clue too.
+PARTNER_CLUE = "partnerClue"
 
 GROUPS = ("across", "down")
+
+#: Preambles that say clues were run together (cryptic-21783: "clues to the pairs of across answers have been run together"):
+#: read again for `partnerClue` by tools/read_preamble.py --again, though an earlier reading granted nothing.
+RUN_TOGETHER = re.compile(r"\brun[- ]together\b|\bruns? together\b", re.I)
+
+
+def wants_partner(puzzle):
+    """Whether the puzzle's preamble says clues are run together and its reading does not yet grant partnerClue."""
+    return bool(RUN_TOGETHER.search(str(puzzle.get("preamble") or ""))) and "preambleGrants" in puzzle \
+        and not any(PARTNER_CLUE in g["grants"] for g in puzzle["preambleGrants"])
 
 
 def _eid(entry):
@@ -46,6 +59,39 @@ def of_entry(puzzle, eid):
 
 def allows(puzzle, kind, eid):
     return any(kind in g["grants"] for g in of_entry(puzzle, eid))
+
+
+def partner_spans(puzzle, eid):
+    """[(at, text)] in clue `eid`'s printed text that a run-together partner files: when the puzzle grants `partnerClue`
+    for `eid`, the definitions, indicators and leaves of every entry whose `wordplaySource` is `eid`, each kept only
+    where the clue prints those very letters there. These words are the partner's, so they are no link words of
+    this clue; any other stray word of it stays a link word."""
+    if not allows(puzzle, PARTNER_CLUE, eid):
+        return []
+    clue = next(((e.get("clue") or {}).get("text") or "" for e in puzzle.get("entries") or [] if _eid(e) == eid), "")
+    flat = "".join(ch for ch in clue.lower() if ch.isalnum())
+
+    def key(s):
+        return "".join(ch for ch in str(s).lower() if ch.isalnum())
+    out = []
+    for e in puzzle.get("entries") or []:
+        ann = e.get("annotation") or {}
+        if e.get("wordplaySource") != eid or _eid(e) == eid:
+            continue
+        found = [(d.get("at"), d.get("text")) for d in ann.get("definitions") or [] if isinstance(d, dict)]
+        stack = [ann.get("wordplay")]
+        while stack:
+            n = stack.pop()
+            if not isinstance(n, dict):
+                continue
+            found += [(i.get("at"), i.get("text")) for i in n.get("indicators") or [] if isinstance(i, dict)]
+            if "words" in n:
+                found.append((n.get("at"), n["words"]))
+            stack += list(n.get("parts") or [])
+        for at, text in found:
+            if isinstance(at, int) and text and key(clue[at:at + len(str(text))]) == key(text):
+                out.append((at, text))
+    return out
 
 
 def _device_kinds(node, granted_ops):

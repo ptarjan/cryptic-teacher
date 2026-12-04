@@ -450,6 +450,8 @@ def tree_view(puzzle):
                 swapped = None
             if swapped is not None:
                 shape_ann = {**shape_ann, "definitions": swapped, "_sourceDefinition": True}
+        if spans := preamble_grants.partner_spans(puzzle, entry_id(held)):
+            shape_ann = {**shape_ann, "_partnerSpans": spans}   # the run-together partner's words are no link words here
         if running_text_device(puzzle):
             shape_ann = {**shape_ann, "_runningText": True}   # the preamble's filler prose is no link word
         for op in check_device_ops(ann, preamble_grants.of_entry(puzzle, entry_id(held)), puzzle_solutions(puzzle)):

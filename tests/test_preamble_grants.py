@@ -107,4 +107,39 @@ try:
 except ValueError:
     same("a second bad quote is no reading", "refused", "refused")
 
+# partnerClue: a run-together clue's partner words are no link words; an ordinary clue's stray words still are.
+import validate_shape_warn as VW
+RT = "Clues to the pairs of across answers have been run together."
+RTG = {"grants": ["partnerClue"], "clues": ["12-across"], "words": "Clues to the pairs of across answers have been run together"}
+RTCLUE = "10 returns in time to depress viewer, including fine drama series in cut"
+rt = {"id": "t-2", "preamble": RT, "preambleGrants": [RTG], "entries": [
+    {"number": 12, "direction": "across", "clue": {"text": RTCLUE, "enumeration": "6"}},
+    {"number": 13, "direction": "across", "clue": {"text": "See 12", "enumeration": "8"}, "wordplaySource": "12-across",
+     "annotation": {"definitions": [{"text": "See", "at": 0}], "wordplay": {"op": "container", "indicators": [
+         {"text": "including", "at": RTCLUE.index("including")}], "parts": [
+         {"words": "cut", "at": RTCLUE.index("cut"), "gives": "LOIN"},
+         {"words": "fine", "at": RTCLUE.index("fine"), "gives": "OK"}]}}}]}
+spans = G.partner_spans(rt, "12-across")
+same("the partner's filed words are found in the clue", sorted(t for _, t in spans), ["cut", "fine", "including"])
+same("a clue the grant does not name has none", G.partner_spans(rt, "13-across"), [])
+rt_no = copy.deepcopy(rt)
+rt_no["preambleGrants"] = []
+same("no grant, no partner words", G.partner_spans(rt_no, "12-across"), [])
+rt_bad = copy.deepcopy(rt)
+rt_bad["entries"][1]["annotation"]["wordplay"]["parts"][0]["at"] = 3     # a span that is not these letters in this clue
+same("a span whose letters the clue does not print there is dropped", [t for _, t in G.partner_spans(rt_bad, "12-across")].count("cut"), 0)
+own = {"definitions": [{"text": "depress", "at": RTCLUE.index("depress")}],
+       "wordplay": {"op": "container", "indicators": [{"text": "in", "at": 11}], "parts": [
+           {"words": "time", "at": 14, "gives": "HR"}, {"words": "10", "at": 0, "gives": "EMMA"}]}}
+stray = VW.stored_link_words(own["wordplay"], own, RTCLUE)
+same("without the grant the partner's words are link words", any("viewer" in w for w in stray), True)
+held = VW.stored_link_words(own["wordplay"], {**own, "_partnerSpans": spans}, RTCLUE)
+same("with it the partner's stretch is no link word", held, [])
+# near miss: an ordinary clue whose stray word is not the partner's keeps it, whatever the grant says
+plain = "10 returns in time to depress viewer, but lately"
+held = VW.stored_link_words(own["wordplay"], {**own, "_partnerSpans": []}, plain)
+same("an ordinary clue's stray words are still refused", any("viewer" in w for w in held), True)
+early = VW.stored_link_words(own["wordplay"], {**own, "_partnerSpans": [(0, "10")]}, plain)
+same("a partner span at the clue's start excuses nothing after it", any("viewer" in w for w in early), True)
+
 sys.exit(1 if fails else 0)

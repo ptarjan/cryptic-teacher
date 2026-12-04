@@ -500,7 +500,8 @@ def _substituting_containers(tree):
 def device_ops(grants):
     """The grant names other than the ones about definitions and alterations: the ops the preamble signs."""
     return {k for g in grants or () for k in g["grants"]} - {
-        preamble_grants.NO_DEFINITION, preamble_grants.LETTER_STEP, preamble_grants.BUILDS_ENTRY}
+        preamble_grants.NO_DEFINITION, preamble_grants.LETTER_STEP, preamble_grants.BUILDS_ENTRY,
+        preamble_grants.PARTNER_CLUE}
 
 
 def letter_steps(grants):

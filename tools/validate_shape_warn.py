@@ -634,6 +634,13 @@ def stored_link_words(tree, ann, clue):
     if extra := definitions.extra_word_span(ann, clue):   # a preamble's extra word, read off by letter: no link either
         spans.append(extra)
     spans += [tuple(s) for s in (ann or {}).get("_otherSpans") or ()]   # another route's words: not links
+    if partner := [tuple(s) for s in (ann or {}).get("_partnerSpans") or () if s[0] >= 0]:
+        # Run-together clues (preambleGrants partnerClue): the partner's own words, and the words that sit
+        # between them and this clue's last filed word, are the partner clue's, not links of this one. Nothing
+        # outside that stretch is excused.
+        first, last = min(a for a, _ in partner), max(a + len(t) for a, t in partner)
+        lo = max([a + len(t) for a, t in spans if a + len(t) <= first] or [0])
+        spans.append((lo, clue[lo:last]))
     # Every span must be the clue's own words: an annotation filed for another clue's text (a puzzle whose wordplay is
     # printed at another entry, `wordplaySwap`) places its words where this clue has others, and the runs between
     # them are nothing a link word can be said of.

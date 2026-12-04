@@ -466,7 +466,7 @@ def findings(entry, ann=None, pid=None):
     """The precise detectors' findings on `ann` (default: the entry's own
     annotation) as "detector: what" strings; [] when they pass it. Given the
     puzzle id `pid`, the findings of a shape rule its profile exempts (a few Azed/Genius ones) are dropped."""
-    got = _findings(entry, ann, _misplaced(entry, pid), _running_text(pid))
+    got = _findings(entry, ann, _misplaced(entry, pid), _running_text(pid), _partner(entry, pid))
     return [f for f in got if not exempt(pid, f.split(":")[0])] if pid else got
 
 
@@ -537,17 +537,46 @@ def _running_text(pid):
     return hit[1]
 
 
-def _judged(entry, ann, misplaced, running_text):
+def _partner(entry, pid):
+    """The words of this clue that its run-together partner files (preamble_grants.partner_spans), [] unless the
+    puzzle's preambleGrants grant partnerClue for it."""
+    if not pid or not entry:
+        return []
+    import json
+    import preamble_grants
+    import puzzle_paths
+    path = puzzle_paths.find_listed(pid)
+    if not path:
+        return []
+    try:
+        mtime = os.stat(path).st_mtime_ns
+    except OSError:
+        return []
+    hit = _partner_cache.get(pid)
+    if hit is None or hit[0] != (str(path), mtime):
+        puzzle = json.loads(open(path, encoding="utf-8").read())
+        hit = ((str(path), mtime), puzzle if any(preamble_grants.PARTNER_CLUE in g["grants"]
+                                                for g in puzzle.get("preambleGrants") or []) else None)
+        _partner_cache[pid] = hit
+    puzzle = hit[1]
+    return preamble_grants.partner_spans(puzzle, f"{entry['number']}-{entry['direction']}") if puzzle else []
+
+
+_partner_cache = {}
+
+
+def _judged(entry, ann, misplaced, running_text, partner=()):
     """`ann` with what the validator's rules need to know of its clue and puzzle."""
     import annotation
     return {**ann, "_answer": _answer(entry),
             **({"_insertedAlteration": True} if annotation.inserted_alteration(entry) else {}),
             **({"definitions": _defs_for(misplaced, ann), "_sourceDefinition": True} if misplaced is not False
                and misplaced is not None else {}),
-            **({"_runningText": True} if running_text else {})}
+            **({"_runningText": True} if running_text else {}),
+            **({"_partnerSpans": list(partner)} if partner else {})}
 
 
-def _findings(entry, ann=None, misplaced=False, running_text=False):
+def _findings(entry, ann=None, misplaced=False, running_text=False, partner=()):
     """The detectors' findings on every route of the clue (annotation.routes), each once."""
     import annotation
     ann = entry.get("annotation") if ann is None else ann
@@ -555,11 +584,11 @@ def _findings(entry, ann=None, misplaced=False, running_text=False):
         return []
     out = []
     for route in annotation.routes(ann):
-        out += [f for f in _route_findings(entry, route, misplaced, running_text) if f not in out]
+        out += [f for f in _route_findings(entry, route, misplaced, running_text, partner) if f not in out]
     return out
 
 
-def _route_findings(entry, ann, misplaced=False, running_text=False):
+def _route_findings(entry, ann, misplaced=False, running_text=False, partner=()):
     import clue_shapes as cs
     import shape_suspects as ss
     wp = ann["wordplay"]
@@ -576,7 +605,7 @@ def _route_findings(entry, ann, misplaced=False, running_text=False):
     # so the gate is every rule in _validator_rules() but unchecked_step (see gated()).
     rules = _validator_rules()
     clue = (entry.get("clue") or {}).get("text", "")
-    ann = _judged(entry, ann, misplaced, running_text)
+    ann = _judged(entry, ann, misplaced, running_text, partner)
     # One finding once: a validator rule whose detector (indInLeaf / ind_in_leaf) already fired is not repeated.
     seen = {f.split(":")[0] for f in found}
     snake = lambda k: re.sub(r"(?<!^)([A-Z])", r"_\1", k).lower()
@@ -1041,7 +1070,7 @@ def settled(entry, reason, puzzle=None):
     fired = {f.split(":")[0] for f in findings(entry, pid=pid)}
     clue = (entry.get("clue") or {}).get("text", "")
     import annotation
-    judged = [_judged(entry, r, _misplaced(entry, pid), _running_text(pid)) for r in annotation.routes(ann)]
+    judged = [_judged(entry, r, _misplaced(entry, pid), _running_text(pid), _partner(entry, pid)) for r in annotation.routes(ann)]
     for n in names:
         if n in fired:
             return False

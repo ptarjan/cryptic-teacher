@@ -84,11 +84,11 @@
     "additionalProperties": false,
     "properties": {
      "grants": {
-      "description": "`noDefinition`: the clue may have no defining word. `letterStep`: its wordplay gains or loses letters no clue word moves. `buildsEntry`: its wordplay builds the altered form entered. An op's name: the clue needs no indicator for that op.",
+      "description": "`noDefinition`: the clue may have no defining word. `letterStep`: its wordplay gains or loses letters no clue word moves. `buildsEntry`: its wordplay builds the altered form entered. `partnerClue`: the clue's printed text also holds the clue run together with it, whose entry (`wordplaySource` = this one) files the partner's words. An op's name: the clue needs no indicator for that op.",
       "type": "array",
       "minItems": 1,
       "items": {
-       "enum": ["noDefinition", "letterStep", "buildsEntry", "anagram", "hidden", "reversal", "first", "last", "homophone", "deletion", "container"]
+       "enum": ["noDefinition", "letterStep", "buildsEntry", "partnerClue", "anagram", "hidden", "reversal", "first", "last", "homophone", "deletion", "container"]
       }
      },
      "clues": {

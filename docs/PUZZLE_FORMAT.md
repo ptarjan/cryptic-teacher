@@ -421,7 +421,9 @@ tree.
   the FT's own PDF is read (`ft_pdf_puzzles.py preambles`: the PDF's JOTTER PAD
   note, verbatim, its URL appended to `solutions.check`); the PDFs exist to 2018.
 - `preambleGrants` (puzzle level) is what the preamble lets clues leave out, one item per statement:
-  `grants` (`noDefinition`, `letterStep`, `buildsEntry`, or the name of an op that needs no indicator),
+  `grants` (`noDefinition`, `letterStep`, `buildsEntry`, `partnerClue` (the clue's text also holds the clue run
+  together with it, filed by the entry whose `wordplaySource` is this one: those words, and the stretch between them and
+  this clue's last filed word, are no link words; `read_preamble.py --again` adds it), or the name of an op that needs no indicator),
   `words` (the preamble's phrase that says so, verbatim), and the clues it covers: `clues` (entry ids,
   `across`, `down`; absent, any clue) and `count` (the most it can cover, when the preamble gives a number and
   not which). `letters` on a `letterStep` says which letters, when not one. `[]`: read, grants nothing; absent:

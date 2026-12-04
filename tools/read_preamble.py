@@ -27,6 +27,7 @@ ASK = """A cryptic crossword's preamble may change the rules for some of its clu
 - "noDefinition": the clue has no word defining its answer (it is undefined, partial, incomplete, unclued, wordplay only, or the preamble defines it).
 - "letterStep": the clue's wordplay lacks letters of the answer, or builds extra ones, and no clue word says so. Add "letters": "any" when that is not exactly one letter. A word or letter printed in the clue that the solver removes first is not this.
 - "buildsEntry": the answer is altered before entry and the clue's wordplay builds the ALTERED form, not the full answer.
+- "partnerClue": the preamble says some clues are run together, so one entry's printed text holds the partner's clue as well (the other entry reads "See 12"). Grant it only for the entry whose text holds both, with "clues" naming it, or "across" when every across clue is a pair; it excuses only the words that belong to the partner clue.
 - "anagram", "hidden", "reversal", "first", "last", "homophone", "deletion", "container": the preamble says every such clue works that way, so no clue word need signal it.
 
 Reply with one JSON object and nothing else:
@@ -62,6 +63,9 @@ def main(argv=None):
     ap.add_argument("ids", nargs="+")
     ap.add_argument("--model", default="sonnet")
     ap.add_argument("--effort", default="medium")
+    ap.add_argument("--again", action="store_true",
+                    help="also read a puzzle whose preamble says clues are run together and whose reading grants no partnerClue; "
+                         "its earlier grants stay and the new partnerClue ones are added")
     args = ap.parse_args(argv)
     failed = 0
     for pid in args.ids:
@@ -70,7 +74,8 @@ def main(argv=None):
         if path is None or (puzzle_paths.ROOT / ".blind" / f"{pid}.json").exists():
             continue
         puzzle = read_puzzle_file(path)
-        if not preamble_grants.unread(puzzle):
+        again = args.again and preamble_grants.wants_partner(puzzle)
+        if not (preamble_grants.unread(puzzle) or again):
             continue
         from author_trial import claude, parse_object
         try:
@@ -79,6 +84,13 @@ def main(argv=None):
             print(f"read_preamble: {pid}: {e}", file=sys.stderr)
             failed = 1
             continue
+        if again:
+            keep = [g for g in new["preambleGrants"] if preamble_grants.PARTNER_CLUE in g["grants"]]
+            if not keep:
+                print(f"read_preamble: {pid}: the reading found no partnerClue", file=sys.stderr)
+                failed = 1
+                continue
+            new = puzzle_schema.order({**puzzle, "preambleGrants": puzzle["preambleGrants"] + keep})
         write_puzzle_file(path, new)
         print(pid)
         print(f"read_preamble: {pid}: {json.dumps(new['preambleGrants'], ensure_ascii=False)}", file=sys.stderr)
