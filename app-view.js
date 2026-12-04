@@ -1192,14 +1192,22 @@
   // in drinking spots" has one "in" inside the indicator and one doing the
   // linking. If they claimed first, a word could be taken away from a hint
   // the solver has bought, and the highlighter must never do that.
+  //
+  // A preamble that swaps wordplay between clues quotes the wordplay (its
+  // indicators, link words and pieces) from ANOTHER entry's clue, so only the
+  // definitions are this clue's to place: a short word the two clues share
+  // would otherwise be lit, and asked about, in the wrong one.
+  const wordplayQuoted = (e) => { const a = annOf(e); return !!a && a.wordplayClue != null; };
   function placedFragments(e) {
     const ann = annOf(e);
     if (!ann) return [];
     const frags = [];
     const add = (text, kind, at, unit) => { if (text) frags.push({ text, kind, n: frags.length, at, unit }); };
     (ann.definitions || []).forEach((d, k) => add(d.text, k ? "def2" : "def", d.at));
-    (ann.indicators || []).forEach((t, k) => add(t.text, "ind", undefined, k));
-    (ann.linkWords || []).forEach((t) => add(t, "link"));
+    if (!wordplayQuoted(e)) {
+      (ann.indicators || []).forEach((t, k) => add(t.text, "ind", undefined, k));
+      (ann.linkWords || []).forEach((t) => add(t, "link"));
+    }
     // A definition's position is stored, so it claims that span before anything
     // searches; the rest are placed around it.
     const taken = [];
@@ -1225,6 +1233,7 @@
   // leave a seam in the clue.
   function placedPieces(e) {
     const text = clueText(e), out = [];
+    if (wordplayQuoted(e)) return out;
     const taken = placedFragments(e).map((f) => ({ i: f.i, len: f.text.length }));
     blockPieces(e).forEach((b, k) => {
       if (!b || !b.clueFragment) return;

@@ -1231,7 +1231,8 @@
         steps.push({
           key: indicatorKey(unit),
           label: LABELS.indicators,
-          html,
+          // The words are the source clue's, so say where to find them.
+          html: srcNote + html,
           // The rule that outlives this clue, behind a chip (withRuleChip).
           rule: indicatorRulesHTML({ ...ann, indicators: list }, clue, ops)
         });
@@ -1553,7 +1554,7 @@
     if (kinds) {
       placedFragments(e).filter((f) => kinds.includes(f.kind) && (base !== "indicators" || f.unit === indicatorUnit(rung)))
         .forEach((f) => add(f.text, f.i));
-    } else if (rung === "blocks") {
+    } else if (rung === "blocks" && !wordplayQuoted(e)) {
       const b = blockAskAt(e, step);
       const i = b && b.clueFragment ? bestOccurrence(clueText(e), b.clueFragment, []) : -1;
       if (i >= 0) add(b.clueFragment, i);

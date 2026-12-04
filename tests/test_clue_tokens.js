@@ -39,4 +39,22 @@ check(words(B, [at(B, "toto naves"), at(B, "\u2014\u2014 \u2014\u2014")]) === "t
   const edges = new Set(clueTokens(t, clueCuts({})).flatMap((x) => [x.i, x.i + x.text.length]));
   check(edges.has(frags[0].i) && edges.has(frags[0].i + 4), "both edges of 'free' are chip edges");
 }
+
+// A preamble that swaps wordplay between clues: the entry quotes its wordplay
+// from another clue (annotation.wordplayClue), so only its definitions are placed
+// in its own clue, even where an indicator word also occurs there.
+{
+  const a = src.indexOf("const isLetter"), b = src.indexOf("// Which stretches of the clue are lit", a);
+  const make = (ann, text) => new Function("annOf", "clueText", "cpToIdx", "blockPieces",
+    src.slice(a, b) + "\nreturn { placedFragments, placedPieces };")(
+    () => ann, () => text, (s, n) => n, () => (ann.blocks || []));
+  const clue = "Dog in the garden";
+  const base = { definitions: [{ text: "Dog", at: 0 }], indicators: [{ text: "in" }], linkWords: ["the"],
+                 blocks: [{ clueFragment: "garden", gives: "X" }] };
+  const kinds = (ann) => { const m = make(ann, clue); return m.placedFragments({}).map((f) => f.kind).join(",") +
+    "|" + m.placedPieces({}).length; };
+  check(kinds(base) === "def,ind,link|1", "ordinary entry keeps definition, indicator, link and piece: " + kinds(base));
+  const swapped = { ...base, wordplaySource: "6-down", wordplayClue: "Pen in a lake" };
+  check(kinds(swapped) === "def|0", "swapped entry keeps only its definition: " + kinds(swapped));
+}
 process.exit(failures ? 1 : 0);
