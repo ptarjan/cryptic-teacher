@@ -144,7 +144,13 @@ def frugal_memory():
       what the largest took. (No-op without glibc.)
     - RapidOCR's onnxruntime sessions are made with the memory-pattern
       planner off, which otherwise holds a block sized for the largest input
-      between runs (RapidOCR sets neither)."""
+      between runs (RapidOCR sets neither).
+    - and with the CPU memory arena off. The arena (on by default) takes each buffer from a pool that only grows
+      and is never given back, sized in powers of two: a page read whose windows, tiles and column crops are all
+      different shapes (times-1569, Gale Times 1935-02-21: a 2400x1550 clue window read at 9 crop variants by 3
+      readers, then each column alone in tiles) kept every shape's feature maps, RSS 0.9 -> 1.36 GB in the first
+      10 min of a profiled read, step by step inside onnxruntime run, to 3.3 GB before the unit was killed.
+      Without it each buffer is a malloc, handed back at once above the 1 MB threshold set here."""
     try:
         import ctypes
         libc = ctypes.CDLL("libc.so.6")
@@ -161,6 +167,7 @@ def frugal_memory():
     def opts(config):
         sess_opt = made(config)
         sess_opt.enable_mem_pattern = False
+        sess_opt.enable_cpu_mem_arena = False
         return sess_opt
     infer_engine.OrtInferSession._init_sess_opts = staticmethod(opts)
 
