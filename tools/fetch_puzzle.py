@@ -892,9 +892,11 @@ def browser_puzzle(puzzle):
         for e in out["entries"]]
     if out.get("offGrid"):
         out["offGrid"] = [holder(h) for h in out["offGrid"]]
-    # Clues listed in tools/data/shape_reannotate/ are known-bad walkthroughs
+    # Clues listed in tools/data/shape_reannotate/ and still flagged are known-bad walkthroughs
     # awaiting a redo: the app shows "being rewritten" instead of their
-    # step-by-step and building blocks. Read from the file on every build, so a
+    # step-by-step and building blocks. Not every row hides: a clue whose only live finding is one
+    # of shape_queue.SHOWING_DETECTORS (indicator_copy: the tree is sound, only which copy of a
+    # repeated indicator is coloured is in doubt) keeps its walkthrough. Read from the file on every build, so a
     # clue that leaves the queue is back on the next deploy with no list to edit.
     import shape_queue
     redo = shape_queue.hidden(out)

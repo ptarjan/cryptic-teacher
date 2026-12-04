@@ -411,7 +411,8 @@ def listed(puzzle):
 def hidden(puzzle):
     """{entry id: reason} for the listed clues whose walkthrough the site hides: those still flagged.
     A stale row (settled(): no detector it names fires now) and a convention-series shape row (never
-    redone, see exempt) hide nothing, so a fixed clue shows before its row is pruned."""
+    redone, see exempt) hide nothing, so a fixed clue shows before its row is pruned. A row naming
+    only SHOWING_DETECTORS (indicator_copy) hides nothing either, unless another finding is live."""
     got = listed(puzzle)
     if not got:
         return got
@@ -427,7 +428,22 @@ def verdict(puzzle, got):
     by_id = {f"{e['number']}-{e['direction']}": e for e in puzzle.get("entries") or []}
     pid = puzzle.get("id")
     return {k: why for k, why in got.items()
-            if not exempt_reason(pid, why, puzzle) and not settled(by_id[k], why, puzzle)}
+            if not exempt_reason(pid, why, puzzle) and not settled(by_id[k], why, puzzle)
+            and not leaves_hint_showing(by_id[k], why, pid)}
+
+
+#: Detectors whose rows ask for a redo but leave the hint showing: the tree is sound and only a
+#: colouring choice is in doubt (indicator_copy: which copy of a repeated indicator is lit).
+SHOWING_DETECTORS = frozenset({"indicator_copy"})
+
+
+def leaves_hint_showing(entry, reason, pid=None):
+    """True when the row names only SHOWING_DETECTORS and no other detector or rule fires on the
+    clue now: its walkthrough stays. A clue with any other live finding stays hidden."""
+    names = reason_names(reason)
+    if not names or not set(names) <= SHOWING_DETECTORS:
+        return False
+    return not [f for f in findings(entry, pid=pid) if f.split(":")[0] not in SHOWING_DETECTORS]
 
 
 _listed_cache = {}
