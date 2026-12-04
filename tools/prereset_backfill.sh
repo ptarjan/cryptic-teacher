@@ -690,6 +690,10 @@ POOL_FIXING=0            # 1 while commit_puzzle's fix run holds this shell
 POOL_REPLANNED_US=0      # when the queue was last re-read and re-ordered
 POOL_POLL_SECS=5         # how often pool_reap looks for an adopted run's end
 POOL_RESUMING=0          # 1 when run_pool picks up a pool a re-exec carried over
+POOL_YIELD=0             # 1 when a tail pool stopped for the main queue (pool_yield_due)
+POOL_YIELD_PCT=""        # the weekly reading that gave the room
+POOL_YIELD_CHECK_US=0    # when pool_yield_due last read the meter
+POOL_YIELD_SECS=120
 
 # How many of POOL_RUNS are still running; the rest have finished and wait
 # for pool_reap to commit them, holding their slots until it does.
@@ -1170,6 +1174,22 @@ pool_topup_room() {
   w=$(weekly_read) || return 1
   awk -v n="$w" -v e="$EXHAUSTED" 'BEGIN{exit !(n != "" && n < e)}'
 }
+# A tail pool (a field or shape backfill, the blog re-check) that Annotate's spent week
+# left behind: whether the weekly meter has room again, i.e. whether the main queue
+# (redo tails lead it, prereset_plan.py) should have the slots. Asked once a
+# POOL_YIELD_SECS: a read is a request the bridge's sampler loses. An unread meter, the
+# deadline or a pause answer no, so a window still spent behaves as it always did.
+# Sets POOL_YIELD_PCT.
+pool_yield_due() {
+  local now=${EPOCHREALTIME/[.,]/} w
+  [ -n "${POOL_PHASE:-}" ] && [ "$POOL_PHASE" != annotate ] || return 1
+  [ $(( now - POOL_YIELD_CHECK_US )) -ge $(( POOL_YIELD_SECS * 1000000 )) ] || return 1
+  POOL_YIELD_CHECK_US=$now
+  past_deadline && return 1
+  w=$(weekly_read) || return 1
+  awk -v n="$w" -v e="$EXHAUSTED" 'BEGIN{exit !(n != "" && n < e)}' || return 1
+  POOL_YIELD_PCT=$w
+}
 POOL_HOLD=0          # 1 while the pool drains or stops: nothing new starts
 # Whether runs are in flight and every task stalls on memory (PSI full avg10 over
 # mem_pressure.HOT_PSI): nothing new starts then, for as long as it lasts. pool_launch's own
@@ -1288,6 +1308,14 @@ run_pool() {
     if [ "$stop" = 0 ] && past_deadline; then
       if [ -e "$PRERESET_PAUSE" ]; then echo "paused ($PRERESET_PAUSE) — stopping"; else echo "deadline reached — stopping"; fi
       weekly_read >/dev/null
+      stop=1
+      POOL_HOLD=1
+    fi
+    # Annotate ended on a spent week and a reset has since given room: the runs in flight
+    # finish, nothing new starts, and the caller goes back to the main queue, read again.
+    if [ "$stop" = 0 ] && [ "${annotate_stopped:-0}" = 1 ] && pool_yield_due; then
+      echo "weekly window has room again (${POOL_YIELD_PCT}%) — finishing the ${#POOL_RUNS[@]} runs in flight, then back to the main queue"
+      POOL_YIELD=1
       stop=1
       POOL_HOLD=1
     fi
@@ -2061,7 +2089,7 @@ p = clue_bag.pickable_ids(); print("\n".join(n for n in sys.stdin.read().split()
   fi
   [ "$shape" = 1 ] && [ "$SHAPE_SWEPT" != 1 ] && shape_widen "$field"
   if [ ${#queue[@]} -gt 0 ]; then
-    run_pool "Backfill $field for" "$prompt" || { burn_stopped=1; break; }
+    run_pool "Backfill $field for" "$prompt" || { [ "$POOL_YIELD" = 1 ] || burn_stopped=1; break; }
   fi
 done
 
@@ -2074,7 +2102,7 @@ unset CT_BACKFILL_FIELD
 # the run fixes ours where the blog is right and files why ours stands where it
 # is not (tools/data/blog_disagree/), which takes the clue off the list.
 # Re-planned when the phase starts, so tonight's filed rows count.
-if [ "$burn_stopped" = 0 ] && ! past_deadline; then
+if [ "$burn_stopped" = 0 ] && [ "$POOL_YIELD" = 0 ] && ! past_deadline; then
   if [ "$POOL_PHASE" != blog-recheck ]; then
     POOL_PHASE=blog-recheck
     python3 tools/blog_compare.py || echo "tools/blog_compare.py failed; re-checking last report's list"
@@ -2084,7 +2112,7 @@ if [ "$burn_stopped" = 0 ] && ! past_deadline; then
   fi
   export CT_BLOG_RECHECK=1   # tools/annotate_check.py blog_due: the blog's clues join a bag's view
   BLOG_PROMPT="In this repo, the annotated crossword @ (@PATH@) has clues whose definition, type or building blocks disagree with what its blog marked: run python3 tools/annotate_check.py @ and read the warnings naming the blog. For each such clue, solve it fresh from the clue and answer. If the blog is right, fix our annotation in @PATH@ (the definition, type or blocks, and every hint and walkthrough line that depends on them, in the same voice). If ours is right, run python3 tools/blog_compare.py --keep @ <entry id> <definition|type|blocks> \"<one sentence: why ours stands>\". The blog can be wrong; never copy its wording. Change nothing else. Run python3 tools/annotate_check.py @ until no blog warning is left and it reports clean. Do not commit — the calling script commits.$SHAPE_EXCEPTION"
-  [ ${#queue[@]} -gt 0 ] && { run_pool "Re-check against its blog:" "$BLOG_PROMPT" || burn_stopped=1; }
+  [ ${#queue[@]} -gt 0 ] && { run_pool "Re-check against its blog:" "$BLOG_PROMPT" || [ "$POOL_YIELD" = 1 ] || burn_stopped=1; }
 fi
 
 # --- 4. the next round ---------------------------------------------------------
@@ -2092,6 +2120,12 @@ fi
 # nothing said stop. A round that launched nothing ends the burn: the backlog
 # read again would launch nothing either.
 [ "$DRY_RUN" = 1 ] && break
+if [ "$POOL_YIELD" = 1 ] && ! past_deadline; then
+  # A tail pool gave way to the main queue (pool_yield_due): Annotate runs again, and the round
+  # counts as busy so the burn does not end on a pool that launched nothing.
+  POOL_YIELD=0 annotate_stopped=0 ROUND_LAUNCHED=1
+  echo "=== weekly window has room again: back to the main queue ==="
+fi
 [ "$burn_stopped" = 0 ] && [ "$annotate_stopped" = 0 ] && ! past_deadline || break
 [ "$ROUND_LAUNCHED" -gt 0 ] || { echo "=== round $BURN_ROUND launched nothing: done ==="; break; }
 BURN_ROUND=$((BURN_ROUND + 1))
