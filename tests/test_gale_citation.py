@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import file_archive_org_puzzles as fa
 import gale_citation as g
 
 BAD = 0
@@ -83,8 +84,6 @@ for key, (agree, of) in g.TRUST.items():
 check("independent untrusted", "galeindependent" in g.TRUST, False)
 
 # --- cited_stale: a scan that titled nothing and was not looked over is due once, its page read yet or not ---
-import file_archive_org_puzzles as fa  # noqa: E402
-
 fa.current_keys = lambda paper: ("k",)
 fa.cited_paper = lambda paper: True
 fa.page_citation = lambda d: (10521, True)
