@@ -1786,60 +1786,42 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mistreated",
+       "at": 30,
+       "note": "mistreated means roughly handled, so the letters are knocked out of order"
+      }
+     ],
      "parts": [
       {
-       "op": "deletion",
+       "op": "middle",
        "indicators": [
         {
          "text": "at heart",
-         "note": "the heart is the inner part, so the outer letters of the two-word run are dropped"
+         "at": 21,
+         "note": "the heart of something is its centre, so only the central letters are taken"
         }
        ],
        "parts": [
         {
-         "words": "which",
-         "note": "taken as written"
-        },
-        {
-         "gives": "WHI"
-        }
-       ]
-      },
-      {
-       "op": "anagram",
-       "indicators": [
-        {
-         "text": "mistreated",
-         "note": "something mistreated is knocked about, so those letters are rearranged"
-        }
-       ],
-       "parts": [
-        {
-         "op": "deletion",
-         "parts": [
-          {
-           "words": "macaque",
-           "note": "taken as written"
-          },
-          {
-           "gives": "QUE"
-          }
-         ]
+         "words": "which macaque",
+         "at": 7
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Asks which primate, the baboon or the macaque, was treated badly.",
-     "walkthrough": "The middle stretch spanning the two words, losing W, HI and QUE, gives six letters to shuffle.",
-     "definitionFit": "The chacma is a large southern African species of baboon."
+     "surface": "A large monkey was bullied by a smaller one that was bad deep down.",
+     "walkthrough": "'at heart' takes the central six letters of the two words together, CHMACA, and 'mistreated' reorders them.",
+     "definitionFit": "It is a large species of monkey found in southern Africa."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "macaque"
+     "misdirectedWord": "heart"
     }
    }
   },
