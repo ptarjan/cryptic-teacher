@@ -1556,7 +1556,10 @@
         .forEach((f) => add(f.text, f.i));
     } else if (rung === "blocks" && !wordplayQuoted(e)) {
       const b = blockAskAt(e, step);
-      const i = b && b.clueFragment ? bestOccurrence(clueText(e), b.clueFragment, []) : -1;
+      // The position the highlighter gives this piece (placedPieces' k is the
+      // index into blockPieces, as blockAskAt's is); a search only where it has none.
+      const placed = b ? placedPieces(e).filter((p) => p.k === (step || 0))[0] : null;
+      const i = placed ? placed.i : b && b.clueFragment ? bestOccurrence(clueText(e), b.clueFragment, []) : -1;
       if (i >= 0) add(b.clueFragment, i);
     }
     return spans;

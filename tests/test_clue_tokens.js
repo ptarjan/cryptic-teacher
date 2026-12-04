@@ -87,5 +87,11 @@ check(words(B, [at(B, "toto naves"), at(B, "\u2014\u2014 \u2014\u2014")]) === "t
   const pieces = make({ definitions: [], indicators: [], linkWords: [], blocks: [{ clueFragment: "in", gives: "X" }],
     wordplay: { op: "concat", parts: [{ words: "in", at: 35 }] } }).placedPieces({});
   check(pieces.length === 1 && pieces[0].i === 35, "piece takes its leaf's position, not the first copy");
+  // The blocks question is graded at placedPieces' position for piece k (app-teach
+  // rungSpans), so two pieces of one word each get their own copy, by index.
+  const two = make({ definitions: [], indicators: [], linkWords: [],
+    blocks: [{ clueFragment: "in", gives: "X" }, { clueFragment: "in", gives: "Y" }],
+    wordplay: { op: "concat", parts: [{ words: "in", at: 17 }, { words: "in", at: 35 }] } }).placedPieces({});
+  check(two.map((p) => p.k + ":" + p.i).join() === "0:17,1:35", "pieces k0/k1 sit at their own copy: " + two.map((p) => p.k + ":" + p.i));
 }
 process.exit(failures ? 1 : 0);
