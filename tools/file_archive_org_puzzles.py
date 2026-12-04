@@ -13286,7 +13286,8 @@ REREAD_REFUSED = {"not-a-grid": "2026-10-19T02:29:00+00:00", "no-reading-parses"
                   # lattice/box edges as slice indices (TypeError: slice indices must be integers). 11-23: placed()'s
                   # out-of-date-order message unpacked a missing neighbour (the first or last filed puzzle of
                   # a series, Gale Independent 1999-02..03 newly fetched: cannot unpack non-iterable NoneType).
-                  "crashed": "2026-11-23T19:45:00+00:00"}
+                  # 12-04: JOINED_ROWS' window check used `strip` before it was set (NameError, under-grid Times pages).
+                  "crashed": "2026-12-04T08:30:00+00:00"}
 
 #: {writeFailed message: ISO time}: an edition a puzzle of which failed to
 #: write with that message and was read before that time is read again
@@ -20942,6 +20943,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             split = indy_under_numbers(every, gbox, split, m)
         if wide_read:
             split = beside_split(every, gbox, wide)
+        # The 1945-49 Times' last clues in a strip between title and grid.
+        strip = strip_over(img, gbox, hit["box"], d.name[:4]) if paper.key == "gale" and top is None else None
         if split is not None and not over and not isinstance(split, tuple):
             if kind == "halves" and block_read:
                 split = ink_quarters(img, gbox)
@@ -20988,8 +20991,6 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 and not isinstance(split, Beside) and not right and not third and not wide:
             # INDY_THIRD_TOP: the third column starts beside the grid, over its foot (the plain window's top).
             split, rapid = indy_third_window(img, gbox, split, over, rapid, key, d.name[:4] != "2004" and kind != "thirdtop")
-        # The 1945-49 Times' last clues in a strip between title and grid.
-        strip = strip_over(img, gbox, hit["box"], d.name[:4]) if paper.key == "gale" and top is None else None
         # CENTRED_WORDS: the words a column's edge cut (a head number a few pixels left of its gutter, a head line's
         # box a few pixels past the right edge) assigned to the column holding their centre, read after a poor default
         # read (alt "centred"), kept only if _read_best scores it better.
