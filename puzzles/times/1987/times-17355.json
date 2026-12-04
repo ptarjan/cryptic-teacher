@@ -1049,33 +1049,47 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to capture",
+       "at": 6,
+       "note": "capturing something means holding it inside, so one part surrounds another"
+      }
+     ],
      "parts": [
       {
-       "words": "A",
-       "at": 0
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "gives": "A"
+        },
+        {
+         "words": "way",
+         "at": 2,
+         "gives": "RD",
+         "note": "a way is a road, abbreviated RD"
+        }
+       ]
       },
       {
-       "words": "snake",
-       "at": 19,
+       "words": "a snake",
+       "at": 17,
        "gives": "BOA",
-       "note": "a boa is a constricting snake"
-      },
-      {
-       "words": "way",
-       "at": 2,
-       "gives": "RD",
-       "note": "RD, road, is a way"
+       "note": "a boa is a large snake that squeezes its prey"
       }
      ]
     },
     "explanation": {
-     "surface": "A road where someone catches a snake on board a vessel.",
-     "definitionFit": "Being on a ship or other vessel is being on board it."
+     "surface": "Sailors have a method for catching a serpent loose on their vessel.",
+     "definitionFit": "Passengers who have embarked and not yet landed are in this position."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
     }
    }
   },
