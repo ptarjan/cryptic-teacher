@@ -620,50 +620,37 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
      "parts": [
       {
-       "op": "last",
+       "op": "hidden",
        "indicators": [
         {
          "text": "section of",
          "at": 4,
-         "note": "a section is a slice cut across the join of main and grandstand, so only the end of one and the start of the other are kept"
+         "note": "a section is a slice of something longer, so a run of consecutive letters is cut from the text"
         }
        ],
        "parts": [
         {
-         "words": "main",
+         "words": "main grandstand",
          "at": 15,
-         "note": "the tail end of the word, where the section begins"
+         "gives": "INGRAN",
+         "note": "the run crosses the join between the two words"
         }
        ]
       },
       {
-       "op": "container",
-       "parts": [
-        {
-         "op": "first",
-         "parts": [
-          {
-           "words": "grandstand",
-           "at": 20,
-           "note": "the front of the word, where the section stops"
-          }
-         ]
-        },
-        {
-         "gives": "I",
-         "note": "the letter the wordplay omits, as the preamble warns, restored inside"
-        }
-       ]
+       "gives": "I",
+       "note": "the letter the wordplay omits, as the preamble warns"
       }
-     ]
+     ],
+     "device": true
     },
     "explanation": {
-     "surface": "Someone is fixing or securing a part of a stadium's main stand.",
-     "walkthrough": "'section of' cuts INGRAN across the join of 'main grandstand'; as the preamble warns, this wordplay is one letter short, and the omitted I goes back in before the final N.",
-     "definitionFit": "To ingrain a habit or belief is to fix it firmly and deeply, so the verbs are synonyms."
+     "surface": "Repair work is needed on part of the stadium's biggest stand.",
+     "walkthrough": "'section of' cuts out INGRAN; the I that the preamble says is omitted goes back in before the final N.",
+     "definitionFit": "To ingrain a habit or belief is to implant it firmly and deeply, so that it stays put."
     },
     "features": {
      "answerInScene": false,
@@ -1000,27 +987,22 @@
     ],
     "wordplay": {
      "op": "container",
-     "indicators": [
-      {
-       "text": "welcomed",
-       "at": 23,
-       "note": "the guests are welcomed in, so the letters wanted are taken from inside the words before it"
-      }
-     ],
      "parts": [
       {
-       "op": "deletion",
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "welcomed",
+         "at": 23,
+         "note": "guests who are welcomed are taken inside, so the letters wanted are found within the text"
+        }
+       ],
        "parts": [
         {
          "words": "hotel: termites",
          "at": 7,
-         "note": "the tail end of hotel runs on into the front of termites, the outer letters dropped"
-        },
-        {
-         "gives": "HOT"
-        },
-        {
-         "gives": "MITES"
+         "gives": "ELTER",
+         "note": "the run crosses the join between the two words"
         }
        ]
       },
@@ -1028,12 +1010,13 @@
        "gives": "A",
        "note": "the letter the wordplay omits, as the preamble warns"
       }
-     ]
+     ],
+     "device": true
     },
     "explanation": {
-     "surface": "A bug hotel proudly announces that termites are welcome guests.",
-     "walkthrough": "The hidden ELTER lacks an A; that omitted letter is the sixth of FIBONACCI.",
-     "definitionFit": "An elater is a click beetle, a beetle that springs into the air with a click."
+     "surface": "A bug hotel proudly announces that termites may check in.",
+     "walkthrough": "'welcomed' reads as hospitality but marks letters taken in by the text, across the colon; the preamble says one letter is missing from that run, here an A.",
+     "definitionFit": "An elater is a click beetle, which springs into the air with a click."
     },
     "features": {
      "answerInScene": true,
@@ -1075,16 +1058,16 @@
     ],
     "wordplay": {
      "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "one piece sits within another, which is cut open to hold it"
+      }
+     ],
      "parts": [
       {
        "op": "container",
-       "indicators": [
-        {
-         "text": "in",
-         "at": 29,
-         "note": "the altered bird sits inside the word for noisy"
-        }
-       ],
        "parts": [
         {
          "words": "noisy",
@@ -1093,35 +1076,36 @@
          "note": "loud means noisy"
         },
         {
-         "op": "cycling",
-         "indicators": [
-          {
-           "text": "moving position of head",
-           "at": 5,
-           "note": "the head letter of the bird is moved from the front to the back"
-          }
-         ],
-         "parts": [
-          {
-           "words": "Bird",
-           "at": 0,
-           "gives": "ROOK",
-           "note": "the rook is a black crow-like bird"
-          }
-         ]
+         "gives": "N",
+         "note": "the letter the wordplay omits, as the preamble warns"
         }
-       ]
+       ],
+       "device": true
       },
       {
-       "gives": "N",
-       "note": "the letter the wordplay omits, as the preamble warns"
+       "op": "cycling",
+       "indicators": [
+        {
+         "text": "moving position of head",
+         "at": 5,
+         "note": "the head is the first letter, and it moves to a new place at the other end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bird",
+         "at": 0,
+         "gives": "ROOK",
+         "note": "a rook is a black bird of the crow family"
+        }
+       ]
       }
      ]
     },
     "explanation": {
      "surface": "A bird turns its head about while noisily inspecting something.",
-     "walkthrough": "The bird's head letter goes to its tail, and the wordplay builds LOOKROUD; the omitted N is the fourth letter of the down message.",
-     "definitionFit": "A look-round is a quick survey or inspection of a place."
+     "walkthrough": "'moving position of head' is about the bird's first letter, not its neck, and 'in' puts the result inside the word for noisy; the preamble says one letter is missing, here an N.",
+     "definitionFit": "It is a quick survey of a place, such as a viewer's tour of a house for sale."
     },
     "features": {
      "answerInScene": false,
@@ -1160,7 +1144,7 @@
       {
        "text": "sent back",
        "at": 45,
-       "note": "the whole build is sent back the way it came, read from the end"
+       "note": "something sent back returns the way it came, so the letters are read from the end"
       }
      ],
      "parts": [
@@ -1170,7 +1154,7 @@
         {
          "text": "covering",
          "at": 15,
-         "note": "the critic word wraps over the two initials, holding them inside"
+         "note": "to cover something is to wrap round it, so one piece goes outside another"
         }
        ],
        "parts": [
@@ -1178,7 +1162,7 @@
          "words": "Critic perhaps",
          "at": 0,
          "gives": "SLATER",
-         "note": "a slater is one who slates, criticising harshly; 'perhaps' marks it as an example"
+         "note": "a slater is one who slates, or criticises harshly; 'perhaps' marks a critic as one example"
         },
         {
          "op": "container",
@@ -1189,14 +1173,17 @@
             {
              "text": "initially",
              "at": 35,
-             "note": "only the opening letters of the award words are taken"
+             "note": "initially means at the start, so only opening letters are taken"
             }
            ],
            "parts": [
             {
-             "words": "the Baftas",
-             "at": 24,
-             "note": "the opening letters of the two words"
+             "words": "the",
+             "at": 24
+            },
+            {
+             "words": "Baftas",
+             "at": 28
             }
            ]
           },
@@ -1204,21 +1191,22 @@
            "gives": "U",
            "note": "the letter the wordplay omits, as the preamble warns"
           }
-         ]
+         ],
+         "device": true
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A critic covering the film awards sends back a scathing review.",
-     "walkthrough": "SLATER round T and B, read backwards, gives REBTTALS; the omitted U, between the two Ts, is the fifth letter of the down message. The Baftas are British film awards.",
-     "definitionFit": "Rebuttals are refutations or counter-arguments, replies that contradict and oppose a claim."
+     "surface": "A journalist reporting on a film awards ceremony files a scathing response.",
+     "walkthrough": "'covering' puts T and B ('initially') inside SLATER, and 'sent back' turns it all round; the U that the preamble says is omitted goes between T and B. The Baftas are British film awards.",
+     "definitionFit": "Rebuttals are replies that contradict and reject a claim, so they are responses against it."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "Critic"
+     "misdirectedWord": "covering"
     },
     "hiddenLetter": {
      "kind": "omitted",
@@ -1325,62 +1313,49 @@
       {
        "text": "rising",
        "at": 25,
-       "note": "in a down clue something rising is read from bottom to top, so the run goes backwards"
+       "note": "in a down clue something rising goes from bottom to top, so the letters run backwards"
       }
      ],
      "parts": [
       {
-       "op": "charade",
+       "op": "container",
        "parts": [
         {
-         "op": "last",
+         "op": "hidden",
          "indicators": [
           {
            "text": "restricts",
            "at": 15,
-           "note": "the two place words confine the wanted run, so only the end of Topeka and the start of balcony are kept"
+           "note": "to restrict is to confine, so the text holds the wanted letters within its bounds"
           }
          ],
          "parts": [
           {
-           "words": "Topeka",
+           "words": "Topeka balcony",
            "at": 0,
-           "note": "the tail end of the Kansas city's name"
+           "gives": "EKABALC",
+           "note": "the run crosses the join between the two words"
           }
          ]
         },
         {
-         "op": "container",
-         "parts": [
-          {
-           "op": "first",
-           "parts": [
-            {
-             "words": "balcony",
-             "at": 7,
-             "note": "the front of the word"
-            }
-           ]
-          },
-          {
-           "gives": "M",
-           "note": "the letter the wordplay omits, as the preamble warns, restored inside"
-          }
-         ]
+         "gives": "M",
+         "note": "the letter the wordplay omits, as the preamble warns"
         }
-       ]
+       ],
+       "device": true
       }
      ]
     },
     "explanation": {
-     "surface": "A balcony in Topeka, Kansas, limits a party that is getting going.",
-     "walkthrough": "'restricts' picks out EKABALC across 'Topeka balcony'; with the omitted M the preamble warns of restored it reads EKABMALC, and 'rising' turns that round.",
-     "definitionFit": "A clambake is a seaside social gathering in New England where clams are cooked, so it is an American kind of party."
+     "surface": "A balcony in Topeka, Kansas, holds back a political party on the up.",
+     "walkthrough": "'restricts' marks a run held within the text and 'rising' turns it round, as this is a down clue; the preamble says one letter is missing, here an M. Topeka is the capital of Kansas.",
+     "definitionFit": "It is a seaside gathering, traditional in New England, where shellfish are cooked and eaten."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "restricts"
+     "misdirectedWord": "party"
     },
     "hiddenLetter": {
      "kind": "omitted",
@@ -1476,20 +1451,20 @@
      }
     ],
     "wordplay": {
-     "op": "container",
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "withdrawn",
+       "at": 21,
+       "note": "something withdrawn is drawn back, so the letters run backwards"
+      }
+     ],
      "parts": [
       {
-       "op": "reversal",
-       "indicators": [
-        {
-         "text": "withdrawn",
-         "at": 21,
-         "note": "something withdrawn is drawn back, so the letters run backwards"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "op": "charade",
+         "op": "container",
          "parts": [
           {
            "words": "Hair",
@@ -1498,30 +1473,31 @@
            "note": "a bun is hair coiled at the back of the head"
           },
           {
-           "words": "treatment maybe",
-           "at": 5,
-           "gives": "OIL",
-           "note": "oil is one example of a treatment"
+           "gives": "C",
+           "note": "the letter the wordplay omits, as the preamble warns"
           }
-         ]
+         ],
+         "device": true
+        },
+        {
+         "words": "treatment maybe",
+         "at": 5,
+         "gives": "OIL",
+         "note": "oil is one example of a treatment, as 'maybe' signals"
         }
        ]
-      },
-      {
-       "gives": "C",
-       "note": "the letter the wordplay omits, as the preamble warns"
       }
      ]
     },
     "explanation": {
-     "surface": "A hair treatment is withdrawn from sale.",
-     "walkthrough": "BUN OIL backwards gives LIONUB; the omitted C is the second C of FIBONACCI.",
-     "definitionFit": "The offspring of the big cat is called a cub, so it names a juvenile beast."
+     "surface": "A salon product may be taken off the market for the sake of a little creature.",
+     "walkthrough": "\"Hair treatment\" reads as one product, but it is two pieces, and 'withdrawn' turns them round together; the preamble says one letter is missing, here a C.",
+     "definitionFit": "It is the offspring of a big cat, one example of a juvenile beast."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Hair"
+     "misdirectedWord": "withdrawn"
     },
     "hiddenLetter": {
      "kind": "omitted",
@@ -1629,9 +1605,10 @@
         },
         {
          "gives": "I",
-         "note": "the letter the wordplay omits, as the preamble warns, restored inside"
+         "note": "the letter the wordplay omits, as the preamble warns"
         }
-       ]
+       ],
+       "device": true
       },
       {
        "words": "south",
@@ -1641,9 +1618,7 @@
       },
       {
        "words": "to",
-       "at": 12,
-       "gives": "TO",
-       "note": "taken as written"
+       "at": 12
       },
       {
        "op": "alternate",
@@ -1651,23 +1626,22 @@
         {
          "text": "every so often",
          "at": 20,
-         "note": "taking a letter every so often means alternate letters of Rome, its first and third"
+         "note": "every so often means at regular intervals, so alternate letters are taken"
         }
        ],
        "parts": [
         {
          "words": "Rome",
-         "at": 15,
-         "note": "the alternate letters of the city name"
+         "at": 15
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Someone dashed southward to Rome through a downpour.",
-     "walkthrough": "RAN, S, TO and RM (alternate letters of Rome, signalled by 'every so often') give RANSTORM; the I the preamble says is omitted goes back in after RA.",
-     "definitionFit": "A rainstorm is a heavy fall of rain with wind, a clear example of wet weather."
+     "surface": "Someone occasionally dashed down to the Italian capital through a downpour.",
+     "walkthrough": "'every so often' picks R and M, so the pieces give RANSTORM; the I that the preamble says is omitted goes back in after RA.",
+     "definitionFit": "It is a heavy downpour with wind, one kind of damp conditions."
     },
     "features": {
      "answerInScene": true,
