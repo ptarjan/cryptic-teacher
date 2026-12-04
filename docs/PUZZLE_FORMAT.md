@@ -87,6 +87,12 @@ An annotation filed before trees were checked may hold an `"unchecked": true`
 node where its step could not be rebuilt as an op: its `gives` is taken as
 filed, and the expression cannot write one. The tree, in brief:
 
+- An indicator is `{text, at?, pick?, note?}`. `pick` (integer >= 1) is the copy of a repeated
+  indicator the annotator chose, written `<in#1>` or `<in#2>` in the expression (`wordplay.render`
+  writes it back, `#1` too); it exists only where the clue prints the words more than once. A
+  repeated indicator with no `pick` has an `at` that `wordplay.locate` guessed (the first free
+  copy). `annotation.from_model` refuses a bare one that `tools/indicator_doubt.py` flags, and
+  the detector `indicator_copy` queues stored ones; either `#1` or `#2` clears it.
 - A node is an op `{op, indicators?, parts, spelt?, reading?, n?}` or a leaf
   `{words, at?, gives?, note?}`. A leaf without `gives` is its own letters.
   `gives` on a checked op is refused, because the evaluator works it out.

@@ -369,7 +369,9 @@ Generated from tools/wordplay.py, the parser `wp` must satisfy; do not read it t
                           operation on them (papers gives ID; rev makes DI)
     [clue words]          a leaf whose letters are the words as written
                           (anagram fodder, hidden-word text)
-    [in#2]                the second "in" in the clue; #n picks a repeat
+    [in#2]                the second "in" in the clue; #n picks a repeat (an
+                          indicator the clue prints twice is written <in#1> or
+                          <in#2>, never bare, when it could sit at either)
     LETTERS               letters with no clue words (a preamble's piece, or
                           the letters a del/sub indicator names: del(x, H))
     A + B                 a charade, in answer order, pieces side by side (ins

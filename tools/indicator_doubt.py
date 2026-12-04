@@ -45,9 +45,27 @@ def beside_cost(tree):
 
 
 def repeated_indicators(tree, clue, taken=()):
-    """The tree's indicators whose words the clue prints at least twice as whole words."""
+    """The tree's indicators whose words the clue prints at least twice as whole words
+    and that the model did not place (no `pick`: `<in#1>` is a choice, a bare `<in>` a guess)."""
     return [i for n in wordplay._walk(tree) for i in n.get("indicators") or ()
-            if len(_copies(clue, i["text"], taken)) > 1]
+            if not i.get("pick") and len(_copies(clue, i["text"], taken)) > 1]
+
+
+def choice_message(tree, clue, taken=()):
+    """"" when no indicator's place is in doubt; else what a run must answer, naming each copy
+    of a bare repeated indicator by where it sits. Either answer passes."""
+    if not doubtful(tree, clue, taken):
+        return ""
+    out = []
+    for i in repeated_indicators(tree, clue, taken):
+        copies = _copies(clue, i["text"], taken)
+        where = "; ".join(f"#{k}: word {len(clue[:c].split()) + 1}, after "
+                          f"'{' '.join(clue[:c].split()[-2:]) or 'the start'}'"
+                          for k, c in enumerate(copies, 1))
+        out.append(f"`{i['text']}` is printed {len(copies)} times ({where}): write <{i['text']}#1> "
+                   f"or <{i['text']}#2>")
+    return ("; ".join(out) + ": say which copy signals the operation. Either answer passes; "
+            "the choice is yours, so write the number even when it is #1")
 
 
 def doubtful(tree, clue, taken=()):
@@ -62,6 +80,8 @@ def doubtful(tree, clue, taken=()):
                      + ([(n, "words")] if "words" in n else [])):
             if "at" not in s:
                 return False
+            if s.get("pick"):
+                continue    # the model's own choice: fixed, never moved
             copies = _copies(clue, s[k], taken)
             if s["at"] in copies and len(copies) > 1:
                 movable.append((s, k, copies))

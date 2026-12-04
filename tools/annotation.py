@@ -1367,6 +1367,12 @@ def from_model(m, entry, puzzle=None):
         drop_vacuous_sound(out["wordplay"])
         merge_sounded_charade(out["wordplay"], wclue)
         hear_the_clue_word(out["wordplay"])
+        if not entry.get("wordplaySource"):
+            # A repeated indicator written bare, where another copy sits better beside its fodder:
+            # the run names the copy (`<in#1>`, `<in#2>`); either answer passes, nothing is moved for it.
+            import indicator_doubt
+            if why := indicator_doubt.choice_message(out["wordplay"], wclue, taken):
+                raise wordplay.WordplayError(why)
         # A second way the clue builds the answer, from words the first route does not use: each
         # route is placed beside the earlier routes' words, so a word in both takes another copy.
         # (An indicator two anagram routes share has only one copy to take; the retry places it

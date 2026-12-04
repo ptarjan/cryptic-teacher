@@ -46,6 +46,45 @@ tree = {"op": "container", "indicators": [{"text": "in"}],
         "parts": [{"words": "Boat", "gives": "B"}, {"words": "river", "gives": "R"}]}
 check("single copy", D.doubtful(located(tree, once), once), False)
 
+# The run's side: a bare repeated indicator that doubtful() flags is refused by from_model,
+# naming both copies; `#1` and `#2` both pass, are stored as `pick`, and to_model writes them back.
+import annotation
+import apply_annotations
+
+ENTRY = {"number": 1, "direction": "across", "clue": {"text": CHURCH, "enumeration": "7"}, "solution": "MACHINE"}
+PUZZLE = {"id": "cryptic-23822", "entries": [ENTRY]}
+
+
+def model(ind):
+    return {"def": "Organisation of people", "wp": f"ins<{ind}>([American state]MAINE, [church]CH)",
+            "notes": {}, "explanation": {"surface": "x"}}
+
+
+try:
+    annotation.from_model(model("in"), ENTRY, PUZZLE)
+    check("bare refused", "accepted", "refused")
+except wordplay.WordplayError as e:
+    msg = str(e)
+    check("refusal names copy 1", "#1: word 4" in msg, True)
+    check("refusal names copy 2", "#2: word 6" in msg, True)
+    check("refusal says write #n", "<in#1> or <in#2>" in msg, True)
+
+stored = {}
+for n, at in ((1, 23), (2, 33)):
+    ann = annotation.from_model(model(f"in#{n}"), ENTRY, PUZZLE)
+    ind = ann["wordplay"]["indicators"][0]
+    check(f"#{n} stored pick", ind.get("pick"), n)
+    check(f"#{n} stored at", ind.get("at"), at)
+    check(f"#{n} round trip", f"<in#{n}>" in annotation.to_model(ann)["wp"], True)
+    check(f"#{n} survives normalize", wordplay.normalize(ann["wordplay"], CHURCH, "MACHINE")[0]["indicators"][0].get("pick"), n)
+    stored[n] = ann
+
+# A redo whose only change is the choice is not thrown away as "adds nothing".
+old = copy.deepcopy(stored[2])
+for i in old["wordplay"]["indicators"]:
+    del i["pick"]
+check("pick is a change", apply_annotations.redo_adds_nothing(old, stored[2]), False)
+
 if failures:
     print("\n".join(failures))
     sys.exit(1)

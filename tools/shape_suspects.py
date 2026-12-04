@@ -165,14 +165,26 @@ def d_rebus(r):
         return f"rebus clue '{r['clue']}' is not annotated with rebus()"
 
 
-DETECTORS = {"arity_ins": d_arity_ins, "arity_other": d_arity_other, "del_single": d_del_single,
+def d_indicator_copy(r):
+    """A repeated indicator the model never placed (no `pick`) whose first copy sits worse beside its
+    fodder than another: tools/indicator_doubt.py. Answered by writing `<word#n>`, either n."""
+    import copy
+    import indicator_doubt
+    import wordplay
+    taken = [(d["at"], d["at"] + len(d["text"])) for d in r.get("defs") or [] if "at" in d]
+    tree = wordplay.locate(copy.deepcopy(r["wp"]), r["clue"], taken)
+    if why := indicator_doubt.choice_message(tree, r["clue"], taken):
+        return why.split(": say which")[0]
+
+
+DETECTORS = {"indicator_copy": d_indicator_copy, "arity_ins": d_arity_ins, "arity_other": d_arity_other, "del_single": d_del_single,
              "span_overlap": d_span_overlap, "ind_in_leaf": d_ind_in_leaf, "unchecked_leaf": d_unchecked_leaf_word,
              "rebus": d_rebus}
 CDETECTORS = {}
 # Hand-measured precision (share of ~8-16 sampled hits per detector whose tree was wrong or unverifiable
 # against the clue text, 2026-10-15). Detectors measured below 50% (leaf-in-definition ~40%, ins-in-ins,
 # del/rev over a charade, rare skeleton alone, repeated leaf words, bare letters under del) are left out.
-PRECISION = {"arity_ins": 0.95, "arity_other": 0.9, "del_single": 0.9, "span_overlap": 0.9, "ind_in_leaf": 0.85,
+PRECISION = {"indicator_copy": 0.5, "arity_ins": 0.95, "arity_other": 0.9, "del_single": 0.9, "span_overlap": 0.9, "ind_in_leaf": 0.85,
              "unchecked_leaf": 0.85, "rebus": 0.9}
 
 

@@ -11,7 +11,9 @@ Grammar
                           operation on them (papers gives ID; rev makes DI)
     [clue words]          a leaf whose letters are the words as written
                           (anagram fodder, hidden-word text)
-    [in#2]                the second "in" in the clue; #n picks a repeat
+    [in#2]                the second "in" in the clue; #n picks a repeat (an
+                          indicator the clue prints twice is written <in#1> or
+                          <in#2>, never bare, when it could sit at either)
     LETTERS               letters with no clue words (a preamble's piece, or
                           the letters a del/sub indicator names: del(x, H))
     A + B                 a charade, in answer order, pieces side by side (ins
@@ -112,8 +114,10 @@ cannot add any.
 
 Stored tree: a leaf is {"words", "at", "gives"?, "note"?} ({"gives"} alone
 for letters with no words); an op is {"op", "indicators"?: [{"text", "at",
-"note"?}], "parts": [...]}, with "spelt" on homophone/spoonerism and "n" on
-nth. "at" is filled when `parse` is given the clue.
+"pick"?, "note"?}], "parts": [...]}, with "spelt" on homophone/spoonerism and
+"n" on nth. "at" is filled when `parse` is given the clue. "pick" is the copy
+number the model wrote (`<in#1>`, `<in#2>`) for an indicator the clue prints
+twice: the choice is the model's, where a bare word's `at` is a guess.
 
 An anagram's parts are its fodder, one pool of letters: `ana(x + y)` stores
 x and y as the anagram's own parts, never a charade under it, since nothing
@@ -930,6 +934,8 @@ def locate(node, clue, taken=()):
         if m and text not in clue:
             text, nth = m.group(1), int(m.group(2))
             span[key] = text
+            if key == "text":
+                span["pick"] = nth    # the model chose this copy of a repeated indicator: kept, not a guess
         elif "#" in text and text not in clue and _strip_inner_marks(text):
             text, nth = _strip_inner_marks(text)
             span[key] = text
@@ -1006,7 +1012,8 @@ def render(node):
         if node.get("redacted"):
             return f"[{node['words']}]{node['redacted']}={node.get('gives', '')}"
         return f"[{node['words']}]{node.get('gives', '')}"
-    inds = "".join(f"<{i['text']}>" for i in node.get("indicators") or [])
+    inds = "".join(f"<{i['text']}#{i['pick']}>" if i.get("pick") else f"<{i['text']}>"
+                   for i in node.get("indicators") or [])
     op = node["op"]
     if op == "charade":
         out = []
