@@ -10,8 +10,7 @@ run's jobs beside the build's steps. When validate or an annotate shard has
 failed it writes $RUNNER_TEMP/MARKER and ends the step that is running: the job
 then fails, its other steps are skipped, and the group is free. The step "Say
 why the build stopped" (which writes $RUNNER_TEMP/SAID first thing) reads the
-marker, names the cause and fails the job; "Save the rows made before the stop"
-follows it.
+marker, names the cause and fails the job.
 
 It ends the step rather than cancelling the run. A cancelled run is listed as
 cancelled even when a shard failed (run 47251956828), which hides the red, and

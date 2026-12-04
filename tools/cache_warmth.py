@@ -36,7 +36,7 @@ MAX_MISSING = 1500
 
 def row_maps():
     """(module, function, roots, salt) of every cached_map the warm-up slices
-    fill (fetch_puzzle.warm_rows): the same arguments, so the same code keys."""
+    fill: the same arguments as the maps' callers, so the same code keys."""
     import difficulty
     return [
         ("fetch_puzzle", "index_row", {"index_row_deps"}, ""),

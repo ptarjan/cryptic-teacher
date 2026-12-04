@@ -3468,21 +3468,6 @@ def renamed_reprint_rows(puzzles, renamed, taken):
     return rows
 
 
-def warm_rows(i, n):
-    """Make the row-cache rows of every n-th puzzle file (offset i) and nothing
-    else: the per-file passes reindex() runs, over this slice. A cold cache
-    (code changed, so every row is missing) is ~175s of one step, which a
-    step's budget cannot hold; the deploy runs `--warm-rows i/n` as n steps
-    first, each storing its rows as it ends, so the reindex step after them
-    finds every row and only merges. Same keys as reindex() asks for, so the
-    rows are the ones it reuses."""
-    import difficulty
-    paths = sorted(puzzle_files())[i::n]
-    index_rows(paths)
-    difficulty.warm_rows(paths)
-    print(f"warmed {len(paths)} puzzle file(s), slice {i}/{n}")
-
-
 #: A local rebuild that finds more missing index rows than this is a cold
 #: rebuild (~63k rows, ~2000 CPU-s), not a tick: it stops unless allowed.
 FULL_SCAN_MISSES = 5000
@@ -3505,15 +3490,8 @@ def plain_reindex_allowed():
     return full_reindex_allowed() or bool(os.environ.get("CT_ALLOW_PLAIN_REINDEX"))
 
 
-#: `--reindex --unless-cold`'s exit code when the rows are cold.
-COLD_EXIT = 75
-
-
-def reindex(unless_cold=False):
+def reindex():
     """Rebuild puzzles/index.json and puzzles/idx/ from the puzzle files on disk.
-    `unless_cold`: exit COLD_EXIT, making nothing, when more than
-    FULL_SCAN_MISSES index rows are missing (tests.yml's `pages` jobs then
-    make the rows between them).
 
     Both are generated and untracked, so this is the one entry point: every
     local tool rebuilds through it before reading the index, rather than each
@@ -3537,11 +3515,8 @@ def reindex(unless_cold=False):
         # the (also expensive) corpus-wide scoring starts.
         try:
             puzzles = index_rows(puzzle_files(),
-                                 max_miss=None if full_reindex_allowed() and not unless_cold else FULL_SCAN_MISSES)
+                                 max_miss=None if full_reindex_allowed() else FULL_SCAN_MISSES)
         except row_cache.TooManyMisses as err:
-            if unless_cold:
-                print(err)
-                raise SystemExit(COLD_EXIT)
             raise SystemExit(f"refusing a local full scan: {err}.\n{FULL_SCAN_ADVICE}")
     try:
         if only:
@@ -4611,7 +4586,7 @@ def main(argv):
             print(f"refusing a plain --reindex on this machine.\n{FULL_SCAN_ADVICE}", file=sys.stderr)
             return 2
         t0 = time.monotonic()
-        index = reindex(unless_cold="--unless-cold" in argv[1:])
+        index = reindex()
         print(f"indexed {len(index['puzzles'])} puzzle(s); latest = {index['latest']}"
               f" ({time.monotonic() - t0:.1f}s)")
         return 0
@@ -4632,10 +4607,6 @@ def main(argv):
         line = reindex_from_deploy_once()
         print(line)
         log_rebuild(argv[0], line)
-        return 0
-    if argv[0] == "--warm-rows":
-        i, n = map(int, argv[1].split("/"))
-        warm_rows(i, n)
         return 0
     if argv[0] == "--refresh-unsolved":
         refresh_unsolved()

@@ -124,8 +124,7 @@ jobs:
       # Once validate or an annotate shard has failed, this ends the running step
       # (tools/stop_unshippable.py), so the job fails (not the run: a cancelled
       # run hides its red), its other steps are skipped and the "pages" group is
-      # free. Say why the build stopped reports it and Save the rows made before
-      # the stop keeps what a cold build had made. It does nothing when it cannot
+      # free. Say why the build stopped reports it. It does nothing when it cannot
       # read the job list, and nothing to a build whose check passed or is still
       # running.
       - name: Stop the build when the check has failed
@@ -498,21 +497,6 @@ jobs:
             echo "::error title=Build stopped::the run's annotation check failed (validate or an annotate shard), so this build could not be deployed; it was stopped to free the pages group. The failing job names the clue."
             exit 1
           fi
-      # The rows a cold build made before it was stopped, so the next build does
-      # not start from nothing. Not the row cache's code marker: a part-filled
-      # store must read as cold. Only when the store was cold; the reindex started
-      # in the background may still be writing it, so it is ended first.
-      - name: Save the rows made before the stop
-        if: ${{ !cancelled() && steps.stopped.outputs.stopped == 'true' && steps.rowwarmth.outputs.cold == 'true' }}
-        env:
-          CB_KEY: row-cache-${{ github.sha }}
-          CB_PATH: |
-            .git/ct-rows.sqlite*
-            ~/.cache/cryptic-teacher/code_reach
-        run: |
-          pkill -TERM -f '[f]etch_puzzle.py --reindex' || true
-          sleep 2
-          bash tools/cache_bg.sh bg save rows
       # The puzzles pushed while this run was going started no run of their own
       # (tools/dispatch_pages.py saw this one unfinished), so they are asked for
       # now; that run waits in the group until this one ends. Nothing starts when

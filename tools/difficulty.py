@@ -1063,12 +1063,6 @@ def _files_hash(*paths):
     return h.hexdigest()[:16]
 
 
-def warm_rows(paths):
-    """Make the stored rows all_scores() and history() read, for `paths` only
-    (tools/fetch_puzzle.py --warm-rows): the same call, so the same keys."""
-    difficulty_rows(paths)
-
-
 def all_scores(base=None):
     """Every puzzle's rating as the badges show it: score()'s clue index, and
     where a Times for the Times post has enough comments stating solve times,

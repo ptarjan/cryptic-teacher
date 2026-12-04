@@ -128,23 +128,9 @@ def test_the_workflow_reads_the_markers_the_watch_writes():
 
 def test_the_report_comes_before_the_steps_that_run_after_a_failure():
     order = [PAGES.index(f"- name: {n}\n") for n in
-             (wait_for_build.READY_STEP, "Say why the build stopped", "Save the rows made before the stop",
+             (wait_for_build.READY_STEP, "Say why the build stopped",
               "Save the git store", "Wait for the cache saves")]
     assert order == sorted(order)
-
-
-def test_only_the_rows_of_a_cold_build_are_saved_after_a_stop():
-    text = step("Save the rows made before the stop")
-    assert "steps.stopped.outputs.stopped == 'true'" in text and "steps.rowwarmth.outputs.cold == 'true'" in text
-    assert "!cancelled()" in text
-    assert "CB_GATE" not in text, "the gate waits for site checks that never ran"
-    assert "bash tools/cache_bg.sh bg save rows" in text
-    # the key the normal save uses, with the same paths (they are part of the cache's version)
-    normal = step("Save the row cache")
-    for part in ("CB_KEY: row-cache-${{ github.sha }}", ".git/ct-rows.sqlite*", "~/.cache/cryptic-teacher/code_reach"):
-        assert part in normal and part in text
-    # not the code marker: the shards would read a part-filled store as holding this code's rows
-    assert "row-code" not in text and "rowcode" not in text
 
 
 def test_the_step_is_the_runners_tree_and_nothing_else():
