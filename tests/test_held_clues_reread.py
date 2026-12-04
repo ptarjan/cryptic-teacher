@@ -162,6 +162,15 @@ check("a joined file's held clue with a neighbour's cut words takes the reread's
 check("a held clue the reread merely drops a word of stays", "2-across" not in got, got)
 check("a held clue the reread replaces with another line stays", "3-across" not in got, got)
 check("outside a joined file the three-clue rule stands", not fa.glue_mended(clued(JOINED_OLD), clued(JOINED_NEW)))
+# A held light with no clue text (Times 1938-06-21's file) is no neighbour to compare with, and no crash.
+blank = clued(JOINED_OLD)
+blank["entries"][3]["clue"]["text"] = None
+fa.JOINED_HELD.set(True)
+try:
+    got = fa.glue_mended(blank, clued(JOINED_NEW))
+finally:
+    fa.JOINED_HELD.set(False)
+check("a held light with no clue text is passed over", "1-across" in got, got)
 
 # GLUE_PIECES (times-2396, 2848, 2160, 2185): a read with no joinedRows mends a file with COLUMN_GLUE_FILE clues that hold other
 # clues' words; a run two clues' lines made is covered by pieces; a run inside a replaced span is found; respacing is no run.

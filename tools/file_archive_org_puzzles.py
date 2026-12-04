@@ -38378,7 +38378,8 @@ def joined_replaced(old, now, by_run=None, strong=None):
         if not reread_clean(c["text"], c.get("enumeration"), cells, others, c.get("asPrinted") or ()) \
                 or not content_words(was) & content_words(c["text"]):
             continue
-        held_others = {k: (entries[k].get("clue") or {}).get("text") for k in entries if k != lid}
+        held_others = {k: (entries[k].get("clue") or {}).get("text") for k in entries if k != lid
+                       and (entries[k].get("clue") or {}).get("text")}
         pool = {**{("held", k): t for k, t in held_others.items()}, **others}
         run = glued_run(was, c["text"], pool)
         if run or not reread_clean(was, (e.get("clue") or {}).get("enumeration"), cells, held_others):
