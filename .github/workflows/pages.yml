@@ -148,6 +148,23 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      # A site ships only when this run's check passed (the deploy job's wait,
+      # tools/wait_for_build.py), but a build whose check had failed went on
+      # to its end, holding the "pages" group, and so the next push's build,
+      # for up to 33 minutes (run 47250914204). This watches the run's jobs
+      # beside the steps that follow (tools/stop_unshippable.py): once validate
+      # or an annotate shard has failed it ends the running step, so the job
+      # fails (not the run: a cancelled run hides its red), its other steps are
+      # skipped and the group is free. Say why the build stopped reports it and
+      # Save the rows made before the stop keeps what a cold build had made.
+      # It does nothing when it cannot read the job list, and nothing to a
+      # build whose check passed or is still running.
+      - name: Stop the build when the check has failed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          bash tools/bg_job.sh start shipwatch python3 tools/stop_unshippable.py
+          "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
       # Every cache below is restored and saved by tools/cache_bg.sh, a
       # background process beside the steps that follow it, not a step of its
       # own that holds the job: ~80s of restores and ~90s of saves in series
@@ -699,6 +716,39 @@ jobs:
           path: indexnow-urls.txt
           retention-days: 1
           if-no-files-found: error
+      # What Stop the build when the check has failed left: it ended the
+      # running step, so this is the first step to run. It writes its marker
+      # first, which tells the watch to end no more steps, and fails the job.
+      # A build that was not stopped passes through.
+      - name: Say why the build stopped
+        id: stopped
+        if: ${{ !cancelled() }}
+        run: |
+          touch "$RUNNER_TEMP/unshippable.said"
+          if [ -e "$RUNNER_TEMP/unshippable" ]; then
+            echo "stopped=true" >> "$GITHUB_OUTPUT"
+            echo "::error title=Build stopped::the run's annotation check failed (validate or an annotate shard), so this build could not be deployed; it was stopped to free the pages group. The failing job names the clue."
+            exit 1
+          fi
+      # The rows a cold build made before it was stopped (the annotate shards'
+      # taken above, the slices' done), so the next build does not start from
+      # nothing. Not the row cache's code marker: the shards read that to learn
+      # whether the store holds this code's rows, and a part-filled store must
+      # read as cold (tools/cache_warmth.py does). Only when the store was
+      # asked about (the restore had finished) and was cold, and not gated on
+      # the site checks, which never ran. The reindex started in the
+      # background may still be writing the store: it is ended first.
+      - name: Save the rows made before the stop
+        if: ${{ !cancelled() && steps.stopped.outputs.stopped == 'true' && steps.rowwarmth.outputs.cold == 'true' }}
+        env:
+          CB_KEY: row-cache-${{ github.sha }}
+          CB_PATH: |
+            .git/ct-rows.sqlite*
+            ~/.cache/cryptic-teacher/code_reach
+        run: |
+          pkill -TERM -f '[f]etch_puzzle.py --reindex' || true
+          sleep 2
+          bash tools/cache_bg.sh bg save rows
       # The site is up for the deploy job, which is its own job in its own
       # group: the next run need not wait for GitHub's Pages deploy (2-9
       # minutes, 14 in a stalled one) to start, only for this job to end. So
