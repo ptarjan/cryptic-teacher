@@ -16,8 +16,39 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-04",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
+  "printed": {
+   "1-across": "BURNTTOA",
+   "2-down": "RETIRE",
+   "3-down": "TURNIP",
+   "4-down": "OVENGLOVES",
+   "5-across": "CINDER",
+   "6-down": "INEXPERT",
+   "7-down": "DREADFUL",
+   "8-down": "RINGSIDE",
+   "9-across": "WATERBED",
+   "10-across": "DEMEAN",
+   "12-across": "SPADES",
+   "13-down": "STARVATION",
+   "14-across": "LOSTGROUND",
+   "15-down": "PEEPSHOW",
+   "16-down": "ADOPTION",
+   "18-across": "ELDERBERRY",
+   "19-down": "CITRUS",
+   "21-down": "SECOND",
+   "22-across": "PEPLUM",
+   "23-across": "BARITONE",
+   "24-across": "HEIFER",
+   "25-across": "LIBRETTO",
+   "27-across": "ONESHEAD"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -28,7 +59,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Well done corn and butter cooked",
+    "text": "Well done corn and butter I cooked",
     "enumeration": "5,2,1,6",
     "separators": [
      {
@@ -49,7 +80,42 @@
    "group": [
     "1-across",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well done",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooked",
+       "at": 28,
+       "note": "cooking changes the state of the ingredients, so the letters are mixed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "corn and butter I",
+       "at": 10,
+       "note": "these words supply the letters exactly as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook is proud of having prepared buttered corn.",
+     "walkthrough": "'Well done' sounds like praise for the cook, but it describes food left on the heat far too long.",
+     "definitionFit": "Steak that is well done has had a long time on the heat; this phrase exaggerates that until only ash is left."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "Well"
+    }
+   }
   },
   {
    "number": 1,
@@ -62,6 +128,28 @@
    "clue": {
     "text": "Cricketer's hat",
     "enumeration": "6"
+   },
+   "solution": "BOWLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cricketer",
+      "at": 0,
+      "meaning": "in cricket, the player who delivers the ball to the batter"
+     },
+     {
+      "text": "hat",
+      "at": 12,
+      "meaning": "a hard felt hat with a round crown, once standard wear for London businessmen"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is the player who sends the ball down the pitch; the other is the stiff, rounded felt headgear of old City gents."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -76,7 +164,29 @@
     "text": "Stop work and go to bed",
     "enumeration": "6"
    },
-   "solution": "RETIRE"
+   "solution": "RETIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop work",
+      "at": 0,
+      "meaning": "to end a career, usually on reaching pension age"
+     },
+     {
+      "text": "go to bed",
+      "at": 14,
+      "meaning": "to turn in for the night, in formal use"
+     }
+    ],
+    "explanation": {
+     "surface": "A tired worker finishes for the day and turns in.",
+     "definitionFit": "One sense is leaving a career for a pension; the other is a formal verb for turning in at night."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -90,7 +200,49 @@
     "text": "Vegetable container shown in list",
     "enumeration": "6"
    },
-   "solution": "TURNIP"
+   "solution": "TURNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "shown in",
+       "at": 20,
+       "note": "what is shown in something appears within it, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "list",
+       "at": 29,
+       "gives": "TIP",
+       "note": "to list is to lean over like a ship, or tip"
+      },
+      {
+       "words": "container",
+       "at": 10,
+       "gives": "URN",
+       "note": "an urn is a container for ashes or tea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A box for vegetables appears in a catalogue.",
+     "walkthrough": "'list' looks like an inventory, but it has its nautical sense of leaning.",
+     "definitionFit": "It is a round root crop with white and purple skin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "list"
+    }
+   }
   },
   {
    "number": 4,
@@ -110,7 +262,34 @@
      }
     ]
    },
-   "solution": "OVENGLOVES"
+   "solution": "OVENGLOVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They wouldn't allow a show of hands in the kitchen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They wouldn't allow a show of hands in the kitchen",
+       "at": 0,
+       "note": "a show of hands is usually a vote, but here it means hands being visible, and these kitchen items cover them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A cook wears these padded mitts to lift hot dishes, so the hands are covered and cannot be seen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "show"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +316,60 @@
     "text": "Amateur still embracing former spouse on piano",
     "enumeration": "8"
    },
-   "solution": "INEXPERT"
+   "solution": "INEXPERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amateur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 14,
+       "note": "embracing means holding in the arms, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "still",
+       "at": 8,
+       "gives": "INERT",
+       "note": "still means motionless, or inert"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "former spouse",
+         "at": 24,
+         "gives": "EX",
+         "note": "an ex is a former spouse"
+        },
+        {
+         "words": "piano",
+         "at": 41,
+         "gives": "P",
+         "note": "p is the musical abbreviation for piano, meaning softly"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An amateur musician continues to cuddle an old partner on top of a piano.",
+     "definitionFit": "As an adjective, amateur can describe work that lacks skill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "still"
+    }
+   }
   },
   {
    "number": 7,
@@ -151,7 +383,62 @@
     "text": "Terrible daughter going to study, not quite satisfied",
     "enumeration": "8"
    },
-   "solution": "DREADFUL"
+   "solution": "DREADFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terrible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "daughter",
+       "at": 9,
+       "gives": "D",
+       "note": "d is the genealogical abbreviation for daughter"
+      },
+      {
+       "words": "study",
+       "at": 27,
+       "gives": "READ",
+       "note": "to study a subject at university is to read it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not quite",
+         "at": 34,
+         "note": "not quite says that a word is incomplete, so its last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "satisfied",
+         "at": 44,
+         "gives": "FULL",
+         "note": "someone satisfied after a meal is full"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badly behaved daughter leaves for university, still a little discontented.",
+     "definitionFit": "Both adjectives describe something extremely bad, such as awful weather."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +452,41 @@
     "text": "Residing uncomfortably in type of place by arena",
     "enumeration": "8"
    },
-   "solution": "RINGSIDE"
+   "solution": "RINGSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type of place by arena",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "uncomfortably",
+       "at": 9,
+       "note": "uncomfortably suggests being in an awkward position, so the letters are out of their usual places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Residing",
+       "at": 0,
+       "note": "this word supplies the letters exactly as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lives in poor lodgings near a stadium.",
+     "definitionFit": "It describes the seats closest to a boxing match or a circus performance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Residing"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,7 +506,42 @@
      }
     ]
    },
-   "solution": "WATERBED"
+   "solution": "WATERBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "filled mattress",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "found",
+       "at": 10,
+       "note": "to found metal is to melt it and cast it in a new shape, so the letters are recast"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wet bread",
+       "at": 0,
+       "note": "these two words supply the letters exactly as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone discovers soggy bread stuffed inside a mattress.",
+     "walkthrough": "'found' reads as 'discovered', but it signals the anagram in its foundry sense of casting metal.",
+     "definitionFit": "This kind of mattress is a vinyl bag that you sleep on once it has been filled from a hose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 10,
@@ -199,7 +555,48 @@
     "text": "Humble clergyman shows me inside",
     "enumeration": "6"
    },
-   "solution": "DEMEAN"
+   "solution": "DEMEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Humble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 26,
+       "note": "inside says that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clergyman",
+       "at": 7,
+       "gives": "DEAN",
+       "note": "a dean is a senior cleric at a cathedral"
+      },
+      {
+       "words": "me",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A modest vicar invites a visitor indoors.",
+     "walkthrough": "'Humble' looks like an adjective for the clergyman, but it is a verb.",
+     "definitionFit": "Both are verbs meaning to lower someone in dignity or status."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Humble"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,6 +609,58 @@
    "clue": {
     "text": "Each telephones around noon for receipts",
     "enumeration": "8"
+   },
+   "solution": "EARNINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "receipts",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Each",
+       "at": 0,
+       "gives": "EA",
+       "note": "ea. is the abbreviation for each, as on price labels"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 16,
+         "note": "around says that one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "telephones",
+         "at": 5,
+         "gives": "RINGS",
+         "note": "telephones, as a verb, means rings"
+        },
+        {
+         "words": "noon",
+         "at": 23,
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people call at midday to ask for proof of purchase.",
+     "definitionFit": "Receipts can mean money received, which is income, rather than the slips from a till."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "receipts"
+    }
    }
   },
   {
@@ -226,7 +675,49 @@
     "text": "Desmond goes to Cheltenham perhaps in this suit",
     "enumeration": "6"
    },
-   "solution": "SPADES"
+   "solution": "SPADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suit",
+      "at": 43,
+      "note": "a suit here is one of the four sets in a pack of cards"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes to",
+       "at": 8,
+       "note": "going to a place means arriving at it, so the traveller is added to the end of the destination"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cheltenham perhaps",
+       "at": 16,
+       "gives": "SPA",
+       "note": "Cheltenham is an English town known for its mineral springs, and 'perhaps' marks it as an example of a spa"
+      },
+      {
+       "words": "Desmond",
+       "at": 0,
+       "gives": "DES",
+       "note": "Des is the short form of Desmond"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Desmond picks his outfit for a day out, perhaps at Cheltenham races.",
+     "definitionFit": "It is one of the four groups in a pack of playing cards, along with hearts, diamonds and clubs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 13,
@@ -240,7 +731,65 @@
     "text": "A real vagabond initially stuck in the station, fasting",
     "enumeration": "10"
    },
-   "solution": "STARVATION"
+   "solution": "STARVATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fasting",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stuck in",
+       "at": 26,
+       "note": "something stuck in another thing is lodged within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "station",
+       "at": 39,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 16,
+         "note": "initially says to take the initial letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "real",
+         "at": 2
+        },
+        {
+         "words": "vagabond",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A genuine tramp is stranded at a railway station with nothing to eat.",
+     "definitionFit": "Both mean going without food, though fasting is usually by choice."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "station"
+    }
+   }
   },
   {
    "number": 14,
@@ -260,7 +809,59 @@
      }
     ]
    },
-   "solution": "LOSTGROUND"
+   "solution": "LOSTGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "retreated",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 9,
+         "note": "in says that one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "book",
+         "at": 12,
+         "gives": "LOG",
+         "note": "a log is a book of records, such as a ship's"
+        },
+        {
+         "words": "Good man",
+         "at": 0,
+         "gives": "ST",
+         "note": "a good man is a saint, abbreviated to St"
+        }
+       ]
+      },
+      {
+       "words": "plump",
+       "at": 26,
+       "gives": "ROUND",
+       "note": "plump means round in shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A virtuous character in a novel puts on weight and withdraws.",
+     "definitionFit": "An army that is pushed back gives up territory to the enemy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 15,
@@ -271,7 +872,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Entertainment for diarist, we hear, and how",
+    "text": "Entertainment for diarist, we hear, and how!",
     "enumeration": "4-4",
     "separators": [
      {
@@ -280,7 +881,54 @@
      }
     ]
    },
-   "solution": "PEEPSHOW"
+   "solution": "PEEPSHOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entertainment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "PEEPS",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 27,
+         "note": "we hear says that a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "diarist",
+         "at": 18,
+         "gives": "PEPYS",
+         "note": "Samuel Pepys kept a famous diary in 17th-century London"
+        }
+       ]
+      },
+      {
+       "words": "how",
+       "at": 40,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who keeps a diary was thoroughly entertained.",
+     "walkthrough": "The surname Pepys is pronounced 'peeps', which its spelling does not suggest.",
+     "definitionFit": "It was a seaside or fairground amusement in which pictures were viewed through a small hole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "how"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,7 +942,42 @@
     "text": "I do panto for a change, a big change for a child",
     "enumeration": "8"
    },
-   "solution": "ADOPTION"
+   "solution": "ADOPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a big change for a child",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 11,
+       "note": "for a change says that the letters are to be altered in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I do panto",
+       "at": 0,
+       "note": "these words supply the letters exactly as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor tries a Christmas children's show, which is a great novelty for a youngster.",
+     "walkthrough": "'panto' is short for pantomime, a British family show put on at Christmas.",
+     "definitionFit": "A boy or girl who legally joins a new family has a whole new life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 17,
@@ -307,6 +990,75 @@
    "clue": {
     "text": "Parent not starting to hold face the other way in case",
     "enumeration": "8"
+   },
+   "solution": "ARGUMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "case",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to hold",
+       "at": 20,
+       "note": "to hold something is to have it in one's grasp, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not starting",
+         "at": 7,
+         "note": "not starting says that a word lacks its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Parent",
+         "at": 0,
+         "note": "taken as written, before it is cut"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the other way",
+         "at": 33,
+         "note": "the other way says that a word is read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "face",
+         "at": 28,
+         "gives": "MUG",
+         "note": "mug is slang for a face"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent is told to keep looking away as a precaution.",
+     "walkthrough": "'in case' reads as 'as a precaution', but 'case' stands alone as the definition.",
+     "definitionFit": "A lawyer who makes the case for something sets out reasons to support it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -321,7 +1073,59 @@
     "text": "Church official by containing sin produces wine",
     "enumeration": "10"
    },
-   "solution": "ELDERBERRY"
+   "solution": "ELDERBERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Church official",
+       "at": 0,
+       "gives": "ELDER",
+       "note": "an elder is an official in the Presbyterian church"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "containing",
+         "at": 19,
+         "note": "containing says that one piece holds another within it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "by",
+         "at": 16,
+         "note": "taken as written"
+        },
+        {
+         "words": "sin",
+         "at": 30,
+         "gives": "ERR",
+         "note": "to sin is to err, or do wrong"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman keeps wickedness in check and makes wine.",
+     "walkthrough": "'by' looks like a joining word, but its two letters are the container.",
+     "definitionFit": "The small dark fruit gives its name to a traditional home-made country wine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,10 +1136,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Kind of fruit and crust ! break",
+    "text": "Kind of fruit and crust I break",
     "enumeration": "6"
    },
-   "solution": "CITRUS"
+   "solution": "CITRUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "break",
+       "at": 26,
+       "note": "to break something is to put it in pieces, so the letters are split up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crust I",
+       "at": 18,
+       "note": "these words supply the letters exactly as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a simple meal of fruit and a torn piece of bread.",
+     "definitionFit": "It is the family that includes oranges, lemons and limes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
+   }
   },
   {
    "number": 20,
@@ -348,6 +1186,49 @@
    "clue": {
     "text": "Tree-trunk, dry inside, for storing liquid",
     "enumeration": "6"
+   },
+   "solution": "BOTTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for storing liquid",
+      "at": 24,
+      "note": "the phrase gives the purpose of an object, and the answer is the object itself"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 16,
+       "note": "inside says that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tree-trunk",
+       "at": 0,
+       "gives": "BOLE",
+       "note": "a bole is the trunk of a tree"
+      },
+      {
+       "words": "dry",
+       "at": 12,
+       "gives": "TT",
+       "note": "someone dry drinks no alcohol, so is teetotal, abbreviated to TT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hollow log with a dry interior is used to keep water in.",
+     "definitionFit": "It is a glass or plastic vessel with a narrow neck, used to keep wine or milk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dry"
+    }
    }
   },
   {
@@ -362,7 +1243,29 @@
     "text": "Runner-up taking a very short time",
     "enumeration": "6"
    },
-   "solution": "SECOND"
+   "solution": "SECOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Runner-up",
+      "at": 0,
+      "meaning": "the one who finishes just behind the winner"
+     },
+     {
+      "text": "a very short time",
+      "at": 17,
+      "meaning": "one sixtieth of a minute"
+     }
+    ],
+    "explanation": {
+     "surface": "An athlete who just missed first place finishes the race quickly.",
+     "definitionFit": "One sense is the competitor placed just behind the winner; the other is a sixtieth of a minute."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -376,7 +1279,49 @@
     "text": "I reach downwards from the waist, needing fruit after exercise",
     "enumeration": "6"
    },
-   "solution": "PEPLUM"
+   "solution": "PEPLUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I reach downwards from the waist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 48,
+       "note": "after says that one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "exercise",
+       "at": 54,
+       "gives": "PE",
+       "note": "PE is physical education, the school exercise lesson"
+      },
+      {
+       "words": "fruit",
+       "at": 42,
+       "gives": "PLUM",
+       "note": "a plum is a fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bends to stretch, then wants a healthy snack after the workout.",
+     "walkthrough": "'I' is the garment speaking about itself, not a person touching their toes.",
+     "definitionFit": "It is a short flared frill or overskirt that hangs from the waistline of a jacket or dress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "reach"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,7 +1335,61 @@
     "text": "First person to reach a hundred caught by naked singer",
     "enumeration": "8"
    },
-   "solution": "BARITONE"
+   "solution": "BARITONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "singer",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught by",
+       "at": 32,
+       "note": "something caught is held, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "naked",
+       "at": 42,
+       "gives": "BARE",
+       "note": "naked means bare"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "First person",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the first person singular in grammar"
+        },
+        {
+         "words": "a hundred",
+         "at": 22,
+         "gives": "TON",
+         "note": "a ton is slang for a hundred, especially a hundred runs in cricket"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first batsman to make a century is caught by a singer with no clothes on.",
+     "walkthrough": "'First person' suggests a winner, but it is the grammar term.",
+     "definitionFit": "It is a male voice between tenor and bass, and the man who has one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "First"
+    }
+   }
   },
   {
    "number": 24,
@@ -404,7 +1403,58 @@
     "text": "Young cow, next in line, to keep feet half hidden",
     "enumeration": "6"
    },
-   "solution": "HEIFER"
+   "solution": "HEIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young cow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to keep",
+       "at": 25,
+       "note": "to keep something is to hold it, so one piece holds another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "next in line",
+       "at": 11,
+       "gives": "HEIR",
+       "note": "the person next in line to inherit is the heir"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half hidden",
+         "at": 38,
+         "note": "with half of a word out of sight, only the other half is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "feet",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young cow waits in a queue with its hooves partly out of sight.",
+     "definitionFit": "It is the farmer's name for a female that has not yet had a calf."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 25,
@@ -418,7 +1468,70 @@
     "text": "Fish-eater with short bill going West in book",
     "enumeration": "8"
    },
-   "solution": "LIBRETTO"
+   "solution": "LIBRETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "book",
+      "at": 41,
+      "note": "the book of an opera or musical is its text"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "going West",
+       "at": 27,
+       "note": "west is to the left on a map, so the letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Fish-eater",
+         "at": 0,
+         "gives": "OTTER",
+         "note": "an otter is a river animal that eats fish"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "short",
+           "at": 16,
+           "note": "short says that a word loses its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "bill",
+           "at": 22,
+           "gives": "BILL",
+           "note": "taken as written, before it is cut"
+          },
+          {
+           "gives": "L"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nature book shows a stubby-beaked seabird flying west.",
+     "walkthrough": "'Fish-eater with short bill' suggests a bird, but the fish-eater is a mammal.",
+     "definitionFit": "The words of an opera or musical are known as its book."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bill"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,10 +1555,56 @@
      }
     ]
    },
+   "solution": "WENTTO",
    "group": [
     "26-across",
     "27-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made a man dizzy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "obscuring",
+       "at": 18,
+       "note": "obscuring makes something hard to recognise, so the letters are disguised by a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wet nose",
+       "at": 28,
+       "note": "these words supply letters exactly as written"
+      },
+      {
+       "words": "hand",
+       "at": 38,
+       "note": "taken as written"
+      },
+      {
+       "words": "toe",
+       "at": 47,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's head spins as parts of his body disappear from view.",
+     "walkthrough": "'dizzy' could signal an anagram, but it belongs to the definition; 'obscuring' is the signal.",
+     "definitionFit": "Strong drink that did this left the drinker giddy or slightly drunk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "obscuring"
+    }
+   }
   },
   {
    "number": 27,
