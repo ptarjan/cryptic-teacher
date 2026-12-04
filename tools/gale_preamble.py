@@ -34,6 +34,8 @@ NOTICE_DATE = re.compile(r"closing\s*date\b", re.IGNORECASE)
 NOTICE_TAIL = re.compile(r"^\W*(?:first\s+)?post\s+on\b|^\W*on\W*$|^\W*on\s+\w+day\b|^\W*(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b|^\W*\w+day,?\s+\w+\s+\d+", re.IGNORECASE)
 #: The same row with other readers' words before it (the grid's letters it stands beside): it ends on the date.
 NOTICE_TAIL_END = re.compile(r"\bon\s+\w+day,?\s+\w+\s+\d+\W*$", re.IGNORECASE)
+#: A row that is a date alone ("June 12"), the closing date's last words run on into a row of their own.
+DATE_ROW = re.compile(r"^\W*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}\W*$", re.IGNORECASE)
 #: The lists' heading "CLUES" alone on a row (the 1930s pages print the preamble under it, with no notice).
 HEADING = re.compile(r"^\W*CLUES\W*$")
 #: The title row ("Crossword No. 522. By Sirius", "Crossword 2,946") or the setter's alone ("by Amicus") the preamble stands
@@ -271,8 +273,27 @@ def notice_bottom(words, geometry, local=False):
             # preamble is printed under it.
             low = [r[1] for r in narrow if HEADING.match(r[2]) and r[1] > rows[i][1]]
             foot = max(low) if low and found is not HEADING else rows[i][1]
+            if found is not HEADING and foot == rows[i][1] and i == hits[-1]:
+                foot = column_foot(narrow, rows[i], foot)
             return flush(narrow, foot, across) if found is TITLE else foot
     return None
+
+
+def column_foot(narrow, hit, foot):
+    """`foot` (the foot of the anchor's row `hit`), or where the block begins when the anchor stands in another
+    column (the notice's last line, or the title, stands beside the block's lines, level with them): the rows in the
+    lists' column (`narrow`) on the hit's line that are no notice's or title's are the block's, which runs up from the
+    first of them while the rows are no notice's, no title's and no more than a row's height apart."""
+    notice = (NOTICE_END, NOTICE_DATE, NOTICE_START, NOTICE_TAIL, DATE_ROW, TITLE, HEADING)
+    level = [k for k, r in enumerate(narrow) if hit[0] <= (r[0] + r[1]) / 2 <= hit[1]]
+    if not level or any(f.search(narrow[k][2]) for k in level for f in notice):
+        return foot
+    k = level[0]
+    pitch = statistics.median(r[1] - r[0] for r in narrow[max(0, k - 3):k + 4])
+    while k > 0 and narrow[k][0] - narrow[k - 1][1] <= pitch and narrow[k - 1][1] - narrow[k - 1][0] <= TITLE_TALL * pitch \
+            and not any(f.search(narrow[k - 1][2]) for f in notice):
+        k -= 1
+    return narrow[k][0] - 0.25 * pitch
 
 
 def flush(rows, anchor, across):
