@@ -65,7 +65,7 @@ def _old_roles(old, words):
     """For each word in `words`, how the annotation `old` used it, as a phrase for
     the dropped_words message: "leaf 'x y'", "indicator on charade", "definition"."""
     roles = {w: [] for w in words}
-    for n in _walk((old or {}).get("wordplay")):
+    for n in [m for t in annotation.trees(old or {}) for m in _walk(t)]:
         if "op" not in n:
             for w in words & _clue_words(n.get("words")):
                 roles[w].append(f"in leaf [{n.get('words')}]")
@@ -245,7 +245,16 @@ def lesson_warnings(tag, ann, held):
 
 
 def shape_warnings(tag, ann, clue=None, answer=None):
-    """The findings for one annotation's tree shape, each a ratchet marker."""
+    """The findings for one annotation's tree shape, each a ratchet marker. A clue that builds the
+    answer a second way (`alsoWordplay`) has every rule run on each route, a finding once."""
+    out = []
+    for route in annotation.routes(ann):
+        out += [w for w in _route_warnings(tag, route, clue, answer) if w not in out]
+    return out
+
+
+def _route_warnings(tag, ann, clue=None, answer=None):
+    """The findings for the tree of `ann`: one route."""
     tree = ann.get("wordplay")
     out = []
     if k := charade_in_charade(tree):
@@ -624,6 +633,7 @@ def stored_link_words(tree, ann, clue):
         spans.append(removed)
     if extra := definitions.extra_word_span(ann, clue):   # a preamble's extra word, read off by letter: no link either
         spans.append(extra)
+    spans += [tuple(s) for s in (ann or {}).get("_otherSpans") or ()]   # another route's words: not links
     # Every span must be the clue's own words: an annotation filed for another clue's text (a puzzle whose wordplay is
     # printed at another entry, `wordplaySwap`) places its words where this clue has others, and the runs between
     # them are nothing a link word can be said of.
@@ -740,6 +750,10 @@ def ana_apart(tree, ann, clue):
     allowed = set(link_vocabulary())
     for t in definitions.texts(ann or {}):
         allowed |= set(words_of(t))
+    # Two anagram routes sharing one indicator ("Permit Oslo or Rome to slip badly"): the other
+    # route's fodder stands between this one's and the indicator, which is no gap in the clue.
+    for _, text in (ann or {}).get("_sharedWith") or ():
+        allowed |= set(words_of(text))
     pieces = sorted(leaves + nested)
     if max(e for _, e, _ in pieces + own) > len(clue):
         return ""
@@ -770,12 +784,14 @@ def ana_ind_in_fodder(tree):
     return repr(hit[0]) if hit else ""
 
 
-def apart_indicators(tree, clue):
+def apart_indicators(tree, clue, shared=()):
     """[(indicator text, content words in the gap)] for each anagram, reversal or
     hidden indicator with a word between it and what it works on that is not a
     link word. The fodder is the located leaves under the op; an indicator among
     them is touching."""
-    allowed = link_vocabulary()
+    allowed = set(link_vocabulary())
+    for _, text in shared:      # a route sharing this one's anagram indicator: its fodder is no gap
+        allowed |= set(words_of(text))
     out = []
     for node in _walk(tree):
         if node.get("op") not in ADJACENT_OPS or node.get("unchecked"):
@@ -806,9 +822,10 @@ def follow_warnings(tag, ann, held, puzzle):
     if not tree or not clue:
         return []
     out = []
-    for ind, bad in apart_indicators(tree, clue):
-        out.append(f"{tag}: {INDICATOR_APART}: {ind!r} is separated from what it works on by "
-                   f"{', '.join(bad)}; an indicator operates on what it touches")
+    for route in annotation.routes(ann):
+        for ind, bad in apart_indicators(route["wordplay"], clue, route.get("_sharedWith") or ()):
+            out.append(f"{tag}: {INDICATOR_APART}: {ind!r} is separated from what it works on by "
+                       f"{', '.join(bad)}; an indicator operates on what it touches")
     walk = (ann.get("explanation") or {}).get("walkthrough")
     # The walkthrough rung lists every op of the tree itself (app.js wordplaySteps:
     # each indicator marked, each intermediate result derived), so its prose need not

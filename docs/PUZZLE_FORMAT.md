@@ -308,6 +308,18 @@ derived key (`type`, `blocks`, ...) is refused by `from_model`, which names the
 key and asks for `def`, `wp` and `notes`.
 `tests/test_annotate_model_shape.py` holds all of this.
 
+`alsoWordplay` (stored, optional, with `wordplay`): a list of one or two further located wordplay
+trees, for a clue that builds the answer a second way from other clue words ("Grenade exploding and
+terribly angered, let's fight!": two anagrams, one definition). The model writes `wp` as a list of
+expressions; `wordplay` stays the first route and every site rung shows it, the walkthrough adds
+"The clue builds it a second way". Each route is checked as a whole wordplay
+(`validate_shape_ops.also_route_errors`): it gives the answer; it is no cryptic, rebus, reverse or
+bare leaf; its leaves are clue words as written, table abbreviations or lexicon words; it shares no
+clue place with the definition or another route, bar the one indicator two anagram routes may share
+when only and, or or too stand between their fodders; every shape rule runs on it
+(`annotation.routes`), and the words no route and no definition covers are still judged by linkVocab.
+`tests/test_also_wordplay.py` holds it.
+
 The rules below are written against the derived fields (`type`, `answer`,
 `indicators` with `for`, `blocks`, `assembly`, `linkWords`). They are never
 stored: they are read off `annotation.view()`, which derives them from the

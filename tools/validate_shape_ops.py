@@ -1294,3 +1294,82 @@ def scrambled_leaves(tree, min_len=4):
         w, g = wordplay.letters(node["words"]), wordplay.letters(node["gives"])
         n += len(g) >= min_len and g != w and collections.Counter(g) == collections.Counter(w)
     return n
+
+# --- a second complete wordplay (`alsoWordplay`) -------------------------------------------------
+
+#: The words that may join two anagram routes sharing one indicator ("Permit Oslo or Rome to slip badly").
+ROUTE_JOINERS = frozenset(("and", "or", "too"))
+
+
+def _route_leaf_problem(leaf):
+    """Why a route's leaf is not a clue word as written, a table abbreviation or a lexicon word, else ""."""
+    import validate_shape_folds
+    words, gives = leaf.get("words"), wordplay.letters(leaf.get("gives") or "")
+    if not words:
+        return f"a leaf with no clue words ({leaf.get('gives')!r})"
+    if not gives or gives == wordplay.letters(words) or annotation.is_abbreviation(leaf):
+        return ""
+    if gives.lower() in validate_shape_folds._lexicon_letters():
+        return ""
+    return f"[{words}] gives {gives}, which is no clue word as written, table abbreviation or lexicon word"
+
+
+def also_route_errors(ann, clue, built):
+    """What is wrong with the clue's further routes (`alsoWordplay`), as messages; [] for a clue with one
+    route. Each route is a whole wordplay: it gives the answer `built`, is no cryptic, rebus, reverse, phrase or
+    bare leaf, its leaves are clue words as written, table abbreviations or lexicon words, and it shares no clue
+    place with the definition or another route. The one exception: two anagram routes with the same root
+    indicator, joined only by and, or, too. Shape rules run on every route (validate_shape_warn.shape_warnings)."""
+    extra = ann.get(annotation.ALSO)
+    if not extra:
+        return []
+    out = []
+    if not isinstance(ann.get("wordplay"), dict) or not ann.get("definitions"):
+        return ["alsoWordplay needs a wordplay and a definition beside it"]
+    if len(extra) > 2:
+        out.append("alsoWordplay holds at most two further routes")
+    ts = annotation.trees(ann)
+    names = ["the wordplay"] + [f"alsoWordplay[{k}]" for k in range(len(ts) - 1)]
+    defs = [(d["at"], d["at"] + len(d["text"])) for d in ann.get("definitions") or [] if "at" in d]
+    spans, leaves = [], []
+    for name, t in zip(names, ts):
+        if not t.get("op") or t.get("op") in ("cryptic", "rebus", "reverse", "phrase"):
+            out.append(f"{name} is {t.get('op') or 'a bare leaf'}, no wordplay to build the answer a second way")
+            spans.append([])
+            leaves.append([])
+            continue
+        if not wordplay.gives(copy.deepcopy(t), built):
+            out.append(f"{name} does not give {built}")
+        for n in _walk(t):
+            if "op" not in n and (why := _route_leaf_problem(n)):
+                out.append(f"{name}: {why}")
+        spans.append([(at, at + len(x), x) for at, x in annotation.tree_spans(t)])
+        leaves.append([(s["at"], s["at"] + len(s["words"])) for s, k in wordplay._spans(t) if k == "words" and "at" in s])
+    covered = [(a, b) for sp in spans for a, b, _ in sp] + defs
+    for i in range(len(spans)):
+        for j in range(i + 1, len(spans)):
+            shared = {(a, x) for a, b, x in spans[i]} & {(a, x) for a, b, x in spans[j]} \
+                if annotation.shared_indicators(ts[i], ts[j]) else set()
+            clash = [(x, y) for a, b, x in spans[i] for c, d, y in spans[j]
+                     if a < d and c < b and not ((a, x) in shared and (c, y) in shared and (a, x) == (c, y))]
+            if clash:
+                out.append(f"{names[i]} and {names[j]} both use the clue word(s) {clash[0][0]!r}/{clash[0][1]!r}: "
+                           f"a clue word does one job, so a second route is built from other words")
+            if shared and leaves[i] and leaves[j]:
+                a, b = min(s for s, _ in leaves[i]), max(e for _, e in leaves[i])
+                c, d = min(s for s, _ in leaves[j]), max(e for _, e in leaves[j])
+                lo, hi = (b, c) if b <= c else (d, a) if d <= a else (0, 0)
+                if not (b <= c or d <= a):
+                    out.append(f"{names[i]} and {names[j]} share an indicator but their fodders interleave")
+                    continue
+                for m in re.finditer(r"[\w'’]+", clue[lo:hi]):
+                    at = lo + m.start()
+                    if m.group(0).lower() not in ROUTE_JOINERS and not any(s <= at < e for s, e in covered):
+                        out.append(f"{names[i]} and {names[j]} share an indicator, joined by {m.group(0)!r}: only "
+                                   f"{', '.join(sorted(ROUTE_JOINERS))} may stand between their fodders")
+    for (a, b) in defs:
+        for name, sp in zip(names, spans):
+            for c, d, y in sp:
+                if c < b and a < d:
+                    out.append(f"{name} uses {y!r}, a word of the definition")
+    return out

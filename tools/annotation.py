@@ -870,6 +870,74 @@ def link_words(clue, spans):
     return out
 
 
+#: The stored key for the clue's further complete wordplays: a list of one or two located trees.
+ALSO = "alsoWordplay"
+
+
+def trees(ann):
+    """The wordplay trees of `ann`: the first route, then each of its `alsoWordplay`."""
+    first = (ann or {}).get("wordplay")
+    return ([first] if isinstance(first, dict) else []) + [
+        t for t in (ann or {}).get(ALSO) or () if isinstance(t, dict)]
+
+
+def tree_spans(tree):
+    """[(at, text)] of every located leaf's words and indicator of `tree`."""
+    import wordplay
+    return [(s["at"], s[k]) for s, k in wordplay._spans(tree) if isinstance(s.get("at"), int)]
+
+
+def also_spans(ann):
+    """[(at, text)] of every leaf and indicator of the clue's further routes (`alsoWordplay`)."""
+    return [s for t in (ann or {}).get(ALSO) or () if isinstance(t, dict) for s in tree_spans(t)]
+
+
+def _root_indicators(tree):
+    """The (at, text) of an anagram root's own indicators, else an empty set."""
+    if tree.get("op") != "anagram":
+        return frozenset()
+    return frozenset((i["at"], i["text"]) for i in tree.get("indicators") or []
+                     if isinstance(i, dict) and isinstance(i.get("at"), int))
+
+
+def shared_indicators(a, b):
+    """The (at, text) indicators two routes carry in common, when both are anagrams at the root:
+    the one case where two routes may use the same indicator span ("Permit Oslo or Rome to slip
+    badly": one "badly", two fodders). Empty for any other pair."""
+    return _root_indicators(a) & _root_indicators(b)
+
+
+def routes(ann):
+    """One annotation per complete wordplay of `ann`: the stored `wordplay`, then each `alsoWordplay`
+    tree, each a copy of `ann` with that tree as its `wordplay`, no `alsoWordplay`, and
+    `_otherSpans`: the (at, text) spans of the other routes (so a rule that reads a clue's uncovered
+    words does not take them for link words). `_sharedWith` lists the spans of a route sharing its
+    anagram indicator, the only other-route words a gap between indicator and fodder may hold.
+    A clue with one route comes back as it is, in a list."""
+    extra = [t for t in (ann or {}).get(ALSO) or () if isinstance(t, dict)]
+    if not extra or not isinstance(ann.get("wordplay"), dict):
+        return [ann]
+    ts = trees(ann)
+    out = []
+    for i, t in enumerate(ts):
+        r = {k: v for k, v in ann.items() if k != ALSO}
+        r["wordplay"] = t
+        r["_otherSpans"] = [s for j, o in enumerate(ts) if j != i for s in tree_spans(o)]
+        shared = [s for j, o in enumerate(ts) if j != i and shared_indicators(t, o) for s in tree_spans(o)]
+        if shared:
+            r["_sharedWith"] = shared
+        out.append(r)
+    return out
+
+
+def indicator_list(tree):
+    """[{"text", "for", "note"?}] for the indicators of `tree`, as view() lists them for the first route."""
+    nodes = [n for n, _ in _walk(tree)]
+    inds = sorted([(i, OP_TYPE[n["op"]]) for n in nodes if n.get("op") for i in n.get("indicators") or []],
+                  key=lambda it: it[0].get("at", 0))
+    return [{"text": i["text"], "for": t, **({"note": i["note"]} if "note" in i else {})} for i, t in inds]
+
+
 def definition_indicator_type(ann):
     """What an indicator on a definition signals: a second meaning when the
     clue has two definitions or more, else the whole clue read as one (&lit).
@@ -932,6 +1000,16 @@ def view(ann, entry, puzzle=None):
         spans.append(removed)
     if extra := definitions.extra_word_span(ann, clue):    # a preamble's extra word, read off by letter
         spans.append(extra)
+    # A second complete wordplay's words are covered, though never listed with the first route's
+    # indicators and blocks (every rung keeps showing the first route): located here, its
+    # letters proved, its spans kept out of the link words.
+    also = []
+    for t in ann.get(ALSO) or []:
+        t = _clone(t)
+        wordplay.locate(t, clue, def_spans)
+        stamp_yields(t, wordplay.evaluate(t, alteration_from(entry) or answer))
+        also.append(t)
+        spans += [(at, text) for at, text in tree_spans(t)]
     if sourced:
         # Own clue: only the definition's words matter. Source clue: the wordplay's spans, and
         # the source's definition (another answer's, so not a link word either).
@@ -961,6 +1039,8 @@ def view(ann, entry, puzzle=None):
         # The located tree itself: the walkthrough rung steps through it (app.js wordplaySteps).
         stamp_yields(tree, got)
         out["wordplay"] = tree
+    if also:
+        out[ALSO] = also
     for key in ("explanation", "features", "hiddenLetter"):
         if key in ann:
             out[key] = ann[key]
@@ -1214,23 +1294,27 @@ def from_model(m, entry, puzzle=None):
     if not isinstance(m.get("notes", {}), dict):
         raise wordplay.WordplayError("`notes` is an object keyed by span words")
     notes = dict(m.get("notes") or {})
-    wp = m.get("wp")
-    if isinstance(wp, str) and "+" in wp:
-        try:
-            wordplay.parse(wp)
-        except wordplay.WordplayError:
-            # a charade's order word written as `+ +<after>` or a prefix `+<after>(a, b)`:
-            # said the way the parser takes it, when that parses (translate still checks it)
-            mended = wordplay.mend_charade_indicator(wp)
-            if mended:
-                try:
-                    wordplay.parse(mended)
-                    wp = mended
-                except wordplay.WordplayError:
-                    pass
+    wps = m.get("wp")
+    if isinstance(wps, list):
+        if not wps or not all(isinstance(w, str) and w.strip() for w in wps):
+            raise wordplay.WordplayError("`wp` is one expression, or a list of expressions when the clue "
+                                         "builds the answer twice from different words (each a string)")
+        if len(wps) > 3:
+            raise wordplay.WordplayError("`wp` as a list holds at most three expressions, one per way the "
+                                         "clue builds the answer")
+    else:
+        wps = [wps]
+    # a charade's order word written as `+ +<after>` or a prefix `+<after>(a, b)`:
+    # said the way the parser takes it, when that parses (translate still checks it)
+    wps = [mend_charade_order(w) for w in wps]
+    wp = wps[0]
+    if len(wps) > 1 and entry.get("wordplaySource"):
+        raise wordplay.WordplayError("`wp` is a list, but this clue's wordplay is another clue's "
+                                     "(`wordplaySource`): write one expression")
     names = set()
-    if wp:
-        names = {re.sub(r"#\d+$", "", s[k]) for s, k in wordplay._spans(wordplay.parse(wp), True)}
+    for w in wps:
+        if w:
+            names |= {re.sub(r"#\d+$", "", s[k]) for s, k in wordplay._spans(wordplay.parse(w), True)}
     for d in defs:
         raw = d.pop("_raw", d["text"])
         if raw != d["text"] and raw in notes and raw not in names and d["text"] not in notes:
@@ -1273,7 +1357,8 @@ def from_model(m, entry, puzzle=None):
             taken = [(at, at + len(t)) for at, t in kept]
         else:
             taken = [(d["at"], d["at"] + len(d["text"])) for d in defs]
-        out["wordplay"] = wordplay.translate({"wp": wp, "notes": notes}, wclue, want, taken, D.respell)
+        per_route = route_notes(wps, notes)
+        out["wordplay"] = wordplay.translate({"wp": wp, "notes": per_route[0]}, wclue, want, taken, D.respell)
         # A note that only says the table's abbreviation is derivable: dropped,
         # not refused, since view() shows the same gloss from the table.
         strip_abbreviation_notes(out["wordplay"])
@@ -1282,6 +1367,21 @@ def from_model(m, entry, puzzle=None):
         drop_vacuous_sound(out["wordplay"])
         merge_sounded_charade(out["wordplay"], wclue)
         hear_the_clue_word(out["wordplay"])
+        # A second way the clue builds the answer, from words the first route does not use: each
+        # route is placed beside the earlier routes' words, so a word in both takes another copy.
+        # (An indicator two anagram routes share has only one copy to take; the retry places it
+        # there, and the validator holds the pair to the one shape that allows it.)
+        for w, route_note in zip(wps[1:], per_route[1:]):
+            used = list(taken) + [(at, at + len(t)) for tr in trees(out) for at, t in tree_spans(tr)]
+            try:
+                tree = wordplay.translate({"wp": w, "notes": route_note}, wclue, want, used, D.respell)
+            except wordplay.WordplayError:
+                tree = wordplay.translate({"wp": w, "notes": route_note}, wclue, want, taken, D.respell)
+            strip_abbreviation_notes(tree)
+            drop_vacuous_sound(tree)
+            merge_sounded_charade(tree, wclue)
+            hear_the_clue_word(tree)
+            out.setdefault(ALSO, []).append(tree)
     elif notes:
         raise wordplay.WordplayError(
             f"notes {sorted(notes)} name no definition, and there is no `wp`: a note is keyed by "
@@ -1304,6 +1404,48 @@ def from_model(m, entry, puzzle=None):
         out["features"] = {**out["features"], **{k: v for k, v in FEATURE_DEFAULTS.items()
                                                  if k not in out["features"]}}
     return out
+
+
+def mend_charade_order(wp):
+    """`wp` with a charade's order word said the way the parser takes it (`+ +<after>`, or a prefix
+    `+<after>(a, b)`), when that parses; translate still checks it. Anything else comes back as it was."""
+    import wordplay
+    if isinstance(wp, str) and "+" in wp:
+        try:
+            wordplay.parse(wp)
+        except wordplay.WordplayError:
+            mended = wordplay.mend_charade_indicator(wp)
+            if mended:
+                try:
+                    wordplay.parse(mended)
+                    return mended
+                except wordplay.WordplayError:
+                    pass
+    return wp
+
+
+def route_notes(wps, notes):
+    """`notes` divided between the clue's routes, one dict a route, each keyed as that route's own
+    expression repeats words. The model writes one `notes` for the clue, a repeated word's second
+    copy `word#2` whichever route it is in; a note naming no route's span stays with the first,
+    where translate refuses it. Pops what it gives out of `notes`."""
+    import wordplay
+    if len(wps) == 1:
+        return [notes]
+    per = [{} for _ in wps]
+    overall = {}
+    for r, w in enumerate(wps):
+        local = {}
+        for span, key in wordplay._spans(wordplay.parse(w), True):
+            base = re.sub(r"#\d+$", "", span[key])
+            overall[base] = overall.get(base, 0) + 1
+            local[base] = local.get(base, 0) + 1
+            for k in (span[key], base if overall[base] == 1 else f"{base}#{overall[base]}"):
+                if k in notes:
+                    per[r][base if local[base] == 1 else f"{base}#{local[base]}"] = notes.pop(k)
+                    break
+    per[0].update(notes)
+    return per
 
 
 def mend_def_notes(defs, notes):
@@ -1442,6 +1584,8 @@ def to_model(ann):
     tree = ann.get("wordplay")
     if tree:
         out["wp"] = wordplay.render(tree)
+        if ann.get(ALSO):    # a second way: `wp` is a list, one expression a route
+            out["wp"] = [out["wp"]] + [wordplay.render(t) for t in ann[ALSO]]
     if ann.get("spelling"):
         out["answer"] = ann["spelling"]
     for k in ("definedByPreamble", "wordplayOnly", "andLit"):
@@ -1454,12 +1598,13 @@ def to_model(ann):
             notes[d["text"]] = n
     if tree:
         seen = {}
-        for span, key in wordplay._spans(tree, True):
-            name = span[key]
-            seen[name] = seen.get(name, 0) + 1
-            # A note that only restates the abbreviation table is not one to copy.
-            if span.get("note") and not restates_abbreviation(span):
-                notes[name if seen[name] == 1 else f"{name}#{seen[name]}"] = span["note"]
+        for one in trees(ann):      # one count over every route: route_notes divides it again
+            for span, key in wordplay._spans(one, True):
+                name = span[key]
+                seen[name] = seen.get(name, 0) + 1
+                # A note that only restates the abbreviation table is not one to copy.
+                if span.get("note") and not restates_abbreviation(span):
+                    notes[name if seen[name] == 1 else f"{name}#{seen[name]}"] = span["note"]
     if notes:
         out["notes"] = notes
     for k in ("explanation", "features", "hiddenLetter", "removedWord"):

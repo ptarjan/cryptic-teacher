@@ -4,6 +4,7 @@ Moved out of validate_annotations.py unchanged; that module re-exports every nam
 """
 
 import re
+import annotation
 import definitions
 import quotes
 
@@ -102,6 +103,8 @@ def check_coverage(tag, ann, clue, warnings):
         claimed |= set(words_of(lw))
     for b in ann.get("blocks", []):
         claimed |= set(words_of(b.get("clueFragment")))
+    for _, text in annotation.also_spans(ann):     # a second route's leaves and indicators (alsoWordplay)
+        claimed |= set(words_of(text))
     if isinstance(ann.get("removedWord"), str):     # the preamble's redundant word (definitions.REMOVED_WORD)
         claimed |= set(words_of(ann["removedWord"]))
     pieces = claimed - set(words_of(clue))      # a split word (egg + head) is claimed by its pieces

@@ -1391,7 +1391,13 @@
       : wordplaySteps(ann.wordplay, ann.answer, wclue, ann.linkWords);
     const libHTML = wp.liberties.map((l) => `<p class="liberty">${esc(l)}</p>`).join("");
     const olHTML = (ls) => ls.length ? `<div class="wp-steps"><b class="wt-part">Step by step</b><ol>${ls.join("")}</ol></div>` : "";
-    const wpHTML = olHTML(wp.lines) + libHTML;
+    // A clue that builds the answer a second way (`alsoWordplay`): every rung above shows the first
+    // route; the walkthrough adds the others' steps under their own heading.
+    const alsoSteps = ann.fromBlog || straightLadder(ann) ? []
+      : (ann.alsoWordplay || []).map((t) => wordplaySteps(t, ann.answer, wclue, ann.linkWords)).filter((w) => w.lines.length);
+    const alsoHTML = alsoSteps.length
+      ? `<div class="wp-steps"><b class="wt-part">The clue builds it a second way</b>${alsoSteps.map((w) => `<ol>${w.lines.join("")}</ol>`).join("")}</div>` : "";
+    const wpHTML = olHTML(wp.lines) + libHTML + alsoHTML;
     const hasBlocks = steps.some((s) => s.key === "blocks");
     // The model's walkthrough sentence is the same derivation in prose. Where
     // the tree gives numbered steps, they have said it, so the sentence is
@@ -1410,7 +1416,7 @@
       html: wtBody(wpHTML, hasBlocks ? "" : mechanics),
       // The same rung when the building blocks are open above it: the pieces
       // are not listed a second time, only how they join (renderHintPanel).
-      afterBlocks: hasBlocks ? wtBody(olHTML(wp.assembly) + libHTML, "") : null
+      afterBlocks: hasBlocks ? wtBody(olHTML(wp.assembly) + libHTML + alsoHTML, "") : null
     });
     // Ordered by how much each rung gives away, cheapest first — not by the
     // order the rungs are built in, and not by the order people solve in.

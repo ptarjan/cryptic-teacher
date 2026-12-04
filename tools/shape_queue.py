@@ -503,11 +503,20 @@ def _judged(entry, ann, misplaced, running_text):
 
 
 def _findings(entry, ann=None, misplaced=False, running_text=False):
-    import clue_shapes as cs
-    import shape_suspects as ss
+    """The detectors' findings on every route of the clue (annotation.routes), each once."""
+    import annotation
     ann = entry.get("annotation") if ann is None else ann
     if not ann or ann.get("wordplay") is None:
         return []
+    out = []
+    for route in annotation.routes(ann):
+        out += [f for f in _route_findings(entry, route, misplaced, running_text) if f not in out]
+    return out
+
+
+def _route_findings(entry, ann, misplaced=False, running_text=False):
+    import clue_shapes as cs
+    import shape_suspects as ss
     wp = ann["wordplay"]
     row = {"id": "", "series": "", "clue": (entry.get("clue") or {}).get("text", ""),
            "sol": entry.get("solution", ""), "sk": cs.analyse(wp)[0], "line": cs.compact(wp),
@@ -977,11 +986,12 @@ def settled(entry, reason, puzzle=None):
     pid = (puzzle or {}).get("id")
     fired = {f.split(":")[0] for f in findings(entry, pid=pid)}
     clue = (entry.get("clue") or {}).get("text", "")
-    judged = _judged(entry, ann, _misplaced(entry, pid), _running_text(pid))
+    import annotation
+    judged = [_judged(entry, r, _misplaced(entry, pid), _running_text(pid)) for r in annotation.routes(ann)]
     for n in names:
         if n in fired:
             return False
-        if n in rules and not (pid and exempt(pid, n)) and rules[n](ann["wordplay"], judged, clue):
+        if n in rules and not (pid and exempt(pid, n)) and any(rules[n](j["wordplay"], j, clue) for j in judged):
             return False
     return True
 

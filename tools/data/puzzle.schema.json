@@ -906,6 +906,15 @@
      "description": "The clue's wordplay as a checked tree (tools/wordplay.py parses the model's expression into it; annotation.view() derives type, answer, indicator `for`, linkWords, blocks and assembly from it). Absent for a double definition.",
      "$ref": "#/$defs/wordplayNode"
     },
+    "alsoWordplay": {
+     "description": "A clue that builds the answer a second way (or a third) from other clue words: each item is a complete, located wordplay tree like `wordplay`, giving the whole answer, sharing no clue word with the definition or another route (but for the one indicator two anagram routes may share). Only with `wordplay`. The first route is `wordplay`; every rung of the site shows it, and the walkthrough adds the others. Checked by tools/validate_annotations.py (also_route_errors).",
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 2,
+     "items": {
+      "$ref": "#/$defs/wordplayNode"
+     }
+    },
     "spelling": {
      "description": "The display answer where it is not the solution plus the enumeration's separators (CAT-O'-NINE-TAILS, an accent, a Listener's spacing). Refused when it equals the derived form.",
      "type": "string",

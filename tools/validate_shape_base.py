@@ -6,6 +6,7 @@ Moved out of validate_annotations.py unchanged; that module re-exports every nam
 import functools
 import json
 import re
+import annotation
 import wordplay
 
 from validate_base import ROOT
@@ -134,7 +135,7 @@ def _accounted_words(ann, leaves=True):
     """The clue words an annotation accounts for: wordplay leaves (when `leaves`;
     "real" skips junk leaves, unchecked with no `gives`), indicators on any op or definition, definitions, and declared link words."""
     got = set()
-    for n in _walk(ann.get("wordplay")):
+    for n in [m for t in annotation.trees(ann) for m in _walk(t)]:
         if leaves and "op" not in n and (leaves != "real" or n.get("gives") or not n.get("unchecked")):
             got |= _clue_words(n.get("words"))
         for i in n.get("indicators") or []:

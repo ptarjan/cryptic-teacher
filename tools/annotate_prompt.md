@@ -140,6 +140,7 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
 
 **Special clue kinds.**
 - **Double definition**: two `def`s and no `wp`.
+- **Two ways to the answer**: if the clue builds the answer twice from different words, `wp` is a list, one complete expression per way; never use it to place leftover words.
 - **Cryptic definition**: `def` the whole clue, `wp` `cd([the clue's words])`: ONE leaf
   holding the clue words once (never `cd([a], [b])`), with a note, no letters. The note
   describes the reading and never names the answer (no "= ANSWER"). Two

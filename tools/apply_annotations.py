@@ -262,6 +262,10 @@ def normalize(ann, entry, entries, puzzle=None):
         # a stored tree is parse -> evaluate -> normalize too: letters checked, shape made canonical
         out["wordplay"] = wordplay.normalize(
             out["wordplay"], annotation.wordplay_clue(entry, held)[0], entry.get("solution", ""))[0]
+    if isinstance(out.get(annotation.ALSO), list):
+        out[annotation.ALSO] = [
+            wordplay.normalize(t, annotation.wordplay_clue(entry, held)[0], entry.get("solution", ""))[0]
+            if isinstance(t, dict) else t for t in out[annotation.ALSO]]
     return out
 
 

@@ -263,6 +263,7 @@ from validate_shape_leaf import (
     DEL_WRAPS_CHARADE, _pull_part, _anagrams_with_pulled_part, _one_letter_part, ana_lone_edge,
     ana_literal_edge, del_wraps_charade, ana_double_indicator,
 )
+from validate_shape_ops import also_route_errors
 from validate_shape_warn import (
     CHARADE_GLUE, _old_roles, forgiven_dropped_words, redo_lost_words, carry_old_indicators,
     redo_keep_words, redo_regressions, lesson_warnings, shape_warnings, TRANSFORMING_OPS, ADJACENT_OPS,
@@ -782,6 +783,13 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         # The wordplay builds the clue's own word; an alteration then turns it
         # into the entry, and the write gate checks that step.
         built = wordplay_letters(ann, e)
+        # A clue that builds the answer a second way: each further route is a whole wordplay (and
+        # its indicators are documented like the first route's).
+        errors.extend(f"{tag}: {p}" for p in also_route_errors(ann, clue, built))
+        for extra in ann.get(annotation.ALSO) or []:
+            own = {**ann, "type": list(dict.fromkeys(annotation._types(extra))),
+                   "indicators": annotation.indicator_list(extra)}
+            emit(style, "indicator.documented", errors, warnings, check_indicators, tag, own, wc, errors, warnings)
         if build.get("pieces"):
             joined = letters("".join(build["pieces"]))
             if joined != built:
