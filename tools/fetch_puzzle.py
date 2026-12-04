@@ -3336,12 +3336,14 @@ def index_rows(paths, **kw):
     then the shim hashes it took kept for the next run (shim_record.save),
     raise or not."""
     import row_cache
+    import shape_queue
     paths = list(paths)
     if len(paths) > SIDECAR_LISTING_MIN:
         _SIDECAR_BLOBS.update(_clean_sidecar_blobs())
     try:
-        return row_cache.cached_map("fetch_puzzle", index_row, paths,
-                                    roots={"index_row_deps"}, deps=index_row_deps, **kw)
+        with shape_queue.steady():
+            return row_cache.cached_map("fetch_puzzle", index_row, paths,
+                                        roots={"index_row_deps"}, deps=index_row_deps, **kw)
     finally:
         _SIDECAR_BLOBS.clear()
         shim_record.save()
@@ -3490,8 +3492,15 @@ def plain_reindex_allowed():
     return full_reindex_allowed() or bool(os.environ.get("CT_ALLOW_PLAIN_REINDEX"))
 
 
-def reindex():
+#: `--reindex --unless-cold`'s exit code when the rows are cold.
+COLD_EXIT = 75
+
+
+def reindex(unless_cold=False):
     """Rebuild puzzles/index.json and puzzles/idx/ from the puzzle files on disk.
+    `unless_cold`: exit COLD_EXIT, making nothing, when more than
+    FULL_SCAN_MISSES index rows are missing (tests.yml's `pages` jobs then
+    make the rows between them, tools/row_share.py).
 
     Both are generated and untracked, so this is the one entry point: every
     local tool rebuilds through it before reading the index, rather than each
@@ -3515,8 +3524,11 @@ def reindex():
         # the (also expensive) corpus-wide scoring starts.
         try:
             puzzles = index_rows(puzzle_files(),
-                                 max_miss=None if full_reindex_allowed() else FULL_SCAN_MISSES)
+                                 max_miss=None if full_reindex_allowed() and not unless_cold else FULL_SCAN_MISSES)
         except row_cache.TooManyMisses as err:
+            if unless_cold:
+                print(err)
+                raise SystemExit(COLD_EXIT)
             raise SystemExit(f"refusing a local full scan: {err}.\n{FULL_SCAN_ADVICE}")
     try:
         if only:
@@ -4578,7 +4590,7 @@ def main(argv):
             print(f"refusing a plain --reindex on this machine.\n{FULL_SCAN_ADVICE}", file=sys.stderr)
             return 2
         t0 = time.monotonic()
-        index = reindex()
+        index = reindex(unless_cold="--unless-cold" in argv[1:])
         print(f"indexed {len(index['puzzles'])} puzzle(s); latest = {index['latest']}"
               f" ({time.monotonic() - t0:.1f}s)")
         return 0

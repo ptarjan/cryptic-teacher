@@ -77,14 +77,46 @@ def _store():
     return Path(out.stdout.strip()) / "ct-rows.sqlite"
 
 
+ROWS_TABLE = ("CREATE TABLE IF NOT EXISTS rows(key TEXT PRIMARY KEY, val BLOB, deps BLOB, used INTEGER)"
+              " WITHOUT ROWID")
+
+
 def _open():
     conn = sqlite3.connect(_store(), timeout=600)
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA synchronous=NORMAL")
     conn.execute("PRAGMA journal_size_limit=268435456")  # a checkpointed -wal is cut back to 256MB
-    conn.execute("CREATE TABLE IF NOT EXISTS rows(key TEXT PRIMARY KEY, val BLOB, deps BLOB, used INTEGER)"
-                 " WITHOUT ROWID")
+    conn.execute(ROWS_TABLE)
     return conn
+
+
+#: Set to a path, every row a map makes is also written to a store there: what
+#: one CI job made, for the jobs beside and after it to take (tools/row_share.py).
+MADE_ENV = "CT_ROWS_MADE"
+
+
+def _keep_made(made):
+    """Write `made` (rows of the store) to the MADE_ENV store as well."""
+    conn = sqlite3.connect(os.environ[MADE_ENV], timeout=600)
+    try:
+        with conn:
+            conn.execute(ROWS_TABLE)
+            conn.executemany("INSERT OR REPLACE INTO rows VALUES(?,?,?,?)", made)
+    finally:
+        conn.close()
+
+
+def take(path):
+    """Put the rows of the store at `path` (a MADE_ENV one) in this checkout's
+    store; how many. A row is found only under the code, file and content it
+    was made from, so a store from other code costs its space and nothing else."""
+    conn = _open()
+    try:
+        conn.execute("ATTACH ? AS made", (str(path),))
+        with conn:
+            return conn.execute("INSERT OR REPLACE INTO main.rows SELECT * FROM made.rows").rowcount
+    finally:
+        conn.close()
 
 
 PRUNE_BATCH = 2000
@@ -443,8 +475,11 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
             return _key(code, p, _blob_sha(p)) == keys[p]
 
         keep = [p for p in made if unchanged(p)]
-        conn.executemany("INSERT OR REPLACE INTO rows VALUES(?,?,?,?)",
-                         ((keys[p], pickle.dumps(out[p]), pickle.dumps(deps(p, out[p])), today) for p in keep))
+        new = ((keys[p], pickle.dumps(out[p]), pickle.dumps(deps(p, out[p])), today) for p in keep)
+        if os.environ.get(MADE_ENV):
+            new = list(new)
+            _keep_made(new)
+        conn.executemany("INSERT OR REPLACE INTO rows VALUES(?,?,?,?)", new)
         if stale_ok:
             conn.executemany("INSERT OR REPLACE INTO rows VALUES(?,?,?,?)", point(keep))
 

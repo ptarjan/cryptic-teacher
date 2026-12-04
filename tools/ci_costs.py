@@ -69,8 +69,11 @@ def write(path, scripts, smoke):
     """Replace the COST table in ci_shards.js with this run's measurements, so
     the splitter's one source of timings is regenerated, not edited by hand.
     Scripts under MIN_SECONDS fall back to DEFAULT_COST; the smoke slice keeps
-    its entry (and the comment above it) unless the run measured it."""
+    its entry (and the comment above it) unless the run measured it, and so does
+    a script the run did not hold (the fast tier's, whose workflow splits by this
+    table too) while its file is there."""
     import re
+    from pathlib import Path
     text = open(path, encoding="utf-8").read()
     start = text.index("const COST = {")
     end = text.index("\n};", start)
@@ -78,6 +81,10 @@ def write(path, scripts, smoke):
     smoke_line = re.search(r'^  "tools/smoke_test\.js": (\d+),$', block, re.M)
     keep = block[: smoke_line.start()] if smoke_line else block + "\n"
     cost = round(smoke) if smoke else int(smoke_line.group(1))
+    root = Path(__file__).resolve().parent.parent
+    held = {item: int(secs) for item, secs in re.findall(r'^  "(tests/[^"]+)": (\d+),$', block, re.M)
+            if item not in scripts and (root / item).exists()}
+    scripts = {**held, **scripts}
     rows = [f'  "tools/smoke_test.js": {cost},']
     rows += [f'  "{item}": {round(secs)},' for item, secs in sorted(scripts.items(), key=lambda kv: (-kv[1], kv[0]))
              if secs >= MIN_SECONDS]

@@ -198,6 +198,9 @@ jobs:
   pages:
     name: ${{ format('pages {0}', matrix.shard) }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read  # tools/row_share.py reads this run's jobs
     strategy:
       fail-fast: false
       matrix:
@@ -258,11 +261,59 @@ jobs:
           restore-keys: puzzle-shims-
       - name: Unpack the puzzle shims
         run: bash tools/cache_tar.sh unpack .shim-cache.tar
+      # A change to the code an index row reaches makes all ~100k rows cold:
+      # 9-16 minutes of a runner (run 47242206729), in each of the 14 jobs that
+      # build the index. So a cold reindex stops at once (exit 75), each of
+      # these jobs makes its slice of the rows and takes the others', and the
+      # test shards take them all (tools/row_share.py, which says why the wait
+      # cannot deadlock). With warm rows the reindex just runs, ~40 s.
       - name: Build the index the pages read
+        id: index
         env:
           CT_ROW_TIMES: "1"
         run: |
           python3 tools/build_abbreviations.py
+          rc=0
+          python3 tools/fetch_puzzle.py --reindex --unless-cold || rc=$?
+          if [ "$rc" = 75 ]; then echo "cold=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          [ "$rc" = 0 ] || exit "$rc"
+          python3 tools/prune_shims.py
+      - name: Make this shard's rows
+        if: ${{ (steps.index.outputs.cold == 'true') }}
+        env:
+          CT_ROW_TIMES: "1"
+          CT_ROWS_MADE: ${{ runner.temp }}/rows-${{ matrix.shard }}.sqlite
+        run: python3 tools/fetch_puzzle.py --warm-rows ${{ matrix.shard }}/${{ strategy.job-total }}
+      - name: Hand over this shard's rows
+        if: ${{ (steps.index.outputs.cold == 'true') }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: rows-${{ matrix.shard }}
+          path: ${{ runner.temp }}/rows-${{ matrix.shard }}.sqlite
+          retention-days: 1
+          if-no-files-found: ignore
+      - name: Wait for the other shards' rows
+        if: ${{ (steps.index.outputs.cold == 'true') }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/row_share.py wait "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" ${{ matrix.shard }}
+      # A row that does not arrive is made below, so a failed download costs
+      # time and nothing else.
+      - name: Download the other shards' rows
+        if: ${{ (steps.index.outputs.cold == 'true') }}
+        continue-on-error: true
+        uses: actions/download-artifact@v7
+        with:
+          pattern: rows-*
+          path: ${{ runner.temp }}/rows
+          merge-multiple: true
+      - name: Build the index from every shard's rows
+        if: ${{ (steps.index.outputs.cold == 'true') }}
+        env:
+          CT_ROW_TIMES: "1"
+        run: |
+          python3 tools/row_share.py take "$RUNNER_TEMP/rows"
           python3 tools/fetch_puzzle.py --reindex
           python3 tools/prune_shims.py
       - name: Restore the social cards
@@ -448,6 +499,14 @@ jobs:
         run: |
           bash tools/cache_tar.sh unpack .shim-cache.tar
           df -h / | tail -n 1
+      # The rows the `pages` jobs had to make, if any (see there).
+      - name: Download the rows this run made
+        continue-on-error: true
+        uses: actions/download-artifact@v7
+        with:
+          pattern: rows-*
+          path: ${{ runner.temp }}/rows
+          merge-multiple: true
       - name: Build the index the tests read
         # Prints each map's phases and how many rows the cache held, so a slow
         # index says whether the restored rows were the wrong code or too few.
@@ -455,6 +514,7 @@ jobs:
           CT_ROW_TIMES: "1"
         run: |
           python3 tools/build_abbreviations.py
+          python3 tools/row_share.py take "$RUNNER_TEMP/rows"
           python3 tools/fetch_puzzle.py --reindex
           python3 tools/prune_shims.py
       # No saves here: they wrote a second 1.3GB of shims and rows per push

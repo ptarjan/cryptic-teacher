@@ -181,8 +181,30 @@ def at_commit(commit, cwd=None):
     return rs
 
 
+#: True inside steady(): rows() answers from what it read, asking no file's stat.
+_steady = False
+
+
+@contextlib.contextmanager
+def steady():
+    """Hold the list as it is now for a pass over the whole corpus. rows() stats every shard
+    (84 of them, ~0.6 ms) on each call, and such a pass asks once or twice a puzzle: a minute
+    and more of a reindex over 100k puzzles. Workers forked inside hold the same list."""
+    global _steady
+    was = _steady
+    if not was:
+        rows()
+    _steady = True
+    try:
+        yield
+    finally:
+        _steady = was
+
+
 def rows():
     """The list's rows, re-read only when a file of it changes."""
+    if _steady:
+        return _cache["rows"]
     key = (stamp(), str(PATH))
     if _cache.get("key") != key:
         try:
