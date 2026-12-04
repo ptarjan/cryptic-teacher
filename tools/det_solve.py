@@ -627,7 +627,7 @@ def solve(cl, res, mask=None, enum_words=1):
     return sorted(((s, w, y) for w, (s, y) in cands.items()), reverse=True)
 
 
-UNSUPPORTED = {"homophone", "substitution", "cycling", "spoonerism", "composite", "palindrome", "reverse", "rebus",
+UNSUPPORTED = {"homophone", "substitution", "cycling", "spoonerism", "composite", "palindrome", "reverse", "phrase", "rebus",
                "move", "cryptic", "regular", "nth", None}
 
 

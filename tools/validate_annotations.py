@@ -197,7 +197,7 @@ from validate_shape_ops import (
     CHARADE_IN_CHARADE, NO_INDICATOR, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
     REPEATED_SELECTION, SINGLE_LEAF, BARE_IN_CHARADE, ANAGRAM_OF_CONTAINER, ARITY_INS, ARITY_OTHER,
     DEL_SINGLE, IND_IN_LEAF, SCRAMBLED_LEAF, NEEDS_INDICATOR,
-    whole_rebus, _stored_arity, charade_in_charade, _bare_shape, _repeated_copies, _BOUNDARY_WORDS,
+    whole_rebus, phrase_recut, _stored_arity, charade_in_charade, _bare_shape, _repeated_copies, _BOUNDARY_WORDS,
     _moved_letter_ops, _SUBSTITUTE_WORD, _CONTAINER_WORD, _self_signed_ops, _HOLDER_WORD,
     _self_holding_containers, _lone_implicit_op, _lone_bare_sound, _lone_bare_first, _leaf_words,
     _paired_ends, _indicator_inside_run, _picks_with_indicator, _outer_in_boundary_container,
@@ -446,6 +446,8 @@ def tree_view(puzzle):
             errors.append(f"{_tag_of(puzzle, where)}: wordplay: a `{op}` is marked device, but the puzzle's "
                           f"preamble states no such device (an op the preamble signs: 'mixture of the letters', "
                           f"'hidden in each clue'); name the op's indicator word from the clue")
+        for msg in phrase_recut(ann.get("wordplay"), (held.get("clue") or {}).get("enumeration"), ann.get("definitions") or ()):
+            errors.append(f"{_tag_of(puzzle, where)}: wordplay: {msg}")
         warnings += shape_warnings(_tag_of(puzzle, where), shape_ann, shape_clue, whole)
         warnings += lesson_warnings(_tag_of(puzzle, where), ann, held)
         warnings += follow_warnings(_tag_of(puzzle, where), ann, held, puzzle)

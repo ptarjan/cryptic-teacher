@@ -248,6 +248,14 @@ filed, and the expression cannot write one. The tree, in brief:
   say, so the block carries only the leaf's note. It gives no letters of its own
   and is the whole wordplay, but the definition stays a `definitions` entry. Type
   `reverse_clue`, family "Reverse clue".
+- **A phrase reading** (the answer cut into other words says what the clue words say: "Only
+  females" for NO MEN, NOMEN; "outskirts of Coventry" for C AND Y, CANDY) is
+  `{"op": "phrase", "reading": "NO MEN", "parts": [{"words": "Only females"}]}`, written
+  `phrase([Only females], "NO MEN")`, type `reverse_clue`. Two or more clue words; the reading is the
+  answer in capital words (each a lexicon word or one or two letters, not all single letters) whose
+  letters spell it; it is the whole wordplay and the definition stays a `definitions` entry. The
+  validator refuses a cut equal to the enumeration's (GREAT DANE for GREAT DANE) and clue words that
+  are the definition (`validate_shape_ops.phrase_recut`).
 - **A double definition** has two `definitions` and no `wordplay` (or a
   partless palindrome when the answer reads both ways). A definition's
   `meaning` is the note on its block, on the blocks rung. Its `note` belongs to

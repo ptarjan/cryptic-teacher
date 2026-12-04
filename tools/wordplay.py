@@ -99,6 +99,15 @@ Grammar
                           refused (reversePhrase): write what the words do
                           (ana, hid, charade), or cd([words]) if nothing builds
                           the answer
+    phrase([words], "NO MEN")
+                          the answer read as a phrase: the clue words, 2 or more,
+                          mean or spell what that phrase says ("Only females" is
+                          NO MEN for NOMEN, "outskirts of Coventry" is C AND Y
+                          for CANDY). "reading" is the answer cut into its words
+                          in capitals; each is a word of the lexicon or one or
+                          two letters, one at least a word. The whole wordplay;
+                          the definition stays a `def`. Only where the words are
+                          no charade, anagram or other op that builds the answer
     rebus([words], "reading")
                           a picture of letters or figures, "reading" saying what
                           it shows: rebus([HIJKLMNO], "H to O") for WATER. The
@@ -152,7 +161,7 @@ from pathlib import Path
 OPS = {"ana": "anagram", "rev": "reversal", "ins": "container", "del": "deletion",
        "hid": "hidden", "sound": "homophone", "spoon": "spoonerism",
        "sub": "substitution", "cyc": "cycling", "move": "move", "cd": "cryptic", "pal": "palindrome",
-       "rebus": "rebus", "comp": "composite", "reverse": "reverse",
+       "rebus": "rebus", "comp": "composite", "reverse": "reverse", "phrase": "phrase",
        "first": "first", "last": "last", "middle": "middle", "outer": "outer",
        "alt": "alternate", "regular": "regular", "nth": "nth", "rep": "repeat"}
 NAMES = {v: k for k, v in OPS.items()}
@@ -168,7 +177,7 @@ SELECT_MAX = 12
 ARITY = {"anagram": (1, 1), "reversal": (1, 1), "container": (2, 2), "deletion": (2, 9),
          "hidden": (1, 1), "homophone": (2, 2), "spoonerism": (1, 3),
          "substitution": (2, 3), "cycling": (1, 1), "move": (2, 2), "cryptic": (1, 9), "palindrome": (0, 1),
-         "rebus": (2, 2), "composite": (2, 2), "reverse": (2, 2), "repeat": (1, 1),
+         "rebus": (2, 2), "composite": (2, 2), "reverse": (2, 2), "phrase": (2, 2), "repeat": (1, 1),
          **{s: (1, SELECT_MAX) for s in SELECT}}  # a selection over a list: several parts, each giving its pick
 # A search that grows past this many candidate strings stops: no clue needs it.
 CAP = 20000
@@ -358,7 +367,7 @@ class _Parser:
         args = [] if op == "palindrome" and self.peek() == ")" else [self.expr()]
         while args and self.peek() == ",":
             self.i += 1
-            args.append(self.quoted() if op in ("rebus", "reverse") else self.expr())
+            args.append(self.quoted() if op in ("rebus", "reverse", "phrase") else self.expr())
         self.take(")")
         inds += self.indicators()
         if inds:
@@ -372,7 +381,8 @@ class _Parser:
                     "substitution": "sub(x, OLD, NEW)", "move": "move(x, MOVED)",
                     "rebus": 'rebus([words], "reading")',
                     "composite": "comp(fodder, taken out)",
-                    "reverse": 'reverse([words], "PIECE + PIECE")'}.get(op, f"{word}(x)")
+                    "reverse": 'reverse([words], "PIECE + PIECE")',
+                    "phrase": 'phrase([words], "WORD WORD")'}.get(op, f"{word}(x)")
             self.fail(f"{word} takes {want}, got {len(args)} argument(s)"
                       + _ARITY_HINT.get(op, lambda n, w: "")(len(args), word))
         if op in ("homophone", "spoonerism") and len(args) == hi:
@@ -384,6 +394,11 @@ class _Parser:
             if "reading" not in args[1] or "words" not in args[0] or set(args[0]) - {"words"}:
                 self.fail('rebus takes rebus([picture words], "what it reads as"): the clue words '
                           'with no letters, then the reading in double quotes')
+            node["reading"] = args.pop()["reading"]
+        if op == "phrase":
+            if "reading" not in args[1] or "words" not in args[0] or set(args[0]) - {"words"}:
+                self.fail('phrase takes phrase([clue words], "WORD WORD"): the clue words '
+                          'with no letters, then the answer cut into its words, in double quotes')
             node["reading"] = args.pop()["reading"]
         if op == "reverse":
             if "reading" not in args[1] or "words" not in args[0] or set(args[0]) - {"words"}:
@@ -1029,7 +1044,7 @@ def render(node):
     args = [render(p) for p in parts_of(node)]
     if "spelt" in node:
         args.append(node["spelt"])
-    if op in ("rebus", "reverse"):
+    if op in ("rebus", "reverse", "phrase"):
         args.append(f'"{node.get("reading", "")}"')
     head = NAMES[op] + (f"({node['n']})" if op == "nth" else "")
     return f"{head}{inds}({', '.join(args)})"
@@ -1261,7 +1276,7 @@ def values(node):
     op, parts = node["op"], parts_of(node)
     if op == "anagram":
         raise _NeedTarget(node)
-    if op in ("cryptic", "rebus", "reverse", "composite"):
+    if op in ("cryptic", "rebus", "reverse", "phrase", "composite"):
         raise _NeedTarget(node)
     if op == "charade":
         out = {""}
@@ -1420,7 +1435,7 @@ def lengths(node):
         return lengths(fodder_pool(node))
     if op == "reversal":
         return lengths(parts_of(node)[0])
-    if op in ("cryptic", "rebus", "reverse"):
+    if op in ("cryptic", "rebus", "reverse", "phrase"):
         return None
     if op == "composite":
         try:
@@ -1480,7 +1495,7 @@ def match(node, want, got=None):
             _fill(p, got)
     elif op is None:
         ok = leaf_letters(node) == want
-    elif op in ("cryptic", "rebus", "reverse"):
+    elif op in ("cryptic", "rebus", "reverse", "phrase"):
         ok = True
         for p in parts_of(node):
             _fill(p, got)
@@ -2280,6 +2295,7 @@ def evaluate(tree, answer, explain=True):
     _check_ops(tree, got)
     _check_rebus(tree, want)
     _check_reverse(tree, want)
+    _check_phrase(tree, want)
     return got
 
 
@@ -2332,6 +2348,51 @@ def _check_rebus(tree, want):
         if letters(reading) == want:
             raise WordplayError(f"{render(node)}: the reading is the answer; say what the "
                                 f"picture shows that turns into it")
+
+
+@functools.lru_cache(maxsize=1)
+def _lexicon_words():
+    """The words of tools/data/lexicon.tsv as capital letter strings; empty when the file is absent."""
+    path = Path(__file__).resolve().parent / "data" / "lexicon.tsv"
+    if not path.exists():
+        return frozenset()
+    with path.open(encoding="utf-8", errors="ignore") as f:
+        return frozenset(_NOT_AZ.sub("", unicodedata.normalize("NFD", line.split("\t", 1)[0]).upper())
+                         for line in f if line[:1] != "#")
+
+
+def _check_phrase(tree, want):
+    """The answer read as a phrase ("Only females" is NO MEN, NOMEN): the whole wordplay, two or more
+    clue words, and a reading that cuts the answer into capital words, each a word of the lexicon or
+    one or two letters, at least one a word. One piece or all single letters says nothing a
+    definition or a charade does not (a letters-only reading is a list of abbreviations: write it as
+    a charade). The enumeration is the validator's: validate_shape_ops.phrase_recut."""
+    for node in _walk(tree):
+        if node.get("op") != "phrase" or node.get("unchecked"):
+            continue
+        if node is not tree:
+            raise WordplayError(f"{render(node)}: a phrase reading is the whole wordplay, "
+                                f"never a piece of it; write phrase(...) alone")
+        leaf = parts_of(node)[0]
+        reading = str(node.get("reading") or "")
+        if "words" not in leaf or "op" in leaf or len(str(leaf["words"]).split()) < 2:
+            raise WordplayError(f"{render(node)}: a phrase reading takes two or more clue words, "
+                                f"as they are printed: phrase([Only females], \"NO MEN\")")
+        pieces = reading.split()
+        if len(pieces) < 2 or any(not re.fullmatch(r"[A-Z]+", x) for x in pieces):
+            raise WordplayError(f"{render(node)}: the reading is the answer cut into its words in "
+                                f"capitals, two or more, spaces between: \"NO MEN\"")
+        if letters(reading) != want:
+            raise WordplayError(f"{render(node)}: the reading's words spell {letters(reading)}, "
+                                f"not the answer {want}")
+        if all(len(x) == 1 for x in pieces):
+            raise WordplayError(f"{render(node)}: a reading of single letters is a list of "
+                                f"abbreviations, not a phrase: write them as a charade")
+        lex = _lexicon_words()
+        odd = [x for x in pieces if len(x) > 2 and lex and x not in lex]
+        if odd:
+            raise WordplayError(f"{render(node)}: {', '.join(odd)} is no word of the lexicon: "
+                                f"the reading is words, or one or two letters")
 
 
 def _check_reverse(tree, want):

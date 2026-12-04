@@ -1098,4 +1098,11 @@ check("leaf letters with a space", _t["parts"][1]["gives"] == "SITON", str(_t))
 _t = w.parse("sound<say>([I'd]I'D, EYED)")
 check("leaf letters with an apostrophe", "[I'd]ID" in w.render(_t), w.render(_t))
 
+# A phrase reading must cut the answer where the grid does not, and not be the definition itself.
+import validate_shape_ops as _vso
+_ph = w.parse('phrase([Only females], "NO MEN")')
+check("phrase recut: a new cut passes", _vso.phrase_recut(_ph, "5", [{"text": "classical appellation"}]) == [])
+check("phrase recut: the grid's own cut is refused", len(_vso.phrase_recut(_ph, "2,3")) == 1)
+check("phrase recut: the clue words as the definition are refused", len(_vso.phrase_recut(_ph, "5", [{"text": "Only females"}])) == 1)
+
 raise SystemExit(fails > 0)

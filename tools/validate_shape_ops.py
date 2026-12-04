@@ -136,7 +136,7 @@ IND_IN_LEAF = "indicator word also inside a leaf"
 SCRAMBLED_LEAF = "leaf gives its clue words' letters out of order"
 #: Ops that are signalled by an indicator word. A charade, a cryptic definition,
 #: a rebus, a reverse clue and a palindrome of the whole answer are not.
-NEEDS_INDICATOR = frozenset(wordplay.ARITY) - {"cryptic", "rebus", "reverse", "palindrome"}
+NEEDS_INDICATOR = frozenset(wordplay.ARITY) - {"cryptic", "rebus", "reverse", "phrase", "palindrome"}
 
 
 def whole_rebus(ann, clue):
@@ -147,12 +147,32 @@ def whole_rebus(ann, clue):
             and wordplay._alnum(blocks[0].get("clueFragment")) == wordplay._alnum(clue))
 
 
+def phrase_recut(tree, enumeration, definitions=()):
+    """Findings for a phrase reading (wordplay.py phrase) that says nothing: its words cut the answer
+    where the enumeration already does ("great dane" for GREAT DANE is the answer, not a reading of the
+    clue words), or the clue words are the definition's own. "Only females" for NOMEN is NO MEN: the
+    cut is not the one the grid prints. Each is a plain string for the caller to refuse."""
+    out = []
+    counts = [int(n) for n in re.findall(r"\d+", str(enumeration or ""))]
+    for node in wordplay._walk(tree) if isinstance(tree, dict) else []:
+        if node.get("op") != "phrase" or node.get("unchecked"):
+            continue
+        cut = [len(x) for x in str(node.get("reading") or "").split()]
+        if counts and cut == counts:
+            out.append(f"{wordplay.render(node)}: the reading cuts the answer where its enumeration does, "
+                       f"so it is the answer and not a reading of the clue words")
+        words = wordplay.letters((wordplay.parts_of(node)[0] or {}).get("words"))
+        if any(words and words == wordplay.letters(d if isinstance(d, str) else d.get("text")) for d in definitions):
+            out.append(f"{wordplay.render(node)}: the clue words are the definition")
+    return out
+
+
 def _stored_arity(op):
     """(fewest, most) parts a checked `op` node stores: a homophone or spoonerism
     keeps its spelling in `spelt` and a rebus or reverse clue its `reading`, not as a part,
     and an anagram's parts are its pool."""
     lo, hi = wordplay.ARITY.get(op, (2, 99))
-    if op in ("homophone", "spoonerism", "rebus", "reverse"):
+    if op in ("homophone", "spoonerism", "rebus", "reverse", "phrase"):
         lo, hi = lo - 1, hi - 1
     return (lo, 99) if op == "anagram" else (lo, hi)
 

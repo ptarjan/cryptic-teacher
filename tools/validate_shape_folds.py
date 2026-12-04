@@ -337,7 +337,7 @@ def midword_leaves(tree, clue=None):
         node, anc = stack.pop()
         stack += [(p, anc + (node,)) for p in node.get("parts") or [] if isinstance(p, dict)]
         if "op" in node or not node.get("words") or not node.get("gives") or node.get("select") \
-                or node.get("soundsLike") or any(a.get("op") in ("cryptic", "homophone", "spoonerism", "rebus", "reverse",
+                or node.get("soundsLike") or any(a.get("op") in ("cryptic", "homophone", "spoonerism", "rebus", "reverse", "phrase",
                                                                  "hidden", "cycling", "reversal") for a in anc):
             continue
         said = re.sub(r"['’]s\b", "", str(node["words"]), flags=re.I)  # a dropped 's is the clue's, not a cut

@@ -700,7 +700,7 @@
   // {lines: [<li> html], liberties: [text]}; both empty when the tree has no steps to show.
   function wordplaySteps(tree, answer, clue, linkWords) {
     const none = { lines: [], assembly: [], liberties: [] };
-    if (!tree || !tree.op || ["cryptic", "rebus", "reverse"].includes(tree.op)) return none;
+    if (!tree || !tree.op || ["cryptic", "rebus", "reverse", "phrase"].includes(tree.op)) return none;
     const results = wpResults(tree, answer);
     const g = (s) => `<span class="gives">${esc(s)}</span>`;
     const piece = (p) => {
@@ -869,7 +869,7 @@
     const opWord = (node) => (["first", "last"].includes(node.op) && (wpPickWords(node.op, node.parts, val(node), val) || "").replace(/^the /, ""))
       || OP_WORDS[node.op] || `${node.op.replace(/_/g, " ")} of`;
     // A whole-clue op has no fodder to name: the chip already labels it, and "cryptic of" is no prose.
-    const WHOLE_CLUE = ["cryptic", "rebus", "reverse"];
+    const WHOLE_CLUE = ["cryptic", "rebus", "reverse", "phrase"];
     const chipless = (p) => p && !p.op && !p.words && val(p) != null;
     // A token told only once its pieces are out (formulaHTML): `show` then,
     // `hide` before and on the type rung's blank picture ("" prints nothing).

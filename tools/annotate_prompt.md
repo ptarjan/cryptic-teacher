@@ -457,6 +457,15 @@ Generated from tools/wordplay.py, the parser `wp` must satisfy; do not read it t
                           refused (reversePhrase): write what the words do
                           (ana, hid, charade), or cd([words]) if nothing builds
                           the answer
+    phrase([words], "NO MEN")
+                          the answer read as a phrase: the clue words, 2 or more,
+                          mean or spell what that phrase says ("Only females" is
+                          NO MEN for NOMEN, "outskirts of Coventry" is C AND Y
+                          for CANDY). "reading" is the answer cut into its words
+                          in capitals; each is a word of the lexicon or one or
+                          two letters, one at least a word. The whole wordplay;
+                          the definition stays a `def`. Only where the words are
+                          no charade, anagram or other op that builds the answer
     rebus([words], "reading")
                           a picture of letters or figures, "reading" saying what
                           it shows: rebus([HIJKLMNO], "H to O") for WATER. The
