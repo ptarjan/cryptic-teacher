@@ -897,7 +897,7 @@ harder() {  # harder <clue|answer line>... -> "number:answer:spaced" per light
 import sys, parse_timesforthetimes as t
 lines = ["Across"]
 for i, pair in enumerate(sys.argv[1:], 1):
-    clue, answer = pair.split("|")
+    clue, answer = pair.split("|", 1)
     lines += [f"{i} {clue}", answer]
 for e in t.read_entries(lines)[0]:
     print(f"{e['number']}:{e['answer']}:{e.get('answer_spaced', '')}")
@@ -919,6 +919,15 @@ check "an answer in ordinary case before its dash, broken as the count breaks it
             "Girl made trip (8)|Adrianne = the inner letters of: m AD e t RI p" \
             "Plant and paper light (14)|Two definitions – a plant with cherry-like fruit" \
             "Building blocks (8)|Lego time – the single letter that can represent" | paste -sd' ')"
+# times-xwd-times 1985714 prints 27 down as its charade alone, "C LOUSE [caught | scoundrel] with AU
+# [gold]", no answer line. The pieces spell the count; a joiner that reorders ("in"), pieces that spell
+# the wrong count, or a line with other words in it are not read.
+check "a charade of glossed capital pieces with no answer line spells the answer" \
+  "1:CLOUSEAU: 2:: 3:: 4::" \
+  "$(harder "Dreadful detective caught scoundrel with gold (8)|C LOUSE [caught | scoundrel] with AU [gold]" \
+            "Dreadful detective caught scoundrel with gold (8)|C LOUSE [caught | scoundrel] in AU [gold]" \
+            "Dreadful detective caught scoundrel with gold (7)|C LOUSE [caught | scoundrel] with AU [gold]" \
+            "Dreadful detective caught scoundrel with gold (8)|C LOUSE [caught | scoundrel] with AU [gold] is odd" | paste -sd' ')"
 check "prose ahead of an answer in capitals, but not wordplay ahead of its fodder" \
   "1:NEFERTITI: 2:YELLOWBOOK:YELLOW BOOK 3::" \
   "$(harder "A queen uses it on marshland (9)|The very beautiful NEFERTITI Constructed thus. IT RE" \

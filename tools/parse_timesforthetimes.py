@@ -679,6 +679,11 @@ GLOSSED_PIECE = re.compile(r"\s*([A-Z][A-Z\u2019'.]*)(?=\s*[=,.\u2013\u2014]|\s+
 NEXT_PIECE = re.compile(r",(?=\s*[A-Z][A-Z\u2019'.]*(?:\s*[=,.]|\s*$))")
 
 
+#: A line that is only capital pieces, each run of them glossed in square brackets, and the joiners
+#: that keep their order: "C LOUSE [caught | scoundrel] with AU [gold]".
+BRACKET_GLOSS = re.compile(r"\[[^\[\]]*\]")
+SPELLED_GLOSSED = re.compile(
+    r"\s*(?:[A-Z][A-Z'’]*(?:\s+[A-Z][A-Z'’]*)*\s*\[[^\[\]]*\]\s*(?:(?:with|and|plus|then)\s+)?)+")
 #: An answer typed short, then its wordplay in capitals: "HE – HE MP" for
 #: HEMP (4). The printed letters, and what follows the dash.
 SHORT_ANSWER = re.compile(r"^\s*([A-Z][A-Z'\u2019 ]*?)\s*(?:[\u2013\u2014=:]|-\s)\s*(.+)$")
@@ -765,6 +770,14 @@ def answer_read_harder(line, enum):
             pos += 1
         if len(got) > 1 and sum(map(len, got)) == total:
             return _by_enum("".join(got), enum)
+    # A charade printed with no answer line, only its pieces in capitals each run glossed in square
+    # brackets and joined in order: "C LOUSE [caught | scoundrel] with AU [gold]" is CLOUSEAU (8).
+    # Only order-keeping joiners count (not "in", "around"), the whole line must be pieces and
+    # glosses, and the pieces must spell the enumeration's letters exactly.
+    if SPELLED_GLOSSED.fullmatch(clean):
+        spelled = "".join(CAPS_PIECE.findall(BRACKET_GLOSS.sub(" ", clean)))
+        if len(CAPS_PIECE.findall(BRACKET_GLOSS.sub(" ", clean))) > 1 and len(spelled) == total:
+            return _by_enum(spelled, enum)
     # Typed with one letter in lower case, "RESEMBLiNG (men, gerbils)*": the
     # words the enumeration counts, every letter but one a capital.
     words, pos = [], 0
