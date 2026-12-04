@@ -123,12 +123,22 @@ function requireCorpus() {
   if (!fs.existsSync(PUZZLES)) throw new Error(`${PUZZLES} does not exist: this checkout has no puzzle corpus`);
 }
 
+// CI's early pass (tools/run_scripts.py --early) runs scripts while the index builds beside
+// them. A rebuild here would be a second whole-corpus build on the same cores and the same row
+// store: 26 scripts did that on 12-04, each until its 600s limit. So the script fails at once,
+// and runs again when the index is there.
+function refuseWhileBuilding(why) {
+  if (process.env.CT_INDEX_BUILDING)
+    throw new Error(`the index is being built beside this script (${why}): list the script in tests/needs_index.txt`);
+}
+
 function reindex() {
   if (built) return;
   built = true;
   requireCorpus();
   const why = staleReason();
   if (why === null) return;
+  refuseWhileBuilding(why);
   // Said where the test output is: a rebuild is ~25s of every boot that pays it.
   // (Written to the stream, not console.error: a test that counts console errors
   // must not read a rebuild as one.)
@@ -159,6 +169,7 @@ function scoped(ids) {
   built = true;
   requireCorpus();
   if (current()) return;
+  refuseWhileBuilding("an index of a few puzzles would overwrite it");
   execFileSync("python3", [path.join(ROOT, "tools", "fetch_puzzle.py"), "--reindex"],
     { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
       env: Object.assign({}, process.env, { CT_REINDEX_IDS: ids.join(",") }) });

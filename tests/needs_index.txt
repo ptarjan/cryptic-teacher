@@ -1,22 +1,53 @@
 # Corpus-tier scripts that read what the index step builds (puzzles/index.json,
 # the puzzles/<id>.js shims, the glossary), so tests.yml runs them after it.
+# Every script that boots the app (tools/fake_dom.js) is one of them.
 # Every other corpus-tier script starts as soon as the checkout is ready, while the
 # index builds beside it (cold, that is ten minutes). One path per line.
 #
-# A script left off this list that needs the index fails the early pass, is run
+# A script left off this list that needs the index fails the early pass (tools/reindex.js
+# refuses to start a second build there), is run
 # again after the index, and when it passes then, the run says so in a warning
 # annotation ("list it in tests/needs_index.txt"): the cost of a miss is the
 # script's early seconds, not a red run. A script that fails both passes is red.
+tests/test_anagram_line.js
+tests/test_app_tab_pages.js
+tests/test_block_confirm.js
+tests/test_boot_from_head.js
+tests/test_clue_taps.js
+tests/test_ctc_hintcheck.py
+tests/test_desktop_typing.js
+tests/test_formula_hint.js
 tests/test_formula_math.js
+tests/test_free_elimination_blocks.js
+tests/test_free_wheel.js
+tests/test_hidden_message.js
+tests/test_hint_ledger.js
+tests/test_jigsaw.js
+tests/test_notify_race.js
+tests/test_overtype.js
 tests/test_page_budget.py
 tests/test_page_cache.py
 tests/test_paper_mode.js
+tests/test_pieces_card_formula.js
+tests/test_pieces_economy.js
+tests/test_pieces_walk.js
 tests/test_progress.py
+tests/test_progressive_list.js
+tests/test_push_hold.js
 tests/test_puzzle_tag_badges.js
 tests/test_puzzle_tags.py
+tests/test_quotes.js
+tests/test_reprints.js
+tests/test_resume_view.js
 tests/test_row_cache.py
+tests/test_save_grid.js
+tests/test_share_url.js
 tests/test_shim_annotated_stamp.py
 tests/test_shim_format.py
 tests/test_showcase.py
 tests/test_sitemaps.py
+tests/test_solve_clock.js
+tests/test_storage_full.js
+tests/test_straight_ladder.js
+tests/test_unclued_squares.js
 tests/test_view_digest.py

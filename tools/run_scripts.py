@@ -91,6 +91,8 @@ def main():
     ap.add_argument("--early", metavar="FILE")
     ap.add_argument("--rerun", metavar="FILE")
     args = ap.parse_args()
+    if args.early:
+        os.environ["CT_INDEX_BUILDING"] = "1"  # tools/reindex.js: fail, never start a second build
     items = [line.strip() for line in sys.stdin if line.strip()]
     rerun = set(Path(args.rerun).read_text(encoding="utf-8").split("\n")) - {""} if args.rerun else set()
     if args.early and not items:
