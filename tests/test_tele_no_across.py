@@ -19,7 +19,9 @@ assert fa.tele_numbered_heads([[word(3667, 3688, "No. 13,189 ACROSS", 386)]]) ==
 assert fa.tele_numbered_heads([[word(3109, 4077, "ACROSS")], [word(3684, 4748, "SOLUTION NO. 13,272")]]) == []
 # a heading under a Quick caption is the Quick's
 caption = [word(3106, 4005, "QUICK CROSSWORD", 300)]
-assert fa.tele_numbered_heads([caption, [word(3089, 4100, "No. 13,273"), word(3267, 4100, "ACROSS")]], fa.quick_captions([caption])) == []
+assert fa.tele_numbered_heads([caption, [word(3089, 4100, "No. 13,273"), word(3267, 4100, "ACROSS")]], fa.quick_captions([caption])) == [], (
+    "a 'No. N ACROSS' row under a Quick caption was taken as the cryptic's: fa.quick_captions must still find `caption` "
+    "(its wording and width are what it matches); if it now wants a different caption, edit `caption` above to a real one")
 # no edition dir: no title measured under a Quick, no window
 assert not fa.tele_title_under_quick(None, {"box": (3073, 4248, 3203, 4297), "number": 13326})
 assert fa.tele_numbered_hit(None, None, {"box": (3073, 4248, 3203, 4297), "number": 13326}) is None

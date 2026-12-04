@@ -41,13 +41,17 @@ check("model_reason keeps the others, hints holding '; ' whole",
       Q.model_reason("unindicatedBare: give each op a word (a pair; or more); metaCoincidence: why")
       == "unindicatedBare: give each op a word (a pair; or more)")
 check("model_reason leaves a plain reason", Q.model_reason("wordplayOnly outside era") == "wordplayOnly outside era")
-check("no queue row names metaCoincidence only",
-      not any(Q.model_reason(r.get("reason", "")) != r.get("reason", "") and not Q.model_reason(r.get("reason", ""))
-              for r in Q.load_all()))
 import requeue_drift as RD
 check("the drift planner never queues metaCoincidence", "wordplay.metaCoincidence" not in RD.rule_fields())
 
 tmp = Path(tempfile.mkdtemp())
+# read() leaves out a row asking only for a mechanical repair (the live list is not read: its content moves with every burn).
+mixed = tmp / "mixed.json"
+mixed.write_text(json.dumps([{"id": "a-1#1a", "reason": "metaCoincidence: why"},
+                             {"id": "a-1#2a", "reason": "wordplayOnly outside era"},
+                             {"id": "a-1#3a", "reason": "unindicatedBare: x; metaCoincidence: why"}]))
+check("read() drops a row naming metaCoincidence only and keeps the rest",
+      [r["id"] for r in Q.read(mixed)] == ["a-1#2a", "a-1#3a"])
 A.TOOLS = tmp
 Q.REAL = Q.PATH
 Q.PATH = tmp / "shape_reannotate.json"

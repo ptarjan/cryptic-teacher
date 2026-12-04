@@ -90,12 +90,12 @@ def absent(out, unwanted, what):
         print(f"  ok: {what}")
 
 
-def same(what, got, want):
+def same(what, got, want, fix=""):
     global fails
     if got == want:
         print(f"  ok: {what}")
     else:
-        print(f"  FAIL: {what}\n    want {want}\n    got  {got}")
+        print(f"  FAIL: {what}\n    want {want}\n    got  {got}" + (f"\n    fix  {fix}" if fix else ""))
         fails += 1
 
 
@@ -981,12 +981,16 @@ try:
     out1, _ = run_block(block_out1)
     died(out1, "the per-file fixtures")
     for pid in ("cryptic-24104", "cryptic-24447"):
-        same(f"{pid} as published is clean", awk(out1, "PRISTINE", 3, pid), "none")
+        same(f"{pid} as published is clean", awk(out1, "PRISTINE", 3, pid), "none",
+             fix=f"the flags named raise on the filed {pid} itself: if tools/puzzle_integrity.py changed, correct the check or the puzzle "
+                 f"(run tools/puzzle_integrity.py on that puzzle's file to see the entries); every MUTATIONS case builds on this puzzle")
     for line in out1.splitlines():
         if line.startswith("FLAG "):
             _, flag, raised = (line.split(None, 2) + ["", ""])[:3]
             same(f"a {flag} defect is flagged {flag} alone", raised, flag)
-    same("every flag in FLAGS has a fixture", field("UNCOVERED", out1), "none")
+    same("every flag in FLAGS has a fixture", field("UNCOVERED", out1), "none",
+         fix="the flags named are in puzzle_integrity.FLAGS with no case: add `\"<FLAG>\": (\"<puzzle id>\", lambda p, by: <break one field>)` "
+             "to MUTATIONS in block_out1 (above), mutating one field so only that flag raises")
 
     print("a clue that says 'See preamble' with no preamble is written, and never sent for annotation")
     out_pre, _ = run_block(block_out_pre)

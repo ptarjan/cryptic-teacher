@@ -16,7 +16,10 @@ one = [(970, 990, 100, 400, "ACROSS"), (1000, 1022, 100, 400, "22 Dalliance (6).
 two = [(1000, 1020, 500, 800, "that"), (1022, 1044, 500, 800, "posited in the nest ? (6)."), (1050, 1072, 500, 800, "25 Musical response (8).")]
 lengths = {"22-across": 6, "23-across": 8, "24-across": 6, "25-across": 8}
 band = fa.lost_line_top({"ch": [one, two]}, "24-across", lengths)
-assert band is not None and band[1] == 1050 and band[0] < 1000 and band[2:] == (500, 800), band
+assert band is not None and band[1] == 1050 and band[0] < 1000 and band[2:] == (500, 800), (
+    f"lost_line_top gave {band} for the column-top fixture above. A change to lost_line_top (or the ACROSS-heading / column "
+    "detection it uses) moved it: if the new rule is intended, edit the fixture lines `one`/`two` here to what the "
+    "rule now needs (the 12-03 change added the ACROSS heading line to `one`); else restore the old behaviour")
 # A numbered line over the clue after it: not a column top.
 assert fa.lost_line_top({"ch": [one, [(1000, 1020, 500, 800, "24 x (6)."), two[2]]]}, "24-across", lengths) is None
 # Both clues in one column: LOST_LINE's own band, not this one.
