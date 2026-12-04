@@ -38,7 +38,11 @@ def check(name, ok):
 def sample():
     want = {"ours": 3, "blog": 3, "bare": 2}
     got = {k: [] for k in want}
-    for f in sorted(puzzle_paths.puzzle_files())[:6000]:
+    files = sorted(puzzle_paths.puzzle_files())
+    # a blog-only puzzle is one with a blog sidecar and a clue we have not annotated: the first files are
+    # ours by now, so the rest are searched among the ones with a sidecar (found without parsing)
+    blogs = set(fetch_puzzle.blog_fact_hashes())
+    for f in files[:6000] + [f for f in files[6000:] if f.stem in blogs]:
         if all(len(got[k]) >= n for k, n in want.items()):
             break
         puz = fetch_puzzle.with_blog_facts(fetch_puzzle.read_puzzle_view(f))
