@@ -410,29 +410,49 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when writing about",
+       "at": 23,
+       "note": "about can mean turned round, so what is written runs the other way"
+      }
+     ],
      "parts": [
       {
-       "words": "writing",
-       "gives": "ODE",
-       "note": "a poem, a piece of writing"
-      },
-      {
-       "words": "about",
-       "gives": "ON",
-       "note": "on a subject is about it"
+       "op": "container",
+       "indicators": [
+        {
+         "text": "included",
+         "at": 14,
+         "note": "what is included is contained inside something else"
+        }
+       ],
+       "parts": [
+        {
+         "words": "No",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "dictionary",
+         "at": 3,
+         "gives": "OED",
+         "note": "the Oxford English Dictionary is known by its initials"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Writing a review of a play without consulting a dictionary.",
-     "walkthrough": "An ode on something is writing about it. 'No dictionary included' is a nudge: O (no) and D (dictionary) open the answer.",
-     "definitionFit": "Odeon is a famous British chain of cinemas, a cinema being a picture theatre."
+     "surface": "A drama critic works without a reference book.",
+     "walkthrough": "'included' puts the dictionary inside 'No', making NOEDO, and 'when writing about' turns that round. The surface reads 'about' as 'on the subject of'.",
+     "definitionFit": "It was a building for musical shows in ancient Greece, and is a British cinema chain."
     },
     "features": {
-     "answerInScene": false,
+     "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "dictionary"
+     "misdirectedWord": "about"
     }
    }
   },
@@ -579,38 +599,48 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
+     "op": "container",
      "indicators": [
       {
-       "text": "stirred",
-       "note": "a stirred mix is churned about, so the letters are scrambled"
+       "text": "to embrace",
+       "at": 21,
+       "note": "to embrace is to put one's arms round, so one part surrounds another"
       }
      ],
      "parts": [
       {
-       "words": "Flinty",
-       "note": "taken as written"
-      },
-      {
-       "words": "queen",
-       "note": "taken as written"
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stirred",
+         "at": 13,
+         "note": "stirred means mixed round, as with a spoon, so the letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Flinty queen",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
       },
       {
        "words": "her husband",
+       "at": 32,
        "gives": "R",
-       "note": "a queen's husband is the king, R for rex"
+       "note": "a queen's husband is a king, R for the Latin Rex"
       }
      ]
     },
     "explanation": {
-     "surface": "A cold-hearted queen moved to hug her husband: a rare event!",
-     "walkthrough": "The king is folded into the anagram along with the queen's letters.",
-     "definitionFit": "Something done infrequently happens rarely or seldom, the plain sense of not often."
+     "surface": "A cold monarch rarely wants to hug her spouse.",
+     "walkthrough": "'stirred' rearranges 'Flinty queen' and 'to embrace' puts R inside the result. R is for Rex, Latin for king.",
+     "definitionFit": "Something that happens rarely takes place only now and then."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "joke": "absurd",
      "misdirectedWord": "stirred"
     }
    }

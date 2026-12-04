@@ -1087,36 +1087,54 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "Sadly",
        "at": 0,
-       "note": "sadly shows the letters of I got a bill are disordered"
+       "note": "sadly suggests a sorry state, so the letters are in disarray"
       }
      ],
      "parts": [
       {
-       "words": "I got a bill",
-       "at": 6
-      },
-      {
-       "words": "a pound",
-       "at": 25,
-       "gives": "L",
-       "note": "L is the abbreviation for a pound, from Latin libra"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with",
+         "at": 20,
+         "note": "with introduces the change that is to be made"
+        },
+        {
+         "text": "rebate",
+         "at": 33,
+         "note": "a rebate is a sum given back, so something is taken off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I got a bill",
+         "at": 6,
+         "note": "taken as written"
+        },
+        {
+         "words": "a pound",
+         "at": 25,
+         "gives": "L",
+         "note": "L stands for a pound, from the Latin libra"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Someone is sad to get a bill, though a pound comes back.",
-     "walkthrough": "'Sadly' rearranges IGOTABILL; 'rebate' takes one L out. Musically, obligati are parts that must be played.",
-     "definitionFit": "In music an obligato is an accompaniment that must not be omitted, so an indispensable part."
+     "surface": "An unwelcome invoice for vital components came with a small refund.",
+     "walkthrough": "'with' and 'rebate' take one L from 'I got a bill', and 'Sadly' rearranges the rest. The surface is about spare parts, not music.",
+     "definitionFit": "In music these are instrumental lines that must be played and cannot be left out."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false,
-     "misdirectedWord": "rebate"
+     "aptDefinition": true,
+     "misdirectedWord": "parts"
     }
    }
   },

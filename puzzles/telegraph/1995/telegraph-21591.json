@@ -1166,7 +1166,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Get right tout of crashed aircraft on continent",
+    "text": "Get right out of crashed aircraft on continent",
     "enumeration": "6"
    },
    "solution": "AFRICA",
@@ -1174,38 +1174,58 @@
     "definitions": [
      {
       "text": "continent",
-      "at": 38
+      "at": 37
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "crashed",
-       "at": 18,
-       "note": "a crashed aircraft is wrecked, so its letters are broken up and rearranged"
+       "at": 17,
+       "note": "a crashed machine is wrecked and in pieces, so the letters are broken up and rearranged"
       }
      ],
      "parts": [
       {
-       "words": "aircraft",
-       "at": 26
-      },
-      {
-       "words": "right",
-       "at": 4,
-       "gives": "RT"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Get",
+         "at": 0,
+         "note": "works with the later words to order the solver to take something away"
+        },
+        {
+         "text": "out of",
+         "at": 10,
+         "note": "what is got out of something is no longer in it, so letters are removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aircraft",
+         "at": 25,
+         "note": "taken as written"
+        },
+        {
+         "words": "right",
+         "at": 4,
+         "gives": "RT",
+         "note": "Rt is short for right, as in the title Rt Hon"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Escape from a wrecked plane somewhere in Africa.",
-     "walkthrough": "Remove R and T (right) from AIRCRAFT and rearrange the rest, as 'crashed' instructs; 'out of' says the letters are taken away.",
-     "definitionFit": "Africa is one of the world's seven great landmasses, an example of a continent."
+     "surface": "Someone must escape quickly from a wrecked plane abroad.",
+     "walkthrough": "'Get' and 'out of' take R and T from AIRCRAFT, leaving AICRAF, which 'crashed' rearranges. RT is the abbreviation seen in Rt Hon, a British title.",
+     "definitionFit": "It is one of the world's great landmasses, an example of the category named."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "right"
     }
    }
   },
