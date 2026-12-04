@@ -113,9 +113,8 @@ jobs:
           check schema python3 tools/puzzle_schema.py
           check code python3 tools/code_checks.py
           check prompt prompt
-          check integrity python3 tools/puzzle_integrity.py --quiet
           fails=()
-          for name in schema code prompt integrity; do
+          for name in schema code prompt; do
             rc=0; wait "${pid[$name]}" || rc=$?
             echo "::group::$name (exit $rc)"; cat "$RUNNER_TEMP/$name.log"; echo "::endgroup::"
             [ "$rc" = 0 ] || fails+=("$name")
@@ -123,6 +122,29 @@ jobs:
           if [ "${#fails[@]}" -gt 0 ]; then
             echo "FAILED: ${#fails[@]}"; printf '  - %s\n' "${fails[@]}"; exit 1
           fi
+
+  # MOVED here from the `generated` job, same command, still blocks (tests-passed
+  # needs it): beside the schema check it shared four cores, both reading every
+  # puzzle file; a runner of its own gives each all four.
+  integrity:
+    name: puzzle integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash .github/offline.sh {0}
+    steps:
+      - *restore-git
+      - *checkout
+      - uses: ./.github/actions/setup
+      - name: Restore the integrity row cache
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
+          key: integrity-rows-${{ github.sha }}
+          restore-keys: integrity-rows-
+      - name: Check the puzzle files' integrity
+        run: python3 tools/puzzle_integrity.py --quiet
       - name: Save the integrity row cache
         # always(), not !cancelled(): a timeout counts as cancelled, and a cut-off
         # run's partial cache still saves the next run the rows it read. check.yml
@@ -246,7 +268,7 @@ jobs:
   tests-passed:
     name: tests-passed
     runs-on: ubuntu-latest
-    needs: [generated, smoke, test]
+    needs: [generated, integrity, smoke, test]
     if: always()
     timeout-minutes: 5
     steps:
