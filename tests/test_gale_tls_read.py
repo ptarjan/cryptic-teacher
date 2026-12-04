@@ -108,4 +108,21 @@ _pf = {"version": t.VERSION, "whole": False, "blank": [], "vlmColumns": 2, "unfi
 assert t.printed_due(_pf) and not t.read_done(_pf)
 assert not t.printed_due({**_pf, "printedFix": jr.PRINTED_FIX}) and not t.printed_due({**_pf, "vlmColumns": None})
 assert not t.printed_due({**_pf, "blank": ["3-across"]}) and not t.printed_due({**_pf, "unfit": {"faults": {"a": "b"}}})
+# a clue ends at its own count: the readers that drop every count lay a footer or boxed note onto the last clue
+_L = {"22-down": 5, "25-down": 4, "9-down": 7}
+_laid = {"22-down": ("Transatlantic greeting from J. G. Ballard () ssing: \u201cSo sweet love\u201d (Bridges)", "5", None),
+         "25-down": ("Governess in grey, respectable attire the-tls co uk/crossword. Entries submitted", "4", None),
+         "9-down": ("Mark causing indentation ()", "7", None)}
+_cut = t.tail_cut(_laid, [{"22-down": ("Transatlantic greeting from J. G. Ballard", "5", None)}], _L)
+assert _cut["22-down"][0] == "Transatlantic greeting from J. G. Ballard"
+assert _cut["25-down"][0] == "Governess in grey, respectable attire"
+assert _cut["9-down"][0] == "Mark causing indentation"
+# a count that does not fill the light, or a reading ending later than the text, leaves a clue as it was
+assert t.tail_cut(_laid, [{"22-down": ("Transatlantic greeting from J. G. Ballard", "6", None)}], {**_L, "22-down": 6}
+                  )["22-down"] == _laid["22-down"]
+assert t.tail_cut({"1-down": ("a clue of words", "4", None)}, [{"1-down": ("a clue of words and more", "4", None)}],
+                  {"1-down": 4})["1-down"][0] == "a clue of words"
+assert t.footer_cut("Clime where Dean Burgon found rose-red city The Crossword is now available on the Internet, at") \
+    == "Clime where Dean Burgon found rose-red city"
+assert t.footer_cut("www is the start") == "www is the start"
 print("ok")

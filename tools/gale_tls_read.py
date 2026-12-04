@@ -1198,6 +1198,73 @@ def spaced_glue(text):
     return new if new != text and len(fa.suspect(new)) < len(fa.suspect(text)) else text
 
 
+#: A clue ends at its own printed count. A reader that drops every count (RapidOCR here) lays the lines under the
+#: last clue of a column (a footer, a boxed erratum: tls-317 25-down, tls-531 22-down) onto it, and a "()" stands
+#: where its count was cut out. Another reading that does print the count gives the clue's words.
+TAIL_SIMILAR = 0.85
+#: The words a page's footer note opens on (tls-317: "The Crossword is now available on the Internet, at
+#: www.the-tls.co.uk/crossword. Entries submitted from the website ..."); no clue holds a web address or the
+#: note's own words, so the clue ends before them where no count marks its end.
+FOOTER_START = re.compile(r"(?i)(?:^|\s)(?=the crossword is now available\b|www\b|\S*the-tls\b|\S+\.co\.uk\b|\S*/crossword\b)")
+
+
+def footer_cut(text):
+    """`text` ended before the page's footer note (FOOTER_START), when words stand before it."""
+    m = next((m for m in FOOTER_START.finditer(text or "") if text[:m.start()].strip()), None)
+    return text[:m.start()].rstrip() if m else text
+
+
+def tail_cut(laid, lays, lengths):
+    """`laid` ({light: (text, enum, group)}) with each clue whose count fits its light cut where another reading
+    ({light: (text, enum, group)} of each, al.lay) ends it at that same count: the words after are dropped, only when
+    the clue's first words are that reading's alike (TAIL_SIMILAR). A clue with no count, a count that does not fill
+    its light, or that no reading ends before the laid text's own end is left as it is; a "()" a clue holds goes."""
+    import difflib
+    import file_trove_puzzles as ftp
+    out = dict(laid)
+    for lid, (text, enum, group) in laid.items():
+        if not text or not enum or lid not in lengths or ftp.count(enum) != lengths[lid]:
+            continue
+        text = footer_cut(text)
+        mine = re.sub(r"\s*\(\s*\)", "", text).split()
+        best = None
+        for lay in lays:
+            got = (lay.get(lid) or ("", None, None))
+            ref = got[0].split() if got[1] and ftp.count(got[1]) == lengths[lid] else []
+            if ref and len(mine) > len(ref) and difflib.SequenceMatcher(
+                    None, " ".join(mine[:len(ref)]).lower(), " ".join(ref).lower()).ratio() >= TAIL_SIMILAR:
+                best = ref if best is None or len(ref) < len(best) else best
+        new = " ".join(mine[:len(best)]) if best else " ".join(mine)
+        if new != laid[lid][0]:
+            out[lid] = (new, enum, group)
+    return out
+
+
+@contextlib.contextmanager
+def tail_cutting():
+    """al.vote with tail_cut applied to what it lays, for the length of one TLS page's read."""
+    import archive_org_listener as al
+    real = al.vote
+
+    def vote(words, verdict, cols=None, lengths=None, figures=False):
+        verdict, laid = real(words, verdict, cols=cols, lengths=lengths, figures=figures)
+        if laid and lengths:
+            lays = []
+            texts = al.unjoined({k: fa.tidy(al.ellipsis_heads(al.text_of((cols or al.columns)(w))))
+                                 for k, w in words.items()})
+            for t in texts.values():
+                parsed, _ = al.parse(t, per_list=figures) if t.strip() else (None, None)
+                if parsed:
+                    lays.append(al.lay(parsed))
+            laid = tail_cut(laid, lays, lengths)
+        return verdict, laid
+    al.vote = vote
+    try:
+        yield
+    finally:
+        al.vote = real
+
+
 #: Bumped to read once more the pages whose suspect clue a lost space glues (glue_due). r62.
 GLUE_FIX = 1
 
@@ -1362,6 +1429,12 @@ def lending(read, *args):
 
 
 def read_page(path, store=STORE, asker=None, known=None):
+    """read_page_raw with each clue ended at its own count (tail_cutting)."""
+    with tail_cutting():
+        return read_page_raw(path, store, asker, known)
+
+
+def read_page_raw(path, store=STORE, asker=None, known=None):
     """(verdict, puzzle or None) of one saved page. `asker` stands in for the VLM (jr.vlm_mended).
     `known` is (number, date) for a page that prints no Gale citation (a tlsback: image, whose number
     is its folder's and whose date is the footer's, else the csv's)."""
