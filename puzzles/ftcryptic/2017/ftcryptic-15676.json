@@ -700,40 +700,47 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
-      {
-       "text": "no",
-       "at": 32,
-       "note": "no means without, so the letters of the quoted word are taken away"
-      },
       {
        "text": "criminal",
        "at": 35,
-       "note": "criminal suggests the remaining letters are twisted into a crooked new order"
+       "note": "criminal means bad or wrong, so the letters are in the wrong order"
       }
      ],
      "parts": [
       {
-       "words": "Milton to con man",
-       "at": 9
-      },
-      {
-       "words": "No",
-       "at": 28,
-       "note": "taken as written"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "No",
+         "at": 28,
+         "pick": 1,
+         "note": "no means without any, so some letters have to be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Milton to con man",
+         "at": 9
+        },
+        {
+         "words": "no",
+         "at": 32,
+         "gives": "NO",
+         "note": "taken as written, these are the letters that go"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Milton tells a swindler he is no crook.",
-     "walkthrough": "From MILTON TO CON MAN take N and O (the 'No' with 'no' meaning without), and 'criminal' shuffles the rest.",
-     "definitionFit": "Someone guarded who will not commit to a view is cautious."
+     "surface": "A wary man called Milton assures a swindler that he is not a crook.",
+     "definitionFit": "A wary person avoids giving a definite opinion or taking sides."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false,
-     "misdirectedWord": "criminal"
+     "answerInScene": false,
+     "aptDefinition": false
     }
    }
   },
