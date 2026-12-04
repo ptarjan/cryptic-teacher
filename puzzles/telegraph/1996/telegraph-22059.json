@@ -183,24 +183,26 @@
       {
        "text": "some",
        "at": 16,
-       "note": "only some of the letters of these two words are used, a run across the gap between them"
+       "note": "some means a part of the whole, so only part of the text's letters are used"
       }
      ],
      "parts": [
       {
-       "words": "Bangor geographers",
-       "at": 21
+       "words": "Bangor geographers study",
+       "at": 21,
+       "note": "the run crosses the first gap between these words"
       }
      ]
     },
     "explanation": {
-     "surface": "Students of geography at Bangor, a Welsh university town, might study a landscape feature.",
-     "walkthrough": "'some' signals a run of letters inside 'Bangor geographers'; 'study' finishes the surface. Bangor is a university town in Wales.",
-     "definitionFit": "A ravine is one example of a landscape feature, hence 'Maybe'."
+     "surface": "Perhaps this is a landform examined by certain academics at a Welsh university.",
+     "walkthrough": "'some' seems to count the academics, but it says to take part of the text. Bangor is a university city in north Wales.",
+     "definitionFit": "A deep, narrow valley is an example of a landscape feature, as 'Maybe' warns."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "some"
     }
    }
   },
@@ -1387,7 +1389,12 @@
       {
        "text": "in",
        "at": 8,
-       "note": "the letter is located inside the other word"
+       "note": "in means inside, so one piece is placed within another"
+      },
+      {
+       "text": "location",
+       "at": 22,
+       "note": "location means position, so this is an instruction about where a piece goes"
       }
      ],
      "parts": [
@@ -1398,20 +1405,30 @@
        "note": "inapt means unsuitable"
       },
       {
-       "words": "Egghead",
-       "at": 0,
-       "gives": "E",
-       "note": "the head, or first letter, of egg"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 3,
+         "note": "the head of the word egg is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Egg",
+         "at": 0
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "An intellectual in the wrong place grows sulky.",
-     "walkthrough": "'Egghead' is not an intellectual but the first letter of 'egg'; 'in' puts it inside INAPT.",
-     "definitionFit": "To be in a pet is to be in a sulk, peevish."
+     "surface": "An intellectual who finds themselves in the wrong place becomes sulky.",
+     "walkthrough": "'Egghead' looks like an intellectual, but it is the head of 'egg'; 'in' and 'location' put that letter inside the word for unsuitable.",
+     "definitionFit": "Both describe someone who is sulking after taking offence."
     },
     "features": {
-     "answerInScene": false,
+     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Egghead"
     }
