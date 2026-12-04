@@ -167,7 +167,7 @@ def run_groups(read, img_list, batch_num, extra):
                 g = todo.pop()
             try:
                 out, elapse = read([img_list[i] for i in parts[g]])
-            except BaseException as e:  # noqa: BLE001 -- re-raised on the caller's thread
+            except BaseException as e:  # re-raised on the caller's thread
                 with lock:
                     done["err"] = done["err"] or e
                 return
@@ -211,7 +211,7 @@ def install():
             return original(self, img_list, return_word_box)
         try:
             providers = self.session.session.get_providers()
-        except Exception:  # noqa: BLE001 -- an unknown session: the library's way
+        except Exception:  # an unknown session: the library's way
             providers = None
         if providers != ["CPUExecutionProvider"]:
             return original(self, img_list, return_word_box)
