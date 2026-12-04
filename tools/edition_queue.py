@@ -2408,6 +2408,13 @@ def reads_class(unit):
     return "fix" if is_fix_reread(unit) or listener_stamp_reread(unit) else "new"
 
 
+def first_read_work(unit):
+    """Whether `unit` is a never-read read, or the scan a scouted one waits on (first_reads.scouts_scans). 12-04:
+    the non-Times cap let never-read reads past but none of their scans, so no scan began for 2 hours and the
+    scouts of seven paper-decades (12,000 pages) never ran."""
+    return reads_class(unit) == "new" or bool(unit.get("scout"))
+
+
 def listener_stamp_reread(unit):
     """Whether `unit` is a Listener-pool reread of a page read before a fix ("... before its fix", the
     Mephisto/Jumbo/TLS STAMP_REREAD): a reread, so it takes its place in the fix share, not a never-read slot."""
@@ -5490,6 +5497,8 @@ class _RankPicker:
         rank: a pass asks it of every queued scan (~12k)."""
         if self.vlm_full:
             return False  # reads cannot start (vlm-bound), so no scan is held for their CPU
+        if u.get("scout"):
+            return False  # the sample page waiting on it decides which pages are read next (first_reads)
         if u.get("fix"):
             # Paul 11-14: "Things you're fixing should be at the front of the queue". A fix scan (a kept fix
             # reread's "needs", only_evidence) is never held for the ready reads' CPU: rank 2, it was "fed" by
@@ -5575,7 +5584,7 @@ class _RankPicker:
         refused (and Gale-fetch ones at their own cap): the cap counted them as waiting work, the fix share
         held them, and 4 slots stayed empty for an hour. A held-back class that cannot start holds nothing."""
         if non_times_held(v, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES) \
-                and not (reads_class(v) == "new" and self.fix_live >= self.fix_quota):
+                and not (first_read_work(v) and self.fix_live >= self.fix_quota):
             return True
         if self.fix_held(v):
             return True
@@ -5655,7 +5664,7 @@ class _RankPicker:
                         f"not started again for {wait / 3600:.1f} h ({u.get('reason') or 'no reason'})")
                     continue
             if (non_times_held(u, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES)
-                    and not (reads_class(u) == "new" and self.fix_live >= self.fix_quota)):
+                    and not (first_read_work(u) and self.fix_live >= self.fix_quota)):
                 # Times first: the slots left are for its scans and reads. A never-read read of another paper
                 # passes once the fix rereads (the Times' included) hold the share their yield earns: the
                 # slots past that share are the never-read reads', whichever paper.

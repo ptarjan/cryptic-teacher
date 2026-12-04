@@ -90,6 +90,9 @@ check("measured groups are not scouted", F.arrange(reads, done)[1] == [])
 need = {(u["paper"], r) for u in scouts for r in [u["rel"]]}
 scans = [{"kind": "scan", "paper": "telegraph", "rel": f"x/{i}"} for i in range(5)] + [{"kind": "scan", "paper": scouts[0]["paper"], "rel": scouts[0]["rel"]}]
 check("scouts' scans lead", F.scouts_scans(scans, scouts)[0]["rel"] == scouts[0]["rel"] and len(F.scouts_scans(scans, scouts)) == 6)
+check("only the scouts' scans are marked, the plan's own units untouched",
+      all(("scout" in u) == (u["rel"] in {r for s in scouts for r in [s["rel"], *(s.get("needs") or ())]})
+          for u in F.scouts_scans(scans, scouts)) and not any("scout" in u for u in scans))
 
 print("first reads:", "all checks passed" if not fails else f"FAILED {fails}")
 raise SystemExit(1 if fails else 0)

@@ -127,11 +127,12 @@ def arrange(reads, counts, exempt=()):
 
 
 def scouts_scans(scans, scouts):
-    """`scans` with those the `scouts` need (their own edition and `needs`) first, the order otherwise kept."""
+    """`scans` with those the `scouts` need (their own edition and `needs`) first and marked "scout" (the queue
+    starts such a scan where it would start the never-read page waiting on it), the order otherwise kept."""
     need = {(u.get("paper"), r) for u in scouts for r in [u["rel"], *(u.get("needs") or ())]}
     if not need:
         return scans
-    mine = [s for s in scans if (s.get("paper"), s.get("rel")) in need]
+    mine = [{**s, "scout": True} for s in scans if (s.get("paper"), s.get("rel")) in need]
     return mine + [s for s in scans if (s.get("paper"), s.get("rel")) not in need]
 
 
