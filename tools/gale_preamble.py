@@ -256,10 +256,9 @@ def uncut(rows, bottom):
     return rows
 
 
-def reading_of(words, geometry, bottom, wordy=False):
-    """One reader's text of the preamble (a possibly empty string), None when it cannot tell: `words` its words,
-    `geometry` where the page's columns are (columns_of), `bottom` where the notice ends (notice_bottom). `wordy`: a row of which under half the words are words or
-    figures is a speck of the page's grain (a Tesseract read's), left out."""
+def rows_for(words, geometry, bottom, wordy=False):
+    """The rows of one reader's preamble ([(y0, y1, text)], possibly none), None when it cannot tell (see
+    reading_of, which joins them)."""
     if not geometry or bottom is None:
         return None
     rows = [r for r in rows_over(words, geometry) if (r[0] + r[1]) / 2 > bottom]
@@ -268,11 +267,215 @@ def reading_of(words, geometry, bottom, wordy=False):
         rows = [r for r in rows if 2 * suspects(r[2].split()) <= len(r[2].split())]
     rows = stack(rows)
     if not rows:
-        return ""
+        return []
     heights = [r[1] - r[0] for r in rows]
     if rows[0][0] - bottom > NOTICE_GAP * statistics.median(heights):
         return None
-    return joined([r for r in rows if not HEADING.match(r[2])])
+    return [r for r in rows if not HEADING.match(r[2])]
+
+
+def reading_of(words, geometry, bottom, wordy=False):
+    """One reader's text of the preamble (a possibly empty string), None when it cannot tell: `words` its words,
+    `geometry` where the page's columns are (columns_of), `bottom` where the notice ends (notice_bottom). `wordy`: a row of which under half the words are words or
+    figures is a speck of the page's grain (a Tesseract read's), left out."""
+    rows = rows_for(words, geometry, bottom, wordy)
+    return None if rows is None else (joined(rows) if rows else "")
+
+
+# ------------------------------------------------------------ the print's marks
+
+#: A dash or an equals sign with the spaces round it, as a text holds it.
+MARK = re.compile(r"\s*([-\u2013\u2014=])\s*")
+#: What a flat mark looks like in a row's ink, in shares of the row's height: it stands between these heights of the row,
+#: is at least WIDE_MIN wide, is no thicker than THIN_MAX and twice as wide as thick. A hyphen is under HYPHEN_MAX wide, a
+#: dash over DASH_MIN (the width between is an en rule: left as the readers have it). The two bars of an equals sign stand
+#: within BARS_APART of each other. A space is a gap of at least SPACE_MIN.
+MARK_BAND = (0.3, 0.8)
+WIDE_MIN, THIN_MAX = 0.2, 0.3
+HYPHEN_MAX, DASH_MIN = 0.45, 0.75
+BARS_APART = 0.35
+SPACE_MIN = 0.25
+#: Marks after which, and before which, no space is set whatever the gap (the glyphs' own side room).
+OPENERS, CLOSERS = "([{\u2018'\"\u201c", ")]}\u2019'\"\u201d.,;:!?"
+
+
+def count(text):
+    """How many letters and figures `text` holds (as readings compare them): where a mark stands in a text."""
+    return len(re.sub(r"[\W_]", "", quotes.compared(text).lower()))
+
+
+def row_marks(img, row, x0, x1):
+    """[(kind, gap before, gap after)] the flat marks the ink of one row of the page image `img` holds, left to
+    right: kind "-" (a hyphen), "\u2014" (a dash a row's height wide), "=" (two bars one over the other), or None
+    (a width between: no telling). The gap before or after is the distance to the next ink (a share of the row's
+    height), None where the row's edge is. Ink is what the page's own threshold (Otsu's) calls dark; a speck under four pixels is none."""
+    import cv2
+    import numpy as np
+    h = row[1] - row[0]
+    box = (max(0, int(x0 - 0.3 * h)), max(0, int(row[0])), int(x1 + 0.3 * h), int(row[1]))
+    grey = np.array(img.convert("L").crop(box))
+    if grey.size == 0 or box[2] - box[0] < 3:
+        return []
+    _, dark = cv2.threshold(grey, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(dark, connectivity=8)
+    height = dark.shape[0]
+    flat = []
+    for i in range(1, n):
+        x, y, w, t, area = (int(v) for v in stats[i])
+        mid = (y + t / 2) / height
+        if (MARK_BAND[0] <= mid <= MARK_BAND[1] and w >= WIDE_MIN * height and t <= THIN_MAX * height and w >= 2 * t
+                and area >= 4):
+            flat.append([x, y, w, t, i])
+    flat.sort()
+    marks, used = [], set()
+    for k, (x, y, w, t, i) in enumerate(flat):
+        if i in used:
+            continue
+        bars = [(x, y, w, t, i)]
+        for x2, y2, w2, t2, i2 in flat[k + 1:]:
+            if i2 not in used and abs(x2 - x) <= 0.25 * w and abs(w2 - w) <= 0.25 * w and 0 < abs(y2 - y) <= BARS_APART * height:
+                bars.append((x2, y2, w2, t2, i2))
+                used.add(i2)
+                break
+        used.add(i)
+        left = min(b[0] for b in bars)
+        right = max(b[0] + b[2] for b in bars)
+        width = max(b[2] for b in bars)
+        if len(bars) == 2:
+            kind = "="
+        elif width >= DASH_MIN * height:
+            kind = "\u2014"
+        elif width <= HYPHEN_MAX * height:
+            kind = "-"
+        else:
+            kind = None
+        mine = np.isin(labels, [b[4] for b in bars])
+        band = (dark > 0) & ~mine
+        band[:int(0.25 * height)] = False
+        band[int(0.9 * height):] = False
+        cols = np.nonzero(band.any(axis=0))[0]
+        before, after = cols[cols < left], cols[cols > right]
+        marks.append((kind, None if not len(before) else (left - before.max()) / height,
+                      None if not len(after) else (after.min() - right) / height))
+    return marks
+
+
+#: A comma hangs below the line: a point's foot under the baseline (the letters' feet) in shares of the row's height,
+#: and its own height. Only a point plainly a comma is taken (a stop read as a comma, or the other way, is left as read:
+#: a comma's tail is lost in the grain of a small scan, so no ink vouches for a stop).
+COMMA_BELOW = 0.07
+COMMA_TALL = 0.2
+POINTS = ".,;:!?"
+#: What a point of a row's ink can be: its height, and its foot against the baseline (the tips of the next row's tall
+#: letters and the grain stand outside both).
+POINT_TALL = (0.09, 0.35)
+POINT_BELOW = (-0.12, 0.2)
+
+
+def row_points(img, row, x0, x1):
+    """[(foot below the baseline, height)] (shares of the row's height) the points of one row of `img` (the dots of
+    . , ; : ! ? at the line's foot), left to right; [] where the row has too few letters to say where its baseline is."""
+    import cv2
+    import numpy as np
+    h = row[1] - row[0]
+    box = (max(0, int(x0)), max(0, int(row[0])), int(x1), int(row[1]))
+    grey = np.array(img.convert("L").crop(box))
+    if grey.size == 0 or box[2] - box[0] < 3:
+        return []
+    _, dark = cv2.threshold(grey, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    n, _, stats, _ = cv2.connectedComponentsWithStats(dark, connectivity=8)
+    comps = [tuple(int(v) for v in stats[i]) for i in range(1, n)]
+    letters = [c for c in comps if c[3] >= 0.3 * h and c[2] >= 0.1 * h]
+    if len(letters) < 5:
+        return []
+    base = float(np.percentile([c[1] + c[3] for c in letters], 60))
+    small = sorted(c for c in comps if c[2] <= 0.25 * h and POINT_TALL[0] * h <= c[3] <= POINT_TALL[1] * h
+                   and POINT_BELOW[0] <= (c[1] + c[3] - base) / h <= POINT_BELOW[1] and c[4] >= 4)
+    return [((y + t - base) / h, t / h) for x, y, w, t, _ in small]
+
+
+def point_fixes(rows, img, geometry):
+    """{(letters before, which among the points there): "." or ","} where the ink of a point settles a stop or a comma,
+    for the rows whose ink holds as many points as the reading has."""
+    (x0, x1), _ = geometry
+    fixes, before = {}, 0
+    for row in rows:
+        text = row[2]
+        found = [m for m in re.finditer("[" + re.escape(POINTS) + "]", text)]
+        ink = row_points(img, row, x0, x1) if found else []
+        if found and len(ink) == len(found):
+            seen = {}
+            for m, (below, tall) in zip(found, ink):
+                key = before + count(text[:m.start()])
+                seen[key] = seen.get(key, -1) + 1
+                if m.group() in ".,":
+                    if below >= COMMA_BELOW and tall >= COMMA_TALL:
+                        fixes[(key, seen[key])] = ","
+        before += count(text)
+    return fixes
+
+
+def mark_forms(rows, img, geometry):
+    """{letters before: the mark as the print sets it} for each mark of `rows` (one reading's rows) where the row's ink
+    holds as many flat marks as the reading has: the i-th mark of the reading is the i-th of the ink. A dash with
+    the row's edge on one side takes the space of the other side's gap only where that side is clear; an
+    en-rule width is left out."""
+    (x0, x1), _ = geometry
+    forms, before = {}, 0
+    for row in rows:
+        text = row[2]
+        found = list(MARK.finditer(text))
+        ink = row_marks(img, row, x0, x1) if found else []
+        if found and len(ink) == len(found):
+            for m, (kind, gap_left, gap_right) in zip(found, ink):
+                if kind is None:
+                    continue
+                left = None if gap_left is None else gap_left >= SPACE_MIN
+                right = None if gap_right is None else gap_right >= SPACE_MIN
+                prev, nxt = text[:m.start()].rstrip()[-1:], text[m.end():].lstrip()[:1]
+                if prev in OPENERS and prev:
+                    left = False
+                if nxt in CLOSERS and nxt:
+                    right = False
+                if (left is None and right is None) or (right is None and (left or kind == "=")):
+                    continue
+                forms[before + count(text[:m.start()])] = (
+                    (" " if left or (left is None and m.start() > 0) else "") + kind + (" " if right else ""))
+        before += count(text)
+    return forms
+
+
+def marked(text, rowsets, img, geometry):
+    """`text` with each dash and equals sign as the print sets it where the page image shows it (mark_forms): the
+    hyphen a reader gave for the print's dash made the dash, a spaced "=" spaced both sides, a hyphen with no
+    space the print has none by. The marks of a reading whose letters are the text's (`rowsets`, the readers' rows) on
+    which the ink and the reading agree in count, the first reading's form for a mark standing; a mark no
+    reading's ink settles is left as the vote has it."""
+    forms, points = {}, {}
+    for rows in rowsets:
+        if rows and letters(joined(rows).split()) == letters(text.split()):
+            for off, form in mark_forms(rows, img, geometry).items():
+                forms.setdefault(off, form)
+            for key, point in point_fixes(rows, img, geometry).items():
+                points.setdefault(key, point)
+    if points:
+        chars, seen = list(text), {}
+        for m in re.finditer("[" + re.escape(POINTS) + "]", text):
+            key = count(text[:m.start()])
+            seen[key] = seen.get(key, -1) + 1
+            if text[m.start()] in ".," and points.get((key, seen[key])):
+                chars[m.start()] = ","
+        text = "".join(chars)
+    if not forms:
+        return text
+    out, last = [], 0
+    for m in MARK.finditer(text):
+        off = count(text[:m.start()])
+        if off in forms:
+            out += [text[last:m.start()], forms[off]]
+            last = m.end()
+    out.append(text[last:])
+    return "".join(out)
 
 
 # ------------------------------------------------------------ the vote
@@ -446,14 +649,15 @@ TESS = "tesseract"
 RAPID_ALIKE = 0.93
 
 
-def preamble(readings, crop_words=None, why=None, third=None):
+def preamble(readings, crop_words=None, why=None, third=None, img=None):
     """The page's preamble, word for word as two engines print it, or None when none is printed or the engines
     disagree: `readings` [(reader, words, lists)] in the preferred reader's order, each reader's lists as
     columns_of takes them (None where it found no heading); the first reader with lists gives every reader's
     columns. `crop_words(box)` reads a crop of the page with Tesseract ((x0, y0, x1, y1) in page pixels, words in
     page pixels): the engine's reading, called once the RapidOCR readers have found a text, in place of any
     cached Tesseract one. `third(box)`: a third engine's text of the same
-    crop (None while unanswered), asked only where the first two disagree. `why`, a dict, is given where it stopped: "geometry", "anchor", "empty" (no row under the
+    crop (None while unanswered), asked only where the first two disagree. `img`: the page's image, where the dashes and equals signs the readers
+    give are set as the print's ink shows them (marked()). `why`, a dict, is given where it stopped: "geometry", "anchor", "empty" (no row under the
     anchor: none printed), "rapid", "disagree" or "guard"."""
     why = {} if why is None else why
     geometry = next((g for _, _, lists in readings if (g := columns_of(lists))), None)
@@ -467,13 +671,15 @@ def preamble(readings, crop_words=None, why=None, third=None):
     boxes = next((words for name, words, _ in readings if ocr_clues.family(name) == TESS), [])
     geometry = ((reach_left(boxes, geometry[0], bottom, geometry[1][1]), reach(boxes, geometry[0], bottom, geometry[1][1])),
                 geometry[1])
-    texts, fams = [], []
+    texts, fams, rowsets = [], [], []
     for name, words, _ in readings:
         fam = ocr_clues.family(name)
         if crop_words is not None and fam == TESS:
             continue
-        texts.append(reading_of(words, geometry, bottom))
+        rows = rows_for(words, geometry, bottom)
+        texts.append(None if rows is None else (joined(rows) if rows else ""))
         fams.append(fam)
+        rowsets.append(rows)
     if crop_words is not None:
         rapid = [t for t, f in zip(texts, fams) if t]
         if not rapid:
@@ -489,8 +695,10 @@ def preamble(readings, crop_words=None, why=None, third=None):
         (x0, x1), across = geometry
         margin = min(150, max(40, 0.15 * (x1 - x0)))
         got = crop_words((x0 - margin, bottom, x1 + margin, across[1]))
-        texts.insert(1, reading_of(got, geometry, bottom, wordy=True))
+        rows = rows_for(got, geometry, bottom, wordy=True)
+        texts.insert(1, None if rows is None else (joined(rows) if rows else ""))
         fams.insert(1, TESS)
+        rowsets.insert(1, rows)
     got = [(t, f) for t, f in zip(texts, fams) if t is not None]
     if not got or sum(1 for t, _ in got if not t) * 2 > len(got):
         why["why"] = "empty" if got else "rapid"
@@ -504,6 +712,8 @@ def preamble(readings, crop_words=None, why=None, third=None):
             text = vote([t for t, _ in got if t] + [asked], [f for t, f in got if t] + ["vlm"])
         else:
             why["asked"] = True
+    if text and img is not None:
+        text = marked(text, rowsets, img, geometry)
     why["text"] = text
     if not text:
         why["why"] = "disagree"
