@@ -510,7 +510,11 @@ flag. 7,081 are Times 1930-1948 (every year 1930-1948 has 140-635), which is the
 Nation 1947-48 54 (24 + 30); Listener 1930 6; Azed 2009, cryptic 1998, ftcryptic 1976, Telegraph 1970 one
 each. Unlike the step-0 sample (0 from 1949), these exist because the flag only arrived on 12-03 and the
 mender added it to any clue with no `def` and every word covered; the 1949 cliff (464 clues in 1948, 3 in
-1949) says the setters stopped, so the band stays 1930-1948. Until each is redone, the refusal for a queued
+1949) says the setters stopped, so the band stays 1930-1948. **Corrected 12-04:** that cliff was the
+annotation record, not the setters. Counting the printed clues of every Times puzzle (a clue whose letters, less an
+"(anag.)" label, are exactly the answer's has no definition): 1946-48 1.7-2.5% of clues, 1949 2.3%, 1950 2.6%, 1951 2.9%,
+1952 2.4%, 1953 2.1%, 1954 1.5%, 1955 1.0%, 1956-58 1.4-1.5%, 1959 1.2%, 1960 0.5%, 1961-62 0.1%, 0 from 1964. The band
+(`times-1930-1959-wordplay`) now runs to 1959, as the label band does; the 1949-1959 queue rows are stale (`settled`). Until each is redone, the refusal for a queued
 clue is a warning, not an error (`validate_annotations.queued_outside_era`), so CI stays green; every other
 refusal is an error. `mend_wordplay_only` only fires where the profile allows the flag. Item 2 (`indicator.label`)
 is a declared band, no pass/fail change; item 3 (`definition.required`) is kept strict everywhere, per Q2.

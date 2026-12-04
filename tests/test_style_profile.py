@@ -269,8 +269,10 @@ def times_strict(p):
 
 check("times 1930-1948 allows wordplayOnly", all(times(d).allows_flag("wordplayOnly")
                                                 for d in ("1930-01-01", "1945-06-01", "1948-12-31")))
-check("times 1949 and later refuse wordplayOnly (the band is the narrow 1930-1948)",
-      not any(times(d).allows_flag("wordplayOnly") for d in ("1949-01-01", "1950-01-01", "1955-05-05", "1960-01-01", "2010-01-01")))
+check("times 1949-1959 allow wordplayOnly (printed definitionless clues run to 1959, 12-04 count)",
+      all(times(d).allows_flag("wordplayOnly") for d in ("1949-01-01", "1950-01-01", "1955-05-05", "1959-12-31")))
+check("times 1960 and later refuse wordplayOnly",
+      not any(times(d).allows_flag("wordplayOnly") for d in ("1960-01-01", "1965-01-01", "2010-01-01")))
 check("an undated Times puzzle is strict", times_strict(times(None)) and times_strict(S.of({"id": "times-1"})))
 check("times before 1930 is strict", times_strict(times("1929-12-31")))
 check("no other published series allows wordplayOnly, with or without a preamble (Nation 1947-48 apart)",
@@ -312,15 +314,15 @@ def refusal(pid, date, queued):
     return [m for m in errs if "not allowed for" in m], [m for m in warns if "not allowed for" in m]
 
 
-e, w = refusal("times-5", "1955-04-01", False)
-check("a 1955 Times clue with wordplayOnly fails with the profile-named message",
-      len(e) == 1 and not w and e[0].startswith("1A: wordplayOnly is not allowed for times-5 (") and "Times 1930-1959" in e[0])
+e, w = refusal("times-5", "1965-04-01", False)
+check("a 1965 Times clue with wordplayOnly fails with the profile-named message",
+      len(e) == 1 and not w and e[0].startswith("1A: wordplayOnly is not allowed for times-5 ("))
 e, w = refusal("azed-5", "2010-03-07", False)
 check("a 2010 Azed clue with wordplayOnly fails with the profile-named message",
       len(e) == 1 and e[0].startswith("1A: wordplayOnly is not allowed for azed-5 ("))
 e, w = refusal("times-5", "1945-04-01", False)
 check("a 1945 Times clue with wordplayOnly raises no refusal", e == [] and w == [])
-e, w = refusal("times-5", "1955-04-01", True)
+e, w = refusal("times-5", "1965-04-01", True)
 check("a refused flag on a queued clue is a warning, not an error", e == [] and len(w) == 1)
 
 # Step 4 (docs 4.7): the authored-only gates reach published puzzles ----------------------------

@@ -27,9 +27,17 @@ bad = []
 for r in rows:
     pid = r["id"].partition("#")[0]
     path = puzzle_paths.find(pid)
-    if not path or S.of(json.loads(Path(path).read_text(encoding="utf-8"))).allows_flag("wordplayOnly"):
+    if not path:
         bad.append(r["id"])
-check(f"every 'wordplayOnly outside era' row ({len(rows)}) is a puzzle whose profile refuses the flag", rows and not bad)
+        continue
+    puzzle = json.loads(Path(path).read_text(encoding="utf-8"))
+    if S.of(puzzle).allows_flag("wordplayOnly"):
+        # A band widened after the row was queued (Times 1949-1959, 12-04): the row is stale, and
+        # shape_queue.settled must say so, or the redo list would buy it again.
+        entry = next((e for e in puzzle["entries"] if _Q.clue_key(e) == r["id"].partition("#")[2]), None)
+        if entry is None or not _Q.settled(entry, r.get("reason"), puzzle):
+            bad.append(r["id"])
+check(f"every 'wordplayOnly outside era' row ({len(rows)}) is a puzzle whose profile refuses the flag, or is settled", rows and not bad)
 
 
 raise SystemExit(1 if fails else 0)

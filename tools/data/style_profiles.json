@@ -2,19 +2,19 @@
   "_why": "Strict by default. A band loosens named rules only where docs/STYLE_PROFILES.md shows the source used the convention. Step 1 (docs 4.2) reproduced today's ad-hoc exceptions; step 2 (4.3) narrows wordplayOnly to Times 1930-1948 and names the Times '(anag.)' label era; the preamble-device band (4.4) is the only licence for definedByPreamble; step 4 (4.5) narrows the Azed/Genius shape exemption to a named list.",
   "profiles": [
     {
-      "id": "times-1930-1948",
+      "id": "times-1930-1959-wordplay",
       "series": [
         "times"
       ],
       "from": "1930-01-01",
-      "to": "1948-12-31",
-      "label": "Times 1930-1948",
+      "to": "1959-12-31",
+      "label": "Times 1930-1959 (no-definition clues)",
       "describe": "Some clues have no separate definition: the wordplay covers every clue word. Set wordplayOnly.",
       "relax": {},
       "flags": [
         "wordplayOnly"
       ],
-      "evidence": "docs 4.1 step 0: wordplayOnly is 6-14% of annotated Times clues every year 1931-1948 (10.8% of the 1930s, 9.8% of the 1940s) and 0 from 1949 in the setter-era numbers. Step 2 corpus run (12-03, style_evidence --list-flag wordplayOnly): 7,081 flagged clues in Times 1930-1948; the other 104 flagged clues (Times 1949-1962 40, Nation 1947-48 54, Listener 1930 6, Azed 2009 / cryptic 1998 / ftcryptic 1976 / telegraph 1970 one each) are the model's, queued in shape_reannotate.json as 'wordplayOnly outside era'. definition.required stays strict (docs 5, Q2): only a clue whose wordplay covers every word may drop its definition."
+      "evidence": "docs 4.1 step 0: wordplayOnly is 6-14% of annotated Times clues every year 1931-1948 (10.8% of the 1930s, 9.8% of the 1940s) and 0 from 1949 in the setter-era numbers. Step 2 corpus run (12-03, style_evidence --list-flag wordplayOnly): 7,081 flagged clues in Times 1930-1948; the other 104 flagged clues (Times 1949-1962 40, Nation 1947-48 54, Listener 1930 6, Azed 2009 / cryptic 1998 / ftcryptic 1976 / telegraph 1970 one each) are the model's, queued in shape_reannotate.json as 'wordplayOnly outside era'. definition.required stays strict (docs 5, Q2): only a clue whose wordplay covers every word may drop its definition. Extended 1949-1959 on printed clues (12-04, every Times puzzle 1940-1966, a clue whose letters, less an '(anag.)' label, are exactly the answer's, so it has no definition): 1940-45 2.8-3.3% of clues, 1946 2.5%, 1947 1.7%, 1948 2.0%, 1949 2.3%, 1950 2.6%, 1951 2.9%, 1952 2.4%, 1953 2.1%, 1954 1.5%, 1955 1.0%, 1956 1.5%, 1957 1.5%, 1958 1.4%, 1959 1.2%, 1960 0.5%, 1961 0.07%, 1962 0.09%, 1963 0.02%, 0 after. The 1948/1949 'cliff' in stored flags was the annotation record, not the setters. The band stops at 1959, as the label band does; 1960 (46 clues) is the residual."
     },
     {
       "id": "times-1930-1959",
