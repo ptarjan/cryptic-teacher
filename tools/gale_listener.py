@@ -2128,7 +2128,7 @@ def page_preamble(img, words):
         box = tuple(max(0, int(v)) for v in box)
         found = read_words_safe(img.crop(box), "times")
         return [(a + box[0], b + box[1], c + box[0], d + box[1], t) for a, b, c, d, t in found]
-    return gale_preamble.preamble(readings, crop_words if img is not None else None)
+    return gale_preamble.preamble(readings, crop_words if img is not None else None, img=img)
 
 
 #: A theme line names at least this many lights...
