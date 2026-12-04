@@ -12,6 +12,7 @@ and the tail of game-guard.log. One wake per outage.
 """
 import base64
 import json
+import os
 import subprocess
 import sys
 import time
@@ -27,7 +28,7 @@ TOOLS = Path(__file__).resolve().parent
 DOWN_FOR = 30 * 60
 STATE = "vlm-health"
 PROBE = TOOLS / "vlm_health_probe.ps1"
-ROOM = "cryptic-crosswords"
+ROOM = os.environ.get("HOUSEHOLD_ROOM") or "cryptic-desktop"  # the room its manifest names
 
 
 def serving():
@@ -85,6 +86,9 @@ def quick():
 
 
 def main():
+    if not desktop_busy.DESKTOPS:  # no address to ask is no outage (local_config.py's desktop_addresses)
+        print("no desktop address configured: nothing to check")
+        return 0
     if "--quick" in sys.argv[1:]:
         return quick()
     w = watchlib.Watcher(STATE)
