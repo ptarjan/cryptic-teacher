@@ -144,15 +144,16 @@ def _prune(conn, cutoff):
 KEEP_NEWEST = bool(os.environ.get("CI"))
 
 
-def _note_newest(conn, marker, prefix, today):
+def _note_newest(conn, marker, row, prefix, today):
     """Record `prefix` as the newest code key of the map `marker` names (row `C:<map>:<roots>`,
-    in the caller's transaction); the key it replaces, or None.
+    in the caller's transaction); the key it replaces, or None. `row` is the marker's (val, used),
+    read by the caller BEFORE its transaction: one that reads first and then writes fails at once
+    with "database is locked" when another process is writing, whatever the connection's timeout.
 
     A cold code made ~100k rows a map and every deploy of a changing hint code made one: the saved
     store held 91 older keys (1985 of 2764 MB) that nothing reads again, and each job restored and
     saved them (~75 s). The pruning by age (PRUNE_DAYS) cannot tell them from a key in use. A
     `stale_ok` map keeps its older rows on purpose and writes no marker."""
-    row = conn.execute("SELECT val, used FROM rows WHERE key=?", (marker,)).fetchone()
     old = pickle.loads(row[0]) if row else None
     if old != prefix or row[1] != today:
         conn.execute("INSERT OR REPLACE INTO rows VALUES(?,?,?,?)", (marker, pickle.dumps(prefix), b"", today))
@@ -614,7 +615,9 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
                 # packed as it is made, never every made row held whole.
                 n = (BATCH if lazy else COLD_BATCH) if budget.deadline() is None else batch_size(budget.left(), spent_s / done)
     marks.append(("make", time.monotonic()))
+    marker = None if stale_ok or not KEEP_NEWEST else f"C:{ns}:{','.join(sorted(roots))}"
     try:
+        noted = marker and conn.execute("SELECT val, used FROM rows WHERE key=?", (marker,)).fetchone()
         with conn:
             store(unstored)
             # A row found under its legacy key is written under its new one;
@@ -635,8 +638,7 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
             conn.executemany("UPDATE rows SET used=? WHERE key=?",
                              ((today, keys[p]) for p in paths
                               if p not in missed and keys[p] not in moved and stored[keys[p]][2] != today))
-            gone = None if stale_ok or not KEEP_NEWEST else _note_newest(
-                conn, f"C:{ns}:{','.join(sorted(roots))}", _prefix(code), today)
+            gone = _note_newest(conn, marker, noted, _prefix(code), today) if marker else None
         if gone:
             _drop_prefix(conn, gone)
         # The prune is a full scan (`used` has no index, and the store is
@@ -648,7 +650,9 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
             with conn:
                 conn.execute(f"PRAGMA user_version={today}")
     except sqlite3.Error as err:
-        print(f"row cache for {name}.{fn.__name__}: could not store {len(miss)} rows: {err!r}", file=sys.stderr)
+        # Rows made in batches are stored already (or said so above): `unstored` are the rest.
+        print(f"row cache for {name}.{fn.__name__}: could not finish the store ({len(unstored)} rows to write,"
+              f" then the old rows' clean-up): {err!r}", file=sys.stderr)
     finally:
         conn.close()
     marks.append(("store", time.monotonic()))

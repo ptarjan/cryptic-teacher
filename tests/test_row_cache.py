@@ -99,6 +99,27 @@ with sqlite3.connect(row_cache.STORE) as db:
     other = row_cache._prefix(row_cache.code_for("row_cache", "parse").replace("newest A", "newest B"))
     check("and none under the one it replaced", db.execute("SELECT count(*) FROM rows WHERE key >= ? AND key < ?",
                                                            (other + ":", other + ";")).fetchone()[0], 0)
+
+# A transaction whose first statement reads cannot wait for another process's write: sqlite fails its
+# first write at once. So every transaction of a map starts with a write, also when its rows were
+# stored in batches and only the marker is left to write (a cold index build beside the tests, 12-04).
+opened, cold_missing, sql = row_cache._open, row_cache.COLD_MISSING, []
+
+
+def traced():
+    conn = opened()
+    conn.set_trace_callback(sql.append)
+    return conn
+
+
+row_cache._open, row_cache.COLD_MISSING = traced, 0
+code_reach.key = lambda *a, **k: "newest C"
+check("a cold map stored in batches makes its rows", run(), ([0, 9, 2], ["a-1", "b-2", "c-3"]))
+row_cache._open, row_cache.COLD_MISSING = opened, cold_missing
+begun = [after.split()[0] for before, after in zip(sql, sql[1:]) if before.startswith("BEGIN")]
+check("its marker is written in a transaction", any("INSERT" in s and "'C:row_cache.parse:" in s for s in sql), True)
+check("no transaction starts with a read", [s for s in begun if s == "SELECT"], [])
+with sqlite3.connect(row_cache.STORE) as db:
     db.execute("DELETE FROM rows WHERE key LIKE 'C:%'")  # the legacy-key test below counts keys with a colon
 row_cache.KEEP_NEWEST = False
 code_reach.key = key
