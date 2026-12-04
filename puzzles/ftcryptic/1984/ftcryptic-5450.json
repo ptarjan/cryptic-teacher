@@ -1314,33 +1314,46 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "confused",
        "at": 29,
-       "note": "confused means mixed up, so the letters are rearranged once the spare one is set aside"
+       "note": "confused means muddled, so the letters are put in a different order"
       }
      ],
      "parts": [
       {
-       "words": "Again",
-       "at": 0
-      },
-      {
-       "words": "a",
-       "at": 6
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missing component of",
+         "at": 8,
+         "note": "a missing component is a part that is not there, so something has to be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Again",
+         "at": 0
+        },
+        {
+         "words": "a",
+         "at": 6
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Once more, a perplexed young woman has lost part of herself.",
-     "walkthrough": "'a missing' says one A from AGAIN is left out; 'confused' rearranges the remaining GAIN.",
-     "definitionFit": "A woman's given name, as in the actress Lollobrigida."
+     "surface": "Once more, a bewildered young woman lacks some part.",
+     "walkthrough": "'missing component of' takes one A from 'Again', and 'confused' is the anagram signal for the four letters left.",
+     "definitionFit": "It is a female first name, as in the Italian film star Lollobrigida."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "Again"
     }
    }
   },
