@@ -328,7 +328,7 @@
       {
        "text": "After",
        "at": 0,
-       "note": "after means the next piece follows the first one in the answer"
+       "note": "after means what comes next in the clue follows the first piece in the answer"
       }
      ],
      "parts": [
@@ -338,7 +338,7 @@
         {
          "text": "end of",
          "at": 6,
-         "note": "end of picks out the final letter of Woodstock"
+         "note": "the end of a word is its final letter"
         }
        ],
        "parts": [
@@ -349,39 +349,63 @@
        ]
       },
       {
-       "op": "middle",
+       "op": "container",
        "indicators": [
         {
-         "text": "Wings having been dropped",
-         "at": 31,
-         "note": "wings are the outer letters, so Ringo loses its first and last"
+         "text": "tour",
+         "at": 68,
+         "note": "to tour a place is to travel round it, so one part goes round another"
         }
        ],
        "parts": [
         {
-         "words": "Ringo",
-         "at": 23
+         "op": "charade",
+         "indicators": [
+          {
+           "text": "and",
+           "at": 59,
+           "note": "and joins two pieces side by side"
+          }
+         ],
+         "parts": [
+          {
+           "op": "middle",
+           "indicators": [
+            {
+             "text": "Wings having been dropped",
+             "at": 31,
+             "note": "wings are at the two sides, so the first and last letters go"
+            }
+           ],
+           "parts": [
+            {
+             "words": "Ringo",
+             "at": 23
+            }
+           ]
+          },
+          {
+           "words": "Dead",
+           "at": 63,
+           "gives": "D"
+          }
+         ]
+        },
+        {
+         "words": "stadium where Beatles played",
+         "at": 73,
+         "gives": "SHEA",
+         "note": "the Beatles played Shea Stadium in New York in 1965"
         }
        ]
-      },
-      {
-       "words": "stadium where Beatles played",
-       "at": 73,
-       "gives": "SHEA",
-       "note": "the Beatles played Shea Stadium in New York in 1965"
-      },
-      {
-       "words": "Dead",
-       "at": 63,
-       "gives": "D"
       }
      ]
     },
     "spelling": "KING'S HEAD",
     "explanation": {
-     "surface": "Rock history: Woodstock, Ringo, Paul McCartney's Wings and the Grateful Dead touring stadiums.",
-     "walkthrough": "K, ING, SHEA and D join up. 'Tour' just joins the surface.",
-     "definitionFit": "The King's Head is a familiar pub name, so it can be one part of a pub crawl."
+     "surface": "After Woodstock, with Wings dropped, Ringo and the Grateful Dead tour a stadium the Beatles once played.",
+     "walkthrough": "'After' puts K ('end of') first. 'Wings having been dropped' leaves ING, 'and' adds D, and 'tour' sends ING and D round the stadium.",
+     "definitionFit": "It is a common British pub name, so it can be one stop on the pilgrimage at 17."
     },
     "features": {
      "answerInScene": false,
@@ -1763,30 +1787,37 @@
     ],
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "pre",
+       "at": 19,
+       "note": "pre means before, so one piece stands ahead of the next"
+      }
+     ],
      "parts": [
       {
        "words": "born",
        "at": 14,
        "gives": "NE",
-       "note": "née means born, giving NE"
+       "note": "né is the masculine form of née, meaning born"
       },
       {
        "words": "Fifties",
        "at": 23,
        "gives": "LL",
-       "note": "L is the Roman numeral for fifty, so two of them give LL"
+       "note": "L is the Roman numeral for fifty, so fifties are two of them"
       }
      ]
     },
     "explanation": {
-     "surface": "A small woman born before the 1950s.",
-     "walkthrough": "'Little Woman' suggests Louisa May Alcott's book, but this is Little Nell from Dickens's The Old Curiosity Shop.",
-     "definitionFit": "Little Nell is the child heroine of Dickens's novel The Old Curiosity Shop."
+     "surface": "A small woman came into the world before the 1950s.",
+     "walkthrough": "'pre' sets the word for 'born' before the two fifties. The clue suggests Louisa May Alcott's novel, but the 'Little' one is from Dickens.",
+     "definitionFit": "Dickens's heroine in The Old Curiosity Shop is known as 'Little' followed by this name."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "misdirectedWord": "Little"
+     "aptDefinition": false,
+     "misdirectedWord": "Fifties"
     }
    }
   },
