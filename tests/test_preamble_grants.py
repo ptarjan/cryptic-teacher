@@ -93,6 +93,7 @@ same("a re-fetch keeps the reading", new.get("preambleGrants"), [TWO])
 new = {"preamble": "b", "preambleGrants": [TWO]}
 fetch_puzzle.keep_reading(held, new)
 same("a changed preamble is read again", "preambleGrants" in new, False)
+same("a write keeps a reading that grants nothing", puzzle_schema.prune({"preambleGrants": [], "notes": []}), {"preambleGrants": []})
 
 # The reader: a quote that is not in the preamble goes back once, and is never filed.
 raw = {k: v for k, v in copy.deepcopy(p).items() if k != "preambleGrants"}
