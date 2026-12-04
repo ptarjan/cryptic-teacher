@@ -810,20 +810,40 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "pick": 1,
+       "note": "in says that some letters sit between the letters of another piece"
+      }
+     ],
      "parts": [
       {
-       "words": "English",
-       "at": 11,
-       "gives": "E"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 11,
+         "gives": "E"
+        },
+        {
+         "words": "poem",
+         "at": 19,
+         "gives": "ODE",
+         "note": "an ode is a lyric poem"
+        }
+       ]
       },
       {
        "op": "container",
        "indicators": [
         {
          "text": "in",
-         "at": 8,
-         "note": "the numeral one is placed within the letters for an added section"
+         "at": 29,
+         "pick": 2,
+         "note": "in says that one piece is written inside another"
         }
        ],
        "parts": [
@@ -831,7 +851,7 @@
          "words": "added section",
          "at": 32,
          "gives": "PS",
-         "note": "PS, postscript, is a section added to a letter"
+         "note": "a PS, or postscript, is added to the end of a letter"
         },
         {
          "words": "one",
@@ -840,23 +860,18 @@
          "note": "I is the Roman numeral for one"
         }
        ]
-      },
-      {
-       "words": "poem",
-       "at": 19,
-       "gives": "ODE",
-       "note": "an ode is a lyric poem"
       }
      ]
     },
     "explanation": {
-     "surface": "A passage in an English poem, one appearing in an added section.",
-     "definitionFit": "An episode is a passage or instalment in a longer story or work."
+     "surface": "A reader finds an extract of verse in the appendix of a book.",
+     "walkthrough": "Both uses of 'in' work here, one inside the other, so nothing is left over to join the definition to the wordplay.",
+     "definitionFit": "Each can be one section or incident within a longer story."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "section"
+     "misdirectedWord": "Passage"
     }
    }
   },
