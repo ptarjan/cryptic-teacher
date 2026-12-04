@@ -8,11 +8,10 @@ from pathlib import Path
 
 os.environ["HOME"] = tempfile.mkdtemp()
 sys.path.insert(0, "tools")
-import numpy as np
-from PIL import Image
-
 import file_archive_org_puzzles as fa
+import numpy as np
 import ocr_clues
+from PIL import Image
 
 # Five lines, (x0, y0, x1, y1, text): the third, a title, is taller than the rest and the second tallest line is a rule.
 LINES = [(10, 10, 300, 34, "clue one"), (10, 40, 300, 64, "clue two"), (10, 70, 200, 110, "No. 10,383 ACROSS"),
@@ -31,7 +30,7 @@ class Rec:
         return np.zeros((3, 2, 2), np.float32) + crop[0]
 
     def session(self, norm):
-        self.last = [int(round(float(n.flat[0]))) for n in norm]
+        self.last = [round(float(n.flat[0])) for n in norm]
         asked.extend(self.last)
         return [self.last]
 
@@ -60,7 +59,7 @@ class Eng:
 
     def get_crop_img_list(self, im, boxes):
         # the line's index stands in for its pixels
-        return [np.full((2, 2), [i for i, l in enumerate(LINES) if l[0] * 2 == b[0][0] and l[1] * 2 == b[0][1]][0]) for b in boxes]
+        return [np.full((2, 2), next(i for i, l in enumerate(LINES) if l[0] * 2 == b[0][0] and l[1] * 2 == b[0][1])) for b in boxes]
 
 
 class Paper:
