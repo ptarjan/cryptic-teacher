@@ -16,8 +16,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-04",
+  "check": "26 entries, 45 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-down": "LIMITED",
+   "2-down": "WELLTODO",
+   "3-down": "COBWEB",
+   "4-down": "ENTRANCE",
+   "5-down": "BEDLAM",
+   "6-down": "STICKER",
+   "7-across": "FIREDOG",
+   "8-across": "INSECTS",
+   "9-down": "EDUCATIONAL",
+   "10-across": "WILLOW",
+   "11-across": "DERELICT",
+   "13-across": "BACKNUMBER",
+   "14-across": "HOMESTRETCH",
+   "15-down": "EINSTEIN",
+   "16-down": "CRACKPOT",
+   "17-down": "ROSEBUD",
+   "18-down": "DRAUGHT",
+   "19-across": "DOWNANDOUT",
+   "20-down": "NUDISM",
+   "21-down": "TATTOO",
+   "22-across": "ACRE",
+   "23-across": "VENDETTA",
+   "24-across": "TAKEUP",
+   "25-across": "PURSUIT",
+   "26-across": "DOROTHY"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +64,59 @@
     "text": "Restricted cover includes free time",
     "enumeration": "7"
    },
-   "solution": "LIMITED"
+   "solution": "LIMITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restricted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 17,
+       "note": "to include something is to have it inside, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cover",
+       "at": 11,
+       "gives": "LID",
+       "note": "a lid is a cover, as on a jar"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "free",
+         "at": 26,
+         "note": "letters that are free can move about, so they are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A basic insurance policy comes with some leisure hours.",
+     "walkthrough": "'free time' reads as leisure, but 'free' is an instruction that makes MITE, and 'includes' puts that inside the cover.",
+     "definitionFit": "Something kept within bounds, such as access or a budget, is described by either word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,7 +140,55 @@
      }
     ]
    },
-   "solution": "WELLTODO"
+   "solution": "WELLTODO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being rich",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "join",
+       "at": 29,
+       "note": "to join is to connect, so the pieces are attached end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "we shall",
+       "at": 12,
+       "gives": "WELL",
+       "note": "we shall shortens to we'll"
+      },
+      {
+       "words": "to",
+       "at": 26,
+       "gives": "TO",
+       "note": "taken as written"
+      },
+      {
+       "words": "party",
+       "at": 38,
+       "gives": "DO",
+       "note": "a do is an informal British word for a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wealthy people feel obliged to turn up at a social event.",
+     "walkthrough": "'join' looks like attending the party, but it connects the pieces. The apostrophe in the shortened 'we shall' is dropped.",
+     "definitionFit": "Both describe a person who has plenty of money and lives in comfort."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "join"
+    }
+   }
   },
   {
    "number": 3,
@@ -66,10 +199,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Fairy found in a comer",
+    "text": "Fairy found in a corner",
     "enumeration": "6"
    },
-   "solution": "COBWEB"
+   "solution": "COBWEB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fairy",
+      "at": 0,
+      "meaning": "one of Titania's attendants in Shakespeare's A Midsummer Night's Dream"
+     },
+     {
+      "text": "found in a corner",
+      "at": 6,
+      "meaning": "a dusty spider's trap, often seen where walls meet the ceiling"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The fairy is a Shakespearean one, waiting on Titania in A Midsummer Night's Dream.",
+     "definitionFit": "Titania has an attendant of this name, and a neglected room has a spider's old trap where its walls meet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fairy"
+    }
+   }
   },
   {
    "number": 4,
@@ -83,7 +239,30 @@
     "text": "Cast a spell with an appearance on stage",
     "enumeration": "8"
    },
-   "solution": "ENTRANCE"
+   "solution": "ENTRANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cast a spell",
+      "at": 0,
+      "meaning": "to bewitch or enchant, stressed on the second syllable"
+     },
+     {
+      "text": "an appearance on stage",
+      "at": 18,
+      "meaning": "an actor's coming on from the wings, stressed on the first syllable"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two senses are spelt alike but pronounced differently. 'Cast' suggests actors, which helps to blend them.",
+     "definitionFit": "As a verb it means to bewitch; as a noun it is an actor's coming on from the wings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cast"
+    }
+   }
   },
   {
    "number": 5,
@@ -94,10 +273,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Ambled Into a madhouse",
+    "text": "Ambled into a madhouse",
     "enumeration": "6"
    },
-   "solution": "BEDLAM"
+   "solution": "BEDLAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "madhouse",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 7,
+       "note": "as in 'change into', this says the letters become something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ambled",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone strolled casually through the doors of an asylum.",
+     "walkthrough": "'into' looks like movement through a door, but it has the sense of 'turned into': AMBLED becomes the answer.",
+     "definitionFit": "It was the nickname of a London asylum, and now means any scene of uproar."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 6,
@@ -111,7 +324,30 @@
     "text": "May be licked, but he doesn't give up",
     "enumeration": "7"
    },
-   "solution": "STICKER"
+   "solution": "STICKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May be licked",
+      "at": 0,
+      "meaning": "a gummed label, which is moistened before it is fixed in place"
+     },
+     {
+      "text": "he doesn't give up",
+      "at": 19,
+      "meaning": "a person who perseveres with a task"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'licked' suggests being beaten in a fight, but it means moistened with the tongue.",
+     "definitionFit": "A gummed label is moistened with the tongue, and a persevering person keeps at a task."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "licked"
+    }
+   }
   },
   {
    "number": 7,
@@ -125,7 +361,43 @@
     "text": "Light shadow on the log hearth",
     "enumeration": "7"
    },
-   "solution": "FIREDOG"
+   "solution": "FIREDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the log hearth",
+      "at": 13,
+      "note": "the phrase says where the object is found, so it describes the thing rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Light",
+       "at": 0,
+       "gives": "FIRE",
+       "note": "to light something is to fire it, or set it burning"
+      },
+      {
+       "words": "shadow",
+       "at": 6,
+       "gives": "DOG",
+       "note": "to shadow someone is to dog them, following close behind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A faint shadow falls across the fireplace.",
+     "walkthrough": "'Light' and 'shadow' look like an adjective and a noun, but both are verbs here. The object is one of a pair of metal supports that hold burning logs.",
+     "definitionFit": "It is an andiron, a metal support that holds burning wood in a fireplace."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "shadow"
+    }
+   }
   },
   {
    "number": 8,
@@ -139,7 +411,42 @@
     "text": "Possibly flies In groups",
     "enumeration": "7"
    },
-   "solution": "INSECTS"
+   "solution": "INSECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possibly flies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In",
+       "at": 15,
+       "gives": "IN",
+       "note": "taken as written"
+      },
+      {
+       "words": "groups",
+       "at": 18,
+       "gives": "SECTS",
+       "note": "sects are groups, usually religious ones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something may travel through the air in flocks.",
+     "walkthrough": "'flies' reads as a verb, but it is a plural noun, and 'Possibly' marks it as one example of a larger class.",
+     "definitionFit": "Flies are one example of these six-legged creatures, and 'possibly' flags the example."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "flies"
+    }
+   }
   },
   {
    "number": 9,
@@ -150,10 +457,44 @@
    },
    "length": 11,
    "clue": {
-    "text": "Informative due to Diana, perhaps",
+    "text": "Informative clue to Diana, perhaps",
     "enumeration": "11"
    },
-   "solution": "EDUCATIONAL"
+   "solution": "EDUCATIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Informative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 27,
+       "note": "perhaps suggests another possibility, so the letters may be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clue to Diana",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helpful hint may point to a woman called Diana.",
+     "walkthrough": "'perhaps' seems to cast doubt on who is meant, but it signals the anagram of CLUE TO DIANA.",
+     "definitionFit": "Both describe something that teaches you, such as a documentary or a museum visit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 10,
@@ -167,7 +508,30 @@
     "text": "Tree-bat?",
     "enumeration": "6"
    },
-   "solution": "WILLOW"
+   "solution": "WILLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0,
+      "meaning": "a tree with drooping branches, often seen beside rivers"
+     },
+     {
+      "text": "bat",
+      "at": 5,
+      "meaning": "a cricket bat, called after the wood it is made from"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The bat is the sporting kind: cricket bats are traditionally cut from this timber.",
+     "definitionFit": "It names a riverside plant, and also the cricketer's implement made from its wood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bat"
+    }
+   }
   },
   {
    "number": 11,
@@ -181,7 +545,34 @@
     "text": "Abandoned ship",
     "enumeration": "8"
    },
-   "solution": "DERELICT"
+   "solution": "DERELICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abandoned ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Abandoned ship",
+       "at": 0,
+       "note": "this sounds like sailors leaving in a hurry, but read it as a noun: a vessel left to drift with nobody aboard"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Abandoned' looks like a past-tense verb, but it is an adjective describing the ship.",
+     "definitionFit": "In maritime law this is the noun for a vessel deserted at sea by its crew."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Abandoned"
+    }
+   }
   },
   {
    "number": 12,
@@ -194,6 +585,43 @@
    "clue": {
     "text": "Captain rejected warning",
     "enumeration": "4"
+   },
+   "solution": "NEMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Captain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rejected",
+       "at": 8,
+       "note": "something rejected is sent back, so the letters it points at run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "warning",
+       "at": 17,
+       "gives": "OMEN",
+       "note": "an omen is a warning of things to come"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skipper ignored an alert.",
+     "walkthrough": "'rejected' looks like the skipper's action, but it turns the warning backwards. The captain is Jules Verne's, commander of the submarine Nautilus.",
+     "definitionFit": "He commands the submarine Nautilus in Jules Verne's novel Twenty Thousand Leagues Under the Seas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rejected"
+    }
    }
   },
   {
@@ -214,7 +642,30 @@
      }
     ]
    },
-   "solution": "BACKNUMBER"
+   "solution": "BACKNUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old-fashioned",
+      "at": 0,
+      "meaning": "a person or thing that is out of date, like a past issue of a magazine"
+     },
+     {
+      "text": "way to identify a footballer",
+      "at": 14,
+      "meaning": "the figure printed on the rear of a player's shirt"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface runs the two definitions together, as if the way of identifying players were outdated.",
+     "definitionFit": "It is a name for someone out of date, like a past magazine issue, and also the figure on a player's shirt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Old-fashioned"
+    }
+   }
   },
   {
    "number": 14,
@@ -234,7 +685,43 @@
      }
     ]
    },
-   "solution": "HOMESTRETCH"
+   "solution": "HOMESTRETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "near the end of the course",
+      "at": 19,
+      "note": "the phrase says where this part of a racecourse lies, so it describes the thing rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Residential",
+       "at": 0,
+       "gives": "HOME",
+       "note": "residential means to do with the home"
+      },
+      {
+       "words": "period",
+       "at": 12,
+       "gives": "STRETCH",
+       "note": "a stretch is a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Students live in for a while as their studies draw to a close.",
+     "walkthrough": "'course' suggests college studies, but it is a racecourse.",
+     "definitionFit": "It is the final straight of a racetrack, leading to the finishing line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 15,
@@ -248,7 +735,41 @@
     "text": "Nobel prize winner of the nineties, oddly enough",
     "enumeration": "8"
    },
-   "solution": "EINSTEIN"
+   "solution": "EINSTEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobel prize winner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly enough",
+       "at": 36,
+       "note": "oddly means in a strange way, so the letters appear in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nineties",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Curiously, someone won a Nobel prize in the 1990s.",
+     "walkthrough": "'nineties' looks like the date of the award, but 'oddly enough' rearranges its letters. The winner received the physics prize for 1921.",
+     "definitionFit": "The physicist behind relativity was awarded the 1921 prize for physics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nineties"
+    }
+   }
   },
   {
    "number": 16,
@@ -262,7 +783,42 @@
     "text": "Crazy — taking two banned substances",
     "enumeration": "8"
    },
-   "solution": "CRACKPOT"
+   "solution": "CRACKPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crazy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two banned substances",
+       "at": 15,
+       "gives": "CRACK",
+       "note": "crack, a form of cocaine, is the first illegal drug"
+      },
+      {
+       "words": "two banned substances",
+       "at": 15,
+       "gives": "POT",
+       "note": "pot, a slang name for cannabis, is the second illegal drug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is madness to use a pair of illegal drugs.",
+     "walkthrough": "One phrase supplies two separate drugs, set side by side.",
+     "definitionFit": "Both can describe a wild or eccentric idea, as in a harebrained scheme."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taking"
+    }
+   }
   },
   {
    "number": 17,
@@ -282,7 +838,35 @@
      }
     ]
    },
-   "solution": "ROSEBUD"
+   "solution": "ROSEBUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The symbol of England at opening time?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The symbol of England at opening time",
+       "at": 0,
+       "note": "'opening time' suggests a pub unlocking its doors, but here it is when England's national flower is about to bloom"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Britain 'opening time' is when a pub starts serving. Here the thing opening is a flower, England's national emblem.",
+     "definitionFit": "It is England's national flower at the stage just before its petals unfold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 18,
@@ -297,7 +881,30 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "DRAUGHT"
+   "solution": "DRAUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0,
+      "meaning": "a quantity swallowed in one go, or beer served from the cask"
+     },
+     {
+      "text": "to give us the shivers?",
+      "at": 6,
+      "meaning": "a current of cold air in a room, which makes people shiver"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'the shivers' suggests fear or a nasty taste, but the cause is cold air coming through a gap.",
+     "definitionFit": "It can be a quantity of liquid swallowed, or a chilly current of air that makes people shake."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shivers"
+    }
+   }
   },
   {
    "number": 19,
@@ -321,7 +928,30 @@
      }
     ]
    },
-   "solution": "DOWNANDOUT"
+   "solution": "DOWNANDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very poor",
+      "at": 0,
+      "meaning": "destitute, with no money, home or prospects"
+     },
+     {
+      "text": "description of a beaten boxer",
+      "at": 10,
+      "meaning": "a fighter who is on the canvas and has been counted unconscious"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Very poor' seems to criticise the description, but it is a definition in its own right.",
+     "definitionFit": "Someone destitute is called this, and so is a fighter floored and unable to beat the count."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
+   }
   },
   {
    "number": 20,
@@ -332,10 +962,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "Dim sun, when out, will hardly encourage It",
+    "text": "Dim sun, when out, will hardly encourage it!",
     "enumeration": "6"
    },
-   "solution": "NUDISM"
+   "solution": "NUDISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dim sun, when out, will hardly encourage it!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when out",
+       "at": 9,
+       "note": "out can mean wrong or not in place, so the letters are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dim sun",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Weak sunshine is no incentive to go without clothes.",
+     "walkthrough": "'when out' seems to describe the sun shining, but it also rearranges DIM SUN. The whole clue then defines the answer, with 'it' standing for the practice.",
+     "definitionFit": "Going without clothes outdoors is unappealing when the sunshine is weak."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 21,
@@ -349,7 +1014,35 @@
     "text": "Seen in a colourful display of arms?",
     "enumeration": "6"
    },
-   "solution": "TATTOO"
+   "solution": "TATTOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seen in a colourful display of arms?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seen in a colourful display of arms",
+       "at": 0,
+       "note": "'arms' suggests weapons on parade, but they are also limbs, shown off with inked pictures on the skin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'arms' are weapons in the surface and limbs in the pun. The word also names a military show, so both readings lead to it.",
+     "definitionFit": "It is a coloured design inked into the skin, often on a limb, and also a military pageant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arms"
+    }
+   }
   },
   {
    "number": 22,
@@ -363,7 +1056,48 @@
     "text": "Port that's a credit to the East",
     "enumeration": "4"
    },
-   "solution": "ACRE"
+   "solution": "ACRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "words": "credit",
+       "at": 14,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "East",
+       "at": 28,
+       "gives": "E",
+       "note": "E is the compass abbreviation for East"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harbour town does its eastern region proud.",
+     "walkthrough": "'credit' suggests honour, but it is the bookkeeping entry. The port is an ancient one in northern Israel, besieged during the Crusades.",
+     "definitionFit": "It is a historic harbour city in northern Israel, famous for its Crusader sieges."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "credit"
+    }
+   }
   },
   {
    "number": 23,
@@ -377,7 +1111,35 @@
     "text": "Deadly feud conducted with relative bitterness?",
     "enumeration": "8"
    },
-   "solution": "VENDETTA"
+   "solution": "VENDETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deadly feud conducted with relative bitterness?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Deadly feud conducted with relative bitterness",
+       "at": 0,
+       "note": "'relative' seems to mean 'comparative', but here it means 'of relatives': the bitterness is between families"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'relative' carries the pun: it looks like 'comparative' but points to kinsfolk, who carry on the killing.",
+     "definitionFit": "It is a blood quarrel in which a murdered person's family takes revenge on the killer's family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relative"
+    }
+   }
   },
   {
    "number": 24,
@@ -397,7 +1159,30 @@
      }
     ]
    },
-   "solution": "TAKEUP"
+   "solution": "TAKEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adopt",
+      "at": 0,
+      "meaning": "to start doing something, as with a hobby or a habit"
+     },
+     {
+      "text": "raise",
+      "at": 10,
+      "meaning": "to lift, or to shorten a skirt by lifting its hem"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Together the two verbs suggest bringing up a child, but each defines the answer separately.",
+     "definitionFit": "You can do this to a new hobby by starting it, or to a hem by lifting it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "raise"
+    }
+   }
   },
   {
    "number": 25,
@@ -411,7 +1196,30 @@
     "text": "Job seeking",
     "enumeration": "7"
    },
-   "solution": "PURSUIT"
+   "solution": "PURSUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Job",
+      "at": 0,
+      "meaning": "an occupation or activity someone follows"
+     },
+     {
+      "text": "seeking",
+      "at": 4,
+      "meaning": "the act of chasing or going after something"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words look like one phrase about looking for work, but they are separate definitions.",
+     "definitionFit": "It can be an occupation that someone follows, or the act of chasing after something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "seeking"
+    }
+   }
   },
   {
    "number": 26,
@@ -425,7 +1233,57 @@
     "text": "Break the door down to get to your old lady",
     "enumeration": "7"
    },
-   "solution": "DOROTHY"
+   "solution": "DOROTHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lady",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Break",
+         "at": 0,
+         "note": "to break something is to put its parts out of order, so the letters are rearranged"
+        },
+        {
+         "text": "down",
+         "at": 15,
+         "note": "this completes the phrasal verb 'break down', meaning to take apart, so the letters fall out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "door",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "your old",
+       "at": 30,
+       "gives": "THY",
+       "note": "thy is an old word for your"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must smash their way in to reach their mother or wife.",
+     "walkthrough": "'Break' and 'down' turn DOOR into DORO. 'your old lady' is slang for a wife or mother, but 'old' goes with 'your'.",
+     "definitionFit": "It is a woman's first name, and the clue asks only for a female person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
+   }
   }
  ]
 }
