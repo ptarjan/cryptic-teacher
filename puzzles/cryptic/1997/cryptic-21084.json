@@ -16,8 +16,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-04",
+  "check": "28 entries, 48 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +36,59 @@
    "clue": {
     "text": "Making much of firm policy, rejecting my amendment",
     "enumeration": "8"
+   },
+   "solution": "PROLIFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making much",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "amendment",
+       "at": 41,
+       "note": "an amendment is a change to a text, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "rejecting",
+         "at": 28,
+         "note": "rejecting means throwing out, so some letters are discarded"
+        }
+       ],
+       "parts": [
+        {
+         "words": "firm policy",
+         "at": 15,
+         "note": "taken as written, as the letters to work on"
+        },
+        {
+         "words": "my",
+         "at": 38,
+         "note": "taken as written: an M and a Y, which need not stand together"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains that company policy is being made a great deal of while their own proposed change is turned down.",
+     "walkthrough": "'rejecting' takes out M and Y separately, not as one run, and 'amendment' then rearranges the eight letters left.",
+     "definitionFit": "A writer who turns out book after book produces a great deal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "amendment"
+    }
    }
   },
   {
@@ -43,6 +102,43 @@
    "clue": {
     "text": "Heard of vital place to come ashore",
     "enumeration": "4"
+   },
+   "solution": "QUAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place to come ashore",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "QUAY",
+     "indicators": [
+      {
+       "text": "Heard of",
+       "at": 0,
+       "note": "something heard reaches the ear, so a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vital",
+       "at": 9,
+       "gives": "KEY",
+       "note": "vital means key, as in a key witness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been told about an important landing spot.",
+     "definitionFit": "It is a wharf where boats tie up and passengers step onto land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Heard"
+    }
    }
   },
   {
@@ -63,10 +159,58 @@
      }
     ]
    },
+   "solution": "FLIGHT",
    "group": [
     "3-down",
     "16-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black box",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "adjoining",
+       "at": 10,
+       "note": "adjoining means next to, so the two parts stand side by side"
+      },
+      {
+       "text": "under",
+       "at": 25,
+       "note": "this is a down entry, so what is under comes later in the grid"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the stairs",
+       "at": 31,
+       "gives": "FLIGHT",
+       "note": "a set of stairs between two floors is a flight"
+      },
+      {
+       "words": "pipe",
+       "at": 20,
+       "gives": "RECORDER",
+       "note": "a recorder is a wooden or plastic pipe that is blown to make music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dark container sits next to some plumbing in the cupboard below the staircase.",
+     "walkthrough": "The pipe is a musical one, not plumbing. 'adjoining' and 'under' together place it directly below the stairs.",
+     "definitionFit": "Investigators search for this device after an air crash, since it stores the aircraft's data."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pipe"
+    }
+   }
   },
   {
    "number": 4,
@@ -77,7 +221,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "What's their total? 180 for 37",
+    "text": "What's their total? 180 for 3?",
     "enumeration": "8,6",
     "separators": [
      {
@@ -86,10 +230,39 @@
      }
     ]
    },
+   "solution": "INTERIOR",
    "group": [
     "4-down",
     "22-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's their total? 180 for 3?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's their total? 180 for 3?",
+       "at": 0,
+       "note": "180 for 3 looks like a cricket score, 180 runs for three wickets lost; think of degrees, and of a shape with three sides"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'180 for 3' is how a cricket score is given: 180 runs with three batters out. Here it is geometry: the three corners of a triangle add up to 180 degrees.",
+     "definitionFit": "Measured inside a triangle, the three corners add up to 180 degrees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "total"
+    }
+   }
   },
   {
    "number": 5,
@@ -102,6 +275,33 @@
    "clue": {
     "text": "Type of speech appropriate for a prize-giving",
     "enumeration": "10"
+   },
+   "solution": "ACCEPTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of speech appropriate for a prize-giving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Type of speech appropriate for a prize-giving",
+       "at": 0,
+       "note": "think of what the winner says on receiving the award, not what the presenter says"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests the presenter's address, but the speech is the one the winner makes.",
+     "definitionFit": "The word goes before 'speech' to name the thanks a winner gives on receiving an award."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -115,6 +315,49 @@
    "clue": {
     "text": "Argument following a pint? There, they marched off!",
     "enumeration": "6"
+   },
+   "solution": "JARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There, they marched off",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 9,
+       "note": "following means coming after, so one part is placed behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pint",
+       "at": 19,
+       "gives": "JAR",
+       "note": "a jar is British slang for a glass of beer"
+      },
+      {
+       "words": "Argument",
+       "at": 0,
+       "gives": "ROW",
+       "note": "a row is a noisy quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinkers quarrel over a beer and storm out of the pub.",
+     "walkthrough": "'There' is a town in north-east England. In 1936 its unemployed workers set off from it on a protest march to London.",
+     "definitionFit": "Unemployed workers left this English town in 1936 on a famous protest march to London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "marched"
+    }
    }
   },
   {
@@ -128,6 +371,56 @@
    "clue": {
     "text": "Starts to try reopened retail facility for very fresh fish?",
     "enumeration": "8"
+   },
+   "solution": "TROUTLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very fresh fish",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Starts to",
+         "at": 0,
+         "note": "the start of a word is its opening letter, so only that is taken from each"
+        }
+       ],
+       "parts": [
+        {
+         "words": "try",
+         "at": 10
+        },
+        {
+         "words": "reopened",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "retail facility",
+       "at": 23,
+       "gives": "OUTLET",
+       "note": "an outlet is a shop, as in a factory outlet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop that had closed is getting going again to sell the day's catch.",
+     "walkthrough": "'fresh' suggests newly caught, but here it means newly hatched.",
+     "definitionFit": "The ending -let marks a young one, so this fish is fresh in the sense of newly hatched."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "fresh"
+    }
    }
   },
   {
@@ -139,7 +432,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "To give approval, and to become gladly accepted on",
+    "text": "To give approval, and to become gladly accepted",
     "enumeration": "4,2",
     "separators": [
      {
@@ -147,6 +440,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOOKTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gladly accepted",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To",
+       "at": 0,
+       "gives": "TO"
+      },
+      {
+       "words": "give approval",
+       "at": 3,
+       "gives": "OK",
+       "note": "to OK a plan is to approve it"
+      },
+      {
+       "words": "to",
+       "at": 22,
+       "gives": "TO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is about giving the go-ahead and being warmly welcomed.",
+     "walkthrough": "'to become gladly accepted' reads as one phrase, but it splits: 'to' gives letters, and 'become' says that the parts turn into the definition.",
+     "definitionFit": "Someone who warmed to a new hobby or person straight away welcomed it with pleasure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "become"
+    }
    }
   },
   {
@@ -160,6 +493,57 @@
    "clue": {
     "text": "Almost kiss sailor offering divine drink",
     "enumeration": "6"
+   },
+   "solution": "NECTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "divine drink",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "almost means not quite all, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "kiss",
+         "at": 7,
+         "gives": "NECK",
+         "note": "to neck is to kiss and cuddle"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      },
+      {
+       "words": "sailor",
+       "at": 12,
+       "gives": "TAR",
+       "note": "tar is an old word for a seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone nearly kisses a seaman who is handing out a delicious drink.",
+     "walkthrough": "'divine' suggests delicious, but it is literal: the drink belongs to the gods.",
+     "definitionFit": "In Greek myth this is what the gods on Olympus drank, with ambrosia as their food."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "divine"
+    }
    }
   },
   {
@@ -171,7 +555,7 @@
    },
    "length": 4,
    "clue": {
-    "text": "Compromise private negotiations, ignoring. potential involvement of union?",
+    "text": "Compromise private negotiations, ignoring potential involvement of union?",
     "enumeration": "4,10",
     "separators": [
      {
@@ -180,10 +564,39 @@
      }
     ]
    },
+   "solution": "PLAY",
    "group": [
     "10-across",
     "11-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compromise private negotiations, ignoring potential involvement of union?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Compromise private negotiations, ignoring potential involvement of union?",
+       "at": 0,
+       "note": "the union is a romantic one, not a trade union, and the private talks are between two people who would like to be alone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like an industrial dispute, but the union is a couple's. A third person stays with them and spoils their time alone.",
+     "definitionFit": "In this British idiom, an unwanted third person stays with a couple who would prefer privacy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "union"
+    }
+   }
   },
   {
    "number": 11,
@@ -195,7 +608,8 @@
    "length": 10,
    "clue": {
     "text": "See 10"
-   }
+   },
+   "solution": "GOOSEBERRY"
   },
   {
    "number": 12,
@@ -208,6 +622,30 @@
    "clue": {
     "text": "Managing to survive on water",
     "enumeration": "6"
+   },
+   "solution": "AFLOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Managing to survive",
+      "at": 0,
+      "meaning": "in the figurative sense, as of a business that can still pay its debts"
+     },
+     {
+      "text": "on water",
+      "at": 20,
+      "meaning": "in the literal sense, as of a boat that has not sunk"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone stays alive with nothing but water to drink.",
+     "definitionFit": "A business that stays solvent is keeping its head above the surface, and a boat literally does so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -221,6 +659,30 @@
    "clue": {
     "text": "Organise too much publicity and spoil a film",
     "enumeration": "10"
+   },
+   "solution": "OVEREXPOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Organise too much publicity",
+      "at": 0,
+      "meaning": "to put someone in front of the public so often that people tire of them"
+     },
+     {
+      "text": "spoil a film",
+      "at": 32,
+      "meaning": "the film is the kind in a camera, ruined by letting in too much light"
+     }
+    ],
+    "explanation": {
+     "surface": "A studio promotes a movie so heavily that it ruins it for audiences.",
+     "definitionFit": "A celebrity can be shown to the public too often, and camera film can be given too much light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "film"
+    }
    }
   },
   {
@@ -240,6 +702,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TWINTOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some foreigners selected for match with City?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some foreigners selected for match with City?",
+       "at": 0,
+       "note": "the match is a pairing, not a football game, and the foreigners are a whole community abroad"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'City' suggests a football club such as Manchester City. It is a real city, formally paired with a place abroad for friendly exchanges; Americans call the partner a sister city.",
+     "definitionFit": "A community abroad is chosen as the partner of a city, for friendly visits and cultural exchange."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
    }
   },
   {
@@ -260,10 +751,86 @@
      }
     ]
    },
+   "solution": "CHERRY",
    "group": [
     "15-across",
     "17-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 8,
+         "note": "about means around, so one part goes on either side of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Exclaim",
+         "at": 0,
+         "gives": "CRY",
+         "note": "to exclaim is to cry out"
+        },
+        {
+         "words": "woman's",
+         "at": 14,
+         "gives": "HER",
+         "note": "woman's means belonging to her"
+        }
+       ]
+      },
+      {
+       "words": "fibre intake",
+       "at": 22,
+       "gives": "BRAN",
+       "note": "bran is the husk of grain, eaten for its fibre"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 44,
+         "note": "without means lacking, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "day",
+         "at": 40,
+         "note": "taken as written"
+        },
+        {
+         "words": "a",
+         "at": 52,
+         "note": "taken as written, as the letter to lose"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks on how much fibre a woman eats and on her day off alcohol.",
+     "walkthrough": "'a drink' reads as one phrase, but 'a' belongs to 'day without a', and only 'drink' is the definition.",
+     "definitionFit": "It is a sweet red liqueur made by steeping fruit in spirit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 16,
@@ -275,7 +842,8 @@
    "length": 8,
    "clue": {
     "text": "See 3"
-   }
+   },
+   "solution": "RECORDER"
   },
   {
    "number": 17,
@@ -287,7 +855,8 @@
    "length": 6,
    "clue": {
     "text": "See 15"
-   }
+   },
+   "solution": "BRANDY"
   },
   {
    "number": 18,
@@ -300,6 +869,47 @@
    "clue": {
     "text": "Remixing, Dolly and Dee exploited echo facility",
     "enumeration": "8"
+   },
+   "solution": "YODELLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exploited echo facility",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Remixing",
+       "at": 0,
+       "note": "to remix is to blend again in a different way, so the letters change order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dolly",
+       "at": 10,
+       "note": "taken as written, as letters to rearrange"
+      },
+      {
+       "words": "Dee",
+       "at": 20,
+       "note": "taken as written, as letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two singers called Dolly and Dee use an echo effect on a new version of their record.",
+     "walkthrough": "The 'echo facility' sounds like studio equipment, but it is a mountain valley that sends a voice back.",
+     "definitionFit": "Alpine singers called across the valleys like this, and the mountains sent the sound back."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "facility"
+    }
    }
   },
   {
@@ -313,6 +923,48 @@
    "clue": {
     "text": "Surrounded by singing girls, left the joint",
     "enumeration": "6"
+   },
+   "solution": "SPLICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "joint",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Surrounded by",
+       "at": 0,
+       "note": "surrounded means enclosed on both sides, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "singing girls",
+       "at": 14,
+       "gives": "SPICE",
+       "note": "the Spice Girls were a British pop group of the 1990s"
+      },
+      {
+       "words": "left",
+       "at": 29,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone crowded by female singers walked out of the club.",
+     "walkthrough": "'left the joint' suggests walking out of a bar, but 'left' is a letter and 'joint' is a connection.",
+     "definitionFit": "Two ropes or lengths of film are connected end to end by one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "joint"
+    }
    }
   },
   {
@@ -332,6 +984,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SCREWCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit of bottle",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Second",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "team",
+       "at": 7,
+       "gives": "CREW",
+       "note": "a crew is a team working together, as on a ship"
+      },
+      {
+       "words": "international",
+       "at": 13,
+       "gives": "CAP",
+       "note": "a cap is a player picked for the national side, named after the cap awarded"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country's reserve side plays with some courage.",
+     "walkthrough": "'bottle' is British slang for courage, which suits the sporting picture, but here it is a glass container.",
+     "definitionFit": "It is the twist-off top that closes many wine containers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "bottle"
+    }
    }
   },
   {
@@ -345,6 +1039,42 @@
    "clue": {
     "text": "Takeover bid working — paper offering discount?",
     "enumeration": "6"
+   },
+   "solution": "COUPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "paper offering discount",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Takeover bid",
+       "at": 0,
+       "gives": "COUP",
+       "note": "a coup is an attempt to seize power"
+      },
+      {
+       "words": "working",
+       "at": 13,
+       "gives": "ON",
+       "note": "a machine that is working is on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An attempt to buy a newspaper company is succeeding, and the paper has cut its price.",
+     "walkthrough": "'paper' suggests a newspaper, but it is a slip of paper.",
+     "definitionFit": "It is a voucher cut out and handed over in a shop to get money off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "paper"
+    }
    }
   },
   {
@@ -358,6 +1088,57 @@
    "clue": {
     "text": "Information gathered by a lawyer in the course of events",
     "enumeration": "6"
+   },
+   "solution": "AGENDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "course of events",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gathered by",
+       "at": 12,
+       "note": "gathered means taken in, so one part is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 24
+        },
+        {
+         "words": "lawyer",
+         "at": 26,
+         "gives": "DA",
+         "note": "a DA is a district attorney, a public prosecutor in the United States"
+        }
+       ]
+      },
+      {
+       "words": "Information",
+       "at": 0,
+       "gives": "GEN",
+       "note": "gen is British slang for information"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solicitor picks up evidence as things unfold.",
+     "definitionFit": "It is the list that sets out what a meeting will deal with, in order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -370,7 +1151,8 @@
    "length": 6,
    "clue": {
     "text": "See 4"
-   }
+   },
+   "solution": "ANGLES"
   },
   {
    "number": 23,
@@ -390,10 +1172,39 @@
      }
     ]
    },
+   "solution": "SUPPORTING",
    "group": [
     "23-across",
     "24-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might have to carry some lead in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might have to carry some lead in this",
+       "at": 0,
+       "note": "the lead is a star actor, not the metal, and to carry one is to make up for a weak performance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'lead' looks like the heavy metal, but it is the star of a play or film, whom a lesser member of the cast may have to prop up.",
+     "definitionFit": "An actor with a secondary part may have to make up for a weak star."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 24,
@@ -405,7 +1216,8 @@
    "length": 4,
    "clue": {
     "text": "See 23"
-   }
+   },
+   "solution": "ROLE"
   },
   {
    "number": 24,
@@ -418,6 +1230,31 @@
    "clue": {
     "text": "Underwater hazard not reported",
     "enumeration": "4"
+   },
+   "solution": "REEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underwater hazard",
+      "at": 0,
+      "meaning": "a ridge of rock or coral that can hole a ship"
+     },
+     {
+      "text": "not reported",
+      "at": 18,
+      "meaning": "'not' said aloud is 'knot', and this is one kind of knot"
+     }
+    ],
+    "explanation": {
+     "surface": "Nobody has warned sailors about a danger below the surface.",
+     "definitionFit": "Ships run aground on a ridge of coral or rock, and 'not' sounds like 'knot', of which this is a common type."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "not"
+    }
    }
   },
   {
@@ -431,6 +1268,44 @@
    "clue": {
     "text": "The sweet sound of wildlife",
     "enumeration": "6"
+   },
+   "solution": "MOUSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sweet",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MOUSSE",
+     "indicators": [
+      {
+       "text": "sound of",
+       "at": 10,
+       "note": "the sound of a word is how it is spoken, whatever its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wildlife",
+       "at": 19,
+       "gives": "MOOSE",
+       "note": "a moose is a large wild deer of northern forests"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys listening to birds and animals in the countryside.",
+     "walkthrough": "'sweet' looks like an adjective, but it is a noun: in Britain a sweet is a dessert.",
+     "definitionFit": "It is a light, whipped dessert, often made with chocolate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sweet"
+    }
    }
   },
   {
@@ -444,6 +1319,71 @@
    "clue": {
     "text": "Name of English ale backed some foreign faith in it",
     "enumeration": "8"
+   },
+   "solution": "EBENEZER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 8,
+       "gives": "E"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in it",
+         "at": 46,
+         "note": "in it means inside what was just mentioned, so one part goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ale",
+         "at": 16,
+         "gives": "BEER",
+         "note": "ale is a type of beer"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "backed",
+           "at": 20,
+           "note": "backed means turned to face the back, so letters run the other way"
+          }
+         ],
+         "parts": [
+          {
+           "words": "some foreign faith",
+           "at": 27,
+           "gives": "ZEN",
+           "note": "Zen is a school of Buddhism associated with Japan"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brand of English beer has won the trust of some people abroad.",
+     "walkthrough": "'backed' seems to belong to 'English ale', but it acts on the faith that follows it. The 'it' of 'in it' is the ale alone, so the E for English stays outside.",
+     "definitionFit": "It is a man's first name from the Bible, best known from Dickens's miser Scrooge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backed"
+    }
    }
   }
  ]
