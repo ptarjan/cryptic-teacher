@@ -344,44 +344,48 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "without",
-       "note": "without means lacking, so the following article is taken away from the word before it"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "A",
-         "note": "taken as written"
-        },
-        {
-         "words": "girl",
-         "gives": "VERA",
-         "note": "Vera is a girl's name"
-        },
-        {
-         "words": "gets old",
-         "gives": "AGES",
-         "note": "to age is to grow old"
-        }
-       ]
+       "words": "A",
+       "at": 0
       },
       {
-       "words": "the",
-       "gives": "A",
-       "note": "an article, swapped for its indefinite form a"
+       "words": "girl",
+       "at": 2,
+       "gives": "VERA",
+       "note": "Vera is a girl's name"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 16,
+         "note": "without means lacking, so something is taken away from the word it follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gets old",
+         "at": 7,
+         "gives": "AGES",
+         "note": "someone who ages gets old"
+        },
+        {
+         "words": "the",
+         "at": 24,
+         "gives": "A",
+         "note": "'the' stands for an article, here the indefinite one, a"
+        }
+       ]
       }
      ]
     },
     "explanation": {
      "surface": "A young woman grows old in poverty.",
-     "walkthrough": "'Without the means' reads as being poor, but 'without the' tells you to drop an article, A, from the word for gets old.",
-     "definitionFit": "Averages are arithmetic means, the sum of values divided by their count."
+     "walkthrough": "'Without the means' reads as being poor, but 'without' belongs with 'the': it drops an article, A, from AGES.",
+     "definitionFit": "Arithmetic means are sums of values divided by how many there are."
     },
     "features": {
      "answerInScene": false,

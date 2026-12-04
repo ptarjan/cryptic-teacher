@@ -733,7 +733,8 @@
      "indicators": [
       {
        "text": "it could be",
-       "note": "it could be signals that the letters might be arranged into something else"
+       "at": 42,
+       "note": "could be suggests another possible form, so the letters are rearranged"
       }
      ],
      "parts": [
@@ -741,26 +742,33 @@
        "op": "substitution",
        "indicators": [
         {
-         "text": "right to go for Europe initially",
-         "note": "one letter must leave so another can take its place, as the phrase 'go for' says"
+         "text": "right to go for",
+         "at": 8,
+         "note": "one thing goes in favour of another, so the letter R, for right, is exchanged"
         }
        ],
        "parts": [
         {
          "words": "disaster",
+         "at": 54,
          "note": "taken as written"
         },
         {
-         "words": "right",
-         "gives": "R",
-         "note": "R is the abbreviation for right"
+         "gives": "R"
         },
         {
          "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 31,
+           "note": "initially means at the start, so only the opening letter is used"
+          }
+         ],
          "parts": [
           {
            "words": "Europe",
-           "note": "the opening letter of Europe"
+           "at": 24
           }
          ]
         }
@@ -769,14 +777,14 @@
      ]
     },
     "explanation": {
-     "surface": "A grumble that EU rules could ruin farming policy.",
-     "walkthrough": "Set-aside was a European Community scheme paying farmers to leave land uncultivated.",
-     "definitionFit": "Set-aside was the agricultural policy of paying farmers to take fields out of production to reduce surpluses."
+     "surface": "A Eurosceptic worries that siding with Brussels may ruin agriculture.",
+     "walkthrough": "'to go for' swaps the R of DISASTER for E ('initially' picks it from Europe), and 'it could be' rearranges the result.",
+     "definitionFit": "This was a European Community scheme paying farmers to leave land uncultivated."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "disaster"
+     "misdirectedWord": "right"
     }
    }
   },
