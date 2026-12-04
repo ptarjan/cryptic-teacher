@@ -594,7 +594,8 @@
      "indicators": [
       {
        "text": "first",
-       "note": "first tells you this piece is placed at the very front of the answer"
+       "at": 54,
+       "note": "first says which piece goes at the front, although the clue gives it at the end"
       }
      ],
      "parts": [
@@ -603,45 +604,51 @@
        "indicators": [
         {
          "text": "back",
-         "note": "going back means the short word me is read from right to left"
+         "at": 49,
+         "pick": 2,
+         "note": "back means going backwards, so letters are read from right to left"
         }
        ],
        "parts": [
         {
          "words": "me",
-         "note": "taken as written, then turned round"
+         "at": 46,
+         "note": "used exactly as written, two letters"
         }
        ]
       },
       {
        "words": "the way",
+       "at": 15,
        "gives": "PATH",
-       "note": "a path is a way"
+       "note": "a path is a way to walk along"
       },
       {
        "op": "last",
        "indicators": [
         {
-         "text": "back",
-         "note": "the back of a word is its tail end, so only the final letter of Turkey is kept"
+         "text": "back from",
+         "at": 23,
+         "note": "the back of a word is its end, so only the final letter is taken"
         }
        ],
        "parts": [
         {
          "words": "Turkey",
-         "note": "the last letter of Turkey"
+         "at": 33
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Someone feels for a fellow traveller returning home from Turkey, insisting on going back first.",
-     "definitionFit": "Empathy is the capacity to share another's feelings, which is exactly fellow feeling."
+     "surface": "Someone describes the journey home from Turkey, proud to have returned ahead of the others.",
+     "walkthrough": "The second 'back' turns ME into EM, which 'first' puts at the front; 'back from' takes the last letter of Turkey.",
+     "definitionFit": "It is the ability to share and understand another person's emotions."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false,
+     "aptDefinition": true,
      "misdirectedWord": "Turkey"
     }
    }
