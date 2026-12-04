@@ -1020,15 +1020,16 @@
        "words": "toilet",
        "at": 23,
        "gives": "LOO",
-       "note": "loo is British slang for a toilet"
+       "note": "loo is an everyday British word for a toilet"
       },
       {
        "op": "container",
        "indicators": [
         {
          "text": "in",
-         "at": 20,
-         "note": "the letters go inside the pair of S's"
+         "at": 56,
+         "pick": 2,
+         "note": "being in something means sitting inside it, so one part is enclosed by another"
         }
        ],
        "parts": [
@@ -1036,20 +1037,35 @@
          "words": "smalls",
          "at": 59,
          "gives": "SS",
-         "note": "S is small, so two of them give SS"
+         "note": "S is the clothing-size abbreviation for small, and the plural gives two of them"
         },
         {
          "op": "charade",
          "parts": [
           {
-           "words": "how Elvis begins",
-           "at": 32,
-           "gives": "E",
-           "note": "the name Elvis begins with E"
+           "op": "first",
+           "indicators": [
+            {
+             "text": "how",
+             "at": 32,
+             "note": "'how' asks for the manner in which a word starts, pointing to its opening"
+            },
+            {
+             "text": "begins",
+             "at": 42,
+             "note": "where a word begins is its opening letter, so only that is taken"
+            }
+           ],
+           "parts": [
+            {
+             "words": "Elvis",
+             "at": 36
+            }
+           ]
           },
           {
-           "words": "die",
-           "at": 52,
+           "words": "to die",
+           "at": 49,
            "gives": "END",
            "note": "to die is to end"
           }
@@ -1060,14 +1076,13 @@
      ]
     },
     "explanation": {
-     "surface": "Elvis died in the bathroom at Graceland, leaving business unfinished.",
-     "walkthrough": "'smalls' looks like underwear but is S twice, for small.",
-     "definitionFit": "Loose ends are details still to be settled, tasks left incomplete."
+     "surface": "Elvis is caught short on the lavatory, and starts to die there in his underwear.",
+     "walkthrough": "'Smalls' is British slang for underwear, which hides its use as two clothing sizes. The second 'in' puts the other letters between that pair, with 'how' and 'begins' together taking the start of Elvis.",
+     "definitionFit": "Both describe matters left unsettled, like threads of a job that nobody has tied up."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
      "misdirectedWord": "smalls"
     }
    }
