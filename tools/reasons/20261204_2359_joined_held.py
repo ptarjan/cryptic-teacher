@@ -16,7 +16,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale Times page whose held clues came from a read that joined its print columns, the four-column reread's clues taken over them since"
-REREAD = "2026-12-04T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-04T15:10:00+00:00"  # about 25 min past the push, so reads by the old code stay due
 EDITIONS = Path(__file__).resolve().parent.parent / "data" / "joined_rows_editions.json"
 
 
