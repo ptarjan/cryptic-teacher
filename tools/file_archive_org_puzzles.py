@@ -154,6 +154,7 @@ import collections
 import copy
 import contextlib
 import datetime
+import contextvars
 import functools
 import fnmatch
 import gzip
@@ -3530,6 +3531,15 @@ def columns_of_four(lines, grid, gutters, down):
     over = [[ln for ln in c if ln[0] + ln[1] < 2 * down] for c in kept[:2]]
     under = [[ln for ln in c if ln[0] + ln[1] > 2 * down] for c in kept[:2]]
     return [headed("ACROSS", over[0]), over[1], headed("DOWN", under[0]), under[1], kept[2], kept[3]]
+
+
+#: The VLM's own note where a line ran across the columns ("A man about town across the columns"): never a clue's words.
+VLM_NOTE = re.compile(r"[ \t]*[\[(]?\x00?across the columns[\])]?", re.I)
+
+
+def vlm_note_cut(text):
+    """`text`, a VLM answer, without its "across the columns" notes (VLM_NOTE)."""
+    return VLM_NOTE.sub("", text or "")
 
 
 def vlm_four(img, cols, only=None):
@@ -20959,8 +20969,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         wins = [None] * max(len(c) for c in cols.values())
         if vlm_on and vlm.wanted():
             try:
-                texts["vlm"] = vlm_four(img, list(cols.values()),
-                                        columns_with(list(cols.values()), vlm_for, True) if vlm_for else None)
+                texts["vlm"] = vlm_note_cut(vlm_four(img, list(cols.values()),
+                                                     columns_with(list(cols.values()), vlm_for, True) if vlm_for else None))
             except RuntimeError:
                 pass
         texts = {k: counted(spaced(t), g) for k, t in texts.items()}
@@ -21060,6 +21070,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                     # the first alternative.
                     alts.insert(0, ("under", two))
                     split = under_quarters(every, gbox)
+                    verdict["joinedRows"] = True  # the print's own evidence that an earlier two-column read joined rows (JOINED_HELD)
                 if quartered and not isinstance(split, tuple):
                     # The four columns the print sets under the grid, tried before the other windows.
                     alts.insert(0, ("quarters", None))
@@ -21161,7 +21172,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             asked = "\n".join(vlm.read_columns(f"{d}#{n}", img, [box for i, box in enumerate(vlm.boxes(img, wins, list(cols.values())))
                                                                  if box and (only is None or i in only)])) if only is None or only else None
             if asked is not None:
-                texts["vlm"] = "\n".join(numbered_heading(t) or t for t in asked.splitlines())
+                texts["vlm"] = vlm_note_cut("\n".join(numbered_heading(t) or t for t in asked.splitlines()))
         except RuntimeError:
             pass  # gone mid-run: read as without it; run() files it to be read again
     # The Canberra Times reprint of the same puzzle is another copy of the
@@ -37031,6 +37042,7 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
     hit_number = verdict["number"]
     if puzzle is None:
         return
+    JOINED_HELD.set(bool(verdict.get("joinedRows")))
     verdict["id"] = puzzle["id"]
     if commit is None:
         def commit(where, puzzle, verdict):
@@ -37396,6 +37408,7 @@ def guard_held(puzzle, path, verdict, tool=TOOL):
     held_file = json.loads(path.read_text())
     if quick_held(puzzle, held_file, tool):
         return []
+    JOINED_HELD.set(bool(verdict.get("joinedRows")))
     kept = keep_held_clues(puzzle, held_file)
     keep_held_annotations(puzzle, held_file)
     if kept:
@@ -37585,27 +37598,6 @@ def rewritten(was, now):
 #: row (18a "Messengers take a letter to Miss Lamb's father in Latin"), and what it gains is at most COLUMN_GLUE_GAIN
 #: dictionary words. rewritten()'s likeness gate does not hold such a clue: the glue is much of its words.
 COLUMN_GLUE_GAIN = 3
-#: A word of a neighbouring column's line cut at the line's end ("establish" / "ment", times-2185 9a "What one does in this
-#: establish to make Aunty ment") sits in the held clue as its two halves: a half of a glue run matches the word of the other
-#: clue it starts or ends (at least this many letters, the other word longer) when it is the run's own first (an ending) or
-#: last (a beginning) word, or the lone word of the run.
-CUT_HALF_LETTERS = 3
-
-
-def run_in_row(run, row, k):
-    """Whether the tokens `run` are the tokens of `row` from `k` on, word for word, except that the run's first token may be
-    the end of the row's word there and its last the beginning of the row's word there (a word cut at a line's end: the
-    glue of a neighbouring column carries one half, COLUMN_GLUE_DROPPED), each half CUT_HALF_LETTERS letters or more."""
-    if k < 0 or k + len(run) > len(row):
-        return False
-    for i, (a, b) in enumerate(zip(run, row[k:])):
-        if a == b:
-            continue
-        end = i == 0 and b.endswith(a)
-        start = i == len(run) - 1 and b.startswith(a)
-        if len(a) < CUT_HALF_LETTERS or len(b) <= len(a) or not (end or start):
-            return False
-    return True
 
 
 def glue_dropped(was, now, others, printed=()):
@@ -37624,7 +37616,7 @@ def glue_dropped(was, now, others, printed=()):
     rows = [[m.group().lower() for m in CLUE_TOKEN.finditer(t or "")] for t in others]
 
     def inside(run):
-        return any(run_in_row(run, r, k) for r in rows for k in range(len(r) - len(run) + 1))
+        return any(r[k:k + len(run)] == run for r in rows for k in range(len(r) - len(run) + 1))
     gained, long_run = 0, False
     for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
         if op == "equal":
@@ -37668,12 +37660,53 @@ def end_completed(was, now, printed=()):
         and new[-1].startswith(old[-1]) and ocr_clues.is_word(new[-1])
 
 
+#: JOINED_HELD: set by decide() / guard_held() while a reading whose verdict says "joinedRows" (the print's four columns
+#: were read where an earlier read joined rows across a gutter, JOINED_ROWS) is merged into a held file.
+JOINED_HELD = contextvars.ContextVar("JOINED_HELD", default=False)
+
+
+def reread_clean(text, enum, cells, others, printed=()):
+    """Whether the reread clue `text` passes what the write gate asks of a new clue: ocr_clues.unfit (bleeding, a count that
+    fills `cells`, words no lexicon knows, a stray letter), punctuation.faults, not one of `others`' ({light: text}) mixed
+    clues (interleaved_clues), its brackets and double quotes paired, and not ending on a dash, comma or open bracket."""
+    if not (text or "").strip() or unfit_held(text, enum, cells, printed) or punctuation.faults(text) \
+            or interleaved_clues({**others, "": text}).get("") or _REFERS.search(text.rstrip(" .?!")) \
+            or any(" ".join(t.lower().split()) == " ".join(text.lower().split()) for t in others.values()):
+        return False
+    return text.count("(") == text.count(")") and len(re.findall(r"[\"\u201c\u201d]", text)) % 2 == 0 \
+        and not re.search(r"[-\u2010-\u2014,;:(\[]\s*$", text)
+
+
+def joined_replaced(old, now):
+    """[lights] of the held file `old` whose clue the reread's `now` ({light: clue}) replaces because the held text came from
+    a read that joined print columns' rows (JOINED_HELD): every held clue takes the reread's when that passes reread_clean.
+    Not a clue with an annotation (written against the held words), nor one a source_clue_wrong / setter_error row names
+    (a correction made against them); a clue whose reread fails keeps its held text."""
+    from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
+    rows = set(SOURCE_CLUE_WRONG) | set(load_source_table("setter_error"))
+    entries = {entry_id(e): e for e in old.get("entries") or ()}
+    texts = {k: c["text"] for k, c in now.items()}
+    out = set()
+    for lid, e in entries.items():
+        was, c = (e.get("clue") or {}).get("text") or "", now.get(lid)
+        if c is None or c["text"] == was or e.get("annotation") or (old.get("id"), lid) in rows:
+            continue
+        if (e.get("clue") or {}).get("enumeration") and not c.get("enumeration"):
+            continue  # a reread that reads no count where the held clue has one is cut short
+        cells = sum((entries.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in entries) or e.get("length")
+        if reread_clean(c["text"], c.get("enumeration"), cells, {k: t for k, t in texts.items() if k != lid}, c.get("asPrinted") or ()):
+            out.add(lid)
+    return out
+
+
 def glue_mended(old, puzzle):
     """[lights] of the held file `old` whose clue the reread `puzzle`'s replaces as the print's own, the neighbouring
     columns' lines out of it (glue_dropped), and those whose cut last word is whole again (end_completed): none in a file
     with fewer than COLUMN_GLUE_FILE glued clues."""
     held = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in old.get("entries") or ()}
     now = {entry_id(e): e["clue"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
+    if JOINED_HELD.get():
+        return joined_replaced(old, now)
     glued = {lid for lid, was in held.items() if lid in now and glue_dropped(
         was, now[lid]["text"], [t for k, t in held.items() if k != lid] + [c["text"] for k, c in now.items() if k != lid],
         now[lid].get("asPrinted") or ())}
@@ -37724,20 +37757,16 @@ def run_on_replaced(puzzle_id, lid, was, now, cells, held_others, now_others, pr
     (RUN_ON_REPLACED): `was` is listed in run_on_listed() or holds another light's whole held clue
     (`held_others`, {light: text}); `now` is clean, its enumeration's counts total `cells`, it differs from `was`
     in words it shares at least one of four letters with, and it holds no other light's whole clue of the
-    reread (`now_others`) nor of the held file. A held clue the write gate's own check flags (interleaved_clues: a stray
-    mark, a count with words after it, a clue number inside it, a run of another clue's words, the longer of the two) is
-    the same, and a reread clue it flags is no replacement."""
+    reread (`now_others`) nor of the held file."""
     text = (now or {}).get("text") or ""
     if not (was or "").strip() or not text.strip() or text == was or not cells:
         return False
     if sum(enumeration.counts((now or {}).get("enumeration"))) != cells:
         return False
-    if (puzzle_id, lid) not in run_on_listed() and not holds_other_clue(was, held_others) \
-            and lid not in interleaved_clues({**held_others, lid: was}, longer_only=True):
+    if (puzzle_id, lid) not in run_on_listed() and not holds_other_clue(was, held_others):
         return False
     if ocr_clues.suspect(text, printed=printed) or ocr_clues.bled(text, printed) or ocr_clues.stray(text) \
-            or punctuation.faults(text) or holds_other_clue(text, {**held_others, **now_others}) \
-            or lid in interleaved_clues({**now_others, lid: text}):
+            or punctuation.faults(text) or holds_other_clue(text, {**held_others, **now_others}):
         return False
     long_words = lambda t: {m.group().lower() for m in CLUE_TOKEN.finditer(t) if len(m.group()) >= 4}
     return bool(long_words(was) & long_words(text))
@@ -37799,19 +37828,16 @@ def shared_ends(a, b):
     return not ga & {tuple(rest_b[i:i + run]) for i in range(len(rest_b) - run + 1)}
 
 
-def interleaved_clues(texts, longer_only=False):
+def interleaved_clues(texts):
     """{light: why} of the clues in `texts` ({light: clue text}) that hold another light's clue as a run of
     INTERLEAVED_RUN words or more, or a clue number embedded in their text (INTERLEAVED_CLUES: the lines of
-    two neighbouring narrow columns laid as one clue). Equal texts are a puzzle's repeated clue, not a glue.
-    A shared run flags both clues; with `longer_only` only the one with more words than the other (or as many):
-    the shorter one is the clean clue whose words the glue took."""
+    two neighbouring narrow columns laid as one clue). Equal texts are a puzzle's repeated clue, not a glue."""
     toks = {k: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")] for k, t in texts.items()}
     grams = {k: {tuple(v[i:i + INTERLEAVED_RUN]) for i in range(len(v) - INTERLEAVED_RUN + 1)} for k, v in toks.items()}
     out = {}
     for k, text in texts.items():
         for o in texts:
-            if o != k and toks[o] != toks[k] and grams[k] & grams[o] and not shared_ends(toks[k], toks[o]) \
-                    and not (longer_only and len(toks[k]) < len(toks[o])):
+            if o != k and toks[o] != toks[k] and grams[k] & grams[o] and not shared_ends(toks[k], toks[o]):
                 out[k] = f"holds a run of {INTERLEAVED_RUN} words or more of {o}'s clue"
                 break
         else:
