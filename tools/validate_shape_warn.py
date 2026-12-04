@@ -352,6 +352,12 @@ def shape_warnings(tag, ann, clue=None, answer=None):
     if clue and (k := link_vocab_misuse(tree, ann, clue)):
         out.append(f"{tag}: {k} {LINK_VOCAB}: a link word is is/gives/makes/for/from/'s; any other word of the clue "
                    f"is the definition, a fodder or leaf word, or an indicator: file it there")
+    if k := meta_draft(ann):
+        out.append(f"{tag}: {k} {META_DRAFT}: the solver never saw a draft; say what the clue does, not what was "
+                   f"filed before")
+    if k := meta_coincidence(tree):
+        out.append(f"{tag}: {k} {META_COINCIDENCE}: the note says why these words give their letters; drop the "
+                   f"aside about a hidden reading the parse does not use")
     if k := ana_ind_in_fodder(tree):
         out.append(f"{tag}: {k} {ANA_IND_IN_FODDER}: the indicator is some other word of the clue, not letters the anagram eats")
     if k := container_inside_component(tree, answer):
@@ -542,6 +548,55 @@ ANA_IND_IN_FODDER = "anagram indicator overlaps a leaf of its own fodder"
 
 
 LINK_VOCAB = "link word is no link: it asserts no equivalence between wordplay and definition"
+
+META_DRAFT = "explanation narrates an earlier draft of the annotation"
+META_COINCIDENCE = "note explains away a coincidental hidden run"
+
+#: "The draft took 'x' as the definition": the solver never saw a draft (12-04: 30 of 30 sampled hits real).
+_DRAFT = re.compile(r"(?<![a-z])the draft(?:'s)?\s+(?:definition|took|put|gave|had|read|left|ran|kept|made|split|"
+                    r"treated|filed|included|counted|used|wrote|parsed|missed|named|placed|marked|called|claimed|joined)"
+                    r"(?![a-z])", re.I)
+#: "the letters also run across 'x y', a coincidence of this parse": the annotator's reasoning about a hidden
+#: reading it rejected, needing a hidden-run word beside the coincidence (12-04: 30 of 30 sampled hits real).
+_COINC = re.compile(r"(?<![a-z])coinciden(?:ce|tal|tally)(?![a-z])", re.I)
+_COINC_NEAR = re.compile(r"(?<![a-z])(?:hidden|hides?|hiding|runs?|running|inside|within|backwards?|reversed?|"
+                         r"device|parse|sits?|lies|across)(?![a-z])", re.I)
+
+
+def coincidence_note(note):
+    """True when a note spends words on a hidden run the parse does not use."""
+    return isinstance(note, str) and bool(_COINC.search(note)) and bool(_COINC_NEAR.search(note))
+
+
+def meta_draft(ann):
+    """How many of the explanation's sentences (walkthrough, surface, definitionFit) narrate a draft."""
+    ex = (ann or {}).get("explanation") or {}
+    return sum(1 for k in ("walkthrough", "surface", "definitionFit")
+               if isinstance(ex.get(k), str) and _DRAFT.search(ex[k]))
+
+
+def meta_coincidence(tree):
+    """How many leaf and indicator notes explain away a coincidental hidden run."""
+    n = 0
+    for node in _walk(tree):
+        if "op" not in node and coincidence_note(node.get("note")):
+            n += 1
+        n += sum(1 for i in node.get("indicators") or [] if isinstance(i, dict) and coincidence_note(i.get("note")))
+    return n
+
+
+def drop_coincidence_clause(note):
+    """`note` without its clauses (split at ';' and sentence ends) about a coincidental run, or None when no clause
+    is left or nothing changes: "N is the abbreviation for new; the run across 'no name' is a coincidence" ->
+    "N is the abbreviation for new"."""
+    if not coincidence_note(note):
+        return None
+    parts = re.split(r"(?:;\s+|(?<=[.!?])\s+)", note.strip())
+    kept = [x for x in parts if not _COINC.search(x)]
+    if not kept or len(kept) == len(parts):
+        return None
+    out = "; ".join(x.rstrip(" ;.") for x in kept).strip()
+    return out or None
 
 
 def stored_link_words(tree, ann, clue):

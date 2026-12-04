@@ -138,6 +138,21 @@ class Rule:
     count: Optional[Callable]  # (tree, annotation with _answer, clue) -> hits; None: nothing fires it
 
 
+def r_meta_coincidence(node, parent, ctx):
+    """metaCoincidence: a leaf or indicator note whose clause explains away a coincidental hidden run loses that
+    clause ("N is the abbreviation for new; the run across 'no name' is a coincidence" -> "N is the abbreviation
+    for new"). A note that is nothing but the aside is left for the model."""
+    new = None
+    if "op" not in node and (t := V.drop_coincidence_clause(node.get("note"))):
+        new = {**node, "note": t}
+    inds = node.get("indicators") or []
+    fixed = [({**i, "note": t} if isinstance(i, dict) and (t := V.drop_coincidence_clause(i.get("note"))) else i)
+             for i in inds]
+    if fixed != inds:
+        new = {**(new or node), "indicators": fixed}
+    return new
+
+
 def r_wrong_role(node, parent, ctx):
     """wrongRole: a leaf that folds a deletion into its words (r_leaf_fold), else indicators on
     the wrong one of two nested ops (r_role_swap), a selection indicator hung on a one-letter word
@@ -187,7 +202,7 @@ _FIXES = (
     ("del_single", r_del_single), ("indInLeaf", r_ind_in_leaf), ("ind_in_leaf", r_ind_in_leaf),
     ("selectWordInLeaf", r_own_ind_leaf), ("ownIndInLeaf", r_own_ind_leaf), ("truncInLeaf", r_trunc_leaf),
     ("doesNotGive", r_does_not_give), ("indicatorNote", r_indicator_note), ("blockNote", r_block_note),
-    ("selectorInLeaf", r_leaf_select), ("linkVocab", r_link_indicator),
+    ("selectorInLeaf", r_leaf_select), ("linkVocab", r_link_indicator), ("metaCoincidence", r_meta_coincidence),
 )
 _COUNTS = _counters()
 RULES = {name: Rule(name, fix, _COUNTS.get(name)) for name, fix in _FIXES}

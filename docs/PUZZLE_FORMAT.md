@@ -157,6 +157,8 @@ filed, and the expression cannot write one. The tree, in brief:
   `wordplay.anaApart` (content words stand between an anagram's indicator and its fodder),
   `wordplay.anaIndInFodder` (the anagram's indicator overlaps a leaf of its own fodder) and
   `wordplay.linkVocab` (the word filed as the link between definition and wordplay is not real link vocabulary: no equals sign such as is/gives/makes/for/from/'s; the model redoes it).
+  `wordplay.metaDraft` (the walkthrough, surface or fit narrates an earlier draft: "The draft took 'x' as the definition").
+  `wordplay.metaCoincidence` (a leaf or indicator note explains away a coincidental hidden run; repairs.r_meta_coincidence drops that clause).
   Five more, one function and one message each: `wordplay.unindicatedBare` (op with no
   indicator of its own, or one indicator shared by several ops), `wordplay.sharedIndicator`
   (indicator words claimed twice), `wordplay.halfLeaf` (leaf giving half of its word with no op
