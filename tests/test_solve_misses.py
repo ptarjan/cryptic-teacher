@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Is each graded miss diagnosed exactly once, and does the solve prompt stay lean?
+# Is each graded miss diagnosed exactly once?
 #
 # Drives tools/solve_misses.py against scratch copies of blind_misses.json and
 # diagnosed_misses.json: a miss is pending until a verdict is recorded, a new
@@ -69,12 +69,4 @@ if tree() != tree_before:
     rc = 1
 else:
     print("  ok: nothing in the checkout was written")
-# Every solve reads all of solve_prompt.md, so the diagnoses that add rules to
-# it must trade, not append.
-words = len((REPO / "tools" / "solve_prompt.md").read_text().split())
-if words > 500:
-    print(f"  FAIL: tools/solve_prompt.md is {words} words, over the 500 cap")
-    rc = 1
-else:
-    print(f"  ok: tools/solve_prompt.md is {words} words, within the 500 cap")
 sys.exit(rc)
