@@ -510,6 +510,7 @@ def tree(name):
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(text)
         disk[pid] = f
+    puzzle_paths.ROOT = ct / name  # rows are named relative to the running tree's root
     puzzle_paths.PUZZLE_DIR = ct / name / 'puzzles'
     return disk
 # What git's index says: the same blobs in either tree.
