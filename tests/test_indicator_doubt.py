@@ -60,8 +60,11 @@ def model(ind):
             "notes": {}, "explanation": {"surface": "x"}}
 
 
+# from_model itself still takes a bare one (stored hints and the fixers go through it); the
+# fresh-annotation check, run by apply_annotations.normalize, is what refuses.
+check("from_model accepts a bare one", annotation.from_model(model("in"), ENTRY, PUZZLE)["wordplay"]["indicators"][0].get("at"), 23)
 try:
-    annotation.from_model(model("in"), ENTRY, PUZZLE)
+    apply_annotations.normalize(model("in"), ENTRY, PUZZLE["entries"])
     check("bare refused", "accepted", "refused")
 except wordplay.WordplayError as e:
     msg = str(e)
