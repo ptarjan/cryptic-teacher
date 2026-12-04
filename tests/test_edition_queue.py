@@ -62,6 +62,8 @@ eq.idle_gate_reader = lambda: 1e6  # nor its idle cores
 eq.mem_gate_reader = lambda: 1 << 40
 os.environ["CT_UNIT_CEILING_FILE"] = "/nonexistent/unit_ceiling"  # nor a live ceiling override file
 os.environ["CT_VLM_SPOOL_MAX_FILE"] = "/nonexistent/vlm_spool_max"  # nor the live spool-depth file
+eq.TICK = 0.1  # the dispatch loop's pass tick (the queue keeps 1 s): each case that waited out a few of them waits tenths
+eq.QUIET_NAP = 0.5  # and its nap with every slot full (5 s), which a unit's exit cuts short in any case
 eq.desktop_gate_reader = lambda: None  # nor whether Paul's desktop is busy
 eq.desktop_mem_reader = lambda: None  # nor its free memory
 eq.vlm_gate_reader = lambda: True  # nor whether its VLM answers
@@ -126,6 +128,7 @@ with q.source_lock(led, "x") as a:
           os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]))
 
 # ---- plan(): ranks, needs, order; nothing scanned
+import faulthandler; faulthandler.dump_traceback_later(15, repeat=True)  # TEMP: where the first plan's ~50 s go
 cache = T / "cache"
 def edition(item, name, staged):
     d = cache / item / name
@@ -151,6 +154,7 @@ tl = cache / "filed.jsonl"
 q.append(tl, [row(t1, "2026-01-01T00:00:00+00:00"), row(t2, "2026-09-01T00:00:00+00:00", scanKey="old")])
 before = q.when("2026-06-01T00:00:00+00:00")
 scans, reads = f.plan(f.TIMES, cache, reread=before)
+faulthandler.cancel_dump_traceback_later()
 check("times: a stale scan and a never-scanned edition are scan units, by rank", ["1980-03-01_3", "1980-01-02_2"],
       [u["rel"].split("/")[1] for u in scans])
 check("times: each read and why; a scan-code change is a whole-corpus re-read, newest first",
@@ -2049,6 +2053,30 @@ def units(scans, reads):
         [{"kind": "read", "paper": "times", "rel": r, "rank": 1, "reason": "never read", "needs": n} for r, n in reads])
 eq.plan = units(["s1"], [("r1", ["s1"]), ("slow", []), ("r2", [])])
 import threading
+def run_until(done, linger=0.5, limit=120, **kw):
+    """eq.dispatch of the "times" papers, ended by an event of the test's, not a guessed `seconds`: it runs on real time
+    until `done()` has held for `linger` s (long enough, at the test's tick, for a pass that would repeat itself to do
+    so), then the slice's clock jumps past its budget and the dispatcher ends as it does when its seconds run out. `limit`
+    is only the failure deadline for an event that never comes: the same jump, and the check then fails."""
+    t0, seen = time.monotonic(), []
+    run_until.passes = 0
+    class Clock:
+        def __getattr__(self, name):
+            return getattr(time, name)
+        def sleep(self, s):  # the dispatch loop's tick: one pass of it looked at the queue and is now waiting
+            if s == eq.TICK:
+                run_until.passes += 1
+            time.sleep(s)
+        def monotonic(self):
+            now = time.monotonic()
+            if not seen and done():
+                seen.append(now)
+            return now + (600 if (seen and now - seen[0] >= linger) or now - t0 >= limit else 0)
+    eq.time = Clock()
+    try:
+        return eq.dispatch(["times"], cache, seconds=300, **kw)
+    finally:
+        eq.time = time
 _release_timer = threading.Timer(RELEASE_AFTER, slow_released.touch)
 _release_timer.daemon = True
 _release_timer.start()
@@ -2579,6 +2607,8 @@ eq.mem_gate_reader = lambda: 1 << 40
 eq.desktop_gate_reader = lambda: None
 eq.desktop_mem_reader = lambda: None
 eq.vlm_gate_reader = lambda: True
+eq.TICK = {eq.TICK!r}  # the test's pass tick, here too
+eq.QUIET_NAP = {eq.QUIET_NAP!r}
 eq.UNIT_SCRIPT ={str(eq.UNIT_SCRIPT)!r}
 eq.plan = lambda papers, cache=None, reread=None, out=None: (
     [], [{{"kind": "read", "paper": "times", "rel": r, "rank": 1, "reason": "never read", "needs": []}}
@@ -3302,10 +3332,8 @@ log.unlink(missing_ok=True)
 eq.plan = units(["a0", "a1", "a2"], [])
 err = io.StringIO()
 os.environ["CT_SCAN_WORKERS"] = "3"  # scan_cap: three scans at once
-quiet_nap, eq.QUIET_NAP = eq.QUIET_NAP, 1 # the pass that sees the game comes within a second
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=1, scan_workers=3, seconds=25, replan=0.5)
-eq.QUIET_NAP = quiet_nap
 os.environ.pop("CT_SCAN_WORKERS")
 rows = [line.split() for line in log.read_text().splitlines()]
 starts = {k: [float(r[0]) for r in rows if r[1] == "start" and r[3] == k] for k in ("a0", "a1", "a2")}
@@ -3493,10 +3521,11 @@ gate_reads = []
 eq.mem_gate_reader = lambda: gate_reads.append(1) or 1 * G
 err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=2.2, replan=0.5)
+    run_until(lambda: "memory-bound" in err.getvalue() and run_until.passes >= 4, workers=3, scan_workers=1, replan=0.5)
 check("short of memory nothing starts, and it says so once", (False, 1),
       (log.exists(), err.getvalue().count("memory-bound")))
-check("a gate holding one unit back is read once a pass, not once a unit due", True, len(gate_reads) <= 4)
+check("a gate holding one unit back is read once a pass, not once a unit due", True,
+      run_until.passes >= 4 and len(gate_reads) <= run_until.passes + 1)
 # mirror: the same plan with room starts every unit and never says memory-bound
 eq.mem_gate_reader = lambda: 16 * G
 err = io.StringIO()

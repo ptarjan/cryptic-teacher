@@ -63,22 +63,35 @@ def _docstrings(tree):
     return ids
 
 
-def _needs(tools, name, names):
-    """The tools/ files (of `names`) that file `name` loads or launches: a .py
-    module's module-level imports (not a function's lazy ones), a file name in
-    a string of its code (not its docstrings: a script it starts) or a module
-    name in a module-level constant (importlib's FETCH_UNITS); in a .sh the shell scripts it runs or sources (comments dropped; the python a
-    wrapper starts is not followed: queue_code's root is the queue); a .js has none."""
-    try:
-        text = (tools / name).read_text(encoding="utf-8", errors="replace")
-    except OSError:
-        return set()
+_SOURCES = {}  # path -> ((mtime_ns, size), {what: answer}): each file version is read, parsed and walked once, however many closures ask
+
+
+def _derived(path, what, make):
+    """`make(text, tree)` for the file at `path` (tree: its ast, None for a syntax error or a
+    non-python file), kept until its mtime or size moves; OSError when it cannot be read. The reach
+    of the whole tools/ tree is asked for several times in a run (each reload check, each closure),
+    and parsing and walking every module each time was most of its cost."""
+    st = path.stat()
+    stamp = (st.st_mtime_ns, st.st_size)
+    hit = _SOURCES.get(path)
+    if hit is None or hit[0] != stamp:
+        hit = _SOURCES[path] = (stamp, {})
+    if what not in hit[1]:
+        text = path.read_text(encoding="utf-8", errors="replace")
+        try:
+            tree = ast.parse(text) if path.suffix == ".py" else None
+        except SyntaxError:
+            tree = None
+        hit[1][what] = make(text, tree)
+    return hit[1][what]
+
+
+def _needs_of(name, text, tree):
+    """What file `name` (text, tree) loads or launches, every file name it holds."""
     out = set()
     if name.endswith(".py"):
-        try:
-            tree = ast.parse(text)
-        except SyntaxError:
-            return set()
+        if tree is None:
+            return out
         skip = _docstrings(tree)
         for node in tree.body:
             if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
@@ -97,7 +110,19 @@ def _needs(tools, name, names):
                         out.add(m.group(1))
     elif name.endswith(".sh"):
         out |= set(re.findall(r"\b(\w+\.sh)\b", "\n".join(l for l in text.split("\n") if not l.lstrip().startswith("#"))))
-    return out & names
+    return out
+
+
+def _needs(tools, name, names):
+    """The tools/ files (of `names`) that file `name` loads or launches: a .py
+    module's module-level imports (not a function's lazy ones), a file name in
+    a string of its code (not its docstrings: a script it starts) or a module
+    name in a module-level constant (importlib's FETCH_UNITS); in a .sh the shell scripts it runs or sources (comments dropped; the python a
+    wrapper starts is not followed: queue_code's root is the queue); a .js has none."""
+    try:
+        return _derived(tools / name, "needs", lambda text, tree: _needs_of(name, text, tree)) & names
+    except OSError:
+        return set()
 
 
 def _code_lines(text):
@@ -117,15 +142,21 @@ def import_reach(tools, root="edition_queue", exclude=()):
             continue
         seen.add(m)
         try:
-            tree = ast.parse(path.read_text(encoding="utf-8", errors="replace"))
-        except SyntaxError:
+            todo += _derived(path, "imports", _imports_of)
+        except OSError:
             continue
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
-                todo += [a.name.split(".")[0] for a in node.names]
-            elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
-                todo.append(node.module.split(".")[0])
     return seen
+
+
+def _imports_of(text, tree):
+    """The stems of every module `tree` imports, a function's lazy imports too."""
+    out = []
+    for node in ast.walk(tree) if tree is not None else ():
+        if isinstance(node, ast.Import):
+            out += [a.name.split(".")[0] for a in node.names]
+        elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+            out.append(node.module.split(".")[0])
+    return out
 
 
 def queue_code(tools, root="edition_queue.py", exclude=()):

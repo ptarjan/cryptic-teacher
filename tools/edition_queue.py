@@ -4053,6 +4053,9 @@ VLM_IDLE = 10
 #: next: the queue walk each pass costs ~20% of a core, and nothing it reads moves faster than this
 #: except a unit ending, which wakes it (adopted units, a plan's end, a gate easing: a few seconds late).
 QUIET_NAP = 5
+#: The dispatch loop's tick: a pass that has free slots (or just started something) looks again after
+#: this long. A module value so a test sets it short; the queue keeps 1 s.
+TICK = 1
 _wake = []  # [read end] of the self-pipe SIGCHLD/TERM/INT write to, made once
 
 
@@ -6070,7 +6073,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         elif not self.begun_now and not any(v > 0 for v in self.free.values()):
             nap(1 if self.game_now[0] else QUIET_NAP)  # a game: shed scans past the cap soon. Every slot full: only an exit (or a stop) can change what this pass would start
         else:
-            time.sleep(1)
+            time.sleep(TICK)
 
     def finish(self):
         if self.stop:
