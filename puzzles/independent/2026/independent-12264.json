@@ -1628,48 +1628,40 @@
      "indicators": [
       {
        "text": "Rejected",
-       "note": "a rejected dish is sent back, so the letters go back"
+       "at": 0,
+       "note": "rejected means sent back, so what it points at is read backwards"
       }
      ],
      "parts": [
       {
-       "op": "charade",
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 25,
+         "note": "initially means at the start, so only the opening run of letters is used"
+        }
+       ],
        "parts": [
         {
-         "words": "a",
-         "note": "taken as written. The same letters also run on unbroken across neighbouring clue words, a coincidence of the pieces sitting side by side; the setter gives no hidden-word signal."
-        },
-        {
-         "words": "ham",
-         "note": "taken as written"
-        },
-        {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "initially",
-           "note": "what comes initially in a word is its first letter"
-          }
-         ],
-         "parts": [
-          {
-           "words": "omelette",
-           "note": "the first letter of omelette"
-          }
-         ]
+         "words": "a ham omelette",
+         "at": 9,
+         "gives": "AHAMO",
+         "note": "the run ends one letter into the last word"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A diner in Nebraska sends back a ham omelette.",
-     "walkthrough": "'Rejected' works in the surface as sending food back and in the wordplay as turning the letters round.",
-     "definitionFit": "A definition by example: the largest city in the US state of Nebraska."
+     "surface": "A diner in the American Midwest at first sent back their egg dish.",
+     "walkthrough": "'initially' keeps only the opening stretch of the dish, and 'Rejected' sends it back the other way.",
+     "definitionFit": "It is the largest place in the US state of Nebraska."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rejected"
     }
    }
   },

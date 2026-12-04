@@ -899,7 +899,7 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Price paid",
+      "text": "Price",
       "at": 0
      }
     ],
@@ -907,25 +907,50 @@
      "op": "charade",
      "parts": [
       {
-       "words": "once",
-       "gives": "AD",
-       "note": "AD dates a year of the Christian era, a past time"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "once",
+         "at": 11,
+         "note": "once means after, so this describes a word when something has already gone"
+        },
+        {
+         "text": "left",
+         "at": 39,
+         "note": "left means departed, so some letters have gone from a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "paid",
+         "at": 6,
+         "note": "taken as written"
+        },
+        {
+         "words": "private investigator's",
+         "at": 16,
+         "gives": "PI",
+         "note": "PI is the abbreviation for private investigator"
+        }
+       ]
       },
       {
        "words": "operation",
+       "at": 44,
        "gives": "MISSION",
-       "note": "a mission is a military or covert operation"
+       "note": "a mission is a planned operation, as in the military"
       }
      ]
     },
     "explanation": {
-     "surface": "The fee settled after a hired detective walked off the job.",
-     "walkthrough": "The private investigator fills out the surface; the letters come from the date abbreviation and a word for an operation.",
-     "definitionFit": "Admission is the charge for entry to a venue, so it is the price paid to get in."
+     "surface": "A detective's fee is handed over when they have walked away from the job.",
+     "walkthrough": "'once' and 'left' belong together: the investigator's two letters, which are not side by side, have gone from the second clue word, so 'Price' alone is the definition.",
+     "definitionFit": "The charge for entry to a show or museum, so a kind of price."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "left"
     }
    }
   },
