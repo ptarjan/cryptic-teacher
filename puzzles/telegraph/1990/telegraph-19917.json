@@ -609,25 +609,29 @@
      "op": "hidden",
      "indicators": [
       {
-       "text": "within",
-       "at": 16,
-       "note": "the answer sits inside the run of words that follows, spanning their boundaries"
+       "text": "used within",
+       "at": 11,
+       "note": "within means inside, so only letters found inside the phrase are used"
       }
      ],
      "parts": [
       {
-       "words": "reason it rates",
-       "at": 23
+       "words": "reason it rates very highly",
+       "at": 23,
+       "gives": "NITRATE",
+       "note": "the run starts at the end of the first word and stops inside the third"
       }
      ]
     },
     "explanation": {
-     "surface": "A gardener judges a certain plant feed to be top of the class, with good reason.",
-     "definitionFit": "Salts of nitric acid, such as saltpetre, are widely spread on fields to feed crops."
+     "surface": "A gardener thinks well of a plant food, as long as it is not overdone.",
+     "walkthrough": "'used within' signals a hidden word. 'within reason' reads as 'in moderation', but the phrase splits between indicator and letters.",
+     "definitionFit": "A nitrate, such as saltpetre, is spread on soil to feed crops with nitrogen."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "reason"
     }
    }
   },
