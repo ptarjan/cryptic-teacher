@@ -3237,25 +3237,32 @@ def band_unglued(ws, gutters):
             for w in ws if not BAND_PUZZLE_NUMBER.fullmatch(w[4])]
 
 
+#: Marks left of the numbers that make a strip of the page's own: so many go whatever they read as (a digit strip).
+EDGE_MARKS = 6
+
+
 def without_edge_marks(lines, win):
-    """`lines` without the column of short marks (1-3 characters: "2", "1", "NN", "11") the scan holds just left of
-    the first of four clue columns' numbers (Gale Times 1934-12-03: a strip of digits at x 2016-2039 down the page's
-    whole column, the numbers starting at 2041), which each opened a line of its own text as a lost clue number.
-    A mark ends at least 2px left of where the column's clue numbers start (their median), however few there are:
-    no word of the column's own clues stands wholly left of its numbers, and the line a lone mark sits level with
-    ("ns" of the print left of the page's column, Gale Times 1935-09-28 x 2019-2034, numbers at 2047) took it as its
-    first word and the VLM's crop, drawn round every line's words, took in the print the mark is part of ("on us the
-    roof" for "on the roof", 13 across); else `lines` whole."""
+    """`lines` without the short marks (1-3 characters: "2", "NN", "11") the scan holds just left of the first of four
+    clue columns' numbers, which each opened a line of its own text as a lost clue number (Gale Times 1934-12-03: a strip
+    of digits at x 2016-2039, the numbers starting at 2041). A mark ends at least 2px left of where the column's numbers
+    start (their median). EDGE_MARKS of them are a strip and all go. Fewer go only where they also end left of the
+    nearest number above and below: on a tilted scan a real "1" or "a" can stand left of the median, never of its
+    neighbours ("ns" of the print beside the column, Gale Times 1935-09-28, took the first word's place and drew the
+    VLM's crop over that print: "on us the roof")."""
     x0, x1, _, top = win[:4]
-    opens = sorted(w[0] for ws in lines for w in ws if x0 <= w[0] < x1 and w[1] >= top and CLUE_OPENS.match(w[4]))
+    opens = sorted((w[1], w[0]) for ws in lines for w in ws
+                   if x0 <= w[0] < x1 and w[1] >= top and CLUE_OPENS.match(w[4]))
     if len(opens) < 3:
         return lines
-    edge = opens[len(opens) // 2]
+    edge = sorted(x for _, x in opens)[len(opens) // 2]
     def mark(w):
         return x0 <= w[0] and w[2] <= edge - 2 and w[1] >= top and len(w[4]) <= 3
-    if not any(mark(w) for ws in lines for w in ws):
-        return lines
-    return [[w for w in ws if not mark(w)] for ws in lines]
+    def clear(w):
+        above = [x for y, x in opens if y <= w[1]][-1:]
+        below = [x for y, x in opens if y >= w[1]][:1]
+        return all(w[2] <= x - 2 for x in above + below)
+    strip = sum(mark(w) for ws in lines for w in ws) >= EDGE_MARKS
+    return [[w for w in ws if not (mark(w) and (strip or clear(w)))] for ws in lines]
 
 
 #: A line that opens on a clue's number and a capital ("21 US aid distributed about").
