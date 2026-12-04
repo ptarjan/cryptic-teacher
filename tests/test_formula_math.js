@@ -165,10 +165,12 @@ function mathFault(ann) {
 // Every puzzle the app can open, as the app gets it: the generated shims
 // (puzzles/<id>.js, built by fetch_puzzle.py --reindex) hold each clue's view,
 // blocks included, which the stored puzzle files do not.
-function* puzzles() {
+function* puzzles(slice) {
   const dir = path.join(ROOT, "puzzles");
-  const names = fs.readdirSync(dir).filter((n) => /^[a-z0-9]+-[^/]*\.js$/i.test(n));
-  if (!names.length) throw new Error("no puzzle shims in puzzles/: run python3 tools/fetch_puzzle.py --reindex");
+  const all = fs.readdirSync(dir).filter((n) => /^[a-z0-9]+-[^/]*\.js$/i.test(n));
+  // slice [i, n]: this process takes every n-th shim from i (every shim when absent).
+  const names = slice ? all.filter((_, k) => k % slice[1] === slice[0]) : all;
+  if (!all.length) throw new Error("no puzzle shims in puzzles/: run python3 tools/fetch_puzzle.py --reindex");
   for (const n of names) {
     const window = { CRYPTIC_PUZZLES: {} };
     const src = fs.readFileSync(path.join(dir, n), "utf8");
@@ -250,13 +252,12 @@ function fixtures() {
   return bad;
 }
 
-if (require.main === module) {
-  const list = process.argv.includes("--list");
-  const t0 = Date.now();
-  const failures = fixtures().map((why) => ({ why }));
+// Every clue of one slice of the shims: { clues, failures, badData }.
+function checkSlice(slice) {
+  const failures = [];
   const badData = [];
   let clues = 0;
-  for (const p of puzzles()) {
+  for (const p of puzzles(slice)) {
     for (const e of p.entries || []) {
       // The pieces a puzzle page prints as "Put together: A + B + C = ANSWER"
       // (build_seo_pages.clue_html reads assembly.pieces): they spell the answer.
@@ -274,6 +275,43 @@ if (require.main === module) {
       (unchecked(ann.wordplay) || treeMissesAnswer(ann) ? badData : failures).push(row);
     }
   }
+  return { clues, failures, badData };
+}
+
+// The shims are read in SLICES child processes (one per core, at most 4), each the
+// whole check on every SLICES-th shim; the parent adds their results up. A child
+// is this same file with --slice i/n, printing its result as one JSON line.
+const SLICES = Math.min(4, require("os").cpus().length);
+function runSlices() {
+  const { spawn } = require("child_process");
+  return Promise.all(Array.from({ length: SLICES }, (_, i) => new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [__filename, `--slice=${i}/${SLICES}`], { stdio: ["ignore", "pipe", "inherit"] });
+    let out = "";
+    child.stdout.on("data", (d) => { out += d; });
+    child.on("error", reject);
+    child.on("close", (code) => {
+      if (code !== 0) return reject(new Error(`slice ${i}/${SLICES} exited ${code}`));
+      resolve(JSON.parse(out));
+    });
+  })));
+}
+
+const sliceArg = process.argv.find((a) => a.startsWith("--slice="));
+if (require.main === module && sliceArg) {
+  const [i, n] = sliceArg.slice("--slice=".length).split("/").map(Number);
+  process.stdout.write(JSON.stringify(checkSlice([i, n])));
+} else if (require.main === module) {
+  const list = process.argv.includes("--list");
+  const t0 = Date.now();
+  runSlices().then((parts) => {
+  const failures = fixtures().map((why) => ({ why }));
+  const badData = [];
+  let clues = 0;
+  for (const part of parts) {
+    clues += part.clues;
+    failures.push(...part.failures);
+    badData.push(...part.badData);
+  }
   if (!clues) failures.push({ why: "no clue with blocks was found: did the shim skip (puzzles() in this file) or the shim format change?" });
   if (list) for (const f of failures.concat(badData)) console.log(JSON.stringify(f));
   // --out <file>: the bad-data clues as re-annotation rows, the shape of
@@ -288,6 +326,7 @@ if (require.main === module) {
   console.error(`${clues} clues with blocks: ${failures.length} formulas that do not add up, ` +
     `${badData.length} more whose trees do not build the answer, ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   process.exit(failures.length ? 1 : 0);
+  }).catch((err) => { console.error("FAIL: " + err.message); process.exit(1); });
 }
 
 module.exports = { piecesAddUp, mathFault, evaluate, fixtures, treeMissesAnswer, appFormula, blank };
