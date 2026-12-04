@@ -15,8 +15,45 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-04",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "CHAMPAGNE",
+   "2-down": "HARRIER",
+   "3-down": "MINCEPIES",
+   "5-down": "NARROWS",
+   "6-across": "ASCOT",
+   "7-down": "SHELF",
+   "8-down": "OCTAGON",
+   "9-down": "PURSUITS",
+   "10-across": "BRANDY",
+   "11-across": "ROULETTE",
+   "12-across": "DIVERSIONS",
+   "13-across": "FIGS",
+   "14-across": "BRUISERS",
+   "15-down": "EUROPEAN",
+   "16-across": "IMPEND",
+   "17-down": "PENITENCE",
+   "18-across": "PURSER",
+   "19-down": "USELESS",
+   "20-across": "CASANOVA",
+   "20-down": "COCKPEN",
+   "21-down": "VIOLENT",
+   "22-across": "LENO",
+   "23-down": "ORIEL",
+   "24-across": "PECULATION",
+   "25-down": "LUCRE",
+   "26-across": "PERICARP",
+   "27-across": "CANCEL",
+   "28-across": "PSALM",
+   "29-across": "INTERESTS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +67,28 @@
     "text": "These stakes are not run at 6 across though no doubt it is drunk there",
     "enumeration": "9"
    },
-   "solution": "CHAMPAGNE"
+   "solution": "CHAMPAGNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These stakes are not run at 6 across",
+      "at": 0,
+      "meaning": "a historic English horse race for two-year-olds, the Stakes of this name, is run at Doncaster in Yorkshire"
+     },
+     {
+      "text": "though no doubt it is drunk there",
+      "at": 37,
+      "meaning": "the sparkling French wine that racegoers drink at a smart meeting"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Doncaster stages a race of this name for young horses, and the sparkling wine is what fashionable racegoers toast with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +102,33 @@
     "text": "A worrying bird",
     "enumeration": "7"
    },
-   "solution": "HARRIER"
+   "solution": "HARRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A worrying bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A worrying bird",
+       "at": 0,
+       "note": "worrying here means pestering or attacking, as a dog worries sheep, and the name of this hawk says that it does just that"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This hawk's name also describes one who torments or keeps attacking others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "worrying"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +142,40 @@
     "text": "Spice in 'em (anag.)",
     "enumeration": "9"
    },
-   "solution": "MINCEPIES"
+   "solution": "MINCEPIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spice in 'em (anag.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 14,
+       "note": "the usual short form of anagram, telling the solver outright to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spice in 'em",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody remarks that certain things have spice inside them.",
+     "definitionFit": "These small British Christmas tarts are filled with dried fruit and flavourings such as cinnamon and nutmeg, so there is spice in them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -71,6 +188,42 @@
    "clue": {
     "text": "Girl like a man?",
     "enumeration": "5"
+   },
+   "solution": "AMYAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a man?",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "AMY",
+       "note": "Amy is a girl's name"
+      },
+      {
+       "words": "like",
+       "at": 5,
+       "gives": "AS",
+       "note": "like means as, in comparisons such as 'do as I do'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl has a mannish look or manner.",
+     "walkthrough": "The surface runs 'like a man' together, but 'like' belongs to the wordplay and 'a man' is the definition.",
+     "definitionFit": "It is a rare male first name, borne by the hero of Charles Kingsley's novel Westward Ho!"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -85,7 +238,11 @@
     "text": "in perspective",
     "enumeration": "7"
    },
-   "solution": "NARROWS"
+   "solution": "NARROWS",
+   "annotationWithheld": {
+    "why": "Held as 'in perspective (7)': the start of the clue, before 'in', is missing from the OCR, so there is no complete definition for NARROWS.",
+    "clue": "in perspective"
+   }
   },
   {
    "number": 6,
@@ -115,7 +272,34 @@
     "text": "Hush! a fairy",
     "enumeration": "5"
    },
-   "solution": "SHELF"
+   "solution": "SHELF",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hush",
+       "at": 0,
+       "gives": "SH",
+       "note": "sh is what one says to ask for quiet"
+      },
+      {
+       "words": "a fairy",
+       "at": 6,
+       "gives": "ELF",
+       "note": "an elf is a small fairy of folklore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone whispers for silence because a fairy has appeared."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -129,7 +313,56 @@
     "text": "The agony is cut short after October",
     "enumeration": "7"
    },
-   "solution": "OCTAGON"
+   "solution": "OCTAGON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 23,
+       "note": "after places one part later than another, so the order of the clue is not the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "October",
+       "at": 29,
+       "gives": "OCT",
+       "note": "Oct is the usual abbreviation for the month"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is cut short",
+         "at": 10,
+         "note": "something cut short loses its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The agony",
+         "at": 0,
+         "gives": "AGONY",
+         "note": "taken as written, without its article"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's suffering comes to an early end once October is over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -143,7 +376,34 @@
     "text": "Occupations for the fleet ()",
     "enumeration": "8"
    },
-   "solution": "PURSUITS"
+   "solution": "PURSUITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Occupations for the fleet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Occupations for the fleet",
+       "at": 0,
+       "note": "the fleet are not ships but people who run fast, whose occupations would naturally be chases"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word covers both hobbies that occupy someone and chases, which suit the swift of foot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fleet"
+    }
+   }
   },
   {
    "number": 10,
@@ -157,7 +417,41 @@
     "text": "A dry ban would dispose of it",
     "enumeration": "6"
    },
-   "solution": "BRANDY"
+   "solution": "BRANDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dry ban would dispose of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dispose of",
+       "at": 16,
+       "note": "to dispose can mean to arrange or set in order, so letters are put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dry ban",
+       "at": 2
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Prohibition of alcohol would get rid of a drink.",
+     "definitionFit": "It is a spirit distilled from wine, so a ban by prohibitionists, the 'dry' side, would do away with it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "dispose"
+    }
+   }
   },
   {
    "number": 11,
@@ -171,7 +465,48 @@
     "text": "Gambling game that is, in a way, allowed",
     "enumeration": "8"
    },
-   "solution": "ROULETTE"
+   "solution": "ROULETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gambling game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in means inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a way",
+       "at": 26,
+       "gives": "ROUTE",
+       "note": "a route is a way from one place to another"
+      },
+      {
+       "words": "allowed",
+       "at": 33,
+       "gives": "LET",
+       "note": "let means allowed or permitted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A form of gambling is, to some extent, permitted.",
+     "definitionFit": "Casino players bet on where a small ball will settle on a spinning wheel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 12,
@@ -185,7 +520,11 @@
     "text": "Variety turns should speculation provide them",
     "enumeration": "10"
    },
-   "solution": "DIVERSIONS"
+   "solution": "DIVERSIONS",
+   "annotationWithheld": {
+    "why": "Held as 'Variety turns should speculation provide them (10)': 'speculation' looks like the end of 24 across run into this line by the OCR; no scan or reprint confirms the printed wording.",
+    "clue": "Variety turns should speculation provide them"
+   }
   },
   {
    "number": 13,
@@ -199,7 +538,11 @@
     "text": "Fruit of little con",
     "enumeration": "4"
    },
-   "solution": "FIGS"
+   "solution": "FIGS",
+   "annotationWithheld": {
+    "why": "Held as 'Fruit of little con (4)': the last word is cut at a line break (probably 'consequence', with 'sequence' stranded in 27 across), and no scan confirms it.",
+    "clue": "Fruit of little con"
+   }
   },
   {
    "number": 14,
@@ -213,7 +556,34 @@
     "text": "Do they train on batter pudding?",
     "enumeration": "8"
    },
-   "solution": "BRUISERS"
+   "solution": "BRUISERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do they train on batter pudding?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do they train on batter pudding?",
+       "at": 0,
+       "note": "batter pudding is a baked dish such as Yorkshire pudding, but to batter is also to hit repeatedly, so it would be a suitable training diet for boxers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are tough boxers, who batter their opponents and train for fights."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "batter"
+    }
+   }
   },
   {
    "number": 15,
@@ -227,7 +597,30 @@
     "text": "A pure one (anag.)",
     "enumeration": "8"
    },
-   "solution": "EUROPEAN"
+   "solution": "EUROPEAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "the usual short form of anagram, telling the solver outright to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A pure one",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -240,7 +633,48 @@
    "clue": {
     "text": "Threaten the extermination of mischief?"
    },
-   "solution": "IMPEND"
+   "solution": "IMPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Threaten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 27,
+       "note": "of works like a possessive here, so the thing owned follows its owner"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mischief",
+       "at": 30,
+       "gives": "IMP",
+       "note": "an imp is a mischievous child, and such a child can be called 'a little mischief'"
+      },
+      {
+       "words": "the extermination",
+       "at": 9,
+       "gives": "END",
+       "note": "to exterminate something is to bring it to an end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody warns that all naughtiness will be wiped out.",
+     "definitionFit": "Both are said of something unpleasant that is about to happen, as when storms loom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Threaten"
+    }
+   }
   },
   {
    "number": 17,
@@ -254,7 +688,33 @@
     "text": "Sorry state",
     "enumeration": "9"
    },
-   "solution": "PENITENCE"
+   "solution": "PENITENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sorry state",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sorry state",
+       "at": 0,
+       "note": "a sorry state is usually a wretched condition, but here it is the condition of being sorry"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the condition of feeling remorse for one's sins."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Sorry"
+    }
+   }
   },
   {
    "number": 18,
@@ -268,7 +728,32 @@
     "text": "Floating safe-deposit?",
     "enumeration": "6"
    },
-   "solution": "PURSER"
+   "solution": "PURSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Floating safe-deposit?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Floating safe-deposit?",
+       "at": 0,
+       "note": "passengers at sea hand their valuables to a ship's officer, who keeps them locked up like a bank afloat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This officer on a passenger ship looks after the money and the travellers' valuables."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 19,
@@ -281,7 +766,11 @@
    "clue": {
     "text": "Impracticable"
    },
-   "solution": "USELESS"
+   "solution": "USELESS",
+   "annotationWithheld": {
+    "why": "Held as 'Impracticable' with no letter count: the rest is cut off (probably 'advice to the ...', stranded in 21 down, for USE LESS), and the final word is not in any copy held.",
+    "clue": "Impracticable"
+   }
   },
   {
    "number": 20,
@@ -295,7 +784,32 @@
     "text": "Adventurous lover",
     "enumeration": "8"
    },
-   "solution": "CASANOVA"
+   "solution": "CASANOVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adventurous lover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Adventurous lover",
+       "at": 0,
+       "note": "this is a particular man, an eighteenth-century Venetian adventurer famous for his many love affairs"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Venetian's memoirs of travel and seduction made his name a byword for a womaniser."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -309,7 +823,11 @@
     "text": "Laird opposite the",
     "enumeration": "7"
    },
-   "solution": "COCKPEN"
+   "solution": "COCKPEN",
+   "annotationWithheld": {
+    "why": "Held as 'Laird opposite the (7)': the final word is missing (probably 'hencoop?', stranded in 25 down, for COCK + PEN), and no scan confirms it.",
+    "clue": "Laird opposite the"
+   }
   },
   {
    "number": 21,
@@ -323,7 +841,11 @@
     "text": "Outrageous but not advice to the: evil",
     "enumeration": "7"
    },
-   "solution": "VIOLENT"
+   "solution": "VIOLENT",
+   "annotationWithheld": {
+    "why": "Held as 'Outrageous but not advice to the: evil (7)': 'advice to the:' looks like part of 19 down run into this line by the OCR; no scan confirms the printed wording.",
+    "clue": "Outrageous but not advice to the: evil"
+   }
   },
   {
    "number": 22,
@@ -337,7 +859,42 @@
     "text": "The funny man returns on the 1.50",
     "enumeration": "4"
    },
-   "solution": "LENO"
+   "solution": "LENO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The funny man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 14,
+       "note": "returns means comes back, so letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "1.50",
+       "at": 29,
+       "gives": "ONEL",
+       "note": "the figure 1 is spelt out as ONE, and 50 is L in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comedian travels home on the ten-to-two train.",
+     "definitionFit": "Dan of this surname was a hugely popular comedian of the Victorian music halls, Britain's variety theatres."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "1.50"
+    }
+   }
   },
   {
    "number": 23,
@@ -351,7 +908,28 @@
     "text": "College outlook",
     "enumeration": "5"
    },
-   "solution": "ORIEL"
+   "solution": "ORIEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "College",
+      "at": 0,
+      "meaning": "one of the colleges of Oxford University, founded in 1326"
+     },
+     {
+      "text": "outlook",
+      "at": 8,
+      "meaning": "a projecting bay window, from which one looks out"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Oxford University has a college of this name, and a projecting upstairs window that one looks out of shares it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -365,7 +943,46 @@
     "text": "It's criminal to suffer an initial loss in speculation",
     "enumeration": "10"
    },
-   "solution": "PECULATION"
+   "solution": "PECULATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's criminal",
+      "at": 0,
+      "note": "'It' stands for the noun wanted, and the clue says that this thing is a crime"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to suffer an initial loss in",
+       "at": 14,
+       "note": "an initial is a first letter, so losing one means the opening letter is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "speculation",
+       "at": 43,
+       "note": "taken as written"
+      },
+      {
+       "gives": "S",
+       "note": "the opening letter, which is lost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Losing money at the start of a risky investment is a scandal.",
+     "definitionFit": "It is the embezzlement of money entrusted to one's care, which is against the law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "initial"
+    }
+   }
   },
   {
    "number": 25,
@@ -378,7 +995,11 @@
    "clue": {
     "text": "Get cash out of the hencoop?"
    },
-   "solution": "LUCRE"
+   "solution": "LUCRE",
+   "annotationWithheld": {
+    "why": "Held as 'Get cash out of the hencoop?' with no letter count: 'hencoop?' seems to belong to 20 down, and the word that gives LUCRE (perhaps an anagram such as 'cruel' or 'ulcer') is missing.",
+    "clue": "Get cash out of the hencoop?"
+   }
   },
   {
    "number": 26,
@@ -392,7 +1013,31 @@
     "text": "Fairy fish",
     "enumeration": "8"
    },
-   "solution": "PERICARP"
+   "solution": "PERICARP",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fairy",
+       "at": 0,
+       "gives": "PERI",
+       "note": "a peri is a fairy of Persian mythology"
+      },
+      {
+       "words": "fish",
+       "at": 6,
+       "gives": "CARP",
+       "note": "a carp is a freshwater fish"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -406,7 +1051,11 @@
     "text": "Expunge, but able sequence to dispose of",
     "enumeration": "6"
    },
-   "solution": "CANCEL"
+   "solution": "CANCEL",
+   "annotationWithheld": {
+    "why": "Held as 'Expunge, but able sequence to dispose of (6)': 'sequence' looks like the end of 13 across ('consequence') run into this line by the OCR, and no scan confirms the printed wording.",
+    "clue": "Expunge, but able sequence to dispose of"
+   }
   },
   {
    "number": 28,
@@ -420,7 +1069,33 @@
     "text": "It is extracted from palms",
     "enumeration": "5"
    },
-   "solution": "PSALM"
+   "solution": "PSALM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It is extracted from",
+       "at": 0,
+       "note": "what is wanted is to be got out of some given letters, by putting them in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "palms",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A product such as oil is obtained from tropical trees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -434,7 +1109,11 @@
     "text": "Profitable concerns mischief?",
     "enumeration": "9"
    },
-   "solution": "INTERESTS"
+   "solution": "INTERESTS",
+   "annotationWithheld": {
+    "why": "Held as 'Profitable concerns mischief? (9)': 'mischief?' is the end of 16 across run into this line by the OCR, and no scan confirms what the clue's own ending was.",
+    "clue": "Profitable concerns mischief?"
+   }
   }
  ]
 }
