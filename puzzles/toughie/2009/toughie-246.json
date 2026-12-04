@@ -1052,46 +1052,59 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "rewrite",
        "at": 50,
-       "note": "to rewrite is to recast, so the remaining letters are put into a new order"
+       "note": "to rewrite is to set something down afresh, so the letters go into a new order"
       }
      ],
      "parts": [
       {
-       "words": "Open letter",
-       "at": 0
-      },
-      {
-       "op": "last",
+       "op": "deletion",
        "indicators": [
         {
-         "text": "last three bits of",
-         "at": 20,
-         "note": "the last three bits of the word are its closing three letters"
+         "text": "remove",
+         "at": 13,
+         "note": "remove means take away, so some letters are dropped"
         }
        ],
        "parts": [
         {
-         "words": "paper",
-         "at": 39
+         "words": "Open letter",
+         "at": 0,
+         "note": "taken as written, as letters to work on"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "last three bits of",
+           "at": 20,
+           "note": "the bits of a word are its letters, so the final three are picked"
+          }
+         ],
+         "parts": [
+          {
+           "words": "paper",
+           "at": 39
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Instructions for trimming a public letter in a newspaper, cutting and redrafting it shorter.",
-     "walkthrough": "'remove' takes PER (the end of 'paper') from OPENLETTER; 'rewrite' shuffles what is left.",
-     "definitionFit": "A short folded sheet for brief messages is a small letter, a briefer form of correspondence."
+     "surface": "Someone is told to cut a published letter and produce a shorter version.",
+     "walkthrough": "'last three bits of' paper are P, E and R. 'remove' takes them from OPEN LETTER, leaving ONLETTE, and 'rewrite' rearranges what is left.",
+     "definitionFit": "A folded sheet for a short informal message is a briefer kind of letter."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
-     "misdirectedWord": "Open"
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bits"
     }
    }
   },
