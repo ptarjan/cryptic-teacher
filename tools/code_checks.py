@@ -13,10 +13,12 @@ and exits 1:
 """
 
 import ast
+import os
 import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -122,6 +124,14 @@ def main():
                 for p in (ROOT / d).rglob("*.py") if "node_modules" not in p.parts)
     sh = sorted(p.relative_to(ROOT).as_posix() for d in ("tools", "tests", "sync") if (ROOT / d).is_dir()
                 for p in (ROOT / d).rglob("*.sh"))
+    last = time.monotonic()
+
+    def lap(what):
+        nonlocal last
+        now = time.monotonic()
+        if os.environ.get("CT_CHECK_TIMES"):
+            print(f"code_checks: {what} {now - last:.1f}s", file=sys.stderr, flush=True)
+        last = now
     if shutil.which("ruff"):
         r = subprocess.run(["ruff", "check", "--no-cache", "--isolated", "--select", "E9,F63,F7,F82",
                             "--output-format", "concise", *py], cwd=ROOT, capture_output=True, text=True, check=False)
@@ -129,8 +139,11 @@ def main():
             fails.append(("ruff (syntax errors, undefined names)", r.stdout.splitlines()[-25:]))
     else:
         print("code_checks: ruff is not installed; skipping it", file=sys.stderr)
-    for what, problems in (("`| grep -q` under pipefail", check_pipefail_grep(sh)),
-                           ("the scratch-copy check", check_copies())):
+    lap("ruff")
+    for what, check in (("`| grep -q` under pipefail", lambda: check_pipefail_grep(sh)),
+                        ("the scratch-copy check", check_copies)):
+        problems = check()
+        lap(what)
         if problems:
             fails.append((what, problems))
     for what, lines in fails:

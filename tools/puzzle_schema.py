@@ -28,8 +28,10 @@ check_enums() fails when a copy and its source disagree.
 """
 
 import json
+import os
 import re
 import sys
+import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -433,6 +435,19 @@ def _check_file(path):
     return Path(path).stem, validate(puzzle)
 
 
+def _laps():
+    """lap(what): with CT_CHECK_TIMES set, prints the seconds since the last lap on
+    stderr (tests.yml sets it, so its log shows where the check's time goes)."""
+    last = [time.monotonic()]
+
+    def lap(what):
+        now = time.monotonic()
+        if os.environ.get("CT_CHECK_TIMES"):
+            print(f"puzzle_schema: {what} {now - last[0]:.1f}s", file=sys.stderr, flush=True)
+        last[0] = now
+    return lap
+
+
 def main(argv):
     import fetch_puzzle
     # A clues_only/ path is checked against its own shape; anything else names a puzzle.
@@ -441,9 +456,11 @@ def main(argv):
     paths = ([fetch_puzzle.resolve_puzzle(a) for a in argv] if argv
              else [] if clue_paths else list(fetch_puzzle.puzzle_files()))
     failed = 0
+    lap = _laps()
     for problem in check_enums():
         print(f"ENUM {problem}")
         failed += 1
+    lap("enums and the file listing")
     with ProcessPoolExecutor() as pool:
         for pid, problems in pool.map(_check_file, map(str, paths), chunksize=64):
             if problems:
@@ -451,6 +468,7 @@ def main(argv):
                 shown = problems[:5] + ([f"... {len(problems) - 5} more"]
                                         if len(problems) > 5 else [])
                 print(f"{pid}: " + "; ".join(shown))
+        lap(f"{len(paths)} puzzle files")
         if not argv and not clue_paths:
             import clues_only
             clue_paths = clues_only.files()
@@ -459,11 +477,13 @@ def main(argv):
             if problems:
                 failed += 1
                 print(f"clues-only {path.stem}: " + "; ".join(problems[:5]))
+        lap("clues-only files")
         blog_files = [] if argv or clue_paths else [str(p) for p in __import__("blog_store").files().values()]
         for name, bad in pool.map(_check_blog_file, blog_files, chunksize=64):
             for pid, problems in bad.items():
                 failed += 1
                 print(f"{name} {pid}: " + "; ".join(problems[:5]))
+        lap("blog facts files")
     if failed:
         print(f"puzzle schema: {failed} failure(s) over {len(paths)} puzzle(s) "
               f"— tools/data/puzzle.schema.json says what the shape is")

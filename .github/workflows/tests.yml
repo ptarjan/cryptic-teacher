@@ -105,20 +105,31 @@ jobs:
           key: integrity-rows-${{ github.sha }}
           restore-keys: integrity-rows-
       - name: Check the committed layout table, prompt reference and puzzle schema
+        env:
+          CT_CHECK_TIMES: "1"   # each check's phases and seconds, on stderr (puzzle_schema.py, code_checks.py)
         run: |
           # Side by side: none reads another's output. One log each, printed at the end.
           declare -A pid
-          check() { local name=$1; shift; "$@" > "$RUNNER_TEMP/$name.log" 2>&1 & pid[$name]=$!; }
+          check() {
+            local name=$1; shift
+            ( t0=$(date +%s.%N); rc=0; "$@" || rc=$?
+              awk -v a="$t0" -v b="$(date +%s.%N)" 'BEGIN { printf "%.1f\n", b - a }' > "$RUNNER_TEMP/$name.sec"
+              exit "$rc" ) > "$RUNNER_TEMP/$name.log" 2>&1 &
+            pid[$name]=$!
+          }
           prompt() { python3 tools/build_annotate_prompt.py >/dev/null && git diff --exit-code tools/annotate_prompt.md; }
           check schema python3 tools/puzzle_schema.py
           check code python3 tools/code_checks.py
           check prompt prompt
-          fails=()
+          fails=(); times=()
           for name in schema code prompt; do
             rc=0; wait "${pid[$name]}" || rc=$?
-            echo "::group::$name (exit $rc)"; cat "$RUNNER_TEMP/$name.log"; echo "::endgroup::"
+            secs=$(cat "$RUNNER_TEMP/$name.sec" 2>/dev/null || echo "?")
+            times+=("$name ${secs}s")
+            echo "::group::$name (exit $rc, ${secs}s)"; cat "$RUNNER_TEMP/$name.log"; echo "::endgroup::"
             [ "$rc" = 0 ] || fails+=("$name")
           done
+          echo "(check seconds, side by side on shared cores: ${times[*]})"
           if [ "${#fails[@]}" -gt 0 ]; then
             echo "FAILED: ${#fails[@]}"; printf '  - %s\n' "${fails[@]}"; exit 1
           fi
@@ -144,7 +155,13 @@ jobs:
           key: integrity-rows-${{ github.sha }}
           restore-keys: integrity-rows-
       - name: Check the puzzle files' integrity
-        run: python3 tools/puzzle_integrity.py --quiet
+        env:
+          CT_CHECK_TIMES: "1"   # seconds of each phase, on stderr (puzzle_integrity.audit)
+        run: |
+          t0=$SECONDS; rc=0
+          python3 tools/puzzle_integrity.py --quiet || rc=$?
+          echo "(puzzle integrity: $((SECONDS - t0))s, exit $rc)"
+          exit "$rc"
       - name: Save the integrity row cache
         # always(), not !cancelled(): a timeout counts as cancelled, and a cut-off
         # run's partial cache still saves the next run the rows it read. check.yml
@@ -170,6 +187,8 @@ jobs:
           node-version: "20"
           pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml
       - uses: ./.github/actions/corpus-index
+        with:
+          store-stats: "1"
       # A page's key says whether its social card is on disk: without the deploy's
       # cards restored beside the pages, every page misses. Cards are never drawn here.
       - uses: actions/cache/restore@v5

@@ -2332,6 +2332,19 @@ def check_table_ids(held, flags):
             flags.append(("FILED", pid, f"{name} forgives findings of {pid}, which is not filed"))
 
 
+#: Set, each phase of audit() prints its seconds on stderr (tests.yml sets it, so the
+#: log says which phase the next cut should come from). Silent otherwise.
+TIMES_ENV = "CT_CHECK_TIMES"
+_LAP = [time.monotonic()]
+
+
+def _lap(what):
+    now = time.monotonic()
+    if os.environ.get(TIMES_ENV):
+        print(f"puzzle_integrity: {what} {now - _LAP[0]:.1f}s", file=sys.stderr, flush=True)
+    _LAP[0] = now
+
+
 def audit(files, paths, today, only=None, cache_only=False):
     """One flat list of (flag, puzzle id, what) plus the duplicate groups, over
     the puzzle files `paths` (published(files)) in `files` ({name: blob sha}, from listing()) and whatever
@@ -2347,7 +2360,9 @@ def audit(files, paths, today, only=None, cache_only=False):
     _TODAY = today
     judged = paths if only is None else [n for n in paths if n in only]
     root = puzzle_paths.PUZZLE_DIR.parent
+    _lap("listing and published")
     results = _judge([root / n for n in judged], files)
+    _lap("each puzzle's own checks")
     flags, rows = [], {}
     for path, (own, row) in zip(judged, results):
         flags.extend(own)
@@ -2372,6 +2387,7 @@ def audit(files, paths, today, only=None, cache_only=False):
             print(f"puzzle_integrity: read {min(start + BATCH, len(todo))}/{len(todo)} uncached puzzles",
                   file=sys.stderr, flush=True)
     cached = _cached(conn, files)
+    _lap("row cache: lookup, storing and reading the uncached")
     if cache_only:
         known = [p for p in paths if files[p] in cached]
         print(f"puzzle_integrity: {len(paths) - len(known)} of {len(paths)} puzzles not in the cache, "
@@ -2384,14 +2400,19 @@ def audit(files, paths, today, only=None, cache_only=False):
         by_content[digest].append(pid)
         held.append(row)
     cross = []
+    _lap("grouping by content")
     check_dates(held, cross)
+    _lap("dates")
     check_twin_clues_only(paths if only is None else judged, cross)
+    _lap("twin clues-only")
     if only is None:
         check_strays(set(paths), cross, files)
+        _lap("strays")
         index = ClueIndex()
         for path in paths:
             index.add_keys(rows[path][0], rows[path][2])
         pairs = index.pairs()
+        _lap("near-duplicate pairs")
     else:
         pairs = _neardups(conn, cached, files, paths, [(rows[p][0], rows[p][2]) for p in judged])
     for a, b, k, na, nb in pairs:
@@ -2454,7 +2475,9 @@ def main(argv):
     files = listing()
     paths = published(files)
     only = {puzzle_paths.resolve_puzzle(a).resolve().relative_to(puzzle_paths.PUZZLE_DIR.parent).as_posix() for a in targets} if targets else None
+    _lap("start")
     flags, copies = audit(files, paths, today, only, cache_only="--cached" in argv)
+    _lap("known copies and findings")
     rows = only or paths
 
     for ids in copies:

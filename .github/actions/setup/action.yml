@@ -25,6 +25,14 @@ runs:
       if: inputs.node-version != ''
       with:
         node-version: ${{ inputs.node-version }}
+    # pip's download cache (wheels, ~100 MB for opencv and numpy): an install then reads
+    # local files. Keyed on the package list, so a changed list starts a new cache; pip
+    # still asks the index for the newest version, the cache only holds the downloads.
+    - if: inputs.pip != ''
+      uses: actions/cache@v5
+      with:
+        path: ~/.cache/pip
+        key: pip-${{ runner.os }}-py${{ inputs.python-version }}-${{ inputs.pip }}
     # Before the caller's network is cut (its jobs run under .github/offline.sh).
     - if: inputs.pip != ''
       shell: bash
