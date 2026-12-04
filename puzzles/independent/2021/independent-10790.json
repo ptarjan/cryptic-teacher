@@ -1133,33 +1133,48 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bank",
+       "at": 53,
+       "note": "to bank something is to enclose it with a raised edge on each side, so one part goes around another"
+      }
+     ],
      "parts": [
       {
-       "words": "British",
-       "at": 32,
-       "gives": "B"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "British",
+         "at": 32,
+         "gives": "B"
+        },
+        {
+         "words": "American",
+         "at": 44,
+         "gives": "US",
+         "note": "US means American"
+        }
+       ]
       },
       {
        "words": "supported by",
        "at": 19,
        "gives": "ON",
-       "note": "on means resting on, supported by"
-      },
-      {
-       "words": "American",
-       "at": 44,
-       "gives": "US"
+       "note": "a thing supported by a table is on it"
       }
      ]
     },
     "explanation": {
-     "surface": "An extra payout backed by a British and American bank.",
-     "definitionFit": "A bonus is an extra sum paid on top of a wage."
+     "surface": "A transatlantic lender helps to fund an extra sum of money.",
+     "walkthrough": "'bank' is a verb here, not a lender: B and US stand as banks on either side of ON.",
+     "definitionFit": "It is an extra sum on top of normal wages, often a reward for good work."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bank"
     }
    }
   },

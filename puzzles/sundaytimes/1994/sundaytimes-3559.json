@@ -679,31 +679,43 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "somehow",
        "at": 20,
-       "note": "somehow signals that the letters are rearranged in some unspecified way"
+       "note": "somehow means in one way or another, so the letters may fall in any order"
       }
      ],
      "parts": [
       {
-       "words": "evil being",
-       "at": 9
-      },
-      {
-       "words": "first-born",
-       "at": 42,
-       "gives": "B",
-       "note": "the first letter of the word born is B"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to relinquish",
+         "at": 28,
+         "note": "to relinquish is to give up, so something is taken out and lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "evil being",
+         "at": 9
+        },
+        {
+         "words": "first-born",
+         "at": 42,
+         "gives": "B",
+         "note": "the first letter of 'born' is B"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A devil is coaxed into giving up a firstborn child.",
-     "walkthrough": "'somehow' rearranges EVIL BEING, and 'to relinquish' says B (the first letter of 'born') is left out of the mix.",
-     "definitionFit": "To inveigle is to coax or wheedle someone into doing something."
+     "surface": "Talk a wicked creature into giving up its eldest child.",
+     "walkthrough": "'to relinquish' takes the B from EVIL BEING, and 'somehow' rearranges the remaining EVILEING.",
+     "definitionFit": "It means to win someone over by flattery or trickery."
     },
     "features": {
      "answerInScene": false,
