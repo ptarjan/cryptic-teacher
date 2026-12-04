@@ -247,31 +247,61 @@
        "op": "alternate",
        "indicators": [
         {
-         "text": "Odd characters",
-         "note": "the odd characters are those in first, third and fifth place"
+         "text": "Odd characters in",
+         "at": 0,
+         "note": "the letters in odd-numbered places are kept: first, third and fifth"
         }
        ],
        "parts": [
         {
          "words": "fourth",
-         "note": "first, third and fifth letters of fourth"
+         "at": 18
         }
        ]
       },
       {
-       "words": "century",
-       "gives": "ON",
-       "note": "a century is a ton, a hundred; its T is shared with the piece before, so only the rest is added"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "shared",
+         "at": 33,
+         "note": "a letter the two neighbours have in common is written once, so one copy drops out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "century",
+         "at": 25,
+         "gives": "TON",
+         "note": "a ton is a hundred, slang for a century in cricket"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "bit of",
+           "at": 40,
+           "note": "a bit is a small part, here just the opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tittle-tattle",
+           "at": 47
+          }
+         ]
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Odd snippets of fourth-century gossip shared while lying in bed.",
-     "walkthrough": "FUT and TON overlap on their common T rather than simply joining, so the T is written once.",
-     "definitionFit": "A futon is a Japanese-style padded mattress used as a bed, often on a low frame."
+     "surface": "Eccentric people of the 300s swapped gossip under the covers.",
+     "walkthrough": "'Odd characters in' picks alternate letters and 'bit of' a first letter; 'shared' means that T ends one piece and starts the next but appears only once.",
+     "definitionFit": "A Japanese-style mattress that is rolled or folded out for sleeping on, so an example of a bed."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "century"
     }
