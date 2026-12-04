@@ -534,11 +534,11 @@ def clue_html(e, blog_note=True, pid=None, puz=None):
 
     # A definition, type or indicators tools/letter_facts.py read off the letters are not the blogger's.
     inferred = (e.get("blog") or {}).get("inferred", ()) if ann.get("fromBlog") else ()
-    # Everything that spells the answer goes in `secret`, closed inside one
+    # Everything that spells the answer goes in `spoiler`, closed inside one
     # <details> at the end of the clue: the text stays in the HTML for search
     # engines, a tap (no script) shows it, and a solver is not spoiled by
     # scrolling. tests/test_static_answers_hidden.py fails on any answer outside.
-    secret = [f'<p><b>{esc(answer)}</b></p>'] if answer else []
+    spoiler = [f'<p><b>{esc(answer)}</b></p>'] if answer else []
     if ann.get("definitions"):
         kind = clue_types.labels(ann.get("type"))
         # The type is a word from the lesson ("charade", "container"), so its
@@ -554,7 +554,7 @@ def clue_html(e, blog_note=True, pid=None, puz=None):
     # the reader (both are already on the page a line up).
     prose = ann.get("explanation") or {}
     if prose.get("definitionFit"):
-        secret.append(f'<p><em>Why it fits:</em> {esc(prose["definitionFit"])}</p>')
+        spoiler.append(f'<p><em>Why it fits:</em> {esc(prose["definitionFit"])}</p>')
     blocks = ann.get("blocks") or []
     if blocks:
         rows = "".join(
@@ -565,12 +565,12 @@ def clue_html(e, blog_note=True, pid=None, puz=None):
             # a piece tools/letter_facts.py split the answer into is not the blogger's
             + (' <span class="s-note">worked out from the letters</span>' if b.get("inferred") else "")
             + "</li>" for b in blocks)
-        secret.append(f'<p><em>Wordplay, piece by piece:</em></p><ul>{rows}</ul>')
+        spoiler.append(f'<p><em>Wordplay, piece by piece:</em></p><ul>{rows}</ul>')
     # The pieces in answer order, so a container's split shows too (LE + ICE + ST
     # + ER): tests/test_formula_math.js checks every such line spells the answer.
     pieces = (ann.get("assembly") or {}).get("pieces")
     if pieces and not ann.get("fromBlog"):
-        secret.append("<p><em>Put together:</em> " + " + ".join(esc(p) for p in pieces)
+        spoiler.append("<p><em>Put together:</em> " + " + ".join(esc(p) for p in pieces)
                     + f" = <strong>{esc(''.join(pieces))}</strong></p>")
     # Skip any indicator without a written note rather than print an empty one.
     noted = [i for i in ann.get("indicators") or () if i.get("note")]
@@ -600,7 +600,7 @@ def clue_html(e, blog_note=True, pid=None, puz=None):
     if prose.get("surface"):
         bits.append(f'<p class="s-walk"><em>What it seems to say:</em> {esc(prose["surface"])}</p>')
     if prose.get("walkthrough"):
-        secret.append(f'<p class="s-walk"><em>How it works:</em> {esc(prose["walkthrough"])}</p>')
+        spoiler.append(f'<p class="s-walk"><em>How it works:</em> {esc(prose["walkthrough"])}</p>')
     if not ann:
         # Two different silences, and telling them apart is the whole point —
         # the same split app.js makes off clue.missing. "No explanation yet"
@@ -620,8 +620,8 @@ def clue_html(e, blog_note=True, pid=None, puz=None):
             + '</p>'
             if e["clue"].get("missing") else
             '<p class="muted">No explanation yet.</p>')
-    if secret:
-        bits.append('<details class="s-ans"><summary>Reveal answer</summary>' + "".join(secret) + "</details>")
+    if spoiler:
+        bits.append('<details class="s-ans"><summary>Reveal answer</summary>' + "".join(spoiler) + "</details>")
     bits.append("</article>")
     return "".join(bits)
 

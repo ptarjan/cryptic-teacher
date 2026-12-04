@@ -53,7 +53,7 @@ function codeFiles() {
       queue.push(base, `${base}.js`, `${base}.json`);
     }
     for (const m of src.matchAll(/["'`]([\w./-]+\.(?:js|json|css|html))["'`]/g)) queue.push(m[1]);
-    for (const m of src.matchAll(/path\.join\(\s*ROOT\s*,\s*((?:"[^"]+"\s*,?\s*)+)\)/g)) {
+    for (const m of src.matchAll(/path\.join\(\s*ROOT\s*,\s*((?:"[^"]+"\s*(?:,\s*)?)+)\)/g)) {
       queue.push([...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]).join("/"));
     }
   }
