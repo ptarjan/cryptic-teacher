@@ -3262,7 +3262,7 @@ def cold_solvable(row):
     crossings, and apply_solution.py's crossing check cannot tell an invented
     fill that happens to interlock from a solved one. A gap or two the rest of
     the grid pins down is fine; past that the model is writing the puzzle."""
-    if row.get("writeupKeyed") or row.get("modelPartial"):
+    if row.get("writeupKeyed"):
         return False
     coverage = row.get("clues")
     return not coverage or coverage["present"] * 2 > coverage["total"]
@@ -3335,8 +3335,9 @@ def index_row(path):
         # treat the row as answered (prereset_plan.cold_row) and the solve
         # fills only these.
         **({"partial": n} if not solved and (n := len(provenance.partial_lights(p))) else {}),
-        # A model's solve that left lights blank (provenance.model_partial): cold_solvable never
-        # offers it again, its blank lights being the ones the solve was refused for.
+        # A model's solve that left lights blank (provenance.model_partial): the solve is offered
+        # once more for those lights (cold_solvable; the solve ledger stops a second try on the same
+        # inputs), and the puzzle is hinted round them either way (prereset_plan.backlog).
         **({"modelPartial": True} if not solved and provenance.model_partial(p) else {}),
         # Written only where the puzzle needs a preamble it does not hold
         # (puzzle_integrity.awaits_preamble): the annotation pickers leave it out.

@@ -275,6 +275,19 @@ def check_printed(puzzle, fill):
             if normalise(fill.get(eid, "")) != normalise(answer)]
 
 
+def check_filed(puzzle, fill):
+    """Problems for a retry of a model's partial solve (provenance.model_partial): it asks only for
+    the blank lights, so every answer the first solve filed must come back as it was, and a light
+    still mid-clue is refused like any other, never set aside a second time."""
+    if not provenance.model_partial(puzzle):
+        return []
+    return [f"{entry_id(e)}: the earlier solve filed {e['solution']}, the fill has "
+            f"{normalise(fill.get(entry_id(e), '')) or 'nothing'}: a retry fills the blank lights only"
+            for e in puzzle["entries"]
+            if (e.get("solution") or "").strip()
+            and normalise(fill.get(entry_id(e), "")) != normalise(e["solution"])]
+
+
 def check_writeup(puzzle):
     """A grid whose answers a blog's write-up printed is never solved over: the
     write-up is the answer key, so a light it left blank is one its parser
@@ -593,8 +606,9 @@ def main():
     rest = check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill)
     middle = []
     refused = check_definitions(puzzle, defs, middle)
-    rest += check_printed(puzzle, fill)
-    left_out = partial_plan(puzzle, rest, refused, middle)
+    rest += check_printed(puzzle, fill) + check_filed(puzzle, fill)
+    retry = bool(provenance.model_partial(puzzle))
+    left_out = [] if retry else partial_plan(puzzle, rest, refused, middle)
     problems = rest + refused
     if left_out:
         problems = []
@@ -630,6 +644,8 @@ def main():
             entry.pop("annotation", None)
             entry[WITHHELD] = {"why": PARTIAL_WHY, "clue": entry["clue"].get("text", "")}
             continue
+        if (entry.get(WITHHELD) or {}).get("why") == PARTIAL_WHY:
+            entry.pop(WITHHELD)     # the retry filled the blank light: it is hinted like any other
         new = normalise(fill[entry_id(entry)])
         # A hint explains the answer it was written for (a reopened puzzle
         # keeps its other clues'), so one whose answer this fill changes goes,

@@ -14,6 +14,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import apply_solution as S
 import fetch_puzzle as F
+import prereset_plan as P
 import provenance
 
 fails = 0
@@ -73,7 +74,20 @@ check("the solutions block passes provenance",
 blog = {**solved, "solutions": {"origin": "writeup", "blog": "fifteensquared", "url": "https://x.example/y",
                                 "date": "2026-12-04", "check": "c", "partial": ["2-across"]}}
 check("a blog's partial is not the model's", provenance.model_partial(blog) == [])
-check("a model partial is not offered to a solve again", not F.cold_solvable({"modelPartial": True}))
+check("a model partial is offered to a solve once more", F.cold_solvable({"modelPartial": True, "partial": 1}))
 check("a blog partial still is", F.cold_solvable({"partial": 1}))
+check("a model partial queues with the cold solves, a blog partial does not",
+      P.cold_row({"partial": 1, "modelPartial": True}) and not P.cold_row({"partial": 1}))
+
+# The retry asks only for the blank lights: the filed answers come back as they were.
+retry = {**solved, "entries": [dict(e, solution=f"LET{e['number']}X"[:5].ljust(5, "X")) if e["number"] != 2 else dict(e)
+                               for e in puzzle["entries"]]}
+same = {f"{e['number']}-across": e["solution"] for e in retry["entries"] if e.get("solution")}
+check("a retry that repeats every filed answer passes the filed check",
+      S.check_filed(retry, {**same, "2-across": "ABCDE"}) == [])
+check("a retry that changes a filed answer is refused",
+      len(S.check_filed(retry, {**same, "2-across": "ABCDE", "5-across": "ZZZZZ"})) == 1)
+check("a retry that drops a filed answer is refused", len(S.check_filed(retry, {"2-across": "ABCDE"})) == 7)
+check("a first solve has no filed answers to hold", S.check_filed(puzzle, {"2-across": "ABCDE"}) == [])
 
 sys.exit(1 if fails else 0)

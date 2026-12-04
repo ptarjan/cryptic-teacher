@@ -594,7 +594,9 @@ Other fields:
 - `solutions.partial` lists the lights left blank in the file: a blog write-up that omitted them, or a
   model solve (`tools/apply_solution.py`, `partial_plan`) whose only refusals were one or two mid-clue
   definitions. The other answers are filed; a model's blank light is also `annotationWithheld`, and the
-  index row's `modelPartial` keeps the solve queues from offering the puzzle again.
+  index row's `modelPartial` has the solve queue offer the blank lights once more (the packet shows the
+  filed answers as the crossing pattern; a retry that changes one is refused; the solve ledger stops a
+  second try on the same inputs). A retry that fills them drops `partial` and the withheld record.
 - `solutions.previousOrigin` appears when the answers in the file replaced
   answers of a different origin. Example: a grid was cold-solved, then the
   paper published the same answers.

@@ -21,7 +21,7 @@ import puzzle_paths
 import nation_key  # the setters' printed notes for a Nation puzzle
 from fetch_puzzle import read_puzzle_view, resolve_puzzle
 from groups import entry_id
-from provenance import partial_lights, printed_answers
+from provenance import model_partial, partial_lights, printed_answers
 
 
 def crossing_map(entries):
@@ -81,7 +81,16 @@ def packet(puzzle):
                   f"answer to an open light fits its crossings, since a changed answer loses "
                   f"its explanation.", ""]
     open_lights = partial_lights(puzzle)
-    if open_lights:
+    filed = {entry_id(e): e["solution"] for e in puzzle["entries"] if e.get("solution")} \
+        if model_partial(puzzle) else {}
+    if filed:
+        lines += [f"{len(filed)} answers below were filed by an earlier solve, which left "
+                  f"{len(open_lights)} light(s) blank ({', '.join(open_lights)}) because its "
+                  f"definition sat mid-clue. Copy each given answer into your fill unchanged (a "
+                  f"changed one is refused) and work out only the blank lights, whose answer and "
+                  f"definition the usual check applies to: a definition sits at one end of its "
+                  f"clue, so reparse until the blank light's does.", ""]
+    elif open_lights:
         lines += [f"{len(printed)} answers below come from a blog's write-up, which left "
                   f"{len(open_lights)} light(s) out on purpose ({', '.join(open_lights)}). Every "
                   f"given answer is right: copy each into your fill as given and work out only "
@@ -92,6 +101,8 @@ def packet(puzzle):
         lines.append(f"{entry_id(e)}  {label(e)} ({e['length']}) {e['clue'].get('text', '')}")
         if entry_id(e) in printed:
             lines.append(f"    printed answer: {printed[entry_id(e)]} (the paper's own: your fill must agree)")
+        elif entry_id(e) in filed:
+            lines.append(f"    filed by an earlier solve: {filed[entry_id(e)]} (a crossing pattern: your fill must agree)")
         elif entry_id(e) in explained:
             lines.append(f"    solved and explained: {explained[entry_id(e)]}")
         elif reopened.get(entry_id(e)):

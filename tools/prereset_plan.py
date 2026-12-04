@@ -92,6 +92,7 @@ import awake
 import check_slot
 import mem_gate
 import mem_pressure
+import provenance
 import series
 import weekly_usage
 
@@ -2857,7 +2858,8 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=()):
     todo = [p for p in rows
             if not p["annotated"] and p["id"] not in annotate_blocked
             and not p.get("awaitsPreamble") and series.is_cryptic(p["series"])
-            and (p.get("hasSolutions") or (cold_solvable(p) and p["id"] not in solve_blocked))
+            and (p.get("hasSolutions") or p.get("modelPartial")
+                 or (cold_solvable(p) and p["id"] not in solve_blocked))
             and (not only or p["series"] in only)]
     return round_robin(todo) + reannotate_tier(rows, annotate_blocked, only, {p["id"] for p in todo})
 
@@ -3403,7 +3405,15 @@ def unsolved(pid):
     # A filed puzzle wins over a clues-only copy of the same id (a stale reading).
     if not find(pid) and clues_only.find(pid, held_dir()):
         return True
-    return not all(e.get("solution") for e in read_puzzle_file(resolve_puzzle(pid))["entries"])
+    puzzle = read_puzzle_file(resolve_puzzle(pid))
+    if not all(e.get("solution") for e in puzzle["entries"]):
+        # A model's partial solve whose retry the solve ledger holds out (tools/failed_inputs.py)
+        # is hinted round its blank lights, not solved again: one retry for the same inputs.
+        if provenance.model_partial(puzzle):
+            import failed_inputs
+            return pid not in failed_inputs.skipped_all(failed_inputs.load())["solve"]
+        return True
+    return False
 
 
 def newest_first(queue, rows):
@@ -3614,7 +3624,8 @@ def cold_row(row, kept=False):
     clues-only puzzle) and not `kept` at the front by a lockout or request.
     A partial blog key (`partial`, provenance.partial_lights) is not cold: all
     but a light or two are answered, and the solve fills only those."""
-    return bool(row) and not kept and not row.get("hasSolutions") and not row.get("partial")
+    return (bool(row) and not kept and not row.get("hasSolutions")
+            and (not row.get("partial") or bool(row.get("modelPartial"))))
 
 
 def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(), finish=(), tried=()):
@@ -3677,7 +3688,8 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     # the whole queue; lockout cut-offs and hand requests stay at the front.
     keep = set(front) | set(asked)
     cold = {pid for pid in pinned if pid not in keep and pid in by_id
-            and not by_id[pid].get("hasSolutions") and not by_id[pid].get("partial")}
+            and not by_id[pid].get("hasSolutions")
+            and (not by_id[pid].get("partial") or by_id[pid].get("modelPartial"))}
     kept = lambda n: sum(1 for pid in pinned[:n] if pid not in cold)
     stages = [kept(m) for m in marks]
     tails_k = kept(cut + tails) - kept(cut)
