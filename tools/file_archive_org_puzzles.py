@@ -9288,7 +9288,7 @@ def cited_titled(d, found):
         leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())
                          if (d / f"leaf_{p['leaf']:04d}.jpg").exists()})
     except (OSError, ValueError, KeyError, TypeError):
-        return found
+        return {**found, CITED_READ: True}  # looked over: no second rescan (cited_stale)
     stamped = {**found, CITED_READ: True}
     number, how = cited_settled(d, day, paper)
     if number is None:
@@ -9321,12 +9321,12 @@ def title_heads_grid(img, title):
 
 
 def cited_stale(row):
-    """Whether Gale ledger `row` holds a scan under a current key of a page of a CITED paper that titled none (not failed, no verdict,
-    read) and was not looked over by cited_titled, whose own citation names a grid (one small file a row: the neighbouring issues are
-    read by the scan, not by the planner): scanned again once."""
+    """Whether Gale ledger `row` holds a scan under a current key of a page of a CITED paper that titled none (not failed, no verdict)
+    and was not looked over by cited_titled, whose own citation names a grid (one small file a row: the neighbouring issues are read by
+    the scan, not by the planner): scanned again once, before its first read when it has none (the scan stamps CITED_READ)."""
     scan = (row or {}).get("scan") or {}
     rel = (row or {}).get("edition") or ""
-    if scan.get(CITED_READ) or scan.get("failed") or "inputs" not in row or row.get("verdicts") \
+    if scan.get(CITED_READ) or scan.get("failed") or not scan or row.get("verdicts") \
             or any(not p.get("fromSolutions") for p in scan.get("puzzles") or ()) or not rel.startswith("Gale"):
         return False
     paper = paper_of(rel)

@@ -22,24 +22,24 @@ the reads lattice_titled left cached), else the ACROSS row / title line beside a
 ft_count_off), not by the date-implied count; solutions_only judges solution headings against the cited number.
 (4) read-time window "titleover" (any clues-above paper): a title with a grid-shaped patch right under it is read once as the layout with its
 lists under the grid, first of the other windows after a poor default read, kept only if crop_window.score reads better.
-Due: a Gale row of a CITED paper read before the cutoff, scanned under a current key, no title, no verdict, whose citation names a grid
-(cited_stale): scanned again once, then read. Never-read pages need nothing."""
+Due: a Gale row of a CITED paper scanned under a current key, no title, no verdict, whose citation names a grid
+(cited_stale): scanned again once, then read. No cutoff: the scan's CITED_READ stamp ends it. A page scanned before the rule and not yet
+read is scanned again before its first read (12-04: ~525 such Telegraph pages; ~105 read untitled after the old cutoff were never due)."""
 from fix_reasons import Reason
 
 TEXT = "Gale page whose Gale citation gives its puzzle number (vouched by the neighbouring issues) titles it, its box off the page's lattice and headings, since"
-REREAD = "2026-12-04T01:54:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def rescan(row):
     import file_archive_org_puzzles as fa
-    return fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)) and fa.cited_stale(row)
+    return fa.cited_stale(row)
 
 
 def due(row):
     import file_archive_org_puzzles as fa
     if fa.specific_fix_reason(row):
         return False
-    return rescan(row)
+    return "inputs" in row and rescan(row)
 
 
 REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, blanket=True, kept=True, due=due, rescan=rescan)

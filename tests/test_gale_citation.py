@@ -82,5 +82,17 @@ for key, (agree, of) in g.TRUST.items():
     check(f"trust {key}", agree >= g.TRUST_MIN * of, True)
 check("independent untrusted", "galeindependent" in g.TRUST, False)
 
+# --- cited_stale: a scan that titled nothing and was not looked over is due once, its page read yet or not ---
+import file_archive_org_puzzles as fa  # noqa: E402
+
+fa.current_keys = lambda paper: ("k",)
+fa.cited_paper = lambda paper: True
+fa.page_citation = lambda d: (10521, True)
+row = {"edition": "GaleTelegraph1959UKEnglish/1959-09-17", "scanKey": "k", "scan": {"puzzles": [], "solutions": [], "wholeUntitled": True}}
+check("unread page rescanned first", fa.cited_stale(row), True)
+check("read page rescanned", fa.cited_stale({**row, "inputs": "x", "verdicts": []}), True)
+check("looked over once", fa.cited_stale({**row, "scan": {**row["scan"], fa.CITED_READ: True}}), False)
+check("no scan", fa.cited_stale({k: v for k, v in row.items() if k != "scan"}), False)
+
 print(f"gale citation check FAILED: {BAD}" if BAD else "gale citation check: all cases pass")
 sys.exit(1 if BAD else 0)
