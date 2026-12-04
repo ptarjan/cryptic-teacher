@@ -1142,31 +1142,44 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "collapsed",
        "at": 16,
-       "note": "collapsed means the retailer falls into a jumble of its letters"
+       "note": "something that has collapsed is in a heap, so the letters lose their order"
       }
      ],
      "parts": [
       {
-       "words": "retailer",
-       "at": 7
-      },
-      {
-       "words": "Tesla",
-       "at": 27,
-       "gives": "T",
-       "note": "T is the symbol for the tesla, the unit of magnetic flux density"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "quit",
+         "at": 33,
+         "note": "quit means left, so something has gone from the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "retailer",
+         "at": 7,
+         "note": "taken as written"
+        },
+        {
+         "words": "Tesla",
+         "at": 27,
+         "gives": "T",
+         "note": "T is the symbol for the tesla, a unit of magnetic field strength"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Before a car dealer went bust, Tesla pulled out.",
-     "walkthrough": "'quit' says the T for tesla leaves the letters of RETAILER before they are rearranged ('collapsed').",
-     "definitionFit": "Earlier means at a previous time, so it can replace before as an adverb."
+     "surface": "A car maker pulled out ahead of a shop chain's failure.",
+     "walkthrough": "'quit' takes T out of RETAILER, and 'collapsed' rearranges the remaining REAILER. 'Tesla' looks like the car maker but is the unit.",
+     "definitionFit": "Both words say that something happened at a previous time."
     },
     "features": {
      "answerInScene": false,
