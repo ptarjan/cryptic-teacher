@@ -100,29 +100,40 @@ tools/push_puzzle_commit.sh() { echo "push" >>"$EVENTS"; }
 discard_puzzle() { echo "discard $1" >>"$EVENTS"; }
 MODEL=opus WORKER_MODEL=opus
 handled=0
-# Width 2 to start; 4 after the fourth run is handled; 1 after the tenth; 0 for
-# one checkpoint after the thirteenth, then 1 again.
+# Width 2 to start; 4 after the fourth run is handled. The later steps go by
+# runs STARTED, read off the event log, not by runs handled: a pool refills its
+# slots before it commits, so on a loaded runner the whole queue could be
+# launched before the tenth commit, and a width dropped then would have no
+# run left to start at it.
 handle() {
   echo "$1 $2" >>"$EVENTS"
   handled=$((handled + 1))
   [ "$handled" = 4 ] && echo 4 >"$WIDTH_FILE"
-  [ "$handled" = 10 ] && echo 1 >"$WIDTH_FILE"
-  [ "$handled" = 13 ] && echo 0 >"$WIDTH_FILE"
   return 0
 }
 commit_puzzle() { handle ok "$1"; }
 handle_failed_run() { handle fail "$1"; }
 echo 2 >"$WIDTH_FILE"
-# Width 0 is read at two checkpoints running, then 1 again. pool_reap refills a
-# freed slot before the checkpoint that may drop the width (the width only
-# changes at checkpoints), so the run launched at the stale width of 1 is still
-# in flight at the first 0; the second 0 is the checkpoint with nothing in
-# flight, where the pool naps.
-wave_width() {  # runs in a $(...) subshell: the zero count is kept in a file
-  local w; w=$(cat "$WIDTH_FILE"); echo "width $w $(now)" >>"$EVENTS"; echo "$w"
-  [ "$w" = 0 ] || { rm -f "$WIDTH_FILE.zero"; return 0; }
-  [ -e "$WIDTH_FILE.zero" ] && echo 1 >"$WIDTH_FILE"
-  : >"$WIDTH_FILE.zero"
+# At the first checkpoint that finds ten runs started, the width goes to 1: the
+# last read at 4 saw at most nine started and launches at most four more, so
+# runs are still queued. At the first checkpoint that finds a run started at 1,
+# it goes to 0 and stays there until nothing is in flight (every run started is
+# handled): that read is the one where the pool naps; the read after the nap
+# gives 1 again. The width only changes at checkpoints, so a run launched at
+# the stale width is in flight at the first 0.
+wave_width() {  # runs in a $(...) subshell: the schedule's state is kept in files
+  local w s h one; w=$(cat "$WIDTH_FILE")
+  s=$(grep -c '^start ' "$EVENTS" 2>/dev/null); h=$(grep -cE '^(ok|fail) ' "$EVENTS" 2>/dev/null)
+  s=${s:-0} h=${h:-0}
+  if [ "$w" = 4 ] && [ "$s" -ge 10 ]; then
+    w=1; echo 1 >"$WIDTH_FILE"; echo "$s" >"$WIDTH_FILE.one"
+  elif [ "$w" = 1 ] && [ -e "$WIDTH_FILE.one" ] && [ ! -e "$WIDTH_FILE.zeroed" ] && [ "$s" -gt "$(cat "$WIDTH_FILE.one")" ]; then
+    w=0; echo 0 >"$WIDTH_FILE"; : >"$WIDTH_FILE.zeroed"
+  fi
+  if [ "$w" = 0 ] && [ "$s" = "$h" ]; then
+    if [ -e "$WIDTH_FILE.napped" ]; then w=1; echo 1 >"$WIDTH_FILE"; else : >"$WIDTH_FILE.napped"; fi
+  fi
+  echo "width $w $(now)" >>"$EVENTS"; echo "$w"
 }
 after_wave() { echo "after failed=$4 avg=$3 hours=$2 pool=$5" >>"$EVENTS"; return 0; }
 sync_wave() { echo "sync inflight=${#POOL_RUNS[@]}" >>"$EVENTS"; }
@@ -293,6 +304,7 @@ replan_pool() {  # replan_pool <tag>: run a reordering pool of 8, re-planning ea
   : >"$EVENTS"
   POOL_SYNC_SECS=${SYNC_SECS:-1} POOL_REPLANNED_US=0 handled=0
   echo 2 >"$WIDTH_FILE"
+  rm -f "$WIDTH_FILE.one" "$WIDTH_FILE.zeroed" "$WIDTH_FILE.napped"
   queue=(); for i in $(seq 1 "${POOL_N:-8}"); do queue+=("pooltest-$$-$1$i"); done
   [ -z "${QUEUE_DUP:-}" ] || queue+=("pooltest-$$-$1$QUEUE_DUP")
   at=0

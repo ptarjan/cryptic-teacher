@@ -93,7 +93,7 @@ check("the desktop's writes are made and the brief removed", (0, True, True, Fal
       (rc, (corpus / "times-18184.json").exists(), (tmp / "src" / "times-18184.json").exists(), left))
 check("the row is the read's, with the VLM it was read with",
       {"edition": ctx["rel"], "inputs": "fh", "scan": found, "filesHash": "fh", "scanKey": "sk", "solutionKey": "solk",
-       "solutionsSeen": [], "verdicts": [{"number": 18184, "id": "times-18184", "wrote": True}], "vlm": "v1"},
+       "solutionsSeen": [], "verdicts": [{"number": 18184, "id": "times-18184", "wrote": True, "newWhole": True}], "vlm": "v1"},
       {k: v for k, v in row.items() if k != "readAt"})
 check("this process's VLM answer goes in the request", True, desk.sent["vlm"])
 only = {"v": 1, "scanKey": "sk", "filesHash": "fh", "scan": {"solutions": [{"number": 25814}]}, "at": "2026-10-26"}

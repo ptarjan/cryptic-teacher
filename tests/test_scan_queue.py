@@ -113,8 +113,14 @@ with contextlib.redirect_stderr(io.StringIO()):
     ok = q.file_puzzle(boom, "t", "p", {"id": "x-1"}, v)
 check("any other write error is a writeFailed verdict", (False, "OSError: disk full"), (ok, v.get("writeFailed")))
 v = {}
-check("a write that goes through says so", (True, {"wrote": True}),
+check("a write that goes through says so, and a file new to the corpus counts as a new whole puzzle",
+      (True, {"wrote": True, "newWhole": True}),
       (q.file_puzzle(lambda path, puzzle, generator: None, "t", "p", {"id": "x-1"}, v), v))
+held = Path(tmp) / "held.json"
+held.write_text('{"entries": [{"solution": "A"}, {"solution": ""}]}')
+v = {}
+check("(mirror) a held file still unanswered, written again, is no new whole puzzle", (True, {"wrote": True}),
+      (q.file_puzzle(lambda path, puzzle, generator: None, "t", str(held), {"id": "x-1"}, v), v))
 
 # A clue holding another clue (two run together, or one read into its
 # middle) or the page's text is never written, whatever the filer.
