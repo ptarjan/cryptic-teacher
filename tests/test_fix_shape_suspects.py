@@ -251,6 +251,22 @@ si3 = {"op": "deletion", "indicators": [{"text": "unlimited"}], "parts": [{"op":
     {"words": "Destitution", "gives": "POVERTY"}, {"words": "unlimited", "gives": "OVERT"}]}, {"gives": "POVERTY"}]}
 new, used = F.repair_tree(si3, sic3, "OVERT", SI)
 check("unlimited takes both ends", used == ["sharedIndicator"] and new["parts"][1] == {"gives": "PY"})
+# both ends of one word under one phrase: the later pick drops its copy (everyman-3979 DORM)
+SP = {"sharedIndicator": F.r_shared_paired_ends}
+spc = "Either side of dayroom offering somewhere to sleep"
+sp = {"op": "charade", "parts": [
+    {"op": "first", "indicators": [{"text": "side of", "at": 7}], "parts": [{"words": "dayroom", "at": 15}]},
+    {"words": "Either", "gives": "OR", "at": 0},
+    {"op": "last", "indicators": [{"text": "side of", "at": 7}], "parts": [{"words": "dayroom", "at": 15}]}]}
+new, used = F.repair_tree(sp, spc, "DORM", SP)
+check("a first/last pair of one word keeps one indicator",
+      used == ["sharedIndicator"] and new["parts"][0].get("indicators") and not new["parts"][2].get("indicators"))
+sp2 = {"op": "charade", "parts": [
+    {"op": "first", "indicators": [{"text": "side of", "at": 7}], "parts": [{"words": "dayroom", "at": 15}]},
+    {"words": "Either", "gives": "OR", "at": 0},
+    {"op": "last", "indicators": [{"text": "side of", "at": 7}], "parts": [{"words": "offering", "at": 23}]}]}
+new, used = F.repair_tree(sp2, spc, "DORM", SP)
+check("picks on different words keep both indicators (near miss)", used == [])
 si4 = {"op": "deletion", "indicators": [{"text": "short"}], "parts": [{"op": "charade", "parts": [
     {"words": "fat", "gives": "LARD"}, {"words": "short", "gives": "BLAH"}]}, {"gives": "LARD"}]}
 new, used = F.repair_tree(si4, "fat short", "BLAH", SI)

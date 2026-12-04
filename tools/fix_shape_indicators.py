@@ -228,6 +228,30 @@ def r_shared_indicator(node, parent, ctx):
     return new if node.get("gives") is None or gives_ok(new, W.letters(node["gives"])) else None
 
 
+def r_shared_paired_ends(node, parent, ctx):
+    """sharedIndicator, both ends of one word: a first pick and a last pick on the same clue words each
+    carry the same indicator ("Either side of dayroom": first<side of>(dayroom) + OR + last<side of>(dayroom)).
+    One phrase names both ends, so the later pick drops its copy and stays bare, the form _paired_ends
+    passes. Only a first/last pair of one word under one parent, indicators of identical letters."""
+    parts = [p for p in node.get("parts") or [] if isinstance(p, dict)]
+    picks = [p for p in parts if p.get("op") in ("first", "last") and not p.get("unchecked") and p.get("indicators")]
+    if len(picks) != 2 or picks[0]["op"] == picks[1]["op"]:
+        return None
+    a, b = picks
+    if V._leaf_words(a) != V._leaf_words(b) or not V._leaf_words(a):
+        return None
+    ia, ib = [W.letters(i.get("text")) for i in a["indicators"]], [W.letters(i.get("text")) for i in b["indicators"]]
+    if ia != ib:
+        return None
+    later = b if parts.index(b) > parts.index(a) else a
+    new = copy.deepcopy(node)
+    for p in new["parts"]:
+        if isinstance(p, dict) and p.get("op") == later["op"] and p.get("indicators") and not p.get("unchecked") \
+                and V._leaf_words(p) == V._leaf_words(later):
+            p.pop("indicators")
+    return new if _eval_swapped(node, parent, new, ctx) else None
+
+
 def _top_role(ind, kind):
     """Whether the corpus files the indicator's words under `kind` more than any other op type."""
     counts = V._role_counts(V.indicator_role_key(ind.get("text")))

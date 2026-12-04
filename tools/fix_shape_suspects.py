@@ -124,7 +124,7 @@ from fix_shape_leaves import (
 )
 from fix_shape_indicators import (
     _role_owner, r_role_swap, _gated, _swap_unknown, r_role_move, _owns, _unknown_word, r_ind_trade,
-    r_shared_indicator, _top_role, _anagram_only, _mine_for_op, UNINDICATED_WIDE, _lexicon_owns,
+    r_shared_indicator, r_shared_paired_ends, _top_role, _anagram_only, _mine_for_op, UNINDICATED_WIDE, _lexicon_owns,
     _unindicated_fits, _owner_any, _op_spans, _unindicated_swap, r_unindicated_move, _claimed,
     r_unindicated_spare, HIDDEN_LINKS, r_hidden_link, r_hidden_possessive, r_swapped_pair, _misplaced_keys,
     _lex_types, _fits_charade, r_misplaced_indicator, _fold_link_word, r_shared_charade,

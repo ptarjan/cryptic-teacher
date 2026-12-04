@@ -38,7 +38,7 @@ from fix_shape_leaves import (
 from fix_shape_indicators import (
     r_role_swap, r_role_move, r_ind_trade, r_shared_indicator, r_unindicated_move, r_unindicated_spare,
     r_hidden_link, r_hidden_possessive, r_swapped_pair, r_misplaced_indicator, r_shared_charade,
-    r_split_shared_indicator, r_double_indicator, r_link_indicator,
+    r_split_shared_indicator, r_double_indicator, r_link_indicator, r_shared_paired_ends,
 )
 from fix_shape_container import (
     r_container_inside, r_nested_container, r_container_cut, r_extremes_outer, r_extremes_pair, r_pool_gap,
@@ -194,7 +194,7 @@ _FIXES = (
     ("anaSynonym", r_ana_synonym_charade), ("anaStandIn", r_ana_stand_in), ("anagramOfContainer", r_ana_of_container),
     ("containerInside", r_container_inside), ("nestedContainer", r_nested_container),
     ("wrongRole", r_wrong_role), ("delSelection", r_del_selection),
-    ("sharedIndicator", _first(r_shared_indicator, r_shared_charade)),
+    ("sharedIndicator", _first(r_shared_indicator, r_shared_charade, r_shared_paired_ends)),
     ("poolGap", _first(r_pool_gap, r_pool_absorb, r_pool_eject)),
     ("misplacedIndicator", r_misplaced_indicator), ("doubleIndicator", r_double_indicator),
     ("deletionInside", r_deletion_inside), ("deletionScope", r_deletion_inside), ("deletionScopeAnswer", r_deletion_inside),
