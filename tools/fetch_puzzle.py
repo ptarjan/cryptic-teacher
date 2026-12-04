@@ -1068,6 +1068,12 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     if "series" in puzzle or "name" in puzzle:
         puzzle = {**{k: v for k, v in puzzle.items() if k not in ("series", "name")},
                   **series_meta.name_facts(puzzle)}
+    # The setter's instructions recorded for this puzzle (PREAMBLE_ROWS) go on
+    # whatever rewrites it: a page reader brings clues and no preamble.
+    if corpus and not puzzle.get("preamble"):
+        noted = PREAMBLE_ROWS.get(puzzle["id"], {}).get("preamble")
+        if noted:
+            puzzle = {**puzzle, "preamble": noted}
     # A paper's publishing notes in the preamble go, and its erratum fixes
     # its clue, whoever wrote the file: tools/boilerplate.py, tools/errata.py.
     boilerplate.apply(puzzle)
