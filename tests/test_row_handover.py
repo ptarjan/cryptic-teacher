@@ -140,7 +140,7 @@ check("the marker is saved exactly when the row store is", cond(save), cond(step
 check("the marker is written by row_code.py", "tools/row_code.py --write .row-code" in save, True)
 check("the shard reads it with row_code.py", "tools/row_code.py --is .row-code" in step("Ask whether the build has these rows"), True)
 
-first = PAGES.index("- name: Warm the row cache, slice 1 of 12")
+first = PAGES.index("- name: Warm the row cache\n")
 order = [PAGES.index(f"- name: {n}\n") for n in ["Ask whether the row store is cold", "Wait for the annotate shards' rows",
                                                   "Download the annotate shards' rows", "Take the annotate shards' rows"]]
 check("the build takes the shards' rows before its first slice", order == sorted(order) and order[-1] < first, True)
@@ -151,7 +151,7 @@ for name in ["Wait for the annotate shards' rows", "Download the annotate shards
 for name in ["Download the annotate shards' rows", "Take the annotate shards' rows"]:
     check(f"{name}: a row that does not arrive is made by the slices", "continue-on-error: true" in step(name), True)
 check("the build's wait reads the jobs with the run's token", "GH_TOKEN: ${{ github.token }}" in step("Wait for the annotate shards' rows"), True)
-check("the slices are still there for what did not arrive", PAGES.count("--warm-rows") >= 13, True)
+check("the slices are still there for what did not arrive", PAGES.count("--warm-rows") >= 2, True)
 check("the pages group is never cancelled", PAGES.count("cancel-in-progress: true"), 0)
 check("and says so", "group: pages\n      cancel-in-progress: false" in PAGES, True)
 
