@@ -1184,7 +1184,9 @@
   // to a different "in" as soon as the indicators were bought.
   //
   // A definition carries its offset (`at`), so it claims exactly that span
-  // first. The rest search, longest first: a long fragment usually has one
+  // first. So does an indicator the wordplay tree locates (treeIndicatorAts):
+  // a word the clue uses twice has one true place, and the stored one is it.
+  // The rest search, longest first: a long fragment usually has one
   // possible position and a short one has several.
   //
   // Link words claim after everything else, because a connective is a word or
@@ -1198,6 +1200,39 @@
   // definitions are this clue's to place: a short word the two clues share
   // would otherwise be lit, and asked about, in the wrong one.
   const wordplayQuoted = (e) => { const a = annOf(e); return !!a && a.wordplayClue != null; };
+  // The located tree's own words: its indicators and its leaves, each with the
+  // code-point offset the annotation stored, in clue order. A word the clue
+  // uses twice has one true position here, where a search can only guess.
+  function treeSpans(ann) {
+    const inds = [], leaves = [];
+    const visit = (n) => {
+      if (!n || typeof n !== "object") return;
+      if (typeof n.words === "string" && typeof n.at === "number") leaves.push({ text: n.words, at: n.at });
+      (n.indicators || []).forEach((i) => { if (i && typeof i.text === "string" && typeof i.at === "number") inds.push({ text: i.text, at: i.at }); });
+      (n.parts || []).forEach(visit);
+    };
+    visit(ann.wordplay);
+    const byAt = (a, b) => a.at - b.at;
+    return { inds: inds.sort(byAt), leaves: leaves.sort(byAt) };
+  }
+  // The tree's offset for each of ann.indicators, by index, where it can be
+  // trusted: the nth item of a text takes the nth tree indicator of that text,
+  // only when both lists hold the same number of that text (an indicator stored
+  // on a definition is in the list but not the tree) and the clue really has
+  // the text there. Anything else is left out, and searched.
+  function treeIndicatorAts(e, ann) {
+    const out = [], list = ann.indicators || [];
+    if (!ann.wordplay) return out;
+    const { inds } = treeSpans(ann), text = clueText(e), seen = {};
+    list.forEach((t, k) => {
+      const mine = inds.filter((x) => x.text === t.text);
+      const n = seen[t.text] = (seen[t.text] || 0) + 1;
+      if (mine.length !== list.filter((x) => x.text === t.text).length) return;
+      const i = cpToIdx(text, mine[n - 1].at);
+      if (i >= 0 && text.slice(i, i + t.text.length) === t.text) out[k] = mine[n - 1].at;
+    });
+    return out;
+  }
   function placedFragments(e) {
     const ann = annOf(e);
     if (!ann) return [];
@@ -1205,7 +1240,8 @@
     const add = (text, kind, at, unit) => { if (text) frags.push({ text, kind, n: frags.length, at, unit }); };
     (ann.definitions || []).forEach((d, k) => add(d.text, k ? "def2" : "def", d.at));
     if (!wordplayQuoted(e)) {
-      (ann.indicators || []).forEach((t, k) => add(t.text, "ind", undefined, k));
+      const indAt = treeIndicatorAts(e, ann);
+      (ann.indicators || []).forEach((t, k) => add(t.text, "ind", indAt[k], k));
       (ann.linkWords || []).forEach((t) => add(t, "link"));
     }
     // A definition's position is stored, so it claims that span before anything
@@ -1235,9 +1271,16 @@
     const text = clueText(e), out = [];
     if (wordplayQuoted(e)) return out;
     const taken = placedFragments(e).map((f) => ({ i: f.i, len: f.text.length }));
+    const ann = annOf(e);
+    const leaves = ann && ann.wordplay ? treeSpans(ann).leaves : [];
     blockPieces(e).forEach((b, k) => {
       if (!b || !b.clueFragment) return;
-      const i = bestOccurrence(text, b.clueFragment, taken);
+      // A leaf of the tree that says these very words has the true position;
+      // the first one nothing else holds. Without one, search.
+      const free = (i) => !taken.some((m) => i < m.i + m.len && m.i < i + b.clueFragment.length);
+      const own = leaves.map((l) => l.text === b.clueFragment ? cpToIdx(text, l.at) : -1)
+        .filter((i) => i >= 0 && text.slice(i, i + b.clueFragment.length) === b.clueFragment && free(i))[0];
+      const i = own !== undefined ? own : bestOccurrence(text, b.clueFragment, taken);
       if (i < 0) return;
       taken.push({ i, len: b.clueFragment.length });
       out.push({ k, i, len: b.clueFragment.length });

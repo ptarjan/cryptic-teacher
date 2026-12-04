@@ -57,4 +57,35 @@ check(words(B, [at(B, "toto naves"), at(B, "\u2014\u2014 \u2014\u2014")]) === "t
   const swapped = { ...base, wordplaySource: "6-down", wordplayClue: "Pen in a lake" };
   check(kinds(swapped) === "def|0", "swapped entry keeps only its definition: " + kinds(swapped));
 }
+
+// azed-112 7D: the clue uses "in" twice and the SECOND is the container
+// indicator; the first is the link word. Searching would give the indicator the
+// first "in"; the tree's stored offset places it.
+{
+  const a = src.indexOf("const isLetter"), b = src.indexOf("// Which stretches of the clue are lit", a);
+  const clue = "This Eve's never in the same place in the street picked up";
+  const make = (ann) => new Function("annOf", "clueText", "cpToIdx", "blockPieces",
+    src.slice(a, b) + "\nreturn { placedFragments, placedPieces };")(
+    () => ann, () => clue, (s, n) => n, () => (ann.blocks || []));
+  const ann = {
+    definitions: [{ text: "This Eve's never", at: 0 }],
+    indicators: [{ text: "in" }],
+    linkWords: ["in"],
+    wordplay: { op: "container", indicators: [{ text: "in", at: 35 }],
+      parts: [{ words: "the same place", at: 20 }, { words: "street", at: 39 }] },
+  };
+  const f = make(ann).placedFragments({});
+  const at = (k) => f.filter((x) => x.kind === k).map((x) => x.i).join();
+  check(at("ind") === "35" && at("link") === "17", "repeated 'in': indicator at 35, link at 17: ind " + at("ind") + " link " + at("link"));
+  // Without a tree there is nothing to place by, so the search stands.
+  const f2 = make({ ...ann, wordplay: undefined }).placedFragments({});
+  check(f2.length === 2, "no tree: both fragments still placed");
+  // A count that disagrees (an indicator stored on a definition) is searched, never dropped.
+  const f3 = make({ ...ann, indicators: [{ text: "in" }, { text: "in" }] }).placedFragments({});
+  check(f3.filter((x) => x.kind === "ind").length === 2, "count mismatch keeps the search: " + f3.length);
+  // A repeated word in a piece takes the leaf the tree names, not the first copy.
+  const pieces = make({ definitions: [], indicators: [], linkWords: [], blocks: [{ clueFragment: "in", gives: "X" }],
+    wordplay: { op: "concat", parts: [{ words: "in", at: 35 }] } }).placedPieces({});
+  check(pieces.length === 1 && pieces[0].i === 35, "piece takes its leaf's position, not the first copy");
+}
 process.exit(failures ? 1 : 0);
