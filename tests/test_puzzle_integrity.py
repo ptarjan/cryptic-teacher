@@ -842,6 +842,54 @@ def block_out12():
     print("LEGACY_GONE", not pi.CACHE.exists())
     print("STALE_PRUNED", not old.exists())
 
+def block_out12b():
+    import glob, os, shutil
+    from datetime import date
+    from pathlib import Path
+    import puzzle_integrity as pi
+    import puzzle_paths
+
+    scratch = Path(os.environ["SCRATCH"])
+    root = puzzle_paths.PUZZLE_DIR.parent
+    src = sorted(glob.glob("puzzles/genius/*/genius-*.json"))[:6]
+    puzzle_paths.PUZZLE_DIR = scratch / "puzzles"
+    pi.CACHE = scratch / "integrity-rows.sqlite"
+    for f in src:
+        dest = scratch / f
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(root / f, dest)
+    added = scratch / "added.txt"
+    os.environ["CT_ROWS_ADDED_FILE"] = str(added)
+    pi.BATCH = 2
+    files = pi.listing()
+    paths = pi.published(files)
+    print("FILES", len(paths))
+    real = pi.parallel.pmap
+    calls = []
+
+    def dying(fn, items, *a, **k):
+        if fn is pi._summary:
+            calls.append(len(items))
+            if len(calls) == 2:
+                raise RuntimeError("timed out")
+        return real(fn, items, *a, **k)
+
+    pi.parallel.pmap = dying
+    try:
+        pi.audit(files, paths, date(2026, 9, 25), only={paths[0]})
+    except RuntimeError:
+        pass
+    conn = pi._open_cache()
+    # the judged file's row and the first batch of two survived the death of the second batch
+    print("STORED", conn.execute("SELECT COUNT(*) FROM rows").fetchone()[0], calls)
+    print("COUNTED", sum(int(x) for x in added.read_text().split()))
+    conn.close()
+    pi.parallel.pmap = real
+    pi.audit(files, paths, date(2026, 9, 25), only={paths[0]})
+    conn = pi._open_cache()
+    print("RESUMED", conn.execute("SELECT COUNT(*) FROM rows").fetchone()[0])
+    print("COUNTED_ALL", sum(int(x) for x in added.read_text().split()))
+
 def block_out13():
     import copy, json, glob
     import puzzle_integrity as pi
@@ -1068,6 +1116,16 @@ try:
     check(out12, "SEPARATE True", "a different source fingerprint opens its own cache file")
     check(out12, "LEGACY_GONE True", "the old shared single-file cache is removed")
     check(out12, "STALE_PRUNED True", "stale caches of other fingerprints are pruned")
+
+    # A bulk rewrite leaves thousands of rows to read: they are stored batch by batch, so a
+    # run that dies part way (the 15-minute timeout) keeps what it read, and the next resumes.
+    out12b, _ = run_block(block_out12b, merge=False)
+    died(out12b, "the batched row cache fixture")
+    check(out12b, "FILES 6", "the batch fixture holds six puzzles")
+    check(out12b, "STORED 3 [2, 2]", "the judged row and the first batch are stored when the second batch dies")
+    check(out12b, "COUNTED 3", "the rows added are counted for the workflow's cache save")
+    check(out12b, "RESUMED 6", "the next run reads only what is left")
+    check(out12b, "COUNTED_ALL 6", "every row is counted once")
 
     # No setter never holds a write (Paul's rule: never hold a puzzle for its
     # form). Genius 43 was filed unsolved with no byline; the backfill's solve

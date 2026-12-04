@@ -147,9 +147,30 @@ jobs:
       # fetches it on demand.
       - name: Puzzle integrity
         shell: bash
+        env:
+          CT_ROWS_ADDED_FILE: ${{ runner.temp }}/rows-added.txt
         run: |
           [ -s "$RUNNER_TEMP/changed.txt" ] || { echo "no puzzle changed"; exit 0; }
           xargs python3 tools/puzzle_integrity.py --quiet < "$RUNNER_TEMP/changed.txt"
+      # A bulk rewrite moves thousands of blobs the cache lacks (8,902 on 2026-12-04:
+      # a 15-minute timeout, and nothing kept for the next push). The audit stores its
+      # rows in batches, so even a run that times out has added what it read; keep
+      # them when they were many (a cache is ~74 MB of the 10 GB), and the next push
+      # restores them. Under `always()` so a failure or a timeout still saves.
+      - name: Save the integrity row cache
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          n=$( [ -f "$RUNNER_TEMP/rows-added.txt" ] && awk '{s+=$1} END{print s+0}' "$RUNNER_TEMP/rows-added.txt" || echo 0 )
+          echo "integrity rows added: $n"
+          if [ "$n" -ge 1000 ]; then echo "save_rows=true" >> "$GITHUB_OUTPUT"; fi
+        id: added
+      - name: Keep the integrity row cache
+        if: ${{ always() && steps.added.outputs.save_rows == 'true' }}
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
+          key: integrity-rows-c-${{ github.sha }}
       - name: Annotations
         run: |
           [ -s "$RUNNER_TEMP/changed.txt" ] || { echo "no puzzle changed"; exit 0; }

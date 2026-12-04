@@ -2270,6 +2270,22 @@ def _store(conn, new):
                                  ((k, cur.lastrowid) for k in keys))
 
 
+#: Cache misses read, and stored, at a time.
+BATCH = 500
+
+
+def _store_counted(conn, new):
+    """_store, and tell the workflow how many rows it added (a line in the file
+    named by CT_ROWS_ADDED_FILE) so it can keep the cache only when that was many."""
+    if not new:
+        return
+    _store(conn, new)
+    where = os.environ.get("CT_ROWS_ADDED_FILE")
+    if where:
+        with open(where, "a") as f:
+            f.write(f"{len(new)}\n")
+
+
 def _cached(conn, files):
     """{blob: (id, pid, digest, nkeys, held)} for the blobs of `files` the cache holds."""
     wanted = set(files.values())
@@ -2392,12 +2408,22 @@ def audit(files, paths, today, only=None):
     for p in paths:
         if files[p] not in cached and files[p] not in have:
             rest.setdefault(files[p], p)
-    _prefetch_blobs([b for b, n in rest.items() if not (root / n).exists()])
-    for blob, row in zip(rest, parallel.pmap(_summary, [(root / n, b) for b, n in rest.items()])):
-        have[blob] = row
     if have:
-        _store(conn, list(have.items()))
-        cached = _cached(conn, files)
+        _store_counted(conn, list(have.items()))
+    # The misses go in batches, each fetched, read and stored before the next: a bulk
+    # rewrite moves thousands of blobs (8,902 puzzles, 337 MB, in a few hours of
+    # 2026-12-04), and a run that gathered them all and stored once left nothing
+    # when its 15-minute timeout killed it, so every later push paid again.
+    todo = list(rest.items())
+    for start in range(0, len(todo), BATCH):
+        batch = todo[start:start + BATCH]
+        _prefetch_blobs([b for b, n in batch if not (root / n).exists()])
+        rows_ = parallel.pmap(_summary, [(root / n, b) for b, n in batch])
+        _store_counted(conn, [(b, row) for (b, _), row in zip(batch, rows_)])
+        if len(todo) > BATCH:
+            print(f"puzzle_integrity: read {min(start + BATCH, len(todo))}/{len(todo)} uncached puzzles",
+                  file=sys.stderr, flush=True)
+    cached = _cached(conn, files)
     by_content = defaultdict(list)
     held = []
     for path in paths:
