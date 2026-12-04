@@ -835,9 +835,85 @@
     ]
    },
    "solution": "EASYPEASY",
-   "annotationWithheld": {
-    "why": "Clue 'Start of exercise, say, repeatedly cavorting round gym' is sound and complete but has no defining word: the preamble ('The solutions to four partial clues are distinctly uncomplicated') defines it. The check refuses definedByPreamble because it does not read 'partial clues' as clues lacking a definition; wordplayOnly would be untrue. Parse that builds the answer: E (start of exercise) + anagram (cavorting) of SAY twice (repeatedly), all round PE (gym).",
-    "clue": "Start of exercise, say, repeatedly cavorting round gym"
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start of",
+         "at": 0,
+         "note": "the start of a word is its opening letter, so only that is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "exercise",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 45,
+         "note": "round means surrounding, so one piece goes on both sides of another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "cavorting",
+           "at": 35,
+           "note": "cavorting is prancing about, so the letters jump into new positions"
+          }
+         ],
+         "parts": [
+          {
+           "op": "repeat",
+           "indicators": [
+            {
+             "text": "repeatedly",
+             "at": 24,
+             "note": "repeatedly means more than once, so the same letters are used two times"
+            }
+           ],
+           "parts": [
+            {
+             "words": "say",
+             "at": 19
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "words": "gym",
+         "at": 51,
+         "gives": "PE",
+         "note": "PE is physical education, the school lesson held there"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A workout gets going with people skipping about a sports hall again and again.",
+     "walkthrough": "The clue has no definition; the preamble supplies it. 'Start of' applies to one word only. 'Repeatedly' and 'cavorting' together make ASYASY, which 'round' then splits down the middle.",
+     "definitionFit": "A childlike rhyming phrase for something that takes no effort, which is what the preamble's 'distinctly uncomplicated' describes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -1021,9 +1097,53 @@
     "enumeration": "6"
    },
    "solution": "SIMPLE",
-   "annotationWithheld": {
-    "why": "Clue 'Hollow son kicking daughter out' is sound and complete but has no defining word: the preamble ('The solutions to four partial clues are distinctly uncomplicated') defines it. The check refuses definedByPreamble because it does not read 'partial clues' as clues lacking a definition; wordplayOnly would be untrue. Parse that builds the answer: DIMPLE (hollow) with S (son) replacing D (daughter), signalled by 'kicking ... out'.",
-    "clue": "Hollow son kicking daughter out"
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "kicking",
+       "at": 11,
+       "note": "kicking something from its place means one letter ejects another and takes over its position"
+      },
+      {
+       "text": "out",
+       "at": 28,
+       "note": "out completes the ejection: the letter that was there leaves the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hollow",
+       "at": 0,
+       "gives": "DIMPLE",
+       "note": "a dimple is a small hollow, as in a cheek or chin"
+      },
+      {
+       "words": "daughter",
+       "at": 19,
+       "gives": "D",
+       "note": "D is the genealogical abbreviation for daughter"
+      },
+      {
+       "words": "son",
+       "at": 7,
+       "gives": "S",
+       "note": "S is the genealogical abbreviation for son"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insincere young man throws his sister out of the house.",
+     "walkthrough": "The clue has no definition; the preamble supplies it. 'Hollow' looks like an adjective for the son but is a noun, and 'kicking ... out' lets S take the place of D.",
+     "definitionFit": "Something with no difficult parts is easy to understand or do, which is what the preamble's 'distinctly uncomplicated' describes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hollow"
+    }
    }
   },
   {
