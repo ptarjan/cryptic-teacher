@@ -711,34 +711,47 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "possibly",
        "at": 9,
-       "note": "possibly signals the letters may be rearranged, here with a short word's letters set aside from the pool"
+       "note": "possibly means it could turn out another way, so the letters may take a different order"
       }
      ],
      "parts": [
       {
-       "words": "Asiatics",
-       "at": 0
-      },
-      {
-       "words": "it",
-       "at": 23
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lack",
+         "at": 18,
+         "note": "to lack something is to be without it, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Asiatics",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "it",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Perhaps Asian people do not have the herbal laxative, so it comes from senna.",
-     "walkthrough": "'lack' says that the letters of IT are taken out of ASIATICS; the remaining A, S, A, C, S, I are rearranged by 'possibly'.",
-     "definitionFit": "Senna, the laxative pod, comes from plants of the cassia family, and the pods are sold under that name."
+     "surface": "People in Asia may be short of something, so they take a laxative.",
+     "walkthrough": "'lack' takes I and T out of ASIATICS, and 'possibly' rearranges the six letters left.",
+     "definitionFit": "It is the plant genus whose dried pods and leaves supply the laxative."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false,
-     "misdirectedWord": "Asiatics"
+     "aptDefinition": false
     }
    }
   },
