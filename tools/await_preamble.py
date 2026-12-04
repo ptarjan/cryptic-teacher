@@ -35,7 +35,8 @@ import puzzle_schema
 import validate_annotations
 from fetch_puzzle import read_puzzle_file, write_puzzle_file
 
-STAND_IN = "The paper's preamble, which we do not hold."
+# Says what licenses leaving an answer to it (style_profile.preamble_lacks_definitions).
+STAND_IN = "The paper's preamble, which we do not hold: some clues lack a definition."
 
 # A clue left blank ("29A: no annotation. ..."), the shape puzzle_worker.sh's
 # worker_only_blanks matches.
