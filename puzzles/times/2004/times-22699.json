@@ -946,36 +946,47 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "Violent",
        "at": 0,
-       "note": "violent treatment throws the letters about, so they are rearranged"
+       "note": "violent action throws things about, so the letters are thrown into a new order"
       }
      ],
      "parts": [
       {
-       "words": "man agreed",
-       "at": 8,
-       "note": "taken as written"
-      },
-      {
-       "words": "a",
-       "at": 31,
-       "note": "taken as written"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to bump off",
+         "at": 19,
+         "note": "to bump off is to get rid of, so something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "man agreed",
+         "at": 8,
+         "note": "taken as written"
+        },
+        {
+         "words": "a",
+         "at": 31
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A thug consents to murder a policeman.",
-     "walkthrough": "'to bump off' removes A from the letters of MAN AGREED; the remaining eight, rearranged after 'Violent', give the answer.",
-     "definitionFit": "In France a gendarme is a member of the armed police, so a police officer."
+     "surface": "A thug consented to murder a member of the police.",
+     "walkthrough": "'to bump off' takes one A out of the letters, and 'Violent' rearranges the rest.",
+     "definitionFit": "It is the name for a member of the French force that keeps law and order."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "bump"
+     "misdirectedWord": "Violent"
     }
    }
   },
