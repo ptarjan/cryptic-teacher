@@ -7,6 +7,7 @@ import sys
 
 import definitions
 import hidden_messages
+import puzzle_schema
 import validate_shape_warn
 from validate_shape_ops import check_device_ops, letter_step_allowed, letter_step_ops, stamp_device_ops
 
@@ -110,6 +111,19 @@ got = tree_of({"wordplay": HA}, ARAU)
 same("both ops stamped", (got.get("device"), got["parts"][0].get("device")), (True, True))
 same("not stamped under a plain preamble", stamp_device_ops({"wordplay": HA}, PLAIN) is not None
      and "device" in stamp_device_ops({"wordplay": HA}, PLAIN)["wordplay"], False)
+
+# times-1945: "Each clue contains a hidden word a synonym of which is the required solution": the hidden word,
+# then its synonym swapped in, both signed by the preamble and no other.
+SYN = [{"grants": ["noDefinition", "hidden", "substitution"]}]
+SUBHID = {"op": "substitution", "parts": [{"op": "hidden", "parts": [{"words": "all own", "at": 8, "gives": "ALLOW"}]},
+                                          {"gives": "ALLOW"}, {"gives": "PERMIT"}]}
+got = tree_of({"wordplay": SUBHID}, SYN)
+same("synonym-of-a-hidden-word: both ops stamped", (got.get("device"), got["parts"][0].get("device")), (True, True))
+same("synonym-of-a-hidden-word: signed", check_device_ops({"wordplay": got}, SYN), [])
+same("synonym-of-a-hidden-word: a hidden-only grant leaves the swap unsigned",
+     "device" in tree_of({"wordplay": SUBHID}, [{"grants": ["hidden"]}]), False)
+same("synonym-of-a-hidden-word: the schema names substitution",
+     [m for m in puzzle_schema.validate({"preambleGrants": [{"grants": ["substitution"], "words": "x" * 9}]}) if "preambleGrants" in m], [])
 
 # The extra word a "clue" hiddenLetter reads is no link word.
 CLUE = "Argument with concert country club"

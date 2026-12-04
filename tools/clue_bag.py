@@ -116,7 +116,7 @@ def ledger_skipped():
 
 
 def pickable_ids(rows=None):
-    """shape_queue.puzzle_ids() less the puzzles the index marks awaitsPreamble and those the
+    """shape_queue.puzzle_ids() less the puzzles the index marks awaitsPreamble or numeric and those the
     annotate ledger holds out: the shape-rule pickers' list, as the annotate picker
     (prereset_plan.backlog) leaves those out."""
     import shape_queue
@@ -125,7 +125,8 @@ def pickable_ids(rows=None):
         rows = {r["id"]: r for r in prereset_plan.index_rows()}
     held = ledger_skipped()
     return {pid for pid in shape_queue.puzzle_ids()
-            if pid not in held and not (rows.get(pid) or {}).get("awaitsPreamble")}
+            if pid not in held and not (rows.get(pid) or {}).get("awaitsPreamble")
+            and not (rows.get(pid) or {}).get("numeric")}
 
 
 def row_is_tail(row, redo=True):
@@ -140,7 +141,7 @@ def row_is_tail(row, redo=True):
         return False
     if not 1 <= row.get("unannotated", 0) + (redo_due(row.get("id")) if redo else 0) <= MAX_DUE:
         return False
-    return not (row.get("clues") or row.get("awaitsPreamble")) and bool(row.get("hasSolutions"))
+    return not (row.get("clues") or row.get("awaitsPreamble") or row.get("numeric")) and bool(row.get("hasSolutions"))
 
 
 def tail_due(pid, row, runs, resume_dir):

@@ -28,6 +28,7 @@ fixtures = {
     "done-1": puzzle("done-1", hinted=True),
     "unsolved-1": puzzle("unsolved-1", solved=False),
     "preamble-1": puzzle("preamble-1", awaitsPreamble=True),
+    "numeric-1": puzzle("numeric-1", numeric=True),
     "failed-1": puzzle("failed-1"),
     "backfill-1": puzzle("backfill-1", date="2020-01-01"),
 }

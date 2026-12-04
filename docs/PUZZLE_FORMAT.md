@@ -51,7 +51,7 @@ A themed puzzle whose setter's preamble explains digits or numerals in the grid 
 preamble, kept verbatim, and a solution with a digit; a preamble alone never waives the letters-only rule,
 so an OCR l/1 slip is still refused (`fetch_puzzle.digits_waived`, `puzzle_integrity.check_digits`). A
 numerical (`numeric: true`, every answer a number) is a different thing: it is never queued for hints
-(`prereset_plan.backlog` drops the index row's `numeric`), as wordplay reads answers as A-Z only.
+(`prereset_plan.backlog`, `clue_bag.pickable_ids`, `annotate_check.shape_due` and `hintless_overdue` all drop it), as wordplay reads answers as A-Z only.
 
 An entry has no stored id. Its id is `"<number>-<direction>"` ("16-across"),
 derived where it is needed (`groups.entry_id`, `entryId` in `app.js`); `group`
@@ -429,7 +429,7 @@ tree.
 - `preambleGrants` (puzzle level) is what the preamble lets clues leave out, one item per statement:
   `grants` (`noDefinition`, `letterStep`, `buildsEntry`, `partnerClue` (the clue's text also holds the clue run
   together with it, filed by the entry whose `wordplaySource` is this one: those words, and the stretch between them and
-  this clue's last filed word, are no link words; `read_preamble.py --again` adds it), or the name of an op that needs no indicator),
+  this clue's last filed word, are no link words; `read_preamble.py --again` adds it), or the name of an op that needs no indicator: `anagram`, `hidden`, `reversal`, `first`, `last`, `homophone`, `deletion`, `container`, `substitution`; a preamble whose hidden word is swapped for its synonym signs `hidden` and `substitution`, times-1945),
   `words` (the preamble's phrase that says so, verbatim), and the clues it covers: `clues` (entry ids,
   `across`, `down`; absent, any clue) and `count` (the most it can cover, when the preamble gives a number and
   not which). `letters` on a `letterStep` says which letters, when not one. `[]`: read, grants nothing; absent:

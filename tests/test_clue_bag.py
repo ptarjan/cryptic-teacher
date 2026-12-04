@@ -158,6 +158,7 @@ ents = [{"number": n, "direction": "across", "solution": "ABC", "length": 3,
          "clue": {"text": txt}, "annotation": {"x": 1}} for n, txt in ((15, ""), (21, ""), (1, "A clue here (3)"))]
 sp = {"id": "zz-1", "entries": ents}
 shape_queue.flagged = lambda puzzle: {"15-across": "delSingle", "21-across": "delSingle", "1-across": "delSingle"}
+check("shape_due is empty for a numerical puzzle", annotate_check.shape_due(dict(sp, numeric=True)) == [])
 check("shape_due leaves out the clues published with no text", annotate_check.shape_due(sp) == ["1-across"])
 check("shape_due is empty for a puzzle awaiting its preamble",
       annotate_check.shape_due(dict(sp, awaitsPreamble=True)) == [])
@@ -172,6 +173,7 @@ check("shape_clues is None for a file that will not read", clue_bag.shape_clues(
 shape_queue.puzzle_ids = lambda: {"a", "b", "c"}
 check("pickable_ids drops the index rows that await their preamble",
       clue_bag.pickable_ids({"a": {"awaitsPreamble": True}, "b": {}}) == {"b", "c"})
+check("pickable_ids drops the numerical rows", clue_bag.pickable_ids({"a": {"numeric": True}, "b": {}}) == {"b", "c"})
 
 print("the bag is committed per puzzle: the worker's side is in tests/test_puzzle_worker.sh")
 print("clue_bag: all checks passed" if not fails else f"clue_bag: {fails} FAILED")
