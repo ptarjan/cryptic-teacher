@@ -2376,6 +2376,7 @@ class BandYield:
             # New whole puzzles alone: 12-04, updates to held files and files still missing answers counted as much as a
             # new puzzle, so rereads that only mend text (40 of 98 writes an hour were new) kept half the slots.
             CLASS_YIELD.note(unit, got.get("new", 0) or 0, secs)
+            CLASS_YIELD.note_scan(unit, got.get("puzzles", 0) or 0, secs)
         return wrote
 
     def dropped(self, pid):
@@ -2468,6 +2469,61 @@ def fix_quota(fix_rate, new_rate, ceiling):
     return min(ceiling - 1, max(1, int(round(ceiling * share))))
 
 
+#: Scans a paper-decade's measure is smoothed with, at the pooled rate of all decades (scan_pair_rate).
+SCAN_PRIOR = 2
+
+
+def scan_band_key(unit):
+    """"scan:PAPER:DECADE" of a never-scanned scan unit (the row's reason of class "scan"), else None."""
+    if unit.get("kind") != "scan" or unit.get("reason") != "never scanned":
+        return None
+    band = band_of(unit)
+    return f"scan:{band[0]}:{band[1][:3]}" if band else None
+
+
+def reread_rate(rows, now, hours=CLASS_HOURS):
+    """New whole puzzles per unit-hour of the reads of pages already read ("fix" rereads and the other rereads such
+    as "annotation asked": every read whose reason is not NEW_WORK), with the prior of class_rate."""
+    wrote, hrs = CLASS_PRIOR_RATE, 1.0
+    for when, c, reason, w, secs in rows:
+        if c in ("fix", "new") and reason not in NEW_WORK and now - when <= hours * 3600:
+            wrote += w
+            hrs += secs / 3600.0
+    return wrote / hrs
+
+
+def scan_pair_rate(rows, now, key=None, hours=CLASS_HOURS):
+    """(rate, read_fraction) of a never-scanned page: new whole puzzles per unit-hour of its scan plus its read, and
+    the share of those hours its read takes; None with no scan or no never-read read measured. A scan finds a puzzle
+    with chance p (rows of class "scan": found 0/1), and the read of such a page writes w new files in h hours (rows
+    of class "new" with a NEW_WORK reason), so a scan of s hours is worth p*w files for s + p*h hours; a scan that
+    finds nothing has no read to pay for. `key` (scan_band_key) takes p and s of that paper-decade, smoothed with
+    SCAN_PRIOR scans at the pooled values: a decade whose scans find nothing falls toward 0 by this same measure,
+    and goes back to the pooled value as its rows leave the window."""
+    n0 = f0 = h0 = 0
+    n = f = hb = 0
+    for when, c, reason, w, secs in rows:
+        if c == "scan" and now - when <= hours * 3600:
+            n0, f0, h0 = n0 + 1, f0 + w, h0 + secs / 3600.0
+            if reason == key:
+                n, f, hb = n + 1, f + w, hb + secs / 3600.0
+    reads = [(w, secs / 3600.0) for when, c, reason, w, secs in rows
+             if c == "new" and reason in NEW_WORK and now - when <= hours * 3600]
+    if not n0 or not reads:
+        return None
+    wr = sum(w for w, _ in reads) / len(reads)
+    hr = sum(h for _, h in reads) / len(reads)
+    p0, s0 = f0 / n0, h0 / n0
+    if key is None:
+        p, s = p0, s0
+    else:
+        p, s = (f + p0 * SCAN_PRIOR) / (n + SCAN_PRIOR), (hb + s0 * SCAN_PRIOR) / (n + SCAN_PRIOR)
+    hrs = s + p * hr
+    if hrs <= 0:
+        return None
+    return p * wr / hrs, p * hr / hrs
+
+
 def fix_capped(unit, fix_live, quota, reads_wait, first_reads_done, exploring=0):
     """Whether fix reread `unit` waits for the share: never-read reads wait (`reads_wait`), fix rereads
     already hold `quota` slots, and either its reason has had its FIRST_READS (`first_reads_done`) or another
@@ -2513,6 +2569,42 @@ class ClassYield:
                     os.replace(tmp, path)
                 except OSError:
                     pass
+
+    def note_scan(self, unit, found, secs):
+        """A finished never-scanned scan: a row of class "scan" for its paper-decade (scan_band_key), `found` 1 when it
+        found a puzzle. Same file and window as the reads' rows; no other rate reads class "scan"."""
+        key = scan_band_key(unit)
+        if key is None:
+            return
+        with self.lock:
+            self.load()
+            now = self.clock()
+            self.rows.append([now, "scan", key, 1 if found else 0, secs])
+            self.rows = [r for r in self.rows if now - r[0] <= CLASS_HOURS * 3600]
+            self.save()
+
+    def save(self):
+        if self.path is not None:
+            try:
+                path = Path(self.path())
+                path.parent.mkdir(parents=True, exist_ok=True)
+                tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
+                tmp.write_text(json.dumps(self.rows))
+                os.replace(tmp, path)
+            except OSError:
+                pass
+
+    def scan_value(self, key=None):
+        """(new files per unit-hour of a never-scanned page's scan plus its read, share of that time the read takes)
+        for paper-decade `key` (None: all), or None before any scan is measured (scan_pair_rate)."""
+        with self.lock:
+            self.load()
+            return scan_pair_rate(self.rows, self.clock(), key)
+
+    def reread_rate(self):
+        with self.lock:
+            self.load()
+            return reread_rate(self.rows, self.clock())
 
     def rates(self):
         with self.lock:
@@ -3641,10 +3733,21 @@ def overruns_save(store, path=None):
         pass
 
 
-def scan_share(ceiling, reads_due):
-    """The most scans at once while reads are due: a third of the unit ceiling, at least 1.
-    None when no read waits (scans keep their whole pool)."""
-    return max(1, ceiling // 3) if reads_due else None
+def scan_share(ceiling, reads_due, pair=None, reread=None, redo_reads=0):
+    """The most scans at once while reads are due; None when no read waits (scans keep their whole pool).
+    Unmeasured (`pair` None: scan_pair_rate of all decades, `reread`: reread_rate): a third of the unit ceiling, at least 1.
+    Measured: the ceiling in proportion to a never-scanned page's new files per unit-hour (scan plus read) and the
+    waiting rereads', at least 1 and at most what leaves the reads their measured share of the time (the pair's
+    read_fraction, at least 1 slot) and the `redo_reads` hint-redo reads ready (they go first and must not wait for
+    a scan to end). 12-04 20:03-21:05 UTC: scans held to a third while never-read reads ran out (3.0 against 0.8)."""
+    if not reads_due:
+        return None
+    if pair is None or reread is None:
+        return max(1, ceiling // 3)
+    rate, read_fraction = pair
+    keep = max(1, math.ceil(ceiling * read_fraction - 1e-9)) + max(0, redo_reads)
+    share = ceiling * rate / (rate + reread) if rate + reread > 0 else ceiling / 3
+    return max(1, min(round(share), ceiling - keep))
 
 
 def times_scans_pending(scan_lists, tried, busy, scanned):
@@ -3682,7 +3785,7 @@ def times_startable(times_reasons, taken, reason_live, cap):
 
 
 #: Gates that only order who gets a slot while it is contended, in the order they give way (idle_relax_level).
-RELAX_FIRST = ("non-Times cap", "reason cap")
+RELAX_FIRST = ("non-Times cap", "reason cap", "scan yield")
 RELAX_LAST = "fix share"
 
 
@@ -5180,6 +5283,7 @@ class _SlotBalancer:
         self.desk_held = False
         self.vlm_now = []  # whether the VLM answers, asked once a pass and only when a read needs it
         self.full_held = set()  # reads this pass held for a full spool (full_wait)
+        self.scan_rates, self.reread_now = {}, CLASS_PRIOR_RATE  # set_caps, once a pass
 
 
     def cap_listener(self):
@@ -5224,7 +5328,9 @@ class _SlotBalancer:
                        and not self.waits(u)) if named_now else 0
         reads_due = not self.vlm_full and not self.yielding and (
             tf_ready > 0 or (not tf_pending and any(k not in self.tried and not self.waits(u) for u, k in self.read_cands)))
-        share = scan_share(mem_gate.unit_ceiling(), reads_due)
+        redo_reads = sum(1 for u, k in self.read_cands if (u["paper"], u["rel"]) in _REDO and k not in self.tried
+                         and k not in self.busy and not self.waits(u)) if reads_due and _REDO else 0
+        share = scan_share(mem_gate.unit_ceiling(), reads_due, CLASS_YIELD.scan_value(), CLASS_YIELD.reread_rate(), redo_reads)
         if self.free.get("scan", 0) > 0 and share is not None:
             live = sum(1 for _, (v, _) in self.units_running() if v["kind"] == "scan")
             if live + self.free["scan"] > share:
@@ -5299,6 +5405,8 @@ class _SlotBalancer:
         self.fix_exploring = sum(1 for _, (v, _at) in self.units_running()
                                  if reads_class(v) == "fix" and not CLASS_YIELD.first_reads_done(v))
         self.fix_quota = fix_quota(*CLASS_YIELD.rates(), mem_gate.unit_ceiling())
+        self.scan_rates = {}  # paper-decade -> its scan_value, read once a pass (scan_better)
+        self.reread_now = CLASS_YIELD.reread_rate()
         self.reads_wait = None
         self.fix_capped_n = 0
         self.reason_capped = []
@@ -5310,10 +5418,28 @@ class _SlotBalancer:
         startable = startable_fills(fills, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES)
         self.reserve = min(startable, max(1, mem_gate.unit_ceiling() // 3)) if startable else 0
 
+    def scan_better(self, v):
+        """Whether never-scanned scan `v` measures at least what the waiting rereads do (scan_pair_rate of its
+        paper-decade against reread_rate); None when it is no such scan or nothing is measured yet."""
+        key = scan_band_key(v)
+        if key is None:
+            return None
+        if key not in self.scan_rates:
+            self.scan_rates[key] = CLASS_YIELD.scan_value(key)
+        got = self.scan_rates[key]
+        return None if got is None else got[0] >= self.reread_now
+
     def non_times_gate(self, v):
-        """Whether the non-Times cap refuses unit `v` now (the walk's gate); it gives way once a walk left slots empty."""
+        """Whether the non-Times cap refuses unit `v` now (the walk's gate); it gives way once a walk left slots empty.
+        A never-scanned scan that measures at least the waiting rereads passes it, as a never-read read does."""
         return (self.idle_relax < 1 and non_times_held(v, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES)
-                and not (first_read_work(v) and self.fix_live >= self.fix_quota))
+                and not (first_read_work(v) and self.fix_live >= self.fix_quota) and not self.scan_better(v))
+
+    def scan_unyielding(self, v):
+        """Whether the scan-yield gate refuses never-scanned scan `v`: its paper-decade's scans measure below the
+        waiting rereads and another scan runs already (one keeps measuring it). Not the Times papers' scans."""
+        return (self.idle_relax < 1 and self.scan_better(v) is False and not newest_first(v)
+                and any(w["kind"] == "scan" for _, (w, _) in self.units_running()))
 
     def fix_held(self, v):
         """Whether the fix share refuses unit `v` now (the walk's fix-share gate)."""
@@ -5713,6 +5839,11 @@ class _RankPicker:
                 # slots past that share are the never-read reads', whichever paper.
                 self.non_times_capped = True
                 self.gate_hits["non-Times cap"] = self.gate_hits.get("non-Times cap", 0) + 1
+                continue
+            if self.scan_unyielding(u) and ukey not in self.fill_keys and ukey not in self.firsts:
+                # Its paper-decade's scans bring fewer new files per unit-hour than the rereads waiting (12-04:
+                # long FT scans found no puzzle while reads waited); one scan keeps measuring it.
+                self.gate_hits["scan yield"] = self.gate_hits.get("scan yield", 0) + 1
                 continue
             # (Fill picks too: a GPU-fill fix reread starts only inside the share, or as the one exploring read.)
             if self.fix_held(u):

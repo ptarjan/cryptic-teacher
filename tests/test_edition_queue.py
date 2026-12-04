@@ -4434,6 +4434,35 @@ check("scan share: ceiling 10 with reads due holds scans to 3", 3, eq.scan_share
 check("scan share: a tiny ceiling still leaves one scan", 1, eq.scan_share(2, True))
 check("scan share: no read due leaves the scan pool whole", None, eq.scan_share(10, False))
 
+# Measured scan share: rows [when, class, reason, wrote, secs]; scan rows carry their paper-decade as reason.
+_sy_now = 1_000_000.0
+_sy_rows = [[_sy_now - 60, "scan", "scan:telegraph:195", 1, 510] for _ in range(22)]
+_sy_rows += [[_sy_now - 60, "scan", "scan:financial_times:200", 0, 900] for _ in range(10)]
+_sy_rows += [[_sy_now - 60, "new", "never read", 1 if i < 18 else 0, 144] for i in range(33)]
+_sy_rows += [[_sy_now - 60, "new", "annotation asked", 1 if i < 1 else 0, 121] for i in range(111)]
+_sy_rows += [[_sy_now - 60, "fix", "unfiled", 1 if i < 3 else 0, 310] for i in range(15)]
+_sy_pair = eq.scan_pair_rate(_sy_rows, _sy_now)
+_sy_reread = eq.reread_rate(_sy_rows, _sy_now)
+check("scan yield: no scan rows measured gives no pair rate", None, eq.scan_pair_rate([r for r in _sy_rows if r[1] != "scan"], _sy_now))
+check("scan yield: a decade whose scans find nothing measures below the rereads",
+      True, eq.scan_pair_rate(_sy_rows, _sy_now, "scan:financial_times:200")[0] < _sy_reread)
+check("scan yield: a decade whose scans find puzzles measures above the rereads",
+      True, eq.scan_pair_rate(_sy_rows, _sy_now, "scan:telegraph:195")[0] > _sy_reread)
+check("scan yield: rows leaving the window leave no measure", None, eq.scan_pair_rate(_sy_rows, _sy_now + 13 * 3600))
+check("scan yield: the rereads rate leaves the never-read reads out", True, _sy_reread < 1.0)
+check("scan share: measured, ceiling 11 gives scans most slots but leaves reads their time", True,
+      5 < eq.scan_share(11, True, _sy_pair, _sy_reread) <= 11 - 2)
+check("scan share: measured, hint-redo reads ready take their slots out of it", True,
+      eq.scan_share(11, True, _sy_pair, _sy_reread, 3) == eq.scan_share(11, True, _sy_pair, _sy_reread) - 3)
+check("scan share: scans worth less than the rereads get one slot at least", 1, eq.scan_share(11, True, (0.01, 0.2), 2.0))
+check("scan share: measured but no read due leaves the pool whole", None, eq.scan_share(11, False, _sy_pair, _sy_reread))
+_sy_unit = {"kind": "scan", "paper": "telegraph", "rel": "GaleTelegraph1957UKEnglish/1957-03-02", "reason": "never scanned"}
+check("scan yield: key of a never-scanned scan is its paper-decade", "scan:telegraph:195", eq.scan_band_key(_sy_unit))
+check("scan yield: no key for another scan reason", None, eq.scan_band_key({**_sy_unit, "reason": "scan stale"}))
+_sy_cy = eq.ClassYield(clock=lambda: _sy_now)
+_sy_cy.note_scan(_sy_unit, 2, 500)
+check("scan yield: note_scan keeps one 0/1 row of class scan", [[_sy_now, "scan", "scan:telegraph:195", 1, 500]], _sy_cy.rows)
+
 # Answers-linked rereads of one item go in one process (ANSWERS_BATCH), each edition keeping its own line.
 def _al_unit(rel, reason="inputs changed", rank=3, detail="answers linked x1"):
     return {"kind": "read", "paper": "gale", "rel": rel, "rank": rank, "reason": reason, "detail": detail, "needs": []}
