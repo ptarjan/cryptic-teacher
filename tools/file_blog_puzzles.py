@@ -549,7 +549,10 @@ def hold_clues(rec, series, date, setter, tool, n):
         cells = clue_text.count_total(e.get("enumeration") or "")
         if cells and e["number"] not in leaders:
             light["length"] = cells     # a group's leader counts the whole group
-        if e.get("answer"):
+        # An answer that does not spell the count is a blogger's typo (STAVE
+        # for STARVE (6)) or a scrape that cut it off or ran on; kept, it is
+        # a wrong answer the cross-check would trust, so it is left out.
+        if e.get("answer") and (not cells or len(re.sub(r"[^A-Za-z]", "", e["answer"])) == cells):
             light["blogAnswer"] = e["answer"]
         clues[e["direction"]].append(light)
     record = {"id": series_meta.puzzle_id(series, rec["number"]), "number": rec["number"],
