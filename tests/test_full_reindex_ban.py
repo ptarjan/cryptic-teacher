@@ -56,7 +56,7 @@ try:
     # 1. the command line
     ran = []
     real_reindex = F.reindex
-    F.reindex = lambda: ran.append(1) or {"puzzles": [], "latest": None}
+    F.reindex = lambda unless_cold=False: ran.append(1) or {"puzzles": [], "latest": None}
     check("plain --reindex is refused (exit 2)", 2, F.main(["--reindex"]))
     check("and rebuilt nothing", [], ran)
     os.environ["CT_REINDEX_IDS"] = "x"

@@ -291,8 +291,11 @@ def do_puzzle(pid):
             for u in set(f[2]["used"]):
                 rep_used[u] += 1
             examples.append(f[2])
-        if remaining:
-            left.append({"id": s["id"], "reason": "; ".join(f"{d}: {w}" for d, w in remaining.items())})
+        import shape_queue
+        # A mechanical class (metaCoincidence) is repaired in code: it never makes a row for the model.
+        reason = shape_queue.model_reason("; ".join(f"{d}: {w}" for d, w in remaining.items()))
+        if reason:
+            left.append({"id": s["id"], "reason": reason})
         else:
             stat["clues_clean"] += 1
             if f:
