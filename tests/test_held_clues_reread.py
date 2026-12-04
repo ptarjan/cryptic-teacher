@@ -142,5 +142,26 @@ check("joined clues and a cut end are the reread's", mended == {f"{n}-across" fo
 held = clued([GLUED[0][1], GLUED[1][1], GLUED[2][1], GLUED[3][0]] + OTHERS)
 check("a lone cut end is not", not fa.glue_mended(held, now), fa.glue_mended(held, now))
 
+# JOINED_HELD (times-2185 9a, times-796 1d, times-1569 25d): in a file read where print columns' rows were joined, a held clue
+# takes the reread's only when it holds a run of words the reread lacks that another reread clue's letters hold (a cut word's
+# half included), or itself fails what a new clue must pass. A held clue the reread merely reads differently stays.
+JOINED_OLD = ["What one does in this establish to make Aunty ment",
+              "The schoolboy thought it meant company without.",
+              "The accent sticks to",
+              "Dismiss in this establishment"]
+JOINED_NEW = ["What one does to make Aunty jaunty",
+              "The thought it meant company without.",
+              "U words required, one",
+              "Dismiss in this establishment"]
+fa.JOINED_HELD.set(True)
+try:
+    got = fa.glue_mended(clued(JOINED_OLD), clued(JOINED_NEW))
+finally:
+    fa.JOINED_HELD.set(False)
+check("a joined file's held clue with a neighbour's cut words takes the reread's", "1-across" in got, got)
+check("a held clue the reread merely drops a word of stays", "2-across" not in got, got)
+check("a held clue the reread replaces with another line stays", "3-across" not in got, got)
+check("outside a joined file the three-clue rule stands", not fa.glue_mended(clued(JOINED_OLD), clued(JOINED_NEW)))
+
 print("FAIL" if fails else "all ok")
 sys.exit(1 if fails else 0)

@@ -21056,8 +21056,10 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         if split is not None and not over and not isinstance(split, tuple):
             if kind == "halves" and block_read:
                 split = ink_quarters(img, gbox)
+                verdict["joinedRows"] = True  # four print columns read as four (JOINED_HELD)
             elif kind in ("quarters", "block") and quartered:
                 split = under_quarters(every, gbox)
+                verdict["joinedRows"] = True
             elif kind == "under":
                 split = alt_x
             elif alts is not None:
@@ -37665,28 +37667,62 @@ def end_completed(was, now, printed=()):
 JOINED_HELD = contextvars.ContextVar("JOINED_HELD", default=False)
 
 
+#: A clue ending on one of these words is cut short (796 8d "Finished about": its "13" lost): a word that needs another after it.
+DANGLING_END = re.compile(r"\b(?:a|an|the|of|to|in|on|at|by|for|from|with|and|or|but|as|is|are|that|which|who|when|if|than|into|"
+                          r"about|over|under|up|out|off|down|across|between|against|after|before|through|upon|see|one)$", re.I)
+
+
 def reread_clean(text, enum, cells, others, printed=()):
     """Whether the reread clue `text` passes what the write gate asks of a new clue: ocr_clues.unfit (bleeding, a count that
     fills `cells`, words no lexicon knows, a stray letter), punctuation.faults, not one of `others`' ({light: text}) mixed
     clues (interleaved_clues), its brackets and double quotes paired, and not ending on a dash, comma or open bracket."""
     if not (text or "").strip() or unfit_held(text, enum, cells, printed) or punctuation.faults(text) \
-            or interleaved_clues({**others, "": text}).get("") or _REFERS.search(text.rstrip(" .?!")) \
+            or interleaved_clues({**others, "": text}).get("") or DANGLING_END.search(text.rstrip(" .?!")) \
             or any(" ".join(t.lower().split()) == " ".join(text.lower().split()) for t in others.values()):
         return False
     return text.count("(") == text.count(")") and len(re.findall(r"[\"\u201c\u201d]", text)) % 2 == 0 \
         and not re.search(r"[-\u2010-\u2014,;:(\[]\s*$", text)
 
 
+def glued_run(was, now, others):
+    """Whether the held clue `was` holds a run of words the reread `now` lacks (a deletion in the word diff, or a replace
+    whose held side is longer) whose letters, spaces removed, are part of another clue's letters in `others` ({light: text}):
+    the words of a neighbouring column's line, a cut word's half ("in this establish" in "in this establishment") included."""
+    import difflib
+    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")]
+    letters = lambda ws: "".join(re.sub(r"[\W_]+", "", w) for w in ws)
+    pool = [letters(toks(t)) for t in others.values()]
+    old, new = toks(was), toks(now)
+    for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
+        if op == "delete" or op == "replace" and i1 - i0 > j1 - j0:
+            run = letters(old[i0:i1])
+            # Function words alone ("in", "the", "of") sit in every clue's letters: the run holds a word that is not one.
+            if run and any(not (DANGLING_END.match(w) or _REFERS.search(w)) for w in old[i0:i1]) and any(run in p for p in pool):
+                return True
+    return False
+
+
+def content_words(text):
+    """The dictionary words of `text` that are no function word (DANGLING_END's, _REFERS'), lower-cased."""
+    return {m.group().lower() for m in CLUE_TOKEN.finditer(text or "")
+            if ocr_clues.is_word(m.group().lower()) and not DANGLING_END.match(m.group().lower()) and not _REFERS.search(m.group())}
+
+
 def joined_replaced(old, now):
     """[lights] of the held file `old` whose clue the reread's `now` ({light: clue}) replaces because the held text came from
-    a read that joined print columns' rows (JOINED_HELD): every held clue takes the reread's when that passes reread_clean.
-    Not a clue with an annotation (written against the held words), nor one a source_clue_wrong / setter_error row names
-    (a correction made against them); a clue whose reread fails keeps its held text."""
+    a read that joined print columns' rows (JOINED_HELD): the reread clue passes reread_clean, shares a content word with the
+    held one, and either the held clue holds a run of words the reread lacks that another reread clue's letters hold
+    (glued_run), or the held clue itself fails reread_clean (an unknown word "ous", a cut end, an unpaired quote) where the
+    reread does not. Otherwise the held text stays. Not a clue with an annotation (written against the held words), nor one a
+    source_clue_wrong / setter_error row names (a correction made against them). A reread clue equal to another light's goes to
+    the light whose held text it shares most words with; the other stays held."""
     from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
     rows = set(SOURCE_CLUE_WRONG) | set(load_source_table("setter_error"))
     entries = {entry_id(e): e for e in old.get("entries") or ()}
     texts = {k: c["text"] for k, c in now.items()}
-    out = set()
+    key = lambda t: " ".join((t or "").lower().split())
+    words = lambda t: {m.group().lower() for m in CLUE_TOKEN.finditer(t or "")}
+    out = {}
     for lid, e in entries.items():
         was, c = (e.get("clue") or {}).get("text") or "", now.get(lid)
         if c is None or c["text"] == was or e.get("annotation") or (old.get("id"), lid) in rows:
@@ -37694,9 +37730,20 @@ def joined_replaced(old, now):
         if (e.get("clue") or {}).get("enumeration") and not c.get("enumeration"):
             continue  # a reread that reads no count where the held clue has one is cut short
         cells = sum((entries.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in entries) or e.get("length")
-        if reread_clean(c["text"], c.get("enumeration"), cells, {k: t for k, t in texts.items() if k != lid}, c.get("asPrinted") or ()):
-            out.add(lid)
-    return out
+        others = {k: t for k, t in texts.items() if k != lid}
+        twin = {k: t for k, t in others.items() if key(t) == key(c["text"])}
+        if twin:
+            mine = len(words(was) & words(c["text"]))
+            if any(len(words((entries.get(k, {}).get("clue") or {}).get("text")) & words(c["text"])) >= mine for k in twin):
+                continue
+            others = {k: t for k, t in others.items() if k not in twin}
+        if not reread_clean(c["text"], c.get("enumeration"), cells, others, c.get("asPrinted") or ()) \
+                or not content_words(was) & content_words(c["text"]):
+            continue
+        if glued_run(was, c["text"], others) or not reread_clean(was, (e.get("clue") or {}).get("enumeration"), cells,
+                                                                 {k: (entries[k].get("clue") or {}).get("text") for k in entries if k != lid}):
+            out[lid] = c
+    return set(out)
 
 
 def glue_mended(old, puzzle):
