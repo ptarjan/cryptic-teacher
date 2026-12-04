@@ -39,6 +39,9 @@ all-capital words ending the text ("... lawyer JOTTER PAD": a box heading) is cu
 A count that does not fill the light with text after it, a bracketed note after the count, a count before it: refused,
 listed. An `annotationWithheld` written against the old text goes, and the clue is queued with the annotated ones.
 
+HALF-WORD (a scanned puzzle only, `whole_words`): the half of a word a printed line ended on, kept before the whole
+word ("is art- artificially produced"), is dropped; what an annotation quotes moves with it, so nothing is queued.
+
 COINCIDENTAL matches (Coincidental, not reported): a copy of three words or fewer, or a fragment that opens
 on a lower-case word, or one that leaves what remains stopping mid-sentence, with nothing marking the join, is
 a phrase two clues share. `--annotated` mends an annotated puzzle too (rewrite_entry moves what the annotation
@@ -453,6 +456,24 @@ def cutter(keep, whole=None):
     return mapper
 
 
+#: A word's half left at the end of a printed line ("art-"), the space the join kept, and the word whole after it.
+HALF_WORD = re.compile(r"(?<![\w'’-])([A-Za-z]{2,})-\s+(?=\1[A-Za-z])")
+
+
+def whole_words(text):
+    """The mapper rewrite_entry takes that drops a half word standing before the whole word it starts ("is art-
+    artificially produced": the line ended on "arti-" and one reader read the word whole): (text, offsets)."""
+    gone = set()
+    for m in HALF_WORD.finditer(text):
+        gone.update(range(*m.span()))
+    kept, at = [], []
+    for i, ch in enumerate(text):
+        at.append(len(kept))
+        if i not in gone:
+            kept.append(ch)
+    return "".join(kept), at + [len(kept)]
+
+
 def _lid(e):
     return f"{e.get('number')}{str(e.get('direction') or '?')[0]}"
 
@@ -539,6 +560,13 @@ def mend_puzzle(puzzle, annotated=False, skipped=None, queued=None):
     annotation quotes the cut text is refused, one whose annotation stays has its light added to `queued`
     (a list) for a new annotation."""
     done, refused = {}, {}
+    for e in (puzzle.get("entries") or ()) if _scanned(puzzle) else ():
+        was = (e.get("clue") or {}).get("text") if isinstance(e.get("clue"), dict) else None
+        if was and enumeration.rewrite_entry(e, whole_words):
+            done[_lid(e)] = "half-word"
+            withheld = e.get("annotationWithheld")
+            if isinstance(withheld, dict) and withheld.get("clue") == was:
+                withheld["clue"] = e["clue"]["text"]
     for _ in range(3):
         mends, refused = plan(puzzle, annotated, skipped)
         if not mends:

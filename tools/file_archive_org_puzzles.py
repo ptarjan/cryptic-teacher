@@ -6715,8 +6715,10 @@ def order_placed(read, laid, fits, parse):
 def count_closed_text(text, enum, cells, count_from, others):
     """`text` cut where its own count closes it (mend_run_on_clues.closed_range: the one count that fills the light, or a
     count never read with capital words ending the text), the same text when nothing follows the count or the cut is
-    not clear. Any paper; the filed files are mended by the same rule."""
+    not clear; a line end's half word before the whole word goes too (whole_words). Any paper; the filed files are
+    mended by the same rules."""
     import mend_run_on_clues as mend
+    text = mend.whole_words(text)[0] if text else text
     try:
         got = mend.closed_range(text or "", str(enum) if enum else None, cells, count_from, others)
     except mend.Refused:

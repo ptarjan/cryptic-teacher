@@ -50,4 +50,11 @@ except M.Refused:
 # two counts that fill the light are a copy of another clue: not this rule's
 check("two fitting counts", M.closed_range("Wild party (5) Next clue here (5)", "5", 5) is None)
 
+# times-18456 3 down: the line ended on "arti-" and the word was read whole as well
+new, at = M.whole_words("The northern city's 13 is art- artificially produced")
+check("half word dropped", new == "The northern city's 13 is artificially produced")
+check("half word: what stands after it moves", at[31] == 26 and len(at) == 53)
+check("a hyphen that is the clue's own stays", M.whole_words("A well- known win- win for the pro- am")[0]
+      == "A well- known win- win for the pro- am")
+
 raise SystemExit(1 if fails else 0)
