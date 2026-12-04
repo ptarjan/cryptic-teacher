@@ -432,31 +432,53 @@
      "op": "container",
      "indicators": [
       {
-       "text": "half of",
-       "note": "half takes half the letters of the word that follows"
-      },
-      {
        "text": "in",
-       "note": "in places one piece inside another"
+       "at": 31,
+       "note": "in means inside, so one part is placed within another"
       }
      ],
      "parts": [
       {
-       "words": "capital",
-       "gives": "LON",
-       "note": "first half of LONDON; split after L"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half of",
+         "at": 34,
+         "pick": 2,
+         "note": "half of says to keep only three letters out of six, here the opening three"
+        }
+       ],
+       "parts": [
+        {
+         "words": "capital",
+         "at": 42,
+         "gives": "LONDON",
+         "note": "London is the capital of the United Kingdom"
+        }
+       ]
       },
       {
-       "words": "them",
-       "gives": "EM",
-       "note": "second half of THEM"
+       "op": "last",
+       "indicators": [
+        {
+         "text": "half of",
+         "at": 18,
+         "pick": 1,
+         "note": "half of says to keep only two letters out of four, here the closing two"
+        }
+       ],
+       "parts": [
+        {
+         "words": "them",
+         "at": 26
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Fruit provided by half of some group, located in half of a city.",
-     "walkthrough": "'Capital' is the capital city, London; half of each word is used.",
-     "definitionFit": "A lemon is the sour yellow citrus fruit."
+     "surface": "Some of a group of traders provide produce to one side of a city.",
+     "definitionFit": "It is a sour yellow example of citrus."
     },
     "features": {
      "answerInScene": false,
