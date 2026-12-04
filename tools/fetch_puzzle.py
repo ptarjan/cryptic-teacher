@@ -2295,6 +2295,19 @@ SOURCE_LIGHT_WRONG = {
 # mend_printed_counts lays them out on every write, so a re-fetch keeps them;
 # puzzle_integrity.check_printed_counts holds the file to each row.
 PRINTED_COUNT_WRONG = {
+    ("azed-1940", "12-across"): (
+        "9", "5",
+        "the Observer's PDF prints \"Whence one may flush out treasure in "
+        "chapter, long after? (9)\", but the grid gives 12-across five cells "
+        "(13-across starts in the sixth) and the puzzle's rule is that each "
+        "clue belongs to a word of its own light's length; the definition "
+        "'treasure' is CACHE, five letters; every crossing agrees"),
+    ("azed-2267", "22-down"): (
+        "7", "6",
+        "the Observer's PDF prints \"Is this last in deli after strike closes "
+        "one? (7)\", but the grid gives 22-down six cells; A in SLAM gives "
+        "SALAM, and the last of deli, I, ends SALAMI, six letters, entered "
+        "SALAMY with the puzzle's misprint"),
     ("cryptic-21734", "4-down"): (
         "5-7", "6-6",
         "PAVING-STONES fills 4-down PAVINGS and 8-across TONES; the Guardian's "
