@@ -27,8 +27,8 @@ import time
 #: The last build step the deployed site depends on.
 READY_STEP = "Keep the IndexNow list"
 POLL_SECONDS = 2
-#: The annotate matrix's size in pages.yml.
-SHARDS = 12
+#: The annotate matrix's size in pages.yml (tests/test_wait_for_build.py holds the two together).
+SHARDS = 16
 
 
 def run_jobs(repo, run_id, attempt):
