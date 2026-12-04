@@ -18,13 +18,25 @@ const pp = require("../puzzle_paths");
 const watchdog = require("./watchdog");
 const T = module.exports = {};
 T.failures = 0;
+// Every failure, for tools/smoke_run.js's summary: where its assertion is, what it
+// said, and the puzzle it is about (named in the message, else the last one opened).
+T.failed = [];
+const fail = T.fail = (site, msg) => {
+  T.failures++;
+  const loaded = (global.window || {}).CRYPTIC_PUZZLES || {};
+  const named = (String(msg).match(/\b[a-z]+[a-z0-9]*-\d+\b/g) || []).find((id) => loaded[id]);
+  T.failed.push({ site, msg: String(msg).slice(0, 400), id: named || watchdog.current() });
+  console.error("FAIL:", msg);
+};
+const siteOf = () => (new Error().stack.split("\n").map((l) => /smoke\/(\w+\.js:\d+)/.exec(l))
+  .find((m) => m && !m[1].startsWith("harness.js")) || [])[1] || "?";
 const CTQuotes = require("../../quotes.js");
 // Every linked group an entry leads: its own `group`, then one per further
 // answer that starts on the same light (`alsoLeads`).
 const groupsOf = (e) => [e.group, ...(e.alsoLeads || []).map((l) => l.group)].filter(Boolean);
 // Returns the condition, so a check whose failure would crash the checks after it
 // can guard them: a stack trace stops the suite dead and hides every other result.
-const assert = (cond, msg) => { watchdog.beat(); if (!cond) { T.failures++; console.error("FAIL:", msg); } return !!cond; };
+const assert = (cond, msg) => { watchdog.beat(); if (!cond) fail(siteOf(), msg); return !!cond; };
 // The walk says its sentence in exactly ONE node: the caption beside the
 // spotlight while there is a hole, the line down in the panel when there is
 // not, and the other one is emptied (sayIt in app.js). Read whichever is

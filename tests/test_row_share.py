@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Rows one job made are found, not made again, by a job that takes them
-(row_cache.MADE_ENV, row_cache.take), and a `pages` job waits only for a
-running job that has yet to upload its rows (tools/row_share.py).
+(row_cache.MADE_ENV, row_cache.take; tools/row_share.py).
 
     python3 tests/test_row_share.py
 """
@@ -66,24 +65,6 @@ files[1].write_text("b-2 edited")
 check("a taken row is not used for a file that changed", run("job2.sqlite", files)[1], ["b-2"])
 row_share.take(tmp / "nothing")  # a run whose rows were all stored uploads none
 
-
-def job(name, status, upload=None):
-    return {"name": name, "status": status,
-            "steps": [] if upload is None else [{"name": row_share.UPLOAD, "status": upload}]}
-
-
-jobs = [job("pages 0", "in_progress", "queued"),       # this job
-        job("pages 1", "in_progress", "in_progress"),  # uploading
-        job("pages 2", "in_progress"),                 # just started: no steps listed yet
-        job("pages 3", "in_progress", "completed"),    # uploaded, or skipped with warm rows
-        job("pages 4", "queued"),                      # no runner: waiting for it could deadlock
-        job("pages 5", "completed", "queued"),         # died before its upload
-        job("generated files are current", "in_progress")]
-check("only a running job with its upload ahead is waited for", row_share.making(jobs, "0"), ["pages 1", "pages 2"])
-
-root = Path(__file__).resolve().parent.parent
-check("the upload step is in tests.yml by the name waited for",
-      (root / ".github/workflows/tests.yml").read_text(encoding="utf-8").count(f"- name: {row_share.UPLOAD}\n"), 1)
 
 # A corpus-wide pass stats the repair queue's shards once, not once a puzzle.
 shape_queue.PATH = tmp / "queue"

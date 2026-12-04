@@ -47,18 +47,20 @@ const SLICE = (() => {
 })();
 const ciCache = require("../ci_cache.js");
 const inSlice = (key) => ciCache.inSlice(key, SLICE.i, SLICE.n);
-// tests.yml sweeps the corpus through a result cache (tools/ci_cache.js):
-// CT_CACHE names the restored cache, and this slice sweeps the sample above
-// PLUS the puzzles of its slice with no passing result for this code, up to
-// ci_cache.js's MAX_UNCACHED a run: new and edited puzzles first, then the
-// longest unchecked. The rest are DEFERRED, named in the results file. A
-// passing run writes what it checked to $CT_RESULTS_OUT (end of this file)
-// for the cache. The cache-free sweep of every puzzle is the nightly's
-// (nightly-smoke.yml, CT_FULL=1).
-const UNCACHED = process.env.CT_CACHE
-  ? ciCache.capUncached(ciCache.uncached(ciCache.readCache(process.env.CT_CACHE), "tools/smoke_test.js", SLICE.i, SLICE.n))
-  : { now: [], deferred: [] };
-const CHANGED = new Set(UNCACHED.now);
+// tools/smoke_run.js runs the slices through a result cache (tools/ci_cache.js):
+// CT_CACHE names its files, comma-separated, and a slice sweeps the sample below
+// PLUS up to CT_OWED puzzles of its own with no standing pass: new, edited and
+// failing ones first, then the longest unchecked. What it checked goes to
+// $CT_RESULTS_OUT (sync_optin.js). Under CT_FULL with no cache it sweeps every
+// puzzle of its slice.
+const CACHED = process.env.CT_CACHE !== undefined;
+const cache = ciCache.readCaches((process.env.CT_CACHE || "").split(","));
+const mine = !CACHED ? [] : global.CRYPTIC_INDEX.puzzles.concat(global.CRYPTIC_INDEX.unlisted || [])
+  .filter((p) => inSlice(p.id)).map((p) => [p.id, ciCache.shimHash(p.file)]);
+const OWED = CACHED ? ciCache.owed(cache, mine, ciCache.codeKey()) : [];
+// The least recent pass in this slice, 0 when a puzzle has none (tools/smoke_run.js lostShapes).
+const OLDEST = mine.reduce((t, [id, hash]) => Math.min(t, cache.done[id] && cache.done[id][0] === hash ? cache.done[id][2] : 0), Infinity);
+const CHANGED = new Set(OWED.slice(0, +process.env.CT_OWED || 25).map(([id]) => id));
 // A run that dies without a FAIL line (killed for memory, a runner torn down)
 // leaves nothing to read; this says how far it got and how much it held.
 const stage = { at: "booting" };
@@ -85,7 +87,7 @@ const corpus = (() => {
   // to reach those too: they are scheduled (CHANGED) and swept like any other.
   // The sample above stays on the listed puzzles, which is what a visitor browses.
   const everything = all.concat(global.CRYPTIC_INDEX.unlisted || []);
-  if (FULL) return everything.filter((p) => inSlice(p.id) || p.id === openId);
+  if (FULL && !CACHED) return everything.filter((p) => inSlice(p.id) || p.id === openId);
   // `date` is "YYYY-MM-DD", which sorts as a string. A book puzzle holds a
   // `year` and no `date`: its 1 January for ordering.
   const day = (p) => (p.year !== undefined ? `${p.year}-01-01` : p.date || "");
@@ -126,10 +128,8 @@ corpus.forEach(load);
 stage.at = "sweeping the corpus";
 assert(Object.keys(global.window.CRYPTIC_PUZZLES).length >= (FULL ? 25 : 5),
   "the corpus is loaded for the checks below");
-if (!FULL) console.log(`(sampled ${corpus.length} puzzles of ${global.CRYPTIC_INDEX.puzzles.length}, `
-  + `${CHANGED.size} of them uncached in slice ${SLICE.i}/${SLICE.n}`
-  + `${UNCACHED.deferred.length ? `, ${UNCACHED.deferred.length} more deferred to later runs` : ""}; `
-  + `CT_FULL=1 sweeps all of them; rss ${mb()} MB)`);
+if (!FULL || CACHED) console.log(`(sweeping ${corpus.length} puzzles of ${global.CRYPTIC_INDEX.puzzles.length}: `
+  + `the sample and ${CHANGED.size} of the ${OWED.length} slice ${SLICE.i}/${SLICE.n} owes; rss ${mb()} MB)`);
 // A floor under how much a sweep found is a statement about the CORPUS, and a
 // sample cannot make it. What the floor is really guarding against is a sweep
 // that quietly stopped finding anything — a filter that matches nothing passes
@@ -141,15 +141,14 @@ const enough = (n, floor) => n > (FULL ? floor / SLICE.n : 0);
 // corpus, which no sample and no single slice can make: a sample may hold none
 // and a slice holds a small share of it. So such a check goes through shape(). A run
 // that finds none skips the section that needed one; it never fails on that
-// alone. Under CT_FULL each slice writes which shapes it saw to $CT_SHAPES_OUT
-// (end of this file), and tools/check_shapes.js, run once after every slice by
-// nightly-smoke.yml, fails on a shape no slice saw or a slice that never
-// reported. The section itself still runs wherever an example turns up.
+// alone. The results file says which shapes it saw, and tools/smoke_run.js fails
+// on one nothing has shown since every puzzle was last checked. The section
+// itself still runs wherever an example turns up.
 const shapesSeen = {};
 const shape = (name, found) => {
   shapesSeen[name] = shapesSeen[name] || !!found;
   return !!found;
 };
 
-Object.assign(T, { FULL, SLICE, UNCACHED, ciCache, corpus, enough, inSlice, openId, shape,
+Object.assign(T, { FULL, OLDEST, OWED, SLICE,ciCache, corpus, enough, inSlice, openId, shape,
   shapesSeen });

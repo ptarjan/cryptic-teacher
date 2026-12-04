@@ -2,7 +2,7 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { ROOT, SLICE, UNCACHED, assert, ciCache, corpus, fs, openId, path, registry, shapesSeen,
+const { OLDEST, OWED, ROOT, assert, ciCache, corpus, fs, openId, path, registry, shapesSeen,
   storage } = T;
 // --- sync is opt-in, and off means off ---
 // Nobody's crossword leaves their browser because they visited the page. The
@@ -219,16 +219,16 @@ global.realSetTimeout(() => {
   assert(saved && typeof saved.updated === "number" && saved.updated > 0,
     "every save is timestamped, so it can be merged later even if sync is off today");
   const missing = Object.keys(shapesSeen).filter((k) => !shapesSeen[k]);
-  if (process.env.CT_SHAPES_OUT) {
-    fs.writeFileSync(process.env.CT_SHAPES_OUT, JSON.stringify({ slice: SLICE.i, of: SLICE.n, shapes: shapesSeen }));
-  } else if (missing.length) {
-    console.log(`(no example here of: ${missing.join("; ")}; the nightly run checks the corpus holds them)`);
-  }
-  // The puzzles this run swept are the list it loaded, not what
-  // window.CRYPTIC_PUZZLES holds by now: the later boots replace window.
-  if (process.env.CT_RESULTS_OUT && !T.failures) {
-    fs.writeFileSync(process.env.CT_RESULTS_OUT, JSON.stringify(ciCache.resultsFor("tools/smoke_test.js",
-      corpus.map((p) => p.id), shapesSeen, UNCACHED.deferred)));
+  if (missing.length) console.log(`(no example here of: ${missing.join("; ")})`);
+  // For tools/smoke_run.js, red or green. The puzzles this run swept are the list
+  // it loaded, not what window.CRYPTIC_PUZZLES holds by now: the later boots
+  // replace window. One a failure is about has not passed.
+  if (process.env.CT_RESULTS_OUT) {
+    const bad = new Set(T.failed.map((f) => f.id));
+    const passed = (T.crashed ? [] : corpus).filter((p) => !bad.has(p.id)).map((p) => [p.id, ciCache.shimHash(p.file)]);
+    const left = OWED.filter(([id]) => !corpus.some((p) => p.id === id)).length;
+    fs.writeFileSync(process.env.CT_RESULTS_OUT, JSON.stringify({ code: ciCache.codeKey(), passed, left,
+      oldest: OLDEST, failed: T.failed, shapes: shapesSeen }));
   }
   console.log(T.failures ? `\n${T.failures} FAILURE(S)` : "\nSMOKE TEST PASSED");
   process.exit(T.failures ? 1 : 0);

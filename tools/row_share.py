@@ -1,24 +1,14 @@
 #!/usr/bin/env python3
-"""Share one tests.yml run's freshly made index rows between its jobs.
+"""Hand freshly made index rows from pages.yml's annotate shards to its build.
 
-    python3 tools/row_share.py wait REPO RUN_ID ATTEMPT SHARD   # until no other `pages` job is making rows
     python3 tools/row_share.py wait-checks REPO RUN_ID ATTEMPT  # the build: until the annotate shards have handed over
     python3 tools/row_share.py take DIR                         # put DIR's rows-*.sqlite in the row store
 
 A change to the code an index row reaches makes every row cold (~100k puzzle
-files, up to 16 minutes of a runner), and all 14 jobs that build the index
-used to make all of them. Now each of the `pages` jobs makes its slice
-(`fetch_puzzle.py --warm-rows i/n` with row_cache.MADE_ENV set), uploads it,
-and takes the others'; the test shards take them all.
+files, up to 16 minutes of a runner). Nothing here can make a row wrong or fail
+a job: a row that did not arrive is made by the reindex that follows.
 
-`wait` waits only for a job that has a runner and has not yet reached the end
-of its upload step. Such a job waits for nobody before it uploads, so this
-cannot deadlock; a job still queued is not waited for, and its rows are made
-here instead. Nothing here can make a row wrong or fail a job: a row that did
-not arrive is made by the reindex that follows.
-
-pages.yml's cold build has the same hand-over from the 16 `annotate` shards
-(`wait-checks`): each one, once its check has passed and when the row store
+Each of the 16 `annotate` shards, once its check has passed and when the row store
 saved by the last build lacks this code's rows (tools/cache_warmth.py), makes
 1/16 of the rows (`--warm-rows i/16`, MADE_ENV) and uploads them as rows-i. The
 build, which would make them in 12 serial slices (~17 min), waits for the
@@ -32,23 +22,11 @@ import sys
 import time
 from pathlib import Path
 
-#: The upload step's name in tests.yml's `pages` job.
+#: The upload step's name in pages.yml's `annotate` job.
 UPLOAD = "Hand over this shard's rows"
 #: The longest wait: about what one job needs to make every row itself.
 MAX_WAIT = 600
 POLL = 15
-
-
-def making(jobs, shard):
-    """The names of the other running `pages` jobs whose upload step has not ended."""
-    out = []
-    for j in jobs:
-        if not j["name"].startswith("pages ") or j["name"] == f"pages {shard}" or j["status"] != "in_progress":
-            continue
-        step = next((s for s in j.get("steps") or [] if s["name"] == UPLOAD), None)
-        if step is None or step["status"] != "completed":
-            out.append(j["name"])
-    return sorted(out)
 
 
 def jobs_of(repo, run_id, attempt):
@@ -56,23 +34,6 @@ def jobs_of(repo, run_id, attempt):
                           f"repos/{repo}/actions/runs/{run_id}/attempts/{attempt}/jobs?per_page=100"],
                          capture_output=True, text=True, timeout=60, check=True).stdout
     return [json.loads(line) for line in out.splitlines() if line.strip()]
-
-
-def wait(repo, run_id, attempt, shard):
-    end = time.monotonic() + MAX_WAIT
-    while True:
-        try:
-            left = making(jobs_of(repo, run_id, attempt), shard)
-        except (OSError, subprocess.SubprocessError, ValueError) as err:
-            print(f"row_share: cannot read the run's jobs ({err!r}); not waiting")
-            return
-        if not left:
-            print("row_share: no other job is making rows")
-            return
-        if time.monotonic() > end:
-            print(f"row_share: waited {MAX_WAIT}s for {', '.join(left)}; going on without")
-            return
-        time.sleep(POLL)
 
 
 #: The shard jobs of pages.yml's full check, and the job that chooses it.
@@ -141,9 +102,7 @@ def take(folder):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 6 and sys.argv[1] == "wait":
-        wait(*sys.argv[2:])
-    elif len(sys.argv) == 5 and sys.argv[1] == "wait-checks":
+    if len(sys.argv) == 5 and sys.argv[1] == "wait-checks":
         wait_checks(*sys.argv[2:])
     elif len(sys.argv) == 3 and sys.argv[1] == "take":
         take(sys.argv[2])

@@ -29,7 +29,7 @@ class Decide(unittest.TestCase):
             self.assertEqual(verdict([("M", P), ("M", path)]), "full", path)
 
     def test_site_skips_only_what_the_build_never_reads(self):
-        for path in ("tests/test_burn_log.py", "docs/APP.md", .github/workflows/tests.yml"):
+        for path in ("tests/test_burn_log.py", "docs/APP.md", ".github/workflows/tests.yml"):
             self.assertEqual(S.decide([("M", P), ("M", path)], site=True)[0], "fast", path)
             self.assertEqual(verdict([("M", P), ("M", path)]), "full", path)
         for path in (".github/workflows/pages.yml", ".github/actions/setup/action.yml", "app.js",
@@ -105,11 +105,6 @@ class Wiring(unittest.TestCase):
         self.assertTrue(m, f"tests.yml has a {name} job")
         return m.group(1)
 
-    def test_queue_state_is_inert_for_the_smoke_cache(self):
-        js = (ROOT / "tools/ci_cache.js").read_text()
-        m = re.search(r"const INERT = \[([^\]]*)\]", js)
-        self.assertEqual(tuple(re.findall(r'"([^"]+)"', m.group(1))), S.QUEUE_STATE)
-
     def test_burn_paths_are_the_same_in_check_and_tests(self):
         raw = (ROOT / ".github/workflows/tests.yml").read_text()
         chk = (ROOT / ".github/workflows/check.yml").read_text()
@@ -125,7 +120,7 @@ class Wiring(unittest.TestCase):
 
     def test_full_suite_has_no_scope_job_and_one_static_matrix(self):
         self.assertNotIn("needs.scope", self.text)
-        for name in ("generated", "test", "cache", "tests-passed"):
+        for name in ("generated", "smoke", "test", "tests-passed"):
             self.job(name)
         # The matrix literal is the one place the shard count lives (each job
         # reads it back as strategy.job-total): a static list 0..n-1, every
@@ -135,12 +130,12 @@ class Wiring(unittest.TestCase):
         self.assertTrue(m, "the test job's matrix is a literal list of shard numbers")
         shards = [int(x) for x in m.group(1).split(",")]
         self.assertEqual(shards, list(range(len(shards))))
-        self.assertIn(f"max-parallel: {len(shards)}\n", test)
+        self.assertNotIn("max-parallel", test)
 
     def test_verdict_job_needs_everything_and_is_red_unless_all_succeeded(self):
         body = self.job("tests-passed")
         needs = re.search(r"needs:\s*\[([^\]]*)\]", body).group(1)
-        for j in ("generated", "test", "cache"):
+        for j in ("generated", "smoke", "test"):
             self.assertIn(j, needs)
         self.assertIn('.result == "success"', body)
 

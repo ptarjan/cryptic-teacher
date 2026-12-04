@@ -29,7 +29,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { shards, items, CORES, slots, PAGES } = require("../tools/ci_shards.js");
+const { shards } = require("../tools/ci_shards.js");
 const ROOT = path.join(__dirname, "..");
 const WORKFLOWS = path.join(ROOT, ".github/workflows");
 
@@ -99,12 +99,15 @@ entryPoints.forEach((f) => assert(matches(f),
 assert(entryPoints.includes("tools/smoke_test.js"),
   "tools/smoke_test.js is still the load-bearing test and still covered here");
 
-/* --- and the loop can actually run each of them --- */
-// A glob that matches a file the loop then feeds to the wrong interpreter is a
-// test that fails for the wrong reason.
-assert(/case\s+"\$t"\s+in\s+\*\.sh\)\s*run=bash/.test(body) && /\*\.py\)\s*run=python3/.test(body) &&
-  /run=node/.test(body),
-  "the loop picks its interpreter from the extension, so every spelling runs");
+/* --- what the loop leaves out runs in the smoke job ---
+   The readers of the built pages. The loop's own `continue` names them, so a
+   script cannot be left out of both. */
+const left = ((body.match(/case\s+"\$t"\s+in\s+(\S+)\)\s*continue/) || [])[1] || "").split("|").filter(Boolean);
+const smokeJob = body.slice(body.search(/^ {2}smoke:$/m), body.search(/^ {2}test:$/m));
+assert(left.length > 0 && left.every((f) => entryPoints.includes(f)),
+  "the loop leaves out only test entry points: " + left.join(", "));
+left.forEach((f) => assert(smokeJob.includes(f === "tools/smoke_test.js" ? "node tools/smoke_run.js run" : `node ${f}`),
+  `${f} is left out of the shards, so the smoke job has to run it`));
 
 /* --- the fast tier is a list that names real, fixture-only scripts --- */
 // tests/fast_tier.txt is the one place a script is declared fast. The `fast`
@@ -116,7 +119,7 @@ const fastTier = fs.readFileSync(path.join(ROOT, "tests/fast_tier.txt"), "utf8")
 const fastSeen = new Set();
 fastTier.forEach((f) => {
   assert(entryPoints.includes(f), `tests/fast_tier.txt names ${f}, which is not a test entry point`);
-  assert(!PAGES.has(f), `${f} reads the built pages, so it cannot be in the fast tier`);
+  assert(!left.includes(f), `${f} reads the built pages, so it cannot be in the fast tier`);
   assert(!fastSeen.has(f), `tests/fast_tier.txt lists ${f} twice`);
   fastSeen.add(f);
 });
@@ -139,39 +142,22 @@ assert(shardIds.join(",") === shardIds.map((_, i) => String(i)).join(","),
   `index alongside strategy.job-total: ${shardIds.join(",")}`);
 
 if (shardIds.length >= 2) {
-  // The corpus tier: every entry point the fast tier does not run.
-  const files = entryPoints.filter((f) => !fastSeen.has(f));
+  // The corpus tier: every entry point that neither the fast tier nor the smoke job runs.
+  const files = entryPoints.filter((f) => !fastSeen.has(f) && !left.includes(f));
   const split = shards(files, shardIds.length);
   split.forEach((s, i) => assert(s.length > 0,
     `shard ${i} of ${shardIds.length} is handed no tests — drop a shard rather ` +
     "than paying for a job that passes by running nothing"));
-  // An item is a file, or one slice of a file that runs as several.
   const placed = split.flat();
   const seen = new Set();
   placed.forEach((f) => {
     assert(!seen.has(f), `${f} is in two shards, so the suite pays for it twice`);
     seen.add(f);
   });
-  const want = items(files);
-  want.forEach((f) => assert(seen.has(f),
+  files.forEach((f) => assert(seen.has(f),
     `${f} is matched by the globs but lands in no shard, so it runs nowhere`));
-  assert(placed.length === want.length,
-    `the shards hold ${placed.length} items and the globs matched ${want.length}`);
-  // More PARALLEL items at once than the runner has cores, counting a SLOTS
-  // script beside them, is more than it holds: five smoke slices, or four
-  // beside the archive.org test, killed that shard every run.
-  const used = (s) => s.reduce((n, f) => n + slots(f), 0);
-  assert(used(placed) <= CORES * split.length,
-    `the shards need ${used(placed)} slots and ${split.length} runners have ` +
-    `${CORES * split.length}: add a shard to the test job's matrix`);
-  split.forEach((s, i) => assert(used(s) <= CORES,
-    `shard ${i} runs ${used(s)} slots' worth at once on ${CORES} cores`));
-  // The workflow hands a slice to its script as CI_SLICE; one it does not
-  // hand over runs the whole script in every slice's shard.
-  if (want.length > files.length) {
-    assert(/CI_SLICE=/.test(body),
-      "tests.yml passes an item's slice to its script as CI_SLICE");
-  }
+  assert(placed.length === files.length,
+    `the shards hold ${placed.length} scripts and the globs matched ${files.length}`);
 }
 
 /* --- one check name carries the verdict --- */

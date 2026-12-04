@@ -169,7 +169,7 @@ const { isAsking, CLUE_TYPES, ROOT, TYPE_FAMILY, assert, clueText, entryId, fs, 
       }
       // A family this rare is in one slice's share of the corpus at best: a slice or the
       // sample may hold no clue purely of it. shape() skips this family then, and
-      // the nightly's check_shapes.js fails if no slice at all found one.
+      // tools/smoke_run.js fails when the whole corpus holds none.
       if (!shape(`a clue purely ${f.name}`, hit)) continue;
       found = hit;
       open();

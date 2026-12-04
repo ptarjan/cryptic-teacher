@@ -76,4 +76,4 @@ function slow(id, since, assert) {
   return assert(s <= PUZZLE_S, `puzzle ${id} took ${Math.round(s)} s in one sweep step (limit ${PUZZLE_S} s)`);
 }
 
-module.exports = { beat, setPuzzle, slow };
+module.exports = { beat, setPuzzle, slow, current: () => current };

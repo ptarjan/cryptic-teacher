@@ -60,8 +60,7 @@ def queue_state(path):
 #: The annotator's prompts. Reached modules name them only in a docstring
 #: (validate_annotations.py) and a hint message (annotation.py), never open
 #: them (build_annotate_prompt, which does, is not reached), so they are no
-#: input of any puzzle's check. Not in QUEUE_STATE: that tuple is pinned to
-#: the smoke cache's INERT list (tools/ci_cache.js).
+#: input of any puzzle's check.
 PROMPTS = ("tools/annotate_prompt.md", "tools/annotate_bag_prompt.md")
 WORKFLOW = ".github/workflows/pages.yml"
 #: The jobs of WORKFLOW that run the check. An edit of any other job (the

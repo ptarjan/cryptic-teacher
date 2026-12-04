@@ -1,0 +1,31 @@
+# The index, the glossary and the browser's puzzle files (puzzles/<id>.js), which a
+# clone lacks and the corpus tests read. The stores that make the build
+# incremental are the deploy's (pages.yml saves them): each row is keyed on its
+# file's git blob and the code that made it, so a stale restore is slower, never
+# wrong. Needs a checkout and the toolchain (actions/setup) first.
+name: Build the corpus index
+description: Restore the deploy's stores and build the index and puzzle shims
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache/restore@v5
+      with:
+        path: |
+          .git/ct-rows.sqlite*
+          ~/.cache/cryptic-teacher/code_reach
+        key: row-cache-${{ github.sha }}
+        restore-keys: row-cache-
+    - uses: actions/cache/restore@v5
+      with:
+        path: .shim-cache.tar
+        key: puzzle-shims-${{ github.sha }}
+        restore-keys: puzzle-shims-
+    # The glossary first: --reindex restamps index.html with hashes of the files it names.
+    - shell: bash .github/offline.sh {0}
+      env:
+        CT_ROW_TIMES: "1"
+      run: |
+        bash tools/cache_tar.sh unpack .shim-cache.tar
+        python3 tools/build_abbreviations.py
+        python3 tools/fetch_puzzle.py --reindex
+        python3 tools/prune_shims.py

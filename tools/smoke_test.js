@@ -5,7 +5,7 @@
 // The checks live in tools/smoke/, one file per feature, run in the order below
 // in this one process (they share state: the booted app, the corpus sample, the
 // assertion count). Each names its file in a literal require() so that
-// tests/test_ci_cache_deps.js can follow it. harness.js is the shared ground; sync_optin.js arms the
+// tools/ci_cache.js can follow it. harness.js is the shared ground; sync_optin.js arms the
 // timer that reports and exits, so the sections after it run in the same tick.
 "use strict";
 const T = require("./smoke/harness");
@@ -20,9 +20,9 @@ function section(name, load, first) {
     load();
   } catch (err) {
     if (first) throw err;
-    T.failures++;
     process.exitCode = 1;   // even if the crash was before the timer that reports
-    console.error(`FAIL: section ${name} threw, and its remaining checks did not run: ${err.stack || err}`);
+    T.crashed = true;       // no puzzle had every check, so none is recorded as passed
+    T.fail(name, `section ${name} threw, and its remaining checks did not run: ${err.stack || err}`);
   }
   times.push([name, (Date.now() - began) / 1000]);
 }

@@ -81,14 +81,13 @@ never prints what it sounds like. **Assertions match the markup the app
 emits, never an English phrase.** Annotation prose is written by a model and
 will eventually contain any sentence you might use as a signal.
 
-CI runs it over the whole corpus on every push, in slices, through a
-per-puzzle result cache (`tools/ci_cache.js`). A result stands while the
-puzzle file and the files the smoke test reaches (`SMOKE_DEPS`, guarded by
-`tests/test_ci_cache_deps.js`) are both unchanged, so a push that only adds
-puzzles or edits docs re-runs just the new puzzles, and a change to the app,
-the page build or the data re-runs everything.
-`.github/workflows/nightly-smoke.yml` sweeps the corpus again each night
-with no cache, for anything the cache could hide.
+CI runs it through a per-puzzle result cache (`tools/ci_cache.js`). A pass
+stands while the puzzle as the browser gets it and the JavaScript and data the
+test runs on it are both unchanged. Every push checks a fixed sample and some
+of the puzzles with no standing pass, new and edited ones first.
+`.github/workflows/nightly-smoke.yml` works through thousands more each night,
+so a change to the app or the test covers the whole corpus within a few nights.
+Its summary names each failing assertion once, with a count and example puzzles.
 
 ## Generated regions of the docs
 

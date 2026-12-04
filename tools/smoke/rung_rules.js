@@ -158,7 +158,7 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
     if (found) break;
   }
   // The sample holds this shape only when a series' newest puzzle or an uncached one does, so its
-  // absence is a shape the nightly asserts over every slice (check_shapes.js), not a failure here.
+  // absence is a shape tools/smoke_run.js judges over the whole corpus, not a failure here.
   if (shape("a definition ending in a word a solver could fairly leave off", found)) {
 
     const askDef = () => {

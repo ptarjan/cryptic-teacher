@@ -346,8 +346,7 @@ def _still_flagged_here(pid):
         if path is None:
             return True
         # importlib, not `import`: the page build and filer units import this module, and a
-        # literal import would pull annotate_check's whole tree into their static reach
-        # (tests/test_ci_cache_deps.js scans import lines).
+        # literal import would pull annotate_check's whole tree into their static reach.
         annotate_check = importlib.import_module("annotate_check")
         return bool(annotate_check.shape_due(json.loads(path.read_text(encoding="utf-8"))))
     except (OSError, ValueError, SystemExit):
