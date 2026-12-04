@@ -1332,7 +1332,7 @@ def also_route_errors(ann, clue, built):
     names = ["the wordplay"] + [f"alsoWordplay[{k}]" for k in range(len(ts) - 1)]
     defs = [(d["at"], d["at"] + len(d["text"])) for d in ann.get("definitions") or [] if "at" in d]
     spans, leaves = [], []
-    for name, t in zip(names, ts):
+    for k, (name, t) in enumerate(zip(names, ts)):
         if not t.get("op") or t.get("op") in ("cryptic", "rebus", "reverse", "phrase"):
             out.append(f"{name} is {t.get('op') or 'a bare leaf'}, no wordplay to build the answer a second way")
             spans.append([])
@@ -1340,9 +1340,20 @@ def also_route_errors(ann, clue, built):
             continue
         if not wordplay.gives(copy.deepcopy(t), built):
             out.append(f"{name} does not give {built}")
-        for n in _walk(t):
-            if "op" not in n and (why := _route_leaf_problem(n)):
-                out.append(f"{name}: {why}")
+        for n in _walk(t) if k else ():     # the first route's leaves are the clue's own, judged by every other rule
+            for i, p in enumerate(n.get("parts") or []):
+                if "op" in p:
+                    continue
+                got = wordplay.letters(p.get("gives") or "")
+                first = (n["parts"][0] if n.get("parts") else {})
+                if not p.get("words") and n.get("op") == "deletion" and i and got and "op" not in first \
+                        and got in wordplay.letters(first.get("gives") or ""):
+                    continue    # the cut letters are the piece's own, named by the deletion's indicator
+                if n.get("op") == "hidden" and p.get("words") and got and (
+                        got in wordplay.letters(p["words"]) or got[::-1] in wordplay.letters(p["words"])):
+                    continue    # a hidden word is a stretch of its clue words
+                if why := _route_leaf_problem(p):
+                    out.append(f"{name}: {why}")
         spans.append([(at, at + len(x), x) for at, x in annotation.tree_spans(t)])
         leaves.append([(s["at"], s["at"] + len(s["words"])) for s, k in wordplay._spans(t) if k == "words" and "at" in s])
     covered = [(a, b) for sp in spans for a, b, _ in sp] + defs
