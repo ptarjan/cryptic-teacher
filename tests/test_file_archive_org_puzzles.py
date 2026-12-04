@@ -7587,6 +7587,8 @@ check("a name no lexicon lists is not taken even where the classifier reads it a
       f.vlm_word("BALINITY", "?ALINITY", [8], [cell_p(c) for c in "BALINITY"]))
 check("a listed word the classifier finds possible is taken", "SALINITY",
       f.vlm_word("SALINITY", "?ALINITY", [8], [cell_p(c) for c in "SALINITY"]))
+by_length = dict(f.trove_solution_ocr._BY_LENGTH)  # listed_of's words, built off corpus_words at its first use: built again here
+f.trove_solution_ocr._BY_LENGTH.clear()
 f.trove_solution_ocr.corpus_words = lambda: frozenset({"CASCA"})  # a past answer; the word lists do not hold it
 check("a VLM reply a letter short or long and no word is mended to the one listed word of the light that "
       "agrees with its crossings (HORPIPE, CASCAS); a real word of the wrong length is not (BASIS for PASS)",
@@ -7595,6 +7597,8 @@ check("a VLM reply a letter short or long and no word is mended to the one liste
        f.vlm_word("HORPIPE", "??R?P?P?", [8], [cell_p(c) for c in "HORNPIPE"]),
        f.vlm_word("CASCAS", "C?S?A", [5], [cell_p(c) for c in "CASCA"], "5")])
 f.trove_solution_ocr.corpus_words = lambda: frozenset()
+f.trove_solution_ocr._BY_LENGTH.clear()
+f.trove_solution_ocr._BY_LENGTH.update(by_length)
 check("a mended word stands on vlm_word's checks: EANS mends to EANES, but the classifier reads ERNES' R "
       "(a 1989 print's 22-down), so it is not taken", ("EANES", None),
       (f.near_word("EANS", "E?N?S"), f.vlm_word("EANS", "E?N?S", [5], [cell_p(c) for c in "ERNES"])))
@@ -7603,6 +7607,8 @@ check("a reply of the light's length with a square it could not read (?) is fill
       [("HORNPIPE", {3}), "ORFE", None, "ORFE"],
       [f.mend_word("HOR?PIPE", "??R?P?P?"), f.near_word("?RFE", "?R?E"), f.mend_word("?RFA", "?R?E"),
        f.vlm_word("?RFE", "?R?E", [4], [cell_p(c) for c in "ORFE"])])
+by_length = dict(f.trove_solution_ocr._BY_LENGTH)
+f.trove_solution_ocr._BY_LENGTH.clear()
 f.trove_solution_ocr.corpus_words = lambda: frozenset({"BARSAC"})  # a past answer; the word lists do not hold it
 check("a mended word whose own letter, as the VLM read it, the classifier reads under the floor in an open cell is "
       "not taken (OFISH mended to OFFISH for \"Like Jabberwocky thought\": its O read U, UFFISH); the letter the "
@@ -7612,6 +7618,8 @@ check("a mended word whose own letter, as the VLM read it, the classifier reads 
        f.vlm_word("OFISH", "?F?I?H", [6], [cell_p(c) for c in "OFFISH"]),
        f.vlm_word("ARSAC", "?A?S?C", [6], [cell_p("O")] + [cell_p(c) for c in "ARSAC"])])
 f.trove_solution_ocr.corpus_words = lambda: frozenset()
+f.trove_solution_ocr._BY_LENGTH.clear()
+f.trove_solution_ocr._BY_LENGTH.update(by_length)
 check("a clue's wordplay: an anagram of two or more of its words in a row (ADVERTISER, \"TV is dearer\"), not of "
       "one word (SHRUB for \"Drop clean brush\"'s SCRUB); a word hidden across its word breaks (CHAMP in \"picnic "
       "hamper\"), or reversed",
