@@ -1142,34 +1142,51 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "phoney",
        "at": 12,
-       "note": "phoney means fake, so the letters are rearranged"
+       "note": "phoney means not genuine, so the letters are not in their true order"
       }
      ],
      "parts": [
       {
-       "words": "penitence",
-       "at": 19
-      },
-      {
-       "words": "prison",
-       "at": 38,
-       "gives": "PEN",
-       "note": "pen is short for penitentiary, a prison"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "getting",
+         "at": 30,
+         "note": "getting leads into what happens next: something is to be let go"
+        },
+        {
+         "text": "release",
+         "at": 45,
+         "note": "to release something is to let it go, so some letters leave the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "penitence",
+         "at": 19
+        },
+        {
+         "words": "prison",
+         "at": 38,
+         "gives": "PEN",
+         "note": "pen is short for penitentiary, an American prison"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A seducer fakes remorse to win release from jail.",
-     "walkthrough": "'getting prison release' removes PEN from PENITENCE; 'phoney' rearranges the ITENCE left.",
-     "definitionFit": "To entice is to tempt or lure, so it can mean to seduce."
+     "surface": "A convict fakes remorse to charm the parole board and is let out.",
+     "walkthrough": "'getting' and 'release' let PEN go from PENITENCE, leaving ITENCE, which 'phoney' rearranges.",
+     "definitionFit": "Both mean to lure or tempt someone with charm."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "release"
     }
