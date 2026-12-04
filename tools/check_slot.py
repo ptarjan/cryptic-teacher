@@ -51,8 +51,14 @@ def limit_kb(root="/sys/fs/cgroup", selfcg="/proc/self/cgroup"):
             except OSError:
                 continue
             if text.isdigit():
-                found.append(int(text) // 1024)
+                found.append((planned_max(int(text)) if name == "memory.max" else int(text)) // 1024)
     return min(found) if found else None
+
+
+def planned_max(limit):
+    """How much of a memory.max to plan for. Past it the kernel kills a process rather than
+    slowing it, and the room's other sessions grow too, so a third stays free."""
+    return limit * 2 // 3
 
 
 def slots(limit):

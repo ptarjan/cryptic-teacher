@@ -36,6 +36,8 @@ with tempfile.TemporaryDirectory() as t:
     (room / "memory.high").write_text("4096000\n")
     (room / "memory.max").write_text("8192000\n")
     check("tightest limit", C.limit_kb(t / "cg", t / "self"), 4000)
+    (room / "memory.high").write_text("max\n")
+    check("a hard limit alone keeps a third free", C.limit_kb(t / "cg", t / "self"), 8192000 * 2 // 3 // 1024)
 
     lock = t / "slot"
     check("a free lock is taken", C._lock(lock), True)

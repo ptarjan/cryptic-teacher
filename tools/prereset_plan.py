@@ -950,7 +950,8 @@ def room_meminfo(meminfo, root="/sys/fs/cgroup", selfcg="/proc/self/cgroup"):
     room = None
     for n in range(len(parts) + 1):
         d = Path(root).joinpath(*parts[:n])
-        lims = [v for v in (_cg_num(d / "memory.high"), _cg_num(d / "memory.max")) if v is not None]
+        hard = _cg_num(d / "memory.max")
+        lims = [v for v in (_cg_num(d / "memory.high"), hard and check_slot.planned_max(hard)) if v is not None]
         cur = _cg_num(d / "memory.current")
         if lims and cur is not None:
             f = _cg_file(d / "memory.stat")
