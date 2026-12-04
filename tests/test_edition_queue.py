@@ -1518,6 +1518,11 @@ check("named papers' proven rereads go before other papers' never-read work", ["
       [u["rel"] for u in eq.by_urgency([(2, 0, 0, gu("g61", "1961-05-01")), (1, 1, 1, {**unit_n, "date": "1990-01-01"}),
                                         (1, 1, 2, {**unit_n, "rel": "X/m", "date": "1989-01-01"}),
                                         (1, 0, 2, {**unit_n, "rel": "gnew", "paper": "gale", "date": "2001-01-01"})])])
+eq._REDO.add(("gale", "asked"))
+check("the page of a puzzle whose hints wait to be redone goes first of all", ["asked", "gnew"],
+      [u["rel"] for u in eq.by_urgency([(1, 0, 2, {**unit_n, "rel": "gnew", "paper": "gale", "date": "2001-01-01"}),
+                                        (2, 0, 1, gu("asked", "1970-05-01"))])])
+eq._REDO.clear()
 del os.environ["CT_NEWEST_FIRST"]
 
 # ---- low-yield Trove years wait while other never-read units remain

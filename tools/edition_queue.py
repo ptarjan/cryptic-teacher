@@ -1098,6 +1098,8 @@ _QUEUE = {}
 #: {(paper key, source): what the open requests said} as _asked last saw them:
 #: the puzzle and the checks that met a misread, for the "annotation asked" log line.
 _ASKED_WHY = {}
+#: The (paper key, source)s of puzzles whose hints wait to be redone (scan_queue.redo_requests): read first of all.
+_REDO = set()
 
 
 def _ask_detail(req):
@@ -1157,6 +1159,7 @@ def _asked():
 def _asked_now():
     asked = {}
     why = {}
+    redo = set()
     try:
         for req in scan_queue.all_open_requests():
             # A source of its own, not the ledger row's string: one string kept of a row keeps the row's page.
@@ -1166,11 +1169,15 @@ def _asked_now():
                 if p is not None:
                     asked.setdefault(p.key, set()).add(req["source"])
                     why.setdefault((p.key, req["source"]), []).append(_ask_detail(req))
+                    if scan_queue.HINT_REDO in (req.get("why") or ()):
+                        redo.add((p.key, req["source"]))
             elif req["filer"] == "trove":
                 asked.setdefault("trove", set()).add(req["source"])
                 why.setdefault(("trove", req["source"]), []).append(_ask_detail(req))
     except (OSError, ValueError) as e:
         log(f"the annotation re-read requests did not load ({type(e).__name__}: {e}); planned without them")
+    _REDO.clear()
+    _REDO.update(redo)
     _ASKED_WHY.clear()
     _ASKED_WHY.update({k: "; ".join(v)[:300] for k, v in why.items()})
     return asked
@@ -2642,7 +2649,10 @@ def by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=frozenset()
     out = fix_rereads_forward(ordered_by_urgency(units, serves, fixing, newest))
     sol = (gale_jumbo_read.SOLUTION_PREFIX, gale_tls_read.SOLUTION_PREFIX)
     first = [u for u in out if str(u.get("rel", "")).startswith(sol)]
-    return first + [u for u in out if not str(u.get("rel", "")).startswith(sol)] if first else out
+    out = first + [u for u in out if not str(u.get("rel", "")).startswith(sol)] if first else out
+    # The pages of puzzles whose hints wait to be redone (and the scans of those pages) lead: the burn cannot
+    # touch such a puzzle until its page is re-read. 12-04: "annotation asked" rereads stood at 16,665 of 29,775.
+    return (sorted(out, key=lambda u: (u.get("paper"), u.get("rel")) not in _REDO) if _REDO else out)
 
 
 def ordered_by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=frozenset()):

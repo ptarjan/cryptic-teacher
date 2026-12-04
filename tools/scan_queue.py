@@ -1143,8 +1143,29 @@ def load_count_left(path):
         _COUNT_LEFT.setdefault(k, v)
 
 
+#: A puzzle waiting for its hints to be redone (shape_queue) whose clue is recorded as misread is re-read once
+#: when its source was last read before this.
+REDO_BEFORE = "2026-12-04T19:10:00+00:00"
+HINT_REDO = "hintRedo"
+
+
+def redo_requests():
+    """A request per puzzle whose hints wait to be redone (shape_queue.pending) with a source_clue_wrong row and a
+    source last read before REDO_BEFORE. The burn leaves such a puzzle alone until its source is re-read, and its
+    own requests sit in REQUESTS on the machine the annotation ran on, which the desktop's queue does not see
+    (12-04: 5,104 open there, 8 here). Derived from the repo's tables and the ledgers, so the re-read closes it
+    on every machine."""
+    import sharded_table
+    # By name, so the filers' static reach does not take in the annotation's modules.
+    ids = set(importlib.import_module("shape_queue").pending())
+    ids &= {k.split("/", 1)[0] for k in sharded_table.load("source_clue_wrong")}
+    t = when(REDO_BEFORE)
+    return [{"id": i, "filer": f, "source": key, "why": [HINT_REDO], "requestedAt": REDO_BEFORE}
+            for i, (f, key, row) in _sorted_sources(sources())[0] if i in ids and read_before(row, t)]
+
+
 def all_open_requests():
-    return open_requests() + flagged_requests() + vote_mended_requests() + count_left_requests()
+    return open_requests() + flagged_requests() + redo_requests() + vote_mended_requests() + count_left_requests()
 
 
 def request_reread(puzzle, clues, why, one=False):
