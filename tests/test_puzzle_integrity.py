@@ -1137,7 +1137,7 @@ try:
 
     # A bulk rewrite leaves thousands of rows to read: they are stored batch by batch, so a
     # run that dies part way (the 15-minute timeout) keeps what it read, and the next resumes.
-    out12b, _ = run_block(block_out12b, merge=False)
+    out12b, _ = run_block(block_out12b, merge=False, SCRATCH=str(scratch) + "/batches")
     died(out12b, "the batched row cache fixture")
     check(out12b, "FILES 6", "the batch fixture holds six puzzles")
     check(out12b, "STORED 3 [2, 2]", "the judged row and the first batch are stored when the second batch dies")
