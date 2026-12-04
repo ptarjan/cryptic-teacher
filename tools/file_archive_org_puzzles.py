@@ -38020,14 +38020,19 @@ def glue_mended(old, puzzle):
     # that has COLUMN_GLUE_FILE clues or more with a neighbour's words in them, a clean reread lacking them, was read through a
     # window that joined its columns (a VLM's crop of two columns, whose rows the recognisers' boxes keep apart: times-2396,
     # "Flying officer? people", "Purer meat (anag the bee.)": no joinedRows on its verdict).
-    if JOINED_HELD.get() or len(by_run) >= COLUMN_GLUE_FILE:
+    if JOINED_HELD.get():
         return joined | tails
+    if len(by_run) < COLUMN_GLUE_FILE:
+        joined = set()
     glued = {lid for lid, was in held.items() if lid in now and glue_dropped(
         was, now[lid]["text"], [t for k, t in held.items() if k != lid] + [c["text"] for k, c in now.items() if k != lid],
         now[lid].get("asPrinted") or ())}
     if len(glued) < COLUMN_GLUE_FILE:
-        return tails  # a joined window glues many clues: one or two are a worse reading ("a lion" to "alien", times-816)
-    return glued | tails | {lid for lid, was in held.items()
+        glued = set()  # a joined window glues many clues: one or two are a worse reading ("a lion" to "alien", times-816)
+    if not joined and not glued:
+        return tails
+    # Either count shows the file was read through a joined window, which cut its line ends too (end_completed).
+    return joined | glued | tails | {lid for lid, was in held.items()
                             if lid in now and end_completed(was, now[lid]["text"], now[lid].get("asPrinted") or ())}
 
 
