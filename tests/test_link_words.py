@@ -52,5 +52,18 @@ for clue, inds, links, defs, want in cases:
     if got != want:
         bad += 1
         print(f"FAIL: {clue!r} link {links} — refused={got}, want {want}")
+# The tree says which copy of a repeated indicator signals (<in#2>): the link keeps the other one.
+# tls-420 23A, indysunday-1649 25A.
+trees = [("Unusual tongue results in defeat in Georgia", "in", "results in", "Unusual tongue"),
+         ("Game in which Cucurella's header has Gunners in hell?", "in", "in which", "Game")]
+for clue, ind, link, d in trees:
+    for at, want in ((clue.rindex(f" {ind} ") + 1, False), (clue.index(f" {ind} ") + 1, True)):
+        errors = []
+        check("1A", {"indicators": [{"text": ind}], "linkWords": [link], "definitions": [{"text": d, "at": 0}],
+                     "wordplay": {"op": "container", "indicators": [{"text": ind, "at": at}], "parts": []}},
+              clue, errors)
+        if bool(errors) != want:
+            bad += 1
+            print(f"FAIL: {clue!r} indicator at {at} — refused={bool(errors)}, want {want}")
 print(f"{len(cases) - bad}/{len(cases)} link-word cases")
 raise SystemExit(1 if bad else 0)

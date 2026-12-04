@@ -9,6 +9,7 @@ import json
 import re
 from pathlib import Path
 
+import wordplay
 from validate_base import indicator_texts, letters, _starts, words_of
 
 # A link word stands in for an equals sign. CORE_LINKS states the rule: it may
@@ -223,11 +224,29 @@ def link_in_block_hints(ann, links):
     return out
 
 
+def _indicator_ats(ann, clue):
+    """app.js treeIndicatorAts(): the wordplay tree's offset for each of indicator_texts(ann), None where it
+    can't be trusted (the list and the tree hold different numbers of that text, or the clue has other words there)."""
+    texts, ats = indicator_texts(ann), {}
+    for i in wordplay._walk(ann.get("wordplay") or {}):
+        for x in i.get("indicators") or ():
+            if isinstance(x, dict) and isinstance(x.get("at"), int):
+                ats.setdefault(x.get("text"), []).append(x["at"])
+    out, seen = [], collections.Counter()
+    for t in texts:
+        mine, n = sorted(ats.get(t, ())), seen[t]
+        seen[t] += 1
+        at = mine[n] if len(mine) == texts.count(t) else None
+        out.append(at if at is not None and at >= 0 and clue[at:at + len(t)] == t else None)
+    return out
+
+
 def place_fragments(ann, clue):
     """Where app.js placedFragments() puts each fragment: (kind, text, index).
 
     A copy of the app's rule, because the check above is only true if it agrees
-    with the render. Definitions claim their stored `at`; the rest take the best
+    with the render. Definitions and the tree's indicators claim their stored `at`
+    (`<in#2>` is the second "in"); the rest take the best
     occurrence still free, longest first, link words last. Ranking is whole word
     and free, then whole word, then free, earliest on a tie. An edge binds only
     where it is a letter, so "'s" may weld to the word before it.
@@ -235,7 +254,7 @@ def place_fragments(ann, clue):
     is_letter = lambda c: c.isascii() and c.isalpha()
     frags = [("def", d.get("text"), d.get("at")) for d in ann.get("definitions") or []
              if isinstance(d, dict)]
-    frags += [("ind", t, None) for t in indicator_texts(ann)]
+    frags += [("ind", t, at) for t, at in zip(indicator_texts(ann), _indicator_ats(ann, clue))]
     frags += [("link", t, None) for t in ann.get("linkWords") or [] if isinstance(t, str)]
     frags = [(k, t, at, n) for n, (k, t, at) in enumerate(frags) if t]
     taken, placed = [], []
