@@ -362,17 +362,6 @@ jobs:
             .git/ct-rows.sqlite*
             ~/.cache/cryptic-teacher/code_reach
         run: bash tools/cache_bg.sh bg save rows
-      # What the annotate shards read to learn whether this store holds the code's
-      # rows: saved exactly when the store is.
-      - name: Save the row cache's code
-        if: ${{ steps.rowwarmth.outputs.cold == 'true' || github.event_name == 'schedule' || fromJSON(steps.pages.outputs.rendered || '0') > 800 }}
-        env:
-          CB_KEY: row-code-${{ github.sha }}
-          CB_GATE: "1"
-          CB_PATH: .row-code
-        run: |
-          python3 tools/row_code.py --write .row-code
-          bash tools/cache_bg.sh bg save rowcode
       - name: Save the clue index
         if: ${{ steps.rowwarmth.outputs.cold == 'true' || github.event_name == 'schedule' || fromJSON(steps.pages.outputs.rendered || '0') > 800 }}
         env:
@@ -711,54 +700,6 @@ jobs:
           path: ${{ runner.temp }}/drift.${{ matrix.shard }}.json
           if-no-files-found: error
           retention-days: 1
-      # A cold row cache makes the build's 12 warming slices ~17 minutes in series.
-      # So a shard whose check passed makes 1/16 of the rows and hands them over
-      # (tools/row_share.py; the build takes them and its slices make what is
-      # missing), but only when the row store the last build saved lacks this
-      # code's rows (tools/row_code.py says). A warm run costs these steps ~15s.
-      # Nothing here can fail the shard (the check already passed): a row that does
-      # not arrive is made by the build, and a wrong one is never found, keyed on
-      # code and file.
-      - name: Restore the row cache's code
-        id: rowcode
-        continue-on-error: true
-        uses: actions/cache/restore@v5
-        with:
-          path: .row-code
-          key: row-code-${{ github.sha }}
-          restore-keys: row-code-
-      # A file the row code reaches, generated, so the shard must build it before it
-      # hashes the code or makes a row.
-      - name: Build the glossary table
-        continue-on-error: true
-        run: python3 tools/build_abbreviations.py
-      - name: Ask whether the build has these rows
-        id: rowstate
-        continue-on-error: true
-        run: |
-          state=$(python3 tools/row_code.py --is .row-code || echo "cold unreadable")
-          echo "$state"
-          case "$state" in warm*) ;; *) echo "cold=true" >> "$GITHUB_OUTPUT" ;; esac
-      - name: Make this shard's rows
-        id: rowsmade
-        if: ${{ steps.rowstate.outputs.cold == 'true' }}
-        continue-on-error: true
-        timeout-minutes: 8
-        env:
-          CT_ROW_TIMES: "1"
-          CT_ROWS_MADE: ${{ runner.temp }}/rows-${{ matrix.shard }}.sqlite
-        run: |
-          pip install pillow
-          python3 tools/fetch_puzzle.py --warm-rows ${{ matrix.shard }}/${{ strategy.job-total }}
-      - name: Hand over this shard's rows
-        if: ${{ steps.rowstate.outputs.cold == 'true' }}
-        continue-on-error: true
-        uses: actions/upload-artifact@v6
-        with:
-          name: rows-${{ matrix.shard }}
-          path: ${{ runner.temp }}/rows-${{ matrix.shard }}.sqlite
-          retention-days: 1
-          if-no-files-found: ignore
 
   # What the shards flagged: raises those allowances and queues the clues as a
   # commit of its own on master (tools/requeue_drift.py --publish).
