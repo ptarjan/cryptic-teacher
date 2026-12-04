@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Link a pure "See N" light to the clue that leads its answer, when the data proves it.
+
+    python3 tools/link_see_pointers.py ID...            # list what would link, and the evidence
+    python3 tools/link_see_pointers.py --write ID...    # link them, drop the withheld records, queue the hints
+
+A light whose clue is only "See 13" continues 13's answer (tools/groups.py). Some filings
+lose the link: the print's "13,16down ... (9,7)" head was not read as a linked clue, so 13-across
+filed with no `group` and a count of its own light or none, and 16-down filed as a bare pointer.
+Linking is a claim about the answer, so it needs proof, and only two kinds count:
+
+  count     the leader's enumeration counts exactly the leader's cells plus its pointers' and cuts
+            into them at word breaks (fetch_puzzle._cuts_into), as reconstruct_groups reads a
+            Guardian count. One arrangement of the pointers cuts, or none is proposed.
+  solution  every light's solution is known and the leader's, then the pointers', joined are
+            a phrase answer_breaks.json holds (its enumeration is then the leader's), or one
+            lexicon word when at least one of the pieces is no word itself (SHOPLIF + TING). Two
+            whole words that happen to join (CAMP + BELL) are not proof, but an attested phrase is.
+
+Not proposed, and left for their own reading:
+  * a leader whose clue names the pointer's number ("Not a 27, 13 almanack" over 27-across "See 1"):
+    a thematic cross-reference (`allow` names the few that are one answer);
+  * a pointer naming several lights, a pointer already in a group, a leader already in a group;
+  * a number two lights carry, unless exactly ONE of them is proved by the evidence above.
+
+Writing a link: the leader gets `group` and the whole answer's enumeration (the continuations
+none, tools/groups.py); an `annotationWithheld` on a linked light goes (its clue is waiting for a hint
+again); a leader that already has a hint, written for its own light, is queued for a redo
+(shape_queue.LINK_JOINED).
+"""
+import argparse
+import itertools
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import enumeration
+import groups
+from groups import entry_id
+
+MAX_POINTERS = 4
+
+
+def _letters(text):
+    return re.sub(r"[^A-Z]", "", (text or "").upper())
+
+
+def _named_way(text):
+    m = re.match(r"(?is)^\s*see\s+\d+\s*(across|ac|a|down|dn|d)\b", text or "")
+    return m and ("across" if m.group(1).lower().startswith("a") else "down")
+
+
+def _mentions(text, number):
+    """Whether a clue's words (not its count) name light `number`."""
+    words = re.sub(r"\(\s*[\d,\-– ;'.]+\)\s*$", "", text or "")
+    return bool(re.search(rf"(?<![\d,]){number}(?!\d)", words))
+
+
+#: A count the scan left in the clue's words with a stray stop or space in it: "(2, 3, 7, 2, 3, 3.)".
+_TEXT_COUNT = re.compile(r"\s*\(\s*(\d+(?:\s*[,\-–]\s*\d+)*)\s*[.,;]?\s*\)\s*$")
+
+
+def _text_count(text):
+    """(the clue's words, its trailing count as "2,3,7") or (text, None)."""
+    m = _TEXT_COUNT.search(text or "")
+    if not m:
+        return text, None
+    return text[:m.start()].rstrip(), re.sub(r"\s+", "", m.group(1))
+
+
+def _own_count(entry):
+    clue = entry["clue"]
+    return clue.get("enumeration") or enumeration.split(clue.get("text") or "")[1] \
+        or _text_count(clue.get("text"))[1]
+
+
+def _pointers(entries):
+    """The pure pointers that sit in no group: {id: (entry, target number, named direction)}."""
+    held = groups.holder_of(entries)
+    out = {}
+    for e in entries:
+        text = e["clue"].get("text") or ""
+        n = groups.pointer_target(text)
+        if n is None or e.get("group") or entry_id(e) in held or e.get("selfClued"):
+            continue
+        if len(re.findall(r"\d+", text)) != 1:
+            continue
+        out[entry_id(e)] = (e, n, _named_way(text))
+    return out
+
+
+def _proof(lead, order, breaks, mixed, lexicon):
+    """(kind, enumeration) when the lights `order` (leader first) are proved one answer, else None."""
+    lengths = [e["length"] for e in order]
+    total = sum(lengths)
+    counts = enumeration.counts(_own_count(lead))
+    if sum(counts) == total:
+        import fetch_puzzle
+        if fetch_puzzle._cuts_into(counts, lengths):
+            return "count", _own_count(lead)
+        return None
+    if counts and sum(counts) != lead["length"]:
+        return None     # the leader counts something else: that is a disagreement, not a gap
+    sols = [e.get("solution") for e in order]
+    if not all(sols) or any(_letters(s) != s or len(s) != e["length"] for s, e in zip(sols, order)):
+        return None
+    joined = "".join(sols)
+    if joined in breaks and joined not in mixed:
+        enum = breaks[joined]
+        if sum(enumeration.counts(enum)) == total and (not counts or len(enumeration.counts(enum)) >= len(counts)):
+            return "phrase", enum
+    if joined in lexicon and not all(s in lexicon for s in sols):
+        return "word", str(total)
+    return None
+
+
+def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
+    """[{leader, group, enumeration, kind, queue}] for each linked answer the data proves.
+
+    `allow` lists pointer ids ("times-5061/26-across") whose leader's clue names them yet which
+    are one answer: they are proposed on the same evidence."""
+    import fetch_puzzle
+    import wordplay
+    if breaks is None:
+        breaks, mixed = fetch_puzzle.answer_breaks()
+    if lexicon is None:
+        lexicon = wordplay._lexicon_words()
+    mixed = mixed or frozenset()
+    entries = puzzle.get("entries") or []
+    pointers = _pointers(entries)
+    pid = puzzle.get("id")
+    # every (leader candidate -> its pointers) the numbers allow
+    cands = {}
+    for pid_, (p, n, way) in pointers.items():
+        for c in entries:
+            if c["number"] != n or c is p or (way and c["direction"] != way):
+                continue
+            if groups.is_pointer(c["clue"].get("text")) or c.get("group") or c.get("alsoLeads"):
+                continue
+            if _mentions(c["clue"].get("text"), p["number"]) and f"{pid}/{pid_}" not in allow:
+                continue
+            cands.setdefault(entry_id(c), (c, []))[1].append(p)
+    chosen = {}
+    for lid, (lead, ptrs) in cands.items():
+        if len(ptrs) > MAX_POINTERS:
+            continue
+        found = {}
+        for perm in itertools.permutations(ptrs):
+            got = _proof(lead, [lead, *perm], breaks, mixed, lexicon)
+            if got:
+                found[tuple(entry_id(p) for p in perm)] = got
+        if len(found) == 1:
+            (perm, (kind, enum)), = found.items()
+            chosen[lid] = (lead, perm, kind, enum)
+    # a pointer both of two same-numbered lights could take is theirs only if one leader is proved
+    claims = {}
+    for lid, (lead, perm, _k, _e) in chosen.items():
+        for q in perm:
+            claims.setdefault(q, []).append(lid)
+    out = []
+    for lid, (lead, perm, kind, enum) in sorted(chosen.items()):
+        if any(len(claims[q]) > 1 for q in perm):
+            continue
+        out.append({"leader": lid, "group": [lid, *perm], "enumeration": enum, "kind": kind,
+                    "queue": bool(lead.get("annotation"))})
+    return out
+
+
+def apply(puzzle, plans):
+    """Write `plans` (proposals) into `puzzle`; return the leaders whose existing hint is to be redone."""
+    import fetch_puzzle
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    redo = []
+    for plan in plans:
+        ids = plan["group"]
+        lead = by_id[ids[0]]
+        enum = plan["enumeration"]
+        words, counted = _text_count(lead["clue"].get("text"))
+        if counted and sum(enumeration.counts(counted)) == sum(enumeration.counts(enum)):
+            lead["clue"]["text"] = words        # the count the scan left in the words is the enumeration's
+        if lead["clue"].get("enumeration") != enum:
+            lead["clue"]["enumeration"] = enum
+            lead["clue"].pop("separators", None)
+        seps = fetch_puzzle.separators(enum, [by_id[i]["length"] for i in ids])
+        for i, s in zip(ids, seps):
+            if s:
+                by_id[i]["clue"]["separators"] = s
+        lead["group"] = list(ids)
+        for i in ids:
+            by_id[i].pop("annotationWithheld", None)
+        for i in ids[1:]:
+            by_id[i].pop("annotation", None)    # a continuation carries none: its "See N" was read as a clue
+        said = (lead.get("annotation") or {}).get("answer") or (lead.get("annotation") or {}).get("spelling")
+        if said and _letters(said) != "".join(by_id[i].get("solution") or "" for i in ids):
+            lead.pop("annotation")              # parsed for half the answer and says so: it cannot stand on the group
+        if plan["queue"]:
+            redo.append(ids[0])
+    return redo
+
+
+def write_linked(path, puzzle):
+    """Write the puzzle and its shim as it stands, keys in the schema's order: the link touches
+    nothing the fetcher's corroboration reads, so the file is rewritten as the menders do
+    (tools/mend_run_on_clues.py) rather than filed again."""
+    import fetch_puzzle
+    import puzzle_schema
+    puzzle = puzzle_schema.order(puzzle_schema.prune(puzzle))
+    path = Path(path)
+    path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    fetch_puzzle.write_shim(path, puzzle)
+
+
+def queue_redo(rows):
+    """Add {puzzle id: [leader id]} to the re-annotation list, once each, for hints written before the link."""
+    import shape_queue
+    with shape_queue.locked():
+        have = shape_queue.load_all()
+        known = {r["id"] for r in have}
+        for pid, lids in sorted(rows.items()):
+            for lid in lids:
+                key = f"{pid}#{lid.split('-')[0]}{lid.split('-')[1][0]}"
+                if key not in known:
+                    have.append({"id": key, "reason": shape_queue.LINK_JOINED})
+        shape_queue.save_all(have)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("ids", nargs="+")
+    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--allow", action="append", default=[], help="puzzle-id/pointer-id whose leader's clue names it")
+    args = ap.parse_args(argv)
+    import fetch_puzzle
+    import puzzle_paths
+    queued = {}
+    for pid in args.ids:
+        path = puzzle_paths.find(pid)
+        puzzle = fetch_puzzle.read_puzzle_file(path)
+        plans = proposals(puzzle, allow=set(args.allow))
+        by_id = {entry_id(e): e for e in puzzle["entries"]}
+        for p in plans:
+            lead = by_id[p["leader"]]
+            print(f"{pid} {' + '.join(p['group'])} ({p['enumeration']}) [{p['kind']}] "
+                  f"{''.join(by_id[i].get('solution') or '?' for i in p['group'])} "
+                  f"{lead['clue'].get('text')!r}{' HINT' if p['queue'] else ''}")
+        if plans and args.write:
+            redo = apply(puzzle, plans)
+            write_linked(path, puzzle)
+            if redo:
+                queued[pid] = redo
+    if queued:
+        queue_redo(queued)
+
+
+if __name__ == "__main__":
+    main()

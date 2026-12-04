@@ -654,6 +654,11 @@ MECHANICAL = ("metaCoincidence",)
 CLUE_MENDED = "clue had next clue run on"
 
 
+#: A leader whose hint was written for its own light, before tools/link_see_pointers.py joined the continuation
+#: that finishes its answer. The old hint parsed half an answer: only a new one settles the row.
+LINK_JOINED = "clue joined to its continuation light: hint read the first light alone"
+
+
 def model_reason(reason):
     """`reason` without the MECHANICAL classes' parts ("a: why; metaCoincidence: why" -> "a: why"); ""
     when nothing else is named. A hint may hold "; " itself: a part starts only at "<class>:"."""
