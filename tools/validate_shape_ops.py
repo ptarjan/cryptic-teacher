@@ -478,6 +478,7 @@ def stamp_device_ops(ann, preamble):
     an indicator per op count it as indicated. The
     stamp is added by code, never by the annotator, and only where the preamble states the device;
     check_device_ops refuses it anywhere else. `ann` is returned as it was when nothing is stamped."""
+    import puzzle_schema
     ops = preamble_device_ops(preamble)
     tree = ann.get("wordplay") if isinstance(ann, dict) else None
     step = preamble_letter_step(preamble)
@@ -491,7 +492,8 @@ def stamp_device_ops(ann, preamble):
                 and not n.get("device"):
             n["device"] = True
             hit = True
-    return {**ann, "wordplay": new} if hit else ann
+    # the schema's key order (it refuses another), `device` after `op`
+    return {**ann, "wordplay": puzzle_schema.order(new, "#/$defs/wordplayNode")} if hit else ann
 
 
 def check_device_ops(ann, preamble):

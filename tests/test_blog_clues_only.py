@@ -49,8 +49,13 @@ def blog_record(drop=None):
 
 rec = blog_record()
 first = rec["entries"][0]
-first["answer"] += "S"                       # the wrong length for its count
+first["answer"] += "S"                       # the wrong length for its count: not held (871965751f)
 rec["entries"][3]["answer"] = ""             # blank
+wrong = rec["entries"][1]                    # a wrong answer of the right length: held, and cross_checked
+wrong_was = wrong["answer"]
+wrong["answer"] = ("Z" if wrong_was[0] != "Z" else "Q") + wrong_was[1:]
+wrong_dir = published[1]["direction"]
+wrong_light = [e["direction"] for e in published[:2]].count(wrong_dir)   # its place among its direction, from 1
 import datetime
 date = datetime.date.fromisoformat(source["date"])
 record, problems = fbp.hold_clues(rec, "sundaytel", date, source.get("setter"), TOOL,
@@ -63,7 +68,10 @@ except puzzle_integrity.RefusedWrite as e:
     fails.append(f"the held record breaks the schema: {e}")
 scratch = Path(tempfile.mkdtemp()) / "clues_only"
 path = clues_only.write(record, scratch)
-if clues_only.read(record["id"], scratch)["clues"]["across"][0].get("blogAnswer") != first["answer"]:
+held = clues_only.read(record["id"], scratch)["clues"]
+if "blogAnswer" in held[published[0]["direction"]][0]:
+    fails.append("a blog answer that does not spell its count went along as blogAnswer")
+if held[wrong_dir][wrong_light - 1].get("blogAnswer") != wrong["answer"]:
     fails.append("the blog's answer did not go along as blogAnswer")
 if "blogAnswer" in clues_only.read(record["id"], scratch)["clues"]["across"][3 if published[3]["direction"] == "across" else 0] \
         and published[3]["direction"] == "across":
@@ -102,7 +110,7 @@ else:
     if puzzle["source"].get("gridOrigin") != "reconstructed":
         fails.append("the promoted puzzle does not say its grid was reconstructed")
 differ = fbp.cross_check(record, fill)
-if differ != [f"across light 1 {published[0]['solution']}/{first['answer']}"]:
+if differ != [f"{wrong_dir} light {wrong_light} {published[1]['solution']}/{wrong['answer']}"]:
     fails.append(f"cross_check did not name the blog's wrong answer alone: {differ}")
 
 # A skipped number, or a clue with no words, is not held.
