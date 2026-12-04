@@ -572,32 +572,42 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "working",
        "at": 30,
-       "note": "working means the letters are worked into a new order"
+       "note": "working can mean moving or in operation, so the letters shift about"
       }
      ],
      "parts": [
       {
-       "words": "stonemason",
-       "at": 19,
-       "note": "taken as written"
-      },
-      {
-       "words": "Names",
-       "at": 0,
-       "gives": "NN",
-       "note": "N is the abbreviation for name, so names gives two Ns"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "forgotten by",
+         "at": 6,
+         "note": "something forgotten is left out, so letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stonemason",
+         "at": 19
+        },
+        {
+         "words": "Names",
+         "at": 0,
+         "gives": "NN",
+         "note": "N is the abbreviation for name, and the plural asks for two"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A mason carving stone forgets inscriptions while working grandly.",
-     "walkthrough": "'forgotten by' says the two Ns leave STONEMASON; 'working' rearranges the eight letters left.",
-     "definitionFit": "A musical direction from Italian meaning to be played in a stately, dignified manner."
+     "surface": "A craftsman carving in grand style cannot remember what people are called.",
+     "definitionFit": "A direction in a musical score, from Italian, telling players to be stately and dignified."
     },
     "features": {
      "answerInScene": false,

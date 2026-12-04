@@ -1176,33 +1176,52 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "suspect",
        "at": 7,
-       "note": "suspect means doubtful, so the letters of remanded are rearranged"
+       "note": "suspect means not to be trusted, so the order of the letters cannot be relied on"
       }
      ],
      "parts": [
       {
-       "words": "remanded",
-       "at": 15
-      },
-      {
-       "words": "men",
-       "at": 35
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "when",
+         "at": 24,
+         "note": "when introduces what has to happen before the letters are used"
+        },
+        {
+         "text": "disappear",
+         "at": 39,
+         "note": "to disappear is to vanish, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "remanded",
+         "at": 15
+        },
+        {
+         "words": "dodgy men",
+         "at": 29,
+         "gives": "EMN",
+         "note": "dodgy means unreliable, so the letters of men are not in their printed order"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A terrorism suspect is held in custody while shady men vanish.",
-     "walkthrough": "'disappear' takes the letters of MEN, in any order ('dodgy'), out of REMANDED; 'suspect' rearranges the leftover RADED.",
-     "definitionFit": "Dread is great fear, much like terror."
+     "surface": "A man accused of bombing is held in custody after shady associates vanish.",
+     "definitionFit": "Great fear or apprehension of what is coming."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "suspect"
     }
    }
   },
