@@ -452,10 +452,12 @@ def preamble_device_ops(preamble):
 # letter"; Genius 168: "letters ... either missing from or wrongly include[d] in their wordplay").
 _WORDPLAY_OF = r"\s+(?:the\s+|their\s+|its\s+|each\s+|every\s+)?(?:clues?[’']?s?\s+)?wordplays?\b"
 _LETTER_STEP = re.compile(
-    r"\b(?:added\s+to|removed\s+from|omitted\s+from|taken\s+(?:from|out\s+of)|missing\s+from|left\s+out\s+of)"
+    r"\b(?:added\s+to|removed\s+from|omitted\s+from|taken\s+(?:from|out\s+of)|(?:missing|lacking)\s+from|left\s+out\s+of)"
     + _WORDPLAY_OF
     + r"|\bwrongly\s+(?:includ\w*|added|present)\s+(?:in|to)" + _WORDPLAY_OF
-    + r"|\bwordplays?\s+(?:omits?|lacks?|misses|is\s+missing)\s+(?:a|an|one|the)\s+(?:single\s+)?letter\b"
+    # Genius 161: "the wordplay in each of the 26 clues is lacking a required letter".
+    + r"|\bwordplays?\s+(?:in\s+each\s+(?:of\s+the\s+\w+\s+)?clues?\s+)?(?:omits?|lacks?|misses|is\s+(?:missing|lacking))"
+    r"\s+(?:a|an|one|the)\s+(?:single\s+|required\s+)?letter\b"
     # Genius 156: "Eleven clues are identically deficient in their cryptic component": the same letters (MM,
     # the solution of the puzzle's own clue) are missing from each of them.
     + r"|\bclues\s+(?:are\s+)?identically\s+deficient\s+in\s+their\s+(?:cryptic\s+component|wordplays?)\b", re.I)

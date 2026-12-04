@@ -32,6 +32,12 @@ PLAIN = "Answers are entered reversed."
 
 same("194 reads as a letter step", preamble_letter_step(G194), True)
 same("279 reads as a letter step", preamble_letter_step(G279), True)
+same("211 reads as a letter step", preamble_letter_step(
+    "In six clues their wordplay element contains surplus letters, to be ignored. In a further six clues more "
+    "recent versions of each of these six letters are lacking from their wordplay."), True)
+same("161 reads as a letter step", preamble_letter_step(
+    "The solution indicated by the wordplay in each of the 26 clues is lacking a required letter."), True)
+same("a clue lacking a definition is none", preamble_letter_step("One clue, lacking a definition, leads to the name."), False)
 same("a plain preamble is none", preamble_letter_step(PLAIN), False)
 same("no preamble is none", preamble_letter_step(None), False)
 
