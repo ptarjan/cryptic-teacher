@@ -1115,25 +1115,45 @@
      "parts": [
       {
        "words": "Up",
+       "at": 0,
        "gives": "STAND",
-       "note": "to be up is to be standing"
+       "note": "'Up!' as an order tells someone to stand"
       },
       {
-       "words": "man",
-       "gives": "PAT",
-       "note": "Pat is a common man's name"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "you've lost",
+         "at": 9,
+         "note": "something lost is no longer there, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "man",
+         "at": 4,
+         "gives": "PATRICK",
+         "note": "Patrick is a man's name"
+        },
+        {
+         "words": "a stack",
+         "at": 21,
+         "gives": "RICK",
+         "note": "a rick is a stack of hay"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A poker player told to get up after losing his chips, and to play the hand he holds.",
-     "walkthrough": "The bracket is surface colour: a pile of chips is a stack, and the order 'Up, Pat' fits a fallen loser.",
-     "definitionFit": "In poker, refusing to draw new cards and keeping the hand dealt is the idiom for holding firm."
+     "surface": "A poker player who has lost a pile of chips is urged to get up and carry on.",
+     "walkthrough": "'You've lost' takes RICK out of PATRICK. The stack is hay, not gambling chips.",
+     "definitionFit": "In poker, a player who does this keeps the original hand and draws no new cards."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Up"
+     "misdirectedWord": "stack"
     }
    }
   },
