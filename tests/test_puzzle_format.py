@@ -258,8 +258,7 @@ for n in cryptics:
         "fetch_puzzle.index_row (the reindex's index row)":
             lambda p: {k: v for k, v in fp.index_row(p).items() if k != "hash"},
         "puzzle_style.style": lambda p: puzzle_style.style(fp.read_puzzle_view(p)),
-        "difficulty.history_row": difficulty.history_row,
-        "difficulty.clue_row": difficulty.clue_row,
+        "difficulty.difficulty_row": difficulty.difficulty_row,
         "showcase.file_facts": lambda p: showcase.file_facts(fp.read_puzzle_view(p)),
         "await_preamble.which": lambda p: await_preamble.which(p, fp.read_puzzle_file(p)),
         "puzzle_integrity._summary (the cross-file row)": lambda p: puzzle_integrity._summary(p),

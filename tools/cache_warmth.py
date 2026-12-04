@@ -40,9 +40,8 @@ def row_maps():
     import difficulty
     return [
         ("fetch_puzzle", "index_row", {"index_row_deps"}, ""),
-        ("difficulty", "clue_row", {"_load_clue_inputs"},
+        ("difficulty", "difficulty_row", {"_load_clue_inputs"},
          difficulty._files_hash(difficulty.LEXICON, difficulty.WORDNET)),
-        ("difficulty", "history_row", set(), ""),
     ]
 
 

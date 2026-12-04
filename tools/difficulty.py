@@ -724,10 +724,9 @@ def blog_file_definitions(folder):
     return out
 
 
-def history_row(path):
+def history_part(puz):
     """(day, id, single-word answers, (answer, definition head) pairs) for
-    one puzzle file, or None for an undated puzzle; history() counts these."""
-    puz = read_puzzle_view(path)
+    one viewed puzzle, or None for an undated puzzle; history_of() counts these."""
     day = series_meta.puzzle_day(puz)
     if not day:
         return None
@@ -746,6 +745,11 @@ def history_row(path):
 
 @functools.lru_cache(maxsize=1)
 def history():
+    """history_of() the rows of every puzzle file (difficulty_rows())."""
+    return history_of(difficulty_rows())
+
+
+def history_of(rows):
     """{puzzle id: {"answer_novelty", "pairing_novelty"}}, each counted over
     every puzzle of every series dated strictly before that one.
 
@@ -769,9 +773,7 @@ def history():
 
     Higher is less familiar. Each is None until HISTORY_FLOOR earlier puzzles
     (earlier defined puzzles, for the pairing) are behind it."""
-    rows = [r for r in row_cache.cached_map("difficulty", history_row, puzzle_files(),
-                                            deps=history_row_deps) if r]
-    rows.sort(key=lambda r: r[0])
+    rows = sorted((r[0] for r in rows if r[0]), key=lambda r: r[0])
     seen, paired = {}, {}
     n_all = n_defined = 0
     out, i = {}, 0
@@ -978,18 +980,33 @@ def _load_clue_inputs():
     wordnet()
 
 
-def clue_row(path):
-    """(id, whether the grid is barred, clue_parts()) for one puzzle file:
+def clue_part(puz):
+    """(id, whether the grid is barred, clue_parts()) for one viewed puzzle:
     what all_scores() needs of it besides the corpus-wide history. None for
     the parts of a puzzle that is not a cryptic, which raw() leaves unrated."""
-    puz = read_puzzle_view(path)
     return puz["id"], bool(puz.get("bars")), None if puzzle_style.is_straight(puz) else clue_parts(puz, _RANK)
 
 
-def clue_row_deps(path, row):
-    """What clue_row() read besides its file and the lexicon and wordnet
+def difficulty_row(path):
+    """(history_part(), clue_part()) for one puzzle file, from one view of it:
+    the two used to view every file each. The history part is None for an
+    undated puzzle, which still has a clue part."""
+    puz = read_puzzle_view(path)
+    return history_part(puz), clue_part(puz)
+
+
+def difficulty_row_deps(path, row):
+    """What difficulty_row() read besides its file and the lexicon and wordnet
     (tools/row_cache.py): the puzzle's blog facts."""
-    return blog_fact_hashes().get(row[0])
+    return blog_fact_hashes().get(row[1][0])
+
+
+def difficulty_rows(paths=None):
+    """difficulty_row() of each of `paths` (every puzzle file by default),
+    kept per file by tools/row_cache.py."""
+    return row_cache.cached_map("difficulty", difficulty_row, puzzle_files() if paths is None else paths,
+                                roots={"_load_clue_inputs"}, salt=_files_hash(LEXICON, WORDNET),
+                                deps=difficulty_row_deps, prepare=_load_clue_inputs)
 
 
 def check_row(path):
@@ -1038,11 +1055,6 @@ def checked_score(row, ctx):
     return rate(checked_raw(row, ctx), row["bars"], ctx.base)
 
 
-def history_row_deps(path, row):
-    """What history_row() read besides its file: the puzzle's blog facts."""
-    return row and blog_fact_hashes().get(row[1])
-
-
 def _files_hash(*paths):
     h = hashlib.sha1()
     for p in paths:
@@ -1052,11 +1064,8 @@ def _files_hash(*paths):
 
 def warm_rows(paths):
     """Make the stored rows all_scores() and history() read, for `paths` only
-    (tools/fetch_puzzle.py --warm-rows): the same calls, so the same keys."""
-    row_cache.cached_map("difficulty", clue_row, paths, roots={"_load_clue_inputs"},
-                         salt=_files_hash(LEXICON, WORDNET), deps=clue_row_deps,
-                         prepare=_load_clue_inputs)
-    row_cache.cached_map("difficulty", history_row, paths, deps=history_row_deps)
+    (tools/fetch_puzzle.py --warm-rows): the same call, so the same keys."""
+    difficulty_rows(paths)
 
 
 def all_scores(base=None):
@@ -1066,17 +1075,16 @@ def all_scores(base=None):
     because the harnesses that choose components measure it against the
     SNITCH, and the comments are solver times too.
 
-    Each file's clue_row() comes off tools/row_cache.py, made again only for
-    a file, blog facts, lexicon or wordnet that changed."""
+    Each file's difficulty_row() comes off tools/row_cache.py, made again only
+    for a file, blog facts, lexicon or wordnet that changed. The rows are read
+    once and handed to history_of(), so the pass is not run twice."""
     base = load_baseline() if base is None else base
-    fam, comments, cm = history(), load_comments(), base.get("comment_blend") or {}
-    rows = row_cache.cached_map("difficulty", clue_row, puzzle_files(), roots={"_load_clue_inputs"},
-                                salt=_files_hash(LEXICON, WORDNET), deps=clue_row_deps,
-                                prepare=_load_clue_inputs)
+    rows = difficulty_rows()
+    fam, comments, cm = history_of(rows), load_comments(), base.get("comment_blend") or {}
     # Keyed by ID, not number: two papers can reach the same number and the
     # caller would then get whichever was scored last.
     out = {}
-    for pid, bars, parts in rows:
+    for _, (pid, bars, parts) in rows:
         if parts is None:
             continue
         s = rate(with_history(parts, fam.get(pid)), bars, base)

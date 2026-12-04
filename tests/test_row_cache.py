@@ -7,8 +7,8 @@
 # A scratch corpus of three files is mapped with a parser that counts what it
 # reads. A second map parses nothing; an edited file is parsed again and its
 # row changes; a changed deps() value re-parses that row alone; a changed code
-# key re-parses every file. Then the definitions index_row(), history_row()
-# and clue_row() reach may name only the tools/data files their keys cover
+# key re-parses every file. Then the definitions index_row() and
+# difficulty_row() reach may name only the tools/data files their keys cover
 # (blog facts, ninas, lexicon, wordnet): a new data input fails here until it
 # is keyed. Never reads ~/.cache or the checkout's store: the store is scratch.
 import atexit
@@ -203,8 +203,7 @@ check("sidecars in another series' folder", sorted(strays)[:3], [])
 # carry the puzzle's own rows (shape_queue.listed_ids).
 KEYED = {("puzzle_tags", "NINAS"), ("shape_queue", "PATH"), ("shape_queue", "DATA"), ("shape_queue", "FOLDER")}
 for module, roots in [("fetch_puzzle", {"index_row", "index_row_deps"}),
-                      ("difficulty", {"history_row", "history_row_deps"}),
-                      ("difficulty", {"clue_row", "clue_row_deps", "_load_clue_inputs"}),
+                      ("difficulty", {"difficulty_row", "difficulty_row_deps", "_load_clue_inputs"}),
                       ("difficulty", {"check_row", "check_row_deps", "_load_clue_inputs"})]:
     past, _ = row_cache.reach_past_derived(module, roots)
     for mod, name in code_reach.reach(module, roots):
@@ -219,7 +218,7 @@ LEX = difficulty.LEXICON.name
 check("books.json is keyed for fetch_puzzle rows",
       any(p.name == "books.json" for p in row_cache.data_files("fetch_puzzle", {"index_row", "index_row_deps"})), True)
 check("lexicon is keyed for clue rows",
-      any(p.name == LEX for p in row_cache.data_files("difficulty", {"clue_row", "_load_clue_inputs"})), True)
+      any(p.name == LEX for p in row_cache.data_files("difficulty", {"difficulty_row", "_load_clue_inputs"})), True)
 
 # blocks.json, which every blog-facts run rewrites, reaches these rows only
 # through build_abbreviations.table(): the table they read keys them, not the
