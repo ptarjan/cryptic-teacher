@@ -42,7 +42,7 @@ DATE_ROW = re.compile(r"^\W*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[
 HEADING = re.compile(r"^\W*CLUES\W*$")
 #: The title row ("Crossword No. 522. By Sirius", "Crossword 2,946") or the setter's alone ("by Amicus") the preamble stands
 #: under when the page prints no notice over it, and the words of the notice's own rows that are not.
-TITLE = re.compile(r"Crossword\W+(?:No\W+)?\d|^\W*THE\s+LISTENER\W*$|^\W*by\s+[A-Z]\w+(?:\s+\w+){0,2}\W*$|^\W*No\W+[\d,]{3,6}\b")
+TITLE = re.compile(r"Crossword\W+(?:No\W+)?\d|^\W*THE\s+LISTENER(?:\s+CROSSWORD)?\W*$|^\W*by\s+[A-Z]\w+(?:\s+\w+){0,2}\W*$|^\W*No\W+[\d,]{3,6}\b")
 NOT_TITLE = re.compile(r"marked|corner|envelope|Editor|solutions?\s+of|Report|Solution", re.IGNORECASE)
 #: A row of a coupon's lines (the entry form printed under the grid), no text of a preamble's.
 FORM = re.compile(r"^\W*(?:name|address|alternative\s*prize)\W*$", re.IGNORECASE)
@@ -100,6 +100,25 @@ def columns_of(lists):
     if abs(down[1] - across[1]) <= (across[3] - across[1]) and (other := column_of(d_lines, down)):
         column = (min(column[0], other[0]), max(column[1], other[1]))
     return column, across
+
+
+#: The rows under a heading that give its column's width (columns_under).
+UNDER_ROWS = 8
+
+
+def columns_under(words, head):
+    """(columns, heading) of the list `head` (the ACROSS heading) heads, read off the word boxes `words` under it
+    when no line list gave a column (a reading whose lines were another puzzle's, columns_of): the column starts
+    at the heading's left edge and runs as far as the text under it does (reach(), band by band over UNDER_ROWS); None
+    where no single-word boxes stand under the heading."""
+    h = head[3] - head[1]
+    top = head[3]
+    if not any(top <= b[1] <= top + UNDER_ROWS * h and len(b[4].split()) == 1 for b in words):
+        return None
+    # Row by row (a band of at most two rows, where reach() takes a whole row's word gaps as no channel): the
+    # numbers of a list's clues stand apart from their text in every row, which a channel over all the rows would end at.
+    edge = max(reach(words, (head[0], head[0] + 1), top + i * 1.5 * h, top + (i + 1) * 1.5 * h) for i in range(UNDER_ROWS))
+    return (head[0], edge), head
 
 
 def column_of(lines, head):
@@ -860,6 +879,8 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
     anchor: none printed), "rapid", "disagree" or "guard"."""
     why = {} if why is None else why
     geometry = next((g for _, _, lists in readings if (g := columns_of(lists))), None)
+    if not geometry:
+        geometry = next((g for name, words, lists in readings if lists and (g := columns_under(words, lists[0][0]))), None)
     if not geometry:
         why["why"] = "geometry"
         return None
