@@ -1183,58 +1183,71 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
-     "unchecked": true,
-     "gives": "REALISE",
+     "op": "charade",
      "indicators": [
       {
-       "text": "moved",
-       "note": "the letters are moved about into a new order"
+       "text": "behind",
+       "at": 44,
+       "note": "behind says that one piece follows another in the answer"
       }
      ],
      "parts": [
       {
-       "op": "deletion",
-       "unchecked": true,
-       "gives": "REALISE",
+       "words": "river",
+       "at": 51,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      },
+      {
+       "op": "anagram",
        "indicators": [
         {
-         "text": "leaves",
-         "note": "the second 'leaves' is the verb: the abbreviation goes away from the word"
+         "text": "moved",
+         "at": 38,
+         "note": "moved means shifted around, so the letters change places"
         }
        ],
        "parts": [
         {
-         "words": "river",
-         "gives": "R",
-         "note": "abbreviation for river"
-        },
-        {
-         "words": "leaves",
-         "note": "the first 'leaves', taken as written"
-        },
-        {
-         "words": "very small",
-         "gives": "V",
-         "note": "abbreviation for very, small as a letter"
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "leaves",
+           "at": 28,
+           "pick": 2,
+           "note": "leaves means departs, so something goes out of the word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "leaves",
+           "at": 9,
+           "note": "taken as written"
+          },
+          {
+           "words": "very small",
+           "at": 17,
+           "gives": "V",
+           "note": "very, made small, is shortened to V"
+          }
+         ]
         },
         {
          "words": "I",
-         "note": "taken as written"
+         "at": 36
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A twig and its leaves, some tiny, shifted to the riverbank.",
-     "walkthrough": "'Twig' is the slang verb for understand, not a small branch. LEAVES loses V, gains I and is rearranged after R.",
-     "definitionFit": "To twig is informal British for to grasp or understand suddenly, which is to realise."
+     "surface": "Bits of a tree, with tiny foliage, are shifted by someone to the far side of a river.",
+     "walkthrough": "'(very small leaves)' takes V from LEAVES; 'moved' rearranges LEAES and I into EALISE, which goes 'behind' R. 'Twig' is a verb, British slang for catching on.",
+     "definitionFit": "Both verbs mean to become aware of something or suddenly understand it."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "joke": "pun",
+     "aptDefinition": false,
      "misdirectedWord": "Twig"
     }
    }

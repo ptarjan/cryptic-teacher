@@ -1721,9 +1721,9 @@
      "op": "anagram",
      "indicators": [
       {
-       "text": "___",
+       "text": "___, having",
        "at": 6,
-       "note": "the first blank, once filled, becomes the signal to jumble the word before it, as things gone astray are muddled"
+       "note": "once filled, the first blank says that the letters have gone astray, so they need a new order"
       }
      ],
      "parts": [
@@ -1731,14 +1731,9 @@
        "op": "deletion",
        "indicators": [
         {
-         "text": "having",
-         "at": 11,
-         "note": "having with the blank filled reads as having dropped something"
-        },
-        {
-         "text": "___",
+         "text": "___ direction at the off",
          "at": 18,
-         "note": "the second blank, filled with the same word, says a letter has gone missing"
+         "note": "once filled, the second blank says that something has gone missing: the letter that starts, or is 'at the off' of, 'direction'"
         }
        ],
        "parts": [
@@ -1748,21 +1743,7 @@
          "note": "taken as written"
         },
         {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "at the off",
-           "at": 32,
-           "note": "at the start, so only the first letter"
-          }
-         ],
-         "parts": [
-          {
-           "words": "direction",
-           "at": 22,
-           "note": "the word whose first letter goes"
-          }
-         ]
+         "gives": "D"
         }
        ]
       }
@@ -1771,13 +1752,13 @@
     "andLit": true,
     "explanation": {
      "surface": "Idiots are wandering about, having gone astray from the start.",
-     "walkthrough": "The same word fills both blanks; read as a sentence it makes sense, and read as instructions it builds itself.",
-     "definitionFit": "Being lost means having no sense of direction, which the filled-in sentence describes."
+     "walkthrough": "The same word fills both blanks: the second takes D, the start of 'direction', from DOLTS, and the first rearranges what is left.",
+     "definitionFit": "Completing the sentence with it describes fools who went astray as soon as they set out."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": true,
-     "misdirectedWord": "Dolts"
+     "misdirectedWord": "off"
     }
    }
   },
@@ -1890,8 +1871,8 @@
    "annotation": {
     "definitions": [
      {
-      "text": "utterance",
-      "at": 24
+      "text": "In extremes of anguish, utterance finally emitted in seething rage",
+      "at": 0
      }
     ],
     "wordplay": {
@@ -1900,7 +1881,8 @@
       {
        "text": "In",
        "at": 0,
-       "note": "the mixed letters sit in between the outer letters"
+       "pick": 1,
+       "note": "in says that one piece sits inside another"
       }
      ],
      "parts": [
@@ -1917,7 +1899,7 @@
         {
          "words": "anguish",
          "at": 15,
-         "note": "the word whose ends are used"
+         "note": "only its extremes are used"
         }
        ]
       },
@@ -1927,7 +1909,7 @@
         {
          "text": "seething",
          "at": 53,
-         "note": "seething suggests churning, so the letters are churned up"
+         "note": "seething means boiling and churning, so the letters are stirred up"
         }
        ],
        "parts": [
@@ -1935,19 +1917,33 @@
          "op": "deletion",
          "indicators": [
           {
-           "text": "finally emitted",
-           "at": 34,
-           "note": "the final letter is let out, dropped from the word"
+           "text": "emitted in",
+           "at": 42,
+           "note": "emitted means given out, so something is let go from the word"
           }
          ],
          "parts": [
           {
            "words": "rage",
            "at": 62,
-           "note": "the word that loses its last letter"
+           "note": "taken as written"
           },
           {
-           "gives": "E"
+           "op": "last",
+           "indicators": [
+            {
+             "text": "finally",
+             "at": 34,
+             "note": "finally means at the end, so only the closing letter is meant"
+            }
+           ],
+           "parts": [
+            {
+             "words": "utterance",
+             "at": 24,
+             "note": "only its closing letter is used"
+            }
+           ]
           }
          ]
         }
@@ -1955,13 +1951,15 @@
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "In agony, a person finally lets out a cry while boiling with fury.",
-     "definitionFit": "Aargh is an exclamation of pain, frustration or anger, so it is a vocal utterance."
+     "surface": "Someone in agony at last lets out a cry while boiling with fury.",
+     "walkthrough": "'emitted in' drops the letter that 'finally' picks, 'seething' makes ARG of the rest, and the first 'In' puts that between the 'extremes of' 'anguish'.",
+     "definitionFit": "It is the written form of a cry of pain, frustration or anger, just what the whole clue describes."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false,
+     "aptDefinition": true,
      "misdirectedWord": "emitted"
     }
    }
