@@ -85,7 +85,8 @@ jobs:
       # rather than actions/checkout, which deletes an existing repository's refs
       # before it fetches. tests/test_ci_checkout.sh runs this script twice
       # against a local origin.
-      - name: Restore the git store
+      - &restore-git
+        name: Restore the git store
         uses: actions/cache/restore@v5
         with:
           path: |
@@ -94,7 +95,8 @@ jobs:
             .git/refs/ct
           key: git-store-${{ github.sha }}
           restore-keys: git-store-
-      - name: Check out
+      - &checkout
+        name: Check out
         id: checkout
         env:
           TOKEN: ${{ github.token }}
@@ -657,8 +659,11 @@ jobs:
       # 4 vCPU and shared with nothing.
       VALIDATE_JOBS: "4"
     steps:
-      - name: Check out
-        uses: actions/checkout@v5
+      # The build job's two steps, restored only (the build saves the store): the
+      # full tree took ~125s of a shard through actions/checkout, ~109 of it the
+      # fetch, and ~20s from the store. A missing store fetches from scratch.
+      - *restore-git
+      - *checkout
       - name: Set up Python
         uses: actions/setup-python@v6
         with:

@@ -80,6 +80,8 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # Every run adds the blobs it fetched and none are dropped, so a
+          # store grown past twice the tree starts over.
           if [ -d .git/objects ] && [ "$(du -sm .git/objects | cut -f1)" -gt 1500 ]; then
             echo "git store over 1500MB: fetching from scratch"; rm -rf .git
           fi
@@ -88,7 +90,11 @@ jobs:
           auth=$(printf 'x-access-token:%s' "${TOKEN:-}" | base64 -w0)
           git -c protocol.version=2 -c "http.extraheader=AUTHORIZATION: basic $auth" \
             fetch --no-tags --no-recurse-submodules --depth=1 origin "+$GITHUB_SHA:refs/remotes/origin/master"
-          git checkout -q --force -B master refs/remotes/origin/master
+          # Writing ~54k files is inflating and writing, which parallel checkout
+          # spreads over the cores (checkout.workers=0 is one per core).
+          git -c checkout.workers=0 checkout -q --force -B master refs/remotes/origin/master
+          git update-ref refs/ct/base HEAD
+          echo "git store: $(du -sm .git/objects | cut -f1)MB"
       - uses: ./.github/actions/setup
         with:
           pip: ruff

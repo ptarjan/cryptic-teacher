@@ -22,6 +22,17 @@ wf = yaml.safe_load(open(sys.argv[1]))
 steps = {s.get("name"): s for s in wf["jobs"]["build"]["steps"]}
 open(f"{sys.argv[2]}/checkout.sh", "w").write(steps["Check out"]["run"])
 open(f"{sys.argv[2]}/paths", "w").write(steps["Restore the git store"]["with"]["path"])
+# The same two steps run in the annotate shards and in tests.yml's jobs (one script, by YAML anchor
+# in each file, so what runs there is what the runs below test); restored only, saved by the build.
+tests = yaml.safe_load(open(sys.argv[1].replace("pages.yml", "tests.yml")))
+for where, jobs in ((wf, ("annotate",)), (tests, ("generated", "smoke", "test"))):
+    for job in jobs:
+        got = {s.get("name"): s for s in where["jobs"][job]["steps"]}
+        for name in ("Restore the git store", "Check out"):
+            # tests.yml's differ only in `shell: bash` (its jobs default to the offline shell) and no id.
+            norm = lambda s: {k: v for k, v in (s or {}).items() if k not in ("id", "shell")}
+            if norm(got.get(name)) != norm(steps[name]):
+                sys.exit(f"test_ci_checkout: {job} does not run the build's {name} step")
 # Deflate was the upload's bottleneck (65s at 6, 40s at 1) on an artifact
 # that is half PNG: stored, it is bound by the network.
 if steps["Upload the site"]["with"].get("compression-level") != 0:
