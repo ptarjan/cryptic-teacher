@@ -6241,6 +6241,37 @@ SPECK_GAP = 20
 SPECK_WORDS = re.compile(r"[A-Za-z]{1,6}[.,?!;:-]?(?:\s[A-Za-z]{1,4}[.,?!]?)?")
 
 
+def bridged_split(row):
+    """[pieces] of `row` (merge_rows' pieces, (y0, y1, x0, x1, text)) as one list, or split into the printed rows it
+    bridged: a row's band grows with each piece, so a tall box (or one on the band's edge) draws the line above or below
+    into it ("10 Pancake, (8) perhaps, put into": the (8) ends the clue above). Two pieces of one printed row never
+    share more than half the narrower one's width, so a row holding such a pair is split: each piece joins the piece
+    nearest to its left that holds the other's middle in its band, the rest start rows."""
+    def clash(a, b):
+        return min(a[3], b[3]) - max(a[2], b[2]) > 0.5 * min(a[3] - a[2], b[3] - b[2])
+    if not any(clash(a, b) for i, a in enumerate(row) for b in row[i + 1:]):
+        return [row]
+    head = list(range(len(row)))
+
+    def root(i):
+        while head[i] != i:
+            i = head[i]
+        return i
+    for j, p in enumerate(row):
+        near = None
+        for i, q in enumerate(row):
+            if q[2] < p[2] and q[3] - p[2] <= 0.5 * (p[3] - p[2]) and (
+                    q[0] <= (p[0] + p[1]) / 2 <= q[1] or p[0] <= (q[0] + q[1]) / 2 <= p[1]) \
+                    and (near is None or abs(p[2] - q[3]) < near[0]):
+                near = (abs(p[2] - q[3]), i)
+        if near:
+            head[root(j)] = root(near[1])
+    parts = {}
+    for i, p in enumerate(row):
+        parts.setdefault(root(i), []).append(p)
+    return sorted(parts.values(), key=lambda r: sum(p[0] + p[1] for p in r) / len(r)) if len(parts) > 1 else [row]
+
+
 def merge_rows(col):
     """One line per printed row: pieces whose middles fall inside each other's
     height (a clue number read apart from its words) joined left to right."""
@@ -6263,7 +6294,7 @@ def merge_rows(col):
         else:
             rows.append([piece])
     out = []
-    for r in rows:
+    for r in [part for row in rows for part in bridged_split(row)]:
         r.sort(key=lambda l: l[2])
         texts = [l[4] for l in r]
         if len(r) > 1 and (SPECK_HEAD.fullmatch(texts[0]) and CLUE_OPENS.match(texts[1])
