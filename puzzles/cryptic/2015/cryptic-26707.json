@@ -530,45 +530,56 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "tours",
        "at": 16,
-       "note": "tours means goes round and about, so these letters are rearranged"
+       "note": "tours means travels around, so the letters move about into a new order"
       }
      ],
      "parts": [
       {
-       "op": "charade",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "sadly missing",
+         "at": 28,
+         "note": "missing means some letters are taken away, and sadly says they need not be in their usual order"
+        }
+       ],
        "parts": [
         {
-         "words": "No seats",
-         "at": 0,
-         "note": "taken as written"
+         "op": "charade",
+         "parts": [
+          {
+           "words": "No seats",
+           "at": 0
+          },
+          {
+           "words": "full",
+           "at": 11
+          }
+         ]
         },
         {
-         "words": "full",
-         "at": 11,
-         "note": "taken as written"
+         "words": "fan",
+         "at": 24,
+         "gives": "NAF",
+         "note": "taken as written, but in the order its letters come out"
         }
        ]
-      },
-      {
-       "words": "fan",
-       "at": 24,
-       "note": "taken as written, and removed from the pool"
       }
      ]
     },
     "explanation": {
-     "surface": "A fan laments that every seat is gone and the tour is full, so they miss the concert.",
-     "walkthrough": "Shuffle NO SEATS FULL ('tours'); 'sadly missing' says the letters of FAN, rearranged, are taken out, leaving the answer.",
-     "definitionFit": "Gigs with no tickets left are what the clue's preceding phrases describe, so 'such events' points to sold-out shows."
+     "surface": "A band's concerts are fully booked, and an unhappy fan cannot get a ticket.",
+     "walkthrough": "'sadly missing' takes the letters of 'fan', in a different order, out of 'No seats full'. 'tours' then rearranges what is left.",
+     "definitionFit": "The whole clue describes them: concerts with every ticket gone, so that a fan has to miss out."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "tours"
     }
    }
