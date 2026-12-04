@@ -2,7 +2,7 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { ROOT, assert, clueText, entryId, fs, groupsOf, inSlice, path, pp, registry } = T;
+const { ROOT, assert, clueText, entryId, fs, inSlice, path, pp, registry } = T;
 // The sweeps below read every puzzle file there is, not only the loaded ones. Each slice
 // reads its own share (tools/ci_cache.js inSlice), so a run reads each file once.
 const mine = (f) => inSlice(path.basename(f, ".json"));
@@ -97,7 +97,9 @@ const mine = (f) => inSlice(path.basename(f, ".json"));
     // A puzzle whose only gaps are blank clues has to count as done, or it sits in the
     // backlog forever.
     if (annotatedInIndex.has(puz.id)) {
-      const continuations = new Set(puz.entries.flatMap((e) => groupsOf(e).flatMap((grp) => grp.slice(1))));
+      // A light named in `selfClued` is an answer of its own, so it counts (tools/groups.py leader_of).
+      const continuations = new Set(puz.entries.flatMap((e) => [e, ...(e.alsoLeads || [])].flatMap((h) =>
+        (h.group || []).filter((id) => id !== entryId(e) && !(h.selfClued || []).includes(id)))));
       const answerable = puz.entries.filter((e) => hasWords(clueText(e)) && !continuations.has(entryId(e)));
       // A clue withheld for the text it still has is done too (fetch_puzzle.withheld_stands).
       const withheldStands = (e) => !e.annotation && e.annotationWithheld

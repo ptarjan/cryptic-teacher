@@ -601,10 +601,11 @@ def clues(text, see=True, tails=False):
     # LINKED_HEAD_TAIL: a head naming several lights ("18 and 25", "5&15", "6and6 down", "12,3,24ac,24dn") also ends
     # where its last number or direction word is dashed or glued to the clue's first word ("25-No sudden", "5&15Do
     # repeat", "11 & 12Raves", "downThis"): the clue opens there, not on its first number with "and 25-No ..." as
-    # words. Only a head with a second number: a lone number glued to a word stays glued_number's.
+    # words. Only a head with a second number: a lone number glued to a word stays glued_number's, and so does one
+    # with a speck between its two digits ("1,7Breach", clue 17: clue_text.GLUED_PAIR).
     start = re.compile(rf"\s*((?:{NUM}(?:(?-i:[AD])(?=/))?|{JUNK_NUM}(?-i:(?=\s+[\"']?[A-Z])))"
                        rf"(?P<links>(?:(?:\s*(?:,|&|and)\s*|/)\d{{1,2}}(?:(?-i:[AD])\b|\s*(?:across|down|ac|dn))?)+)?)"
-                       rf"(?:[.,*]?\s+(?=\S)|(?(links)(?:\s*[-\u2013\u2014]\s*(?=(?-i:[A-Z\"'\u2018\u201c]))|(?=(?-i:[A-Z][a-z])))|(?!)))",
+                       rf"(?:[.,*]?\s+(?=\S)|(?(links)(?:\s*[-\u2013\u2014]\s*(?=(?-i:[A-Z\"'\u2018\u201c]))|(?<!(?<!,)\b\d,\d)(?=(?-i:[A-Z][a-z])))|(?!)))",
                        re.IGNORECASE)
     text = clue_text.mend_between_clues(text)
     # A count before a capitalised word, at most a speck between ("(5). He",
