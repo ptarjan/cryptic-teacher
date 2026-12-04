@@ -40,7 +40,4 @@ STANDS = {
     # fit (BLOCK_FIX), so listener_gaps.fill_columns reads the clue columns of a number that now joins: only the pages of
     # tools/data/listener_block_clues.json move; refused numbers elsewhere are not rejoined.
     "81c518f4d7ada2e9": "286e728875b34dcc",  # file_gale_listener's join_key
-    # file_gale_listener.build files the preamble a reading carries (gale_preamble): no reading saved before has one,
-    # so refused numbers are not rejoined for it.
-    "839dc51a5430911a": "0946bcca1ed2325d",  # file_gale_listener's join_key
 }

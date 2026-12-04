@@ -10,6 +10,7 @@
 # Synthetic words only: no OCR, nothing read from disk.
 import _path  # puts tools/ on sys.path
 import gale_preamble as gp
+import quotes
 
 ACROSS = (100, 500, 200, 530, "ACROSS")
 DOWN = (700, 900, 800, 930, "DOWN")
@@ -83,7 +84,7 @@ tail = [NOTICE[0], "Closing date first post on", "Wednesday, May 1"] + PREAMBLE
 assert run({"en5": tail, "ch": tail}, tail) == TEXT
 
 # The print's curly quotes.
-assert gp.typeset("Thus' Hardy's strange tale' would") == "Thus ‘Hardy’s strange tale’ would"
-assert gp.typeset("The 'tis reckoned") == "The ’tis reckoned"
-assert gp.typeset("Morse--the code") == "Morse—the code"
+assert quotes.typeset("Thus' Hardy's strange tale' would") == "Thus ‘Hardy’s strange tale’ would"
+assert quotes.typeset("The 'tis reckoned") == "The ’tis reckoned"
+assert quotes.typeset("Morse--the code") == "Morse—the code"
 print("ok")

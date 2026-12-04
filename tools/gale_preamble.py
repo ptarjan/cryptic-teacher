@@ -21,6 +21,7 @@ import statistics
 from difflib import SequenceMatcher
 
 import ocr_clues
+import quotes
 
 #: The notice's first row ("Prizes (for the first three ...", "Prize: Book token") ...
 NOTICE_START = re.compile(r"^\W*Pr[il1]z?[ez]s?\b", re.IGNORECASE)
@@ -235,13 +236,9 @@ def reading_of(words, geometry, bottom, wordy=False):
 
 # ------------------------------------------------------------ the vote
 
-QUOTES = str.maketrans({"‘": "'", "’": "'", "`": "'", "“": '"', "”": '"',
-                        "–": "-", "—": "-", "−": "-"})
-
-
 def key(word):
     """What two readings of a word compare on: its letters and marks, the quotes' and dashes' kinds not."""
-    return word.translate(QUOTES).lower()
+    return quotes.folded(word).lower()
 
 
 def slice_key(words):
@@ -355,30 +352,6 @@ def vote(texts, families):
     return " ".join(out)
 
 
-def typeset(text):
-    """The text with the print's curly quotes for the straight ones a reader gave: an apostrophe inside a word, a
-    single quote at a word's edge opening or closing in turn (one a reader left on the word before the quotation,
-    "Thus' Hardy's", goes to the word it opens), double quotes either way."""
-    text = re.sub(r"\s*--+\s*", "\u2014", text)
-    text = re.sub(r"(?<=\w)'(?=\w)", "\u2019", text)
-    text = re.sub(r"(?<![\w'])'(?=(?:tis|twas|twere|twill|em)\b)", "\u2019", text)
-    toks, inside, carry = text.split(" "), False, ""
-    for i, tok in enumerate(toks):
-        tok = carry + tok
-        carry = ""
-        if re.match(r"^[(\[]*'", tok):
-            tok, inside = tok.replace("'", "\u2018", 1), True
-        elif re.search(r"'[^\w']*$", tok):
-            if inside:
-                tok, inside = re.sub(r"'(?=[^\w']*$)", "\u2019", tok), False
-            elif i + 1 < len(toks) and toks[i + 1][:1].isalnum():
-                tok, carry, inside = re.sub(r"'(?=[^\w']*$)", "", tok), "\u2018", True
-        toks[i] = tok
-    text = re.sub(r"'", "\u2019", " ".join(toks))
-    text = re.sub(r'(?<![\w.,;:!?)\u2019])"(?=\w)', "\u201c", text)
-    return re.sub(r'"', "\u201d", text)
-
-
 #: The engine of each reader (ocr_clues.FAMILIES).
 TESS = "tesseract"
 #: The RapidOCR readings agree to this ratio before a crop is read again (a page they disagree on is no
@@ -452,7 +425,7 @@ def preamble(readings, crop_words=None, why=None, third=None):
             or COMMA_CAPITAL.search(text)):
         why["why"] = "guard"
         return None
-    typed = typeset(text)
+    typed = quotes.typeset(text)
     if unclosed(typed):
         why["why"] = "guard"
         return None

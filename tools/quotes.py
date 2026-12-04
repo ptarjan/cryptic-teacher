@@ -79,6 +79,39 @@ def straight(text):
     return text.translate(STRAIGHT) if isinstance(text, str) else text
 
 
+#: Every dash a reader may give for one printed, as a hyphen (folded()).
+_DASHES = str.maketrans({"\u2013": "-", "\u2014": "-", "\u2212": "-"})
+
+
+def folded(text):
+    """What two readings of a text compare on: its quotes straight and its dashes hyphens. Never stored."""
+    return straight(text).translate(_DASHES)
+
+
+def typeset(text):
+    """A preamble (stored as printed, unlike a clue) with the print's curly quotes for the straight ones a reader
+    gave, and a typed "--" its dash: an apostrophe inside a word, a single quote at a word's edge opening or closing in turn (one a reader left on the word before the quotation,
+    "Thus' Hardy's", goes to the word it opens), double quotes either way."""
+    text = re.sub(r"\s*--+\s*", "\u2014", text)
+    text = re.sub(r"(?<=\w)'(?=\w)", "\u2019", text)
+    text = re.sub(r"(?<![\w'])'(?=(?:tis|twas|twere|twill|em)\b)", "\u2019", text)
+    toks, inside, carry = text.split(" "), False, ""
+    for i, tok in enumerate(toks):
+        tok = carry + tok
+        carry = ""
+        if re.match(r"^[(\[]*'", tok):
+            tok, inside = tok.replace("'", "\u2018", 1), True
+        elif re.search(r"'[^\w']*$", tok):
+            if inside:
+                tok, inside = re.sub(r"'(?=[^\w']*$)", "\u2019", tok), False
+            elif i + 1 < len(toks) and toks[i + 1][:1].isalnum():
+                tok, carry, inside = re.sub(r"'(?=[^\w']*$)", "", tok), "\u2018", True
+        toks[i] = tok
+    text = re.sub(r"'", "\u2019", " ".join(toks))
+    text = re.sub(r'(?<![\w.,;:!?)\u2019])"(?=\w)', "\u201c", text)
+    return re.sub(r'"', "\u201d", text)
+
+
 def _clue_strings(entry):
     """(holder, key) of every string in `entry` that holds the clue's own
     words: the clue, and each annotation field that quotes it
