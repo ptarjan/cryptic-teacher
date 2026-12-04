@@ -250,7 +250,8 @@
      "indicators": [
       {
        "text": "about",
-       "note": "about means going round, so the jumbled letters surround the next piece"
+       "at": 28,
+       "note": "about can mean surrounding, so one part goes round another"
       }
      ],
      "parts": [
@@ -259,7 +260,8 @@
        "indicators": [
         {
          "text": "crazy",
-         "note": "crazy means deranged, so the remaining letters are disordered"
+         "at": 22,
+         "note": "crazy means disordered, so the letters are put in a new order"
         }
        ],
        "parts": [
@@ -267,13 +269,15 @@
          "op": "deletion",
          "indicators": [
           {
-           "text": "not Catholic",
-           "note": "'not' tells us to drop the letter that stands for Catholic"
+           "text": "not",
+           "at": 8,
+           "note": "not rules something out, so it is taken away from what stands before it"
           }
          ],
          "parts": [
           {
            "words": "Choirs",
+           "at": 0,
            "note": "taken as written"
           },
           {
@@ -284,39 +288,21 @@
        ]
       },
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "Catholic",
-           "gives": "C",
-           "note": "C is the standard abbreviation for Catholic"
-          },
-          {
-           "words": "mass",
-           "gives": "M",
-           "note": "m is the physics symbol for mass"
-          }
-         ]
-        },
-        {
-         "gives": "C"
-        }
-       ]
+       "words": "mass",
+       "at": 34,
+       "gives": "M",
+       "note": "m is the physics symbol for mass"
       }
      ]
     },
     "explanation": {
-     "surface": "Wild choirs surround a mass, though the singers are oddly not Catholic for papists.",
-     "walkthrough": "The joke is that a non-Catholic choir going wild over Mass yields a word for Catholic. Romish is a hostile old word for Roman Catholic.",
-     "definitionFit": "Both are derogatory Protestant terms for things belonging to the Roman Catholic Church, so the adjective and the label coincide."
+     "surface": "Singers outside the Catholic church are wildly keen on its popish service.",
+     "walkthrough": "'not' removes C from CHOIRS, 'crazy' rearranges the remaining HOIRS into ROISH, and 'about' puts that round M.",
+     "definitionFit": "Both are hostile adjectives for things belonging to the Catholic Church and its pope."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
      "misdirectedWord": "mass"
     }
    }
