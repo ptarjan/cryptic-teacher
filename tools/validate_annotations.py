@@ -91,6 +91,7 @@ from redaction import REDACTION_RUN, CURRENCY_AMOUNT, has_redaction  # tools/red
 import lesson_checks  # findings read off a second annotation run; tools/lesson_checks.py
 import preamble_grants  # what a preamble lets a clue leave out
 import provenance  # where each puzzle came from; tools/provenance.py
+import see_clue  # a "See N" light clued by the clue that names it; tools/see_clue.py
 import puzzle_schema  # tools/data/puzzle.schema.json
 import wordplay  # tools/wordplay.py
 import annotation  # the derived fields: view(), view_puzzle()
@@ -650,6 +651,11 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         if ann is None:
             continue        # check_every_clue_is_annotated reports these
         annotated += 1
+        if "seeClue" in ann:
+            # A bare "See N" light clued by the words of another clue (tools/see_clue.py): the stamp has
+            # no definition, wordplay or type to check; its source is re-derived instead.
+            errors += [f"{tag}: {m}" for m in see_clue.problems(puzzle, e, ann)]
+            continue
 
         clue = e["clue"].get("text", "")
         for key in ("type", "definitions", "answer", "blocks"):

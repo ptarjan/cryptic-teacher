@@ -549,6 +549,10 @@ def clue_html(e, blog_note=True, pid=None, puz=None):
                     + (f' · <span class="s-type"><a href="{BASE}/learn/">Clue type</a>: '
                        f'{esc(kind)}</span>' if kind else "")
                     + "</p>")
+    if ann.get("seeClueText"):
+        # A bare "See N" light (tools/see_clue.py): the clue at N, which names it, is its only clue.
+        bits.append(f'<p>This light prints only a pointer. The clue at '
+                    f'{esc(ann["seeClue"].replace("-", " "))} names it: {cesc(ann["seeClueText"])}</p>')
     # One sentence on why the ANSWER means the DEFINITION — app.js's "Why
     # that's the answer" rung, minus the answer/definition repeated back at
     # the reader (both are already on the page a line up).

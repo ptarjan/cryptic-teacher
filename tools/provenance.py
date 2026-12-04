@@ -143,7 +143,9 @@ assert MODEL_ID.fullmatch(ANNOTATOR_MODEL)
 
 
 def has_hints(puzzle):
-    return any(e.get("annotation") for e in puzzle.get("entries") or [])
+    """Whether any light carries a hint an annotator wrote. A `seeClue` stamp (tools/see_clue.py) is
+    code's, not a writer's: a puzzle holding only stamps has no one to credit in annotatedBy."""
+    return any(e.get("annotation") and "seeClue" not in e["annotation"] for e in puzzle.get("entries") or [])
 
 
 def credit_annotator(puzzle, who, had_hints):

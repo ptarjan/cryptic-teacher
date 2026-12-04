@@ -1003,9 +1003,42 @@
     return steps.filter((s) => s.key !== "type");
   }
 
+  // A light whose whole clue is "See 10", clued by the words of the clue at 10 that name it
+  // (tools/see_clue.py). `ann` carries only that clue's printed text, `seeAt` (code-point spans of
+  // this light's number in it) and this light's own answer: never the other clue's answer. The
+  // rungs reuse the definition and walkthrough keys, so the labels stay one per key.
+  function seeClueSteps(ann) {
+    const raw = String(ann.seeClueText || "");
+    const text = CTQuotes.curl(raw).length === raw.length ? CTQuotes.curl(raw) : raw;
+    const spans = (ann.seeAt || []).map(([a, b]) => [cpToIdx(raw, a), cpToIdx(raw, b)]).sort((x, y) => x[0] - y[0]);
+    const where = esc(String(ann.seeClue || "").replace("-across", "A").replace("-down", "D"));
+    // The source's words with each span replaced by `fill(span text)`.
+    const through = (fill) => {
+      let out = "", at = 0;
+      spans.forEach(([s, e]) => { out += esc(text.slice(at, s)) + fill(esc(text.slice(s, e))); at = e; });
+      return out + esc(text.slice(at));
+    };
+    const steps = [{
+      key: "definition",
+      label: LABELS.definition,
+      html: `<p>This light has no clue of its own. The clue at ${where} names it:
+        “${through((t) => `<mark class="def">${t}</mark>`)}”. The number stands for this answer;
+        the other words tell you what to look for.</p>`
+    }];
+    if (ann.answer && spans.length) steps.push({
+      key: "walkthrough",
+      label: LABELS.walkthrough,
+      html: `<p>Put the answer where the number is:
+        “${through(() => `<span class="gives">${esc(ann.answer)}</span>`)}”.
+        Solving ${where} as well will confirm it.</p>`
+    });
+    return steps;
+  }
+
   // Build the rungs this particular clue deserves. Each rung: {key, label, html}.
   function ladderSteps(ann, clue) {
     if (!ann) return [];
+    if (ann.seeClue) return seeClueSteps(ann);
     const t = ann.type || [];
     const isDD = t.includes("double_definition");
     const isCD = t.includes("cryptic_definition");

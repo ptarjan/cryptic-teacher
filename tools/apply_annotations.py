@@ -60,6 +60,7 @@ import time
 from pathlib import Path
 import provenance
 import puzzle_integrity
+import see_clue
 import shape_queue
 import definitions
 import groups  # linked answers
@@ -252,7 +253,7 @@ def normalize(ann, entry, entries, puzzle=None):
         fresh = annotation.from_model(ann, entry, held)
         annotation.refuse_bare_repeated_indicator(fresh, entry, held)
         return fresh
-    if not any(k in ann for k in ("definitions", "wordplay", "definedByPreamble", "wordplayOnly")):
+    if not any(k in ann for k in ("definitions", "wordplay", "definedByPreamble", "wordplayOnly", "seeClue")):
         # A clue given only its explanation or features (a --patch onto a null entry): the file
         # would hold a stub the first check then calls missing type, definitions and blocks
         # (annotate audit 10-24/25: 82 sessions). Say what the clue is missing, once.
@@ -840,6 +841,10 @@ def apply(path, annotations, by=None, only=None, partial=False):
                 puzzle, annotator(by, path.stem), had_hints)
         except ValueError as err:
             raise SystemExit(f"apply_annotations: cannot credit these hints: {err}")
+    # A bare "See N" light the clue at N clues is stamped by code, after the credit above: a stamp is
+    # no writer's work. It releases a null or a withheld record on such a light, so a bare null keeps
+    # the stamp as it keeps a committed hint, and a hint whose only definition is the pointer is replaced.
+    stamped = see_clue.stamp(puzzle)
     try:
         write_puzzle_file(path, puzzle)
     except puzzle_integrity.RefusedWrite as err:
@@ -859,6 +864,9 @@ def apply(path, annotations, by=None, only=None, partial=False):
     for name, ids in mended.items():
         print(f"apply_annotations: rule {name} repaired the tree of {', '.join(ids)} "
               f"(repairs.RULES, run on every fresh annotation)")
+    if stamped:
+        print(f"apply_annotations: {', '.join(stamped)} stamped seeClue (tools/see_clue.py): the clue that "
+              f"names the light is its hint")
     if held:
         print(f"apply_annotations: {', '.join(held)} kept the committed hint your null "
               f"would have blanked — it validated before; give a hint to replace it")

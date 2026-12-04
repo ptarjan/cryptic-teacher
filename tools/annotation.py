@@ -956,6 +956,27 @@ def definition_indicator_type(ann):
     return "double_definition" if len(ann.get("definitions") or []) > 1 else "and_lit"
 
 
+def see_clue_view(ann, entry, puzzle):
+    """The view of a `seeClue` annotation (tools/see_clue.py): the printed words of the clue that
+    names this light and where they name it, plus this light's own answer. Never the source's
+    solution or hint. Raises wordplay.WordplayError when the stamp no longer holds."""
+    import see_clue
+    import wordplay
+    # The stored annotation is the one key; a view of it (view_puzzle(view_puzzle(p))) carries the rest.
+    extra = set(ann) - {"seeClue", "type", "answer", "blocks", "seeClueText", "seeAt"}
+    if extra:
+        raise wordplay.WordplayError(f"seeClue is the whole annotation, but it also has {sorted(extra)}")
+    held = (puzzle or {}).get("entries") or [entry]
+    try:
+        found = see_clue.view_fields(held, entry)
+    except ValueError as why:
+        raise wordplay.WordplayError(f"seeClue: {why}; re-run tools/see_clue.py --write <file>")
+    if ann["seeClue"] != found["seeClue"]:
+        raise wordplay.WordplayError(
+            f"seeClue {ann['seeClue']!r} is not the clue that names this light ({found['seeClue']!r})")
+    return {"type": [], "answer": display_answer(entry, puzzle), "blocks": [], **found}
+
+
 def view(ann, entry, puzzle=None):
     """A stored annotation (definitions, wordplay tree, explanation, ...)
     with the fields it implies, in the shape the app and the checks read: type,
@@ -965,6 +986,8 @@ def view(ann, entry, puzzle=None):
     answer, or names words the clue does not have."""
 
     import wordplay
+    if "seeClue" in ann:
+        return see_clue_view(ann, entry, puzzle)
     clue = ((entry or {}).get("clue") or {}).get("text") or ""
     # A wordplay quotes the clue `wordplaySource` names, its definition this entry's own.
     wclue, kept = wordplay_clue(entry, puzzle)

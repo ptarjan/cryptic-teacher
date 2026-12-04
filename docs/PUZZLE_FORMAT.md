@@ -454,6 +454,13 @@ tree.
   at all (old Times clues: "Charles X" = CHAS + TEN). The validator accepts it
   only with no `definitions` and when the wordplay's leaves and indicators
   account for every word of the clue (no link words, no unused words).
+- `"seeClue": "<number>-<direction>"` (`"10-across"`) is the whole annotation of a light
+  whose clue is a bare "See N" and whose answer is clued by the words of another clue
+  that names it ("He practises multiple 15"). It is stamped by `tools/see_clue.py`, never
+  by the annotator, and nothing else is stored beside it. The validator re-derives the
+  source (one clued light at N whose clue writes this light's number, neither of them in a
+  linked answer) and refuses a stamp that no longer holds; the page shows the source's
+  printed words with the number marked, never its answer.
 - `themeClue` (puzzle level) is the id of the entry whose clue states the
   theme, `"30-across"`, on a themed puzzle that puts its gimmick in a clue
   and prints no preamble (nation-3337's 30-across: five Across answers start

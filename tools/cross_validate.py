@@ -1916,7 +1916,7 @@ def drop_stale_annotations(old, puzzle):
             continue
         if re.sub(r"[^A-Z]", "", said.upper()) != answer.upper():
             del e["annotation"]
-    if puzzle.get("annotatedBy") and not any(e.get("annotation") for e in puzzle["entries"]):
+    if puzzle.get("annotatedBy") and not provenance.has_hints(puzzle):
         del puzzle["annotatedBy"]
 
 

@@ -1046,6 +1046,9 @@ def settled(entry, reason, puzzle=None):
         # A clue the run withheld has no hint to redo: the row names a tree that is gone, and a
         # redo of it only re-asks what was already decided (times-8473 27a, SAMEL).
         return True
+    if ann and ann.get("seeClue"):
+        # A light clued by the clue that names it (tools/see_clue.py): code's stamp, no tree to redo.
+        return True
     if ann and puzzle is not None:
         # A stored flag the style profile refuses (validate_annotations.FLAG_REFUSAL_REASON): stale once the
         # hint no longer holds the flag, or the profile (its preamble wording, its band) now allows it.
