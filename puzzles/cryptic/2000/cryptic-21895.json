@@ -1109,35 +1109,52 @@
      "parts": [
       {
        "words": "Cockney isn't",
+       "at": 0,
        "gives": "AINT",
-       "note": "ain't is the dialect form a Londoner might use"
+       "note": "a Londoner's slang for isn't is ain't"
       },
       {
        "op": "reversal",
        "indicators": [
         {
          "text": "turning",
-         "note": "turning round means the word is read back to front"
+         "at": 19,
+         "note": "turning means going round to face the other way, so letters are read backwards"
         }
        ],
        "parts": [
         {
-         "words": "ever",
-         "gives": "EER",
-         "note": "e'er is the contracted form of ever found in verse"
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "poetic",
+           "at": 27,
+           "note": "poets shorten some words by dropping a V to save a syllable"
+          }
+         ],
+         "parts": [
+          {
+           "words": "ever",
+           "at": 14,
+           "note": "taken as written"
+          },
+          {
+           "gives": "V"
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A Londoner insisting he never turns to poetry, naturally.",
-     "walkthrough": "'Of course' reads as a phrase meaning naturally; here course is the definition. Aintree, near Liverpool, is the racecourse that stages the Grand National.",
-     "definitionFit": "Aintree is the famous horse-racing venue, a racetrack being a course."
+     "surface": "Naturally, a Londoner never starts speaking in verse.",
+     "walkthrough": "'poetic' shortens EVER to E'ER, and 'turning' makes that REE. 'Of course' looks like a passing remark, but the course is for racing.",
+     "definitionFit": "It is the Liverpool racetrack where the Grand National is run."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false,
+     "aptDefinition": true,
      "misdirectedWord": "course"
     }
    }
