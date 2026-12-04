@@ -588,12 +588,11 @@ def read_pdf(data):
 
 
 def mac_punctuation(runs):
-    """The runs with Mac Roman's punctuation put right: 2482 is set in that
-    encoding, so "Santa's helpers - seamen" reads "SantaÕs helpers Ð seamen"
-    through cp1252. Only a page that shows a Mac quote (Õ Ô Ò Ó, none of them
-    English) is turned, so a legitimate Ð or Ñ elsewhere stays."""
-    if not any(c in t for _p, _x, _y, _s, t in runs for c in "ÕÔÒÓ"):
-        return runs
+    """The runs with Mac Roman's characters put right (clue_text.MAC_PUNCTUATION):
+    some pages are set in that encoding, so "Santa's helpers - seamen" reads
+    "SantaÕs helpers Ð seamen" through cp1252. Each is turned where it is
+    garbled and not a real letter (clue_text.mac_punctuation), page by page
+    or not, so a dash alone on a page is read too."""
     return [(p, x, y, s, clue_text.mac_punctuation(t)) for p, x, y, s, t in runs]
 
 

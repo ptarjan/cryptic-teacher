@@ -121,6 +121,9 @@ The flags, in the order they matter:
   LIGATURE  a clue or the preamble holding a Þ or ß that is a PDF's garbled fi or fl
             ligature ("deÞnition"), told from a real thorn or German ß by the word
             being a lexicon word only with fi or fl put back (clue_text).
+  MACROMAN  a clue or the preamble holding Mac Roman read as cp1252 where no letter
+            is meant: Õ for ' , Ð for a dash, Ž for é, ¨ for ® (clue_text.garbled_mac;
+            "SEÑOR" and "côte" are real). Annotation strings follow the clue.
   DASH      clue text spelling a dash between words other than " — ", or an
             ellipsis other than "…" (tools/dashes.py): any clue dashes.normal
             would still change. Checked on every write, which normalises
@@ -251,7 +254,7 @@ from reconstruct_grid import grid_of, lights_from_grid, lights_of
 # The flags, in the order they are reported. One tuple, read by both the
 # per-finding listing and the tally, so a check cannot be added to one and
 # missed from the other.
-FLAGS = ("LENGTH", "ORDER", "APOSTROPHE", "CROSS", "CELLS", "ALTERED", "SWAPPED", "GRID", "NUMBER", "DATE", "SETTER", "SHAPE", "PROV", "QUOTE", "CURLY", "LIGATURE", "DASH", "LEAD", "FILED", "NEARDUP", "REPRINT", "COUNT")
+FLAGS = ("LENGTH", "ORDER", "APOSTROPHE", "CROSS", "CELLS", "ALTERED", "SWAPPED", "GRID", "NUMBER", "DATE", "SETTER", "SHAPE", "PROV", "QUOTE", "CURLY", "LIGATURE", "MACROMAN", "DASH", "LEAD", "FILED", "NEARDUP", "REPRINT", "COUNT")
 
 # No cryptic crossword in this corpus predates the Guardian's, which began in 1929.
 # A date below this is a page the publisher mis-filed or a fetcher that lost one,
@@ -1352,6 +1355,7 @@ def check_puzzle(puzzle, today, flags):
     check_annotation_quotes(puzzle, flags)
     check_curly_quotes(puzzle, flags)
     check_garbled_ligatures(puzzle, flags)
+    check_mac_roman(puzzle, flags)
     check_dashes(puzzle, flags)
     check_leading_quotes(puzzle, flags)
     check_reprint(puzzle, flags)
@@ -1433,6 +1437,22 @@ def check_garbled_ligatures(puzzle, flags):
             for w in clue_text.garbled_ligatures(text, words):
                 flags.append(("LIGATURE", puzzle.get("id"), f"{name}: {w!r} holds a garbled fi/fl ligature; "
                               f"it reads {clue_text.mac_ligatures(w)!r} (clue_text.mac_ligatures)"))
+
+
+def check_mac_roman(puzzle, flags):
+    """MACROMAN: a clue or the preamble holding Mac Roman's punctuation or
+    letters as cp1252 reads them (clue_text.garbled_mac), the Õ of "thatÕs",
+    the Ð of "A Ð B", the Ž of "glacŽ"."""
+    import clue_text
+    strings = [("preamble", puzzle.get("preamble"))]
+    for e in puzzle.get("entries") or []:
+        strings.append((entry_id(e), (e.get("clue") or {}).get("text")))
+    for name, text in strings:
+        if isinstance(text, str):
+            bad = clue_text.garbled_mac(text)
+            if bad:
+                flags.append(("MACROMAN", puzzle.get("id"), f"{name}: {''.join(dict.fromkeys(bad))!r} is Mac Roman read "
+                              f"as cp1252; it reads {clue_text.mac_punctuation(text)!r} (clue_text.mac_punctuation)"))
 
 
 def check_dashes(puzzle, flags):

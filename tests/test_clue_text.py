@@ -293,7 +293,12 @@ assert not ct.NEXT_NUMBER.search("Playful division of the second of 1 A. (4)")
 assert ct.NEXT_NUMBER.search("Close up (4) 3 A tangle of hair")
 # fixes moved out of per-source readers (see test_ocr_text_central.py)
 assert ct.mac_punctuation("SantaÕs helpers Ð seamen") == "Santa’s helpers – seamen"
-assert ct.mac_punctuation("Ð alone") == "Ð alone"
+assert ct.mac_punctuation("Ð alone") == "– alone" and ct.mac_punctuation("A ÑÑ soon") == "A —— soon"
+assert ct.mac_punctuation("glacŽ, dŽtente? CinemaScope¨?") == "glacé, détente? CinemaScope®?"
+assert ct.mac_punctuation("ÔDramaticÕ and ÒquotedÓ") == "‘Dramatic’ and “quoted”"
+for real in ("SEÑOR", "MAÑANA", "SIGURÐ", "Žižek", "RHÔNE", "côte", "GAPÓ", "BÍRÓ", "a ¨ b"):
+    assert ct.mac_punctuation(real) == real and not ct.garbled_mac(real), real
+assert ct.garbled_mac("lyricalÕ and Ð") == ["Õ", "Ð"]
 assert ct.mac_ligatures("de\u00denition of a \u00dfuster, \u00derst") == "definition of a fluster, first"
 assert ct.mac_ligatures("super\u00df uous") == "superfluous" and ct.mac_ligatures("\u00de is bare") == "Þ is bare"
 LEX = {"DEFINITION", "FLUSTER", "FIRST", "STRASSE"}

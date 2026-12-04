@@ -1220,18 +1220,30 @@ BARE_SEE = re.compile(rf"\(?\s*{SEE_WORD}\s*({SEE_NUMBER}|[lI])\s*(?:ac|dn|acros
 # tests/test_ocr_text_central.py fails on a new one left in a reader.
 # ======================================================================
 
-#: Mac Roman's punctuation as cp1252 reads it: a PDF set in that encoding
-#: reads "SantaÕs helpers Ð seamen" for "Santa's helpers - seamen".
-MAC_PUNCTUATION = str.maketrans("ÕÔÒÓÐÑ", "’‘“”–—")
+#: Mac Roman as cp1252 reads it, the one table: a PDF set in that encoding reads
+#: "SantaÕs helpers Ð seamen" for "Santa's helpers - seamen" and "glacŽ" for
+#: "glacé". The quotes, the dashes, and the é and ® that turn up in clues.
+MAC_PUNCTUATION = str.maketrans("ÕÔÒÓÐÑŽ¨", "’‘“”–—é®")
+
+#: Where each is garbled and not a real letter. Õ is never English. Ô and Ò open
+#: a quote, so no letter before them ("RHÔNE", "côte" have one). Ó closes one, so
+#: no capital before it and no letter after ("GAPÓ"). Ð and Ñ are dashes with no
+#: letter either side (a real one, "SEÑOR", "SIGURÐ", has one), Ž is a é after a
+#: letter, and ¨ is a ® after a letter and before none ("CinemaScope¨").
+_L = r"[^\W\d_ÐÑ]"   # a letter, but not one of the dashes themselves
+_MAC_GARBLE = re.compile(
+    rf"Õ|(?<!{_L})[ÔÒ]|(?<![A-Z])Ó(?!{_L})|(?<!{_L})[ÐÑ](?!{_L})|(?<={_L})Ž|(?<={_L})¨(?!{_L})")
 
 
 def mac_punctuation(text):
-    """`text` with Mac Roman's punctuation put right. Only text that shows a
-    Mac quote (Õ Ô Ò Ó, none of them English) is turned, so a legitimate Ð or
-    Ñ elsewhere stays."""
-    if not any(c in text for c in "ÕÔÒÓ"):
-        return text
-    return text.translate(MAC_PUNCTUATION)
+    """`text` with Mac Roman's characters put right (MAC_PUNCTUATION), each
+    only where it is garbled (_MAC_GARBLE), so a real Ð, Ñ or Ž stays."""
+    return _MAC_GARBLE.sub(lambda m: m.group().translate(MAC_PUNCTUATION), text)
+
+
+def garbled_mac(text):
+    """The garbled Mac Roman characters in `text`, as mac_punctuation would turn them."""
+    return [m.group() for m in _MAC_GARBLE.finditer(text)]
 
 
 #: The Observer PDFs' Mac Roman fonts set the fi and fl ligatures as the bytes
