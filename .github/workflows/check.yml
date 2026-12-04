@@ -1,9 +1,10 @@
 # The burn path: the check for a push that moves puzzle data.
 #
 # It judges what the push changed, against its own parent (github.event.before);
-# nothing depends on another run. Each puzzle is held to its own findings only: the
-# cross-corpus ones (DUPLICATE, NEARDUP, DATE) are the `generated` job of tests.yml's,
-# over the whole corpus, every four hours and on a code push.
+# nothing depends on another run. Each changed puzzle gets its own findings, and
+# DUPLICATE, NEARDUP and DATE against the integrity row cache (a puzzle the cache
+# lacks is left out, nothing is fetched). The whole-corpus run is tests.yml's
+# `generated` job, every four hours and on a code push.
 #
 # tests.yml ignores these paths; a `full` verdict on a push of only these paths
 # dispatches it once the check is green. pages.yml ignores them too: the `ship` job
