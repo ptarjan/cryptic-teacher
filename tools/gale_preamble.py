@@ -466,8 +466,8 @@ def row_marks(img, row, x0, x1):
     right: kind "-" (a hyphen), "\u2014" (a dash a row's height wide), "=" (two bars one over the other), or None
     (a width between: no telling). The gap before or after is the distance to the next ink (a share of the row's
     height), None where the row's edge is. Ink is what the page's own threshold (Otsu's) calls dark; a speck under four pixels is none."""
-    import cv2
     import numpy as np
+    cv2 = ocr_clues.capped_cv2()
     h = row[1] - row[0]
     box = (max(0, int(x0 - 0.3 * h)), max(0, int(row[0])), int(x1 + 0.3 * h), int(row[1]))
     grey = np.array(img.convert("L").crop(box))
@@ -532,8 +532,8 @@ POINT_BELOW = (-0.12, 0.2)
 def row_points(img, row, x0, x1):
     """[(foot below the baseline, height)] (shares of the row's height) the points of one row of `img` (the dots of
     . , ; : ! ? at the line's foot), left to right; [] where the row has too few letters to say where its baseline is."""
-    import cv2
     import numpy as np
+    cv2 = ocr_clues.capped_cv2()
     h = row[1] - row[0]
     box = (max(0, int(x0)), max(0, int(row[0])), int(x1), int(row[1]))
     grey = np.array(img.convert("L").crop(box))
