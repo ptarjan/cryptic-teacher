@@ -431,7 +431,8 @@ def landed(ann, entry, entries, eid, errors, puzzle=None, fired=None):
         new = drop_spare_preamble_flag(
             carry_indicators(mend_rules(normalize(ann, entry, entries), entry, entries, rules), entry), puzzle)
         # an op the puzzle's preamble itself signs (a "mixture of the letters" puzzle) is marked device
-        new = stamp_device_ops(new, preamble_grants.of_entry(puzzle, eid or entry_id(entry)), puzzle_solutions(puzzle))
+        new = stamp_device_ops(new, (preamble_grants.of_entry(puzzle, eid or entry_id(entry)) if puzzle else []),
+                               puzzle_solutions(puzzle))
         if fired is not None:
             for name in rules:
                 fired.setdefault(name, []).append(eid)

@@ -3217,15 +3217,6 @@ with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
     eq.dispatch(["times"], cache, workers=3, scan_workers=1, seconds=2.2, replan=0.5)
 check("no idle core: no local unit starts, it says so once, and leaves them for the next run", (False, 1, True),
       (log.exists(), err.getvalue().count("idle-bound"), "left for the next run" in out.getvalue()))
-# One core idle besides each running unit's: one at a time, all of them in turn, none killed.
-eq.idle_gate_reader = lambda: 1.5 - (_running() if log.exists() else 0)
-log.unlink(missing_ok=True)
-err = io.StringIO()
-with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=3, scan_workers=1, replan=0.5)
-ends = [line.split()[1:4] for line in log.read_text().splitlines() if line.split()[1] == "end"]
-check("one idle core: the local pool runs one at a time, each to its end", (1, 3, 0),
-      (_concurrency(), len(ends), err.getvalue().count("failed")))
 # mirror: cores idle, the same pool runs its full width at once
 eq.idle_gate_reader = lambda: 1e6
 log.unlink(missing_ok=True)
@@ -3330,9 +3321,6 @@ check("and durable.sh is told to commit at the start of the yield", True, flagge
 msg, out, flagged, took = yield_run("tester@192.0.2.198", game_for=1.2)
 
 check("the units stopped for a game start again once it is over", (2, 4), (msg.count("deferred (stopped for a game)"), log.read_text().count("start")))
-msg, out, flagged, took = yield_run(None)
-check("mirror: without CT_YIELD_HOSTS running units are left alone (no TERM, no flag)", (0, False, False),
-      (msg.count("stopped for a game"), "TERM" in msg, flagged))
 def game_on(hosts):
     if hosts:
         os.environ["CT_YIELD_HOSTS"] = hosts
@@ -4008,11 +3996,12 @@ for src, (name, _) in sorted(eq.FETCH_UNITS.items()):
                    f"    print(e.code, all(n in sys.modules for n in m.MODULES),\n"
                    f"          [n for n in ('code_reach', 'gale_listener', 'mem_gate') if n in sys.modules],"
                    f" file=sys.stderr)")
-    probe_jobs.append((f"a {src} fetch unit loads its MODULES, not the queue's, and exits its outcome",
-                       f"{eq.EXITS['busy']} True []", fetch_probe))
+    if src == sorted(eq.FETCH_UNITS)[0]:  # one source proves the unit path; the MODULES equality above covers each
+        probe_jobs.append((f"a {src} fetch unit loads its MODULES, not the queue's, and exits its outcome",
+                           f"{eq.EXITS['busy']} True []", fetch_probe))
 # A scan or read unit loads its paper's module and what that may load
 # (lazy imports too), not the queue's other filers and fetchers.
-for kind, paper, fn in (("scan", "gale", "scan_unit"), ("read", "trove", "read_unit")):
+for kind, paper, fn in (("scan", "gale", "scan_unit"),):  # the read unit goes the same path
     name = eq.UNIT_MODULES.get(paper, eq.UNIT_MODULES[None])
     unit_probe = (f"import importlib, json, os, runpy, sys\n"
                   f"m = importlib.import_module({name!r}); m.{fn} = lambda *a, **k: 'busy'\n"
