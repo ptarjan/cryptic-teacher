@@ -14,10 +14,10 @@ import numpy as np
 import ocr_clues
 from PIL import Image
 
-# Six lines, (x0, y0, x1, y1, text): the third, a title, is taller than the rest; the last, its setter in a box of its own on the title's row, is shorter than any.
+# Seven lines, (x0, y0, x1, y1, text): the third, a title, is taller than the rest; the sixth, its setter in a box of its own on the title's row, is shorter than any; the last stands far under the title.
 LINES = [(10, 10, 300, 34, "clue one"), (10, 40, 300, 64, "clue two"), (10, 70, 200, 110, "No. 10,383 ACROSS"),
          (10, 120, 300, 144, "clue four"), (10, 150, 300, 174, "clue five"),
-         (210, 80, 290, 100, "Set by PROTEUS")]
+         (210, 80, 290, 100, "Set by PROTEUS"), (10, 400, 300, 420, "far clue")]
 asked = []
 
 
@@ -77,7 +77,7 @@ class Paper:
 
 ocr_clues.engine = lambda which: Eng()
 ocr_clues.too_thin = lambda w, h, which: False
-img = Image.new("RGB", (310, 190), "white")
+img = Image.new("RGB", (310, 440), "white")
 state = type("S", (), {})()
 
 stop = lambda ws: next((t[1] for t in Paper.headings(fa.printed_lines(ws))[0] if t[0] == 10383), None)
@@ -90,17 +90,17 @@ assert len(words) < len(LINES), "the rest of the band was not read"
 
 asked.clear()
 words, whole = fa.early_band_words(img, "ch", state, lambda ws: False)
-assert whole and sorted(asked) == [0, 1, 2, 3, 4, 5] and len(words) == len(LINES), (asked, words)
+assert whole and sorted(asked) == [0, 1, 2, 3, 4, 5, 6] and len(words) == len(LINES), (asked, words)
 assert [w[4] for w in words] == [l[4] for l in LINES], "the whole read gives every line, in the page's order"
 
 # PageRead: the lines in a window first, the rest at finish(), kept as the whole read's cache: the whole read's own words.
 cache = Path(tempfile.mkdtemp()) / "page.json"
-part = fa.PageRead(img, (0, 0, 310, 190), "ch", cache, type("S", (), {})())
+part = fa.PageRead(img, (0, 0, 310, 440), "ch", cache, type("S", (), {})())
 part.read_inside([(0, 0, 310, 36)])
 assert [w[4] for w in part.words()] == ["clue one"], part.words()
 part.finish()
 kept = json.loads(cache.read_text())
-assert kept["box"] == [0, 0, 310, 190] and [w[4] for w in kept["words"]] == [l[4] for l in LINES], kept
+assert kept["box"] == [0, 0, 310, 440] and [w[4] for w in kept["words"]] == [l[4] for l in LINES], kept
 
 # cited_printed_number: the citation only confirms; a number the neighbours pin that the citation is not is none.
 fa.cited_paper = lambda p: True
