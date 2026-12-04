@@ -870,8 +870,6 @@ def block_out12b():
         dest = scratch / f
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(root / f, dest)
-    added = scratch / "added.txt"
-    os.environ["CT_ROWS_ADDED_FILE"] = str(added)
     pi.BATCH = 2
     files = pi.listing()
     paths = pi.published(files)
@@ -894,13 +892,24 @@ def block_out12b():
     conn = pi._open_cache()
     # the judged file's row and the first batch of two survived the death of the second batch
     print("STORED", conn.execute("SELECT COUNT(*) FROM rows").fetchone()[0], calls)
-    print("COUNTED", sum(int(x) for x in added.read_text().split()))
     conn.close()
     pi.parallel.pmap = real
     pi.audit(files, paths, date(2026, 9, 25), only={paths[0]})
     conn = pi._open_cache()
     print("RESUMED", conn.execute("SELECT COUNT(*) FROM rows").fetchone()[0])
-    print("COUNTED_ALL", sum(int(x) for x in added.read_text().split()))
+
+def block_out12c():
+    import glob
+    from datetime import date
+    import puzzle_integrity as pi
+
+    def no_cache(*a, **k):
+        raise AssertionError("the listing or the cache was read")
+    pi._open_cache = no_cache
+    pi.listing = no_cache
+    names = sorted(glob.glob("puzzles/genius/*/genius-*.json"))[:3]
+    flags = pi.own_findings(names, date(2026, 9, 25))
+    print("OWN", sorted({f for f, _, _ in flags} & {"DUPLICATE", "NEARDUP", "DATE"}))
 
 def block_out13():
     import copy, json, glob
@@ -1141,9 +1150,12 @@ try:
     died(out12b, "the batched row cache fixture")
     check(out12b, "FILES 6", "the batch fixture holds six puzzles")
     check(out12b, "STORED 3 [2, 2]", "the judged row and the first batch are stored when the second batch dies")
-    check(out12b, "COUNTED 3", "the rows added are counted for the workflow's cache save")
     check(out12b, "RESUMED 6", "the next run reads only what is left")
-    check(out12b, "COUNTED_ALL 6", "every row is counted once")
+
+    # --own judges the files alone: no listing, no cache, no cross-corpus finding.
+    out12c, _ = run_block(block_out12c, merge=False)
+    died(out12c, "the own-checks fixture")
+    check(out12c, "OWN []", "own_findings reads no listing or cache and reports no DUPLICATE, NEARDUP or DATE")
 
     # No setter never holds a write (Paul's rule: never hold a puzzle for its
     # form). Genius 43 was filed unsolved with no byline; the backfill's solve

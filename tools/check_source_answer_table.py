@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Does each SOURCE_ANSWER_WRONG row still describe the puzzle it corrects?
+
+    python3 tools/check_source_answer_table.py BEFORE CHANGED_FILE
+
+The burn push's check (.github/workflows/check.yml). A row is checked when its puzzle
+is among the files this push changed (the file listed in CHANGED_FILE, one path a line)
+or the row is new or edited since BEFORE: the puzzle's file at HEAD must hold the
+row's corrected answer in the row's entry. A puzzle rewritten without the answer (a
+re-source that dropped it), or a row written for an entry that is not there, is
+refused at that push instead of in the whole-suite run later (times-20778, 2026-12-04).
+
+tests/test_source_answer_wrong.py holds every row to the same rules over the whole
+corpus (row_problems below).
+"""
+import json
+import re
+import subprocess
+import sys
+
+import fetch_puzzle as fetcher
+from groups import entry_id
+
+TABLE = "tools/data/source_answer_wrong.json"
+
+
+def row_problems(pid, eid, row, puzzle):
+    """What is wrong with the table row `row` of entry `eid` of `puzzle` (the
+    puzzle's JSON, None when no file holds it)."""
+    served, corrected, why = row
+    if puzzle is None:
+        return [f"{pid}: no such puzzle file"]
+    entry = {entry_id(e): e for e in puzzle["entries"]}.get(eid)
+    if entry is None:
+        return [f"{pid} {eid}: no such entry"]
+    out = []
+    if entry.get("solution") != corrected:
+        out.append(f"{pid} {eid}: stored {entry.get('solution')!r}, table corrects to {corrected!r}")
+    if served == corrected:
+        out.append(f"{pid} {eid}: corrects {served!r} to itself")
+    if len(served) != len(corrected) or len(corrected) != entry["length"]:
+        out.append(f"{pid} {eid}: {served}/{corrected} against a light of {entry['length']}")
+    if not (fetcher.is_bare_letters(served) and fetcher.is_bare_letters(corrected)):
+        out.append(f"{pid} {eid}: {served}/{corrected} is not bare letters")
+    if len(why) < 40:
+        out.append(f"{pid} {eid}: the note is not evidence")
+    return out
+
+
+def _git(*args):
+    return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
+
+
+def _puzzle_at_head(pid):
+    """The puzzle `pid` as HEAD holds it, or None. Reads names from the tree and one
+    blob, so it works in a sparse, blob-less checkout."""
+    series = pid.rsplit("-", 1)[0]
+    names = _git("ls-tree", "-r", "--name-only", "HEAD", f"puzzles/{series}/").splitlines()
+    hits = [n for n in names if n.rsplit("/", 1)[-1] == f"{pid}.json"]
+    return json.loads(_git("show", f"HEAD:{hits[0]}")) if len(hits) == 1 else None
+
+
+def selected_keys(before, changed):
+    """The table's keys this push is answerable for: those of a changed puzzle, and
+    those added or edited in the table since `before`."""
+    ids = {p.rsplit("/", 1)[-1][:-len(".json")] for p in changed if p.endswith(".json")}
+    diff = _git("diff", "-U0", before, "HEAD", "--", TABLE)
+    edited = {tuple(m.groups()) for m in re.finditer(r'^\+ "([^"/]+)/([^"]+)":', diff, re.M)}
+    return sorted(k for k in fetcher.SOURCE_ANSWER_WRONG if k[0] in ids or k in edited)
+
+
+def main(argv):
+    before, changed_file = argv
+    with open(changed_file, encoding="utf-8") as f:
+        changed = [line.strip() for line in f if line.strip()]
+    keys = selected_keys(before, changed)
+    held = {}
+    bad = []
+    for pid, eid in keys:
+        if pid not in held:
+            held[pid] = _puzzle_at_head(pid)
+        bad += row_problems(pid, eid, fetcher.SOURCE_ANSWER_WRONG[(pid, eid)], held[pid])
+    print(f"{len(keys)} source_answer_wrong row(s) checked")
+    for b in bad:
+        print(f"SOURCE_ANSWER_WRONG {b}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

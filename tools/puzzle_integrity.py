@@ -5,6 +5,7 @@ Run it:
 
     python3 tools/puzzle_integrity.py            # every defect, with a per-check tally
     python3 tools/puzzle_integrity.py --quiet     # only the defects; silent when clean
+    python3 tools/puzzle_integrity.py --own FILE...     # those files' own checks only: no cache, no cross-corpus finding
     python3 tools/puzzle_integrity.py --quotes FILE...  # QUOTE alone, on those files
     python3 tools/puzzle_integrity.py --refused FILE... # those of the files the pre-push would refuse, a line each
 
@@ -2274,18 +2275,6 @@ def _store(conn, new):
 BATCH = 500
 
 
-def _store_counted(conn, new):
-    """_store, and tell the workflow how many rows it added (a line in the file
-    named by CT_ROWS_ADDED_FILE) so it can keep the cache only when that was many."""
-    if not new:
-        return
-    _store(conn, new)
-    where = os.environ.get("CT_ROWS_ADDED_FILE")
-    if where:
-        with open(where, "a") as f:
-            f.write(f"{len(new)}\n")
-
-
 def _cached(conn, files):
     """{blob: (id, pid, digest, nkeys, held)} for the blobs of `files` the cache holds."""
     wanted = set(files.values())
@@ -2296,50 +2285,9 @@ def _cached(conn, files):
     return out
 
 
-def _prefetch_blobs(blobs):
-    """Fetch `blobs` from the promisor remote in one request, in a partial clone (CI's
-    blob:none checkout). Left to _summary, each missing blob was its own lazy fetch, from
-    every pmap worker at once, and one that failed killed the run with a bare
-    CalledProcessError (run 47209722939, exit 128). A blob this does not bring is still
-    fetched, and retried, one at a time by _summary. Nothing to do outside a partial clone."""
-    if not blobs:
-        return
-    here = Path(__file__).resolve().parent
-    remote = subprocess.run(["git", "config", "--get", "extensions.partialClone"], cwd=here,
-                            capture_output=True, text=True).stdout.strip()
-    if not remote:
-        return
-    for attempt in range(3):
-        got = subprocess.run(["git", "-c", "fetch.negotiationAlgorithm=noop", "fetch", remote, "--no-tags",
-                              "--no-write-fetch-head", "--recurse-submodules=no", "--filter=blob:none", "--stdin"],
-                             cwd=here, input="".join(b + "\n" for b in blobs), capture_output=True, text=True)
-        if got.returncode == 0:
-            return
-        print(f"puzzle_integrity: fetching {len(blobs)} puzzle blobs failed (attempt {attempt + 1}): "
-              f"{got.stderr.strip()}", file=sys.stderr)
-        time.sleep(2 * (attempt + 1))
-
-
-def _summary(item):
-    """_one_file's cross-file row alone, for a file the run does not judge.
-    CI's puzzle fast path checks out only the changed puzzles' folders, so a
-    file the row cache misses is read from its blob instead of the disk."""
-    path, blob = item
-    if path.exists():
-        puzzle = read_puzzle_view(path)
-    else:
-        import annotation
-        # A lazy fetch of the blob from the remote: one dropped connection is not a finding.
-        for attempt in range(4):
-            got = subprocess.run(["git", "cat-file", "blob", blob], cwd=Path(__file__).resolve().parent,
-                                 capture_output=True)
-            if got.returncode == 0:
-                break
-            time.sleep(2 * (attempt + 1))
-        else:
-            raise SystemExit(f"{path}: git cat-file blob {blob} failed: {got.stderr.decode(errors='replace').strip()}")
-        raw = got.stdout
-        puzzle = annotation.view_puzzle(json.loads(raw))
+def _summary(path):
+    """_one_file's cross-file row alone, for a file the run does not judge."""
+    puzzle = read_puzzle_view(path)
     pid = puzzle["id"]
     return (pid, content_hash(puzzle), clue_keys(puzzle),
             (series_meta.of(puzzle) or "cryptic", puzzle["number"], date_of(puzzle), pid))
@@ -2409,17 +2357,14 @@ def audit(files, paths, today, only=None):
         if files[p] not in cached and files[p] not in have:
             rest.setdefault(files[p], p)
     if have:
-        _store_counted(conn, list(have.items()))
-    # The misses go in batches, each fetched, read and stored before the next: a bulk
-    # rewrite moves thousands of blobs (8,902 puzzles, 337 MB, in a few hours of
-    # 2026-12-04), and a run that gathered them all and stored once left nothing
-    # when its 15-minute timeout killed it, so every later push paid again.
+        _store(conn, list(have.items()))
+    # The misses go in batches, each read and stored before the next, so a run that
+    # is cut off leaves what it read.
     todo = list(rest.items())
     for start in range(0, len(todo), BATCH):
         batch = todo[start:start + BATCH]
-        _prefetch_blobs([b for b, n in batch if not (root / n).exists()])
-        rows_ = parallel.pmap(_summary, [(root / n, b) for b, n in batch])
-        _store_counted(conn, [(b, row) for (b, _), row in zip(batch, rows_)])
+        rows_ = parallel.pmap(_summary, [root / n for _, n in batch])
+        _store(conn, [(b, row) for (b, _), row in zip(batch, rows_)])
         if len(todo) > BATCH:
             print(f"puzzle_integrity: read {min(start + BATCH, len(todo))}/{len(todo)} uncached puzzles",
                   file=sys.stderr, flush=True)
@@ -2455,6 +2400,19 @@ def audit(files, paths, today, only=None):
         copies = [ids for ids in copies if mine & set(ids)]
     conn.close()
     return flags + cross, copies
+
+
+def own_findings(paths, today):
+    """The flags of the puzzle files `paths` (repo-relative) from their own checks
+    alone: no listing, no row cache, and none of the DUPLICATE, NEARDUP and DATE
+    findings, which weigh a file against the rest of the corpus."""
+    global _TODAY
+    _TODAY = today
+    root = puzzle_paths.PUZZLE_DIR.parent
+    flags = []
+    for own, _row in parallel.pmap(_one_file, [root / n for n in paths]):
+        flags.extend(own)
+    return flags
 
 
 def refused(targets, today):
@@ -2494,6 +2452,16 @@ def main(argv):
         return 1 if flags else 0
     quiet = "--quiet" in argv
     targets = [a for a in argv if not a.startswith("--")]
+    if "--own" in argv:
+        if not targets:
+            print("puzzle_integrity: --own needs files", file=sys.stderr)
+            return 2
+        root = puzzle_paths.PUZZLE_DIR.parent
+        flags = own_findings([puzzle_paths.resolve_puzzle(a).resolve().relative_to(root).as_posix()
+                              for a in targets], newest_today())
+        for flag, pid, what in flags:
+            print(f"{flag:<9} {pid:<22} {what}")
+        return 1 if flags else 0
     started = time.time()
     today = newest_today()
     # What this tool judges is the files, read straight off disk: the index

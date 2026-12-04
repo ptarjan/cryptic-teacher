@@ -1,19 +1,14 @@
 # The burn path: the check for a push that moves puzzle data.
 #
-# The burn jobs push an "Annotate <id>" or "File <id>" commit every few minutes.
-# This workflow checks exactly what that push changed, against its own parent
-# (github.event.before), so there is no run-history search and nothing here
-# depends on what another run did or when. One job, no waits.
+# It judges what the push changed, against its own parent (github.event.before);
+# nothing depends on another run. Each puzzle is held to its own findings only: the
+# cross-corpus ones (DUPLICATE, NEARDUP, DATE) are the `generated` job of tests.yml's,
+# over the whole corpus, every four hours and on a code push.
 #
-# tests.yml ignores these paths, so it does not start on a burn push; a `full`
-# verdict on a push of only these paths dispatches it, once the check is green.
-# pages.yml ignores these paths. The puzzles go live through the `ship` job
-# below, which starts pages.yml when master is ahead of the live commit and no
-# run of it is unfinished (tools/dispatch_pages.py): its validate job runs the
-# annotation check on every puzzle changed since the live commit, and its
-# deploy ships nothing unless that passes. The schema and
-# integrity checks here (which the burn's pre-push hook has already run on the
-# file) do not gate the build: they turn this workflow red only.
+# tests.yml ignores these paths; a `full` verdict on a push of only these paths
+# dispatches it once the check is green. pages.yml ignores them too: the `ship` job
+# starts it (tools/dispatch_pages.py) and its validate job gates the deploy. The
+# checks here turn this workflow red only.
 #
 # Keep the paths in step with tools/ci_scope.py (puzzle and .blog files, the
 # validate_scope ENTRY_TABLES, QUEUE_STATE and BACKLOG, ci_scope.DERIVED_DATA).
@@ -62,7 +57,7 @@ jobs:
   check:
     name: check
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     outputs:
       dispatch_tests: ${{ steps.base.outputs.dispatch_tests }}
     defaults:
@@ -82,13 +77,6 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Restore the integrity row cache
-        id: rows
-        uses: actions/cache/restore@v5
-        with:
-          path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
-          key: integrity-rows-${{ github.sha }}
-          restore-keys: integrity-rows-
       # The push's parent. A new branch or a force push leaves `before` zero or
       # unfetchable; the commit's own parent is the answer then.
       - name: Fetch the changed puzzles
@@ -140,11 +128,8 @@ jobs:
             # Non-cone patterns: each folder (its .blog sidecar comes with it).
             sed 's|/[^/]*$|/|; s|^|/|' "$RUNNER_TEMP/changed.txt" | sort -u | xargs git sparse-checkout add
           fi
-      # A big file many jobs rewrite is the costliest thing in the repository (the two
-      # source ledgers were ~18 MB a day): a file outside puzzles/ over 512 KB is split
-      # or named, with a reason, in tools/data/large_file_allowlist.json. Only the files
-      # this push changed, in this job: a job of its own took a runner on every burn push.
-      # The nightly weighs the whole tree. Has the network: git fetches a blob to size it.
+      # Only the files this push changed (tools/data/large_file_allowlist.json names
+      # the exceptions). Has the network: git fetches a blob to size it.
       - name: No big file outside puzzles/ unless allowlisted
         shell: bash
         run: python3 tools/check_file_sizes.py --range "${{ steps.base.outputs.before }}" HEAD
@@ -152,34 +137,14 @@ jobs:
         run: |
           [ -s "$RUNNER_TEMP/changed.txt" ] || { echo "no puzzle changed"; exit 0; }
           xargs python3 tools/puzzle_schema.py < "$RUNNER_TEMP/changed.txt"
-      # Has the network: a row-cache miss reads the blob, and git
-      # fetches it on demand.
-      - name: Puzzle integrity
-        shell: bash
-        env:
-          CT_ROWS_ADDED_FILE: ${{ runner.temp }}/rows-added.txt
+      - name: Puzzle integrity (each file's own findings)
         run: |
           [ -s "$RUNNER_TEMP/changed.txt" ] || { echo "no puzzle changed"; exit 0; }
-          xargs python3 tools/puzzle_integrity.py --quiet < "$RUNNER_TEMP/changed.txt"
-      # A bulk rewrite moves thousands of blobs the cache lacks (8,902 on 2026-12-04:
-      # a 15-minute timeout, and nothing kept for the next push). The audit stores its
-      # rows in batches, so even a run that times out has added what it read; keep
-      # them when they were many (a cache is ~74 MB of the 10 GB), and the next push
-      # restores them. Under `always()` so a failure or a timeout still saves.
-      - name: Save the integrity row cache
-        if: ${{ always() }}
+          xargs python3 tools/puzzle_integrity.py --own < "$RUNNER_TEMP/changed.txt"
+      # Reads blobs at HEAD: has the network.
+      - name: Source answer table
         shell: bash
-        run: |
-          n=$( [ -f "$RUNNER_TEMP/rows-added.txt" ] && awk '{s+=$1} END{print s+0}' "$RUNNER_TEMP/rows-added.txt" || echo 0 )
-          echo "integrity rows added: $n"
-          if [ "$n" -ge 1000 ]; then echo "save_rows=true" >> "$GITHUB_OUTPUT"; fi
-        id: added
-      - name: Keep the integrity row cache
-        if: ${{ always() && steps.added.outputs.save_rows == 'true' }}
-        uses: actions/cache/save@v5
-        with:
-          path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
-          key: integrity-rows-c-${{ github.sha }}
+        run: python3 tools/check_source_answer_table.py "${{ steps.base.outputs.before }}" "$RUNNER_TEMP/changed.txt"
       - name: Annotations
         run: |
           [ -s "$RUNNER_TEMP/changed.txt" ] || { echo "no puzzle changed"; exit 0; }

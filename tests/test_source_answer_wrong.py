@@ -46,6 +46,7 @@ import fetch_puzzle as fetcher
 import provenance
 import puzzle_integrity as pi
 import validate_annotations as V
+from check_source_answer_table import row_problems
 from groups import entry_id
 
 fails = 0
@@ -63,27 +64,9 @@ def same(what, got, want):
 print("every key names a real entry whose stored answer is the corrected one")
 table = fetcher.SOURCE_ANSWER_WRONG
 bad = []
-for (pid, eid), (served, corrected, why) in table.items():
+for (pid, eid), row in table.items():
     path = fetcher.puzzle_paths.find(pid)
-    if path is None:
-        bad.append(f"{pid}: no such puzzle file")
-        continue
-    entry = {entry_id(e): e for e in fetcher.read_puzzle_file(path)["entries"]}.get(eid)
-    if entry is None:
-        bad.append(f"{pid} {eid}: no such entry")
-        continue
-    if entry.get("solution") != corrected:
-        bad.append(f"{pid} {eid}: stored {entry.get('solution')!r}, table corrects "
-                   f"to {corrected!r}")
-    if served == corrected:
-        bad.append(f"{pid} {eid}: corrects {served!r} to itself")
-    if len(served) != len(corrected) or len(corrected) != entry["length"]:
-        bad.append(f"{pid} {eid}: {served}/{corrected} against a light of "
-                   f"{entry['length']}")
-    if not (fetcher.is_bare_letters(served) and fetcher.is_bare_letters(corrected)):
-        bad.append(f"{pid} {eid}: {served}/{corrected} is not bare letters")
-    if len(why) < 40:
-        bad.append(f"{pid} {eid}: the note is not evidence")
+    bad += row_problems(pid, eid, row, None if path is None else fetcher.read_puzzle_file(path))
 same("the table is not empty", "some" if table else "none", "some")
 same("every entry checks out against the file on disk", "; ".join(bad) or "none", "none")
 
