@@ -499,6 +499,19 @@ _FOLD_AFFIX = {"reversal": ("over", "back", "about", "return", "upset"),
                "anagram": ("broken", "mixed", "wild", "crazy", "drunk"),
                "first": ("top", "head", "leader"),  # mountaintop -> M (nation-3423 19a FARM); redhead, ringleader, knucklehead (round 12)
                "last": ("tail", "foot", "bottom")}
+#: The same, only as the compound's ending: the mouth of Tyne is T (telegraph-21636 20d TROOP, book-8019 16a DIRGE),
+#: the poll (head) of red is R (independent-10190 6d STARLING). Opening a word they are no pick (mouthful, pollen).
+_FOLD_ENDING = {"first": ("mouth", "poll")}
+
+
+def compound_pick(op, word):
+    """Whether one clue word is a compound whose own part names the pick `op` (Eraserhead, Tynemouth)."""
+    w = wordplay.letters(word).lower()
+    return w not in _NOT_COMPOUND and (
+        any(len(w) - len(k) >= 3 and (w.startswith(k) or w.endswith(k)) for k in _FOLD_AFFIX.get(op, ()))
+        or any(len(w) - len(k) >= 3 and w.endswith(k) for k in _FOLD_ENDING.get(op, ())))
+
+
 _FOLD_PHRASE = {op: re.compile(r"(?:%s)\s+(?:of|in|from)\s+\w+" % words, re.I) for op, words in (
     ("outer", "extremes|ends|edges|sides|borders|limits|fringes|outskirts|boundaries|extremities|margins"),
     ("first", "first|initial|opening|start|head|top|beginning|front|half|drop"),
@@ -580,9 +593,7 @@ def _folded_signal(node, alone=True, strict=False):
             return True
     if len(ps) != 1 or "op" in ps[0] or len(str(ps[0].get("words") or "").split()) != 1:
         return False
-    w = wordplay.letters(ps[0]["words"]).lower()
-    return w not in _NOT_COMPOUND and any(
-        len(w) - len(k) >= 3 and (w.startswith(k) or w.endswith(k)) for k in _FOLD_AFFIX.get(node.get("op"), ()))
+    return compound_pick(node.get("op"), ps[0]["words"])
 
 
 def _list_run(kids, ns):

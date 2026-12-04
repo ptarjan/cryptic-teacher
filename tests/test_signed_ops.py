@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import validate_annotations as V
+import validate_shape_ops as ops
 
 
 def counts(tree):
@@ -38,6 +39,42 @@ class SignedOps(unittest.TestCase):
     def test_one_indicator_signs_a_diagonal(self):
         self.assertEqual(counts(picks("Progressively", None, None, None)), (0, 0))
         self.assertGreater(V.unindicated_ops(picks(None, None, None, None)), 0)
+
+    def test_a_compound_names_its_own_pick(self):
+        # telegraph-21636 20d TROOP, independent-10190 6d STARLING, ftcryptic-14530 18a EPIC
+        import repairs
+        for word, letter in (("Tynemouth", "T"), ("Redpoll", "R"), ("Eraserhead", "E")):
+            tree = {"op": "charade", "parts": [{"words": word, "gives": letter}, {"words": "movie", "gives": "PIC"}]}
+            fixed, used = repairs.repair_tree(tree, f"{word}, movie", None, repairs.fixers("bareInitial"))
+            self.assertEqual(used, ["bareInitial"], word)
+            self.assertEqual(fixed["parts"][0], {"op": "first", "parts": [{"words": word}]})
+            self.assertEqual(counts(fixed), (0, 0), word)
+
+    def test_a_preamble_that_picks_initials_signs_the_pick(self):
+        # ftcryptic-15000 2d INBRIEF; a preamble whose wordplay ignores the initial letter signs nothing
+        says = ("Each clue includes the pseudonym of one of the crossword compilers. The initial letter (NOT letters) "
+                "of the pseudonym contributes to part of the word-play in the clues.")
+        tree = {"op": "charade", "parts": [{"op": "first", "parts": [{"words": "Bradman"}]},
+                                           {"words": "king", "gives": "ROI"}]}
+        self.assertGreater(V.unindicated_ops(tree), 0)
+        stamped = ops.stamp_device_ops({"wordplay": tree}, says)["wordplay"]
+        self.assertTrue(stamped["parts"][0]["device"])
+        self.assertEqual(counts(stamped), (0, 0))
+        self.assertNotIn("first", ops.preamble_device_ops(
+            "All 28 subsidiary parts of these clues ignore the initial letter of the solution."))
+
+    def test_a_preamble_pick_shares_no_indicator(self):
+        # ftcryptic-15000 7d NECTAR: "first tempted" is T, Alberich's A is the preamble's pick
+        def tree(**mark):
+            return {"op": "charade", "parts": [
+                {"op": "first", "indicators": [{"text": "first"}], "parts": [{"words": "tempted"}]},
+                {"op": "first", **mark, "parts": [{"words": "Alberich"}]}]}
+        self.assertEqual(V.split_shared_indicators(tree(device=True)), 0)
+        self.assertEqual(V.split_shared_indicators(tree()), 1)
+
+    def test_mouth_and_poll_opening_a_word_are_no_pick(self):
+        for word in ("mouthful", "pollen", "Sleuth"):
+            self.assertFalse(V.compound_pick("first", word), word)
 
     def test_a_lone_unsigned_op_is_still_no_indicator(self):
         self.assertEqual(V.unindicated_ops({"op": "anagram", "parts": [{"words": "Beg idol"}]}), 1)

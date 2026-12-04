@@ -371,7 +371,8 @@ def split_shared_indicators(tree):
     for parent in _walk(tree):
         groups = {}
         for p in (q for q in parent.get("parts") or [] if isinstance(q, dict)):
-            if p.get("op") in _SHARED_OK and not p.get("unchecked"):
+            # an op the preamble signs ("device") shares no neighbour's indicator (ftcryptic-15000 7d NECTAR)
+            if p.get("op") in _SHARED_OK and not p.get("unchecked") and not p.get("device"):
                 groups.setdefault(p["op"], []).append(p)
         for op, ns in groups.items():
             if (op == "deletion" and len(ns) == 2 and parent.get("op") == "charade" and parent.get("indicators")

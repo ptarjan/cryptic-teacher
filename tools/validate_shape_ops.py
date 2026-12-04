@@ -481,6 +481,10 @@ PREAMBLE_DEVICE_OPS = {
     "hidden": re.compile(r"\bhidden\s+(?:in|within)\s+(?:each|every|its|their)\s+clues?\b"
                          r"|\b(?:answers?|solutions?|words?)\s+(?:is |are )?hidden\s+(?:in|within)\s+(?:the\s+)?clues?\b"
                          r"|" + _SEQUENCE_ARRANGES + "|" + _HIDDEN_ANAGRAM + "|" + _RUN_OF_LETTERS, re.I),
+    # ftcryptic-15000: "The initial letter (NOT letters) of the pseudonym contributes to part of the word-play":
+    # the preamble picks the first letter of a word in each clue, so no clue word does ([Bradman] is B).
+    "first": re.compile(r"\binitial\s+letters?\b[^.;]{0,60}\b(?:contributes?\s+to|forms?)\b[^.;]{0,20}\bword-?play\b",
+                        re.I),
 }
 
 

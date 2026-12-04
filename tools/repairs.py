@@ -47,7 +47,7 @@ from fix_shape_container import (
 from fix_shape_cuts import (
     r_sel_one_letter, r_sel_one_link, r_del_selection, r_deletion_inside, r_del_single, r_halved_deletion,
     r_trim_selection, r_moved_letter, r_cut_note_leaf, r_del_one_piece, r_repeated_selection, r_sel_edge,
-    r_leaf_select,
+    r_leaf_select, r_compound_pick,
 )
 from fix_shape_ana import (
     r_ana_synonym_charade, r_ana_stand_in, r_ana_of_container, r_ana_charade, r_ana_pull, r_ana_edge,
@@ -203,6 +203,7 @@ _FIXES = (
     ("selectWordInLeaf", r_own_ind_leaf), ("ownIndInLeaf", r_own_ind_leaf), ("truncInLeaf", r_trunc_leaf),
     ("doesNotGive", r_does_not_give), ("indicatorNote", r_indicator_note), ("blockNote", r_block_note),
     ("selectorInLeaf", r_leaf_select), ("linkVocab", r_link_indicator), ("metaCoincidence", r_meta_coincidence),
+    ("bareInitial", r_compound_pick),
 )
 _COUNTS = _counters()
 RULES = {name: Rule(name, fix, _COUNTS.get(name)) for name, fix in _FIXES}

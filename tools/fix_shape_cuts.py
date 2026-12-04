@@ -668,6 +668,18 @@ def r_sel_edge(node, parent, ctx):
     return new
 
 
+def r_compound_pick(node, parent, ctx):
+    """bareInitial on a compound that names its own pick ([Eraserhead]E, [Tynemouth]T): the selection op over
+    the word. The compound is one clue word, so no indicator is filed beside it: a redo that named "head" as
+    one was refused for claiming the word twice (ftcryptic-14530 18a, telegraph-21636 20d)."""
+    if not leaf(node) or node.get("unchecked") or not node.get("gives") or len(str(node.get("words") or "").split()) != 1 \
+            or (parent or {}).get("op") in W.SELECT:
+        return None
+    if W.letters(node["gives"]) != W.letters(node["words"])[:1] or not V.compound_pick("first", node["words"]):
+        return None
+    return {"op": "first", "parts": [{k: v for k, v in node.items() if k != "gives"}]}
+
+
 def r_leaf_select(node, parent, ctx):
     """A leaf that is filed with letters yet is a selector plus its source ('toilet's entrance'
     gives T): the selection op over the source (r_leaf_check's selector case, for a leaf not

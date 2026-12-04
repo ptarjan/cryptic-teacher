@@ -414,7 +414,7 @@ tree.
   note, verbatim, its URL appended to `solutions.check`); the PDFs exist to 2018.
 - `"device": true` on an indicator-less op: stamped by code (never the annotator) where the preamble signs
   the op (`validate_shape_ops.PREAMBLE_DEVICE_OPS`: "mixture of the letters", "hidden in each clue", "each
-  clue contains a hidden anagram"), or, when the preamble has the wordplay add, drop or omit a letter
+  clue contains a hidden anagram", "the initial letter of the pseudonym contributes to the word-play"), or, when the preamble has the wordplay add, drop or omit a letter
   ("added to the wordplay", "wordplay omits a letter", "wrongly included in their wordplay"), on a deletion
   taking one bare letter or a container holding one bare letter (`letter_step_ops`). A preamble that names the
   letters ("the letters of one of the original nine", "the difference between the groups", Genius 168) allows

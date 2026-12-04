@@ -232,7 +232,7 @@ from validate_shape_inside import (
     deletion_scope, deletion_scope_answer, _SHARED_OK, unindicated_uncovered, SHARED_PAIR_GAP,
     _pair_adjacent, _FOLD_AFFIX, _FOLD_PHRASE, _NOPOSS, _NOT_COMPOUND, _FOLD_POSS, _folded_signal,
     _list_run, _compound_indicator_keys, _anagram_indicator_letters, shared_indicators, half_leaves,
-    deletion_scattered, reverse_phrase, _reading_reuses_words,
+    deletion_scattered, reverse_phrase, _reading_reuses_words, compound_pick,
 )
 from validate_shape_order import (
     _ONE_IND_OPS, DELETION_SCOPE_ANSWER, DOUBLE_INDICATOR, MOVED_LETTER, moved_letters, _plain_cut,
