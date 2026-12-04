@@ -1595,15 +1595,16 @@
        "words": "voting system",
        "at": 20,
        "gives": "PR",
-       "note": "PR is proportional representation"
+       "note": "PR is proportional representation, a way of electing a parliament"
       },
       {
        "op": "container",
        "indicators": [
         {
          "text": "in",
-         "at": 17,
-         "note": "the turned letters go inside the word for poll"
+         "at": 60,
+         "pick": 2,
+         "note": "in places one piece inside another, so a word here is split open to hold something"
         }
        ],
        "parts": [
@@ -1611,7 +1612,7 @@
          "words": "poll",
          "at": 63,
          "gives": "ELECTION",
-         "note": "an election is a poll"
+         "note": "a poll is a vote to choose a representative"
         },
         {
          "op": "reversal",
@@ -1619,7 +1620,7 @@
           {
            "text": "returning",
            "at": 34,
-           "note": "the letters for single and Democrat are read backwards"
+           "note": "returning means coming back, so what it points at is read backwards"
           }
          ],
          "parts": [
@@ -1630,12 +1631,13 @@
              "words": "single",
              "at": 44,
              "gives": "I",
-             "note": "I, one, means single"
+             "note": "single means one, written I as a Roman numeral"
             },
             {
              "words": "Democrat",
              "at": 51,
-             "gives": "D"
+             "gives": "D",
+             "note": "D is the abbreviation for a Democrat in American politics"
             }
            ]
           }
@@ -1646,13 +1648,14 @@
      ]
     },
     "explanation": {
-     "surface": "Voters' favourite under a proportional system, a lone Democrat returned at the ballot.",
-     "walkthrough": "'Returning' turns I D into DI, which goes inside ELECTION after its first E.",
-     "definitionFit": "A partiality or particular liking is a leaning."
+     "surface": "An electoral system sends just one Democrat to office, revealing how voters lean.",
+     "walkthrough": "'Returning' turns ID into DI, and the second 'in' puts that inside ELECTION. Returning a candidate normally means electing one.",
+     "definitionFit": "Each is a liking for one thing over others, a leaning someone already has."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
     }
    }
   }
