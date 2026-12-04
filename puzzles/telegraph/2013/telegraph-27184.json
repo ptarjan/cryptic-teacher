@@ -1265,34 +1265,46 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "ordered",
        "at": 10,
-       "note": "ordered signals that the letters of Palestine are rearranged into a new sequence"
+       "note": "ordered means put into a new order, so letters are rearranged"
       }
      ],
      "parts": [
       {
-       "words": "Palestine",
-       "at": 0
-      },
-      {
-       "words": "an",
-       "at": 29,
-       "note": "an is taken as written, its letters removed from the pool"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to release",
+         "at": 18,
+         "note": "to release is to let go, so some letters are lost from the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Palestine",
+         "at": 0
+        },
+        {
+         "words": "an",
+         "at": 29
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Palestine is told to free a written message from one of Christ's followers.",
-     "walkthrough": "'to release' is part of the composite anagram signal: after the removal, 'ordered' rearranges the seven remaining letters, and 'apostle's' tells you which kind of letter is meant.",
-     "definitionFit": "The New Testament epistles are letters written by apostles such as Paul."
+     "surface": "Authorities in the Middle East are told to make public a saint's correspondence.",
+     "walkthrough": "'to release' makes PALESTINE let go of A and N, leaving PLESTIE, and 'ordered' rearranges what is left.",
+     "definitionFit": "The New Testament includes such writings sent by St Paul to early churches."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "release"
     }
    }
   },
