@@ -413,7 +413,9 @@ _SHARED_OK = frozenset(wordplay.SELECT) | {"homophone", "deletion"}
 
 
 def unindicated_uncovered(tree, ann=None, lone=False):
-    """Checked ops that need an indicator and have none, other than the second of an
+    """How many checked ops need an indicator and have none (unindicated_nodes has the ops themselves).
+
+    Checked ops that need an indicator and have none, other than the second of an
     adjacent pair of one selection or homophone op whose twin carries the indicator
     (round 7, 12 of 300 passing clues wrong: VIOLA, mid<essentially> shared by three middles; MARACA, one
     "all names withheld" over three deletions; ETUI, CHATE, the insertion and the hidden
@@ -427,9 +429,15 @@ def unindicated_uncovered(tree, ann=None, lone=False):
     spoon<Spooner's>(sound([word]HEARD, SPELT), b) (the prompt now teaches
     spoon<Spooner's>([marry]MARRY, [fan]FAN, FERRYMAN)); the clue's one indicator is the Spoonerism's, so
     the sound has no word of its own to name (indysunday-1910 16A, cryptic-30133 17A, 10-17)."""
+    return len(unindicated_nodes(tree, ann, lone))
+
+
+def unindicated_nodes(tree, ann=None, lone=False):
+    """The ops unindicated_uncovered counts, each once: what a message names (an op with a mark that is
+    no word, "?" on an anagram, is listed with the mark, so the count and the names always agree)."""
     spoken = {id(p) for s in _walk(tree) if s.get("op") == "spoonerism"
               for p in s.get("parts") or [] if isinstance(p, dict) and p.get("op") == "homophone"}
-    n = 0
+    found = []
     copies = _repeated_copies(tree) | _moved_letter_ops(tree) | _self_signed_ops(tree) \
         | _self_holding_containers(tree) | _chained_deletions(tree) | _substituting_containers(tree) \
         | _paired_ends(tree) | _picks_with_indicator(tree) | _outer_in_boundary_container(tree) \
@@ -452,8 +460,8 @@ def unindicated_uncovered(tree, ann=None, lone=False):
             if bare and (op in wordplay.SELECT or op == "deletion") and len(ns) > 2 and _list_run(kids, ns):
                 continue  # initials of a list: the one indicator stands at the run's end (GARB)
             if bare and not (op in shared_ok and len(ns) == 2 and len(bare) == 1 and _pair_adjacent(ns)):
-                n += len(bare)
-    return n
+                found += bare
+    return found
 
 
 #: The most clue characters (one short word and its spaces) that may lie between the two words one
@@ -506,12 +514,26 @@ _FOLD_POSS = {op: re.compile(r"^\S+['\u2019]s?\s+(?:%s)$" % words, re.I) for op,
     ("nth", "second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth"))}
 
 
+#: Marks that are signs in the clue itself, not punctuation: an arithmetic or percent sign (a minus
+#: "21 -50", "÷", "50%", "Estuary/Lake") and the asterisk or number sign a preamble defines. A digit is a sign
+#: too, the cross-reference a clue is built on ("11 load of rubbish": B less 11's answer), and a ditto mark (independent-3665 13D).
+_SIGN_MARKS = frozenset("%÷/\\-–—−+×=*#\"\u201d")
+
+
 def _worded(node, strict=False):
-    """Whether `node` carries an indicator. Strictly (the noIndicator count), one with no letter in it ("?")
-    is a mark, not a word, and signs nothing (nation-3303 8d CORONATION: first<?>(Chad) + first(Oman))."""
+    """Whether `node` carries an indicator. Strictly (the noIndicator count), one that is only punctuation
+    ("?", "!", a comma, a colon) is a mark, not a word, and signs nothing (nation-3303 8d CORONATION:
+    first<?>(Chad) + first(Oman)). A letter, a digit, an arithmetic or percent sign, and on a deletion the
+    apostrophe of a dropped letter ('ide for HIDE) are signs(cryptic-23388 4D, times-18925 18D)."""
     inds = node.get("indicators") or []
-    return any(re.search(r"[^\W\d_]", str(i.get("text") if isinstance(i, dict) else i or "")) for i in inds) \
-        if strict else bool(inds)
+    if not strict:
+        return bool(inds)
+
+    def signs(i):
+        text = str(i.get("text") if isinstance(i, dict) else i or "")
+        return bool(re.search(r"[^\W_]", text)) or any(c in _SIGN_MARKS for c in text) \
+            or (node.get("op") == "deletion" and any(c in "'’" for c in text))
+    return any(signs(i) for i in inds)
 
 
 def _folded_signal(node, alone=True, strict=False):

@@ -82,5 +82,33 @@ class RealFaultsStayFlagged(unittest.TestCase):
         self.assertEqual(V.unindicated_ops(tree("outrage", "RAGE")), 0)
 
 
+class MarksThatSign(unittest.TestCase):
+    """The clue's own sign is an indicator: a figure, an arithmetic sign, a percent sign, the apostrophe of a
+    dropped letter. Only punctuation that says nothing is no indicator (the 12-04 deploy refused 500+ of
+    the first kind). The message names each op it counts."""
+
+    def test_a_figure_or_sign_signs_the_op(self):
+        for mark in ("11", "50%", "\u00f7", "-", "\u2014", "/", "*", "#1"):
+            tree = {"op": "deletion", "indicators": [{"text": mark}],
+                    "parts": [{"words": "load of rubbish", "gives": "DUSTBIN"}, {"gives": "B"}]}
+            self.assertEqual(V.unindicated_ops(tree), 0, mark)
+
+    def test_the_apostrophe_of_a_dropped_letter_signs_a_deletion(self):
+        # times-18925 18D "'ide in a shady retreat" ARBOUR
+        tree = {"op": "deletion", "indicators": [{"text": "'"}],
+                "parts": [{"words": "ide", "gives": "HARBOUR"}, {"gives": "H"}]}
+        self.assertEqual(V.unindicated_ops(tree), 0)
+        self.assertEqual(V.unindicated_ops({"op": "hidden", "indicators": [{"text": "'"}],
+                                            "parts": [{"words": "Carpenters", "gives": "ENTER"}]}), 1)
+
+    def test_bare_punctuation_signs_nothing_and_is_named(self):
+        # cryptic-25862 24A "Sunlit cheek?" INSULT; times-8832 7D "Press on mine pig !" IMPINGE
+        for mark in ("?", "!", ",", ":"):
+            tree = {"op": "anagram", "indicators": [{"text": mark}], "parts": [{"words": "Sunlit"}]}
+            self.assertEqual(V.unindicated_ops(tree), 1, mark)
+            self.assertEqual(V.unindicated_op_names(tree), [f"anagram {mark!r}"])
+        self.assertEqual(V.unindicated_op_names({"op": "anagram", "parts": [{"words": "Sunlit"}]}), ["anagram"])
+
+
 if __name__ == "__main__":
     unittest.main()

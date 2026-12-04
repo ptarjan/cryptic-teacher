@@ -655,8 +655,20 @@ def unindicated_ops(tree, ann=None):
     plus the ops it lets go although nothing signs them (the only op of a clue): the strict reading.
     Until 12-04 this rule counted every op with an empty indicator slot, so a clue whose op the other rule
     knows is signed ("either end of terrific", TORC) had no tree that passed both and was redone for ever."""
-    from validate_shape_inside import unindicated_uncovered
-    return unindicated_uncovered(tree, ann, lone=True)
+    return len(unindicated_op_nodes(tree, ann))
+
+
+def unindicated_op_nodes(tree, ann=None):
+    """The ops unindicated_ops counts, so a message can name every one it counts."""
+    from validate_shape_inside import unindicated_nodes
+    return unindicated_nodes(tree, ann, lone=True)
+
+
+def unindicated_op_names(tree, ann=None):
+    """Each counted op by name, and by the mark filed as its indicator when it has one that is no word:
+    "anagram", "anagram '?'"."""
+    return [n["op"] + "".join(f" {str(i.get('text') if isinstance(i, dict) else i)!r}" for i in n.get("indicators") or [])
+            for n in unindicated_op_nodes(tree, ann)]
 
 
 def cdef_repeats(tree):
