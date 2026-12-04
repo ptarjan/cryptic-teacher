@@ -42,10 +42,10 @@ OUT = ROOT / "tools" / "data" / "clue_joints.json"
 # for 0.49, then 0.58, using 0.41, making 0.45; the words that slipped past the old
 # use count sit at 0.00 to 0.03 (translation, hides, conceals, london, child, unusual,
 # reportedly), and so do the indicator and content words (perhaps, about, river, wife).
-# Between 0.05 and 0.15 the words are mostly content words and loose verbs; from
-# 0.15 up they are mostly joinery (found, become, join, made, take, give). At 0.15 a
-# word is a link word in one clue of every seven that print it.
-LINK_MIN_SHARE = 0.15
+# The cut was set by reading 76 clues that left such a word uncovered: it was doing
+# work the tree missed in 18 of 26 under 0.02, 12 of 28 at 0.02-0.05, and only 4 of 22
+# at 0.05-0.15 (may, put, brought), where it was fair joinery.
+LINK_MIN_SHARE = 0.05
 # A word several setters use as a link, not one setter's habit.
 LINK_MIN_SETTERS = 5
 # `back` sits on down entries in 14% of its reversal clues and `returning` in

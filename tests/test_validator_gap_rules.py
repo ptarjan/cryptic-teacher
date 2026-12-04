@@ -140,15 +140,18 @@ check("a connective lost from an old indicator is forgiven", ["with"],
 check("a lost content word is not forgiven", [], sorted(v.forgiven_dropped_words(
     {**junk, "wordplay": {"op": "charade", "parts": [{"words": "tale", "at": 6, "gives": "TALE"}]}},
     fixed, CLUE2)))
-# Audit 10-19 (14-down "once"): a link-vocabulary word only an old LEAF held goes; the same
+# Audit 10-19: a link-vocabulary word only an old LEAF held goes; the same
 # word as an old indicator ("displayed") stays refused, and the message names its old role.
-CLUE4 = "Moral tale once displayed (4)"
-once_leaf = {"definitions": [{"text": "Moral tale", "at": 0}],
+CLUE4 = "Moral tale seen displayed (4)"
+seen_leaf = {"definitions": [{"text": "Moral tale", "at": 0}],
              "wordplay": {"op": "charade", "parts": [
-                 {"words": "once", "at": 11, "gives": "X"}, {"words": "displayed", "at": 16, "gives": "PART"}]}}
-once_gone = {"definitions": [{"text": "Moral tale", "at": 0}],
+                 {"words": "seen", "at": 11, "gives": "X"}, {"words": "displayed", "at": 16, "gives": "PART"}]}}
+seen_gone = {"definitions": [{"text": "Moral tale", "at": 0}],
              "wordplay": {"op": "charade", "parts": [{"words": "displayed", "at": 16, "gives": "PART"}]}}
-check("a link-vocabulary word only an old leaf held is forgiven", [], redo(once_gone, old=once_leaf, clue=CLUE4))
+check("a link-vocabulary word only an old leaf held is forgiven", [], redo(seen_gone, old=seen_leaf, clue=CLUE4))
+# "once" is a link word in 1.5% of the clues that print it, so it does work (EX) a redo may not lose.
+check("a word that is rarely a link is not forgiven", ["dropped_words"], redo(
+    seen_gone, old=json.loads(json.dumps(seen_leaf).replace("seen", "once")), clue=CLUE4.replace("seen", "once")))
 # Audit 10-20: a charade's glue word ("then") or a word the new definition narrowed away
 # ("being") is a link word now; a container indicator ("holding") stays refused.
 CLUE6 = "Being moral tale then part (4)"
@@ -165,9 +168,9 @@ check("the same word as a container indicator stays refused", ["being"],
       sorted(v.forgiven_dropped_words(hold_old, glue_new, CLUE6)))
 shown = [r for r in v.redo_regressions(
     {"definitions": [{"text": "Moral tale", "at": 0}], "wordplay": {"op": "charade", "indicators": [
-        {"text": "displayed", "at": 16}], "parts": [{"words": "once", "at": 11, "gives": "PART"}]}},
+        {"text": "displayed", "at": 16}], "parts": [{"words": "seen", "at": 11, "gives": "PART"}]}},
     {"definitions": [{"text": "Moral tale", "at": 0}], "wordplay": {"op": "charade", "parts": [
-        {"words": "once", "at": 11, "gives": "PART"}]}}, CLUE4)]
+        {"words": "seen", "at": 11, "gives": "PART"}]}}, CLUE4)]
 check("an old indicator is still refused and named with its role",
       True, len(shown) == 1 and "displayed (in the charade indicator 'displayed')" in shown[0] and "Do not add `linkWords`" in shown[0])
 # 12-03 (times-16181, everyman-3772 bag): a redo that splits a clue word into parts keeps it.
