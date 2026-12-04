@@ -6,11 +6,15 @@ the retry below is exactly the kind of thing that gets added to one of them.
 Lists keys, reads and deletes them, and bulk-writes values for the one-off
 rebuilds that need it (tools/vote_tally_backfill.py).
 """
+import functools
 import json
+import os
 import subprocess
 import tempfile
 from pathlib import Path
+from urllib.parse import quote, urlencode
 
+API = "https://api.cloudflare.com/client/v4/accounts"
 ROOT = Path(__file__).resolve().parent.parent
 NAMESPACE = "85f9de552ea64b229c113df624fb6ca0"
 SECRET_PY = "/home/household/github/household/tools/secret.py"
@@ -21,8 +25,7 @@ VAULT_OP = "Run wrangler on the crossword KV namespace with its scoped Cloudflar
 
 
 def _run(args, timeout):
-    """A hang is a failed call, so the callers' one retry covers it too: a
-    list that normally takes 16 s timed out at 180 s once under a load spike.
+    """Writes and deletes. A hang is a failed call, so a caller's retry covers it.
 
     wrangler runs under `secret.py run`, which hands it CLOUDFLARE_API_TOKEN
     and CLOUDFLARE_ACCOUNT_ID from the vault for this one call."""
@@ -39,43 +42,48 @@ def _run(args, timeout):
                                            f"wrangler timed out after {timeout} s")
 
 
+def _fetch(path, op, timeout):
+    """The body of one read of the Cloudflare API. The vault makes the request,
+    so no command is handed the token and no read waits for an approval."""
+    cmd = ["python3", SECRET_PY, "fetch", VAULT_ITEM, "--field", "api_token",
+           "--url", API + path, "--header", "Authorization: Bearer {{value}}", "--op", op]
+    why = ""
+    for _ in range(2):
+        try:
+            out = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                                 timeout=timeout, env={**os.environ, "VAULT_STACK": "new"})
+            reply = json.loads(out.stdout)
+            if reply.get("status") == 200 and not reply.get("cut"):
+                return reply["body"]
+            why = out.stdout
+        except subprocess.TimeoutExpired:
+            why = f"timed out after {timeout} s"
+        except ValueError:
+            why = out.stderr or out.stdout
+    raise SystemExit(f"{op}: " + (why.strip()[-500:] or "no output"))
+
+
+@functools.lru_cache(maxsize=None)
+def _namespace():
+    account = json.loads(_fetch("", "Look up the Cloudflare account id, read only", 120))["result"][0]["id"]
+    return f"/{account}/storage/kv/namespaces/{NAMESPACE}"
+
+
 def list_keys(prefix=None, timeout=180):
-    """Every key name in the namespace, as wrangler's own list of dicts.
-
-    The API token does not expire, so a failed call is retried once as it is.
-
-    Success is the exit status, never a bracket in the output: a failed call
-    prints an account table and a log path, and a bracket found in those is a
-    bracket that skips the retry above and reaches json.loads as garbage.
-
-    wrangler prints a banner before the JSON, so the output is sliced from the
-    first bracket rather than parsed whole.
-    """
-    args = ["kv", "key", "list", "--namespace-id", NAMESPACE, "--remote"]
-    if prefix:
-        args += ["--prefix", prefix]
-    out = _run(args, timeout)
-    if out.returncode != 0:
-        out = _run(args, timeout)
-    if out.returncode != 0:
-        raise SystemExit("wrangler gave no key list: "
-                         + ((out.stderr or out.stdout).strip()[-500:] or "no output"))
-    try:
-        return json.loads(out.stdout[out.stdout.index("["):out.stdout.rindex("]") + 1])
-    except ValueError as e:
-        raise SystemExit(f"wrangler's key list did not parse ({e}): "
-                         + (out.stdout.strip()[-500:] or "no output"))
+    """Every key in the namespace, as a list of dicts with a "name"."""
+    keys, query = [], {"prefix": prefix} if prefix else {}
+    while True:
+        page = json.loads(_fetch(f"{_namespace()}/keys?{urlencode(query)}",
+                                 "List the keys in the crossword KV namespace, read only", timeout))
+        keys += page["result"]
+        query["cursor"] = page["result_info"].get("cursor")
+        if not query["cursor"]:
+            return keys
 
 
 def get_key(name, timeout=120):
-    """One key's value, as text. Same retry as list_keys."""
-    out = _run(["kv", "key", "get", name, "--namespace-id", NAMESPACE, "--remote"], timeout)
-    if out.returncode != 0:
-        out = _run(["kv", "key", "get", name, "--namespace-id", NAMESPACE, "--remote"], timeout)
-    if out.returncode != 0:
-        raise SystemExit(f"wrangler could not read {name}: "
-                         + ((out.stderr or out.stdout).strip()[-500:] or "no output"))
-    return out.stdout
+    """One key's value, as text."""
+    return _fetch(f"{_namespace()}/values/{quote(name, safe='')}", "Read one key", timeout)
 
 
 def delete_key(name, timeout=120):
@@ -87,7 +95,7 @@ def delete_key(name, timeout=120):
 
 def put_many(pairs, timeout=300):
     """Write every {"key", "value", optional "expiration_ttl"} dict in one
-    wrangler call. Same retry as list_keys."""
+    wrangler call. A failed call is retried once."""
     with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
         json.dump(pairs, f)
         f.flush()
