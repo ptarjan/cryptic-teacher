@@ -244,36 +244,48 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "moving",
        "at": 12,
-       "note": "moving says the letters of mechanistically are shifted around"
+       "note": "things that are moving change their places, so the letters end up in a new order"
       }
      ],
      "parts": [
       {
-       "words": "mechanistically",
-       "at": 19,
-       "note": "taken as written, the pool of letters to rework"
-      },
-      {
-       "words": "cinema",
-       "at": 43,
-       "note": "taken as written; to oust says these letters are expelled from the pool"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to oust",
+         "at": 35,
+         "note": "to oust is to drive out, so some letters are expelled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mechanistically",
+         "at": 19
+        },
+        {
+         "words": "cinema complex",
+         "at": 43,
+         "gives": "MECANI",
+         "note": "'complex' says the letters of cinema are tangled, not in their usual order"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Officials clumsily lumbering about in order to evict a multiplex.",
-     "walkthrough": "Remove C, I, N, E, M, A from MECHANISTICALLY and the leftover nine letters, rearranged by 'moving', give the answer.",
-     "definitionFit": "Municipal headquarters stand by metonymy for the officials and red tape inside them."
+     "surface": "Officials act like machines to get rid of a multi-screen picture house.",
+     "walkthrough": "'complex' mixes the letters of CINEMA, 'to oust' throws them out to leave HSTICALLY, and 'moving' rearranges what remains.",
+     "definitionFit": "The buildings stand for the municipal officials who work in them, as 'Downing Street' stands for the British government."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "misdirectedWord": "mechanistically"
+     "aptDefinition": false,
+     "misdirectedWord": "complex"
     }
    }
   },
