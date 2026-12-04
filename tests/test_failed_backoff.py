@@ -50,7 +50,7 @@ fi.committed = lambda pid: None
 fi.input_hash = lambda pid, held=None: "h1"
 fi.code_version = lambda kind, pid, reason: "c"
 import argparse
-ns = argparse.Namespace(kind="solve", id="a-1", reason="r", judged=True)
+ns = argparse.Namespace(kind="solve", id="a-1", reason="r", judged=True, hold=False)
 fi.cmd_record(ns)
 assert fi.load()["solve"]["a-1"]["retries"] == 0
 fi.cmd_record(ns)
@@ -75,7 +75,7 @@ assert "T" in fi.load()["solve"]["a-1"]["date"], "record keeps the time"
 # retries=0, its cooldown never grew past a day, and the burn bought
 # everyman-3984 three times for the same "no change".
 ns = argparse.Namespace(kind="annotate", id="e-1", reason="the run exited cleanly but wrote no annotation",
-                        judged=True)
+                        judged=True, hold=False)
 fi.input_hash = lambda pid, held=None: "p"
 fi.code_version = lambda kind, pid, reason: "v1"
 fi.cmd_record(ns)
