@@ -1550,24 +1550,38 @@
      }
     ],
     "wordplay": {
-     "op": "hidden",
+     "op": "deletion",
      "indicators": [
       {
        "text": "found in",
        "at": 11,
-       "note": "the answer is found sitting inside the following word"
+       "note": "what is found in something is only a part of it, so some letters are left behind"
+      },
+      {
+       "text": "the rest is",
+       "at": 29,
+       "note": "the rest is whatever remains outside the wanted part, so it is set aside"
       }
      ],
      "parts": [
       {
        "words": "a museum",
-       "at": 20
+       "at": 20,
+       "gives": "MUSEUM",
+       "note": "museum is taken as written"
+      },
+      {
+       "words": "silence",
+       "at": 41,
+       "gives": "MUM",
+       "note": "mum means silence, as in 'mum's the word'"
       }
      ]
     },
     "explanation": {
-     "surface": "A job turned up at a museum.",
-     "definitionFit": "Use means employment, the act of putting something to work."
+     "surface": "Someone has a job in a hushed museum.",
+     "walkthrough": "'found in' and 'the rest is' take MUM off the outside of MUSEUM. 'The rest is silence' is Hamlet's dying line.",
+     "definitionFit": "To employ a tool is to put it to work."
     },
     "features": {
      "answerInScene": false,
