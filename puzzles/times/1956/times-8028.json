@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 7-down, 8-down",
+  "model": "opus",
+  "date": "2026-12-04",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "WORKSHOP",
    "1-down": "WEALTH",
@@ -47,6 +47,9 @@
    "27-across": "PEARTREE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +63,49 @@
     "text": "The Notts town has aspiration to be a place of business",
     "enumeration": "8"
    },
-   "solution": "WORKSHOP"
+   "solution": "WORKSHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a place of business",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 15,
+       "note": "to have something can mean to hold it inside, so one part is contained by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Notts town",
+       "at": 0,
+       "gives": "WORKSOP",
+       "note": "Worksop is a town in Nottinghamshire, the English county shortened to Notts"
+      },
+      {
+       "words": "aspiration",
+       "at": 19,
+       "gives": "H",
+       "note": "aspiration is the breathed sound that the letter H stands for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town in Nottinghamshire hopes to attract more trade.",
+     "walkthrough": "'has' puts the H inside the town. 'Aspiration' looks like ambition, but here it is the phonetic term for a breathed sound.",
+     "definitionFit": "Goods are made or repaired there by people earning their living."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "aspiration"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +119,46 @@
     "text": "How the law makes money",
     "enumeration": "6"
    },
-   "solution": "WEALTH"
+   "solution": "WEALTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "How",
+       "at": 0,
+       "note": "how asks in what way something is done, so it points to the manner of the making"
+      },
+      {
+       "text": "makes",
+       "at": 12,
+       "note": "to make is to build something from materials, so the letters are built into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the law",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lawyers have their ways of growing rich.",
+     "walkthrough": "'How' and 'makes' together signal the anagram: the question is in what way the letters can be made into something new.",
+     "definitionFit": "Both can mean riches, as when someone is said to have married for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +178,29 @@
      }
     ]
    },
-   "solution": "RECEIVINGORDERS"
+   "solution": "RECEIVINGORDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legal documents",
+      "at": 0,
+      "meaning": "in English bankruptcy law, these court papers put a debtor's property in an official's hands"
+     },
+     {
+      "text": "soldiers are used to",
+      "at": 16,
+      "meaning": "troops are accustomed to being told what to do by their officers"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Courts issued these papers to put a debtor's property under official control, and soldiers are accustomed to being given commands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +214,49 @@
     "text": "What is a small coin in France to a pound ? It's quite immaterial",
     "enumeration": "4"
    },
-   "solution": "SOUL"
+   "solution": "SOUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's quite immaterial",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 31,
+       "note": "to can mean up against, so one part is set next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a small coin in France",
+       "at": 8,
+       "gives": "SOU",
+       "note": "a sou was a French coin of very low value"
+      },
+      {
+       "words": "a pound",
+       "at": 34,
+       "gives": "L",
+       "note": "L, from the Latin libra, is the old abbreviation for a pound in money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few French pennies hardly matter to someone with British money.",
+     "walkthrough": "'to' joins the two pieces. 'Immaterial' looks like unimportant, but here it means not made of matter.",
+     "definitionFit": "It is the spiritual part of a person, not made of any physical matter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "immaterial"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +270,34 @@
     "text": "Not the abode of the Opposition",
     "enumeration": "8"
    },
-   "solution": "OUTHOUSE"
+   "solution": "OUTHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the abode of the Opposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the abode of the Opposition",
+       "at": 0,
+       "note": "a party not in power is out of office, which suggests a home of its own, but the building meant is only a shed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a shed or similar building near a home, though its name suggests where a party out of office might live."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Opposition"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,6 +310,41 @@
    "clue": {
     "text": "Port is here become a class question",
     "enumeration": "6"
+   },
+   "solution": "TRIPOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a class question",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "here become",
+       "at": 8,
+       "note": "to become is to turn into something else, so the letters take on a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Port is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinking port has turned into a matter of social standing.",
+     "walkthrough": "'here become' signals the anagram. The class is not a social one: Cambridge University sorts its honours candidates into first, second and third.",
+     "definitionFit": "It is the Cambridge honours examination, whose questions decide whether a student gets a first, second or third."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
    }
   },
   {
@@ -149,7 +359,48 @@
     "text": "Is the binding red ? Find out",
     "enumeration": "10"
    },
-   "solution": "REDISCOVER"
+   "solution": "REDISCOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Find out",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "red",
+       "at": 15,
+       "gives": "RED",
+       "note": "taken as written"
+      },
+      {
+       "words": "Is",
+       "at": 0,
+       "gives": "IS",
+       "note": "taken as written"
+      },
+      {
+       "words": "the binding",
+       "at": 3,
+       "gives": "COVER",
+       "note": "the binding of a book is its outer casing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sent to check the colour of a book.",
+     "walkthrough": "The question is turned into a statement about the book: its colour comes first and its binding last.",
+     "definitionFit": "To learn something again, after it was lost or forgotten, is still to learn it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "binding"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +420,34 @@
      }
     ]
    },
-   "solution": "PORTRAITPAINTER"
+   "solution": "PORTRAITPAINTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he wish to make his clients like his work ? Quite the contrary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does he wish to make his clients like his work ? Quite the contrary",
+       "at": 0,
+       "note": "like means similar to, not enjoy: he wants his work to resemble his clients, not his clients to resemble his work"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An artist paid for likenesses makes the picture resemble the sitter, not the sitter resemble the picture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +461,36 @@
     "text": "Drama that puts one on edge ?",
     "enumeration": "8"
    },
-   "solution": "OEDIPEAN"
+   "solution": "SIDEPLAY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "that puts one on edge",
+       "at": 6,
+       "gives": "SIDE",
+       "note": "the edge of something is its side, and the question mark admits the loose phrasing"
+      },
+      {
+       "words": "Drama",
+       "at": 0,
+       "gives": "PLAY",
+       "note": "a drama is a play, a piece written for the stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tense evening at the theatre leaves the audience nervous.",
+     "walkthrough": "'On edge' looks like nervous, but here the edge is a physical border. No separate word defines the whole, as happened in older Times puzzles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "edge"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +504,35 @@
     "text": "Alice, where art thou ?",
     "enumeration": "5"
    },
-   "solution": "CELIA"
+   "solution": "CELIA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "where art thou",
+       "at": 7,
+       "note": "asking where someone is suggests they are not in their usual place, so the letters have moved"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alice",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lover calls out for a missing sweetheart.",
+     "walkthrough": "'where art thou' signals the anagram. The clue is the title of a Victorian song, and no word defines the other woman's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "where"
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +543,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "No truce and creed .(anag.)",
+    "text": "No truce and creed (anag.)",
     "enumeration": "7,8",
     "separators": [
      {
@@ -217,7 +552,33 @@
      }
     ]
    },
-   "solution": "ACCOUNTRENDERED"
+   "solution": "ACCOUNTRENDERED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 20,
+       "note": "this is the standard shortening of anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No truce and creed",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'anag.' is the whole instruction: older Times puzzles sometimes gave only the letters and no definition. The phrase heads a bill for a sum already notified."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -231,7 +592,59 @@
     "text": "5 so returns after this journey",
     "enumeration": "4"
    },
-   "solution": "TRIP"
+   "solution": "TRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "journey",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 13,
+       "note": "what comes after the wanted word is extra to it, so that ending is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "5",
+       "at": 0,
+       "gives": "TRIPOS",
+       "note": "this is the solution at 5 across, the Cambridge honours examination"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 5,
+         "note": "to return is to come back, so these letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "so",
+         "at": 2
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five people come home once their travels are over.",
+     "walkthrough": "'returns' turns SO into OS, and 'after' says that OS follows the word you want in the solution to 5 across.",
+     "definitionFit": "Both name an outing or voyage from one place to another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "5"
+    }
+   }
   },
   {
    "number": 12,
@@ -251,7 +664,34 @@
      }
     ]
    },
-   "solution": "COMICSTRIP"
+   "solution": "COMICSTRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a serious tease",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a serious tease",
+       "at": 0,
+       "note": "a tease can be a stage act of undressing; a light-hearted one suggests a row of funny drawings in a newspaper"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A row of cartoon pictures is meant for laughs, and its second word also names a performer's undressing act."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tease"
+    }
+   }
   },
   {
    "number": 13,
@@ -265,7 +705,34 @@
     "text": "That of our special correspondent, no doubt",
     "enumeration": "10"
    },
-   "solution": "NEWSLETTER"
+   "solution": "NEWSLETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That of our special correspondent, no doubt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That of our special correspondent, no doubt",
+       "at": 0,
+       "note": "a correspondent is a person who writes by post as well as a reporter, so what this one sends is both a report and mail"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A reporter's post home would carry reports of events, which the two halves of the word describe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "correspondent"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +746,41 @@
     "text": "No 26 would claim this to be a product of the seaside",
     "enumeration": "7"
    },
-   "solution": "DISEASE"
+   "solution": "DISEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No 26 would claim this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a product of",
+       "at": 29,
+       "note": "a product is something made from given materials, so new letters are made out of the old ones"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seaside",
+       "at": 46
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No holiday town would boast that such a thing comes from its beaches.",
+     "walkthrough": "'a product of' signals the anagram. The number sends you to 26 across, which is a kind of holiday town.",
+     "definitionFit": "A holiday town sells itself as healthy, so illness is the last thing it would advertise."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "product"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +794,32 @@
     "text": "Saint whose saintly son wrote his \"Confessions \"",
     "enumeration": "6"
    },
-   "solution": "MONICA"
+   "solution": "MONICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint whose saintly son wrote his \"Confessions \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Saint whose saintly son wrote his \"Confessions \"",
+       "at": 0,
+       "note": "the son is the bishop of Hippo, whose autobiography describes his mother's prayers for him; the clue asks for her name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "She was the mother of Augustine of Hippo, author of the Confessions, and both were made saints."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -307,7 +833,33 @@
     "text": "The calling of Schwanda",
     "enumeration": "8"
    },
-   "solution": "BAGPIPER"
+   "solution": "BAGPIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The calling of Schwanda",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The calling of Schwanda",
+       "at": 0,
+       "note": "a calling is a person's occupation; Schwanda is the title character of an opera by Weinberger, named with his trade"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Schwanda, hero of Weinberger's opera, earns his living as a musician on a wind instrument with a bag."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "calling"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,10 +870,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "\"Say not the naught availeth \" (Clough)",
+    "text": "\"Say not the —— naught availeth\" (Clough)",
     "enumeration": "8"
    },
-   "solution": "STRUGGLE"
+   "solution": "STRUGGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Say not the —— naught availeth\" (Clough)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Say not the —— naught availeth\" (Clough)",
+       "at": 0,
+       "note": "this is the opening line of a poem by Arthur Hugh Clough with one word missing; the poem urges people to keep fighting"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the word missing from Clough's opening line, which says that the long fight is not in vain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -335,7 +912,46 @@
     "text": "15's son's not finished in a month",
     "enumeration": "6"
    },
-   "solution": "AUGUST"
+   "solution": "AUGUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a month",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not finished",
+       "at": 11,
+       "note": "something not finished lacks its end, so the closing letters are left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "15's son's",
+       "at": 0,
+       "gives": "AUGUSTINE",
+       "note": "15 across is a saint, and her son was the bishop of Hippo who wrote the Confessions"
+      },
+      {
+       "gives": "INE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young man has failed to complete his work within four weeks.",
+     "walkthrough": "'not finished' drops INE from the end of the saint's name. The number sends you to 15 across for the mother.",
+     "definitionFit": "It is the eighth of the twelve in the calendar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "finished"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,10 +962,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "the end and never stand to doubt \" (Herrick)",
+    "text": "\"—— the end and never stand to doubt\" (Herrick)",
     "enumeration": "7"
    },
-   "solution": "ATTEMPT"
+   "solution": "ATTEMPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the end and never stand to doubt\" (Herrick)",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "the end and never stand to doubt\" (Herrick)",
+       "at": 4,
+       "note": "this is a line by the poet Robert Herrick with its first word missing; it urges the reader to have a go"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the missing first word of Herrick's poem 'Seek and Find', which tells the reader to try."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -360,10 +1001,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Felt by Adam and Eve tefore the Fall ?",
+    "text": "Felt by Adam and Eve before the Fall ?",
     "enumeration": "5"
    },
-   "solution": "PRIDE"
+   "solution": "PRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Felt by Adam and Eve before the Fall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Felt by Adam and Eve before the Fall",
+       "at": 0,
+       "note": "the Fall is the loss of Eden, but a proverb also says which feeling comes before any fall"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb says this haughty feeling comes before a fall, so Adam and Eve should have had it before theirs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fall"
+    }
+   }
   },
   {
    "number": 21,
@@ -377,7 +1045,60 @@
     "text": "So deserters return on a day of victory",
     "enumeration": "6"
    },
-   "solution": "STARVE"
+   "solution": "STARVE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "on joins one part to the next, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "So",
+         "at": 0,
+         "note": "so means in this way, pointing to the manner in which the turning back is done"
+        },
+        {
+         "text": "return",
+         "at": 13,
+         "note": "to return is to come back, so these letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deserters",
+         "at": 3,
+         "gives": "RATS",
+         "note": "rats are people who desert their side, as rats are said to leave a sinking ship"
+        }
+       ]
+      },
+      {
+       "words": "a day of victory",
+       "at": 23,
+       "gives": "VE",
+       "note": "VE Day, 8 May 1945, marked victory in Europe in the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Runaway soldiers come back once the war has been won.",
+     "walkthrough": "'So' and 'return' turn RATS into STAR, and 'on' joins it to VE. No word defines the whole, as happened in older Times puzzles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deserters"
+    }
+   }
   },
   {
    "number": 22,
@@ -397,7 +1118,34 @@
      }
     ]
    },
-   "solution": "PURSEPROUD"
+   "solution": "PURSEPROUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Because it's not made out of a sow's ear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Because it's not made out of a sow's ear",
+       "at": 0,
+       "note": "the proverb says you cannot make a silk purse out of a sow's ear, so one of real silk has reason to be haughty"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The phrase describes someone haughty about their wealth; here the silk money-bag itself is vain about its material."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Because"
+    }
+   }
   },
   {
    "number": 23,
@@ -411,7 +1159,34 @@
     "text": "Ko-Ko had a little one",
     "enumeration": "4"
    },
-   "solution": "LIST"
+   "solution": "LIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ko-Ko had a little one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ko-Ko had a little one",
+       "at": 0,
+       "note": "Ko-Ko is the Lord High Executioner in Gilbert and Sullivan's The Mikado, who sings of the people who would not be missed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In The Mikado, Ko-Ko sings that he has 'a little' one, naming society offenders he could execute."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,10 +1197,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "Lise Milton's soul",
+    "text": "Like Milton's soul",
     "enumeration": "4"
    },
-   "solution": "STAR"
+   "solution": "STAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Milton's soul",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Milton's soul",
+       "at": 0,
+       "note": "Wordsworth's sonnet London, 1802 addresses Milton and compares his soul to something bright that 'dwelt apart'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Wordsworth wrote that Milton's soul was like one of these lights in the night sky, and 'dwelt apart'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -436,10 +1236,49 @@
    },
    "length": 15,
    "clue": {
-    "text": "I dig it, .and store part, perhaps, about",
+    "text": "I dig it, and store part, perhaps, about",
     "enumeration": "15"
    },
-   "solution": "PRESTIDIGITATOR"
+   "solution": "PRESTIDIGITATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I dig it, and store part, perhaps, about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps, about",
+       "at": 26,
+       "note": "perhaps suggests one possibility among several, and about suggests things moved around, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I dig it",
+       "at": 0
+      },
+      {
+       "words": "store part",
+       "at": 14
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone digs a thing up and hides some of it about their person.",
+     "walkthrough": "'perhaps, about' signals the anagram. The whole clue can also be read as a conjuror speaking.",
+     "definitionFit": "A conjuror digs objects out of hats and keeps some of them hidden about their person."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 26,
@@ -475,7 +1314,33 @@
      }
     ]
    },
-   "solution": "PEARTREE"
+   "solution": "PEARTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Christmas partridge perch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Christmas partridge perch",
+       "at": 0,
+       "note": "in the carol The Twelve Days of Christmas, the first gift is a partridge, and the carol says where it sits"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The carol The Twelve Days of Christmas seats the partridge there, among the fruit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "perch"
+    }
+   }
   }
  ]
 }
