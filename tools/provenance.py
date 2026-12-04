@@ -645,6 +645,13 @@ def partial_lights(puzzle):
     return [i for i in listed if i in blanks]
 
 
+def model_partial(puzzle):
+    """The blank lights of a model's solve (solutions.partial beside solutions.model): lights the
+    solve was refused for (apply_solution.partial_plan) and the solve queues must not offer again.
+    [] for a blog's partial key, whose blank lights a solve does fill."""
+    return partial_lights(puzzle) if "model" in solution_detail(puzzle) else []
+
+
 def hand_lights(puzzle):
     """The entry ids solutions.hand lists: lights a person read off the paper's printed solution
     grid by eye (tools/hand_answers.py). Their answers are the print's, certain; no reread, repair
@@ -956,8 +963,9 @@ def check(puzzle):
     if "partial" in solutions:
         blanks = sorted(entry_id(e) for e in puzzle.get("entries") or []
                         if not (e.get("solution") or "").strip())
-        if "blog" not in detail:
-            findings.append("solutions.partial is set but solutions names no blog whose write-up left the lights out")
+        if "blog" not in detail and "model" not in detail:
+            findings.append("solutions.partial is set but solutions names no blog whose write-up left the lights "
+                            "out, nor a model whose solve left them blank (apply_solution.partial_plan)")
         ids = {entry_id(e) for e in puzzle.get("entries") or []}
         listed = solutions["partial"]
         if not isinstance(listed, list) or not set(blanks) <= set(listed) or not set(listed) <= ids:

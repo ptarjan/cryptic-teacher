@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+# A cold solve refused only for one or two mid-clue definitions is filed with those lights blank.
+#
+#     python3 tests/test_partial_solve.py
+#
+# Five whole solves (cryptic-20989 18d, cryptic-20570 20a, cryptic-20548 24d, cryptic-20506 22a,
+# cryptic-17147 21a) were withdrawn for one refused definition each. The definition rule is
+# unchanged; apply_solution.partial_plan sets the light aside (solutions.partial) when nothing else
+# is wrong, and the solve queues are told not to offer the puzzle again (modelPartial).
+import _path  # puts tools/ on sys.path
+import os
+import sys
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import apply_solution as S
+import fetch_puzzle as F
+import provenance
+
+fails = 0
+
+
+def check(name, ok):
+    global fails
+    print(("  ok: " if ok else "  FAIL: ") + name)
+    fails += not ok
+
+
+def entry(n, clue):
+    return {"number": n, "direction": "across", "clue": {"text": clue, "enumeration": "5"},
+            "position": {"x": 0, "y": n}, "length": 5}
+
+
+CLUES = ["Fruit pie maker (5)", "Light meal early (5)", "Dog goes back home (5)", "Large cat on top (5)",
+         "Bird perched in tree (5)", "Metal worker sits (5)", "Boat sailed far (5)", "Cold drink served (5)"]
+puzzle = {"id": "cryptic-1", "entries": [entry(i + 1, c) for i, c in enumerate(CLUES)]}
+GOOD = {f"{i + 1}-across": c.split()[0] for i, c in enumerate(CLUES)}      # first word: at the start
+MID = {"2-across": "meal", "3-across": "goes back", "5-across": "perched in"}   # inside the clue
+
+
+def plan(defs, rest=()):
+    middle = []
+    refused = S.check_definitions(puzzle, {**GOOD, **defs}, middle)
+    return S.partial_plan(puzzle, list(rest), refused, middle), refused
+
+
+left, refused = plan({})
+check("good definitions refuse nothing", refused == [] and left == [])
+
+left, refused = plan({"2-across": MID["2-across"]})
+check("the rule still refuses a mid-clue definition", len(refused) == 1 and "middle" in refused[0])
+check("one such light is set aside", left == ["2-across"])
+
+left, _ = plan({"2-across": MID["2-across"], "3-across": MID["3-across"]})
+check("two are set aside", left == ["2-across", "3-across"])
+
+# Near misses: each leaves the whole solve refused.
+left, _ = plan({k: v for k, v in MID.items()})
+check("three mid-clue lights are a wrong fill, not a slip", left == [])
+left, _ = plan({"2-across": MID["2-across"], "4-across": "elephant"})
+check("a definition not in the clue is not set aside", left == [])
+left, _ = plan({"2-across": MID["2-across"]}, rest=["cell (0, 1): crossing letters disagree"])
+check("another failing check refuses it whole", left == [])
+left, _ = plan({"1-across": ""})
+check("a missing definition is not set aside", left == [])
+
+# The file shape and the queues.
+solved = {**puzzle, "solutions": {"origin": "model", "model": "m", "date": "2026-12-04", "check": "c",
+                                  "partial": ["2-across"]}}
+solved["entries"] = [dict(e, solution="ABCDE") if e["number"] != 2 else dict(e) for e in puzzle["entries"]]
+check("the blank light is the model's partial", provenance.model_partial(solved) == ["2-across"])
+check("the solutions block passes provenance",
+      not [f for f in provenance.check(solved) if "partial" in f])
+blog = {**solved, "solutions": {"origin": "writeup", "blog": "fifteensquared", "url": "https://x.example/y",
+                                "date": "2026-12-04", "check": "c", "partial": ["2-across"]}}
+check("a blog's partial is not the model's", provenance.model_partial(blog) == [])
+check("a model partial is not offered to a solve again", not F.cold_solvable({"modelPartial": True}))
+check("a blog partial still is", F.cold_solvable({"partial": 1}))
+
+sys.exit(1 if fails else 0)

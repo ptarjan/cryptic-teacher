@@ -591,6 +591,10 @@ field keeps them apart.
 
 Other fields:
 
+- `solutions.partial` lists the lights left blank in the file: a blog write-up that omitted them, or a
+  model solve (`tools/apply_solution.py`, `partial_plan`) whose only refusals were one or two mid-clue
+  definitions. The other answers are filed; a model's blank light is also `annotationWithheld`, and the
+  index row's `modelPartial` keeps the solve queues from offering the puzzle again.
 - `solutions.previousOrigin` appears when the answers in the file replaced
   answers of a different origin. Example: a grid was cold-solved, then the
   paper published the same answers.

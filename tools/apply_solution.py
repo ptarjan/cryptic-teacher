@@ -49,7 +49,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from fetch_puzzle import (digits_waived, read_puzzle_file, reindex,
+from fetch_puzzle import (WITHHELD, digits_waived, read_puzzle_file, reindex,
                           resolve_puzzle, write_puzzle_file)
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
 from series import official_key, of as series_of
@@ -356,7 +356,7 @@ def _spooner_after(before, after):
             and bool(lead) and lead[-1] in LEADS_IN)
 
 
-def check_definitions(puzzle, definitions):
+def check_definitions(puzzle, definitions, middle=None):
     """Every answer's stated definition as problems: missing, not words of its
     clue, or in the middle of it. A definition sits at one end of a cryptic
     clue (unless the preamble misplaces it: misplaced_definitions); words stated as the definition from the middle are wordplay, and an
@@ -365,7 +365,10 @@ def check_definitions(puzzle, definitions):
     change of heart", which is HALFWAY). Over the corpus's 85,199 annotated
     clues the rule refuses 111 correct definitions (0.13%, one puzzle in 25),
     most of them written short of their end, which the refusal says to state
-    whole."""
+    whole.
+
+    `middle`, a list, collects the entry ids refused for a definition in the
+    middle of the clue (the one refusal partial_plan may set aside)."""
     problems = []
     # A preamble that misplaces each clue (its definition of its own entry is one word
     # from anywhere in a clue that belongs to another) leaves no end to hold it to.
@@ -398,6 +401,8 @@ def check_definitions(puzzle, definitions):
                     "verbatim from the clue, wherever it sits in it")
         elif not any(_only_links(text[:i]) or _only_links(text[i + len(d):])
                      or _spooner_after(text[:i], text[i + len(d):]) for i in spots):
+            if middle is not None:
+                middle.append(eid)
             problems.append(
                 f"{eid}: the definition {definitions[eid]!r} sits in the middle of "
                 f"{clue!r}, but a definition sits at one end. Middle words are wordplay, "
@@ -405,6 +410,25 @@ def check_definitions(puzzle, definitions):
                 "until every clue word has a job. If the definition does reach an end, "
                 f"state all of it{or_none if undefined else ''}")
     return problems + preamble_grants.over(puzzle, {preamble_grants.NO_DEFINITION: left_out})
+
+
+#: A solve is filed with a light left blank (solutions.partial) only when its sole refusals are
+#: definitions in the middle of a clue, and at most this many lights: one or two is a single parse
+#: slip, where a fill that is wrong throughout breaks many definitions, crossings or lengths.
+MAX_PARTIAL = 2
+PARTIAL_WHY = "the solve's definition for this light sits mid-clue, so its answer is not filed"
+
+
+def partial_plan(puzzle, rest, refused, middle):
+    """The entry ids of the lights to leave blank: `middle` when every other check passed (`rest`
+    is empty) and every refusal of check_definitions is a mid-clue definition, of 1 to MAX_PARTIAL
+    lights that are entries of the grid and leave most of the puzzle answered; else []."""
+    ids = {entry_id(e) for e in puzzle["entries"]}
+    left = sorted(set(middle))
+    if (rest or len(refused) != len(middle) or not 1 <= len(left) <= MAX_PARTIAL
+            or not set(left) <= ids or len(left) * 4 > len(puzzle["entries"])):
+        return []
+    return left
 
 
 def split_fill(fill):
@@ -566,8 +590,16 @@ def main():
     cells, crossings, problems = check_fill(puzzle, fill)
     # The grid before the fill: a fill that agrees with an incoherent grid has
     # agreed with nothing, so nothing may be written into one.
-    problems = (check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill)
-                + check_definitions(puzzle, defs) + check_printed(puzzle, fill))
+    rest = check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill)
+    middle = []
+    refused = check_definitions(puzzle, defs, middle)
+    rest += check_printed(puzzle, fill)
+    left_out = partial_plan(puzzle, rest, refused, middle)
+    problems = rest + refused
+    if left_out:
+        problems = []
+        print(f"{args.number}: the definition of {', '.join(left_out)} sits mid-clue and is refused; "
+              f"every other check passed, so the rest is filed and that light left blank (solutions.partial)")
     if not problems:
         problems = check_sources(puzzle, fill)
     print(f"{args.number}: {len(puzzle['entries'])} entries, {len(fill)} answers given, "
@@ -592,6 +624,12 @@ def main():
         raise SystemExit(f"{args.number} already has published solutions — refusing to overwrite")
 
     for entry in puzzle["entries"]:
+        if entry_id(entry) in left_out:
+            # Its answer and hint stay out: the clue is withheld (so the hint queue passes it) and
+            # listed in solutions.partial (so the solve queues do not ask for it again).
+            entry.pop("annotation", None)
+            entry[WITHHELD] = {"why": PARTIAL_WHY, "clue": entry["clue"].get("text", "")}
+            continue
         new = normalise(fill[entry_id(entry)])
         # A hint explains the answer it was written for (a reopened puzzle
         # keeps its other clues'), so one whose answer this fill changes goes,
@@ -619,6 +657,9 @@ def main():
     }
     if kept:
         detail["printed"] = kept
+    if left_out:
+        detail["partial"] = left_out
+        detail["check"] += f", {', '.join(left_out)} left blank (its definition is mid-clue)"
     # What earlier runs did to this grid's answers outlives a re-solve: a
     # reopened entry is solved again once, never twice.
     for key in ("corrected", "reopened", "graded"):
