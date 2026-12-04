@@ -978,6 +978,8 @@ def mem_cap(meminfo, rss_kb, reserve_kb=0):
     sf = re.search(r"^SwapFree:\s+(\d+) kB", meminfo or "", re.MULTILINE)
     room = max(0, int(m[1]) + (int(sf[1]) if sf else 0) - MEM_HEADROOM_KB) - reserve_kb
     each = max(sum(rss_kb) / len(rss_kb), RUN_RSS_FLOOR_KB) if rss_kb else RUN_RSS_KB
+    if reserve_kb:  # rss_kb counts each run's checks, which the reserve already holds
+        each = RUN_RSS_KB
     return max(0, len(rss_kb) + room // max(1, int(each)))
 
 
