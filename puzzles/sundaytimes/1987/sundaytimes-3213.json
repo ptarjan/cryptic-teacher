@@ -169,26 +169,27 @@
       {
        "text": "Not all of",
        "at": 0,
-       "note": "Not all of says the answer is a run of letters hidden inside the words that follow"
+       "note": "not all of something is only a part of it, so just some of the letters are wanted"
       }
      ],
      "parts": [
       {
-       "words": "the men dedicated",
+       "words": "the men dedicated to reform",
        "at": 11,
        "gives": "EMENDED",
-       "note": "the letters run across the end of one word into the next"
+       "note": "the letters run across the first three of these words"
       }
      ]
     },
     "explanation": {
-     "surface": "Some of the men committed to change actually brought change about.",
-     "walkthrough": "The draft's definition took in 'to reform', which is surface; the definition is 'effected reform', past tense to match. 'Not all of' signals EMENDED inside thE MEN DEDicated.",
-     "definitionFit": "To emend is to correct or improve a text, so having done so is having carried out a reform."
+     "surface": "Only some of those committed to change managed to bring it about.",
+     "walkthrough": "'Not all of' reads as a count of people, but it asks for a part of the letters that follow.",
+     "definitionFit": "An editor who corrected a text made changes to improve it."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "all"
     }
    }
   },
@@ -729,7 +730,12 @@
       {
        "text": "put inside",
        "at": 11,
-       "note": "put inside says the A and the head letter are placed within the word for before"
+       "note": "put inside says one piece goes into another"
+      },
+      {
+       "text": "will arrange",
+       "at": 29,
+       "note": "to arrange things is to set them in position, so the pieces are put in their places"
       }
      ],
      "parts": [
@@ -744,27 +750,38 @@
        "parts": [
         {
          "words": "A",
-         "at": 0
+         "at": 0,
+         "gives": "A"
         },
         {
-         "words": "skinhead",
-         "at": 2,
-         "gives": "S",
-         "note": "the head of skin is its first letter, S"
+         "op": "first",
+         "indicators": [
+          {
+           "text": "head",
+           "at": 6,
+           "note": "the head of the word skin is its first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "skin",
+           "at": 2
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A shaven-headed thug, jailed earlier, plans to escape.",
-     "walkthrough": "'put inside' places AS within ERE; 'skinhead' is not a thug but the head of 'skin'. 'will arrange to' is linking surface.",
-     "definitionFit": "To erase is to rub out or remove, getting rid of a mark."
+     "surface": "A young thug who has been in prison before will organise an escape.",
+     "walkthrough": "'put inside' suggests prison, but with 'will arrange' it sets AS within ERE. 'get out' is what you do to a mark, not an escape.",
+     "definitionFit": "To get out a pencil mark is to rub it away."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "skinhead"
+     "misdirectedWord": "inside"
     }
    }
   },
