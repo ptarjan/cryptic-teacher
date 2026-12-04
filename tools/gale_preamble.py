@@ -39,6 +39,8 @@ HEADING = re.compile(r"^\W*CLUES\W*$")
 #: under when the page prints no notice over it, and the words of the notice's own rows that are not.
 TITLE = re.compile(r"Crossword\W+(?:No\W+)?\d|^\W*by\s+[A-Z]\w+(?:\s+\w+){0,2}\W*$|^\W*No\W+[\d,]{3,6}\b")
 NOT_TITLE = re.compile(r"marked|corner|envelope|Editor|solutions?\s+of|Report|Solution", re.IGNORECASE)
+#: A row of a coupon's lines (the entry form printed under the grid), no text of a preamble's.
+FORM = re.compile(r"^\W*(?:name|address|alternative\s*prize)\W*$", re.IGNORECASE)
 #: The preamble's first row stands within this many row heights under the notice.
 NOTICE_GAP = 3
 #: A row this many times taller than the stack's median is the title's, and a gap this many row heights ends the
@@ -49,7 +51,7 @@ STACK_GAP = 4.0
 SPECK = 0.5
 #: The shortest preamble (words) and the words a preamble never holds (the notice's, the rules').
 MIN_WORDS = 3
-NOT_PREAMBLE = re.compile(r"\b(?:closing\s*date|book\s+tokens?|Editor|marked\s+.?Crossword)\b", re.IGNORECASE)
+NOT_PREAMBLE = re.compile(r"\b(?:closing\s*date|book\s+tokens?|Editor|marked\s+.?Crossword|alternative\s*prize)\b", re.IGNORECASE)
 #: What a preamble opens on (a capital, a figure, a bracket or a quote): a text that opens on a lower-case word
 #: lost its first lines (it runs on from another column).
 OPENED = re.compile(r"^[A-Z0-9(\[\u2018\u201c'\"]")
@@ -97,13 +99,22 @@ def columns_of(lists):
 
 def column_of(lines, head):
     """(x0, x1) of the column a list (`lines`, (y0, y1, x0, x1, text) as gale_listener.page_columns gives them) runs
-    down under its heading `head`, from its first lines; None without any."""
+    down under its heading `head`, from its first lines; None without any. A heading set over the gutter between two
+    columns of lines (its centre outside the column found, between it and another column's lines) heads both: the
+    block over it runs the width of the two."""
     below = sorted((ln for ln in lines if ln[0] >= head[3] - 5), key=lambda ln: ln[0])[:8]
     if not below:
         return None
     left = below[0][2]
     same = [ln for ln in below if abs(ln[2] - left) <= 60] or below[:1]
-    return min(ln[2] for ln in same), max(ln[3] for ln in same)
+    column = min(ln[2] for ln in same), max(ln[3] for ln in same)
+    centre = (head[0] + head[2]) / 2
+    if not column[0] <= centre <= column[1]:
+        # the lines on the far side of the centre from the column found
+        side = [ln for ln in below if (ln[2] > centre if column[1] < centre else ln[3] < centre)]
+        if side:
+            column = min([column[0]] + [ln[2] for ln in side]), max([column[1]] + [ln[3] for ln in side])
+    return column
 
 
 def build_rows(kept, marks=()):
@@ -252,8 +263,29 @@ def notice_bottom(words, geometry):
             i = hits[-1]
             while found is NOTICE_DATE and i + 1 < len(rows) and (NOTICE_TAIL.match(rows[i + 1][2]) or NOTICE_TAIL_END.search(rows[i + 1][2])):
                 i += 1
-            return rows[i][1]
+            # The lists' heading "CLUES" alone under the notice's foot (or a form's lines) is the last anchor: the
+            # preamble is printed under it.
+            low = [r[1] for r in narrow if HEADING.match(r[2]) and r[1] > rows[i][1]]
+            foot = max(low) if low and found is not HEADING else rows[i][1]
+            return flush(narrow, foot, across) if found is TITLE else foot
     return None
+
+
+def flush(rows, anchor, across):
+    """`anchor` (y), or where the block of text rows standing on the ACROSS heading `across` begins when it does not
+    reach up to the anchor (a grid, or a form, stands between: the lines of text over the heading are the
+    lists' own note, set under the grid): the block's rows (`rows`, build_rows' shape, the figures of the grid's cells
+    left out) run unbroken up from the heading as stack() has them, and it stands within NOTICE_GAP row
+    heights of the heading."""
+    text = [r for r in rows if r[1] <= across[1] and any(len(w) > 1 and any(c.isalpha() for c in w) for w in r[2].split())
+            and not FORM.match(r[2])]
+    if not text:
+        return anchor
+    block = stack(text)
+    pitch = statistics.median(r[1] - r[0] for r in block)
+    if block[0][0] - anchor > NOTICE_GAP * pitch and across[1] - block[-1][1] <= NOTICE_GAP * pitch:
+        return block[0][0] - 0.25 * pitch
+    return anchor
 
 
 #: A block's last row that stands this share of the block's width or less, or is followed by this many row heights of
@@ -338,11 +370,12 @@ def rows_for(words, geometry, bottom, wordy=False, left=None, down=False):
     rows = uncut(rows, bottom)
     if wordy:
         rows = [r for r in rows if 2 * suspects(r[2].split()) <= len(r[2].split())]
+    rows = [r for r in rows if not FORM.match(r[2])]
     rows = head(rows) if down and rows else stack(rows)
     if not rows:
         return []
-    heights = [r[1] - r[0] for r in rows]
-    if rows[0][0] - bottom > NOTICE_GAP * statistics.median(heights):
+    pitch = statistics.median(r[1] - r[0] for r in rows)
+    if rows[0][0] - bottom > NOTICE_GAP * pitch:
         return None
     rows = [r for r in rows if not HEADING.match(r[2])]
     if left and rows and not OPENED.match(rows[0][2]):
