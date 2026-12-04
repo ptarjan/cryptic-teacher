@@ -651,40 +651,67 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
+     "op": "container",
      "indicators": [
       {
-       "text": "funny",
-       "at": 46,
-       "note": "funny suggests something odd and twisted, so the letters are reordered"
+       "text": "externally",
+       "at": 22,
+       "note": "externally means on the outside, so one piece goes round the rest"
       }
      ],
      "parts": [
       {
-       "words": "stimulus",
-       "at": 13,
-       "note": "taken as written"
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "applied",
+         "at": 33,
+         "note": "something applied is put to use, so the letters are worked into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stimulus",
+         "at": 13
+        }
+       ]
       },
       {
-       "words": "a",
-       "at": 44,
-       "note": "taken as written"
-      },
-      {
-       "words": "one",
-       "at": 52,
-       "note": "taken as written"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 44
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "funny",
+           "at": 46,
+           "note": "funny can mean odd or peculiar, so the letters are out of their usual order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "one",
+           "at": 52
+          }
+         ]
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A chance prompt applied from outside to an amusing person.",
-     "walkthrough": "'funny' rearranges STIMULUS, A and ONE together; 'externally applied to' is surface padding joining them.",
-     "definitionFit": "Things that coincide happen at the same moment, which is the meaning of simultaneous."
+     "surface": "By chance, a comical person gets a prod from outside.",
+     "walkthrough": "'applied' turns 'stimulus' into SIMULTUS, 'funny' turns 'one' into NEO, and 'externally' puts the first outside.",
+     "definitionFit": "Things that coincide happen at the same moment."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "funny"
     }
    }
   },
