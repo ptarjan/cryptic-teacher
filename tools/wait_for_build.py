@@ -1,22 +1,13 @@
 #!/usr/bin/env python3
-"""Wait for pages.yml's build job to have its site uploaded and checked, and
-for the run's annotation check to have passed.
+"""Wait for a pages.yml run's annotation check, before its build job deploys.
 
-    python3 tools/wait_for_build.py REPO RUN_ID [ATTEMPT [MODE]]
+    python3 tools/wait_for_build.py REPO RUN_ID [ATTEMPT]
 
-Writes ready=true to $GITHUB_OUTPUT once the build job's READY_STEP has
-succeeded (the site is uploaded and its checks passed) and, when MODE (the
-validate job's `mode` output) is "full", every annotate shard has succeeded.
-The requeue job (which pushes the allowance raises the shards flagged) is not
-waited for: it needs the shards and runs after them, and the site's content
-does not depend on it, so it stays off the path to the live site. Writes
-ready=false when the build job ended without getting there or a shard
-failed, and exits 0 either way: the failure is the run's red, and the
-deploy job only decides whether to ship. The deploy job starts when validate
-has passed, long before the shards and the build are done, so this is where
-it waits for them. A push run whose build a newer run replaced is cancelled
-from here (tools/drop_superseded.py), so its shards still queued for runners
-never take one.
+Writes ready=true to $GITHUB_OUTPUT once validate and, in a full check, every
+annotate shard have succeeded, ready=false when one of them failed, and exits 0
+either way: the failing job is the run's red, and this only decides whether to
+ship. The requeue job (which pushes the allowance raises the shards flagged) is
+not waited for: the site's content does not depend on it.
 """
 import json
 import os
@@ -24,8 +15,9 @@ import subprocess
 import sys
 import time
 
-#: The last build step the deployed site depends on.
-READY_STEP = "Keep the IndexNow list"
+#: The last build step the deployed site depends on (tools/stop_unshippable.py
+#: leaves a build that has passed it alone).
+READY_STEP = "Wait for the site checks"
 POLL_SECONDS = 2
 #: The annotate matrix's size in pages.yml (tests/test_wait_for_build.py holds the two together).
 SHARDS = 16
@@ -39,8 +31,8 @@ def run_jobs(repo, run_id, attempt):
 
 
 def verdict(job):
-    """True (ship), False (never will), None (still going) for a build job as
-    the jobs API shows it."""
+    """True (the site is ready), False (it never will be), None (still going)
+    for a build job as the jobs API shows it."""
     if job is None:
         return None
     for step in job.get("steps") or ():
@@ -51,50 +43,38 @@ def verdict(job):
     return None
 
 
-def check_verdict(jobs, mode):
+def check_verdict(jobs):
     """True (the annotation check passed), False (it failed), None (still going)
-    for the run's jobs. Only a full check has shards. All of them exist once
-    validate has passed, but a missing one counts as still going, not as
-    passed."""
-    if mode != "full":
-        return True
-    shards = [j for j in jobs if j.get("name", "").startswith("annotate")]
-    if any(j.get("status") == "completed" and j.get("conclusion") != "success" for j in shards):
+    for the run's jobs. An incremental check is validate alone, and lists one
+    skipped annotate job; a full one has SHARDS of them. A job not listed yet
+    counts as still going, not as passed."""
+    validate = next((j for j in jobs if j.get("name") == "validate"), None)
+    if not validate or validate.get("status") != "completed":
+        return None
+    if validate.get("conclusion") != "success":
         return False
-    done = [j for j in shards if j.get("status") == "completed"]
+    done = [j.get("conclusion") for j in jobs
+            if j.get("name", "").startswith("annotate") and j.get("status") == "completed"]
+    if done == ["skipped"]:
+        return True
+    if any(c != "success" for c in done):
+        return False
     return True if len(done) >= SHARDS else None
-
-
-def verdict_of(jobs, mode):
-    """True (ship), False (never will), None (still going)."""
-    build = next((j for j in jobs if j.get("name") == "build"), None)
-    got, checked = verdict(build), check_verdict(jobs, mode)
-    if got is False or checked is False:
-        return False
-    if got and checked:
-        return True
-    return None
 
 
 def main(argv):
     repo, run_id = argv[0], argv[1]
     attempt = argv[2] if len(argv) > 2 else "1"
-    mode = argv[3] if len(argv) > 3 else "files"
-    import drop_superseded  # it imports run_jobs from here
     while True:
         try:
-            jobs = run_jobs(repo, run_id, attempt)
-            got = verdict_of(jobs, mode)
+            got = check_verdict(run_jobs(repo, run_id, attempt))
         except (subprocess.CalledProcessError, ValueError) as err:  # a blip of the API
             print(f"jobs API: {err!r}; trying again")
             got = None
-        if got is False and drop_superseded.applies() and drop_superseded.dropped(jobs):
-            # A newer run replaced the build: its queued shards and requeue go too.
-            drop_superseded.cancel(repo, run_id)
         if got is not None:
             break
         time.sleep(POLL_SECONDS)
-    print(f"the build's site is {'ready' if got else 'not coming: the build job ended without it or the check failed'}")
+    print(f"the annotation check {'passed' if got else 'failed: not deploying'}")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
             fh.write(f"ready={'true' if got else 'false'}\n")

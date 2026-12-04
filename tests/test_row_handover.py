@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""A cold build's rows are made by the annotate shards, not by 12 serial slices.
+"""The annotate shards' row-making steps and the marker they read.
 
     python3 tests/test_row_handover.py
 
-tools/row_share.py's `wait-checks` (the build waits for the shards that have
-not yet handed over their rows), tools/row_code.py (does the saved row store
-hold this code's rows) and the shape of the pages.yml steps that use them: the
-shard's steps cannot fail the shard, the marker the build saves is the one a
-shard restores, and the build takes the rows before its first slice.
+tools/row_share.py's `wait-checks`, tools/row_code.py (does the saved row store
+hold this code's rows) and the shape of the pages.yml steps that use it: the
+shard's steps cannot fail the shard, and the marker the build saves is the one a
+shard restores. The build's reindex makes whatever rows its store lacks.
 """
 import os
 import re
@@ -140,20 +139,9 @@ check("the marker is saved exactly when the row store is", cond(save), cond(step
 check("the marker is written by row_code.py", "tools/row_code.py --write .row-code" in save, True)
 check("the shard reads it with row_code.py", "tools/row_code.py --is .row-code" in step("Ask whether the build has these rows"), True)
 
-first = PAGES.index("- name: Warm the row cache\n")
-order = [PAGES.index(f"- name: {n}\n") for n in ["Ask whether the row store is cold", "Wait for the annotate shards' rows",
-                                                  "Download the annotate shards' rows", "Take the annotate shards' rows"]]
-check("the build takes the shards' rows before its first slice", order == sorted(order) and order[-1] < first, True)
-check("they are skipped on the puzzle fast path, which has no slices", cond(step("Ask whether the row store is cold")),
-      "steps.scope.outputs.fast != 'true'")
-for name in ["Wait for the annotate shards' rows", "Download the annotate shards' rows", "Take the annotate shards' rows"]:
-    check(f"{name}: only when the row store is cold", cond(step(name)), "${{ steps.rowwarmth.outputs.cold == 'true' }}")
-for name in ["Download the annotate shards' rows", "Take the annotate shards' rows"]:
-    check(f"{name}: a row that does not arrive is made by the slices", "continue-on-error: true" in step(name), True)
-check("the build's wait reads the jobs with the run's token", "GH_TOKEN: ${{ github.token }}" in step("Wait for the annotate shards' rows"), True)
-check("the slices are still there for what did not arrive", PAGES.count("--warm-rows") >= 2, True)
-check("the pages group is never cancelled", PAGES.count("cancel-in-progress: true"), 0)
-check("and says so", "group: pages\n      cancel-in-progress: false" in PAGES, True)
+check("the build asks whether the store is cold before the reindex fills it",
+      PAGES.index("- name: Ask whether the row store is cold\n") < PAGES.index("- name: Start the reindex\n"), True)
+check("a cold store is saved", "steps.rowwarmth.outputs.cold == 'true'" in cond(step("Save the row cache")), True)
 
 for f in fails:
     print("FAIL", f)

@@ -7,20 +7,19 @@ name: Build and deploy the site
 # A push to master starts this workflow unless it changes only the burn's puzzle
 # data (the paths ignored below, as in tests.yml): those reach the site by
 # dispatch (tools/dispatch_pages.py), called by check.yml on each push and by
-# this workflow's last job. It starts a run only when master is ahead of the
+# this workflow once it has deployed. It starts a run only when master is ahead of the
 # live commit and no run is unfinished, so a burst of puzzle pushes is one
 # build of the newest master, then one more for what landed meanwhile.
 # validate checks every puzzle changed since the live commit. A code push
 # starts a run at once. GitHub's cron arrives hours late, so the one tick left
 # is the daily full run.
 #
-# One build at a time and one deploy at a time: the build job is in the
-# concurrency group "pages", the deploy job in "pages-deploy". With
-# cancel-in-progress false GitHub keeps the running job and ONE pending job per
-# group; a newer pending job replaces an older one. cancel-in-progress must
-# stay false: cancelling the running build on every push meant no build ever
-# reached the deploy. Two groups so the next build starts while GitHub is still
-# deploying the last one.
+# One run at a time. With cancel-in-progress false GitHub keeps the running run
+# and ONE pending run; a newer pending run replaces an older one. So a run that
+# starts always reaches its deploy, and the next is the newest push. One group
+# for the whole run, not one per job: separate groups each kept a different
+# run's job, and built sites were dropped because a newer run's deploy had taken
+# their place in the queue.
 #
 # The 09:41 tick is the daily full check and build, and the backstop.
 on:
@@ -57,13 +56,16 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
+  # Builds the site, waits for the annotation check, deploys.
   build:
     name: build
     runs-on: ubuntu-latest
-    concurrency:
-      group: pages
-      cancel-in-progress: false
+    environment: github-pages  # actions/deploy-pages needs it
     # Without a cap a hung step holds the pages group, and so every deploy
     # behind it, for GitHub's 6 hours.
     timeout-minutes: 90
@@ -141,14 +143,6 @@ jobs:
       # Pillow is for tools/og_palette.py, which make_og.sh runs on every card.
       - name: Install Pillow
         run: pip install pillow
-      # The network and git half of Choose the build path (tools/probe_path.sh: the
-      # live commit, a blobless fetch of its trees, the diff), run in the
-      # background while the cache restores download.
-      - name: Start the build path probe
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-        run: bash tools/bg_job.sh start probe bash tools/probe_path.sh "$RUNNER_TEMP/probe"
       # tools/row_cache.py's store: each puzzle's index row, difficulty inputs and
       # card facts, keyed on its file's git blob and the code that made them, so
       # the reindex re-reads only the puzzles a push changed. Per-commit key so
@@ -180,7 +174,7 @@ jobs:
       # rendered again only when its puzzle file, index row, neighbours, card or
       # stamped assets moved, or the code its render reaches did. A cold cache
       # renders everything: correct, just slow. Saved only after a big re-render
-      # (Save the puzzle pages). Unpacked here, ahead of Choose the build path.
+      # (Save the puzzle pages).
       - name: Restore the puzzle pages
         env:
           CB_KEY: ${{ steps.pagefp.outputs.key }}
@@ -201,38 +195,12 @@ jobs:
           CB_PATH: .shim-cache.tar
           CB_UNPACK: "1"
         run: bash tools/cache_bg.sh bg restore shims
-      # What Choose the build path asks about (the stores' keys) and the authored
-      # puzzle's write reads (the clue index).
+      # The clue index is what the authored puzzle's write reads.
       - name: Wait for the row, clue and page caches
         id: restored
         run: |
           bash tools/cache_bg.sh wait restore rows clue pages
-          echo "rowkey=$(bash tools/cache_bg.sh output rows cache-matched-key)" >> "$GITHUB_OUTPUT"
           echo "pagekey=$(bash tools/cache_bg.sh output pages cache-matched-key)" >> "$GITHUB_OUTPUT"
-      # A push that only added or edited puzzle files, against the commit the last
-      # deploy shipped, takes the puzzle fast path: no warming slices and no page
-      # shards, only warm-up skipped, never a decision. "Only puzzle files" is
-      # tools/ci_scope.py's answer, asked with --site so tests, docs and the other
-      # workflows do not count. A tools/*.py module or a static file of the site
-      # (style.css, app-*.js) among the changes is not by itself the full path
-      # (--code-ok): tools/cache_warmth.py asks the restored stores whether they
-      # hold this code's rows and were saved under this code's page fingerprint,
-      # and only a cold store takes the full path. So do a manual full or
-      # scheduled run, a deleted or renamed puzzle, more than MAX_FILES puzzles,
-      # no deploy to diff against, and no restored row and page caches.
-      # The base is the newest commit whose Deploy to Pages step succeeded: the
-      # caches are saved only after a deploy, and the code they were made by is
-      # that commit's.
-      - name: Choose the build path
-        id: scope
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
-          REPO: ${{ github.repository }}
-          FULL: ${{ inputs.full || github.event.schedule == '41 9 * * *' }}
-          CACHED: ${{ steps.restored.outputs.rowkey != '' && steps.restored.outputs.pagekey != '' }}
-          PAGEKEY: ${{ steps.restored.outputs.pagekey }}
-        run: bash tools/choose_build_path.sh
       # app.js reads the glossary from a <script> tag, so the file has to exist
       # before anything hashes it; --reindex restamps index.html on its way past.
       - name: Build the glossary table
@@ -276,45 +244,14 @@ jobs:
           CB_RESTORE_KEYS: indexnow-
           CB_PATH: .indexnow
         run: bash tools/cache_bg.sh bg restore indexnow
-      # A cold row store (the row maps' code moved) has its rows made by the
-      # annotate shards of a full check, a sixteenth each, in parallel: the shards
-      # hand them over, these steps take them, and the slices make only what did
-      # not arrive. The wait is bounded and cannot deadlock (the shards need no
-      # runner this job holds); a shard that failed hands over nothing. Rows are
-      # keyed on code and blob, so one made for other code is never found.
+      # Asked before the reindex fills the store: a cold one is saved afterwards.
       - name: Ask whether the row store is cold
         id: rowwarmth
-        if: steps.scope.outputs.fast != 'true'
         run: |
           state=$(python3 tools/cache_warmth.py --rows) || state="cold unreadable"
           echo "$state"
           case "$state" in warm*) ;; *) echo "cold=true" >> "$GITHUB_OUTPUT" ;; esac
-      - name: Wait for the annotate shards' rows
-        if: ${{ steps.rowwarmth.outputs.cold == 'true' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 tools/row_share.py wait-checks "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
-      - name: Download the annotate shards' rows
-        if: ${{ steps.rowwarmth.outputs.cold == 'true' }}
-        continue-on-error: true
-        uses: actions/download-artifact@v7
-        with:
-          pattern: rows-*
-          path: ${{ runner.temp }}/rows
-          merge-multiple: true
-      - name: Take the annotate shards' rows
-        if: ${{ steps.rowwarmth.outputs.cold == 'true' }}
-        continue-on-error: true
-        run: python3 tools/row_share.py take "$RUNNER_TEMP/rows"
-      # A cold row cache (any change to the code a row reaches) makes every
-      # row, ~17 minutes in series, so the rows are made in 12 slices (`--warm-rows
-      # i/n`: every n-th puzzle file); the reindex below finds them and only
-      # merges. Each slice ends cleanly, so the cache is saved even when the
-      # code moved. On a warm cache these are twelve lookups.
-      - name: Warm the row cache
-        if: steps.scope.outputs.fast != 'true'
-        run: for i in $(seq 0 11); do python3 tools/fetch_puzzle.py --warm-rows "$i/12"; done
-      # The reindex takes rows, shims and the puzzle files, nothing the cards or
+      # The reindex (which makes any row the store lacks) takes rows, shims and the puzzle files, nothing the cards or
       # the manifest downloads touch, so it starts here in the background and
       # Build the puzzle shims and reindex collects it. Then a restored shim the
       # index no longer names is removed, so the site ships what a clean build
@@ -337,31 +274,11 @@ jobs:
         run: bash tools/make_og.sh --all
         env:
           OG_LIMIT: "120"
-      # A cold render costs about 12ms a page counting each shard's startup, and
-      # the corpus only grows, so the shard count is derived: Plan the shards
-      # (tools/plan_shards.py) writes N = ceil(pages / PAGES_PER_SHARD), and the
-      # next step renders `--shard i/N` (pages whose id hashes to i) for each i.
-      # Assemble checks every page was rendered by exactly one shard, then writes
-      # the hub, listings and sitemaps from what the shards left in .page-shards/.
-      - name: Plan the shards
-        id: plan
-        if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/plan_shards.py
+      # The stored pages that still fit are reused; the rest (a new puzzle and its
+      # pager neighbours, or every page after a template change) are rendered
+      # across the cores.
       - name: Generate the crawlable pages
-        if: steps.scope.outputs.fast != 'true'
-        env:
-          SHARDS: ${{ steps.plan.outputs.shards }}
-        run: for i in $(seq 0 $((SHARDS - 1))); do python3 tools/build_seo_pages.py --shard "$i/$SHARDS"; done
-      - name: Assemble the crawlable pages
         id: pages
-        if: steps.scope.outputs.fast != 'true'
-        run: python3 tools/build_seo_pages.py --assemble ${{ steps.plan.outputs.shards }}
-      # The puzzle fast path's one step in place of the shards and the assemble:
-      # its first pass reuses the stored pages in this process and sends only the
-      # pages it cannot reuse (a new puzzle, its pager neighbours) to the workers.
-      - name: Generate the crawlable pages (puzzle push)
-        id: pages_fast
-        if: steps.scope.outputs.fast == 'true'
         # Not writing the store when Save the puzzle pages will not save it: the
         # same bar and fingerprint test as its condition (page_cache.may_skip_save).
         env:
@@ -431,11 +348,11 @@ jobs:
       # entry, so one from a build whose deploy failed is reused only where it is
       # still right. Paths and keys match each restore exactly: they are part of
       # the cache's version.
-      # The four below skip on a puzzle fast path that rendered 800 pages or
-      # fewer (the bar Save the puzzle pages uses): a handful of new rows, shims
-      # and cards is ~50s of packing and uploading.
+      # The four below save when the row store was cold, when more than 800 pages
+      # were rendered (the bar Save the puzzle pages uses) and daily: a handful of
+      # new rows and shims is not worth packing and uploading the stores.
       - name: Save the row cache
-        if: ${{ !(steps.scope.outputs.fast == 'true' && fromJSON(steps.pages_fast.outputs.rendered || '0') <= 800) }}
+        if: ${{ steps.rowwarmth.outputs.cold == 'true' || github.event_name == 'schedule' || fromJSON(steps.pages.outputs.rendered || '0') > 800 }}
         env:
           CB_KEY: row-cache-${{ github.sha }}
           CB_GATE: "1"
@@ -446,7 +363,7 @@ jobs:
       # What the annotate shards read to learn whether this store holds the code's
       # rows: saved exactly when the store is.
       - name: Save the row cache's code
-        if: ${{ !(steps.scope.outputs.fast == 'true' && fromJSON(steps.pages_fast.outputs.rendered || '0') <= 800) }}
+        if: ${{ steps.rowwarmth.outputs.cold == 'true' || github.event_name == 'schedule' || fromJSON(steps.pages.outputs.rendered || '0') > 800 }}
         env:
           CB_KEY: row-code-${{ github.sha }}
           CB_GATE: "1"
@@ -455,7 +372,7 @@ jobs:
           python3 tools/row_code.py --write .row-code
           bash tools/cache_bg.sh bg save rowcode
       - name: Save the clue index
-        if: ${{ !(steps.scope.outputs.fast == 'true' && fromJSON(steps.pages_fast.outputs.rendered || '0') <= 800) }}
+        if: ${{ steps.rowwarmth.outputs.cold == 'true' || github.event_name == 'schedule' || fromJSON(steps.pages.outputs.rendered || '0') > 800 }}
         env:
           CB_KEY: clue-index-${{ github.sha }}
           CB_GATE: "1"
@@ -463,7 +380,7 @@ jobs:
         run: bash tools/cache_bg.sh bg save clue
       # Packed first (tools/cache_tar.sh), by the same background process.
       - name: Save the puzzle shims
-        if: ${{ !(steps.scope.outputs.fast == 'true' && fromJSON(steps.pages_fast.outputs.rendered || '0') <= 800) }}
+        if: ${{ steps.rowwarmth.outputs.cold == 'true' || github.event_name == 'schedule' || fromJSON(steps.pages.outputs.rendered || '0') > 800 }}
         env:
           CB_KEY: puzzle-shims-${{ github.sha }}
           CB_GATE: "1"
@@ -494,7 +411,7 @@ jobs:
       # tools/cache_warmth.py in the next build, and a store whose key does not
       # match its pages reads as cold.
       - name: Save the puzzle pages
-        if: ${{ (fromJSON(steps.pages.outputs.rendered || steps.pages_fast.outputs.rendered || '0') > 800 || !contains(steps.restored.outputs.pagekey, steps.pages.outputs.fingerprint || steps.pages_fast.outputs.fingerprint || 'none')) }}
+        if: ${{ fromJSON(steps.pages.outputs.rendered || '0') > 800 || !contains(steps.restored.outputs.pagekey, steps.pages.outputs.fingerprint || 'none') }}
         env:
           CB_KEY: ${{ steps.pagefp.outputs.key }}
           CB_GATE: "1"
@@ -514,14 +431,37 @@ jobs:
           bash tools/bg_job.sh wait indexnow links || rc=$?
           bash tools/bg_job.sh wait size || echo "the size report failed; it gates nothing"
           exit "$rc"
-      # The pages this deploy changes, for the deploy job's Ping IndexNow.
-      - name: Keep the IndexNow list
-        uses: actions/upload-artifact@v6
+      # validate and, in a full check, every annotate shard (tools/wait_for_build.py).
+      # A check that failed ships nothing: the deploy steps are skipped, not
+      # failed, since the failing job is already the red. The cache saves upload
+      # meanwhile.
+      - name: Wait for the annotation check
+        id: checked
+        timeout-minutes: 60
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/wait_for_build.py "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+      # GitHub's deploy sometimes stalls (deployment_in_progress, syncing_files,
+      # then nothing until the action's 600s timeout) while the next push's deploy
+      # succeeds. A normal one takes under 140s, so the first attempt gives up at
+      # 300s without failing the run, and a second runs only if it failed. A retry
+      # that fails too leaves the run red.
+      - name: Deploy to Pages
+        id: deploy_first
+        if: ${{ steps.checked.outputs.ready == 'true' }}
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
         with:
-          name: indexnow
-          path: indexnow-urls.txt
-          retention-days: 1
-          if-no-files-found: error
+          timeout: 300000
+      - name: Deploy to Pages (retry)
+        if: ${{ steps.deploy_first.outcome == 'failure' }}
+        uses: actions/deploy-pages@v5
+      # Only once the deploy succeeded, so Bing fetches what is live; a failed
+      # ping leaves the site deployed and the run red, with IndexNow's reply
+      # in the log.
+      - name: Ping IndexNow
+        if: ${{ steps.checked.outputs.ready == 'true' }}
+        run: python3 tools/indexnow.py ping indexnow-urls.txt
       # What Stop the build when the check has failed left: it ended the
       # running step, so this is the first step to run. It writes its marker
       # first, which tells the watch to end no more steps, and fails the job.
@@ -551,11 +491,10 @@ jobs:
           pkill -TERM -f '[f]etch_puzzle.py --reindex' || true
           sleep 2
           bash tools/cache_bg.sh bg save rows
-      # The site is up for the deploy job, so the puzzles pushed while this run
-      # built are asked for now (tools/dispatch_pages.py --after-build), not when
-      # the deploy has ended. It starts nothing when master is what this run ships,
-      # and nothing after a full check (the chain job asks again once the deploy
-      # has landed). A step that fails here leaves the run green.
+      # The puzzles pushed while this run was going started no run of their own
+      # (tools/dispatch_pages.py saw this one unfinished), so they are asked for
+      # now; that run waits in the group until this one ends. Nothing starts when
+      # master is what this run shipped. A step that fails here leaves the run green.
       - name: Start the next run
         continue-on-error: true
         timeout-minutes: 2
@@ -591,110 +530,9 @@ jobs:
           python3 tools/prune_caches.py families
           gh api "repos/$GITHUB_REPOSITORY/actions/cache/usage" --jq '"cache total: \(.active_caches_size_in_bytes/1e9) GB"'
 
-  # The deploy, a job of its own in its own concurrency group, so the next build
-  # need not wait for GitHub's Pages deploy. It needs the annotation check as
-  # well as the build: a failing check ships nothing. The requeue job is not part
-  # of the guard: it only files what the shards flagged.
-  #
-  # It starts as soon as validate has passed, not when the shards have: a job
-  # that needs them waits for a runner only then, and with other runs' shards
-  # queued that was minutes. Started early, it holds its runner and the "Wait for
-  # the build's site" step watches the shards and the build through the jobs API,
-  # so the site still ships only when all of them passed.
-  deploy:
-    name: deploy
-    needs: validate
-    if: ${{ !cancelled() && needs.validate.result == 'success' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 70
-    concurrency:
-      group: pages-deploy
-      cancel-in-progress: false
-    # (The string form: the page URL still shows, actions/deploy-pages reports
-    # it on the deployment itself.)
-    environment: github-pages
-    permissions:
-      contents: read
-      actions: write  # the wait below reads the build job's steps, and cancels a superseded run
-      pages: write
-      id-token: write
-    steps:
-      # Waits for the build's "Keep the IndexNow list" step, the last one the site
-      # depends on, and, in a full check, for every annotate shard. A build job that
-      # ends without reaching it, or a check that failed, ships nothing, and the
-      # run's other steps are skipped, not failed: the failure is already the red.
-      - name: Check out
-        uses: actions/checkout@v5
-        with:
-          filter: blob:none
-          sparse-checkout: tools
-      - name: Wait for the build's site
-        id: built
-        timeout-minutes: 60
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          RUN_ID: ${{ github.run_id }}
-          ATTEMPT: ${{ github.run_attempt }}
-          MODE: ${{ needs.validate.outputs.mode }}
-        run: python3 tools/wait_for_build.py "$REPO" "$RUN_ID" "$ATTEMPT" "$MODE"
-      # GitHub's deploy sometimes stalls (deployment_in_progress, syncing_files,
-      # then nothing until the action's 600s timeout) while the next push's deploy
-      # succeeds. A normal one takes under 140s, so the first attempt gives up at
-      # 300s without failing the run, and a second runs only if it failed. A retry
-      # that fails too leaves the run red.
-      - name: Deploy to Pages
-        id: deploy_first
-        if: ${{ steps.built.outputs.ready == 'true' }}
-        continue-on-error: true
-        uses: actions/deploy-pages@v5
-        with:
-          timeout: 300000
-      - name: Deploy to Pages (retry)
-        if: ${{ steps.deploy_first.outcome == 'failure' }}
-        id: deployment
-        uses: actions/deploy-pages@v5
-      # The build's list of changed pages, for the ping.
-      - name: Fetch the IndexNow list
-        if: ${{ steps.built.outputs.ready == 'true' }}
-        uses: actions/download-artifact@v7
-        with:
-          name: indexnow
-      # Only once the deploy succeeded, so Bing fetches what is live; a failed
-      # ping leaves the site deployed and the run red, with IndexNow's reply
-      # in the log.
-      - name: Ping IndexNow
-        if: ${{ steps.built.outputs.ready == 'true' }}
-        run: python3 tools/indexnow.py ping indexnow-urls.txt
-
-  # The burn's pushes that landed while this run was building started no run of
-  # their own (dispatch_pages.py sees this one unfinished), so the last word of a
-  # run that shipped is to ask for the next. Only after a deploy that succeeded.
-  chain:
-    name: chain
-    needs: [build, deploy]
-    if: ${{ !cancelled() && needs.build.result == 'success' && needs.deploy.result == 'success' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      actions: write  # starts the next run
-      deployments: read  # tools/last_deploy.py
-    steps:
-      - name: Check out
-        uses: actions/checkout@v5
-        with:
-          sparse-checkout: tools
-      - name: Dispatch
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          RUN_ID: ${{ github.run_id }}
-        run: python3 tools/dispatch_pages.py "$REPO" "$RUN_ID"
-
   # The annotation check, its own job so it runs beside the build; it reads only
-  # the puzzle sources and tools/. The deploy job needs it, so a failing check
-  # ships nothing.
+  # the puzzle sources and tools/. The build's deploy waits for it, so a failing
+  # check ships nothing.
   #
   # Incremental, because a full check is minutes long and nearly every push
   # changes one puzzle file. The base is the commit the last SUCCESSFUL run

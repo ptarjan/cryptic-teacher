@@ -128,7 +128,7 @@ def test_the_workflow_reads_the_markers_the_watch_writes():
 
 def test_the_report_comes_before_the_steps_that_run_after_a_failure():
     order = [PAGES.index(f"- name: {n}\n") for n in
-             ("Keep the IndexNow list", "Say why the build stopped", "Save the rows made before the stop",
+             (wait_for_build.READY_STEP, "Say why the build stopped", "Save the rows made before the stop",
               "Save the git store", "Wait for the cache saves")]
     assert order == sorted(order)
 

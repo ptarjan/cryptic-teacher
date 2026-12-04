@@ -25,8 +25,36 @@ def test_the_count_is_the_matrix_and_the_split():
     assert f"--shard ${{{{ matrix.shard }}}}/{len(MATRIX)} " in PAGES
 
 
+def validate(conclusion="success"):
+    return {"name": "validate", "status": "completed" if conclusion else "in_progress", "conclusion": conclusion}
+
+
+SKIPPED = {"name": "annotate", "status": "completed", "conclusion": "skipped"}
+
+
 def test_one_shard_still_running_holds_the_deploy():
-    done = [shard(i) for i in MATRIX[:-1]]
-    assert wait_for_build.check_verdict(done + [shard(MATRIX[-1], None)], "full") is None
-    assert wait_for_build.check_verdict(done + [shard(MATRIX[-1], "failure")], "full") is False
-    assert wait_for_build.check_verdict(done + [shard(MATRIX[-1])], "full") is True
+    done = [validate()] + [shard(i) for i in MATRIX[:-1]]
+    assert wait_for_build.check_verdict(done) is None
+    assert wait_for_build.check_verdict(done + [shard(MATRIX[-1], None)]) is None
+    assert wait_for_build.check_verdict(done + [shard(MATRIX[-1], "failure")]) is False
+    assert wait_for_build.check_verdict(done + [shard(MATRIX[-1], "cancelled")]) is False
+    assert wait_for_build.check_verdict(done + [shard(MATRIX[-1])]) is True
+
+
+def test_nothing_ships_before_validate_has_passed():
+    assert wait_for_build.check_verdict([]) is None
+    assert wait_for_build.check_verdict([validate(None)]) is None
+    for conclusion in ("failure", "cancelled", "skipped"):
+        assert wait_for_build.check_verdict([validate(conclusion), SKIPPED]) is False
+
+
+def test_an_incremental_check_is_validate_alone():
+    assert wait_for_build.check_verdict([validate()]) is None   # the annotate job is not listed yet
+    assert wait_for_build.check_verdict([validate(), SKIPPED]) is True
+
+
+def test_the_deploy_steps_run_only_on_a_passed_check():
+    for name in ("Deploy to Pages", "Ping IndexNow"):
+        at = PAGES.index(f"      - name: {name}\n")
+        assert "if: ${{ steps.checked.outputs.ready == 'true' }}" in PAGES[at:at + 250]
+    assert PAGES.index("- name: Wait for the annotation check\n") < PAGES.index("- name: Deploy to Pages\n")

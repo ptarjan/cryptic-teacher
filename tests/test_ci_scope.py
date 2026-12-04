@@ -172,10 +172,14 @@ class PagesPushScope(unittest.TestCase):
         self.assertIn("tools/dispatch_pages.py", pages)
         self.assertEqual(re.findall(r'- cron: "([^"]+)"', pages), ["41 9 * * *"])
 
-    def test_pages_jobs_fold_in_their_own_groups(self):
+    def test_pages_runs_one_at_a_time_and_a_started_run_reaches_its_deploy(self):
         pages = (self.WF / "pages.yml").read_text(encoding="utf-8")
-        for group in ("pages", "pages-deploy", "pages-check"):
-            self.assertRegex(pages, rf"(?m)^    concurrency:\n      group: {group}\n      cancel-in-progress: false$")
+        # One group for the whole run: with a group per job, a newer run's queued
+        # deploy replaced the deploy of a site already built.
+        self.assertRegex(pages, r"(?m)^concurrency:\n  group: pages\n  cancel-in-progress: false$")
+        self.assertNotIn("cancel-in-progress: true", pages)
+        build = pages[pages.index("\n  build:\n"):pages.index("\n  validate:\n")]
+        self.assertNotIn("concurrency:", build)
         self.assertNotIn("needs.scope", pages)
 
     def test_code_since_the_deploy_is_full_even_when_the_last_push_is_puzzles(self):

@@ -1,8 +1,7 @@
 """tools/dispatch_pages.decide: when a run of pages.yml may start the next one.
 
-A run whose site is up (its build uploaded it) only waits for GitHub's Pages
-deploy, which is a job of its own: the next run may build meanwhile, unless
-that run went through the full annotation check.
+A run whose site is up only waits for GitHub's Pages deploy: the next run may be
+queued behind it, unless that run went through the full annotation check.
 """
 import pathlib
 import sys
@@ -20,9 +19,8 @@ def job(name, *steps, conclusion="success"):
 
 
 BUILDING = [job("build", ("Upload the site", "success"))]
-SITE_UP = [job("build", ("Keep the IndexNow list", "success")), job("deploy")]
-DEPLOYED = [job("build", ("Keep the IndexNow list", "success")),
-            job("deploy", ("Deploy to Pages", "success"))]
+SITE_UP = [job("build", ("Wait for the site checks", "success"))]
+DEPLOYED = [job("build", ("Wait for the site checks", "success"), ("Deploy to Pages", "success"))]
 FULL_SITE_UP = SITE_UP + [job("annotate (0)"), job("annotate (1)")]
 INCREMENTAL_SITE_UP = SITE_UP + [job("annotate (0)", conclusion="skipped")]
 
@@ -76,12 +74,15 @@ def test_a_run_that_deployed_blocks_nothing(monkeypatch):
     assert dispatch_pages.decide("o/r", "")[0] is True
 
 
-def test_the_chain_job_ignores_its_own_run(monkeypatch):
-    fake(monkeypatch, [(1, SHIPPING)], {1: DEPLOYED}, deployed=SHIPPING)
-    assert dispatch_pages.decide("o/r", "1")[0] is True
+def test_after_its_deploy_a_run_asks_for_the_next_full_check_or_not(monkeypatch):
+    for jobs in (DEPLOYED, DEPLOYED + [job("annotate (0)")]):
+        fake(monkeypatch, [(1, SHIPPING)], {1: jobs}, deployed=SHIPPING)
+        assert dispatch_pages.decide("o/r", "1", after_build=True)[0] is True
+        fake(monkeypatch, [(1, NEWER)], {1: jobs}, deployed=NEWER)
+        assert dispatch_pages.decide("o/r", "1", after_build=True)[0] is False
 
 
-def test_after_build_the_run_counts_as_shipping(monkeypatch):
+def test_a_run_that_did_not_deploy_does_not_ask_for_its_own_commit_again(monkeypatch):
     fake(monkeypatch, [(1, NEWER)], {1: SITE_UP})
     assert dispatch_pages.decide("o/r", "1", after_build=True)[0] is False
     fake(monkeypatch, [(1, SHIPPING)], {1: SITE_UP})
@@ -93,13 +94,13 @@ def test_after_a_full_check_the_build_step_waits_for_the_deploy(monkeypatch):
     assert dispatch_pages.decide("o/r", "1", after_build=True)[0] is False
 
 
-def test_a_failed_lookup_from_the_build_step_starts_nothing(monkeypatch, capsys):
+def test_a_failed_lookup_starts_a_run(monkeypatch, capsys):
     def boom(repo, run_id, after_build=False):
         raise RuntimeError("api down")
     monkeypatch.setattr(dispatch_pages, "decide", boom)
     started = []
     monkeypatch.setattr(dispatch_pages.subprocess, "run", lambda *a, **k: started.append(a))
     assert dispatch_pages.main(["o/r", "1", "--after-build"]) == 0
-    assert started == []
-    assert dispatch_pages.main(["o/r"]) == 0
     assert len(started) == 1
+    assert dispatch_pages.main(["o/r"]) == 0
+    assert len(started) == 2

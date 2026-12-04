@@ -885,12 +885,13 @@ times as long. So:
   gigabyte, mostly PNG cards; pages.yml tars `_site` itself and uploads
   at deflate level 1 rather than upload-pages-artifact's 6. deploy-pages
   reads only the `github-pages` artifact's `artifact.tar`.
-- **Two jobs, no chain.** Each job after the first waits 15-75s for a
-  runner and sets itself up again, so the deploy, the IndexNow ping and the
-  budget check are steps of the build job. The build waits (bounded) for
-  the validate job before Deploy to Pages and stops unless it passed, so a
-  failing check still ships nothing; the post-job cache saves run after
-  the deploy, not in front of it.
+- **Two jobs, no chain, one queue.** Each job after the first waits for a
+  runner and sets itself up again, so the deploy and the IndexNow ping are
+  steps of the build job. The build waits (bounded) for the annotation check
+  before Deploy to Pages and deploys only if it passed, so a failing check
+  still ships nothing; the cache saves upload meanwhile. The concurrency group
+  is the whole run's: a run that starts reaches its deploy, and the newest
+  push is next.
 - **The annotation check is incremental on a push.** It checks only the
   puzzle files changed since the last successfully deployed commit. The
   full check runs for a manual run, the nightly schedule, or a change to

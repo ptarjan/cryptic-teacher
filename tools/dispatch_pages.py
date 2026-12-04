@@ -5,27 +5,21 @@
 
 The burn's puzzle-only pushes do not start pages.yml (its push trigger
 ignores their paths, as tests.yml's does). Their puzzles go live through
-this: check.yml runs it on each such push, pages.yml's build job runs it once
-its site is uploaded (--after-build) and its last job runs it when a run that
-shipped ends. It starts a run (workflow_dispatch, which GITHUB_TOKEN may do)
-only when
+this: check.yml runs it on each such push, and pages.yml's build job runs it
+after its deploy (--after-build). It starts a run (workflow_dispatch, which
+GITHUB_TOKEN may do) only when
 
   - master is ahead of the live commit (tools/last_deploy.py) and of every
     run that has uploaded its site and is deploying it, and
-  - no other run of pages.yml is still building: that run builds master or
-    newer, or asks this same question when its site is up, so a second one
-    would only wait in the build's concurrency group to be replaced and shown
+  - no other run of pages.yml is still waiting or building: that run builds
+    master or newer, or asks this same question after its deploy, so a second
+    one would only wait in the concurrency group to be replaced and shown
     cancelled.
 
-A run past its build holds nothing the next build needs: the Pages deploy is
-its own job in its own group (~2-9 minutes of waiting on GitHub), so the next
-run may build while it deploys. Starting it only when the deploy ended left
-the build slot idle for that long with puzzles waiting.
+One run goes at a time, so a run started here begins when the current one ends.
 
 One exception: a run that went through the full annotation check does not
-count as live until its deploy lands, and a run started before that diffs
-against the older live commit and would repeat the full check (16 runners);
-that one waits for the deploy, as before.
+count as live until its deploy lands, so nothing is started before that.
 
 validate checks every puzzle changed since the live commit, so one run covers
 however many pushes landed. The reason is printed. A lookup that fails starts
@@ -38,10 +32,8 @@ import sys
 import last_deploy
 
 WORKFLOW = "pages.yml"
-#: The last step of the build job the site depends on (pages.yml): once it has
-#: succeeded the site is up for the deploy job and nothing the next run builds
-#: from is still being written.
-SITE_UP_STEP = "Keep the IndexNow list"
+#: The last step of the build job the site depends on (pages.yml).
+SITE_UP_STEP = "Wait for the site checks"
 
 
 def unfinished_runs(repo):
@@ -60,26 +52,24 @@ def run_state(repo, run_id):
     the site, its Pages deploy succeeded, its annotation check ran in full."""
     jobs = last_deploy.gh(f"repos/{repo}/actions/runs/{run_id}/jobs?per_page=100").get("jobs", [])
 
-    def steps(job_name, wanted):
+    def steps(*wanted):
         return any(st["name"] in wanted and st.get("conclusion") == "success"
-                   for job in jobs if job["name"] == job_name for st in job.get("steps") or ())
+                   for job in jobs if job["name"] == "build" for st in job.get("steps") or ())
 
     full = any(job["name"].startswith("annotate") and job.get("conclusion") != "skipped" for job in jobs)
-    return (steps("build", (SITE_UP_STEP,)),
-            steps("deploy", ("Deploy to Pages", "Deploy to Pages (retry)")),
-            full)
+    return steps(SITE_UP_STEP), steps("Deploy to Pages", "Deploy to Pages (retry)"), full
 
 
 def decide(repo, run_id, after_build=False):
-    """(go, reason). after_build: called from run_id's own build, site up, deploy not begun."""
+    """(go, reason). after_build: called from run_id's own build job, after its deploy steps."""
     shipping = []   # head shas of runs whose site is up and whose deploy has not landed
     for run in unfinished_runs(repo):
         mine = str(run["id"]) == str(run_id)
         if mine and not after_build:
             continue
-        site_up, deployed, full = (True, False, run_state(repo, run["id"])[2]) if mine else run_state(repo, run["id"])
-        if not site_up:
-            return False, f"run {run['id']} is still building; it ships master or asks again when its site is up"
+        site_up, deployed, full = run_state(repo, run["id"])
+        if not site_up and not mine:
+            return False, f"run {run['id']} is still building; it ships master or asks again after its deploy"
         if deployed:
             continue
         if full:
@@ -102,9 +92,7 @@ def main(argv):
     try:
         go, why = decide(argv[0], argv[1] if len(argv) >= 2 else "", after_build)
     except (RuntimeError, OSError, subprocess.TimeoutExpired, ValueError, KeyError) as exc:
-        # From the build's own step the run's last word (chain) still asks
-        # after its deploy, so a lookup that fails here starts nothing.
-        go, why = not after_build, f"could not tell ({exc}); {'the run ends by asking again' if after_build else 'starting a run'}"
+        go, why = True, f"could not tell ({exc}); starting a run"
     print(f"dispatch_pages: {'start' if go else 'skip'}: {why}")
     if go:
         subprocess.run(["gh", "workflow", "run", WORKFLOW, "--repo", argv[0], "--ref", "master"], check=True)
