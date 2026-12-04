@@ -1413,47 +1413,64 @@
     "definitions": [
      {
       "text": "Caesar's?",
-      "at": 60
+      "at": 60,
+      "note": "the possessive leaves a noun unsaid: the parts of Caesar that the dagger reached"
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "move",
+     "indicators": [
+      {
+       "text": "moved to pierce",
+       "at": 44,
+       "note": "moving to pierce means shifting position and pushing in between other letters"
+      }
+     ],
      "parts": [
       {
-       "op": "cycling",
-       "indicators": [
-        {
-         "text": "finally Brutus moved",
-         "at": 29,
-         "note": "the final letter of Brutus matches the first of the shameful act, and that letter is moved to its other end"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
          "words": "Shameful act",
          "at": 0,
          "gives": "SIN",
          "note": "a sin is a shameful act"
+        },
+        {
+         "words": "fateful day",
+         "at": 16,
+         "gives": "IDES",
+         "note": "the Ides of March was the day Julius Caesar was murdered"
         }
        ]
       },
       {
-       "words": "fateful day",
-       "at": 16,
-       "gives": "IDES",
-       "note": "the Ides of March, the fateful day Caesar was murdered"
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 29,
+         "note": "finally means at the end, so only the last letter counts"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Brutus",
+         "at": 37
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "On the Ides of March Brutus stabbed Caesar, a shameful act on a fateful day.",
-     "walkthrough": "The S of SIN, which is also the last letter of Brutus, moves to the end: INS, then IDES. Brutus's knife pierced Caesar's insides.",
-     "definitionFit": "Caesar's insides are his innards, what the conspirators' daggers pierced."
+     "surface": "On the Ides of March, Brutus at last stabs Caesar.",
+     "walkthrough": "'Finally' picks S from 'Brutus', and 'moved to pierce' shifts the S of SIN so that it follows IN.",
+     "definitionFit": "Caesar's guts were what the assassins' daggers pierced, so they are an example, hence the question mark."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": true,
-     "misdirectedWord": "Brutus"
+     "aptDefinition": false,
+     "misdirectedWord": "moved"
     }
    }
   },
