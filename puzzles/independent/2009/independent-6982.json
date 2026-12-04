@@ -996,45 +996,58 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "incorrectly",
        "at": 31,
-       "note": "incorrectly means the letters of code prints are jumbled into a new order"
+       "note": "something done incorrectly comes out in the wrong order, so the letters are rearranged"
       }
      ],
      "parts": [
       {
-       "words": "code prints",
-       "at": 19
-      },
-      {
-       "op": "first",
+       "op": "deletion",
        "indicators": [
         {
-         "text": "first of",
-         "at": 48,
-         "note": "first of means the opening letter of the following word"
+         "text": "goes astray",
+         "at": 62,
+         "note": "what goes astray is lost from the group, so a letter is taken out"
         }
        ],
        "parts": [
         {
-         "words": "dots",
-         "at": 57
+         "words": "code prints",
+         "at": 19,
+         "note": "taken as written"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first of",
+           "at": 48,
+           "note": "asks for only the opening letter of the word that follows"
+          }
+         ],
+         "parts": [
+          {
+           "words": "dots",
+           "at": 57
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Morse code printouts go wrong when a dot is lost.",
-     "walkthrough": "CODE PRINTS rearranged gives the answer plus D, the first of 'dots', which 'goes astray'. Morse is the fictional Oxford detective.",
-     "definitionFit": "Morse is a detective in Colin Dexter's novels, holding a senior police rank."
+     "surface": "A telegraph machine garbles its message because an opening dot has gone missing.",
+     "walkthrough": "'For example, Morse' is the definition: Morse is Colin Dexter's Oxford detective, not the code. 'first of' picks D, 'goes astray' drops it from CODE PRINTS, and 'incorrectly' rearranges the rest.",
+     "definitionFit": "Colin Dexter's fictional detective Morse holds this police rank, so he is an example of one."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false,
+     "answerInScene": false,
+     "aptDefinition": true,
      "misdirectedWord": "Morse"
     }
    }
