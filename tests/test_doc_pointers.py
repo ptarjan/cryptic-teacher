@@ -129,7 +129,9 @@ _format = Path("docs/PUZZLE_FORMAT.md").read_text(encoding="utf-8")
 _validator = Path("tools/validate_annotations.py").read_text(encoding="utf-8")
 for key in sorted(ratchet - {"_why"}):
     if f"`{key}`" not in _format:
-        print(f"FAIL docs/PUZZLE_FORMAT.md: backlog key `{key}` is not documented")
+        print(f"FAIL docs/PUZZLE_FORMAT.md: backlog key `{key}` is not documented: add a sentence "
+              f"saying what the rule refuses, written with `{key}` in backticks, next to the other "
+              "ratchet rules in docs/PUZZLE_FORMAT.md (tools/annotation_backlog.json holds the key)")
         fails += 1
     if f'"{key}":' not in _validator:
         print(f"FAIL tools/validate_annotations.py: backlog key `{key}` has no message entry")

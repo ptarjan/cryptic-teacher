@@ -98,6 +98,7 @@ for f in files:
 if bad:
     print(f"FAIL: {bad} number(s) or snapshot word(s) that go stale; say how and why, "
           "point to /progress/ for live counts, "
-          "or date it (MM-DD) if it is history", file=sys.stderr)
+          "or, if it is history, start the sentence with its date: 'On 12-03, 6,447 clues were queued' "
+          "(a line with a MM-DD date, or the line after one, is exempt)", file=sys.stderr)
     sys.exit(1)
 print(f"ok: {len(files)} hand-written docs hold no live count or snapshot word")

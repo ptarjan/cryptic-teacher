@@ -167,10 +167,19 @@ def main():
         for b in bad:
             print("FAIL", b)
         if bad:
-            print("\nAn OCR/text fix belongs in tools/clue_text.py (or quotes.py, dashes.py,"
-                  " enumeration.py), where every source gets it. Move it there with a test in"
-                  " tests/test_clue_text.py and call it from the reader. If the hit is not a"
-                  " text fix, add (file, function): reason to ALLOWED in this file.")
+            print("\nDecide what each hit does to text:\n"
+                  "  - it UNDOES damage a print, scan, OCR engine, PDF or encoding did to a source's"
+                  " text (fixes a misread dash, quote, digit, ligature): move it into tools/clue_text.py"
+                  " (or quotes.py, dashes.py, enumeration.py) with a test in tests/test_clue_text.py,"
+                  " and call it from the reader, so every source gets it;\n"
+                  "  - it MAKES typography for output, or builds a comparison/search key, and is never"
+                  " reading damage back out of a source (a typesetter turning straight quotes curly, a"
+                  " lookalike fold used to find a span): add the line below to ALLOWED in"
+                  " tests/test_ocr_text_central.py, with a reason saying which.\n"
+                  "Paste-ready ALLOWED lines for the hits above:")
+            for key in sorted({(re.match(r"tools/([^:]+):\d+ in (.+)\(\):", b).group(1),
+                                re.match(r"tools/([^:]+):\d+ in (.+)\(\):", b).group(2)) for b in bad}):
+                print(f'    ("{key[0]}", "{key[1]}"): "<why this is typography or a key, not an OCR fix>",')
         for s in stale:
             print("FAIL stale ALLOWED entry (no hit there any more, remove it):", s)
         for m in missing:
