@@ -2,11 +2,8 @@
 # A bounded page build (build_seo_pages.py --render-limit, the push's) renders
 # what must be rendered and the newest up to its limit, and carries the rest.
 # Run: python3 tests/test_page_budget.py
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import build_seo_pages as b  # noqa: E402
+import _path  # puts tools/ on sys.path
+import build_seo_pages as b
 
 ids = [f"p{n}" for n in range(10)]            # newest first
 missed = list(range(10))

@@ -417,8 +417,8 @@ long_jobs = {corpus_queue.FULL_PASS.name: "started by tools/corpus_queue.py",
              "acquire_books.sh": "its units, started by tools/unit_queue.py"}
 for manifest in sorted(Path("household-plugins").glob("*/plugin.toml")):
     m = tomllib.loads(manifest.read_text())
-    if m.get("timeout", 0) and m["timeout"] <= LONG:
-        continue
+    if "run" not in m or (m.get("timeout", 0) and m["timeout"] <= LONG):
+        continue    # a manifest with no script runs nothing
     long_jobs[Path(m["run"]).name] = f"{manifest.parent.name}, timeout {m.get('timeout', 'none')}"
 bad = []
 for script, why in long_jobs.items():
