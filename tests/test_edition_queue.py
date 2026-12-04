@@ -4266,22 +4266,33 @@ check("a push touching the closure reloads, and names only the files in it", (["
 
 import traceback
 reload_crash = Path(_tmp) / "reload-crash.txt"
-def reload_run(sig_after=1.5, grace=None, handoff=None, watcher=None, hold=30):
-    """Fork a dispatch of long units, send SIGHUP (or let `watcher` fire); (rc, seconds to end, handoff pids, pids of the units)."""
+reload_held = T / "release-reload"
+def reload_run(grace=None, handoff=None, watcher=None, release=False):
+    """Fork a dispatch of three units that run until `reload_held` exists (an event of the test's, not a sleep to
+    outlast), send SIGHUP once all three have started (or let `watcher` fire); (rc, seconds from the signal to the
+    dispatcher's end, handoff pids, whether it still ran a second after the signal). `release`: the units are let
+    end then (inside CT_RELOAD_GRACE), and the dispatcher is to have waited for them."""
     log.unlink(missing_ok=True)
     reload_crash.unlink(missing_ok=True)
-    fake(sleep={f"h{k}": hold for k in range(3)})
+    reload_held.unlink(missing_ok=True)
+    fake(hold={f"h{k}": str(reload_held) for k in range(3)})
     eq.plan = units([], [(f"h{k}", []) for k in range(3)])
     if grace is not None:
         os.environ["CT_RELOAD_GRACE"] = str(grace)
     if watcher:
         os.environ["CT_AUTO_RELOAD"] = "1"
     # Forking while another thread holds a lock (stdout, logging, import) leaves the child
-    # deadlocked on it forever, so let earlier tests' threads finish before forking.
-    quiet = time.monotonic() + 20
-    while threading.active_count() > 1 and time.monotonic() < quiet:
+    # deadlocked on it forever, so let earlier tests' threads finish before forking. The briefs' pool threads
+    # (never shut down: they sit idle on their queue, holding nothing) are not waited for, as a wait on them
+    # always ran its whole 20 s.
+    def busy_threads():
+        return [t.name for t in threading.enumerate()
+                if t is not threading.main_thread() and not t.name.startswith("brief")]
+    quiet = time.monotonic() + 5
+    while busy_threads() and time.monotonic() < quiet:
         time.sleep(0.05)
-    started = time.monotonic()
+    if busy_threads():
+        print(f"reload_run: still running at the fork: {busy_threads()}", file=sys.stderr)
     child = os.fork()
     if child == 0:
         sys.stderr = open(os.devnull, "w")
@@ -4295,15 +4306,25 @@ def reload_run(sig_after=1.5, grace=None, handoff=None, watcher=None, hold=30):
             os._exit(1)
     os.environ["CT_AUTO_RELOAD"] = "0"
     os.environ.pop("CT_RELOAD_GRACE", None)
-    # Wait for the first unit to actually start (a loaded box may take many seconds), not a fixed sleep.
-    # The event is the log holding a start line; the bound is only a hang guard, generous for a memory-starved runner.
-    until = time.monotonic() + 400
-    while time.monotonic() < until and not (log.exists() and " start " in log.read_text()):
-        time.sleep(0.05)
-    started = time.monotonic()  # the bounds below are measured from the first unit running
-    time.sleep(sig_after)
+    # Wait for the units to actually start (a loaded box may take many seconds): the event is the log holding a
+    # start line each, or the first for the hang guard's sake when the ceiling lets fewer start. The bound is only
+    # a hang guard, generous for a memory-starved runner.
+    until, first = time.monotonic() + 400, None
+    while time.monotonic() < until:
+        n_started = log.read_text().count(" start ") if log.exists() else 0
+        first = first or (time.monotonic() if n_started else None)
+        if n_started >= 3 or first and time.monotonic() - first > 5:
+            break
+        time.sleep(0.02)
     if not watcher:
         os.kill(child, signal.SIGHUP)
+    signalled = time.monotonic()
+    still_ran = None
+    if release:
+        # a dispatcher that does not wait for its units is gone within the second; one that waits is still here
+        time.sleep(1)
+        still_ran = os.waitpid(child, os.WNOHANG)[0] == 0
+        reload_held.touch()
     rc = None
     until = time.monotonic() + 120
     while time.monotonic() < until:
@@ -4311,23 +4332,23 @@ def reload_run(sig_after=1.5, grace=None, handoff=None, watcher=None, hold=30):
         if done:
             rc = os.waitstatus_to_exitcode(status)
             break
-        time.sleep(0.05)
+        time.sleep(0.02)
     if rc is None:  # hung: kill it so the run fails with a FAIL line instead of hanging CI
         os.kill(child, signal.SIGKILL)
         os.waitpid(child, 0)
         rc = "hung"
-    took = time.monotonic() - started
+    took = time.monotonic() - signalled
     if reload_crash.exists():
         rc = f"{rc}: {reload_crash.read_text().strip().splitlines()[-1]}"  # the dispatcher's own error, not a bare 1
         print(reload_crash.read_text(), file=sys.stderr)
     pids = []
     if handoff and Path(handoff).exists():
         pids = [r["pid"] for r in json.loads(Path(handoff).read_text())]
-    return rc, took, pids
+    return rc, took, pids, still_ran
 
 os.environ["CT_AUTO_RELOAD"] = "0"
 ho = Path(_tmp) / "reload-handoff.json"
-rc, took, pids = reload_run(handoff=ho)
+rc, took, pids, _ = reload_run(handoff=ho)
 alive_after = [p for p in pids if eq.alive(p)]
 for p in pids:
     try:
@@ -4335,16 +4356,18 @@ for p in pids:
     except ProcessLookupError:
         pass
 starts = [line.split()[3] for line in (log.read_text() if log.exists() else "").splitlines() if line.split()[1] == "start"]
+# The units run until released, so a dispatcher that waited for them instead of acting on the signal does not
+# end late, it never ends: the run's own hang guard ("hung") fails the case, no stopwatch needed.
 check("SIGHUP with a handoff: exits 75 at once, every unit running (the ceiling lets some start) is handed over alive",
-      (hr.RELOAD_RC, True, True), (rc, took < 10, len(pids) == len(alive_after) == len(starts) >= 1))
-rc, took, _ = reload_run(grace=1)
+      (hr.RELOAD_RC, True), (rc, len(pids) == len(alive_after) == len(starts) >= 1))
+rc, took, _, _ = reload_run(grace=1)
 ev = [line.split() for line in (log.read_text() if log.exists() else "").splitlines()]
 check("SIGHUP without a handoff: CT_RELOAD_GRACE passes, the units are TERMed (left deferred), exit 75, not 30s later",
-      (hr.RELOAD_RC, True, 0), (rc, 2.5 < took < 20, sum(1 for e in ev if e[1] == "end")))
-rc, took, _ = reload_run(grace=60, hold=6, sig_after=4)
+      (hr.RELOAD_RC, True, 0), (rc, took >= 1, sum(1 for e in ev if e[1] == "end")))
+rc, took, _, waited = reload_run(grace=60, release=True)
 ev = [line.split() for line in (log.read_text() if log.exists() else "").splitlines()]
 check("units that end inside the grace are waited for, not stopped; exit 75 after them",
-      (hr.RELOAD_RC, True, True), (rc, sum(1 for e in ev if e[1] == "end") == sum(1 for e in ev if e[1] == "start") >= 1, 5 < took < 40))
+      (hr.RELOAD_RC, True, True), (rc, sum(1 for e in ev if e[1] == "end") == sum(1 for e in ev if e[1] == "start") >= 1, waited))
 class FiresSoon:  # the watcher saw tools/ code change on origin/master
     def __init__(self, *a, **k):
         self.hit = None
@@ -4352,19 +4375,18 @@ class FiresSoon:  # the watcher saw tools/ code change on origin/master
             end = time.monotonic() + 90
             while time.monotonic() < end and not (log.exists() and " start " in log.read_text()):
                 time.sleep(0.05)
-            time.sleep(0.5)
             self.hit = ["tools/edition_queue.py"]
         threading.Thread(target=fire, daemon=True).start()
     def start(self, *a, **k):
         return self
-rc, took, pids = reload_run(handoff=Path(_tmp) / "auto-handoff.json", watcher=FiresSoon)
+rc, took, pids, _ = reload_run(handoff=Path(_tmp) / "auto-handoff.json", watcher=FiresSoon)
 for p in pids:
     try:
         os.killpg(p, signal.SIGKILL)
     except ProcessLookupError:
         pass
 check("the watcher seeing code change reloads the queue with no signal: exit 75, units handed over",
-      (hr.RELOAD_RC, True, True), (rc, took < 10, len(pids) >= 1))
+      (hr.RELOAD_RC, True), (rc, len(pids) >= 1))
 os.environ["CT_AUTO_RELOAD"] = "0"
 
 # Scans keep to a third of the unit ceiling (at least 1) while reads are due; the whole pool otherwise.
