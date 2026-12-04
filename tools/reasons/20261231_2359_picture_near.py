@@ -14,7 +14,7 @@ no specific fix due."""
 from fix_reasons import Reason
 
 TEXT = "page unfiled because its grid picture read cells that are no crossword's, the picture now weighing a search of the clue list's numbers and counts and the one grid nearest it kept, for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-04T22:22:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
