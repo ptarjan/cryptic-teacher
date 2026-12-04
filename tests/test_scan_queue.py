@@ -31,7 +31,8 @@ before = {m for m in ("puzzle_integrity", "fetch_puzzle", "ocr_clues") if m in s
 list(q.parallel([], lambda: None))
 print(sorted(before), all(m in sys.modules for m in ("puzzle_integrity", "fetch_puzzle", "ocr_clues")))
 """
-lazy = subprocess.run(["nice", "-n", "19", sys.executable, "-I", "-c", LAZY], cwd=REPO / "tools",
+# Not niced: a niced start is starved by the runner's other scripts running side by side.
+lazy = subprocess.run([sys.executable, "-I", "-c", LAZY], cwd=REPO / "tools",
                       capture_output=True, text=True).stdout.rstrip("\n")
 if lazy != "[] True":
     print(f"FAIL a run loads the write path up front: {lazy}")
@@ -47,8 +48,18 @@ from pathlib import Path
 import scan_queue as q
 
 fails = 0
+# The stretches that took longest between two checks, printed at the end, so the CI log shows where the seconds go.
+_slow, _mark = [], [time.monotonic()]
+def _slowest():
+    print("slowest stretches before a check (s):")
+    for gap, what in sorted(_slow, reverse=True)[:15]:
+        print(f"  {gap:7.1f}  {what}")
+atexit.register(_slowest)
 def check(what, want, got):
     global fails
+    _now = time.monotonic()
+    _slow.append((_now - _mark[0], what))
+    _mark[0] = _now
     if want == got:
         print(f"ok   {what}")
     else:
@@ -268,15 +279,20 @@ tpuzzles.mkdir()
 tledger.write_text(json.dumps({"article": "100", "inputs": F.inputs_of(tcache / "100"), "skip": "x", "readAt": "2026-10-01"}) + "\n"
                    + json.dumps({"article": "200", "inputs": F.inputs_of(tcache / "200"), "skip": "x", "readAt": "2026-09-01"}) + "\n")
 read = []
+clock = [0.0]  # a read "takes" pause seconds of this clock, not of the runner's: the slice is judged on it
 def slow(d, taken):
     read.append(d.name)
-    time.sleep(pause[0])
+    clock[0] += pause[0]
     return {"skip": "test"}, None, None
 pause = [0.2]
 F.consider = slow
 def tread(**kw):
     read.clear()
-    F.run(tcache, ledger=tledger, out=io.StringIO(), puzzles=tpuzzles, **kw)
+    real_monotonic, time.monotonic = time.monotonic, lambda: clock[0]
+    try:
+        F.run(tcache, ledger=tledger, out=io.StringIO(), puzzles=tpuzzles, **kw)
+    finally:
+        time.monotonic = real_monotonic
     return list(read)
 check("Trove: a read article stands, only the never-read one is read", ["300"], tread())
 pause[0] = 2  # a slice that a loaded runner's setup can not use up before the first read starts
