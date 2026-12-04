@@ -712,39 +712,48 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "fried",
        "at": 31,
-       "note": "frying here means scrambling the letters into another order"
-      },
-      {
-       "text": "zero",
-       "at": 52,
-       "note": "with zero of the letters of the short word for calorie, so they come out of the pool"
+       "note": "frying transforms food in the pan, so the letters are cooked into a new order"
       }
      ],
      "parts": [
       {
-       "words": "luncheon meat",
-       "at": 37
-      },
-      {
-       "words": "cal",
-       "at": 57
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "zero",
+         "at": 52,
+         "note": "zero of something means there is none of it, so letters are removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "luncheon meat",
+         "at": 37,
+         "note": "taken as written"
+        },
+        {
+         "words": "cal. amazingly",
+         "at": 57,
+         "gives": "LCA",
+         "note": "the three letters of cal. come in a surprising order"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A café boasts that fried luncheon meat is somehow calorie-free.",
-     "walkthrough": "Take the letters C, A and L out of LUNCHEON MEAT, and 'fried' rearranges the rest; 'amazingly' just adds to the café's boast.",
-     "definitionFit": "A dish available today is listed on the restaurant's bill of fare, where the specials appear."
+     "surface": "A cafe's dish of the day is fried processed meat that is said to contain no calories.",
+     "walkthrough": "'zero' removes the letters of CAL, which 'amazingly' allows in any order, leaving UNHEONMET. 'fried' shuffles those.",
+     "definitionFit": "A restaurant lists its dishes there, the day's special among them."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": true,
-     "joke": "absurd",
+     "aptDefinition": false,
      "misdirectedWord": "fried"
     }
    }
@@ -965,8 +974,8 @@
    "annotation": {
     "definitions": [
      {
-      "text": "they leave everything out!",
-      "at": 57
+      "text": "hang on, they leave everything out!",
+      "at": 48
      }
     ],
     "wordplay": {
@@ -983,12 +992,12 @@
         {
          "text": "leaving",
          "at": 26,
-         "note": "leaving says one letter is left behind from the word for travellers"
+         "note": "leaving something behind means going without it, so a letter is dropped"
         },
         {
          "text": "out",
          "at": 42,
-         "note": "out completes leaving ... out: the zero letter goes missing"
+         "note": "this completes the phrase for omitting, so a letter is dropped"
         }
        ],
        "parts": [
@@ -996,28 +1005,28 @@
          "words": "travellers",
          "at": 15,
          "gives": "TOURISTS",
-         "note": "tourists are travellers"
+         "note": "tourists are people travelling for pleasure"
         },
         {
          "words": "nothing",
          "at": 34,
          "gives": "O",
-         "note": "O is nought, nothing"
+         "note": "nothing is zero, written as the letter O"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Americans abroad forget nothing, but nudists leave everything out on display.",
-     "walkthrough": "'hang on' is part of the joke: nudists let it all hang out.",
-     "definitionFit": "Nudists go without clothes, leaving all their body exposed."
+     "surface": "Travellers from America seem to have packed everything, until it emerges that they packed nothing at all.",
+     "walkthrough": "'leaving ... out' drops the O from TOURISTS. 'hang on' looks like second thoughts about packing, but what these people leave out is clothing, so everything is on show.",
+     "definitionFit": "They go without clothes, so nothing is covered and everything hangs out."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
-     "misdirectedWord": "travellers"
+     "misdirectedWord": "everything"
     }
    }
   },
