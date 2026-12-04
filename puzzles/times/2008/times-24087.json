@@ -1564,34 +1564,45 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "needing adjustment",
        "at": 25,
-       "note": "the letters are rearranged, once those of the other word are taken out"
+       "note": "something needing adjustment must be altered, so the letters have to be rearranged"
       }
      ],
      "parts": [
       {
-       "words": "questionable",
-       "at": 11,
-       "note": "the word supplies letters as written"
-      },
-      {
-       "words": "bias",
-       "at": 66,
-       "note": "the letters of this word are the ones removed"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to remove",
+         "at": 44,
+         "note": "to remove is to take away, so some letters are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "questionable",
+         "at": 11
+        },
+        {
+         "words": "elements of bias",
+         "at": 54,
+         "gives": "SIAB",
+         "note": "the elements are the separate letters of 'bias', which turn up in the order S, I, A, B"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A smooth talker whose dubious claims need correcting to strip out prejudice.",
-     "walkthrough": "'to remove elements of bias' takes B, I, A, S from QUESTIONABLE, leaving QUETONLE, which 'needing adjustment' rearranges.",
-     "definitionFit": "An eloquent speaker expresses ideas fluently and persuasively."
+     "surface": "A smooth speech is open to doubt and should be edited to make it fair.",
+     "definitionFit": "Both describe a speaker who expresses ideas smoothly and well."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false
     }
    }
