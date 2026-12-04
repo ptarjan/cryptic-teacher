@@ -202,6 +202,7 @@ state("the neighbour it named was re-dated:")
 rec["code"] = fi.code_version("solve", "nn-5", reason)
 (tools / "puzzle_integrity.py").write_text("import helper  # fixed\n")
 state("the named check changed:")
+print("a --hold row whose puzzle changed:", "due" if fi.due("solve", "nn-5", {"puzzle": "old", "reason": reason, "hold": True}) else "held")
 older = {"puzzle": rec["puzzle"], "reason": reason}
 print("an older record naming its check:", "due" if fi.due("solve", "nn-5", older) else "held")
 older = {"puzzle": rec["puzzle"], "reason": "  no single grid holds these answers"}
@@ -212,6 +213,7 @@ check "an unrefused row is held" "$(grep -c '^unchanged: held' <<<"$out")" "1"
 check "an unnamed checker leaves it held" "$(grep -c '^an unnamed checker changed: held' <<<"$out")" "1"
 check "an import of the named check makes it due" "$(grep -c 'an import of the named check changed: due' <<<"$out")" "1"
 check "re-dating the named neighbour makes it due" "$(grep -c 'neighbour it named was re-dated: due' <<<"$out")" "1"
+check "a --hold row outlives its puzzle changing" "$(grep -c 'whose puzzle changed: held' <<<"$out")" "1"
 check "the named check changing makes it due" "$(grep -c '^the named check changed: due' <<<"$out")" "1"
 check "an older record naming its check is due" "$(grep -c 'older record naming its check: due' <<<"$out")" "1"
 check "an older record naming none holds on its puzzle alone" "$(grep -c 'older record naming none: held' <<<"$out")" "1"

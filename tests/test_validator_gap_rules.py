@@ -8,6 +8,7 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import copy
+import json
 import shape_queue as Q
 import validate_annotations as v
 

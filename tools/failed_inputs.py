@@ -14,7 +14,7 @@ any other puzzle the reason leans on, such as the neighbour a DATE refusal
 compares against), so a fix to that code or data makes the row due by itself,
 in whichever tree reads the ledger once it holds the fix. `clear` is left for
 an item that succeeded, or a retry wanted for any other reason. There is no
-timer.
+timer. A record made with --hold is released by `clear` alone.
 
 The exception is an annotate run that withdrew its own work (its reason starts
 WITHDRAWN). Its reason is a judgement about the puzzle ("1-down has no clean
@@ -297,6 +297,8 @@ def due(kind, pid, rec):
     which version that was (10-13: genius-38 and Nation DATE rows waited by
     hand for a fix and a re-date); one naming none (the model's own failure,
     the bulk) holds on its puzzle alone."""
+    if rec.get("hold"):
+        return False   # `record --hold`: only `clear` releases it
     if rec["puzzle"] != input_hash(pid):
         return True
     if withdrawn(kind, rec):
@@ -389,8 +391,12 @@ def cmd_record(args):
         "date": datetime.now(UTC).isoformat(timespec="seconds"),
         "reason": reason,
     }
+    hold = args.hold or bool(old and old.get("hold"))
+    if hold:
+        data[args.kind][args.id]["hold"] = True
     save(data)
-    print(f"{args.id} failed on this puzzle and is skipped until it changes")
+    print(f"{args.id} is held until `clear`, whatever changes" if hold else
+          f"{args.id} failed on this puzzle and is skipped until it changes")
 
 
 def cmd_clear(args):
@@ -540,7 +546,7 @@ def cmd_summary(args):
     for kind in KINDS:
         held = skipped(data, kind)
         for i, rec in list(data[kind].items()):
-            if rec["puzzle"] != input_hash(i):
+            if not rec.get("hold") and rec["puzzle"] != input_hash(i):
                 del data[kind][i]
                 stale = True
         total += len(held)
@@ -561,6 +567,8 @@ def main():
     p.add_argument("--reason", default="")
     p.add_argument("--judged", action="store_true",
                    help="a checker rejected the output: never treated as transient")
+    p.add_argument("--hold", action="store_true",
+                   help="skip the id until `clear`, even when its puzzle changes (a scan being re-read in batches)")
     p.set_defaults(func=cmd_record)
     p = sub.add_parser("clear", help="forget failures: an item succeeded, or the code that failed them changed")
     p.add_argument("kind", choices=KINDS)
