@@ -484,6 +484,15 @@ def _running_text(pid):
     return hit[1]
 
 
+def _judged(entry, ann, misplaced, running_text):
+    """`ann` with what the validator's rules need to know of its clue and puzzle."""
+    import annotation
+    return {**ann, "_answer": _answer(entry),
+            **({"_insertedAlteration": True} if annotation.inserted_alteration(entry) else {}),
+            **({"definitions": [], "_sourceDefinition": True} if misplaced else {}),
+            **({"_runningText": True} if running_text else {})}
+
+
 def _findings(entry, ann=None, misplaced=False, running_text=False):
     import clue_shapes as cs
     import shape_suspects as ss
@@ -504,8 +513,7 @@ def _findings(entry, ann=None, misplaced=False, running_text=False):
     # so the gate is every rule in _validator_rules() but unchecked_step (see gated()).
     rules = _validator_rules()
     clue = (entry.get("clue") or {}).get("text", "")
-    import annotation
-    ann = {**ann, "_answer": _answer(entry), **({"_insertedAlteration": True} if annotation.inserted_alteration(entry) else {}), **({"definitions": [], "_sourceDefinition": True} if misplaced else {}), **({"_runningText": True} if running_text else {})}
+    ann = _judged(entry, ann, misplaced, running_text)
     # One finding once: a validator rule whose detector (indInLeaf / ind_in_leaf) already fired is not repeated.
     seen = {f.split(":")[0] for f in found}
     snake = lambda k: re.sub(r"(?<!^)([A-Z])", r"_\1", k).lower()
@@ -948,12 +956,14 @@ def settled(entry, reason, puzzle=None):
         return False
     if any(n in _ENTRY_RULES and _ENTRY_RULES[n](entry, ann) for n in names):
         return False
-    fired = {f.split(":")[0] for f in findings(entry)}
+    pid = (puzzle or {}).get("id")
+    fired = {f.split(":")[0] for f in findings(entry, pid=pid)}
     clue = (entry.get("clue") or {}).get("text", "")
+    judged = _judged(entry, ann, _misplaced(entry, pid), _running_text(pid))
     for n in names:
         if n in fired:
             return False
-        if n in rules and rules[n](ann["wordplay"], {**ann, "_answer": _answer(entry)}, clue):
+        if n in rules and not (pid and exempt(pid, n)) and rules[n](ann["wordplay"], judged, clue):
             return False
     return True
 
@@ -966,9 +976,9 @@ def regressions(entry, new):
     return V.redo_regressions(entry.get("annotation"), new, (entry.get("clue") or {}).get("text", ""))
 
 
-def still_flagged(entry):
+def still_flagged(entry, pid=None):
     """The detectors' verdict on this entry's annotation as it stands now."""
-    return bool(findings(entry))
+    return bool(findings(entry, pid=pid))
 
 
 def done(puzzle, written, held=()):
@@ -982,7 +992,7 @@ def done(puzzle, written, held=()):
     mine = {k for k in listed(puzzle) if (k in written or k in held) and k in by_id}
     if not mine:
         return 0
-    verdict = {clue_key(by_id[k]): k in held or still_flagged(by_id[k]) for k in mine}
+    verdict = {clue_key(by_id[k]): k in held or still_flagged(by_id[k], puzzle["id"]) for k in mine}
     sha = code_sha()
     with locked():
         out = []
@@ -1027,23 +1037,38 @@ def unshipped(pid):
     mark_tried() then finds nothing to mark, and the run committed nothing (11-03 12:07,
     cyclops-225, everyman-3776/3898, ftcryptic-18475, independent-10110 sat tried 5-6 times in
     the burn tree's uncommitted list while master still listed them pending)."""
+    was = head_rows(pid)
+    if was is None:
+        return 0
+    with locked():
+        now = _rows_of(pid, read(file_of(pid)))
+    return sum(was.get(k) != now.get(k) for k in set(was) | set(now))
+
+
+def _rows_of(pid, rs):
+    return {r["id"]: r for r in rs if r["id"].partition("#")[0] == pid}
+
+
+def head_rows(pid):
+    """{row id: row} of puzzle `pid` as HEAD has them; None when HEAD cannot be read."""
     import subprocess
     head = subprocess.run(["git", "-C", str(root()), "show", f"HEAD:{rel_of(pid)}"],
                           check=False, capture_output=True, text=True)
     if head.returncode:
-        if not sharded() or "in 'HEAD'" not in head.stderr:
-            return 0
-        head.stdout = "[]"   # a shard HEAD lacks ("does not exist in 'HEAD'"): every row of it is new
-
-    def mine(rs):
-        return {r["id"]: r for r in rs if r["id"].partition("#")[0] == pid}
+        # A shard HEAD lacks ("does not exist in 'HEAD'"): every row of it is new.
+        return {} if sharded() and "in 'HEAD'" in head.stderr else None
     try:
-        was = mine(json.loads(head.stdout))
+        return _rows_of(pid, json.loads(head.stdout))
     except ValueError:
-        return 0
-    with locked():
-        now = mine(read(file_of(pid)))
-    return sum(was.get(k) != now.get(k) for k in set(was) | set(now))
+        return None
+
+
+def listed_for_run(puzzle):
+    """listed(), with the rows this run's own earlier apply pruned (done()) put back: HEAD's. Every
+    `check` applies the whole file again, and without its row the second apply took a redo of the
+    prose (metaDraft) for "nothing changed" and put the old hint back (independent-4289 24d, 12-04)."""
+    was = {i.partition("#")[2]: r.get("reason", "") for i, r in (head_rows(puzzle.get("id")) or {}).items()}
+    return {**_by_entry(puzzle, was), **listed(puzzle)}
 
 
 @contextlib.contextmanager

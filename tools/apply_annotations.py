@@ -681,7 +681,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
     # one validates.
     # The detectors are its gate: a tree they still flag is refused, so the
     # old tree re-filed with new prose does not pass for a re-annotation.
-    relisted = shape_queue.listed(puzzle)
+    relisted = shape_queue.listed_for_run(puzzle)
     # Wordplay that does not check refuses the write.
     errors = []
     mended = {}      # {repairs.RULES name: [entry ids]} the rule repaired on a fresh annotation
@@ -703,6 +703,11 @@ def apply(path, annotations, by=None, only=None, partial=False):
                 was.get("annotation") == entry["annotation"]
                 and was.get("solution") == entry.get("solution")
                 and (was.get("clue") or {}).get("text") == entry["clue"].get("text")))):
+            # The hint on file may be this run's own from an earlier apply: the null takes that
+            # one back, and the hint to keep is the committed one.
+            if (was.get("annotation") and was.get("solution") == entry.get("solution")
+                    and (was.get("clue") or {}).get("text") == entry["clue"].get("text")):
+                entry["annotation"] = copy.deepcopy(was["annotation"])
             held.append(entry_id(entry))
             continue
         if ann is None:
@@ -718,7 +723,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
                 keep_spelling(new, entry, was)
             found = []
             if new is not None and entry_id(entry) in relisted:
-                detected = shape_queue.findings(entry, new)
+                detected = shape_queue.findings(entry, new, puzzle.get("id"))
                 found = detected + shape_queue.regressions(entry, new)
                 if not detected and found:   # only what the redo lost: not the old fault
                     errors.append(f"{entry_id(entry)}: this redo gives up what the annotation on file had: "

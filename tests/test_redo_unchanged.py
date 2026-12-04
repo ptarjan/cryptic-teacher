@@ -81,5 +81,36 @@ after = F.read_puzzle_file(path)
 check("a clue outside annotateOnly stays byte for byte",
       json.dumps(next(e for e in after["entries"] if groups.entry_id(e) == bid), sort_keys=True) == want_b)
 
+# A redo of the prose survives the next `check`: that applies the file again, after the first
+# apply pruned the clue's row, so HEAD's row says what the redo was for (independent-4289 24d).
+shutil.copy(src, path)
+head = {groups.entry_id(e): copy.deepcopy(e) for e in before["entries"]}
+saved = A.committed_entries, Q.head_rows, Q.findings, Q.regressions, A.landed
+A.committed_entries = lambda p: copy.deepcopy(head)
+Q.head_rows = lambda pid: {f"{pid}#{Q.clue_key(a)}": {"id": f"{pid}#{Q.clue_key(a)}", "reason": "metaDraft: told"}}
+Q.findings = lambda e, ann=None, pid=None: []
+Q.regressions = lambda e, n: []
+A.landed = lambda ann, *rest, **kw: copy.deepcopy(ann)
+redone = copy.deepcopy(a["annotation"])
+redone["explanation"] = {**(redone.get("explanation") or {}), "walkthrough": "Told anew."}
+def on_file():
+    return next(e for e in F.read_puzzle_file(path)["entries"] if groups.entry_id(e) == aid)["annotation"]
+for n in (1, 2):
+    A.apply(path, {aid: copy.deepcopy(redone)}, by="human", only=[aid])
+    check(f"a prose redo stands after apply {n}", (on_file().get("explanation") or {}).get("walkthrough") == "Told anew.")
+A.apply(path, {aid: None}, by="human", only=[aid])
+check("a null after it puts the committed hint back", on_file() == head[aid]["annotation"])
+A.committed_entries, Q.head_rows, Q.findings, Q.regressions, A.landed = saved
+
+# A listed clue a run withheld for the text it still has is not due again.
+import annotate_check
+flagged, Q.flagged = Q.flagged, lambda p: {"1-across": "linkVocab: x"}
+held = {"id": "x-1", "entries": [{"number": 1, "direction": "across", "clue": {"text": "Dig ground"},
+                                  F.WITHHELD: {"why": "w", "clue": "Dig ground"}}]}
+check("a withheld clue is not bought again", annotate_check.shape_due(held) == [])
+held["entries"][0]["clue"]["text"] = "Dig the ground"
+check("until its text changes", annotate_check.shape_due(held) == ["1-across"])
+Q.flagged = flagged
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

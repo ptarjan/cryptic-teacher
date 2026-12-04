@@ -257,7 +257,7 @@ def _landed(pid, clue):
         return False
     for e in entries:
         if shape_queue.clue_key(e) == clue:
-            return bool(e.get("annotation")) and not shape_queue.findings(e)
+            return bool(e.get("annotation")) and not shape_queue.findings(e, pid=pid)
     return False
 
 

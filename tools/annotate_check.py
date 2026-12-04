@@ -231,7 +231,9 @@ def shape_due(puzzle):
     flagged = shape_queue.flagged(puzzle)
     if not flagged or puzzle_integrity.awaits_preamble(puzzle):
         return []
-    readable = {entry_id(e) for e in clued(puzzle["entries"])}
+    # Nor a clue a run withheld for the text it still has: its row outlives the hint, and the burn
+    # bought azed-1906 14-across three times on 12-04 for the same "withheld".
+    readable = {entry_id(e) for e in clued(puzzle["entries"]) if not fetch_puzzle.withheld_stands(e)}
     return [cid for cid in flagged if cid in readable]
 
 

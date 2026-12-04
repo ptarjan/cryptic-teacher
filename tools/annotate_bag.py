@@ -157,7 +157,7 @@ def redo_gate(puzzle, part):
         new = landed(ann, entry, puzzle["entries"], eid, bad, puzzle)
         if new is None:
             continue  # annotate_check reports a tree that does not parse
-        detected = shape_queue.findings(entry, new) if eid in relisted else []
+        detected = shape_queue.findings(entry, new, puzzle.get("id")) if eid in relisted else []
         lost = shape_queue.regressions(entry, new)
         if detected:
             same = new.get("wordplay") == entry["annotation"].get("wordplay")

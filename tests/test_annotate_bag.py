@@ -115,13 +115,13 @@ gpuz = {"id": "g-1", "entries": [{"number": 5, "direction": "down", "annotation"
                                   "clue": {"text": "x"}}]}
 saved = (shape_queue.listed, shape_queue.findings, shape_queue.regressions, apply_annotations.landed)
 shape_queue.listed = lambda p: {"5-down": "scrambledLeaf: x"}
-shape_queue.findings = lambda e, n: ["scrambledLeaf: still"]
+shape_queue.findings = lambda e, n, pid=None: ["scrambledLeaf: still"]
 shape_queue.regressions = lambda e, n: []
 apply_annotations.landed = lambda ann, e, es, eid, errs, puzzle=None: {"wordplay": ann["wordplay"]}
 got = annotate_bag.redo_gate(gpuz, {"5-down": {"wordplay": wp_old}})
 check("redo gate names the entry and the same-tree fault",
       len(got) == 1 and "redo gate 5-down" in got[0] and "same tree" in got[0] and "scrambledLeaf: still" in got[0])
-shape_queue.findings = lambda e, n: []
+shape_queue.findings = lambda e, n, pid=None: []
 check("a tree that clears the rule passes the redo gate", not annotate_bag.redo_gate(gpuz, {"5-down": {"wordplay": wp_old}}))
 shape_queue.regressions = lambda e, n: ["dropped 'mixed'"]
 check("a redo losing words fails the gate", "dropped 'mixed'" in annotate_bag.redo_gate(gpuz, {"5-down": {"wordplay": wp_old}})[0])
