@@ -45,6 +45,10 @@ NOT_PREAMBLE = re.compile(r"\b(?:closing\s+date|book\s+tokens?|Editor|marked\s+.
 #: What a preamble opens on (a capital, a figure, a bracket or a quote): a text that opens on a lower-case word
 #: lost its first lines (it runs on from another column).
 OPENED = re.compile(r"^[A-Z0-9(\[\u2018\u201c'\"]")
+#: A word with a capital after a lower-case letter ("develOped"): a misread, or a printer's trick no reader can vouch for.
+CAPITAL_INSIDE = re.compile(r"\b\w*[a-z][A-Z]\w*")
+#: A comma before a capitalised function word ("WF, For two letters"): a stop read as a comma, which no reader can vouch for.
+COMMA_CAPITAL = re.compile(r",\s+(?:For|The|This|These|Each|All|A|An|It|If|When|Thus|There|They|In|On|But|And|Solvers)\b")
 #: What a finished sentence ends on.
 ENDED = re.compile(r"[.!?:)\"'’”]$")
 
@@ -291,6 +295,11 @@ def stretch_vote(stretches):
     return None
 
 
+def unclosed(text):
+    """Whether a single quote opens (an opening curly one) that no closing one (a curly one ending a word) follows."""
+    return any(not re.search("\u2019(?!\\w)", text[m.end():]) for m in re.finditer("\u2018", text))
+
+
 #: A lone I, l or O in brackets: a figure or a letter, which no reading can tell.
 AMBIGUOUS = re.compile(r"\([IlO]\b|\b[IlO]\)")
 
@@ -384,6 +393,8 @@ def preamble(readings, crop_words=None):
         return None
     text = vote([t for t, _ in got if t], [f for t, f in got if t])
     if (not text or len(text.split()) < MIN_WORDS or NOT_PREAMBLE.search(text) or not ENDED.search(text)
-            or AMBIGUOUS.search(text) or not OPENED.match(text)):
+            or AMBIGUOUS.search(text) or not OPENED.match(text) or CAPITAL_INSIDE.search(text)
+            or COMMA_CAPITAL.search(text)):
         return None
-    return typeset(text)
+    typed = typeset(text)
+    return None if unclosed(typed) else typed
