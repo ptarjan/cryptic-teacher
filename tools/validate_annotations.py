@@ -425,7 +425,7 @@ def tree_view(puzzle):
             shape_clue = annotation.wordplay_clue(held, puzzle)[0]   # the clue the wordplay quotes
         except wordplay.WordplayError:
             shape_clue = (held.get("clue") or {}).get("text")    # the validator names the bad source
-        shape_ann = ann
+        shape_ann = {**ann, "_insertedAlteration": True} if annotation.inserted_alteration(held) else ann
         if held.get("wordplaySource") and misplaced_definitions(puzzle):
             # A misplaced-definition puzzle (the preamble says each clue as a whole belongs to another
             # entry): the wordplay quotes the source's clue, and the definition it must not overlap is
@@ -435,7 +435,9 @@ def tree_view(puzzle):
                 keep = annotation.wordplay_clue(held, puzzle)[1]
             except wordplay.WordplayError:
                 keep = []
-            shape_ann = {**ann, "definitions": []}   # see wann below: that stray word is wordplay here
+            # `_sourceDefinition`: the source clue also holds a full definition of this entry's answer, which no
+            # field files (linkVocab reads its words as link words), so that rule has no link slot to judge.
+            shape_ann = {**shape_ann, "definitions": [], "_sourceDefinition": True}   # see wann below: that stray word is wordplay here
         for op in check_device_ops(ann, puzzle.get("preamble")):
             errors.append(f"{_tag_of(puzzle, where)}: wordplay: a `{op}` is marked device, but the puzzle's "
                           f"preamble states no such device (an op the preamble signs: 'mixture of the letters', "
@@ -722,6 +724,14 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                               f"{', '.join(map(str, definitions.candidates(text, clue)))}. "
                               f"`at` is the offset in code points, filled in when "
                               f"the puzzle is written, if the text occurs once")
+        if "removedWord" in ann:
+            if not definitions.removed_word_device(puzzle):
+                errors.append(f"{tag}: removedWord {ann['removedWord']!r}, but the preamble describes no word "
+                              f"to remove from the clue. Drop it: the word is a definition, a leaf, an "
+                              f"indicator or a link word")
+            elif not definitions.removed_word_span(ann, clue):
+                errors.append(f"{tag}: removedWord {ann['removedWord']!r} is no whole word of {clue!r} "
+                              f"outside the definitions; give the clue's own word")
         for ind in indicator_texts(ann):
             if ind not in wc:
                 errors.append(f"{tag}: indicator {ind!r} not found in clue {wc!r}"

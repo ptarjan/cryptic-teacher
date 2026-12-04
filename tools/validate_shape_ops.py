@@ -413,12 +413,19 @@ def _substituting_containers(tree):
 # is named only by a sentence that states the device: a "mixture of the letters" / "anagram of ..."
 # clue (Azed's mini-reviews, vaguely amatory couplets), a "reversal of the letters", answers "hidden
 # in" each clue. A preamble that merely mentions one of these words elsewhere signs nothing.
+#
+# Genius 261, "each has a sequence of letters that can be arranged to form its entry": the clue holds the
+# entry's letters as a run (hidden) and rearranges them (anagram), neither signed by a clue word.
+_SEQUENCE_ARRANGES = (r"\beach\s+(?:has|contains)\s+(?:a\s+)?sequences?\s+of\s+letters\s+that\s+can\s+be\s+"
+                      r"(?:re)?arranged\s+to\s+(?:form|give|make|spell)\s+its\s+(?:entry|answer|solution)\b")
+
 PREAMBLE_DEVICE_OPS = {
     "anagram": re.compile(r"\b(?:mixtures?|anagrams?|jumbles?|scrambles?)\s+(?:or\s+\w+\s+)?of\s+(?:the\s+)?letters\b"
-                          r"|\bletter\s+(?:mixtures?|anagrams?|jumbles?)\b", re.I),
+                          r"|\bletter\s+(?:mixtures?|anagrams?|jumbles?)\b|" + _SEQUENCE_ARRANGES, re.I),
     "reversal": re.compile(r"\breversals?\s+of\s+(?:the\s+)?letters\b|\bmixtures?\s+or\s+reversals?\b", re.I),
     "hidden": re.compile(r"\bhidden\s+(?:in|within)\s+(?:each|every|its|their)\s+clues?\b"
-                         r"|\b(?:answers?|solutions?|words?)\s+(?:is |are )?hidden\s+(?:in|within)\s+(?:the\s+)?clues?\b", re.I),
+                         r"|\b(?:answers?|solutions?|words?)\s+(?:is |are )?hidden\s+(?:in|within)\s+(?:the\s+)?clues?\b"
+                         r"|" + _SEQUENCE_ARRANGES, re.I),
 }
 
 

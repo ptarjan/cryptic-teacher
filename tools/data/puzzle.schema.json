@@ -940,6 +940,11 @@
      "description": "Required by ratchet: absent only where tools/annotation_backlog.json grandfathers it, an allowance per puzzle that may only shrink (features).",
      "$ref": "#/$defs/features"
     },
+    "removedWord": {
+     "description": "The clue word the puzzle's preamble says to remove before solving (a Genius \"redundant word\" special: \"one word in each clue must be removed\"). It is no definition, leaf, indicator or link word, so it is filed here and left out of the link words. The clue's own text of the word, a whole word outside the definitions; allowed only where the preamble describes the device (definitions.removed_word_device).",
+     "type": "string",
+     "minLength": 1
+    },
     "hiddenLetter": {
      "description": "The letter this clue gives to a puzzle's hidden-letter device, which the preamble describes; a puzzle-level `messages` item reads it (tools/hidden_messages.py checks both). By `kind`: `extra`, the blocks give the answer's letters and `letter` once more; `omitted`, the blocks give the answer's letters less one `letter`, or supply it in a block with no clue words; `misprint`, the clue prints `printed` at `at` where its sense needs `letter`; `clue`, `letter` is the clue's own letter at `at` (its first letter, an extra word's initial). The site highlights it once the clue is solved.",
      "type": "object",

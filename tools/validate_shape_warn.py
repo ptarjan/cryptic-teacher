@@ -281,7 +281,7 @@ def shape_warnings(tag, ann, clue=None, answer=None):
                    f"not a leaf")
     if k := repeated_selections(tree):
         out.append(f"{tag}: {k} {REPEATED_SELECTION}: one selection over a multi-word leaf")
-    if single_leaf(tree):
+    if single_leaf(tree) and not ann.get("_insertedAlteration"):   # the preamble's island goes into this synonym
         out.append(f"{tag}: {SINGLE_LEAF}: a synonym for the answer is no wordplay; parse it, "
                    f"or it is a cryptic or double definition. Write exactly one: (1) a mechanism: the clue words that "
                    f"are not the definition split into pieces (charade/ins/ana/hid/rev...), each piece "
@@ -622,6 +622,8 @@ def stored_link_words(tree, ann, clue):
             if "at" not in n:
                 return []
             spans.append((n["at"], n["words"]))
+    if removed := definitions.removed_word_span(ann, clue):   # the preamble's redundant word: no link
+        spans.append(removed)
     # Every span must be the clue's own words: an annotation filed for another clue's text (a puzzle whose wordplay is
     # printed at another entry, `wordplaySwap`) places its words where this clue has others, and the runs between
     # them are nothing a link word can be said of.
@@ -659,6 +661,10 @@ def link_vocab_misuse(tree, ann, clue):
       * a stub of one or two letters ("ly", "le"): a fragment of garbled clue text (a split hyphenation), which no
         link vocabulary could name."""
     if not isinstance(tree, dict) or not (tree.get("op") or "words" in tree or "gives" in tree):
+        return ""
+    if (ann or {}).get("_sourceDefinition"):
+        # A misplaced-definition puzzle's sourced entry: the source clue also holds a full definition of this
+        # answer, which no field files, so its words are not link words (validate_annotations, shape_queue).
         return ""
     vocab = link_vocabulary()
     out = []

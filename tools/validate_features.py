@@ -102,6 +102,8 @@ def check_coverage(tag, ann, clue, warnings):
         claimed |= set(words_of(lw))
     for b in ann.get("blocks", []):
         claimed |= set(words_of(b.get("clueFragment")))
+    if isinstance(ann.get("removedWord"), str):     # the preamble's redundant word (definitions.REMOVED_WORD)
+        claimed |= set(words_of(ann["removedWord"]))
     loose = [w for w in words_of(clue) if w not in claimed and w not in FILLER_WORDS]
     if loose:
         warnings.append(

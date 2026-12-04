@@ -71,6 +71,15 @@ def alteration_from(entry):
     return None
 
 
+def inserted_alteration(entry):
+    """Whether the entry's whole alteration is an insertion into the word its wordplay builds (cryptic-25867:
+    the preamble's unclued island goes into the clue's one-word synonym). The clue then gives only `from`, so
+    a wordplay that is one leaf is the whole of what the clue says."""
+    alt = (entry or {}).get("alteration")
+    return bool(alteration_from(entry)) and all(isinstance(s, dict) and s.get("op") == "insertion"
+                                               for s in alt.get("steps") or [])
+
+
 def wordplay_letters(ann, entry):
     """The letters the clue's wordplay builds: the entry's `alteration.from`
     where the preamble alters answers before entry (unless it builds the form
@@ -918,6 +927,9 @@ def view(ann, entry, puzzle=None):
                              for i, t in inds]
     spans = [(d["at"], d["text"]) for d in defs if "at" in d]
     spans += [(i["at"], i["text"]) for i, _ in inds] + [(n["at"], n["words"]) for n in nodes if "words" in n]
+    import definitions
+    if removed := definitions.removed_word_span(ann, clue):    # the preamble's redundant word is no link word
+        spans.append(removed)
     if sourced:
         # Own clue: only the definition's words matter. Source clue: the wordplay's spans, and
         # the source's definition (another answer's, so not a link word either).
@@ -1102,7 +1114,7 @@ def view_puzzle(puzzle, problems=None):
 
 # Keys the model shape passes through as they are (the stored annotation's own).
 MODEL_PASS = ("definedByPreamble", "wordplayOnly", "andLit", "explanation", "features", "hiddenLetter", "alteration",
-              "wordplaySource")
+              "wordplaySource", "removedWord")
 MODEL_KEYS = ("def", "wp", "notes", "answer") + MODEL_PASS
 # The `features` flags a model may leave out when false; from_model writes them in.
 FEATURE_DEFAULTS = {"answerInScene": False, "aptDefinition": False}
@@ -1275,7 +1287,7 @@ def from_model(m, entry, puzzle=None):
             f"re-key each note to a def's text, or write the `wp` the notes belong to")
     elif len(defs) < 2 and not m.get("definedByPreamble"):
         raise wordplay.WordplayError("no `wp`: only a double definition (two `def`s) has no wordplay")
-    for k in ("explanation", "features", "hiddenLetter", "alteration", "wordplaySource"):
+    for k in ("explanation", "features", "hiddenLetter", "alteration", "wordplaySource", "removedWord"):
         if k in m:
             out[k] = m[k]
     if "explanation" in out and "features" not in out:
@@ -1448,7 +1460,7 @@ def to_model(ann):
                 notes[name if seen[name] == 1 else f"{name}#{seen[name]}"] = span["note"]
     if notes:
         out["notes"] = notes
-    for k in ("explanation", "features", "hiddenLetter"):
+    for k in ("explanation", "features", "hiddenLetter", "removedWord"):
         if k in ann:
             out[k] = ann[k]
     if isinstance(out.get("features"), dict):

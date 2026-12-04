@@ -449,7 +449,8 @@ def _findings(entry, ann=None, misplaced=False):
     # so the gate is every rule in _validator_rules() but unchecked_step (see gated()).
     rules = _validator_rules()
     clue = (entry.get("clue") or {}).get("text", "")
-    ann = {**ann, "_answer": _answer(entry), **({"definitions": []} if misplaced else {})}
+    import annotation
+    ann = {**ann, "_answer": _answer(entry), **({"_insertedAlteration": True} if annotation.inserted_alteration(entry) else {}), **({"definitions": [], "_sourceDefinition": True} if misplaced else {})}
     # One finding once: a validator rule whose detector (indInLeaf / ind_in_leaf) already fired is not repeated.
     seen = {f.split(":")[0] for f in found}
     snake = lambda k: re.sub(r"(?<!^)([A-Z])", r"_\1", k).lower()
@@ -776,7 +777,7 @@ def _validator_rules():
             # The grandfathered allowances on modern papers (tools/queue_debt.py): each was a ratchet
             # count only, so a redo could keep the fault. Gated now, so a redo has to clear it.
             "noIndicator": lambda t, a, c: V.unindicated_ops(t, a),
-            "singleLeaf": lambda t, a, c: V.single_leaf(t),
+            "singleLeaf": lambda t, a, c: V.single_leaf(t) and not a.get("_insertedAlteration"),
             "paddingLeaf": lambda t, a, c: V.padding_leaves(t),
             "repeatedSelection": lambda t, a, c: V.repeated_selections(t),
             "spanOverlap": lambda t, a, c: V.span_overlaps(t),

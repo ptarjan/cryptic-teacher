@@ -39,6 +39,35 @@ def misplaced_definitions(puzzle):
     return bool(MISPLACED_DEFINITION.search((puzzle or {}).get("preamble") or ""))
 
 
+#: A preamble that says a word of the clue (each clue, each across clue, a number of clues) is redundant:
+#: "there is a redundant word", "a word that must be removed before solving". That word is no definition,
+#: leaf, indicator or link, so an annotation files it as `removedWord`.
+REMOVED_WORD = re.compile(
+    r"(?is)\b(?:redundant|superfluous|surplus|extra|unwanted)\s+words?\b"
+    r"|\bwords?\b[^.]{0,60}?\b(?:must|has\s+to|have\s+to|should|to)\s+be\s+(?:removed|deleted|ignored|discarded|disregarded)\b")
+
+
+def removed_word_device(puzzle):
+    """Whether the puzzle's preamble says some clues hold a word to be removed before solving
+    (Genius's redundant-word specials). Only then may an annotation file a `removedWord`."""
+    return bool(REMOVED_WORD.search((puzzle or {}).get("preamble") or ""))
+
+
+def removed_word_span(ann, clue):
+    """(at, text) of the clue word an annotation's `removedWord` names: its first whole-word occurrence
+    (any case) outside the definitions; None when it names none or the clue lacks it."""
+    word = (ann or {}).get("removedWord")
+    if not isinstance(word, str) or not word.strip() or not clue:
+        return None
+    word = word.strip()
+    taken = [(d["at"], d["at"] + len(d["text"])) for d in (ann.get("definitions") or [])
+             if isinstance(d, dict) and isinstance(d.get("at"), int) and d.get("text")]
+    for m in re.finditer(r"(?<!\w)" + re.escape(word) + r"(?!\w)", clue, re.I):
+        if not any(a < m.end() and m.start() < b for a, b in taken):
+            return m.start(), m.group(0)
+    return None
+
+
 #: A preamble that omits letters from answers before entry and says the clues' subsidiary
 #: indications (anagrams, hidden words) work on the forms entered, not the full answers
 #: (Azed's Letters Latent; a misprints puzzle: "the subsidiary indication refers to the misprinted form to be entered"): "definitions ... refer to the full unmutilated answers;
