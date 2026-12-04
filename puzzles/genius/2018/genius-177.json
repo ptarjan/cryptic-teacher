@@ -222,6 +222,14 @@
     ]
    },
    "solution": "SENDOFFS",
+   "alteration": {
+    "from": "SENDOS",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
@@ -230,44 +238,33 @@
      }
     ],
     "wordplay": {
-     "op": "substitution",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to pen",
+       "at": 5,
+       "note": "to pen something is to shut it in, as a farmer pens sheep, so one piece encloses another"
+      }
+     ],
      "parts": [
       {
-       "op": "container",
-       "indicators": [
-        {
-         "text": "to pen",
-         "at": 5,
-         "note": "to pen something is to shut it in, so the call for help encloses the word for close"
-        }
-       ],
-       "parts": [
-        {
-         "words": "Help",
-         "at": 0,
-         "gives": "SOS",
-         "note": "SOS is the distress call, a cry for help"
-        },
-        {
-         "words": "close",
-         "at": 12,
-         "gives": "END",
-         "note": "a close is an end, as of a day or a match"
-        }
-       ]
+       "words": "Help",
+       "at": 0,
+       "gives": "SOS",
+       "note": "SOS is the distress call, a cry for help"
       },
       {
-       "gives": "OS"
-      },
-      {
-       "gives": "OFFS"
+       "words": "close",
+       "at": 12,
+       "gives": "END",
+       "note": "a close is an end, as of a day or a match"
       }
      ]
     },
     "explanation": {
      "surface": "Someone is asked to help write a closing message of goodbye.",
-     "walkthrough": "The preamble's incomplete clues give every letter except the answer's doubled pair, which the solver supplies; here the pair sits just before the last letter.",
-     "definitionFit": "Send-offs are farewell gatherings or gestures marking someone's departure, so the plural noun matches farewells."
+     "walkthrough": "'to pen' looks like writing but means enclosing. The wordplay gives only SENDOS: this is one of the preamble's incomplete clues, and the doubled FF it leaves out goes in before the last S.",
+     "definitionFit": "Both are plural nouns for the gatherings or gestures that mark someone's departure."
     },
     "features": {
      "answerInScene": true,
