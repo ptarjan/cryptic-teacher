@@ -15,7 +15,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page whose clue naming several lights (18 and 25, 5&15, 12,3,24ac,24dn) was filed as its first number alone, no count, its linked lights unlinked, a held file taking the linked clue since"
-REREAD = "2026-12-04T23:59:00+00:00"
+REREAD = "2026-12-04T23:05:00+00:00"
 PAGES = Path(__file__).resolve().parent.parent / "data" / "linked_head_pages.json"
 
 
