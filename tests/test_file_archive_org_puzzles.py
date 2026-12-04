@@ -3601,71 +3601,13 @@ def _final(paper):
     the paper's key (the FT, Gale FT, Telegraph, Independent and Sunday Times), else the lone-title fix's; the
     special-title fix's, over those, where it pins the paper; the winners-band fix's over all of them, where it pins
     the paper (all but the Gale Sunday Telegraph, whose scans the two last fixes make again)."""
-    if paper in f._FT_WINNERS_FIX:
-        return f._FT_WINNERS_FIX[paper][2]
-    if paper in f._IOS_BEELZEBUB_HEADING_FIX:
-        return f._IOS_BEELZEBUB_HEADING_FIX[paper][2]
-    if paper in f._GRIDS_CLOSE_FIX:
-        return f._GRIDS_CLOSE_FIX[paper][2]
-    if paper in f._PLANES_FIX:
-        return f._PLANES_FIX[paper][2]
-    if paper in f._FT_NOISY_FIX:
-        return f._FT_NOISY_FIX[paper][2]
-    if paper in f._FT_PROSE_FIX:
-        return f._FT_PROSE_FIX[paper][2]
-    if paper in f._FT_TITLE_FIX:
-        return f._FT_TITLE_FIX[paper][2]
-    if paper in f._SUNTEL_BARE_FIX:
-        return f._SUNTEL_BARE_FIX[paper][2]
-    if paper in f._TELEPRIZE_FIX:
-        return f._TELEPRIZE_FIX[paper][2]
-    if paper in f._TELEPAIR_FIX:
-        return f._TELEPAIR_FIX[paper][2]
-    if paper in f._SUNTEL_BY_FIX:
-        return f._SUNTEL_BY_FIX[paper][2]
-    if paper in f._IOS_ENTRY_LINES_FIX:
-        return f._IOS_ENTRY_LINES_FIX[paper][2]
-    if paper in f._FT_SMALL_FIX:
-        return f._FT_SMALL_FIX[paper][2]
-    if paper in f._WINNERS_1996_FIX:
-        return f._WINNERS_1996_FIX[paper][2]
-    if paper in f._TELEQUICK_FIX:
-        return f._TELEQUICK_FIX[paper][2]
-    if paper in f._WINNERS_NUMBER_FIX:
-        return f._WINNERS_NUMBER_FIX[paper][2]
-    if paper in f._TLS_MONTHLY_FIX:
-        return f._TLS_MONTHLY_FIX[paper][2]
-    if paper in f._GUARDIAN_DATED_FIX:
-        return f._GUARDIAN_DATED_FIX[paper][2]
-    if paper in f._TELEGRAPH_PRIZE_MEND_FIX:
-        return f._TELEGRAPH_PRIZE_MEND_FIX[paper][2]
-    if paper in f._INDY_ENTRIES_FIX:
-        return f._INDY_ENTRIES_FIX[paper][2]
-    if paper in f._TELEGRAPH_TITLE_FIX:
-        return f._TELEGRAPH_TITLE_FIX[paper][2]
-    if paper in f._TELEGRAPH_PRIZE_OF_FIX:
-        return f._TELEGRAPH_PRIZE_OF_FIX[paper][2]
-    if paper in f._TELEGRAPH_SATURDAY_FIX:
-        return f._TELEGRAPH_SATURDAY_FIX[paper][2]
-    if paper in f._SUNDAY_DEDUP_FIX:
-        return f._SUNDAY_DEDUP_FIX[paper][2]
-    if paper in f._SUNDAY_TITLE_FIX:
-        return f._SUNDAY_TITLE_FIX[paper][2]
-    if paper in f._SUNDAY_NUMBER_FIX:
-        return f._SUNDAY_NUMBER_FIX[paper][2]
-    if paper in f._FT_HEADINGS_FIX:
-        return f._FT_HEADINGS_FIX[paper][2]
-    if paper in f._INDEPENDENT_DEDUP_FIX:
-        return f._INDEPENDENT_DEDUP_FIX[paper][2]
-    if paper in f._INDEPENDENT_HEADINGS_FIX:
-        return f._INDEPENDENT_HEADINGS_FIX[paper][2]
-    if paper in f._TELEGRAPH_PRIZE_FIX:
-        return f._TELEGRAPH_PRIZE_FIX[paper][2]
-    if paper in f._TELEGRAPH_SOLUTION_FIX:
-        return f._TELEGRAPH_SOLUTION_FIX[paper][2]
-    if paper in f._WINNERS_BAND_FIX:
-        return f._WINNERS_BAND_FIX[paper][2]
-    return f._SPECIAL_TITLE_FIX[paper][2] if paper in f._SPECIAL_TITLE_FIX else f._LONE_TITLE_FIX[paper][2]
+    # Derived, not listed: the newest `_*_FIX` table (module definition order is the chain's) that pins the paper,
+    # so a new scan-key fix needs no line here (the hand-kept list went red with each one added).
+    pins = [d[paper][2] for n, d in vars(f).items()
+            if re.fullmatch(r"_[A-Z0-9_]+_FIX", n) and isinstance(d, dict) and paper in d
+            and isinstance(d[paper], tuple) and len(d[paper]) == 3
+            and all(isinstance(k, str) and re.fullmatch(r"[0-9a-f]{16}", k) for k in d[paper])]
+    return pins[-1]
 
 
 _ln = lambda *rows: [[[0, 10 * k, 600, 10 * k + 9, t]] for k, t in enumerate(rows)]
@@ -4161,7 +4103,9 @@ check("the special-title fix pins every paper but the Gale Sunday Telegraph over
        sorted(set(f.FILERS) - set(f._SPECIAL_TITLE_FIX)) == ["galesundaytelegraph"],
        not f.scan_current({"edition": "GaleSundayTelegraph2000UKEnglish/2000-12-31", "scanKey": "298202f644768e5f",
                            "filesHash": "h", "scan": {}}, "h"),
-       f.solution_key() == "432a5818529a9b11"])
+       # the solution reader's code key is one a _SOLUTION_PINS chain ends at (a change to read_solution that reads the
+       # same answers is pinned over the old key there; unpinned, every row's solution is read again)
+       f.solution_key() in set(f._SOLUTION_PINS.values()) - set(f._SOLUTION_PINS)])
 check("the Sunday Telegraph's title reads 'Prize Puzzle No 2,061' and 'Two-into-One Crossword No 1,234'; its holiday "
       "specials are numberless titles (SUNDAY_TEL_SPECIAL), 'Cryplic' misread included, never a news line",
       [2061, 1234, True, True, True, False, False],
