@@ -2077,14 +2077,37 @@ SHORT_WORDS = {"a", "i", "am", "an", "as", "at", "be", "by", "do", "go", "he", "
                "set", "she", "the", "too", "two", "way", "who", "why", "you"}
 
 
-#: The regular inflections known() adds to every lemma.
-ENDINGS = ("s", "ed", "ing", "er", "est")
+#: The regular inflections known() adds to a lemma, by the part of speech WordNet gives it
+#: (tools/data/wordnet_pos.json.gz, tools/build_wordnet_pos.py): a noun takes a plural, a verb -s -ed -ing -er,
+#: an adjective or adverb -er -est. Every ending on every lemma made BULLBAT (a noun) BULLBATER, a word a
+#: recogniser misread of PULLBAKER passed on.
+ENDINGS = {"n": ("s",), "v": ("s", "ed", "ing", "er"), "a": ("er", "est"), "r": ("er", "est")}
 #: The endings that inflect only a lemma ending in e (wise: wised, wiser,
-#: wisest). On any other lemma they make a misread a word: WOOF + R passed
+#: wisest), by part of speech. On any other lemma they make a misread a word: WOOF + R passed
 #: WOOER read as WOOFR.
-E_ENDINGS = ("d", "r", "st")
+E_ENDINGS = {"n": (), "v": ("d", "r"), "a": ("r", "st"), "r": ("r", "st")}
 #: The endings after which a plural takes -es (box, bush, church, potato).
 ES_AFTER = ("s", "x", "z", "ch", "sh", "o")
+
+
+def inflected(lemma, pos):
+    """The regular inflections of `lemma` (letters only) for the parts of speech `pos` (letters of "nvar"):
+    a noun's plural, a verb's -s -ed -ing -er, an adjective's or adverb's -er -est, with the spelling rules
+    of e, -es and y."""
+    out = set()
+    for p in pos:
+        out.update(lemma + end for end in ENDINGS[p])
+        if lemma.endswith("e"):
+            out.update(lemma + end for end in E_ENDINGS[p])
+            if p == "v":
+                out.update((lemma[:-1] + "ing", lemma[:-1] + "ed"))
+        if p in "nv" and lemma.endswith(ES_AFTER):
+            out.add(lemma + "es")
+        if p in "nv" and lemma.endswith("y"):
+            out.add(lemma[:-1] + "ies")
+            if p == "v":
+                out.add(lemma[:-1] + "ied")
+    return out
 
 
 def answer(word, reads):
@@ -2111,16 +2134,13 @@ def wordnet():
     if _WORDS is None:
         with gzip.open(TOOLS / "data" / "wordnet.json.gz", "rt", encoding="utf-8") as f:
             lemmas = {re.sub(r"[^a-z]", "", w.lower()) for w in json.load(f)["words"]}
+        with gzip.open(TOOLS / "data" / "wordnet_pos.json.gz", "rt", encoding="utf-8") as f:
+            parts = json.load(f)
         _WORDS = lemmas | SHORT_WORDS
-        for w in (w for w in lemmas if len(w) > 2):
-            _WORDS.update(w + end for end in ENDINGS)
-            if w.endswith("e"):
-                _WORDS.update(w + end for end in E_ENDINGS)
-                _WORDS.update((w[:-1] + "ing", w[:-1] + "ed"))
-            if w.endswith(ES_AFTER):
-                _WORDS.add(w + "es")
-            if w.endswith("y"):
-                _WORDS.update((w[:-1] + "ies", w[:-1] + "ied"))
+        for raw, pos in parts.items():
+            w = re.sub(r"[^a-z]", "", raw.lower())
+            if len(w) > 2:
+                _WORDS.update(inflected(w, pos))
     return _WORDS
 
 
