@@ -2520,7 +2520,10 @@ class ClassYield:
 
 
 def class_yield_path():
-    return Path(os.environ.get("HOME") or "/tmp") / ".cache" / "corpus_queue" / "class_yield.json"
+    # Named for what a row counts (new whole puzzles since 12-04 12:39): rows of the old class_yield.json counted
+    # updates too, and for 12 h they kept 4 of 12 slots on fix rereads writing 0.8 new puzzles a unit-hour while
+    # never-read reads wrote 7.2. A row that counts something else goes in a file of another name.
+    return Path(os.environ.get("HOME") or "/tmp") / ".cache" / "corpus_queue" / "class_yield_new_whole.json"
 
 
 CLASS_YIELD = ClassYield(path=class_yield_path)

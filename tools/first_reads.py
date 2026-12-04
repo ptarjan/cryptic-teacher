@@ -16,7 +16,7 @@ seeing it. The rule (no paper or year named):
   age     a filed first read counts for OK_HOURS, a failed one only for FAIL_HOURS and only under the code identity
           (plan_saved.identity) it was read with: a landed fix, or some hours, give a failing group fresh scouts.
 
-Pure parts: group_of, valid_counts, arrange. The tally (Tally) is a small json file next to class_yield.json."""
+Pure parts: group_of, valid_counts, arrange. The tally (Tally) is a small json file next to class_yield_new_whole.json."""
 import json
 import os
 import re
