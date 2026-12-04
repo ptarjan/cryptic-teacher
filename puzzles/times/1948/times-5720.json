@@ -453,22 +453,36 @@
        "note": "sans is French for without"
       },
       {
-       "words": "his first name",
-       "at": 44,
-       "gives": "GENE",
-       "note": "the American heavyweight boxer Gene Tunney had Gene as his first name"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "his first name",
+         "at": 44,
+         "note": "a first name is the opening part of a full name, so only that part is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The American boxer",
+         "at": 0,
+         "gives": "GENETUNNEY",
+         "note": "Gene Tunney was the American heavyweight champion of the 1920s"
+        },
+        {
+         "gives": "TUNNEY"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A carefree American heavyweight who has dropped his given name.",
-     "walkthrough": "The boxer is Gene Tunney, heavyweight champion 1926-28; the French phrase meaning casual is literally 'without Gene'.",
-     "definitionFit": "The French phrase for a casual lack of constraint, relaxed manners."
+     "surface": "A fighter from the United States is more relaxed when he drops his first name.",
+     "definitionFit": "The French phrase means without embarrassment or constraint, so relaxed in manner."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "boxer"
+     "misdirectedWord": "without"
     }
    }
   },
