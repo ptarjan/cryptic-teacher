@@ -383,6 +383,48 @@ def _outer_in_boundary_container(tree):
         and not k.get("indicators")}
 
 
+def _diagonal_picks(tree):
+    """ids of the bare picks of one diagonal: the first letter of a word, the second of the next, the third of
+    the one after ("dance yourself dizzy deserving" DOZE, "progressively"), where one of them carries the
+    clue's one indicator. The indicator names the step, so it signs every letter the step takes."""
+    out = set()
+    for parent in _walk(tree):
+        run = []
+        for p in [*(parent.get("parts") or []), None]:
+            live = isinstance(p, dict) and not p.get("unchecked")
+            at = {"first": 1, "nth": p.get("n")}.get(p.get("op")) if live else None
+            if at and at == len(run) + 1:
+                run.append(p)
+                continue
+            if len(run) >= 3 and sum(1 for q in run if q.get("indicators")) == 1:
+                out.update(id(q) for q in run if not q.get("indicators"))
+            run = [p] if at == 1 else []
+    return out
+
+
+_PLACE = r"(?:in|into|inside|within|aboard)\s+(?:(?:a|an|the|his|her|its|one's|your)\s+)?"
+_TURNED = r"\W+(?:up|over|back|round|around|about|down|backwards)\b"
+
+
+def _phrase_signed(tree):
+    """ids of bare containers and reversals whose signal is inside what a leaf's clue words mean: "canned" is
+    in a TIN, "owing money" is in DEBT, "a glamour girl" is a PIN-up, "collapse" is KEEL over. No clue word is
+    left to name as the indicator, so the leaf's own note has to spell the whole phrase ("canned means in a tin")."""
+    out = set()
+    for node in _walk(tree):
+        if node.get("op") not in ("container", "reversal") or node.get("indicators"):
+            continue
+        leaf = (node.get("parts") or [None])[0]
+        if not isinstance(leaf, dict) or "op" in leaf or not leaf.get("words"):
+            continue
+        gives = wordplay.letters(leaf.get("gives"))
+        word = r"\W*".join(gives)
+        rx = r"\b%s%s\b" % (_PLACE, word) if node["op"] == "container" else r"\b%s%s" % (word, _TURNED)
+        if len(gives) >= 2 and re.search(rx, str(leaf.get("note") or ""), re.I):
+            out.add(id(node))
+    return out
+
+
 def _chained_deletions(tree):
     """ids of bare deletions on the first-part chain under a deletion that has an indicator (round 17
     OPAL): del<Piss taken out of>(del(del(Pop Sails, P), I), S) - one indicator for the run of cuts."""
@@ -608,21 +650,13 @@ def preamble_ops(tree, ann=None):
 def unindicated_ops(tree, ann=None):
     """How many checked ops that need an indicator word have none.
 
-    Not a sound under a Spoonerism: an older tree may still file
-    spoon<Spooner's>(sound([word]HEARD, SPELT), b) (the prompt now teaches
-    spoon<Spooner's>([marry]MARRY, [fan]FAN, FERRYMAN)), and a clue's one
-    indicator ("Spooner's ...") is the Spoonerism's, so a sound under it has no
-    word of its own to name. Counting it made indysunday-1910 16A and cryptic-30133 17A
-    (both Spoonerisms with a flagged hint) impossible to clear: no tree passed
-    both this rule and the one that wants the sound written (10-17).
-
-    Not the op the preamble signals (preamble_ops, given the annotation `ann`)."""
-    spoken = {id(p) for s in _walk(tree) if s.get("op") == "spoonerism"
-              for p in s.get("parts") or [] if isinstance(p, dict) and p.get("op") == "homophone"}
-    copies = _repeated_copies(tree) | preamble_ops(tree, ann)
-    return sum(1 for n in _walk(tree) if n.get("op") in NEEDS_INDICATOR
-               and not n.get("unchecked") and not n.get("indicators") and id(n) not in spoken
-               and id(n) not in copies)
+    The same count as unindicated_uncovered, which knows the ways a clue signs an op with a word filed
+    elsewhere (one phrase over both ends of a word, a compound such as "skinhead", "canned" for in a TIN),
+    plus the ops it lets go although nothing signs them (the only op of a clue): the strict reading.
+    Until 12-04 this rule counted every op with an empty indicator slot, so a clue whose op the other rule
+    knows is signed ("either end of terrific", TORC) had no tree that passed both and was redone for ever."""
+    from validate_shape_inside import unindicated_uncovered
+    return unindicated_uncovered(tree, ann, lone=True)
 
 
 def cdef_repeats(tree):

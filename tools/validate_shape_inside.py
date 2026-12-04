@@ -13,6 +13,7 @@ from validate_shape_ops import (
     NEEDS_INDICATOR, _repeated_copies, _moved_letter_ops, _self_signed_ops, _self_holding_containers,
     _lone_implicit_op, _lone_bare_sound, _lone_bare_first, _paired_ends, _picks_with_indicator,
     _outer_in_boundary_container, _chained_deletions, _substituting_containers, preamble_ops,
+    _diagonal_picks, _phrase_signed,
 )
 from validate_shape_folds import _indicator_lexicon
 
@@ -410,20 +411,26 @@ def deletion_scope_answer(tree, answer):
 _SHARED_OK = frozenset(wordplay.SELECT) | {"homophone", "deletion"}
 
 
-def unindicated_uncovered(tree, ann=None):
+def unindicated_uncovered(tree, ann=None, lone=False):
     """Checked ops that need an indicator and have none, other than the second of an
-    adjacent pair of one selection or homophone op whose twin carries the indicator.
-    unindicated_ops counts those too; this is the stricter reading (round 7, 12 of 300
-    passing clues wrong: VIOLA, mid<essentially> shared by three middles; MARACA, one
+    adjacent pair of one selection or homophone op whose twin carries the indicator
+    (round 7, 12 of 300 passing clues wrong: VIOLA, mid<essentially> shared by three middles; MARACA, one
     "all names withheld" over three deletions; ETUI, CHATE, the insertion and the hidden
-    word nothing signals). Same exclusions as unindicated_ops, the preamble's op among them."""
+    word nothing signals). With `lone` (unindicated_ops), also the one unsigned op of a clue.
+
+    Not counted: the op the preamble signals, and a sound under a Spoonerism. An older tree may still file
+    spoon<Spooner's>(sound([word]HEARD, SPELT), b) (the prompt now teaches
+    spoon<Spooner's>([marry]MARRY, [fan]FAN, FERRYMAN)); the clue's one indicator is the Spoonerism's, so
+    the sound has no word of its own to name (indysunday-1910 16A, cryptic-30133 17A, 10-17)."""
     spoken = {id(p) for s in _walk(tree) if s.get("op") == "spoonerism"
               for p in s.get("parts") or [] if isinstance(p, dict) and p.get("op") == "homophone"}
     n = 0
     copies = _repeated_copies(tree) | _moved_letter_ops(tree) | _self_signed_ops(tree) \
         | _self_holding_containers(tree) | _chained_deletions(tree) | _substituting_containers(tree) \
-        | _lone_implicit_op(tree) | _lone_bare_sound(tree) | _paired_ends(tree) | _picks_with_indicator(tree) \
-        | _outer_in_boundary_container(tree) | _lone_bare_first(tree) | preamble_ops(tree, ann)
+        | _paired_ends(tree) | _picks_with_indicator(tree) | _outer_in_boundary_container(tree) \
+        | _diagonal_picks(tree) | _phrase_signed(tree) | preamble_ops(tree, ann)
+    if not lone:
+        copies |= _lone_implicit_op(tree) | _lone_bare_sound(tree) | _lone_bare_first(tree)
     for parent in [{"parts": [tree]}] + list(_walk(tree)):
         groups = {}
         kids = [p for p in parent.get("parts") or [] if isinstance(p, dict)]
