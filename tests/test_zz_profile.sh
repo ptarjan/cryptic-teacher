@@ -2,6 +2,33 @@
 # TEMPORARY (ci-slow): where do the slow scripts spend their seconds? Always exits 0.
 cd "$(dirname "$0")/.."
 export PYTHONDONTWRITEBYTECODE=1
+echo "=== GAPS tests/test_edition_queue.py (lines of the test file that ran over 2 s)"
+python3 -I - <<'E' 2>&1 | tail -80
+import sys, time, runpy
+F = "tests/test_edition_queue.py"
+last = [None, 0.0]
+gaps = []
+def local(frame, event, arg):
+    if event == "line":
+        now = time.monotonic()
+        if last[0] is not None and now - last[1] > 2:
+            gaps.append((round(now - last[1], 1), last[0]))
+        last[0], last[1] = frame.f_lineno, now
+    return local
+def glob(frame, event, arg):
+    return local if frame.f_code.co_filename.endswith("test_edition_queue.py") else None
+sys.settrace(glob)
+sys.argv = [F]
+sys.path.insert(0, "tests")
+t0 = time.monotonic()
+try:
+    runpy.run_path(F, run_name="__main__")
+except SystemExit:
+    pass
+finally:
+    sys.settrace(None)
+    print("TOTAL", round(time.monotonic() - t0), "s;", "GAPS (s, line):", sorted(gaps, reverse=True)[:60])
+E
 for t in puzzle_style scan_reread scan_queue row_cache repair_fetched reconstruct_grid vlm_reader; do
   echo "=== PROFILE tests/test_$t.py"
   s=$(date +%s)
