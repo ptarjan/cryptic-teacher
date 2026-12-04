@@ -2175,19 +2175,28 @@ f.input_hash, f._stand_hash = hashes, stand_hash
 log.unlink(missing_ok=True)
 fake()
 calls = []
-def slow_replan(papers, cache=None, reread=None, out=None):
-    calls.append(time.monotonic())
-    if len(calls) == 2:
-        time.sleep(3)
-    return [], [{"kind": "read", "paper": "times", "rel": f"q{k}", "rank": 1, "reason": "never read", "needs": []}
-                for k in range(3)]
-eq.plan = slow_replan
+replan_returned = []
+def slow_replan_until(rels, limit=60):
+    """The planner whose second plan is slow by an event: it returns only once each of `rels` has logged its
+    start (or after `limit` s, which fails the case), so a dispatcher held up by the plan starts them after
+    it returned, and one that is not has started them before."""
+    def plan(papers, cache=None, reread=None, out=None):
+        calls.append(time.monotonic())
+        if len(calls) == 2:
+            until = time.monotonic() + limit
+            while time.monotonic() < until and not (
+                    log.exists() and all(f" start read {r} " in log.read_text() for r in rels)):
+                time.sleep(0.05)
+            replan_returned.append(time.monotonic())
+        return [], [{"kind": "read", "paper": "times", "rel": f"q{k}", "rank": 1, "reason": "never read", "needs": []}
+                    for k in range(3)]
+    return plan
+eq.plan = slow_replan_until([f"q{k}" for k in range(3)])
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-    t0 = time.monotonic()
     eq.dispatch(["times"], cache, workers=1, replan=0.1)
 starts = [float(line.split()[0]) for line in log.read_text().splitlines() if line.split()[1] == "start"]
 check("a slow replan does not hold up starts from the plan before it", (3, True),
-      (len(starts), max(starts) - starts[0] < 2.5))
+      (len(starts), bool(replan_returned) and max(starts) < replan_returned[0]))
 log.unlink(missing_ok=True)
 fresh_unit = {"kind": "read", "paper": "times", "rel": "f1", "rank": 0, "reason": "just laid out", "needs": []}
 eq.plan = units([], [("b1", []), ("b2", [])])
@@ -2198,14 +2207,15 @@ starts = [line.split()[3] for line in log.read_text().splitlines() if line.split
 check("an edition just laid out starts before the planned backlog, once", ["f1", "b1", "b2"], starts)
 log.unlink(missing_ok=True)
 calls = []
-eq.plan = slow_replan
+replan_returned.clear()
+eq.plan = slow_replan_until(["f1"])
 t_fresh = time.monotonic() + 0.5
 eq.fresh = lambda papers, cache=None: ([], [fresh_unit] if time.monotonic() > t_fresh else [])
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=1, replan=0.1)
 starts = {line.split()[3]: float(line.split()[0]) for line in log.read_text().splitlines() if line.split()[1] == "start"}
 check("one laid out mid-plan starts while the planner thread is still at it", (True, True),
-      ("f1" in starts, starts.get("f1", 99) < calls[1] + 3))
+      ("f1" in starts, bool(replan_returned) and starts.get("f1", 1e12) < replan_returned[0]))
 eq.fresh = lambda papers, cache=None: ([], [])
 log.unlink(missing_ok=True)
 kept_ho = Path(os.environ["TMP"]) / "kept-handoff.json"
@@ -2283,25 +2293,35 @@ log.unlink(missing_ok=True)
 fake(sleep={"slow": 30})
 eq.plan = units([], [(f"r{k}", []) for k in range(6)])
 out = io.StringIO()
+# The deadline is reached (the slice's clock jumps past it) the moment the first unit has logged its start: the
+# one worker is busy with it for its 0.2 s, and nothing may start after the deadline, so the log holds that
+# unit's lines and at most the next one's.
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(out):
-    eq.dispatch(["times"], cache, workers=1, scan_workers=1, seconds=0.5, replan=60)
+    run_until(lambda: log.exists() and " start " in log.read_text(), linger=0, workers=1, scan_workers=1, replan=60)
 check("--seconds starts nothing after it and says what it left", (True, True),
       (len((log.read_text() if log.exists() else "").splitlines()) <= 4, "left for the next run" in out.getvalue()))
-# A slow runner can reach the deadline before the one worker logs a start,
-# and then no log is written at all: that is still "nothing after it".
 log.unlink(missing_ok=True)
 eq.plan = units([], [("slow", [])])
 pid = os.fork()
 if pid == 0:
     sys.stderr = open(os.devnull, "w")
     os._exit(eq.dispatch(["times"], cache, workers=1))
-time.sleep(1.5)
+until = time.monotonic() + 120  # TERMed once "slow" runs, as the unit that would outlast a dispatcher that waits for it
+while time.monotonic() < until and not (log.exists() and " start read slow " in log.read_text()):
+    time.sleep(0.02)
 os.kill(pid, signal.SIGTERM)
-t0 = time.monotonic()
-rc = os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1])
-check("a TERM ends the running units and exits 143, at once", (143, True, False),
-      (rc, time.monotonic() - t0 < 5, "end read slow" in (log.read_text() if log.exists() else "")))
-# A slow runner may TERM it before the unit logs its start: no log at all.
+while time.monotonic() < until + 120:
+    done, status = os.waitpid(pid, os.WNOHANG)
+    if done:
+        break
+    time.sleep(0.02)
+else:
+    os.kill(pid, signal.SIGKILL)
+    status = os.waitpid(pid, 0)[1]
+rc = os.waitstatus_to_exitcode(status)
+# "slow" sleeps 30 s: a dispatcher that waited for it would log its end before it exited
+check("a TERM ends the running units and exits 143, at once", (143, False),
+      (rc, "end read slow" in (log.read_text() if log.exists() else "")))
 log.unlink(missing_ok=True)
 # --beside: a batch filer runs beside the units, again while it leaves work.
 beside_n = T / "beside.n"
@@ -2900,11 +2920,11 @@ if pid == 0:
     hold.close()  # the parent's hold stands (a forked copy of q.lock's would be the unit's own)
     with contextlib.redirect_stderr(io.StringIO()):
         os._exit(0 if ftp.read_unit("101", tc) == "current" else 1)
-time.sleep(1.5)
+time.sleep(0.3)  # the unit polls the lock: it is let through once the hold ends, however long it had waited
 fcntl.flock(hold, fcntl.LOCK_UN)
 hold.close()
 check("a hold that ends within UNIT_HOLD_WAIT (a slice's fold) is waited out, not held",
-      (0, True), (os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]), 1.5 <= time.monotonic() - t0 < 200))
+      (0, True), (os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]), 0.3 <= time.monotonic() - t0 < 200))
 
 # ---- Listener pages: one read unit each, rows appended to its ledger
 import gale_listener as gl
@@ -3934,16 +3954,25 @@ import subprocess, fcntl
 probe = ("import runpy, sys; sys.argv = ['edition_queue.py', '-h']\n"
          "try:\n    runpy.run_path('edition_queue.py', run_name=RUN)\nexcept SystemExit:\n    pass\n"
          "print('puzzle_integrity' in sys.modules, file=sys.stderr)")
-loaded = [subprocess.run([sys.executable, "-c", probe.replace("RUN", repr(run))], capture_output=True, text=True,
-                         timeout=120).stderr.strip().splitlines()[-1] for run in ("__main__", "edition_queue")]
-check("a run's start loads the modules it imports lazily; a plain import does not", ["True", "False"], loaded)
+def run_probes(codes):
+    """The last stderr line of each python `-c` program of `codes` (a program, or a (program, environment)),
+    all started at once: each is a fresh import of the queue, seconds of CPU, which a runner's cores do side by side."""
+    jobs = [c if isinstance(c, tuple) else (c, None) for c in codes]
+    procs = [subprocess.Popen([sys.executable, "-c", prog], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                              env=env) for prog, env in jobs]
+    lines = []
+    for pr in procs:
+        err = pr.communicate(timeout=300)[1]
+        lines.append(err.strip().splitlines()[-1] if err.strip() else "")
+    return lines
+probe_jobs = []  # (what, want, program): every start below is a process of its own, run together after the loops
+for run, want in (("__main__", "True"), ("edition_queue", "False")):
+    probe_jobs.append((f"a start as {run} loads the modules it imports lazily: {want}", want, probe.replace("RUN", repr(run))))
 # a third-party package missing (requests, absent on CI) skips the module
 # needing it; a missing tree module still fails the start
 for blocked_mod, want in (("requests", "True"), ("fetch_ia_book", "ModuleNotFoundError")):
-    out = subprocess.run([sys.executable, "-c", f"import sys; sys.modules[{blocked_mod!r}] = None\n"
-                          + probe.replace("RUN", repr("__main__"))], capture_output=True, text=True,
-                         timeout=120).stderr.strip().splitlines()[-1]
-    check(f"a start with {blocked_mod} not installed: {want}", want, out.split(":")[0])
+    probe_jobs.append((f"a start with {blocked_mod} not installed: {want}", want,
+                       f"import sys; sys.modules[{blocked_mod!r}] = None\n" + probe.replace("RUN", repr("__main__"))))
 # A fetch unit loads its source's module and MODULES, exactly what its
 # fetch_unit reaches, and none of the queue's filers.
 import code_reach, importlib
@@ -3960,9 +3989,8 @@ for src, (name, _) in sorted(eq.FETCH_UNITS.items()):
                    f"    print(e.code, all(n in sys.modules for n in m.MODULES),\n"
                    f"          [n for n in ('code_reach', 'gale_listener', 'mem_gate') if n in sys.modules],"
                    f" file=sys.stderr)")
-    got = subprocess.run([sys.executable, "-c", fetch_probe], capture_output=True, text=True,
-                         timeout=120).stderr.strip().splitlines()[-1]
-    check(f"a {src} fetch unit loads its MODULES, not the queue's, and exits its outcome", f"{eq.EXITS['busy']} True []", got)
+    probe_jobs.append((f"a {src} fetch unit loads its MODULES, not the queue's, and exits its outcome",
+                       f"{eq.EXITS['busy']} True []", fetch_probe))
 # A scan or read unit loads its paper's module and what that may load
 # (lazy imports too), not the queue's other filers and fetchers.
 for kind, paper, fn in (("scan", "gale", "scan_unit"), ("read", "trove", "read_unit")):
@@ -3977,10 +4005,10 @@ for kind, paper, fn in (("scan", "gale", "scan_unit"), ("read", "trove", "read_u
                   f"    print(e.code, 'puzzle_integrity' in sys.modules,\n"
                   f"          [n for n in ('fetch_trove', 'gale_listener', 'mem_gate') if n in sys.modules],"
                   f" file=sys.stderr)")
-    got = subprocess.run([sys.executable, "-c", unit_probe], capture_output=True, text=True,
-                         timeout=120).stderr.strip().splitlines()[-1]
-    check(f"a {kind} {paper} unit loads {name}'s reach, not the queue's, and exits its outcome",
-          f"{eq.EXITS['busy']} True []", got)
+    probe_jobs.append((f"a {kind} {paper} unit loads {name}'s reach, not the queue's, and exits its outcome",
+                       f"{eq.EXITS['busy']} True []", unit_probe))
+for (what, want, _), got in zip(probe_jobs, run_probes([code for _, _, code in probe_jobs])):
+    check(what, want, got.split(":")[0] if "not installed" in what else got)
 # The queue process leaves the blog filers' modules unloaded (their pushes reload nothing) and the static closure free of them.
 _skipped = eq.never_loaded(code_reach.modules("edition_queue"))
 check("the queue does not load the blog filers' modules, so a push to them is no reload",
@@ -4107,21 +4135,20 @@ pin_probe = ("import os, runpy, sys\n"
              "m['pin_scan']()\n"
              "print(sorted(os.sched_getaffinity(0)), file=sys.stderr)\n")
 last_cpu = sorted(os.sched_getaffinity(0))[-1:]
-for cap in ("1", "4"):
-    pin_got = subprocess.run([sys.executable, "-c", pin_probe], capture_output=True, text=True, timeout=120,
-                             env={**os.environ, "CT_SCAN_WORKERS": cap, "TMPDIR": spread_dir}).stderr.strip().splitlines()[-1]
-    check(f"pin_scan with CT_SCAN_WORKERS={cap}: one core, the last when nothing else holds it", str(last_cpu), pin_got)
-hold = [os.open(os.path.join(spread_dir, f"ct_scan_cpu_{sorted(os.sched_getaffinity(0))[-1]}.lock"), os.O_CREAT | os.O_RDWR)]
+# The four starts run together, each over a lock directory of its own (the cores' locks are per directory),
+# the third with the last core's lock held here.
+pin_dirs = [spread_dir] + [tempfile.mkdtemp() for _ in range(3)]
+hold = [os.open(os.path.join(pin_dirs[2], f"ct_scan_cpu_{sorted(os.sched_getaffinity(0))[-1]}.lock"), os.O_CREAT | os.O_RDWR)]
 import fcntl as _fc
 _fc.flock(hold[0], _fc.LOCK_EX)
-pin_got = subprocess.run([sys.executable, "-c", pin_probe], capture_output=True, text=True, timeout=120,
-                         env={**os.environ, "CT_SCAN_WORKERS": "4", "TMPDIR": spread_dir}).stderr.strip().splitlines()[-1]
-check("pin_scan with several scans at once: the last core held, it takes another one core",
-      (1, False), (len(eval(pin_got)), eval(pin_got) == last_cpu) if len(sorted(os.sched_getaffinity(0))) > 1 else (1, False))
+pin_got = run_probes([(pin_probe, {**os.environ, **extra, "TMPDIR": d}) for d, extra in zip(pin_dirs, (
+    {"CT_SCAN_WORKERS": "1"}, {"CT_SCAN_WORKERS": "4"}, {"CT_SCAN_WORKERS": "4"}, {"CT_SCAN_WORKERS": "4", "OCR_SCAN_CPU": "0"}))])
 os.close(hold[0])
-pin_got = subprocess.run([sys.executable, "-c", pin_probe], capture_output=True, text=True, timeout=120,
-                         env={**os.environ, "CT_SCAN_WORKERS": "4", "OCR_SCAN_CPU": "0", "TMPDIR": spread_dir}).stderr.strip().splitlines()[-1]
-check("OCR_SCAN_CPU still names the core", str(sorted(os.sched_getaffinity(0))[:1]), pin_got)
+for cap, got in zip(("1", "4"), pin_got[:2]):
+    check(f"pin_scan with CT_SCAN_WORKERS={cap}: one core, the last when nothing else holds it", str(last_cpu), got)
+check("pin_scan with several scans at once: the last core held, it takes another one core",
+      (1, False), (len(eval(pin_got[2])), eval(pin_got[2]) == last_cpu) if len(sorted(os.sched_getaffinity(0))) > 1 else (1, False))
+check("OCR_SCAN_CPU still names the core", str(sorted(os.sched_getaffinity(0))[:1]), pin_got[3])
 if scan_env is None:
     os.environ.pop("CT_SCAN_WORKERS", None)
 else:
@@ -4175,8 +4202,12 @@ lock_path = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git
 with open(lock_path, "a") as lk:
     fcntl.flock(lk, fcntl.LOCK_EX)
     waiting = subprocess.Popen([sys.executable, "edition_queue.py", "-h"], stdout=subprocess.DEVNULL)
-    time.sleep(3)
-    blocked = waiting.poll() is None
+    # Blocked on the lock is an event the kernel lists (/proc/locks: a waiting request, "->", under the pid),
+    # not a pause the start outlasts or not; an exit before it is listed means the start never waited.
+    blocked, until = False, time.monotonic() + 120
+    while not blocked and waiting.poll() is None and time.monotonic() < until:
+        blocked = any("->" in l and f" {waiting.pid} " in l for l in Path("/proc/locks").read_text().splitlines())
+        time.sleep(0.02)
     fcntl.flock(lk, fcntl.LOCK_UN)
 check("a start waits while the tree moves, then runs", (True, 0), (blocked, waiting.wait(timeout=120)))
 
