@@ -15,8 +15,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-04",
+  "check": "24 entries, 48 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,7 +33,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Decision time: why one isn't 187",
+    "text": "Decision time: why one isn't 18?",
     "enumeration": "5,2,2,6",
     "separators": [
      {
@@ -43,6 +49,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "POINTOFNORETURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decision time",
+      "at": 0,
+      "meaning": "the critical stage after which you are committed and cannot turn back"
+     },
+     {
+      "text": "why one isn't 18",
+      "at": 15,
+      "meaning": "18 refers to the answer at 18 across; this is the feature of a venture that stops it being that, as it earns no money"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 18 looks like an age but refers to the answer at 18 across. The second half plays on money earned by an investment.",
+     "definitionFit": "It is the stage at which you must commit yourself, and, read literally, the feature of a venture that yields no money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "18"
+    }
    }
   },
   {
@@ -66,6 +97,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OURMUTUALFRIEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Dickens",
+      "at": 0,
+      "meaning": "a novel by Charles Dickens, his last completed one"
+     },
+     {
+      "text": "a solecism, according to some",
+      "at": 15,
+      "meaning": "strict writers on usage object to this phrase for a person two people both know, and want 'common' in it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'The Dickens of a' sounds like an exclamation meaning 'a terrible', but Dickens is the novelist.",
+     "definitionFit": "It is the title of an 1865 novel, and also a phrase purists condemn because its adjective strictly means 'reciprocal'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dickens"
+    }
    }
   },
   {
@@ -77,8 +133,51 @@
    },
    "length": 10,
    "clue": {
-    "text": "Strike during Journey requires battery",
+    "text": "Strike during journey requires battery",
     "enumeration": "10"
+   },
+   "solution": "FLASHLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "requires battery",
+      "at": 22,
+      "note": "a description of the object: it is a thing that needs a battery"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 7,
+       "note": "during means in the course of, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "journey",
+       "at": 14,
+       "gives": "FLIGHT",
+       "note": "a flight is a journey by air"
+      },
+      {
+       "words": "Strike",
+       "at": 0,
+       "gives": "LASH",
+       "note": "to lash is to strike, as with a whip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Industrial action on a trip calls for a physical assault.",
+     "definitionFit": "A portable torch will not light up without a power cell, so this describes it by what it needs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "battery"
+    }
    }
   },
   {
@@ -90,8 +189,68 @@
    },
    "length": 7,
    "clue": {
-    "text": "Policy maker, he leaves Mantua in a fit of weeping",
+    "text": "Policy maker: he leaves Mantua in a fit of weeping",
     "enumeration": "7"
+   },
+   "solution": "ACTUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Policy maker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fit of weeping",
+       "at": 34,
+       "gives": "ACRY",
+       "note": "a cry is a fit of weeping, with 'a' taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leaves",
+         "at": 17,
+         "note": "leaves means goes away, so some letters are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mantua",
+         "at": 24,
+         "note": "the Italian city, taken as written"
+        },
+        {
+         "words": "he",
+         "at": 14,
+         "gives": "MAN",
+         "note": "he is a man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tearful politician departs from an Italian city.",
+     "walkthrough": "The policy is an insurance policy, not a political one. 'leaves' takes letters out of the city, and 'in' puts the remaining TUA inside the weeping.",
+     "definitionFit": "This insurance statistician calculates the risks and premiums on which policies are based."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Policy"
+    }
    }
   },
   {
@@ -105,6 +264,47 @@
    "clue": {
     "text": "River is accompanied by islands",
     "enumeration": "4"
+   },
+   "solution": "ISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "accompanied by",
+       "at": 9,
+       "note": "accompanied by means alongside, so the two pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 6
+      },
+      {
+       "words": "islands",
+       "at": 24,
+       "gives": "IS",
+       "note": "IS is the map abbreviation for islands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river has islands dotted along it.",
+     "walkthrough": "The small word 'is' looks like mere grammar, but it supplies letters.",
+     "definitionFit": "This is the name given to the Thames where it flows through Oxford, in England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
    }
   },
   {
@@ -124,6 +324,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FLOATINGCAPITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Convertible assets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on the water 8-ing",
+       "at": 27,
+       "gives": "FLOATING",
+       "note": "a boat on the water is floating, and a company doing what 8 across says, selling its shares, is floating too"
+      },
+      {
+       "words": "city",
+       "at": 22,
+       "gives": "CAPITAL",
+       "note": "a capital is a city, such as Paris or Rome"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waterside city owns property that can be turned into money.",
+     "walkthrough": "'8-ing' turns the answer at 8 across into a verb form, giving a second, stock-market sense of 'on the water'.",
+     "definitionFit": "It is the money a business keeps in materials and goods, which can soon be turned into cash."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -143,6 +379,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BUILDINGSOCIETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "2 (if it doesn't 8)",
+      "at": 0,
+      "note": "2 and 8 refer to the answers at 2 down and 8 across"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "producing",
+       "at": 20,
+       "gives": "BUILDING",
+       "note": "to build is to produce, so producing is building"
+      },
+      {
+       "words": "Thatcher's nonentity",
+       "at": 30,
+       "gives": "SOCIETY",
+       "note": "Margaret Thatcher, the British prime minister, said 'there is no such thing as society'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something numbered is creating a nobody from Margaret Thatcher's circle.",
+     "walkthrough": "The nonentity is not a person but the thing Margaret Thatcher, the British prime minister, said did not exist.",
+     "definitionFit": "This British mortgage lender is a 'mutual' friend, owned by its members, unless it sells shares and becomes a bank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nonentity"
+    }
    }
   },
   {
@@ -162,6 +436,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOPUBLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 9,
+       "note": "after means following, so one piece comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the attempt",
+       "at": 15,
+       "gives": "GO",
+       "note": "a go is an attempt, as in 'have a go'"
+      },
+      {
+       "words": "Joe",
+       "at": 5,
+       "gives": "PUBLIC",
+       "note": "Joe Public is a British name for the ordinary person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Let Joe know once the try has been made.",
+     "definitionFit": "Someone who reveals a secret to the world at large tells everybody."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Joe"
+    }
    }
   },
   {
@@ -175,6 +491,41 @@
    "clue": {
     "text": "Sailor American? That's jumping to conclusions",
     "enumeration": "6"
+   },
+   "solution": "SALTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jumping to conclusions",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "SALT",
+       "note": "a salt is an experienced sailor"
+      },
+      {
+       "words": "American",
+       "at": 7,
+       "gives": "US",
+       "note": "US is short for United States, used as an adjective for American"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wrongly assumes that a seaman comes from the United States.",
+     "definitionFit": "The Latin word for a leap is used in logic for skipping a step in an argument."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "American"
+    }
    }
   },
   {
@@ -188,6 +539,40 @@
    "clue": {
     "text": "For such a man I must feel hostility",
     "enumeration": "6"
+   },
+   "solution": "ANIMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hostility",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "feel",
+       "at": 22,
+       "note": "to feel something is to have it within you, so the letters are found inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man I must",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is bound to dislike a man of that kind.",
+     "definitionFit": "It is a feeling of strong ill will towards somebody."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "feel"
+    }
    }
   },
   {
@@ -201,6 +586,42 @@
    "clue": {
     "text": "Radioactive furniture for International negotiations?",
     "enumeration": "8"
+   },
+   "solution": "UNSTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Radioactive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for International negotiations",
+       "at": 22,
+       "gives": "UNS",
+       "note": "the United Nations hosts talks between countries, so what is for them is the UN's"
+      },
+      {
+       "words": "furniture",
+       "at": 12,
+       "gives": "TABLE",
+       "note": "a table is a piece of furniture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Contaminated chairs and desks have been supplied for a diplomatic summit.",
+     "definitionFit": "A radioactive atom has a nucleus that tends to break down and decay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Radioactive"
+    }
    }
   },
   {
@@ -214,6 +635,42 @@
    "clue": {
     "text": "Excavation from 19",
     "enumeration": "4"
+   },
+   "solution": "MOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excavation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 11,
+       "note": "from means made out of, so a new word is built by rearranging the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "19",
+       "at": 16,
+       "gives": "ATOM",
+       "note": "19 refers to the answer at 19 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been dug up that dates from 19.",
+     "definitionFit": "It is a ditch dug round a castle to defend it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "19"
+    }
    }
   },
   {
@@ -227,6 +684,44 @@
    "clue": {
     "text": "It's any girl you want, but not for a speakeasy",
     "enumeration": "10"
+   },
+   "solution": "LARYNGITIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not for a speakeasy",
+      "at": 28,
+      "note": "a speakeasy is split into 'speak easy', so this is something no easy speaker would have"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "you want",
+       "at": 14,
+       "note": "you want suggests 'any way you want', so the letters may go in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's any girl",
+       "at": 0,
+       "note": "taken as written, ready to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man may choose any female companion, except to visit an illegal drinking den.",
+     "walkthrough": "A speakeasy was an illegal bar in Prohibition America; here it means a person who can speak easily.",
+     "definitionFit": "An inflamed voice box makes talking difficult, so it does not suit anyone who wants to speak with ease."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "speakeasy"
+    }
    }
   },
   {
@@ -246,6 +741,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NEARENOUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more or less",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Waste",
+       "at": 0,
+       "note": "to waste is to ruin or lay waste, so the letters are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an hour",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "words": "Gene",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody idles away about sixty minutes in Gene's company.",
+     "definitionFit": "Both phrases mean approximately, or not exactly but acceptably."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Gene"
+    }
    }
   },
   {
@@ -259,6 +794,41 @@
    "clue": {
     "text": "Swell the general supplies",
     "enumeration": "7"
+   },
+   "solution": "ENLARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "supplies",
+       "at": 18,
+       "note": "supplies means provides, so the letters are the material from which a new word is made"
+      }
+     ],
+     "parts": [
+      {
+       "words": "general",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody increases the army commander's provisions.",
+     "definitionFit": "Both verbs mean to make or become bigger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
    }
   },
   {
@@ -272,6 +842,42 @@
    "clue": {
     "text": "The minx must take the pledge",
     "enumeration": "7"
+   },
+   "solution": "BAGGAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "minx",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "take",
+       "at": 14,
+       "gives": "BAG",
+       "note": "to bag something is to take it, as in 'bag a seat'"
+      },
+      {
+       "words": "pledge",
+       "at": 23,
+       "gives": "GAGE",
+       "note": "a gage is an old word for a pledge, something left as security"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flirtatious young woman is required to give up alcohol.",
+     "walkthrough": "To take the pledge is to swear off alcohol, but here 'take' and 'pledge' are separate pieces.",
+     "definitionFit": "It is an old-fashioned insult for a saucy or impudent young woman, not only a word for suitcases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pledge"
+    }
    }
   },
   {
@@ -285,6 +891,47 @@
    "clue": {
     "text": "The devil's an evil fellow",
     "enumeration": "7"
+   },
+   "solution": "ABADDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The devil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an",
+       "at": 12,
+       "gives": "A",
+       "note": "an and a are the same article"
+      },
+      {
+       "words": "evil",
+       "at": 15,
+       "gives": "BAD",
+       "note": "evil means bad"
+      },
+      {
+       "words": "fellow",
+       "at": 20,
+       "gives": "DON",
+       "note": "a don is a fellow of a university college"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Satan is described as a wicked chap.",
+     "definitionFit": "In the Bible's Book of Revelation this is the name of the angel of the bottomless pit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
    }
   },
   {
@@ -298,6 +945,46 @@
    "clue": {
     "text": "Expert, healthy, strong, and successful",
     "enumeration": "10"
+   },
+   "solution": "PROFITABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "successful",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Expert",
+       "at": 0,
+       "gives": "PRO",
+       "note": "a pro, short for professional, is an expert"
+      },
+      {
+       "words": "healthy",
+       "at": 8,
+       "gives": "FIT",
+       "note": "fit means healthy"
+      },
+      {
+       "words": "strong",
+       "at": 17,
+       "gives": "ABLE",
+       "note": "able can mean strong, as in able-bodied"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is skilled, in good shape, powerful and doing well in life.",
+     "definitionFit": "A business that makes money is a successful one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -309,8 +996,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "Bit cat",
+    "text": "Bit a cat",
     "enumeration": "4"
+   },
+   "solution": "ATOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 4
+      },
+      {
+       "words": "cat",
+       "at": 6,
+       "gives": "TOM",
+       "note": "a tom is a male cat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody or something sank its teeth into a pet.",
+     "walkthrough": "'Bit' looks like the past tense of 'bite' but is a noun.",
+     "definitionFit": "It is a tiny particle of matter, and so a very small piece of anything."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bit"
+    }
    }
   },
   {
@@ -324,6 +1045,30 @@
    "clue": {
     "text": "Dressed for football or not?",
     "enumeration": "8"
+   },
+   "solution": "STRIPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dressed for football",
+      "at": 0,
+      "meaning": "a team's strip is its playing kit in Britain, so this is someone wearing one"
+     },
+     {
+      "text": "not",
+      "at": 24,
+      "meaning": "short for 'not dressed', with clothes taken off"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In Britain a football team's kit is its strip, which lets one word mean both clothed and unclothed.",
+     "definitionFit": "A player in team kit has a strip on, while a person with no clothes on has taken everything off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -337,6 +1082,41 @@
    "clue": {
     "text": "Ask quietly for illumination",
     "enumeration": "4"
+   },
+   "solution": "PRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ask",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quietly",
+       "at": 4,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, quietly"
+      },
+      {
+       "words": "illumination",
+       "at": 16,
+       "gives": "RAY",
+       "note": "a ray is a beam of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone softly requests enlightenment.",
+     "definitionFit": "To make a request of God, or to beg earnestly, is to ask."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "illumination"
+    }
    }
   },
   {
@@ -350,6 +1130,49 @@
    "clue": {
     "text": "5 or else her mate",
     "enumeration": "6"
+   },
+   "solution": "OSIRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her mate",
+      "at": 10,
+      "note": "her points back to the name at 5 down, here read as a goddess"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "else",
+       "at": 5,
+       "note": "else means otherwise, so the letters are to be arranged in another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "5",
+       "at": 0,
+       "gives": "ISIS",
+       "note": "5 refers to the answer at 5 down"
+      },
+      {
+       "words": "or",
+       "at": 2,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five people are offered as an alternative to a woman's friend.",
+     "walkthrough": "The answer at 5 down is a river there, but here it is also the Egyptian goddess meant by 'her'.",
+     "definitionFit": "In Egyptian myth this god of the dead was the husband of the goddess Isis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "5"
+    }
    }
   },
   {
@@ -361,8 +1184,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "5' slighter opposite, with ancestress's acknowledgment",
+    "text": "5's lighter opposite, with ancestress's acknowledgment",
     "enumeration": "6"
+   },
+   "solution": "GRANTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "5's lighter opposite",
+      "at": 0,
+      "note": "5 refers to the answer at 5 down, the river at Oxford"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ancestress's",
+       "at": 27,
+       "gives": "GRAN",
+       "note": "a gran, or grandmother, is a female ancestor"
+      },
+      {
+       "words": "acknowledgment",
+       "at": 40,
+       "gives": "TA",
+       "note": "ta is British slang for thank you, an acknowledgment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something paler faces number five, and a grandmother gives her approval.",
+     "walkthrough": "'lighter' is about colour: in English university sport Oxford wears dark blue and its rival Cambridge light blue.",
+     "definitionFit": "This is another name for the Cam, the river at Cambridge, whose sporting colour is a paler blue than Oxford's."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "lighter"
+    }
    }
   },
   {
@@ -376,6 +1236,47 @@
    "clue": {
     "text": "Put out to grass, I find revellers",
     "enumeration": "8"
+   },
+   "solution": "ORGIASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "revellers",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Put out",
+       "at": 0,
+       "note": "put out can mean disturbed or dislocated, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to grass",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "I",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired person comes across some party-goers.",
+     "walkthrough": "'Put out to grass' is a set phrase for retired, but only 'Put out' is the anagram signal.",
+     "definitionFit": "They are people who take part in wild, drunken parties."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grass"
+    }
    }
   }
  ]
