@@ -240,10 +240,9 @@ def hiding_signal(ann, clue, lo, hi, direction):
     reversal word such as "over" or "around" that the corpus does not file as reversal is the loss); refuses 4
     of those 153 (21428 OVAL, which is hidden, and 3 chance runs: IRIS, WHOOP, NOR), where 29430 BILL,
     independent-11801 WAY and indysunday-1303 MERE, all correct, passed. tests/test_hidden_edges.py."""
-    from indicator_keys import indicator_words
     phrases = hiding_phrases()[1 if direction == "reversed" else 0]
     words = list(HIDDEN_WORD_RE.finditer(clue))
-    toks = [(indicator_words(m.group()) or ("",))[0] for m in words]
+    toks = [letters(m.group()) for m in words]  # not indicator_keys': it loads blog_facts, and every OCR unit loads this
     jobs = _job_spans(ann, clue)
     first = next((k for k, m in enumerate(words) if m.end() > lo), len(words))
     last = max((k for k, m in enumerate(words) if m.start() < hi), default=-1)

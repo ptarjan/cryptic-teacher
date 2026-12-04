@@ -70,7 +70,16 @@ for u in rest:
 check("within telegraph the filing 1960s go before the failing 1950s",
       [g for g in order if g.startswith("GaleTelegraph")] == ["GaleTelegraph 1960s", "GaleTelegraph 1950s"], order)
 check("held names the failing group", [h[0] for h in held] == ["GaleTelegraph 1950s"] and held[0][1:3] == (0, 9), held)
-check("papers keep their slots", [u["paper"] for u in out] == [u["paper"] for u in reads])
+turns, ahead = [], {}  # the papers' turns in the old order, less one early turn for each of a paper's scouts
+for u in scouts:
+    ahead[u["paper"]] = ahead.get(u["paper"], 0) + 1
+for u in reads:
+    if F.is_first_read(u):
+        if ahead.get(u["paper"]):
+            ahead[u["paper"]] -= 1
+        else:
+            turns.append(u["paper"])
+check("behind the scouts the papers keep their turns", [u["paper"] for u in rest] == turns)
 check("exempt paper not moved", F.arrange(reads, counts, {"telegraph", "galeindependent"})[0] == reads)
 check("log line names both", "scouting" in F.log_line(out, scouts, held) and "0 of 9 filed, held behind others" in F.log_line(out, scouts, held),
       F.log_line(out, scouts, held))
