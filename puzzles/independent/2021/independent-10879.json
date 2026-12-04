@@ -759,69 +759,68 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 55,
+       "pick": 2,
+       "note": "in the places one set of letters within another, like something kept in a box"
+      }
+     ],
      "parts": [
       {
-       "op": "last",
-       "indicators": [
-        {
-         "text": "latest",
-         "at": 17,
-         "note": "latest means the final letters of in, the, Dow and Jones"
-        }
-       ],
-       "parts": [
-        {
-         "words": "in",
-         "at": 55
-        },
-        {
-         "words": "the",
-         "at": 58
-        },
-        {
-         "words": "Dow",
-         "at": 31
-        },
-        {
-         "words": "Jones",
-         "at": 35
-        }
-       ]
+       "words": "City",
+       "at": 62,
+       "gives": "NY",
+       "note": "NY is New York, the city that is home to Wall Street"
       },
       {
-       "words": "branch office",
-       "at": 41,
-       "gives": "BO",
-       "note": "BO is an abbreviation for branch office"
-      },
-      {
-       "op": "last",
-       "indicators": [
-        {
-         "text": "in the",
-         "at": 24,
-         "note": "in the City read as the last letter in the word City"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "words": "City",
-         "at": 62
+         "op": "last",
+         "indicators": [
+          {
+           "text": "latest in",
+           "at": 17,
+           "note": "the latest is the one that comes at the end, so only final letters are used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "the",
+           "at": 27
+          },
+          {
+           "words": "Dow",
+           "at": 31
+          },
+          {
+           "words": "Jones",
+           "at": 35
+          }
+         ]
+        },
+        {
+         "words": "branch office",
+         "at": 41,
+         "gives": "BO",
+         "note": "BO is the abbreviation for branch office"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A financial courier brings the Dow Jones news to a branch in the City of London.",
-     "walkthrough": "The City is London's financial district, fitting the Dow Jones surface.",
-     "definitionFit": "A newsboy is a boy who delivers or sells newspapers."
+     "surface": "A man may bring up-to-date market reports to a financial firm's local premises.",
+     "walkthrough": "'latest in' splits away from 'deliver': it picks the final letters E, W and S, and the second 'in the' encloses them.",
+     "definitionFit": "He brings papers to people's doors or sells them in the street."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "latest"
+     "misdirectedWord": "City"
     }
    }
   },
