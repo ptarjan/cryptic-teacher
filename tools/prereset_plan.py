@@ -2506,8 +2506,10 @@ def reannotate_self_test():
                 print(f"FAIL head_of_queue tier = {got}, pinned {pinned} (the listed redo tails are pinned)",
                       file=sys.stderr)
                 bad += 1
-            if pinned[:1] != ["times-99"]:
-                print(f"FAIL partly hinted not first: {pinned}", file=sys.stderr)
+            # owner 12-04: the redo tails lead the tails, the partly hinted
+            # (merely missing) times-99 follows them
+            if set(pinned[:2]) != {"times-100", "quiptic-5"} or pinned[2:3] != ["times-99"]:
+                print(f"FAIL redo tails not first: {pinned}", file=sys.stderr)
                 bad += 1
             # a lockout's pin still resumes first
             if head_of_queue(shuffled, ["times-100"], rows)[1][:1] != ["times-100"]:
@@ -2532,16 +2534,20 @@ def interleave_self_test():
         shape_queue.PATH = Path(tmp) / "shape_reannotate.json"
         shape_queue.PATH.write_text(json.dumps([{"id": f"s-{i}#1a", "reason": "x"} for i in range(3)]))
         try:
-            got = interleave_shape(ordered, 1, rows)
+            got = interleave_shape(ordered, 1, rows, every=4)
             want = (["h-1", "n-0", "n-1", "n-2", "s-0", "n-3", "n-4", "n-5", "s-1",
                      "n-6", "n-7", "n-8", "s-2", "n-9", "n-10", "n-11"])
             if got != want:
                 print(f"FAIL interleave_shape = {got}", file=sys.stderr)
                 bad += 1
-            if SHAPE_EVERY != 4 or sorted(interleave_shape(ordered, 0, rows)) != sorted(ordered):
-                print("FAIL interleave_shape lost or added ids", file=sys.stderr)
+            # owner 12-04: the redo list goes before the missing hints (every=1)
+            first = interleave_shape(ordered, 1, rows)
+            if SHAPE_EVERY != 1 or first[:4] != ["h-1", "s-0", "s-1", "s-2"] \
+                    or sorted(interleave_shape(ordered, 0, rows)) != sorted(ordered):
+                print(f"FAIL interleave_shape lost or added ids, or redo not first: {first}",
+                      file=sys.stderr)
                 bad += 1
-            few = interleave_shape(["n-0", "s-0", "s-1"], 0, rows)
+            few = interleave_shape(["n-0", "s-0", "s-1"], 0, rows, every=4)
             if few != ["n-0", "s-0", "s-1"]:
                 print(f"FAIL interleave_shape with a short rest = {few}", file=sys.stderr)
                 bad += 1
@@ -3582,12 +3588,19 @@ def tails_first(queue, pinned, rows):
     flagged-clue redo count included) in queue order, ahead of the partly
     hinted and the nearly-done/small-series stages. A bag forms only when its leader is a tail, so tails at the
     head are bagged and run together instead of each paying a session's fixed
-    cost; resumes, lockout cut-offs and hand requests stay ahead in `pinned`."""
+    cost; resumes, lockout cut-offs and hand requests stay ahead in `pinned`.
+    Owner 12-04 ("Can you prioritize them?"): the hinted puzzles on the shape
+    redo list come first among the tails, queue order within each group."""
     import clue_bag
+    import shape_queue
+    relist = shape_queue.puzzle_ids()
     by_id = {r["id"]: r for r in rows}
     taken = set(pinned)
-    return pinned + [pid for pid in queue
-                     if pid not in taken and clue_bag.row_is_tail(by_id.get(pid))]
+    tails = [pid for pid in queue
+             if pid not in taken and clue_bag.row_is_tail(by_id.get(pid))]
+    redo = [pid for pid in tails if pid in relist and by_id[pid].get("annotated")]
+    rset = set(redo)
+    return pinned + redo + [pid for pid in tails if pid not in rset]
 
 
 def cold_row(row, kept=False):
@@ -3680,9 +3693,11 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
 
 
 # One queue slot in SHAPE_EVERY after the pinned head goes to the shape
-# re-annotation tier (owner: reannotate until clean, but keep the hinting slope
-# of new puzzles steepest), so the tier drains instead of waiting behind all.
-SHAPE_EVERY = 4
+# re-annotation tier. Was 4 (an older owner comment wanted the hinting slope of
+# new puzzles kept steepest); owner 12-04 ("How long until they are all redone?
+# Can you prioritize them?") asked for the redo list first, so 1: every slot
+# after the head is a redo puzzle until the tier runs out.
+SHAPE_EVERY = 1
 
 
 def interleave_shape(ordered, head, rows, every=SHAPE_EVERY):
