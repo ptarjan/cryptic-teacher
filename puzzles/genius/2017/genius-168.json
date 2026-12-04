@@ -532,48 +532,53 @@
      }
     ],
     "wordplay": {
-     "op": "container",
-     "indicators": [
-      {
-       "text": "in",
-       "note": "'in' places the abbreviation for 'that's' inside the pair of letters for the two ways"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
        "op": "deletion",
        "parts": [
         {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "a gallery",
-           "gives": "TATE",
-           "note": "the Tate is the London art gallery; the T at its start is one the preamble says is wrongly included"
-          },
-          {
-           "words": "two ways",
-           "gives": "LR",
-           "note": "left and right, two directions"
-          }
-         ]
+         "words": "gallery",
+         "at": 24,
+         "gives": "TATE",
+         "note": "the Tate is a London art gallery; one T is wrongly included, as the preamble says"
         },
         {
          "gives": "T"
         }
-       ]
+       ],
+       "device": true
       },
       {
-       "words": "that's",
-       "gives": "IE",
-       "note": "i.e., id est, means 'that is'"
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 41,
+         "note": "something in another thing sits inside it, so one piece is enclosed by the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "two ways",
+         "at": 44,
+         "gives": "LR",
+         "note": "left and right are two ways to turn, shortened to their initials"
+        },
+        {
+         "words": "that's",
+         "at": 34,
+         "gives": "IE",
+         "note": "i.e., short for the Latin id est, means 'that is'"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "An artist's studio is described as being a gallery as well, in two senses.",
-     "walkthrough": "One of the seven clues where a T is wrongly included or missing: the Tate gives its letters, but the first T must be dropped. The Tate is a well-known London art gallery.",
-     "definitionFit": "An atelier is a workshop or studio, especially one where a painter or designer works."
+     "surface": "A painter's studio doubles as a gallery, in two different senses.",
+     "walkthrough": "The Tate, a London art gallery, brings one T too many, which the preamble has you drop. 'in' then puts IE between L and R.",
+     "definitionFit": "It is the French-derived word for a studio where a painter or sculptor works."
     },
     "features": {
      "answerInScene": true,
@@ -1042,6 +1047,7 @@
      "indicators": [
       {
        "text": "subject to revision",
+       "at": 52,
        "note": "something subject to revision gets rewritten, so the letters are rearranged"
       }
      ],
@@ -1050,25 +1056,33 @@
        "op": "deletion",
        "parts": [
         {
-         "words": "atlas are",
-         "note": "taken as written; one T is wrongly included, as the preamble says"
+         "words": "atlas",
+         "at": 42,
+         "gives": "ATLAS",
+         "note": "taken as written, but its T is wrongly included, as the preamble says"
         },
         {
          "gives": "T"
         }
-       ]
+       ],
+       "device": true
+      },
+      {
+       "words": "are",
+       "at": 48,
+       "note": "taken as written"
       }
      ]
     },
     "explanation": {
-     "surface": "A mapmaker wonders how to classify a lake whose atlas entry keeps being revised.",
-     "walkthrough": "One of the seven clues where a T is wrongly included: drop it from the fodder. The Aral Sea is a lake despite its name, and has shrunk so much that atlases keep redrawing it.",
-     "definitionFit": "The Aral Sea in Central Asia is a large salt lake called a sea, so which category it belongs to is a fair question."
+     "surface": "A mapmaker wonders how to classify lakes whose atlas entries keep being revised.",
+     "walkthrough": "The preamble has you drop the T of 'atlas' before 'subject to revision' rearranges the rest. The clue asks for a category because this body of water is called one thing and is really another.",
+     "definitionFit": "Despite its name, this Central Asian body of salt water is landlocked, so geographers file it under lakes."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": true,
-     "misdirectedWord": "atlas"
+     "misdirectedWord": "subject"
     }
    }
   },
@@ -1547,58 +1561,38 @@
      "op": "deletion",
      "parts": [
       {
-       "op": "charade",
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "seen in",
+         "at": 18,
+         "note": "letters seen in a phrase are visible within it, running on from one word to the next"
+        }
+       ],
        "parts": [
         {
-         "op": "last",
-         "unchecked": true,
-         "gives": "INT",
-         "indicators": [
-          {
-           "text": "seen in",
-           "note": "'seen in' says the letters are visible inside the words that follow, the end of one and the start of the next"
-          }
-         ],
-         "parts": [
-          {
-           "unchecked": true,
-           "words": "Saint",
-           "gives": "INT",
-           "select": "last",
-           "note": "the last three letters"
-          }
-         ]
-        },
-        {
-         "op": "first",
-         "unchecked": true,
-         "gives": "TRI",
-         "parts": [
-          {
-           "unchecked": true,
-           "words": "Trinian's",
-           "gives": "TRI",
-           "select": "first",
-           "note": "the first three letters"
-          }
-         ]
+         "words": "Saint Trinian's",
+         "at": 26,
+         "gives": "INTTRI",
+         "note": "the run across the join has two Ts wrongly included, as the preamble says"
         }
        ]
       },
       {
        "gives": "TT"
       }
-     ]
+     ],
+     "device": true
     },
     "explanation": {
-     "surface": "A cross is spotted at the anarchic girls' school of St Trinian's.",
-     "walkthrough": "One of the seven clues where a T is wrongly included: two Ts must come out of the hidden run. St Trinian's is the fictional unruly girls' school of cartoons and films.",
-     "definitionFit": "INRI, the initials of the Latin for 'Jesus of Nazareth, King of the Jews', is the inscription placed on the cross."
+     "surface": "Someone crosses themselves at an anarchic girls' school.",
+     "walkthrough": "'seen in' points to INTTRI, running across the two words; the preamble has you drop both Ts. St Trinian's is the unruly girls' school of British cartoons and films.",
+     "definitionFit": "These Latin initials, for 'Jesus of Nazareth, King of the Jews', were on the notice fixed above Christ at the crucifixion."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Saint"
+     "misdirectedWord": "Sign"
     }
    }
   },
@@ -1631,42 +1625,38 @@
         {
          "text": "leading pairs of",
          "at": 10,
-         "note": "each of the four following words gives up its opening couple of letters, not just its initial"
+         "note": "each word that follows gives up its opening two letters, not just its initial"
         }
        ],
        "parts": [
         {
          "words": "criminals",
-         "at": 27,
-         "note": "its first two letters are CR"
+         "at": 27
         },
         {
          "words": "robbing",
-         "at": 37,
-         "note": "its first two letters are RO"
+         "at": 37
         },
         {
          "words": "Atlantic",
-         "at": 45,
-         "note": "its first two letters are AT"
+         "at": 45
         },
         {
          "words": "escorts",
-         "at": 54,
-         "note": "its first two letters are ES"
+         "at": 54
         }
        ]
       },
       {
-       "gives": "CRAE",
-       "note": "per the preamble, this clue's wordplay wrongly includes the letters of one of the four themed anagram words (ACER, ACRE, CARE, RACE), and they must be struck out without any indicator"
+       "gives": "CRAE"
       }
-     ]
+     ],
+     "device": true
     },
     "explanation": {
      "surface": "Gangsters preying on transatlantic convoys carry off their loot.",
-     "walkthrough": "The opening pairs give CRROATES. This is one of the themed clues whose wordplay wrongly includes the letters of ACRE (the initials of the four words even spell CRAE); taking out C, R, A and E leaves the answer.",
-     "definitionFit": "To rot something is to spoil or decay it, so the verb in the third person matches 'Spoils'."
+     "walkthrough": "'leading pairs of' gives CRROATES. The preamble says some clues wrongly include extra letters: here C, R, A and E come out, leaving the rest in order. 'Spoils' looks like loot but is a verb.",
+     "definitionFit": "Food that spoils goes bad and decays, so both are verbs for decomposing."
     },
     "features": {
      "answerInScene": false,
@@ -1912,7 +1902,8 @@
      "indicators": [
       {
        "text": "puzzle",
-       "note": "to puzzle is to confuse, so the letters are muddled"
+       "at": 19,
+       "note": "to puzzle is to confuse, so the letters are muddled into a new order"
       }
      ],
      "parts": [
@@ -1921,19 +1912,22 @@
        "parts": [
         {
          "words": "clued hotter",
-         "note": "taken as written; two Ts are wrongly included, as the preamble says"
+         "at": 27,
+         "gives": "CLUEDHOTTER",
+         "note": "taken as written, but two Ts are wrongly included, as the preamble says"
         },
         {
          "gives": "TT"
         }
-       ]
+       ],
+       "device": true
       }
      ]
     },
     "explanation": {
-     "surface": "Solvers loudly applaud a crossword that has been clued more fiercely.",
-     "walkthrough": "One of the seven clues where a T is wrongly included: drop both Ts from the fodder before rearranging.",
-     "definitionFit": "A loud cheer is a noisy shout of approval, which is how strong acclaim sounds."
+     "surface": "Solvers warmly applaud a crossword whose clues are spicier than usual.",
+     "walkthrough": "The preamble has you drop both Ts of 'hotter' before 'puzzle' muddles what is left. 'puzzle' looks like the crossword itself but works as a verb.",
+     "definitionFit": "A crowd shouting its approval at high volume is giving vigorous praise."
     },
     "features": {
      "answerInScene": true,

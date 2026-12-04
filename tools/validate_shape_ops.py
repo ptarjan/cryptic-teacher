@@ -447,25 +447,70 @@ def preamble_device_ops(preamble):
     return {op for op, rx in PREAMBLE_DEVICE_OPS.items() if rx.search(text)}
 
 
-# A preamble that has the wordplay gain or lose one letter, no clue word saying where (Genius 194: "a single
-# letter ... must be added to the wordplay", "removed from their wordplay"; Genius 279: "wordplay omits a letter").
+# A preamble that has the wordplay gain or lose letters, no clue word saying where (Genius 194: "a single
+# letter ... must be added to the wordplay", "removed from their wordplay"; Genius 279: "wordplay omits a
+# letter"; Genius 168: "letters ... either missing from or wrongly include[d] in their wordplay").
+_WORDPLAY_OF = r"\s+(?:the\s+|their\s+|its\s+|each\s+|every\s+)?(?:clues?[’']?s?\s+)?wordplays?\b"
 _LETTER_STEP = re.compile(
     r"\b(?:added\s+to|removed\s+from|omitted\s+from|taken\s+(?:from|out\s+of)|missing\s+from|left\s+out\s+of)"
-    r"\s+(?:the\s+|their\s+|its\s+|each\s+|every\s+)?(?:clues?[’']?s?\s+)?wordplays?\b"
-    r"|\bwordplays?\s+(?:omits?|lacks?|misses|is\s+missing)\s+(?:a|an|one|the)\s+(?:single\s+)?letter\b", re.I)
+    + _WORDPLAY_OF
+    + r"|\bwrongly\s+(?:includ\w*|added|present)\s+(?:in|to)" + _WORDPLAY_OF
+    + r"|\bwordplays?\s+(?:omits?|lacks?|misses|is\s+missing)\s+(?:a|an|one|the)\s+(?:single\s+)?letter\b", re.I)
+
+# What a letter-step preamble says the letters are, when it says (Genius 168: "the letters of one of the original
+# nine", "the difference between the original groups of four and five"): then the letters one clue may add or
+# drop are those and no others (letter_step_allowed), more than one at a time.
+_STEP_ENTRY = re.compile(r"\bthe\s+letters\s+of\s+one\s+of\b", re.I)
+_STEP_DIFFERENCE = re.compile(r"\bthe\s+difference\s+between\b", re.I)
 
 
 def preamble_letter_step(preamble):
-    """Whether the preamble has the wordplay add, drop or omit a letter (_LETTER_STEP)."""
+    """Whether the preamble has the wordplay add, drop or omit letters (_LETTER_STEP)."""
     return bool(_LETTER_STEP.search(" ".join(str(preamble or "").split())))
 
 
-def letter_step_ops(tree):
-    """ids of the unindicated ops that are only a preamble's letter step: a deletion that takes one bare
-    letter (no clue words) off its first part, or a container holding one bare letter (no clue words) and one
-    other part. The bare letter is the preamble's, so the op has no clue word to name."""
+def letter_step_allowed(preamble, solutions=None):
+    """None where the preamble names no source for the letters (one bare letter, whichever, as before); else a
+    predicate on the bare letters a clue's step adds or drops. A preamble that says "the letters of one of"
+    the puzzle's entries allows the letters of one solution, all of them (an anagram of it); one that says "the
+    difference between" groups allows copies of the one letter by which a solution exceeds another of the same
+    letters. `solutions` are the puzzle's entries' answers; with none, nothing is allowed."""
+    text = " ".join(str(preamble or "").split())
+    entry, diff = bool(_STEP_ENTRY.search(text)), bool(_STEP_DIFFERENCE.search(text))
+    if not (preamble_letter_step(text) and (entry or diff)):
+        return None
+    keys = {tuple(sorted(wordplay.letters(s))) for s in solutions or [] if s}
+    keys.discard(())
+    extra = set()
+    if diff:
+        for k in keys:
+            for j in set(k):
+                short = list(k)
+                short.remove(j)
+                if tuple(short) in keys:
+                    extra.add(j)
+
+    def allowed(letters):
+        got = tuple(sorted(letters))
+        return bool(got) and ((entry and got in keys) or (diff and len(set(got)) == 1 and got[0] in extra))
+    return allowed
+
+
+def puzzle_solutions(puzzle):
+    """The answers of a puzzle's entries (the letters a letter-step preamble speaks of)."""
+    return [e.get("solution") for e in (puzzle or {}).get("entries") or [] if isinstance(e, dict) and e.get("solution")]
+
+
+def letter_step_ops(tree, allowed=None):
+    """ids of the unindicated ops that are only a preamble's letter step: a deletion that takes bare
+    letters (no clue words) off its first part, or a container holding bare letters (no clue words) and one
+    other part. The bare letters are the preamble's, so the op has no clue word to name. One letter, or
+    what `allowed` (letter_step_allowed) accepts when the preamble says which letters."""
+    def ok(letters):
+        return allowed(letters) if allowed else len(letters) == 1
+
     def bare(p):
-        return isinstance(p, dict) and "op" not in p and not p.get("words") and len(wordplay.letters(p.get("gives") or "")) == 1
+        return isinstance(p, dict) and "op" not in p and not p.get("words") and ok(wordplay.letters(p.get("gives") or ""))
     out = set()
     for n in _walk(tree):
         parts = n.get("parts") or []
@@ -478,7 +523,7 @@ def letter_step_ops(tree):
     return out
 
 
-def stamp_device_ops(ann, preamble):
+def stamp_device_ops(ann, preamble, solutions=None):
     """`ann` with `"device": true` set on each checked, indicator-less op the puzzle's preamble signs
     (preamble_device_ops, and letter_step_ops where the preamble has a letter step), so the rules that want
     an indicator per op count it as indicated. The
@@ -492,7 +537,7 @@ def stamp_device_ops(ann, preamble):
         return ann
     new = copy.deepcopy(tree)
     hit = False
-    stepped = letter_step_ops(new) if step else set()
+    stepped = letter_step_ops(new, letter_step_allowed(preamble, solutions)) if step else set()
     for n in _walk(new):
         if (n.get("op") in ops or id(n) in stepped) and not n.get("unchecked") and not n.get("indicators") \
                 and not n.get("device"):
@@ -502,7 +547,7 @@ def stamp_device_ops(ann, preamble):
     return {**ann, "wordplay": puzzle_schema.order(new, "#/$defs/wordplayNode")} if hit else ann
 
 
-def check_device_ops(ann, preamble):
+def check_device_ops(ann, preamble, solutions=None):
     """Names of the ops marked `"device": true` that the puzzle's preamble does not sign (an error:
     the marker is a claim about the preamble, never a blanket exemption). A deletion or container that is
     just the preamble's letter step (letter_step_ops) is signed when the preamble has one."""
@@ -510,7 +555,7 @@ def check_device_ops(ann, preamble):
     tree = ann.get("wordplay") if isinstance(ann, dict) else None
     if not isinstance(tree, dict):
         return []
-    step = letter_step_ops(tree) if preamble_letter_step(preamble) else set()
+    step = letter_step_ops(tree, letter_step_allowed(preamble, solutions)) if preamble_letter_step(preamble) else set()
     return sorted({n.get("op") for n in _walk(tree) if n.get("op") and n.get("device") and n.get("op") not in ops
                    and id(n) not in step})
 

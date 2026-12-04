@@ -389,8 +389,11 @@ tree.
 - `"device": true` on an indicator-less op: stamped by code (never the annotator) where the preamble signs
   the op (`validate_shape_ops.PREAMBLE_DEVICE_OPS`: "mixture of the letters", "hidden in each clue", "each
   clue contains a hidden anagram"), or, when the preamble has the wordplay add, drop or omit a letter
-  ("added to the wordplay", "wordplay omits a letter"), on a deletion taking one bare letter or a container
-  holding one bare letter (`letter_step_ops`). `check_device_ops` refuses it anywhere else.
+  ("added to the wordplay", "wordplay omits a letter", "wrongly included in their wordplay"), on a deletion
+  taking one bare letter or a container holding one bare letter (`letter_step_ops`). A preamble that names the
+  letters ("the letters of one of the original nine", "the difference between the groups", Genius 168) allows
+  those only (`letter_step_allowed`: all the letters of one solution, or copies of the one letter by which a
+  solution exceeds another), more than one at a time. `check_device_ops` refuses it anywhere else.
 - `"device": true` (on a wordplay leaf with no clue words) says its letters come
   from a puzzle-level device that `preamble` or `themeClue` declares, not from a
   clue word: a Genius edge letter, the shared letters of an Azed collision, a

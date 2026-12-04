@@ -18,7 +18,7 @@ def problems(tree):
 tree = {"op": "anagram", "parts": [{"words": "mixture", "at": 0}]}
 if problems(tree) != []:
     fails.append(f"the plain op is refused: {problems(tree)}")
-stamped = {"op": "anagram", "device": True, "parts": tree["parts"]}   # the schema's key order
+stamped = {"op": "anagram", "parts": tree["parts"], "device": True}   # the schema's key order
 if problems(stamped):
     fails.append(f"a checked op carrying device is refused: {problems(stamped)}")
 if not problems({**tree, "device": False}):

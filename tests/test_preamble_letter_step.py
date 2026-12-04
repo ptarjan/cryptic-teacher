@@ -9,7 +9,7 @@ import definitions
 import hidden_messages
 import validate_shape_warn
 from validate_shape_ops import (check_device_ops, letter_step_ops, preamble_device_ops, preamble_letter_step,
-                                stamp_device_ops)
+                                letter_step_allowed, stamp_device_ops)
 
 fails = []
 
@@ -53,6 +53,44 @@ IND = {**CON, "indicators": [{"text": "in", "at": 4}]}
 same("an indicated container is left alone", letter_step_ops(IND), set())
 BOTH = {"op": "container", "parts": [{"gives": "A"}, {"gives": "B"}]}
 same("a container of two bare letters is no letter step", letter_step_ops(BOTH), set())
+
+# Genius 168: letters "either missing from or wrongly include[d] in their wordplay", the letters of one of the
+# original nine entries, or the difference between the groups of four and five (T: CARE, CARET).
+G168 = ("Nine solutions (one group of four and another of five) are directly related, except in respect of time. "
+        "In a further nine solutions the letters of one of the original nine are either missing from or wrongly "
+        "included in their wordplay. With the remaining seven solutions, at nine points the difference between "
+        "the original groups of four and five, respectively, is also either missing from or wrongly include in "
+        "their wordplay.")
+SOL168 = ["ACER", "ACRE", "CARE", "RACE", "CARET", "CRATE", "TRACE", "REACT", "CATER", "ROTS", "INRI"]
+same("168 reads as a letter step", preamble_letter_step(G168), True)
+same("a plain preamble names no source for the letters", letter_step_allowed(PLAIN, SOL168), None)
+same("194 names no source for its one letter", letter_step_allowed(G194, SOL168), None)
+ok168 = letter_step_allowed(G168, SOL168)
+same("168: the letters of one entry, in any order", ok168("CRAE"), True)
+same("168: the difference letter, once or twice", (ok168("T"), ok168("TT")), (True, True))
+same("168: part of an entry's letters is not the entry's letters", ok168("CRA"), False)
+same("168: a letter that is no difference", (ok168("X"), ok168("XX"), ok168("TX")), (False, False, False))
+same("168: nothing without the puzzle's solutions", letter_step_allowed(G168, [])("T"), False)
+
+
+def step168(letters, name="deletion"):
+    leaf = {"words": "w", "at": 0, "gives": "ACRESTTT"}
+    tree = {"op": "deletion", "parts": [leaf, {"gives": letters}]}
+    return stamp_device_ops({"wordplay": tree}, G168, SOL168)["wordplay"], tree
+
+
+for letters in ("T", "TT", "CRAE"):
+    got, _ = step168(letters)
+    same(f"168: removing {letters} is signed", got.get("device"), True)
+    same(f"168: removing {letters} passes check_device_ops", check_device_ops({"wordplay": got}, G168, SOL168), [])
+for letters in ("X", "CRA", "TX"):
+    got, tree = step168(letters)
+    same(f"168: removing {letters} is not licensed", got.get("device"), None)
+    same(f"168: a device on removing {letters} is refused", check_device_ops({"wordplay": {**tree, "device": True}}, G168, SOL168),
+         ["deletion"])
+got, tree = step168("TT")
+same("a plain preamble signs no multi-letter removal", stamp_device_ops({"wordplay": tree}, PLAIN, SOL168)["wordplay"].get("device"), None)
+same("194's one-letter step does not stretch to two", stamp_device_ops({"wordplay": tree}, G194, SOL168)["wordplay"].get("device"), None)
 
 # A hidden anagram the preamble announces.
 ARAU = "Each clue contains both a definition and a hidden anagram of the solution; they may overlap."
