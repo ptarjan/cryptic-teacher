@@ -246,7 +246,7 @@ class YieldTee:
 
     def __init__(self, inner):
         self.inner, self.buf = inner, ""
-        self.puzzles = self.filed = self.seen = self.whole = 0
+        self.puzzles = self.filed = self.seen = self.whole = self.new = 0
 
     def __getattr__(self, name):
         return getattr(self.inner, name)
@@ -278,6 +278,7 @@ class YieldTee:
                 self.filed += 1
                 if "unfiled" not in rest:
                     self.whole += 1
+                self.new += rest.count(" (new)")  # puzzles answered whole for the first time
 
     def tally_verdict(self, line):
         """A page verdict printed as one JSON row (the Gale side readers: Jumbo, TLS, Mephisto). Uncounted, the
@@ -293,6 +294,7 @@ class YieldTee:
         if row.get("wrote"):
             self.filed += 1
             self.whole += bool(row.get("whole"))
+            self.new += bool(row.get("whole"))
 
     def save(self):
         if not self.seen:
@@ -301,7 +303,7 @@ class YieldTee:
             d = yield_dir()
             d.mkdir(parents=True, exist_ok=True)
             tmp = d / f"{os.getpid()}.part"
-            tmp.write_text(json.dumps({"puzzles": self.puzzles, "filed": self.filed, "whole": self.whole}))
+            tmp.write_text(json.dumps({"puzzles": self.puzzles, "filed": self.filed, "whole": self.whole, "new": self.new}))
             tmp.replace(d / f"{os.getpid()}.json")
         except OSError:
             pass
@@ -2364,7 +2366,9 @@ class BandYield:
         self.noted(unit, got.get("puzzles", 0), got.get("filed", 0), got.get("whole"))
         wrote = max(got.get("filed", 0) or 0, got.get("whole") or 0)
         if secs is not None:
-            CLASS_YIELD.note(unit, wrote, secs)
+            # New whole puzzles alone: 12-04, updates to held files and files still missing answers counted as much as a
+            # new puzzle, so rereads that only mend text (40 of 98 writes an hour were new) kept half the slots.
+            CLASS_YIELD.note(unit, got.get("new", 0) or 0, secs)
         return wrote
 
     def dropped(self, pid):

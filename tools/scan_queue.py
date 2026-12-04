@@ -412,6 +412,7 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict):
     # mended as it is filed, so a re-read never costs a second pass.
     import repair_fetched
     puzzle, _ = repair_fetched.mechanical(puzzle, generator)
+    existed, had = Path(path).exists(), answered_whole(path)
     try:
         write_puzzle_file(path, puzzle, generator=generator)
     except puzzle_integrity.RefusedWrite as e:
@@ -420,8 +421,21 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict):
         verdict["writeFailed"] = failure((puzzle.get("id"),), e)
     else:
         verdict["wrote"] = True
+        # A new file counts even when its answers come later (12-04: half the never-read pages filed blank), so a
+        # fix reread that only mends held text does not count; the queue's slots go by these (YieldTee).
+        if not existed or (not had and answered_whole(path)):
+            verdict["newWhole"] = True
         return True
     return False
+
+
+def answered_whole(path):
+    """Whether the puzzle file at `path` is there with every light answered."""
+    try:
+        entries = json.loads(Path(path).read_text()).get("entries")
+    except (OSError, ValueError):
+        return False
+    return bool(entries) and all(e.get("solution") for e in entries)
 
 
 def parallel(items, fn, workers=1, deadline=None, init=None, initargs=(), failed=None):

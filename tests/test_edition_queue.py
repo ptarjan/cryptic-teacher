@@ -4413,6 +4413,8 @@ _tee.write("s)\n")
 check("yield tee: nothing filed and a scan of none tally nothing", (0, 0, 2), (_tee.puzzles, _tee.filed, _tee.seen))
 _tee.write("12:00:02 read A/1990-01-03: 1 wrote x-1990-01-03; 2 refused\n")
 check("yield tee: a wrote verdict is a filing", (1, 1), (_tee.puzzles, _tee.filed))
+check("yield tee: an update is no new puzzle; one answered whole for the first time is", (0, 1),
+      (_tee.new, (lambda t: (t.write("12:00:00 read A/1990-01-04: 5 wrote x-5 (new) (vlm 3)\n"), t.new)[1])(eq.YieldTee(io.StringIO()))))
 _tee.save()
 _pid = os.getpid()
 _by2 = eq.BandYield(run=1, hours=1, clock=lambda: 0.0)
