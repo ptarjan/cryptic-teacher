@@ -440,6 +440,15 @@ def tree_view(puzzle):
             # `_sourceDefinition`: the source clue also holds a full definition of this entry's answer, which no
             # field files (linkVocab reads its words as link words), so that rule has no link slot to judge.
             shape_ann = {**shape_ann, "definitions": [], "_sourceDefinition": True}   # see wann below: that stray word is wordplay here
+        elif held.get("wordplaySource") and puzzle.get("wordplaySwap"):
+            # A wordplay-swap puzzle: the wordplay's offsets are in the source's clue, so its own definition
+            # (an offset in this clue) is no span to test them against; the source's definition is.
+            try:
+                swapped = annotation.swapped_definitions(held, puzzle)
+            except wordplay.WordplayError:
+                swapped = None
+            if swapped is not None:
+                shape_ann = {**shape_ann, "definitions": swapped, "_sourceDefinition": True}
         if running_text_device(puzzle):
             shape_ann = {**shape_ann, "_runningText": True}   # the preamble's filler prose is no link word
         for op in check_device_ops(ann, puzzle.get("preamble"), puzzle_solutions(puzzle)):

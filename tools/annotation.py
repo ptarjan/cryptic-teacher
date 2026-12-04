@@ -119,6 +119,16 @@ def wordplay_clue(entry, puzzle):
     return (src.get("clue") or {}).get("text") or "", keep
 
 
+def swapped_definitions(entry, puzzle):
+    """For an entry whose wordplay is another clue's (`wordplaySource`) in a puzzle with `wordplaySwap`: the
+    source's own definitions as {"text", "at"}, the only definitions that can overlap the wordplay's offsets
+    (they are offsets in the source's clue, while the entry's own definition is in its own clue). None for any
+    other entry, so every other puzzle keeps the entry's own definitions."""
+    if not (entry or {}).get("wordplaySource") or not (puzzle or {}).get("wordplaySwap"):
+        return None
+    return [{"text": t, "at": a} for a, t in wordplay_clue(entry, puzzle)[1]]
+
+
 def whole_anagram(ann, entry=None):
     """The fodder of the anagram whose gives is the whole wordplay word
     (wordplay_letters), or None."""

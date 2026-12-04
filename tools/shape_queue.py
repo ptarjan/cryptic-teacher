@@ -479,7 +479,35 @@ def _misplaced(entry, pid):
     import puzzle_paths
     from definitions import misplaced_definitions
     path = puzzle_paths.find_listed(pid)
-    return bool(path) and misplaced_definitions(json.loads(open(path, encoding="utf-8").read()))
+    if bool(path) and misplaced_definitions(json.loads(open(path, encoding="utf-8").read())):
+        return True
+    swapped = _swapped(entry, pid)      # a wordplaySwap puzzle's entry: a list (maybe empty), else False
+    return False if swapped is None else swapped
+
+
+def _swapped(entry, pid):
+    """For a wordplaySource entry of a wordplaySwap puzzle (genius-91): the source clue's own definitions,
+    the only ones the wordplay's offsets (in the source's clue) can be tested against; else None."""
+    if not entry.get("wordplaySource") or not pid:
+        return None
+    import json
+    import annotation
+    import puzzle_paths
+    path = puzzle_paths.find_listed(pid)
+    if not path:
+        return None
+    try:
+        return annotation.swapped_definitions(entry, json.loads(open(path, encoding="utf-8").read()))
+    except Exception:
+        return None
+
+
+def _defs_for(misplaced, ann):
+    """The definitions a shape rule tests: none for a misplaced-definition entry (True), the source clue's for a
+    swapped one (a list), else the annotation's own."""
+    if isinstance(misplaced, list):
+        return misplaced
+    return [] if misplaced else ann.get("definitions") or []
 
 
 _running_cache = {}
@@ -514,7 +542,8 @@ def _judged(entry, ann, misplaced, running_text):
     import annotation
     return {**ann, "_answer": _answer(entry),
             **({"_insertedAlteration": True} if annotation.inserted_alteration(entry) else {}),
-            **({"definitions": [], "_sourceDefinition": True} if misplaced else {}),
+            **({"definitions": _defs_for(misplaced, ann), "_sourceDefinition": True} if misplaced is not False
+               and misplaced is not None else {}),
             **({"_runningText": True} if running_text else {})}
 
 
@@ -536,7 +565,7 @@ def _route_findings(entry, ann, misplaced=False, running_text=False):
     wp = ann["wordplay"]
     row = {"id": "", "series": "", "clue": (entry.get("clue") or {}).get("text", ""),
            "sol": entry.get("solution", ""), "sk": cs.analyse(wp)[0], "line": cs.compact(wp),
-           "wp": wp, "defs": [] if misplaced else ann.get("definitions") or [], "andLit": bool(ann.get("andLit"))}
+           "wp": wp, "defs": _defs_for(misplaced, ann), "andLit": bool(ann.get("andLit"))}
     found = [f"{k}: {v}" if isinstance(v, str) else k
              for _, hits in ss.run_detectors([row]) for k, v in hits.items() if k in ss.PRECISION]
     # The validator's verdict: every shape rule a redo must clear (a tree that evaluates to
