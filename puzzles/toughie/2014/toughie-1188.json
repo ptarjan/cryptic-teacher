@@ -990,41 +990,59 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "turned out",
        "at": 22,
-       "note": "turned out means the letters of pigeonholed are rearranged"
+       "note": "to turn out a drawer is to tip its contents into a jumble, so the letters are mixed"
       }
      ],
      "parts": [
       {
-       "words": "pigeonholed",
-       "at": 10
-      },
-      {
-       "op": "charade",
-       "parts": [
+       "op": "deletion",
+       "indicators": [
         {
-         "words": "grand",
-         "at": 41,
-         "gives": "G",
-         "note": "G is the abbreviation for grand, a thousand pounds"
+         "text": "neither",
+         "at": 33,
+         "note": "neither rules out the first of two things, so it is taken away"
         },
         {
-         "op": "first",
-         "indicators": [
-          {
-           "text": "heading for",
-           "at": 51,
-           "note": "heading for means the first letter of dipsomania"
-          }
-         ],
+         "text": "nor",
+         "at": 47,
+         "note": "nor rules out the second of two things as well"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pigeonholed",
+         "at": 10,
+         "note": "this word supplies the letters"
+        },
+        {
+         "op": "charade",
          "parts": [
           {
-           "words": "dipsomania",
-           "at": 63
+           "words": "grand",
+           "at": 41,
+           "gives": "G",
+           "note": "G is the abbreviation for grand, a thousand pounds or dollars"
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "heading for",
+             "at": 51,
+             "note": "a heading comes at the top, so the first letter is taken"
+            }
+           ],
+           "parts": [
+            {
+             "words": "dipsomania",
+             "at": 63
+            }
+           ]
           }
          ]
         }
@@ -1033,14 +1051,14 @@
      ]
     },
     "explanation": {
-     "surface": "A wine expert, labelled, proves neither grand nor alcoholic.",
-     "walkthrough": "'neither ... nor' removes G and D from PIGEONHOLED before 'turned out' rearranges the rest.",
-     "definitionFit": "A connoisseur or lover of wines, from Greek roots for wine and love."
+     "surface": "A wine lover who had been stereotyped proved to be neither posh nor on the way to alcoholism.",
+     "walkthrough": "'heading for' picks D, 'neither' and 'nor' remove G and D to leave PIEONHOLE, and 'turned out' rearranges it.",
+     "definitionFit": "The Greek roots mean a lover of wine, and a buff is an enthusiast."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "pigeonholed"
+     "misdirectedWord": "heading"
     }
    }
   },

@@ -468,31 +468,44 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "mistakenly",
        "at": 6,
-       "note": "the letters are put together wrongly, rearranged into a new order"
+       "note": "something done mistakenly comes out wrong, so the letters are in the wrong order"
       }
      ],
      "parts": [
       {
-       "words": "associated",
-       "at": 17
-      },
-      {
-       "words": "oxygen",
-       "at": 41,
-       "gives": "O",
-       "note": "O is the chemical symbol for oxygen"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with lack of",
+         "at": 28,
+         "note": "a lack of something means it is missing, so a letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "associated",
+         "at": 17,
+         "note": "this word supplies the letters"
+        },
+        {
+         "words": "oxygen",
+         "at": 41,
+         "gives": "O",
+         "note": "O is the chemical symbol for oxygen"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A ditch wrongly linked with a shortage of oxygen.",
-     "walkthrough": "'with lack of' takes O from ASSOCIATED; 'mistakenly' rearranges the remaining letters.",
-     "definitionFit": "To ditch something is to discard or abandon it, as when you throw it away."
+     "surface": "People wrongly link a trench with having no air to breathe.",
+     "walkthrough": "'with lack of' takes O away, leaving ASSCIATED, and 'mistakenly' rearranges it. 'Ditch' looks like a trench but is a verb.",
+     "definitionFit": "To ditch a thing is to discard it or throw it away."
     },
     "features": {
      "answerInScene": false,

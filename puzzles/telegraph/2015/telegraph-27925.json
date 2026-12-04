@@ -90,36 +90,49 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "to be changed",
        "at": 10,
-       "note": "to be changed means the letters of Rome ripe are rearranged"
+       "note": "something to be changed will not stay as it is, so the letters go into a new order"
       }
      ],
      "parts": [
       {
-       "words": "Rome ripe",
-       "at": 0
-      },
-      {
-       "words": "One's",
-       "at": 25,
-       "gives": "I",
-       "note": "I is the Roman numeral one, which is removed from the mix"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "got rid of",
+         "at": 31,
+         "note": "to get rid of something is to throw it out, so a letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rome ripe",
+         "at": 0,
+         "note": "these two words supply the letters"
+        },
+        {
+         "words": "One's",
+         "at": 25,
+         "gives": "I",
+         "note": "one is the Roman numeral I; the 's is short for 'has'"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Rome is ready for change now a leader has disposed of Caesar.",
-     "walkthrough": "'got rid of' says I leaves the jumble of ROMERIPE.",
-     "definitionFit": "Several Caesars were Roman rulers with the imperial title, so Caesar is an example."
+     "surface": "Was Rome ready for upheaval, now that somebody has disposed of its ruler?",
+     "walkthrough": "'got rid of' removes I, leaving ROMERPE, and 'to be changed' rearranges that. 'Perhaps' marks Caesar as one example.",
+     "definitionFit": "Caesar was a title of Roman rulers, so he is one example of the type."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "Caesar"
+     "misdirectedWord": "ripe"
     }
    }
   },

@@ -341,7 +341,7 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Mr and Mrs Addams?",
+      "text": "Mr and Mrs Addams",
       "at": 48
      }
     ],
@@ -351,31 +351,67 @@
       {
        "text": "Lurch",
        "at": 16,
-       "note": "to lurch is to stagger about, so these letters are thrown into a new order"
+       "note": "to lurch is to stagger about, so the letters are thrown out of order"
       }
      ],
      "parts": [
       {
-       "words": "You",
-       "at": 1,
-       "gives": "U",
-       "note": "you is written U in text shorthand"
-      },
-      {
-       "words": "rang\" said",
-       "at": 5
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 23,
+         "note": "not says that something is absent, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "You rang",
+           "at": 1,
+           "note": "these words supply letters as written"
+          },
+          {
+           "words": "said",
+           "at": 11,
+           "note": "this word supplies letters as written"
+          }
+         ]
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "ultimately",
+           "at": 27,
+           "note": "ultimately means in the end, so the final letter of each word is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "happy",
+           "at": 38
+          },
+          {
+           "words": "to",
+           "at": 45
+          }
+         ]
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "The gloomy butler Lurch answers his employers in The Addams Family with his catchphrase.",
-     "walkthrough": "'Lurch' is both the butler and the anagram signal for U plus RANG SAID. The phrase 'not ultimately happy' has no clear role in this parse: it may describe Lurch's mood only.",
-     "definitionFit": "Gomez and Morticia are parents with legal care of Wednesday and Pugsley, hence the question mark for a definition by example."
+     "surface": "The gloomy butler of the Addams Family answers the bell of his employers.",
+     "walkthrough": "'ultimately' picks Y and O, 'not' removes them to leave URANGSAID, and 'Lurch' rearranges that. Lurch is the butler in The Addams Family, whose catchphrase is 'You rang?'.",
+     "definitionFit": "Gomez and Morticia are the parents of Wednesday and Pugsley, so they have legal care of them."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
-     "joke": "pun",
+     "answerInScene": false,
+     "aptDefinition": false,
      "misdirectedWord": "Lurch"
     }
    }
