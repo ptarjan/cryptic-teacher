@@ -233,53 +233,49 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "A bit",
+       "at": 0,
+       "note": "a bit of something is only a portion of it, so one unbroken stretch is kept and the letters on either side are dropped"
+      }
+     ],
      "parts": [
       {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "A bit",
-         "at": 0,
-         "note": "a bit of a phrase is a stretch of its letters, here the run across the join of much and arriving"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
          "words": "much",
          "at": 6,
-         "note": "taken as written; its last two letters are kept"
+         "note": "taken as written"
         },
         {
-         "gives": "MU"
+         "words": "arriving",
+         "at": 21,
+         "note": "taken as written"
         }
        ]
       },
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "words": "arriving",
-         "at": 21,
-         "note": "taken as written; its first two letters are kept"
-        },
-        {
-         "gives": "RIVING"
-        }
-       ]
+       "gives": "MU"
+      },
+      {
+       "gives": "RIVING"
       }
      ]
     },
     "explanation": {
-     "surface": "It is rather a lot when the whole family turns up for afternoon tea.",
-     "walkthrough": "'everybody' is a spare word: it defines ONE AND ALL, the pair swapped in 18 Down. Without it, the letters run straight from much into arriving.",
-     "definitionFit": "Char is British slang for tea, from the Chinese word cha."
+     "surface": "It is rather a lot when the whole family turns up at teatime.",
+     "walkthrough": "'everybody' is this clue's superfluous word. Once it is struck out, 'A bit' points to a run of letters crossing the join between 'much' and 'arriving'.",
+     "definitionFit": "British slang for the drink, from the Chinese word cha."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "much"
-    }
+    },
+    "removedWord": "everybody"
    }
   },
   {
@@ -427,7 +423,7 @@
       {
        "text": "about",
        "at": 45,
-       "note": "the overturned letters go about, around, the word for call"
+       "note": "about means around, so one part is wrapped round another"
       }
      ],
      "parts": [
@@ -437,7 +433,7 @@
         {
          "text": "get upset",
          "at": 35,
-         "note": "something upset is turned over, so these letters are read backwards"
+         "note": "something upset is turned over, so in a down clue these letters run upwards"
         }
        ],
        "parts": [
@@ -448,7 +444,7 @@
            "words": "can",
            "at": 27,
            "gives": "TIN",
-           "note": "a tin is a can"
+           "note": "a can is a tin"
           },
           {
            "words": "one",
@@ -464,20 +460,21 @@
        "words": "call",
        "at": 51,
        "gives": "TERM",
-       "note": "to call something a name is to term it"
+       "note": "to call something by a name is to term it"
       }
      ]
     },
     "explanation": {
-     "surface": "A question of whether lockdown can be lifted without a row over the decision.",
-     "walkthrough": "'pandemic measure' is a spare phrase: it defines TEST AND TRACE, the UK's Covid scheme, the pair swapped in 14 Down.",
-     "definitionFit": "To intermit is to suspend or interrupt something for a time."
+     "surface": "Someone wonders whether lockdown rules can be lifted without a row over the decision.",
+     "walkthrough": "'pandemic measure' is this clue's superfluous phrase. 'get upset' turns TIN and I into INIT, which goes 'about' TERM.",
+     "definitionFit": "A formal verb for stopping something for a time, as when a pause is called."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "can"
-    }
+    },
+    "removedWord": "pandemic measure"
    }
   },
   {
@@ -871,7 +868,7 @@
       {
        "text": "unhappy",
        "at": 62,
-       "note": "unhappy letters are disturbed, so they are rearranged"
+       "note": "unhappy suggests a troubled, disturbed state, so the letters are rearranged"
       }
      ],
      "parts": [
@@ -881,29 +878,45 @@
         {
          "text": "initially",
          "at": 52,
-         "note": "initially takes the first letter of each word"
+         "note": "initially means at the start, so each word gives only its opening letter"
         }
        ],
        "parts": [
         {
-         "words": "at Heathrow, not Gatwick (aircrew",
-         "at": 18,
-         "note": "taken as written; the five words supply their first letters"
+         "words": "at",
+         "at": 18
+        },
+        {
+         "words": "Heathrow",
+         "at": 21
+        },
+        {
+         "words": "not",
+         "at": 31
+        },
+        {
+         "words": "Gatwick",
+         "at": 35
+        },
+        {
+         "words": "aircrew",
+         "at": 44
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A flight diverted to Heathrow rather than Gatwick, leaving the cabin crew grumpy.",
-     "walkthrough": "'Take flight' is a spare phrase: it defines CUT AND RUN, the pair swapped in 26 Down. The initials come from at, Heathrow, not, Gatwick and aircrew.",
-     "definitionFit": "Ghana is a country in West Africa, a land in the sense of a nation."
+     "surface": "A plane is sent to Heathrow rather than Gatwick, leaving the cabin crew grumpy.",
+     "walkthrough": "'Take flight' is this clue's superfluous phrase. 'land' looks like what the plane does, but it is a noun; 'initially' gives AHNGA, which 'unhappy' rearranges.",
+     "definitionFit": "A West African country, so an example of a land in the sense of a nation."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "land"
-    }
+    },
+    "removedWord": "Take flight"
    }
   },
   {
@@ -1126,7 +1139,7 @@
       {
        "text": "affected",
        "at": 15,
-       "note": "affected means changed, so these letters are rearranged"
+       "note": "something affected has been changed by an outside force, so the letters are rearranged"
       }
      ],
      "parts": [
@@ -1144,15 +1157,16 @@
      ]
     },
     "explanation": {
-     "surface": "A rose bush suffering slow decay.",
-     "walkthrough": "'Gradual damage' is a spare phrase: it defines WEAR AND TEAR, the pair swapped in 22 Across.",
-     "definitionFit": "An osier is a willow tree whose pliant shoots are used in basket-making."
+     "surface": "Slow decay has harmed a single rose bush.",
+     "walkthrough": "'Gradual damage' is this clue's superfluous phrase. 'affected' rearranges I and ROSE.",
+     "definitionFit": "A kind of willow whose pliant shoots are woven into baskets."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "rose"
-    }
+    },
+    "removedWord": "Gradual damage"
    }
   },
   {
@@ -1358,14 +1372,13 @@
         {
          "text": "at first",
          "at": 8,
-         "note": "at first means only the opening letter is kept"
+         "note": "at first means at the beginning, so only the opening letter is kept"
         }
        ],
        "parts": [
         {
          "words": "Shopper",
-         "at": 0,
-         "note": "taken as written; only its first letter is used"
+         "at": 0
         }
        ]
       },
@@ -1377,15 +1390,16 @@
      ]
     },
     "explanation": {
-     "surface": "A shopper who walked into the wrong shop.",
-     "walkthrough": "'store' is a spare word: it defines B AND Q, a British DIY store chain, the pair swapped in 20 Across.",
-     "definitionFit": "A sin is a wrong, a moral offence."
+     "surface": "A customer starts out by walking into a shop they did not mean to visit.",
+     "walkthrough": "'store' is this clue's superfluous word. Without it, 'wrong' stops being an adjective and becomes a noun.",
+     "definitionFit": "A moral offence, which is what a wrong is as a noun."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Shopper"
-    }
+     "misdirectedWord": "wrong"
+    },
+    "removedWord": "store"
    }
   },
   {
