@@ -24,9 +24,8 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import enumeration  # noqa: E402
-import groups  # noqa: E402
+import enumeration
+import groups
 
 KEY = "seeClue"
 
