@@ -302,46 +302,44 @@
      "indicators": [
       {
        "text": "ignoring",
-       "note": "ignoring means leaving something out, so some letters are dropped from the long word"
+       "at": 19,
+       "note": "ignoring means taking no notice, so some letters are left out"
+      },
+      {
+       "text": "first and last",
+       "at": 43,
+       "note": "this says where the letters to drop are found: at the beginning and at the end"
       }
      ],
      "parts": [
       {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "first and last",
-         "note": "first and last say where the two removals happen: one at the start, the other at the end"
-        }
-       ],
-       "parts": [
-        {
-         "words": "noblewomen",
-         "note": "taken as written; that the kept letters also run inside it is a coincidence of the two removals, not a hidden word"
-        },
-        {
-         "words": "negative",
-         "gives": "NO",
-         "note": "no is a negative answer; it comes off the front"
-        }
-       ]
+       "words": "noblewomen",
+       "at": 8,
+       "note": "ten letters to be cut down"
+      },
+      {
+       "words": "negative",
+       "at": 28,
+       "gives": "NO",
+       "note": "no is a negative reply"
       },
       {
        "words": "sign",
+       "at": 37,
        "gives": "OMEN",
-       "note": "an omen is a sign of things to come; it comes off the end"
+       "note": "an omen is a sign of things to come"
       }
      ]
     },
     "explanation": {
-     "surface": "Aristocratic ladies are cursed at for disregarding a negative signal.",
-     "walkthrough": "'first and last' places the two removals: the negative from the start and the sign from the end, leaving the middle four letters.",
-     "definitionFit": "Blew is the past tense of blow, as a gale or explosion blasted, so the two verbs match in tense."
+     "surface": "Cursed aristocratic ladies take no notice of a bad omen from start to finish.",
+     "walkthrough": "'ignoring' removes NO and OMEN, and 'first and last' says one is at the front and the other at the back.",
+     "definitionFit": "Both are past-tense verbs for air rushing hard, or for sounding a horn."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "sign"
+     "misdirectedWord": "Blasted"
     }
    }
   },
@@ -592,30 +590,37 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "share food after initial disagreement",
+       "at": 26,
+       "note": "the two names differ in their opening letter and have the same four letters, a word for taking food, after it"
+      }
+     ],
      "parts": [
       {
-       "words": "initial disagreement",
-       "gives": "Y",
-       "note": "the one place the two poets' names disagree is their first letter, Keats having K"
+       "words": "Keats",
+       "at": 0,
+       "note": "the English Romantic poet, whose name is altered"
       },
       {
-       "words": "food",
-       "gives": "EATS",
-       "note": "eats is informal for food"
+       "gives": "K"
+      },
+      {
+       "gives": "Y"
       }
      ]
     },
     "explanation": {
-     "surface": "Two poets sharing a meal after an early quarrel.",
-     "walkthrough": "Keats and the answer both end in the same four letters meaning food; only their first letters differ. W. B. Yeats was an Irish poet.",
-     "definitionFit": "Yeats is the Irish poet, a second writer of verse beside the Keats named in the clue."
+     "surface": "Two poets fall out at first, then sit down to a meal together.",
+     "walkthrough": "'share food after initial disagreement' compares the two names: a different initial, then the same four letters, EATS.",
+     "definitionFit": "W. B. Yeats was an Irish writer of verse, who won the Nobel Prize in 1923."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": true,
-     "joke": "pun",
-     "misdirectedWord": "share"
+     "aptDefinition": false,
+     "misdirectedWord": "initial"
     }
    }
   },
