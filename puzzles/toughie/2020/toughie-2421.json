@@ -828,39 +828,67 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
+     "op": "container",
      "indicators": [
       {
-       "text": "suspect",
-       "at": 42,
-       "note": "suspect is read as an adjective, dubious, so the letters of usual are not to be trusted in their order"
-      },
-      {
-       "text": "broken bits of",
-       "at": 62,
-       "note": "'broken bits of' says the letters of bar are split up and scattered among the others"
+       "text": "must gather",
+       "at": 50,
+       "note": "gathering something means taking it in, so one piece has others placed inside it"
       }
      ],
      "parts": [
       {
-       "words": "usual",
-       "at": 36
+       "op": "container",
+       "indicators": [
+        {
+         "text": "broken bits of",
+         "at": 62,
+         "note": "a broken thing is in separate parts, so it goes in as fragments, not as one block"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "suspect",
+           "at": 42,
+           "note": "something suspect is not quite right, so the letters are not in their right order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "usual",
+           "at": 36,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "bar",
+         "at": 77,
+         "gives": "BA",
+         "note": "the first fragment, as written"
+        }
+       ]
       },
       {
        "words": "bar",
-       "at": 77
+       "at": 77,
+       "gives": "R",
+       "note": "the second fragment, as written"
       }
      ]
     },
     "explanation": {
-     "surface": "A police scene: the usual suspect has picked up shards of a smashed bar.",
-     "walkthrough": "USUAL is rearranged with B, A and R broken apart inside it. 'Those responsible for hearing' are the ears.",
-     "definitionFit": "Sub- means below and aural concerns the ears, so the word means situated below the ears."
+     "surface": "With judges in charge, the customary suspect has to pick up pieces of a smashed pub.",
+     "walkthrough": "'suspect' rearranges 'usual' as SUUAL, which 'must gather' the 'broken bits of' the pub: they go in at two separate places.",
+     "definitionFit": "Those responsible for hearing are the ears, not judges, and this anatomical adjective means situated below them."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": true,
-     "misdirectedWord": "suspect"
+     "misdirectedWord": "hearing"
     }
    }
   },
