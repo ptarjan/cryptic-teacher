@@ -253,6 +253,24 @@ def _parsed(path):
     return hit
 
 
+#: {(module, source text): _Module} of the `texts` reach() was last given: a caller that asks about one
+#: edited source again and again (a key per paper of a 22k-line module, tests/test_file_archive_org_puzzles.py's
+#: scan_keys cases took ~45 s) parses it and works out each definition's facts once. A handful are kept.
+_TEXT_MODULES = {}
+_TEXT_MODULES_KEPT = 6
+
+
+def _of_text(path, name, text):
+    k = (name, text)
+    hit = _TEXT_MODULES.get(k)
+    if hit is None:
+        hit = _Module(path, text)
+        if len(_TEXT_MODULES) >= _TEXT_MODULES_KEPT:
+            _TEXT_MODULES.pop(next(iter(_TEXT_MODULES)))
+        _TEXT_MODULES[k] = hit
+    return hit
+
+
 def _class_shell(node):
     """A class without its methods: its bases, decorators and class body."""
     shell = ast.ClassDef(name=node.name, bases=node.bases, keywords=node.keywords, decorator_list=node.decorator_list,
@@ -277,7 +295,7 @@ def reach(module_name, roots, texts=None, why=None, opaque=TRANSPORT):
         if name not in mods:
             path = _source(name)
             if name in texts:
-                mods[name] = _Module(path, texts[name])
+                mods[name] = _of_text(path, name, texts[name])
             else:
                 mods[name] = _parsed(path) if path else None
         return mods[name]

@@ -32,6 +32,11 @@ from pathlib import Path
 import file_archive_org_puzzles as f
 f.HELD_SERIES_CACHE = None  # no on-disk snapshot leaking in from ~/.cache; the snapshot case sets its own
 f.trove_solution_ocr.filed_words = lambda: frozenset()  # no repo answer vouches for a test's reply; filed_word's cases set their own
+# Nor does the checkout's corpus (its three readers each parse ~100k puzzle files at their first use, ~50 s a
+# CI runner, and made the answer depend on what the corpus holds today); the cases that want past answers or
+# repeated clues set their own.
+f.trove_solution_ocr.corpus_words = lambda: frozenset()
+f.trove_solution_ocr.filed_clues = lambda: {}
 import grid_ocr_cache as _goc
 _goc.FRAMED_CACHE = Path(os.environ["TMP"]) / "framed"  # crop framings kept by tests' crops stay in TMP
 import ocr_clues
