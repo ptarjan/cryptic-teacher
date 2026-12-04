@@ -28,14 +28,16 @@ import quotes
 NOTICE_START = re.compile(r"^\W*Pr[il1]z?[ez]s?\b", re.IGNORECASE)
 #: ... and its last: "The Editor's decision is final." else the closing date's row ("Closing date: First post
 #: on Thursday, November 3").
-NOTICE_END = re.compile(r"decision\s+is\s+final|decision\s+final|decision\s+is$|^\W*(?:is\s+)?final(?:\W+\d+)*\W*$", re.IGNORECASE)
+NOTICE_END = re.compile(r"decision\s+is\s+final|\bin\s+the\s+(?:left-hand\s+)?top\s+(?:left-hand\s+)?corner\b|decision\s+final|decision\s+is$|^\W*(?:is\s+)?final(?:\W+\d+)*\W*$", re.IGNORECASE)
 NOTICE_DATE = re.compile(r"closing\s*date\b", re.IGNORECASE)
 #: The words of the closing date that run on into a row of their own ("post on Friday, November 3").
 NOTICE_TAIL = re.compile(r"^\W*(?:first\s+)?post\s+on\b|^\W*on\W*$|^\W*on\s+\w+day\b|^\W*(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b|^\W*\w+day,?\s+\w+\s+\d+", re.IGNORECASE)
 #: The same row with other readers' words before it (the grid's letters it stands beside): it ends on the date.
+#: A row that begins on a month and its day ("July 18. Diagram on page vii."): the closing date's last words, whatever stands beside.
+DATE_START = re.compile(r"^\W*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}\b", re.IGNORECASE)
 NOTICE_TAIL_END = re.compile(r"\bon\s+\w+day,?\s+\w+\s+\d+\W*$", re.IGNORECASE)
 #: A row that is a date alone ("June 12"), the closing date's last words run on into a row of their own.
-DATE_ROW = re.compile(r"^\W*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}\W*$", re.IGNORECASE)
+DATE_ROW = re.compile(r"^\W*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}\W*(?:diagram\s+on\s+page\s+\w+\W*)?$", re.IGNORECASE)
 #: The lists' heading "CLUES" alone on a row (the 1930s pages print the preamble under it, with no notice).
 HEADING = re.compile(r"^\W*CLUES\W*$")
 #: The title row ("Crossword No. 522. By Sirius", "Crossword 2,946") or the setter's alone ("by Amicus") the preamble stands
@@ -230,7 +232,7 @@ LEFT_GUTTER = 6
 LEFT_SHARE = 0.25
 #: The left column runs on down past the ACROSS heading (the other column is shorter) for at most this many rows, and
 #: ends at the first gap of LEFT_BREAK of a row.
-LEFT_DEPTH = 12
+LEFT_DEPTH = 20
 LEFT_BREAK = 0.6
 
 
@@ -240,14 +242,21 @@ def left_column(boxes, geometry, bottom):
     preamble set in two columns: the first lines are in the left one); None where no text stands there that wide
     and that near."""
     (x0, x1), across = geometry
-    inside = [b for b in boxes if bottom <= (b[1] + b[3]) / 2 <= across[1] and b[2] <= x0 and len(b[4].split()) == 1]
+    inside = [b for b in boxes if bottom <= (b[1] + b[3]) / 2 <= across[3] and b[2] <= x0 and len(b[4].split()) == 1
+              and len(b[4]) > 1 and any(c.isalpha() for c in b[4])]
     if not inside:
         return None
     h = statistics.median(b[3] - b[1] for b in inside)
     edge = max(b[2] for b in inside)
     if x0 - edge > LEFT_GUTTER * h:
         return None
-    start = reach_left(boxes, (edge - 1, edge), bottom, across[1])
+    # The words standing there are as few as one row's (a column that begins level with the heading): they run on left
+    # as far as the gaps between words are no wider than two row heights.
+    start = edge
+    for lo, hi in sorted(((b[0], b[2]) for b in inside), key=lambda s: -s[1]):
+        if hi >= start - 2 * h and lo < start:
+            start = lo
+    start = min(start, reach_left(boxes, (edge - 1, edge), bottom, across[3]))
     if edge - start < LEFT_SHARE * (x1 - x0):
         return None
     return (start, edge), (across[0], across[1] + LEFT_DEPTH * h, across[2], across[3] + LEFT_DEPTH * h, across[4])
@@ -267,7 +276,8 @@ def notice_bottom(words, geometry, local=False):
         hits = [i for i, r in enumerate(rows) if found.search(r[2]) and (found is not TITLE or not NOT_TITLE.search(r[2]))]
         if hits:
             i = hits[-1]
-            while found is NOTICE_DATE and i + 1 < len(rows) and (NOTICE_TAIL.match(rows[i + 1][2]) or NOTICE_TAIL_END.search(rows[i + 1][2])):
+            while found is NOTICE_DATE and i + 1 < len(rows) and (NOTICE_TAIL.match(rows[i + 1][2]) or NOTICE_TAIL_END.search(rows[i + 1][2])
+                                                   or DATE_START.match(rows[i + 1][2])):
                 i += 1
             # The lists' heading "CLUES" alone under the notice's foot (or a form's lines) is the last anchor: the
             # preamble is printed under it.
@@ -443,7 +453,9 @@ def rows_for(words, geometry, bottom, wordy=False, left=None, down=False):
     rows = [r for r in rows if not FORM.match(r[2])]
     rows = head(rows) if down and rows else stack(rows)
     if not rows:
-        return []
+        # Nothing stands in the lists' column over the heading: a block begun in the left column, level with the
+        # heading, is the whole preamble.
+        return (rows_for(words, left, bottom, wordy, down=True) or []) if left else []
     pitch = statistics.median(r[1] - r[0] for r in rows)
     if rows[0][0] - bottom > NOTICE_GAP * pitch:
         return None
@@ -854,13 +866,14 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
         why["why"] = "anchor"
         return None
     boxes = next((words for name, words, _ in readings if ocr_clues.family(name) == TESS), [])
+    lists = geometry
     if not down:
         geometry = ((reach_left(boxes, geometry[0], bottom, geometry[1][1]), reach(boxes, geometry[0], bottom, geometry[1][1])),
                     geometry[1])
     if not down:
         geometry = (wide_first(boxes, geometry[0], bottom), geometry[1])
-    left = None if down else left_column(boxes, geometry, bottom)
-    if left and not any((rows := rows_for(words, geometry, bottom)) and not OPENED.match(rows[0][2])
+    left = None if down else (left_column(boxes, geometry, bottom) or left_column(boxes, lists, bottom))
+    if left and not any(not (rows := rows_for(words, geometry, bottom)) or not OPENED.match(rows[0][2])
                         for _, words, _ in readings):
         left = None
     texts, fams, rowsets, wordsets = [], [], [], []
