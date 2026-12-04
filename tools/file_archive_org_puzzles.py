@@ -7647,11 +7647,19 @@ def tele_numbered_hit(d, img, hit):
     found = []
     for which in PAGE_READERS:
         path = CROPS / "titles" / f"{d.parent.name}_{d.name}_numhead_{'_'.join(map(str, band))}.{reader_key(which)}.json"
-        words = [(*w[:4], mend_misreads(w[4])) for w in band_words(img, band, which, path)]
-        lines = printed_lines(words)
-        quick = quick_captions(lines)
-        found.extend(b for n, b in tele_numbered_heads(lines, quick) if n == hit["number"] and box[1] - b[3] > box[3] - box[1])
+        words = [(*w[:4], mend_misreads(w[4])) for w in tele_band_words(d, img, band, which, path, "numhead", hit)]
+        found.extend(tele_numbered_found(words, hit["number"], box))
+        # The first reader's heading settles it: the second's never put one lower (0 of 61 cached pairs).
+        if found:
+            break
     return max(found, key=lambda b: b[1]) if found else None
+
+
+def tele_numbered_found(words, number, box):
+    """[box] of the heading rows "No. N ACROSS" (N `number`) one reader's `words` of the numbered band hold over title box `box` by more
+    than its height, a Quick caption standing under them."""
+    lines = printed_lines(words)
+    return [b for n, b in tele_numbered_heads(lines, quick_captions(lines)) if n == number and box[1] - b[3] > box[3] - box[1]]
 
 
 def tele_title_under_quick(d, hit):
@@ -26376,22 +26384,67 @@ def telegraph_over_title(d, img, hit, found, years=None):
     pairs = []
     for which in PAGE_READERS:
         path = CROPS / "titles" / f"{d.parent.name}_{d.name}_over_{'_'.join(map(str, band))}.{reader_key(which)}.json"
-        words = [(*w[:4], mend_misreads(w[4])) for w in band_words(img, band, which, path)]
-        lines = printed_lines(words)
-        across = [w for ws in lines for w in ws if ACROSS_LINE.match(w[4]) and w[0] < 0.45 * img.width]
-        downs = [w for ws in lines for w in ws if _TELE_DOWN.match(w[4]) and w[0] < 0.65 * img.width]
-        for dn in downs:
-            mates = [a for a in across if abs(a[1] - dn[1]) <= 40 * k
-                     and TELE_OVER_PAIR[0] * k <= dn[0] - a[0] <= TELE_OVER_PAIR[1] * k]
-            if len(mates) == 1:
-                pairs.append(tuple(mates[0][:4]))
-            elif not mates and not [a for a in across if abs(a[1] - dn[1]) <= 40 * k]:
-                x0 = int(dn[0] - 376 * k)
-                pairs.append((max(0, x0), dn[1], x0 + int(110 * k), dn[3]))
-        if len(pairs) == 1:
-            return pairs[0]
-        pairs = []
+        words = [(*w[:4], mend_misreads(w[4])) for w in tele_band_words(d, img, band, which, path, "over")]
+        pair = tele_over_pair(words, k, img.width)
+        if pair is not None:
+            return pair
     return None
+
+
+#: The lines a heading hunt's read keeps (tele_band_words), by hunt: (the widest, px at SCAN_WIDTH; the widest as a multiple of
+#: its height). The hunts look for short heading words (ACROSS, DOWN, "No. N ACROSS", a Quick caption); RapidOCR's recogniser
+#: spends ~94% of a band read on the clue lines round them, ~50% of it on lines wider than a column. Measured on the 1,893 over, 2,806
+#: head (loose and not) and 150 numbered-head band reads cached: the over hunt's box is the same for every one at (320, 6); the
+#: head's top moved over 5 px in 0.5% (box lost or found in 0.09%) at (320, none); the Quick hunt counts clue lines and reads whole.
+TELE_LINE_CAPS = {"over": (320, 6), "head": (320, 1e9), "numhead": (320, 1e9)}
+_NARROW = threading.local()
+
+
+def tele_band_words(d, img, band, which, path, hunt, hit=None):
+    """band_words for a heading hunt (read time): the words of the lines TELE_LINE_CAPS[hunt] takes, the recogniser spared the rest
+    (ocr_clues.narrow_words reads each line as the whole read does, both readers sharing the detector's boxes), kept beside the
+    whole read's cache as `<name>.nr.json`; a whole read already cached is cut to the same lines. A hunt with no cap reads whole."""
+    cap = TELE_LINE_CAPS.get(hunt)
+    if cap is None or which in ocr_clues.TESS_MODELS:
+        return band_words(img, band, which, path)
+    k = img.width / SCAN_WIDTH
+
+    def keep(w, h):
+        return w <= cap[0] * k and w <= cap[1] * max(h, 1)
+    own = path.with_name(path.name.replace(".json", ".nr.json"))
+    for held, cut in ((own, False), (path, True)):
+        try:
+            cached = json.loads(held.read_text())
+            if tuple(cached["box"]) == tuple(band):
+                return [tuple(w) for w in cached["words"] if not cut or keep(w[2] - w[0], w[3] - w[1])]
+        except (OSError, ValueError, KeyError, TypeError):
+            pass  # missing or unreadable: a miss
+    words = [(x0 + band[0], y0 + band[1], x1 + band[0], y1 + band[1], t)
+             for x0, y0, x1, y1, t in ocr_clues.narrow_words(img.crop(band), which, keep, _NARROW)]
+    own.parent.mkdir(parents=True, exist_ok=True)
+    tmp = own.with_name(f"{own.name}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps({"box": list(band), "words": words}))
+    os.replace(tmp, own)
+    return words
+
+
+def tele_over_pair(words, k, width):
+    """The ACROSS box telegraph_over_title takes from one reader's `words` of the band over the SOLUTION heading (page of `width`
+    px, `k` its scale to SCAN_WIDTH): the one ACROSS word with a DOWN TELE_OVER_PAIR right of it on its row, or, its ACROSS lost,
+    where the one such DOWN places it; None unless exactly one such pair."""
+    lines = printed_lines(words)
+    across = [w for ws in lines for w in ws if ACROSS_LINE.match(w[4]) and w[0] < 0.45 * width]
+    downs = [w for ws in lines for w in ws if _TELE_DOWN.match(w[4]) and w[0] < 0.65 * width]
+    pairs = []
+    for dn in downs:
+        mates = [a for a in across if abs(a[1] - dn[1]) <= 40 * k
+                 and TELE_OVER_PAIR[0] * k <= dn[0] - a[0] <= TELE_OVER_PAIR[1] * k]
+        if len(mates) == 1:
+            pairs.append(tuple(mates[0][:4]))
+        elif not mates and not [a for a in across if abs(a[1] - dn[1]) <= 40 * k]:
+            x0 = int(dn[0] - 376 * k)
+            pairs.append((max(0, x0), dn[1], x0 + int(110 * k), dn[3]))
+    return pairs[0] if len(pairs) == 1 else None
 
 
 #: A Quick caption printed over two lines ("QUICK" above "CROSSWORD", the 1970s' layout): the two words, the second a line
@@ -26437,18 +26490,24 @@ def tele_quick_title(d, img, hit, found):
     blocks = []
     for which in PAGE_READERS:
         path = CROPS / "titles" / f"{d.parent.name}_{d.name}_quick_{'_'.join(map(str, band))}.{reader_key(which)}.json"
-        words = [(*w[:4], mend_misreads(w[4])) for w in band_words(img, band, which, path)]
-        lines = printed_lines(words)
-        quick = quick_captions(lines)
-        if not quick or not under_quick(hit["box"], quick):
-            return None
-        block = clue_block_heading(lines, quick)
+        words = [(*w[:4], mend_misreads(w[4])) for w in tele_band_words(d, img, band, which, path, "quick", hit)]
+        block = tele_quick_block(words, hit["box"])
         if block is None:
             return None
         blocks.append(block)
     if abs(blocks[0][0] - blocks[1][0]) > TELE_QUICK_AGREE * k or abs(blocks[0][1] - blocks[1][1]) > TELE_QUICK_AGREE * k:
         return None
     return blocks[0]
+
+
+def tele_quick_block(words, box):
+    """The clue block heading box tele_quick_title takes from one reader's `words` of its band when `box` lies under a Quick caption
+    there, else None."""
+    lines = printed_lines(words)
+    quick = quick_captions(lines)
+    if not quick or not under_quick(box, quick):
+        return None
+    return clue_block_heading(lines, quick)
 
 
 #: The reason of a Gale Telegraph 1990-2000 page whose grid reads (the title box lies on a clue line, a Quick line or a
@@ -26551,29 +26610,37 @@ def tele_early_heading(d, img, hit, found, loose=False, gbox=None):
             continue
         for which in PAGE_READERS:
             path = CROPS / "titles" / f"{d.parent.name}_{d.name}_head_{'_'.join(map(str, band))}.{reader_key(which)}.json"
-            words = [(*w[:4], mend_misreads(w[4])) for w in band_words(img, band, which, path)]
-            lines = printed_lines(words)
-            across = [w for ws in lines for w in ws if ACROSS_LINE.match(w[4])]
-            downs = [w for ws in lines for w in ws if _TELE_DOWN.match(w[4])]
-            if loose:
-                caps = quick_captions(lines)
-                if caps:
-                    downs = [w for w in downs if w[1] < min(c[1] for c in caps)]
-            # A page whose cryptic heading row is "No. 15,250 ACROSS" with no DOWN heading of its own (the down column starts at its
-            # first clue under it, 1975-01-03; the lone DOWN word is the Quick's): the one row naming a puzzle number before ACROSS.
-            heads = [ws for ws in lines if TELE_NUMBERED_ACROSS.search(" ".join(w[4] for w in ws))]
-            if len(heads) == 1:
-                return tuple(box_of(heads[0]))
-            if len(downs) != 1:
-                continue
-            dn = downs[0]
-            mates = [a for a in across if abs(a[1] - dn[1]) <= 40 * k and (0 < dn[0] - a[0] if loose
-                                                                         else TELE_OVER_PAIR[0] * k <= dn[0] - a[0] <= TELE_OVER_PAIR[1] * k)]
-            if len(mates) == 1:
-                return tuple(mates[0][:4])
-            if not [a for a in across if abs(a[1] - dn[1]) <= 40 * k]:
-                x0 = int(dn[0] - 376 * k)
-                return (max(0, x0), dn[1], x0 + int(110 * k), dn[3])
+            words = [(*w[:4], mend_misreads(w[4])) for w in tele_band_words(d, img, band, which, path, "head")]
+            got = tele_head_pick(words, k, loose)
+            if got is not None:
+                return got
+    return None
+
+
+def tele_head_pick(words, k, loose):
+    """The box tele_early_heading takes from one reader's `words` of its band (None: this reader finds none)."""
+    lines = printed_lines(words)
+    across = [w for ws in lines for w in ws if ACROSS_LINE.match(w[4])]
+    downs = [w for ws in lines for w in ws if _TELE_DOWN.match(w[4])]
+    if loose:
+        caps = quick_captions(lines)
+        if caps:
+            downs = [w for w in downs if w[1] < min(c[1] for c in caps)]
+    # A page whose cryptic heading row is "No. 15,250 ACROSS" with no DOWN heading of its own (the down column starts at its
+    # first clue under it, 1975-01-03; the lone DOWN word is the Quick's): the one row naming a puzzle number before ACROSS.
+    heads = [ws for ws in lines if TELE_NUMBERED_ACROSS.search(" ".join(w[4] for w in ws))]
+    if len(heads) == 1:
+        return tuple(box_of(heads[0]))
+    if len(downs) != 1:
+        return None
+    dn = downs[0]
+    mates = [a for a in across if abs(a[1] - dn[1]) <= 40 * k and (0 < dn[0] - a[0] if loose
+                                                                 else TELE_OVER_PAIR[0] * k <= dn[0] - a[0] <= TELE_OVER_PAIR[1] * k)]
+    if len(mates) == 1:
+        return tuple(mates[0][:4])
+    if not [a for a in across if abs(a[1] - dn[1]) <= 40 * k]:
+        x0 = int(dn[0] - 376 * k)
+        return (max(0, x0), dn[1], x0 + int(110 * k), dn[3])
     return None
 
 
