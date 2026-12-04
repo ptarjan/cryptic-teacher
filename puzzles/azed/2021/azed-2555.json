@@ -954,7 +954,8 @@
      "indicators": [
       {
        "text": "filling",
-       "note": "a filling sits inside its case"
+       "at": 44,
+       "note": "filling means occupying the inside, so one part goes within another"
       }
      ],
      "parts": [
@@ -963,55 +964,58 @@
        "indicators": [
         {
          "text": "up",
-         "note": "in a down entry, up means read from the bottom, backwards"
+         "at": 65,
+         "note": "up, in a down clue, means the letters are read from bottom to top"
         }
        ],
        "parts": [
         {
-         "op": "container",
-         "parts": [
-          {
-           "words": "tiny amounts",
-           "gives": "DOTS",
-           "note": "a dot is a tiny amount"
-          },
-          {
-           "words": "A",
-           "note": "taken as written"
-          }
-         ]
+         "words": "tiny amounts",
+         "at": 52,
+         "gives": "DOTS",
+         "note": "dots are tiny amounts, mere specks"
         }
        ]
       },
       {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "mostly",
-         "note": "mostly means not quite all, so the final letter goes"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "words": "journal",
-         "gives": "DIARY",
-         "note": "a diary is a daily journal"
+         "words": "A",
+         "at": 27
         },
         {
-         "gives": "Y"
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 37,
+           "note": "mostly means not the whole of it, so the last letter is left off"
+          }
+         ],
+         "parts": [
+          {
+           "words": "journal",
+           "at": 29,
+           "gives": "DIARY",
+           "note": "a journal is a diary, a daily record"
+          },
+          {
+           "gives": "Y"
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A diarist fills tiny gaps while working out how far away something is.",
-     "definitionFit": "A stadia rod is a graduated staff sighted through a surveyor's telescope to find distances."
+     "surface": "A surveyor's notebook is nearly full of very small measurements.",
+     "definitionFit": "It is a graduated pole that a surveyor sights through a telescope to work out how far away it stands."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false,
-     "misdirectedWord": "filling"
+     "aptDefinition": false
     }
    }
   },
