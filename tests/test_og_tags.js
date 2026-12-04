@@ -24,23 +24,26 @@ function pages(dir) {
   return out;
 }
 
+// One buffer for every page (a fresh zero-filled 16 KB per page, over ~134k pages, was most of this script's time).
+const BUF = Buffer.allocUnsafe(16384);
 function head(file) {
   const fd = fs.openSync(file, "r");
-  const buf = Buffer.alloc(16384);
-  const n = fs.readSync(fd, buf, 0, buf.length, 0);
+  const n = fs.readSync(fd, BUF, 0, BUF.length, 0);
   fs.closeSync(fd);
-  const text = buf.toString("utf8", 0, n);
   // The social tags come before the page's JSON-LD, which can run long.
-  const end = text.indexOf("</head>");
-  return end < 0 ? text : text.slice(0, end);
+  const end = BUF.subarray(0, n).indexOf("</head>");
+  return BUF.toString("utf8", 0, end < 0 ? n : end);
 }
 
 const unescape = (s) => s.replace(/&quot;/g, '"').replace(/&#x27;/g, "'")
   .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 
-function meta(h, key) {
-  const m = h.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`));
-  return m ? unescape(m[1]) : null;
+// A page's meta tags by key, the first of each (read once per page, not once per key).
+const META = /<meta (?:property|name)="([^"]*)" content="([^"]*)"/g;
+function metas(h) {
+  const found = new Map();
+  for (const m of h.matchAll(META)) if (!found.has(m[1])) found.set(m[1], unescape(m[2]));
+  return found;
 }
 
 function pngSize(file) {
@@ -65,16 +68,18 @@ for (const file of files) {
   // social tags: a share of it should show the card of the page it points at.
   if (canonical !== own) continue;
   checked++;
-  const bad = (why) => fails.push(`${rel}: ${why}`);
+  const tags = metas(h);
+  const meta = (key) => (tags.has(key) ? tags.get(key) : null);
+  const bad =(why) => fails.push(`${rel}: ${why}`);
   for (const key of ["og:title", "og:description", "og:type", "og:url", "og:image",
     "og:image:alt"]) {
-    if (!meta(h, key) || !meta(h, key).trim()) bad(`no ${key}`);
+    if (!meta(key) || !meta(key).trim()) bad(`no ${key}`);
   }
-  if (meta(h, "og:url") !== canonical) bad(`og:url ${meta(h, "og:url")} is not the canonical ${canonical}`);
-  if (meta(h, "twitter:card") !== "summary_large_image") bad("twitter:card is not summary_large_image");
-  if (meta(h, "og:image:width") !== "1200" || meta(h, "og:image:height") !== "630")
+  if (meta("og:url") !== canonical) bad(`og:url ${meta("og:url")} is not the canonical ${canonical}`);
+  if (meta("twitter:card") !== "summary_large_image") bad("twitter:card is not summary_large_image");
+  if (meta("og:image:width") !== "1200" || meta("og:image:height") !== "630")
     bad("og:image:width/height is not 1200x630");
-  const image = meta(h, "og:image") || "";
+  const image = meta("og:image") || "";
   // The tracked index.html is unstamped; pages.yml stamps its own checkout.
   const stamp = rel === "index.html" ? "(?:\\?v=([0-9a-f]{8}))?" : "\\?v=([0-9a-f]{8})";
   const m = image.match(new RegExp(`^https://cryptic\\.paultarjan\\.com/([^?]+)${stamp}$`));
@@ -86,7 +91,7 @@ for (const file of files) {
     if (!slug) bad(`og:image is ${img}, not this page's own card`);
     else if (!cards[slug[1]] || cards[slug[1]].v !== v || cards[slug[1]].url !== canonical)
       bad(`og/page/cards.json does not hold ${img}?v=${v} for ${canonical}`);
-    else if (cards[slug[1]].title !== meta(h, "og:title")) bad("the card's title is not og:title");
+    else if (cards[slug[1]].title !== meta("og:title")) bad("the card's title is not og:title");
   }
   const png = path.join(ROOT, img);
   if (fs.existsSync(png)) {
