@@ -202,31 +202,26 @@ got = fa.glue_mended(clued(FRAG_OLD), clued(FRAG_NEW))
 check("a fragment last word is mended alone", {"1-across", "2-across"} <= got, got)
 check("a word cut at a line's end stays held in a lone clue", "3-across" not in got, got)
 
-# times-2381 17d: "Metallic tone (two trouble)" for "(two words)", "trouble" the last word of 23a, whose line sits level with it
-# in the next column. level_words measures that off the page's boxes (a word in another column, level with one of the clue's own
-# lines); a lone such word then replaces the held clue, in a file of any count, annotated or not. The same word with no box at
-# that height is no evidence: the held clue stays. keep_held_clues and corrected_clues both take glue_mended's lights.
-def box(x0, y0, x1, y1, text):
-    return (x0, y0, x1, y1, text)
-
-
-COLS = [[(100, 120, 100, 400, "23 Fashion of woe trouble"), (200, 220, 100, 400, "24 Sea dog (4)")],
-        [(100, 120, 500, 800, "17 Metallic tone (two words)"), (200, 220, 500, 800, "18 Fruit (4)")]]
-LAID = {"1-across": ("Metallic tone (two words)", "5", None), "2-across": ("Fruit", "4", None)}
-ROWS = {"djvu": [[box(100, 100, 130, 120, "23"), box(340, 100, 400, 120, "trouble"), box(500, 100, 530, 120, "17"),
-                  box(700, 100, 800, 120, "words)")],
-                 [box(340, 200, 400, 220, "dog"), box(500, 200, 530, 220, "18")]]}
-level = fa.level_words({"djvu": COLS}, ROWS, LAID)
-check("a word of the next column level with the clue's line is measured", "trouble" in level.get("1-across", ()), level)
-check("the clue's own words are no evidence", "words" not in level.get("1-across", ()), level)
-LOW = {"djvu": [ROWS["djvu"][0][:1] + [box(340, 300, 400, 320, "trouble")] + ROWS["djvu"][0][2:], ROWS["djvu"][1]]}
-low = fa.level_words({"djvu": COLS}, LOW, LAID)
-check("the word with no box at the clue's height is not", "trouble" not in low.get("1-across", ()), low)
+# times-2381 17d: "Metallic tone (two trouble)" for "(two words)", "trouble (7)" the last line of 23a, level with it in the next
+# column. level_lines measures that off the column lines (the whole lines of other columns level with one of the clue's own
+# lines); a held stretch that is such a whole line, where the reread has words of its own (or the held clue ends), replaces the
+# held clue, in a file of any count, annotated or not. A word inside a longer neighbour line, a line with no level box, and a
+# word the reread merely lost from the middle stay held.
+COLS = [[(100, 120, 100, 400, "trouble (7)."), (200, 220, 100, 400, "24 Sea dog by the door (4)")],
+        [(100, 120, 500, 800, "17 Metallic tone (two words)"), (200, 220, 500, 800, "18 Attack by bear (4)")]]
+LAID = {"1-across": ("Metallic tone (two words)", "5", None), "2-across": ("Attack by bear", "4", None)}
+level = fa.level_lines({"djvu": COLS}, LAID)
+check("a whole line of the next column level with the clue's line is measured", "trouble" in level.get("1-across", ()), level)
+check("a line not level is not", "sea dog by the door" not in level.get("1-across", ()), level)
+check("the clue's own line is not", "metallic tone two words" not in level.get("1-across", ()), level)
+LOW = [[(300, 320, 100, 400, "trouble (7)."), COLS[0][1]], COLS[1]]
+low = fa.level_lines({"djvu": LOW}, LAID)
+check("the line with no box at the clue's height is not", "trouble" not in low.get("1-across", ()), low)
 
 CROSS_NEW = clued(["Metallic tone (two words)", "Sea dog", "Fruit"])
 CROSS_OLD = clued(["Metallic tone (two trouble)", "Sea dog", "Fruit"])
 got = fa.glue_mended(CROSS_OLD, CROSS_NEW, level)
-check("a lone measured stray word is the reread's", got == {"1-across"}, got)
+check("a lone measured stray line is the reread's", got == {"1-across"}, got)
 got = fa.glue_mended(CROSS_OLD, CROSS_NEW, low)
 check("the same word with no box at that height stays held", not got, got)
 got = fa.glue_mended(CROSS_OLD, CROSS_NEW)
@@ -235,8 +230,15 @@ CROSS_OLD["entries"][0]["annotation"] = {"definition": "Metallic tone"}
 got = fa.glue_mended(CROSS_OLD, CROSS_NEW, level)
 check("an annotated clue goes too", got == {"1-across"}, got)
 other = clued(["Metallic tune (two trouble)", "Sea dog", "Fruit"])
-got = fa.glue_mended(other, CROSS_NEW, level)
-check("a held clue differing by another word too stays", not got, got)
+check("a held clue differing by another word too stays", not fa.glue_mended(other, CROSS_NEW, level), "")
+# "by" is a word of a longer neighbour line, level with the clue's second line: a reread without it is no evidence.
+by_level = fa.level_lines({"djvu": [[(200, 220, 100, 400, "24 Sea dog by the door (4)")], COLS[1]]}, LAID)
+by_new = clued(["Metallic tone (two words)", "Attack bear", "Fruit"])
+by_old = clued(["Metallic tone (two words)", "Attack by bear", "Fruit"])
+check("a word inside a longer neighbour line stays held", not fa.glue_mended(by_old, by_new, by_level), by_level)
+# a word the reread lost from the middle, whole line or not, is no evidence either.
+mid_old = clued(["Metallic trouble tone (two words)", "Sea dog", "Fruit"])
+check("a mid-clue word the reread lost stays held", not fa.glue_mended(mid_old, CROSS_NEW, level), "")
 
 # without_edge_marks: one short mark left of the numbers is the page's neighbouring print, not the line's first word.
 EDGE = [[(2047, y, 2200, y + 20, "13 Insect in a heap on")] for y in (100, 140, 180)] + \

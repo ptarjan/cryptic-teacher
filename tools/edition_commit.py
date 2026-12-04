@@ -233,6 +233,9 @@ def row(rel, inputs_key, found, files_hash, scan_key, sol_seen, verdicts, vlm=No
     takes them while it is current). 10-26: 41 links over 240 Gale Times
     hosts lost so, 7 of them to unanswered puzzles."""
     import scan_queue
+    # crossLevel (fa.level_lines) is the merge's evidence, used by decide() / guard_held(): it is no part of the row.
+    verdicts = [{k: v for k, v in x.items() if k != "crossLevel"} if isinstance(x, dict) and "crossLevel" in x else x
+                for x in verdicts]
     out = {"edition": rel, "inputs": inputs_key, "scan": found, "filesHash": files_hash, "scanKey": scan_key,
            "solutionKey": solution_key, "solutionsSeen": sol_seen, "verdicts": verdicts,
            "readAt": scan_queue.now()}

@@ -21744,11 +21744,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     verdict["lights"] = len(rg.light_cells(grid))
     verdict["agreed"] = sum(1 for t, _, _ in laid.values() if t)
     try:
-        level = level_words(cols, {"djvu": lines, **rapid}, laid)
+        level = level_lines(cols, laid)
     except (TypeError, ValueError, IndexError, AttributeError):
         level = None  # evidence only: a page whose words do not fit it files as before
     if level:
-        verdict["crossLevel"] = level  # CROSS_LEVEL: the words level with a clue's lines in another column (crossed_replaced)
+        verdict["crossLevel"] = level  # CROSS_LEVEL: the whole lines level with a clue's lines in another column (crossed_replaced)
     if blank:
         verdict["blank"] = blank
     puzzle = build(n, day, grid, how, laid, edition_of(d, found), leaf, series=filing_series(paper),
@@ -38181,7 +38181,7 @@ def glue_mended(old, puzzle, level=None):
     return glue_counted(old, puzzle) | crossed_replaced(old, now, level)
 
 
-#: CROSS_LEVEL: set by decide() / guard_held() to the reading's verdict["crossLevel"] ({light: [words]}, level_words).
+#: CROSS_LEVEL: set by decide() / guard_held() to the reading's verdict["crossLevel"] ({light: [line words]}, level_lines).
 CROSS_LEVEL = contextvars.ContextVar("CROSS_LEVEL", default=None)
 
 
@@ -38190,55 +38190,59 @@ def spans_level(a0, a1, b0, b1):
     return b0 <= (a0 + a1) / 2 <= b1 or a0 <= (b0 + b1) / 2 <= a1
 
 
+def line_words(text):
+    """The words of a column line `text` with its number and count off, lower-cased, as one string: "23 Fashion of woe" and
+    "trouble (7)." give "fashion of woe" and "trouble"."""
+    text = re.sub(r"\s*\([^()]*\)\W*$", "", re.sub(r"^[\W\d]+", "", text or ""))
+    return " ".join(m.group().lower() for m in CLUE_TOKEN.finditer(text))
+
+
 def own_lines(text, col):
-    """The lines of the column `col` (columns()' (y0, y1, x0, x1, text) rows) whose letters, number off, are part of the
-    clue `text`'s letters: the clue's own lines in that column (three letters or more, so a count alone is none)."""
+    """The lines of the column `col` (columns()' (y0, y1, x0, x1, text) rows) whose letters, number and count off (line_words),
+    are part of the clue `text`'s letters: the clue's own lines in that column (three letters or more)."""
     key = lambda t: re.sub(r"[\W_]+", "", (t or "").lower())
     whole = key(text)
-    return [ln for ln in col if len(key(re.sub(r"^[\W\d]+", "", ln[4]))) >= 3 and key(re.sub(r"^[\W\d]+", "", ln[4])) in whole]
+    return [ln for ln in col if len(key(line_words(ln[4]))) >= 3 and key(line_words(ln[4])) in whole]
 
 
-def level_words(cols, rows, laid):
-    """{light: [words]}: for each clue of `laid` ({light: (text, ...)}), the words, lower-cased and not in the clue, whose
-    own boxes (`rows`: {reader: [[(x0, y0, x1, y1, text) per word] per row]}) stand in another clue column than the clue's
-    own, level (spans_level) with one of the clue's own lines (own_lines of that reader's `cols`, {reader: columns()}). The
-    page's measured evidence that such a word was a neighbouring column's, whatever a held clue holds of it."""
+def level_lines(cols, laid):
+    """{light: [line words]}: for each clue of `laid` ({light: (text, ...)}), the whole lines (line_words) of the other clue
+    columns that stand level (spans_level) with one of the clue's own lines (own_lines), from each reader's `cols`
+    ({reader: columns()}). The page's measured evidence for a neighbouring column's line that a held clue holds whole."""
     out = {}
-    for reader, columns_ in cols.items():
-        extents = [(min(ln[2] for ln in col), max(ln[3] for ln in col)) if col else None for col in columns_]
-        words = [w for row in rows.get(reader) or () for w in row]
+    for columns_ in cols.values():
         for lid, laid_ in laid.items():
             text = laid_[0] if laid_ else None
             if not (text or "").strip():
                 continue
-            mine = {m.group().lower() for m in CLUE_TOKEN.finditer(text)}
             for side, col in enumerate(columns_):
-                lines = own_lines(text, col) if col else []
-                for w in words if lines else ():
-                    mid = (w[0] + w[2]) / 2
-                    where = [k for k, ext in enumerate(extents) if ext and ext[0] <= mid <= ext[1]]
-                    if where and side not in where and any(spans_level(w[1], w[3], ln[0], ln[1]) for ln in lines):
-                        out.setdefault(lid, set()).update(m.group().lower() for m in CLUE_TOKEN.finditer(str(w[4]))
-                                                          if m.group().lower() not in mine)
-    return {lid: sorted(ws) for lid, ws in out.items() if ws}
+                mine = own_lines(text, col) if col else []
+                for other, col2 in enumerate(columns_):
+                    for ln in col2 if mine and other != side else ():
+                        if line_words(ln[4]) and any(spans_level(ln[0], ln[1], m[0], m[1]) for m in mine):
+                            out.setdefault(lid, set()).add(line_words(ln[4]))
+    return {lid: sorted(ws) for lid, ws in out.items()}
 
 
 def stray_only(was, now, level):
-    """Whether the held clue text `was` differs from the reread's `now` only by words in `level` (a set): each differing
-    stretch holds words of the held clue, every one of them in `level`."""
+    """Whether the held clue text `was` differs from the reread's `now` only by stretches of the held clue that are each the
+    whole words of one line in `level` (a set of line_words strings), where the reread has words of its own or the held clue
+    ends (its count aside): a clue that merely loses a word from its middle is no evidence."""
     import difflib
     toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")]
-    old = toks(was)
-    ops = [o for o in difflib.SequenceMatcher(None, old, toks(now), autojunk=False).get_opcodes() if o[0] != "equal"]
-    return bool(ops) and all(i1 > i0 and set(old[i0:i1]) <= level for _, i0, i1, _, _ in ops)
+    old, new = toks(was), toks(now)
+    ops = [o for o in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes() if o[0] != "equal"]
+    return bool(ops) and all(i1 > i0 and " ".join(old[i0:i1]) in level
+                             and (j1 > j0 or all(w.isdigit() for w in old[i1:])) for _, i0, i1, j0, j1 in ops)
 
 
 def crossed_replaced(old, now, level=None):
-    """{lights} of the held file `old` whose clue holds a word of another column's line, the reread's `now` ({light:
-    clue}) clean of it: the held and the reread text differ only by words that `level` ({light: [words]}, the read's
-    level_words, else CROSS_LEVEL) puts in another column level with the clue's own lines (times-2381 17d: "(two trouble)",
-    the last word of 23a, for "(two words)"). One such word is enough: it is measured, not shared by chance. The reread clue
-    passes reread_clean; not a clue a source_clue_wrong / setter_error row names. An annotated clue goes too, as glue_mended's."""
+    """{lights} of the held file `old` whose clue holds a whole line of another column, the reread's `now` ({light: clue})
+    clean of it: the held and the reread text differ only by stretches that are each the words of one line `level` ({light:
+    [line words]}, the read's level_lines, else CROSS_LEVEL) puts in another column level with the clue's own lines (times-2381
+    17d: "(two trouble)", "trouble (7)" the last line of 23a, for "(two words)"), the reread having words of its own there or
+    the held clue ending there (stray_only). The reread clue passes reread_clean; not a clue a source_clue_wrong /
+    setter_error row names. An annotated clue goes too, as glue_mended's."""
     level = CROSS_LEVEL.get() if level is None else level
     if not level:
         return set()
