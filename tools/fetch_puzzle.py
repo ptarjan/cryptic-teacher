@@ -3342,6 +3342,10 @@ def index_row(path):
         # Written only where the puzzle needs a preamble it does not hold
         # (puzzle_integrity.awaits_preamble): the annotation pickers leave it out.
         **({"awaitsPreamble": True} if puzzle_integrity.awaits_preamble(p) else {}),
+        # Written only on a numerical puzzle (`numeric: true`, every answer
+        # digits): the annotation pickers leave it out, since wordplay reads an
+        # answer as A-Z only (wordplay.letters), so no hint can be checked.
+        **({"numeric": True} if p.get("numeric") is True else {}),
         # Clue coverage, written ONLY where some clue is unreadable: absent
         # means every entry carries a clue, which is nearly every puzzle. The
         # browser downloads all of index.js, so a field that would say "28 of

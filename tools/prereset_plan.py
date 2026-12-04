@@ -2464,6 +2464,10 @@ BACKLOG_CASES = [
     # a puzzle whose clue says "see preamble" with no preamble is never queued
     ([_row("times-29600", "2026-09-01"), _row("times-29602", "2026-09-03", awaitsPreamble=True)],
      (), (), (), ["times-29600"]),
+    # a numerical puzzle (`numeric`, every answer digits) is never queued: no
+    # hint of it can be checked (wordplay.letters keeps A-Z only)
+    ([_row("times-29600", "2026-09-01"), _row("listener-111", "2026-09-03", numeric=True)],
+     (), (), (), ["times-29600"]),
     # a blank light on a puzzle whose answer key is a blog's write-up is a parser
     # miss, never a solve (apply_solution.check_writeup refuses it): not queued
     ([_row("times-29600", "2026-09-01"),
@@ -2857,7 +2861,8 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=()):
     annotate_blocked, solve_blocked, only = set(annotate_blocked), set(solve_blocked), set(only)
     todo = [p for p in rows
             if not p["annotated"] and p["id"] not in annotate_blocked
-            and not p.get("awaitsPreamble") and series.is_cryptic(p["series"])
+            and not p.get("awaitsPreamble") and not p.get("numeric")
+            and series.is_cryptic(p["series"])
             and (p.get("hasSolutions") or p.get("modelPartial")
                  or (cold_solvable(p) and p["id"] not in solve_blocked))
             and (not only or p["series"] in only)]
@@ -2874,7 +2879,8 @@ def reannotate_tier(rows, annotate_blocked=(), only=(), taken=()):
     ids = shape_queue.puzzle_ids()
     return round_robin([p for p in rows if p["id"] in ids and p["annotated"] and p["id"] not in taken
                         and p["id"] not in annotate_blocked and not p.get("style")
-                        and not p.get("awaitsPreamble") and series.is_cryptic(p["series"])
+                        and not p.get("awaitsPreamble") and not p.get("numeric")
+                        and series.is_cryptic(p["series"])
                         and (not only or p["series"] in only)])
 
 
