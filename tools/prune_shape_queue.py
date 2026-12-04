@@ -43,7 +43,7 @@ def stale_ids(rs, load, bugs=None):
                 out.add(r["id"])
                 if bugs is not None:
                     bugs[r["id"]] = msg
-            elif Q.settled(entries[clue], r.get("reason", "")):
+            elif Q.settled(entries[clue], r.get("reason", ""), puzzle):
                 out.add(r["id"])
     return out
 

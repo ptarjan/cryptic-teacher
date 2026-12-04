@@ -396,7 +396,7 @@ def flagged(puzzle):
     tools/prune_shape_queue.py drops the rows."""
     got = _by_entry(puzzle, pending().get(puzzle.get("id")))
     by_id = {f"{e['number']}-{e['direction']}": e for e in puzzle.get("entries") or []}
-    return {k: why for k, why in got.items() if not settled(by_id[k], why)}
+    return {k: why for k, why in got.items() if not settled(by_id[k], why, puzzle)}
 
 
 def listed(puzzle):
@@ -415,7 +415,7 @@ def hidden(puzzle):
     by_id = {f"{e['number']}-{e['direction']}": e for e in puzzle.get("entries") or []}
     pid = puzzle.get("id")
     return {k: why for k, why in got.items()
-            if not exempt_reason(pid, why, puzzle) and not settled(by_id[k], why)}
+            if not exempt_reason(pid, why, puzzle) and not settled(by_id[k], why, puzzle)}
 
 
 _listed_cache = {}
@@ -877,7 +877,19 @@ _ENTRY_RULES = {"model-fixable": lambda e, a: _bad_tree(e, a),
                 "walkthrough-gate": lambda e, a: _bad_tree(e, a) or _walkthrough_gap(e, a)}
 
 
-def settled(entry, reason):
+def flag_refused(entry, flag, puzzle):
+    """True when the stored `flag` (wordplayOnly, definedByPreamble) on `entry` is still refused: the hint
+    holds it, the puzzle's style profile does not allow it, and the puzzle is not an authored one (which is
+    refused wordplayOnly only). The same test validate_annotations files as an error (a warning while the
+    row is queued), so a row for it is stale exactly when this is False."""
+    import style_profile
+    import validate_annotations as V
+    ann = entry.get("annotation") or {}
+    return (flag in ann and not style_profile.of(puzzle).allows_flag(flag)
+            and (not V.is_authored(puzzle) or flag == "wordplayOnly"))
+
+
+def settled(entry, reason, puzzle=None):
     """True when every detector the row's reason names is known and none fires on
     the entry's annotation as it stands: the row is stale (the clue was fixed
     by another sweep, or the detector changed after the row was queued) and a
@@ -886,6 +898,13 @@ def settled(entry, reason):
     is never settled: only the model can say those are done. "model-fixable" and
     "walkthrough" are re-checked (the tree gives the answer now; no walkthrough gap)."""
     ann = entry.get("annotation")
+    if ann and puzzle is not None:
+        # A stored flag the style profile refuses (validate_annotations.FLAG_REFUSAL_REASON): stale once the
+        # hint no longer holds the flag, or the profile (its preamble wording, its band) now allows it.
+        import validate_annotations as V
+        for flag, why in V.FLAG_REFUSAL_REASON.items():
+            if str(reason).strip() == why:
+                return not flag_refused(entry, flag, puzzle)
     if ann and str(reason).split(":")[0].strip() == "ddMissesWordplay":
         # A double definition has no tree, so the checks below never see it: stale once the
         # lesson check no longer fires on the clue (telegraph-18307 26a, once an anagram needs

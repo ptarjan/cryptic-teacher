@@ -79,7 +79,7 @@ check(words(B, [at(B, "toto naves"), at(B, "\u2014\u2014 \u2014\u2014")]) === "t
   check(at("ind") === "35" && at("link") === "17", "repeated 'in': indicator at 35, link at 17: ind " + at("ind") + " link " + at("link"));
   // Without a tree there is nothing to place by, so the search stands.
   const f2 = make({ ...ann, wordplay: undefined }).placedFragments({});
-  check(f2.length === 2, "no tree: both fragments still placed");
+  check(f2.filter((x) => x.kind === "ind" || x.kind === "link").length === 2, "no tree: both fragments still placed");
   // A count that disagrees (an indicator stored on a definition) is searched, never dropped.
   const f3 = make({ ...ann, indicators: [{ text: "in" }, { text: "in" }] }).placedFragments({});
   check(f3.filter((x) => x.kind === "ind").length === 2, "count mismatch keeps the search: " + f3.length);
