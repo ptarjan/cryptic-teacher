@@ -1361,7 +1361,7 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Rubbish!",
+      "text": "Rubbish",
       "at": 0
      }
     ],
@@ -1369,9 +1369,14 @@
      "op": "container",
      "indicators": [
       {
-       "text": "dans",
-       "at": 37,
-       "note": "dans is French for in, so the case goes inside the station"
+       "text": "It should be",
+       "at": 9,
+       "note": "this introduces the arrangement the pieces are to be put into"
+      },
+      {
+       "text": "est dans",
+       "at": 33,
+       "note": "French for 'is in', so one piece is placed inside another"
       }
      ],
      "parts": [
@@ -1379,24 +1384,25 @@
        "words": "la gare",
        "at": 42,
        "gives": "GARE",
-       "note": "French for the station, written GARE"
+       "note": "la gare is French for the station, and the French noun is used"
       },
       {
        "words": "La valise",
        "at": 23,
        "gives": "BAG",
-       "note": "French for the suitcase, a bag"
+       "note": "la valise is French for the suitcase, and an English word for luggage is used"
       }
      ]
     },
     "explanation": {
-     "surface": "A French sentence: the suitcase is in the station.",
-     "walkthrough": "Translate the French: the suitcase (BAG) is in (dans) the station (GARE).",
-     "definitionFit": "Rubbish as an exclamation means nonsense, which is also this word."
+     "surface": "A French teacher dismisses a pupil's sentence and supplies the correct one: the suitcase is in the station.",
+     "walkthrough": "'It should be' introduces the instruction and 'est dans' (is in) gives it: the luggage, in English, goes inside GARE, left in French.",
+     "definitionFit": "Both are nouns for waste that is thrown away, or for nonsense."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true
+     "aptDefinition": false,
+     "misdirectedWord": "Rubbish"
     }
    }
   },
@@ -1430,29 +1436,38 @@
      "op": "anagram",
      "indicators": [
       {
+       "text": "mop up",
+       "at": 12,
+       "note": "mopping pushes a spill about, so the letters are moved around"
+      },
+      {
        "text": "shed",
        "at": 36,
-       "note": "shed suggests the letters are cast off and fall into new places"
+       "note": "things that are shed are scattered, so the letters fall in a new order"
       }
      ],
      "parts": [
       {
        "words": "tear",
-       "at": 23
+       "at": 23,
+       "note": "taken as written"
       },
       {
        "words": "tot",
-       "at": 32
+       "at": 32,
+       "note": "taken as written"
       }
      ]
     },
     "explanation": {
-     "surface": "A parent buys something to stop a toddler crying.",
-     "definitionFit": "To pay for something for someone is to stand them it, a phrasal synonym."
+     "surface": "Someone buys a crying toddler a present and wipes the child's eyes.",
+     "walkthrough": "'mop up' and 'shed' together disturb TEAR and TOT, the only words that supply letters.",
+     "definitionFit": "Each means to pay for something as a present: 'I'll buy lunch for you'."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "shed"
     }
    }
   },

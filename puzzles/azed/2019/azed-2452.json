@@ -1706,7 +1706,8 @@
      "indicators": [
       {
        "text": "round",
-       "note": "round means surrounding, so the shuffled letters go about a single letter"
+       "at": 35,
+       "note": "round means surrounding, so one part encloses another"
       }
      ],
      "parts": [
@@ -1715,7 +1716,8 @@
        "indicators": [
         {
          "text": "twitching",
-         "note": "twitching means jerking about, so the letters move into a new order"
+         "at": 25,
+         "note": "twitching is jerky movement, so the letters shift about"
         }
        ],
        "parts": [
@@ -1724,65 +1726,53 @@
          "indicators": [
           {
            "text": "left by",
-           "note": "left by means abandoned, so these letters depart from the word"
+           "at": 10,
+           "note": "what has left is no longer there, so some letters go"
           }
          ],
          "parts": [
           {
            "words": "angler",
+           "at": 18,
            "note": "taken as written"
           },
           {
-           "gives": "AN"
+           "words": "one",
+           "at": 6,
+           "gives": "AN",
+           "note": "an is the indefinite article, meaning one"
           }
          ]
         }
        ]
       },
       {
-       "op": "deletion",
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 41,
+         "note": "the end of a word is its final letter"
+        }
+       ],
        "parts": [
         {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "one",
-           "gives": "AN",
-           "note": "an means one, the indefinite article"
-          },
-          {
-           "op": "last",
-           "indicators": [
-            {
-             "text": "end of",
-             "note": "the end of a word is its last letter"
-            }
-           ],
-           "parts": [
-            {
-             "words": "line",
-             "note": "last letter of line"
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "gives": "AN"
+         "words": "line",
+         "at": 48
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A fisherman jerking his rod leaves bait on the hook beside the end of his line.",
-     "walkthrough": "'One' is the article an, not the digit; what the fisherman's word keeps after losing it is shaken up around the line's last letter.",
-     "definitionFit": "Leger bait, or ledger bait, is fishing bait that rests fixed on the bottom."
+     "surface": "A fisherman jerking the tip of the line has abandoned some bait.",
+     "walkthrough": "'left by' removes letters, 'twitching' disturbs the remaining GLER and 'round' encloses the 'end of' the line. The one who leaves is an article, not a fish.",
+     "definitionFit": "It is an angling term, a variant spelling, for bait fixed to lie on the bottom."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "one"
+     "misdirectedWord": "left"
     }
    }
   },
