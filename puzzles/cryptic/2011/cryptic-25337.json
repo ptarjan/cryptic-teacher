@@ -1285,32 +1285,46 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "Cook",
        "at": 0,
-       "note": "to cook something is to tamper with it, so the letters are rearranged"
+       "note": "to cook something is to alter it, as in cooking the books, so the letters are rearranged"
       }
      ],
      "parts": [
       {
-       "words": "equivocating",
-       "at": 6
-      },
-      {
-       "words": "gite",
-       "at": 40
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "having binned",
+         "at": 20,
+         "note": "binned means thrown away, so some letters are discarded"
+        }
+       ],
+       "parts": [
+        {
+         "words": "equivocating",
+         "at": 6
+        },
+        {
+         "words": "messy gite",
+         "at": 34,
+         "gives": "ETIG",
+         "note": "a gite is a French holiday cottage, and messy puts its letters out of order"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A cook hedges and throws out the messy holiday cottage food.",
-     "walkthrough": "'having binned messy gite' removes the letters G, I, T, E in any order from EQUIVOCATING; 'Cook' rearranges the rest. A gite is a French holiday cottage.",
-     "definitionFit": "Chicken cooked in red wine is a classic French dish."
+     "surface": "A chef hedges after throwing out the sloppy food of a French holiday cottage.",
+     "walkthrough": "'messy' lets the letters of GITE leave in any order, 'having binned' throws them out to leave QUVOCAIN, and 'Cook' rearranges those.",
+     "definitionFit": "It is a French dish of chicken stewed in red wine."
     },
     "features": {
-     "answerInScene": false,
+     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Cook"
     }

@@ -723,7 +723,12 @@
       {
        "text": "erroneously",
        "at": 14,
-       "note": "the letters are put together wrongly, in a mistaken order"
+       "note": "erroneously means wrongly, so the letters are in the wrong order and need rearranging"
+      },
+      {
+       "text": "with inclusive",
+       "at": 38,
+       "note": "inclusive means everything is counted in, so all the letters go into one pool"
       }
      ],
      "parts": [
@@ -735,24 +740,39 @@
        "words": "one",
        "at": 34,
        "gives": "I",
-       "note": "I is the Roman numeral one"
+       "note": "I is the Roman numeral for one"
       },
       {
-       "words": "reduced price",
-       "at": 53,
-       "gives": "PR",
-       "note": "price cut short to its abbreviation PR"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "reduced",
+         "at": 53,
+         "note": "reduced means made smaller, so a word is cut short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "price",
+         "at": 61
+        },
+        {
+         "gives": "ICE",
+         "note": "the letters lost when the word is shortened to its abbreviation"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A request to deliver one item at a cut-price rate, all-inclusive.",
-     "walkthrough": "'erroneously' rearranges DELIVER with I and PR, the abbreviation of price, 'with inclusive' joining them in.",
-     "definitionFit": "A pile driver is a machine that hammers piles, the posts that lay foundations, into the ground."
+     "surface": "A helper mistakenly drops off an item at a discount.",
+     "walkthrough": "'layer' is someone who lays. 'reduced' cuts PRICE to PR, 'with inclusive' counts it in, and 'erroneously' rearranges the lot.",
+     "definitionFit": "The machine hammers posts into the ground to hold up a building."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true
+     "aptDefinition": true,
+     "misdirectedWord": "layer"
     }
    }
   },
