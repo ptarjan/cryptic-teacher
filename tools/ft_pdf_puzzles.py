@@ -843,6 +843,8 @@ def parse_clues(text):
     for ln in lines:
         if not ln:
             continue
+        if clues and HEADER.search(ln):
+            break       # a second puzzle's header (a yesterday's-solution page): not this puzzle's clues
         if clue_text.exact_heading(ln):
             direction, last, current = clue_text.exact_heading(ln).lower(), 0, None
             continue

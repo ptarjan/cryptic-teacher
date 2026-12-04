@@ -393,6 +393,15 @@ check("printed note: enumeration", F.printed_note("1 Gunners get support weapon 
 check("printed note: heading", F.printed_note("Christmas Crossword  Set by Cinephile"), None)
 check("printed note: none", F.printed_note(None), None)
 
+# No. 14,930's page also carries another puzzle's clues (yesterday's solution
+# page, "No. 14,845"): the reader stops at that second header, so 5 clues, not 10.
+twice = F.parse_clues("CROSSWORD\nNo. 14,930 Set by LOROSO\n JOTTER PAD\nThis newspaper is not\nmentioned in the clues\n"
+                      "ACROSS\n1 Fabric (5)\n4 Show (5)\n5 Gear (5)\nDOWN\n1 Fire (5)\n2 Child (5)\n"
+                      "Solution 14,929\nCROSSWORD\nNo. 14,845 Set by NEO\n JOTTER PAD\n"
+                      "ACROSS\n1 Viking one (5)\n6 Socialite (5)\nDOWN\n1 Maths (5)\n2 Love (5)\n")
+check("second puzzle on the page is not read", (twice["number"], len(twice["clues"]), twice["preamble"]),
+      (14930, 5, "This newspaper is not mentioned in the clues"))
+
 if not fails:
     print("all passed")
 else:
