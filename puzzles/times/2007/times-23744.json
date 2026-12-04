@@ -515,35 +515,47 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "somehow",
        "at": 11,
-       "note": "somehow suggests the letters are jumbled in some unspecified way"
+       "note": "somehow means in one way or another, so the letters go in some other order"
       }
      ],
      "parts": [
       {
-       "words": "Not ready",
-       "at": 0,
-       "note": "the fodder words, from which TA is taken before rearranging"
-      },
-      {
-       "words": "TA",
-       "at": 32
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to withdraw",
+         "at": 20,
+         "note": "to withdraw is to pull out, so those letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Not ready",
+         "at": 0
+        },
+        {
+         "words": "TA",
+         "at": 32,
+         "note": "taken as written"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "The Territorial Army is pulled back because it is not ready.",
-     "walkthrough": "'somehow' rearranges NOT READY once 'to withdraw' has removed TA. TA is the Territorial Army, Britain's volunteer reserve.",
-     "definitionFit": "Yonder means over there, at a distance in a direction pointed to."
+     "surface": "Part-time soldiers are unprepared to retreat any more that way.",
+     "walkthrough": "The TA is the Territorial Army, a British reserve force. 'to withdraw' takes T and A out of NOT READY, and 'somehow' rearranges the NOREDY left.",
+     "definitionFit": "It is an old-fashioned word for over there, as in the hills in the distance."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "TA"
+     "misdirectedWord": "withdraw"
     }
    }
   },

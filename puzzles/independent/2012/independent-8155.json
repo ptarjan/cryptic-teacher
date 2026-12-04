@@ -1621,7 +1621,7 @@
       {
        "text": "in",
        "at": 5,
-       "note": "the first piece goes inside the second"
+       "note": "in means inside, so one part is placed within another"
       }
      ],
      "parts": [
@@ -1631,15 +1631,30 @@
         {
          "text": "remastered",
          "at": 19,
-         "note": "remastered means reworked, so the letters are reworked into another order"
+         "note": "remastered means produced again in a new version, so the letters are put in a new order"
         }
        ],
        "parts": [
         {
-         "words": "U.s.A.",
-         "at": 12,
-         "gives": "USA",
-         "note": "the letters of the country's abbreviation"
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "indefinitely",
+           "at": 30,
+           "note": "read as 'without the definite article', so that little word is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "the U.s.A.",
+           "at": 8,
+           "gives": "THEUSA",
+           "note": "taken as written, article included"
+          },
+          {
+           "gives": "THE"
+          }
+         ]
         }
        ]
       },
@@ -1647,19 +1662,19 @@
        "words": "Born",
        "at": 0,
        "gives": "MADE",
-       "note": "made, as in born or made a certain way"
+       "note": "born means brought into being, or created"
       }
      ]
     },
     "explanation": {
-     "surface": "The Springsteen album Born in the U.S.A. reissued in a new version.",
-     "walkthrough": "'indefinitely' tells you to drop the definite article 'the' before the country; 'remastered' looks like music-industry talk but rearranges its letters.",
-     "definitionFit": "Milos Forman's 1984 picture about Mozart, whose middle name it is."
+     "surface": "A Bruce Springsteen album is reworked without end for a movie soundtrack.",
+     "walkthrough": "'indefinitely' drops the definite article, leaving USA; 'remastered' turns that into AUS, and 'in' puts MADE inside it.",
+     "definitionFit": "It is Milos Forman's 1984 Oscar-winning picture about Mozart and Salieri."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "Born"
+     "misdirectedWord": "indefinitely"
     }
    }
   }

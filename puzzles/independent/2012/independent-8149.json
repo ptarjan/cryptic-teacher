@@ -1257,45 +1257,58 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "around",
        "at": 20,
-       "note": "around suggests letters moved about, so the fodder is rearranged"
+       "note": "around suggests moving about the place, so the letters shift to new positions"
       }
      ],
      "parts": [
       {
-       "words": "splattered",
-       "at": 9
-      },
-      {
-       "op": "last",
+       "op": "deletion",
        "indicators": [
         {
-         "text": "finally",
-         "at": 36,
-         "note": "finally picks the closing letter of the word absorbed"
+         "text": "for removal",
+         "at": 44,
+         "note": "something for removal is to be taken away, so it is dropped"
         }
        ],
        "parts": [
         {
-         "words": "absorbed",
-         "at": 27
+         "words": "splattered",
+         "at": 9
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "finally",
+           "at": 36,
+           "note": "finally points to the last letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "absorbed",
+           "at": 27
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A chemical splashed about is soaked up before being cleared away.",
-     "walkthrough": "SPLATTERED rearranged, with D (the last letter of 'absorbed') taken out for removal, gives the answer.",
-     "definitionFit": "Saltpetre is potassium nitrate, a compound used in gunpowder."
+     "surface": "A spilt substance is soaked up at last so it can be cleaned away.",
+     "walkthrough": "'for removal' takes out the D that 'finally' picks, leaving SPLATTERE, and 'around' rearranges that.",
+     "definitionFit": "It is potassium nitrate, an ingredient of gunpowder."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "around"
     }
    }
   },
