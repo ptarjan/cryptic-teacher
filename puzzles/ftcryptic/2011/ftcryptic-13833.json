@@ -633,7 +633,7 @@
    },
    "solution": "PRIVATEEYE",
    "annotationWithheld": {
-    "why": "The clue as held is only 'See preamble': the light is unclued in print, so no clue word defines the answer and there is no wordplay. Only the preamble ('50 today') defines it, which needs definedByPreamble, and the ftcryptic strict profile refuses that flag. A `def` of 'See preamble' would be made up. Fix: allow the flag for an FT puzzle that prints a preamble.",
+    "why": "Clue as held: 'See preamble'. The preamble says this entry is unclued, so it has no defining word and no wordplay; only the preamble ('50 today', linked to 10 solutions) defines it, and definedByPreamble is refused for this puzzle because its preamble says 'unclued' rather than that clues lack a definition.",
     "clue": "See preamble"
    }
   },
@@ -1384,7 +1384,8 @@
     "definitions": [
      {
       "text": "Californian boulevard",
-      "at": 34
+      "at": 34,
+      "note": "a major road through the San Fernando Valley in Los Angeles"
      }
     ],
     "wordplay": {
@@ -1392,24 +1393,29 @@
      "indicators": [
       {
        "text": "In",
-       "note": "the answer lies inside the run of words that follows, spanning two of them"
+       "at": 0,
+       "note": "means inside, so look within the run of words that follows for consecutive letters"
+      },
+      {
+       "text": "seen",
+       "at": 24,
+       "note": "what is seen there is visible in the printed text, so the letters can be read off in order"
       }
      ],
      "parts": [
       {
-       "words": "event, Uranus",
-       "gives": "VENTURA",
-       "note": "the letters running across the two words"
+       "words": "cosmic event, Uranus",
+       "at": 3
       }
      ]
     },
     "explanation": {
-     "surface": "An astronomer on a Los Angeles street watches the planet Uranus during some celestial event.",
-     "walkthrough": "Ventura Boulevard runs through the San Fernando Valley in Los Angeles. Theme: Ace Ventura, Pet Detective.",
+     "surface": "Someone on a Los Angeles street watches the planet Uranus during some celestial event.",
+     "walkthrough": "'In' and 'seen' together mark letters that run across the join of 'event' and 'Uranus'; the punctuation and the astronomy disguise the join.",
      "definitionFit": "Ventura Boulevard is a major street in Los Angeles, so the name stands for that road."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cosmic"
     }
