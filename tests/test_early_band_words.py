@@ -13,9 +13,10 @@ import numpy as np
 import ocr_clues
 from PIL import Image
 
-# Five lines, (x0, y0, x1, y1, text): the third, a title, is taller than the rest and the second tallest line is a rule.
+# Six lines, (x0, y0, x1, y1, text): the third, a title, is taller than the rest; the last, its setter in a box of its own on the title's row, is shorter than any.
 LINES = [(10, 10, 300, 34, "clue one"), (10, 40, 300, 64, "clue two"), (10, 70, 200, 110, "No. 10,383 ACROSS"),
-         (10, 120, 300, 144, "clue four"), (10, 150, 300, 174, "clue five")]
+         (10, 120, 300, 144, "clue four"), (10, 150, 300, 174, "clue five"),
+         (210, 80, 290, 100, "Set by PROTEUS")]
 asked = []
 
 
@@ -69,7 +70,7 @@ class Paper:
         for ws in lines:
             text = " ".join(w[4] for w in ws)
             if "ACROSS" in text:
-                out.append((10383, (0, 0, 1, 1), None))
+                out.append((10383, (ws[0][0], ws[0][1], ws[-1][2], ws[-1][3]), None))
         return [out, []]
 
 
@@ -78,16 +79,17 @@ ocr_clues.too_thin = lambda w, h, which: False
 img = Image.new("RGB", (310, 190), "white")
 state = type("S", (), {})()
 
-stop = lambda ws: any(t[0] == 10383 for t in Paper.headings(fa.printed_lines(ws))[0])
+stop = lambda ws: next((t[1] for t in Paper.headings(fa.printed_lines(ws))[0] if t[0] == 10383), None)
 words, whole = fa.early_band_words(img, "ch", state, stop)
 assert not whole, "stopped at the heading"
 assert any("ACROSS" in w[4] for w in words)
 assert asked[:4][0] == 2, f"the tallest line first: {asked}"
+assert any("PROTEUS" in w[4] for w in words), "the setter's box on the number's row comes back"
 assert len(words) < len(LINES), "the rest of the band was not read"
 
 asked.clear()
 words, whole = fa.early_band_words(img, "ch", state, lambda ws: False)
-assert whole and sorted(asked) == [0, 1, 2, 3, 4] and len(words) == len(LINES), (asked, words)
+assert whole and sorted(asked) == [0, 1, 2, 3, 4, 5] and len(words) == len(LINES), (asked, words)
 assert [w[4] for w in words] == [l[4] for l in LINES], "the whole read gives every line, in the page's order"
 
 # cited_printed_number: the citation only confirms; a number the neighbours pin that the citation is not is none.

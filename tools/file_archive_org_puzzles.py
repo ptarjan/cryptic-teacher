@@ -9886,7 +9886,7 @@ def grid_first_words(img, band, which, cache_path):
         paper = _GRID_FIRST.paper
         got, whole = early_band_words(
             img.crop(band), which, _GRID_FIRST,
-            lambda ws: any(t[0] == number for t in paper.headings(printed_lines(ws))[0]))
+            lambda ws: next((t[1] for t in paper.headings(printed_lines(ws))[0] if t[0] == number), None))
         words = [(x0 + band[0], y0 + band[1], x1 + band[0], y1 + band[1], t) for x0, y0, x1, y1, t in got]
         if not whole:
             return words  # a part of the band's read: not kept as its read
@@ -9925,7 +9925,7 @@ def early_band_words(img, which, state, stop):
     """(words, whole) of ocr_clues.windowed_words(img, which, [the whole of img], state), read in the likeliest heading lines' order
     (the tallest first, then the narrowest: a title is set larger than the clues round it, and short) in small groups, each line
     padded to the widest of the batch it belongs to in the whole read, so each reads as it does there. Stops once `stop(words so
-    far)` holds: (those words, False). Else all of them, (the whole read's words, True). The order changes only when a read ends."""
+    far)` holds, giving the box of the title it found, and the lines round that box (around) are read too: (those words, False). Else all of them, (the whole read's words, True). The order changes only when a read ends."""
     import numpy as np
     crop = img.convert("RGB")
     if not crop.width or not crop.height:
@@ -9976,10 +9976,7 @@ def early_band_words(img, which, state, stop):
                 xs, ys = origin[i][:, 0].tolist(), origin[i][:, 1].tolist()
                 out.append((int(min(xs) / up), int(min(ys) / up), int(max(xs) / up), int(max(ys) / up), text))
         return out
-    tall = sorted(range(len(boxes)), key=lambda i: (-(origin[i][:, 1].max() - origin[i][:, 1].min()),
-                                                    origin[i][:, 0].max() - origin[i][:, 0].min()))
-    for beg in range(0, len(tall), 4):
-        group = tall[beg:beg + 4]
+    def recognise(group):
         for b in sorted({batch_of[i] for i in group}):
             mine = [i for i in group if batch_of[i] == b]
             crops = eng.get_crop_img_list(im, [boxes[i] for i in mine])
@@ -9988,8 +9985,35 @@ def early_band_words(img, which, state, stop):
             for i, res in zip(mine, rec.postprocess_op(preds, False, wh_ratio_list=[ratios[i] for i in mine],
                                                        max_wh_ratio=widest[b])):
                 read[i] = res
-        if beg + 4 < len(tall) and stop(words_of()):
-            return words_of(), False
+
+    def around(box):
+        """The unread lines a title's setter or number may stand in, by the reach ft_headings gives its number line: level with the
+        title, or under it (top from half its height down to max(80, 1.5 heights) under its foot, over its centre within 150)
+        or beside it (top within half its height, at most twice its width right)."""
+        h = max(box[3] - box[1], 1)
+        cx = (box[0] + box[2]) / 2
+        out = []
+        for i in range(len(boxes)):
+            if i in read:
+                continue
+            x0, x1 = origin[i][:, 0].min() / up, origin[i][:, 0].max() / up
+            y0, y1 = origin[i][:, 1].min() / up, origin[i][:, 1].max() / up
+            level = y0 < box[3] and y1 > box[1]
+            under = box[1] + h / 2 <= y0 <= box[3] + max(80, 1.5 * h) and x0 - 150 <= cx <= x1 + 150
+            beside = abs(y0 - box[1]) <= h / 2 and 0 <= x0 - box[2] <= 2 * (box[2] - box[0])
+            if level or under or beside:
+                out.append(i)
+        return out
+    tall = sorted(range(len(boxes)), key=lambda i: (-(origin[i][:, 1].max() - origin[i][:, 1].min()),
+                                                    origin[i][:, 0].max() - origin[i][:, 0].min()))
+    for beg in range(0, len(tall), 4):
+        recognise(tall[beg:beg + 4])
+        if beg + 4 < len(tall):
+            hit = stop(words_of())
+            if hit:
+                # The title's setter and number lines round it (ft_headings reads them off the title's row and the lines under and beside it).
+                recognise(around(hit))
+                return words_of(), False
     return words_of(), True
 
 
