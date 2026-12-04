@@ -98,6 +98,11 @@ OPAQUE = ("stamp_assets.asset_url", "annotation.abbreviation_pairs",
           # Matched again, not rendered again, when its code moves (the stored
           # lexicon hash, build_seo_pages.indicator_lexicon_hash).
           "indicator_keys.clue_pairs",
+          # The machine that hashes clue_pairs' code (build_seo_pages.indicator_lexicon_hash):
+          # its edits (a faster parse, a memo) change how the hash is found, never a page; what
+          # it hashes is compared per stored page above. In the fingerprint, one such edit
+          # (a67681bfb9) re-rendered all 74k pages: 887 s instead of 61.
+          "code_reach.key",
           # The row machinery behind puzzles(): its code moves rows, not pages.
           "row_cache.cached_map", "puzzle_integrity", "budget", "unit_more")
 #: A file name (the last part of a path) in a string constant, as ast.dump

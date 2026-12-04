@@ -109,7 +109,9 @@ same("setter_error.json, keyed per puzzle in page_key", fp(blob_of={"tools/data/
 same("the homepage, restamped by every reindex", fp(blob_of={"index.html": Z}))
 
 code = pc.reached()
-paths = ["tools/data/lexicons/indicators.json", "style.css", "index.html", "docs/indicators.json",
+left = sorted(k for k in code if k[0] == "code_reach")
+assert not left, f"test_page_cache: code_reach is in the page fingerprint again: {left[:3]}"
+paths =["tools/data/lexicons/indicators.json", "style.css", "index.html", "docs/indicators.json",
          "puzzles/times/2002/times-21965.json", "puzzles/times/2002/times-21965.blog", "tools/fetch_puzzle.py",
          "tools/data/clue_types.json", "tools/data/lexicons/blocks.json"]
 got = pc.inputs(code, paths)
