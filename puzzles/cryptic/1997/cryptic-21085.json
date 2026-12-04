@@ -16,8 +16,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-04",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "SEDUCE",
+   "1-down": "SANCTUS",
+   "2-down": "DOWSE",
+   "3-down": "CHAMPAGNE",
+   "4-across": "AWKWARD",
+   "4-down": "ARTISTS",
+   "5-down": "KEMPT",
+   "6-down": "ANTELOPES",
+   "7-down": "DELUDE",
+   "8-down": "RESULT",
+   "9-across": "NEWSAGENT",
+   "10-across": "METAL",
+   "11-across": "TWERP",
+   "12-across": "UNSETTLED",
+   "13-across": "SLEIGHT",
+   "14-down": "ENCHILADA",
+   "15-across": "SHERPA",
+   "16-down": "EARTHYEAR",
+   "17-across": "ACCEPT",
+   "18-down": "TIDDLER",
+   "19-across": "DURESSE",
+   "19-down": "DERAIL",
+   "20-down": "ENDORSE",
+   "21-down": "FAUCET",
+   "23-down": "NINTH",
+   "24-across": "HEARD",
+   "25-down": "ACTON",
+   "26-across": "CHAIN",
+   "27-across": "LEICESTER",
+   "28-across": "TEACHER",
+   "29-across": "BRONZE"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +70,69 @@
     "text": "Corrupt head of school to teach at playing truant",
     "enumeration": "6"
    },
-   "solution": "SEDUCE"
+   "solution": "SEDUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corrupt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head of",
+         "at": 8,
+         "note": "the head of something is its front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "school",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "playing truant",
+         "at": 35,
+         "note": "a truant is absent from school without leave, so some letters go missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "teach",
+         "at": 26,
+         "gives": "EDUCATE",
+         "note": "to educate is to teach"
+        },
+        {
+         "words": "at",
+         "at": 32,
+         "gives": "AT",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A headteacher is being bribed into giving lessons in how to skip school.",
+     "definitionFit": "To corrupt someone is to lead them astray, tempting them into wrongdoing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Corrupt"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +146,40 @@
     "text": "Tuscan's arranged a hymn",
     "enumeration": "7"
    },
-   "solution": "SANCTUS"
+   "solution": "SANCTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hymn",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 9,
+       "note": "to arrange things is to put them in a particular order, so the letters get a new one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tuscan's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian from around Florence has scored a piece of church music.",
+     "definitionFit": "It is the part of the Mass that begins 'Holy, holy, holy', sung in praise of God."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "arranged"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +193,40 @@
     "text": "Look for water in window seals",
     "enumeration": "5"
    },
-   "solution": "DOWSE"
+   "solution": "DOWSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look for water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in means that the word lies within the text of the clue, its letters running in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "window seals",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Check whether damp is getting through round the glass.",
+     "definitionFit": "People do this with a forked twig or rod, hoping it will twitch over an underground spring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "seals"
+    }
+   }
   },
   {
    "number": 3,
@@ -70,10 +237,14 @@
    },
    "length": 9,
    "clue": {
-    "text": "Drink Is a hypochondriac's reported complaint?",
+    "text": "Drink is a hypochondriac's reported complaint?",
     "enumeration": "9"
    },
-   "solution": "CHAMPAGNE"
+   "solution": "CHAMPAGNE",
+   "annotationWithheld": {
+    "why": "'Drink is a hypochondriac's reported complaint?' (9) is sound: SHAM PAIN said aloud, defined by 'Drink'. The one sound indicator, 'reported', stands between the two heard pieces ('a hypochondriac's' SHAM, 'complaint' PAIN), and the notation takes one unbroken leaf per sound, so no truthful wp passes.",
+    "clue": "Drink is a hypochondriac's reported complaint?"
+   }
   },
   {
    "number": 4,
@@ -87,7 +258,53 @@
     "text": "Patients after a week may get difficult",
     "enumeration": "7"
    },
-   "solution": "AWKWARD"
+   "solution": "AWKWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "difficult",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 9,
+       "note": "after says that one part of the word follows the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "words": "week",
+       "at": 17,
+       "gives": "WK",
+       "note": "WK is the written abbreviation for week"
+      },
+      {
+       "words": "Patients",
+       "at": 0,
+       "gives": "WARD",
+       "note": "a hospital ward can mean the patients in it, taken together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in hospital may become hard to handle once seven days have gone by.",
+     "definitionFit": "A difficult customer or an awkward one is equally hard to deal with."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 4,
@@ -101,7 +318,58 @@
     "text": "Creative people first to be written into star cast",
     "enumeration": "7"
    },
-   "solution": "ARTISTS"
+   "solution": "ARTISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creative people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be written into",
+       "at": 22,
+       "note": "what is written into something ends up inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cast",
+         "at": 46,
+         "note": "to cast is to throw, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "star",
+         "at": 41
+        }
+       ]
+      },
+      {
+       "words": "first",
+       "at": 16,
+       "gives": "IST",
+       "note": "first is written 1st, and the figure 1 looks like a capital I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Writers and the like get the earliest parts in a production full of celebrities.",
+     "definitionFit": "Painters, sculptors and performers are all people who make creative work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cast"
+    }
+   }
   },
   {
    "number": 5,
@@ -115,7 +383,47 @@
     "text": "Male that's independent must be tidy",
     "enumeration": "5"
    },
-   "solution": "KEMPT"
+   "solution": "KEMPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tidy",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "'independent' is to be split in two, and its first part says that one thing goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dependent",
+       "at": 14,
+       "gives": "KEPT",
+       "note": "a kept man or woman is financially dependent on a lover"
+      },
+      {
+       "words": "Male",
+       "at": 0,
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man living on his own has to keep the place neat.",
+     "definitionFit": "Hair that is neat and combed is the opposite of unkempt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "independent"
+    }
+   }
   },
   {
    "number": 6,
@@ -129,7 +437,48 @@
     "text": "Beasts run away when covered with insects",
     "enumeration": "9"
    },
-   "solution": "ANTELOPES"
+   "solution": "ANTELOPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beasts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covered with",
+       "at": 21,
+       "note": "what is covered has something all round it, so one part wraps another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "insects",
+       "at": 34,
+       "gives": "ANTS",
+       "note": "ants are insects"
+      },
+      {
+       "words": "run away",
+       "at": 7,
+       "gives": "ELOPE",
+       "note": "to elope is to run away to get married"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Animals bolt when bugs are crawling all over them.",
+     "definitionFit": "Gazelles, impalas and wildebeest, all grazing animals, belong to this group."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 7,
@@ -143,7 +492,53 @@
     "text": "Deceive by placing foreign article in The Dandy",
     "enumeration": "6"
    },
-   "solution": "DELUDE"
+   "solution": "DELUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deceive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "placing",
+       "at": 11,
+       "note": "placing means putting something somewhere, so one part is given a position"
+      },
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in says that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Dandy",
+       "at": 38,
+       "gives": "DUDE",
+       "note": "a dude was originally a dandy, a man who dressed showily"
+      },
+      {
+       "words": "foreign article",
+       "at": 19,
+       "gives": "EL",
+       "note": "el is Spanish for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Readers are tricked by a piece from abroad slipped into The Dandy, a British children's comic.",
+     "definitionFit": "Both mean to mislead someone into believing what is false."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 8,
@@ -157,7 +552,11 @@
     "text": "Take from over the Channel over the channel",
     "enumeration": "6"
    },
-   "solution": "RESULT"
+   "solution": "RESULT",
+   "annotationWithheld": {
+    "why": "'Take from over the Channel over the channel' (6) builds DEDUCT: DE (French 'from') over DUCT (channel), defined by 'Take'. The printed answer on file is RESULT, which shares only the three crossing letters E, U and T and has no parse; it looks like a misreading of the published solution grid.",
+    "clue": "Take from over the Channel over the channel"
+   }
   },
   {
    "number": 9,
@@ -171,7 +570,47 @@
     "text": "Shopkeeper spanking wise guy with book",
     "enumeration": "9"
    },
-   "solution": "NEWSAGENT"
+   "solution": "NEWSAGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shopkeeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "spanking",
+       "at": 11,
+       "gives": "NEW",
+       "note": "spanking, as in 'spanking clean', suggests something fresh and unused"
+      },
+      {
+       "words": "wise guy",
+       "at": 20,
+       "gives": "SAGE",
+       "note": "a sage is a wise man"
+      },
+      {
+       "words": "book",
+       "at": 34,
+       "gives": "NT",
+       "note": "NT is the New Testament, part of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop owner is beating a smart aleck with a heavy volume.",
+     "definitionFit": "In Britain this is the person who runs a shop selling papers, magazines and sweets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spanking"
+    }
+   }
   },
   {
    "number": 10,
@@ -185,7 +624,36 @@
     "text": "What Victoria did on her first date — lead perhaps?",
     "enumeration": "5"
    },
-   "solution": "METAL"
+   "solution": "METAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lead perhaps",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MET AL",
+     "parts": [
+      {
+       "words": "What Victoria did on her first date",
+       "at": 0,
+       "note": "Queen Victoria married Prince Albert, so on a first date she was introduced to him, his name cut to a chummy short form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On her first evening out with someone, did Victoria take charge?",
+     "definitionFit": "Lead, the heavy grey element, is one example of this kind of material."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 11,
@@ -196,10 +664,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Belgian city spurns an Idiot",
+    "text": "Belgian city spurns an idiot",
     "enumeration": "5"
    },
-   "solution": "TWERP"
+   "solution": "TWERP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "idiot",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "spurns",
+       "at": 13,
+       "note": "to spurn is to reject, so some letters are thrown out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Belgian city",
+       "at": 0,
+       "gives": "ANTWERP",
+       "note": "Antwerp is a port city in Belgium"
+      },
+      {
+       "words": "an",
+       "at": 20,
+       "gives": "AN",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town in Belgium wants nothing to do with some fool.",
+     "definitionFit": "Both are insults for a silly or contemptible person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "an"
+    }
+   }
   },
   {
    "number": 12,
@@ -213,7 +722,29 @@
     "text": "Outstanding, though nervous",
     "enumeration": "9"
    },
-   "solution": "UNSETTLED"
+   "solution": "UNSETTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outstanding",
+      "at": 0,
+      "meaning": "an outstanding bill is one that has not yet been paid"
+     },
+     {
+      "text": "nervous",
+      "at": 20,
+      "meaning": "someone nervous is uneasy and cannot relax"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A debt still to be paid is outstanding, and a person who feels anxious or uneasy is nervous."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Outstanding"
+    }
+   }
   },
   {
    "number": 13,
@@ -227,7 +758,48 @@
     "text": "One of Olivier's wives got in the way, being cunning",
     "enumeration": "7"
    },
-   "solution": "SLEIGHT"
+   "solution": "SLEIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cunning",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "got in",
+       "at": 23,
+       "note": "to get in is to enter, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the way",
+       "at": 30,
+       "gives": "ST",
+       "note": "a way is a street, abbreviated to ST"
+      },
+      {
+       "words": "One of Olivier's wives",
+       "at": 0,
+       "gives": "LEIGH",
+       "note": "the actor Laurence Olivier was married to Vivien Leigh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor's wife craftily made herself an obstruction.",
+     "definitionFit": "As a noun, cunning is crafty skill or dexterity, as in a conjuror's deft use of the hands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 14,
@@ -241,7 +813,47 @@
     "text": "Something hot in Mexico is melting lead 26",
     "enumeration": "9"
    },
-   "solution": "ENCHILADA"
+   "solution": "ENCHILADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something hot in Mexico",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "melting",
+       "at": 27,
+       "note": "something melting loses its shape, so the letters run into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lead",
+       "at": 35,
+       "note": "taken as written"
+      },
+      {
+       "words": "26",
+       "at": 40,
+       "gives": "CHAIN",
+       "note": "this is the answer to 26 across, used here as a word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is so warm in Central America that heavy metal is turning to liquid.",
+     "definitionFit": "It is a rolled tortilla with a filling and a spicy chilli sauce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 15,
@@ -255,7 +867,40 @@
     "text": "A Tibetan turn of phrase",
     "enumeration": "6"
    },
-   "solution": "SHERPA"
+   "solution": "SHERPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Tibetan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turn of",
+       "at": 10,
+       "note": "a turn is a change of position, so the letters move about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "phrase",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is quoting an idiom from the Himalayas.",
+     "definitionFit": "The people of this name, famous as Himalayan mountain guides, are of Tibetan origin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tibetan"
+    }
+   }
   },
   {
    "number": 16,
@@ -275,7 +920,49 @@
      }
     ]
    },
-   "solution": "EARTHYEAR"
+   "solution": "EARTHYEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "annual world tour",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stereo",
+       "at": 3,
+       "gives": "EAREAR",
+       "note": "stereo sound is meant for both sides of the head, so an ear is needed twice"
+      },
+      {
+       "words": "your old",
+       "at": 11,
+       "gives": "THY",
+       "note": "thy is an old word for your"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Your ageing favourites play all round the globe every twelve months, in full sound.",
+     "definitionFit": "It is the time our planet takes to travel once round the sun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tour"
+    }
+   }
   },
   {
    "number": 17,
@@ -289,7 +976,48 @@
     "text": "To produce an effect eating mushroom say yes",
     "enumeration": "6"
    },
-   "solution": "ACCEPT"
+   "solution": "ACCEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "say yes",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "eating",
+       "at": 21,
+       "note": "eating means taking something inside, so one part swallows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To produce an effect",
+       "at": 0,
+       "gives": "ACT",
+       "note": "a drug that starts to act is producing its effect"
+      },
+      {
+       "words": "mushroom",
+       "at": 28,
+       "gives": "CEP",
+       "note": "a cep is an edible mushroom, also called a porcini"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "If you want a trip, agree when offered the magic fungus.",
+     "definitionFit": "To say yes to an invitation or an offer is to agree to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "effect"
+    }
+   }
   },
   {
    "number": 18,
@@ -303,7 +1031,49 @@
     "text": "Retailed cat and little fish",
     "enumeration": "7"
    },
-   "solution": "TIDDLER"
+   "solution": "TIDDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "little fish",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "Retailed",
+       "at": 0,
+       "note": "read as 're-tailed', this means given a new tail, so the last letter is changed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cat",
+       "at": 9,
+       "gives": "TIDDLES",
+       "note": "Tiddles is a traditional British name for a pet cat"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet shop sold a kitten and a minnow.",
+     "definitionFit": "It is a British word for a minnow, a stickleback or any other tiny catch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Retailed"
+    }
+   }
   },
   {
    "number": 19,
@@ -317,7 +1087,64 @@
     "text": "Awfully rude letter sent back for constraint",
     "enumeration": "7"
    },
-   "solution": "DURESSE"
+   "solution": "DURESSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "constraint",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Awfully",
+         "at": 0,
+         "note": "awfully means badly, so the letters are put into a bad order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rude",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "sent back",
+         "at": 20,
+         "note": "something sent back travels the other way, so it is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "letter",
+         "at": 13,
+         "gives": "ESS",
+         "note": "ess is the spelt-out name of a letter of the alphabet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very offensive piece of mail is returned so that its writer will show some restraint.",
+     "walkthrough": "'Awfully' rearranges RUDE into DURE, and 'sent back' turns ESS into SSE. The final E belongs to an old spelling of the word, which is now usually written without it.",
+     "definitionFit": "Someone acting under constraint is being forced or coerced; this is an old spelling of the word for that pressure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 19,
@@ -331,7 +1158,40 @@
     "text": "Come off the line and redial abroad",
     "enumeration": "6"
    },
-   "solution": "DERAIL"
+   "solution": "DERAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come off the line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "abroad",
+       "at": 29,
+       "note": "abroad can mean scattered widely, so the letters are spread into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "redial",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hang up, then try that overseas phone number again.",
+     "definitionFit": "A train that comes off the line has left its track."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 20,
@@ -345,7 +1205,56 @@
     "text": "Back what may be backed with no front and back",
     "enumeration": "7"
    },
-   "solution": "ENDORSE"
+   "solution": "ENDORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "back",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Back",
+       "at": 0,
+       "gives": "END",
+       "note": "the back of something is its end"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with no front",
+         "at": 24,
+         "note": "this says that the front is missing, so the first letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "what may be backed",
+         "at": 5,
+         "gives": "HORSE",
+         "note": "a horse is backed when someone bets on it"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give support to a thing that can be supported, even if it has neither a front nor a rear.",
+     "definitionFit": "To back a candidate or a plan is to give public approval and support."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backed"
+    }
+   }
   },
   {
    "number": 21,
@@ -360,7 +1269,65 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "FAUCET"
+   "solution": "FAUCET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tap",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken",
+       "at": 6,
+       "note": "what is taken is seized and held, so one part ends up inside another"
+      },
+      {
+       "text": "by",
+       "at": 15,
+       "note": "by points to the part that does the holding"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dripping",
+       "at": 18,
+       "gives": "FAT",
+       "note": "dripping is the fat that runs off roasting meat"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 12,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Money",
+         "at": 0,
+         "gives": "ECU",
+         "note": "the ecu was the European Currency Unit, replaced by the euro in 1999"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leaking pipe in the kitchen is running up a big bill.",
+     "definitionFit": "This is the usual American word for what the British turn on for water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dripping"
+    }
+   }
   },
   {
    "number": 22,
@@ -371,7 +1338,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Fugitive businessman said \"I left and ran of",
+    "text": "Fugitive businessman said \"I left and ran off!\"",
     "enumeration": "4,5",
     "separators": [
      {
@@ -379,6 +1346,56 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ASILNADIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fugitive businessman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 42,
+       "note": "something off has gone wrong or moved away, so the letters leave their usual places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "said",
+       "at": 21,
+       "note": "taken as written"
+      },
+      {
+       "words": "I",
+       "at": 27,
+       "note": "taken as written"
+      },
+      {
+       "words": "left",
+       "at": 29,
+       "gives": "L"
+      },
+      {
+       "words": "ran",
+       "at": 38,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A businessman on the run admits that he fled.",
+     "definitionFit": "He ran the Polly Peck company and fled Britain for Northern Cyprus in 1993 while facing fraud charges."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -393,7 +1410,40 @@
     "text": "The Choral Symphony is a bit of a pain in the neck",
     "enumeration": "5"
    },
-   "solution": "NINTH"
+   "solution": "NINTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Choral Symphony",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a bit of",
+       "at": 23,
+       "note": "a bit of something is a part, so only a run of the letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pain in the neck",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds a famous piece of Beethoven rather annoying.",
+     "definitionFit": "Beethoven's last completed symphony, with a choir in its finale, is known by its number."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pain"
+    }
+   }
   },
   {
    "number": 24,
@@ -407,7 +1457,49 @@
     "text": "Infirm Oriental picked up by the ears",
     "enumeration": "5"
    },
-   "solution": "HEARD"
+   "solution": "HEARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "picked up by the ears",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "'Infirm' is to be split in two, and its first part says that one thing goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "firm",
+       "at": 2,
+       "gives": "HARD",
+       "note": "something firm is hard"
+      },
+      {
+       "words": "Oriental",
+       "at": 7,
+       "gives": "E",
+       "note": "Oriental means eastern, abbreviated to E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frail person from the East is being lifted painfully by the ears.",
+     "definitionFit": "Ears pick up sounds, so a noise they have picked up has been perceived by listening."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Infirm"
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1513,36 @@
     "text": "Don't cancel play in London",
     "enumeration": "5"
    },
-   "solution": "ACTON"
+   "solution": "ACTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in London",
+      "at": 18,
+      "note": "the clue gives the location, and the thing wanted is a place found there"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ACT ON",
+     "parts": [
+      {
+       "words": "Don't cancel play",
+       "at": 0,
+       "note": "an instruction to the cast to keep performing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is pleading for a West End show to be kept running.",
+     "definitionFit": "It is a district in the west of the capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 26,
@@ -435,7 +1556,51 @@
     "text": "Links end of country to the middle",
     "enumeration": "5"
    },
-   "solution": "CHAIN"
+   "solution": "CHAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Links",
+      "at": 0,
+      "note": "plural in the clue, but together the connected rings make one single thing"
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "end of",
+       "at": 6,
+       "note": "the end of something is its last part, so the final letter is the one affected"
+      },
+      {
+       "text": "to the middle",
+       "at": 21,
+       "note": "this gives a destination, so a letter travels to a place further inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "country",
+       "at": 13,
+       "gives": "CHINA",
+       "note": "China is a country in Asia"
+      },
+      {
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A road or railway joins a nation's border to its centre.",
+     "definitionFit": "A series of metal links joined together forms this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Links"
+    }
+   }
   },
   {
    "number": 27,
@@ -449,7 +1614,46 @@
     "text": "Crete — isle that may become a city",
     "enumeration": "9"
    },
-   "solution": "LEICESTER"
+   "solution": "LEICESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a city",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may become",
+       "at": 18,
+       "note": "to become is to change into something else, so the letters can form a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crete",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "isle",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Greek island might be built up until it is one big town.",
+     "definitionFit": "It is in the English Midlands, with a cathedral and two universities."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Crete"
+    }
+   }
   },
   {
    "number": 28,
@@ -463,7 +1667,48 @@
     "text": "A drop of salt water protects red beak",
     "enumeration": "7"
    },
-   "solution": "TEACHER"
+   "solution": "TEACHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beak",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "protects",
+       "at": 21,
+       "note": "to protect something is to shield it on every side, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A drop of salt water",
+       "at": 0,
+       "gives": "TEAR",
+       "note": "a tear is a salty drop from the eye"
+      },
+      {
+       "words": "red",
+       "at": 30,
+       "gives": "CHE",
+       "note": "a red is a communist, here the revolutionary Che Guevara"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little seawater keeps a bird's scarlet bill from harm.",
+     "definitionFit": "Beak is old British school slang for a schoolmaster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beak"
+    }
+   }
   },
   {
    "number": 29,
@@ -477,7 +1722,30 @@
     "text": "It's an age, but it's for less than a second",
     "enumeration": "6"
    },
-   "solution": "BRONZE"
+   "solution": "BRONZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's an age",
+      "at": 0,
+      "meaning": "the period of prehistory between the Stone and Iron ones"
+     },
+     {
+      "text": "it's for less than a second",
+      "at": 17,
+      "meaning": "the medal given for third place, a lower finish than a second"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The prehistoric period between Stone and Iron takes its name from this alloy, as does the medal for coming third."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "second"
+    }
+   }
   }
  ]
 }
