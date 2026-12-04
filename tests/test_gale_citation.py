@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Gale citations as puzzle numbers (tools/gale_citation.py): parsing, and vouching by the neighbouring issues. Plain script.
 
-    python3 tests/gale_citation_check.py
+    python3 tests/test_gale_citation.py
 """
 import datetime
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import gale_citation as g  # noqa: E402
+import gale_citation as g
 
 BAD = 0
 
@@ -36,6 +36,7 @@ for text, want in (
 
 # --- of_rows: the number of a page with a grid; a page with none cites no puzzle ---
 check("rows", g.of_rows([{"cited": "No. 5,478 across", "grid": True}]), (5478, True))
+check("rows of another puzzle", g.of_rows([{"cited": "Financial Crossword", "grid": True}]), (None, False))
 check("rows no grid", g.of_rows([{"cited": "The First Crossword", "grid": False}]), (None, False))
 check("rows grid false number", g.of_rows([{"cited": "No. 5,478 across", "grid": False}]), (None, False))
 check("rows disagree", g.of_rows([{"cited": "No. 5,478 across", "grid": True}, {"cited": "No. 5,479 across", "grid": True}]),

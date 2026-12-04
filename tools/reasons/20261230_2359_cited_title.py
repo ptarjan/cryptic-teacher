@@ -22,7 +22,7 @@ the reads lattice_titled left cached), else the ACROSS row / title line beside a
 ft_count_off), not by the date-implied count; solutions_only judges solution headings against the cited number.
 (4) read-time window "titleover" (any clues-above paper): a title with a grid-shaped patch right under it is read once as the layout with its
 lists under the grid, first of the other windows after a poor default read, kept only if crop_window.score reads better.
-Due: a Gale row of a CITED paper read before the cutoff, scanned under a current key, no title, no verdict, whose citation settles a number
+Due: a Gale row of a CITED paper read before the cutoff, scanned under a current key, no title, no verdict, whose citation names a grid
 (cited_stale): scanned again once, then read. Never-read pages need nothing."""
 from fix_reasons import Reason
 
@@ -32,9 +32,7 @@ REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push 
 
 def rescan(row):
     import file_archive_org_puzzles as fa
-    if not fa.cited_stale(row):
-        return False
-    return fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD))
+    return fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)) and fa.cited_stale(row)
 
 
 def due(row):

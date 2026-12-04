@@ -8,7 +8,7 @@ Telegraph puzzles of 1949-84 the cited number is the filed one in 415; the other
 misread digit can still spoil: it is vouched by the neighbouring issues' own numbers (the series runs one number an issue, Monday to Saturday,
 a closed day or two apart), not by any anchored count of dates, which is 40-70 off in 1970 and far off before 1930.
 
-Pure functions only (no OCR, no ledger): the parsing and the vouching are tested by tests/gale_citation_check.py.
+Pure functions only (no OCR, no ledger): the parsing and the vouching are tested by tests/test_gale_citation.py.
 """
 import datetime
 import re
@@ -33,14 +33,17 @@ def parse(text):
 
 def of_rows(rows):
     """(number or None, has_grid) for the page `rows` (the content of a sources-*.json) cite: the number every row with a grid agrees on,
-    None where none or two disagree; has_grid whether any row says it holds a grid."""
+    None where none or two disagree; has_grid whether any row says it holds a grid that is not cited as another puzzle's (OTHER: the
+    Saturday "Financial Crossword"), which must never take the day's number from its neighbours."""
     nums, grid = set(), False
     for row in rows if isinstance(rows, list) else ():
         if not isinstance(row, dict):
             continue
-        grid = grid or bool(row.get("grid", True))
+        if not row.get("grid", True) or OTHER.search(row.get("cited") or ""):
+            continue
+        grid = True
         n = parse(row.get("cited"))
-        if n is not None and row.get("grid", True):
+        if n is not None:
             nums.add(n)
     return (next(iter(nums)) if len(nums) == 1 else None), grid
 

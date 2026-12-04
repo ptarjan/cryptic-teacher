@@ -9148,7 +9148,8 @@ def title_heads_grid(img, title):
 
 def cited_stale(row):
     """Whether Gale ledger `row` holds a scan under a current key of a page of a CITED paper that titled none (not failed, no verdict,
-    read) and was not looked over by cited_titled, whose citation settles a number (cited_settled): scanned again once."""
+    read) and was not looked over by cited_titled, whose own citation names a grid (one small file a row: the neighbouring issues are
+    read by the scan, not by the planner): scanned again once."""
     scan = (row or {}).get("scan") or {}
     rel = (row or {}).get("edition") or ""
     if scan.get(CITED_READ) or scan.get("failed") or "inputs" not in row or row.get("verdicts") \
@@ -9157,11 +9158,7 @@ def cited_stale(row):
     paper = paper_of(rel)
     if not cited_paper(paper) or row.get("scanKey") not in current_keys(paper):
         return False
-    try:
-        day = datetime.date.fromisoformat(str(scan.get("date"))[:10])
-    except ValueError:
-        return False
-    return cited_settled(CACHE / rel, day, paper)[0] is not None
+    return page_citation(CACHE / rel)[1]
 
 
 #: The key of a Gale Times scan (scan_anywhere's) of a SMALL_YEARS page no title was read on whose cached
