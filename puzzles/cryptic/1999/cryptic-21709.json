@@ -972,24 +972,34 @@
     ],
     "wordplay": {
      "op": "deletion",
+     "indicators": [
+      {
+       "text": "____",
+       "at": 38,
+       "note": "a blank shows that part of a word is missing, so only that part is wanted"
+      }
+     ],
      "parts": [
       {
-       "words": "Trollope's \"Is he Pop____ ?\"",
+       "words": "Trollope's \"Is he",
+       "at": 17,
        "gives": "POPENJOY",
-       "note": "Is He Popenjoy? is a novel by Anthony Trollope; the blank stands for the missing end of the title name"
+       "note": "the title of Anthony Trollope's 1878 novel asks whether a child is Lord Popinjay's near-namesake"
       },
       {
-       "gives": "POP"
+       "words": "Pop",
+       "at": 35,
+       "note": "the letters already printed before the gap"
       }
      ]
     },
     "explanation": {
-     "surface": "A reader is invited to delight in a Victorian novel with a quizzical title.",
-     "walkthrough": "Fill the blank to complete the title; the letters that fill it are the answer.",
-     "definitionFit": "To relish something is to take delight or satisfaction from it, which is the same as liking it."
+     "surface": "A reader is invited to take delight in a Victorian novel.",
+     "walkthrough": "The blank stands for the rest of the last word in the title of Trollope's 1878 novel.",
+     "definitionFit": "Synonym: both mean to take delight in something."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1140,64 +1150,34 @@
    "annotation": {
     "definitions": [
      {
-      "text": "and one to suit",
-      "at": 2,
-      "note": "continues 16 down: another jewel, and also a suit of cards"
+      "text": "one to suit",
+      "at": 6
      }
     ],
     "wordplay": {
      "op": "hidden",
-     "unchecked": true,
-     "gives": "DIAMOND",
      "indicators": [
       {
        "text": "for",
-       "note": "for here means standing in for, so the letters spanning the following words serve as the answer"
+       "at": 18,
+       "note": "for introduces the source, so the letters wanted are supplied from within what follows"
       }
      ],
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "op": "last",
-         "parts": [
-          {
-           "words": "weekend",
-           "note": "the hidden run starts at the final letter of this word"
-          }
-         ]
-        },
-        {
-         "words": "I am",
-         "note": "both words are taken whole"
-        },
-        {
-         "words": "on",
-         "note": "taken whole"
-        },
-        {
-         "op": "first",
-         "parts": [
-          {
-           "words": "duty",
-           "note": "the hidden run stops at the opening letter of this word"
-          }
-         ]
-        }
-       ]
+       "words": "weekend I am on duty",
+       "at": 26
       }
      ]
     },
     "explanation": {
-     "surface": "A worker on the weekend rota is rewarded with a jewel.",
-     "walkthrough": "The ellipsis links it to 16 down: after one jewel, 'and one' is another jewel, and also a suit of cards.",
-     "definitionFit": "A diamond is a precious gem, and diamonds is also one of the four suits in a pack of cards."
+     "surface": "Someone working on Saturday and Sunday wants an outfit to wear.",
+     "walkthrough": "'for' is the only signal that the answer lies within the words after it. The suit is in a pack of cards.",
+     "definitionFit": "An example: one card belonging to a red suit in the pack."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "joke": "pun",
+     "aptDefinition": false,
      "misdirectedWord": "suit"
     }
    }
