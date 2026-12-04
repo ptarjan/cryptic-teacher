@@ -110,10 +110,16 @@ const where = (bar) => {
       `a puzzle with no page is addressed from the site root, not from the last page (bar: ${state.bar})`);
 
     // 2. A throwing replaceState must not take the open down with it.
+    // The app's warning about it is expected here: caught, not left among the log's passing lines.
     state.throws = true;
     const before = state.bar;
-    check(pick(withPage), `with replaceState throwing, ${withPage.id} still opens`);
+    const warn = console.warn, warned = [];
+    console.warn = (...a) => warned.push(a.join(" "));
+    let opened;
+    try { opened = pick(withPage); } finally { console.warn = warn; }
+    check(opened, `with replaceState throwing, ${withPage.id} still opens`);
     check(state.bar === before, "and the bar is left as it was");
+    check(warned.some((w) => w.startsWith("address bar not updated")), "and it warns that the address bar was not updated");
     state.throws = false;
     check(pick(noPage) && where(state.bar) === noPage.id,
       `mirror: with replaceState working the same pick moves the bar to ${noPage.id}`);

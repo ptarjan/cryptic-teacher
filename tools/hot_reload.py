@@ -54,15 +54,6 @@ def code_changed(paths):
 _SCRIPT = re.compile(r"(?:[\w.-]*/)?(\w+\.(?:py|sh|js))")
 
 
-def _docstrings(tree):
-    ids = set()
-    for n in ast.walk(tree):
-        body = getattr(n, "body", None)
-        if isinstance(body, list) and body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant):
-            ids.add(id(body[0].value))
-    return ids
-
-
 _SOURCES = {}  # path -> ((mtime_ns, size), {what: answer}): each file version is read, parsed and walked once, however many closures ask
 
 
@@ -92,7 +83,6 @@ def _needs_of(name, text, tree):
     if name.endswith(".py"):
         if tree is None:
             return out
-        skip = _docstrings(tree)
         for node in tree.body:
             if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 for x in ast.walk(node):
@@ -102,12 +92,21 @@ def _needs_of(name, text, tree):
                         out.add(x.module.split(".")[0] + ".py")
             if isinstance(node, ast.Assign):
                 out |= {x.value + ".py" for x in ast.walk(node.value) if isinstance(x, ast.Constant) and isinstance(x.value, str)}
-        for call in (c for c in ast.walk(tree) if isinstance(c, ast.Call)):
-            for x in ast.walk(call):  # a script named as an argument (a command line), not in a message or table
-                if isinstance(x, ast.Constant) and isinstance(x.value, str) and id(x) not in skip:
-                    m = _SCRIPT.fullmatch(x.value)
-                    if m:
-                        out.add(m.group(1))
+        # A script named as an argument (a command line), not in a message or table: a string constant under
+        # some call, not a docstring. One walk of the tree, with whether a call is above the node: walking each
+        # call's subtree again made nested calls quadratic, most of every queue process's start.
+        skip, stack = set(), [(tree, False)]
+        while stack:
+            x, in_call = stack.pop()
+            body = getattr(x, "body", None)
+            if isinstance(body, list) and body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant):
+                skip.add(id(body[0].value))  # a parent is visited before its children
+            if in_call and isinstance(x, ast.Constant) and isinstance(x.value, str) and id(x) not in skip:
+                m = _SCRIPT.fullmatch(x.value)
+                if m:
+                    out.add(m.group(1))
+            in_call = in_call or isinstance(x, ast.Call)
+            stack.extend((c, in_call) for c in ast.iter_child_nodes(x))
     elif name.endswith(".sh"):
         out |= set(re.findall(r"\b(\w+\.sh)\b", "\n".join(l for l in text.split("\n") if not l.lstrip().startswith("#"))))
     return out

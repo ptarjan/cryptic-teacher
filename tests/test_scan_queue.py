@@ -18,6 +18,7 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+os.environ.setdefault("CT_VLM_BLIP_SECONDS", "0")  # no link-blip waits (90 s) on a fake unreachable VLM
 
 tmp = tempfile.mkdtemp()
 atexit.register(shutil.rmtree, tmp, True)
