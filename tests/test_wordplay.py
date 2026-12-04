@@ -1105,4 +1105,21 @@ check("phrase recut: a new cut passes", _vso.phrase_recut(_ph, "5", [{"text": "c
 check("phrase recut: the grid's own cut is refused", len(_vso.phrase_recut(_ph, "2,3")) == 1)
 check("phrase recut: the clue words as the definition are refused", len(_vso.phrase_recut(_ph, "5", [{"text": "Only females"}])) == 1)
 
+# Words tools/data/lexicon_extra.tsv adds to the phrase check (dictionary-attested, absent from the frequency list).
+def _phrase_ok(text, want):
+    try:
+        w._check_phrase(w.parse(text), want)
+        return True
+    except w.WordplayError:
+        return False
+
+check("phrase: DEPT, INCAN, IOUS, YER are words of the lexicon",
+      _phrase_ok('phrase([part of a store], "A DEPT")', "ADEPT")
+      and _phrase_ok('phrase([line some Peruvians claim], "INCAN DESCENT")', "INCANDESCENT")
+      and _phrase_ok('phrase([way to get into debt], "INCUR IOUS")', "INCURIOUS")
+      and _phrase_ok('phrase([reported to Lady Godiva], "TOM SAW YER")', "TOMSAWYER"))
+check("phrase near miss: a cut with an unattested piece is still refused",
+      not _phrase_ok('phrase([part of a store], "AD EPT")', "ADEPT")
+      and not _phrase_ok('phrase([reported to Lady Godiva], "TOM SAWY ER")', "TOMSAWYER"))
+
 raise SystemExit(fails > 0)

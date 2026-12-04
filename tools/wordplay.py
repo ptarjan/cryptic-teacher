@@ -2353,12 +2353,20 @@ def _check_rebus(tree, want):
 @functools.lru_cache(maxsize=1)
 def _lexicon_words():
     """The words of tools/data/lexicon.tsv as capital letter strings; empty when the file is absent."""
-    path = Path(__file__).resolve().parent / "data" / "lexicon.tsv"
+    data = Path(__file__).resolve().parent / "data"
+    path = data / "lexicon.tsv"
     if not path.exists():
         return frozenset()
-    with path.open(encoding="utf-8", errors="ignore") as f:
-        return frozenset(_NOT_AZ.sub("", unicodedata.normalize("NFD", line.split("\t", 1)[0]).upper())
+    words = set()
+    # lexicon_extra.tsv: words the frequency list lacks, one per line with the dictionary that attests it.
+    for name in ("lexicon.tsv", "lexicon_extra.tsv"):
+        extra = data / name
+        if not extra.exists():
+            continue
+        with extra.open(encoding="utf-8", errors="ignore") as f:
+            words.update(_NOT_AZ.sub("", unicodedata.normalize("NFD", line.split("\t", 1)[0]).upper())
                          for line in f if line[:1] != "#")
+    return frozenset(words)
 
 
 def _check_phrase(tree, want):
