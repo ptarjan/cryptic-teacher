@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-25",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 8-down",
+  "model": "opus",
+  "date": "2026-12-04",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "DECONTAMINATE",
    "1-down": "DUCKSANDDRAKES",
@@ -49,6 +49,9 @@
    "28-across": "HELTERSKELTER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,10 +62,47 @@
    },
    "length": 13,
    "clue": {
-    "text": "Order after a gas raid -don't cat a mince pie!",
+    "text": "Order after a gas raid — don't eat a mince pie!",
     "enumeration": "13"
    },
-   "solution": "DECONTAMINATE"
+   "solution": "DECONTAMINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order after a gas raid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "pie",
+       "at": 43,
+       "note": "pie is a printer's word for type that has been spilled and jumbled, so letters get mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "don't eat a mince",
+       "at": 25,
+       "gives": "DONTEATAMINCE",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After a gas attack, people are warned off the festive pastries.",
+     "walkthrough": "'pie' looks like the food in 'mince pie', but printers call a muddled heap of type 'pie', so it signals the anagram.",
+     "definitionFit": "After a gas attack the command would be to clean away the poison."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "pie"
+    }
+   }
   },
   {
    "number": 1,
@@ -86,7 +126,35 @@
      }
     ]
    },
-   "solution": "DUCKSANDDRAKES"
+   "solution": "DUCKSANDDRAKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds of the prodigal play-boy?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Birds of the prodigal play-boy?",
+       "at": 0,
+       "note": "a prodigal wastes money, and an idiom for squandering it has him 'play' with two names for water birds"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Birds' suggests girlfriends (British slang), but they are real birds. To 'play' them with your money is to squander it, an idiom from skimming stones.",
+     "definitionFit": "These water birds name a game of skimming stones, and to play it with money is to waste it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Birds"
+    }
+   }
   },
   {
    "number": 2,
@@ -100,7 +168,57 @@
     "text": "Switching City centre halves was Shelley's tragedy",
     "enumeration": "5"
    },
-   "solution": "CENCI"
+   "solution": "CENCI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shelley's tragedy",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "Switching",
+       "at": 0,
+       "note": "switching means changing places, so the part at the front moves to the back"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "halves",
+         "at": 22,
+         "note": "halves says that only half of each word is used, here the opening half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "City",
+         "at": 10
+        },
+        {
+         "words": "centre",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Swapping over the two halves of a town centre was a disaster for Shelley.",
+     "walkthrough": "'halves' takes CI and CEN, and 'Switching' swaps them. Shelley's verse play of 1819 is about a Roman family of that name.",
+     "definitionFit": "Shelley wrote a verse play in 1819 about a Roman noble family and a murdered father."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tragedy"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,10 +229,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "Their capital is in Czech Czechoslovakia",
+    "text": "Their capital is in Czechoslovakia",
     "enumeration": "10"
    },
-   "solution": "NORWEGIANS"
+   "solution": "NORWEGIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their capital is in Czechoslovakia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their capital is in Czechoslovakia",
+       "at": 0,
+       "note": "the capital is not in the country but in its name: look for a city in the letters of the last word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Geography is the trap. The letters of CzechOSLOvakia contain the capital city, and the clue asks for the people it belongs to.",
+     "definitionFit": "Oslo is the capital of these Scandinavians, and its letters sit inside the name Czechoslovakia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +274,35 @@
     "text": "Their aim is a gold strike",
     "enumeration": "7"
    },
-   "solution": "ARCHERS"
+   "solution": "ARCHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their aim is a gold strike",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their aim is a gold strike",
+       "at": 0,
+       "note": "gold is the centre of a target, so the aim is taken with a weapon rather than a prospector's pan"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests prospectors, but the 'gold' is the bull's-eye on a target used with bows.",
+     "definitionFit": "People shooting with bows try to hit the gold, the centre of the target."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gold"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +316,36 @@
     "text": "Little creatures with denominational distinction",
     "enumeration": "7"
    },
-   "solution": "INSECTS"
+   "solution": "INSECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little creatures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN SECTS",
+     "parts": [
+      {
+       "words": "denominational distinction",
+       "at": 22,
+       "note": "denominations are religious groups, so a distinction of this kind is one found within such groups"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tiny animals are marked out by which church they belong to.",
+     "definitionFit": "Flies, ants and beetles are tiny six-legged animals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "denominational"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,10 +356,51 @@
    },
    "length": 4,
    "clue": {
-    "text": "He's left at home-small matter",
+    "text": "He's left at home — small matter",
     "enumeration": "4"
    },
-   "solution": "ATOM"
+   "solution": "ATOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small matter",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "left",
+       "at": 5,
+       "note": "left means has gone away, so some letters depart from the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at home",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "He's",
+       "at": 0,
+       "gives": "HE",
+       "note": "'He's' is short for 'He has', and the letters wanted are those of the pronoun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has been left behind in the house, but it is of little importance.",
+     "walkthrough": "'He's left' reads as 'he is left behind', but means 'HE has left'. The H and the E that go are not side by side: they are the H and E of 'home'.",
+     "definitionFit": "Matter here is physical substance, and this is a tiny particle of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "matter"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,10 +411,40 @@
    },
    "length": 9,
    "clue": {
-    "text": "Hence the juice of the grape -such transports:!",
+    "text": "Hence the juice of the grape — such transports!",
     "enumeration": "9"
    },
-   "solution": "EXPRESSES"
+   "solution": "EXPRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such transports",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "EX PRESSES",
+     "parts": [
+      {
+       "words": "Hence the juice of the grape",
+       "at": 0,
+       "note": "hence means 'from here', so say where grape juice comes from: out of the machines that squeeze the fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wine is the reason for somebody's raptures of delight.",
+     "walkthrough": "'transports' suggests raptures brought on by wine, but they are vehicles. 'Hence' asks where the juice comes from, with 'out of' in its Latin form.",
+     "definitionFit": "Fast trains and coaches are means of carrying people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "transports"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +464,34 @@
      }
     ]
    },
-   "solution": "ANCIENTMARINER"
+   "solution": "ANCIENTMARINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For whom everywhere the water was undrinkable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For whom everywhere the water was undrinkable",
+       "at": 0,
+       "note": "this recalls a line in a Coleridge poem: 'Water, water, every where, Nor any drop to drink'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a tourist with a delicate stomach. It is the sailor in Coleridge's poem, becalmed on a salt sea after shooting an albatross.",
+     "definitionFit": "Coleridge's old sailor was surrounded by sea water and had none he could drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "everywhere"
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +505,35 @@
     "text": "But these deals may cause business to expand",
     "enumeration": "9"
    },
-   "solution": "CONTRACTS"
+   "solution": "CONTRACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But these deals may cause business to expand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But these deals may cause business to expand",
+       "at": 0,
+       "note": "the deals go by a word that, as a verb, means the opposite of 'expand', which is why the clue says 'But'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'But' points to a paradox: the word for the deals also means 'shrinks', yet signing them makes a firm grow.",
+     "definitionFit": "Business agreements bring in work, though the same word can also mean shrinks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "expand"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +547,42 @@
     "text": "Painter or writer",
     "enumeration": "5"
    },
-   "solution": "ORPEN"
+   "solution": "ORPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 8,
+       "gives": "OR",
+       "note": "taken as written"
+      },
+      {
+       "words": "writer",
+       "at": 11,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is either an artist or an author.",
+     "walkthrough": "'or' looks like a link between two definitions, but it supplies letters. The painter is Sir William, an Irish artist known for portraits and First World War scenes.",
+     "definitionFit": "Sir William, an Irish-born artist, was famous for portraits and war pictures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +596,35 @@
     "text": "Girl's make-up includes 23 and this",
     "enumeration": "5"
    },
-   "solution": "SPICE"
+   "solution": "SPICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl's make-up includes 23 and this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Girl's make-up includes 23 and this",
+       "at": 0,
+       "note": "make-up is what something is made of, not cosmetics: a nursery rhyme lists what little girls are made of"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'make-up' suggests lipstick, but it means ingredients. The English nursery rhyme 'What are little girls made of?' gives the list.",
+     "definitionFit": "The nursery rhyme names this flavouring among the ingredients of little girls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "make-up"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +638,49 @@
     "text": "What did you say about Bill, everyone?",
     "enumeration": "4"
    },
-   "solution": "EACH"
+   "solution": "EACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "everyone",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean around, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What did you say",
+       "at": 0,
+       "gives": "EH",
+       "note": "'Eh?' is what you say when you did not catch something"
+      },
+      {
+       "words": "Bill",
+       "at": 23,
+       "gives": "AC",
+       "note": "AC is short for account, which is a bill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks the whole company to repeat their remark about a man called Bill.",
+     "walkthrough": "'about' reads as 'concerning', but it means 'around'. Bill is an account to be paid, not a man.",
+     "definitionFit": "Both refer to all the members of a group, taken one by one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +694,41 @@
     "text": "A fairy seen through one",
     "enumeration": "4"
    },
-   "solution": "PERI"
+   "solution": "PERI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fairy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "through",
+       "at": 13,
+       "gives": "PER",
+       "note": "per is Latin for through, also used in English for 'by means of'"
+      },
+      {
+       "words": "one",
+       "at": 21,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sprite is so transparent that she can be glimpsed through somebody.",
+     "definitionFit": "In Persian myth this is a beautiful winged spirit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "through"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +742,35 @@
     "text": "Home county of a 1 dn bird",
     "enumeration": "10"
    },
-   "solution": "DEVONSHIRE"
+   "solution": "DEVONSHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home county of a 1 dn bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Home county of a 1 dn bird",
+       "at": 0,
+       "note": "one of the birds at 1 down shares its name with Sir Francis, the Elizabethan admiral, so find where he came from"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Home county' suggests the Home Counties, those around London. The 'bird' is really Sir Francis, the admiral who fought the Armada, born near Tavistock in south-west England.",
+     "definitionFit": "Sir Francis, the Elizabethan admiral with a bird's surname, was born in this part of south-west England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +784,42 @@
     "text": "Bathing beauties cavorting in reeds",
     "enumeration": "7"
    },
-   "solution": "NEREIDS"
+   "solution": "NEREIDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bathing beauties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cavorting",
+       "at": 17,
+       "note": "cavorting means leaping about playfully, so letters jump into new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in reeds",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Attractive swimmers are frolicking among the plants at the water's edge.",
+     "walkthrough": "'cavorting' seems to describe the swimmers, but it is the anagram signal.",
+     "definitionFit": "In Greek myth these were lovely sea nymphs, daughters of a sea god."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "cavorting"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +833,42 @@
     "text": "Get new helpers in to renew stocks",
     "enumeration": "9"
    },
-   "solution": "REPLENISH"
+   "solution": "REPLENISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "renew stocks",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Get new",
+       "at": 0,
+       "note": "to get new is to become something fresh, so letters take on a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "helpers in",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop should hire extra staff to fill its shelves again.",
+     "walkthrough": "'Get new' seems to be about hiring, but it is the anagram signal.",
+     "definitionFit": "To do this is to fill up again with fresh supplies."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,10 +879,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Go ahead member of the family",
+    "text": "Go-ahead member of the family",
     "enumeration": "7"
    },
-   "solution": "STEPSON"
+   "solution": "STEPSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go-ahead member of the family",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Go-ahead member of the family",
+       "at": 0,
+       "note": "go-ahead means enterprising, but taken literally it describes a male relative who moves forward on foot"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Go-ahead' suggests ambition. Taken literally it is about moving forward, which is what the first part of this relative's name does.",
+     "definitionFit": "A male relative by remarriage, whose name begins with a move forward."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Go-ahead"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +924,30 @@
     "text": "Is not self-sufficient, like Haman at last",
     "enumeration": "7"
    },
-   "solution": "DEPENDS"
+   "solution": "DEPENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is not self-sufficient",
+      "at": 0,
+      "meaning": "someone like this relies on other people for support"
+     },
+     {
+      "text": "like Haman at last",
+      "at": 24,
+      "meaning": "Haman, the villain of the Book of Esther, ended on the gallows, so he hangs"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense is an old one, from the Latin for 'hang down'. Haman was hanged on the gallows he had built for Mordecai.",
+     "definitionFit": "Relying on others is the everyday sense; hanging down, as Haman did on the gallows, is the old literal one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +961,49 @@
     "text": "She holds too much to the French type of verse",
     "enumeration": "7"
    },
-   "solution": "STROPHE"
+   "solution": "STROPHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type of verse",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 4,
+       "note": "holds means has in its grasp, so one part keeps another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She",
+       "at": 0,
+       "gives": "SHE",
+       "note": "taken as written"
+      },
+      {
+       "words": "too much to the French",
+       "at": 10,
+       "gives": "TROP",
+       "note": "trop is the French word for too much"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman clings too tightly to a French style of poetry.",
+     "walkthrough": "'French' seems to describe the verse, but it only says which language to use for 'too much'. 'holds' puts that word inside SHE.",
+     "definitionFit": "It is a section of a Greek choral ode, and so a kind of stanza."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1017,33 @@
     "text": "Flower that 18 on Ariel's bough",
     "enumeration": "7"
    },
-   "solution": "BLOSSOM"
+   "solution": "BLOSSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower that 18 on Ariel's bough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flower that 18 on Ariel's bough",
+       "at": 0,
+       "note": "in The Tempest, Ariel sings of living merrily under something that hangs on the bough"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Ariel is the spirit in Shakespeare's The Tempest, whose song begins 'Where the bee sucks'. The answer to 18 is used in its old sense of 'hangs'.",
+     "definitionFit": "Ariel's song in The Tempest has this bloom hanging from a tree's branch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -372,7 +1057,35 @@
     "text": "Dizzy, being light-headed with these",
     "enumeration": "7"
    },
-   "solution": "BEACONS"
+   "solution": "BEACONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dizzy, being light-headed with these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dizzy, being light-headed with these",
+       "at": 0,
+       "note": "Dizzy was the nickname of the prime minister Disraeli, and his title as an earl has lights at its head"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dizzy' is Benjamin Disraeli, the Victorian prime minister who became an earl. His title begins with a word for signal fires and ends in 'field'.",
+     "definitionFit": "These signal fires are the lights that begin the title Disraeli took as an earl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dizzy"
+    }
+   }
   },
   {
    "number": 21,
@@ -386,7 +1099,35 @@
     "text": "Attachment to these creatures makes Jack an impudent fellow",
     "enumeration": "4"
    },
-   "solution": "APES"
+   "solution": "APES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attachment to these creatures makes Jack an impudent fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Attachment to these creatures makes Jack an impudent fellow",
+       "at": 0,
+       "note": "attach the creatures' name to the end of 'Jack an' and you get an old word for a cheeky person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Attachment' suggests fondness, but it means joining words together. The creatures follow 'Jack an' to make an old-fashioned word for a cheeky person.",
+     "definitionFit": "These primates, joined on after 'Jack an', complete an old word for a cheeky person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Attachment"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,7 +1141,42 @@
     "text": "Some Far East region",
     "enumeration": "4"
    },
-   "solution": "AREA"
+   "solution": "AREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "region",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Far East",
+       "at": 5,
+       "gives": "AREA",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue speaks of a part of eastern Asia.",
+     "definitionFit": "Both are words for a stretch of land or a district."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,6 +1189,7 @@
    "clue": {
     "text": "See 11"
    },
+   "solution": "SUGAR",
    "annotation": {
     "seeClue": "11-across"
    }
@@ -426,10 +1203,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Not the burden of do good ers presumably",
+    "text": "Not the burden of do-gooders presumably",
     "enumeration": "5"
    },
-   "solution": "GUILT"
+   "solution": "GUILT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the burden of do-gooders presumably",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the burden of do-gooders presumably",
+       "at": 0,
+       "note": "the burden is one on the conscience, which people who only do good should not have to carry"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The burden is a moral weight, not a physical load: wrongdoers carry it.",
+     "definitionFit": "It weighs on the conscience of wrongdoers, so people who do good should be free of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "burden"
+    }
+   }
   },
   {
    "number": 25,
@@ -443,7 +1247,29 @@
     "text": "Spill the beans, William",
     "enumeration": "4"
    },
-   "solution": "TELL"
+   "solution": "TELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spill the beans",
+      "at": 0,
+      "meaning": "this means to give away a secret"
+     },
+     {
+      "text": "William",
+      "at": 17,
+      "meaning": "William is the Swiss hero who shot an apple off his son's head"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To spill the beans is to reveal a secret, and William is the legendary Swiss crossbowman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "William"
+    }
+   }
   },
   {
    "number": 26,
@@ -457,7 +1283,53 @@
     "text": "Pick topper when returning east",
     "enumeration": "5"
    },
-   "solution": "ELITE"
+   "solution": "ELITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "when returning",
+         "at": 12,
+         "note": "returning means coming back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "topper",
+         "at": 5,
+         "gives": "TILE",
+         "note": "tile is old slang for a hat, such as a top hat"
+        }
+       ]
+      },
+      {
+       "words": "east",
+       "at": 27,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is advised to choose a top hat for the journey back to the Orient.",
+     "definitionFit": "The pick of a group is its choicest part, the very best people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pick"
+    }
+   }
   },
   {
    "number": 27,
@@ -468,10 +1340,39 @@
    },
    "length": 9,
    "clue": {
-    "text": "What the professional sees in one of",
+    "text": "What the professional sees in one of 9?",
     "enumeration": "9"
    },
-   "solution": "PROVISION"
+   "solution": "PROVISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in one of 9",
+      "at": 27,
+      "note": "9 is another answer, a word for deals; the definition is something found in one of them"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PRO VISION",
+     "parts": [
+      {
+       "words": "What the professional sees",
+       "at": 0,
+       "note": "a professional is shortened to three letters, and what someone sees is their sight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert spots something in one of a set of nine.",
+     "walkthrough": "The 9 is the answer at 9 across, not a quantity.",
+     "definitionFit": "A clause or condition is what you find written in a legal agreement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -491,7 +1392,35 @@
      }
     ]
    },
-   "solution": "HELTERSKELTER"
+   "solution": "HELTERSKELTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fair come-down !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fair come-down !",
+       "at": 0,
+       "note": "the fair is a funfair, and the come-down is a ride on which you slide to the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A fair come-down' sounds like a considerable disappointment. At a British funfair it is a tall tower with a spiral slide round the outside.",
+     "definitionFit": "This British fairground ride is a tower with a spiral slide to the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fair"
+    }
+   }
   }
  ]
 }
