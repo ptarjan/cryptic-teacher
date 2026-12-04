@@ -1247,35 +1247,49 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "anagram",
        "at": 34,
-       "note": "the bracketed word openly announces that letters are rearranged"
+       "note": "the clue says openly that letters are to be rearranged"
       }
      ],
      "parts": [
       {
-       "words": "I need a good clue",
-       "at": 14
-      },
-      {
-       "words": "I'd",
-       "at": 0,
-       "gives": "ID",
-       "note": "the apostrophe is dropped"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "forgotten",
+         "at": 4,
+         "note": "what is forgotten is left out, so some letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I need a good clue",
+         "at": 14,
+         "note": "the letters of these five words, before any are lost"
+        },
+        {
+         "words": "I'd",
+         "at": 0,
+         "gives": "ID",
+         "note": "the two letters to be dropped, taken as written"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A setter who forgot something says they need a good anagram clue for a perfume.",
-     "walkthrough": "'forgotten' removes I and D (I'd) from I NEED A GOOD CLUE before rearranging the rest.",
-     "definitionFit": "This light perfume, originally made in Cologne in Germany, is a fragrance."
+     "surface": "A setter remembers too late that they still have to write a clue for a word.",
+     "walkthrough": "'forgotten' drops I and D from I NEED A GOOD CLUE, and 'anagram' rearranges the rest.",
+     "definitionFit": "A light perfume named after the German city where it was first made."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "forgotten"
     }
    }
   },

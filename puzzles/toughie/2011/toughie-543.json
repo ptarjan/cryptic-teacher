@@ -1341,53 +1341,65 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Statement's",
-      "at": 0,
-      "note": "statement is, the 's linking it to the rest"
+      "text": "Statement",
+      "at": 0
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "invalid",
        "at": 12,
-       "note": "invalid suggests the letters are not valid as written and must be rearranged"
+       "note": "invalid means not sound, so the letters are not in their proper order"
       }
      ],
      "parts": [
       {
-       "words": "if David's fat",
-       "at": 20,
-       "gives": "IFDAVIDSFAT",
-       "note": "taken as written, the S of David's included, as the letter pool"
-      },
-      {
-       "op": "charade",
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "abscond",
+         "at": 52,
+         "note": "to abscond is to run away, so some letters leave"
+        }
+       ],
        "parts": [
         {
-         "words": "son",
-         "at": 35,
-         "gives": "S"
+         "words": "if David's fat",
+         "at": 20,
+         "gives": "IFDAVIDSFAT",
+         "note": "the letters of these three words, before any are lost"
         },
         {
-         "words": "daughter",
-         "at": 43,
-         "gives": "D"
+         "op": "charade",
+         "parts": [
+          {
+           "words": "daughter",
+           "at": 43,
+           "gives": "D",
+           "note": "D is the abbreviation for daughter in family trees"
+          },
+          {
+           "words": "son",
+           "at": 35,
+           "gives": "S",
+           "note": "S is the abbreviation for son in family trees"
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A sworn document is void because a fat man's children ran away.",
-     "walkthrough": "A composite anagram: 'abscond' takes S and D from IF DAVIDS FAT; 'invalid' rearranges the rest.",
-     "definitionFit": "An affidavit is a written statement confirmed by oath for use as evidence."
+     "surface": "Testimony no longer counts if an overweight man's two children run off.",
+     "walkthrough": "'abscond' removes S and D from IF DAVID'S FAT, and 'invalid' rearranges the IFAVIDFAT that remains.",
+     "definitionFit": "A written declaration sworn on oath for use in court."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "joke": "absurd",
      "misdirectedWord": "invalid"
     }
    }
