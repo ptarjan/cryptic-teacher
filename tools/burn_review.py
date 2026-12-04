@@ -186,14 +186,15 @@ def summarise_log(segs):
 # ---- ranking -------------------------------------------------------------
 
 def width_losses(log):
-    """Items for the ranked list: width-1 hours x the rate gap, split by cap."""
+    """Items for the ranked list: width-1 hours x the rate gap, split by cap. The overnight cap is
+    the owner's rule, not a fault to fix, so it is left out."""
     free, w1 = log["free_rate"], log["width1_rate"]
     if free is None or w1 is None:
         return []
     gap = max(free - w1, 0)
     return [{"kind": "width", "key": f"width1:{cap}", "label": f"width 1 held by {cap}: {h:.1f}h at {w1:.0f} done/h vs {free:.0f} unconstrained",
              "puzzles_lost": round(h * gap, 1)}
-            for cap, h in log["width1_cap_hours"].items() if h * gap > 0]
+            for cap, h in log["width1_cap_hours"].items() if h * gap > 0 and cap != "overnight"]
 
 
 def retry_losses(causes, usd_per_puzzle, no_lever):

@@ -44,7 +44,7 @@ log = B.summarise_log(segs)
 check(log["width_hours"]["1"], round(20 / 60, 2), "hours at width 1")
 check(log["width1_cap_hours"], {"pressure": round(20 / 60, 2)}, "width-1 hours split by cap")
 
-fake = {"width1_cap_hours": {"memory": 2.0, "pressure": 1.0}, "free_rate": 100.0, "width1_rate": 20.0}
+fake = {"width1_cap_hours": {"memory": 2.0, "pressure": 1.0, "overnight": 3.0}, "free_rate": 100.0, "width1_rate": 20.0}
 w = B.width_losses(fake)
 check([(i["key"], i["puzzles_lost"]) for i in w], [("width1:memory", 160.0), ("width1:pressure", 80.0)], "width loss = hours x rate gap")
 causes = [{"key": "rule:a", "label": "a", "sessions": 5, "post_fail_usd": 8.0},

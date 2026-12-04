@@ -3759,7 +3759,9 @@ def _queue_moved_ids(commit):
     """The ids of puzzles whose entries in the repair queue differ from the
     queue at `commit`."""
     import shape_queue
-    old = _queue_by_puzzle(shape_queue.at_commit(commit, cwd=puzzle_paths.PUZZLE_DIR.parent))
+    # read() leaves out a row asking only for a mechanical repair; so does the old side here
+    old = _queue_by_puzzle([r for r in shape_queue.at_commit(commit, cwd=puzzle_paths.PUZZLE_DIR.parent) or []
+                            if not r.get("reason") or shape_queue.model_reason(r["reason"])])
     try:
         new = _queue_by_puzzle(shape_queue.load_all())
     except (OSError, ValueError):

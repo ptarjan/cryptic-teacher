@@ -87,9 +87,11 @@ def files():
 
 
 def read(path):
-    """The rows of one file of the list; [] for one not there."""
+    """The rows of one file of the list; [] for one not there. A row asking only for a MECHANICAL
+    repair (code does it; pending() ignores it) is left out, so the file's next write drops it."""
     try:
-        return json.loads(Path(path).read_text(encoding="utf-8"))
+        rs = json.loads(Path(path).read_text(encoding="utf-8"))
+        return [r for r in rs if not r.get("reason") or model_reason(r["reason"])]
     except FileNotFoundError:
         return []
 
