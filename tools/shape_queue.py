@@ -918,27 +918,6 @@ def settled(entry, reason):
     return True
 
 
-#: Rows that name a fault in the puzzle's data, not in a tree: the model's unchanged redo does not mend them,
-#: so they are never settled by one.
-DATA_DEFECTS = ("clue had next clue run on", "answer_key_mend")
-
-
-def uncheckable(reason):
-    """True when no rule, detector or entry check stands behind `reason` ("definedByPreamble outside preamble
-    device", "wordplayOnly outside era", "clue had next clue run on"): settled() can never call such a row
-    stale, and tried-and-held it would be redone for ever. A redo the model re-affirms unchanged is the only
-    verdict it can get, so apply settles the row on it (12-04: 9 of the all-unchanged redos, 29 more parked)."""
-    import re
-    reason = str(reason)
-    if reason.split(":")[0].strip() == "ddMissesWordplay" or any(d in reason for d in DATA_DEFECTS):
-        return False
-    names = re.findall(r"(?:^|; )([A-Za-z][\w-]*)(?=:|;|$)", reason) or [reason.split(":")[0].strip()]
-    names = [n for n in names if n != "re-narrate" and n not in WARN_ONLY]
-    import shape_suspects as ss
-    rules = _validator_rules()
-    return bool(names) and all(n not in rules and n not in ss.PRECISION and n not in _ENTRY_RULES for n in names)
-
-
 def regressions(entry, new):
     """Ways a listed clue's new annotation `new` gives up what the old one on
     file (the entry's own) had, as strings; [] when it gives up nothing. The

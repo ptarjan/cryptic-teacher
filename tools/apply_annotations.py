@@ -801,13 +801,9 @@ def apply(path, annotations, by=None, only=None, partial=False):
     # done() would judge the old hint on file and prune a row whose reason no
     # detector re-checks (sundaytimes-4689 23a, "unchecked_step", 11-03), so it
     # is marked tried like a held one.
-    # A redo re-affirmed unchanged on a row no rule checks is that row's only possible verdict: settled,
-    # not held (else it is redone for ever, never prunable).
-    reaffirmed = {k for k in unchanged if k in relisted and shape_queue.uncheckable(relisted[k])}
     shape_queue.done(puzzle, {k for k, v in annotations.items() if v is not None and k not in held
-                      and (k not in unchanged or k in reaffirmed) and k not in refused
-                      and (only is None or k in only)},
-                     {k for k in [*held, *unchanged, *refused] if k in relisted and k not in reaffirmed})
+                      and k not in unchanged and k not in refused and (only is None or k in only)},
+                     {k for k in [*held, *unchanged, *refused] if k in relisted})
     for eid, new in fixes.items():
         print(f"apply_annotations: {eid} corrected to {new} — it agrees with every "
               f"crossing and printed answer (solutions.corrected)")
