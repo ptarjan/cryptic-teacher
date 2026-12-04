@@ -353,6 +353,7 @@ jobs:
       # were rendered (the bar Save the puzzle pages uses) and daily: a handful of
       # new rows and shims is not worth packing and uploading the stores.
       - name: Save the row cache
+        id: rows_save
         if: ${{ steps.rowwarmth.outputs.cold == 'true' || github.event_name == 'schedule' || fromJSON(steps.pages.outputs.rendered || '0') > 800 }}
         env:
           CB_KEY: row-cache-${{ github.sha }}
@@ -497,6 +498,24 @@ jobs:
             echo "::error title=Build stopped::the run's annotation check failed (validate or an annotate shard), so this build could not be deployed; it was stopped to free the pages group. The failing job names the clue."
             exit 1
           fi
+      # A build stopped part way through a cold reindex (about 15 minutes of rows) made rows the next
+      # run needs and never saved them, so the next run was cold again, then stopped again: nothing
+      # was ever kept (2026-12-04, five deploys in a row). The rows are stored in batches
+      # (row_cache.COLD_BATCH), so what the reindex finished before it was ended is in the store; the
+      # reindex is ended here first, so the store is not written while it is packed. Only when
+      # Save the row cache did not run and the store was cold. The deploy is not touched: it still
+      # ships nothing.
+      - name: Save the row cache of a stopped build
+        if: ${{ !cancelled() && steps.stopped.outputs.stopped == 'true' && steps.rows_save.outcome != 'success' && steps.rowwarmth.outputs.cold == 'true' }}
+        env:
+          CB_KEY: row-cache-${{ github.sha }}
+          CB_PATH: |
+            .git/ct-rows.sqlite*
+            ~/.cache/cryptic-teacher/code_reach
+        run: |
+          pkill -f 'fetch_puzzle.py --reindex' || true
+          sleep 3
+          bash tools/cache_bg.sh bg save rows
       # The puzzles pushed while this run was going started no run of their own
       # (tools/dispatch_pages.py saw this one unfinished), so they are asked for
       # now; that run waits in the group until this one ends. Nothing starts when

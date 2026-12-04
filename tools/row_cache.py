@@ -55,6 +55,11 @@ PRUNE_DAYS = 3
 BATCH = 1024
 #: The first batch, which measures the pace.
 FIRST_BATCH = 64
+#: Without a deadline, a map that is missing more rows than this makes and stores them COLD_BATCH at a time
+#: instead of all at once: a cold run (the deploy's, ~15 minutes) that is stopped part way (its annotation
+#: check failed, a runner died) keeps what it made, so the next run starts where it stopped, not at nothing.
+COLD_MISSING = 8192
+COLD_BATCH = 8192
 
 
 def batch_size(left, per_row):
@@ -566,7 +571,7 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
     if miss:
         if prepare:
             prepare()
-        if budget.deadline() is None and not lazy:
+        if budget.deadline() is None and not lazy and len(miss) <= COLD_MISSING:
             out.update(zip(miss, parallel.pmap(fn, miss)))
         else:
             # Under a unit's deadline (tools/budget.py), a batch at a time,
@@ -607,7 +612,7 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
                                 f" ({len(paths) - len(miss)} were stored); the rest next run")
                 # A lazy map with no deadline still goes a batch at a time, each
                 # packed as it is made, never every made row held whole.
-                n = BATCH if budget.deadline() is None else batch_size(budget.left(), spent_s / done)
+                n = (BATCH if lazy else COLD_BATCH) if budget.deadline() is None else batch_size(budget.left(), spent_s / done)
     marks.append(("make", time.monotonic()))
     try:
         with conn:
