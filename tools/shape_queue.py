@@ -860,7 +860,7 @@ def _validator_rules():
             "indInLeaf": lambda t, a, c: V.ind_in_leaf(t, c),
             # The grandfathered allowances on modern papers (tools/queue_debt.py): each was a ratchet
             # count only, so a redo could keep the fault. Gated now, so a redo has to clear it.
-            "noIndicator": lambda t, a, c: V.unindicated_ops(t, a),
+            "noIndicator": lambda t, a, c: V.unindicated_marked_ops(t, a),
             "singleLeaf": lambda t, a, c: V.single_leaf(t) and not a.get("_insertedAlteration"),
             "paddingLeaf": lambda t, a, c: V.padding_leaves(t),
             "repeatedSelection": lambda t, a, c: V.repeated_selections(t),

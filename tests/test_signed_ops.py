@@ -69,7 +69,7 @@ class RealFaultsStayFlagged(unittest.TestCase):
         tree = {"op": "charade", "parts": [
             {"op": "first", "indicators": [{"text": "?"}], "parts": [{"words": "Chad"}]},
             {"op": "first", "parts": [{"words": "Oman"}]}]}
-        self.assertEqual(V.unindicated_ops(tree), 2)
+        self.assertEqual(V.unindicated_marked_ops(tree), 2)
         self.assertEqual(V.unindicated_uncovered(tree), 0)
 
     def test_a_long_indicator_inside_the_fodder_word_is_flagged(self):
@@ -91,23 +91,29 @@ class MarksThatSign(unittest.TestCase):
         for mark in ("11", "50%", "\u00f7", "-", "\u2014", "/", "*", "#1"):
             tree = {"op": "deletion", "indicators": [{"text": mark}],
                     "parts": [{"words": "load of rubbish", "gives": "DUSTBIN"}, {"gives": "B"}]}
-            self.assertEqual(V.unindicated_ops(tree), 0, mark)
+            self.assertEqual(V.unindicated_marked_ops(tree), 0, mark)
 
     def test_the_apostrophe_of_a_dropped_letter_signs_a_deletion(self):
         # times-18925 18D "'ide in a shady retreat" ARBOUR
         tree = {"op": "deletion", "indicators": [{"text": "'"}],
                 "parts": [{"words": "ide", "gives": "HARBOUR"}, {"gives": "H"}]}
-        self.assertEqual(V.unindicated_ops(tree), 0)
-        self.assertEqual(V.unindicated_ops({"op": "hidden", "indicators": [{"text": "'"}],
+        self.assertEqual(V.unindicated_marked_ops(tree), 0)
+        self.assertEqual(V.unindicated_marked_ops({"op": "hidden", "indicators": [{"text": "'"}],
                                             "parts": [{"words": "Carpenters", "gives": "ENTER"}]}), 1)
 
     def test_bare_punctuation_signs_nothing_and_is_named(self):
         # cryptic-25862 24A "Sunlit cheek?" INSULT; times-8832 7D "Press on mine pig !" IMPINGE
         for mark in ("?", "!", ",", ":"):
             tree = {"op": "anagram", "indicators": [{"text": mark}], "parts": [{"words": "Sunlit"}]}
-            self.assertEqual(V.unindicated_ops(tree), 1, mark)
-            self.assertEqual(V.unindicated_op_names(tree), [f"anagram {mark!r}"])
+            self.assertEqual(V.unindicated_marked_ops(tree), 1, mark)
+            self.assertEqual(V.unindicated_op_names(tree, marks=True), [f"anagram {mark!r}"])
+            self.assertEqual(V.unindicated_ops(tree), 0, "the deploy's noIndicator leaves the mark to the redo gate")
         self.assertEqual(V.unindicated_op_names({"op": "anagram", "parts": [{"words": "Sunlit"}]}), ["anagram"])
+
+    def test_the_redo_gate_still_refuses_the_mark(self):
+        import shape_queue
+        tree = {"op": "anagram", "indicators": [{"text": "?"}], "parts": [{"words": "Sunlit"}]}
+        self.assertTrue(shape_queue._validator_rules()["noIndicator"](tree, {}, ""))
 
 
 if __name__ == "__main__":

@@ -15,9 +15,9 @@ from validate_base import letters, words_of, spelled_by_pieces
 from validate_link import link_vocabulary, redo_vocabulary
 from validate_shape_base import _walk, _clue_words, CONNECTIVE_WORDS, _accounted_words
 from validate_shape_ops import (
-    CHARADE_IN_CHARADE, NO_INDICATOR, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
+    CHARADE_IN_CHARADE, NO_INDICATOR, NO_WORD_MARK, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
     REPEATED_SELECTION, SINGLE_LEAF, BARE_IN_CHARADE, ANAGRAM_OF_CONTAINER, ARITY_INS, ARITY_OTHER,
-    DEL_SINGLE, IND_IN_LEAF, SCRAMBLED_LEAF, charade_in_charade, unindicated_ops, unindicated_op_names,
+    DEL_SINGLE, IND_IN_LEAF, SCRAMBLED_LEAF, charade_in_charade, unindicated_ops, unindicated_marked_ops, unindicated_op_names,
     cdef_repeats, bad_arity, span_overlaps, span_overlap_text, in_definition, leaf_folds,
     repeated_selections, single_leaf, bare_in_charade, anagram_of_container, arity_ins, arity_other,
     del_single, ind_in_leaf, scrambled_leaves,
@@ -254,6 +254,10 @@ def shape_warnings(tag, ann, clue=None, answer=None):
         bare = sorted(set(unindicated_op_names(tree, ann)))
         out.append(f"{tag}: {k} {NO_INDICATOR}(s) ({', '.join(bare)}): name the indicator word on the op, "
                    f"or the op is not in the clue")
+    if k := unindicated_marked_ops(tree, ann) - unindicated_ops(tree, ann):
+        out.append(f"{tag}: {k} {NO_WORD_MARK}(s) ({', '.join(sorted(set(unindicated_op_names(tree, ann, True)) - set(unindicated_op_names(tree, ann))))}): "
+                   f"name the indicator word on the op, or the op is not in the clue. A warning for now; "
+                   f"a redo is refused with it")
     if k := cdef_repeats(tree):
         out.append(f"{tag}: {k} extra leaf(s): {CDEF_REPEAT}; write wp as ONE leaf, "
                    f"cd([the clue words once]), with one note on it")

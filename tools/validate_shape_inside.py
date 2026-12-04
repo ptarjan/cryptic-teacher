@@ -432,9 +432,12 @@ def unindicated_uncovered(tree, ann=None, lone=False):
     return len(unindicated_nodes(tree, ann, lone))
 
 
-def unindicated_nodes(tree, ann=None, lone=False):
+def unindicated_nodes(tree, ann=None, lone=False, marks=False):
     """The ops unindicated_uncovered counts, each once: what a message names (an op with a mark that is
-    no word, "?" on an anagram, is listed with the mark, so the count and the names always agree)."""
+    no word, "?" on an anagram, is listed with the mark, so the count and the names always agree).
+    With `marks` (and `lone`), an indicator that is only punctuation ("?", "!", a comma) signs nothing,
+    as 2d1e30f691 made noIndicator read it; the deploy's noIndicator count leaves that out (12-04: 159
+    stored clues carry such a mark, queued for redo) while the redo gate (shape_queue) still holds to it."""
     spoken = {id(p) for s in _walk(tree) if s.get("op") == "spoonerism"
               for p in s.get("parts") or [] if isinstance(p, dict) and p.get("op") == "homophone"}
     found = []
@@ -453,7 +456,7 @@ def unindicated_nodes(tree, ann=None, lone=False):
                     and id(p) not in spoken and id(p) not in copies:
                 groups.setdefault(p["op"], []).append(p)
         for op, ns in groups.items():
-            bare = [x for x in ns if not _worded(x, lone) and not _folded_signal(x, len(ns) == 1, lone)]
+            bare = [x for x in ns if not _worded(x, lone and marks) and not _folded_signal(x, len(ns) == 1, lone)]
             if op == "deletion" and parent.get("op") == "deletion" and parent.get("indicators"):
                 # del(del(Variety, five), lines) "taken from": one indicator over both cuts (EAUDEVIE)
                 bare = [x for x in bare if x is not kids[0]]

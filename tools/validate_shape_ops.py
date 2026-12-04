@@ -114,6 +114,8 @@ def anagram_charades(tree, answer=None):
 #: could be rewritten without changing view(), and recorded the rest), and no more.
 CHARADE_IN_CHARADE = "charade directly inside a charade"
 NO_INDICATOR = "operation with no indicator"
+#: Warning only (no backlog field): the strict reading of noIndicator, which the redo gate enforces and the deploy does not yet.
+NO_WORD_MARK = "operation whose only indicator is a mark, not a word"
 CDEF_REPEAT = "cryptic definition with more than one leaf"
 STORED_ARITY = "operation with the wrong number of parts"
 SPAN_OVERLAP = "clue words claimed twice"
@@ -658,17 +660,26 @@ def unindicated_ops(tree, ann=None):
     return len(unindicated_op_nodes(tree, ann))
 
 
-def unindicated_op_nodes(tree, ann=None):
-    """The ops unindicated_ops counts, so a message can name every one it counts."""
+def unindicated_marked_ops(tree, ann=None):
+    """unindicated_ops, also counting an op whose only indicator is punctuation that says nothing ("?", "!",
+    a comma, a colon: nation-3303 8d CORONATION, cryptic-25862 24A "Sunlit cheek?"). The redo gate holds
+    a new hint to this reading; the deploy's count (unindicated_ops) does not yet, because 159 stored clues
+    carry such a mark and wait in the redo queue. Once it has drained, noIndicator counts marks again and
+    this is folded back into unindicated_ops."""
+    return len(unindicated_op_nodes(tree, ann, marks=True))
+
+
+def unindicated_op_nodes(tree, ann=None, marks=False):
+    """The ops unindicated_ops counts (unindicated_marked_ops with `marks`), so a message can name every one."""
     from validate_shape_inside import unindicated_nodes
-    return unindicated_nodes(tree, ann, lone=True)
+    return unindicated_nodes(tree, ann, lone=True, marks=marks)
 
 
-def unindicated_op_names(tree, ann=None):
+def unindicated_op_names(tree, ann=None, marks=False):
     """Each counted op by name, and by the mark filed as its indicator when it has one that is no word:
     "anagram", "anagram '?'"."""
     return [n["op"] + "".join(f" {str(i.get('text') if isinstance(i, dict) else i)!r}" for i in n.get("indicators") or [])
-            for n in unindicated_op_nodes(tree, ann)]
+            for n in unindicated_op_nodes(tree, ann, marks)]
 
 
 def cdef_repeats(tree):

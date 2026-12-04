@@ -201,7 +201,7 @@ from validate_shape_ops import (
     _moved_letter_ops, _SUBSTITUTE_WORD, _CONTAINER_WORD, _self_signed_ops, _HOLDER_WORD,
     _self_holding_containers, _lone_implicit_op, _lone_bare_sound, _lone_bare_first, _leaf_words,
     _paired_ends, _indicator_inside_run, _picks_with_indicator, _outer_in_boundary_container,
-    _chained_deletions, _substituting_containers, unindicated_ops, unindicated_op_names, cdef_repeats, bad_arity, _claimed,
+    _chained_deletions, _substituting_containers, unindicated_ops, unindicated_marked_ops, unindicated_op_names, cdef_repeats, bad_arity, _claimed,
     span_overlaps, span_overlap_pairs, span_overlap_text, _with_places, in_definition, leaf_folds,
     repeated_selections, single_leaf, DEVICE_NOTE, bare_in_charade, anagram_of_container, _unchecked_ops,
     _spoon_swap_ok, step_verified, _verified_substitution, _verified_leaf, _SELECT_COMPOUND,
