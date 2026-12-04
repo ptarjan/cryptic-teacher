@@ -342,7 +342,7 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
   local id="$1" fill="$2" log="$3" verdict="$4" sidfile="$5" notefile="${6:-}" judged="" said="$3" rc error why noreason=""
   # A run that took its work back has neither its fill nor its hints applied.
   if why=$(worker_withdrawn "$id" "$log"); then
-    worker_withdraw "$id" "$why"
+    worker_withdraw "$id" "$why" "$fill"
     echo "withdrawn by the run — $why" >"$verdict"
     return 2
   fi
@@ -399,10 +399,7 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
   rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json"
   # The refused fill outlives the run beside its ledger record, for a later
   # audit of what the solver answered (.failed_fills/<id>.json, gitignored).
-  if [ -s "$fill" ]; then
-    mkdir -p "${CT_MAIN_CHECKOUT:-.}/.failed_fills" &&
-      cp "$fill" "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.json" || true
-  fi
+  worker_keep_fill "$id" "$fill"
   # A fill the applier refused is its verdict on the puzzle. No fill at all
   # means the CLI stopped, and its last line says whether that was transient.
   # shellcheck disable=SC2086 # $judged is one flag or nothing
@@ -883,14 +880,25 @@ worker_withdrawn() {   # id [output]
   echo "its last words asked for a git revert: $(printf '%s' "$asked" | sed 's/^[[:space:]]*//' | cut -c1-2000)"
 }
 
+# Keep the run's fill $2 for puzzle $1 beside its ledger record, for a later
+# audit or a re-apply (.failed_fills/<id>.json, gitignored): a fill refused
+# or a run withdrawn must not lose what the solver answered (times-3300's 27
+# good answers were only recoverable from the transcript).
+worker_keep_fill() {   # id fill
+  [ -s "${2:-}" ] || return 0
+  mkdir -p "${CT_MAIN_CHECKOUT:-.}/.failed_fills" &&
+    cp "$2" "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$1.json" || true
+}
+
 # Undo everything a withdrawn run wrote for puzzle $1 ($2: why, from
 # worker_withdrawn): the puzzle file and its rows go back as committed
 # (discard_puzzle, which salvages them first) and its annotation file goes, so
 # nothing it took back reaches a commit, a reopen or a resume. It is recorded
 # against the puzzle's inputs: the run said it cannot do this honestly, so the
 # same work is not bought again until its clues change or its key is filed.
-worker_withdraw() {   # id why
+worker_withdraw() {   # id why [fill]
   echo "  [$1] the run withdrew its own work, so nothing it wrote ships — $2"
+  worker_keep_fill "$1" "${3:-}"
   discard_puzzle "$1"
   rm -f "tools/_ann_$1.json" "tools/_withdrawn_$1.txt"
   python3 tools/failed_inputs.py record annotate "$1" --judged \
@@ -930,7 +938,7 @@ _worker_failed_one() {   # id what notefile sidfile [how] [moved]
   local id="$1" what="$2" how="${5:-were cut off by a usage limit, which has since cleared}" seen intact="" why
   # A run that withdrew is not resumed into the edits it took back.
   if why=$(worker_withdrawn "$id"); then
-    worker_withdraw "$id" "$why"
+    worker_withdraw "$id" "$why" "${4%.sid}.fill"
     rm -f "$3"
     worker_forget "$4"
     return 1
@@ -1075,7 +1083,7 @@ _worker_finish() {
   WORKER_BLOG_KEPT=""   # set below when a blog re-check only filed "ours stands" (its rows ship, the puzzle's file does not change)
   # A run that took its work back ships none of it, however it validates.
   if why=$(worker_withdrawn "$id" "$log"); then
-    worker_withdraw "$id" "$why"
+    worker_withdraw "$id" "$why" "${sidfile%.sid}.fill"
     return 1
   fi
   vlog="$(mktemp "${TMPDIR:-/tmp}/cryptic-validate.XXXXXX")"
@@ -1123,7 +1131,7 @@ _worker_finish() {
     # validator passed what the run had asked to revert, and it shipped).
     if why=$(worker_withdrawn "$id" "$log"); then
       rm -f "$vlog"
-      worker_withdraw "$id" "$why"
+      worker_withdraw "$id" "$why" "${sidfile%.sid}.fill"
       return 1
     fi
   else

@@ -92,6 +92,36 @@ worker_apply "$id" "$d/fill" "$d/out" "$d/verdict" "$d/$id.sid" >/dev/null
 check "worker_apply returns 2 (no alert in the nightly)" "$?" 2
 check "the applier never runs" "$(grep -c 'apply_solution.py' "$calls")" 0
 
+echo "a withdrawn run keeps its fill beside the ledger (times-3300 lost 27 good answers)"
+export CT_MAIN_CHECKOUT="$d/main"
+mkdir -p "$d/main"
+kept="$d/main/.failed_fills/$id.json"
+reset
+echo "why" >"tools/_withdrawn_$id.txt"
+echo '{"1-across": {"answer": "LAWN"}}' >"$d/fill"
+worker_apply "$id" "$d/fill" "$d/out" "$d/verdict" "$d/$id.sid" >/dev/null
+check "worker_apply: the fill is kept" "$(cat "$kept" 2>/dev/null)" "$(cat "$d/fill")"
+rm -rf "$d/main/.failed_fills"
+reset
+echo "why" >"tools/_withdrawn_$id.txt"
+cp "$d/fill" "$d/$id.fill"
+echo "all CONFIDENT" >"$d/out"
+_worker_finish "$id" Annotate "$d/$id.sid" "$d/out" >/dev/null
+check "worker_finish: the fill beside the sid file is kept" "$(cat "$kept" 2>/dev/null)" "$(cat "$d/fill")"
+rm -rf "$d/main/.failed_fills"
+reset
+echo "why" >"tools/_withdrawn_$id.txt"
+echo "note" >"$d/note"
+worker_failed "$id" Annotate "$d/note" "$d/$id.sid"
+check "worker_failed: the fill is kept" "$(cat "$kept" 2>/dev/null)" "$(cat "$d/fill")"
+rm -f "$d/$id.fill"
+rm -rf "$d/main/.failed_fills"
+reset
+echo "why" >"tools/_withdrawn_$id.txt"
+worker_apply "$id" "$d/nofill" "$d/out" "$d/verdict" "$d/$id.sid" >/dev/null
+check "no fill written: nothing to keep, no error" "$([ -e "$kept" ] && echo kept || echo none)" none
+unset CT_MAIN_CHECKOUT
+
 echo "a stopped run that withdrew is not resumed into its edits"
 reset
 echo "why" >"tools/_withdrawn_$id.txt"
