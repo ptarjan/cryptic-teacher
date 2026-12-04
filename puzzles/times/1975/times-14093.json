@@ -259,7 +259,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Time for, a'horse-cow hybrid?",
+    "text": "Time for a horse-cow hybrid?",
     "enumeration": "7"
    },
    "solution": "EQUINOX",
@@ -274,23 +274,38 @@
      "op": "charade",
      "parts": [
       {
-       "words": "horse",
-       "at": 12,
-       "gives": "EQUIN",
-       "note": "equine means horse-like, and its stem equin- stands for horse in this made-up crossbreed"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "hybrid",
+         "at": 21,
+         "note": "a hybrid runs two things into one, so a letter is lost at the join"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a horse",
+         "at": 9,
+         "gives": "EQUINE",
+         "note": "equine can be a noun for a horse"
+        },
+        {
+         "gives": "E"
+        }
+       ]
       },
       {
        "words": "cow",
-       "at": 18,
+       "at": 17,
        "gives": "OX",
-       "note": "an ox is a bovine animal, standing in for the cow"
+       "note": "an ox is an animal of the cow family"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone asks when the right moment is for breeding a horse with a cow.",
-     "walkthrough": "The 'hybrid' is a blend of EQUINE and OX that loses the E where the two words join, like a portmanteau; the result is the date of equal day and night.",
-     "definitionFit": "Twice a year, in March and September, day and night are of equal length: a point in time in the calendar."
+     "surface": "The moment has come to cross two farm animals.",
+     "walkthrough": "'hybrid' merges the two animals, and the final E of EQUINE disappears where they meet.",
+     "definitionFit": "It is one of two moments in the year when day and night are equally long."
     },
     "features": {
      "answerInScene": false,
@@ -1337,27 +1352,25 @@
       {
        "text": "Some",
        "at": 0,
-       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+       "note": "some means only a part is wanted, so take a run of neighbouring letters"
       }
      ],
      "parts": [
       {
        "words": "live to regret",
-       "at": 5,
-       "gives": "VETO",
-       "note": "the letters run across the end of one word into the next"
+       "at": 5
       }
      ]
     },
     "explanation": {
-     "surface": "Some people come to regret a ban later in life.",
-     "walkthrough": "The draft took 'regret prohibition' as the definition, but the answer means only prohibition, and 'regret' is part of the phrase the run sits in (liVE TOregret).",
-     "definitionFit": "A ban or authoritative refusal to allow something is a prohibition."
+     "surface": "Certain people end up sorry that alcohol was banned.",
+     "walkthrough": "'Some' marks the hidden run, which crosses from one word to the next.",
+     "definitionFit": "A president who blocks a bill is forbidding it from becoming law."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "regret"
+     "misdirectedWord": "Some"
     }
    }
   },
