@@ -335,6 +335,31 @@ def model_corrections(puzzle, annotations):
 ENTRY_PATH = re.compile(r"\$\.entries\[(\d+)\]")
 
 
+REFUSAL_LOG = Path(os.environ.get("REFUSAL_LOG_ROOT") or Path.home() / ".cache" / "cryptic-teacher" / "refusals")
+
+
+def log_refusals(pid, errors, annotations):
+    """Keep what the checker refused, per puzzle, outside the tree. A run that meets a refusal usually ends by
+    giving the clue null (the old hint stays), and nothing then records which tree it tried or which check said
+    no: 12-04, ~100 puzzles "wrote no annotation" with no reason left to read. One JSON line per refused clue:
+    {"time", "clue", "wp", "why"}, appended to <REFUSAL_LOG>/<puzzle id>.jsonl (the ledger's refusal record is
+    the failed_inputs reason; this is the detail). Never fails the apply."""
+    if not errors:
+        return
+    import time
+    try:
+        REFUSAL_LOG.mkdir(parents=True, exist_ok=True)
+        with open(REFUSAL_LOG / f"{pid}.jsonl", "a") as fh:
+            for e in errors:
+                eid, _, why = str(e).partition(": ")
+                tried = (annotations or {}).get(eid)
+                fh.write(json.dumps({"time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "clue": eid,
+                                     "wp": tried.get("wp") if isinstance(tried, dict) else None,
+                                     "why": why[:1200]}, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
 def refusal(path, puzzle, err):
     """One line per finding, keyed by the id the _ann file uses, not entries[N]."""
     lines = []
@@ -779,6 +804,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
             else:
                 refused.append(entry_id(entry))
     apply_also(puzzle, annotations, errors)
+    log_refusals(puzzle.get("id") or path.stem, errors, annotations)
     if errors and partial:
         # A bag run: each failing clue is already left as it was (its new tree is
         # None above), so the clues that passed are written and these are reported
