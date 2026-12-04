@@ -60,6 +60,7 @@ for (module, fn), roots in MAPS.items():
     reached = code_reach.reach(module, set(roots), opaque=row_cache.opaque_for(module, roots))
     check(f"{module}.{fn}: {JSON} is not in the row key", JSON not in keyed)
     check(f"{module}.{fn}: style_profile.bands is not reached", ("style_profile", "bands") not in reached)
+    check(f"{module}.{fn}: the matching code still is", ("style_profile", "resolve") in reached)
     plain = code_reach.reach(module, set(roots), opaque=code_reach.TRANSPORT)
     check(f"{module}.{fn}: without the opaque it would be keyed on the JSON", ("style_profile", "bands") in plain)
 check("a map not listed is still keyed on the JSON",
