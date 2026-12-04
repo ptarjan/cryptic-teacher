@@ -44,7 +44,8 @@ check("a year is kept", enumeration.unsplit({"text": "Exile (1917)", "enumeratio
 check("a quantity is kept", enumeration.unsplit({"text": "Sheets (500)", "enumeration": "5"}, {5}), False)
 check("a cross-reference is kept", enumeration.unsplit({"text": "See (3dn.)", "enumeration": "5"}, {5}), False)
 
-puzzle = json.load(open("puzzles/telegraph/2013/telegraph-27152.json"))
+# A frozen copy of telegraph-27152, so a re-fetch or repair of the filed puzzle cannot change what this checks.
+puzzle = json.load(open("tests/fixtures/live-telegraph-27152.json"))
 
 
 def shape(p):

@@ -88,7 +88,7 @@ data["entries"][0]["clue"] = "\u2002\u2002\u2002\u2002\u2002 9 (5)"
 same("a typeset gap in front is the setter's and stays (cryptic-30059 14-down, SPACE)",
      fp.convert(data)["entries"][0]["clue"]["text"], "\u2002\u2002\u2002\u2002\u2002 9")
 import json, puzzle_schema
-held = json.load(open("puzzles/cryptic/2026/cryptic-30059.json", encoding="utf-8"))
+held = json.load(open("tests/fixtures/live-cryptic-30059.json", encoding="utf-8"))  # a frozen copy of cryptic-30059
 gap = [e for e in held["entries"] if (e["number"], e["direction"]) == (14, "down")][0]
 same("the schema takes the typeset gap", puzzle_schema.validate(held), [])
 gap["clue"]["text"] = " 9"
@@ -172,12 +172,12 @@ same("a clue the feed garbles is read as printed, by the converter and the reade
 same("and a feed that prints something else is taken as it is",
      fi.source_clue(indy_pid, "1-down", "Hackney carriage"), "Hackney carriage")
 del fp.SOURCE_CLUE_WRONG[(indy_pid, "1-down")]
-held = json.load(open("puzzles/independent/2026/independent-12407.json", encoding="utf-8"))
+# (That the filed independent-12407 holds this printed clue is the state of the data:
+# tests/test_source_answer_wrong.py checks every SOURCE_CLUE_WRONG key against the file on disk.)
 same("independent-12407 4-down keeps its printed clue across a re-fetch (the feed garbles it)",
-     ([e["clue"]["text"] for e in held["entries"] if (e["number"], e["direction"]) == (4, "down")],
-      fi.source_clue("independent-12407", "4-down", "a well-mannered fellow, extremely ideal, "
-                     "being \u201cgood breeding\u201d as they once said -")),
-     (["developed there at noon to foreshadow"], "developed there at noon to foreshadow"))
+     fi.source_clue("independent-12407", "4-down", "a well-mannered fellow, extremely ideal, "
+                    "being \u201cgood breeding\u201d as they once said -"),
+     "developed there at noon to foreshadow")
 saved = cv.read_puzzle_file
 cv.read_puzzle_file = lambda path: {"source": {"acquiredBy": "tools/fetch_independent.py"}}
 same("a refile never rewrites a file already taken from the feed",

@@ -118,14 +118,14 @@ check("a source's different answer is a dispute, not an order",
       corroborate.source_orders(nice, [rec]), {})
 
 # The write path: a misordered group cannot reach disk.
-real = Path("puzzles/cryptic/2008/cryptic-24447.json")
+real = Path("tests/fixtures/live-cryptic-24447.json")  # a frozen copy of cryptic-24447
 held = json.loads(real.read_text())
 lead = next(e for e in held["entries"] if entry_id(e) == "13-across")
 check("the corpus files ALL AND SUNDRY in word order", lead["group"], want)
 lead["group"] = ["13-across", "16-down", "24-across", "18-down"]
 with tempfile.TemporaryDirectory() as tmp:
     fetch_puzzle.write_shim = lambda *a, **k: None
-    out = fetch_puzzle.write_puzzle_file(Path(tmp) / real.name, held)
+    out = fetch_puzzle.write_puzzle_file(Path(tmp) / "cryptic-24447.json", held)
     written = json.loads(out.read_text())
 lead = next(e for e in written["entries"] if entry_id(e) == "13-across")
 check("write_puzzle_file writes the group in word order", lead["group"], want)

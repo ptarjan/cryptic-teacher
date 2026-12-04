@@ -89,7 +89,8 @@ check("the light it left has no record, so no clue",
 del fetch_puzzle.SOURCE_LIGHT_MISSING[("cryptic-1", "5-across")]
 
 # The filed puzzle passes; its records left on the wrong lights do not.
-path = fetch_puzzle.ROOT / "puzzles/cryptic/2013/cryptic-25949.json"
+# A frozen copy of cryptic-25949 as it was repaired, so later edits of the filed puzzle cannot change this.
+path = fetch_puzzle.ROOT / "tests/fixtures/live-cryptic-25949.json"
 puzzle = fetch_puzzle.read_puzzle_file(path)
 flags = []
 puzzle_integrity.check_puzzle(puzzle, date.today(), flags)

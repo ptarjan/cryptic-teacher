@@ -90,7 +90,7 @@ for term, gloss in (("across", "left to right"), ("setter", "writes the"), ("fod
 # A puzzle page shows the assembly, container split included (times-29715 12d).
 import annotation
 leicester = annotation.view_puzzle(json.loads(
-    (ROOT / "puzzles" / "times" / "2026" / "times-29715.json").read_text(encoding="utf-8")))
+    (ROOT / "tests" / "fixtures" / "live-times-29715.json").read_text(encoding="utf-8")))  # a frozen copy of times-29715
 row = next(e for e in leicester["entries"] if (e["number"], e["direction"]) == (12, "down"))
 result("puzzle page shows LE + ICE + ST + ER = LEICESTER",
        True if "LE + ICE + ST + ER = <strong>LEICESTER</strong>" in build_seo_pages.clue_html(row, pid=leicester["id"], puz=leicester)

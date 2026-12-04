@@ -46,7 +46,7 @@ def check(what, want, got):
 corpus = tmp / "corpus"
 corpus.mkdir()
 fetch_puzzle.puzzle_path = lambda series, n: corpus / f"times-{n}.json"
-held = json.loads((Path("..") / "puzzles/times/1990/times-18184.json").read_text())
+held = json.loads((Path("..") / "tests/fixtures/live-times-18184.json").read_text())  # a frozen copy of times-18184
 ledger = tmp / "filed.jsonl"
 ledger.write_text(json.dumps({"edition": "other/1"}) + "\n")
 found = {"puzzles": [{"number": 18184, "leaf": 3}], "solutions": []}

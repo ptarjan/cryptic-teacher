@@ -33,7 +33,8 @@ def lead(puzzle):
     return next(e for e in puzzle["entries"] if e["number"] == 20 and e["direction"] == "down")
 
 
-puzzle = json.load(open("puzzles/cryptic/2002/cryptic-22490.json"))
+# A frozen copy of cryptic-22490, so a re-annotation of the filed puzzle cannot change what this checks.
+puzzle = json.load(open("tests/fixtures/live-cryptic-22490.json"))
 check("group reads SEVEN twice", lead(puzzle)["group"], ["20-down", "4-down", "20-down", "4-across"])
 check("display answer", annotation.display_answer(lead(puzzle), puzzle),
       "SEVEN BRIDES FOR SEVEN BROTHERS")
