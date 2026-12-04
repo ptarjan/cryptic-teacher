@@ -237,34 +237,48 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "unfortunate",
        "at": 10,
-       "note": "unfortunate suggests things gone awry, so the letters of layperson are rearranged once the pay letters are gone"
+       "note": "unfortunate means in a bad state, so the letters fall into a different order"
       }
      ],
      "parts": [
       {
-       "words": "layperson",
-       "at": 22
-      },
-      {
-       "words": "pay",
-       "at": 44
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "deprived of",
+         "at": 32,
+         "note": "deprived of means having something taken away, so letters are removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "layperson",
+         "at": 22
+        },
+        {
+         "words": "pay absurdly",
+         "at": 44,
+         "gives": "AYP",
+         "note": "'absurdly' puts the letters of 'pay' out of order"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A luckless member of the public signs up, though deprived of any wages.",
-     "walkthrough": "'deprived of' takes P, A and Y out of LAYPERSON, and 'absurdly' says they come out scattered; the remaining LERSON is rearranged.",
-     "definitionFit": "To sign up on a list or course is what both verbs mean, so they are synonyms."
+     "surface": "Official lists record a poor worker who has ridiculously lost their wages.",
+     "walkthrough": "'absurdly' jumbles PAY to AYP, 'deprived of' removes that and leaves LERSON, and 'unfortunate' rearranges what remains.",
+     "definitionFit": "Both mean signs up, as a student does for a course."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "unfortunate"
+     "misdirectedWord": "Registers"
     }
    }
   },

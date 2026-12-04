@@ -1591,35 +1591,43 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
+     "op": "container",
      "indicators": [
       {
-       "text": "rarely",
-       "at": 6,
-       "note": "rarely, read as unusually, says the letters are arranged in an uncommon way"
+       "text": "to pen",
+       "at": 22,
+       "note": "to pen is to shut in, as with sheep, so one piece encloses another"
       }
      ],
      "parts": [
       {
-       "words": "using",
-       "at": 13
-      },
-      {
-       "words": "it",
-       "at": 19
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rarely",
+         "at": 6,
+         "note": "rarely can mean unusually, so the letters take an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "using it",
+         "at": 13
+        }
+       ]
       },
       {
        "words": "article",
        "at": 29,
        "gives": "A",
-       "note": "a is the indefinite article"
+       "note": "A is the indefinite article in grammar"
       }
      ]
     },
     "explanation": {
-     "surface": "A saint who seldom uses it to write a piece.",
-     "walkthrough": "'to pen' is a link: the letters of USING, IT and A are rearranged.",
-     "definitionFit": "Saint Ignatius of Loyola founded the Jesuits."
+     "surface": "A holy person seldom uses some device for writing a newspaper piece.",
+     "walkthrough": "'rarely' rearranges USING IT to IGNTIUS, and 'to pen' shuts A inside it. Here 'pen' means enclose, not write.",
+     "definitionFit": "The man from Loyola who founded the Jesuits is an example of a canonised person."
     },
     "features": {
      "answerInScene": false,
@@ -1820,27 +1828,31 @@
       {
        "text": "Element of",
        "at": 0,
-       "note": "Element of says the answer is a run of letters hidden inside the words that follow"
+       "note": "element of means a part of what follows, a run of letters in order"
+      },
+      {
+       "text": "maybe",
+       "at": 27,
+       "note": "maybe allows that this part is only one of those that could be taken"
       }
      ],
      "parts": [
       {
        "words": "herbal medicine",
-       "at": 11,
-       "gives": "BALM",
-       "note": "the letters run across the end of one word into the next"
+       "at": 11
       }
      ]
     },
     "andLit": true,
     "explanation": {
-     "surface": "Something that might be part of a herbal remedy.",
-     "walkthrough": "The draft's definition 'maybe' cannot stand for the answer; the whole clue is the definition, since balm is a herb used in remedies.",
-     "definitionFit": "Lemon balm is a herb used in herbal remedies, so it may well be an ingredient of one."
+     "surface": "Something a natural healer might put in a remedy.",
+     "walkthrough": "'Element of' marks the hidden word, with 'maybe' allowing it is one such part. The whole clue also serves as the definition.",
+     "definitionFit": "A soothing ointment or fragrant plant may well form part of a natural remedy."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false
+     "aptDefinition": true,
+     "misdirectedWord": "Element"
     }
    }
   },
