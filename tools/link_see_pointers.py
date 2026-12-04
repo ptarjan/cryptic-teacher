@@ -92,6 +92,18 @@ def _pointers(entries):
     return out
 
 
+#: The share of a puzzle's own clues that must print a count before one clue's missing count says anything.
+COUNTED_SHARE = 0.8
+
+
+def prints_counts(entries):
+    """Does this puzzle print a count on (nearly) every clue of its own? Then a clue with none has lost it:
+    the print's count over two lights ("(5,10)") fits neither, and the filing dropped it."""
+    own = [e for e in entries if not groups.is_pointer((e["clue"].get("text") or "").strip())
+           and (e["clue"].get("text") or "").strip() and not e.get("group")]
+    return bool(own) and sum(1 for e in own if _own_count(e)) >= COUNTED_SHARE * len(own)
+
+
 def _proof(lead, order, breaks, mixed, lexicon):
     """(kind, enumeration) when the lights `order` (leader first) are proved one answer, else None."""
     lengths = [e["length"] for e in order]
@@ -131,6 +143,7 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
     mixed = mixed or frozenset()
     entries = puzzle.get("entries") or []
     pointers = _pointers(entries)
+    counted = prints_counts(entries)
     pid = puzzle.get("id")
     # every (leader candidate -> its pointers) the numbers allow
     cands = {}
@@ -150,6 +163,9 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
         found = {}
         for perm in itertools.permutations(ptrs):
             got = _proof(lead, [lead, *perm], breaks, mixed, lexicon)
+            if not got and len(ptrs) == 1 and counted and not _own_count(lead) \
+                    and (lead["clue"].get("text") or "").strip():
+                got = "uncounted", None     # the one pointer at a clue that lost its count, in a puzzle that prints them
             if got:
                 found[tuple(entry_id(p) for p in perm)] = got
         if len(found) == 1:
@@ -371,16 +387,17 @@ def apply(puzzle, plans):
         ids = plan["group"]
         lead = by_id[ids[0]]
         enum = plan["enumeration"]
-        words, counted = _text_count(lead["clue"].get("text"))
-        if counted and sum(enumeration.counts(counted)) == sum(enumeration.counts(enum)):
-            lead["clue"]["text"] = words        # the count the scan left in the words is the enumeration's
-        if lead["clue"].get("enumeration") != enum:
-            lead["clue"]["enumeration"] = enum
-            lead["clue"].pop("separators", None)
-        seps = fetch_puzzle.separators(enum, [by_id[i]["length"] for i in ids])
-        for i, s in zip(ids, seps):
-            if s:
-                by_id[i]["clue"]["separators"] = s
+        if enum:        # an "uncounted" link has no count to write: the answer's words are not known
+            words, counted = _text_count(lead["clue"].get("text"))
+            if counted and sum(enumeration.counts(counted)) == sum(enumeration.counts(enum)):
+                lead["clue"]["text"] = words        # the count the scan left in the words is the enumeration's
+            if lead["clue"].get("enumeration") != enum:
+                lead["clue"]["enumeration"] = enum
+                lead["clue"].pop("separators", None)
+            seps = fetch_puzzle.separators(enum, [by_id[i]["length"] for i in ids])
+            for i, s in zip(ids, seps):
+                if s:
+                    by_id[i]["clue"]["separators"] = s
         lead["group"] = list(ids)
         for i in ids:
             by_id[i].pop("annotationWithheld", None)

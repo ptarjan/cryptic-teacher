@@ -86,6 +86,34 @@ check("a leader already in a group is left alone", not plans(
 got = plans([light(13, "across", 9, "Novel", "GULLIVERS"), light(13, "down", 5, "Fruit", "LEMON"), light(16, "down", 7, "See 13", "TRAVELS")])
 check("of two lights numbered 13 the one the answers prove leads", [p["group"] for p in got] == [["13-across", "16-down"]])
 
+# A clue that lost its count, in a puzzle that prints one on every clue: the one pointer at it continues it
+# (times-4666's "A heated exchange..." over 9-down, "See 9" at 6-down). No answers, no count: the shape is the proof.
+def counted_puzzle(*lights):
+    return [light(n, "across", 5, f"Plain clue {n} (5)") for n in range(31, 41)] + list(lights)
+
+
+got = plans(counted_puzzle(light(9, "down", 14, "A heated exchange, which becomes more heated"), light(6, "down", 14, "See 9")))
+check("the one pointer at a clue that lost its count, in a counted puzzle, links", [(p["group"], p["enumeration"], p["kind"]) for p in got]
+      == [(["9-down", "6-down"], None, "uncounted")])
+puzzle = {"entries": counted_puzzle(light(9, "down", 14, "A heated exchange", annotationWithheld={"why": "x"}), light(6, "down", 14, "See 9"))}
+L.apply(puzzle, L.proposals(puzzle, breaks={}, mixed=MIXED, lexicon=frozenset()))
+lead = next(e for e in puzzle["entries"] if e["number"] == 9)
+check("an uncounted link writes the group and no count", lead["group"] == ["9-down", "6-down"] and "enumeration" not in lead["clue"]
+      and "annotationWithheld" not in lead)
+check("a puzzle that prints no counts links nothing: a missing count says nothing", not plans(
+    [light(9, "down", 14, "A heated exchange"), light(6, "down", 14, "See 9"), light(1, "across", 5, "Plain one")]))
+check("a clue that prints its own count is an answer of its own: nothing is linked", not plans(
+    counted_puzzle(light(9, "down", 14, "A heated exchange (14)"), light(6, "down", 14, "See 9"))))
+check("a clue with no words proves nothing", not plans(counted_puzzle(light(9, "down", 14, ""), light(6, "down", 14, "See 9"))))
+check("two pointers at one clue with no answers or count: the order is not known", not plans(
+    counted_puzzle(light(9, "down", 14, "A heated exchange"), light(6, "down", 7, "See 9"), light(7, "down", 7, "See 9"))))
+check("a clue that names the pointer's number is read by seeClue, not linked", not plans(
+    counted_puzzle(light(9, "down", 14, "A heated 6 exchange"), light(6, "down", 14, "See 9"))))
+check("two undirected candidates that both lost their count: the pointer is not guessed onto one", not plans(
+    counted_puzzle(light(9, "down", 14, "A heated exchange"), light(9, "across", 6, "Another clue"), light(6, "down", 14, "See 9"))))
+got = plans(counted_puzzle(light(9, "down", 14, "A heated exchange"), light(9, "across", 6, "Another clue (6)"), light(6, "down", 14, "See 9")))
+check("of two candidates only the one with no count of its own takes the pointer", [p["group"] for p in got] == [["9-down", "6-down"]])
+
 # The filer's count-only route (no answers yet).
 laid = {"13-across": ("Novel", "9,7", None), "16-down": ("See 13", None, None), "1-across": ("Plain (5)", "5", None)}
 check("a filer's laid clues: a long count over a pointer is a group",
