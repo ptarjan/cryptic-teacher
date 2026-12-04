@@ -191,15 +191,17 @@ assert(registry["picker-search"].value === "", "the filter box starts empty on o
    order below is the one written-down description of a row and both are checked
    against it; what is compared is what each one actually renders.
 
-   Three differences are deliberate and are asserted as such below, so that they
+   Four differences are deliberate and are asserted as such below, so that they
    stay decisions rather than drift:
      * no progress on the archive — a static page has no per-solver state;
+     * no feature badges (pangram, barred grid…) on the archive; the picker row
+       may carry several;
      * the archive badges BOTH coverage states, the app only the exception,
        because the picker lists annotated puzzles and the archive lists all;
      * the date is written long on the archive and short in the picker, which
        is a 430px panel: "Saturday 3 October 2026" there, "Sat 3 Oct 2026" here. */
 {
-  const AXES = ["series", "difficulty", "coverage", "source", "progress"];
+  const AXES = ["series", "difficulty", "coverage", "source", "feature", "progress"];
   const PARTS = ["p-num", "p-meta", "p-tags"];
 
   const partsOf = (html) =>
@@ -211,6 +213,7 @@ assert(registry["picker-search"].value === "", "the filter box starts empty on o
     /\bp-prog\b/.test(cls) ? "progress"
       : /\bseries\b/.test(cls) ? "series"
       : /\bdiff\b/.test(cls) ? "difficulty"
+      : /\bfeature\b/.test(cls) ? "feature"
       : /unverified/i.test(text) ? "source" : "coverage";
   const axesOf = (html) => {
     const tags = (html.match(/<span class="p-tags">([\s\S]*)$/) || ["", ""])[1];
@@ -267,7 +270,8 @@ assert(registry["picker-search"].value === "", "the filter box starts empty on o
       const axes = axesOf(h);
       if (name === "archive") axes.forEach((a) => archiveAxes.add(a));
       const ranks = axes.map((a) => AXES.indexOf(a));
-      assert(!ranks.includes(-1) && ranks.every((r, i) => i === 0 || r > ranks[i - 1]),
+      assert(!ranks.includes(-1) && ranks.every((r, i) => i === 0 || r > ranks[i - 1]
+          || (r === ranks[i - 1] && axes[i] === "feature")),
         `a ${name} row's badges run ${AXES.join(" → ")}, got ${axes.join(" → ")}: ` + h);
     });
   }
@@ -289,11 +293,14 @@ assert(registry["picker-search"].value === "", "the filter box starts empty on o
     // so it is asked of the template rather than of a row.
     assert(/class="p-prog/.test(appSrc),
       "the picker row still carries progress, which is why 'progress' is in AXES");
-    assert(AXES.every((a) => want.has(a) || a === "progress"),
+    // So are the features (pangram, barred grid…): the archive row has no room for them.
+    assert(/class="badge feature"/.test(appSrc),
+      "the picker row still carries feature badges, which is why 'feature' is in AXES");
+    assert(AXES.every((a) => want.has(a) || a === "progress" || a === "feature"),
       "AXES names only axes a row actually carries: " + AXES.join(", "));
   }
 
-  // The deliberate three, asserted so they stay decisions rather than drift.
+  // The deliberate ones, asserted so they stay decisions rather than drift.
   assert(!archiveRowHTML.join("").includes("p-prog"),
     "the archive carries no progress: a static page has no per-solver state");
   assert(archiveRowHTML.some((h) => h.includes("full hints")) &&
