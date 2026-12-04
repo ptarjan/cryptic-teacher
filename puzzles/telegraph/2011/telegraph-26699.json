@@ -1090,31 +1090,44 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "planned",
        "at": 29,
-       "note": "planned means the remaining letters are organised into a new order"
+       "note": "something planned has been arranged, so the letters are put into a new order"
       }
      ],
      "parts": [
       {
-       "words": "petitioning",
-       "at": 37
-      },
-      {
-       "words": "favourite",
-       "at": 7,
-       "gives": "PET",
-       "note": "a pet is a favourite"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "absent from",
+         "at": 17,
+         "note": "what is absent is missing, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "petitioning",
+         "at": 37,
+         "note": "taken as written, before anything is removed"
+        },
+        {
+         "words": "favourite",
+         "at": 7,
+         "gives": "PET",
+         "note": "a teacher's pet is the pupil the teacher likes best"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Dismissal of the boss's favourite cut from an organised petition.",
-     "walkthrough": "'absent from' takes PET away from PETITIONING; 'planned' rearranges the rest, ITIONING.",
-     "definitionFit": "Ignition is the firing of fuel in an engine."
+     "surface": "A popular colleague misses the organised protest against a dismissal.",
+     "walkthrough": "'absent from' removes PET from 'petitioning', leaving ITIONING, and 'planned' rearranges that. The firing is of an engine, not of an employee.",
+     "definitionFit": "Firing an engine means setting its fuel alight to start it."
     },
     "features": {
      "answerInScene": false,

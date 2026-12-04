@@ -1035,41 +1035,49 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
-       "text": "left",
-       "at": 4,
-       "note": "left means the letter named Kay is taken away from the fodder"
-      },
-      {
-       "text": "new",
+       "text": "new recipe for",
        "at": 9,
-       "note": "new says the remaining letters form a fresh arrangement"
+       "note": "a new recipe combines the same ingredients in a different way, so the letters are rearranged"
       }
      ],
      "parts": [
       {
-       "words": "upmarket",
-       "at": 24
-      },
-      {
-       "words": "Kay",
-       "at": 0,
-       "gives": "K",
-       "note": "Kay is the spoken name of the letter K"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "left",
+         "at": 4,
+         "note": "someone who has left is no longer there, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "upmarket",
+         "at": 24,
+         "note": "taken as written, before anything is removed"
+        },
+        {
+         "words": "Kay",
+         "at": 0,
+         "gives": "K",
+         "note": "the name is the letter K as it is spoken"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Kay walked out, leaving a fresh recipe for a posh Japanese meal.",
-     "walkthrough": "'Kay left' removes K from UPMARKET, and 'new' rearranges the remaining UPMARET.",
-     "definitionFit": "Tempura is a Japanese dish of seafood or vegetables fried in light batter."
+     "surface": "A cook named Kay handed down fresh instructions for a posh meal from Japan.",
+     "walkthrough": "'left' means departed, so K goes from 'upmarket', leaving UPMARET. 'new recipe for' then rearranges those letters.",
+     "definitionFit": "It is seafood or vegetables deep-fried in a light batter, a speciality of Japan."
     },
     "features": {
      "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "Kay"
+     "misdirectedWord": "left"
     }
    }
   },
