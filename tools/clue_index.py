@@ -50,6 +50,7 @@ REPRINTS = {
         (("book-19050", "book-23211"), "Telegraph Book 28 No 50, reprinted as Big Book of Brain Sharpener vol 1 No 211"),
         (("canberra-720523", "canberra-720926"), "the Canberra Times printed one Times puzzle twice, 1972-05 and 1972-09"),
         (("cryptic-25328", "cryptic-26328"), "Pasquale prize, rerun 2011 -> 2014"),
+        (("ftcryptic-1823", "ftcryptic-2304"), "the FT printed one puzzle twice, 1972-03-18 and 1973-10-19, each under its own number"),
         (("ftcryptic-13761", "ftcryptic-14223"), "Jason rerun, one clue reworded"),
         (("ftcryptic-14853", "ftcryptic-14947"), "Aardvark rerun, one clue reworded"),
         (("ftcryptic-15011", "ftcryptic-15128"), "Dante rerun, one clue reworded"),
