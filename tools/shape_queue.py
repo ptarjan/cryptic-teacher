@@ -961,6 +961,13 @@ def flag_refused(entry, flag, puzzle):
             and (not V.is_authored(puzzle) or flag == "wordplayOnly"))
 
 
+def _run_on_clean(entry, puzzle):
+    """True when tools/mend_run_on_clues finds nothing to cut from `entry`'s clue text in `puzzle`."""
+    import mend_run_on_clues as M
+    mends, _ = M.plan(puzzle, annotated=True)
+    return M._lid(entry) not in mends
+
+
 def settled(entry, reason, puzzle=None):
     """True when every detector the row's reason names is known and none fires on
     the entry's annotation as it stands: the row is stale (the clue was fixed
@@ -970,6 +977,11 @@ def settled(entry, reason, puzzle=None):
     is never settled: only the model can say those are done. "model-fixable" and
     "walkthrough" are re-checked (the tree gives the answer now; no walkthrough gap)."""
     ann = entry.get("annotation")
+    if str(reason).strip() == CLUE_MENDED:
+        # tools/mend_run_on_clues queued the clue because it held the next clue's print; the row is stale
+        # once the mender finds nothing left to cut from this clue (the text was cleaned since, by hand or
+        # by a later mend). No detector runs on the tree for this reason, so it is judged on the text alone.
+        return puzzle is not None and _run_on_clean(entry, puzzle)
     if ann and puzzle is not None:
         # A stored flag the style profile refuses (validate_annotations.FLAG_REFUSAL_REASON): stale once the
         # hint no longer holds the flag, or the profile (its preamble wording, its band) now allows it.

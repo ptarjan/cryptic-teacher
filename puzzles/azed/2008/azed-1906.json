@@ -38,7 +38,8 @@
   "check": "grid and clues read from the Guardian's printable copy, its numbering matching the numbers printed in it and the clue list; every fifteensquared answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
  ],
  "entries": [
   {
@@ -856,9 +857,88 @@
     "enumeration": "9"
    },
    "solution": "POSTHASTE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Stop getting tanned, abhor catching sun and treat heatspots immediately'. It is sound and complete, but it gives two full wordplays for one definition ('immediately'): anagram of STOP + S in HATE, and then an anagram of HEATSPOTS. The format holds one wordplay tree, so the words of the other ('treat heatspots', or the whole first half) can only be filed as link words, which they are not.",
-    "clue": "Stop getting tanned, abhor catching sun and treat heatspots immediately"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "immediately",
+      "at": 60
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "getting tanned",
+         "at": 5,
+         "note": "getting tanned says the letters of stop are treated and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Stop",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "catching",
+         "at": 27,
+         "note": "catching says the abhor piece takes in the sun"
+        }
+       ],
+       "parts": [
+        {
+         "words": "abhor",
+         "at": 21,
+         "gives": "HATE",
+         "note": "to hate is to abhor"
+        },
+        {
+         "words": "sun",
+         "at": 36,
+         "gives": "S",
+         "note": "S is the abbreviation for Sunday"
+        }
+       ]
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "anagram",
+      "indicators": [
+       {
+        "text": "treat",
+        "at": 44,
+        "note": "treat says the letters of heatspots are worked into a new order"
+       }
+      ],
+      "parts": [
+       {
+        "words": "heatspots",
+        "at": 50,
+        "note": "taken as written"
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "A sunbather stops getting tanned, hates the sun and treats the hot spots at once.",
+     "walkthrough": "Two routes to POSTHASTE: STOP rearranged gives POST, then HATE catching S gives HASTE; or HEATSPOTS rearranged.",
+     "definitionFit": "Posthaste means with all speed, immediately."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tanned"
+    }
    }
   },
   {

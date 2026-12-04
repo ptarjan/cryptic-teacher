@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
  ],
  "entries": [
   {
@@ -472,9 +473,73 @@
     "enumeration": "4"
    },
    "solution": "ROAM",
-   "annotationWithheld": {
-    "why": "Ramble a bit / article in memory / or nothing in memory?: two complete wordplays, A in ROM and O in RAM, and one parse cannot hold both.",
-    "clue": "Ramble a bit — article in memory or nothing in memory?"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ramble a bit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says the article goes inside the memory"
+      }
+     ],
+     "parts": [
+      {
+       "words": "memory",
+       "at": 26,
+       "gives": "ROM",
+       "note": "ROM is read-only memory"
+      },
+      {
+       "words": "article",
+       "at": 15,
+       "gives": "A",
+       "note": "a is the indefinite article"
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "container",
+      "indicators": [
+       {
+        "text": "in",
+        "at": 44,
+        "note": "in says the nothing goes inside the memory"
+       }
+      ],
+      "parts": [
+       {
+        "words": "memory",
+        "at": 47,
+        "gives": "RAM",
+        "note": "RAM is random-access memory"
+       },
+       {
+        "words": "nothing",
+        "at": 36,
+        "gives": "O",
+        "note": "O is the letter that looks like zero, nothing"
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "A question about whether a memory holds an article or nothing at all.",
+     "walkthrough": "The clue builds ROAM twice. Put A, the article, inside ROM, the memory, to get R-A-OM; or put O, nothing, inside RAM, the other memory, to get R-O-AM. Both read ROAM.",
+     "definitionFit": "To roam is to ramble about, wandering a bit without a fixed aim."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {

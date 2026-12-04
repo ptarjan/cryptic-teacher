@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
  ],
  "entries": [
   {
@@ -830,9 +831,66 @@
     "enumeration": "5"
    },
    "solution": "BRACE",
-   "annotationWithheld": {
-    "why": "Second event: jewellery not allowed for caber-tossing duo: the clue has three complete wordplays (B + RACE; BRACELET less LET; anagram of CABER), and one wp can hold only one of them, leaving the other words without a job.",
-    "clue": "Second event: jewellery not allowed for caber-tossing duo"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "caber-tossing duo",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Second",
+       "at": 0,
+       "gives": "B",
+       "note": "B is the second letter of the alphabet"
+      },
+      {
+       "words": "event",
+       "at": 7,
+       "gives": "RACE",
+       "note": "a race is a sporting event"
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "deletion",
+      "indicators": [
+       {
+        "text": "not",
+        "at": 24,
+        "note": "not says the allowed part is taken away"
+       }
+      ],
+      "parts": [
+       {
+        "words": "jewellery",
+        "at": 14,
+        "gives": "BRACELET",
+        "note": "a bracelet is a piece of jewellery"
+       },
+       {
+        "words": "allowed",
+        "at": 28,
+        "gives": "LET",
+        "note": "let means allowed"
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "A second event, with jewellery not allowed, for a caber-tossing pair.",
+     "walkthrough": "Two routes to BRACE: B (second) with RACE (event); or BRACELET, jewellery, without LET, allowed.",
+     "definitionFit": "A brace is a pair, here the duo tossing the caber."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Second"
+    }
    }
   },
   {

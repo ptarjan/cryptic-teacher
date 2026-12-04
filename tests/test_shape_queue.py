@@ -335,5 +335,22 @@ check("changed_files names only the shards that moved, None for one emptied",
 check("... and the one file of old whole", list(Q.changed_files(_rs, _rs[:1], folder=False)) == ["tools/data/shape_reannotate.json"])
 Q.PATH = tmp / "shape_reannotate.json"
 
+# "clue had next clue run on" (tools/mend_run_on_clues) is judged on the clue text alone: stale once the mender
+# finds nothing left to cut, kept while another light's whole clue still sits inside this one.
+_NEXT = "Sailor loses direction in rough weather"
+_ro = {"id": "ro-1", "entries": [
+    {"number": 1, "direction": "across", "solution": "STORM", "length": 5,
+     "clue": {"text": "Weather event with a bit of thunder", "enumeration": "5"}},
+    {"number": 4, "direction": "across", "solution": "TIDAL", "length": 5,
+     "clue": {"text": "Seaman's swell pushed up on the shore (5) " + _NEXT, "enumeration": "5"}},
+    {"number": 5, "direction": "across", "solution": "STEER", "length": 5,
+     "clue": {"text": _NEXT, "enumeration": "5"}}]}
+check("a clue still holding the next clue's print keeps its row",
+      Q.settled(_ro["entries"][1], Q.CLUE_MENDED, _ro) is False)
+check("a clean clue's row is settled, with or without a hint on it",
+      Q.settled(_ro["entries"][0], Q.CLUE_MENDED, _ro) and Q.settled(_ro["entries"][2], Q.CLUE_MENDED, _ro))
+check("a row of a puzzle that is not at hand is kept", not Q.settled(_ro["entries"][0], Q.CLUE_MENDED))
+check("another reason is not read as run-on", not Q.settled(_ro["entries"][0], "clue had text run on"))
+
 print("FAILED" if fails else "shape queue: all pass")
 raise SystemExit(1 if fails else 0)
