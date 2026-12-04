@@ -16,8 +16,29 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-04",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 13 answers the paper printed",
+  "printed": {
+   "1-across": "DISTRACT",
+   "2-down": "SOURCE",
+   "3-down": "RAISIN",
+   "4-down": "COUNTERACT",
+   "5-across": "SPREAD",
+   "9-across": "STUDIOUS",
+   "10-across": "ASSESS",
+   "11-across": "RECEIPTS",
+   "15-down": "PROSPECT",
+   "16-down": "ASSASSIN",
+   "17-down": "PROROGUE",
+   "22-across": "STAIRS",
+   "24-across": "ENSIGN"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -28,10 +49,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Note pamphlet put around Is to beguile",
+    "text": "Note pamphlet put around is to beguile",
     "enumeration": "8"
    },
-   "solution": "DISTRACT"
+   "solution": "DISTRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beguile",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put around",
+       "at": 14,
+       "note": "something put around another thing has it on the inside, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Note",
+         "at": 0,
+         "gives": "D",
+         "note": "D is a note of the musical scale"
+        },
+        {
+         "words": "pamphlet",
+         "at": 5,
+         "gives": "TRACT",
+         "note": "a tract is a pamphlet, often a religious or political one"
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A memo says that a leaflet being passed about is meant to charm its readers.",
+     "definitionFit": "To beguile people can mean to divert their attention or amuse them away from something else."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 1,
@@ -42,8 +114,31 @@
    },
    "length": 6,
    "clue": {
-    "text": "Abandon fand that's too dry to raise crops",
+    "text": "Abandon land that's too dry to raise crops",
     "enumeration": "6"
+   },
+   "solution": "DESERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abandon",
+      "at": 0,
+      "meaning": "a verb: to leave someone or something behind for good"
+     },
+     {
+      "text": "land that's too dry to raise crops",
+      "at": 8,
+      "meaning": "a noun: a region with hardly any rain, such as the Sahara"
+     }
+    ],
+    "explanation": {
+     "surface": "Farmers are told to give up fields where nothing will grow.",
+     "definitionFit": "As a verb, stressed on the second syllable, it means forsake; as a noun, stressed on the first, it is an arid region."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -58,7 +153,42 @@
     "text": "Start reading of course",
     "enumeration": "6"
    },
-   "solution": "SOURCE"
+   "solution": "SOURCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reading of",
+       "at": 6,
+       "note": "a reading of something is one interpretation of it, so the letters are taken in a different way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "course",
+       "at": 17,
+       "note": "taken as written, as the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student should begin looking at the texts for a class.",
+     "walkthrough": "'Start' reads as an instruction to begin, but it is a noun.",
+     "definitionFit": "Both are nouns for the point where something begins, such as a river."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Start"
+    }
+   }
   },
   {
    "number": 3,
@@ -69,10 +199,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Such fruit Is available in the fall",
+    "text": "Such fruit is available in the fall",
     "enumeration": "6"
    },
-   "solution": "RAISIN"
+   "solution": "RAISIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "available in",
+       "at": 14,
+       "note": "what is available in a place is found inside it, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fall",
+       "at": 27,
+       "gives": "RAIN",
+       "note": "rain is water falling from the sky"
+      },
+      {
+       "words": "is",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This kind of produce can be bought in autumn.",
+     "walkthrough": "'The fall' suggests the American autumn, but what falls here is the weather.",
+     "definitionFit": "It is a dried grape, one example of the kind of thing named."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fall"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +257,50 @@
     "text": "Conflict with the law concerning retail outlets?",
     "enumeration": "10"
    },
-   "solution": "COUNTERACT"
+   "solution": "COUNTERACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conflict with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "concerning",
+       "at": 22,
+       "note": "a thing concerning another is attached to it as its subject, so one part stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "retail outlets",
+       "at": 33,
+       "gives": "COUNTER",
+       "note": "a counter is where a shop serves its customers, so it stands for places that sell"
+      },
+      {
+       "words": "the law",
+       "at": 14,
+       "gives": "ACT",
+       "note": "a law passed by Parliament is an act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody breaks the legal rules that govern shops.",
+     "walkthrough": "The question mark admits the whimsy: a law about shops is imagined as one named after the place where goods are sold.",
+     "definitionFit": "Both mean to work against something, so that its effect is opposed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Conflict"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,10 +311,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"Money is like muck, not good except it be \" according to Bacon",
+    "text": "\"Money is like muck, not good except it be ——\", according to Bacon",
     "enumeration": "6"
    },
-   "solution": "SPREAD"
+   "solution": "SPREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Money is like muck, not good except it be ——\", according to Bacon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Money is like muck, not good except it be ——\", according to Bacon",
+       "at": 0,
+       "note": "a quotation with its last word missing: muck is manure, which does good only when a farmer distributes it over the fields"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Francis Bacon's essay 'Of Seditions and Troubles'. There is no wordplay: the solver completes the quotation.",
+     "definitionFit": "Bacon's essay says wealth, like manure, does good only when it is distributed widely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -113,6 +353,48 @@
    "clue": {
     "text": "On which to write after a vehicle number",
     "enumeration": "8"
+   },
+   "solution": "POSTCARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On which to write",
+      "at": 0,
+      "note": "a phrase standing for a thing: something on which a message is written"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "after",
+       "at": 18,
+       "gives": "POST",
+       "note": "post is a prefix meaning after, as in post-war"
+      },
+      {
+       "words": "a vehicle",
+       "at": 24,
+       "gives": "CAR",
+       "note": "a car is a vehicle"
+      },
+      {
+       "words": "number",
+       "at": 34,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A witness needs something to jot down a registration plate.",
+     "definitionFit": "Holidaymakers put a short message on the back of one and mail it home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -126,6 +408,41 @@
    "clue": {
     "text": "Steady flow when the day's over",
     "enumeration": "8"
+   },
+   "solution": "EVENTIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when the day's over",
+      "at": 12,
+      "note": "a phrase standing for a time: the part of the day after work and daylight end"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Steady",
+       "at": 0,
+       "gives": "EVEN",
+       "note": "an even pace is a steady one"
+      },
+      {
+       "words": "flow",
+       "at": 7,
+       "gives": "TIDE",
+       "note": "a tide is a flow of the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stream of people keeps moving once work has finished.",
+     "definitionFit": "It is an old, poetic word for dusk, the hours as daylight fades."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -139,6 +456,49 @@
    "clue": {
     "text": "Instruction given following underworld rumpus",
     "enumeration": "8"
+   },
+   "solution": "DISORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rumpus",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 18,
+       "note": "following means coming after, so one part is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "underworld",
+       "at": 28,
+       "gives": "DIS",
+       "note": "Dis is a Roman name for the god of the dead and for his realm"
+      },
+      {
+       "words": "Instruction",
+       "at": 0,
+       "gives": "ORDER",
+       "note": "an order is an instruction that must be obeyed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police are told what to do after a brawl among gangsters.",
+     "walkthrough": "The underworld here is the mythical land of the dead, not a world of criminals.",
+     "definitionFit": "Both are nouns for a noisy disturbance or commotion."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "underworld"
+    }
    }
   },
   {
@@ -153,7 +513,49 @@
     "text": "Hard-working bosses accepting financial commitment",
     "enumeration": "8"
    },
-   "solution": "STUDIOUS"
+   "solution": "STUDIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard-working",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 20,
+       "note": "accepting something means taking it in, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bosses",
+       "at": 13,
+       "gives": "STUDS",
+       "note": "a boss is a raised knob, as on a shield, and so is a stud"
+      },
+      {
+       "words": "financial commitment",
+       "at": 30,
+       "gives": "IOU",
+       "note": "an IOU is a written promise to repay a debt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diligent managers agree to take on a monetary obligation.",
+     "walkthrough": "The bosses are not managers but the ornamental knobs on a shield or a belt.",
+     "definitionFit": "Both describe someone diligent, especially over their books."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bosses"
+    }
+   }
   },
   {
    "number": 10,
@@ -167,7 +569,51 @@
     "text": "Value a steamer — oriental steamer",
     "enumeration": "6"
    },
-   "solution": "ASSESS"
+   "solution": "ASSESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Value",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "words": "steamer",
+       "at": 8,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship, put before a ship's name"
+      },
+      {
+       "words": "oriental",
+       "at": 18,
+       "gives": "E",
+       "note": "oriental means eastern, and E is the abbreviation for east or eastern"
+      },
+      {
+       "words": "steamer",
+       "at": 27,
+       "gives": "SS",
+       "note": "SS again, for steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must put a price on a steamship from the East.",
+     "definitionFit": "Both are verbs for estimating what something is worth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -181,7 +627,42 @@
     "text": "Set price being fixed, proceeds",
     "enumeration": "8"
    },
-   "solution": "RECEIPTS"
+   "solution": "RECEIPTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "proceeds",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being fixed",
+       "at": 10,
+       "note": "something being fixed is being repaired or rigged, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Set price",
+       "at": 0,
+       "note": "taken as written, as the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once the charge has been agreed, somebody carries on.",
+     "walkthrough": "'Proceeds' reads as a verb, 'goes ahead', but it is the plural noun, with the stress on its first syllable.",
+     "definitionFit": "Both are plural nouns for the money taken in by a business or an event."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "proceeds"
+    }
+   }
   },
   {
    "number": 12,
@@ -194,6 +675,49 @@
    "clue": {
     "text": "Duck a North-countryman presented to the queen",
     "enumeration": "6"
+   },
+   "solution": "SCOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "presented to",
+       "at": 24,
+       "note": "being presented to someone means being brought up next to them, so one part stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a North-countryman",
+       "at": 5,
+       "gives": "SCOT",
+       "note": "someone from Scotland, the country in the north of Britain"
+      },
+      {
+       "words": "the queen",
+       "at": 37,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the royal cipher of Queen Elizabeth II"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from the north is told to lower his head as he meets the monarch.",
+     "walkthrough": "'Duck' reads as an instruction to bob down, but it is the bird. Elizabeth II was on the throne when this clue appeared.",
+     "definitionFit": "It is a dark-coloured diving bird of northern seas, so the clue gives the general kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Duck"
+    }
    }
   },
   {
@@ -207,6 +731,47 @@
    "clue": {
     "text": "Dear sweater — the new fashion",
     "enumeration": "10"
+   },
+   "solution": "SWEETHEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new fashion",
+       "at": 19,
+       "note": "to fashion is to shape, so a new fashion gives the letters a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sweater",
+       "at": 5,
+       "note": "taken as written, as letters to rearrange"
+      },
+      {
+       "words": "the",
+       "at": 15,
+       "note": "taken as written, as letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expensive jumper is the latest trend.",
+     "walkthrough": "'Dear' looks like an adjective meaning expensive, but it is a noun.",
+     "definitionFit": "Both are nouns used as affectionate names for someone loved."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dear"
+    }
    }
   },
   {
@@ -220,6 +785,44 @@
    "clue": {
     "text": "Infer game can be a let-down",
     "enumeration": "10"
+   },
+   "solution": "DRAWBRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can be a let-down",
+      "at": 11,
+      "note": "a phrase saying what can be done with the thing: it can be let down, or lowered"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Infer",
+       "at": 0,
+       "gives": "DRAW",
+       "note": "to draw a conclusion is to infer it"
+      },
+      {
+       "words": "game",
+       "at": 6,
+       "gives": "BRIDGE",
+       "note": "bridge is a card game for four players"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone concludes that playing a match may turn out disappointing.",
+     "walkthrough": "The let-down is no disappointment: the phrase is taken literally, as something lowered.",
+     "definitionFit": "A castle's defenders lower it across the moat to admit visitors, so it is literally let down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "let-down"
+    }
    }
   },
   {
@@ -234,7 +837,29 @@
     "text": "A good chance to check out",
     "enumeration": "8"
    },
-   "solution": "PROSPECT"
+   "solution": "PROSPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good chance",
+      "at": 0,
+      "meaning": "a noun: a likelihood that something will happen"
+     },
+     {
+      "text": "to check out",
+      "at": 14,
+      "meaning": "a verb: to explore an area, as someone hunting for gold does"
+     }
+    ],
+    "explanation": {
+     "surface": "A promising opportunity is worth investigating.",
+     "definitionFit": "As a noun it is a likelihood of success; as a verb it means to explore land for minerals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -248,7 +873,54 @@
     "text": "Dope doubly favoured, though a killer",
     "enumeration": "8"
    },
-   "solution": "ASSASSIN"
+   "solution": "ASSASSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a killer",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "doubly",
+         "at": 5,
+         "note": "doubly means two times over, so what it applies to is written twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dope",
+         "at": 0,
+         "gives": "ASS",
+         "note": "a dope is a fool, and so is an ass"
+        }
+       ]
+      },
+      {
+       "words": "favoured",
+       "at": 12,
+       "gives": "IN",
+       "note": "what is favoured or fashionable is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drugs are extra popular even though they are deadly.",
+     "walkthrough": "'Dope' suggests a drug, but it is a stupid person.",
+     "definitionFit": "It is a murderer, especially one who targets a public figure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dope"
+    }
+   }
   },
   {
    "number": 17,
@@ -262,7 +934,42 @@
     "text": "Stop meeting professional scoundrel",
     "enumeration": "8"
    },
-   "solution": "PROROGUE"
+   "solution": "PROROGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop meeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "professional",
+       "at": 13,
+       "gives": "PRO",
+       "note": "pro is short for professional"
+      },
+      {
+       "words": "scoundrel",
+       "at": 26,
+       "gives": "ROGUE",
+       "note": "a rogue is a scoundrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is advised to give up seeing a career crook.",
+     "walkthrough": "'Meeting' seems to have the scoundrel as its object, but the definition ends there.",
+     "definitionFit": "Parliament does this when its session ends without being dissolved."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "meeting"
+    }
+   }
   },
   {
    "number": 18,
@@ -275,6 +982,63 @@
    "clue": {
     "text": "Relaxed about the endless artifice if kept within limits",
     "enumeration": "10"
+   },
+   "solution": "RESTRICTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kept within limits",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean around, so one part goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Relaxed",
+       "at": 0,
+       "gives": "RESTED",
+       "note": "someone who relaxed took a rest"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 18,
+         "note": "endless means without an end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artifice",
+         "at": 26,
+         "gives": "TRICK",
+         "note": "an artifice is a trick, a clever piece of deception"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone does not mind constant cunning so long as it never goes too far.",
+     "definitionFit": "Both describe something confined, with a boundary it may not cross."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
    }
   },
   {
@@ -286,8 +1050,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "Fruit —- a round variety",
+    "text": "Fruit — a round variety",
     "enumeration": "6"
+   },
+   "solution": "ORANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a round",
+       "at": 8,
+       "gives": "O",
+       "note": "the letter O is a round shape"
+      },
+      {
+       "words": "variety",
+       "at": 16,
+       "gives": "RANGE",
+       "note": "a range is a variety, as of goods in a shop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greengrocer describes produce by its shape.",
+     "definitionFit": "It is a citrus, one example of the kind of thing named."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -301,6 +1099,40 @@
    "clue": {
     "text": "An expedition afar is out of the ordinary",
     "enumeration": "6"
+   },
+   "solution": "SAFARI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An expedition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of the ordinary",
+       "at": 22,
+       "note": "out of the ordinary means unusual, so the letters are not in their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "afar is",
+       "at": 14,
+       "note": "taken as written, as the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journey to a distant place makes an unusual trip.",
+     "definitionFit": "It is a journey to watch or hunt wild animals, especially in Africa."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -320,6 +1152,60 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SEADOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The experienced sailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 34,
+       "note": "without has an old sense, outside, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "aloft",
+         "at": 28,
+         "note": "aloft means upwards, so in a down entry the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "goes",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "publicity",
+       "at": 42,
+       "gives": "AD",
+       "note": "an ad, short for advertisement, is publicity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran mariner quietly climbs the rigging.",
+     "walkthrough": "'Without' seems to say the publicity is missing, but it has its old sense of 'outside', the opposite of 'within'. 'Aloft' turns GOES into SEOG.",
+     "definitionFit": "It is a nickname for a veteran mariner with many voyages behind them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -331,10 +1217,53 @@
    },
    "length": 6,
    "clue": {
-    "text": "One may be surrounded by celebrities In flight",
+    "text": "One may be surrounded by celebrities in flight",
     "enumeration": "6"
    },
-   "solution": "STAIRS"
+   "solution": "STAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flight",
+      "at": 40,
+      "note": "a singular word for a whole set of steps"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "may be surrounded by",
+       "at": 4,
+       "note": "being surrounded means having something on every side, so one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "celebrities",
+       "at": 25,
+       "gives": "STARS",
+       "note": "famous performers are stars"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger on a plane could find famous people sitting on every side.",
+     "walkthrough": "'Flight' suggests an aeroplane, but this one is climbed on foot.",
+     "definitionFit": "A flight is a set of steps leading from one floor to the next."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 23,
@@ -347,6 +1276,41 @@
    "clue": {
     "text": "Need a little time?",
     "enumeration": "8"
+   },
+   "solution": "SHORTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Need",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little",
+       "at": 7,
+       "gives": "SHORT",
+       "note": "a little person is short"
+      },
+      {
+       "words": "time",
+       "at": 14,
+       "gives": "AGE",
+       "note": "an age is a period of time, as in the Iron Age"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is asked whether they would like a few more minutes.",
+     "definitionFit": "Both are nouns for a lack of something required."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Need"
+    }
    }
   },
   {
@@ -361,7 +1325,54 @@
     "text": "Some American GIs never back an old officer",
     "enumeration": "6"
    },
-   "solution": "ENSIGN"
+   "solution": "ENSIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old officer",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 24,
+       "note": "back means going the other way, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Some",
+         "at": 0,
+         "note": "some means only a part, so just a portion of the text is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "American GIs never",
+         "at": 5,
+         "note": "taken as written, as the text to search"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain US soldiers refuse to support a veteran commander.",
+     "walkthrough": "'Old' because the British Army gave up this rank in 1871; the US Navy still has it.",
+     "definitionFit": "It was once the lowest commissioned rank in the British infantry, whose holder carried the colours."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 25,
@@ -374,6 +1385,40 @@
    "clue": {
     "text": "Wins support when opposed",
     "enumeration": "8"
+   },
+   "solution": "GAINSAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opposed",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wins",
+       "at": 0,
+       "gives": "GAINS",
+       "note": "to win something is to gain it"
+      },
+      {
+       "words": "support",
+       "at": 5,
+       "gives": "AID",
+       "note": "aid is help or support"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician picks up backing whenever others are against them.",
+     "definitionFit": "Both are past tenses for having spoken against something, or contradicted it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -387,6 +1432,41 @@
    "clue": {
     "text": "Intend possibly getting canned",
     "enumeration": "6"
+   },
+   "solution": "TINNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "canned",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 7,
+       "note": "possibly suggests one of several arrangements, so the letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Intend",
+       "at": 0,
+       "note": "taken as written, as the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody plans on perhaps being sacked, or getting drunk.",
+     "definitionFit": "Both describe food preserved in a sealed metal container; one is the usual British word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "canned"
+    }
    }
   },
   {
@@ -400,6 +1480,47 @@
    "clue": {
     "text": "A swimmer in pain and stiffening",
     "enumeration": "8"
+   },
+   "solution": "STEELING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stiffening",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in means inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pain",
+       "at": 13,
+       "gives": "STING",
+       "note": "a sting is a sharp, smarting pain"
+      },
+      {
+       "words": "A swimmer",
+       "at": 0,
+       "gives": "EEL",
+       "note": "an eel is a fish, so it swims"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the water is hurting and beginning to seize up.",
+     "definitionFit": "Both are used of hardening oneself, or one's resolve, before an ordeal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
