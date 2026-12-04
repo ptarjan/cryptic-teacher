@@ -196,6 +196,35 @@ def reach_left(boxes, columns, top, bottom):
     return min(x0, edge)
 
 
+#: The left column of a preamble set in two columns stands at most this many row heights left of the ACROSS list's, and
+#: is at least this share of its width.
+LEFT_GUTTER = 6
+LEFT_SHARE = 0.25
+#: The left column runs on down past the ACROSS heading (the other column is shorter) for at most this many rows, and
+#: ends at the first gap of LEFT_BREAK of a row.
+LEFT_DEPTH = 12
+LEFT_BREAK = 0.6
+
+
+def left_column(boxes, geometry, bottom):
+    """The columns ((x0, x1), the ACROSS heading) of the column of text standing left of the ACROSS list's over the
+    rows between `bottom` and the heading, as the boxes `boxes` of a reader whose boxes are single words show it (a
+    preamble set in two columns: the first lines are in the left one); None where no text stands there that wide
+    and that near."""
+    (x0, x1), across = geometry
+    inside = [b for b in boxes if bottom <= (b[1] + b[3]) / 2 <= across[1] and b[2] <= x0 and len(b[4].split()) == 1]
+    if not inside:
+        return None
+    h = statistics.median(b[3] - b[1] for b in inside)
+    edge = max(b[2] for b in inside)
+    if x0 - edge > LEFT_GUTTER * h:
+        return None
+    start = reach_left(boxes, (edge - 1, edge), bottom, across[1])
+    if edge - start < LEFT_SHARE * (x1 - x0):
+        return None
+    return (start, edge), (across[0], across[1] + LEFT_DEPTH * h, across[2], across[3] + LEFT_DEPTH * h, across[4])
+
+
 def notice_bottom(words, geometry):
     """The y the competition's notice ends at on the page over the ACROSS heading, whatever column its rows stand
     in (a notice is set wider than the list's column, and a reader's rows of it cut at the column are partial):
@@ -256,22 +285,37 @@ def uncut(rows, bottom):
     return rows
 
 
-def rows_for(words, geometry, bottom, wordy=False):
+def head(rows):
+    """The rows of `rows` (top to bottom) that run unbroken down from the first: to the first gap of LEFT_BREAK of a row."""
+    pitch = statistics.median(r[1] - r[0] for r in rows)
+    out = [rows[0]]
+    for r in rows[1:]:
+        if r[0] - out[-1][1] > LEFT_BREAK * pitch:
+            break
+        out.append(r)
+    return out
+
+
+def rows_for(words, geometry, bottom, wordy=False, left=None, down=False):
     """The rows of one reader's preamble ([(y0, y1, text)], possibly none), None when it cannot tell (see
-    reading_of, which joins them)."""
+    reading_of, which joins them). `left`: the columns of the block's left column (left_column), whose rows are read
+    first where the block's rows in `geometry` start on a lower-case word (the block runs on from it)."""
     if not geometry or bottom is None:
         return None
     rows = [r for r in rows_over(words, geometry) if (r[0] + r[1]) / 2 > bottom]
     rows = uncut(rows, bottom)
     if wordy:
         rows = [r for r in rows if 2 * suspects(r[2].split()) <= len(r[2].split())]
-    rows = stack(rows)
+    rows = head(rows) if down and rows else stack(rows)
     if not rows:
         return []
     heights = [r[1] - r[0] for r in rows]
     if rows[0][0] - bottom > NOTICE_GAP * statistics.median(heights):
         return None
-    return [r for r in rows if not HEADING.match(r[2])]
+    rows = [r for r in rows if not HEADING.match(r[2])]
+    if left and rows and not OPENED.match(rows[0][2]):
+        rows = (rows_for(words, left, bottom, wordy, down=True) or []) + rows
+    return rows
 
 
 def reading_of(words, geometry, bottom, wordy=False):
@@ -671,12 +715,16 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
     boxes = next((words for name, words, _ in readings if ocr_clues.family(name) == TESS), [])
     geometry = ((reach_left(boxes, geometry[0], bottom, geometry[1][1]), reach(boxes, geometry[0], bottom, geometry[1][1])),
                 geometry[1])
+    left = left_column(boxes, geometry, bottom)
+    if left and not any((rows := rows_for(words, geometry, bottom)) and not OPENED.match(rows[0][2])
+                        for _, words, _ in readings):
+        left = None
     texts, fams, rowsets = [], [], []
     for name, words, _ in readings:
         fam = ocr_clues.family(name)
         if crop_words is not None and fam == TESS:
             continue
-        rows = rows_for(words, geometry, bottom)
+        rows = rows_for(words, geometry, bottom, left=left)
         texts.append(None if rows is None else (joined(rows) if rows else ""))
         fams.append(fam)
         rowsets.append(rows)
@@ -694,8 +742,8 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
             texts = [t if i == keep or fams[i] != fams[keep] else None for i, t in enumerate(texts)]
         (x0, x1), across = geometry
         margin = min(150, max(40, 0.15 * (x1 - x0)))
-        got = crop_words((x0 - margin, bottom, x1 + margin, across[1]))
-        rows = rows_for(got, geometry, bottom, wordy=True)
+        got = crop_words((min(x0, left[0][0] if left else x0) - margin, bottom, x1 + margin, left[1][1] if left else across[1]))
+        rows = rows_for(got, geometry, bottom, wordy=True, left=left)
         texts.insert(1, None if rows is None else (joined(rows) if rows else ""))
         fams.insert(1, TESS)
         rowsets.insert(1, rows)
@@ -707,7 +755,7 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
     if not text and third is not None:
         (x0, x1), across = geometry
         margin = min(150, max(40, 0.15 * (x1 - x0)))
-        asked = third((x0 - margin, bottom, x1 + margin, across[1]))
+        asked = third((min(x0, left[0][0] if left else x0) - margin, bottom, x1 + margin, left[1][1] if left else across[1]))
         if asked:
             text = vote([t for t, _ in got if t] + [asked], [f for t, f in got if t] + ["vlm"])
         else:
