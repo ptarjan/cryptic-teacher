@@ -17,7 +17,8 @@
 # Batching: every push starts 9 CI jobs, and the burn pushing each puzzle alone
 # (244 pushes an hour, 10-21) backed Actions up four hours. So pushes from this
 # machine go out at most once per PUSH_BATCH_SECS (600; 300 until 12-03, when
-# ~27 pushes an hour cancelled all but 2 of 60 site deploys in 4h). A commit that comes
+# ~27 pushes an hour cancelled all but 2 of 60 site deploys in 4h), or per the clone's own
+# `git config ct.pushBatchSecs`, which a running pusher takes up at its next push. A commit that comes
 # inside the window is replayed onto the batch, refs/push-batch/tip in the
 # shared git dir (a chain of replayed commits on top of origin/master), instead
 # of onto origin, and this exits 0 at once: the work is safe in the shared ref
@@ -55,7 +56,7 @@ export GIT_COMMITTER_EMAIL="${GIT_COMMITTER_EMAIL:-github@paulisageek.com}"
 here="$(cd "$(dirname "$0")" && pwd)"
 common=$(git rev-parse --path-format=absolute --git-common-dir) || exit 1
 BATCH_REF=refs/push-batch/tip
-BATCH_SECS=${PUSH_BATCH_SECS:-600}
+BATCH_SECS=${PUSH_BATCH_SECS:-$(git config --get ct.pushBatchSecs || echo 600)}
 stamp="$common/push_batch.last"
 
 # Pushers on this machine (burn, daily units, re-date batches) take turns from
