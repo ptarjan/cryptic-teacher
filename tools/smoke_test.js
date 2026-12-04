@@ -4,32 +4,52 @@
 //
 // The checks live in tools/smoke/, one file per feature, run in the order below
 // in this one process (they share state: the booted app, the corpus sample, the
-// assertion count). The lines are plain require() calls so that
-// tests/test_ci_cache_deps.js can follow them. harness.js is the shared ground; sync_optin.js arms the
+// assertion count). Each names its file in a literal require() so that
+// tests/test_ci_cache_deps.js can follow it. harness.js is the shared ground; sync_optin.js arms the
 // timer that reports and exits, so the sections after it run in the same tick.
 "use strict";
-require("./smoke/harness");
-require("./smoke/static_checks");
-require("./smoke/corpus");
-require("./smoke/app_source");
-require("./smoke/open_puzzle");
-require("./smoke/chrome");
-require("./smoke/newcomer");
-require("./smoke/ladder_typing");
-require("./smoke/picker");
-require("./smoke/degraded_open");
-require("./smoke/blog_hints");
-require("./smoke/links");
-require("./smoke/reset_scroll");
-require("./smoke/sync_merge");
-require("./smoke/clue_text");
-require("./smoke/sync_optin");
-require("./smoke/finish_events");
-require("./smoke/blocks_rung");
-require("./smoke/search_menus");
-require("./smoke/type_rung");
-require("./smoke/rung_rules");
-require("./smoke/typing_reports");
-require("./smoke/stats");
-require("./smoke/linked_answers");
-require("./smoke/puzzle_format");
+const T = require("./smoke/harness");
+// A section that throws fails the run and the next one still runs: the first
+// crash must not hide what the other sections find. A section after it may fail
+// only for want of what the crashed one would have shared. `first` sections are
+// the exception: nothing can run without them.
+const times = [];
+function section(name, load, first) {
+  const began = Date.now();
+  try {
+    load();
+  } catch (err) {
+    if (first) throw err;
+    T.failures++;
+    process.exitCode = 1;   // even if the crash was before the timer that reports
+    console.error(`FAIL: section ${name} threw, and its remaining checks did not run: ${err.stack || err}`);
+  }
+  times.push([name, (Date.now() - began) / 1000]);
+}
+section("static_checks", () => require("./smoke/static_checks"));
+section("corpus", () => require("./smoke/corpus"), true);
+section("app_source", () => require("./smoke/app_source"));
+section("open_puzzle", () => require("./smoke/open_puzzle"), true);
+section("chrome", () => require("./smoke/chrome"));
+section("newcomer", () => require("./smoke/newcomer"));
+section("ladder_typing", () => require("./smoke/ladder_typing"));
+section("picker", () => require("./smoke/picker"));
+section("degraded_open", () => require("./smoke/degraded_open"));
+section("blog_hints", () => require("./smoke/blog_hints"));
+section("links", () => require("./smoke/links"));
+section("reset_scroll", () => require("./smoke/reset_scroll"));
+section("sync_merge", () => require("./smoke/sync_merge"));
+section("clue_text", () => require("./smoke/clue_text"));
+section("sync_optin", () => require("./smoke/sync_optin"));
+section("finish_events", () => require("./smoke/finish_events"));
+section("blocks_rung", () => require("./smoke/blocks_rung"));
+section("search_menus", () => require("./smoke/search_menus"));
+section("type_rung", () => require("./smoke/type_rung"));
+section("rung_rules", () => require("./smoke/rung_rules"));
+section("typing_reports", () => require("./smoke/typing_reports"));
+section("stats", () => require("./smoke/stats"));
+section("linked_answers", () => require("./smoke/linked_answers"));
+section("puzzle_format", () => require("./smoke/puzzle_format"));
+console.log("(smoke seconds by section: " + times.sort((a, b) => b[1] - a[1])
+  .map(([name, s]) => `${name} ${s.toFixed(1)}`).join(", ")
+  + `; ${process.uptime().toFixed(0)} s since the process started)`);
