@@ -22809,27 +22809,28 @@ def solution_patterns(sol, above=False):
 
 
 def solution_grid(sol, parsed, above=False):
-    """The one grid the printed solution's picture and the clue list agree on, or None. The solution grid prints
-    the puzzle's blocks too, and is read where the puzzle's own picture was not (its lattice unmeasured, its
-    cells a row short); a clue list the backsolve found no unique grid for (several fit, out of budget, a number
-    misread) is laid on the picture's pattern. A pattern stands only as a crossword's grid (reconstruct_grid's
-    conventions: half-turn symmetric, connected, no empty line) on which every clue the OCR kept names a light of
-    its number and count (ftp.match) and that leaves at most ftp.MOST_LOST of its lights without a clue; the
-    boxes and sides tried that give such a pattern must all give the same one (a second, different one ends it).
-    The page's answers are then read on it, and a grid whose solution reads none is not filed (_read_window)."""
+    """The one grid the clue list allows that the printed solution's picture disagrees with least, or None. The
+    solution grid prints the puzzle's blocks too, and is read where the puzzle's own picture was not (its lattice
+    unmeasured, its cells a row short); a clue list the backsolve found no unique grid for (several fit, out of
+    budget, a number misread) is searched again with the picture's cells as evidence (ftp.rebuild_near): the grid
+    that fits the clue numbers, directions and counts and differs from the picture in fewest cells, standing only
+    when every other grid differs by ftp.NEAR_MARGIN cells more. It must be a crossword's grid (reconstruct_grid's
+    conventions) on which every clue the OCR kept names a light of its number and count (ftp.match), leaving at
+    most ftp.MOST_LOST lights without a clue. The page's answers are then read on it, and a grid whose solution
+    reads none is not filed (_read_window)."""
     if paper_of(sol["dir"]).key == "galeindysunday" or sol.get("box") is None:
         return None
-    found = set()
-    for n, grids in solution_patterns(sol, above).items():
-        if n not in (ftp.SIDE, *ftp.ladder_sides(parsed)):
-            continue
-        for grid in grids:
-            if rg.conventions_broken(grid):
-                continue
-            laid, _ = ftp.match(parsed, grid)
-            if laid is not None and len(rg.light_cells(grid)) - len(laid) <= ftp.MOST_LOST:
-                found.add(grid)
-    return list(found.pop()) if len(found) == 1 else None
+    sides = (ftp.SIDE, *ftp.ladder_sides(parsed))
+    evidence = {n: ftp.near_cost(grids) for n, grids in solution_patterns(sol, above).items() if n in sides and grids}
+    if not evidence:
+        return None
+    grid, _ = ftp.rebuild_near(parsed, evidence)
+    if grid is None or rg.conventions_broken(grid):
+        return None
+    laid, _ = ftp.match(parsed, grid)
+    if laid is None or len(rg.light_cells(grid)) - len(laid) > ftp.MOST_LOST:
+        return None
+    return grid
 
 
 # ------------------------------------------------------------ the run

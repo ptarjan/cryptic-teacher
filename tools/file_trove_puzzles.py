@@ -1089,6 +1089,89 @@ def rebuild_unsure(parsed, got):
     return got
 
 
+#: NEAR_UNIT: what one cell of a picture disagreeing with a grid costs rebuild_near (a cell's cost is this times the share of the
+#: picture's readings that disagree). NEAR_MARGIN: how many such cells the best grid must beat every other grid by. NEAR_CAPS: the
+#: shares of a side's cells the picture may disagree on, tried smallest first: past the last the picture says nothing.
+NEAR_UNIT = 60
+NEAR_MARGIN = 4
+NEAR_CAPS = (32, 16, 8, 4)
+NEAR_NODES = REBUILD_NODES // 4
+
+
+def near_cost(patterns):
+    """reconstruct_near's cost list for the block patterns (equal rows of "#" and ".") one picture reads on a side: a cell costs
+    NEAR_UNIT times the share of the patterns that give it the other value."""
+    k = len(patterns)
+    return [(NEAR_UNIT * sum(p[y][x] == "." for p in patterns) // k, NEAR_UNIT * sum(p[y][x] == "#" for p in patterns) // k)
+            for y in range(len(patterns[0])) for x in range(len(patterns[0][0]))]
+
+
+def near_guesses(parsed):
+    """The clue lists a backsolve of `parsed` searches: itself, or with each way of placing its lost numbers (lost_lights)."""
+    gone = lost_numbers(parsed)
+    if not gone:
+        return [parsed]
+    if len(gone) > MOST_LOST:
+        return []
+    ways = [()]
+    for number in gone:
+        ways = [w + ((number, way),) for w in ways for way in LOST_WAYS]
+    out = []
+    for way in ways:
+        guess = parsed
+        for number, directions in way:
+            guess = with_lights(guess, number, directions)
+        out.append(guess)
+    return out
+
+
+def rebuild_near(parsed, evidence, nodes=NEAR_NODES):
+    """(grid, None) when, over the sides of `evidence` ({side: near_cost list}), exactly one grid that the clue list's numbers and
+    counts allow disagrees least with the picture's cells and every other grid disagrees by NEAR_MARGIN cells more, else (None,
+    why). The search (rg.reconstruct_near) is bounded by a cap on the disagreement, raised through NEAR_CAPS until a grid fits and
+    then to the best's cost plus the margin, so every grid that could stand beside it is found; a search that ran out of budget
+    below that cap, or a clue list that lost more than MOST_LOST numbers, gives none."""
+    guesses = near_guesses(parsed)
+    if not guesses:
+        return None, "numbers lost from the clue list"
+    ran = {}   # (side, guess index) -> (cap run, {grid: cost}, truncated)
+
+    def run(side, i, cap):
+        if (side, i) in ran and ran[side, i][0] >= cap:
+            return
+        spec = clue_spec(guesses[i])
+        try:
+            found, info = rg.reconstruct_near(spec, evidence[side], cap, cols=side, rows=side, limit=40, max_nodes=nodes)
+        except ValueError:
+            found, info = [], {"truncated": False}
+        ran[side, i] = (cap, {tuple(g): rg.grid_cost(g, evidence[side]) for g in found}, info["truncated"])
+
+    def found():
+        out = {}
+        for _, grids, _ in ran.values():
+            for g, c in grids.items():
+                out[g] = min(c, out.get(g, c))
+        return out
+    for share in NEAR_CAPS:
+        for side in evidence:
+            for i in range(len(guesses)):
+                run(side, i, NEAR_UNIT * (side * side // share))
+        if found():
+            break
+    else:
+        return None, "no grid the clue list allows lies near the picture"
+    best = min(found().values())
+    for side in evidence:
+        for i in range(len(guesses)):
+            run(side, i, best + NEAR_UNIT * NEAR_MARGIN)
+    if any(trunc for _, _, trunc in ran.values()):
+        return None, "the search ran out of budget"
+    ranked = sorted(found().items(), key=lambda kv: kv[1])
+    if len(ranked) > 1 and ranked[1][1] < ranked[0][1] + NEAR_UNIT * NEAR_MARGIN:
+        return None, "several grids fit about equally near the picture"
+    return list(ranked[0][0]), None
+
+
 def counts_off(parsed, image):
     """(`parsed` with the counts the scan's grid refuses dropped, those
     lights) when the scan reads as a symmetric grid and at most

@@ -1102,6 +1102,60 @@ def reconstruct(spec, cols=15, rows=15, limit=DEFAULT_LIMIT, symmetry=True,
                    "truncated": loose.hit_cap or len(found) >= limit}
 
 
+class _NearSolver(_Solver):
+    """_Solver that also charges each cell it writes `cost[cell][value]` (value 0 block, 1 letter) and prunes a branch
+    whose charges pass `cap`: the search for the grids that fit the lights and disagree least with a picture's cells."""
+
+    def __init__(self, *args, cost, cap, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.cost, self.cap, self.off = cost, cap, 0
+
+    def _charge(self, trail, mark):
+        ncell, cost, cells = self.ncell, self.cost, self.cells
+        for i in trail[mark:]:
+            if i < ncell:
+                self.off += cost[i][cells[i]]
+        return self.off <= self.cap
+
+    def put(self, x, y, value, trail):
+        mark = len(trail)
+        return super().put(x, y, value, trail) and self._charge(trail, mark)
+
+    def place(self, x, y, value, trail):
+        mark = len(trail)
+        return super().place(x, y, value, trail) and self._charge(trail, mark)
+
+    def undo(self, trail, mark):
+        ncell, cost, cells = self.ncell, self.cost, self.cells
+        for i in trail[mark:]:
+            if i < ncell:
+                self.off -= cost[i][cells[i]]
+        super().undo(trail, mark)
+
+
+def reconstruct_near(spec, cost, cap, cols=15, rows=15, limit=DEFAULT_LIMIT, max_nodes=DEFAULT_MAX_NODES):
+    """reconstruct(spec, symmetry=True)'s grids that disagree with a picture by at most `cap`: `cost` is one
+    (cost of a block, cost of a letter) pair per cell, row-major (cols * rows of them). Returns (grids, info)
+    as reconstruct() does; info["truncated"] is a search that ran out of budget or reached `limit`."""
+    across, down, anum, dnum = parse_lights(spec)
+    if not across and not down:
+        raise ValueError("no lights given")
+    gaps = number_gaps(anum, dnum)
+    if gaps:
+        return [], {"nodes": 0, "truncated": False, "gaps": gaps}
+    sys.setrecursionlimit(max(sys.getrecursionlimit(), 8 * cols * rows + 200))
+    solver = _NearSolver(across, down, anum, dnum, cols, rows, limit, True, max_nodes, True, None,
+                         None, None, 2, False, 1, cost=cost, cap=cap)
+    found = solver.run()
+    return found, {"nodes": solver.nodes, "truncated": solver.hit_cap or len(found) >= limit}
+
+
+def grid_cost(grid, cost):
+    """What a grid (rows of "#" and ".") costs under reconstruct_near's `cost`."""
+    width = len(grid[0])
+    return sum(cost[y * width + x][ch != "#"] for y, row in enumerate(grid) for x, ch in enumerate(row))
+
+
 #: The kinds of no-grid unique_grid answers, its `why` string's `.cause`.
 NO_GRID_CAUSES = {
     "unusable-list": "the clue list cannot be a grid's (reconstruct refused it)",
