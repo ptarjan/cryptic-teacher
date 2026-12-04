@@ -38,8 +38,21 @@ import ocr_clues
 import clue_repair
 
 fails = 0
+import time as _time
+_slow, _mark, _owner = [], [_time.monotonic()], os.getpid()
+def _slowest():
+    if os.getpid() != _owner:
+        return  # the stretches that took longest between two checks, so a slow script shows where it waits
+    sys.__stdout__.write("slowest stretches before a check (s):\n")
+    for gap, what in sorted(_slow, reverse=True)[:25]:
+        sys.__stdout__.write(f"  {gap:7.1f}  {what}\n")
+    sys.__stdout__.flush()
+atexit.register(_slowest)
 def check(what, want, got):
     global fails
+    _now = _time.monotonic()
+    _slow.append((_now - _mark[0], what))
+    _mark[0] = _now
     if want == got:
         print(f"ok   {what}")
     else:

@@ -71,8 +71,21 @@ os.environ["CT_BURN_STATE"] = os.path.join(os.environ["TMP"], "no-burn")  # nor 
 os.environ["CT_PSI_PATH"] = os.path.join(os.environ["TMP"], "no-psi")  # nor this host's memory pressure
 
 fails = 0
+import time as _time
+_slow, _mark, _owner = [], [_time.monotonic()], os.getpid()
+def _slowest():
+    if os.getpid() != _owner:
+        return  # the stretches that took longest between two checks, so a slow script shows where it waits
+    sys.__stdout__.write("slowest stretches before a check (s):\n")
+    for gap, what in sorted(_slow, reverse=True)[:25]:
+        sys.__stdout__.write(f"  {gap:7.1f}  {what}\n")
+    sys.__stdout__.flush()
+atexit.register(_slowest)
 def check(what, want, got):
     global fails
+    _now = _time.monotonic()
+    _slow.append((_now - _mark[0], what))
+    _mark[0] = _now
     if want == got:
         print(f"ok   {what}")
     else:
@@ -128,7 +141,6 @@ with q.source_lock(led, "x") as a:
           os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]))
 
 # ---- plan(): ranks, needs, order; nothing scanned
-import faulthandler; faulthandler.dump_traceback_later(15, repeat=True)  # TEMP: where the first plan's ~50 s go
 cache = T / "cache"
 def edition(item, name, staged):
     d = cache / item / name
@@ -154,7 +166,6 @@ tl = cache / "filed.jsonl"
 q.append(tl, [row(t1, "2026-01-01T00:00:00+00:00"), row(t2, "2026-09-01T00:00:00+00:00", scanKey="old")])
 before = q.when("2026-06-01T00:00:00+00:00")
 scans, reads = f.plan(f.TIMES, cache, reread=before)
-faulthandler.cancel_dump_traceback_later()
 check("times: a stale scan and a never-scanned edition are scan units, by rank", ["1980-03-01_3", "1980-01-02_2"],
       [u["rel"].split("/")[1] for u in scans])
 check("times: each read and why; a scan-code change is a whole-corpus re-read, newest first",
