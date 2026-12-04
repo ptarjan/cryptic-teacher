@@ -57,4 +57,33 @@ assert part[f1] == {"a-1": 1}, part[f1]                       # observed 4 > all
 assert set(part) == {f0, f1}, "a scoped run adds no field the file lacks"
 assert va.ratchet_backlog({"a-2": dict(zero)}, allowed, False)[f0] == {"a-1": 5, "a-3": 2}   # drained to 0: entry leaves
 
+# One failing puzzle in a named --tighten must not stop the record for the sound
+# ones, and its own ceilings must not move; a full --tighten that fails writes nothing.
+import io
+from contextlib import redirect_stdout
+from pathlib import Path
+
+good, bad = Path("good-1.json"), Path("bad-1.json")
+reports = {good: ("", ("good-1", {**zero, f0: 1}), False), bad: ("bad-1: FAIL\n", ("bad-1", {**zero, f0: 0}), True)}
+written = []
+saved = (va.resolve_puzzle, va.check_all, va.load_backlog, va.write_backlog, va.puzzle_files)
+va.resolve_puzzle = lambda a: Path(a + ".json")
+va.check_all = lambda paths, corpus, allowed, requeue=(): iter([reports[p] for p in paths])
+va.load_backlog = lambda: {f0: {"good-1": 3, "bad-1": 2}}
+va.write_backlog = lambda observed, allowed, full: written.append((dict(observed), full))
+va.puzzle_files = lambda: [good, bad]
+try:
+    out = io.StringIO()
+    with redirect_stdout(out):
+        code = va.main(["--tighten", "good-1", "bad-1"])
+    assert code == 1, "a failing puzzle still fails the run"
+    assert written == [({"good-1": reports[good][1][1]}, False)], written   # bad-1 left out, so its ceiling stays
+    assert "left out, still failing (1): bad-1" in out.getvalue(), out.getvalue()
+    written.clear()
+    with redirect_stdout(io.StringIO()):
+        va.main(["--tighten"])
+    assert written == [], "a failing full --tighten records nothing"
+finally:
+    va.resolve_puzzle, va.check_all, va.load_backlog, va.write_backlog, va.puzzle_files = saved
+
 print(f"test_validate_shard: ok ({len(paths)} puzzles)")

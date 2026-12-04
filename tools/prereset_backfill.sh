@@ -2124,7 +2124,7 @@ if [ "${#committed[@]}" -eq 0 ]; then
 elif tighten_out=$(python3 tools/validate_annotations.py --tighten "${committed[@]}" 2>&1); then
   tighten_summary || true
 else
-  alert "the pre-reset backfill could not record what it drained (validate_annotations.py --tighten failed), so tonight's finished puzzles can still silently lose their notes:
+  alert "the pre-reset backfill recorded what it drained except the puzzles named below, which fail validation and keep their old allowances (validate_annotations.py --tighten), so those can still silently lose their notes:
 \`\`\`
 $(tighten_summary | tail -12)
 \`\`\`"

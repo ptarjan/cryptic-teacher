@@ -1522,9 +1522,13 @@ def main(argv):
     if drift_out:
         import requeue_drift  # lazy: it imports this module
         requeue = tuple(requeue_drift.rule_fields())
-    for text, seen, bad in check_all(paths, corpus, allowed, requeue):
+    failing = []
+    for path, (text, seen, bad) in zip(paths, check_all(paths, corpus, allowed, requeue)):
         sys.stdout.write(text)
-        if seen is not None:
+        if bad:
+            failing.append(path.stem)
+        if seen is not None and not (tighten and argv and bad):
+            # A tighten given ids leaves a failing puzzle's own ceilings alone (below).
             observed[seen[0]] = seen[1]
             for field, keys in (seen[2] if len(seen) > 2 else {}).items():
                 drift.setdefault(field, {})[seen[0]] = keys
@@ -1551,7 +1555,14 @@ def main(argv):
                         or stem in observed)
                  - sum(c[f] for c in observed.values())
                  for f in BACKLOG_MARKERS}
-        if tighten and failed:
+        if tighten and failed and argv:
+            # Named puzzles: one bad puzzle must not stop the record for the sound
+            # ones. The failing ones' counts were never taken into `observed`, so
+            # their allowances stay as they are; they exit non-zero and are named.
+            write_backlog(observed, allowed, False)
+            print(f"tightened {len(observed)} sound puzzle(s); left out, still failing "
+                  f"({len(failing)}): {' '.join(failing)}")
+        elif tighten and failed:
             # A failing run is the one run that must never record its own state:
             # what it saw includes whatever it is failing about, and recording
             # that is how a regression gets itself forgiven forever.
