@@ -3277,6 +3277,111 @@ def heading_room(kept, line, last, height=None):
     return 0
 
 
+#: NOTICE_BOXES (PRINT_BESIDE): the boxes of the page being read that stand across a gutter between two clue windows
+#: ((x0, y0, x1, y1), across_notices): a help-line banner, a notice, any print set across the columns. The page's own
+#: layout says so: a recognised line that begins left of a gutter and ends right of it, no clue number near the gutter to
+#: cut it at (split_across), and in the row's word-level reading the words run on across the gutter with no white gap of a
+#: clue column's gutter. Set by the page's read before it lays its columns; columns() takes the words of every reader
+#: inside such a box out of the clue columns. Before this only the box itself fell outside the window it crossed, and the
+#: word-level reader's pieces of it, on the near side of the gutter, were laid as the last clue's words ("Single clues
+#: 09068 446 001. All" under independent-5647's 18 down, "call our solutions" under independent-7323's 23 across).
+NOTICE_BOXES = contextvars.ContextVar("NOTICE_BOXES", default=())
+
+
+def joined_through(box, x, words):
+    """Whether `words` (boxes of a word-level reading) standing in `box`'s row run on across the gutter `x` with no more
+    white between them than a word space: one of them stands across `x`, or the nearest word ends left of it and the
+    nearest next begins right of it within one word height. False with no word in the row (no evidence)."""
+    row = [w for w in words if box[0] <= (w[0] + w[2]) / 2 <= box[2]
+           and min(w[3], box[3]) - max(w[1], box[1]) > 0.5 * (w[3] - w[1])]
+    if not row:
+        return False
+    if any(w[0] < x < w[2] for w in row):
+        return True
+    before = [w[2] for w in row if w[2] <= x]
+    after = [w[0] for w in row if w[0] >= x]
+    height = sorted(w[3] - w[1] for w in row)[len(row) // 2]
+    return bool(before) and bool(after) and min(after) - max(before) <= height
+
+
+def across_notices(readings, gutters, word_level=()):
+    """[(x0, y0, x1, y1)] of the boxes of `readings` ({reader: rows of (x0, y0, x1, y1, text)}) printed across one of
+    `gutters` (the x's between adjacent clue windows) as a notice, not as two columns' rows read as one box
+    (NOTICE_BOXES): the box starts at_line(ACROSS_GUTTER) left of the gutter and ends as far right of it after
+    split_across has cut it at any clue number near the gutter, and the words of the `word_level` readers in its row run
+    on across the gutter (joined_through). Two columns' continuation lines read as one box have the gutter's white
+    between their words, and are no notice."""
+    if not gutters:
+        return []
+    words = [w for name in word_level for ws in readings.get(name, ()) for w in ws]
+    out = []
+    for lines in readings.values():
+        heights = sorted(w[3] - w[1] for ws in lines for w in ws)
+        height = heights[len(heights) // 2] if heights else None
+        reach = at_line(ACROSS_GUTTER, height)
+        for ws in lines:
+            for w in split_across(ws, gutters, height):
+                if heading_of(w[4]):
+                    continue
+                for x in gutters:
+                    if w[0] < x - reach and w[2] > x + reach and joined_through(w, x, words):
+                        out.append(tuple(w[:4]))
+                        break
+    return out
+
+
+def notice_dropped(ws, notices):
+    """`ws` (one row's boxes) without the boxes that stand inside a notice box of `notices` (their centre within its
+    x's, their rows overlapping by more than half the box's height), the notice's own box kept."""
+    keep = []
+    for w in ws:
+        mid = (w[0] + w[2]) / 2
+        inside = tuple(w[:4]) not in notices and any(
+            n[0] <= mid <= n[2] and min(w[3], n[3]) - max(w[1], n[1]) > 0.5 * (w[3] - w[1]) for n in notices)
+        if not inside:
+            keep.append(w)
+    return keep if len(keep) != len(ws) else ws
+
+
+#: STRAY_RUNS (PRINT_BESIDE): a row of a clue column holds only the clue's own line: its boxes run on from the
+#: column's edge with a word space between them. A box set more than at_line(ACROSS_GUTTER) right of the boxes before it
+#: in the same window and row is other print beside the column (the graphic's letters beside the Times 2006 columns,
+#: "get-" / "ting medal (4)" with a "G" 105 px right of it and "against the current" with an "H": times-23318's 2 down
+#: read "against the current H trend"): the row's longest run is the clue's line, the runs before it stay (a clue's number
+#: set apart from its words) and a run after it goes unless it is a clue's count. A window where three or more such runs
+#: open on a clue's number is two clue columns read as one window (a joined read, JOINED_ROWS): left whole.
+STRAY_NUMBERED = 3
+STRAY_RUNS = True
+
+
+def stray_runs(rows, height=None):
+    """`rows` (the boxes of each row of one clue window) without the runs STRAY_RUNS sets apart; the same list when none."""
+    gap = at_line(ACROSS_GUTTER, height)
+    cut, numbered = [], 0
+    for part in rows:
+        runs = []
+        for w in sorted(part, key=lambda b: b[0]):
+            if runs and w[0] - max(b[2] for b in runs[-1]) <= gap:
+                runs[-1].append(w)
+            else:
+                runs.append([w])
+        cut.append(runs)
+        numbered += sum(1 for r in runs[1:] if NUMBERED_LINE.match(" ".join(str(b[4]) for b in r)))
+    if numbered >= STRAY_NUMBERED or all(len(r) < 2 for r in cut):
+        return rows
+    out = []
+    for part, runs in zip(rows, cut):
+        if len(runs) < 2:
+            out.append(part)
+            continue
+        size = [len(re.sub(r"\W", "", " ".join(str(b[4]) for b in r))) for r in runs]
+        main = size.index(max(size))
+        keep = [b for k, r in enumerate(runs) for b in r
+                if k <= main or CLUE_COUNT_END.search(" ".join(str(c[4]) for c in r))]
+        out.append(keep)
+    return out
+
+
 def columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
     """The clue columns under the grid (and with `third`, right of it; with
     `above`, over it; with `left`, left of it; with `lead`, first one left of
@@ -3291,9 +3396,11 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
         lines = without_edge_marks(lines, wins[0])
     reach = gx1 + RIGHT_REACH if above is None and not left and not right and not isinstance(split, tuple) else None
     cols = [[] for _ in wins]
+    placed = [[] for _ in wins]
     heights = sorted(w[3] - w[1] for ws in lines for w in ws)
     height = heights[len(heights) // 2] if heights else None
     gap, gutter = at_line(GAP, height), at_line(ACROSS_GUTTER, height)
+    notices = NOTICE_BOXES.get() if len(main) > 1 else ()
     for ws in lines:
         # INDY_BANNER: the Independent's help-line banner under the clue columns, one box across them.
         if ws and INDY_BANNER_LINE.search(" ".join(str(w[4]) for w in ws)):
@@ -3309,6 +3416,8 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             gaps = [w[1] for w in wins[len(main):-1]]
             ws = [w for w in ws if not strip[0] <= w[1] <= strip[1]] + \
                 split_across([w for w in ws if strip[0] <= w[1] <= strip[1]], gaps, height)
+        if notices:
+            ws = notice_dropped(ws, notices)
         for side, (x0, x1, right, top, *foot) in enumerate(wins):
             foot = foot[0] if foot else bottom
             # The lead column's right edge is the next column's left: no
@@ -3316,6 +3425,10 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             over = reach if (side >= (len(lead) - 2 if lead else 0) or not lead) and side < len(main) else None
             part = [w for w in ws if x0 <= w[0] < x1 and top <= w[1] <= foot and (
                 w[2] <= right or over and w[2] <= over and w[0] < gx1 - gutter)]
+            placed[side].append(part)
+    for side, (x0, x1, *_) in enumerate(wins):
+        # STRAY_RUNS: print set apart from a row's clue line, in the column's window, is not the clue's.
+        for part in stray_runs(placed[side], height) if STRAY_RUNS else placed[side]:
             if part:
                 text = " ".join(w[4] for w in part)
                 if side + 1 < len(main) and min(w[0] for w in part) < x1 - gutter \
@@ -20252,6 +20365,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     is filled with the other windows near the one used, for read_page to
     try."""
     cols = None  # each reader's column boxes, when this window is read by columns
+    NOTICE_BOXES.set(())  # the page's own (across_notices) is set once its windows are
     kind, alt_x = alt or (None, None)
     # CENTRED_WORDS: the layout's own window, its words assigned to the clue columns by their centres (centred_lines).
     centred = kind == "centred"
@@ -21122,6 +21236,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 lines, rapid = moved[0], dict(zip(READERS, moved[1:]))
             elif any(x is not y for x, y in zip(moved, was)):
                 alts.append(("tidied", None))
+        # PRINT_BESIDE: the print set across the clue windows' gutters (a banner, a notice) is no reader's clue words.
+        main_edges = [e for e in windows(gbox, third, m, above, left, split, lead, right, strip) if len(e) == 4]
+        notices = across_notices({"djvu": lines, **{w: rapid[w] for w in READERS}}, [e[1] for e in main_edges[:-1]],
+                                 [w for w in READERS if w in ocr_clues.TESS_MODELS])
+        NOTICE_BOXES.set(frozenset(notices))
         cols = {"djvu": columns(lines, gbox, third, m, above, left, split, lead, right, strip)}
         for which in READERS:
             cols[which] = columns(rapid[which], gbox, third, m, above, left, split, lead, right, strip)
@@ -37752,15 +37871,35 @@ def glue_mended(old, puzzle):
     with fewer than COLUMN_GLUE_FILE glued clues."""
     held = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in old.get("entries") or ()}
     now = {entry_id(e): e["clue"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
+    tails = count_tail_lights(old, now)
     if JOINED_HELD.get():
-        return joined_replaced(old, now)
+        return joined_replaced(old, now) | tails
     glued = {lid for lid, was in held.items() if lid in now and glue_dropped(
         was, now[lid]["text"], [t for k, t in held.items() if k != lid] + [c["text"] for k, c in now.items() if k != lid],
         now[lid].get("asPrinted") or ())}
     if len(glued) < COLUMN_GLUE_FILE:
-        return set()  # a joined window glues many clues: one or two are a worse reading ("a lion" to "alien", times-816)
-    return glued | {lid for lid, was in held.items()
-                    if lid in now and end_completed(was, now[lid]["text"], now[lid].get("asPrinted") or ())}
+        return tails  # a joined window glues many clues: one or two are a worse reading ("a lion" to "alien", times-816)
+    return glued | tails | {lid for lid, was in held.items()
+                            if lid in now and end_completed(was, now[lid]["text"], now[lid].get("asPrinted") or ())}
+
+
+def count_tail_lights(old, now):
+    """{light} of the held file `old` whose clue holds its own count with words after it ("paper holder (8,3) ance
+    arm.": a clue's text ends at its count, clue_text.cut_at_count) where the reread's clue `now` ({light: clue}) is
+    those words before the count and no more: the print's line, taken whatever the held clue's annotation (it was
+    written against the words before the count, which stand)."""
+    key = lambda t: re.sub(r"[\W_]+", "", (t or "").lower())
+    out = set()
+    for e in old.get("entries") or ():
+        lid, was = entry_id(e), e.get("clue") or {}
+        text, enum = was.get("text") or "", was.get("enumeration")
+        c = now.get(lid)
+        if not text or not enum or c is None or not (c.get("text") or "").strip():
+            continue
+        cut = clue_text.cut_at_count(text, enum)
+        if cut != text and key(cut) and key(cut) == key(clue_text.cut_at_count(c["text"], enum)):
+            out.add(lid)
+    return out
 
 
 #: RUN_ON_REPLACED: a held clue that holds another light's whole clue (an OCR run-on that
@@ -38247,7 +38386,7 @@ def corrected_clues(puzzle, old, skip=()):
         if any(lid in ids for ids in duplicated_clues(old["entries"], one_list=True)):
             e["clue"] = was
             continue
-        if runon:
+        if runon and lid not in count_tail_lights(old, now):
             e.pop("annotation", None)  # written against the words that held the other clue
         fixed[lid] = clue["text"]
     for lid in book_counted(old, books, skip=skip):
