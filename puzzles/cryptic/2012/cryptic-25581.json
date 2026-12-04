@@ -1243,29 +1243,43 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
-       "text": "sadly",
-       "at": 8,
-       "note": "sadly signals a sorry state, so the remaining letters are rearranged"
+       "text": "is in trouble",
+       "at": 34,
+       "note": "something in trouble is in a disturbed state, so the letters are mixed up"
       }
      ],
      "parts": [
       {
-       "words": "fortunate",
-       "at": 23
-      },
-      {
-       "words": "far",
-       "at": 14
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "from",
+         "at": 18,
+         "note": "from says that some letters are taken away out of a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fortunate",
+         "at": 23
+        },
+        {
+         "words": "sadly far",
+         "at": 8,
+         "gives": "FRA",
+         "note": "sadly says the letters of far are out of order"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A German, far from lucky, finds himself in difficulties.",
-     "walkthrough": "'far from fortunate' removes F, A, R from FORTUNATE, and 'sadly' rearranges the remaining OTUNTE; 'is in trouble' completes the picture.",
-     "definitionFit": "Teuton is an old or jocular word for a German, from an ancient Germanic tribe."
+     "surface": "An unlucky person from Germany has got into difficulties.",
+     "walkthrough": "'sadly' scrambles FAR, 'from' takes those letters away to leave OTUNTE, and 'is in trouble' rearranges what is left.",
+     "definitionFit": "The Teutons were an ancient northern European tribe, and the name is now used for their supposed descendants."
     },
     "features": {
      "answerInScene": false,

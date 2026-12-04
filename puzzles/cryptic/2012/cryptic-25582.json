@@ -1413,33 +1413,48 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
       {
        "text": "Somehow",
        "at": 0,
-       "note": "somehow means arranged in some unspecified way, so these letters are mixed up"
+       "note": "somehow means in some way or other, so the letters go in another order"
       }
      ],
      "parts": [
       {
-       "words": "justified",
-       "at": 8
-      },
-      {
-       "words": "diets",
-       "at": 38
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "excluding",
+         "at": 18,
+         "note": "excluding means leaving out, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "justified",
+         "at": 8
+        },
+        {
+         "words": "unhealthy diets",
+         "at": 28,
+         "gives": "STIED",
+         "note": "unhealthy says the letters of diets are out of order"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Somehow, cutting out bad diets seemed worth it at the summit.",
-     "walkthrough": "'excluding unhealthy diets' means the letters of DIETS, in any order, come out of JUSTIFIED, leaving J U F I, which 'Somehow' rearranges.",
-     "definitionFit": "Fuji is Japan's highest mountain, a famous volcanic peak."
+     "surface": "Banning bad eating plans was in some way defensible at the height of things.",
+     "walkthrough": "'unhealthy' scrambles the letters of 'diets' so that 'excluding' can remove them, leaving JUFI, and 'Somehow' rearranges that.",
+     "definitionFit": "It is the volcano that is Japan's highest mountain."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "peak"
     }
    }
   },
