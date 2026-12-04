@@ -1676,13 +1676,53 @@ def read_unit(rel, saved=SAVED, store=STORE):
     if puzzle is not None and verdict.get("whole"):
         target = puzzle_path(SERIES, verdict["number"])
         if target.exists():
-            verdict["skip"] = "already held"
+            old = json.loads(Path(target).read_text())
+            fixed = held_mended(old, puzzle)
+            if fixed and scan_queue.file_puzzle(write_puzzle_file, TOOL, target, old, verdict):
+                verdict["corrected"] = fixed
+            else:
+                verdict["skip"] = "already held"
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             scan_queue.file_puzzle(write_puzzle_file, TOOL, target, puzzle, verdict)
     append_row({**verdict, "version": VERSION}, store)
     print(json.dumps(verdict))
     return "read"
+
+
+def held_mended(old, puzzle):
+    """{light: new clue text} after setting, in place, each clue of the held puzzle `old` to the reread `puzzle`'s
+    where the two lie on one grid (the same lights, each the same length) and the held clue shows a fault the
+    reread lacks: it holds the reread's clue as its first words with more after them (a footer or boxed note
+    glued on: the print's clue ends at its count), or the same words with a "()" a lost count left. The reread's
+    clue must pass fa.ocr_clues.suspect and fault. As the main filer does for a clue whose words held another
+    text (fa.corrected_clues, run-on), a clue replaced because words were cut loses its annotation, written
+    against the longer words; one mended only of "()" keeps it."""
+    def shape(p):
+        return {(e.get("number"), e.get("direction")): e.get("length") for e in p.get("entries") or ()}
+    if not shape(old) or shape(old) != shape(puzzle):
+        return {}
+    now = {(e.get("number"), e.get("direction")): e.get("clue") or {} for e in puzzle["entries"]}
+    out = {}
+    for e in old["entries"]:
+        key = (e.get("number"), e.get("direction"))
+        was, new = (e.get("clue") or {}).get("text") or "", (now.get(key) or {}).get("text") or ""
+        if not was or not new or was == new:
+            continue
+        a, b = was.split(), new.split()
+        bare = re.sub(r"\s*\(\s*\)", "", was).split()
+        empty = "()" in was and bare == b
+        if not (empty or (len(a) > len(b) and a[:len(b)] == b) or (len(bare) > len(b) and bare[:len(b)] == b)):
+            continue
+        clue = now[key]
+        if fa.ocr_clues.suspect(new, printed=clue.get("asPrinted") or ()) or fa.ocr_clues.fault(
+                new, clue.get("enumeration"), e.get("length"), clue.get("asPrinted") or ()):
+            continue
+        e["clue"] = {**e["clue"], "text": new}
+        if not empty:
+            e.pop("annotation", None)
+        out[f"{key[0]}-{key[1]}"] = new
+    return out
 
 
 def main(argv=None):

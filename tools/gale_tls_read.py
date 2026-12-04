@@ -1637,6 +1637,17 @@ def unfit_why(puzzle):
     return out
 
 
+def held_corrected(target, puzzle, verdict, scan_queue, write_puzzle_file):
+    """A reread of a puzzle already held: the held file takes the reread's text of each clue that shows a glued tail
+    or a "()" (jr.held_mended), verdict "corrected" the lights; else verdict skip "already held"."""
+    old = json.loads(Path(target).read_text())
+    fixed = jr.held_mended(old, puzzle)
+    if fixed and scan_queue.file_puzzle(write_puzzle_file, TOOL, target, old, verdict):
+        verdict["corrected"] = fixed
+    else:
+        verdict["skip"] = "already held"
+
+
 def read_unit(rel, saved=SAVED, store=STORE):
     """Read one saved page (a unit's rel, "tls:NAME" or NAME), file its puzzle when whole and no file holds
     the number; the ledger row appended. Returns "read", "current" or "failed"."""
@@ -1662,7 +1673,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
     if puzzle is not None and verdict.get("whole"):
         target = puzzle_path(SERIES, verdict["number"])
         if target.exists():
-            verdict["skip"] = "already held"
+            held_corrected(target, puzzle, verdict, scan_queue, write_puzzle_file)
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             scan_queue.file_puzzle(write_puzzle_file, TOOL, target, puzzle, verdict)
@@ -1980,7 +1991,7 @@ def read_back_unit(rel, root=None, store=STORE):
     if puzzle is not None and verdict.get("whole"):
         target = puzzle_path(SERIES, n)
         if target.exists():
-            verdict["skip"] = "already held"
+            held_corrected(target, puzzle, verdict, scan_queue, write_puzzle_file)
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             scan_queue.file_puzzle(write_puzzle_file, TOOL, target, puzzle, verdict)

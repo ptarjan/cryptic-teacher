@@ -125,4 +125,19 @@ assert t.tail_cut({"1-down": ("a clue of words", "4", None)}, [{"1-down": ("a cl
 assert t.footer_cut("Clime where Dean Burgon found rose-red city The Crossword is now available on the Internet, at") \
     == "Clime where Dean Burgon found rose-red city"
 assert t.footer_cut("www is the start") == "www is the start"
+# a held clue with a glued tail or a "()" is set to the reread's clue; the glued one loses its annotation
+def _pz(*clues):
+    return {"entries": [{"number": i + 1, "direction": "down", "length": 5,
+                         "clue": {"text": c, "enumeration": "5"}, "annotation": {"x": 1}} for i, c in enumerate(clues)]}
+
+
+import gale_jumbo_read as jr
+_held = _pz("Governess in grey and good attire The Crossword is now available", "Sound off the rail ()", "Plain old clue")
+_got = jr.held_mended(_held, _pz("Governess in grey and good attire", "Sound off the rail", "Plain old clue here"))
+assert set(_got) == {"1-down", "2-down"}
+assert _held["entries"][0]["clue"]["text"] == "Governess in grey and good attire" and "annotation" not in _held["entries"][0]
+assert _held["entries"][1]["clue"]["text"] == "Sound off the rail" and "annotation" in _held["entries"][1]
+assert _held["entries"][2]["clue"]["text"] == "Plain old clue"  # a longer reread is no mend
+_h2 = _pz("A clue with a tail here ()")
+assert jr.held_mended(_h2, {"entries": [{**_pz("A clue")["entries"][0], "length": 6}]}) == {}
 print("ok")
