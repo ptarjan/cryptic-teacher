@@ -5891,6 +5891,8 @@ def alone_words(img, wins, foot, which, rapid, lost):
     words = [w for ws in rapid for w in ws]
     added = False
     for x0, x1, right, top, *own in wins:
+        if optional_spent():
+            break  # an optional retry's tiles stop with its allowance: the lines read so far stand
         # The column alone: to its gutter (a window under the grid reaches its right edge, so its
         # crop would hold the next column's rows beside its own, read as one line again).
         box = (max(0, int(x0) - ALONE_PAD), max(0, int(top)), min(img.width, int(x1) + RIGHT_REACH),
@@ -17683,10 +17685,15 @@ _BUDGET = threading.local()
 
 
 def optional_spent():
-    """Whether this page read has used its OPTIONAL_SHARE of the unit's limit (False outside read_page)."""
+    """Whether this page read has used up its optional retries (False outside read_page): the CPU (time.process_time, so the
+    image reader's waits do not count) the retries after the page's base read have used equals what that base read cost, or
+    the OPTIONAL_SHARE of the unit's wall-clock limit is gone."""
     start = getattr(_BUDGET, "start", None)
     if start is None:
         return False
+    base = getattr(_BUDGET, "base", None)
+    if base is not None and time.process_time() - base[1] > base[0]:
+        return True
     try:
         limit = float(os.environ.get("CT_READ_SECONDS") or 1200)
     except ValueError:
@@ -17694,16 +17701,24 @@ def optional_spent():
     return time.monotonic() - start > OPTIONAL_SHARE * limit
 
 
+def base_read_done():
+    """Fix the optional retries' CPU allowance at what this page's first read cost (once per read_page)."""
+    if getattr(_BUDGET, "start", None) is not None and getattr(_BUDGET, "base", None) is None:
+        now = time.process_time()
+        _BUDGET.base = (max(now - _BUDGET.cpu0, 1.0), now)
+
+
 def read_page(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     outer = getattr(_BUDGET, "start", None) is None
     if outer:
         _BUDGET.start = time.monotonic()
+        _BUDGET.cpu0, _BUDGET.base = time.process_time(), None
     try:
         with prize_route(d, hit):
             return _read_page_routed(d, found, hit, solutions, vlm_for, first, dead)
     finally:
         if outer:
-            _BUDGET.start = None
+            _BUDGET.start = _BUDGET.base = None
 
 
 def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
@@ -17858,6 +17873,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     # best window is read again with its picks once chosen.
     if first is not None:
         v, p = _read_page(d, found, hit, solutions, vlm_for, first, None, defer=True)
+        base_read_done()
         v.pop("_laid", None)
         if vlm.unanswered() != waiting:
             v.pop("_deferred", None)
@@ -17866,6 +17882,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
             v["cropFrom"] = "gutter"
             return v, p
     verdict, puzzle = _read_page(d, found, hit, solutions, vlm_for, None, alts, defer=None)
+    base_read_done()
     if not (alts or hang_blank(verdict, d, hit)) or not weak(verdict) or vlm.unanswered() != waiting:
         verdict.pop("_laid", None)
         verdict.pop("_deferred", None)
