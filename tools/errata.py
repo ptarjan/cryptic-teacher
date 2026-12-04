@@ -98,6 +98,10 @@ CORRECTED = re.compile(
     r"|\bAs originally published, the clue\b",
     re.I)
 
+#: A sentence opening on a condition ("When the misprinted letter has been corrected, punctuation may need altering")
+#: is the setter's instruction to the solver, not the paper owning up to a correction.
+CONDITIONAL = re.compile(r"\W*(?:when|once|after|before|if|as soon as)\b", re.I)
+
 # The paper saying its puzzle is wrong without printing a fix.
 CONFESSED = re.compile(
     r"\bThere (?:was|is) an error in\b|\bis a misspelling\b|\bThere is a spelling mistake\b",
@@ -427,7 +431,7 @@ def find(preamble):
     # An italics note names the clue it fixes (_italic acts on no other): a
     # special's "eight clues in italics must be encoded" is an instruction.
     found += [s for s in _sentences(text)
-              if ITALIC.search(s) and re.search(r"\d", s) or CORRECTED.search(s)]
+              if ITALIC.search(s) and re.search(r"\d", s) or CORRECTED.search(s) and not CONDITIONAL.match(s)]
     return found
 
 
@@ -454,7 +458,7 @@ def apply(puzzle):
         bare = sentence.strip()
         if ITALIC.search(bare) and _italic(puzzle, bare, unresolved):
             continue
-        if CORRECTED.search(bare):
+        if CORRECTED.search(bare) and not CONDITIONAL.match(bare):
             before = {entry_id(e): e["clue"].get("text") for e in puzzle.get("entries", [])}
             _confirmed(puzzle, bare, unresolved)
             reworded |= {entry_id(e) for e in puzzle.get("entries", [])
