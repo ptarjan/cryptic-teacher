@@ -1706,56 +1706,35 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "deletion",
      "parts": [
       {
-       "words": "Girl",
-       "at": 0,
-       "gives": "IRIS",
-       "note": "Iris is a girl's name"
-      },
-      {
-       "op": "deletion",
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "feature in",
+         "at": 18,
+         "note": "to feature in something is to appear within it, so a run of consecutive letters is found inside the phrase"
+        }
+       ],
        "parts": [
         {
-         "op": "container",
-         "indicators": [
-          {
-           "text": "feature in",
-           "at": 18,
-           "note": "to feature in something is to appear inside it, so the S sits within the outer pair"
-          }
-         ],
-         "parts": [
-          {
-           "op": "outer",
-           "parts": [
-            {
-             "words": "essential",
-             "at": 8,
-             "note": "the outer letters of essential, its first and last"
-            }
-           ]
-          },
-          {
-           "words": "is",
-           "at": 5,
-           "gives": "S",
-           "note": "is shortens to 's, as in it's"
-          }
-         ]
-        },
-        {
-         "gives": "L"
+         "words": "Girl is essential",
+         "at": 0,
+         "gives": "IRLISES",
+         "note": "the run starts inside the first of these words and ends inside the last"
         }
        ]
+      },
+      {
+       "gives": "L"
       }
      ]
     },
     "explanation": {
-     "surface": "An art guide saying that a girl is the key element of one of Van Gogh's canvases.",
-     "walkthrough": "S goes inside EL, the ends of essential, giving ESL after IRIS. The surplus L goes to the preamble's message, leaving IRISES.",
-     "definitionFit": "Irises is Van Gogh's 1889 canvas of purple flowers, painted at the asylum in Saint-Rémy."
+     "surface": "An art guide says that a girl is the key element of one of Van Gogh's canvases.",
+     "walkthrough": "'feature in' points to the hidden run IRLISES, which has one letter too many: the L is this clue's surplus letter. 'Girl' wants to be a name such as Iris, but it only lends its letters.",
+     "definitionFit": "This is the title of his 1889 canvas of purple flowers, painted at the asylum in Saint-Rémy."
     },
     "features": {
      "answerInScene": true,
