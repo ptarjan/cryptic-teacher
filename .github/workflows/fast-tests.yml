@@ -38,9 +38,12 @@ on:
 permissions:
   contents: read
 
+# A running suite is never cancelled (a push every few minutes cancelled each
+# 1-minute run before it gave a verdict); one pending run per ref holds the
+# newest push.
 concurrency:
   group: ${{ github.event_name == 'workflow_dispatch' && format('fast-dispatch-{0}', github.run_id) || format('fast-{0}', github.ref) }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   # The fast tier: scripts that run on fixtures alone (tests/fast_tier.txt),
