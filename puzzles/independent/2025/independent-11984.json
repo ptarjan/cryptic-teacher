@@ -718,48 +718,59 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "unchecked": true,
-     "gives": "DISRUPT",
      "indicators": [
       {
        "text": "dire",
-       "note": "dire means dreadful, a state that wrecks the order of the words before it"
+       "at": 38,
+       "pick": 2,
+       "note": "dire means dreadful, so the letters are in a dreadful state and need rearranging"
       }
      ],
      "parts": [
       {
        "op": "deletion",
-       "unchecked": true,
-       "gives": "DISRUPT",
        "indicators": [
         {
-         "text": "Energy always failing in",
-         "note": "failing means going missing, and always means every instance, so each energy letter vanishes"
+         "text": "failing in",
+         "at": 14,
+         "note": "failing means going missing, so letters drop out"
         }
        ],
        "parts": [
         {
-         "words": "upset",
-         "note": "taken as written"
+         "words": "upset, dire",
+         "at": 25
         },
         {
-         "words": "dire",
-         "note": "taken as written"
+         "op": "repeat",
+         "indicators": [
+          {
+           "text": "always",
+           "at": 7,
+           "note": "always means on every occasion, so the same letter counts twice"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Energy",
+           "at": 0,
+           "gives": "E",
+           "note": "E is the symbol for energy in physics"
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A deliberately stuttering cry of alarm as power keeps cutting out.",
-     "walkthrough": "Both E's leave 'upset, dire', and the remaining seven letters are rearranged; the repeated words make it hard to see which pair is fodder.",
-     "definitionFit": "To disrupt something is to upset or throw into disorder, so the verbs match."
+     "surface": "A distressed person laments that they keep running out of energy.",
+     "definitionFit": "Both verbs mean to throw plans or proceedings into disorder."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "joke": "absurd",
-     "misdirectedWord": "always"
+     "misdirectedWord": "Energy"
     }
    }
   },
