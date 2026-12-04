@@ -300,11 +300,33 @@ def tess_killed(err):
     return isinstance(err, RuntimeError) and "tesseract failed (-" in str(err)
 
 
+#: The widest picture tesseract takes ("Image too large: (34088, 896)", a Jumbo page's columns stood side by side).
+TESS_WIDE = 32767
+
+
+def blank_column(img, limit):
+    """The x to cut `img` at so its left part is no wider than `limit`: the middle of the widest run of columns
+    with the least ink in the second half of that width."""
+    import numpy as np
+    lo = limit // 2
+    dark = (np.asarray(img.convert("L").crop((lo, 0, limit, img.height))) < 128).sum(axis=0)
+    blank = np.concatenate(([0], (dark == dark.min()).astype(int), [0]))
+    starts, ends = np.flatnonzero(np.diff(blank) == 1), np.flatnonzero(np.diff(blank) == -1)
+    k = int(np.argmax(ends - starts))
+    return lo + int(starts[k] + ends[k]) // 2
+
+
 def tesseract_safe(img, model=None, psm=4, strict=True):
     """ocr_clues.tesseract_words that survives a signal-killed tesseract: the read is tried again at the other page
     segmentation modes, then band by band (a band tesseract kills reads nothing; words cut at a band's edge are
     kept only from the band whose middle they sit in); `strict`: a read nothing survived re-raises the first error
-    (a page that cannot be read at all still fails), else it is []. Any reader's call may use it."""
+    (a page that cannot be read at all still fails), else it is []. Any reader's call may use it. A picture wider
+    than tesseract takes is read in parts cut at blank columns, no part's words split."""
+    if img.width > TESS_WIDE:
+        x = blank_column(img, TESS_WIDE)
+        left = tesseract_safe(img.crop((0, 0, x, img.height)), model, psm, strict)
+        right = tesseract_safe(img.crop((x, 0, img.width, img.height)), model, psm, strict)
+        return left + [(x0 + x, y0, x1 + x, y1, t) for x0, y0, x1, y1, t in right]
     try:
         return ocr_clues.tesseract_words(img, model, psm=psm)
     except RuntimeError as first:
@@ -350,8 +372,8 @@ def read_words_safe(img, which):
     try:
         return ocr_clues.read_words(img, which)
     except RuntimeError as e:
-        if not tess_killed(e) or which not in ocr_clues.TESS_MODELS:
-            raise
+        if not (tess_killed(e) or "Image too large" in str(e)) or which not in ocr_clues.TESS_MODELS:
+            raise  # (too large: the upscaling took it past TESS_WIDE, so tesseract_safe reads it in parts)
     up = ocr_clues.UPSCALE
     big = ocr_clues.planes_image(ocr_clues.upscaled_planes(img))
     return [(int(x0 / up), int(y0 / up), int(x1 / up), int(y1 / up), t)

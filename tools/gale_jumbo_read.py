@@ -130,7 +130,8 @@ CRASH_LIMIT = 3
 #: the current CRASH_FIX count). Bump it when a crash is fixed. 2: gale_listener.read_words_safe (the READERS loop and
 #: read_box read through ocr_clues.read_words, a path tesseract_safe never covered: pages re-crashed at CRASH_FIX 1).
 #: 3: gale_tls_read.row_of_columns breaks a set of columns wider than tesseract's 32767 px into rows ("Image too large: (34008, 896)").
-CRASH_FIX = 3
+#: 4: gale_listener.tesseract_safe and read_words_safe read a picture over that width in parts, whichever code built it.
+CRASH_FIX = 4
 
 
 #: A read the VLM's outage cut short is a deferral, never a crash: the page stays due, uncounted (rows written before
