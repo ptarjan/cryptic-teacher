@@ -30,6 +30,7 @@ runs:
     - shell: bash .github/offline.sh {0}
       env:
         CT_ROW_TIMES: "1"
+        CT_VIEW_SPOOL: "1"
         STORE_STATS: ${{ inputs.store-stats }}
       run: |
         ls -l .git/ct-rows.sqlite* .shim-cache.tar 2>/dev/null || true

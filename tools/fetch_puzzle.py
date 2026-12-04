@@ -981,7 +981,8 @@ def read_puzzle_view(path):
     tool that writes the puzzle back reads the raw file with
     read_puzzle_file, or it would write the derived fields into the file."""
     import annotation
-    return annotation.view_puzzle(read_puzzle_file(path))
+    import view_spool   # one view per puzzle for a cold build's four maps (CT_VIEW_SPOOL; off elsewhere)
+    return view_spool.view(path, lambda p: annotation.view_puzzle(read_puzzle_file(p)))
 
 
 def generator_of(path):

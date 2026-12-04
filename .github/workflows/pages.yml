@@ -71,8 +71,11 @@ jobs:
     timeout-minutes: 90
     # Each row-cache map and reindex phase prints its seconds
     # (tools/row_cache.py TIMES_ENV): what a slow step's time went to.
+    # CT_VIEW_SPOOL: a cold run views each puzzle once for the four maps that read the view
+    # (tools/view_spool.py); the folder is this run's alone and is never saved.
     env:
       CT_ROW_TIMES: "1"
+      CT_VIEW_SPOOL: "1"
     steps:
       # The checkout, the restored caches and the site together peak near 25GB of
       # the runner's ~90GB free, so nothing is deleted first. df is printed here

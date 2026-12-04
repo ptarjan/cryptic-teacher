@@ -50,7 +50,7 @@ PRUNE_DAYS = 7
 #: never what it is. grid_ocr_cache keeps the solution-grid recogniser's outputs
 #: on disk by their input and engine version: it changes where an output comes
 #: from, never what it is.
-TRANSPORT = ("ocr_remote", "desktop_busy", "grid_ocr_cache")
+TRANSPORT = ("ocr_remote", "desktop_busy", "grid_ocr_cache", "view_spool")
 #: Definitions (module.name) that size a computation's thread pools, never
 #: what it computes: a key over OCR results may leave them out (an `opaque`
 #: entry naming one definition, not a module).
