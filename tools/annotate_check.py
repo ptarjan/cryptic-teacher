@@ -1791,6 +1791,9 @@ def main(argv):
         return 0
     if argv[0] == "--reread":
         return reread(argv[1])
+    if argv[0] == "--refused" and len(argv) > 1:  # ID [SINCE]: the clues the checker refused, and the rule
+        print(apply_annotations.refusal_summary(argv[1], argv[2] if len(argv) > 2 else ""))
+        return 0
     if argv[0] == "--nothing-due":  # exit 0: hinted, nothing missing, nothing listed
         try:
             return 0 if nothing_due(read_puzzle_file(resolve_puzzle(argv[1]))) else 1

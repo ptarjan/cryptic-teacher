@@ -361,6 +361,37 @@ def log_refusals(pid, errors, annotations):
         pass
 
 
+_REFUSAL_TAIL = re.compile(r"\. (?:Write the wordplay tree again|Or give null|Keep every clue word)")
+_REFUSAL_SHAPE = re.compile(r"is on the shape re-annotation list \((\w+)[^)]*\) and this "
+                            r"(tree is still flagged|is the same tree as the one on file): (.*)", re.S)
+
+
+def refusal_summary(pid, since):
+    """What the checker refused for puzzle `pid` since UTC time `since` (log_refusals' lines), one clause
+    per clue, last refusal of each: "4-across: shape_queue.py re-annotation list (bareInitial), the tree
+    is still flagged: span_overlap; selectIndEndsLeaf". "" when the log holds none. A redo that kept every
+    old hint says this in its ledger reason, naming the clue and the rule; naming the module makes the row
+    due again when that module changes (failed_inputs.code_version)."""
+    try:
+        rows = [json.loads(line) for line in open(REFUSAL_LOG / f"{pid}.jsonl") if line.strip()]
+    except (OSError, ValueError):
+        return ""
+    last = {r["clue"]: r.get("why") or "" for r in rows if r.get("time", "") >= since and r.get("clue")}
+    out = []
+    for clue, why in last.items():
+        why = _REFUSAL_TAIL.split(why)[0]
+        m = _REFUSAL_SHAPE.match(why)
+        if m:
+            found = "; ".join(f.split(":")[0] for f in re.split(r"; (?=\w+: )", m[3]))
+            what = f"shape_queue.py re-annotation list ({m[1]}), the {m[2]}: {found}"
+        elif "gives up what the annotation on file had" in why:
+            what = "shape_queue.py regressions: " + why.split("on file had: ", 1)[-1][:200]
+        else:
+            what = "apply_annotations.py: " + why[:200]
+        out.append(f"{clue}: {what}")
+    return " | ".join(out)
+
+
 def refusal(path, puzzle, err):
     """One line per finding, keyed by the id the _ann file uses, not entries[N]."""
     lines = []

@@ -534,6 +534,7 @@ under_index_lock() {
 # tools/salvaged.sh lists and restores them. A copy identical to the id's
 # newest is dropped; any older than 14 days is pruned. Never fails the discard.
 SALVAGE_ROOT="${SALVAGE_ROOT:-$HOME/.cache/cryptic-teacher/salvage}"
+WORKER_STARTED="${WORKER_STARTED:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}"   # the refusal log's lines from this run on
 worker_salvage() {
   local id="$1" dir last p runs
   dir="$SALVAGE_ROOT/$id/$(date -u +%Y%m%dT%H%M%SZ)"
@@ -1269,8 +1270,17 @@ _worker_finish() {
     nochange_why="the run exited cleanly but wrote no annotation"
     if [ "$what" = Annotate ]; then
       worker_salvage "$id"
-      [ "$(python3 tools/annotate_check.py --unhinted "$id" 2>/dev/null)" = 0 ] &&
-        nochange_why="annotate_check.py: the redo kept every old hint, the puzzle has no unhinted clue: the checker refused each new parse or the hint came out unchanged"
+      if [ "$(python3 tools/annotate_check.py --unhinted "$id" 2>/dev/null)" = 0 ]; then
+        # Which clue the checker refused, and by which rule (apply_annotations' refusal log, this
+        # process's lines only); a clue with no refusal came out as it was.
+        refused=$(python3 tools/annotate_check.py --refused "$id" "$WORKER_STARTED" 2>/dev/null)
+        nochange_why="annotate_check.py: the redo kept every old hint, the puzzle has no unhinted clue"
+        if [ -n "$refused" ]; then
+          nochange_why="$nochange_why; refused: $refused"
+        else
+          nochange_why="$nochange_why: no refusal was logged, each new hint came out as the old one"
+        fi
+      fi
       python3 tools/failed_inputs.py record annotate "$id" --judged --reason "$nochange_why"
     fi
     # A shape-rule backfill that left the file as it was has declined every clue it was shown;

@@ -109,5 +109,25 @@ def refused(anns):
 check("a wordless clue is not owed an annotation", "12-across" not in refused({}))
 check("an annotation on a wordless clue is refused",
       "printed no words for 12-across" in refused({"12-across": {"def": "spirit", "wp": "GIN"}}))
+# A redo that kept every old hint names the clue the checker refused and the rule (indysunday-1478 4-across:
+# 207 parked puzzles said only "the checker refused each new parse or the hint came out unchanged").
+import json, tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    A.REFUSAL_LOG = Path(tmp)
+    shape = ("is on the shape re-annotation list (bareInitial: a leaf gives the first letter) and this tree is "
+             "still flagged: span_overlap: 1 pair(s) share words; selectIndEndsLeaf: a leaf ends with the "
+             "indicator. Write the wordplay tree again so no step has those faults, or give null")
+    rows = [{"time": "2026-12-04T22:00:00Z", "clue": "9-down", "wp": "x", "why": "old run"},
+            {"time": "2026-12-04T23:00:00Z", "clue": "4-across", "wp": "x", "why": shape},
+            {"time": "2026-12-04T23:01:00Z", "clue": "6-down", "wp": "x",
+             "why": "this redo gives up what the annotation on file had: downgraded: the old. Or give null to keep"}]
+    (Path(tmp) / "p-1.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    said = A.refusal_summary("p-1", "2026-12-04T22:30:00Z")
+    check("names the clue and the shape rule with its findings",
+          "4-across: shape_queue.py re-annotation list (bareInitial), the tree is still flagged: "
+          "span_overlap; selectIndEndsLeaf" in said)
+    check("names a regression refusal", "6-down: shape_queue.py regressions: downgraded: the old" in said)
+    check("leaves out a refusal from before the run", "9-down" not in said)
+    check("a puzzle with no log says nothing", A.refusal_summary("p-2", "") == "")
 print("apply_refusal: all checks passed" if not fails else "apply_refusal: FAILED")
 raise SystemExit(1 if fails else 0)
