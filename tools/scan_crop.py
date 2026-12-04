@@ -156,17 +156,20 @@ def verdict(pid, cache):
 
 
 #: The names in each readings folder this process has listed.
+#: The file names of each readings folder this process has listed (tens of thousands, over a run of many ids).
 _LISTINGS = {}
 
 
 def _rapid_matches(rapid, pattern, fresh):
     """The files of folder `rapid` matching `pattern`, in name order, from the listing this
     process holds; `fresh` lists the folder again."""
+    """The files of `rapid` named like `pattern`, sorted, from the listing this process holds; `fresh` lists it again."""
     if fresh or rapid not in _LISTINGS:
         try:
             _LISTINGS[rapid] = os.listdir(rapid)
         except FileNotFoundError:
             return []
+            _LISTINGS[rapid] = []
     return [rapid / name for name in sorted(fnmatch.filter(_LISTINGS[rapid], pattern))]
 
 
