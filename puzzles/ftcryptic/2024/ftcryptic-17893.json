@@ -307,23 +307,30 @@
     ],
     "wordplay": {
      "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "split off from the word it is printed in, this says one thing goes within another"
+      }
+     ],
      "parts": [
       {
-       "words": "insert",
-       "gives": "SERT",
-       "note": "the word is split as 'in' plus 'sert', and the 'sert' part supplies the outer letters"
+       "words": "sert",
+       "at": 7
       },
       {
        "words": "vehicle",
+       "at": 12,
        "gives": "VAN",
-       "note": "a van is a vehicle"
+       "note": "a van is a vehicle for carrying goods"
       }
      ]
     },
     "explanation": {
-     "surface": "An instruction to help slot a vehicle into place.",
-     "walkthrough": "Read 'insert' as two words, 'in' and 'sert', and put the vehicle inside the second. It is a loose device: the word both signals the insertion and supplies the outer letters.",
-     "definitionFit": "A servant is a domestic employee, someone kept to help around a household, so the noun 'help' fits."
+     "surface": "Someone is asked to lend a hand putting a car or lorry into a space.",
+     "walkthrough": "'insert' has to be split: 'in' puts the vehicle inside the other four letters, SERT.",
+     "definitionFit": "Household staff were once called 'the help', so the word is a noun for a domestic worker."
     },
     "features": {
      "answerInScene": false,
@@ -771,37 +778,50 @@
      "op": "charade",
      "parts": [
       {
-       "words": "bobtail",
-       "gives": "B",
-       "note": "read as bob's tail, the last letter of bob"
+       "op": "last",
+       "indicators": [
+        {
+         "text": "tail",
+         "at": 8,
+         "note": "a tail is the back end of an animal, so only the closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bob",
+         "at": 5
+        }
+       ]
       },
       {
        "op": "reversal",
        "indicators": [
         {
          "text": "flipping",
-         "note": "flipping something over turns it the other way, so the word for always runs backwards"
+         "at": 20,
+         "note": "flipping something turns it over, so what it points at is read backwards"
         }
        ],
        "parts": [
         {
          "words": "always",
+         "at": 13,
          "gives": "EVER",
-         "note": "ever means always"
+         "note": "ever is an older word for always, as in 'ever yours'"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A remark about a short-tailed animal that keeps flipping over.",
-     "walkthrough": "'bobtail' reads as one word, a docked tail, but splits into bob plus its tail letter.",
-     "definitionFit": "A breve is a musical note worth two semibreves in old notation, so it is a note."
+     "surface": "A remark that an animal with a docked tail never stops turning over.",
+     "walkthrough": "'bobtail' has to be split: 'tail' asks for the last letter of BOB. 'flipping' turns EVER into REVE.",
+     "definitionFit": "In British musical terms this is a long note, lasting two semibreves."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "bobtail"
+     "misdirectedWord": "Note"
     }
    }
   },

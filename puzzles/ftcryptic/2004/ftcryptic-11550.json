@@ -824,31 +824,41 @@
      "parts": [
       {
        "words": "a",
-       "at": 14,
-       "gives": "A"
+       "at": 14
       },
       {
-       "words": "gangleader",
-       "at": 16,
-       "gives": "G",
-       "note": "the leader of the word gang is its first letter"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 20,
+         "note": "a leader is the one at the front, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gang",
+         "at": 16
+        }
+       ]
       },
       {
        "words": "on trial",
        "at": 27,
        "gives": "INCOURT",
-       "note": "a defendant on trial is in court"
+       "note": "someone on trial is appearing before a judge"
       }
      ]
     },
     "explanation": {
-     "surface": "A fight leads to a gang boss standing trial.",
-     "walkthrough": "'gangleader' gives G, the leading letter of 'gang'. 'to get' is a link.",
-     "definitionFit": "Agincourt was the 1415 battle in which Henry V of England defeated the French."
+     "surface": "Prosecutors struggle to bring a criminal boss to justice.",
+     "walkthrough": "'gangleader' has to be split in two, giving the leader of 'gang', G.",
+     "definitionFit": "Henry V's victory over the French in 1415 is an example of a battle."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "Battle"
     }
    }
   },

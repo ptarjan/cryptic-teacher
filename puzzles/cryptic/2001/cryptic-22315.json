@@ -46,7 +46,8 @@
     "definitions": [
      {
       "text": "15 of 9",
-      "at": 0
+      "at": 0,
+      "note": "15 is a person in a story, and 9 is the novelist"
      }
     ],
     "wordplay": {
@@ -54,52 +55,57 @@
      "parts": [
       {
        "words": "a",
-       "note": "taken as written, the first part of the fodder"
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mad",
+         "at": 17,
+         "note": "mad means crazy or disordered, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gamble",
+         "at": 21,
+         "note": "taken as written"
+        }
+       ]
       },
       {
        "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 40,
+         "note": "holding means having in one's grip, so one part contains another"
+        }
+       ],
        "parts": [
         {
-         "op": "charade",
-         "parts": [
-          {
-           "op": "anagram",
-           "indicators": [
-            {
-             "text": "mad",
-             "note": "something mad is crazed and disordered, so the two words beside it are scrambled"
-            }
-           ],
-           "parts": [
-            {
-             "words": "gamble",
-             "note": "taken as written, the rest of the fodder"
-            }
-           ]
-          },
-          {
-           "words": "withholding",
-           "gives": "WITH",
-           "note": "read as two words, with + holding: the short word with holds the next letter inside it"
-          }
-         ]
+         "words": "with",
+         "at": 36
         },
         {
          "words": "caught",
+         "at": 29,
          "gives": "C",
-         "note": "C is the cricket scorecard abbreviation for caught"
+         "note": "C is the cricket abbreviation for caught"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A character in a novel risks everything on a wild bet and is caught concealing something.",
-     "walkthrough": "15 is CHARACTER and 9 is DICKENS, so the definition is a Dickens character. Withholding has to be split as with + holding: WIT(C)H.",
-     "definitionFit": "Abel Magwitch is the escaped convict who becomes Pip's secret benefactor in Great Expectations, a novel by Dickens."
+     "surface": "Someone takes a reckless risk and is found keeping something back.",
+     "walkthrough": "'mad' rearranges a gamble to make ABELMAG. 'withholding' splits into with and 'holding', which puts C inside WITH.",
+     "definitionFit": "The convict who secretly funds Pip in Great Expectations was created by the Victorian novelist."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "withholding"
     }

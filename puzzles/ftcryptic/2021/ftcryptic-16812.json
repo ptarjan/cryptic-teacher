@@ -1908,16 +1908,26 @@
      "op": "charade",
      "parts": [
       {
-       "words": "endgame",
-       "at": 11,
-       "gives": "E",
-       "note": "the end of game, its final letter, is E"
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 11,
+         "note": "the end of something is its finish, so only the closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "game",
+         "at": 14
+        }
+       ]
       },
       {
        "words": "black",
        "at": 24,
        "gives": "B",
-       "note": "B is the abbreviation for black, as in pencil grades"
+       "note": "B is the chess abbreviation for black"
       },
       {
        "words": "bishop",
@@ -1928,8 +1938,9 @@
      ]
     },
     "explanation": {
-     "surface": "A chess player declines in the endgame when black's bishop is taken.",
-     "definitionFit": "To recede or decline, like the tide going out."
+     "surface": "A chess player's position worsens late on when a bishop is captured.",
+     "walkthrough": "'endgame' has to be split: the 'end' of 'game' is a single letter. 'taken' only says that the pieces are used.",
+     "definitionFit": "Both verbs mean to fade or weaken, as a tide or someone's strength does."
     },
     "features": {
      "answerInScene": false,

@@ -1433,7 +1433,7 @@
       {
        "text": "about",
        "at": 13,
-       "note": "about means around, so part goes round the other pieces"
+       "note": "about means surrounding, so one piece goes round the outside of another"
       }
      ],
      "parts": [
@@ -1441,34 +1441,44 @@
        "words": "section",
        "at": 5,
        "gives": "PART",
-       "note": "a part is a section"
+       "note": "a section is a part of something"
       },
       {
        "op": "charade",
        "parts": [
         {
-         "words": "redstart",
-         "at": 19,
-         "gives": "R",
-         "note": "read as red's start, the first letter of red"
+         "op": "first",
+         "indicators": [
+          {
+           "text": "start",
+           "at": 22,
+           "note": "the start of a word is the letter it begins with"
+          }
+         ],
+         "parts": [
+          {
+           "words": "red",
+           "at": 19
+          }
+         ]
         },
         {
          "words": "duck",
          "at": 32,
          "gives": "O",
-         "note": "a duck in cricket is a score of nought, O"
+         "note": "a duck is a batsman's score of nought in cricket, written O"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Part of a birding guide describes a redstart and a duck.",
-     "walkthrough": "A redstart is a bird, but here it is the start of 'red'.",
-     "definitionFit": "To repeat words mechanically is to copy them, a verb synonym."
+     "surface": "Someone is told to duplicate a passage on two kinds of bird.",
+     "walkthrough": "'Redstart' is a small bird, but it splits into 'red' and 'start'. 'About' then wraps the section round what follows it.",
+     "definitionFit": "As a verb, it means to repeat someone's words mechanically, as the mimicking bird does."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "redstart"
     }

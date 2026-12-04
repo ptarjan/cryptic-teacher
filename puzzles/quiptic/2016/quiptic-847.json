@@ -115,13 +115,16 @@
        "indicators": [
         {
          "text": "Briefly",
-         "note": "something said briefly is cut short, so the word loses its final letter"
+         "at": 0,
+         "note": "briefly means cut short, so the last letter is dropped"
         }
        ],
        "parts": [
         {
          "words": "try",
-         "note": "taken as written, then shortened"
+         "at": 8,
+         "gives": "TRY",
+         "note": "taken as written before shortening"
         },
         {
          "gives": "Y"
@@ -130,38 +133,40 @@
       },
       {
        "words": "tool",
+       "at": 12,
        "gives": "AWL",
-       "note": "an awl is a pointed tool for piercing holes"
+       "note": "an awl is a pointed tool for making holes"
       },
       {
        "op": "first",
        "indicators": [
         {
          "text": "starting",
-         "note": "the start of a word is its opening letter, so only that is kept"
+         "at": 17,
+         "note": "the starting point is the beginning, so only the first letter is kept"
         }
        ],
        "parts": [
         {
          "words": "engine",
-         "note": "the first letter of engine"
+         "at": 26
         }
        ]
       },
       {
-       "words": "riverboat",
-       "gives": "R",
-       "note": "the river half of this word gives R, the standard abbreviation for river; the boat half is the definition"
+       "words": "river",
+       "at": 36,
+       "gives": "R"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone tests a tool to get the engine going on a boat on the river.",
-     "walkthrough": "'Riverboat' reads as one word, but it splits: 'river' gives R and 'boat' is the definition.",
-     "definitionFit": "A trawler is a fishing vessel that drags a net, so it is a kind of boat."
+     "surface": "An instruction to test a tool by kicking the engine into life aboard a river craft.",
+     "walkthrough": "'riverboat' splits into 'river' (R) and the definition 'boat'.",
+     "definitionFit": "A fishing vessel that drags a net is a type of boat."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "riverboat"
     }
