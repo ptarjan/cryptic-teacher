@@ -1214,35 +1214,69 @@ def footer_cut(text):
     return text[:m.start()].rstrip() if m else text
 
 
-def tail_cut(laid, lays, lengths):
-    """`laid` ({light: (text, enum, group)}) with each clue whose count fits its light cut where another reading
-    ({light: (text, enum, group)} of each, al.lay) ends it at that same count: the words after are dropped, only when
-    the clue's first words are that reading's alike (TAIL_SIMILAR). A clue with no count, a count that does not fill
-    its light, or that no reading ends before the laid text's own end is left as it is; a "()" a clue holds goes."""
+def printed_after(text, ref, enum, cut):
+    """Whether the reading `text` (raw, one reading of the lists) prints, after the words `ref` and their count `enum`,
+    the words `cut` (alike, TAIL_SHOWN): the print has them past the count, where a reading that merely lost words
+    before its count has not."""
+    import difflib
+    flat = re.sub(r"\s+", " ", text)
+    last = " ".join(ref[-2:])
+    at = flat.find(last)
+    if at < 0:
+        return False
+    rest = flat[at + len(last):]
+    m = re.match(r"\W{0,3}\(\s*" + r"\W{0,3}".join(re.findall(r"\d+", enum or "")) + r"\s*\)", rest)
+    if not m:
+        return False
+    norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
+    want = norm(cut)
+    got = norm(rest[m.end():])[:len(want) + 6]
+    return bool(want) and difflib.SequenceMatcher(None, got, want).ratio() >= TAIL_SHOWN
+
+
+#: How alike the words a reading prints after a clue's count must be to the words cut (printed_after).
+TAIL_SHOWN = 0.6
+
+
+def tail_cut(laid, readings, lengths, cuts=None):
+    """`laid` ({light: (text, enum, group)}) with each clue cut where another reading (`readings`: [({light: (text,
+    enum, group)} of al.lay, the reading's raw text)]) ends it at its count, that count filling the light, when the
+    clue's first words are that reading's alike (TAIL_SIMILAR) and the reading itself prints the words cut after its
+    count (printed_after): a reading that lost words before its count shortens nothing. The page's footer note
+    (footer_cut) is cut too, and a "()" goes. A clue with no count, or a count that does not fill its light, is left
+    as it is. `cuts`, a dict, is given {light: the words cut} (a "()" is not a cut)."""
     import difflib
     import file_trove_puzzles as ftp
     out = dict(laid)
     for lid, (text, enum, group) in laid.items():
         if not text or not enum or lid not in lengths or ftp.count(enum) != lengths[lid]:
             continue
+        whole = text
         text = footer_cut(text)
         mine = re.sub(r"\s*\(\s*\)", "", text).split()
         best = None
-        for lay in lays:
+        for lay, raw in readings:
             got = (lay.get(lid) or ("", None, None))
             ref = got[0].split() if got[1] and ftp.count(got[1]) == lengths[lid] else []
             if ref and len(mine) > len(ref) and difflib.SequenceMatcher(
-                    None, " ".join(mine[:len(ref)]).lower(), " ".join(ref).lower()).ratio() >= TAIL_SIMILAR:
+                    None, " ".join(mine[:len(ref)]).lower(), " ".join(ref).lower()).ratio() >= TAIL_SIMILAR \
+                    and printed_after(raw, ref, got[1], " ".join(mine[len(ref):])):
                 best = ref if best is None or len(ref) < len(best) else best
         new = " ".join(mine[:len(best)]) if best else " ".join(mine)
         if new != laid[lid][0]:
             out[lid] = (new, enum, group)
+        gone = " ".join(mine[len(best):]) if best else ""
+        if footer_cut(whole) != whole:
+            gone = " ".join(filter(None, [gone, whole[len(footer_cut(whole)):].strip()]))
+        if gone and cuts is not None:
+            cuts[lid] = gone
     return out
 
 
 @contextlib.contextmanager
-def tail_cutting():
-    """al.vote with tail_cut applied to what it lays, for the length of one TLS page's read."""
+def tail_cutting(cuts=None):
+    """al.vote with tail_cut applied to what it lays, for the length of one TLS page's read; `cuts` is given the
+    {light: words cut} (tail_cut)."""
     import archive_org_listener as al
     real = al.vote
 
@@ -1255,8 +1289,8 @@ def tail_cutting():
             for t in texts.values():
                 parsed, _ = al.parse(t, per_list=figures) if t.strip() else (None, None)
                 if parsed:
-                    lays.append(al.lay(parsed))
-            laid = tail_cut(laid, lays, lengths)
+                    lays.append((al.lay(parsed), t))
+            laid = tail_cut(laid, lays, lengths, cuts)
         return verdict, laid
     al.vote = vote
     try:
@@ -1450,9 +1484,14 @@ def lending(read, *args):
 
 
 def read_page(path, store=STORE, asker=None, known=None):
-    """read_page_raw with each clue ended at its own count (tail_cutting)."""
-    with tail_cutting():
-        return read_page_raw(path, store, asker, known)
+    """read_page_raw with each clue ended at its own count (tail_cutting), the lights cut and their words in the
+    verdict's "tailCut"."""
+    cuts = {}
+    with tail_cutting(cuts):
+        verdict, puzzle = read_page_raw(path, store, asker, known)
+    if cuts and puzzle is not None:
+        verdict["tailCut"] = dict(sorted(cuts.items()))
+    return verdict, puzzle
 
 
 def read_page_raw(path, store=STORE, asker=None, known=None):
@@ -1662,7 +1701,7 @@ def held_corrected(target, puzzle, verdict, scan_queue, write_puzzle_file):
     """A reread of a puzzle already held: the held file takes the reread's text of each clue that shows a glued tail
     or a "()" (jr.held_mended), verdict "corrected" the lights; else verdict skip "already held"."""
     old = json.loads(Path(target).read_text())
-    fixed = jr.held_mended(old, puzzle)
+    fixed = jr.held_mended(old, puzzle, verdict.get("tailCut"))
     if fixed and scan_queue.file_puzzle(write_puzzle_file, TOOL, target, old, verdict):
         verdict["corrected"] = fixed
     else:

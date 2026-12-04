@@ -1690,14 +1690,24 @@ def read_unit(rel, saved=SAVED, store=STORE):
     return "read"
 
 
-def held_mended(old, puzzle):
+def cut_alike(extra, words):
+    """Whether the held clue's extra words `extra` (a list) are the words cut `words` (a string), spelling alike."""
+    import difflib
+    norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
+    return bool(norm(words)) and difflib.SequenceMatcher(None, norm(" ".join(extra)), norm(words)).ratio() >= 0.6
+
+
+def held_mended(old, puzzle, cut=None):
     """{light: new clue text} after setting, in place, each clue of the held puzzle `old` to the reread `puzzle`'s
     where the two lie on one grid (the same lights, each the same length) and the held clue shows a fault the
     reread lacks: it holds the reread's clue as its first words with more after them (a footer or boxed note
     glued on: the print's clue ends at its count), or the same words with a "()" a lost count left. The reread's
     clue must pass fa.ocr_clues.suspect and fault. As the main filer does for a clue whose words held another
     text (fa.corrected_clues, run-on), a clue replaced because words were cut loses its annotation, written
-    against the longer words; one mended only of "()" keeps it."""
+    against the longer words; one mended only of "()" keeps it. A longer held clue is cut only where this read has
+    evidence the print ends there: `cut` ({light: the words cut}, the TLS read's tailCut: a printed count that fills
+    the light, or the page's footer) and the held clue's extra words are those words (alike, 0.6); without it
+    only the "()" mend applies (Jumbo)."""
     def shape(p):
         return {(e.get("number"), e.get("direction")): e.get("length") for e in p.get("entries") or ()}
     if not shape(old) or shape(old) != shape(puzzle):
@@ -1709,10 +1719,11 @@ def held_mended(old, puzzle):
         was, new = (e.get("clue") or {}).get("text") or "", (now.get(key) or {}).get("text") or ""
         if not was or not new or was == new:
             continue
-        a, b = was.split(), new.split()
+        b = new.split()
         bare = re.sub(r"\s*\(\s*\)", "", was).split()
         empty = "()" in was and bare == b
-        if not (empty or (len(a) > len(b) and a[:len(b)] == b) or (len(bare) > len(b) and bare[:len(b)] == b)):
+        longer = len(bare) > len(b) and bare[:len(b)] == b
+        if not empty and not (longer and cut and cut.get(f"{key[0]}-{key[1]}") and cut_alike(bare[len(b):], cut[f"{key[0]}-{key[1]}"])):
             continue
         clue = now[key]
         if fa.ocr_clues.suspect(new, printed=clue.get("asPrinted") or ()) or fa.ocr_clues.fault(

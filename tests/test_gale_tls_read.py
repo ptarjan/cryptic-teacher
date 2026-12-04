@@ -113,15 +113,23 @@ _L = {"22-down": 5, "25-down": 4, "9-down": 7}
 _laid = {"22-down": ("Transatlantic greeting from J. G. Ballard () ssing: \u201cSo sweet love\u201d (Bridges)", "5", None),
          "25-down": ("Governess in grey, respectable attire the-tls co uk/crossword. Entries submitted", "4", None),
          "9-down": ("Mark causing indentation ()", "7", None)}
-_cut = t.tail_cut(_laid, [{"22-down": ("Transatlantic greeting from J. G. Ballard", "5", None)}], _L)
-assert _cut["22-down"][0] == "Transatlantic greeting from J. G. Ballard"
+_BA = "Transatlantic greeting from J. G. Ballard"
+_raw = _BA + " (5)\nssing: \u201cSo sweet love \u2014 that\u201d (Bridges) (6)."
+_cuts = {}
+_cut = t.tail_cut(_laid, [({"22-down": (_BA, "5", None)}, _raw)], _L, _cuts)
+assert _cut["22-down"][0] == _BA
 assert _cut["25-down"][0] == "Governess in grey, respectable attire"
 assert _cut["9-down"][0] == "Mark causing indentation"
-# a count that does not fill the light, or a reading ending later than the text, leaves a clue as it was
-assert t.tail_cut(_laid, [{"22-down": ("Transatlantic greeting from J. G. Ballard", "6", None)}], {**_L, "22-down": 6}
-                  )["22-down"] == _laid["22-down"]
-assert t.tail_cut({"1-down": ("a clue of words", "4", None)}, [{"1-down": ("a clue of words and more", "4", None)}],
-                  {"1-down": 4})["1-down"][0] == "a clue of words"
+assert set(_cuts) == {"22-down", "25-down"} and _cuts["25-down"].startswith("the-tls")  # a "()" is no cut
+# a count that does not fill the light leaves a clue as it was
+assert t.tail_cut(_laid, [({"22-down": (_BA, "6", None)}, _raw)], {**_L, "22-down": 6})["22-down"] == _laid["22-down"]
+# a reading that lost words before its count does not shorten a good clue: it prints nothing of them after the count
+_good = {"1-down": ("a clue of many words here", "4", None)}
+assert t.tail_cut(_good, [({"1-down": ("a clue of many", "4", None)}, "1 a clue of many (4)\n2 next clue (5)")],
+                  {"1-down": 4}) == _good
+# ... but the same reading that prints them after the count is a footer or note the clue does not own
+assert t.tail_cut(_good, [({"1-down": ("a clue of many", "4", None)}, "1 a clue of many (4)\nwords here (5)")],
+                  {"1-down": 4})["1-down"][0] == "a clue of many"
 assert t.footer_cut("Clime where Dean Burgon found rose-red city The Crossword is now available on the Internet, at") \
     == "Clime where Dean Burgon found rose-red city"
 assert t.footer_cut("www is the start") == "www is the start"
@@ -133,11 +141,18 @@ def _pz(*clues):
 
 import gale_jumbo_read as jr
 _held = _pz("Governess in grey and good attire The Crossword is now available", "Sound off the rail ()", "Plain old clue")
-_got = jr.held_mended(_held, _pz("Governess in grey and good attire", "Sound off the rail", "Plain old clue here"))
+_new = _pz("Governess in grey and good attire", "Sound off the rail", "Plain old clue here")
+_got = jr.held_mended(_held, _new, {"1-down": "The Crossword is now available on the Internet"})
 assert set(_got) == {"1-down", "2-down"}
 assert _held["entries"][0]["clue"]["text"] == "Governess in grey and good attire" and "annotation" not in _held["entries"][0]
 assert _held["entries"][1]["clue"]["text"] == "Sound off the rail" and "annotation" in _held["entries"][1]
 assert _held["entries"][2]["clue"]["text"] == "Plain old clue"  # a longer reread is no mend
+# a reread that merely lost a clue's last words mends nothing: no cut of the light, or other words cut
+_lost = _pz("Governess in grey and good attire here and there")
+_short = _pz("Governess in grey and good attire")
+assert jr.held_mended(_lost, _short) == {} and jr.held_mended(_lost, _short, {}) == {}
+assert jr.held_mended(_lost, _short, {"1-down": "Entries submitted from the website"}) == {}
+assert jr.held_mended(_lost, _short, {"1-down": "here and there"}) == {"1-down": "Governess in grey and good attire"}
 _h2 = _pz("A clue with a tail here ()")
 assert jr.held_mended(_h2, {"entries": [{**_pz("A clue")["entries"][0], "length": 6}]}) == {}
 # TAIL_FIX: a page whose filed clues hold a glued tail or a "()" (tools/data/tls_tail_glue.json) is read once more
