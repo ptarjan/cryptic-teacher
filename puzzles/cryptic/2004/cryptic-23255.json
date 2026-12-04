@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -37,7 +40,88 @@
      }
     ]
    },
-   "solution": "VENACAVA"
+   "solution": "VENACAVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "captured by",
+       "at": 30,
+       "note": "something captured is held inside its captor, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "pair of",
+         "at": 42,
+         "note": "a pair is two of the same thing, so the letters are written out twice"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "shortly",
+           "at": 58,
+           "note": "shortly is read as 'in a short form', so a final letter is cut off"
+          }
+         ],
+         "parts": [
+          {
+           "words": "vessels",
+           "at": 50,
+           "gives": "VAS",
+           "note": "a vas is an anatomical duct or vessel, so vessels can be VAS"
+          },
+          {
+           "gives": "S"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "capsized",
+         "at": 20,
+         "note": "a capsized boat has turned over, and in a down answer that sends letters upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stick",
+         "at": 14,
+         "gives": "CANE",
+         "note": "a cane is a walking stick"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat carrying a stick overturns and is soon seized by two other boats.",
+     "walkthrough": "'shortly' trims VAS to VA, 'pair of' doubles it to VAVA, and 'capsized' turns CANE into ENAC, which is 'captured by' VAVA. The vessel is in the body, not at sea.",
+     "definitionFit": "It is either of the two large veins that carry blood back to the heart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Vessel"
+    }
+   }
   },
   {
    "number": 2,
@@ -51,7 +135,28 @@
     "text": "Vessel binned?",
     "enumeration": "4"
    },
-   "solution": "JUNK"
+   "solution": "JUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0,
+      "meaning": "a flat-bottomed Chinese sailing ship"
+     },
+     {
+      "text": "binned?",
+      "at": 7,
+      "meaning": "thrown away as rubbish; the question mark allows the word to stand for the stuff in the bin"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is a Chinese sailing ship, the other is rubbish, the sort of thing that has been thrown away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -65,7 +170,35 @@
     "text": "Underling showing a lot of leg?",
     "enumeration": "6"
    },
-   "solution": "MINION"
+   "solution": "MINION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MINI ON",
+     "parts": [
+      {
+       "words": "showing a lot of leg",
+       "at": 10,
+       "note": "someone dressed in a very short skirt reveals most of their legs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior employee turns up in a revealing outfit.",
+     "definitionFit": "Both words name a lowly servant or follower who does a boss's bidding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -79,7 +212,69 @@
     "text": "Cashes in first of cheques from Mercedes convertible",
     "enumeration": "7"
    },
-   "solution": "REDEEMS"
+   "solution": "REDEEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cashes in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "convertible",
+       "at": 41,
+       "note": "something convertible can be changed into another form, so letters can be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "from",
+         "at": 27,
+         "note": "taking one thing from another leaves the second without it, so a letter is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mercedes",
+         "at": 32
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first of",
+           "at": 10,
+           "note": "the first of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "cheques",
+           "at": 19
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone banks the first payment earned by selling an open-topped German car.",
+     "walkthrough": "'first of' picks the C, 'from' takes it out of MERCEDES to leave MEREDES, and 'convertible' rearranges that. A convertible is a car with a folding roof.",
+     "definitionFit": "To exchange a voucher or bond for its value in money is to do this with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "convertible"
+    }
+   }
   },
   {
    "number": 5,
@@ -99,7 +294,31 @@
      }
     ]
    },
-   "solution": "ALLRIGHT"
+   "solution": "ALLRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing left",
+      "at": 0,
+      "meaning": "if not one thing is on the left-hand side, every one of them is on the other side"
+     },
+     {
+      "text": "safe",
+      "at": 16,
+      "meaning": "unharmed and out of danger"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'left' looks like 'remaining', but it is the direction.",
+     "definitionFit": "With no item on the left, they must be on the opposite side; someone unharmed after an accident is also described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 6,
@@ -113,7 +332,69 @@
     "text": "Lark circling sailor caught, a bleak prospect",
     "enumeration": "10"
    },
-   "solution": "ANTARCTICA"
+   "solution": "ANTARCTICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bleak prospect",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "circling",
+         "at": 5,
+         "note": "circling something means going all round it, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lark",
+         "at": 0,
+         "gives": "ANTIC",
+         "note": "a lark is a prank or piece of fooling about, an antic"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "sailor",
+           "at": 14,
+           "gives": "TAR",
+           "note": "tar is an old nickname for a sailor"
+          },
+          {
+           "words": "caught",
+           "at": 21,
+           "gives": "C",
+           "note": "C is the cricket scorebook abbreviation for caught"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird wheels above a captured seaman whose future looks grim.",
+     "walkthrough": "The lark is a prank, not a bird. 'circling' puts ANTIC round TARC, and 'prospect' is a view rather than a future.",
+     "definitionFit": "A prospect is a view, and the frozen continent round the South Pole offers a barren one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Lark"
+    }
+   }
   },
   {
    "number": 7,
@@ -127,7 +408,40 @@
     "text": "Vessel through which dart erythrocytes",
     "enumeration": "6"
    },
-   "solution": "ARTERY"
+   "solution": "ARTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "through which",
+       "at": 7,
+       "note": "what runs through other words is found in consecutive letters inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dart erythrocytes",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Red blood cells rush along a tube in the body.",
+     "walkthrough": "Erythrocytes are red blood cells, so the whole clue also describes the answer. 'through which' signals the run of letters crossing the two words.",
+     "definitionFit": "It is a tube in the body carrying blood away from the heart."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -141,7 +455,60 @@
     "text": "Stand in river surrounding place, island",
     "enumeration": "8"
    },
-   "solution": "DEPUTISE"
+   "solution": "DEPUTISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stand in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounding",
+       "at": 15,
+       "note": "surrounding something means being on both sides of it, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 9,
+       "gives": "DEE",
+       "note": "the Dee is a river, with one in Scotland and another in Wales"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "place",
+         "at": 27,
+         "gives": "PUT",
+         "note": "to place something is to put it somewhere"
+        },
+        {
+         "words": "island",
+         "at": 34,
+         "gives": "IS",
+         "note": "IS is a map abbreviation for island"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to wade into the water that flows round an island.",
+     "walkthrough": "'Stand in river' reads as wading, but the phrase breaks after 'in'. 'surrounding' wraps DEE round PUTIS.",
+     "definitionFit": "Both mean to act as a substitute for someone who is absent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stand"
+    }
+   }
   },
   {
    "number": 9,
@@ -155,7 +522,29 @@
     "text": "Vessel binned?",
     "enumeration": "5"
    },
-   "solution": "LINER"
+   "solution": "LINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0,
+      "meaning": "a large passenger ship"
+     },
+     {
+      "text": "binned?",
+      "at": 7,
+      "meaning": "a plastic bag put inside a bin to keep it clean is, literally, in a bin"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One is a large passenger ship, the other the plastic bag fitted inside a dustbin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -169,7 +558,40 @@
     "text": "Vessel, black vessel",
     "enumeration": "4"
    },
-   "solution": "BARK"
+   "solution": "BARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "black",
+       "at": 8,
+       "gives": "B",
+       "note": "B is the abbreviation for black, as marked on pencils"
+      },
+      {
+       "words": "vessel",
+       "at": 14,
+       "gives": "ARK",
+       "note": "Noah's boat in the Bible was an ark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out a ship and adds that it is a dark one.",
+     "definitionFit": "It is a sailing ship, typically with three masts; the spelling 'barque' is also used."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -183,7 +605,28 @@
     "text": "Vessel a joke with new acquaintance?",
     "enumeration": "10"
    },
-   "solution": "ICEBREAKER"
+   "solution": "ICEBREAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0,
+      "meaning": "a ship built to force a way through frozen seas"
+     },
+     {
+      "text": "a joke with new acquaintance?",
+      "at": 7,
+      "meaning": "a light remark that eases the awkwardness between people who have just met"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One is a ship that cuts through frozen water, the other a remark that relaxes strangers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -197,7 +640,35 @@
     "text": "Vessel to load?",
     "enumeration": "6"
    },
-   "solution": "CARTON"
+   "solution": "CARTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CART ON",
+     "parts": [
+      {
+       "words": "to load",
+       "at": 7,
+       "note": "to load a lorry or ship is to haul goods aboard it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a ship is due to take on cargo.",
+     "definitionFit": "It is a container, such as the cardboard one that holds milk or juice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Vessel"
+    }
+   }
   },
   {
    "number": 13,
@@ -217,7 +688,40 @@
      }
     ]
    },
-   "solution": "TAILORMADE"
+   "solution": "TAILORMADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perfectly fitting",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Compose",
+       "at": 0,
+       "note": "to compose is to put parts together in an arrangement, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marital ode",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to write a wedding poem that suits the occasion exactly.",
+     "definitionFit": "A suit cut to one person's measurements sits on them exactly, and so does anything ideally suited."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Compose"
+    }
+   }
   },
   {
    "number": 14,
@@ -237,7 +741,31 @@
      }
     ]
    },
-   "solution": "MAGICEYE"
+   "solution": "MAGICEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cathode ray tube",
+      "at": 0,
+      "meaning": "a small glowing valve in old radio sets that showed how well a station was tuned"
+     },
+     {
+      "text": "great looker",
+      "at": 18,
+      "meaning": "an organ that looks, and one that is wonderful"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A 'great looker' sounds like a beauty, but here it is something that does the looking.",
+     "definitionFit": "One is the glowing tuning indicator in old radios, the other a wonderful organ of sight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "looker"
+    }
+   }
   },
   {
    "number": 15,
@@ -251,7 +779,64 @@
     "text": "Pudding, a firm one with butter passed round",
     "enumeration": "7"
    },
-   "solution": "TAPIOCA"
+   "solution": "TAPIOCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pudding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "passed round",
+       "at": 32,
+       "note": "something passed round is turned about, so letters are read from the other end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 9
+        },
+        {
+         "words": "firm",
+         "at": 11,
+         "gives": "CO",
+         "note": "CO is the abbreviation for company, a firm"
+        },
+        {
+         "words": "one",
+         "at": 16,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "butter",
+         "at": 25,
+         "gives": "PAT",
+         "note": "a pat is a small shaped lump of butter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solid dessert is handed about the table with butter to go on it.",
+     "walkthrough": "'passed round' applies to all four pieces together: ACOIPAT read backwards. The 'firm' is a business, not a texture.",
+     "definitionFit": "Starchy cassava pearls cooked in milk make a traditional British school dessert."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
+   }
   },
   {
    "number": 16,
@@ -265,7 +850,49 @@
     "text": "Think of legal position in credit",
     "enumeration": "8"
    },
-   "solution": "CONSIDER"
+   "solution": "CONSIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Think of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "one thing in another sits inside it, so one part goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "credit",
+       "at": 27,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "legal position",
+       "at": 9,
+       "gives": "ONSIDE",
+       "note": "in football, a player standing where the rules allow is onside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to remember how the law stands on lending.",
+     "walkthrough": "The law here is football's: 'in' places ONSIDE between C and R.",
+     "definitionFit": "Both mean to turn something over in the mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "legal"
+    }
+   }
   },
   {
    "number": 17,
@@ -279,7 +906,46 @@
     "text": "Desirous of a model whose subjects pickled",
     "enumeration": "7"
    },
-   "solution": "ATHIRST"
+   "solution": "ATHIRST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Desirous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "model",
+       "at": 14,
+       "gives": "T",
+       "note": "the Model T was Ford's famous early car"
+      },
+      {
+       "words": "whose subjects pickled",
+       "at": 20,
+       "gives": "HIRST",
+       "note": "Damien Hirst is the British artist who preserved a shark and other animals in formaldehyde"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lusts after a fashion model who mixes with drunks.",
+     "walkthrough": "'pickled' suggests drunk, but these subjects are an artist's dead animals, preserved in fluid.",
+     "definitionFit": "It is a literary word for longing eagerly, as if needing a drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pickled"
+    }
+   }
   },
   {
    "number": 18,
@@ -293,7 +959,59 @@
     "text": "Burns most mixture in pan",
     "enumeration": "8"
    },
-   "solution": "SCOTSMAN"
+   "solution": "SCOTSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "one thing in another sits inside it, so one part goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pan",
+       "at": 22,
+       "gives": "SCAN",
+       "note": "to pan a camera is to sweep it across a scene, or scan it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 11,
+         "note": "a mixture is things stirred together, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "most",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careless cook ruins nearly all the food on the stove.",
+     "walkthrough": "Burns is the poet, his capital letter disguised by opening the clue, so the cooking disaster is a decoy. 'mixture' jumbles and 'in' inserts.",
+     "definitionFit": "The poet Robert Burns, author of Auld Lang Syne, is an example: he came from Ayrshire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Burns"
+    }
+   }
   },
   {
    "number": 19,
@@ -307,7 +1025,49 @@
     "text": "Vessel to fix in future",
     "enumeration": "7"
    },
-   "solution": "FRIGATE"
+   "solution": "FRIGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one thing in another sits inside it, so one part goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "future",
+       "at": 17,
+       "gives": "FATE",
+       "note": "your fate is what the future holds for you"
+      },
+      {
+       "words": "to fix",
+       "at": 7,
+       "gives": "RIG",
+       "note": "to fix an election or a match dishonestly is to rig it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship needs repairs at some later date.",
+     "walkthrough": "The fixing is dishonest, as with an election, rather than a repair.",
+     "definitionFit": "It is a type of warship, often used to escort other ships."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fix"
+    }
+   }
   },
   {
    "number": 20,
@@ -321,7 +1081,30 @@
     "text": "Vessel in the drink or holding it?",
     "enumeration": "8"
    },
-   "solution": "SCHOONER"
+   "solution": "SCHOONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel in the drink",
+      "at": 0,
+      "meaning": "the drink is slang for the sea, so this is a sailing ship"
+     },
+     {
+      "text": "holding it?",
+      "at": 23,
+      "meaning": "'it' is the drink, now a real one, so this is a tall glass for sherry or beer"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One is a sailing ship on the sea, the other a glass that contains sherry or beer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drink"
+    }
+   }
   },
   {
    "number": 21,
@@ -335,7 +1118,42 @@
     "text": "Vessel cold, say",
     "enumeration": "6"
    },
-   "solution": "CUTTER"
+   "solution": "CUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cold",
+       "at": 7,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as marked on taps"
+      },
+      {
+       "words": "say",
+       "at": 13,
+       "gives": "UTTER",
+       "note": "to utter something is to say it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks that it is chilly aboard the ship.",
+     "walkthrough": "'say' looks like 'for example', but it is a plain verb of speaking.",
+     "definitionFit": "It is a light, fast boat, such as those used by coastguards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 22,
@@ -349,7 +1167,35 @@
     "text": "Vessel to continue sinking?",
     "enumeration": "6"
    },
-   "solution": "FLAGON"
+   "solution": "FLAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FLAG ON",
+     "parts": [
+      {
+       "words": "to continue sinking",
+       "at": 7,
+       "note": "to flag is to droop or lose strength, and here the drooping does not stop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stricken ship is expected to go on going down.",
+     "definitionFit": "It is a large bottle or jug for wine, cider or ale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sinking"
+    }
+   }
   },
   {
    "number": 22,
@@ -363,7 +1209,49 @@
     "text": "Vessel's family tree, contrarily",
     "enumeration": "6"
    },
-   "solution": "FIRKIN"
+   "solution": "FIRKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "contrarily",
+       "at": 22,
+       "note": "contrarily means the opposite way about, so the pieces swap places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tree",
+       "at": 16,
+       "gives": "FIR",
+       "note": "a fir is an evergreen conifer"
+      },
+      {
+       "words": "family",
+       "at": 9,
+       "gives": "KIN",
+       "note": "your kin are your relatives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship has, perversely, a list of ancestors.",
+     "walkthrough": "'family tree' looks like one phrase but is two separate words, and 'contrarily' swaps their order.",
+     "definitionFit": "It is a small barrel, holding nine gallons of beer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tree"
+    }
+   }
   },
   {
    "number": 23,
@@ -383,7 +1271,59 @@
      }
     ]
    },
-   "solution": "STEMGINGER"
+   "solution": "STEMGINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's hot",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hides",
+       "at": 10,
+       "note": "to hide something is to keep it inside, so one part conceals another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jellyfish",
+       "at": 0,
+       "gives": "STINGER",
+       "note": "a jellyfish hurts swimmers with its tentacles, so it is a stinger"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fantastic",
+         "at": 16,
+         "note": "fantastic can mean strange or wildly fanciful, so letters take an odd new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gem",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sea creature conceals a marvellous stolen jewel.",
+     "walkthrough": "'hot' suggests stolen, but it means spicy. 'fantastic' turns GEM into EMG, and STINGER 'hides' it.",
+     "definitionFit": "It is a spicy root, often sold preserved in syrup and used in baking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 24,
@@ -397,7 +1337,42 @@
     "text": "Vessel's key question",
     "enumeration": "4"
    },
-   "solution": "CASK"
+   "solution": "CASK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "key",
+       "at": 9,
+       "gives": "C",
+       "note": "C is a musical key"
+      },
+      {
+       "words": "question",
+       "at": 13,
+       "gives": "ASK",
+       "note": "to question someone is to ask them things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is one crucial thing to find out about a ship.",
+     "walkthrough": "'key' looks like 'crucial', but it is a musical one.",
+     "definitionFit": "It is a barrel, used for wine, beer or whisky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 24,
@@ -411,7 +1386,28 @@
     "text": "Country blamed for scandalous election result?",
     "enumeration": "4"
    },
-   "solution": "CHAD"
+   "solution": "CHAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0,
+      "meaning": "a landlocked state in central Africa, south of Libya"
+     },
+     {
+      "text": "blamed for scandalous election result?",
+      "at": 8,
+      "meaning": "the scraps of paper left hanging on punched ballots in Florida clouded the 2000 US presidential vote"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One is an African state, the other the waste paper from punched ballots in Florida's disputed 2000 vote."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -425,7 +1421,50 @@
     "text": "Freaky nude given drug to add character",
     "enumeration": "5"
    },
-   "solution": "ENDUE"
+   "solution": "ENDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to add character",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Freaky",
+         "at": 0,
+         "note": "something freaky is weird or abnormal, so letters appear in a strange order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nude",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "drug",
+       "at": 18,
+       "gives": "E",
+       "note": "E is a slang abbreviation for the drug ecstasy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weird naked person is handed a pill to make them more interesting.",
+     "definitionFit": "To provide someone with a quality, such as courage or wisdom, is to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -439,7 +1478,40 @@
     "text": "Vessel providing dapper knitwear",
     "enumeration": "8"
    },
-   "solution": "TRIMARAN"
+   "solution": "TRIMARAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dapper",
+       "at": 17,
+       "gives": "TRIM",
+       "note": "dapper means neat in appearance, or trim"
+      },
+      {
+       "words": "knitwear",
+       "at": 24,
+       "gives": "ARAN",
+       "note": "an Aran is a thick patterned sweater named after islands off the west of Ireland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship supplies its crew with smart woolly jumpers.",
+     "definitionFit": "It is a sailing boat with three hulls side by side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
