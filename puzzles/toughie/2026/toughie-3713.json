@@ -1665,7 +1665,9 @@
      "indicators": [
       {
        "text": "Poor",
-       "note": "something in poor shape is damaged and disordered, so these letters are jumbled"
+       "at": 0,
+       "pick": 1,
+       "note": "poor means in a bad state, so the letters it governs are rearranged"
       }
      ],
      "parts": [
@@ -1674,7 +1676,8 @@
        "indicators": [
         {
          "text": "dropping",
-         "note": "to drop something is to let it go, so a letter is removed"
+         "at": 19,
+         "note": "dropping means letting go of something, so a letter is removed"
         }
        ],
        "parts": [
@@ -1683,46 +1686,43 @@
          "parts": [
           {
            "words": "poor",
-           "note": "taken as written"
+           "at": 6
           },
           {
            "words": "Macbeth",
-           "note": "taken as written"
-          },
-          {
-           "op": "last",
-           "indicators": [
-            {
-             "text": "last",
-             "note": "the last of a word is its final letter, which is the only one kept"
-            }
-           ],
-           "parts": [
-            {
-             "words": "Banquo's",
-             "gives": "BANQUO",
-             "note": "the final letter, which is taken out"
-            }
-           ]
+           "at": 11
           }
          ]
         },
         {
-         "gives": "OO"
+         "op": "last",
+         "indicators": [
+          {
+           "text": "last",
+           "at": 37,
+           "note": "last asks for the final letter only"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Banquo's",
+           "at": 28,
+           "gives": "BANQUO",
+           "note": "Banquo is the murdered general in Shakespeare's play, taken as written without the 's"
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Pity poor Macbeth, who lets Banquo's final goblet fall.",
-     "walkthrough": "The first 'Poor' is the signal and the second the fodder; with one O removed from the combined letters, the rest are rearranged.",
-     "definitionFit": "A chamber pot is a bowl kept in a bedroom for use as a toilet at night, a humble kind of receptacle."
+     "surface": "The unfortunate Scottish king lets his murdered friend's final cup fall.",
+     "definitionFit": "It is a bowl kept under the bed for use as a toilet at night."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false,
-     "joke": "absurd",
+     "aptDefinition": true,
      "misdirectedWord": "vessel"
     }
    }
