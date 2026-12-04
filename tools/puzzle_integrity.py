@@ -5,7 +5,7 @@ Run it:
 
     python3 tools/puzzle_integrity.py            # every defect, with a per-check tally
     python3 tools/puzzle_integrity.py --quiet     # only the defects; silent when clean
-    python3 tools/puzzle_integrity.py --own FILE...     # those files' own checks only: no cache, no cross-corpus finding
+    python3 tools/puzzle_integrity.py --cached FILE... # those files, weighed against the cache's puzzles only: nothing is fetched or read for the rest
     python3 tools/puzzle_integrity.py --quotes FILE...  # QUOTE alone, on those files
     python3 tools/puzzle_integrity.py --refused FILE... # those of the files the pre-push would refuse, a line each
 
@@ -2332,14 +2332,17 @@ def check_table_ids(held, flags):
             flags.append(("FILED", pid, f"{name} forgives findings of {pid}, which is not filed"))
 
 
-def audit(files, paths, today, only=None):
+def audit(files, paths, today, only=None, cache_only=False):
     """One flat list of (flag, puzzle id, what) plus the duplicate groups, over
     the puzzle files `paths` (published(files)) in `files` ({name: blob sha}, from listing()) and whatever
     else sits under puzzles/.
 
     With `only` (a set of published files), just those files are judged: their
     own checks, and the DUPLICATE, NEARDUP and DATE findings that name one of
-    them, weighed against every other file through the cache."""
+    them, weighed against every other file through the cache.
+
+    With `cache_only`, a file the cache lacks is not read: it is left out of the
+    comparison (and counted on stderr), so a run costs the judged files and no more."""
     global _TODAY
     _TODAY = today
     judged = paths if only is None else [n for n in paths if n in only]
@@ -2360,7 +2363,7 @@ def audit(files, paths, today, only=None):
         _store(conn, list(have.items()))
     # The misses go in batches, each read and stored before the next, so a run that
     # is cut off leaves what it read.
-    todo = list(rest.items())
+    todo = [] if cache_only else list(rest.items())
     for start in range(0, len(todo), BATCH):
         batch = todo[start:start + BATCH]
         rows_ = parallel.pmap(_summary, [root / n for _, n in batch])
@@ -2369,6 +2372,11 @@ def audit(files, paths, today, only=None):
             print(f"puzzle_integrity: read {min(start + BATCH, len(todo))}/{len(todo)} uncached puzzles",
                   file=sys.stderr, flush=True)
     cached = _cached(conn, files)
+    if cache_only:
+        known = [p for p in paths if files[p] in cached]
+        print(f"puzzle_integrity: {len(paths) - len(known)} of {len(paths)} puzzles not in the cache, "
+              "left out of the DUPLICATE, NEARDUP and DATE comparison", file=sys.stderr)
+        paths = known
     by_content = defaultdict(list)
     held = []
     for path in paths:
@@ -2400,19 +2408,6 @@ def audit(files, paths, today, only=None):
         copies = [ids for ids in copies if mine & set(ids)]
     conn.close()
     return flags + cross, copies
-
-
-def own_findings(paths, today):
-    """The flags of the puzzle files `paths` (repo-relative) from their own checks
-    alone: no listing, no row cache, and none of the DUPLICATE, NEARDUP and DATE
-    findings, which weigh a file against the rest of the corpus."""
-    global _TODAY
-    _TODAY = today
-    root = puzzle_paths.PUZZLE_DIR.parent
-    flags = []
-    for own, _row in parallel.pmap(_one_file, [root / n for n in paths]):
-        flags.extend(own)
-    return flags
 
 
 def refused(targets, today):
@@ -2452,16 +2447,6 @@ def main(argv):
         return 1 if flags else 0
     quiet = "--quiet" in argv
     targets = [a for a in argv if not a.startswith("--")]
-    if "--own" in argv:
-        if not targets:
-            print("puzzle_integrity: --own needs files", file=sys.stderr)
-            return 2
-        root = puzzle_paths.PUZZLE_DIR.parent
-        flags = own_findings([puzzle_paths.resolve_puzzle(a).resolve().relative_to(root).as_posix()
-                              for a in targets], newest_today())
-        for flag, pid, what in flags:
-            print(f"{flag:<9} {pid:<22} {what}")
-        return 1 if flags else 0
     started = time.time()
     today = newest_today()
     # What this tool judges is the files, read straight off disk: the index
@@ -2469,7 +2454,7 @@ def main(argv):
     files = listing()
     paths = published(files)
     only = {puzzle_paths.resolve_puzzle(a).resolve().relative_to(puzzle_paths.PUZZLE_DIR.parent).as_posix() for a in targets} if targets else None
-    flags, copies = audit(files, paths, today, only)
+    flags, copies = audit(files, paths, today, only, cache_only="--cached" in argv)
     rows = only or paths
 
     for ids in copies:

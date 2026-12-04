@@ -899,17 +899,27 @@ def block_out12b():
     print("RESUMED", conn.execute("SELECT COUNT(*) FROM rows").fetchone()[0])
 
 def block_out12c():
-    import glob
+    import glob, shutil
     from datetime import date
+    from pathlib import Path
     import puzzle_integrity as pi
+    import puzzle_paths
 
-    def no_cache(*a, **k):
-        raise AssertionError("the listing or the cache was read")
-    pi._open_cache = no_cache
-    pi.listing = no_cache
-    names = sorted(glob.glob("puzzles/genius/*/genius-*.json"))[:3]
-    flags = pi.own_findings(names, date(2026, 9, 25))
-    print("OWN", sorted({f for f, _, _ in flags} & {"DUPLICATE", "NEARDUP", "DATE"}))
+    scratch = Path(os.environ["SCRATCH"])
+    root = puzzle_paths.PUZZLE_DIR.parent
+    src = sorted(glob.glob("puzzles/genius/*/genius-*.json"))[:6]
+    puzzle_paths.PUZZLE_DIR = scratch / "puzzles"
+    pi.CACHE = scratch / "integrity-rows.sqlite"
+    for f in src:
+        dest = scratch / f
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(root / f, dest)
+    files = pi.listing()
+    paths = pi.published(files)
+    pi._summary = lambda path: (_ for _ in ()).throw(AssertionError("an uncached file was read"))
+    pi.audit(files, paths, date(2026, 9, 25), only={paths[0]}, cache_only=True)
+    conn = pi._open_cache()
+    print("CACHED_ONLY", conn.execute("SELECT COUNT(*) FROM rows").fetchone()[0])
 
 def block_out13():
     import copy, json, glob
@@ -1152,10 +1162,11 @@ try:
     check(out12b, "STORED 3 [2, 2]", "the judged row and the first batch are stored when the second batch dies")
     check(out12b, "RESUMED 6", "the next run reads only what is left")
 
-    # --own judges the files alone: no listing, no cache, no cross-corpus finding.
-    out12c, _ = run_block(block_out12c, merge=False)
-    died(out12c, "the own-checks fixture")
-    check(out12c, "OWN []", "own_findings reads no listing or cache and reports no DUPLICATE, NEARDUP or DATE")
+    # cache_only reads the judged files and nothing else: the rest of the corpus is
+    # weighed from the cache or left out, never read (the burn check's bound).
+    out12c, _ = run_block(block_out12c, merge=False, SCRATCH=str(scratch) + "/cacheonly")
+    died(out12c, "the cache-only fixture")
+    check(out12c, "CACHED_ONLY 1", "only the judged file's row is stored; no other file is read")
 
     # No setter never holds a write (Paul's rule: never hold a puzzle for its
     # form). Genius 43 was filed unsolved with no byline; the backfill's solve

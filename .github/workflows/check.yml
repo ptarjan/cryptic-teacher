@@ -137,10 +137,19 @@ jobs:
         run: |
           [ -s "$RUNNER_TEMP/changed.txt" ] || { echo "no puzzle changed"; exit 0; }
           xargs python3 tools/puzzle_schema.py < "$RUNNER_TEMP/changed.txt"
-      - name: Puzzle integrity (each file's own findings)
+      # tests.yml saves this cache on every master run. The check reads no other file
+      # than the changed ones: a puzzle the cache lacks is left out of the DUPLICATE,
+      # NEARDUP and DATE comparison, which the whole-corpus run still makes.
+      - name: Restore the integrity row cache
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
+          key: integrity-rows-${{ github.sha }}
+          restore-keys: integrity-rows-
+      - name: Puzzle integrity
         run: |
           [ -s "$RUNNER_TEMP/changed.txt" ] || { echo "no puzzle changed"; exit 0; }
-          xargs python3 tools/puzzle_integrity.py --own < "$RUNNER_TEMP/changed.txt"
+          xargs python3 tools/puzzle_integrity.py --quiet --cached < "$RUNNER_TEMP/changed.txt"
       # Reads blobs at HEAD: has the network.
       - name: Source answer table
         shell: bash
