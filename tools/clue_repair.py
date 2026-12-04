@@ -454,6 +454,41 @@ def bled_count(text, enum):
     return text[m.end():].strip()
 
 
+#: Words of another light's clue a clue must end in, after that light's number,
+#: to be called spliced onto it (shorter ones are a setter's quotation).
+SPLICE_WORDS = 4
+SPLICE_NUMBER = re.compile(r"(?<![\w'])(\d{1,3})(?![\w])\W*")
+
+
+def _clue_tokens(text):
+    return re.findall(r"[^\W_]+", (text or "").lower())
+
+
+def spliced(text, rivals):
+    """`text` without a neighbouring clue's words spliced onto its end: the
+    clue ends in another light's number and then that light's own clue words
+    (at least SPLICE_WORDS, all the way to the end, punctuation and case
+    aside), as when a source's cut ran one clue into the next
+    (cryptic-20889 1-across: "For part of speech, saying…: 5…\\"first
+    rehearsal, please Cast to fall back…", which is 5-across's clue after its
+    number). `rivals`: [(light number, clue text)] of the puzzle's other
+    lights. Cut only when the number, the words and the end all agree and one
+    clue (not two different ones) is named; a clue that quotes a neighbour
+    short of that, "See 5", a text equal to its rival's (a linked or
+    run-together clue) and a number leading the text are left as they are."""
+    mine = _clue_tokens(text)
+    for m in SPLICE_NUMBER.finditer(text or ""):
+        head, tail = text[:m.start()], _clue_tokens(text[m.end():])
+        if len(tail) < SPLICE_WORDS or not re.search(r"[^\W\d_]", head):
+            continue
+        named = {rt for rn, rt in rivals
+                 if rn == int(m.group(1)) and rt != text and _clue_tokens(rt) != mine
+                 and _clue_tokens(rt)[:len(tail)] == tail}
+        if len(named) == 1:
+            return head.rstrip(" \t:;,-–—")
+    return text
+
+
 def lead_speck(text, is_word, uses):
     """`text` without a lone letter in front of its first word that is no
     word: a drop capital printed beside the clue ("S Sound judgment") or a

@@ -1077,6 +1077,8 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     puzzle = order_groups(puzzle)
     # A count the paper printed wrong: the answer's breaks are the intended one's.
     puzzle = mend_printed_counts(puzzle)
+    # A clue with the next clue's number and words spliced onto its end loses them.
+    puzzle = mend_spliced_clues(puzzle)
     # A puzzle built fresh from a page names its `series` and `name`; the file
     # stores neither, only the prize/title/label facts display_name needs.
     if "series" in puzzle or "name" in puzzle:
@@ -2498,6 +2500,33 @@ def mend_printed_counts(puzzle):
                 clue["separators"] = seps
             m["clue"] = {k: clue[k] for k in CLUE_KEYS if k in clue}
     return puzzle
+
+
+def clue_rivals(entries, skip):
+    """[(number, clue text)] of the lights in `entries` other than `skip`."""
+    return [(e["number"], e["clue"]["text"]) for e in entries
+            if e is not skip and isinstance(e.get("number"), int)
+            and isinstance(e.get("clue"), dict) and e["clue"].get("text")]
+
+
+def mend_spliced_clues(puzzle):
+    """`puzzle` with a neighbouring clue's words cut from the end of any clue
+    that ends in another light's number and that light's clue (the source's
+    cut ran one into the next; clue_repair.spliced says which, and only the
+    unambiguous are cut). Run on every write, any channel; the same rule
+    puzzle_integrity.check_new_spliced refuses by."""
+    import clue_repair
+    entries = puzzle.get("entries") or []
+    cut = {}
+    for i, e in enumerate(entries):
+        text = (e.get("clue") or {}).get("text") if isinstance(e.get("clue"), dict) else None
+        if text and (new := clue_repair.spliced(text, clue_rivals(entries, e))) != text:
+            cut[i] = new
+    if not cut:
+        return puzzle
+    return {**puzzle, "entries": [
+        {**e, "clue": {**e["clue"], "text": cut[i]}} if i in cut else e
+        for i, e in enumerate(entries)]}
 
 
 def _light_field(entry, field):

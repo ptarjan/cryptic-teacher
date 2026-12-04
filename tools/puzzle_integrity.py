@@ -234,6 +234,7 @@ from fetch_puzzle import (
     PER_LIGHT_ENUMERATION,
     PRINTED_COUNT_WRONG,
     count_lights,
+    clue_rivals,
     clued,
     corrected_clue,
     duplicated_clues,
@@ -1556,6 +1557,25 @@ def check_new_interleaved(old, new, flags):
             flags.append(("SHAPE", new.get("id"), f"{lid}: clue {why}; file the clue blank for the re-read"))
 
 
+def check_new_spliced(old, new, flags):
+    """SHAPE: a clue a write brings (any channel) that ends in another
+    light's number and that light's clue words (clue_repair.spliced), a
+    source's cut run into the next clue (cryptic-20889 1-across). The write
+    path cuts it first (fetch_puzzle.mend_spliced_clues); this refuses a
+    write that reaches disk another way. Only a clue the held file did not
+    already have as it is, so no old file turns a check red."""
+    import clue_repair
+    entries = new.get("entries") or []
+    was = {entry_id(e): (e.get("clue") or {}).get("text") for e in (old or {}).get("entries") or []
+           if isinstance(e.get("clue"), dict)}
+    for e in entries:
+        text = (e.get("clue") if isinstance(e.get("clue"), dict) else {}).get("text")
+        if text and was.get(entry_id(e)) != text \
+                and (cut := clue_repair.spliced(text, clue_rivals(entries, e))) != text:
+            flags.append(("SHAPE", new.get("id"), (f"{entry_id(e)}: clue {text!r} ends in another light's "
+                          f"number and clue words; cut to {cut!r} (fetch_puzzle.mend_spliced_clues)")))
+
+
 def check_new_spaces(old, new, flags):
     """SHAPE: a clue an OCR channel's write brings that holds a run of
     spaces ("Toe  so"), a reader's join the print never has; build the
@@ -1778,6 +1798,7 @@ def refuse_bad_write(puzzle, old=None):
         check_key_grades_model(old, puzzle, flags)
     check_new_bleed(old, puzzle, flags)
     check_new_interleaved(old, puzzle, flags)
+    check_new_spliced(old, puzzle, flags)
     check_new_cross_duplicates(old, puzzle, flags)
     check_new_spaces(old, puzzle, flags)
     check_new_punctuation(old, puzzle, flags)
