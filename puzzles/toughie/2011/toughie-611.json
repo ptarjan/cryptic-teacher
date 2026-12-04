@@ -1401,36 +1401,47 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Make",
+      "text": "Make fake",
       "at": 0
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
      "indicators": [
       {
        "text": "covered",
        "at": 35,
-       "note": "the drug letter is covered by the paper, coming after it"
+       "note": "something covered has other things wrapped round it, so one part goes inside the rest"
       }
      ],
      "parts": [
       {
-       "op": "homophone",
-       "spelt": "SYN",
-       "indicators": [
-        {
-         "text": "sounding",
-         "at": 15,
-         "note": "evil-sounding means a word that sounds like a word for evil"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "words": "evil",
-         "at": 10,
-         "gives": "SIN",
-         "note": "sin is wickedness, evil"
+         "op": "homophone",
+         "spelt": "SYN",
+         "indicators": [
+          {
+           "text": "sounding",
+           "at": 15,
+           "note": "sounding tells you to go by what the ear hears, not by the usual spelling"
+          }
+         ],
+         "parts": [
+          {
+           "words": "evil",
+           "at": 10,
+           "gives": "SIN",
+           "note": "evil is sin, wrongdoing"
+          }
+         ]
+        },
+        {
+         "words": "drug",
+         "at": 24,
+         "gives": "E",
+         "note": "E is short for ecstasy"
         }
        ]
       },
@@ -1438,25 +1449,19 @@
        "words": "paper",
        "at": 29,
        "gives": "THESIS",
-       "note": "a thesis is an academic paper"
-      },
-      {
-       "words": "drug",
-       "at": 24,
-       "gives": "E",
-       "note": "E is slang for the drug ecstasy"
+       "note": "a thesis is a long academic paper"
       }
      ]
     },
     "explanation": {
-     "surface": "Faking a dodgy drug, wrapped in paper.",
-     "walkthrough": "'evil-sounding' gives SYN, said like SIN. 'covered' puts THESIS over E, the drug ecstasy.",
-     "definitionFit": "To synthesise is to produce something artificially, by chemical combination, as a manufactured product."
+     "surface": "Someone is told to counterfeit a sinister drug that a newspaper has reported on.",
+     "walkthrough": "'Sounding' turns SIN into SYN, and 'covered' puts the paper between SYN and the drug's E. The paper is a student's, not a newspaper, and it is the thing being covered.",
+     "definitionFit": "Both mean to produce an artificial version of something, as chemists do with man-made materials."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "paper"
+     "misdirectedWord": "covered"
     }
    }
   },
