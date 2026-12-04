@@ -219,29 +219,46 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
+     "op": "container",
      "indicators": [
       {
-       "text": "blended",
-       "at": 24,
-       "note": "drinks blended together are mixed, so these letters are mixed into a new order"
+       "text": "with",
+       "at": 38,
+       "note": "with means accompanied by, so something else is added to the mixture"
+      },
+      {
+       "text": "ingredient",
+       "at": 55,
+       "note": "an ingredient goes into a mixture, so this piece goes inside the rest"
       }
      ],
      "parts": [
       {
-       "op": "repeat",
+       "op": "anagram",
        "indicators": [
         {
-         "text": "twice",
-         "at": 32,
-         "note": "twice asks for the word gin to be used two times over in the mix"
+         "text": "blended",
+         "at": 24,
+         "note": "blended means mixed together, so the letters are mixed up"
         }
        ],
        "parts": [
         {
-         "words": "gin",
-         "at": 20,
-         "gives": "GIN"
+         "op": "repeat",
+         "indicators": [
+          {
+           "text": "twice",
+           "at": 32,
+           "note": "twice means that two lots of the same letters are used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "gin",
+           "at": 20,
+           "note": "taken as written, the spirit"
+          }
+         ]
         }
        ]
       },
@@ -249,19 +266,19 @@
        "words": "alternative",
        "at": 43,
        "gives": "OR",
-       "note": "or is the little word that introduces an alternative"
+       "note": "or is the word that introduces an alternative"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone shrugging off a cocktail of gin, gin and another ingredient.",
-     "walkthrough": "'twice' doubles GIN to give GINGIN; add OR and 'blended' rearranges all eight letters. 'Ingredient' just carries the cocktail picture.",
-     "definitionFit": "To disregard something is to pay it no attention at all."
+     "surface": "A drinker pays no attention to a spirit that has been mixed two times with something different.",
+     "walkthrough": "'twice' gives two lots of GIN, 'blended' makes them IGNING, and 'with' and 'ingredient' put OR inside.",
+     "definitionFit": "Paying no attention to somebody or something, on purpose."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "blended"
+     "misdirectedWord": "notice"
     }
    }
   },
