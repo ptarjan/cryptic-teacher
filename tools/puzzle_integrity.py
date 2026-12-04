@@ -314,6 +314,10 @@ PUBLISHED_WRONG = {
         "LUKIE (LUCKIE less a C, wordplay LUKE round I) fills the five cells "
         "the grid gives it under a preamble saying numbers are entry lengths; "
         "the clue's (6) counts the untreated LUCKIE",
+    ("azed-2578", "27-down: clue says (6) = 6, answer holds 5"):
+        "EGGLESS less its Gs (ELESS, reversed in \"missel evacuated\") fills the five "
+        "cells the grid gives it; the preamble says numbers count the full answer, "
+        "which has seven letters under a clue printed (6)",
 }
 
 # The LENGTH findings that are a light the Guardian never linked, not a mistake in
