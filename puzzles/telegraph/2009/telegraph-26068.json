@@ -1434,32 +1434,47 @@
      "op": "charade",
      "parts": [
       {
-       "words": "Listen to",
-       "at": 0,
-       "gives": "GIG",
-       "note": "a gig is a live music performance one goes to listen to"
+       "op": "homophone",
+       "spelt": "GIG",
+       "indicators": [
+        {
+         "text": "Listen to",
+         "at": 0,
+         "note": "listen to asks for a word as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dance",
+         "at": 10,
+         "gives": "JIG",
+         "note": "a jig is a lively folk dance"
+        }
+       ]
       },
       {
        "words": "round",
        "at": 16,
        "gives": "O",
-       "note": "O is round in shape"
+       "note": "the letter O is round in shape"
       },
       {
        "words": "see",
        "at": 26,
        "gives": "LO",
-       "note": "LO is an old word meaning look, see"
+       "note": "lo is an old word for see or look"
       }
      ]
     },
     "explanation": {
-     "surface": "Hear a dance tune, turn around and look at a companion on the floor.",
-     "definitionFit": "A gigolo is a man paid to be a woman's escort or dancing partner."
+     "surface": "Someone hears the music going round and spots the person they dance with.",
+     "walkthrough": "'Listen to' signals the sound-alike: the opening syllable is pronounced with a soft G.",
+     "definitionFit": "It can mean a man hired to accompany a woman on the dance floor."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "round"
     }
    }
   },
