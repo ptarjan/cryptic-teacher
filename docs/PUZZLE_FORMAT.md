@@ -364,7 +364,12 @@ tree.
   23-down RIGHT, clued as RIGHT NOTE, also starts 22-across's RIGHT AS RAIN);
   `fetch_puzzle.GROUP_ORDER` pins the order so a re-fetch keeps it. The other
   lights carry neither a group nor an annotation, so a light's leader is the
-  entry whose `group` names it. A light whose clue continues two answers
+  entry whose `group` names it. An answer that reads one light twice names it
+  twice in `group` (cryptic-22490's SEVEN BRIDES FOR SEVEN BROTHERS is
+  `["20-down", "4-down", "20-down", "4-across"]`, SEVEN entered once): the
+  group's letters must equal the answer's, so a light is repeated only where
+  the answer repeats its word, and its wordplay builds every letter (a plain
+  anagram of all 27), never a deletion that drops the second SEVEN. A light whose clue continues two answers
   ("See 19, 22") is in both leaders' groups.
 
   ```jsonc

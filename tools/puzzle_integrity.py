@@ -419,13 +419,6 @@ UNLINKED_IN_SOURCE = dict([
     (("cryptic-21625", "12-across: clue says (5,2,4) = 11, answer holds 5"),
      "the same 7-down OF TIME finishes 6-down's DANCE TO THE MUSIC OF TIME, "
      "and 7-down has no clue text to say it continues either answer"),
-    (("cryptic-22490",
-      "20-down + 4-down + 4-across: clue says (5,6,3,5,8) = 27, answer holds "
-      "5 alone or 22 linked"),
-     "SEVEN BRIDES FOR SEVEN BROTHERS needs SEVEN twice and the paper gave it "
-     "one five-cell light: 20-down holds the first, 4-down BRIDES FOR and "
-     "4-across BROTHERS the rest, and the second SEVEN has no light anywhere "
-     "in this grid"),
     (("cryptic-22327",
       "21-down + 20-down: clue says (6,6,6) = 18, answer holds 6 alone or 12 "
       "linked"),
