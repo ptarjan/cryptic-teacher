@@ -490,4 +490,56 @@ print('held_paths: one listing per process, dropped by a write: ok')""")
 if r.returncode:
     print("FAIL held_paths listing")
     sys.exit(1)
+# model_solved_ids is kept per file content (repo-relative path + blob sha, one
+# store for every worktree), not per absolute path: the daily unit runs in
+# several trees, and a run in another tree than the last read ~1 GB again.
+ct = tempfile.mkdtemp()
+try:
+    r = in_tools("""
+import os
+from pathlib import Path
+import cross_validate as cv, puzzle_integrity, puzzle_paths, row_cache
+ct = Path(os.environ['CT_TEST_DIR'])
+row_cache.STORE = ct / 'rows.sqlite'
+row_cache.KEEP_NEWEST = False
+want = {'cryptic-1': '{"origin": "model"}', 'cryptic-2': '{"origin": "paper"}', 'cryptic-3': '{"origin": "model"}'}
+def tree(name):
+    disk = {}
+    for pid, text in want.items():
+        f = ct / name / 'puzzles' / 'cryptic' / '2026' / (pid + '.json')
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(text)
+        disk[pid] = f
+    puzzle_paths.PUZZLE_DIR = ct / name / 'puzzles'
+    return disk
+# What git's index says: the same blobs in either tree.
+shas = {pid: '%040x' % i for i, pid in enumerate(want)}
+puzzle_integrity.listing = lambda: {'puzzles/cryptic/2026/%s.json' % p: s for p, s in shas.items()}
+# A file just written is hashed once more before its row is stored; the scratch files
+# stand for index blobs, so that hash is the index's.
+puzzle_integrity._blob_sha = lambda path: shas[path.stem]
+reads = []
+real = cv.model_solved
+def counting(path):
+    reads.append(path)
+    return real(path)
+cv.model_solved = counting
+first = cv.model_solved_ids(tree('one'))
+assert first == ['cryptic-1', 'cryptic-3'], first
+assert len(reads) == 3, reads
+del reads[:]
+assert cv.model_solved_ids(tree('one')) == first
+assert not reads, reads
+assert cv.model_solved_ids(tree('two')) == first
+assert not reads, 'a second tree read ' + str(reads)
+shas['cryptic-2'] = '%040x' % 99  # content changed: that file alone is read again
+assert cv.model_solved_ids(tree('two')) == first
+assert [p.stem for p in reads] == ['cryptic-2'], reads
+print('model_solved_ids: no file read again, in this tree or another: ok')
+""", CT_TEST_DIR=ct)
+    if r.returncode:
+        print("FAIL model_solved_ids per content")
+        sys.exit(1)
+finally:
+    shutil.rmtree(ct, ignore_errors=True)
 sys.exit(1 if fails else 0)
