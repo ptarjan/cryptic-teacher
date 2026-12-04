@@ -35,6 +35,18 @@ check("tried under older code: re-armed", Q.rearmed({"tried": True, "tries": 2, 
 check("three tries: capped", not Q.rearmed({"tried": True, "tries": 3, "tried_code": "old"}))
 Q._sha_cache.update(sha=None)
 
+# metaCoincidence is repaired in code (repairs.r_meta_coincidence): no row asks the model for it.
+check("model_reason drops a mechanical class", Q.model_reason("metaCoincidence: why") == "")
+check("model_reason keeps the others, hints holding '; ' whole",
+      Q.model_reason("unindicatedBare: give each op a word (a pair; or more); metaCoincidence: why")
+      == "unindicatedBare: give each op a word (a pair; or more)")
+check("model_reason leaves a plain reason", Q.model_reason("wordplayOnly outside era") == "wordplayOnly outside era")
+check("no queue row names metaCoincidence only",
+      not any(Q.model_reason(r.get("reason", "")) != r.get("reason", "") and not Q.model_reason(r.get("reason", ""))
+              for r in Q.load_all()))
+import requeue_drift as RD
+check("the drift planner never queues metaCoincidence", "wordplay.metaCoincidence" not in RD.rule_fields())
+
 tmp = Path(tempfile.mkdtemp())
 A.TOOLS = tmp
 Q.REAL = Q.PATH

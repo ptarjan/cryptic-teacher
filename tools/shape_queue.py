@@ -211,9 +211,10 @@ def pending():
             if r.get("tried") and not rearmed(r, sha):
                 continue
             pid, _, clue = r["id"].partition("#")
-            if exempt_reason(pid, r.get("reason", "")):
+            reason = model_reason(r.get("reason", ""))
+            if not reason or exempt_reason(pid, reason):
                 continue
-            out.setdefault(pid, {})[clue] = r.get("reason", "")
+            out.setdefault(pid, {})[clue] = reason
         _pending_cache.update(rows=rs, out=out, sha=sha)
     return _pending_cache["out"]
 
@@ -488,6 +489,18 @@ def gated():
 #:     central region are synonyms)  -> stay warning-only.
 WARN_ONLY = ("indFolded", "charadeOrder", "cutInLeaf", "nonWordOperand", "selectPhraseInLeaf",
              "deletionScope", "bareInCharade")
+
+#: Rules whose repair is mechanical (tools/repairs.py drops the clause, no model call): a row never asks
+#: the burn for one, and the planners that queue rows (tools/requeue_drift.py) skip them.
+MECHANICAL = ("metaCoincidence",)
+
+
+def model_reason(reason):
+    """`reason` without the MECHANICAL classes' parts ("a: why; metaCoincidence: why" -> "a: why"); ""
+    when nothing else is named. A hint may hold "; " itself: a part starts only at "<class>:"."""
+    parts = re.split(r"; (?=[A-Za-z][\w-]*:)", str(reason))
+    return "; ".join(p for p in parts if p.split(":")[0].strip() not in MECHANICAL)
+
 
 #: Two redo-gate rules whose backlog field (wordplay.<field>) is named differently.
 FIELD_OF_RULE = {"anaCharade": "anagramCharade", "anaSynonym": "anagramSynonym"}

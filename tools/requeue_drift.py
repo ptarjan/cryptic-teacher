@@ -70,7 +70,7 @@ def rule_fields():
     for field in V.BACKLOG_MARKERS:
         rule = RULE_OF_FIELD.get(field, field.removeprefix("wordplay."))
         if field.startswith("wordplay.") and rule in rules and rule != "unchecked_step" and rule not in Q.WARN_ONLY \
-                and field not in NEVER_RAISED:
+                and rule not in Q.MECHANICAL and field not in NEVER_RAISED:
             out[field] = rule
     return out
 
