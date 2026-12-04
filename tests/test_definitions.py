@@ -78,8 +78,8 @@ except ValueError as e:
 check("set_clue_text: a lost definition is refused, naming the clue", True, err.startswith("t-1 2-down:") and "not in the clue" in err)
 check("set_clue_text: nothing changed after a refusal", ("Big cat", 4), (h["clue"]["text"], h["annotation"]["definitions"][0]["at"]))
 
-def errors(defs):
-    puzzle = {"id": "t-1", "entries": [{"number": 1, "direction": "across",
+def errors(defs, pid="t-1"):
+    puzzle = {"id": pid, "entries": [{"number": 1, "direction": "across",
               "clue": {"text": "Changes colour", "enumeration": "9"}, "solution": "TURNSTONE",
               "annotation": {"type": ["charade"], "answer": "TURNSTONE", "explanation": {"walkthrough": "w"},
                              "definitions": defs, "assembly": {"pieces": ["TURNS", "TONE"]},
@@ -90,9 +90,11 @@ check("validator: `at` on its text", [], errors([{"text": "Changes", "at": 0}]))
 check("validator: `at` off its text", True,
       any("is not at 3" in e for e in errors([{"text": "Changes", "at": 3}])))
 
-check("validator: a bare asterisk is no definition", True,
-      any("only an asterisk" in e for e in errors([{"text": "*"}, {"text": "Changes", "at": 0}])))
-check("validator: a word is", [], [e for e in errors([{"text": "Changes", "at": 0}]) if "only an asterisk" in e])
+def asterisk_refused(text, pid):
+    return any("only an asterisk" in e for e in errors([{"text": text}, {"text": "Changes", "at": 0}], pid))
+check("validator: an Azed competition light's asterisk is no definition", True, asterisk_refused("*", "azed-2157"))
+check("validator: a themed puzzle's asterisk may be one", False, asterisk_refused("*", "cryptic-24641"))
+check("validator: a word is", False, asterisk_refused("colour", "azed-2157"))
 
 def thin_errors(answer, definition, fit):
     errs = []

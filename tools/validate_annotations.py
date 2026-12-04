@@ -709,7 +709,8 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         # definition's `at` must point at its text.
         for d in ann.get("definitions") or []:
             text = d.get("text") or ""
-            if text and not text.strip("*⁎∗★ "):
+            # Elsewhere an asterisk can stand for an undefined theme word, and is then the definition.
+            if text and not text.strip("*⁎∗★ ") and series_of(puzzle) == "azed":
                 errors.append(f"{tag}: definition {text!r} is only an asterisk; the asterisk of an "
                               f"Azed competition light is no definition: give the printed words as the "
                               f"one definition and a `cryptic` wordplay on them noting the competition")

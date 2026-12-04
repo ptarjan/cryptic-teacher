@@ -249,8 +249,8 @@ filed, and the expression cannot write one. The tree, in brief:
   block: it may say what a block may not.
 - **An Azed competition light** (the preamble asks entrants for a clue to "replace the
   definition asterisked"; the clue prints `*` and a bare definition) has the printed
-  words as its one definition, never the `*` (a definition that is only an asterisk is
-  refused), and a `cryptic` wordplay on those words whose note says they are the
+  words as its one definition, never the `*` (refused in Azed; in a themed puzzle elsewhere
+  the `*` may stand for the undefined theme), and a `cryptic` wordplay on those words whose note says they are the
   competition entry (azed-2213 16d).
 - **A setter's slip** (`tools/data/setter_error.json`: printed fodder that
   cannot give the answer) is one unchecked anagram over the fodder leaves as
