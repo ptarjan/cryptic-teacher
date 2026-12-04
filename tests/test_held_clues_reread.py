@@ -195,6 +195,13 @@ check("a lone word shared with a neighbour's last line goes with the file's stro
 alone = fa.glue_mended(clued(SPLICE_OLD[2:]), clued(SPLICE_NEW[2:]))
 check("a lone word alone in a file is not enough", not alone, alone)
 
+# times-2160 4d, times-2185 22d: a last word cut or garbled to a fragment is the reread's, in a file with nothing else glued.
+FRAG_OLD = ["Chinaman's rc", "Very appealing, no ous", "Material for a top"]
+FRAG_NEW = ["Chinaman's reward", "Very appealing, no doubt", "Material for a topcoat"]
+got = fa.glue_mended(clued(FRAG_OLD), clued(FRAG_NEW))
+check("a fragment last word is mended alone", {"1-across", "2-across"} <= got, got)
+check("a word cut at a line's end stays held in a lone clue", "3-across" not in got, got)
+
 # without_edge_marks: one short mark left of the numbers is the page's neighbouring print, not the line's first word.
 EDGE = [[(2047, y, 2200, y + 20, "13 Insect in a heap on")] for y in (100, 140, 180)] + \
        [[(2019, 200, 2034, 210, "ns"), (2071, 198, 2168, 218, "the roof (7).")]]

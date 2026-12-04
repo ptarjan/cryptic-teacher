@@ -38110,13 +38110,40 @@ def joined_replaced(old, now, by_run=None, strong=None):
     return set(out)
 
 
+def fragment_ends(old, now):
+    """{light} of the held file `old` whose clue is the reread's `now` ({light: clue}) but for its last word, which the held read
+    cut short or garbled to a fragment no word list knows ("Chinaman's rc" for "reward", "no ous" for "doubt": the hyphenated
+    line's first half, a letter misread): the reread's last word is longer and a word, the held one is no word (ocr_clues.is_word)
+    or one no clue of the corpus uses, and the reread clue passes reread_clean. Not a clue with an annotation nor one a
+    source_clue_wrong / setter_error row names. Any paper."""
+    from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
+    rows = set(SOURCE_CLUE_WRONG) | set(load_source_table("setter_error"))
+    entries = {entry_id(e): e for e in old.get("entries") or ()}
+    uni = ocr_clues.clue_lm()[0]
+    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")]
+    out = set()
+    for lid, e in entries.items():
+        was, c = (e.get("clue") or {}).get("text") or "", now.get(lid)
+        if c is None or c["text"] == was or e.get("annotation") or (old.get("id"), lid) in rows:
+            continue
+        a, b = toks(was), toks(c["text"])
+        if not (len(a) == len(b) > 1 and a[:-1] == b[:-1] and len(b[-1]) > len(a[-1]) and ocr_clues.is_word(b[-1])
+                and not (ocr_clues.is_word(a[-1]) and uni.get(a[-1], 0))):
+            continue
+        cells = sum((entries.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in entries) or e.get("length")
+        others = {k: x["text"] for k, x in now.items() if k != lid}
+        if reread_clean(c["text"], c.get("enumeration"), cells, others, c.get("asPrinted") or ()):
+            out.add(lid)
+    return out
+
+
 def glue_mended(old, puzzle):
     """[lights] of the held file `old` whose clue the reread `puzzle`'s replaces as the print's own, the neighbouring
     columns' lines out of it (glue_dropped), and those whose cut last word is whole again (end_completed): none in a file
     with fewer than COLUMN_GLUE_FILE glued clues."""
     held = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in old.get("entries") or ()}
     now = {entry_id(e): e["clue"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
-    tails = count_tail_lights(old, now)
+    tails = count_tail_lights(old, now) | fragment_ends(old, now)
     by_run, strong = set(), set()
     joined = joined_replaced(old, now, by_run, strong)
     # A reread's own evidence that it cut the columns (JOINED_HELD) is no part of what the held text shows: a held file
