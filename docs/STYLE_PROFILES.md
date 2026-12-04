@@ -519,6 +519,11 @@ clue is a warning, not an error (`validate_annotations.queued_outside_era`), so 
 refusal is an error. `mend_wordplay_only` only fires where the profile allows the flag. Item 2 (`indicator.label`)
 is a declared band, no pass/fail change; item 3 (`definition.required`) is kept strict everywhere, per Q2.
 
+**Listener 1930 (12-04).** Band `listener-1930` allows `wordplayOnly` for Listener puzzles dated 1930. The first
+year's grids hold word fragments and the clue names the word and the cut ("Half a Finn." UGR, "First syllable of a
+special kind of spear." LEIST), so no clue word defines the entry. Evidence is in the band's `evidence` field;
+1931-33 also print fragment clues but were not read, so the band stops at 1930.
+
 ### 4.4 Step 3: preamble-device series (Genius, Listener, Azed, Mephisto)
 
 `definedByPreamble` is no band's business since 12-04: in every source, a clue may use it only where the

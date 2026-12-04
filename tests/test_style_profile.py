@@ -240,6 +240,10 @@ check("nation 1947-1948 allows wordplayOnly; Nation 1946, 1949 and later, undate
       all(S.of({"id": "nation-5", "date": d}).allows_flag("wordplayOnly") for d in ("1947-11-15", "1948-12-31"))
       and not any(S.of({"id": "nation-5", "date": d}).allows_flag("wordplayOnly")
                   for d in ("1946-12-31", "1949-01-01", "1956-05-05", "2019-01-01", None)))
+check("listener 1930 allows wordplayOnly (word-fragment clues, listener-9); 1929, 1931 and later, undated do not",
+      S.of({"id": "listener-9", "date": "1930-05-28", "preamble": "(Note.)"}).allows_flag("wordplayOnly")
+      and not any(S.of({"id": "listener-9", "date": d}).allows_flag("wordplayOnly")
+                  for d in ("1929-12-31", "1931-01-01", "1935-01-01", "1990-01-01", None)))
 check("indicator.label is allowed for Times to the end of 1959 only (the narrow cut-off, docs 5 Q1)",
       times("1930-01-01").level("indicator.label") == "allow" and times("1959-12-31").level("indicator.label") == "allow"
       and times("1960-01-01").level("indicator.label") == "error" and times("1962-06-01").level("indicator.label") == "error")
