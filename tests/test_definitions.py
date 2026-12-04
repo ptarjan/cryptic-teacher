@@ -90,6 +90,10 @@ check("validator: `at` on its text", [], errors([{"text": "Changes", "at": 0}]))
 check("validator: `at` off its text", True,
       any("is not at 3" in e for e in errors([{"text": "Changes", "at": 3}])))
 
+check("validator: a bare asterisk is no definition", True,
+      any("only an asterisk" in e for e in errors([{"text": "*"}, {"text": "Changes", "at": 0}])))
+check("validator: a word is", [], [e for e in errors([{"text": "Changes", "at": 0}]) if "only an asterisk" in e])
+
 def thin_errors(answer, definition, fit):
     errs = []
     v.check_definition_fit("1A", {"answer": answer, "definitions": [{"text": definition}],
