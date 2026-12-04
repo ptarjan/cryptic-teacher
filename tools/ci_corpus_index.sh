@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# The build half of .github/actions/corpus-index: the glossary, the shim unpack, the
+# index. A script of its own so tests.yml's corpus tier can start it in the background
+# and run the scripts that do not read its output meanwhile.
+# Needs the restored caches (the action restores them first) and the toolchain.
+# STORE_STATS non-empty: print what the restored row store holds (reads all of it).
+set -euo pipefail
+export CT_ROW_TIMES=1
+export CT_VIEW_SPOOL=1
+: "${RUNNER_TEMP:=${TMPDIR:-/tmp}}"
+STORE_STATS=${STORE_STATS:-}
+
+ls -l .git/ct-rows.sqlite* .shim-cache.tar 2>/dev/null || true
+# What the restored row store holds, by the code that made each row, so the next cut of
+# its size can be chosen from the log (only where asked: it reads the whole store).
+if [ -n "$STORE_STATS" ]; then
+  python3 -I - > "$RUNNER_TEMP/row-store-stats.log" 2>&1 <<'PY' &
+import sqlite3
+# A row's key starts with 16 hex of the code that made it, then a colon.
+conn = sqlite3.connect("file:.git/ct-rows.sqlite?mode=ro", uri=True, timeout=60)
+by = conn.execute("SELECT substr(key, 1, instr(key, ':') - 1), count(*), sum(length(val)), sum(length(deps)),"
+                  " min(used), max(used) FROM rows GROUP BY 1 ORDER BY 3 DESC").fetchall()
+print(f"row store: {sum(r[1] for r in by)} rows, {len(by)} code keys, "
+      f"{sum(r[2] or 0 for r in by) / 1e6:.0f} MB of values")
+print("  code key             rows   MB values  MB deps  used (day numbers, min..max)")
+for code, n, vals, deps, lo, hi in by[:15]:
+    print(f"  {code or '(none)':<18} {n:>8} {(vals or 0) / 1e6:>10.1f} {(deps or 0) / 1e6:>8.1f}  {lo}..{hi}")
+rest = by[15:]
+if rest:
+    print(f"  ... {len(rest)} more code keys: {sum(r[1] for r in rest)} rows, {sum(r[2] or 0 for r in rest) / 1e6:.1f} MB")
+for used, n, vals in conn.execute("SELECT used, count(*), sum(length(val)) FROM rows GROUP BY 1 ORDER BY 1 DESC LIMIT 6"):
+    print(f"  used day {used}: {n} rows, {(vals or 0) / 1e6:.1f} MB")
+PY
+  stats=$!
+fi
+# The glossary before --reindex: it restamps index.html with hashes of the files it
+# names. It and the shim unpack touch different files (abbreviations.js, puzzles/*.js),
+# so they run side by side; the index needs both, and the shims for its row keys.
+t0=$SECONDS
+python3 tools/build_abbreviations.py &
+abbr=$!
+bash tools/cache_tar.sh unpack .shim-cache.tar
+wait "$abbr"
+echo "(shim unpack and abbreviations, side by side: $((SECONDS - t0))s)"
+python3 tools/fetch_puzzle.py --reindex
+python3 tools/prune_shims.py
+if [ -n "${stats:-}" ]; then wait "$stats" || true; cat "$RUNNER_TEMP/row-store-stats.log"; fi

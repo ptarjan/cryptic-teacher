@@ -71,21 +71,36 @@ def why_failed(out, most=15):
     return [x.strip()[:400] for x in hits[:most]] + more
 
 
-def tree_state():
-    return subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout
+def tree_state(early=False):
+    # While the index builds beside the scripts, index.html (the one tracked file the build
+    # restamps) changes under them; everything else the build writes is ignored by git.
+    cmd = ["git", "status", "--porcelain"] + (["--", ".", ":!index.html"] if early else [])
+    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--probe", metavar="OUT")
+    # tests.yml's corpus tier builds the index beside the scripts that do not read it
+    # (tests/needs_index.txt lists the ones that do). --early FILE is that first pass: a
+    # failing script is not a verdict, it is listed in FILE to run again once the index is
+    # built (a script that really fails fails the second time too).
+    # --rerun FILE is the second pass's side of it: a script from that list that passes now
+    # but failed early needs the index and is not in tests/needs_index.txt.
+    ap.add_argument("--early", metavar="FILE")
+    ap.add_argument("--rerun", metavar="FILE")
     args = ap.parse_args()
     items = [line.strip() for line in sys.stdin if line.strip()]
+    rerun = set(Path(args.rerun).read_text(encoding="utf-8").split("\n")) - {""} if args.rerun else set()
+    if args.early and not items:
+        Path(args.early).write_text("", encoding="utf-8")
+        return 0
     if not items:
         sys.exit("run_scripts: no scripts on stdin: a job that runs nothing would pass for nothing")
     corpus = ROOT / "puzzles"
     had_corpus = corpus.exists()
-    before = tree_state()
+    before = tree_state(bool(args.early))
     failed, passed, why = [], [], {}
     # A script that makes a puzzles/ directory in a checkout that has none lets
     # every script after it read an empty corpus and pass. Which one did it
@@ -104,10 +119,13 @@ def main():
     watcher.start()
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         for item, status, secs, out in pool.map(run, items):
-            print(f"::group::{item} ({secs:.0f}s, exit {status})")
+            note = ", failed before the index: run again after it" if args.early and status else ""
+            print(f"::group::{item} ({secs:.0f}s, exit {status}{note})")
             print(out.rstrip()[-20000:])
             print("::endgroup::", flush=True)
             (passed if status == 0 else failed).append(item)
+            if status == 0 and item in rerun:
+                print(f"::warning::{item} failed without the index and passes with it: list it in tests/needs_index.txt")
             if status:
                 why[item] = why_failed(out)
     stop.set()
@@ -121,7 +139,11 @@ def main():
         for item in failed:
             print(f"  needs: {item}")
         return 0
-    after = tree_state()
+    if args.early:
+        Path(args.early).write_text("".join(f"{i}\n" for i in failed if not i.startswith("(")), encoding="utf-8")
+        failed = [i for i in failed if i.startswith("(")]
+        print("failures above are run again after the index is built")
+    after = tree_state(bool(args.early))
     if after != before:
         print("the scripts left the working tree changed:")
         print(after)

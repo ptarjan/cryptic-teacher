@@ -29,7 +29,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { shards } = require("../tools/ci_shards.js");
+const { shards, lateSet } = require("../tools/ci_shards.js");
 const ROOT = path.join(__dirname, "..");
 const WORKFLOWS = path.join(ROOT, ".github/workflows");
 
@@ -144,11 +144,16 @@ assert(shardIds.join(",") === shardIds.map((_, i) => String(i)).join(","),
 if (shardIds.length >= 2) {
   // The corpus tier: every entry point that neither the fast tier nor the smoke job runs.
   const files = entryPoints.filter((f) => !fastSeen.has(f) && !left.includes(f));
-  const split = shards(files, shardIds.length);
-  split.forEach((s, i) => assert(s.length > 0,
+  // The workflow splits the scripts off tests/needs_index.txt (early) and on it (late) separately.
+  const late = lateSet();
+  late.forEach((f) => assert(files.includes(f),
+    `tests/needs_index.txt names ${f}, which is not a corpus-tier test entry point`));
+  const early = shards(files.filter((f) => !late.has(f)), shardIds.length);
+  const lateSplit = shards(files.filter((f) => late.has(f)), shardIds.length);
+  early.forEach((s, i) => assert(s.length > 0,
     `shard ${i} of ${shardIds.length} is handed no tests — drop a shard rather ` +
     "than paying for a job that passes by running nothing"));
-  const placed = split.flat();
+  const placed = [...early.flat(), ...lateSplit.flat()];
   const seen = new Set();
   placed.forEach((f) => {
     assert(!seen.has(f), `${f} is in two shards, so the suite pays for it twice`);

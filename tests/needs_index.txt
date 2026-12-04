@@ -1,0 +1,22 @@
+# Corpus-tier scripts that read what the index step builds (puzzles/index.json,
+# the puzzles/<id>.js shims, the glossary), so tests.yml runs them after it.
+# Every other corpus-tier script starts as soon as the checkout is ready, while the
+# index builds beside it (cold, that is ten minutes). One path per line.
+#
+# A script left off this list that needs the index fails the early pass, is run
+# again after the index, and when it passes then, the run says so in a warning
+# annotation ("list it in tests/needs_index.txt"): the cost of a miss is the
+# script's early seconds, not a red run. A script that fails both passes is red.
+tests/test_formula_math.js
+tests/test_page_budget.py
+tests/test_page_cache.py
+tests/test_paper_mode.js
+tests/test_progress.py
+tests/test_puzzle_tag_badges.js
+tests/test_puzzle_tags.py
+tests/test_row_cache.py
+tests/test_shim_annotated_stamp.py
+tests/test_shim_format.py
+tests/test_showcase.py
+tests/test_sitemaps.py
+tests/test_view_digest.py

@@ -59,7 +59,13 @@ function shards(files, count) {
   return bins.map((b) => b.files);
 }
 
-module.exports = { shards };
+// The scripts that read what the index step builds: run after it, the rest beside it.
+function lateSet() {
+  const text = require("fs").readFileSync(require("path").join(__dirname, "..", "tests", "needs_index.txt"), "utf8");
+  return new Set(text.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")));
+}
+
+module.exports = { shards, lateSet };
 
 if (require.main === module) {
   const [index, count] = process.argv.slice(2).map(Number);
@@ -67,11 +73,21 @@ if (require.main === module) {
     console.error(`usage: node ${process.argv[1]} <shard-index> <shard-count>`);
     process.exit(2);
   }
-  const files = require("fs").readFileSync(0, "utf8").split("\n").map((l) => l.trim()).filter(Boolean);
+  const fs = require("fs");
+  let files = fs.readFileSync(0, "utf8").split("\n").map((l) => l.trim()).filter(Boolean);
   if (!files.length) {
     // A job that silently runs nothing reports success. Say so instead.
     console.error("ci_shards: no test files on stdin: the globs matched nothing");
     process.exit(2);
   }
-  console.log(shards(files, count)[index].join("\n"));
+  // `early` or `late` as a third argument: only the scripts off, or on, tests/needs_index.txt,
+  // split by cost among themselves, so each part is balanced on its own.
+  const part = process.argv[4];
+  if (part) {
+    if (part !== "early" && part !== "late") { console.error("ci_shards: the part is early or late"); process.exit(2); }
+    const late = lateSet();
+    files = files.filter((f) => late.has(f) === (part === "late"));
+  }
+  const mine = files.length ? shards(files, count)[index] : [];
+  if (mine.length) console.log(mine.join("\n"));
 }

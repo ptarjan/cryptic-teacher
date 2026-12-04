@@ -265,7 +265,11 @@ jobs:
         with:
           node-version: "20"
           pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml
+      # Only the caches here: the build (cold, ten minutes) runs in the background of the
+      # next step, beside the scripts that do not read what it makes.
       - uses: ./.github/actions/corpus-index
+        with:
+          build: "0"
       - name: Run this shard of the test scripts
         env:
           SHARD: ${{ matrix.shard }}
@@ -281,8 +285,23 @@ jobs:
             if grep -qxF "$t" <<<"$fast"; then continue; fi
             all+=("$t")
           done
-          printf '%s\n' "${all[@]}" | node tools/ci_shards.js "$SHARD" "$SHARDS" > "$RUNNER_TEMP/mine"
-          python3 tools/run_scripts.py < "$RUNNER_TEMP/mine"
+          # Two parts, each split by cost on its own (tests/needs_index.txt names the late one):
+          # the early scripts run while the index builds; the late ones, and any early script
+          # that failed (it may have needed the index), run once it is built.
+          printf '%s\n' "${all[@]}" | node tools/ci_shards.js "$SHARD" "$SHARDS" early > "$RUNNER_TEMP/early"
+          printf '%s\n' "${all[@]}" | node tools/ci_shards.js "$SHARD" "$SHARDS" late > "$RUNNER_TEMP/late"
+          bash tools/ci_corpus_index.sh > "$RUNNER_TEMP/index.log" 2>&1 &
+          index=$!
+          rc=0
+          python3 tools/run_scripts.py --early "$RUNNER_TEMP/retry" < "$RUNNER_TEMP/early" || rc=$?
+          irc=0; wait "$index" || irc=$?
+          echo "::group::the index build (exit $irc)"; cat "$RUNNER_TEMP/index.log"; echo "::endgroup::"
+          if [ "$irc" != 0 ]; then echo "FAILED: the index build"; exit 1; fi
+          cat "$RUNNER_TEMP/late" "$RUNNER_TEMP/retry" > "$RUNNER_TEMP/second"
+          if [ -s "$RUNNER_TEMP/second" ]; then
+            python3 tools/run_scripts.py --rerun "$RUNNER_TEMP/retry" < "$RUNNER_TEMP/second" || rc=$?
+          fi
+          exit "$rc"
 
   # The single check that means the suite is green. It runs even when something it
   # needs failed, because a skipped job has no conclusion and branch protection would
