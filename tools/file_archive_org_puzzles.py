@@ -6712,6 +6712,18 @@ def order_placed(read, laid, fits, parse):
 
 # ------------------------------------------------------------ the puzzle
 
+def count_closed_text(text, enum, cells, count_from, others):
+    """`text` cut where its own count closes it (mend_run_on_clues.closed_range: the one count that fills the light, or a
+    count never read with capital words ending the text), the same text when nothing follows the count or the cut is
+    not clear. Any paper; the filed files are mended by the same rule."""
+    import mend_run_on_clues as mend
+    try:
+        got = mend.closed_range(text or "", str(enum) if enum else None, cells, count_from, others)
+    except mend.Refused:
+        return text
+    return mend.cutter(got[0])(text)[0] if got else text
+
+
 def build(number, day, grid, how, laid, edition, leaf, series=SERIES, name=None, url=None, printed=None):
     """The puzzle filed from `laid`; `printed` ({light: tokens}) is each
     clue's `asPrinted` (ocr_clues.printed_alike)."""
@@ -6746,10 +6758,15 @@ def build(number, day, grid, how, laid, edition, leaf, series=SERIES, name=None,
                 laid[tail] = (f"See {lid.split('-')[0]}", None, None)
     from fetch_puzzle import has_words, source_clue
     pid = series_meta.puzzle_id(series, number)
+    texts = {k: (v[0] or "", int(k.split("-")[0])) for k, v in laid.items()}
     for e in entries:
         lid = entry_id(e)
-        text, enum, _ = laid.get(lid, ("", None, None))
+        text, enum, grp = laid.get(lid, ("", None, None))
         text = source_clue(pid, lid, text)
+        # COUNT_CLOSED: the print ends a clue at its count, so what stands after the count that fills the light is
+        # other print (mend_run_on_clues.closed_range, the rule that mends the files already filed)
+        text = count_closed_text(text, enum, sum(by_id[i]["length"] for i in grp or [lid] if i in by_id),
+                                 "grid" if lid in from_grid else None, {k: v for k, v in texts.items() if k != lid})
         # A reading that kept only a count ("(8)") has lost the clue: file it
         # as the blank it is, not as words that are really an enumeration.
         if not has_words(text):
@@ -37973,7 +37990,8 @@ def run_on_replaced(puzzle_id, lid, was, now, cells, held_others, now_others, pr
         return False
     if sum(enumeration.counts((now or {}).get("enumeration"))) != cells:
         return False
-    if (puzzle_id, lid) not in run_on_listed() and not holds_other_clue(was, held_others):
+    if (puzzle_id, lid) not in run_on_listed() and not holds_other_clue(was, held_others) \
+            and count_closed_text(was, (now or {}).get("enumeration"), cells, None, {}) == was:
         return False
     if ocr_clues.suspect(text, printed=printed) or ocr_clues.bled(text, printed) or ocr_clues.stray(text) \
             or punctuation.faults(text) or holds_other_clue(text, {**held_others, **now_others}):
