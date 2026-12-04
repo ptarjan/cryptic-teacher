@@ -468,35 +468,66 @@
      }
     ],
     "wordplay": {
-     "op": "anagram",
+     "op": "container",
      "indicators": [
       {
-       "text": "juggling",
-       "at": 43,
-       "note": "juggling tosses things about, so these letters are thrown into a new order"
+       "text": "in",
+       "at": 30,
+       "note": "in puts something inside the rest, not at either end"
       }
      ],
      "parts": [
       {
-       "words": "two rings",
-       "at": 9,
-       "gives": "OO",
-       "note": "a ring is shaped like the letter O, so two rings give two Os"
+       "op": "container",
+       "indicators": [
+        {
+         "text": "separately",
+         "at": 19,
+         "note": "separately means the pieces go in at different places, not side by side"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "juggling",
+           "at": 43,
+           "note": "juggling keeps things moving through the air, so the letters change places"
+          }
+         ],
+         "parts": [
+          {
+           "words": "act using",
+           "at": 33,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "two rings",
+         "at": 9,
+         "gives": "O",
+         "note": "the letter O is shaped like a ring"
+        }
+       ]
       },
       {
-       "words": "act using",
-       "at": 33
+       "words": "two rings",
+       "at": 9,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring, and the clue asks for a pair"
       }
      ]
     },
     "explanation": {
-     "surface": "A circus act involving two rings being juggled proves infectious.",
-     "walkthrough": "'juggling' rearranges ACT USING; 'separately in' says each O sits apart inside it, which the full shuffle of all ten letters also gives.",
-     "definitionFit": "A contagious illness is one that is caught by contact, so catching means the same."
+     "surface": "A circus performer grabs a pair of hoops one at a time while juggling.",
+     "walkthrough": "'juggling' rearranges ACT USING into CNTAGIUS, and 'separately in' puts an O into it at each of two places.",
+     "definitionFit": "A disease that is catching spreads easily from one person to another."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "Catching"
     }
    }
