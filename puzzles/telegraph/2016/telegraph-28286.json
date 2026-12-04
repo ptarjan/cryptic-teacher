@@ -692,27 +692,25 @@
       {
        "text": "Some",
        "at": 0,
-       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+       "note": "some means only a part, so take a run of letters from within the text that follows"
       }
      ],
      "parts": [
       {
        "words": "whimper for mercy",
-       "at": 5,
-       "gives": "PERFORMER",
-       "note": "the letters run across the end of one word into the next"
+       "at": 5
       }
      ]
     },
     "explanation": {
-     "surface": "A circus clown whimpers, pleading for mercy.",
-     "walkthrough": "The draft's definition included 'seeing', but that is only a link word joining wordplay to definition; 'clown possibly' alone is the definition.",
-     "definitionFit": "A clown is one example of an entertainer on stage or in the ring, hence 'possibly'."
+     "surface": "A few people beg to be spared at the sight of a circus clown.",
+     "walkthrough": "'Some' asks for part of the phrase, and the run crosses two word breaks. 'Possibly' marks the clown as one example among many.",
+     "definitionFit": "A clown entertains an audience in a circus ring, one example of somebody who works on stage."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "whimper"
+     "misdirectedWord": "Some"
     }
    }
   },
@@ -912,32 +910,44 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to circle",
+       "at": 20,
+       "note": "circling something means going round it, so one part is placed within another"
+      }
+     ],
      "parts": [
       {
-       "words": "Ring",
-       "at": 0,
-       "gives": "DISC",
-       "note": "a disc is a flat round shape, a ring"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Ring",
+         "at": 0,
+         "gives": "DISC",
+         "note": "a ring is a round, flat shape such as a washer"
+        },
+        {
+         "words": "road's shortly",
+         "at": 5,
+         "gives": "RDS",
+         "note": "Rd is the short form of road on a map, and the 's adds its S"
+        }
+       ]
       },
       {
        "words": "area's",
        "at": 30,
        "gives": "A",
        "note": "A is the abbreviation for area"
-      },
-      {
-       "words": "road's shortly",
-       "at": 5,
-       "gives": "RDS",
-       "note": "Rd is the short form of road, and the 's adds an S"
       }
      ]
     },
     "explanation": {
-     "surface": "A ring road's being built around an area full of rubbish tips.",
-     "walkthrough": "'dumps' looks like a noun; it is the verb, throws away.",
-     "definitionFit": "To discard something is to throw it away, to get rid of it."
+     "surface": "A bypass will soon go round the local rubbish tips.",
+     "walkthrough": "'Ring road' wants to be read as one thing, a British bypass round a town; the two words work separately. 'To circle' puts the A inside the rest.",
+     "definitionFit": "Both verbs mean throws away or gets rid of something unwanted."
     },
     "features": {
      "answerInScene": false,
