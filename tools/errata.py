@@ -93,7 +93,8 @@ CORRECTED = re.compile(
     r"|\bcorrected\b|\bnot originally (?:published|uploaded)\b|\bare now in the correct order\b"
     r"|\bchanged solution\b|\bwas missing\b|\bpublished in error\b|\bshould have been\b"
     r"|\bgave the number of letters\b|\bto correct an error\b|\boriginally failed\b"
-    r"|\b(?:originally )?wrongly (?:listed|numbered)\b"
+    # "All clues to six-letter words are wrongly numbered" is the setter's instruction, not the paper's slip.
+    r"|(?<!\bare )\bwrongly (?:listed|numbered)\b"
     r"|\bAs originally published, the clue\b",
     re.I)
 
