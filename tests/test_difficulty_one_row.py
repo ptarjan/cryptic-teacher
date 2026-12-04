@@ -76,7 +76,7 @@ check("an undated puzzle still has a clue part", D.difficulty_row(Path("c.json")
 D.blog_fact_hashes = lambda: {"cryptic-1": "h1", "cryptic-3": "h3"}
 check("deps of a dated row", D.difficulty_row_deps(Path("a.json"), D.difficulty_row(Path("a.json"))) == "h1")
 check("deps of an undated row", D.difficulty_row_deps(Path("c.json"), D.difficulty_row(Path("c.json"))) == "h3")
-check("deps of a row with no blog facts", D.difficulty_row_deps(Path("b.json"), D.difficulty_row(Path("b.json")))[0] is None)
+check("deps of a row with no blog facts", D.difficulty_row_deps(Path("b.json"), D.difficulty_row(Path("b.json"))) is None)
 
 # history_of() reads the rows alone and leaves out an undated puzzle.
 rows = [D.difficulty_row(Path(n)) for n in ("b.json", "c.json", "a.json")]
