@@ -17861,6 +17861,25 @@ def base_read_done():
         _BUDGET.base = (max(now - _BUDGET.cpu0, 1.0), now)
 
 
+class LateAlt:
+    """An alt window's edge that is measured only when the page needs another window (resolve_alts): `make()` gives the edge or None."""
+    def __init__(self, make):
+        self.make = make
+
+
+def resolve_alts(alts):
+    """In place: each LateAlt in `alts` made, its window dropped when it gives None; the order is the one they were appended in."""
+    out = []
+    for a in alts:
+        if isinstance(a[1], LateAlt):
+            edge = a[1].make()
+            if edge is None:
+                continue
+            a = (a[0], edge)
+        out.append(a)
+    alts[:] = out
+
+
 def read_page(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     outer = getattr(_BUDGET, "start", None) is None
     if outer:
@@ -18036,6 +18055,11 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
             return v, p
     verdict, puzzle = _read_page(d, found, hit, solutions, vlm_for, None, alts, defer=None)
     base_read_done()
+    # LATE_HEADING: a page that reads whole (not weak) never uses its alts, so the hunts they hold are made only for a weak one.
+    if not weak(verdict) or vlm.unanswered() != waiting:
+        alts.clear()
+    else:
+        resolve_alts(alts)
     if not (alts or hang_blank(verdict, d, hit)) or not weak(verdict) or vlm.unanswered() != waiting:
         verdict.pop("_laid", None)
         verdict.pop("_deferred", None)
@@ -20696,9 +20720,9 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             top = alt_x
             verdict["clueTop"] = "its heading over the clue columns, measured"
         elif alts is not None and kind is None:
-            wide = tele_head_top(d, img, hit, found, gbox, True)
-            if wide is not None and wide < top:
-                alts.append(("heading", wide))
+            # LATE_HEADING: the heading hunt (OCR of two or more bands) is made only if the page reads weak (resolve_alts).
+            alts.append(("heading", LateAlt(lambda d=d, img=img, hit=hit, found=found, gbox=gbox, top=top: (
+                lambda wide: wide if wide is not None and wide < top else None)(tele_head_top(d, img, hit, found, gbox, True)))))
     if top is not None and top >= gbox[1]:
         top = None
     sunday =paper.key == "galesundaytelegraph" and d.name[:4] < SUNDAY_SIDES_END
@@ -20762,9 +20786,9 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # TELE_LISTS_OVER: tried whatever window the default read took (sides_columns, across_left, heading_sides, the title's left, or no
     # crop top at all), decided after those, not only for sides_columns' (1969-12-31: top None, the lists 830 px over the grid never read).
     if alts is not None and kind is None and paper.clues_above and not sunday:  # LISTS_OVER_ANY: any clues-above paper, the heading measured
-        lifted = tele_head_top(d, img, hit, found, gbox, True)
-        if lifted is not None and lifted < gbox[1] - LEFT_RISE:
-            alts.append(("above", lifted))
+        alts.append(("above", LateAlt(lambda d=d, img=img, hit=hit, found=found, gbox=gbox: (
+            lambda lifted: lifted if lifted is not None and lifted < gbox[1] - LEFT_RISE else None)(
+                tele_head_top(d, img, hit, found, gbox, True)))))
     beside = side == "left" or indy_sunday_beside(paper, d, gbox, kind)
     # FT_UNDER_LEFT: the "underleft" window reads a Gale FT page whose grid stands left of its title as the page's ordinary layout, the two
     # clue columns under the grid, not the columns left of it (the window after the layout's, _read_best keeps it only if it scores better).
