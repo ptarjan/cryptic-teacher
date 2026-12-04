@@ -182,26 +182,18 @@
      "op": "charade",
      "parts": [
       {
-       "op": "first",
-       "indicators": [
-        {
-         "text": "first",
-         "note": "first points to the opening letter of each of the two neighbouring words"
-        }
-       ],
-       "parts": [
-        {
-         "words": "Paramedics",
-         "note": "the opening letter of the word"
-        }
-       ]
+       "words": "Paramedics and ambulancemen first at",
+       "at": 0,
+       "gives": "PANDA",
+       "note": "the letters the two groups start with, named as a pair with 'and' between them"
       },
       {
        "op": "anagram",
        "indicators": [
         {
          "text": "appalling",
-         "note": "something appalling is a mess, so the letters are thrown into a new order"
+         "at": 37,
+         "note": "something appalling is in a terrible state, so the letters are in disorder"
         }
        ],
        "parts": [
@@ -210,39 +202,21 @@
          "indicators": [
           {
            "text": "not admitted",
-           "note": "something not admitted is kept out, so these letters are dropped"
+           "at": 64,
+           "note": "someone not admitted is kept out, so a letter is left out"
           }
          ],
          "parts": [
           {
-           "op": "charade",
-           "parts": [
-            {
-             "words": "and",
-             "note": "taken as written"
-            },
-            {
-             "op": "first",
-             "parts": [
-              {
-               "words": "ambulancemen",
-               "note": "the opening letter of the word"
-              }
-             ]
-            },
-            {
-             "words": "crash",
-             "note": "taken as written, before losing a letter and being rearranged"
-            },
-            {
-             "words": "hospital",
-             "gives": "H",
-             "note": "H is the map and road-sign abbreviation for hospital, removed here"
-            }
-           ]
+           "words": "crash",
+           "at": 47,
+           "note": "taken as written"
           },
           {
-           "gives": "HH"
+           "words": "hospital",
+           "at": 55,
+           "gives": "H",
+           "note": "H is the abbreviation for hospital, as on road signs"
           }
          ]
         }
@@ -251,14 +225,13 @@
      ]
     },
     "explanation": {
-     "surface": "Paramedics arrive first at a terrible road accident, where the police cars have not yet turned up.",
-     "walkthrough": "CRASH loses its H to leave CRAS, which becomes CARS. Panda cars were the small British police patrol cars, once painted blue and white.",
-     "definitionFit": "Panda car is the British nickname for a small police patrol vehicle, named for its two-tone livery."
+     "surface": "Medical crews reach a terrible accident before the police, and nobody is taken to hospital.",
+     "walkthrough": "'not admitted' takes H from 'crash', and 'appalling' turns CRAS into CARS.",
+     "definitionFit": "British patrol vehicles got this nickname from their black-and-white paintwork."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false,
-     "misdirectedWord": "admitted"
+     "aptDefinition": false
     }
    }
   },

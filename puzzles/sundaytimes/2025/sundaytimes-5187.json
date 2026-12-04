@@ -555,34 +555,49 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "linking",
-       "note": "'linking' joins the end of one name to the start of the other"
-      }
-     ],
      "parts": [
       {
-       "words": "Chelsea",
-       "gives": "SEA",
-       "note": "the last three letters of Chelsea"
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "linking",
+         "at": 11,
+         "note": "a link joins the end of one thing to the next, so only letters by the join are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Chelsea",
+         "at": 19
+        }
+       ]
       },
       {
-       "words": "Middlesbrough",
-       "gives": "M",
-       "note": "the first letter of Middlesbrough"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "with",
+         "at": 27,
+         "note": "with brings in the next name, which adds only the letter nearest the join"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Middlesbrough",
+         "at": 32
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A football link between two English clubs, Chelsea and Middlesbrough.",
-     "walkthrough": "The answer sits across the join of the two names, just like a seam between two cloths.",
-     "definitionFit": "A seam is the line where two pieces of cloth are joined, a connection in the literal sense."
+     "surface": "A road or rail route joins two places in England.",
+     "walkthrough": "'linking' takes SEA from the end of one name, and 'with' adds the letter that begins the next.",
+     "definitionFit": "It is the line where two pieces of cloth are sewn together."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": false,
-     "misdirectedWord": "Chelsea"
+     "aptDefinition": false
     }
    }
   },

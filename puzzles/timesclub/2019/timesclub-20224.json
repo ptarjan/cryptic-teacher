@@ -1073,59 +1073,105 @@
      }
     ],
     "wordplay": {
-     "op": "reversal",
-     "unchecked": true,
-     "gives": "SUCURUJU",
-     "indicators": [
-      {
-       "text": "raised",
-       "note": "in a down answer raised means lifted to read from bottom to top"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
        "op": "container",
-       "unchecked": true,
-       "gives": "SUCURUJU",
        "indicators": [
         {
          "text": "pressing",
-         "note": "pressing means squeezing in, so letters are pushed between the others"
-        },
-        {
-         "text": "periodically",
-         "note": "periodically means at regular intervals, so the inserted letters recur throughout"
+         "at": 49,
+         "note": "pressing means pushing in, so a letter is forced between others"
         }
        ],
        "parts": [
         {
-         "words": "Junior",
-         "gives": "JR",
-         "note": "Jr is the abbreviation for junior"
-        },
-        {
-         "words": "Civil Service",
-         "gives": "CS",
-         "note": "CS is the abbreviation for Civil Service"
+         "op": "container",
+         "indicators": [
+          {
+           "text": "periodically",
+           "at": 36,
+           "note": "periodically means at regular intervals, so letters go in at even spacing"
+          }
+         ],
+         "parts": [
+          {
+           "op": "container",
+           "indicators": [
+            {
+             "text": "with",
+             "at": 28,
+             "note": "with adds a letter among those already there"
+            }
+           ],
+           "parts": [
+            {
+             "op": "reversal",
+             "indicators": [
+              {
+               "text": "raised",
+               "at": 21,
+               "note": "in a down entry, raised letters run upwards, so they are read backwards"
+              }
+             ],
+             "parts": [
+              {
+               "op": "charade",
+               "parts": [
+                {
+                 "words": "Junior",
+                 "at": 0,
+                 "gives": "JR"
+                },
+                {
+                 "words": "Civil Service",
+                 "at": 7,
+                 "gives": "CS"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "words": "us",
+             "at": 33,
+             "gives": "U",
+             "note": "read as a plural, several copies of the letter U"
+            }
+           ]
+          },
+          {
+           "words": "us",
+           "at": 33,
+           "gives": "U",
+           "note": "read as a plural, several copies of the letter U"
+          }
+         ]
         },
         {
          "words": "us",
-         "gives": "UUUU",
-         "note": "us read as the plural of the letter U, one placed before each letter"
+         "at": 33,
+         "gives": "U",
+         "note": "read as a plural, several copies of the letter U"
         }
        ]
+      },
+      {
+       "words": "us",
+       "at": 33,
+       "gives": "U",
+       "note": "read as a plural, several copies of the letter U"
       }
      ]
     },
     "explanation": {
-     "surface": "A junior civil servant is promoted while we periodically lobby about a South American danger.",
-     "walkthrough": "Us is the plural of U, and a U goes in front of each of J, R, C and S before the whole is turned.",
-     "definitionFit": "Sucuruju is a Brazilian name for the anaconda, a huge snake that is a danger in South American rivers."
+     "surface": "A junior government department complained to us, now and then, about an urgent danger in South America.",
+     "walkthrough": "'raised' makes SCRJ. 'with', 'periodically' and 'pressing' describe one pattern: a U after every letter.",
+     "definitionFit": "It is a Brazilian name for the anaconda, a huge and dangerous snake."
     },
     "features": {
      "answerInScene": false,
-     "aptDefinition": true,
-     "misdirectedWord": "us"
+     "aptDefinition": false
     }
    }
   },
