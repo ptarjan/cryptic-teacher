@@ -409,6 +409,65 @@ twice = F.parse_clues("CROSSWORD\nNo. 14,930 Set by LOROSO\n JOTTER PAD\nThis ne
 check("second puzzle on the page is not read", (twice["number"], len(twice["clues"]), twice["preamble"]),
       (14930, 5, "This newspaper is not mentioned in the clues"))
 
+# A Wayback body cut short mid-stream (IncompleteRead) is resumed with Range;
+# a server that ignores Range and resends from byte 0 must not leave the first
+# cut's bytes glued on; a capture cut every time falls to another capture.
+import http.client
+
+BODY = b"%PDF-1.4 " + bytes(range(256)) * 8 + b"\n%%EOF\n"
+
+
+class Reply:
+    def __init__(self, status, data, cut=None):
+        self.status, self.data, self.cut = status, data, cut
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def read(self):
+        if self.cut is not None:
+            raise http.client.IncompleteRead(self.data[:self.cut])
+        return self.data
+
+
+def serve(plan, seen):
+    def urlopen(req, timeout=None):
+        seen.append(req.get_header("Range"))
+        return plan.pop(0)
+    return urlopen
+
+
+real_urlopen, real_sleep = F.urllib.request.urlopen, F.time.sleep
+F.time.sleep = lambda s: None
+try:
+    seen = []
+    F.urllib.request.urlopen = serve([Reply(200, BODY, cut=700), Reply(206, BODY[700:])], seen)
+    check("truncated body resumed by Range", (F._read_all("http://x/a", 5) == BODY, seen),
+          (True, [None, "bytes=700-"]))
+    F.urllib.request.urlopen = serve([Reply(200, BODY, cut=700), Reply(200, BODY)], [])
+    check("Range ignored: whole body, no doubled head", F._read_all("http://x/a", 5) == BODY, True)
+    F.urllib.request.urlopen = serve([Reply(200, BODY, cut=700), Reply(200, BODY, cut=0)], [])
+    try:
+        F._read_all("http://x/a", 5)
+        got = "returned"
+    except http.client.IncompleteRead:
+        got = "IncompleteRead"
+    check("a resume that gains nothing raises, not loops", got, "IncompleteRead")
+
+    def by_capture(req, timeout=None):
+        u = req.full_url
+        if "cdx" in u:
+            return Reply(200, b'[["timestamp"],["20170201000000"],["20161201000000"]]')
+        return Reply(200, BODY, cut=0) if "20170201000000" in u else Reply(200, BODY)
+    F.urllib.request.urlopen = by_capture
+    check("another capture of the same URL when one is cut short",
+          F.get_capture("http://x/a", log=lambda *a: None), BODY)
+finally:
+    F.urllib.request.urlopen, F.time.sleep = real_urlopen, real_sleep
+
 if not fails:
     print("all passed")
 else:

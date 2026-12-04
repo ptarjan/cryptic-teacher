@@ -3,6 +3,7 @@
 
     python3 tools/ft_pdf_puzzles.py index              # list every PDF Wayback knows of
     python3 tools/ft_pdf_puzzles.py orphans            # and the PDFs no page links
+    python3 tools/ft_pdf_puzzles.py unlisted [--numbers A-B]  # CDX-search the preamble backlog's PDFs
     python3 tools/ft_pdf_puzzles.py fetch [--limit N]  # download them
     python3 tools/ft_pdf_puzzles.py file [--limit N] [--dry-run] [--numbers A-B]
 
@@ -116,21 +117,41 @@ def _read_all(url, timeout):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=headers),
                                         timeout=timeout) as r:
-                if body and r.status != 206:
-                    body = b""  # the server ignored Range and sent it all again
-                return body + r.read()
-        except http.client.IncompleteRead as e:
-            if body and not e.partial:
-                raise
-            body += e.partial
-            if not body:
-                raise
-            headers = {**UA, "Range": f"bytes={len(body)}-"}
+                if r.status != 206:
+                    body = b""  # a whole reply (Range ignored or none asked): start over
+                try:
+                    return body + r.read()
+                except http.client.IncompleteRead as e:
+                    body += e.partial
+                    got = len(e.partial)
         except urllib.error.HTTPError as e:
             if e.code == 416 and body:  # nothing left to send: it was complete
                 return body
             raise
+        if not got:
+            break  # a resume that gained nothing: give up, get() retries
+        headers = {**UA, "Range": f"bytes={len(body)}-"}
     raise http.client.IncompleteRead(body)
+
+
+def get_capture(url, log=print):
+    """The PDF at `url` through Wayback: each capture of that exact URL, newest
+    first, until one arrives whole (a capture's body can be cut at the same
+    byte every time, where another capture of the same file is whole). The
+    first cut-short capture is resumed by Range inside get(); None if no
+    capture gives a PDF."""
+    rows = json.loads(get(f"{CDX}?url={url}&output=json&fl=timestamp&filter=statuscode:200",
+                          timeout=90, tries=2).decode() or "[]")[1:]
+    for (ts,) in sorted(rows, reverse=True)[:6]:
+        time.sleep(WAYBACK_PAUSE)
+        try:
+            data = get(f"https://web.archive.org/web/{ts}id_/{url}", timeout=60, tries=2)
+        except Exception as e:
+            log(f"  {url} @{ts}: {type(e).__name__}")
+            continue
+        if data[:5] == b"%PDF-" and b"%%EOF" in data[-1024:]:
+            return data
+    return None
 
 
 def get(url, timeout=60, tries=3):
@@ -222,12 +243,14 @@ CDX_ROUNDS = 4
 CDX_RETRY_PAUSE = 120
 
 
-def media_pdfs():
+def media_pdfs(hosts=PDF_HOSTS, spans=None, cache_name="orphans_cdx.json"):
     """[(timestamp, url)] of every PDF Wayback holds at a crossword's size on
-    either FT host, one per UUID, captured 2006-2013. The CDX reply can be cut
-    short, so it is read line by line, one host and year at a time."""
+    either FT host, one per UUID, captured 2006-2013 (or in `spans`, a list of
+    (from, to) timestamps). The CDX reply can be cut short, so it is read line
+    by line, one host and span at a time."""
     out = {}
-    cache_file = CACHE / "orphans_cdx.json"      # finished pages survive a killed run
+    spans = spans or [(f"{year}0101", f"{year}1231") for year in ORPHAN_YEARS]
+    cache_file = CACHE / cache_name      # finished pages survive a killed run
     cache = json.loads(cache_file.read_text()) if cache_file.exists() else {"pages": {}, "rows": {}}
 
     def save():
@@ -239,7 +262,7 @@ def media_pdfs():
     # A task is (host, lo, hi, page); page None means "ask how many pages
     # first" (showNumPages), which the server answers in seconds even when the
     # whole-span query 502s. Each page is then a small query of its own.
-    todo = [(host, f"{year}0101", f"{year}1231", None) for host in PDF_HOSTS for year in ORPHAN_YEARS]
+    todo = [(host, lo, hi, None) for host in hosts for lo, hi in spans]
     for rnd in range(CDX_ROUNDS):
         failed = []
         queue = list(todo)
@@ -297,24 +320,28 @@ def media_pdfs():
     return sorted(out.values())
 
 
-def orphans(log=print):
+def orphans(log=print, rows=None, wanted=None, seen_name="orphans_seen.json"):
     """Fetch the PDFs no indexed crossword page links (2007-09, whose pages
     linked article pages Wayback mostly lacks) and index each under the number
-    its own header prints, undated."""
+    its own header prints, undated. `rows` ([(timestamp, url)]) replaces the
+    2006-2013 CDX scan; `wanted` keeps only those puzzle numbers."""
     idx = json.loads(INDEX.read_text())
     known = {v["url"] for v in idx["puzzles"].values()}
-    seen_file = CACHE / "orphans_seen.json"
+    seen_file = CACHE / seen_name
     seen = set(json.loads(seen_file.read_text())) if seen_file.exists() else set()
     held_ids = {m.group(0) for u in known | seen if (m := UUID.search(u))}
-    rows = [r for r in media_pdfs() if r[1] not in known and r[1] not in seen
+    rows = [r for r in (media_pdfs() if rows is None else rows) if r[1] not in known and r[1] not in seen
             and not ((m := UUID.search(r[1])) and m.group(0) in held_ids)]
     log(f"orphans: {len(rows)} unindexed FT PDF(s) to open")
     PDFS.mkdir(parents=True, exist_ok=True)
     got = 0
     for ts, url in rows:
         try:
-            data = get(f"https://web.archive.org/web/{ts}id_/{url}", timeout=60, tries=2)
-            number = parse_clues(ops_of(data)[0])["number"] if data[:5] == b"%PDF-" else None
+            try:
+                data = get(f"https://web.archive.org/web/{ts}id_/{url}", timeout=60, tries=2)
+            except http.client.IncompleteRead:  # cut short at every try: other captures
+                data = get_capture(url, log)
+            number = parse_clues(ops_of(data)[0])["number"] if data and data[:5] == b"%PDF-" else None
         except Exception as e:
             log(f"  {url}: {type(e).__name__}")
             continue
@@ -325,7 +352,8 @@ def orphans(log=print):
         held = idx["puzzles"].get(str(number))
         # An entry pointing at an article page Wayback lacks takes the PDF,
         # keeping the day the crossword page printed beside it.
-        if not number or pdf_path(number).exists() or (held and not held["url"].endswith(".html")):
+        if not number or pdf_path(number).exists() or (held and not held["url"].endswith(".html")) \
+                or (wanted is not None and number not in wanted):
             continue
         pdf_path(number).write_bytes(data)
         (PDFS / f"{number}.how").write_text("wayback")
@@ -336,6 +364,21 @@ def orphans(log=print):
         log(f"  {number}: {url}")
     log(f"orphans: {got} new puzzle PDF(s)")
     return got
+
+
+#: Captures of the FT's PDFs from the weeks the listing pages were not
+#: captured for (15337-15441, late 2016): the PDFs are asked for by CDX prefix.
+UNLISTED_SPANS = [("20161101", "20170331")]
+UNLISTED_HOSTS = tuple(f"im.ft-static.com/content/images/{c}*" for c in "0123456789abcdef")
+
+
+def unlisted(numbers, log=print):
+    """Fetch the PDFs of puzzle `numbers` (a set) that no listing page links,
+    found by CDX prefix search over UNLISTED_SPANS; indexed under the number
+    each PDF prints."""
+    rows = media_pdfs(UNLISTED_HOSTS, UNLISTED_SPANS, "unlisted_cdx.json")
+    log(f"unlisted: {len(rows)} PDF(s) of a crossword's size")
+    return orphans(log, rows, set(numbers), "unlisted_seen.json")
 
 
 def neighbour_date(n, idx):
@@ -1277,7 +1320,7 @@ def fill_preambles(write=True, numbers=None, log=print):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("step", choices=("index", "orphans", "fetch", "file", "all", "preambles"))
+    ap.add_argument("step", choices=("index", "orphans", "unlisted", "fetch", "file", "all", "preambles"))
     ap.add_argument("--stride-days", type=int, default=0,
                     help="index: skip a capture this close after the last read")
     ap.add_argument("--limit", type=int)
@@ -1297,6 +1340,9 @@ def main(argv=None):
         return 0
     if a.step in ("index", "all"):
         index(stride_days=a.stride_days)
+    if a.step == "unlisted":
+        unlisted(n for n in preamble_backlog() if not pdf_path(n).exists()
+                 and (not numbers or numbers[0] <= n <= numbers[1]))
     if a.step in ("orphans", "all"):
         orphans()
     if a.step in ("fetch", "all"):
