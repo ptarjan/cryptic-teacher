@@ -2,7 +2,10 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { ROOT, assert, clueText, entryId, fs, groupsOf, path, pp, registry } = T;
+const { ROOT, assert, clueText, entryId, fs, groupsOf, inSlice, path, pp, registry } = T;
+// The sweeps below read every puzzle file there is, not only the loaded ones. Each slice
+// reads its own share (tools/ci_cache.js inSlice), so a run reads each file once.
+const mine = (f) => inSlice(path.basename(f, ".json"));
 // --- clue text is text, and its italics are ranges ---
 // The papers ship clues as HTML. tools/fetch_puzzle.flatten_clue takes the tags
 // out and keeps the italics as clue.italics {at, length} ranges, because the text
@@ -33,7 +36,7 @@ const { ROOT, assert, clueText, entryId, fs, groupsOf, path, pp, registry } = T;
     "every puzzle file is named <series>-<number>.json, so the sweeps that filter on "
     + "that shape see all of them: " + puzzleFiles.filter((f) => !files.includes(f)).join(", "));
   let withItalics = 0;
-  files.forEach((f) => {
+  files.filter(mine).forEach((f) => {
     const puz = JSON.parse(fs.readFileSync(f, "utf8"));
     puz.entries.forEach((e) => {
       assert(!/<\/?[a-zA-Z][^>]*>/.test(clueText(e)),
@@ -81,7 +84,7 @@ const { ROOT, assert, clueText, entryId, fs, groupsOf, path, pp, registry } = T;
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, "puzzles", "index.json"), "utf8"));
   const annotatedInIndex = new Map(index.puzzles.map((p) => [p.id, p.annotated]));
   const files = pp.puzzleFiles().filter((f) => /^[a-z0-9]+-\d+\.json$/.test(path.basename(f)));
-  files.forEach((f) => {
+  files.filter(mine).forEach((f) => {
     const puz = JSON.parse(fs.readFileSync(f, "utf8"));
     puz.entries.forEach((e) => {
       assert(hasWords(clueText(e)) === !e.clue.missing,
@@ -153,7 +156,7 @@ const { ROOT, assert, clueText, entryId, fs, groupsOf, path, pp, registry } = T;
     return /[ \-–]/.test(ans[cut]) ? ans.slice(0, cut) : null;
   };
 
-  pp.puzzleFiles().filter((f) => /^[a-z0-9]+-\d+\.json$/.test(path.basename(f))).forEach((f) => {
+  pp.puzzleFiles().filter((f) => /^[a-z0-9]+-\d+\.json$/.test(path.basename(f)) && mine(f)).forEach((f) => {
     const puz = JSON.parse(fs.readFileSync(f, "utf8"));
     puz.entries.forEach((e) => {
       const ans = e.annotation && e.annotation.answer;

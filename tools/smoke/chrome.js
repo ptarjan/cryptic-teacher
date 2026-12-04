@@ -55,7 +55,8 @@ const TYPE_FAMILY = Object.fromEntries(CLUE_TYPES.types.map((t) => [t.name, t.fa
 }
 
 // --- the chips are offered commonest first, and `n` still says how common ---
-{
+// A share of the whole corpus, so one slice reads all of it and the others skip it.
+if (SLICE.i === 0) {
   // The order is computed from `n`, so the only thing that can rot is `n`
   // itself: annotate a few hundred more clues and a hand-typed count from an
   // older corpus quietly stops being the reason the chips sit where they do.
