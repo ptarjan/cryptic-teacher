@@ -87,6 +87,7 @@ import clue_types
 import definitions  # where each definition sits; tools/definitions.py
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import groups  # linked answers; tools/groups.py
+from redaction import REDACTION_RUN, CURRENCY_AMOUNT, has_redaction  # tools/redaction.py: one "$" test
 import lesson_checks  # findings read off a second annotation run; tools/lesson_checks.py
 import provenance  # where each puzzle came from; tools/provenance.py
 import puzzle_schema  # tools/data/puzzle.schema.json
@@ -480,15 +481,6 @@ def wordplay_only_left(left):
     """The uncovered clue words that really are uncovered: not bare punctuation (a quote
     mark round a quoted fragment) and not a joiner word."""
     return [w for w in left if re.search(r"\w", w) and w.lower() not in WORDPLAY_ONLY_JOINERS]
-
-
-REDACTION_RUN = re.compile(r"\$+")
-CURRENCY_AMOUNT = re.compile(r"\$\d[\d,.]*")
-
-
-def has_redaction(text):
-    """A redaction mark in `text`: a `$` that is not the sign of a printed amount ("$1,000" is money, not a redacted word)."""
-    return "$" in CURRENCY_AMOUNT.sub("", text or "")
 
 
 def redacted_leaves(ann):

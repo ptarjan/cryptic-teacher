@@ -1038,7 +1038,7 @@ worker_sweep_scratch() {   # [minutes]
   return 0
 }
 _worker_finish() {
-  local id="$1" what="$2" sidfile="$3" log="$4" vlog file reopen ran loss wants pending="" why fix_rc=0 partial="" verdict="" first_ok=""
+  local id="$1" what="$2" sidfile="$3" log="$4" vlog file reopen ran loss wants pending="" nochange_why="" why fix_rc=0 partial="" verdict="" first_ok=""
   WORKER_ROWS_ONLY=""   # set below when a no-change run still has queue rows to commit
   WORKER_BLOG_KEPT=""   # set below when a blog re-check only filed "ours stands" (its rows ship, the puzzle's file does not change)
   # A run that took its work back ships none of it, however it validates.
@@ -1230,9 +1230,18 @@ _worker_finish() {
     # A clean exit is not evidence of hints: a run can finish its turns having
     # written nothing, and the validator is happy with a file with nothing in
     # it to be wrong. So it is recorded like any other lost run.
-    [ "$what" = Annotate ] &&
-      python3 tools/failed_inputs.py record annotate "$id" --judged \
-        --reason "the run exited cleanly but wrote no annotation"
+    # A redo of a puzzle with no unhinted clue that kept every old hint is not a run that wrote
+    # nothing: the checker refused each new parse (or the hint came out as it was). It says so, and
+    # names annotate_check.py so the record is due by itself when the checker changes (failed_inputs
+    # code_version). Its _ann file is salvaged first: worker_clean deletes it, and it is the only
+    # trace of what the model wrote.
+    nochange_why="the run exited cleanly but wrote no annotation"
+    if [ "$what" = Annotate ]; then
+      worker_salvage "$id"
+      [ "$(python3 tools/annotate_check.py --unhinted "$id" 2>/dev/null)" = 0 ] &&
+        nochange_why="annotate_check.py: the redo kept every old hint, the puzzle has no unhinted clue: the checker refused each new parse or the hint came out unchanged"
+      python3 tools/failed_inputs.py record annotate "$id" --judged --reason "$nochange_why"
+    fi
     # A shape-rule backfill that left the file as it was has declined every clue it was shown;
     # no _ann key was filed for them, so apply's done() never marked them tried and the rule
     # queued the puzzle again (11-03: 6 of 7 no-change runs an hour were ddMissesWordplay's).
@@ -1249,7 +1258,7 @@ _worker_finish() {
     case "$what" in "Backfill wordplay."*) rows_op=--mark-tried ;; esac
     [ "$what" = Annotate ] && python3 tools/shape_queue.py --mark-tried "$id" >/dev/null 2>&1
     [ "$(python3 tools/shape_queue.py "$rows_op" "$id" 2>/dev/null || echo 0)" -gt 0 ] && WORKER_ROWS_ONLY=1
-    [ "$what" = Annotate ] && [ -n "$WORKER_ROWS_ONLY" ] && pending="the run exited cleanly but wrote no annotation"
+    [ "$what" = Annotate ] && [ -n "$WORKER_ROWS_ONLY" ] && pending="$nochange_why"
     [ -n "$WORKER_ROWS_ONLY" ] || return 0
     fi
   fi

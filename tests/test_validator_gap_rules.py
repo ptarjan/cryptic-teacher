@@ -186,6 +186,12 @@ check("coverage: a word spelled by a leaf and an indicator is claimed", [], cov)
 cov = []
 v.check_coverage("t", {**cov_ann, "indicators": []}, "The lot of a well-fed egghead (4)", cov)
 check("coverage: one piece alone does not claim the word", 1, len(cov))
+import redaction
+check("one redaction test serves both checks: validate_annotations and puzzle_integrity use redaction's",
+      (True, True), (v.has_redaction is redaction.has_redaction,
+                     "redaction.has_redaction(" in open("puzzle_integrity.py", encoding="utf-8").read()))
+check("a printed amount is money, a run of $ is a redacted word", (False, True),
+      (redaction.has_redaction("Pay $1,000 (5)"), redaction.has_redaction("A $$$$ word (5)")))
 egg_part = copy.deepcopy(egg_new)
 egg_part["wordplay"]["parts"][1]["indicators"] = []
 check("one part alone does not keep the word", ["dropped_words"], redo(egg_part, old=egg_old, clue=CLUE8))

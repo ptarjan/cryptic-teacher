@@ -6,6 +6,7 @@
     python3 tools/annotate_check.py --view ID ID ...       # a bag: one load, a path per line
     python3 tools/annotate_check.py --show ID 6-down ...   # clues as filed: answer and annotation
     python3 tools/annotate_check.py --try ID 6-down "<wp>"  # does this wp give the answer?
+    python3 tools/annotate_check.py --unhinted ID              # how many clues lack a hint a run could write
     python3 tools/annotate_check.py --nothing-due-many ID ...  # "ID 1|0" per line (1: nothing due); ids on stdin if none
     python3 tools/annotate_check.py cryptic-30098 --patch FILE
     python3 tools/annotate_check.py --reread times-18749   # misread? ask the OCR again
@@ -234,6 +235,31 @@ def shape_due(puzzle):
     return [cid for cid in flagged if cid in readable]
 
 
+def unhinted(puzzle):
+    """The ids of the clues a run could still write a first hint for: no annotation, readable
+    (on an OCR'd puzzle also the blank ones, which the scan may print), and not withheld for the
+    text they still have (fetch_puzzle.withheld_stands). A redo that changed nothing is a
+    failure of the puzzle only when this is not empty; with none, it kept every old hint."""
+    continuations = groups.leader_of(puzzle["entries"])
+    clues = [e for e in puzzle["entries"] if entry_id(e) not in continuations]
+    readable = {entry_id(e) for e in clued(clues)}
+    if (puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS:
+        # A clue the OCR lost is the run's too: the scan may print it, and
+        # a source_clue_wrong row with "" served restores it.
+        readable |= {entry_id(e) for e in clues if validate_annotations.is_blank_clue(e["clue"].get("text", ""))}
+    return {entry_id(e) for e in clues if not e.get("annotation") and entry_id(e) in readable
+            and not fetch_puzzle.withheld_stands(e)}
+
+
+def unhinted_id(pid):
+    """How many clues of puzzle `pid` unhinted() lists; 1 when it cannot be read, so a puzzle the
+    worker cannot judge is still recorded as a run that wrote nothing."""
+    try:
+        return len(unhinted(read_puzzle_file(resolve_puzzle(pid))))
+    except (SystemExit, OSError, ValueError, KeyError):
+        return 1
+
+
 def to_write(puzzle, before):
     """The ids a run on this puzzle annotates: the clues that lack a hint,
     plus `before`, the list the run started with, so a clue the run has since
@@ -244,15 +270,8 @@ def to_write(puzzle, before):
     missing: the run takes the whole puzzle."""
     continuations = groups.leader_of(puzzle["entries"])
     clues = [e for e in puzzle["entries"] if entry_id(e) not in continuations]
-    readable = {entry_id(e) for e in clued(clues)}
-    if (puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS:
-        # A clue the OCR lost is the run's too: the scan may print it, and
-        # a source_clue_wrong row with "" served restores it.
-        readable |= {entry_id(e) for e in clues if validate_annotations.is_blank_clue(e["clue"].get("text", ""))}
-    # A clue withheld for the text it still has is not due (fetch_puzzle.withheld_stands).
-    only = [entry_id(e) for e in clues if entry_id(e) in (before or ())
-            or (not e.get("annotation") and entry_id(e) in readable
-                and not fetch_puzzle.withheld_stands(e))]
+    missing = unhinted(puzzle)
+    only = [entry_id(e) for e in clues if entry_id(e) in (before or ()) or entry_id(e) in missing]
     only += [cid for cid, _, _, item in groups.also_clues(puzzle["entries"])
              if cid in (before or ()) or not item.get("annotation")]
     only += [cid for cid, item in groups.off_grid(puzzle)
@@ -1773,6 +1792,9 @@ def main(argv):
             return 0 if nothing_due(read_puzzle_file(resolve_puzzle(argv[1]))) else 1
         except (SystemExit, OSError, ValueError, KeyError):
             return 1
+    if argv[0] == "--unhinted":  # prints how many clues have no hint a run could write
+        print(unhinted_id(argv[1]))
+        return 0
     if argv[0] == "--nothing-due-many":  # ids as args, or one per line on stdin if none
         for pid in (argv[1:] or sys.stdin.read().split()):
             print(pid, nothing_due_id(pid))

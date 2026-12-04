@@ -83,7 +83,7 @@ const SMOKE_DEPS = [
     "tools/og_page_card.html", "tools/page_cache.py", "tools/page_card.py", "tools/parallel.py", "tools/parse_penguin_book.py", "tools/post_index.py", "tools/progress.py",
     "tools/prereset_backfill.sh", "tools/provenance.py", "tools/push_puzzle_commit.sh",
     "tools/puzzle_integrity.py", "tools/puzzle_paths.js", "tools/puzzle_paths.py",
-    "tools/punctuation.py", "tools/puzzle_schema.py", "tools/puzzle_style.py", "tools/puzzle_tags.py", "tools/quotes.py", "tools/reconstruct_grid.py", "tools/reprints.py",
+    "tools/punctuation.py", "tools/puzzle_schema.py", "tools/puzzle_style.py", "tools/puzzle_tags.py", "tools/quotes.py", "tools/reconstruct_grid.py", "tools/redaction.py", "tools/reprints.py",
     "tools/reindex.js", "tools/repair_fetched.py", "tools/puzzle_rows.py", "tools/renamed_ids.py", "tools/replace_held_pair.py", "tools/row_cache.py", "tools/shim_record.py", "tools/git_ancestry.py", "tools/gale_citation.py", "tools/budget.py", "tools/scan_crop.py", "tools/scan_queue.py", "tools/series.py",
     "tools/showcase.py", "tools/smoke_test.js", "tools/smoke/", "tools/stamp_assets.py", "tools/style_profile.py",
     "tests/test_alert_claimed.sh", "tests/test_nightly_worktree.sh",

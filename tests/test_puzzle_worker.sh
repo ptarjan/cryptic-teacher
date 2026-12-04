@@ -628,21 +628,31 @@ nochange() (   # what
   worker_withdrawn() { return 1; }
   alert() { echo "alert $*" >>"$ev"; }
   puzzle_spec() { echo "puzzles/x/$1.json"; }
+  worker_salvage() { echo "salvage $1" >>"$ev"; }
   git() { :; }   # status --porcelain prints nothing: the file is as committed
   python3() {
     echo "python3 $*" >>"$ev"
     [ "$1 $2" = "tools/shape_queue.py --unshipped" ] && echo 2
+    [ "$1 $2" = "tools/annotate_check.py --unhinted" ] && echo "${UNHINTED:-1}"
     return 0
   }
   WORKER_BATCH_ON=1
   _worker_finish pw-n "$1" "" /dev/null >/dev/null
   echo "marked=$(grep -c '^python3 tools/shape_queue.py --mark-tried pw-n$' "$ev")"
+  echo "salvaged=$(grep -c '^salvage pw-n$' "$ev")"
+  echo "recorded=$(grep -c '^python3 tools/failed_inputs.py record annotate pw-n --judged --reason the run exited cleanly but wrote no annotation$' "$ev")"
   echo "post=${WORKER_BATCH_POST[pw-n]:-none}"
 )
 out=$(nochange Annotate)
 check "an Annotate run that kept every old hint marks its rows tried, so they count toward MAX_TRIES" "$(got marked)" "1"
 check "and its rows-only commit records the failure rather than clearing it" \
   "$(got post)" "||the run exited cleanly but wrote no annotation"
+out=$(UNHINTED=0 nochange Annotate)
+check "a redo that kept the old hints of a fully hinted puzzle is not recorded as having written nothing" \
+  "$(got recorded)|$(got post)" "0|||annotate_check.py: the redo kept every old hint, the puzzle has no unhinted clue: the checker refused each new parse or the hint came out unchanged"
+check "it still marks its rows tried, and the ann file it wrote is salvaged before the clean-up" "$(got marked)|$(got salvaged)" "1|1"
+out=$(nochange Annotate)
+check "a puzzle with an unhinted clue is still recorded as a run that wrote nothing, its ann file salvaged" "$(got recorded)|$(got salvaged)" "1|1"
 out=$(nochange "Backfill wordplay.anaStandIn for")
 check "a backfill run marks its rows as before, and with no rows to ship it queues no commit" "$(got marked)|$(got post)" "1|none"
 

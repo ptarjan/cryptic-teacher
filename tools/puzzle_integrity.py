@@ -204,6 +204,7 @@ import punctuation
 import puzzle_paths
 import puzzle_schema
 import quotes
+import redaction
 import sharded_table
 import reprints
 import series as series_meta
@@ -569,7 +570,7 @@ def check_shape(puzzle, today, flags):
         clue = e["clue"].get("text", "")
         missing = e["clue"].get("missing", False)
         # Only a Genius puzzle redacts words; elsewhere a `$` is a dollar sign, and "$1,000" is money.
-        if (str(pid).startswith("genius-") and "$" in re.sub(r"\$\d[\d,.]*", "", e["clue"].get("text") or "")
+        if (str(pid).startswith("genius-") and redaction.has_redaction(e["clue"].get("text"))
                 and not re.search(r"(?i)redact", puzzle.get("preamble") or "")):
             # A redacted word is a run of "$" (genius_puzzles.REDACTION): only a puzzle that says it redacts has one.
             flags.append(("SHAPE", pid, f"{eid}: clue text carries redaction marks, but the preamble does not say "
