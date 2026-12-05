@@ -9182,6 +9182,9 @@ CITED_READ = "citedRead"
 #: BRACKET_TITLE: the stamp of a scan looked over by cited_titled once the number the filed puzzles either side count to (gale_citation.bracketed)
 #: could title a page of any Gale paper; a scan stamped CITED_READ alone is scanned again when that rule numbers it (bracket_stale).
 BRACKET_READ = "bracketRead"
+#: CITED_SOLUTIONS: the stamp of a scan cited_titled titled by the citation and looked over for the printed solution of the earlier
+#: puzzle (cited_solutions), solutions found or none: its CITED_SOLUTIONS rescan is done (cited_sols_stale).
+CITED_SOLS_READ = "citedSolsRead"
 #: How many days either side a page's issue the neighbouring issues that vouch its cited number are taken from (cited_neighbours).
 CITED_NEAR_DAYS = 10
 #: How like the cited number's figures a heading's must read to be that number's heading (SequenceMatcher ratio): a misread digit
@@ -9408,10 +9411,142 @@ def cited_titled(d, found, early=False):
     for leaf in leaves:
         box, label = cited_box(d, leaf, number, paper, early)
         if box is not None:
-            return {**stamped, "puzzles": [{"number": number, "leaf": leaf, "box": box, "titleReadBy": ["cited"],
-                                            "citedHow": how, "citedBox": label}],
-                    "solutions": [s for s in found.get("solutions") or () if s["number"] != number]}
+            have = [s for s in found.get("solutions") or () if s["number"] != number]
+            return {**stamped, CITED_SOLS_READ: True,
+                    "puzzles": [{"number": number, "leaf": leaf, "box": box, "titleReadBy": ["cited"],
+                                 "citedHow": how, "citedBox": label}],
+                    "solutions": have + cited_solutions(d, leaf, day, number, paper, have)}
     return found if early else stamped
+
+
+#: How far over a solution grid's top (in grid heights) its heading's words stand (two lines: "SOLUTION COMPETITION" over "OF AUG. 1-No. 10,481").
+CITED_HEAD_REACH = 0.35
+#: A heading that is not the cryptic's: the Quick's ("Yesterday's Quick Solution").
+CITED_NOT_SOLUTION = re.compile(r"qu[il1]ck|q\w{2}ck|yester|y\w{3}rd", re.IGNORECASE)
+#: A prize heading's words ("SOLUTION COMPETITION OF APRIL 4-5", "PRIZE SOLUTION"): the Saturday prize's solution, TELEGRAPH_PRIZE_DAYS on.
+CITED_PRIZE_WORD = ("competition", "prize")
+
+
+def cited_solution_word(text):
+    """Whether `text` reads as the word "solution" (its first eight letters, so "SOLUTIONNo.10.501" does; "resolution" does not)."""
+    word = re.sub(r"[^a-z]", "", text.lower())[:8]
+    return len(word) >= 5 and not word.startswith("re") and like(word, "solution")
+
+
+def cited_evidence_number(d, day, paper, number, prize):
+    """The number of the puzzle a solution heading on the page of `day` (cited `number`) is of, from what is held: the number the
+    neighbouring issues carry (cited_neighbours: their citations, the filed puzzles) for the issue before `day` (the nearest day before
+    it that is not a Sunday), or, for a prize heading, for the day TELEGRAPH_PRIZE_DAYS before; None unless exactly one number is held
+    there and it stands one of the paper's measured lags (SOLUTION_LAGS, HOLIDAY_LAGS, TELEGRAPH_PRIZE_LAGS, PRIZE_LAG) before `number`."""
+    target = day - datetime.timedelta(days=TELEGRAPH_PRIZE_DAYS if prize else 1)
+    while not prize and target.weekday() == 6:
+        target -= datetime.timedelta(days=1)
+    near = cited_neighbours(d, day, paper)
+    held = {n for k, n in near if k == target}
+    if len(held) != 1:
+        # (no issue of that day held: the number the issues round it pin, gale_citation.pinned, this page's own among them)
+        pin = gale_citation.pinned(target, near + [(day, number)]) if not held else None
+        held = {pin} if pin is not None else set()
+    lags = SOLUTION_LAGS + HOLIDAY_LAGS + TELEGRAPH_PRIZE_LAGS + (PRIZE_LAG,)
+    if len(held) == 1 and number - next(iter(held)) in lags:
+        return next(iter(held))
+    return None
+
+
+def cited_heading_number(texts, evidence, number):
+    """The number a solution heading (its words as each reader read them over the grid, `texts`) is of: the figures printed when a reader
+    read them clean as one of the paper's measured lags before `number` (all such readers agreeing), else `evidence`
+    (cited_evidence_number) when no reader printed figures that disagree with it (cited_figures_agree), no figures read at all being no
+    disagreement; with no evidence, the one number solution_number repairs the figures to, among SOLUTION_LAGS before `number`. None where
+    it cannot be pinned."""
+    lags = SOLUTION_LAGS + HOLIDAY_LAGS + TELEGRAPH_PRIZE_LAGS + (PRIZE_LAG,)
+    runs = []
+    for text in texts:
+        found = [re.sub(r"\D", "", r) for r in re.findall(r"\d(?:[\d,.\s]*\d)?", text)]
+        found = [f for f in found if len(f) >= 3]
+        runs.append(max(found, key=len) if found else "")
+    clean = {int(r) for r in runs if r.isdigit() and number - int(r) in lags}
+    if len(clean) == 1:
+        return clean.pop()
+    if clean:
+        return None
+    if evidence is not None:
+        return evidence  # (figures read clean as no number a lag before are a misread of it: the heading is the issue before's)
+    expected = {number - lag for lag in SOLUTION_LAGS}
+    read = {solution_number(r, expected) for r in runs if r}
+    return read.pop() if len(read) == 1 and None not in read else None
+
+
+def cited_solutions(d, leaf, day, number, paper, have=()):
+    """[{"number", "leaf", "box"}] the solution headings of leaf `leaf` of Gale edition directory `d`, whose puzzle is cited `number` of
+    `day`: for each solution-shaped grid (solution_shaped) a heading's words stand over (CITED_HEAD_REACH of its height) in the cached
+    whole-page reads or the solution bands (solution_bands) every reader reads, a "solution" word among them (cited_solution_word; not the
+    Quick's). Its number is the printed one read clean, else the number the neighbouring issues carry for the issue the heading is of, a
+    prize heading's the day TELEGRAPH_PRIZE_DAYS before (cited_evidence_number, cited_heading_number); with none pinned, no heading. Its box
+    is the heading's, widened to the grid's width (read_solution crops under it). A number the page's scan already holds (`have`) or the
+    title's is not added. Outside scan(), whose key a change here would move: scan() reads these headings before any title is known, so
+    it takes only those its exact patterns match."""
+    try:
+        img = page(d, leaf)
+        reads = gale_page_reads(d, leaf)
+        grids = grids_on(img, shaped=solution_shaped(img))
+        if not grids:
+            return []
+        key = f"{d.parent.name}_{d.name}_{leaf}"
+        sets = list(reads)
+        for band in solution_bands(img, [w for words in reads for w in words], True):
+            for which in READERS:
+                path = CROPS / "titles" / f"{key}_{'_'.join(map(str, band))}.{reader_key(which)}.json"
+                sets.append([(*w[:4], mend_misreads(w[4])) for w in band_words(img, band, which, path)])
+    except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
+        return []
+    heads = []
+    for g in sorted(grids):
+        reach = CITED_HEAD_REACH * (g[3] - g[1])
+        texts, boxes = [], []
+        for words in sets:
+            over = [w for w in words if g[0] <= (w[0] + w[2]) / 2 <= g[2] and g[1] - reach <= w[1] and w[3] <= g[1] + 4]
+            if not over or not any(cited_solution_word(w[4]) for w in over):
+                continue
+            text = " ".join(w[4] for ln in printed_lines(over) for w in ln)
+            if CITED_NOT_SOLUTION.search(text):
+                continue
+            texts.append(text)
+            boxes.append(box_of(over))
+        if texts:
+            prize = any(like(re.sub(r"[^a-z]", "", w.lower()), m) for t in texts for w in t.split() for m in CITED_PRIZE_WORD)
+            heads.append((g, texts, boxes[0], prize))
+    held = {s["number"] for s in have}
+    out = []
+    plain = sum(1 for h in heads if not h[3])
+    for g, texts, box, prize in heads:
+        evidence = cited_evidence_number(d, day, paper, number, prize)
+        n = cited_heading_number(texts, evidence, number)
+        # (two plain headings on a page, none printing figures, are one number's twice: no telling which grid is which)
+        unread = not prize and plain > 1 and not any(re.search(r"\d{3}", t) for t in texts)
+        if n is None or unread or n == number or n in held or n in {s["number"] for s in out}:
+            continue
+        out.append({"number": n, "leaf": leaf, "box": (min(box[0], g[0]), box[1], max(box[2], g[2]), box[3])})
+    return out
+
+
+def cited_sols_stale(row):
+    """Whether Gale ledger `row` holds a scan under a current key titled by the citation (titleReadBy "cited") before cited_solutions
+    looked for the earlier puzzle's printed solution (no CITED_SOLS_READ), and holds no solution heading one of the paper's lags before
+    its title: scanned again once. A page read already is due only where no reading of it laid answers (no verdict's "answers", solution
+    source or grid from the solution), its puzzle having no solution to read."""
+    scan = (row or {}).get("scan") or {}
+    rel = (row or {}).get("edition") or ""
+    if not scan or scan.get(CITED_SOLS_READ) or scan.get("failed") or not rel.startswith("Gale"):
+        return False
+    titled = [p for p in scan.get("puzzles") or () if "cited" in (p.get("titleReadBy") or ())]
+    if not titled or row.get("scanKey") not in current_keys(paper_of(rel)):
+        return False
+    lags = SOLUTION_LAGS + TELEGRAPH_PRIZE_LAGS + HOLIDAY_LAGS + (PRIZE_LAG,)
+    if any(t["number"] - s["number"] in lags for t in titled for s in scan.get("solutions") or ()
+           if isinstance(s.get("number"), int) and isinstance(t["number"], int)):
+        return False
+    return not any(v.get("answers") or v.get("solutionFrom") or v.get("gridFromSolution") for v in row.get("verdicts") or ())
 
 
 def title_over_paper(paper):

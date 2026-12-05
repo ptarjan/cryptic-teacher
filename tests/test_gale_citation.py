@@ -137,5 +137,34 @@ check("bracket not an issue", fa.bracket_stale({**brow, "edition": "GaleTelegrap
 fa.page_grid_rows = lambda d: 2
 check("two crosswords on the page", fa.bracket_stale(brow), False)
 
+# --- cited_solutions: a solution heading's number, printed when read clean, else the issue the heading is of ---
+one = datetime.timedelta(days=1)
+tue = D(2998, 8, 11)
+while tue.weekday() != 1:
+    tue += one
+mon = tue - one
+fa.cited_neighbours = lambda d, day, paper: [(mon, 10488), (mon - 9 * one, 10481)]
+check("evidence: the issue before", fa.cited_evidence_number(None, tue, None, 10489, False), 10488)
+check("evidence: a prize heading's Saturday nine days back", fa.cited_evidence_number(None, mon, None, 10488, True), 10481)
+check("evidence: not a lag of the page's number", fa.cited_evidence_number(None, tue, None, 10520, False), None)
+check("evidence: pinned by the issues round it", fa.cited_evidence_number(None, tue + 2 * one, None, 10491, False), 10490)
+check("heading read clean", fa.cited_heading_number(["SOLUTION No. 10,482"], 10482, 10483), 10482)
+check("heading clean beats the issue before", fa.cited_heading_number(["SOLUTION COMPETITION OF AUG. 1-No. 10,481"], 10487, 10488), 10481)
+check("heading torn: the issue before", fa.cited_heading_number(["SOLUTION NO. 10.435", "SOLTN0..688"], 10488, 10489), 10488)
+check("heading with no figures: the issue before", fa.cited_heading_number(["SOLUTION NO."], 10506, 10507), 10506)
+check("two readers read two lags clean", fa.cited_heading_number(["SOLUTION 10,482", "SOLUTION 10,477"], 10482, 10483), None)
+check("no evidence, figures torn past repair", fa.cited_heading_number(["SOLUTION 12.935"], None, 10489), None)
+check("no evidence, repairable", fa.cited_heading_number(["SOLUTION EO.16.484"], None, 10485), 10484)
+check("solution word", [fa.cited_solution_word(w) for w in ("SOLUT10N", "BOlition", "SOLUTIONNo.10.501", "resolution.", "yesterday's")],
+      [True, True, True, False, False])
+crow = {"edition": "GaleTelegraph2998UKEnglish/2998-08-11", "scanKey": "k", "scan": {
+    "puzzles": [{"number": 10489, "titleReadBy": ["cited"]}], "solutions": [], fa.CITED_READ: True}}
+check("cited solutions due", fa.cited_sols_stale(crow), True)
+check("cited solutions looked over", fa.cited_sols_stale({**crow, "scan": {**crow["scan"], fa.CITED_SOLS_READ: True}}), False)
+check("cited solutions held", fa.cited_sols_stale({**crow, "scan": {**crow["scan"], "solutions": [{"number": 10488}]}}), False)
+check("cited solutions answers laid", fa.cited_sols_stale({**crow, "verdicts": [{"answers": 18}]}), False)
+check("cited solutions read, none laid", fa.cited_sols_stale({**crow, "verdicts": [{"number": 10489}]}), True)
+check("cited solutions not cited-titled", fa.cited_sols_stale({**crow, "scan": {"puzzles": [{"number": 1, "titleReadBy": ["ch"]}], "solutions": []}}), False)
+
 print(f"gale citation check FAILED: {BAD}" if BAD else "gale citation check: all cases pass")
 sys.exit(1 if BAD else 0)
