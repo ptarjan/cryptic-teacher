@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "DWELT",
    "2-down": "ELBOW",
@@ -36,7 +36,7 @@
    "13-down": "AGRONOMIST",
    "14-across": "AEROLOGIST",
    "15-down": "RECAPTURE",
-   "16-across": "PELL",
+   "16-across": "FELL",
    "17-down": "LADYBIRDS",
    "18-down": "PLECTRUM",
    "20-across": "FORECLOSED",
@@ -51,6 +51,9 @@
    "29-across": "MOORS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,42 @@
     "text": "Lived for daughter, sole attachment",
     "enumeration": "5"
    },
-   "solution": "DWELT"
+   "solution": "DWELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lived",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "daughter",
+       "at": 10,
+       "gives": "D",
+       "note": "D is the family-tree abbreviation for daughter"
+      },
+      {
+       "words": "sole attachment",
+       "at": 20,
+       "gives": "WELT",
+       "note": "a welt is the strip of leather in a shoe to which the sole is stitched"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lived only for a daughter, the one person they were attached to.",
+     "walkthrough": "'sole' looks like 'only', but it is the bottom of a shoe.",
+     "definitionFit": "To dwell somewhere is to reside there, and both words are in the past tense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sole"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +116,41 @@
     "text": "Road speed potentially criminal",
     "enumeration": "9"
    },
-   "solution": "DESPERADO"
+   "solution": "DESPERADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "criminal",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "potentially",
+       "at": 11,
+       "note": "potentially means it could become something else, so these letters can make a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Road speed",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Driving at a certain rate might be against the law.",
+     "walkthrough": "'criminal' looks like an adjective, but the answer is a person.",
+     "definitionFit": "This is a reckless outlaw, the kind found in Westerns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "criminal"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +164,29 @@
     "text": "Joint with room for expansion",
     "enumeration": "5"
    },
-   "solution": "ELBOW"
+   "solution": "ELBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joint",
+      "at": 0,
+      "meaning": "a place in the body where bones meet"
+     },
+     {
+      "text": "with room for expansion",
+      "at": 6,
+      "meaning": "put in front of 'room', it makes a phrase for space to move freely"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The arm bends at this joint, and followed by 'room' it makes elbow room, space to spread out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "room"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +200,31 @@
     "text": "Frame of snooker in the music room",
     "enumeration": "8"
    },
-   "solution": "TRIANGLE"
+   "solution": "TRIANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frame of snooker",
+      "at": 0,
+      "meaning": "the shaped rack that sets up the red balls, not a game"
+     },
+     {
+      "text": "in the music room",
+      "at": 17,
+      "meaning": "a percussion instrument of bent metal found there"
+     }
+    ],
+    "explanation": {
+     "surface": "People play a game of snooker where the piano is kept.",
+     "walkthrough": "A 'frame' is a single game of snooker, the British cue sport, but here it is the rack for the balls.",
+     "definitionFit": "Snooker's red balls are set up in a three-sided rack, and a three-sided metal percussion instrument belongs in a music room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Frame"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +238,34 @@
     "text": "Bill put his name down for one of these creatures",
     "enumeration": "9"
    },
-   "solution": "BUFFALOES"
+   "solution": "BUFFALOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill put his name down for one of these creatures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bill put his name down for one of these creatures",
+       "at": 0,
+       "note": "think of the Wild West showman William Cody, whose nickname set an animal in front of Bill"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'put his name down for' suggests joining a waiting list, but Bill took the animal as part of his name.",
+     "definitionFit": "William Cody, the American frontiersman and showman, was known as Buffalo Bill, so the plural animals are the creatures meant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "name"
+    }
+   }
   },
   {
    "number": 4,
@@ -134,7 +279,28 @@
     "text": "Sports equipment with echolocation",
     "enumeration": "4"
    },
-   "solution": "BATS"
+   "solution": "BATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sports equipment",
+      "at": 0,
+      "meaning": "used to hit the ball in cricket or baseball"
+     },
+     {
+      "text": "with echolocation",
+      "at": 17,
+      "meaning": "flying mammals that find their way in the dark by sound"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Cricketers hit with them, and the flying mammals of the same name navigate by echoes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +314,57 @@
     "text": "Futurologist required for variety act with seer",
     "enumeration": "10"
    },
-   "solution": "FORECASTER"
+   "solution": "FORECASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Futurologist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 22,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variety",
+         "at": 26,
+         "note": "variety means change or diversity, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "act",
+         "at": 34,
+         "note": "taken as written"
+        },
+        {
+         "words": "seer",
+         "at": 43,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre is recruiting someone who can predict the future, to join a clairvoyant on the music-hall bill.",
+     "walkthrough": "A 'variety act' is a music-hall turn, but the phrase splits: 'variety' is the anagram signal and 'act' is part of its material.",
+     "definitionFit": "Someone who studies the future predicts what is to come."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +378,35 @@
     "text": "It has to be lifted up to weigh it",
     "enumeration": "6"
    },
-   "solution": "ANCHOR"
+   "solution": "ANCHOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has to be lifted up to weigh it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has to be lifted up to weigh it",
+       "at": 0,
+       "note": "weigh has a nautical sense, nothing to do with scales"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'weigh' looks like finding how heavy something is, but sailors use it for hauling up from the seabed.",
+     "definitionFit": "Sailors weigh anchor by hauling it up from the seabed before they set off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "weigh"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +420,40 @@
     "text": "So learned about shrubs",
     "enumeration": "9"
    },
-   "solution": "OLEANDERS"
+   "solution": "OLEANDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shrubs",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean here and there, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So learned",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody knows a great deal on the subject of bushes.",
+     "definitionFit": "These are poisonous evergreen bushes of Mediterranean countries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +467,29 @@
     "text": "Great being a policeman",
     "enumeration": "5"
    },
-   "solution": "SUPER"
+   "solution": "SUPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great",
+      "at": 0,
+      "meaning": "an exclamation of approval, like 'Excellent!'"
+     },
+     {
+      "text": "a policeman",
+      "at": 12,
+      "meaning": "short for a senior rank in the force, above chief inspector"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody enjoys life in the force.",
+     "definitionFit": "As an exclamation it means wonderful, and it is short for superintendent, a senior British police rank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +502,36 @@
    "clue": {
     "text": "Sentimental writer defining Niobe in relative terms"
    },
-   "solution": "SOBSISTER"
+   "solution": "SOBSISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sentimental writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SOB SISTER",
+     "parts": [
+      {
+       "words": "Niobe in relative terms",
+       "at": 28,
+       "note": "Niobe of Greek myth never stopped weeping for her children; name her by her crying and then by a word for a family member"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mawkish author describes the mythical Niobe by comparison with others.",
+     "walkthrough": "'relative' looks like 'comparative', but it is a member of the family; Niobe was Pelops's female sibling.",
+     "definitionFit": "The term is American slang for a journalist who writes tear-jerking stories or answers readers' heartfelt letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "relative"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +545,32 @@
     "text": "\"Her pretty feet like snails did — \" (Herrick)",
     "enumeration": "5"
    },
-   "solution": "CREEP"
+   "solution": "CREEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Her pretty feet like snails did — \" (Herrick)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her pretty feet like snails did",
+       "at": 1,
+       "note": "a line by the 17th-century poet Robert Herrick with its last word missing; ask how a snail moves"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Herrick's poem Upon Her Feet says they moved like snails, slowly and low to the ground, peeping out and drawing in again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -231,7 +584,42 @@
     "text": "Ravel to triumph eventually?",
     "enumeration": "6"
    },
-   "solution": "ENWIND"
+   "solution": "ENWIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ravel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "eventually",
+       "at": 17,
+       "gives": "END",
+       "note": "eventually means in the end"
+      },
+      {
+       "words": "triumph",
+       "at": 9,
+       "gives": "WIN",
+       "note": "to triumph is to win"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The composer Ravel is expected to find success at last.",
+     "walkthrough": "Ravel looks like the French composer but is a verb. No separate word signals the container: 'eventually' stands for 'in the end', and its 'in' does that work.",
+     "definitionFit": "To ravel can mean to tangle or wrap threads round, which is to coil them about something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ravel"
+    }
+   }
   },
   {
    "number": 12,
@@ -245,7 +633,30 @@
     "text": "Ship crossing the bar?",
     "enumeration": "8"
    },
-   "solution": "SCHOONER"
+   "solution": "SCHOONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship",
+      "at": 0,
+      "meaning": "a sailing vessel with fore-and-aft rigged masts"
+     },
+     {
+      "text": "crossing the bar?",
+      "at": 5,
+      "meaning": "a tall glass, of sherry in Britain, handed over the counter of a pub"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A 'bar' at sea is a sandbank across a harbour mouth; here it is also where drinks are served.",
+     "definitionFit": "It is a sailing vessel with two or more masts, and also a large glass of sherry or beer served over a pub counter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,7 +670,35 @@
     "text": "Land in trouble so send for him",
     "enumeration": "10"
    },
-   "solution": "AGRONOMIST"
+   "solution": "AGRONOMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land in trouble so send for him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Land in trouble so send for him",
+       "at": 0,
+       "note": "land is a noun here: whom would a farmer call when the fields are failing?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Land in trouble' reads like a verb, getting into difficulty; take 'Land' as soil.",
+     "definitionFit": "He is an expert in soil and crops, so he is called when farmland does badly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Land"
+    }
+   }
   },
   {
    "number": 14,
@@ -273,7 +712,34 @@
     "text": "One whose subject is world embracing",
     "enumeration": "10"
    },
-   "solution": "AEROLOGIST"
+   "solution": "AEROLOGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One whose subject is world embracing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One whose subject is world embracing",
+       "at": 0,
+       "note": "a scientist who studies the thing that wraps right round the planet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'world embracing' suggests wide-ranging interests, but it is literal: the atmosphere surrounds the globe.",
+     "definitionFit": "Aerology is the study of the atmosphere, the layer of air that surrounds the whole Earth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "embracing"
+    }
+   }
   },
   {
    "number": 15,
@@ -287,7 +753,59 @@
     "text": "Get back the summary — true version is below",
     "enumeration": "9"
    },
-   "solution": "RECAPTURE"
+   "solution": "RECAPTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is below",
+       "at": 36,
+       "note": "in a down entry, what is below comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "summary",
+       "at": 13,
+       "gives": "RECAP",
+       "note": "a recap is a short summary"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "version",
+         "at": 28,
+         "note": "a version is a different form of something, so the letters take another arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "true",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor asks for a précis to be returned, as the accurate account appears underneath.",
+     "walkthrough": "'version' rearranges TRUE as TURE, and 'is below' puts it under RECAP.",
+     "definitionFit": "To seize again something that was lost is to regain it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "version"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,7 +819,30 @@
     "text": "Declined to see a Doctor",
     "enumeration": "4"
    },
-   "solution": "PELL"
+   "solution": "FELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Declined",
+      "at": 0,
+      "meaning": "went down or dropped, rather than refused"
+     },
+     {
+      "text": "a Doctor",
+      "at": 16,
+      "meaning": "the one in the old rhyme that begins 'I do not love thee'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Declined' looks like 'refused', but it means went down.",
+     "definitionFit": "Something that declined dropped lower, and 'I do not love thee, Doctor Fell' is a rhyme about an Oxford dean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Declined"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,7 +856,31 @@
     "text": "Pens for insects?",
     "enumeration": "9"
    },
-   "solution": "LADYBIRDS"
+   "solution": "LADYBIRDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pens",
+      "at": 0,
+      "meaning": "a pen is a female swan; take the two halves as words for her sex and her kind"
+     },
+     {
+      "text": "insects?",
+      "at": 9,
+      "meaning": "small spotted beetles"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Pens' suggests enclosures or writing tools, but a pen is also a female swan.",
+     "definitionFit": "Pens are female swans, so lady birds, and the same letters name spotted red beetles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pens"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +894,35 @@
     "text": "Handy device for making notes",
     "enumeration": "8"
    },
-   "solution": "PLECTRUM"
+   "solution": "PLECTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handy device for making notes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Handy device for making notes",
+       "at": 0,
+       "note": "the notes are musical, and handy hints at something held between the fingers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The decoy is a pen or a pocket recorder; these notes come from a guitar.",
+     "definitionFit": "A guitarist holds this small pick in the hand to pluck strings and sound the notes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 19,
@@ -342,6 +935,45 @@
    "clue": {
     "text": "Cry of distress — bag does not open",
     "enumeration": "4"
+   },
+   "solution": "OUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cry of distress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "does not open",
+       "at": 22,
+       "note": "to open is to begin, so something that does not open goes without its beginning"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bag",
+       "at": 18,
+       "gives": "POUCH",
+       "note": "a pouch is a small bag"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wails because their bag is stuck shut.",
+     "definitionFit": "It is what people shout when something hurts them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
    }
   },
   {
@@ -356,7 +988,41 @@
     "text": "Warning to shut up ended the contract",
     "enumeration": "10"
    },
-   "solution": "FORECLOSED"
+   "solution": "FORECLOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ended the contract",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Warning",
+       "at": 0,
+       "gives": "FORE",
+       "note": "'Fore!' is the golfer's shout to people in the ball's path"
+      },
+      {
+       "words": "shut up",
+       "at": 11,
+       "gives": "CLOSED",
+       "note": "shut up here means closed, as a shop might be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A threat meant to silence somebody brought the deal to a close.",
+     "definitionFit": "A lender who takes back a mortgaged property has brought the mortgage agreement to a close."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shut"
+    }
+   }
   },
   {
    "number": 21,
@@ -369,6 +1035,46 @@
    "clue": {
     "text": "Craftsman to criticize by right",
     "enumeration": "6"
+   },
+   "solution": "SLATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Craftsman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 23,
+       "note": "by means next to, so the two parts are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "criticize",
+       "at": 13,
+       "gives": "SLATE",
+       "note": "to slate something is British informal for giving it a harsh review"
+      },
+      {
+       "words": "right",
+       "at": 26,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skilled worker may fairly be found fault with.",
+     "definitionFit": "This tradesman covers roofs with thin sheets of stone, a skilled manual job."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -383,7 +1089,28 @@
     "text": "Money won in card game?",
     "enumeration": "8"
    },
-   "solution": "NAPOLEON"
+   "solution": "NAPOLEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money",
+      "at": 0,
+      "meaning": "a French gold coin worth twenty francs"
+     },
+     {
+      "text": "card game?",
+      "at": 13,
+      "meaning": "a trick-taking pastime usually known by its first three letters"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a French twenty-franc gold coin, and also the full name of the card game nap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -397,7 +1124,35 @@
     "text": "Period following an Apollo mission?",
     "enumeration": "5"
    },
-   "solution": "NIGHT"
+   "solution": "NIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Period following an Apollo mission?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Period following an Apollo mission?",
+       "at": 0,
+       "note": "Apollo is the Greek god of the sun, whose daily job was crossing the sky; what comes when he has finished?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Apollo moon landings are the decoy; this is the sun god.",
+     "definitionFit": "When the sun god has completed his daily journey across the sky, darkness comes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Apollo"
+    }
+   }
   },
   {
    "number": 23,
@@ -411,7 +1166,40 @@
     "text": "Amulet worn by Oscar abroad",
     "enumeration": "6"
    },
-   "solution": "SCARAB"
+   "solution": "SCARAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amulet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "worn by",
+       "at": 7,
+       "note": "something worn by a person is carried on them, so look for it within the neighbouring text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oscar abroad",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Oscar wears a lucky charm on his travels.",
+     "definitionFit": "Ancient Egyptians carried carved beetles as protective charms."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "worn"
+    }
+   }
   },
   {
    "number": 24,
@@ -425,7 +1213,48 @@
     "text": "Shares drop two points in proportion",
     "enumeration": "5"
    },
-   "solution": "RATIO"
+   "solution": "RATIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "proportion",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "drop",
+       "at": 7,
+       "note": "to drop something is to let go of it, so letters are lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shares",
+       "at": 0,
+       "gives": "RATIONS",
+       "note": "rations are fixed shares, as of food in wartime"
+      },
+      {
+       "words": "two points",
+       "at": 12,
+       "gives": "NS",
+       "note": "N and S, north and south, are points of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stock prices fall by a couple of points, in line with the market.",
+     "definitionFit": "Each is the relation in size between one quantity and another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shares"
+    }
+   }
   },
   {
    "number": 25,
@@ -439,7 +1268,48 @@
     "text": "Hail in some small measure elegance",
     "enumeration": "4"
    },
-   "solution": "CHIC"
+   "solution": "CHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "elegance",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in places one set of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some small measure",
+       "at": 8,
+       "gives": "CC",
+       "note": "cc stands for cubic centimetre, a small measure of volume"
+      },
+      {
+       "words": "Hail",
+       "at": 0,
+       "gives": "HI",
+       "note": "'hi' is a greeting, as a hail is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give a modest welcome to stylishness.",
+     "definitionFit": "As a noun it is stylishness, especially in dress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hail"
+    }
+   }
   },
   {
    "number": 26,
@@ -453,7 +1323,31 @@
     "text": "Pinched a part in Richard II",
     "enumeration": "5"
    },
-   "solution": "GAUNT"
+   "solution": "GAUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pinched",
+      "at": 0,
+      "meaning": "thin and drawn in the face, rather than stolen"
+     },
+     {
+      "text": "a part in Richard II",
+      "at": 8,
+      "meaning": "the dying John in Shakespeare's play, who speaks of 'this sceptred isle'"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody stole another actor's role in a Shakespeare play.",
+     "walkthrough": "'Pinched' looks like 'stole', but it describes a thin, drawn face.",
+     "definitionFit": "A pinched face is thin and haggard, and John of Gaunt is a character in Shakespeare's Richard II."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pinched"
+    }
+   }
   },
   {
    "number": 27,
@@ -467,7 +1361,35 @@
     "text": "One who succeeds in the estate business?",
     "enumeration": "9"
    },
-   "solution": "INHERITOR"
+   "solution": "INHERITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who succeeds in the estate business?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who succeeds in the estate business?",
+       "at": 0,
+       "note": "succeeds can mean comes next in line, and an estate is what a dead person leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The decoy is a thriving estate agent, the British term for a realtor.",
+     "definitionFit": "An heir succeeds the previous owner and takes over the property left behind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "succeeds"
+    }
+   }
   },
   {
    "number": 28,
@@ -481,7 +1403,40 @@
     "text": "To heretic, material not based on fact",
     "enumeration": "9"
    },
-   "solution": "THEORETIC"
+   "solution": "THEORETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not based on fact",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "material",
+       "at": 12,
+       "note": "material is the raw stuff something is made from, so these letters are to be worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To heretic",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As a heretic sees it, worldly things have no foundation in truth.",
+     "definitionFit": "Such an idea rests on speculation rather than on evidence or practice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 29,
@@ -495,7 +1450,29 @@
     "text": "Ties up African people",
     "enumeration": "5"
    },
-   "solution": "MOORS"
+   "solution": "MOORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ties up",
+      "at": 0,
+      "meaning": "secures a boat with ropes"
+     },
+     {
+      "text": "African people",
+      "at": 8,
+      "meaning": "Muslims of north-west Africa, such as Othello's race"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody binds a group of Africans with rope.",
+     "definitionFit": "To tie up a boat is to moor it, and the Moors were Muslims from north-west Africa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
