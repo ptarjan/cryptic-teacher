@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "38 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 35 answers the paper printed; printed-crossing fills: 11-across",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "38 entries, 85 crossings, 0 conflicts, agrees with the 35 answers the paper printed",
   "printed": {
    "1-across": "BETHLEM",
    "1-down": "BADGERS",
@@ -57,6 +57,9 @@
    "33-across": "RETASTE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +74,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "BETHLEM"
+   "solution": "BETHLEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Royal hospital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Royal hospital",
+       "at": 0,
+       "note": "a London psychiatric hospital with 'Royal' in its title, founded in the Middle Ages"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The London institution whose nickname gave English the word 'bedlam' has 'Royal' in its full title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -86,7 +114,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "BADGERS"
+   "solution": "BADGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Much hunted beasts naturally show some sign of worry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Much hunted beasts naturally show some sign of worry",
+       "at": 0,
+       "note": "the animals were baited with dogs, and their name is also a verb meaning pesters or worries"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These striped burrowing animals were baited with dogs, and the same word as a verb means pesters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -101,7 +154,11 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "TEMPERAMENTALLY"
+   "solution": "TEMPERAMENTALLY",
+   "annotationWithheld": {
+    "why": "Held as 'Party men all meet': the fifteen letters are an anagram of the answer, but the held text has no anagram indicator or definition; an '(anag.)' label is probably lost and there is no scan to show it.",
+    "clue": "Party men all meet"
+   }
   },
   {
    "number": 3,
@@ -115,7 +172,42 @@
     "text": "This may be narrow, but never lean.",
     "enumeration": "4"
    },
-   "solution": "LANE"
+   "solution": "LANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may be narrow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "never",
+       "at": 24,
+       "note": "never says the letters do not stay as they are printed, so they must be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lean",
+       "at": 30,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something can be slim without ever being thin.",
+     "walkthrough": "'Never' signals the anagram of LEAN: the letters are right, but never in that order.",
+     "definitionFit": "A country road between hedges is often tight for width."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lean"
+    }
+   }
   },
   {
    "number": 4,
@@ -130,7 +222,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "MENHIR"
+   "solution": "MENHIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient monument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ancient monument",
+       "at": 0,
+       "note": "a single tall standing stone set upright in prehistoric times, as in Brittany or Cornwall"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a tall upright stone raised in prehistoric times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -141,11 +258,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "The colour might bede trop and nothing more.",
+    "text": "The colour might be de trop and nothing more.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "TROOPED"
+   "solution": "TROOPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 11,
+       "note": "what might be is one possible outcome, so the letters may settle into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "de trop",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "words": "nothing more",
+       "at": 32,
+       "gives": "O",
+       "note": "nothing is zero, written O, and 'more' says it is one extra letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shade of paint or cloth is simply too much, and that is all there is to say.",
+     "walkthrough": "The colour is a regiment's flag, not a shade. 'Might be' signals the anagram of DE TROP and O.",
+     "definitionFit": "A regimental flag is paraded before the soldiers in a yearly London ceremony, and this is what has then been done to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
+   }
   },
   {
    "number": 5,
@@ -156,10 +314,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Not the 'sort, of tile you'll find 21 on.",
+    "text": "Not the sort of tile you'll find 21 on.",
     "enumeration": "6"
    },
-   "solution": "TOPPER"
+   "solution": "TOPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the sort of tile you'll find 21 on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the sort of tile you'll find 21 on",
+       "at": 0,
+       "note": "'tile' is old slang for a hat, as well as a piece of roofing where an animal might prowl at night"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'Tile' is old British slang for a hat, and this is a tall silk one, not part of a roof."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -174,7 +357,32 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "OATS"
+   "solution": "OATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A young man's follies are wild",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A young man's follies are wild",
+       "at": 0,
+       "note": "a young man is said to sow a wild kind of cereal when he misbehaves before settling down"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Youthful misbehaviour is called sowing this cereal, with 'wild' in front of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -189,7 +397,62 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "PRIMARYSCHOLARS"
+   "solution": "PRIMARYSCHOLARS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "who is only second to",
+       "at": 31,
+       "note": "being second to something means standing behind it, so this part follows the one named next"
+      },
+      {
+       "text": "are after",
+       "at": 15,
+       "note": "after means later in order, so one part is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a bit of a",
+         "at": 53,
+         "note": "a bit of something is only part of it, so just the opening of the word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prig",
+         "at": 64
+        }
+       ]
+      },
+      {
+       "words": "Mary",
+       "at": 25,
+       "note": "taken as written"
+      },
+      {
+       "words": "All the pupils",
+       "at": 0,
+       "gives": "SCHOLARS",
+       "note": "pupils are children who attend school, or learners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every child in the class is chasing Mary, who is nearly the most self-righteous girl there.",
+     "walkthrough": "The clue runs backwards: 'a bit of a' trims the last word, 'second to' puts the girl behind it, and 'are after' puts the pupils last. There is no separate definition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -204,7 +467,42 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "DESPAIR"
+   "solution": "DESPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tennyson called it divine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be",
+       "at": 57,
+       "note": "what something can be is a possible form, so the letters are free to take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "praised",
+       "at": 64,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Tennyson thought something heavenly, though maybe not for being admirable.",
+     "walkthrough": "'Can be' signals the anagram of PRAISED. Tennyson's lyric 'Tears, idle tears' supplies the definition.",
+     "definitionFit": "Tennyson's 'Tears, idle tears' rise from the depth of some divine hopelessness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "praised"
+    }
+   }
   },
   {
    "number": 9,
@@ -219,7 +517,32 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "DAMONANDPYTHIAS"
+   "solution": "DAMONANDPYTHIAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These friends saved life by death",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These friends saved life by death",
+       "at": 0,
+       "note": "in Greek legend one man stood hostage for his condemned friend, who came back to die, and both were spared"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the Greek legend each man was ready to die for the other, and the tyrant was so moved that he pardoned them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -234,7 +557,32 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "EYES"
+   "solution": "EYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hath not a Jew",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hath not a Jew",
+       "at": 0,
+       "note": "Shylock's question in The Merchant of Venice, broken off before its last word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing word completes Shylock's question in Shakespeare's play, and it names the organs of sight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -245,11 +593,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Even if able, he won't. enjoy his wealth.",
+    "text": "Even if able, he won't enjoy his wealth.",
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "MISER"
+   "solution": "MISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even if able, he won't enjoy his wealth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even if able, he won't enjoy his wealth",
+       "at": 0,
+       "note": "a man who hoards his money gets no pleasure from it, and putting 'able' after his name gives a word for wretched"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A hoarder of money cannot bear to spend it, so his riches bring him no pleasure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -264,7 +637,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "MINARET"
+   "solution": "MINARET",
+   "annotationWithheld": {
+    "why": "Held as 'I am tower.': 'tower' defines MINARET and I AM gives three of its letters, but the text supplying N, R, E, T and the anagram indicator (perhaps 'I am rent') is missing.",
+    "clue": "I am tower."
+   }
   },
   {
    "number": 12,
@@ -275,11 +652,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "To an outfitter \"dud ties may bea kind of insult.",
+    "text": "To an outfitter \"dud ties\" may be a kind of insult.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "STUDIED"
+   "solution": "STUDIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a kind of insult",
+      "at": 34,
+      "note": "describes an insult that is deliberate, so the word goes in front of 'insult'"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "To an outfitter",
+       "at": 0,
+       "note": "an outfitter alters what comes into the shop until it fits, so the letters get altered too"
+      },
+      {
+       "text": "may be",
+       "at": 27,
+       "note": "what something may be is a possible form, so the letters can take up another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dud ties",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A menswear seller might be offended to hear his neckties called worthless.",
+     "walkthrough": "'To an outfitter' and 'may be' together signal the anagram of DUD TIES. An outfitter is a British seller of men's clothes.",
+     "definitionFit": "A deliberate, calculated slight is described by this adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ties"
+    }
+   }
   },
   {
    "number": 13,
@@ -290,11 +708,64 @@
    },
    "length": 7,
    "clue": {
-    "text": "As is well known, sheep among leer is backward.",
+    "text": "As is well known, sheep among deer is backward.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "REPUTED"
+   "solution": "REPUTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As is well known",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is backward",
+       "at": 35,
+       "note": "backward means facing the other way, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "among",
+         "at": 24,
+         "note": "among means surrounded by, so one part sits inside the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deer",
+         "at": 30,
+         "note": "taken as written"
+        },
+        {
+         "words": "sheep",
+         "at": 18,
+         "gives": "TUP",
+         "note": "a tup is a ram, a male sheep"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone knows that a sheep is slow-witted when it lives with a herd of deer.",
+     "walkthrough": "'Among' puts the ram inside the herd, making DETUPER, and 'is backward' turns the whole run round, not just one animal.",
+     "definitionFit": "It describes something as generally believed or said to be so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 14,
@@ -308,6 +779,32 @@
     "text": "Birthplace of the rubber industry.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "PARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birthplace of the rubber industry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Birthplace of the rubber industry",
+       "at": 0,
+       "note": "the Brazilian port and state near the mouth of the Amazon that first exported the material and gave its name to the best grade"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This Brazilian state on the lower Amazon is where the trade in wild latex grew up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -328,7 +825,32 @@
      }
     ]
    },
-   "solution": "FIRTREE"
+   "solution": "FIRTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This has geometrical fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This has geometrical fruit",
+       "at": 0,
+       "note": "the fruit is a cone, which is also a solid figure in geometry"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An evergreen conifer bears cones, and a cone is also a solid shape in mathematics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -343,7 +865,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "FACED"
+   "solution": "FACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though exposed the card is still concealed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though exposed the card is still concealed",
+       "at": 0,
+       "note": "a card turned to show its front is exposed, yet the top card of a suit still lies inside the word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A card turned up to show its front is exposed, while ACE stays hidden within the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -358,7 +905,39 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ERROR"
+   "solution": "ERROR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is here itself a victim of the guillotine",
+       "at": 22,
+       "note": "the guillotine cuts off heads, so the first letter is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The French Revolution",
+       "at": 0,
+       "gives": "TERROR",
+       "note": "the Terror was its bloodiest period, in 1793 and 1794"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French Revolution ends up being executed by its own machine.",
+     "walkthrough": "The clue has no separate definition. 'A victim of the guillotine' beheads TERROR by removing its first T."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -373,7 +952,42 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "SEAMAN"
+   "solution": "SEAMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he is often able",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "he may be",
+       "at": 8,
+       "note": "what someone may be is a possible form, so the letters can take up a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mean as",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stingy man is nevertheless often competent.",
+     "walkthrough": "'He may be' signals the anagram of MEAN AS. 'Able' is a naval rating, not a compliment.",
+     "definitionFit": "In the navy, 'able' is the rating of a trained sailor above the ordinary grade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "able"
+    }
+   }
   },
   {
    "number": 18,
@@ -388,7 +1002,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "PRAYER"
+   "solution": "PRAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Petition answered favourably in the middle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Petition answered favourably in the middle",
+       "at": 0,
+       "note": "a plea, often to God, and the three letters at the centre of the word are an old way of saying yes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a plea addressed to God, and its central letters, AYE, give the favourable reply."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -399,11 +1038,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Mrs. 's was scandalous.",
+    "text": "Mrs. —'s was scandalous.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "CANDOUR"
+   "solution": "CANDOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs. —'s was scandalous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mrs. —'s was scandalous",
+       "at": 0,
+       "note": "the blank is a gossip in Sheridan's play The School for Scandal, whose surname is also a word for frankness"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sheridan's gossip in The School for Scandal has a surname meaning frankness, and her frankness spread scandal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -418,7 +1082,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "OPENER"
+   "solution": "OPENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eye it if you want a surprise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eye it if you want a surprise",
+       "at": 0,
+       "note": "put 'eye' in front of the word and you have a name for a startling revelation"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "With 'eye' placed before it, the word names a startling revelation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -433,7 +1122,42 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "OVERTOP"
+   "solution": "OVERTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First stage of an advance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might easily be made",
+       "at": 27,
+       "note": "what might be made into something else can be reworked, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to prove",
+       "at": 48,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening step of some progress could readily be demonstrated.",
+     "walkthrough": "'Might easily be made' signals the anagram of TO PROVE. The advance is an infantry attack from the trenches.",
+     "definitionFit": "In the First World War an infantry attack began by climbing over the parapet of the trench."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "advance"
+    }
+   }
   },
   {
    "number": 21,
@@ -464,7 +1188,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "TERRENE"
+   "solution": "TERRENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Earthly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Earthly",
+       "at": 0,
+       "note": "belonging to this world and not to heaven, from the Latin for land"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a rare adjective from Latin 'terra', land, meaning of this world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -479,7 +1228,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "DEMETER"
+   "solution": "DEMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "However badly the deity treats farmers she gives full measure in the end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "However badly the deity treats farmers she gives full measure in the end",
+       "at": 0,
+       "note": "the Greek goddess of the harvest, whose name ends in the spelling of a device that measures"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "She is the Greek goddess of corn and harvest, and the last five letters of her name are a measuring device."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -490,11 +1264,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Joiners' headgear for Churehmen.",
+    "text": "Joiners' headgear for Churchmen.",
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "MITRES"
+   "solution": "MITRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joiners' headgear for Churchmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Joiners' headgear for Churchmen",
+       "at": 0,
+       "note": "the tall hats worn by bishops share their name with the angled corner joints that a joiner cuts in wood"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bishops wear these tall pointed hats, and carpenters use the same word for angled corner joints."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -509,7 +1308,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "TETHER"
+   "solution": "TETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Radius of action",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Radius of action",
+       "at": 0,
+       "note": "a rope fixed to a post lets a grazing animal move only within a circle, so its length is the radius"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The rope tying a grazing animal to a post sets how far it can roam."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -520,11 +1344,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "Painter of\" Youth on the Prow and Pleasure at the Helm.",
+    "text": "Painter of \"Youth on the Prow and Pleasure at the Helm.\"",
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "ETTY"
+   "solution": "ETTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter of \"Youth on the Prow and Pleasure at the Helm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Painter of \"Youth on the Prow and Pleasure at the Helm",
+       "at": 0,
+       "note": "the picture is by a York-born English artist of the early 1800s, William by first name, known for his nudes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "William, the York-born artist known for nudes, exhibited this picture in 1832."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -539,7 +1388,11 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "TIDED"
+   "solution": "TIDED",
+   "annotationWithheld": {
+    "why": "Held as 'Beheaded, you might have died. 2': without its first letter TIDED leaves IDED, an anagram of 'died', but no clue word defines TIDED or supplies its T, and the stray '2' suggests lost text.",
+    "clue": "Beheaded, you might have died. 2"
+   }
   },
   {
    "number": 28,
@@ -554,7 +1407,32 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "HOUR"
+   "solution": "HOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This glass never holds anything to drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This glass never holds anything to drink",
+       "at": 0,
+       "note": "the word goes in front of 'glass' to name a timer that is filled with sand"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Placed before 'glass', it names a timer that contains only sand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -569,7 +1447,32 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "OFFA"
+   "solution": "OFFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King of Mercia, whose work still makes its mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "King of Mercia, whose work still makes its mark",
+       "at": 0,
+       "note": "the work is a long earth bank, or dyke, built in the 700s and still marking much of the border between England and Wales"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This Anglo-Saxon ruler built the dyke that still runs along the Welsh border."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -584,7 +1487,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "ABET"
+   "solution": "ABET",
+   "annotationWithheld": {
+    "why": "Held as 'A sacred river may guillotine, run into this': ALPH, Coleridge's sacred river, runs into ABET to make ALPHABET, but 'guillotine,' has no job and looks like text from another clue or a misread phrase.",
+    "clue": "A sacred river may guillotine, run into this."
+   }
   },
   {
    "number": 31,
@@ -599,7 +1506,32 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "TOLLFORTHEBRAVE"
+   "solution": "TOLLFORTHEBRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A poetic naval requiem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A poetic naval requiem",
+       "at": 0,
+       "note": "William Cowper's poem mourning the sailors lost when the warship Royal George sank in 1782"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are the opening words of Cowper's poem mourning the sailors drowned in the Royal George."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -614,7 +1546,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PAYDAYS"
+   "solution": "PAYDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Times of (comparative) plenty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Times of (comparative) plenty",
+       "at": 0,
+       "note": "the dates when wages arrive, so a worker is briefly better off than in the rest of the week"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "When wages are handed out, a worker has more money than at other times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 33,
@@ -629,7 +1586,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "RETASTE"
+   "solution": "RETASTE",
+   "annotationWithheld": {
+    "why": "Held as 'A street anag down': an anagram of A STREET labelled '(anag.)', but 'down' is the next column's heading run on, and there is no scan to show the clue as printed.",
+    "clue": "A street anag down"
+   }
   }
  ]
 }
