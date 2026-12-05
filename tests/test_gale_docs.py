@@ -423,7 +423,8 @@ check("image names carry a date", [D(1935, 5, 25), D(1985, 3, 12), D(1990, 5, 8)
 real = {D(1935, 5, d): n for d, n in [(13, 47062), (14, 47063), (15, 47064), (16, 47065), (17, 47066), (18, 47067),
                                       (20, 47068), (21, 47069), (22, 47070), (23, 47071), (24, 47072), (25, 47073),
                                       (27, 47074), (28, 47075)]}
-listed_under = {D(1935, 5, 14): D(1935, 5, 25), D(1935, 5, 25): D(1935, 5, 27), D(1935, 5, 27): D(1935, 5, 14)}
+# true date: the date Gale's calendar lists it under (05-14's issue is listed under 05-27, and so on)
+listed_under = {D(1935, 5, 14): D(1935, 5, 27), D(1935, 5, 25): D(1935, 5, 14), D(1935, 5, 27): D(1935, 5, 25)}
 by_listed = {listed_under.get(d, d): d for d in real}   # listed date: the true date of the issue under it
 
 class MonthGale(gd.Gale):
