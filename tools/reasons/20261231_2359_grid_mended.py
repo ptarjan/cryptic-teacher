@@ -25,4 +25,4 @@ def due(row):
                and str(v.get("skip") or "").startswith("already held") for v in row.get("verdicts") or ())
 
 
-REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, kept=True, due=due)
+REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, blanket=True, kept=True, due=due)
