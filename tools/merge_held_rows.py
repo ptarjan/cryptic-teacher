@@ -90,7 +90,15 @@ def common_version(path, head, work):
     versions that hold the same rows, come out at the fewest. Of those the oldest
     is taken: a row the copy lacks and the version holds is a row the copy
     settled, while a newer version would turn the rows origin added since into
-    rows the copy settled, and they would never arrive."""
+    rows the copy settled, and they would never arrive.
+
+    The oldest of the ties is a guess, and a wrong one for a row added after it: the copy
+    lacks it (the run settled it), the old version lacks it too, so it reads as a row origin
+    added, and arrives again (12-05: four `clue joined to its continuation light` rows, added
+    that day, came back after their redos shipped, and the site kept hiding the new hints).
+    The commit the tree sat on before this sync moved it (ORIG_HEAD, which the sync's
+    `reset --keep` leaves) is the version the copy grew from, so when it ties for the
+    fewest it is taken before any guess."""
     mine = keys(work)
     best, best_n = head, None
     for text in versions(path, head):
@@ -100,7 +108,17 @@ def common_version(path, head, work):
         n = len(mine - keys(v))
         if best_n is None or n <= best_n:
             best, best_n = text, n
+    was = moved_from(path)
+    if was is not None and (v := parse(was)) is not None and len(mine - keys(v)) == best_n:
+        return was
     return best
+
+
+def moved_from(path):
+    """`path` as the commit the tree sat on before its last reset had it; None when there is none
+    (a tree never moved, a file that commit lacked)."""
+    sha = (git("rev-parse", "-q", "--verify", "ORIG_HEAD") or "").strip()
+    return git("show", f"{sha}:{path}") if sha else None
 
 
 LIST_DIR = "tools/data/shape_reannotate/"

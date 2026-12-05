@@ -189,4 +189,30 @@ check "an idle puzzle's row the tree lacks comes back" 'has "$(ids_of $I)" 2a'
 check "a puzzle being written keeps its mark in the same shard" 'grep -q "\"x-1#1a\", \"reason\": \"r\", \"tried\": true" $I'
 check "a shard the tree emptied comes back" 'cmp -s $E <(git show HEAD:$E)'
 check "a shard origin does not have goes" '[ ! -e tools/data/shape_reannotate/w-00.json ]'
+
+# 12-05 06:54: a bag run was filing four 'clue joined to its continuation light' redos
+# (ftcryptic-7074 26d, independent-8911 27d, times-3554 7d, times-4691 13a) when the sync
+# moved the tree. Each run had settled its row, but the rows were that day's, and an older
+# version of the shard held every row the tree did and lacked them: it was taken for the
+# version the tree grew from, so the settled rows read as rows origin had added, and came
+# back. The site kept hiding the new hints and the burn redid them again.
+cd "$t/m"; g pull -q origin master 2>/dev/null
+V=tools/data/shape_reannotate/v-00.json
+echo hinted > puzzles/x/1/v-1.json
+rows '{"id": "v-1#1a", "reason": "r"}' '{"id": "v-2#1a", "reason": "r"}' > $V
+g add -A; g commit -qm "v list, old"; g push -q origin HEAD:master
+rows '{"id": "v-1#1a", "reason": "r"}' '{"id": "v-1#26d", "reason": "clue joined to its continuation light: hint read the first light alone"}' \
+  '{"id": "v-2#1a", "reason": "r"}' '{"id": "v-1#27d", "reason": "clue joined to its continuation light: hint read the first light alone"}' > $V
+g commit -qam "joined rows queued"; g push -q origin HEAD:master
+cd "$t/b"; git fetch -q origin master; g reset -q --hard origin/master
+echo in-flight > puzzles/x/1/v-1.json
+rows '{"id": "v-1#1a", "reason": "r"}' '{"id": "v-2#1a", "reason": "r"}' > $V
+cd "$t/m"; rows '{"id": "v-1#1a", "reason": "r"}' '{"id": "v-1#26d", "reason": "clue joined to its continuation light: hint read the first light alone"}' \
+  '{"id": "v-2#1a", "reason": "r"}' '{"id": "v-1#27d", "reason": "clue joined to its continuation light: hint read the first light alone"}' '{"id": "v-2#2a", "reason": "r"}' > $V
+g commit -qam "another row"; g push -q origin HEAD:master
+cd "$t/b"; git fetch -q origin master
+sync_tree >"$t/out" 2>&1; rc=$?
+ids=$(ids_of $V)
+check "the tree's run settled two rows of its puzzle: they stay settled" '[ "$rc" -eq 0 ] && ! has "$ids" 26d && ! has "$ids" 27d'
+check "and a row origin added meanwhile still arrives" 'has "$ids" 2a'
 exit $fail
