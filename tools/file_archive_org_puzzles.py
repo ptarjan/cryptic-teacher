@@ -38800,21 +38800,13 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
         commit(None, raw, verdict)
     else:
         commit(None, puzzle, verdict)
-    if held_path.exists() and not verdict.get("answersOnly") and grid_mended(puzzle, held_path):
-        # GRID_MENDED: the held grid is this tool's picture read, a cell short of the half-turn symmetry every printed
-        # blocked grid has; this reading's picture is symmetric. It replaces the held file (answers of unchanged
-        # lights kept), where improves() sees "another grid" and the reading was skipped as already held.
-        held_old = json.loads(held_path.read_text())
-        was = {entry_id(e): e for e in held_old["entries"]}
-        for e in puzzle["entries"]:
-            h = was.get(entry_id(e))
-            if h and h.get("solution") and h["length"] == e["length"] and h["position"] == e["position"]:
-                e["solution"] = h["solution"]
-                if h.get("annotation"):
-                    e["annotation"] = h["annotation"]
-        verdict["gridMended"] = True
-        if commit(held_at, puzzle, verdict):
-            return
+    if held_path.exists() and not verdict.get("answersOnly"):
+        # GRID_MENDED: the held grid is this tool's picture read, off the half-turn symmetry this reading's picture of it
+        # has. Its lights move to the new grid first; the reading then merges into the file as into any on its own grid.
+        moved = grid_mended(puzzle, held_path)
+        if moved is not None:
+            verdict["gridMended"] = moved[1]
+            commit(held_at, moved[0], verdict)
     mended = mend_held(puzzle, held_path) if held_path.exists() else None
     # A reading drops no held answer it gives none for, but by a named rule (held_drops): its misread and
     # uncrossed filters left out reads, not the held answers (10-22..25: 312 Times files lost 986 held
@@ -39152,21 +39144,44 @@ def half_turn(grid):
 
 
 def grid_mended(puzzle, path, tool=TOOL):
-    """Whether the file at `path` (`tool`'s, its grid the picture's: gridOrigin published, no hand-read light) holds a
-    grid off half-turn symmetry, same size, that `puzzle` (its reading's picture) has symmetric, the held grid's white
-    cells all white there too or the reverse (a light cut short by a speckled cell read as a block, times-252, 164-166,
-    183, 192, ftcryptic-4061, 5216), and no clue the file has goes blank by it. Nothing but the picture's pattern
-    differs; a reading on a grid the held one is not a misread of is left to improves()."""
+    """(the file at `path` with its lights on `puzzle`'s grid, the lights that moved), or None: the file is `tool`'s, its
+    grid the picture's (gridOrigin published, no hand-read light) and off half-turn symmetry, and `puzzle`'s grid, of the
+    same size, is symmetric and only adds white cells to it or only takes some away (a light cut short by a speckled cell
+    read as a block: times-252, 164-166, 183, 192), every light with a clue still there under its number. A light whose
+    cells are the same keeps all it has; one whose cells changed keeps its clue and loses its answer and annotation."""
     old = json.loads(path.read_text())
     src = old.get("source") or {}
     if src.get("acquiredBy") != tool or src.get("gridOrigin") != "published" or provenance.hand_lights(old) \
             or old.get("dimensions") != puzzle.get("dimensions") or "blog" in (old.get("solutions") or {}):
-        return False
+        return None
     held, new = trove_solution_ocr.puzzle_grid(old), trove_solution_ocr.puzzle_grid(puzzle)
     if held == new or half_turn(held) or not half_turn(new):
-        return False
-    texts = {entry_id(e) for e in puzzle["entries"] if ((e.get("clue") or {}).get("text") or "").strip()}
-    return all(entry_id(e) in texts for e in old["entries"] if ((e.get("clue") or {}).get("text") or "").strip())
+        return None
+    changes = {(a, b) for h, n in zip(held, new) for a, b in zip(h, n) if a != b}
+    if len(changes) != 1:
+        return None
+    was = {entry_id(e): e for e in old["entries"]}
+    now = {entry_id(e) for e in puzzle["entries"]}
+    if any(i not in now for i, e in was.items() if ((e.get("clue") or {}).get("text") or "").strip()):
+        return None
+    entries, moved, changed = [], [], {}
+    for e in puzzle["entries"]:
+        h = was.get(entry_id(e))
+        if h is None:
+            e = {**copy.deepcopy(e), "solution": None}
+            moved.append(entry_id(e))
+        elif (h["length"], h["position"]) == (e["length"], e["position"]):
+            e = h
+        else:
+            if h.get("solution"):
+                changed[entry_id(h)] = None
+            e = {**h, "length": e["length"], "position": e["position"], "solution": None}
+            e.pop("annotation", None)
+            moved.append(entry_id(e))
+        entries.append(e)
+    old["entries"] = entries
+    sync_printed(old, changed)
+    return old, sorted(moved)
 
 
 def improves(puzzle, path, tool=TOOL):
