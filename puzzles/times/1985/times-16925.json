@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed, 17-across, 22-down left blank (its definition is mid-clue)",
   "printed": {
    "1-across": "BEHINDHAND",
    "2-down": "EYEFUL",
@@ -46,8 +46,15 @@
    "24-down": "ARNE",
    "26-across": "INTERN",
    "27-across": "EXPERIMENT"
-  }
+  },
+  "partial": [
+   "17-across",
+   "22-down"
+  ]
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +68,41 @@
     "text": "Supporting worker in arrears",
     "enumeration": "10"
    },
-   "solution": "BEHINDHAND"
+   "solution": "BEHINDHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in arrears",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Supporting",
+       "at": 0,
+       "gives": "BEHIND",
+       "note": "someone who supports a cause is behind it"
+      },
+      {
+       "words": "worker",
+       "at": 11,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in a farm or factory"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is helping out an employee who has fallen into debt.",
+     "definitionFit": "Someone late with the rent or other payments is said to be this, an older form of 'behind'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Supporting"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +116,35 @@
     "text": "What may be comprehensively regarded as beauty",
     "enumeration": "6"
    },
-   "solution": "EYEFUL"
+   "solution": "EYEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What may be comprehensively regarded as beauty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What may be comprehensively regarded as beauty",
+       "at": 0,
+       "note": "'regarded' means looked at and 'comprehensively' means to capacity: a good long look, and slang for an attractive person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Regarded' seems to mean considered, but it means looked at.",
+     "definitionFit": "Slang for a good-looking person, literally as much as the sight can take in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "regarded"
+    }
+   }
   },
   {
    "number": 3,
@@ -95,7 +164,44 @@
      }
     ]
    },
-   "solution": "INPERSON"
+   "solution": "INPERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "using no go-between",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INPERSON",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 22,
+       "note": "we hear means the words are taken by ear rather than as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Landlord or landlady",
+       "at": 0,
+       "gives": "INNPERSON",
+       "note": "someone of either sex who keeps a pub, put as a gender-neutral job title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a property owner deals with tenants directly, without an agent.",
+     "definitionFit": "Doing something face to face, yourself, needs no intermediary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Landlord"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +221,41 @@
      }
     ]
    },
-   "solution": "DANISHBLUE"
+   "solution": "DANISHBLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fare from Scandinavia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Euro",
+       "at": 26,
+       "gives": "DANISH",
+       "note": "a European nationality, that of the people of Copenhagen"
+      },
+      {
+       "words": "Conservative",
+       "at": 32,
+       "gives": "BLUE",
+       "note": "blue is the colour of Britain's Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A right-wing politician in Europe pays for a ticket from Sweden or Norway.",
+     "definitionFit": "Fare here is food: this is a strong veined cheese from Denmark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fare"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +275,45 @@
      }
     ]
    },
-   "solution": "ANYMORE"
+   "solution": "ANYMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Still",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 6,
+       "gives": "A"
+      },
+      {
+       "words": "New York",
+       "at": 8,
+       "gives": "NY"
+      },
+      {
+       "words": "author",
+       "at": 17,
+       "gives": "MORE",
+       "note": "Sir Thomas More wrote Utopia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person remains a writer from Manhattan.",
+     "definitionFit": "Both mean 'to this day', as in 'does he live here still?'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Still"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +327,45 @@
     "text": "Flower-girl's inconclusive support for speaker",
     "enumeration": "4"
    },
-   "solution": "DAIS"
+   "solution": "DAIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "support for speaker",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "inconclusive",
+       "at": 14,
+       "note": "inconclusive means having no conclusion, so the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Flower-girl's",
+       "at": 0,
+       "gives": "DAISY",
+       "note": "Daisy is a flower and a girl's name"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A street seller of blooms gives an orator only half-hearted backing.",
+     "definitionFit": "The raised platform at the end of a hall holds up whoever is giving the address."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "support"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +379,30 @@
     "text": "Critic who watches the repeats?",
     "enumeration": "8"
    },
-   "solution": "REVIEWER"
+   "solution": "REVIEWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Critic",
+      "at": 0,
+      "meaning": "someone who judges books, plays or films in the press"
+     },
+     {
+      "text": "who watches the repeats?",
+      "at": 7,
+      "meaning": "a person seeing TV programmes again, with the prefix for 'again' before the word for one of the audience"
+     }
+    ],
+    "explanation": {
+     "surface": "A television journalist sits through old programmes.",
+     "definitionFit": "A critic writes notices; someone who watches repeats is a viewer for a second time."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +416,32 @@
     "text": "Teaching one in classics class",
     "enumeration": "10"
    },
-   "solution": "MASTERWORK"
+   "solution": "MASTERWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teaching",
+      "at": 0,
+      "meaning": "the job done by a male teacher at a school, put as two words"
+     },
+     {
+      "text": "one in classics class",
+      "at": 9,
+      "meaning": "a supreme piece of art, one belonging to the category of classics"
+     }
+    ],
+    "explanation": {
+     "surface": "Giving a lesson to a single pupil of Latin and Greek.",
+     "walkthrough": "'Classics class' looks like a Latin lesson, but it is the category of great works of art.",
+     "definitionFit": "Teaching is what a schoolmaster does; an outstanding piece of art ranks among the classics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +455,60 @@
     "text": "Articles one finally returned for goddess",
     "enumeration": "6"
    },
-   "solution": "ATHENA"
+   "solution": "ATHENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "goddess",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finally",
+       "at": 13,
+       "note": "finally means at the end, so what it goes with comes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Articles",
+       "at": 0,
+       "gives": "ATHE",
+       "note": "two grammatical articles, the indefinite one and then the definite one"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 21,
+         "note": "returned means sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 9,
+         "gives": "AN",
+         "note": "the article used before a vowel means one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some items, the last of them given back, belong to a deity.",
+     "definitionFit": "The Greek deity of wisdom and war, patron of her namesake city."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Articles"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +522,41 @@
     "text": "Needed by any power, perhaps",
     "enumeration": "8"
    },
-   "solution": "WEAPONRY"
+   "solution": "WEAPONRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Needed by any power, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 21,
+       "note": "perhaps suggests one possibility among several, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any power",
+       "at": 10,
+       "note": "taken as written, the eight letters needed"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something that every strong nation might require.",
+     "definitionFit": "A state that wants to count as a military force must have arms."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +570,48 @@
     "text": "Character wrong to go at top speed on motorway",
     "enumeration": "8"
    },
-   "solution": "MISPRINT"
+   "solution": "MISPRINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Character wrong",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 35,
+       "note": "on means added to the end of, so one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "motorway",
+       "at": 38,
+       "gives": "MI",
+       "note": "Britain's first long motorway is the M1, its figure one written as the letter I"
+      },
+      {
+       "words": "to go at top speed",
+       "at": 16,
+       "gives": "SPRINT",
+       "note": "to run flat out over a short distance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a flaw of personality to drive flat out on a main road.",
+     "definitionFit": "A character here is a printed letter, and a wrong one on the page is a typographical mistake."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Character"
+    }
+   }
   },
   {
    "number": 12,
@@ -233,7 +625,45 @@
     "text": "Rich material cut to advantage",
     "enumeration": "4"
    },
-   "solution": "PLUS"
+   "solution": "PLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "advantage",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "cut",
+       "at": 14,
+       "note": "cut means shortened, so a letter comes off the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rich material",
+       "at": 0,
+       "gives": "PLUSH",
+       "note": "plush is a luxurious fabric with a soft pile"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Luxurious cloth has been tailored flatteringly.",
+     "definitionFit": "A benefit or point in something's favour, as in 'speaking French is a real one'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +677,41 @@
     "text": "A petition's circulating in the plant",
     "enumeration": "10"
    },
-   "solution": "POINSETTIA"
+   "solution": "POINSETTIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "circulating",
+       "at": 13,
+       "note": "circulating means moving around, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A petition's",
+       "at": 0,
+       "note": "taken as written, all ten letters including the S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Factory workers are passing round a list of demands to sign.",
+     "definitionFit": "A Mexican shrub with large scarlet bracts, popular as a Christmas houseplant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +725,31 @@
     "text": "Player promoted to captain",
     "enumeration": "10"
    },
-   "solution": "HORNBLOWER"
+   "solution": "HORNBLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Player",
+      "at": 0,
+      "meaning": "a musician in the brass section, described by what they do with the instrument"
+     },
+     {
+      "text": "promoted to captain",
+      "at": 7,
+      "meaning": "C. S. Forester's fictional naval hero, who rises from midshipman to captain and beyond"
+     }
+    ],
+    "explanation": {
+     "surface": "A member of the team is made its leader.",
+     "walkthrough": "The surface suggests sport, but the player is a brass musician and the captain is a naval one from fiction.",
+     "definitionFit": "A brass musician blows a horn; Horatio, the hero of C. S. Forester's novels, wins promotion to captain in the Royal Navy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Player"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +769,41 @@
      }
     ]
    },
-   "solution": "BESTSELLER"
+   "solution": "BESTSELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hack's success",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Outstanding",
+       "at": 0,
+       "gives": "BEST",
+       "note": "what is outstanding is better than all the rest"
+      },
+      {
+       "words": "dealer",
+       "at": 12,
+       "gives": "SELLER",
+       "note": "a dealer sells goods for a living"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fine horse trader makes sure that a riding horse does well.",
+     "definitionFit": "A hack is a jobbing writer, whose triumph would be a book with huge sales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "hack's"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +817,41 @@
     "text": "Any line liable to change in silly fashion",
     "enumeration": "7"
    },
-   "solution": "INANELY"
+   "solution": "INANELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in silly fashion",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "liable to change",
+       "at": 9,
+       "note": "something liable to change may be altered, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Any line",
+       "at": 0,
+       "note": "taken as written, the seven letters needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every railway route may be altered ridiculously.",
+     "definitionFit": "An adverb meaning stupidly or senselessly, as someone grins or chatters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 16,
@@ -315,7 +871,58 @@
      }
     ]
    },
-   "solution": "ARMYANTS"
+   "solution": "ARMYANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These insects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 27,
+       "gives": "A"
+      },
+      {
+       "words": "jolly",
+       "at": 29,
+       "gives": "RM",
+       "note": "a jolly is old slang for a Royal Marine, abbreviated RM"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disorder",
+         "at": 41,
+         "note": "disorder means a state of confusion, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nasty",
+         "at": 35,
+         "note": "taken as written, five letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bites from some bugs may bring on an unpleasant illness.",
+     "walkthrough": "'Jolly' looks like an intensifier ('very'), but it is naval slang for a Royal Marine.",
+     "definitionFit": "Tropical insects that march in vast columns, devouring what they meet."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "jolly"
+    }
+   }
   },
   {
    "number": 17,
@@ -329,7 +936,40 @@
     "text": "Moves part of grass inside",
     "enumeration": "7"
    },
-   "solution": "ESPARTO"
+   "solution": "ESPARTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grass",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 20,
+       "note": "inside says to look within the neighbouring words for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Moves part of",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brings some of the lawn indoors.",
+     "definitionFit": "A tough Mediterranean plant of Spain and North Africa, used for making paper and rope."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "inside"
+    }
+   }
   },
   {
    "number": 18,
@@ -349,7 +989,54 @@
      }
     ]
    },
-   "solution": "ANTEROOM"
+   "solution": "ANTEROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place of waiters",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Worker",
+       "at": 0,
+       "gives": "ANT",
+       "note": "the ant is the crossword's usual worker insect"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 23,
+         "note": "in a down clue, turned up means read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "philosopher",
+         "at": 11,
+         "gives": "MOORE",
+         "note": "G. E. Moore was a Cambridge philosopher, author of Principia Ethica"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer and a thinker arrived at a restaurant.",
+     "definitionFit": "People who wait sit in this outer chamber until they are called in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waiters"
+    }
+   }
   },
   {
    "number": 19,
@@ -369,7 +1056,34 @@
      }
     ]
    },
-   "solution": "COMESUP"
+   "solution": "COMESUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arises",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COME SUP",
+     "parts": [
+      {
+       "words": "Invitation to have a drink",
+       "at": 0,
+       "note": "an old-fashioned call to join someone and take a sip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody offers to buy a round.",
+     "definitionFit": "A matter or problem that crops up in conversation does this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -383,7 +1097,46 @@
     "text": "Fools presenting no problems to partnership",
     "enumeration": "10"
    },
-   "solution": "SIMPLETONS"
+   "solution": "SIMPLETONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fools",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no problems",
+       "at": 17,
+       "gives": "SIMPLE",
+       "note": "something with no problems is easy"
+      },
+      {
+       "words": "to",
+       "at": 29,
+       "gives": "TO"
+      },
+      {
+       "words": "partnership",
+       "at": 32,
+       "gives": "NS",
+       "note": "in bridge, North and South play as partners, shown by their initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Idiots cause the two partners in a business no trouble.",
+     "definitionFit": "Foolish or gullible people, lacking in common sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "partnership"
+    }
+   }
   },
   {
    "number": 21,
@@ -397,7 +1150,32 @@
     "text": "Outlaw scoffed at school",
     "enumeration": "4"
    },
-   "solution": "TUCK"
+   "solution": "TUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outlaw",
+      "at": 0,
+      "meaning": "the friar among Robin Hood's band of Sherwood Forest"
+     },
+     {
+      "text": "scoffed at school",
+      "at": 7,
+      "meaning": "to scoff is British slang for to eat greedily, so this is food, the sweets and cakes pupils eat"
+     }
+    ],
+    "explanation": {
+     "surface": "A future criminal was jeered at in the classroom.",
+     "walkthrough": "'Scoffed' looks like mocked, but in British slang it means eaten greedily.",
+     "definitionFit": "The friar was one of Robin Hood's outlaws; British schoolchildren's word for sweets and snacks is the other sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "scoffed"
+    }
+   }
   },
   {
    "number": 22,
@@ -411,7 +1189,44 @@
     "text": "As a rule, this gun can easily be heard",
     "enumeration": "6"
    },
-   "solution": "CANNON"
+   "solution": "CANNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this gun",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CANNON",
+     "indicators": [
+      {
+       "text": "can easily be heard",
+       "at": 20,
+       "note": "being heard means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rule",
+       "at": 3,
+       "gives": "CANON",
+       "note": "a canon is a law or principle, especially of the Church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This firearm usually makes a loud bang.",
+     "definitionFit": "A large piece of artillery, once used to fire iron balls."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rule"
+    }
+   }
   },
   {
    "number": 23,
@@ -431,7 +1246,42 @@
      }
     ]
    },
-   "solution": "TEAMMATE"
+   "solution": "TEAMMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "others play with",
+      "at": 17,
+      "note": "to be read as 'one that others play with'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pair of anagrams",
+       "at": 0,
+       "gives": "TEAM",
+       "note": "the first of two four-letter words that share the same letters: a side"
+      },
+      {
+       "words": "Pair of anagrams",
+       "at": 0,
+       "gives": "MATE",
+       "note": "the second of the two, with those same letters in another order: a friend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People amuse themselves with two words that share the same letters.",
+     "definitionFit": "Someone on your own side in a game is a person the rest of the side plays alongside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 24,
@@ -445,7 +1295,46 @@
     "text": "Song-writer with a Navy connection, note",
     "enumeration": "4"
    },
-   "solution": "ARNE"
+   "solution": "ARNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song-writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 17,
+       "gives": "A"
+      },
+      {
+       "words": "Navy connection",
+       "at": 19,
+       "gives": "RN",
+       "note": "RN stands for Royal Navy, the link with the sea service"
+      },
+      {
+       "words": "note",
+       "at": 36,
+       "gives": "E",
+       "note": "E is one of the notes of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Observe that a composer has links with the fleet.",
+     "definitionFit": "Thomas, the 18th-century English composer, set Rule, Britannia! to music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 25,
@@ -458,6 +1347,35 @@
    "clue": {
     "text": "White area",
     "enumeration": "8"
+   },
+   "solution": "SELBORNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "White area",
+       "at": 0,
+       "note": "White is a surname: Gilbert White, the 18th-century naturalist, and the Hampshire village whose natural history he wrote"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital on 'White' is hidden by its place at the start: it is the naturalist Gilbert White, not a colour.",
+     "definitionFit": "Gilbert White's famous book is The Natural History and Antiquities of this Hampshire village, where he lived."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "White"
+    }
    }
   },
   {
@@ -472,7 +1390,29 @@
     "text": "Detain doctor in US",
     "enumeration": "6"
    },
-   "solution": "INTERN"
+   "solution": "INTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Detain",
+      "at": 0,
+      "meaning": "to lock up without trial, as with enemy aliens in wartime"
+     },
+     {
+      "text": "doctor in US",
+      "at": 7,
+      "meaning": "a newly qualified American hospital medic"
+     }
+    ],
+    "explanation": {
+     "surface": "Hold a physician under arrest in America.",
+     "definitionFit": "To confine someone in wartime is one sense; a junior American hospital medic is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -486,7 +1426,59 @@
     "text": "Authority to catch one with soldiers for trial",
     "enumeration": "10"
    },
-   "solution": "EXPERIMENT"
+   "solution": "EXPERIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trial",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to catch",
+       "at": 10,
+       "note": "to catch something is to hold it, so one piece goes round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Authority",
+       "at": 0,
+       "gives": "EXPERT",
+       "note": "an authority on a subject is an expert"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 19,
+         "gives": "I",
+         "note": "the Roman numeral for one is I"
+        },
+        {
+         "words": "soldiers",
+         "at": 28,
+         "gives": "MEN",
+         "note": "the ordinary soldiers of an army are its men"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The powers that be mean to arrest someone along with troops and take them to court.",
+     "definitionFit": "A test carried out to see what happens, as in a laboratory."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
+   }
   }
  ]
 }
