@@ -957,13 +957,8 @@ def solve_unit(rel, store=STORE, solutions=SOLUTIONS, docs=DOCS):
                     verdict["refused"] = f"provenance: {faults[0]}"
                 else:
                     try:
-                        if found.get("retaken"):
-                            # check_rewrite refuses a write that replaces most of the held answers: the cleared file goes first
-                            # (a light with no answer is no held answer), the chosen grid's answers over it
-                            cleared = copy.deepcopy(old)
-                            for e in cleared["entries"]:
-                                e["solution"] = None
-                            write_puzzle_file(target, cleared, generator=TOOL)
+                        # A retaken grid that replaces most held answers is refused here (check_rewrite): the verdict's "retaken"
+                        # lists it, to be checked against the print before its answers are withdrawn.
                         write_puzzle_file(target, new, generator=TOOL)
                         verdict["wrote"] = True
                     except Exception as e:  # the write gate's refusal: the file stands as held
