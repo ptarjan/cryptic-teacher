@@ -50,6 +50,8 @@ REWRITE_RATIO = 0.5
 SPIKE_FLOOR = 3
 #: ...and more than this times the 7-day hourly mean over the window.
 SPIKE_FACTOR = 2
+#: Classes some papers print (clue_text.SPACE_BEFORE_MARK, the old Times's own setting): a first one is no slip, only a spike is news.
+PRINTED_TOO = {"a:space-before-mark"}
 HISTORY_HOURS = 7 * 24
 
 
@@ -227,7 +229,7 @@ def examples(rows, cls, n=2):
 
 def alerts(new_rows, history, window_hours):
     """[line] for each class `new_rows` introduced that is new (none in
-    `history`, rows of the HISTORY_HOURS before) or spiking: more than
+    `history`, rows of the HISTORY_HOURS before; not for PRINTED_TOO) or spiking: more than
     SPIKE_FLOOR and more than SPIKE_FACTOR times its hourly mean in
     `history` over `window_hours`."""
     now_n = collections.Counter(c for r in new_rows for c in r["introduced"])
@@ -240,7 +242,7 @@ def alerts(new_rows, history, window_hours):
     for c, n in now_n.most_common():
         mean = past[c] / span if span else 0.0
         expect = mean * window_hours
-        new = span >= 24 and past[c] == 0
+        new = span >= 24 and past[c] == 0 and c not in PRINTED_TOO
         spike = n > SPIKE_FLOOR and n > SPIKE_FACTOR * expect
         if new or spike:
             ex = examples(new_rows, c, 1)
