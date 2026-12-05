@@ -46,7 +46,7 @@ check("the gate's suspects carry it", "14-down" in clue_cutoff.raw_suspects(jumb
 check("short cryptic clues in a row are the setter's (timesjumbo-998)", clue_cutoff.concise_lights(jumbo(*SHORT)), [])
 check("scattered two-word clues are the setter's", clue_cutoff.concise_lights(jumbo(*(CRYPTIC + ["Union paper"]) * 4)), [])
 check("pointers are no clue", clue_cutoff.concise_lights(jumbo(*CRYPTIC, *["See 4"] * 12)), [])
-check("nine concise clues are no run", clue_cutoff.concise_lights(jumbo(*CONCISE[:9])), [])
+check("five concise clues are too few to tell (CONCISE_SHORT_CLUES is six)", clue_cutoff.concise_lights(jumbo(*CONCISE[:5])), [])
 check("another series is not measured", clue_cutoff.concise_lights(jumbo(*CONCISE, pid="cyclops-1")), [])
 check("a Jumbo from the publisher was not read off a page", clue_cutoff.concise_lights(jumbo(*CONCISE, channel="publisher")), [])
 
