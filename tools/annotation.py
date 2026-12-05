@@ -901,21 +901,29 @@ def _assembly(tree, got, fodder_of=()):
     return out
 
 
-def link_words(clue, spans):
-    """The clue's runs of words no (at, text) span covers, punctuation trimmed."""
+def link_spans(clue, spans):
+    """[(at, run)]: the clue's runs of words no (at, text) span covers, punctuation trimmed,
+    each with the offset it sits at."""
     # The uncovered gaps between the spans' merged intervals.
     n, out, pos = len(clue), [], 0
+
+    def gap(a, b):
+        raw = clue[a:b]
+        run = raw.strip(LINK_STRIP)
+        if run:
+            out.append((a + len(raw) - len(raw.lstrip(LINK_STRIP)), run))
     for at, end in sorted((at, min(n, at + len(text))) for at, text in spans if 0 <= at < n and text):
         if at > pos:
-            run = clue[pos:at].strip(LINK_STRIP)
-            if run:
-                out.append(run)
+            gap(pos, at)
         pos = max(pos, end)
     if pos < n:
-        run = clue[pos:].strip(LINK_STRIP)
-        if run:
-            out.append(run)
+        gap(pos, n)
     return out
+
+
+def link_words(clue, spans):
+    """The clue's runs of words no (at, text) span covers, punctuation trimmed."""
+    return [run for _, run in link_spans(clue, spans)]
 
 
 #: The stored key for the clue's further complete wordplays: a list of one or two located trees.
@@ -1087,7 +1095,12 @@ def view(ann, entry, puzzle=None):
         links = link_words(wclue, [(i["at"], i["text"]) for i, _ in inds if not any(i is d for d in def_inds)]
                            + [(n["at"], n["words"]) for n in nodes if "words" in n] + kept)
     else:
-        links = link_words(clue, spans)
+        found = link_spans(clue, spans)
+        links = [run for _, run in found]
+        # Where the page lights each indicator and link word: the located tree's own offsets, in the
+        # order of `indicators` and `linkWords`. A word the clue prints twice has one true place here,
+        # where the app could only search for it (app-view.js placedFragments reads these).
+        out["markAt"] = {"indicators": [i["at"] for i, _ in inds], "linkWords": [a for a, _ in found]}
     if links:
         out["linkWords"] = links
     # A double definition's blocks say what each definition means: `meaning`.
@@ -1306,7 +1319,7 @@ def flatten(m):
             out.update({k: v for k, v in inner.items() if k not in m})
     return out
 # Keys a model-shape clue may not carry: view() derives them from `wp`.
-DERIVED_KEYS = ("type", "blocks", "definitions", "indicators", "linkWords", "assembly")
+DERIVED_KEYS = ("type", "blocks", "definitions", "indicators", "linkWords", "assembly", "markAt")
 
 
 def is_model(ann):

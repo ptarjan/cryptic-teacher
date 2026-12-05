@@ -235,7 +235,7 @@ def annotator(by, pid):
 
 #: Derived keys a run may not write: a clue carrying one goes to from_model,
 #: which names them and says to write `def`, `wp` and `notes`.
-VIEW_KEYS = ("type", "answer", "blocks", "indicators", "linkWords", "assembly")
+VIEW_KEYS = ("type", "answer", "blocks", "indicators", "linkWords", "assembly", "markAt")
 
 
 def normalize(ann, entry, entries, puzzle=None):

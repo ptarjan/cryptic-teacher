@@ -254,9 +254,19 @@ def place_fragments(ann, clue):
     is_letter = lambda c: c.isascii() and c.isalpha()
     frags = [("def", d.get("text"), d.get("at")) for d in ann.get("definitions") or []
              if isinstance(d, dict)]
-    frags += [("ind", t, at) for t, at in zip(indicator_texts(ann), _indicator_ats(ann, clue))]
-    frags += [("link", t, None) for t in ann.get("linkWords") or [] if isinstance(t, str)]
-    frags = [(k, t, at, n) for n, (k, t, at) in enumerate(frags) if t]
+    # annotation.view()'s markAt is where the page lights each indicator and link word; a stale
+    # offset (the words are not there) is searched, as the app does.
+    mark = ann.get("markAt") if isinstance(ann.get("markAt"), dict) else {}
+    at_of = lambda key, k: (mark.get(key) or [])[k] if k < len(mark.get(key) or []) else None
+    texts = indicator_texts(ann)
+    inds = [at_of("indicators", k) for k in range(len(texts))] if mark.get("indicators") is not None \
+        else _indicator_ats(ann, clue)
+    frags += [("ind", t, at) for t, at in zip(texts, inds)]
+    links = [t for t in ann.get("linkWords") or [] if isinstance(t, str)]
+    frags += [("link", t, at_of("linkWords", k) if len(links) == len(ann.get("linkWords") or []) else None)
+              for k, t in enumerate(links)]
+    held = lambda t, at: isinstance(at, int) and at >= 0 and clue[at:at + len(t)] == t
+    frags = [(k, t, at if k == "def" or held(t, at) else None, n) for n, (k, t, at) in enumerate(frags) if t]
     taken, placed = [], []
     free = lambda i, n: not any(i < j + m and j < i + n for j, m in taken)
     for k, t, at, _ in frags:

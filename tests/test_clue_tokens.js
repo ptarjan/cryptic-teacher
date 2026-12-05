@@ -56,6 +56,16 @@ check(words(B, [at(B, "toto naves"), at(B, "\u2014\u2014 \u2014\u2014")]) === "t
   check(kinds(base) === "def,ind,link|1", "ordinary entry keeps definition, indicator, link and piece: " + kinds(base));
   const swapped = { ...base, wordplaySource: "6-down", wordplayClue: "Pen in a lake" };
   check(kinds(swapped) === "def|0", "swapped entry keeps only its definition: " + kinds(swapped));
+  // A word the clue prints twice is lit where annotation.view() put it (markAt), not on the first
+  // copy a search finds: cryptic-26369 1D, whose wordplay holds the first "of" and whose link is the second.
+  const twice = "Either end of a carton of cereal?";
+  const one = { definitions: [{ text: "cereal", at: 26 }], linkWords: ["of"], markAt: { indicators: [], linkWords: [23] },
+                wordplay: { op: "phrase", parts: [{ words: "Either end of a carton", at: 0 }] }, blocks: [] };
+  const where = (ann) => make(ann, twice).placedFragments({}).filter((f) => f.kind === "link").map((f) => f.i).join();
+  check(where(one) === "23", "the link word is the second 'of', where the tree puts it: " + where(one));
+  check(where({ ...one, markAt: { indicators: [], linkWords: [3] } }) === "11" ||
+        where({ ...one, markAt: { indicators: [], linkWords: [3] } }) === "23",
+        "a stale offset is searched, not dropped");
 }
 
 // azed-112 7D: the clue uses "in" twice and the SECOND is the container

@@ -96,6 +96,11 @@ filed, and the expression cannot write one. The tree, in brief:
   repeated indicator with no `pick` has an `at` that `wordplay.locate` guessed (the first free
   copy). `annotation.from_model` refuses a bare one that `tools/indicator_doubt.py` flags, and
   the detector `indicator_copy` queues stored ones; either `#1` or `#2` clears it.
+- `annotation.view()` derives `markAt` ({indicators: [at], linkWords: [at]}, parallel to the derived
+  `indicators` and `linkWords`; never stored, refused like them): where the page lights each one.
+  The app (`placedFragments`) and `validate_link.place_fragments` read it and search only a word
+  with no offset, so a word the clue prints twice (a link `of` beside one inside the wordplay) is lit
+  on the copy that does the work.
 - A node is an op `{op, indicators?, parts, spelt?, reading?, n?}` or a leaf
   `{words, at?, gives?, note?}`. A leaf without `gives` is its own letters.
   `gives` on a checked op is refused, because the evaluator works it out.

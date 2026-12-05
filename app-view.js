@@ -1184,54 +1184,32 @@
   // to a different "in" as soon as the indicators were bought.
   //
   // A definition carries its offset (`at`), so it claims exactly that span
-  // first. So does an indicator the wordplay tree locates (treeIndicatorAts):
-  // a word the clue uses twice has one true place, and the stored one is it.
-  // The rest search, longest first: a long fragment usually has one
-  // possible position and a short one has several.
-  //
-  // Link words claim after everything else, because a connective is a word or
-  // two the clue is free to use twice: "Wears underwear twisted in the middle
-  // in drinking spots" has one "in" inside the indicator and one doing the
-  // linking. If they claimed first, a word could be taken away from a hint
-  // the solver has bought, and the highlighter must never do that.
+  // first. So does every indicator and link word the page build located
+  // (markAt): a word the clue uses twice has one true place, and the stored
+  // one is it ("Either end of a carton of cereal?" has one "of" inside the
+  // wordplay and one linking; "Wears underwear twisted in the middle in
+  // drinking spots" one "in" inside the indicator and one linking).
+  // Only a fragment with no offset searches, longest first, link words last,
+  // so a search never takes a word from a hint the solver has bought. A
+  // stored offset that does not hold the fragment's words is searched too.
   //
   // A preamble that swaps wordplay between clues quotes the wordplay (its
   // indicators, link words and pieces) from ANOTHER entry's clue, so only the
   // definitions are this clue's to place: a short word the two clues share
   // would otherwise be lit, and asked about, in the wrong one.
   const wordplayQuoted = (e) => { const a = annOf(e); return !!a && a.wordplayClue != null; };
-  // The located tree's own words: its indicators and its leaves, each with the
-  // code-point offset the annotation stored, in clue order. A word the clue
-  // uses twice has one true position here, where a search can only guess.
+  // The located tree's own leaves, each with the code-point offset the
+  // annotation stored, in clue order. A word the clue uses twice has one true
+  // position here, where a search can only guess.
   function treeSpans(ann) {
-    const inds = [], leaves = [];
+    const leaves = [];
     const visit = (n) => {
       if (!n || typeof n !== "object") return;
       if (typeof n.words === "string" && typeof n.at === "number") leaves.push({ text: n.words, at: n.at });
-      (n.indicators || []).forEach((i) => { if (i && typeof i.text === "string" && typeof i.at === "number") inds.push({ text: i.text, at: i.at }); });
       (n.parts || []).forEach(visit);
     };
     visit(ann.wordplay);
-    const byAt = (a, b) => a.at - b.at;
-    return { inds: inds.sort(byAt), leaves: leaves.sort(byAt) };
-  }
-  // The tree's offset for each of ann.indicators, by index, where it can be
-  // trusted: the nth item of a text takes the nth tree indicator of that text,
-  // only when both lists hold the same number of that text (an indicator stored
-  // on a definition is in the list but not the tree) and the clue really has
-  // the text there. Anything else is left out, and searched.
-  function treeIndicatorAts(e, ann) {
-    const out = [], list = ann.indicators || [];
-    if (!ann.wordplay) return out;
-    const { inds } = treeSpans(ann), text = clueText(e), seen = {};
-    list.forEach((t, k) => {
-      const mine = inds.filter((x) => x.text === t.text);
-      const n = seen[t.text] = (seen[t.text] || 0) + 1;
-      if (mine.length !== list.filter((x) => x.text === t.text).length) return;
-      const i = cpToIdx(text, mine[n - 1].at);
-      if (i >= 0 && text.slice(i, i + t.text.length) === t.text) out[k] = mine[n - 1].at;
-    });
-    return out;
+    return { leaves: leaves.sort((a, b) => a.at - b.at) };
   }
   function placedFragments(e) {
     const ann = annOf(e);
@@ -1240,9 +1218,12 @@
     const add = (text, kind, at, unit) => { if (text) frags.push({ text, kind, n: frags.length, at, unit }); };
     (ann.definitions || []).forEach((d, k) => add(d.text, k ? "def2" : "def", d.at));
     if (!wordplayQuoted(e)) {
-      const indAt = treeIndicatorAts(e, ann);
-      (ann.indicators || []).forEach((t, k) => add(t.text, "ind", indAt[k], k));
-      (ann.linkWords || []).forEach((t) => add(t, "link"));
+      // annotation.view() says where each indicator and link word sits (markAt,
+      // by index into `indicators` and `linkWords`); an annotation without it
+      // (a blog's marks) is searched.
+      const at = ann.markAt || {};
+      (ann.indicators || []).forEach((t, k) => add(t.text, "ind", (at.indicators || [])[k], k));
+      (ann.linkWords || []).forEach((t, k) => add(t, "link", (at.linkWords || [])[k]));
     }
     // A definition's position is stored, so it claims that span before anything
     // searches; the rest are placed around it.
@@ -1252,6 +1233,7 @@
       const i = f.at >= 0 ? cpToIdx(clueText(e), f.at) : -1;
       f.i = i >= 0 && clueText(e).slice(i, i + f.text.length) === f.text ? i : -1;
       if (f.i >= 0) taken.push({ i: f.i, len: f.text.length });
+      else if (f.kind === "ind" || f.kind === "link") f.at = undefined;    // a stale offset: search instead
     }
     const order = frags.filter((f) => f.at === undefined).sort((a, b) =>
       (a.kind === "link") - (b.kind === "link") || b.text.length - a.text.length || a.n - b.n);
