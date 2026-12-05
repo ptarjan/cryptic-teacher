@@ -172,6 +172,33 @@ Totals worth quoting:
   clues it could not parse (the cap's own docstring says as much), not the setters. Treat
   the old-era cdef shares as annotation debt (re-annotate), never as an era convention.
 
+### 2.1a Clue kinds the hint checker refuses: how common, per paper and decade
+
+Question (owner): if a refused kind is common, support it; is it confined to some papers? Measure only; no
+validator rule changed. Tool: `python3 tools/style_evidence.py --gaps` (module `tools/style_evidence_gaps.py`),
+run in CI through the `style-evidence.yml` workflow_dispatch (input `gaps`, default true); the artifact
+`style_evidence.txt` holds the three tables and `style_evidence.json` (key `gaps`) the counts, examples and
+the 300 most repeated bare initials. **Results: not yet recorded here** (the run was not started by the worker that
+built the tool: hand-started CI is refused on the build box; start it, read the artifact, fill this table).
+
+What each table counts (shares of annotated clues; table 1 also of the clues of that kind):
+
+1. Indicator-less anagram / homophone / hidden: a checked op of the kind, not excused by a preamble
+   (`preamble_ops`), that `unindicated_op_nodes(marks=True)` counts. `None` = no indicator and no "?" or "!" in the
+   clue; `Mark` = only a "?"/"!"/comma filed as indicator, or none filed but the clue carries "?" or "!".
+2. Link phrase outside the link list: `linkRun` = a stored link run holds a word outside the vocabulary
+   (`link_vocab_misuse`), by shape (to+verb, modal+verb, worth, in..of, other); `filedOther` = the words beside a
+   definition read "to + verb", "should + verb" or "worth" and the verb is filed as a leaf or indicator (an upper
+   bound: a genuine leaf or indicator also matches); `refused` = rows of `tools/data/shape_reannotate` whose reason
+   is linkVocab (hints never stored; only rows still queued, so a floor). Estimate = linkRun + refused; filedOther
+   is the ceiling on what was forced into other shapes.
+   Blind spots: link-vocabulary misuse skips capitalised words, words of 1-2 letters, and -s/-ed/-ing forms
+   ("writes", "reading"), so those never show; refusals logged in the model's own attempt ledger
+   (`~/.cache`, not in CI) are not read; a hint refused before the queue existed left no row.
+3. One-letter abbreviations in no dictionary: `bareInitial` leaves (a clue word of 5+ letters giving its first
+   letter with no selection op, `validate_shape_inside.bare_initial_leaves`, the same set the ratchet counts),
+   counted per (clue words, letter) with the series each recurs in; plus queued bareInitial refusals.
+
 ### 2.2 Why `noInd` in preamble series is licensed, not sloppy
 
 The stored allowances for `wordplay.noIndicator` (stored in the validator backlog; totals on /progress/) by series and
