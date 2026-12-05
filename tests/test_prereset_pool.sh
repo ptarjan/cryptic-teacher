@@ -430,6 +430,22 @@ check "a stopped re-plan is logged and leaves the order as it was" \
   "1 pooltest-$$-h1 pooltest-$$-h2 pooltest-$$-h3" \
   "$(printf '%s\n' "$out" | grep -cm1 '^--- re-plan still running after') $(awk '$1 == "start" { print $2 }' "$EVENTS" | head -3 | tr '\n' ' ' | sed 's/ $//')"
 grep -q '^ALERT' "$EVENTS" && { echo "FAIL alert raised: $(grep '^ALERT' "$EVENTS")"; fails=$((fails + 1)); }
+# A reload asked (USR1/HUP) while the planner runs abandons the re-plan at once, instead of
+# waiting out POOL_PLAN_SECS with old code (reload_due holds while POOL_PLAN_BUSY): the planner is
+# killed, the queue keeps its order, and the busy mark is cleared for run_pool's reload.
+abandon_replan() {
+  local t0=$SECONDS
+  queue=(a1 a2 a3) at=0
+  echo "start x 0" >"$EVENTS"   # the stub planner hangs once a run has started
+  RELOAD_ASKED=1 PLAN_HANG="2000.$$" POOL_PLAN_SECS=60 POOL_PLAN_POLL=0.1 pool_replan
+  echo "queue=${queue[*]} busy=${POOL_PLAN_BUSY:-} secs=$(( SECONDS - t0 ))"
+}
+abandoned=$(abandon_replan 2>&1)
+check "a reload asked mid re-plan abandons it, the queue keeps its order, the busy mark is cleared" \
+  "1 queue=a1 a2 a3 busy= 1" \
+  "$(printf '%s\n' "$abandoned" | grep -c '^--- re-plan abandoned: a reload was asked') $(printf '%s\n' "$abandoned" | grep '^queue=' | sed 's/ secs=.*//') $(printf '%s\n' "$abandoned" | sed -n 's/.* secs=\([0-9]*\)$/\1/p' | awk '{ print ($1 < 20) }')"
+sleep 6   # pool_kill_tree's KILL backstop has run
+check "and the hung planner's sleep is gone" 0 "$(ps -eo args= | grep -c "[s]leep 2000.$$")"
 # The re-read backlog re-admits an id this run already finished once it is
 # due again (10-14: quiptic-71/166/230/321, repaired after their runs failed,
 # waited for the next burn), and adds one filed since. An id still queued or in
