@@ -21,7 +21,7 @@ tmp = tempfile.mkdtemp()
 atexit.register(shutil.rmtree, tmp, True)
 sys.argv[1:] = [tmp]
 
-import datetime, sys, urllib.parse
+import datetime, json, sys, urllib.parse
 from pathlib import Path
 import gale_docs as gd
 import gale_inbox as gi
@@ -415,6 +415,39 @@ gd.lookup("TTDA", day, g, docs=docs)
 check("titled crossword needs no lookups", [], g.viewed)
 check("Times matcher moved so earlier misses are asked again", True,
       gd.stale("TTDA", {"why": "no crossword in the issue's contents", "matcher": 7}))
+
+# Gale's calendar lists an issue under another's date (TTDA 1935-05): the page
+# images name the true day, and a day gets its true issue, never another's.
+check("image names carry a date", [D(1935, 5, 25), D(1985, 3, 12), D(1990, 5, 8), None],
+      [gd.image_day(n) for n in ("0FFO-1935-MAY25-005", "TGRH-1985-0312-0001", "FTDA-1990-0508-0040", "page5")])
+real = {D(1935, 5, d): n for d, n in [(13, 47062), (14, 47063), (15, 47064), (16, 47065), (17, 47066), (18, 47067),
+                                      (20, 47068), (21, 47069), (22, 47070), (23, 47071), (24, 47072), (25, 47073),
+                                      (27, 47074), (28, 47075)]}
+listed_under = {D(1935, 5, 14): D(1935, 5, 25), D(1935, 5, 25): D(1935, 5, 27), D(1935, 5, 27): D(1935, 5, 14)}
+by_listed = {listed_under.get(d, d): d for d in real}   # listed date: the true date of the issue under it
+
+class MonthGale(gd.Gale):
+    def __init__(self):
+        super().__init__(pace=0)
+        self.asked = []
+    def get(self, prod, url, xhr=False):
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
+        if "issuesForMonth" in url:
+            return json.dumps({f"1{d:%Y%m%d}": [{"mcode": "0FFO", "date": f"1{d:%Y%m%d}", "volume": "",
+                                                  "issueNumber": str(real[t])}] for d, t in by_listed.items()})
+        self.asked.append(q["issueDate"])
+        t = by_listed[datetime.datetime.strptime(q["issueDate"][1:], "%Y%m%d").date()]
+        assert q["issueNumber"] == str(real[t])
+        return "var dviResponse = " + json.dumps({"originalDocument": {"articleTableOfContents": []}, "pageDocuments": [
+            {"pageNumber": p, "mediaRecordId": f"{t:%d}-rec{p}", "sourceRecordId": f"0FFO-1935-{t:%b%d}-{p:03}".upper()} for p in (1, 2, 3)]}) + ";\n"
+
+g = MonthGale()
+got = {d: [(i["issueNumber"], g.issue("TTDA", i)["pageDocuments"][0]["mediaRecordId"]) for i in g.issues("TTDA", d)]
+       for d in (D(1935, 5, 14), D(1935, 5, 25), D(1935, 5, 27), D(1935, 5, 13))}
+check("each day gets the issue whose images name it", {d: [(str(real[d]), f"{d:%d}-rec1")] for d in got}, got)
+check("three misdated issues found, by listed and true date",
+      [("19350514", "19350525"), ("19350525", "19350527"), ("19350527", "19350514")],
+      sorted((m["listed"], m["true"]) for m in g.misdated))
 
 print(f"{fails} failure(s)")
 sys.exit(1 if fails else 0)

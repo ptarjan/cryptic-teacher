@@ -62,6 +62,7 @@ class Gale:
 
     def __init__(self, pace=PACE):
         self.pace, self.last, self.openers, self.pages, self.months = pace, 0.0, {}, {}, {}
+        self.fixed, self.dvis, self.misdated, self.opened = {}, {}, [], 0
 
     def get(self, prod, url, xhr=False):
         """`url`'s body, browsed as Chrome does (tools/gale_http.py): the
@@ -88,23 +89,121 @@ class Gale:
             self.last = time.time()
 
     def issues(self, prod, day):
-        """Gale's issues of `day`: [{mcode, date, issueNumber, volume}]."""
+        """Gale's issues of `day`: [{mcode, date, issueNumber, volume}], by the
+        date their page images name, not the calendar's: Gale's calendar
+        sometimes lists an issue under another issue's date (TTDA 1935-05).
+        An issue whose number breaks the run of its month's neighbours
+        (misdated_suspects) is opened to read its images' date, and so is any
+        issue returned for `day`; one found under another date is moved to its
+        true date (kept in `misdated`), with "listed" the date to ask Gale for
+        it by. One whose true date is in another month is dropped here."""
+        fixed = self.month(prod, day)
+        for i in list(fixed.get(f"1{day:%Y%m%d}", [])):
+            self.verify(prod, fixed, f"1{day:%Y%m%d}", i)
+        return fixed.get(f"1{day:%Y%m%d}", [])
+
+    def month(self, prod, day):
+        """{"1YYYYMMDD": [issues]} of `day`'s month with the suspects opened
+        and moved (see issues): one request, and one more per suspect."""
         key = (prod, day.year, day.month)
         if key not in self.months:
             # A month the archive holds no issue of comes back empty, not {}.
             self.months[key] = json.loads(self.get(
                 prod, f"{GALE}/browseByDate/issuesForMonth?monthYear=1{day:%Y%m}&prodId={prod}&u=alberta_portal",
                 xhr=True) or "{}")
-        return self.months[key].get(f"1{day:%Y%m%d}", [])
+            fixed = {d: list(v) for d, v in self.months[key].items()}
+            for d, i in misdated_suspects(fixed):
+                self.verify(prod, fixed, d, i)
+            self.fixed[key] = fixed
+        return self.fixed[key]
+
+    def verify(self, prod, fixed, d, i):
+        """Open issue `i` listed under `d` and move it in `fixed` to the date
+        its page images name, when that is another."""
+        if i.get("checked"):
+            return
+        true = true_day(self.issue(prod, i))
+        self.opened += 1
+        i["checked"] = True
+        if true is None or f"1{true:%Y%m%d}" == d:
+            return
+        fixed[d].remove(i)
+        t = f"1{true:%Y%m%d}"
+        moved = {**i, "date": t, "listed": i.get("listed", d)}
+        dvi = self.issue(prod, i)
+        docs = {str(a["docId"]) for a in articles(dvi["originalDocument"].get("articleTableOfContents"))}
+        docs |= {str(p["docId"]) for p in dvi.get("pageDocuments") or () if p.get("docId")}
+        self.misdated.append({"prod": prod, "listed": d[1:], "true": t[1:], "issueNumber": i["issueNumber"],
+                              "mcode": i["mcode"], "docs": sorted(docs)})
+        if t[:7] == d[:7] and not any(o["issueNumber"] == i["issueNumber"] for o in fixed.get(t, [])):
+            fixed.setdefault(t, []).append(moved)
 
     def issue(self, prod, i):
         """The issue's viewer data: its contents and page records."""
-        q = urllib.parse.urlencode({"u": "alberta_portal", "p": prod, "mCode": i["mcode"], "issueDate": i["date"],
-                                    "issueNumber": i["issueNumber"], "volume": i["volume"], "loadFormat": "page"})
-        m = DVI.search(self.get(prod, f"{GALE}/navigateToIssue?{q}"))
-        if not m:
-            raise ValueError(f"Gale's issue page for {i['date']} has no viewer data (session refused?)")
-        return json.loads(m.group(1))
+        key = (prod, i["mcode"], i.get("listed", i["date"]), i["issueNumber"])
+        if key not in self.dvis:
+            q = urllib.parse.urlencode({"u": "alberta_portal", "p": prod, "mCode": i["mcode"],
+                                        "issueDate": i.get("listed", i["date"]), "issueNumber": i["issueNumber"],
+                                        "volume": i["volume"], "loadFormat": "page"})
+            m = DVI.search(self.get(prod, f"{GALE}/navigateToIssue?{q}"))
+            if not m:
+                raise ValueError(f"Gale's issue page for {i['date']} has no viewer data (session refused?)")
+            if len(self.dvis) >= DVI_KEPT:  # a viewer page is 250 KB: keep the recent few
+                self.dvis.pop(next(iter(self.dvis)))
+            self.dvis[key] = json.loads(m.group(1))
+        return self.dvis[key]
+
+
+#: A page image's name: "0FFO-1935-MAY25-005" (the Times), "TGRH-1985-0312-0001"
+#: (the others; the FT's are "FTDA-..."): the issue's date in it.
+IMAGE_DAY = re.compile(r"-(\d{4})-(?:([A-Z]{3})(\d\d)|(\d\d)(\d\d))-\d+$")
+
+
+def image_day(name):
+    """The date a page image name `name` carries, or None."""
+    m = IMAGE_DAY.search(name or "")
+    if not m:
+        return None
+    try:
+        if m.group(2):
+            return datetime.date(int(m.group(1)), MONTHS_SHORT.index(m.group(2)) + 1, int(m.group(3)))
+        return datetime.date(int(m.group(1)), int(m.group(4)), int(m.group(5)))
+    except ValueError:
+        return None
+
+
+MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+DVI_KEPT = 48
+
+
+def true_day(dvi):
+    """The date most of issue `dvi`'s page images name, or None when none
+    names one."""
+    days = [image_day(p.get("sourceRecordId")) for p in dvi.get("pageDocuments") or ()]
+    days = [d for d in days if d]
+    return max(set(days), key=days.count) if days else None
+
+
+def misdated_suspects(month):
+    """The (listed date, issue) pairs of `month` ({"1YYYYMMDD": [issues]}) whose
+    issueNumber is not between its neighbours' in date order: Gale's calendar
+    lists an issue under another's date, and its number then breaks the run.
+    A neighbour of a misdated one is flagged too; opening it clears it."""
+    runs = {}  # a paper's Sunday edition has its own run of numbers (its own mcode)
+    for d in sorted(month):
+        for i in month[d]:
+            try:
+                runs.setdefault(i["mcode"], []).append((d, i, int(re.sub(r"\D", "", str(i["issueNumber"])))))
+            except ValueError:
+                pass
+    out = []
+    for items in runs.values():
+        for k, (d, i, n) in enumerate(items):
+            before = items[k - 1][2] if k else None
+            after = items[k + 1][2] if k + 1 < len(items) else None
+            if (before is not None and before >= n) or (after is not None and n >= after):
+                out.append((d, i))
+    return out
 
 
 def articles(toc):
