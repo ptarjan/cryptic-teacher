@@ -16,8 +16,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "31 entries, 58 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-across": "ARTIST",
+   "2-down": "RHINO",
+   "3-down": "INAMORATO",
+   "4-down": "TUSHER",
+   "5-across": "BLEAKEST",
+   "5-down": "BLACKMARKETEERS",
+   "6-down": "ECKHARDT",
+   "8-down": "SHOEMAKER",
+   "9-across": "VITALSPARK",
+   "10-across": "OBOL",
+   "11-across": "POLONECK",
+   "11-down": "PAS",
+   "12-across": "ASSUME",
+   "13-across": "SWEAR",
+   "14-down": "WOODENLEG",
+   "15-across": "KANDINSKY",
+   "17-down": "ECORCHES",
+   "18-across": "KOKOSCHKA",
+   "19-across": "OPART",
+   "22-across": "WESKER",
+   "23-down": "KLEIN",
+   "24-across": "TRAPLIKE",
+   "25-down": "KLIMT",
+   "26-across": "KLEE",
+   "28-across": "AGONISES"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +64,69 @@
     "text": "Waterhouse, for instance, representing Tristan passing on last drop of potion",
     "enumeration": "6"
    },
-   "solution": "ARTIST"
+   "solution": "ARTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waterhouse, for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "representing",
+       "at": 26,
+       "note": "representing can be read as re-presenting, showing the same letters in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "passing on",
+         "at": 47,
+         "note": "to pass on something is to decline it, so a letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tristan",
+         "at": 39
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "last drop of",
+           "at": 58,
+           "note": "the last drop is the final bit of something, so only the closing letter is meant"
+          }
+         ],
+         "parts": [
+          {
+           "words": "potion",
+           "at": 71
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter such as Waterhouse depicts Tristan refusing the final sip of the love potion.",
+     "walkthrough": "'passing on' removes N ('last drop of' potion) from TRISTAN, and 'representing' rearranges the TRISTA that is left.",
+     "definitionFit": "John William Waterhouse was an English painter, so 'for instance' marks him as one example of the profession."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "representing"
+    }
+   }
   },
   {
    "number": 2,
@@ -45,7 +140,46 @@
     "text": "Money spent producing short version of lonesco play",
     "enumeration": "5"
    },
-   "solution": "RHINO"
+   "solution": "RHINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "short version of",
+       "at": 22,
+       "note": "a short version has been cut down, so the end of the word is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lonesco play",
+       "at": 39,
+       "gives": "RHINOCEROS",
+       "note": "Rhinoceros is an absurdist play by Eugène Ionesco"
+      },
+      {
+       "gives": "CEROS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cash was laid out on staging an abridged Ionesco drama.",
+     "walkthrough": "'short version of' drops CEROS from the play's title. The playwright is Ionesco, whose capital I looks like a small L here.",
+     "definitionFit": "It is old British slang for cash, like 'dosh' or 'brass'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "producing"
+    }
+   }
   },
   {
    "number": 3,
@@ -59,7 +193,59 @@
     "text": "Ain't a Romeo lacking energy? Put another way, he may be!",
     "enumeration": "9"
    },
-   "solution": "INAMORATO"
+   "solution": "INAMORATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ain't a Romeo lacking energy? Put another way, he may be!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Put another way",
+       "at": 30,
+       "note": "putting something another way means setting it out differently, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lacking",
+         "at": 14,
+         "note": "lacking means being without, so a letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ain't a Romeo",
+         "at": 0
+        },
+        {
+         "words": "energy",
+         "at": 22,
+         "gives": "E",
+         "note": "E is the physics symbol for energy"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks whether a man is a listless Romeo, and is told he may be a lover after all.",
+     "walkthrough": "'lacking' takes one E out of AIN'T A ROMEO, and 'Put another way' rearranges the rest. 'he may be!' turns the whole clue into the definition.",
+     "definitionFit": "A Romeo is a male lover, which is what this Italian-derived word calls a man in a love affair."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -73,7 +259,41 @@
     "text": "Expressions of impatience and hesitation from Thackeray's bishop",
     "enumeration": "6"
    },
-   "solution": "TUSHER"
+   "solution": "TUSHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thackeray's bishop",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Expressions of impatience",
+       "at": 0,
+       "gives": "TUSH",
+       "note": "tush is an old exclamation of impatience or scorn, like 'pshaw'"
+      },
+      {
+       "words": "hesitation",
+       "at": 30,
+       "gives": "ER",
+       "note": "er is the sound a hesitating speaker makes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman in a Thackeray novel tuts and stumbles over his words.",
+     "walkthrough": "The plural 'Expressions' covers both exclamations together, one of impatience and one of hesitation.",
+     "definitionFit": "Tom, a clergyman in Thackeray's novel The History of Henry Esmond, has this surname and rises to a bishopric."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -87,7 +307,42 @@
     "text": "Most dreary, like Charles's house is in Colombey-les-Deux-Églises",
     "enumeration": "8"
    },
-   "solution": "BLEAKEST"
+   "solution": "BLEAKEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most dreary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like Charles's house",
+       "at": 13,
+       "gives": "BLEAK",
+       "note": "Charles is Dickens, whose novel Bleak House describes the house with this adjective"
+      },
+      {
+       "words": "is in Colombey-les-Deux-Églises",
+       "at": 34,
+       "gives": "EST",
+       "note": "Colombey is a French village, so the verb 'is' is wanted in French: est"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Charles de Gaulle's home in his French village is as gloomy as can be.",
+     "walkthrough": "Colombey-les-Deux-Églises was the home of Charles de Gaulle, which hides the other Charles, the novelist Dickens.",
+     "definitionFit": "A superlative for the gloomiest, most cheerless place or outlook of all."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Charles's"
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +362,71 @@
      }
     ]
    },
-   "solution": "BLACKMARKETEERS"
+   "solution": "BLACKMARKETEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boycott meek traders heartlessly perhaps-do they?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Boycott",
+       "at": 0,
+       "gives": "BLACK",
+       "note": "to black goods or a firm is British trade-union language for refusing to handle or deal with them"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 33,
+         "note": "perhaps suggests one possibility among several, so the letters may fall in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meek",
+         "at": 8
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "heartlessly",
+           "at": 21,
+           "note": "heartlessly means without a heart, so the middle letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "traders",
+           "at": 13
+          },
+          {
+           "gives": "D"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Do some ruthless dealers refuse to do business with timid shopkeepers?",
+     "walkthrough": "'heartlessly' takes the central D out of TRADERS, and 'perhaps' rearranges what is left together with MEEK. 'do they?' makes the whole clue point at the dealers.",
+     "definitionFit": "Illegal dealers work outside honest commerce, so they might well shun meek traders without pity."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -121,7 +440,59 @@
     "text": "This one hacked art out, but no Academician",
     "enumeration": "8"
    },
-   "solution": "ECKHARDT"
+   "solution": "ECKHARDT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 20,
+       "note": "out can mean dislocated or not in its proper place, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no",
+         "at": 29,
+         "note": "no means there is none of something, so a letter is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hacked art",
+         "at": 9
+        },
+        {
+         "words": "Academician",
+         "at": 32,
+         "gives": "A",
+         "note": "A is an abbreviation for Academician, as in the letters after a Royal Academy member's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone carved crude art, yet never earned a place in the Academy.",
+     "walkthrough": "'no' removes one A from HACKED ART, and 'out' rearranges the rest. 'one' is a pointer to 1 across.",
+     "definitionFit": "'One' stands for the answer at 1 across, and this is the surname of a German painter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,6 +505,55 @@
    "clue": {
     "text": "One turning up in Fresno, okay?",
     "enumeration": "5"
+   },
+   "solution": "KOONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turning up",
+       "at": 4,
+       "note": "turning up in a down entry means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 15,
+         "note": "in says the letters are found inside the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fresno, okay",
+         "at": 18,
+         "gives": "SNOOK",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is it all right if somebody shows up in a Californian city?",
+     "walkthrough": "'in' marks the run SNOOK inside the clue's words and 'turning up' reads it backwards. 'One' is a pointer to 1 across.",
+     "definitionFit": "'One' stands for the answer at 1 across: Jeff, the American sculptor of giant balloon dogs, is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
    }
   },
   {
@@ -148,7 +568,32 @@
     "text": "\"His expression and stoop are like those of a -, but he is not that\" (Our Mutual Friend)",
     "enumeration": "9"
    },
-   "solution": "SHOEMAKER"
+   "solution": "SHOEMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"His expression and stoop are like those of a -, but he is not that\" (Our Mutual Friend)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"His expression and stoop are like those of a -, but he is not that\" (Our Mutual Friend)",
+       "at": 0,
+       "note": "a quotation from Dickens with one word left out: a trade whose workers bend over their work"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing word in Dickens's sentence is a craftsman who makes footwear, hunched all day over a last."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -168,7 +613,88 @@
      }
     ]
    },
-   "solution": "VITALSPARK"
+   "solution": "VITALSPARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handy vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 89,
+       "note": "returned means sent back, so everything is read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a Beckett character",
+         "at": 26,
+         "gives": "KRAP",
+         "note": "Krap is the old man in Samuel Beckett's play Krapp's Last Tape, here with one P"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "in each case",
+           "at": 76,
+           "note": "in each case says that the same shortening is applied to more than one word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "to put on a list",
+           "at": 46,
+           "gives": "SLATE",
+           "note": "to slate someone is to put them on a list, as with candidates or appointments"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "shortly",
+           "at": 68,
+           "note": "shortly means in a shortened form, so the final letter is cut off"
+          }
+         ],
+         "parts": [
+          {
+           "words": "I've",
+           "at": 63,
+           "note": "taken as written before it is shortened"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character from Beckett lends a convenient van so things I own can be listed and brought back.",
+     "definitionFit": "Para Handy, the skipper in Neil Munro's Scottish stories, commands a small steamboat of this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Handy"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +708,44 @@
     "text": "One-sixth of a piece of Plato, boldfaced",
     "enumeration": "4"
    },
-   "solution": "OBOL"
+   "solution": "OBOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One-sixth of a piece",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 21,
+       "pick": 2,
+       "note": "of can mean belonging to or taken from, so the letters are part of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plato, boldfaced",
+       "at": 24,
+       "gives": "OBOL",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sixth of an extract from Plato is printed in heavy type.",
+     "walkthrough": "'piece' looks like the signal for an extract, but it is a coin, needed by the definition: 'One-sixth' alone names nothing. The second 'of' marks the hidden letters.",
+     "definitionFit": "This ancient Greek coin was worth a sixth of a drachma, and a drachma is a piece of money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 11,
@@ -202,7 +765,49 @@
      }
     ]
    },
-   "solution": "POLONECK"
+   "solution": "POLONECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jersey",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spot",
+       "at": 14,
+       "gives": "POCK",
+       "note": "a pock is a spot or pustule on the skin"
+      },
+      {
+       "words": "Solitary",
+       "at": 0,
+       "gives": "LONE",
+       "note": "lone means solitary, as in a lone wolf"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is all alone somewhere on a Channel Island.",
+     "walkthrough": "The first 'in' does the enclosing. Jersey looks like the Channel Island, but it is also the British word for a sweater.",
+     "definitionFit": "It is the British name for a sweater with a high, folded-over collar, a turtleneck in America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jersey"
+    }
+   }
   },
   {
    "number": 11,
@@ -216,7 +821,32 @@
     "text": "Pascal's dancing performance",
     "enumeration": "3"
    },
-   "solution": "PAS"
+   "solution": "PAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pascal's dancing performance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pascal's dancing performance",
+       "at": 0,
+       "note": "Pascal was French, so the term wanted is the one a French speaker would use for a dance or a movement in it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the French word for a step or dance in ballet, as someone called Pascal would say."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -230,7 +860,32 @@
     "text": "\"Then should the warlike Harry, like himself, / - the port of Mars\" (Henry V)",
     "enumeration": "6"
    },
-   "solution": "ASSUME"
+   "solution": "ASSUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Then should the warlike Harry, like himself, / - the port of Mars\" (Henry V)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Then should the warlike Harry, like himself, / - the port of Mars\" (Henry V)",
+       "at": 0,
+       "note": "a quotation from the opening Chorus of Shakespeare's play with its verb left out; 'port' here means bearing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing verb in Shakespeare's line means to take on, as Harry takes on the war god's bearing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -244,7 +899,81 @@
     "text": "Talk indecently, as Eliza initially during Ascot's second contest",
     "enumeration": "5"
    },
-   "solution": "SWEAR"
+   "solution": "SWEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talk indecently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "nth",
+       "n": 2,
+       "indicators": [
+        {
+         "text": "second",
+         "at": 51,
+         "note": "second picks out the letter that stands in position two"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ascot's",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "during",
+         "at": 36,
+         "note": "during means in the course of, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "contest",
+         "at": 58,
+         "gives": "WAR",
+         "note": "a war is a contest between armed sides"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 26,
+           "note": "initially means at the start, so only the opening letter is used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Eliza",
+           "at": 20
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eliza Doolittle uses bad language at first while the second race at Ascot is run.",
+     "walkthrough": "'second' picks S, 'initially' picks E, and 'during' puts that E inside WAR. Eliza, of My Fair Lady, shocks the racegoers at Ascot with her language.",
+     "definitionFit": "To talk indecently is to use curses and four-letter words."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +993,70 @@
      }
     ]
    },
-   "solution": "WOODENLEG"
+   "solution": "WOODENLEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one worn by Pinocchio",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 15,
+         "note": "in says that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "material",
+         "at": 18,
+         "gives": "WOOL",
+         "note": "wool is a material for clothes"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "unravelled",
+           "at": 4,
+           "note": "something unravelled has come apart, so its letters are out of order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "End",
+           "at": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "say",
+       "at": 28,
+       "gives": "EG",
+       "note": "say means for example, abbreviated to e.g."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The edge has frayed on a piece of cloth, perhaps one in Pinocchio's clothes.",
+     "walkthrough": "'unravelled' produces DEN, which 'in' places inside the material. 'worn' suggests clothing, but a puppet's limb can be worn too.",
+     "definitionFit": "Pinocchio is a puppet carved from timber, so each limb he walks on is one of these."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "worn"
+    }
+   }
   },
   {
    "number": 15,
@@ -278,7 +1070,61 @@
     "text": "One that's reportedly drunk at home — heavens!",
     "enumeration": "9"
    },
-   "solution": "KANDINSKY"
+   "solution": "KANDINSKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "KAND",
+       "indicators": [
+        {
+         "text": "reportedly",
+         "at": 11,
+         "note": "reportedly means by word of mouth, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drunk",
+         "at": 22,
+         "gives": "CANNED",
+         "note": "canned is slang for drunk"
+        }
+       ]
+      },
+      {
+       "words": "at home",
+       "at": 28,
+       "gives": "IN",
+       "note": "someone at home is in"
+      },
+      {
+       "words": "heavens",
+       "at": 38,
+       "gives": "SKY",
+       "note": "the heavens are the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good grief, somebody is said to be getting drunk in their own house!",
+     "walkthrough": "'reportedly' gives KAND, which sounds like CANNED. 'One' is a pointer to 1 across.",
+     "definitionFit": "'One' stands for the answer at 1 across: Wassily, the Russian pioneer of abstract painting, is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,6 +1137,51 @@
    "clue": {
     "text": "Gold coins obtained by Moriarty, as Holmes described him, at start of story",
     "enumeration": "9"
+   },
+   "solution": "NAPOLEONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gold coins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Moriarty, as Holmes described him",
+       "at": 23,
+       "gives": "NAPOLEON",
+       "note": "Sherlock Holmes called Professor Moriarty 'the Napoleon of crime'"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 61,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "story",
+         "at": 70
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Holmes's arch-enemy gets hold of some treasure as the tale opens.",
+     "walkthrough": "'start of' picks the S of 'story'. Holmes gives the description in The Final Problem.",
+     "definitionFit": "These were French twenty-franc pieces, named after the emperor whose head they bore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -305,7 +1196,66 @@
     "text": "One's models made from mostly scorched earth",
     "enumeration": "8"
    },
-   "solution": "ECORCHES"
+   "solution": "ECORCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's models",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "earth",
+       "at": 39,
+       "gives": "E"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "made from",
+         "at": 13,
+         "note": "made from says the letters that follow are raw material to be built into something new"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 23,
+           "note": "mostly means not completely, so the final letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "scorched",
+           "at": 30
+          },
+          {
+           "gives": "D"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's model figures are formed out of soil that has been nearly burnt.",
+     "walkthrough": "'mostly' cuts the D from SCORCHED, and 'made from' rearranges what is left. 'One' is a pointer to 1 across.",
+     "definitionFit": "'One' stands for the answer at 1 across, who studies these figures, shown without skin, to learn the muscles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "One's"
+    }
+   }
   },
   {
    "number": 18,
@@ -319,7 +1269,52 @@
     "text": "One an executioner hacks about",
     "enumeration": "9"
    },
-   "solution": "KOKOSCHKA"
+   "solution": "KOKOSCHKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an executioner",
+       "at": 4,
+       "gives": "KOKO",
+       "note": "Ko-Ko is the Lord High Executioner in Gilbert and Sullivan's comic opera The Mikado"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 25,
+         "note": "about can mean here and there, so the letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hacks",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A headsman chops somebody up with wild strokes.",
+     "walkthrough": "'about' rearranges HACKS into SCHKA. 'One' is a pointer to 1 across.",
+     "definitionFit": "'One' stands for the answer at 1 across: Oskar, the Austrian Expressionist painter, is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +1334,60 @@
      }
     ]
    },
-   "solution": "OPART"
+   "solution": "OPART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Genre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be involved with",
+       "at": 10,
+       "note": "to be involved is to be tangled up, so the letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apt",
+       "at": 6
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "intially",
+         "at": 40,
+         "note": "a misprint for 'initially', meaning at the start, so only opening letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Omar",
+         "at": 30
+        },
+        {
+         "words": "Rayo",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Which style of painting is likely to be linked with Omar Rayo at first?",
+     "walkthrough": "'intially' picks O and R, and 'to be involved with' mixes them with APT. Omar Rayo was a Colombian painter of geometric designs, so the whole clue hints at the style.",
+     "definitionFit": "This style of abstract painting uses geometric patterns to trick the eye."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -352,6 +1400,44 @@
    "clue": {
     "text": "Draw articulated body part",
     "enumeration": "3"
+   },
+   "solution": "TOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "body part",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TOE",
+     "indicators": [
+      {
+       "text": "articulated",
+       "at": 5,
+       "note": "articulated means spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Draw",
+       "at": 0,
+       "gives": "TOW",
+       "note": "to tow is to draw or pull something along"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sketch a limb that has joints.",
+     "walkthrough": "'articulated' suggests a jointed limb, but it signals speech: TOW is the word spoken.",
+     "definitionFit": "It is one of the five digits on a foot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "articulated"
+    }
    }
   },
   {
@@ -365,6 +1451,63 @@
    "clue": {
     "text": "One, OK, involved with 19 mostly, or another genre entirely",
     "enumeration": "6"
+   },
+   "solution": "KAPOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One, OK, involved with 19 mostly, or another genre entirely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved with",
+       "at": 9,
+       "note": "involved can mean tangled up, so the letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "OK",
+       "at": 5
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 26,
+         "note": "mostly means not completely, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "19",
+         "at": 23,
+         "gives": "OPART",
+         "note": "19 is a cross-reference to the answer at 19 across"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody acceptable works chiefly in one style of art, or in a wholly different one.",
+     "walkthrough": "'mostly' drops the T from the answer at 19 across, and 'involved with' mixes the rest with OK. 'or another genre entirely' adds only to the description.",
+     "definitionFit": "'One' stands for the answer at 1 across: Anish, the British-Indian sculptor, works in a different genre from 19."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
    }
   },
   {
@@ -379,7 +1522,59 @@
     "text": "He wrote plays in which rats drowned around the far end of Brunswick",
     "enumeration": "6"
    },
-   "solution": "WESKER"
+   "solution": "WESKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He wrote plays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 37,
+       "note": "around says that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in which rats drowned",
+       "at": 15,
+       "gives": "WESER",
+       "note": "the Weser is the German river where the Pied Piper of Hamelin drowned the rats"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the far end of",
+         "at": 44,
+         "note": "the far end of a word is its closing letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Brunswick",
+         "at": 59
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dramatist staged stories of rats drowning on the outskirts of Brunswick.",
+     "walkthrough": "'the far end of' picks K, and 'around' wraps WESER about it. Browning's poem The Pied Piper sets Hamelin 'in Brunswick'.",
+     "definitionFit": "Arnold was the British dramatist of Roots and Chips with Everything."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plays"
+    }
+   }
   },
   {
    "number": 23,
@@ -393,7 +1588,59 @@
     "text": "One sculpted nickel, not carbon",
     "enumeration": "5"
    },
-   "solution": "KLEIN"
+   "solution": "KLEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sculpted",
+       "at": 4,
+       "note": "sculpted means given a new shape, so the letters are reshaped into another order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 21,
+         "note": "not rules something out, so a letter is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nickel",
+         "at": 13
+        },
+        {
+         "words": "carbon",
+         "at": 25,
+         "gives": "C",
+         "note": "C is the chemical symbol for carbon"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody carved a work in one element and left another alone.",
+     "walkthrough": "'not' removes C from NICKEL, and 'sculpted' rearranges the rest. 'One' is a pointer to 1 across.",
+     "definitionFit": "'One' stands for the answer at 1 across: Yves, the Frenchman known for his intense blue canvases, is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 24,
@@ -407,7 +1654,58 @@
     "text": "Pal going round about in vehicle resembling a light carriage",
     "enumeration": "8"
    },
-   "solution": "TRAPLIKE"
+   "solution": "TRAPLIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "resembling a light carriage",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 25,
+       "gives": "TRIKE",
+       "note": "a trike, short for tricycle, is a vehicle with three wheels"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "going round about",
+         "at": 4,
+         "note": "going round about means moving here and there, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pal",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend drives about in something like a small horse-drawn carriage.",
+     "definitionFit": "A trap is a light two-wheeled carriage drawn by a horse or pony."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1719,64 @@
     "text": "One knocking back drink at end of beerfest",
     "enumeration": "5"
    },
-   "solution": "KLIMT"
+   "solution": "KLIMT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "knocking back",
+         "at": 4,
+         "note": "knocking back sends something in the opposite direction, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 18,
+         "gives": "MILK",
+         "note": "milk is a drink"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 27,
+         "note": "the end of a word is its closing letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beerfest",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody downs a last beer as the festival closes.",
+     "walkthrough": "'knocking back' turns MILK into KLIM, and 'end of' picks T. 'One' is a pointer to 1 across.",
+     "definitionFit": "'One' stands for the answer at 1 across: Gustav, the Austrian who painted The Kiss, is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 26,
@@ -435,7 +1790,44 @@
     "text": "One that sounds like Epstein's medium?",
     "enumeration": "4"
    },
-   "solution": "KLEE"
+   "solution": "KLEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KLEE",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 9,
+       "note": "sounds like says a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Epstein's medium",
+       "at": 21,
+       "gives": "CLAY",
+       "note": "Jacob Epstein was a sculptor who modelled his portrait busts in clay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something makes a noise like the material a sculptor uses.",
+     "walkthrough": "'sounds like' applies to CLAY, which is how the German surname is said. 'One' is a pointer to 1 across.",
+     "definitionFit": "'One' stands for the answer at 1 across: Paul, the Swiss-German painter who taught at the Bauhaus, is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 27,
@@ -448,6 +1840,60 @@
    "clue": {
     "text": "In this place reportedly there's nil reasoning about Egyptian inscriptions",
     "enumeration": "10"
+   },
+   "solution": "HIEROLOGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "about Egyptian inscriptions",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "HIER",
+       "indicators": [
+        {
+         "text": "reportedly",
+         "at": 14,
+         "note": "reportedly means by word of mouth, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "In this place",
+         "at": 0,
+         "gives": "HERE",
+         "note": "here means in this place"
+        }
+       ]
+      },
+      {
+       "words": "nil",
+       "at": 33,
+       "gives": "O",
+       "note": "nil is nought, which looks like the letter O"
+      },
+      {
+       "words": "reasoning",
+       "at": 37,
+       "gives": "LOGIC",
+       "note": "logic is reasoning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People say that nobody here thinks sensibly about the writing in ancient tombs.",
+     "walkthrough": "'reportedly' gives HIER, which sounds like HERE.",
+     "definitionFit": "Hierology is the study of sacred writings, especially those of ancient Egypt, and this is its adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -462,7 +1908,42 @@
     "text": "Part of Estragon is eschewing struggles",
     "enumeration": "8"
    },
-   "solution": "AGONISES"
+   "solution": "AGONISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "struggles",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "Part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Estragon is eschewing",
+       "at": 8,
+       "gives": "AGONISES",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One side of Estragon, the tramp in Waiting for Godot, avoids conflict.",
+     "definitionFit": "Someone who wrestles painfully with a decision does this over it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "struggles"
+    }
+   }
   },
   {
    "number": 29,
@@ -475,6 +1956,62 @@
    "clue": {
     "text": "Has another go at passing about a note on Tristram Shandy for starters",
     "enumeration": "6"
+   },
+   "solution": "RESITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has another go at passing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 26,
+       "gives": "RE",
+       "note": "re means about, as in the heading of a letter or memo"
+      },
+      {
+       "words": "a note",
+       "at": 32,
+       "gives": "SI",
+       "note": "si is a note in the sol-fa scale, another name for te"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "for starters",
+         "at": 58,
+         "note": "for starters means to begin with, so only opening letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tristram",
+         "at": 42
+        },
+        {
+         "words": "Shandy",
+         "at": 51
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student tries once more to hand round a short comment on Sterne's novel.",
+     "walkthrough": "'for starters' picks T and S. 'passing' is passing an exam.",
+     "definitionFit": "In Britain, a candidate who failed an exam does this when taking it again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "passing"
+    }
    }
   }
  ]
