@@ -887,6 +887,11 @@ def read_done(row, done=None):
         # Read with the Across list's last clues above the Down heading right of the grid left out of the Down strip
         # (SIDE_TAIL 1): only the pages whose strip the fix changes (tools/data/mephisto_side_tail.json).
         return False
+    if row and row.get("splitFix", 0) < SPLIT_FIX and row.get("version") == VERSION and not row.get("refused") \
+            and not row.get("failed") and row.get("file") in split_fix_names():
+        # Read with the Down column's numbered lines run into the Across column's (SPLIT_FIX 1), the clues cut short of
+        # their last line, whole or not: only the pages in tools/data/mephisto_split_fix.json (3+ filed clues with no count read).
+        return False
     if row and row.get("vlmGrid", 0) < VLM_GRID and row.get("version") == VERSION and not row.get("whole") \
             and not row.get("refused") and not row.get("failed") and row.get("file") in vlm_grid_names():
         # Read before a page's grid was set again by the VLM reply's counts (VLM_GRID 1): only the pages whose
@@ -3084,6 +3089,53 @@ def hung_heads(words, gl):
     return out if changed else words
 
 
+#: Bumped when a reader's lines opening on a bare number in the Down column ("1 How to get a rug") are split into the
+#: number and the words when the Across and Down headings stand side by side (split_down_numbers): the Listener's
+#: down_left finds the Down column's left edge from bare numbers, and a RapidOCR reading has none (a line is one box),
+#: so a gutter narrower than gale_listener.GUTTER or bridged by a long clue line ran the two columns together as one
+#: run of lines (clues cut short of their last line and count; clues of another puzzle on the page laid on the lights).
+#: The pages whose clues show it (tools/data/mephisto_split_fix.json) are read again once.
+SPLIT_FIX = 1
+SPLIT_FIX_FILE = ROOT / "tools" / "data" / "mephisto_split_fix.json"
+LINE_NUMBER = re.compile(r"^(\d{1,2})\s+(?=\S)")
+
+
+_SPLIT_FIX_NAMES = None
+
+
+def split_fix_names():
+    """The bare GALE_*.pdf names SPLIT_FIX is read again for (a committed list nothing writes: the held Mephisto files with three or
+    more clues whose count was not read off the print, the three corrected by hand left out)."""
+    global _SPLIT_FIX_NAMES
+    if _SPLIT_FIX_NAMES is None:
+        try:
+            _SPLIT_FIX_NAMES = frozenset(json.loads(SPLIT_FIX_FILE.read_text()))
+        except (OSError, ValueError):
+            _SPLIT_FIX_NAMES = frozenset()
+    return _SPLIT_FIX_NAMES
+
+
+def split_down_numbers(words, gl):
+    """`words` with each line box under the DOWN heading, standing at the heading's left edge (within gale_listener.COLUMN_STEP)
+    and opening on a bare clue number and a space, cut into the number's box and the rest's, as a Tesseract page reading
+    has them. Only when the ACROSS and DOWN headings stand side by side (DOWN right of ACROSS, level with it); `words`
+    itself otherwise. The cut falls by character share of the box's width."""
+    pair = gl.list_heads(words)
+    if not pair or pair[1][0] <= pair[0][2] or abs(pair[1][1] - pair[0][1]) > pair[0][3] - pair[0][1]:
+        return words
+    down, out, changed = pair[1], [], False
+    for w in words:
+        m = LINE_NUMBER.match(w[4])
+        if m and w[1] > down[1] and abs(w[0] - down[0]) <= gl.COLUMN_STEP and not any(
+                o[0] == w[0] and o[1] == w[1] and o[4] == m.group(1) for o in words):
+            at = w[0] + (w[2] - w[0]) * len(m.group(0)) / len(w[4])
+            out += [(w[0], w[1], int(at - (w[2] - w[0]) / len(w[4])), w[3], m.group(1)), (int(at), w[1], w[2], w[3], w[4][m.end():])]
+            changed = True
+        else:
+            out.append(w)
+    return out if changed else words
+
+
 def bare_stops(words):
     """`words` put in the form the Listener's readers open on when no clue column is found in them
     (gale_listener.column_lefts needs a stop after a number): the bare numbers lined up at a column's left edge
@@ -3095,6 +3147,8 @@ def bare_stops(words):
     import statistics
     import gale_listener as gl
     words = hung_heads(words, gl)
+    if SPLIT_FIX:
+        words = split_down_numbers(words, gl)
     if gl.column_lefts(words):
         return words
     nums = [w for w in words if BARE_NUMBER.match(w[4])]
@@ -4524,7 +4578,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "barPitch": BAR_PITCH, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "gapEdge": GAP_EDGE, "printedFix": PRINTED_FIX, "windowFix": WINDOW, "windowRead": WINDOW_READ}, store), store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "barPitch": BAR_PITCH, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "gapEdge": GAP_EDGE, "printedFix": PRINTED_FIX, "windowFix": WINDOW, "windowRead": WINDOW_READ, "splitFix": SPLIT_FIX}, store), store)
     print(json.dumps(verdict))
     return "read"
 

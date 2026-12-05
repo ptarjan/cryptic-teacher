@@ -693,5 +693,20 @@ check("a crashed Down row adds no attempts", 0, _gj.crash_attempts(_dr))
 check("a named page read before BAR_PITCH is due", False, gm.read_done({"file": "GALE_FP1802187313.pdf", "number": 513, "version": gm.VERSION, "whole": True}))
 check("a named page stamped barPitch is done", True, bool(gm.read_done({"file": "GALE_FP1802187313.pdf", "number": 513, "version": gm.VERSION, "whole": True, "barPitch": gm.BAR_PITCH})))
 
+# SPLIT_FIX: a reader's "1 How to get ..." line under a DOWN heading right of ACROSS is cut into its number and words.
+import gale_listener as _gl
+_hd = [(20, 36, 194, 89, "Across"), (715, 36, 856, 92, "Down")]
+_ln = [(718, 120, 1300, 160, "1 How to get a rug"), (20, 120, 690, 160, "1 Help getting trunk"), (720, 220, 1300, 260, "(11) not a number")]
+_cut = gm.split_down_numbers(_hd + _ln, _gl)
+check("a Down line opening on its number is cut in two", True, any(w[4] == "1" and w[0] == 718 for w in _cut) and any(w[4] == "How to get a rug" for w in _cut))
+check("the Across column's line is left whole", True, any(w[4] == "1 Help getting trunk" for w in _cut))
+_under = [(20, 36, 194, 89, "Across"), (20, 700, 156, 760, "Down"), (20, 800, 600, 840, "1 How to get")]
+check("headings one under the other leave the words as they are", True, gm.split_down_numbers(_under, _gl) == _under)
+gm._SPLIT_FIX_NAMES = frozenset({"x.pdf"})
+_sp = {"file": "x.pdf", "number": 1, "version": gm.VERSION, "whole": True}
+check("a named whole page read before SPLIT_FIX is due", False, gm.read_done(_sp))
+check("the same page at SPLIT_FIX stands", True, bool(gm.read_done({**_sp, "splitFix": gm.SPLIT_FIX})))
+check("an unnamed page is not due for SPLIT_FIX", True, bool(gm.read_done({**_sp, "file": "y.pdf"})))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
