@@ -15,8 +15,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 60 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +41,29 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WATERINGPLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well",
+      "at": 0,
+      "meaning": "a noun here: a shaft in the ground where people draw up what they drink"
+     },
+     {
+      "text": "health resort",
+      "at": 20,
+      "meaning": "a spa town, where visitors came to drink or bathe in mineral springs"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "People draw water at a well, and they used to take the waters at a spa town."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Well"
+    }
    }
   },
   {
@@ -48,6 +77,43 @@
    "clue": {
     "text": "Said rumour went round very fast",
     "enumeration": "7"
+   },
+   "solution": "WHIRRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "went round very fast",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WHIRRED",
+     "indicators": [
+      {
+       "text": "Said",
+       "at": 0,
+       "note": "said means spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rumour",
+       "at": 5,
+       "gives": "WORD",
+       "note": "word can mean rumour, as in 'word has it that they are leaving'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The gossip people were repeating spread at great speed.",
+     "definitionFit": "Propeller blades or fan blades spinning rapidly did this, with a buzzing noise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Said"
+    }
    }
   },
   {
@@ -61,6 +127,73 @@
    "clue": {
     "text": "Claret could, before end of day, become thick and sweet!",
     "enumeration": "7"
+   },
+   "solution": "TREACLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thick and sweet",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 14,
+       "note": "before says that one part comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "could",
+         "at": 7,
+         "note": "could says the letters are capable of taking another form"
+        },
+        {
+         "text": "become",
+         "at": 33,
+         "note": "become means turn into, so the letters change into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Claret",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 21,
+         "note": "end of picks out the final letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "day",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Red wine might turn syrupy by the evening.",
+     "definitionFit": "The dark syrup the British pour on puddings is both thick and sugary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -74,6 +207,40 @@
    "clue": {
     "text": "Antelope seen in Kenya latterly",
     "enumeration": "5"
+   },
+   "solution": "NYALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Antelope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 9,
+       "note": "seen in says the answer is visible inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kenya latterly",
+       "at": 17,
+       "note": "the letters run across the gap between the words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grazing animal has been spotted lately on an African safari.",
+     "definitionFit": "A spiral-horned grazing animal of southern Africa."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -87,6 +254,55 @@
    "clue": {
     "text": "Peter at that place cut short by wild beast",
     "enumeration": "7"
+   },
+   "solution": "PANTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wild beast",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Peter",
+       "at": 0,
+       "gives": "PAN",
+       "note": "Peter Pan is the boy who never grows up in J. M. Barrie's play"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut short",
+         "at": 20,
+         "note": "cut short means ended early, so a word loses its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "at that place",
+         "at": 6,
+         "gives": "THERE",
+         "note": "there means at that place"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Peter's visit ended early when a savage animal appeared.",
+     "definitionFit": "A big cat, usually a black leopard."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -100,6 +316,46 @@
    "clue": {
     "text": "A bishop features amount owing",
     "enumeration": "7"
+   },
+   "solution": "ARREARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "amount owing",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "bishop",
+       "at": 2,
+       "gives": "RR",
+       "note": "RR stands for Right Reverend, the title of a bishop"
+      },
+      {
+       "words": "features",
+       "at": 9,
+       "gives": "EARS",
+       "note": "ears are features of the head; the word looks like a verb in the clue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior clergyman's story includes an unpaid debt.",
+     "definitionFit": "Both mean money that is overdue, such as unpaid rent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "features"
+    }
    }
   },
   {
@@ -119,6 +375,62 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ELECTRICLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "illumination",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Choose",
+       "at": 0,
+       "gives": "ELECT",
+       "note": "to elect is to choose, as voters do"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 7,
+         "note": "unfinished means not completed, so a word loses its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "elaborate",
+         "at": 18,
+         "gives": "RICH",
+         "note": "rich can mean elaborate, as of decoration"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "window",
+       "at": 28,
+       "gives": "LIGHT",
+       "note": "a light is an architect's word for a window or one of its panes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone picks an ornate, half-built window to brighten a room.",
+     "definitionFit": "A lamp or bulb that runs off the mains is one source of brightness in a room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "window"
+    }
    }
   },
   {
@@ -132,6 +444,46 @@
    "clue": {
     "text": "Hit out at singularly bad beer",
     "enumeration": "5"
+   },
+   "solution": "SWIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hit out at",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "singularly",
+       "at": 11,
+       "note": "singularly asks for one rather than many, so a plural loses its ending"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bad beer",
+       "at": 22,
+       "gives": "SWIPES",
+       "note": "swipes is an old British slang word for weak or spoilt beer"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker lashes out at some exceptionally nasty ale.",
+     "walkthrough": "'singularly' looks like 'exceptionally', but here it means 'in the singular'. The old slang word for poor beer is normally a plural.",
+     "definitionFit": "Both mean to take a swinging blow at someone, or to attack them in words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "singularly"
+    }
    }
   },
   {
@@ -151,6 +503,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STANDINGORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given to a bank",
+      "at": 27,
+      "note": "the clue describes what is handed over without naming it, so a noun fits"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fixed",
+       "at": 0,
+       "gives": "STANDING",
+       "note": "standing can mean fixed or permanent, as in a standing committee"
+      },
+      {
+       "words": "requisition",
+       "at": 6,
+       "gives": "ORDER",
+       "note": "an order is a requisition, a formal demand for goods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bank has received a formal demand that has been repaired or settled.",
+     "definitionFit": "In Britain it is a customer's instruction to their bank to pay a set sum regularly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fixed"
+    }
    }
   },
   {
@@ -164,6 +552,47 @@
    "clue": {
     "text": "Old railway next to racecourse in Essex",
     "enumeration": "9"
+   },
+   "solution": "BRAINTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Essex",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "next to",
+       "at": 12,
+       "note": "next to says that two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old railway",
+       "at": 0,
+       "gives": "BR",
+       "note": "BR is British Rail, the state railway that was broken up in the 1990s"
+      },
+      {
+       "words": "racecourse",
+       "at": 20,
+       "gives": "AINTREE",
+       "note": "Aintree, near Liverpool, is the course where the Grand National is run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disused train line runs beside a horse-racing track in an English county.",
+     "definitionFit": "It is a town in Essex, a county north-east of London, so the definition gives only its location."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -177,6 +606,34 @@
    "clue": {
     "text": "He stands against the man taking over",
     "enumeration": "7"
+   },
+   "solution": "BATSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He stands against the man taking over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He stands against the man taking over",
+       "at": 0,
+       "note": "'over' is a noun from cricket: a set of six balls, delivered by the bowler, whom an opponent faces"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In cricket he faces the bowler, the man who is taking the over of six balls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -190,6 +647,51 @@
    "clue": {
     "text": "A different tropic fruit",
     "enumeration": "7"
+   },
+   "solution": "APRICOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "different",
+         "at": 2,
+         "note": "different says the letters are to appear in another arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tropic",
+         "at": 12,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unusual fruit comes from the hot regions.",
+     "definitionFit": "A small orange-yellow relative of the peach."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "different"
+    }
    }
   },
   {
@@ -203,6 +705,41 @@
    "clue": {
     "text": "That raw development went awry",
     "enumeration": "7"
+   },
+   "solution": "ATHWART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "awry",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "development",
+       "at": 9,
+       "note": "development is a process of change, so the letters evolve into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "That raw",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crude building project did not go to plan.",
+     "definitionFit": "Something lying crosswise, not straight, is askew; the word can also mean contrary to what was planned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "development"
+    }
    }
   },
   {
@@ -216,6 +753,28 @@
    "clue": {
     "text": "Unstable that's tricky",
     "enumeration": "5"
+   },
+   "solution": "DODGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unstable",
+      "at": 0,
+      "meaning": "likely to give way, as a rickety chair might"
+     },
+     {
+      "text": "tricky",
+      "at": 16,
+      "meaning": "awkward or risky to deal with, as a delicate situation might be"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A rickety chair is unstable and a risky situation is tricky; British slang uses this one word for both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -229,6 +788,64 @@
    "clue": {
     "text": "Hindu instructor came back after midnight and combed his hair",
     "enumeration": "9"
+   },
+   "solution": "MAHARISHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hindu instructor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "came back",
+         "at": 17,
+         "note": "came back means returned, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "after midnight",
+         "at": 27,
+         "gives": "AM",
+         "note": "am (ante meridiem) marks the hours from midnight to noon"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "combed",
+         "at": 46,
+         "note": "combed means tidied into a new arrangement, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his hair",
+         "at": 53,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guru gets home in the small hours and tidies himself up.",
+     "definitionFit": "It is a title for a Hindu sage or spiritual teacher, such as the one the Beatles followed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "combed"
+    }
    }
   },
   {
@@ -242,6 +859,40 @@
    "clue": {
     "text": "Idiot has only fraction of intelligence",
     "enumeration": "7"
+   },
+   "solution": "HALFWIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Idiot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fraction",
+       "at": 15,
+       "gives": "HALF",
+       "note": "a half is an example of a fraction"
+      },
+      {
+       "words": "intelligence",
+       "at": 27,
+       "gives": "WIT",
+       "note": "wit is an old word for intelligence, as in 'to have the wit to do it'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fool has very little brainpower.",
+     "definitionFit": "Both are insulting names for a stupid person."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -255,6 +906,59 @@
    "clue": {
     "text": "It's no go in California despite being active at night",
     "enumeration": "9"
+   },
+   "solution": "NOCTURNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "active at night",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 5,
+       "gives": "NO",
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 11,
+         "note": "in says that one part sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "California",
+         "at": 14,
+         "gives": "CAL",
+         "note": "Cal is a short form of California, as in Cal Tech"
+        },
+        {
+         "words": "go",
+         "at": 8,
+         "gives": "TURN",
+         "note": "a go is a turn, as in a board game"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plan fails on America's west coast, although the place is lively after dark.",
+     "definitionFit": "Owls and bats, which wake when it gets dark, are described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -269,6 +973,28 @@
     "text": "Race book",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "CLASSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Race",
+      "at": 0,
+      "meaning": "one of the five great English flat races for horses, such as the Derby"
+     },
+     {
+      "text": "book",
+      "at": 5,
+      "meaning": "a work of lasting literary merit, such as Middlemarch"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Derby is one of five English horse races given this name, and Middlemarch is a novel of lasting merit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -282,6 +1008,64 @@
    "clue": {
     "text": "I replaced article from Corunna confusing imaginary beast",
     "enumeration": "7"
+   },
+   "solution": "UNICORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imaginary beast",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confusing",
+       "at": 32,
+       "note": "confusing means muddling up, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "replaced",
+         "at": 2,
+         "note": "replaced says that one letter takes the place of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Corunna",
+         "at": 24,
+         "note": "taken as written; Corunna is a port in north-west Spain"
+        },
+        {
+         "words": "article",
+         "at": 11,
+         "gives": "A",
+         "note": "a is the indefinite article in grammar"
+        },
+        {
+         "words": "I",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller swaps an item from a Spanish port and puzzles a mythical creature.",
+     "definitionFit": "The horse of legend with a single horn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -295,6 +1079,41 @@
    "clue": {
     "text": "Before part of the gun tilted",
     "enumeration": "5"
+   },
+   "solution": "UNTIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Before",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 7,
+       "note": "part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gun tilted",
+       "at": 19,
+       "gives": "UNTIL",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Earlier, a piece of the weapon had tipped to one side.",
+     "definitionFit": "After a negative they are interchangeable: 'not before Monday' sets the same time limit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -308,6 +1127,29 @@
    "clue": {
     "text": "Honourable post?",
     "enumeration": "7"
+   },
+   "solution": "UPRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Honourable",
+      "at": 0,
+      "meaning": "honest and decent, as a good citizen is"
+     },
+     {
+      "text": "post",
+      "at": 11,
+      "meaning": "a vertical support, such as either side of a goal"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An honest citizen is honourable, and the vertical side of a goal frame is a post."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "post"
+    }
    }
   },
   {
@@ -321,6 +1163,28 @@
    "clue": {
     "text": "Neater hedge-cutter?",
     "enumeration": "7"
+   },
+   "solution": "TRIMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neater",
+      "at": 0,
+      "meaning": "more tidy, as a beard is after a visit to the barber"
+     },
+     {
+      "text": "hedge-cutter",
+      "at": 7,
+      "meaning": "a tool or person that clips a bush into shape"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A tidier beard is neater, and a tool that clips bushes into shape is a hedge-cutter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -334,6 +1198,53 @@
    "clue": {
     "text": "Obscurity of work on a large town",
     "enumeration": "7"
+   },
+   "solution": "OPACITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obscurity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "on says that one part is attached to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work",
+       "at": 13,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "a",
+       "at": 21,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "words": "large town",
+       "at": 23,
+       "gives": "CITY",
+       "note": "a city is a large town"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody has heard of a book about some big urban area.",
+     "definitionFit": "Both describe something hard to see through, or a meaning hard to make out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -347,6 +1258,48 @@
    "clue": {
     "text": "Still like to include fermenting agent",
     "enumeration": "5"
+   },
+   "solution": "YEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fermenting agent",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to include",
+       "at": 11,
+       "note": "to include means to contain, so one part goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Still",
+       "at": 0,
+       "gives": "YET",
+       "note": "yet can mean still, as in 'there is time yet'"
+      },
+      {
+       "words": "like",
+       "at": 6,
+       "gives": "AS",
+       "note": "as can mean like, in comparisons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brewer is still fond of adding something to make the beer work.",
+     "definitionFit": "It is the fungus that turns sugar into alcohol in brewing and makes bread rise."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -360,6 +1313,28 @@
    "clue": {
     "text": "Functioning during these hours",
     "enumeration": "7"
+   },
+   "solution": "WORKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Functioning",
+      "at": 0,
+      "meaning": "in operation, as a repaired machine is"
+     },
+     {
+      "text": "during these hours",
+      "at": 12,
+      "meaning": "the word that goes in front of 'hours' to name the time people spend at their jobs"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A machine that functions is in operation, and the same word before 'hours' names the time people spend at their jobs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -373,6 +1348,34 @@
    "clue": {
     "text": "Disagreeing in a sound way?",
     "enumeration": "9"
+   },
+   "solution": "DISSONANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disagreeing in a sound way?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disagreeing in a sound way",
+       "at": 0,
+       "note": "sound is a noise here, not 'sensible': the disagreement is between musical notes that clash"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Notes that clash harshly do not agree with each other as sounds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -386,6 +1389,58 @@
    "clue": {
     "text": "A member in the channel gets the entire range",
     "enumeration": "5"
+   },
+   "solution": "GAMUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entire range",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "channel",
+       "at": 16,
+       "gives": "GUT",
+       "note": "a gut is a narrow channel of water"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "member",
+         "at": 2,
+         "gives": "M",
+         "note": "M is the abbreviation for member, as in MP (Member of Parliament)"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from the club, swimming in the strait, is given the full selection.",
+     "definitionFit": "To run through every emotion from joy to despair is to cover the full scale of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "channel"
+    }
    }
   },
   {
@@ -405,6 +1460,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RACINGTIPSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who knows about starting-price fluctuations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fluctuations",
+       "at": 35,
+       "note": "fluctuations are shifts and changes, so the letters move into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "starting-price",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An expert follows how the betting odds move before a race.",
+     "walkthrough": "The starting price is the odds on a horse when the race begins. 'fluctuations' signals the anagram, and the whole clue also describes the person.",
+     "definitionFit": "Someone who advises gamblers on which horse to back has to follow how the odds move."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   }
  ]
