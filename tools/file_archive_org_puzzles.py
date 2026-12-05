@@ -23084,9 +23084,10 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         laid = book_marked(laid, book_clues(reprints))
         # A word no lexicon knows, or a bracket never shut, that the readings
         # print alike is the print's own ("ignis"): filed as its asPrinted.
-        alike = {lid: got for lid, (t, _, _) in laid.items() if t and lid not in blank and (
+        alike = {lid: got for lid, (t, _, g) in laid.items() if t and lid not in blank and (
             got := ocr_clues.printed_alike(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)])
             + held_strays(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)])
+            + torn_count_held(t, sum(lengths.get(i, 0) for i in g or [lid]))
             + agreed_tokens(t, {who: [r for r, _ in ocr_clues.readings_for({who: tx}, lid, parse)] for who, tx in read.items()})
             or (name_held(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)]) if lid in quoted else []))}
         laid, blank = unfit_blanked(laid, blank, lengths, alike)
@@ -26162,6 +26163,34 @@ def tail_cut(laid, lengths):
             continue
         out[lid] = (body, ocr_clues.shape(m.group(1)), None)
     return out
+
+
+#: TORN_COUNT: a clue's last words set a bracketed count that the print wraps over its line end ("(two words -- 5,"
+#: and "4)" on the next line, which no reader lays on the clue): the print itself shows the count opening.
+TORN_COUNT = re.compile(r"\(\s*(two|three|four|five|six|seven|eight|nine|ten)\b(?:\s+words?)?\s*"
+                        r"(?:[\u2014\u2013-]+\s*(\d+(?:\s*[,.\-]\s*\d+)*)?\s*[,.\-]?)?\s*$", re.IGNORECASE)
+TORN_NUMBERS = ("two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+
+
+def torn_count_held(text, cells):
+    """[the clue's own opening-bracket token] when `text` ends on a bracketed count torn at the line end ("(two",
+    "(four", "(two words\u20145", "(two words \u2014 5,"): the clue is whole and its count is cut off, so the one
+    bracket it never closes is the print's (the clue's `asPrinted`, as telegraph-5509's 17 down). Only when the
+    figures read fit the grid's light lengths `cells` (the parts' sum within them, and equal to them once every
+    part the number word names was read): else a speck or a misread. Needs one reading only: the print shows
+    the opening. Any paper."""
+    text = text or ""
+    k = ocr_clues.unpaired(text)
+    if k is None or text[k] != "(":
+        return []
+    m = TORN_COUNT.match(text, k)
+    if not m:
+        return []
+    parts = [int(x) for x in re.findall(r"\d+", m.group(2) or "")]
+    words = TORN_NUMBERS.index(m.group(1).lower()) + 2
+    if parts and (len(parts) > words or (cells and (sum(parts) > cells or (len(parts) == words and sum(parts) != cells)))):
+        return []
+    return [ocr_clues.holding(text, k)]
 
 
 def held_strays(text, readings):
