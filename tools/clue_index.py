@@ -68,6 +68,7 @@ REPRINTS = {
         (("book-12059", "times-25545"), "Times Cryptic Crossword Book 21 No 59, reprinting the Times of 2013-08-05 (the book's OCR leaves a stray mark on eleven clues)"),
         (("book-40016", "times-5438"), "75 Years of the Times Crossword vol 1 No 16, reprinting the Times of 1947-08-15 (the book's OCR leaves stray numbers on two clues; the Gale OCR of the newspaper glues neighbouring columns into four)"),
         (("book-33046", "times-17677"), "The Penguin Book of The Times Crosswords vol 12 No 46, reprinting the Times of 1988-05-24 (the book's OCR leaves stray numbers on six clues)"),
+        (("book-14050", "times-17102"), "The Penguin Book of The Times Crosswords vol 9 No 50, reprinting the Times of 1986-07-19 (the book's OCR misreads four clues and spells out '17 across' in a fifth)"),
         (("canberra-720523", "canberra-720926"), "the Canberra Times printed one Times puzzle twice, 1972-05 and 1972-09"),
         (("cryptic-25328", "cryptic-26328"), "Pasquale prize, rerun 2011 -> 2014"),
         (("ftcryptic-1823", "ftcryptic-2304"), "the FT printed one puzzle twice, 1972-03-18 and 1973-10-19, each under its own number"),
