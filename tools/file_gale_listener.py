@@ -1350,6 +1350,18 @@ def loaded_grids(grids):
              "fit": g["fit"]} for g in grids]
 
 
+#: A grid's frame is printed on all four sides, so a grid whose box reaches the image's own edge within this many
+#: pixels is cut by the page (No 563's Gale page ends one column short: 14 of its 15 columns read, a bar invented to
+#: make its numbers fit). Its sides are not the puzzle's, so it is not used.
+EDGE_CUT = 3
+
+
+def cut_off(box, shape):
+    """Whether the grid's `box` (x0, y0, x1, y1) touches the edge of an image of `shape` (rows, columns)."""
+    x0, y0, x1, y1 = box
+    return x0 <= EDGE_CUT or y0 <= EDGE_CUT or x1 >= shape[1] - EDGE_CUT or y1 >= shape[0] - EDGE_CUT
+
+
 def grids_here(path):
     """The cache's "grids" of the saved file `path`, found here."""
     import numpy as np
@@ -1357,7 +1369,7 @@ def grids_here(path):
     for i, (img, _) in enumerate(gi.images(path)):
         gray = np.asarray(img.convert("L"), dtype=np.uint8)
         for found in lg.find_grids(gray):
-            if not found["rows"] or found["why"]:
+            if not found["rows"] or found["why"] or cut_off(found["box"], gray.shape):
                 continue
             # A grid with cells drawn in is also read with them for blocks
             # (No 471's footballers), after the plain reading: join() takes
