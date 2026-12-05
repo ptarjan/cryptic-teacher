@@ -2,7 +2,7 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { ROOT, assert, entryId, fs, groupsOf, isAsking, nuxLine, path } = T;
+const { ROOT, assert, entryId, fs, groupsOf, isAsking, nuxLine, path, stripTags } = T;
 // --- the first-visit cursor, on browsers this harness cannot be ---
 // Down here with the other fresh boots, not up beside the rest of the NUX
 // checks: a second boot() takes the globals over, and the primary instance
@@ -113,7 +113,7 @@ const { ROOT, assert, entryId, fs, groupsOf, isAsking, nuxLine, path } = T;
   for (let i = 0; i < 12 && !typing; i += 1) {
     trace.push(((press.registry["hint-rungs"].children[0] || {}).textContent || "-").slice(0, 40)
       + " | " + nuxLine(press.registry).slice(0, 50)
-      + " | " + String(press.registry["hint-body"].innerHTML || "").replace(/<[^>]*>/g, " ").slice(-60));
+      + " | " + stripTags(press.registry["hint-body"].innerHTML || "", " ").slice(-60));
     if (/into the highlighted squares/.test(nuxLine(press.registry))) { typing = true; break; }
     // Only the charging rungs left in the row and the line still on the ladder:
     // the blocks rung is open with pieces to come, and its free move is the one
@@ -251,7 +251,7 @@ const { ROOT, assert, entryId, fs, groupsOf, isAsking, nuxLine, path } = T;
   assert(/<li class="reached">First puzzle with no hints/.test(html)
     && shown.filter((c) => c === "reached").length <= 3 && shown.filter((c) => c === "ahead").length === 2,
     "the last three milestones reached are listed with their day, then the next two: " + shown);
-  assert(!/\b(seconds?|minutes?|hours?|time|speed|fast)\b/i.test(html.replace(/<[^>]*>/g, " ")),
+  assert(!/\b(seconds?|minutes?|hours?|time|speed|fast)\b/i.test(stripTags(html, " ")),
     "the stats never mention time or speed: the score counts hints");
   // The rows the page shows, against the counts made above.
   const typeRows = [...html.matchAll(/<div class="type-row([^"]*)"><span class="type-label">([^<]*)<\/span>.*?<span class="type-num">([^<]*)<\/span>/g)]

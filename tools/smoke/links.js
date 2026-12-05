@@ -254,7 +254,7 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
     const says = (text, answer) => {
       const words = String(answer || "").match(/[A-Za-z]+/g) || [];
       return words.length > 0 &&
-        new RegExp(`\\b${words.join("[\\s\\-'\u2019]*")}\\b`, "i").test(String(text).replace(/<[^>]*>/g, " "));
+        new RegExp(`\\b${words.join("[\\s\\-'\u2019]*")}\\b`, "i").test(stripTags(text, " "));
     };
     const hits = [];
     for (const id of Object.keys(puzzles).sort()) {
@@ -758,13 +758,13 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
             const src = (puzzles[id].entries || []).find((x) => entryId(x) === e.wordplaySource);
             const body = registry["hint-body"].innerHTML;
             const note = (/<p class="wp-source">([\s\S]*?)<\/p>/.exec(body) || [])[1] || "";
-            const said = note.replace(/<[^>]*>/g, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+            const said = stripTags(note, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
               .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
             assert(src && said.includes(src.clue.text),
               `${id} ${entryId(e)}: the indicators rung does not show the source clue ` +
               `${e.wordplaySource}'s printed words: ` + body);
             const marked = (e.annotation.indicators || []).filter((x) => body.includes(`<mark class="ind">`)
-              && body.replace(/<[^>]*>/g, "").includes(x.text));
+              && stripTags(body, "").includes(x.text));
             assert(marked.length, `${id} ${entryId(e)}: the indicators rung shows no indicator marked: ` + body);
           }
         }

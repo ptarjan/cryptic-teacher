@@ -297,7 +297,7 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
     if (assert(def, `${pure.id} ${entryId(pure.e)}: the definition rung is offered: ${labels()}`)) {
       def.onclick();
       if (isAsking(registry["hint-body"])) registry["guess-tell"].onclick();
-      const said = bare(registry["hint-body"].innerHTML.replace(/<[^>]*>/g, " "));
+      const said = bare(stripTags(registry["hint-body"].innerHTML, " "));
       pure.bl.forEach((b) => assert(said.includes(bare(b.note)),
         `${pure.id} ${entryId(pure.e)}: the note on "${b.clueFragment}" is on the definition rung: `
           + registry["hint-body"].innerHTML));
@@ -317,7 +317,7 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
     if (assert(def, `${where}: the definition rung is offered: ${labels()}`)) {
       def.onclick();
       if (isAsking(registry["hint-body"])) registry["guess-tell"].onclick();
-      const said = bare(registry["hint-body"].innerHTML.replace(/<[^>]*>/g, " "));
+      const said = bare(stripTags(registry["hint-body"].innerHTML, " "));
       s.extra.forEach((b) => assert(said.includes(bare(b.note)),
         `${where}: with no blocks rung, the note on "${b.clueFragment}" is on the definition rung: `
           + registry["hint-body"].innerHTML));
