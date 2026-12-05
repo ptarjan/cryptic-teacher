@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "29 entries, 58 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "SEALYHAM",
    "2-down": "ERASURE",
@@ -46,6 +46,9 @@
    "10-across": "RESERVED"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +62,42 @@
     "text": "Having broken a leash, my dog appears",
     "enumeration": "8"
    },
-   "solution": "SEALYHAM"
+   "solution": "SEALYHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dog appears",
+      "at": 26,
+      "note": "the thing that turns up is a breed of terrier"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 7,
+       "note": "something broken has come to pieces, so the letters are put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a leash, my",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet owner's dog turns up after snapping its lead.",
+     "walkthrough": "The natural phrase 'my dog' has to be split: 'my' belongs with the letters to be rearranged.",
+     "definitionFit": "This is a breed of small, wiry-coated Welsh terrier."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "my"
+    }
+   }
   },
   {
    "number": 2,
@@ -73,7 +111,49 @@
     "text": "Period prior to certain destruction",
     "enumeration": "7"
    },
-   "solution": "ERASURE"
+   "solution": "ERASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "destruction",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "prior to",
+       "at": 7,
+       "note": "prior to means before, so one piece comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Period",
+       "at": 0,
+       "gives": "ERA",
+       "note": "an era is a period of history"
+      },
+      {
+       "words": "certain",
+       "at": 16,
+       "gives": "SURE",
+       "note": "sure means certain, free from doubt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The time just before an unavoidable catastrophe.",
+     "walkthrough": "'Certain destruction' reads as one phrase but must be split.",
+     "definitionFit": "Both can mean wiping something out completely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
+   }
   },
   {
    "number": 3,
@@ -87,7 +167,42 @@
     "text": "Port most depleted on many occasions",
     "enumeration": "9"
    },
-   "solution": "LOWESTOFT"
+   "solution": "LOWESTOFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "most depleted",
+       "at": 5,
+       "gives": "LOWEST",
+       "note": "supplies that are lowest have run down the furthest"
+      },
+      {
+       "words": "on many occasions",
+       "at": 19,
+       "gives": "OFT",
+       "note": "oft is a poetic form of often"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fortified wine that has repeatedly run out soonest.",
+     "walkthrough": "'Port' suggests wine, but it is a harbour town in Suffolk, on England's east coast.",
+     "definitionFit": "This Suffolk town is a harbour on England's North Sea coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Port"
+    }
+   }
   },
   {
    "number": 4,
@@ -101,7 +216,42 @@
     "text": "Layer some plant",
     "enumeration": "6"
    },
-   "solution": "HENBIT"
+   "solution": "HENBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Layer",
+       "at": 0,
+       "gives": "HEN",
+       "note": "a hen lays eggs, so it is a layer"
+      },
+      {
+       "words": "some",
+       "at": 6,
+       "gives": "BIT",
+       "note": "a bit is some of a thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener propagates a few specimens by pegging down their shoots.",
+     "walkthrough": "'Layer' is the gardener's verb on the surface, but here it is the bird that lays.",
+     "definitionFit": "A wild dead-nettle with small purple flowers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Layer"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,6 +270,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MARTHASVINEYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for saintly housewife",
+       "at": 22,
+       "gives": "MARTHAS",
+       "note": "St Martha, who did the housework in the Gospel, is the patron of housewives; 'for' makes the thing hers"
+      },
+      {
+       "words": "source of wine",
+       "at": 7,
+       "gives": "VINEYARD",
+       "note": "a vineyard grows the grapes that wine is made from"
+      }
+     ]
+    },
+    "spelling": "MARTHA'S VINEYARD",
+    "explanation": {
+     "surface": "A pious homemaker gets her bottles from a place surrounded by sea.",
+     "definitionFit": "It lies off Cape Cod in Massachusetts and is a well-known summer resort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "source"
+    }
    }
   },
   {
@@ -134,7 +320,49 @@
     "text": "Information about stunning event in former US territory",
     "enumeration": "6"
    },
-   "solution": "DAKOTA"
+   "solution": "DAKOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "former US territory",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean around, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Information",
+       "at": 0,
+       "gives": "DATA",
+       "note": "data is information, as held on a computer"
+      },
+      {
+       "words": "stunning event",
+       "at": 18,
+       "gives": "KO",
+       "note": "a KO is a knockout, the boxing blow that leaves someone stunned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News of something astonishing that happened in an old American possession.",
+     "walkthrough": "'Stunning' is literal here: the event leaves a boxer unconscious.",
+     "definitionFit": "From 1861 to 1889 it was an organised American region, later split into two states, North and South."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stunning"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +376,42 @@
     "text": "Little girl's apparel in state of untidiness",
     "enumeration": "8"
    },
-   "solution": "DISARRAY"
+   "solution": "DISARRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "state of untidiness",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little girl's",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Di is a short form of a girl's name, Diana, and the possessive adds the S"
+      },
+      {
+       "words": "apparel",
+       "at": 14,
+       "gives": "ARRAY",
+       "note": "array can mean fine clothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small child's clothes are in a mess.",
+     "walkthrough": "'Little' is about the name, not the girl: it is shortened.",
+     "definitionFit": "Both describe a condition of being messy and out of order."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Little"
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +425,41 @@
     "text": "Counter could be above it",
     "enumeration": "7"
    },
-   "solution": "OBVIATE"
+   "solution": "OBVIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Counter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 8,
+       "note": "could be suggests another possible form, so the letters may be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "above it",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop's serving surface might be higher than something.",
+     "walkthrough": "'Counter' is a verb here, not a shop fitting.",
+     "definitionFit": "To counter a difficulty is to head it off so that it no longer matters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Counter"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,6 +472,35 @@
    "clue": {
     "text": "Person singled out for the post",
     "enumeration": "9"
+   },
+   "solution": "ADDRESSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person singled out for the post",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Person singled out for the post",
+       "at": 0,
+       "note": "the post is not a job but the mail: think whose name is on the envelope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A candidate has been chosen for a job.",
+     "definitionFit": "A letter's envelope names the one individual meant to receive it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "post"
+    }
    }
   },
   {
@@ -189,7 +515,36 @@
     "text": "He proposed theory of endless revolutions",
     "enumeration": "6"
    },
-   "solution": "DARWIN"
+   "solution": "DARWIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He proposed theory of endless revolutions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He proposed theory of endless revolutions",
+       "at": 0,
+       "note": "take 'endless' as an instruction on the word after it: without its first and last letters it names a famous scientific theory"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some thinker claimed that upheavals, or orbits, would go on for ever.",
+     "walkthrough": "'Endless' strips both ends from 'revolutions', leaving EVOLUTION, the theory he is known for.",
+     "definitionFit": "Charles, the Victorian naturalist, put forward evolution by natural selection."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "endless"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +558,30 @@
     "text": "Made engagement formal",
     "enumeration": "8"
    },
-   "solution": "RESERVED"
+   "solution": "RESERVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made engagement",
+      "at": 0,
+      "meaning": "booked something, such as a seat or a table, in advance"
+     },
+     {
+      "text": "formal",
+      "at": 16,
+      "meaning": "stiff and restrained in manner"
+     }
+    ],
+    "explanation": {
+     "surface": "A couple announced officially that they would marry.",
+     "definitionFit": "Someone who has booked has made an engagement; someone distant and restrained in manner is formal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "engagement"
+    }
+   }
   },
   {
    "number": 11,
@@ -217,7 +595,35 @@
     "text": "One who can supply you lock, stock and barrel",
     "enumeration": "8"
    },
-   "solution": "GUNSMITH"
+   "solution": "GUNSMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who can supply you lock, stock and barrel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who can supply you lock, stock and barrel",
+       "at": 0,
+       "note": "take the idiom for 'completely' literally: the three items are the parts of a firearm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A merchant can furnish you with absolutely everything.",
+     "definitionFit": "This craftsman makes and sells firearms, whose parts are the lock, the stock and the barrel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lock"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,7 +637,42 @@
     "text": "Feast fit for a king, note",
     "enumeration": "6"
    },
-   "solution": "REGALE"
+   "solution": "REGALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fit for a king",
+       "at": 6,
+       "gives": "REGAL",
+       "note": "regal means royal, suitable for a monarch"
+      },
+      {
+       "words": "note",
+       "at": 22,
+       "gives": "E",
+       "note": "E is one of the notes of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks on a banquet good enough for royalty.",
+     "walkthrough": "'Feast' looks like a noun, but the definition is the verb.",
+     "definitionFit": "As a verb, each means to entertain lavishly with food and drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Feast"
+    }
+   }
   },
   {
    "number": 13,
@@ -245,7 +686,54 @@
     "text": "Create confusion as French army has to move back",
     "enumeration": "5"
    },
-   "solution": "BEFOG"
+   "solution": "BEFOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Create confusion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French army",
+       "at": 20,
+       "gives": "BEF",
+       "note": "BEF is the British Expeditionary Force, the army led in 1914 by Sir John French"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 44,
+         "note": "back signals that a piece is to be read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "move",
+         "at": 39,
+         "gives": "GO",
+         "note": "to go is to move"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sow disorder while France's troops are forced to retreat.",
+     "walkthrough": "'French' looks like the nationality, but it is Sir John French, commander of the British force sent to France in 1914.",
+     "definitionFit": "To surround a matter in mist is to make it unclear and muddle people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 13,
@@ -265,7 +753,36 @@
      }
     ]
    },
-   "solution": "BOWSTREET"
+   "solution": "BOWSTREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital way in which court's officers ran",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Capital way in which court's officers ran",
+       "at": 0,
+       "note": "a way in the capital is a London road: think of the Runners, early policemen attached to a magistrates' court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Legal officials moved along in splendid style.",
+     "walkthrough": "The Runners were London's first professional police, founded in 1749 and based at the magistrates' court there.",
+     "definitionFit": "This London road held the magistrates' court whose early policemen were called Runners."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Capital"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +796,35 @@
     "text": "Rum-sounding lot, perhaps",
     "enumeration": "9"
    },
-   "solution": "ISLANDERS"
+   "solution": "ISLANDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rum-sounding lot, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rum-sounding lot, perhaps",
+       "at": 0,
+       "note": "Rum is not odd or a drink but a place in the Scottish Hebrides, and a sound is a stretch of sea; think who lives there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of people who seem rather odd.",
+     "definitionFit": "People living on Rum, a Hebridean isle beside the Sound of Rum, are an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rum-sounding"
+    }
+   }
   },
   {
    "number": 15,
@@ -299,7 +844,34 @@
      }
     ]
    },
-   "solution": "DANCEBAND"
+   "solution": "DANCEBAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ballplayers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ballplayers?",
+       "at": 0,
+       "note": "the ball is a formal party and the players have instruments"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These musicians play at a ball, the kind where couples waltz."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ballplayers"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +885,59 @@
     "text": "Old-fashioned boot's 'eel or sole to be altered",
     "enumeration": "8"
    },
-   "solution": "OBSOLETE"
+   "solution": "OBSOLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old-fashioned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "altered",
+       "at": 40,
+       "note": "altered means changed, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sole to be",
+       "at": 29
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "anagram",
+      "indicators": [
+       {
+        "text": "or",
+        "at": 26,
+        "note": "or offers an alternative: either set of letters may be given the same change of order"
+       }
+      ],
+      "parts": [
+       {
+        "words": "boot's 'eel",
+        "at": 14
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "A Cockney wants part of some outdated footwear changed by the cobbler.",
+     "walkthrough": "'Or' offers two sets of letters, BOOT'S 'EEL and SOLE TO BE: 'altered' makes the same word from either.",
+     "definitionFit": "Both describe something out of date and no longer in use."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sole"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +951,49 @@
     "text": "Fish and badger seen by naturalist",
     "enumeration": "9"
    },
-   "solution": "WHITEBAIT"
+   "solution": "WHITEBAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "seen by",
+       "at": 16,
+       "note": "seen by means standing next to, so one piece is set beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "naturalist",
+       "at": 24,
+       "gives": "WHITE",
+       "note": "Gilbert White was the 18th-century English naturalist who wrote about Selborne"
+      },
+      {
+       "words": "badger",
+       "at": 9,
+       "gives": "BAIT",
+       "note": "to bait is to badger, meaning to torment or pester"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wildlife expert spots two creatures.",
+     "walkthrough": "'Badger' is a verb here, not the animal, so it does not belong with 'Fish'.",
+     "definitionFit": "The young of herrings and sprats, fried and eaten whole, go by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "badger"
+    }
+   }
   },
   {
    "number": 18,
@@ -341,7 +1007,41 @@
     "text": "Criminal coming between us in will I cite",
     "enumeration": "7"
    },
-   "solution": "ILLICIT"
+   "solution": "ILLICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criminal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "coming between us in",
+       "at": 9,
+       "note": "what you want lies within the words, between the two letters of a pronoun for 'us' at the outer edges"
+      }
+     ],
+     "parts": [
+      {
+       "words": "will I cite",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person plans to name the crook who has divided two friends.",
+     "walkthrough": "The unused outer letters, W and E, make WE, which is the 'us' in 'coming between us in'.",
+     "definitionFit": "Both are adjectives meaning against the law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "us"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,6 +1054,28 @@
    "clue": {
     "text": "Shot a bird",
     "enumeration": "5"
+   },
+   "solution": "SNIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shot",
+      "at": 0,
+      "meaning": "gunfire from a concealed position, as a noun"
+     },
+     {
+      "text": "a bird",
+      "at": 5,
+      "meaning": "a long-billed wader of marshy ground"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is gunfire from hiding; the other is a long-billed marsh wader, often hunted as game."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -367,6 +1089,30 @@
    "clue": {
     "text": "High rank in church for member of order",
     "enumeration": "7"
+   },
+   "solution": "PRIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High rank in church",
+      "at": 0,
+      "meaning": "an archbishop, the chief bishop of a country or province"
+     },
+     {
+      "text": "member of order",
+      "at": 24,
+      "meaning": "an animal in the biological order of apes, monkeys and humans"
+     }
+    ],
+    "explanation": {
+     "surface": "A monk or nun is promoted to a senior clerical position.",
+     "definitionFit": "An archbishop holds this high title; a monkey, ape or human belongs to the zoological order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -381,7 +1127,37 @@
     "text": "Club treasurer's reminder to master?",
     "enumeration": "6"
    },
-   "solution": "SUBDUE"
+   "solution": "SUBDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "master",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SUB DUE",
+     "parts": [
+      {
+       "words": "Club treasurer's reminder",
+       "at": 0,
+       "note": "the treasurer collects subscriptions, 'subs' for short, and tells members when one is owed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person handling a society's money nudges the boss.",
+     "walkthrough": "'Master' is a verb here, not a person being reminded.",
+     "definitionFit": "To master an opponent or a feeling is to bring it under control."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "master"
+    }
+   }
   },
   {
    "number": 22,
@@ -395,7 +1171,67 @@
     "text": "Get to unusually old steel centre here",
     "enumeration": "6"
    },
-   "solution": "TOLEDO"
+   "solution": "TOLEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get to unusually old steel centre here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 4
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusually",
+         "at": 7,
+         "note": "unusually means not in the normal way, so letters go into an abnormal order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old",
+         "at": 17
+        },
+        {
+         "op": "middle",
+         "indicators": [
+          {
+           "text": "centre",
+           "at": 27,
+           "note": "centre asks for what stands in the middle of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "steel",
+           "at": 21
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Travellers arrive at a historic place for making metal.",
+     "walkthrough": "The whole clue also describes the Spanish city, famous for centuries for its sword blades.",
+     "definitionFit": "The ancient Spanish city has been renowned since Roman times for its sword-making."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "centre"
+    }
+   }
   },
   {
    "number": 23,
@@ -419,7 +1255,35 @@
      }
     ]
    },
-   "solution": "EAUDENIL"
+   "solution": "EAUDENIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colour of Egyptian flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Colour of Egyptian flower",
+       "at": 0,
+       "note": "a flower can be something that flows: think of Egypt's great river, and a French name for a shade of green"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The shade of some bloom from North Africa.",
+     "definitionFit": "The name of this pale green is French for 'water of the Nile', Egypt's river."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 24,
@@ -439,7 +1303,41 @@
      }
     ]
    },
-   "solution": "ETCETERA"
+   "solution": "ETCETERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This implies others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 30,
+       "note": "badly means in a poor or disordered way, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "treat EEC",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some evidence suggests that other people are unfair to the European Community.",
+     "walkthrough": "The EEC was the European Economic Community, forerunner of the EU; only its letters matter here.",
+     "definitionFit": "Latin for 'and the rest', it shows that a list has further unnamed items."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "others"
+    }
+   }
   },
   {
    "number": 25,
@@ -453,7 +1351,47 @@
     "text": "Plays shot as follows",
     "enumeration": "6"
    },
-   "solution": "DRAMAS"
+   "solution": "DRAMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 14,
+       "note": "follows says that one piece comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shot",
+       "at": 6,
+       "gives": "DRAM",
+       "note": "a dram is a small measure of spirits, like a shot of whisky"
+      },
+      {
+       "words": "as",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer or snooker player makes a stroke in the manner about to be described.",
+     "walkthrough": "'Plays' looks like a verb; it is a plural noun, and the 'shot' is a drink.",
+     "definitionFit": "Works written for performance on the stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plays"
+    }
+   }
   },
   {
    "number": 26,
@@ -467,7 +1405,59 @@
     "text": "Owner's right about not, finally, giving a jot",
     "enumeration": "6"
    },
-   "solution": "TITTLE"
+   "solution": "TITTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a jot",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Owner's right",
+       "at": 0,
+       "gives": "TITLE",
+       "note": "title is the legal right to own property"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 25,
+         "note": "finally points to what a word has at its close"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A proprietor is correct to have stopped caring in the end.",
+     "walkthrough": "'Right' is a noun, a legal claim, not 'correct'.",
+     "definitionFit": "The phrase 'jot or ...' pairs two words for a tiny amount."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 27,
@@ -487,7 +1477,55 @@
      }
     ]
    },
-   "solution": "DEEPDYED"
+   "solution": "DEEPDYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ocean",
+       "at": 9,
+       "gives": "DEEP",
+       "note": "the deep is a poetic name for the ocean"
+      },
+      {
+       "op": "homophone",
+       "spelt": "DYED",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 25,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "subsided",
+         "at": 15,
+         "gives": "DIED",
+         "note": "died means subsided, as of a wind that dropped"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is reported that the entire sea has calmed down.",
+     "walkthrough": "'Complete' seems to describe the ocean, but it is the definition.",
+     "definitionFit": "Said of a thoroughgoing villain, as if the colour had soaked right through."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Complete"
+    }
+   }
   }
  ]
 }
