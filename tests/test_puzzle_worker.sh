@@ -276,6 +276,38 @@ keyed=$(prefix_args times-1 "")
 solve=$(prefix_args guardian-2 "$stub/fill2")
 check "a keyed run and a cold solve of another puzzle send identical prompt flags" \
   "$([ -n "$keyed" ] && [ "$keyed" = "$solve" ] && echo same || diff <(echo "$keyed") <(echo "$solve"))" "same"
+
+echo "what a run reads first is in its task, so it spends no turn on it"
+# shellcheck disable=SC2329  # its stubs are called by the sourced worker
+task_of() (   # id fill task
+  # shellcheck disable=SC2034  # read by the sourced worker
+  CLAUDE_HEADLESS=() WORKER_MODEL=opus WORKER_EFFORT=medium WORKER_WRAP="" WORKER_JOB=test
+  . tools/puzzle_worker.sh
+  session_id() { echo sid-x; }
+  session_here() { false; }
+  python3() { [ "$1" = tools/solve_packet.py ] && printf '%s' "$PACKET"; return 0; }
+  export TASK_OUT="$stub/task"
+  printf '#!/bin/bash\nprintf "%%s" "$2" >"$TASK_OUT"\n' >"$stub/bin/claude"; chmod +x "$stub/bin/claude"
+  PATH="$stub/bin:$PATH"
+  worker_annotate "$1" "$stub/log" "$stub/sid-$1" "$3" "" "$2" >/dev/null
+  cat "$stub/task"
+)
+mkdir -p "$stub/bin"
+view="tools/_puzzle_pw-test-$$.json"
+echo '{"entries": ["1-across | - | BETA | letter"]}' >"$view"
+out=$(task_of "pw-test-$$" "" "Annotate it from $view.")
+check "a keyed run's task holds its view" "$(grep -c 'BETA | letter' <<<"$out")" "1"
+check "and says not to Read it" "$(grep -c "^$view in full, so do not Read it:" <<<"$out")" "1"
+check "a task naming no view is sent as it is" "$(task_of "pw-test-$$" "" "Fix it.")" "Fix it."
+rm -f "$view"
+check "so is one whose view is missing" "$(task_of "pw-test-$$" "" "Annotate it from $view.")" "Annotate it from $view."
+PACKET="1-across  1A (4) Second letter"
+out=$(task_of "pw-test-$$" "$stub/fill" "Annotate it.")
+check "a solve's task holds the clues" "$(grep -c '^1-across  1A (4) Second letter' <<<"$out")" "1"
+check "and the method" "$(grep -c '^# Solving a puzzle that has no published answers' <<<"$out")" "1"
+check "with no order to read it" "$(grep -c 'Read tools/solve_prompt.md' <<<"$out")" "0"
+check "naming where the fill goes" "$(grep -c "writing your fill to $stub/fill;" <<<"$out")" "1"
+
 check "the tool list is fixed by --tools" "$(grep -c -- '^--tools$' <<<"$keyed")" "1"
 
 echo "a git add refused by another command's index.lock is tried again"

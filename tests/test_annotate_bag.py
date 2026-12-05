@@ -3,7 +3,9 @@
 #
 #     python3 tests/test_annotate_bag.py
 import os
+import pathlib
 import sys
+import tempfile
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 
@@ -55,6 +57,20 @@ new = {"definitions": [{"text": "dish"}],
                     "parts": [{"words": "rhubarb", "gives": "RHUBARB"}]}}
 check("keeping them passes the gate",
       not annotate_check.validate_annotations.redo_lost_words(old, new, "Mixed rhubarb and dish (5)"))
+
+# A redo answers for the walkthroughs it wrote, not for its neighbours' stored ones.
+with tempfile.TemporaryDirectory() as tmp:
+    ann_file = pathlib.Path(tmp) / "_ann_t-1.json"
+    row = lambda rank, cid: (rank, "t-1", cid, "BETA", ["BE", "TA"], "BE then TA")
+    real_scan = annotate_check.scan
+    annotate_check.scan = lambda path: [row(0, "1-across"), row(0, "3-across"), row(1, "5-down")]
+    ann_file.write_text('{"3-across": {"def": "x"}, "1-across": null}')
+    check("a re-narrated walkthrough is reported for a clue the run wrote only",
+          [r[2] for r in annotate_check.renarrated("t-1", ann_file)] == ["3-across"])
+    ann_file.unlink()
+    check("with no annotations file every clue is the run's",
+          [r[2] for r in annotate_check.renarrated("t-1", ann_file)] == ["1-across", "3-across"])
+    annotate_check.scan = real_scan
 
 # check(): one file split per puzzle, clean ones one line, failing ones reported, clean not re-run
 calls = []

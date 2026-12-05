@@ -247,7 +247,7 @@ and costs nothing on the runs that already comply.
                          ┌───────────────────────────────────────────────┘
                          v
           one `claude -p` run, sees only the VIEW_KEYS copy (no web if solving)
-            1. if no answers: solve_packet -> fill -> apply_solution --check-only
+            1. if no answers: solve_packet -> fill -> apply_solution --view
             2. annotate -> tools/_ann_<id>.json -> annotate_check (loop until clean)
                          │
                          v
@@ -336,9 +336,12 @@ run is stuck, as a "look again" prompt. A model-solved answer is marked
 
 If the puzzle has no answers, the same run first solves it from the clues and
 crossing map that `tools/solve_packet.py` prints, iterating
-`tools/apply_solution.py --check-only` until every entry is answered at the
-right length and every crossing agrees, then grades each answer CONFIDENT,
-LIKELY or GUESS. It then writes the fill in and annotates it.
+`tools/apply_solution.py --view` until every entry is answered at the
+right length and every crossing agrees, when that command writes the fill in and
+prints the copy to annotate. It grades each answer CONFIDENT, LIKELY or GUESS.
+
+What a run reads first (the solve method and packet, or the annotation view) is put
+in its task by `tools/puzzle_worker.sh`, so no model turn goes on fetching it.
 
 Annotation is written to a JSON file a few clues at a time, so that a cut-off
 run keeps what it wrote, and `tools/annotate_check.py` is run until it says

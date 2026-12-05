@@ -239,6 +239,21 @@ worker_read_preambles() {   # ids...
   return "$rc"
 }
 
+# The task $1 with the file it has the run read first put after it: every session
+# spent a whole model turn on that one Read. The file is the first of $2... the task
+# names; with none, or one too long for an argument (Linux takes 128 KB), the task as it was.
+worker_with_view() {   # task file...
+  local task="$1" view
+  shift
+  for view in "$@"; do
+    [[ "$task" == *"$view"* ]] && [ -s "$view" ] && [ "$(wc -c <"$view")" -lt 90000 ] || continue
+    task="${task/Read $view once:/$view is given in full below:}"
+    printf '%s\n\n%s in full, so do not Read it:\n\n%s\n' "$task" "$view" "$(<"$view")"
+    return
+  done
+  printf '%s\n' "$task"
+}
+
 # Annotate $1, transcript to $2, in the conversation sid file $3 names.
 #   $4 the task, worded for a fresh run
 #   $5 a note to resume with instead (a retry after a cut-off), or empty
@@ -253,7 +268,7 @@ worker_read_preambles() {   # ids...
 # Returns the CLI's exit status (124 when a timeout WORKER_WRAP fired).
 worker_annotate() {   # id log sidfile task [note] [fill]
   local id="$1" log="$2" sidfile="$3" prompt="$4" note="${5:-}" fill="${6:-}"
-  local sid="" kind="" sess=() tools="Read,Write,Edit,Bash(python3 *),Bash(node *)" bag m
+  local sid="" kind="" sess=() tools="Read,Write,Edit,Bash(python3 *),Bash(node *)" bag m how packet
   [ -s "$sidfile" ] && read -r sid kind _ <"$sidfile"
   if [ -n "$note" ] && session_here "$sid"; then
     sess=(--resume "$sid")
@@ -273,7 +288,18 @@ worker_annotate() {   # id log sidfile task [note] [fill]
     if [ -n "$fill" ]; then
       kind=solve
       rm -f "$fill"
-      prompt="Solve the cryptic crossword $id cold first: its answers have not all been published, so there is no key. Read tools/solve_prompt.md and follow it exactly, writing your fill to $fill; WebSearch and WebFetch are refused in this run, and the puzzle file the task names does not exist until the solve is applied: call neither, and do not Read it before then. It ends by handing you this task: $prompt"
+      # The method and the clues go in the task: fetching them took each solve two turns.
+      how="Read tools/solve_prompt.md and follow it exactly"
+      packet=$(python3 tools/solve_packet.py "$id" 2>/dev/null) || packet=""
+      if [ -n "$packet" ] && [ "${#packet}" -lt 60000 ]; then
+        how="Follow the solve method below exactly"
+        packet=$'\n\n'"The solve method (tools/solve_prompt.md):"$'\n\n'"$(<tools/solve_prompt.md)"$'\n\n'"The output of tools/solve_packet.py $id:"$'\n\n'"$packet"
+      else
+        packet=""
+      fi
+      prompt="Solve the cryptic crossword $id cold first: its answers have not all been published, so there is no key. $how, writing your fill to $fill; WebSearch and WebFetch are refused in this run, and the puzzle file the task names does not exist until the solve is applied: call neither, and do not Read it before then. It ends by handing you this task: $prompt$packet"
+    else
+      prompt=$(worker_with_view "$prompt" "tools/_bag_${bag%%[[:space:]]*}.txt" "tools/_puzzle_$id.json")
     fi
     if sid=$(session_id); then
       sess=(--session-id "$sid")

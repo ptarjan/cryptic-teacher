@@ -1544,18 +1544,35 @@ def unname_block_notes(path, pending):
     return sorted(set(changed), key=changed.index)
 
 
+def wrote(pending):
+    """The entry ids the run's annotations file holds an annotation for."""
+    try:
+        return {k for k, v in json.loads(pending.read_text(encoding="utf-8")).items() if v}
+    except (ValueError, OSError, AttributeError):
+        return set()
+
+
+def renarrated(path, pending):
+    """tools/find_renarration.py's worst rows for the clues this run wrote (every clue when
+    it edits the puzzle in place and has no annotations file). A redo of one clue used to be
+    failed for the stored walkthroughs of its neighbours: 12-04, 1,534 of a bag day's 1,663
+    such rows named clues the session had not written, and cost it an extra check round."""
+    mine = wrote(pending) if pending.exists() else None
+    return [r for r in scan(path) if r[0] == 0 and (mine is None or r[2] in mine)]
+
+
 def hint_leak_report(path, pending):
     """[(entry id, answer, [leak, ...])] for the clues this run wrote whose hint
     notes spell a later piece (hint_leaks.leaks_in). Stored annotations the run did not write are the
     corpus's, not this run's to redo."""
+    mine = wrote(pending)
     try:
-        wrote = {k for k, v in json.loads(pending.read_text(encoding="utf-8")).items() if v}
         view = fetch_puzzle.read_puzzle_view(path)
     except (ValueError, OSError, KeyError, AttributeError):
         return []
     out = []
     for e in view.get("entries", []):
-        if entry_id(e) in wrote and isinstance(e.get("annotation"), dict):
+        if entry_id(e) in mine and isinstance(e.get("annotation"), dict):
             found = [l for l in hint_leaks.leaks_in(e["annotation"])]
             if found:
                 out.append((entry_id(e), e["annotation"].get("answer"), found))
@@ -1995,7 +2012,7 @@ def main(argv):
                 print(f"      {n['clueFragment']}: {n['note']}")
         issues.append(f"{sum(len(f['notes']) for f in found)} answer leak(s)")
 
-    rows = [r for r in scan(path) if r[0] == 0]
+    rows = renarrated(path, pending)
     if rows:
         print("\nwalkthroughs that only re-narrate their own blocks "
               "(say what the blocks CANNOT show; this is a review list, not a validator check, "

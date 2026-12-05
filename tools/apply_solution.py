@@ -52,6 +52,8 @@ import argparse
 import datetime
 import json
 import re
+import subprocess
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -651,6 +653,20 @@ PATCH_HOW = ("To mend entries: Edit the fill file, or Write <fill>.patch beside 
              '({"8-across": {"definition": "..."}}) and re-run; it is merged in (no script).')
 
 
+def print_view(pid):
+    """Make the copy of puzzle `pid` the run annotates (annotate_check.py --view) and print it.
+    A process of its own: importing the checker here would make every checker edit a change
+    to the code that refuses solves (failed_inputs.code_version)."""
+    here = Path(__file__).resolve().parent
+    run = subprocess.run([sys.executable, str(here / "annotate_check.py"), "--view", pid],
+                         capture_output=True, text=True)
+    if run.returncode:
+        raise SystemExit(f"the fill is filed, but annotate_check.py --view {pid} failed:\n{run.stderr}")
+    made = run.stdout.strip()   # its stderr says how to Read the file, which is printed here instead
+    print(f"\n{made}, the copy to annotate (all of it, so do not Read it):")
+    print((here.parent / made).read_text(encoding="utf-8"), end="", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -669,6 +685,8 @@ def main():
                     help="report and exit without touching the puzzle file")
     ap.add_argument("--no-reindex", action="store_true",
                     help="leave puzzles/index.json for the caller to rebuild")
+    ap.add_argument("--view", action="store_true",
+                    help="for a run that annotates next: --no-reindex, then print the copy it annotates")
     args = ap.parse_args()
 
     fill = json.loads(Path(args.fill).read_text(encoding="utf-8"))
@@ -747,6 +765,12 @@ def main():
     print("all entries answered, all lengths right, every crossing agrees")
     print(render_grid(puzzle, cells))
     if args.check_only:
+        return
+    if args.view and left_out:
+        # Filing a blank light settles it for the rest of the run, so the run says so itself.
+        print(f"nothing written yet: mend the definition of {', '.join(left_out)} and rerun, or rerun with "
+              f"--no-reindex in place of --view to leave it blank, then run "
+              f"python3 tools/annotate_check.py --view {puzzle['id']}")
         return
 
     kept = provenance.printed_answers(puzzle)
@@ -835,12 +859,16 @@ def main():
         print("not written: the puzzle was retrieved from a blog, whose write-up is the answer key,")
         print("so a model fill never goes into the puzzle file. The fill checked clean:")
         print("the lights the blog left out stay blank there; give their answers in the _ann file.")
+        if args.view:
+            print_view(puzzle["id"])
         return
     if answer_rows is not None:
         sharded_table.save("source_answer_wrong", answer_rows)
         print(f"filed {', '.join(typos)} as the paper's misprint (source_answer_wrong)")
     print(f"wrote {len(puzzle['entries'])} solutions into {path} (marked unofficial)")
-    if not args.no_reindex:
+    if args.view:
+        print_view(puzzle["id"])
+    elif not args.no_reindex:
         reindex()
 
 

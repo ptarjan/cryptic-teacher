@@ -140,7 +140,7 @@ def clues_only_packet(record):
               f"numbers and no crossing map. Fill shape, one answer per clue in "
               f"the order below:"),
              '    {"across": [{"answer": ..., "definition": ...}, ...], "down": [...]}',
-             ("--check-only derives the grid your answers cross in; it passes only "
+             ("The check derives the grid your answers cross in; it passes only "
               "when exactly one grid holds them all, so a wrong answer shows as no "
               "grid. A light's length is its own cells: a linked clue's answer is "
               "split across its lights.")]
@@ -165,7 +165,7 @@ def jigsaw_packet(record):
              ("Answer each clue; do not place them. Fill shape, one answer per clue "
               "in the order below:"),
              '    {"unplaced": [{"answer": ..., "definition": ...}, ...]}',
-             ("--check-only fits your answers into the grid (tools/jigsaw_fit.py): the "
+             ("The check fits your answers into the grid (tools/jigsaw_fit.py): the "
               "one the paper printed, or with none printed the one grid they interlock "
               "in. It passes only when they fill it exactly one way, so a wrong answer "
               "shows as no fit. An answer longer than the grid is linked across two "

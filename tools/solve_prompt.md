@@ -6,7 +6,7 @@ No answers are published yet: solve cold, then annotate this turn.
 
     python3 tools/solve_packet.py <number>
 
-It prints the preamble, each clue with its length, and a crossing map, your only
+Run it only if your task does not hold its output: the preamble, each clue with its length, and a crossing map, your only
 proof of a wrong answer. A puzzle with no grid yet gets its own packet: follow its
 fill shape instead of entry ids.
 
@@ -33,16 +33,11 @@ A printed answer one letter misread off a scan: give the right one, plus
 Spaces, hyphens, apostrophes are stripped. Write it after each pass; a run ending
 without it is discarded. Every entry gets an answer of the grid's length;
 one that beats you gets your best crossing fit, `"guess": true`.
-Then run the check:
+Then check it:
 
-    python3 tools/apply_solution.py <number> --fill <path> --check-only
+    python3 tools/apply_solution.py <number> --fill <path> --view
 
-It writes nothing. Fix what it reports and rerun.
-
-Once it passes, write the fill in and make the copy to annotate:
-
-    python3 tools/apply_solution.py <number> --fill <path> --no-reindex
-    python3 tools/annotate_check.py --view <number>
+Fix what it reports and rerun. Once it passes, it files the fill and prints the copy to annotate.
 
 A blog puzzle takes no model fill ("not written" is no error): give its answers in your `_ann` file.
 
