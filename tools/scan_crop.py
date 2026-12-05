@@ -179,19 +179,57 @@ def _rapid_matches(rapid, pattern, fresh):
     return [rapid / name for name in sorted(fnmatch.filter(held[0], pattern))]
 
 
-def clue_box(d, number, crops):
-    """(box, cache file) the filer's RapidOCR read the clues of `number` in."""
+def _tokens(text):
+    return set(re.findall(r"[a-z]{3,}", str(text).lower()))
+
+
+def _wanted(puzzle):
+    """The words of the puzzle's filed clue texts."""
+    return _tokens(" ".join(str((e.get("clue") or {}).get("text") or "") for e in puzzle.get("entries") or []))
+
+
+def _window_score(words, wanted):
+    """How many of the puzzle's own clue words the window's reading holds."""
+    return len(wanted & _tokens(" ".join(str(w[4]) for w in words)))
+
+
+def clue_box(d, number, crops, wanted=None):
+    """(box, cache file) the filer's RapidOCR read the clues of `number` in.
+
+    A reading file holds the last window read ("box") and the earlier ones ("more"), the
+    page being read in several windows: the last is not always the one the filed clues came
+    from (a strip 140 px wide that read nothing, a window cut at the column's right, the
+    next puzzle's column). With `wanted` (the clue words the puzzle was filed with) the window
+    whose reading holds most of them is the box, the smaller on a tie; without, the last read."""
     rapid = crops / "rapid"
     pattern = f"{d.name}_{number}.*.json"
     for fresh in (False, True):  # a name the kept listing lacks (or lost) is looked for by name, then in an old listing's new one
         named = [rapid / f"{d.name}_{number}.{filer.reader_key('ch')}.json"] if fresh else []
+        best = None
         for path in named + _rapid_matches(rapid, pattern, fresh):
             try:
                 cached = json.loads(path.read_text())
             except FileNotFoundError:
                 continue  # the name is not there (or went since it was listed): the next one
             if isinstance(cached, dict):
-                return tuple(cached["box"]), path
+                if not wanted:
+                    return tuple(cached["box"]), path
+                for win in [cached, *(cached.get("more") or ())]:
+                    try:
+                        box = tuple(win["box"])
+                        key = (_window_score(win.get("words") or (), wanted), -(box[2] - box[0]) * (box[3] - box[1]))
+                    except (KeyError, TypeError, IndexError):
+                        continue
+                    if best is None or key > best[0]:
+                        best = (key, box, path)
+        if best:
+            box = best[1]
+            if best[0][0] * 2 < len(wanted):
+                # No window's reading holds even half the clue words filed: the clues lie outside
+                # every window read (a Times page whose only window was the strip left of the grid).
+                # The rows of the window, the page's full width: the grid comes with the clues.
+                box = (0, box[1], None, box[3])
+            return box, best[2]
     raise NoCrop(f"no RapidOCR reading of {d.name} No {number} under {crops / 'rapid'}")
 
 
@@ -202,13 +240,14 @@ def crop(pid, cache=None, crops=None):
     puzzle = read_puzzle_file(resolve_puzzle(pid))
     if (puzzle.get("source") or {}).get("acquiredBy") != filer.TOOL:
         raise NoCrop(f"{pid} was not filed off an archive.org scan")
+    wanted = _wanted(puzzle)
     out = crops / "clues" / f"{pid}.png"
     memo = out.with_suffix(".json")
     d = v = None
     try:  # the verdict found last time: no pass over the ~140 MB of ledgers
         held = json.loads(memo.read_text())
         d, v = cache / held["edition"], {"number": held["number"], "leaf": held["leaf"]}
-        box, reading = clue_box(d, v["number"], crops)
+        box, reading = clue_box(d, v["number"], crops, wanted)
         if not d.is_dir():
             raise NoCrop("edition gone")
     except (OSError, ValueError, KeyError, NoCrop):
@@ -234,15 +273,27 @@ def crop(pid, cache=None, crops=None):
             memo.write_text(json.dumps({"edition": d.name, "number": v["number"], "leaf": v["leaf"]}))
         except OSError:
             pass
-        box, reading = clue_box(d, v["number"], crops)
-    if out.exists() and out.stat().st_mtime >= reading.stat().st_mtime:
+        box, reading = clue_box(d, v["number"], crops, wanted)
+    boxed = out.with_suffix(".box")  # the window the crop was cut from: a crop of another window is cut again
+    try:
+        same = json.loads(boxed.read_text()) == list(box)
+    except (OSError, ValueError):
+        same = False
+    if same and out.exists() and out.stat().st_mtime >= reading.stat().st_mtime:
         return out
     leaf = d / f"leaf_{v['leaf']:04d}.jpg"
     if not leaf.exists():
         raise NoCrop(f"{leaf} is no longer cached")
     out.parent.mkdir(parents=True, exist_ok=True)
     img = filer.page(d, v["leaf"])
+    chosen = box
+    if box[2] is None:
+        box = (box[0], box[1], img.width, box[3])
     img.crop(box).convert("L").save(out)
+    try:
+        boxed.write_text(json.dumps(list(chosen)))
+    except OSError:
+        pass
     return out
 
 
