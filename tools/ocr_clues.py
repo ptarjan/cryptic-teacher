@@ -267,9 +267,23 @@ def raw_words(crop, which):
     return words
 
 
+#: The longest side Tesseract takes (Leptonica's own limit): a longer picture fails "Image too large".
+TESS_MAX_SIDE = 32767
+
+
+def read_scale(width, height, which):
+    """The factor a width x height image is read at by reader `which`: UPSCALE, or for a Tesseract reader
+    the largest that keeps the longer side within TESS_MAX_SIDE (a page-wide strip upscaled 2x was
+    34,088 px and its read crashed, whatever the caller), at most UPSCALE."""
+    side = max(width, height)
+    if which in TESS_MODELS and side * UPSCALE > TESS_MAX_SIDE:
+        return TESS_MAX_SIDE / side
+    return UPSCALE
+
+
 def read_words(img, which):
     """[(x0, y0, x1, y1, word)] reader `which` reads in the PIL image `img`,
-    read at UPSCALE times its size, in `img`'s own pixels: none in an image
+    read at UPSCALE times its size (read_scale), in `img`'s own pixels: none in an image
     with no pixels or too thin for the reader (too_thin). Read on the desktop when tools/ocr_remote.py can, the
     same reading as here. The upscaled image is held as its planes (upscaled_planes), never whole in RGB
     beside an array of it: a whole page is 34M pixels, 0.5 GB as PIL's RGB and 0.4 GB as the array RapidOCR
@@ -277,9 +291,10 @@ def read_words(img, which):
     import ocr_remote
     if not img.width or not img.height:
         return []
-    if too_thin(img.width * UPSCALE, img.height * UPSCALE, which):
+    scale = read_scale(img.width, img.height, which)
+    if too_thin(int(img.width * scale), int(img.height * scale), which):
         return []
-    planes = upscaled_planes(img)
+    planes = upscaled_planes(img, scale)
     path = planes_cache_path(planes, which)
     words = words_cached(path)
     if words is None:
@@ -292,7 +307,7 @@ def read_words(img, which):
             with ocr_remote.local_slot():
                 words = planes_words(planes, which) if crop is None else raw_words(crop, which)
         words_cache_put(path, words)
-    return [(int(x0 / UPSCALE), int(y0 / UPSCALE), int(x1 / UPSCALE), int(y1 / UPSCALE), t)
+    return [(int(x0 / scale), int(y0 / scale), int(x1 / scale), int(y1 / scale), t)
             for x0, y0, x1, y1, t in words]
 
 
@@ -300,7 +315,7 @@ def read_words(img, which):
 HASH_ROWS = 256
 
 
-def upscaled_planes(img):
+def upscaled_planes(img, scale=UPSCALE):
     """The planes of img.convert("RGB") resized to UPSCALE times its size, each an "L" image: all three,
     or the one that stands for all when they are the same (a grey page, whatever mode its file is in).
     Pillow resamples each band of an image by itself, so a plane is that band of the resized RGB image,
@@ -309,7 +324,7 @@ def upscaled_planes(img):
     bands = rgb.split()
     if len(bands) == 3 and bands[0].tobytes() == bands[1].tobytes() == bands[2].tobytes():
         bands = bands[:1]
-    size = (img.width * UPSCALE, img.height * UPSCALE)
+    size = (int(img.width * scale), int(img.height * scale))
     return [b.resize(size) for b in bands]
 
 
