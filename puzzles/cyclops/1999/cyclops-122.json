@@ -16,8 +16,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 62 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -37,12 +43,17 @@
      }
     ]
    },
+   "solution": "JACK",
    "group": [
     "1-across",
     "12-across",
     "15-down",
     "24-across"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "The clue is sound but the puzzle file lists the linked lights out of word order (1-across, 12-across, 15-down, 24-across spells JACK THE BEANSTALK AND). The order should be 1-across, 24-across, 12-across, 15-down, which needs a GROUP_ORDER pin in tools/fetch_puzzle.py. Parse once fixed: an anagram (movement) of HADN'T BEEN A inside (during) JACK'S + TALK (Straw's speech), definition 'it's all show'.",
+    "clue": "Hadn't been a movement during Straw's speech but it's all show"
+   }
   },
   {
    "number": 1,
@@ -55,6 +66,60 @@
    "clue": {
     "text": "Porter's month one balls up",
     "enumeration": "7"
+   },
+   "solution": "JANITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Porter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "month",
+       "at": 9,
+       "gives": "JAN",
+       "note": "Jan is short for January"
+      },
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 25,
+         "note": "in a down entry, up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "balls",
+         "at": 19,
+         "gives": "ROT",
+         "note": "balls is slang for nonsense, as is rot"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A porter spends a month making a mess of things.",
+     "walkthrough": "'up' is the reversal signal, turning ROT into TOR.",
+     "definitionFit": "Both look after a building, its doors and its upkeep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "balls"
+    }
    }
   },
   {
@@ -68,6 +133,42 @@
    "clue": {
     "text": "Offensive from Conservative blue …",
     "enumeration": "5"
+   },
+   "solution": "CRUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offensive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Conservative",
+       "at": 15,
+       "gives": "C",
+       "note": "C is the abbreviation for the Conservative Party"
+      },
+      {
+       "words": "blue",
+       "at": 28,
+       "gives": "RUDE",
+       "note": "a blue joke is smutty, so rude"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Tories launch an attack.",
+     "walkthrough": "'Blue' is the colour of Britain's Conservative Party, but here it describes a dirty joke.",
+     "definitionFit": "Vulgar language or behaviour that upsets people can be called either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blue"
+    }
    }
   },
   {
@@ -87,6 +188,58 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "IDLEGOSSIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loose talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unemployed",
+       "at": 14,
+       "gives": "IDLE",
+       "note": "someone unemployed has no work to do, so is idle"
+      },
+      {
+       "words": "crack",
+       "at": 32,
+       "gives": "GO",
+       "note": "a crack at something is an attempt, a go"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 44,
+         "note": "something that has gone off has turned bad or wrong, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Piss",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jobless person caught with drugs is told rudely to go away.",
+     "walkthrough": "'off' is the anagram signal, turning PISS into SSIP. 'Crack' wants to be the drug; here it is an attempt.",
+     "definitionFit": "Chat about other people with no purpose or proof behind it is careless, rumour-spreading conversation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crack"
+    }
    }
   },
   {
@@ -100,6 +253,41 @@
    "clue": {
     "text": "… stupid, devious old shit",
     "enumeration": "7"
+   },
+   "solution": "DOLTISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stupid",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "devious",
+       "at": 10,
+       "note": "devious means straying from the straight path, so the letters wander from their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old shit",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insult aimed at a dim and scheming elderly man.",
+     "walkthrough": "'devious' is the anagram signal.",
+     "definitionFit": "A dolt is a slow-witted person, and this is the adjective for behaving like one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "devious"
+    }
    }
   },
   {
@@ -113,6 +301,59 @@
    "clue": {
     "text": "These are finally left after the first insertion in testes surgery",
     "enumeration": "7"
+   },
+   "solution": "ESTATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These are finally left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "insertion in",
+       "at": 39,
+       "note": "an insertion is something put inside another thing"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "surgery",
+         "at": 59,
+         "note": "surgery cuts and rebuilds, so the letters are reworked"
+        }
+       ],
+       "parts": [
+        {
+         "words": "testes",
+         "at": 52
+        }
+       ]
+      },
+      {
+       "words": "the first",
+       "at": 29,
+       "gives": "A",
+       "note": "A is the first letter of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What remains once the surgeon has made the opening cut in an operation on a man.",
+     "walkthrough": "'insertion in' puts A inside TESTES, and 'surgery' is the anagram signal for the lot.",
+     "definitionFit": "The property and money people leave behind when they die."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -126,6 +367,57 @@
    "clue": {
     "text": "The main leaders of our country engender another nightmare",
     "enumeration": "5"
+   },
+   "solution": "OCEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The main",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "leaders of",
+       "at": 9,
+       "note": "leaders go at the front, so only the opening letter of each word is used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "our",
+       "at": 20
+      },
+      {
+       "words": "country",
+       "at": 24
+      },
+      {
+       "words": "engender",
+       "at": 32
+      },
+      {
+       "words": "another",
+       "at": 41
+      },
+      {
+       "words": "nightmare",
+       "at": 49
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people running Britain bring about yet another disaster.",
+     "walkthrough": "'leaders of' is the signal for first letters. 'Main' looks like an adjective, but it is an old noun.",
+     "definitionFit": "'The main' is an old poetic name for the open sea, as in 'the Spanish Main'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
    }
   },
   {
@@ -145,6 +437,60 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHOWTRIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mockery of justice",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bungled",
+       "at": 22,
+       "note": "something bungled has been made a mess of, so letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Law",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 14,
+         "note": "endless means without an end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "history",
+         "at": 4
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The legal past is one long series of botched cases.",
+     "walkthrough": "'endless' takes the Y off HISTORY, and 'bungled' is the anagram signal.",
+     "definitionFit": "Court proceedings staged for propaganda, with the guilty verdict already decided."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
    }
   },
   {
@@ -158,6 +504,45 @@
    "clue": {
     "text": "End up with ad about genitalia",
     "enumeration": "7"
+   },
+   "solution": "PUDENDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "genitalia",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean here and there, so the letters are scattered around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "End up",
+       "at": 0
+      },
+      {
+       "words": "ad",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is left with an advertisement on the subject of private parts.",
+     "walkthrough": "'about' is the anagram signal; it reads as 'concerning'.",
+     "definitionFit": "A Latin-derived anatomical word for the external sex organs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -171,6 +556,60 @@
    "clue": {
     "text": "Colourless Gingrich, reportedly right next in line to Clinton",
     "enumeration": "7"
+   },
+   "solution": "NEUTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colourless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "NEUT",
+       "indicators": [
+        {
+         "text": "reportedly",
+         "at": 21,
+         "note": "reportedly points to what is heard from others, so a word is taken by its sound and not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gingrich",
+         "at": 11,
+         "gives": "NEWT",
+         "note": "Newt Gingrich was Speaker of the US House of Representatives in the 1990s"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 32,
+       "gives": "R"
+      },
+      {
+       "words": "next in line to Clinton",
+       "at": 38,
+       "gives": "AL",
+       "note": "Al Gore was Bill Clinton's vice-president when this clue appeared in 1999"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dull Newt Gingrich is said to be directly behind Clinton in the succession.",
+     "walkthrough": "'reportedly' is the homophone signal: NEWT is heard as NEUT. The politics is from 1999, when the vice-president was Al Gore.",
+     "definitionFit": "Shades such as grey and beige, with no strong hue, are described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -184,6 +623,47 @@
    "clue": {
     "text": "Telegraph in red, having a new supply distribution system",
     "enumeration": "7"
+   },
+   "solution": "REWIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having a new supply distribution system",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in says that one part goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "red",
+       "at": 13
+      },
+      {
+       "words": "Telegraph",
+       "at": 0,
+       "gives": "WIRE",
+       "note": "to telegraph a message is to wire it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Daily Telegraph is losing money after changing how it delivers its papers.",
+     "walkthrough": "'in' is the container signal. 'Telegraph' looks like the British newspaper, but it is a verb.",
+     "definitionFit": "The supply is electricity, and a building with fresh cables has a new way to distribute it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Telegraph"
+    }
    }
   },
   {
@@ -202,7 +682,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "THEWOOD"
   },
   {
    "number": 12,
@@ -220,7 +701,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "THE"
   },
   {
    "number": 13,
@@ -232,7 +714,8 @@
    "length": 11,
    "clue": {
     "text": "See 28"
-   }
+   },
+   "solution": "WHITTINGTON"
   },
   {
    "number": 14,
@@ -245,6 +728,42 @@
    "clue": {
     "text": "New Labour result in Cheshire — Birt horrified",
     "enumeration": "7"
+   },
+   "solution": "REBIRTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "New Labour result",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that what is wanted sits inside the run of text that comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cheshire — Birt horrified",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tony Blair's party does well in a Cheshire vote, and the BBC's John Birt is appalled.",
+     "walkthrough": "'in' is the hidden-word signal. New Labour was Tony Blair's political party, but 'labour' here is what happens in a maternity ward.",
+     "definitionFit": "Labour ends in a baby arriving, so a fresh labour produces a second arrival into the world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Labour"
+    }
    }
   },
   {
@@ -263,7 +782,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "BEANSTALK"
   },
   {
    "number": 16,
@@ -276,6 +796,41 @@
    "clue": {
     "text": "Removing bra, Sian the Latin flower",
     "enumeration": "7"
+   },
+   "solution": "SABRINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Latin flower",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Removing",
+       "at": 0,
+       "note": "removing can mean moving again, so the letters shift to new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bra, Sian",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sian, a Latin beauty, is taking off her underwear.",
+     "walkthrough": "'Removing' is the anagram signal. 'Flower' is a thing that flows: a river, here the Severn in Wales and England.",
+     "definitionFit": "The Romans' name for the River Severn, a flower because it flows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
    }
   },
   {
@@ -300,10 +855,64 @@
      }
     ]
    },
+   "solution": "BABESIN",
    "group": [
     "17-down",
     "11-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "family entertainment",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "jiggled",
+       "at": 39,
+       "note": "things jiggled are shaken about, so letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "took out",
+         "at": 26,
+         "note": "taking something out removes it from where it was"
+        }
+       ],
+       "parts": [
+        {
+         "words": "What boobs indeed",
+         "at": 0
+        },
+        {
+         "words": "Duchess",
+         "at": 18,
+         "gives": "D",
+         "note": "D is an abbreviation for duchess"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A duchess bares and bounces her breasts to amuse everyone, children included.",
+     "walkthrough": "'took out' removes one D, and 'jiggled' is the anagram signal for what is left.",
+     "definitionFit": "A traditional British pantomime, a Christmas stage show for parents and children."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "took"
+    }
+   }
   },
   {
    "number": 18,
@@ -316,6 +925,59 @@
    "clue": {
     "text": "Own protection for bloke on date — a wishful character",
     "enumeration": "7"
+   },
+   "solution": "ALADDIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a wishful character",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "protection for",
+       "at": 4,
+       "note": "protection goes round the thing it guards, so one part surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Own",
+       "at": 0,
+       "gives": "AIN",
+       "note": "ain is the Scots word for own"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "bloke",
+         "at": 19,
+         "gives": "LAD",
+         "note": "a bloke is a man, informally a lad"
+        },
+        {
+         "words": "date",
+         "at": 28,
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hopeful man brings his own condom on a night out.",
+     "walkthrough": "'protection for' is the container signal, wrapping LADD in the Scots word AIN.",
+     "definitionFit": "The pantomime hero who rubs a lamp and has a genie grant what he asks for."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "date"
+    }
    }
   },
   {
@@ -329,6 +991,57 @@
    "clue": {
     "text": "Pitch made by a senior politician initially comes to a stop",
     "enumeration": "7"
+   },
+   "solution": "ASPHALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pitch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 14,
+       "gives": "A"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 34,
+         "note": "initially means at the start, so only opening letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "senior politician",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "comes to a stop",
+       "at": 44,
+       "gives": "HALT",
+       "note": "to come to a stop is to halt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leading politician's sales talk begins and then dries up.",
+     "walkthrough": "'initially' is the signal for first letters. 'Pitch' looks like a speech, but it is a substance.",
+     "definitionFit": "A black, sticky, tarry substance used to surface roads."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pitch"
+    }
    }
   },
   {
@@ -342,6 +1055,41 @@
    "clue": {
     "text": "In a bar roughly grabbing a one-time flamboyant MP",
     "enumeration": "7"
+   },
+   "solution": "NABARRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a one-time flamboyant MP",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "grabbing",
+       "at": 17,
+       "note": "grabbing means holding on to something, so the text has it within its grasp"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In a bar roughly",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone manhandles a colourful former politician in a pub.",
+     "walkthrough": "'grabbing' is the hidden-word signal. Sir Gerald was a British Conservative MP of the 1950s to 1970s.",
+     "definitionFit": "Sir Gerald, a Conservative known for his handlebar moustache and his cars with personalised number plates."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grabbing"
+    }
    }
   },
   {
@@ -355,6 +1103,29 @@
    "clue": {
     "text": "Who scoffed all the turkey?",
     "enumeration": "7"
+   },
+   "solution": "GOBBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who scoffed all",
+      "at": 0,
+      "meaning": "to scoff is British slang for eating greedily, so this is a person who bolts food down"
+     },
+     {
+      "text": "turkey",
+      "at": 20,
+      "meaning": "the male bird is named after the noise it makes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A greedy eater who wolfs down food shares a name with the male farmyard bird."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "turkey"
+    }
    }
   },
   {
@@ -368,6 +1139,34 @@
    "clue": {
     "text": "One loosely following the band?",
     "enumeration": "7"
+   },
+   "solution": "GROUPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One loosely following the band?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One loosely following the band?",
+       "at": 0,
+       "note": "'loosely' hints at loose morals, and 'following' means being a devoted fan on tour"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A fan who trails pop musicians around, hoping to sleep with them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "loosely"
+    }
    }
   },
   {
@@ -381,6 +1180,41 @@
    "clue": {
     "text": "Embarrassed to snog such a reactionary type?",
     "enumeration": "7"
+   },
+   "solution": "REDNECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such a reactionary type?",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Embarrassed",
+       "at": 0,
+       "gives": "RED",
+       "note": "an embarrassed person blushes, so is red"
+      },
+      {
+       "words": "to snog",
+       "at": 12,
+       "gives": "NECK",
+       "note": "to snog is British slang for kissing at length, as is to neck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Would you be ashamed to kiss a person with such backward views?",
+     "definitionFit": "An insulting American term for a poor rural white Southerner assumed to hold bigoted, conservative views."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Embarrassed"
+    }
    }
   },
   {
@@ -404,6 +1238,66 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PUSSINBOOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "gone",
+         "at": 33,
+         "note": "gone means no longer there, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "women as sex objects",
+         "at": 5,
+         "gives": "PUSSY",
+         "note": "pussy is coarse slang for women regarded sexually"
+        },
+        {
+         "words": "youth",
+         "at": 27,
+         "gives": "Y",
+         "note": "Y is an abbreviation for youth, as in YHA, the Youth Hostels Association"
+        }
+       ]
+      },
+      {
+       "words": "fashionable",
+       "at": 55,
+       "gives": "IN",
+       "note": "what is fashionable is in"
+      },
+      {
+       "words": "High St. store",
+       "at": 67,
+       "gives": "BOOTS",
+       "note": "Boots is a British chain of chemist's shops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Display ageing women as sex objects in league with a trendy shop.",
+     "walkthrough": "'gone' is the deletion signal, leaving PUSS. 'Show' looks like an instruction but is a noun.",
+     "definitionFit": "A pantomime about a clever cat, staged in British theatres at Christmas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Show"
+    }
    }
   },
   {
@@ -417,6 +1311,41 @@
    "clue": {
     "text": "Conceptions held by countryside assses",
     "enumeration": "5"
+   },
+   "solution": "IDEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conceptions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 12,
+       "note": "held by means kept inside, so the text contains what is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "countryside assses",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Donkeys in the fields have notions of their own.",
+     "walkthrough": "'held by' is the hidden-word signal.",
+     "definitionFit": "Thoughts or notions formed in the mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Conceptions"
+    }
    }
   },
   {
@@ -429,7 +1358,8 @@
    "length": 3,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "AND"
   },
   {
    "number": 24,
@@ -442,6 +1372,47 @@
    "clue": {
     "text": "One old politician, one excuse",
     "enumeration": "5"
+   },
+   "solution": "ALIBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excuse",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "A",
+       "note": "one thing is a thing, so one gives the article"
+      },
+      {
+       "words": "old politician",
+       "at": 4,
+       "gives": "LIB",
+       "note": "a Lib was a member of Britain's Liberal Party, which merged into the Liberal Democrats in 1988"
+      },
+      {
+       "words": "one",
+       "at": 20,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran politician has a single explanation to offer.",
+     "definitionFit": "A claim to have been elsewhere, offered to escape blame."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -455,6 +1426,54 @@
    "clue": {
     "text": "Not pro-Europe shortly after a tangle",
     "enumeration": "7"
+   },
+   "solution": "AMATEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not pro",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 23,
+       "note": "after says that one part follows the other in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 29,
+       "gives": "A"
+      },
+      {
+       "words": "tangle",
+       "at": 31,
+       "gives": "MAT",
+       "note": "to mat hair is to tangle it"
+      },
+      {
+       "words": "Europe shortly",
+       "at": 8,
+       "gives": "EUR",
+       "note": "Eur is a short form of Europe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns against Europe soon after getting into a mess.",
+     "walkthrough": "'after' sets the order of the parts. 'Not pro-Europe' wants to be one phrase meaning Eurosceptic; the hyphen hides the join between definition and wordplay.",
+     "definitionFit": "'Pro' is short for professional, and someone unpaid for their sport is not one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "pro"
+    }
    }
   },
   {
@@ -468,6 +1487,57 @@
    "clue": {
     "text": "Penis gets excited at very point of being absorbed",
     "enumeration": "7"
+   },
+   "solution": "PENSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "absorbed",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets excited",
+         "at": 6,
+         "note": "something excited is agitated and stirred up, so letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Penis",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "very",
+       "at": 22,
+       "gives": "V"
+      },
+      {
+       "words": "point",
+       "at": 27,
+       "gives": "E",
+       "note": "E for east is a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is aroused at the very moment of penetration.",
+     "walkthrough": "'gets excited' is the anagram signal, turning PENIS into PENSI.",
+     "definitionFit": "Someone deep in thought is wrapped up in their own mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -487,6 +1557,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKESCOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets picture, perhaps, on front page",
+      "at": 0,
+      "meaning": "a photographer gets a shot of, or for, the outside of a magazine"
+     },
+     {
+      "text": "tries to avoid the flak",
+      "at": 39,
+      "meaning": "flak is anti-aircraft fire, so this is someone who shelters from danger"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Photographing a magazine's front and sheltering from gunfire are described by the same two words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "picture"
+    }
    }
   },
   {
@@ -507,10 +1600,64 @@
      }
     ]
    },
+   "solution": "DICK",
    "group": [
     "28-across",
     "13-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a role model for Jeffrey Archer?",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes on",
+       "at": 12,
+       "note": "taking something on means adding it, so more parts are joined to the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Private Eye",
+       "at": 0,
+       "gives": "DICK",
+       "note": "a private eye is a detective, in slang a dick"
+      },
+      {
+       "words": "wife",
+       "at": 21,
+       "gives": "W"
+      },
+      {
+       "words": "beating",
+       "at": 26,
+       "gives": "HITTING",
+       "note": "beating someone is striking them"
+      },
+      {
+       "words": "heavyweight",
+       "at": 34,
+       "gives": "TON",
+       "note": "a ton is a heavy weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A satirical magazine confronts a violent bruiser who might be Jeffrey Archer's hero.",
+     "walkthrough": "'takes on' joins the parts in order. Jeffrey Archer, novelist and politician, was seeking to be Mayor of London in 1999.",
+     "definitionFit": "Pantomime's most famous Lord Mayor of London would inspire a man who wanted to be the city's mayor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "heavyweight"
+    }
+   }
   }
  ]
 }
