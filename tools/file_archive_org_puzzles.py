@@ -10096,11 +10096,33 @@ def grid_first_scan(d):
     return found
 
 
+def cited_settled_lazily(d, day, paper):
+    """cited_settled(d, day, paper), the paper's whole series (series_issues: every edition directory of every year's item listed
+    over the network drive, 41 s of a 175 s scan of Telegraph 1955-07-28, 96 s of the FT 1968-10-28's) looked up only where the
+    neighbouring issues neither pin the number nor vouch the citation, the one case (gale_citation.settled's bracketed) that counts
+    issues. The same answer: settled() tries pinned and vouched before it looks at `filed` and `pub`. Outside cited_settled, which
+    the readers reach: an edit there moves their keys; grid_first_scan's two callers use this."""
+    if d is None or not str(Path(d).parent.name).startswith("Gale"):
+        return None, "not a Gale page"
+    n, grid = page_citation(d)
+    if not grid:
+        return None, "its citation names no grid"
+    near = cited_neighbours(d, day, paper) if cited_paper(paper) and day.weekday() != 6 else []
+    counts_issues = page_grid_rows(d) == 1 and paper.key not in FILED_AS
+    if not counts_issues and not near:
+        return None, "not a cited paper's weekday page"
+    got = gale_citation.settled(day, n, near)
+    if got[0] is not None or not counts_issues:
+        return got
+    filed, issues = series_issues(paper)
+    return gale_citation.settled(day, n, near, filed, issues)
+
+
 def cited_number(d):
     """The number Gale's citation of `d`'s page settles (cited_settled), or None: a page of no Gale paper, one whose citation names no
     grid or no number the neighbouring issues or the filed count settle."""
     try:
-        return cited_settled(d, datetime.date.fromisoformat(Path(d).name), paper_of(d))[0]
+        return cited_settled_lazily(d, datetime.date.fromisoformat(Path(d).name), paper_of(d))[0]
     except (OSError, ValueError, KeyError, TypeError):
         return None
 
@@ -10233,6 +10255,19 @@ def grid_first_windows(img, paper):
     return [(0, w[1], img.width, w[3]) for w in wins + solution_bands(img, [])]
 
 
+def keep_whole_band(cache_path, band, wins, words):
+    """A band grid_first_words read whole (its one window the band itself: a title or solution-heading band) is band_words' read to
+    the pixel (windowed_words over the whole image is read_words), so it is kept as band_words' own cache too, `cache_path`, unless that
+    is held. grid_first_scan's fallback scan (no title found: the page is read whole) reads these same bands through band_words, and
+    read each of them again, the recogniser's work twice (Independent 1990-03-17: 18 bands of 2 readers, 122 of 457 s). Outside
+    scan(), whose key a change here would move: the same words, in the same file, as band_words would have written."""
+    if len(wins) != 1 or tuple(wins[0]) != tuple(band) or cache_path.exists():
+        return
+    tmp = cache_path.with_name(f"{cache_path.name}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps({"box": list(band), "words": words}))
+    os.replace(tmp, cache_path)
+
+
 def grid_first_words(img, band, which, cache_path):
     """band_words, RapidOCR's page readers' (PAGE_READERS) in grid_first_scan:
     the words the whole read gives, to the pixel. The page band keeps those of
@@ -10270,6 +10305,7 @@ def grid_first_words(img, band, which, cache_path):
         tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
         tmp.write_text(json.dumps({"box": list(band), "windows": [list(w) for w in wins], "words": words}))
         os.replace(tmp, path)
+        keep_whole_band(cache_path, band, wins, words)
         return words
     if f"_page.{reader_key(which)}." in cache_path.name and getattr(_GRID_FIRST, "resume", None) is not None:
         part = PageRead(img.crop(band), band, which, cache_path, _GRID_FIRST)
@@ -10291,6 +10327,7 @@ def grid_first_words(img, band, which, cache_path):
     tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
     tmp.write_text(json.dumps({"box": list(band), "windows": [list(w) for w in wins], "words": words}))
     os.replace(tmp, path)
+    keep_whole_band(cache_path, band, wins, words)
     return words
 
 
@@ -10393,7 +10430,7 @@ def cited_printed_number(d):
         if not cited_paper(paper):
             return None
         n, _ = page_citation(d)
-        return n if n is not None and cited_settled(d, day, paper)[0] == n else None
+        return n if n is not None and cited_settled_lazily(d, day, paper)[0] == n else None
     except (OSError, ValueError, KeyError, TypeError):
         return None
 

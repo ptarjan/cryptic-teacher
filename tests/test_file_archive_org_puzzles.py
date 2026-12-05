@@ -4259,6 +4259,17 @@ check("grid_first_scan reads an untitled page (or one titled only from its solut
       [_gf_scan_with([]), _gf_scan_with([{"number": 7875, "leaf": 0, "fromSolutions": [7874]}]),
        _gf_scan_with([{"number": 5, "leaf": 0, "box": [1, 2, 3, 4]}]),
        _untitled.get(f.WHOLE_UNTITLED, False), _titled.get(f.WHOLE_UNTITLED, False)])
+# keep_whole_band: a band grid_first_words read whole is band_words' own cache too (the fallback scan reads it from there, not again);
+# a part-band read, or a cache already held, is left.
+_kw = Path(tempfile.mkdtemp())
+_kw_words = [(1, 2, 3, 4, "No.")]
+f.keep_whole_band(_kw / "a.ch.json", (0, 0, 9, 9), [(0, 0, 9, 9)], _kw_words)
+f.keep_whole_band(_kw / "b.ch.json", (0, 0, 9, 9), [(0, 0, 9, 4)], _kw_words)
+(_kw / "c.ch.json").write_text("held")
+f.keep_whole_band(_kw / "c.ch.json", (0, 0, 9, 9), [(0, 0, 9, 9)], _kw_words)
+check("keep_whole_band keeps a whole band's read as band_words' cache, not a part's, nor over a held one",
+      [[list(w) for w in _kw_words], False, "held"],
+      [json.loads((_kw / "a.ch.json").read_text())["words"], (_kw / "b.ch.json").exists(), (_kw / "c.ch.json").read_text()])
 # footer_titles (r30): a 1935-39 Gale Times page with no title read is titled by the number two of its prints agree
 # on: the footer's spelt number (N + 1), its figures on the next line (N), the solution heading (N - 1).
 check("spelt_ordinal reads a footer's misread spelt number: thousands, hundreds, last two digits (None unread)",
