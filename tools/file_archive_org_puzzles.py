@@ -20198,6 +20198,37 @@ RING_REACH, RING_DOWN_AT, RING_BESIDE, RING_FOOT, RING_MIN_COLUMNS = 0.5, 0.05, 
 RING_ALT = "ringed"
 
 
+#: OVERHANG_ALT: the window of a clues-above page whose DOWN column runs on past the grid's right edge (the 1949 Telegraph: the grid 598 px
+#: wide, the column 126 px further, closed by the page's column rule, the Quick crossword under that overhang), its right edge the rule's.
+#: The default window ended OVERHANG past the grid, cutting the end of every DOWN line ("1 A single state not only in the U.S.A. (8)" read
+#: "1A single state not only in", "(8)": 10-19 boxes cut a page on 17 of 17 Gale Telegraph 1949-08 pages read, all written with a clue
+#: or two blank and an enumeration the grid disagreed with).
+OVERHANG_ALT = "overhang"
+
+
+def column_rule(img, gbox, top):
+    """The x of the printed vertical rule closing the clue columns over `gbox` on the right, or None: in the band from `top` to the grid's
+    top, from OVERHANG left of the grid's right edge to RING_REACH grid widths right of it, the first pixel column (SUB_INK dark) inked
+    more than twice as much as any column twelve or more pixels from it (a double rule is two columns) (a rule is inked down the whole band, a column of text a fraction of it)."""
+    import numpy as np
+    gx0, gy0, gx1, _ = gbox
+    lo, hi = max(0, int(gx1 - OVERHANG)), min(img.width, int(gx1 + RING_REACH * (gx1 - gx0)))
+    if top is None or hi <= lo or gy0 <= top:
+        return None
+    ink = np.asarray(img.crop((lo, int(top), hi, int(gy0))).convert("L")) < SUB_INK
+    if not ink.size:
+        return None
+    share = ink.mean(axis=0)
+    k = int(share.argmax())
+    rest = np.concatenate([share[:max(0, k - 12)], share[k + 13:]])
+    if not rest.size or share[k] < 2 * rest.max():
+        return None
+    first = k
+    while first > 0 and share[first - 1] >= share[k] / 2:
+        first -= 1
+    return lo + first
+
+
 def clues_above_page(paper):
     """Whether `paper` sets its clue lists over its grid (the layout RINGED_COLUMNS reads)."""
     return bool(paper.clues_above)
@@ -21869,6 +21900,13 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         if alts is not None and kind is None and clues_above_page(paper) and window_cut(
                 [lines, *rapid.values()], gbox[2] + OVERHANG):
             alts.insert(0, (RING_ALT, None))
+            # OVERHANG_ALT: the same window ended at the column rule when that stands further right, read before the ringed one.
+            if column_rule(img, gbox, top) is not None and column_rule(img, gbox, top) > gbox[2] + OVERHANG:
+                alts.insert(0, (OVERHANG_ALT, None))
+        if kind == OVERHANG_ALT:
+            rule = column_rule(img, gbox, top)
+            if rule is not None:
+                above = (above[0], above[1], rule - 2, *above[3:])
     if beside:
         left = left_columns(every, gbox)
         if sunday_times_beside(paper, side):
