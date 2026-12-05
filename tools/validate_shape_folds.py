@@ -9,6 +9,7 @@ import itertools
 import json
 import os
 import re
+import lean_tables
 import wordplay
 
 from validate_base import ROOT
@@ -336,8 +337,10 @@ def _lexicon_letters():
     path = ROOT / "tools" / "data" / "lexicon.tsv"
     if not path.exists():
         return frozenset()
+    # The ~190k words as a text per first letter, not a set of strings (~20 MB): the same answers to `in` and truth.
     with path.open(encoding="utf-8", errors="ignore") as f:
-        return frozenset(re.sub(r"[^a-z]", "", line.split("\t", 1)[0].lower()) for line in f if line[:1] != "#")
+        return lean_tables.WordBuckets(re.sub(r"[^a-z]", "", line.split("\t", 1)[0].lower())
+                                       for line in f if line[:1] != "#")
 
 
 def midword_leaves(tree, clue=None):

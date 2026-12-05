@@ -59,6 +59,7 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import lean_tables  # tables held without building the whole thing
 import sharded_table  # the big ledgers kept as shard folders
 from http_fetch import RETRY_STATUSES, polite_bytes as http_bytes, polite_get as http_get, polite_reply
 import series as series_meta  # what each series IS; see tools/series.py
@@ -2071,6 +2072,9 @@ def load_source_table(name):
     id/entry id", one row per line, sorted: writers add different lines, and
     tools/json_merge.py (named in .gitattributes) merges them. Every writer
     replaces a file whole (json_merge.write_atomic), so a read never meets half a file."""
+    if sharded_table.sharded(name):
+        # A shard is read when a key of it is asked for (tools/lean_tables.py): most processes ask one puzzle's.
+        return lean_tables.ShardRows(name)
     held = sharded_table.load(name)
     return {tuple(key.split("/", 1)): tuple(row) for key, row in held.items()}
 

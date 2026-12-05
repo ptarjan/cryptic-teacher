@@ -123,11 +123,7 @@ def bare_initial_leaves(tree):
     Measured 10-18 over 506k trees: with shorter words, or two letters, a third to a
     half of the hits were abbreviations the tables lack (CO company, L little, E Earl's);
     this form was 23 of 25 real."""
-    pairs, _ = _attested()
-    frozen = _frozen_readings()  # the pre-rebuild usage readings, never the live lexicon (our hints must not loosen us)
-    if not pairs or not frozen:
-        return  # no tables here: stand down
-    listed = _dictionary_pairs()  # the dictionary's own senses, used by a clue yet or not
+    tables = None  # read at the first leaf that gets this far (the abbreviation and usage tables are ~30 MB)
     for leaf, anc in _word_leaves(tree):
         gives = wordplay.letters(leaf["gives"])
         words = wordplay.letters(leaf["words"])
@@ -147,6 +143,13 @@ def bare_initial_leaves(tree):
             continue  # twentieth is T, the twentieth letter (FILET)
         if _acrostic_run(leaf, anc) or _position_word_cut(leaf, anc) or _split_word_leaf(leaf, anc):
             continue
+        if tables is None:
+            pairs, _ = _attested()
+            frozen = _frozen_readings()  # the pre-rebuild usage readings, never the live lexicon (our hints must not loosen us)
+            if not pairs or not frozen:
+                return  # no tables here: stand down
+            listed = _dictionary_pairs()  # the dictionary's own senses, used by a clue yet or not
+            tables = True
         # kilograms -> K as kilos are: the unit's long form is its prefix's word plus "gram(s)"
         forms = {words, bare, re.sub(r"GRAMS?$", "", bare)}
         forms |= {wordplay.letters(h) for h in re.split(r"[-‐-―]", str(leaf["words"]))}  # gravity-force -> G
@@ -753,10 +756,13 @@ def half_leaves(tree):
     """Leaves of one clue word that give exactly its first or last half, with no selection
     op above and no abbreviation saying so: quiptic-1389 22d LION, "only half of" filed on
     live -> LI and again, unmarked, on ones -> ON (one indicator over two words)."""
-    _, usage = _frozen_attested()  # frozen: our own hints must not switch the rule off
-    if not usage or not any(re.search(r"\bhalf\b|\bhalves\b|50\s*%|\bhalf-", str(i.get("text") or ""), re.I)
-                            for n in _walk(tree) for i in n.get("indicators") or []):
+    if not any(re.search(r"\bhalf\b|\bhalves\b|50\s*%|\bhalf-", str(i.get("text") or ""), re.I)
+               for n in _walk(tree) for i in n.get("indicators") or []):
         return 0  # no half indicator in the tree: a short leaf is an abbreviation (STR strait, DOL dollar)
+    # frozen: our own hints must not switch the rule off. Asked only of a tree with a half indicator (the
+    # usage table is ~20 MB, and most trees have none).
+    if not _frozen_attested()[1]:
+        return 0
     n = 0
     for leaf, anc in _word_leaves(tree):
         words, gives = wordplay.letters(leaf["words"]), wordplay.letters(leaf["gives"])

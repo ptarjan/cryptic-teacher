@@ -68,4 +68,39 @@ with tempfile.TemporaryDirectory() as d:
         ocr_clues._PAIR_MEMO.clear()
         ocr_clues._PAIR_SCANS = 0
 
+# WordBuckets answers as the frozenset of the same words does.
+import lean_tables
+words = ["the", "of", "", "cafe", "last", "the", "zebra"]
+ref = frozenset(words)
+wb = lean_tables.WordBuckets(words)
+check("buckets answer as the set does",
+      all((p in wb) == (p in ref) for p in ["the", "of", "", "cafe", "last", "zebra", "th", "thee", "a", "THE", "the\nof", 5]))
+check("buckets: truth, iteration and length as the set", bool(wb) and set(wb) == ref and len(wb) == len(ref)
+      and not lean_tables.WordBuckets([]))
+
+# ShardRows: a lookup reads one shard; the rest of the dict's behaviour reads them all, and edits stick.
+import sharded_table
+with tempfile.TemporaryDirectory() as d:
+    saved = sharded_table.DATA
+    sharded_table.DATA = type(saved)(d)
+    try:
+        rows = {"times-1/1-across": ["a", "b", "c"], "times-2/2-down": ["d", "e", "f"], "azed-5/3-down": ["g", "h", "i"]}
+        sharded_table.save("source_clue_wrong", rows)
+        eager = {tuple(k.split("/", 1)): tuple(v) for k, v in rows.items()}
+        lean = lean_tables.ShardRows("source_clue_wrong")
+        check("a lookup answers from its shard alone", lean.get(("times-1", "1-across")) == ("a", "b", "c")
+              and lean._read == {"times-00"} and not lean._whole)
+        check("an absent key is absent", lean.get(("times-9", "1-down")) is None and ("times-9", "1-down") not in lean)
+        lean[("times-1", "9-across")] = ("x", "y", "z")
+        del lean[("times-1", "1-across")]
+        check("edits stick, then the whole table is the eager one with them",
+              dict(lean) == {**{k: v for k, v in eager.items() if k != ("times-1", "1-across")},
+                             ("times-1", "9-across"): ("x", "y", "z")} and len(lean) == 3)
+        again = lean_tables.ShardRows("source_clue_wrong")
+        check("iteration reads every shard", dict(again.items()) == eager and again._whole)
+        check("pop, setdefault and update", again.pop(("times-2", "2-down")) == ("d", "e", "f")
+              and again.setdefault(("times-2", "2-down"), 1) == 1)
+    finally:
+        sharded_table.DATA = saved
+
 sys.exit(1 if fails else 0)
