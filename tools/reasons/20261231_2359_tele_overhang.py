@@ -14,11 +14,11 @@ Measured offline (image only, no OCR): 1949-08-03 rule 3190 (column text to 3185
 printed text cut mid-word "nam" at it).
 Ruled out: 1943-06-08/10/11 (27, 26, 21 boxes cut too, but refused by RING_STARTS' cause; not reread here); 1949-08-09 (32 words only: no clue
 block read); 1941-03 pages (no box cut).
-Due: a Gale Telegraph row read before the cutoff with a verdict not refused whose puzzle is incomplete or holds a blank light or a disagreeing image."""
+Due: a Gale Telegraph row read before the cutoff with a verdict not refused whose grid disagrees with a clue's count (the count a cut line lost)."""
 from fix_reasons import Reason
 
 TEXT = "clues-above page whose DOWN column runs past the grid to the page's column rule, its window cut mid-line, read to the rule since"
-REREAD = "2026-12-05T04:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T02:30:00+00:00"  # past the push, so the new code does the reading
 
 
 def due(row):
@@ -27,7 +27,7 @@ def due(row):
     if not rel.startswith("GaleTelegraph") or fa.specific_fix_reason(row) \
             or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)):
         return False
-    return any(isinstance(v, dict) and not v.get("refused") and (v.get("complete") is False or v.get("blank") or v.get("imageDisagrees"))
+    return any(isinstance(v, dict) and not v.get("refused") and "enumeration reads as" in str(v.get("imageDisagrees") or "")
                for v in row.get("verdicts") or ())
 
 
