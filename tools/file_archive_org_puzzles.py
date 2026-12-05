@@ -1271,6 +1271,14 @@ def head_grid(d, img, title, box):
         except (OSError, ValueError):
             continue
         break
+    # (a page the grid-first scan read keeps only its windows' words, "_page.<reader>.gf.json": the windows hold the heading too)
+    if not words:
+        for which in ("ch", "en5"):
+            try:
+                words = json.loads((CROPS / "titles" / f"{d.parent.name}_{d.name}_0_page.{which}.gf.json").read_text()).get("words") or []
+            except (OSError, ValueError):
+                continue
+            break
     across = [w for w in words if re.fullmatch(r"\W*ACR[O0U]SS\W*", str(w[4]), re.I)
               and title[1] - 80 <= w[1] <= title[3] + 260 and w[0] > 0.2 * W]
     across = [a for a in across if any(re.fullmatch(r"\W*D[O0]WN\W*", str(w[4]), re.I) and abs(w[1] - a[1]) <= 30
@@ -8077,18 +8085,16 @@ def tele_numbered_found(words, number, box):
 
 
 def tele_pair_heads(lines, quick=()):
-    """[box] of the ACROSS words of printed `lines` that have a DOWN word at about their height to their right (TELEGRAPH_PAIR_Y),
-    a Quick caption in `quick` standing under them and none over: the cryptic's heading pair, the Quick's lying under its caption."""
-    downs = [box_of(ws) for ws in lines if TELEGRAPH_DOWN_LINE.match(" ".join(w[4] for w in ws))]
+    """[box] of the cryptic's ACROSS heading words of printed `lines`, a Quick caption in `quick` standing under them and none over
+    (the Quick's own heading lies under its caption): an ACROSS word (ACROSS_LINE) of no Quick caption's line. The 1999-2000
+    weekday prints it beside its DOWN, on a row of its own under "Crossword No N" (a pair, in one line or two); the 1965-76 page
+    prints it alone over the Quick's caption, its DOWN list under it."""
     heads = []
     for ws in lines:
-        text = " ".join(w[4] for w in ws)
-        box = box_of(ws)
-        if len(text) >= TELEGRAPH_HEAD_LEN or not ACROSS_LINE.match(text) or QUICK_CAPTION.search(text) or under_quick(box, quick) \
-                or not quick or any(c[1] < box[1] for c in quick):
-            continue
-        if any(abs(dn[1] - box[1]) <= TELEGRAPH_PAIR_Y and dn[0] > box[0] for dn in downs):
-            heads.append(box)
+        for w in ws:
+            box = tuple(w[:4])
+            if ACROSS_LINE.match(w[4]) and quick and not under_quick(box, quick) and all(c[1] > box[1] for c in quick):
+                heads.append(box)
     return heads
 
 
@@ -38891,6 +38897,9 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
             # (same grid and solution), as merge_answers(keep) fills a blank light crossing no letter.
             merge_answers(puzzle, held_file, keep=True)
             kept = []
+            # (an annotation stays only on a light whose clue words and answer are the held entry's: the Quick's clues'
+            # annotations never reach the cryptic's, a Down-only Quick keeps its Across lights')
+            keep_held_annotations(puzzle, held_file)
         else:
             kept = keep_held_clues(puzzle, held_file)
             keep_held_annotations(puzzle, held_file)
@@ -39312,6 +39321,7 @@ def guard_held(puzzle, path, verdict, tool=TOOL):
         return []
     held_file = json.loads(path.read_text())
     if quick_held(puzzle, held_file, tool):
+        keep_held_annotations(puzzle, held_file)
         return []
     JOINED_HELD.set(bool(verdict.get("joinedRows")))
     CROSS_LEVEL.set(verdict.get("crossLevel"))
