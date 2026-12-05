@@ -614,7 +614,7 @@ def forget_parsed(path):
 #: it} or {article: last row})}: _kept's compact state of a ledger (see there).
 _KEPT = {}
 _KEPT_LOCK = threading.Lock()
-_KEPT_FORMAT = 1
+_KEPT_FORMAT = 2  # 2: the kept rows are _slim_row's, not the ledger's
 
 
 def _kept_file(path, trove):
@@ -626,6 +626,23 @@ def _kept_file(path, trove):
         return None
     base = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "cryptic-teacher"
     return base / f"scan-kept-{hashlib.sha1(f'{p}|{trove}'.encode()).hexdigest()[:16]}.pickle"
+
+
+#: The verdict keys sources()'s callers read (mended_at: "blank"; vote_mended_requests: "wrote"; the lookups: "id").
+_VERDICT_KEYS = ("id", "wrote", "blank")
+#: The row keys they read: the edition (the source key), when it was read, a Trove row's article and puzzle id.
+_ROW_KEYS = ("edition", "readAt", "article", "id")
+
+
+def _slim_row(row):
+    """`row` as sources()'s callers use it: its _ROW_KEYS and, of each verdict that names a puzzle, its
+    _VERDICT_KEYS. A filer's ledger row also holds its scan, its solution headings and every verdict's clues,
+    ~5 KB of Python objects of which sources() answers from ~100 bytes, for 100k+ rows (the plan's first step
+    held 360-460 MB of them). The values are the row's own objects, shared."""
+    out = {k: row[k] for k in _ROW_KEYS if k in row}
+    if "verdicts" in row:
+        out["verdicts"] = [{k: v[k] for k in _VERDICT_KEYS if k in v} for v in row["verdicts"] or () if v.get("id")]
+    return out
 
 
 def _kept_load(path, trove):
@@ -695,12 +712,13 @@ def _kept(path, trove=False):
                     lines += 1
                     if line.strip():
                         for row in parse_line(line, (name, lines)):
+                            slim = _slim_row(row)
                             if trove:
-                                held[row["article"]] = row
+                                held[row["article"]] = slim
                             else:
                                 for v in row.get("verdicts") or ():
                                     if v.get("id"):
-                                        held[v["id"]] = row
+                                        held[v["id"]] = slim
                 size = f.tell()
                 digest = _edges(f, done)
         except FileNotFoundError:
