@@ -16,6 +16,11 @@ assert ct.numbered_heading("No. 18-340ACROM") == "ACROSS"
 assert ct.numbered_heading("No. 18,340 DOWN") == "DOWN"
 assert ct.numbered_heading("ACROSS") is None
 
+# a clue number set with a space in it, a count's misread commas (parse_penguin_book)
+assert ct.spaced_number_joined("1 8  Upstart") == "18  Upstart"
+assert ct.spaced_number_joined("1 8 upstarts") == "1 8 upstarts"
+assert ct.count_commas("5. 2") == "5,2" and ct.count_commas("3–4") == "3,4" and ct.count_commas("5-2") == "5-2"
+
 # exact (andlit_azed HEADING, ft_pdf SECTION)
 for line, want in [("Across", "ACROSS"), ("across", "ACROSS"), ("A C R O S S", "ACROSS"),
                    ("D0WN", "DOWN"), ("d o w n", "DOWN"), ("acr0ss", "ACROSS"), ("  Down ", "DOWN")]:

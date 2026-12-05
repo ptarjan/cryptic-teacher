@@ -787,7 +787,7 @@ def parse_clue_chunk(chunk: str) -> dict:
     text = re.sub(r"^\?\s+", "", text)
     number = None
     # A two-figure clue number set with a space between its figures ("1 8  Upstart").
-    text = re.sub(r"^(\d) (\d)(?=\s+[A-Z‘“\"'])", r"\1\2", text)
+    text = clue_text.spaced_number_joined(text)
     m = LEADING_NUMBER_RE.match(text)
     if m:
         number = re.sub(r"\s*(?:&|\band\b)\s*", ",", m.group(1)).replace(" ", "")
@@ -808,7 +808,7 @@ def parse_clue_chunk(chunk: str) -> dict:
         # A part of the count is gone ("(5,2, ,7)"): no count is read, none is made up.
         text = text[: enum_m.start()].rstrip()
     elif enum_m:
-        count =re.sub(r"[.;–—]", ",", enum_m.group(1).replace(" ", ""))
+        count = clue_text.count_commas(enum_m.group(1))
         text = text[: enum_m.start()].rstrip()
     elif SEE_REFERENCE_RE.match(text.strip()):
         count = None  # by design: a cross-reference clue has none

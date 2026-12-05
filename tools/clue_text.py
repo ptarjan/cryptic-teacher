@@ -772,6 +772,16 @@ def trim_torn_count(text):
 
 # ---------------------------------------------------------------- counts
 
+def spaced_number_joined(text):
+    """`text` with the two figures of its opening clue number closed up: "1 8  Upstart" is clue 18."""
+    return re.sub(r"^(\d) (\d)(?=\s+[A-Z‘“\"'])", r"\1\2", text)
+
+
+def count_commas(figures):
+    """A count's inside with its spaces gone and a comma read as a stop, semicolon or dash put back: "5. 2" is "5,2"."""
+    return re.sub(r"[.;–—]", ",", figures.replace(" ", ""))
+
+
 def count_total(enum):
     """The squares a printed count spans: "3,7" and "3-7" are 10, "(5)" is 5;
     0 for text with no figures."""
