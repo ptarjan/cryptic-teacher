@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 54 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "GRASSWIDOW",
    "2-down": "RUNNERUP",
@@ -47,6 +47,9 @@
    "18-down": "HIDEOUS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +69,59 @@
      }
     ]
    },
-   "solution": "GRASSWIDOW"
+   "solution": "GRASSWIDOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being often left alone by husband",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sing",
+       "at": 37,
+       "gives": "GRASS",
+       "note": "in criminal slang, to sing is to inform on others, which British slang calls grassing"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "all round",
+         "at": 75,
+         "note": "something all round another thing encloses it, so one part is wrapped about its neighbour"
+        }
+       ],
+       "parts": [
+        {
+         "words": "make a great impression",
+         "at": 51,
+         "gives": "WOW",
+         "note": "to wow people is to impress them greatly"
+        },
+        {
+         "words": "I would",
+         "at": 43,
+         "gives": "ID",
+         "note": "shortened to I'd, with the apostrophe dropped"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A neglected spouse thinks a singing career would dazzle everyone.",
+     "definitionFit": "The phrase describes a wife whose spouse is regularly away, at work or at sport."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sing"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,7 +141,41 @@
      }
     ]
    },
-   "solution": "RUNNERUP"
+   "solution": "RUNNERUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Second",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bean",
+       "at": 7,
+       "gives": "RUNNER",
+       "note": "a runner is a climbing green bean, common in British gardens"
+      },
+      {
+       "words": "showing above ground",
+       "at": 12,
+       "gives": "UP",
+       "note": "a plant that has sprouted through the soil is up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another bean plant has sprouted in the vegetable patch.",
+     "definitionFit": "Whoever finishes a contest just behind the winner takes this place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Second"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,7 +189,48 @@
     "text": "Note those coming first in some Olympic heats",
     "enumeration": "3"
    },
-   "solution": "SOH"
+   "solution": "SOH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "those coming first in",
+       "at": 5,
+       "note": "those coming first are the leading letters, so take only the start of each word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some",
+       "at": 27
+      },
+      {
+       "words": "Olympic",
+       "at": 32
+      },
+      {
+       "words": "heats",
+       "at": 40
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Write down the winners of certain races at the Games.",
+     "definitionFit": "It is the fifth degree of the scale in tonic sol-fa, the singer's doh-ray-me system."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +244,47 @@
     "text": "Field right in the middle of open country",
     "enumeration": "5"
    },
-   "solution": "WORLD"
+   "solution": "WORLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the middle of",
+       "at": 12,
+       "note": "being in the middle of something means sitting inside it, with parts on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "open country",
+       "at": 29,
+       "gives": "WOLD",
+       "note": "a wold is a stretch of open, rolling upland, as in England's Cotswolds"
+      },
+      {
+       "words": "right",
+       "at": 6,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a meadow at the very centre of some unfenced countryside.",
+     "definitionFit": "Either word can mean a sphere of activity, as with fashion or finance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Field"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +298,46 @@
     "text": "Debt collector has good time in prison",
     "enumeration": "7"
    },
-   "solution": "DUNGEON"
+   "solution": "DUNGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prison",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Debt collector",
+       "at": 0,
+       "gives": "DUN",
+       "note": "a dun is an old word for someone who presses people for payment"
+      },
+      {
+       "words": "good",
+       "at": 19,
+       "gives": "G"
+      },
+      {
+       "words": "time",
+       "at": 24,
+       "gives": "EON",
+       "note": "an eon is an immensely long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who chases unpaid bills enjoys himself behind bars.",
+     "definitionFit": "It is an underground cell where captives were held in a fortress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +361,41 @@
      }
     ]
    },
-   "solution": "WALKONAIR"
+   "solution": "WALKONAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feel delighted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "small part",
+       "at": 20,
+       "gives": "WALKON",
+       "note": "a walk-on is a tiny acting role, usually without lines"
+      },
+      {
+       "words": "display",
+       "at": 34,
+       "gives": "AIR",
+       "note": "to air something, such as an opinion, is to show it publicly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor is thrilled to have a minor role to show off.",
+     "definitionFit": "The idiom describes being so elated that one's feet seem not to touch the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +409,29 @@
     "text": "Wine to leave with uncle",
     "enumeration": "4"
    },
-   "solution": "HOCK"
+   "solution": "HOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0,
+      "meaning": "a British name for white wine from Germany's Rhine"
+     },
+     {
+      "text": "leave with uncle",
+      "at": 8,
+      "meaning": "uncle is slang for a pawnbroker, so this is to pawn something"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One word names a German white and also means to pawn, since a pawnbroker is called 'uncle'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "uncle"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +442,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "Woven? Shaken? Interwoven? E Search me!",
+    "text": "Woven? Shaken? Interwoven? Search me!",
     "enumeration": "6,5",
     "separators": [
      {
@@ -186,7 +451,47 @@
      }
     ]
    },
-   "solution": "HEAVENKNOWS"
+   "solution": "HEAVENKNOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Search me",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Interwoven",
+       "at": 15,
+       "note": "interwoven strands are mixed together, so the letters here are intermingled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Woven",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "Shaken",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked how something was made, a baffled person cannot say.",
+     "walkthrough": "'Woven' and 'Shaken' both look like anagram signals, but they are the letters to mix; only 'Interwoven' is the signal.",
+     "definitionFit": "Both are exclamations meaning 'I have no idea'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shaken"
+    }
+   }
   },
   {
    "number": 8,
@@ -200,7 +505,29 @@
     "text": "Tick means a good grade",
     "enumeration": "6"
    },
-   "solution": "CREDIT"
+   "solution": "CREDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tick",
+      "at": 0,
+      "meaning": "British slang for an arrangement to buy now and pay later"
+     },
+     {
+      "text": "a good grade",
+      "at": 11,
+      "meaning": "an exam result above a pass and below a distinction"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Buying 'on tick' is British slang for deferring payment, and the same word is an exam result above a pass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tick"
+    }
+   }
   },
   {
    "number": 9,
@@ -224,7 +551,29 @@
      }
     ]
    },
-   "solution": "ONTHERUN"
+   "solution": "ONTHERUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marathon contestants are",
+      "at": 0,
+      "meaning": "they are busy covering 26 miles on foot"
+     },
+     {
+      "text": "wanted by the police",
+      "at": 25,
+      "meaning": "describes a fugitive who is trying to avoid arrest"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Athletes in a long race are literally this, and so, as an idiom, is a fugitive from justice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -238,7 +587,42 @@
     "text": "Go north to get to work",
     "enumeration": "6"
    },
-   "solution": "LEAVEN"
+   "solution": "LEAVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get to work",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go",
+       "at": 0,
+       "gives": "LEAVE",
+       "note": "to go is to leave, or depart"
+      },
+      {
+       "words": "north",
+       "at": 3,
+       "gives": "N",
+       "note": "N is the compass abbreviation for north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has to travel northwards for their job.",
+     "walkthrough": "The definition is a baker's: yeast is said to work when it ferments, so this is making dough rise, not commuting.",
+     "definitionFit": "Adding yeast to dough makes it ferment, and fermenting is what 'working' means to a baker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 11,
@@ -252,7 +636,42 @@
     "text": "Writing implement, a small one: Enid Blyton's was famous",
     "enumeration": "6"
    },
-   "solution": "PENTAD"
+   "solution": "PENTAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enid Blyton's was famous",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Writing implement",
+       "at": 0,
+       "gives": "PEN",
+       "note": "a pen is a tool for writing"
+      },
+      {
+       "words": "a small one",
+       "at": 19,
+       "gives": "TAD",
+       "note": "a tad is a small amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The children's author Enid Blyton had a well-known little pen.",
+     "walkthrough": "Enid Blyton wrote the Famous Five, a British series of children's adventure books.",
+     "definitionFit": "It is a group of five, and the Famous Five were Blyton's child detectives and their dog."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "famous"
+    }
+   }
   },
   {
    "number": 12,
@@ -263,10 +682,62 @@
    },
    "length": 11,
    "clue": {
-    "text": "Character having turned up remained to",
+    "text": "Character having turned up remained to overlook group",
     "enumeration": "11"
    },
-   "solution": "TESTIMONIAL"
+   "solution": "TESTIMONIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 17,
+       "note": "in a down entry, turned up means written from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "remained",
+         "at": 27,
+         "gives": "LAIN",
+         "note": "lain is the past participle of lie, in its sense of stay or remain"
+        },
+        {
+         "words": "overlook",
+         "at": 39,
+         "gives": "OMIT",
+         "note": "to omit something is to leave it out or overlook it"
+        },
+        {
+         "words": "group",
+         "at": 48,
+         "gives": "SET",
+         "note": "a set is a group of things or people"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd fellow arrived, then stayed on to keep watch over some people.",
+     "definitionFit": "A character is an old term for a written reference, given by an employer to a departing servant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Character"
+    }
+   }
   },
   {
    "number": 13,
@@ -280,7 +751,48 @@
     "text": "Foreign queen's admitted being ordinary",
     "enumeration": "8"
    },
-   "solution": "EXOTERIC"
+   "solution": "EXOTERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ordinary",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admitted",
+       "at": 16,
+       "note": "someone admitted has been let in, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Foreign",
+       "at": 0,
+       "gives": "EXOTIC",
+       "note": "exotic means coming from a distant country"
+      },
+      {
+       "words": "queen's",
+       "at": 8,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the late Queen Elizabeth II's royal cipher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch from abroad confesses to being nothing special.",
+     "definitionFit": "It describes ideas open to the general public, the opposite of those kept for a select few."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "admitted"
+    }
+   }
   },
   {
    "number": 14,
@@ -300,7 +812,40 @@
      }
     ]
    },
-   "solution": "QUESTIONMARK"
+   "solution": "QUESTIONMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "?",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dispute",
+       "at": 0,
+       "gives": "QUESTION",
+       "note": "to dispute a claim is to question it"
+      },
+      {
+       "words": "score",
+       "at": 8,
+       "gives": "MARK",
+       "note": "a score in a test is a mark"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The definition is the punctuation that ends the clue, which solvers normally read past.",
+     "definitionFit": "The clue ends with the punctuation symbol itself, and this is its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 15,
@@ -314,7 +859,41 @@
     "text": "No cigar in production without carbon",
     "enumeration": "9"
    },
-   "solution": "INORGANIC"
+   "solution": "INORGANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without carbon",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "production",
+       "at": 12,
+       "note": "production is making something, so these letters are the raw material for something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No cigar in",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cigars cannot be manufactured unless carbon is used.",
+     "definitionFit": "In chemistry, compounds lacking that element are generally classed this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "production"
+    }
+   }
   },
   {
    "number": 16,
@@ -327,6 +906,46 @@
    "clue": {
     "text": "No orthodox believer in free trade with oil",
     "enumeration": "8"
+   },
+   "solution": "IDOLATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No orthodox believer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "free",
+       "at": 24,
+       "note": "free letters are not held in fixed places, so they can move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trade",
+       "at": 29,
+       "note": "taken as written"
+      },
+      {
+       "words": "oil",
+       "at": 40,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sceptic about economic dogma doubts that petroleum should be sold without tariffs.",
+     "definitionFit": "Someone who worships images or false gods is outside orthodox religion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "believer"
+    }
    }
   },
   {
@@ -351,7 +970,41 @@
      }
     ]
    },
-   "solution": "INOTHERWORDS"
+   "solution": "INOTHERWORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To put it another way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get around",
+       "at": 38,
+       "note": "things that get around move from place to place, so these letters change positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not how riders",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rephrasing a remark, someone says that is no way for people on horseback to travel.",
+     "definitionFit": "Both phrases introduce a restatement of something just said."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "riders"
+    }
+   }
   },
   {
    "number": 18,
@@ -365,7 +1018,45 @@
     "text": "Ghastly retreats after time ran out",
     "enumeration": "7"
    },
-   "solution": "HIDEOUS"
+   "solution": "HIDEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ghastly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "ran out",
+       "at": 28,
+       "note": "something that ran out has left, so a part is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "retreats",
+       "at": 8,
+       "gives": "HIDEOUTS",
+       "note": "as a noun, retreats are hideouts, places to hide away"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army makes appalling withdrawals when it is too late.",
+     "definitionFit": "Both words describe something horribly ugly or shocking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retreats"
+    }
+   }
   },
   {
    "number": 19,
@@ -379,7 +1070,41 @@
     "text": "17 pronouns in system",
     "enumeration": "6"
    },
-   "solution": "SCHEME"
+   "solution": "SCHEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "system",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "17",
+       "at": 0,
+       "gives": "SC",
+       "note": "the phrase at 17 across is what sc. means: it is short for the Latin scilicet, 'that is to say'"
+      },
+      {
+       "words": "pronouns",
+       "at": 3,
+       "gives": "HEME",
+       "note": "he and me are two pronouns, side by side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A language has seventeen words such as 'he' and 'they'.",
+     "definitionFit": "Each is an organised plan or arrangement, as with a pension or a set of colours."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "17"
+    }
+   }
   },
   {
    "number": 20,
@@ -403,7 +1128,33 @@
      }
     ]
    },
-   "solution": "ACTOFGOD"
+   "solution": "ACTOFGOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inescapable happening produced by deus ex machina?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inescapable happening produced by deus ex machina",
+       "at": 0,
+       "note": "deus ex machina is Latin for a deity from the machine, lowered on stage to fix the plot; take what that deity does literally, then think of insurance policies"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Insurers use the phrase for a natural disaster nobody could prevent; a stage deity's intervention is literally one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -417,7 +1168,29 @@
     "text": "Keep a piece",
     "enumeration": "6"
    },
-   "solution": "CASTLE"
+   "solution": "CASTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep",
+      "at": 0,
+      "meaning": "as a noun, a keep is a fortified stronghold"
+     },
+     {
+      "text": "a piece",
+      "at": 5,
+      "meaning": "the chess piece also called a rook"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A medieval stronghold shares its name with the chess rook."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Keep"
+    }
+   }
   },
   {
    "number": 21,
@@ -431,7 +1204,40 @@
     "text": "26's leader given name \"Chicken\"",
     "enumeration": "5"
    },
-   "solution": "CAPON"
+   "solution": "CAPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chicken",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "26's leader",
+       "at": 0,
+       "gives": "CAPO",
+       "note": "26 across is a criminal organisation, and a capo is a boss in it"
+      },
+      {
+       "words": "name",
+       "at": 18,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gang boss is nicknamed for his cowardice.",
+     "definitionFit": "It is a cockerel castrated and fattened for eating."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Chicken"
+    }
+   }
   },
   {
    "number": 22,
@@ -445,7 +1251,40 @@
     "text": "Area where GI once hid",
     "enumeration": "6"
    },
-   "solution": "REGION"
+   "solution": "REGION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hid",
+       "at": 19,
+       "note": "something that hid is concealed, so look for a run of letters inside neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "where GI once",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American soldier used to lie low in this district.",
+     "definitionFit": "Both words name a part of a country or of the world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "GI"
+    }
+   }
   },
   {
    "number": 23,
@@ -459,7 +1298,41 @@
     "text": "China, an area that's antipodean",
     "enumeration": "8"
    },
-   "solution": "OPPOSITE"
+   "solution": "OPPOSITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "antipodean",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "China",
+       "at": 0,
+       "gives": "OPPO",
+       "note": "china is Cockney rhyming slang for mate (china plate), and oppo is British slang for a friend or colleague"
+      },
+      {
+       "words": "area",
+       "at": 10,
+       "gives": "SITE",
+       "note": "a site is an area of ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "China is a region on the other side of the world.",
+     "definitionFit": "The antipodes are places directly across the globe from each other, so the adjective means diametrically facing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "China"
+    }
+   }
   },
   {
    "number": 24,
@@ -473,7 +1346,41 @@
     "text": "Something police do in southern states",
     "enumeration": "3"
    },
-   "solution": "SUS"
+   "solution": "SUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something police do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "southern",
+       "at": 23,
+       "gives": "S"
+      },
+      {
+       "words": "states",
+       "at": 32,
+       "gives": "US",
+       "note": "the States are the US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officers have a particular habit in places such as Alabama and Georgia.",
+     "walkthrough": "The definition is British: the 'sus law' let police stop and arrest people merely on suspicion, until it was repealed in 1981.",
+     "definitionFit": "It is British slang for suspicion, and for stopping people in the street because of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "states"
+    }
+   }
   },
   {
    "number": 25,
@@ -486,6 +1393,29 @@
    "clue": {
     "text": "Run properly",
     "enumeration": "4"
+   },
+   "solution": "WELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run",
+      "at": 0,
+      "meaning": "to run as liquid does, like tears rising in the eyes"
+     },
+     {
+      "text": "properly",
+      "at": 4,
+      "meaning": "in a good or satisfactory way"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is to flow or rise like tears; as an adverb it means in a satisfactory manner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
    }
   },
   {
@@ -506,7 +1436,41 @@
      }
     ]
    },
-   "solution": "COSANOSTRA"
+   "solution": "COSANOSTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criminals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disorderly characters",
+       "at": 23,
+       "note": "characters are letters, and disorderly ones are out of their usual sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as cartoon's",
+       "at": 10,
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The villains are drawn like the unruly figures in an animated film.",
+     "definitionFit": "This is the Mafia, the Sicilian and American organised crime network."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
+   }
   }
  ]
 }
