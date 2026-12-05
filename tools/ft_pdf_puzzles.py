@@ -1258,8 +1258,9 @@ def file(write=True, limit=None, numbers=None, log=print):
 # ------------------------------------------------------------------ preambles
 
 #: Clue text or a heading that the note's lines swept up, not a preamble: a tab,
-#: a clue's enumeration, a section heading, "Crossword ... Set by".
-NOT_A_NOTE = re.compile(r"\t|\bACROSSs?\b|\bDOWN\b|\(\d+(?:[,-]\d+)*\)|(?i:^(?:\w+ )?crossword\b.*\bset by\b"
+#: a clue's enumeration, a section heading, "Crossword ... Set by", a setter's
+#: farewell ("final crossword"), which gives the solver no rule or test.
+NOT_A_NOTE = re.compile(r"\t|\b(?i:final crossword)\b|\bACROSSs?\b|\bDOWN\b|\(\d+(?:[,-]\d+)*\)|(?i:^(?:\w+ )?crossword\b.*\bset by\b"
                         r"|\bName\s*\.{3,}|^Solution [\d,]+\b|\bwinner.s name\b|\bprize of\b|\bsolutions? (?:by|on) \w+day\b|\bSouthwark Bridge\b)")
 
 

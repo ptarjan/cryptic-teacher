@@ -395,6 +395,9 @@ check("printed note: none", F.printed_note(None), None)
 check("printed note: solutions-page coupon", F.printed_note("Solution 14,919 Solution 14,908 Name.............."), None)
 check("printed note: prize text", F.printed_note("The winner’s name will be published in Weekend FT on January 4"), None)
 check("printed note: prize award", F.printed_note("A prize of a book will be awarded for the first correct solution"), None)
+check("printed note: farewell remark", F.printed_note("This is Viking’s final crossword"), None)
+check("printed note: rule about a final clue is kept", F.printed_note("The final answers are all hidden words"),
+      "The final answers are all hidden words")
 # Unnumbered clues after the heading (a prize puzzle) are not the note.
 unnumbered = F.parse_clues("MONDAY PRIZE CROSSWORD\nNo. 14,503 Set by DANTE\n1 2 3\nCarte rosée\nSolvers fill the blanks.\n"
                            "ACROSS\nOne abandoned by actors\nA sin that’s understood\n")
