@@ -138,5 +138,62 @@ genius_puzzles.see_links(clues)
 check("second 22 keeps its own lights", clues[1]["lights"], [(22, "across"), (2, "down"), (5, "down")])
 check("first 22 keeps its own lights", clues[0]["lights"], [(22, "across"), (17, "down"), (3, "down")])
 
+print("R1 to R3: an item's group starts on its light; its clue has words and is no pointer")
+off = copy.deepcopy(puzzle)
+off["entries"][0]["alsoLeads"][0]["group"] = ["3-down", "1-across"]
+errors = []
+validate_annotations.check_groups(off, errors)
+check("R1 item group off its light", any("does not start on this light" in e for e in errors), True)
+for what, text in (("a pointer", "See 1"), ("empty", "")):
+    bare = copy.deepcopy(puzzle)
+    bare["entries"][0]["alsoLeads"][0]["clue"]["text"] = text
+    errors = []
+    validate_annotations.check_groups(bare, errors)
+    check(f"R2 item clue is {what}", any("no words of its own" in e for e in errors), True)
+check("R3 the holder's own clue is read when a group starts on another light", errors != [], True)
+
+print("unannotated_clues counts an item with no hint; difficulty reads items")
+import fetch_puzzle
+import difficulty
+ids = [(groups.entry_id(e), e["clue"]["text"]) for e in fetch_puzzle.unannotated_clues(puzzle)]
+check("both clues of 1-across wait", ids, [("1-across", "First lead"), ("1-across", "Second lead")])
+done = copy.deepcopy(puzzle)
+done["entries"][0]["annotation"] = {"answer": "ABC DE"}
+check("an unannotated item keeps the puzzle unannotated", fetch_puzzle.puzzle_is_annotated(done), False)
+done["entries"][0]["alsoLeads"][0]["annotation"] = {"answer": "ABC FG"}
+check("annotated item", fetch_puzzle.puzzle_is_annotated(done), True)
+check("continuation ids include the item's lights", difficulty.continuation_ids(puzzle), {"2-down", "3-down"})
+check("clue_entries lists the item after its light",
+      [e["clue"]["text"] for e in groups.clue_entries(entries)], ["First lead", "Second lead", "See 1", "See 1"])
+check("item_entry carries the item's group", groups.item_entry(entries[0], 0)["group"], ["1-across", "3-down"])
+
+print("groups.join_shared: a shared head's clues become alsoLeads, stand-in lights read See N")
+joined = copy.deepcopy(puzzle)
+joined["entries"][0].pop("alsoLeads")
+joined["entries"][2]["clue"]["text"] = "-"
+groups.join_shared(joined, [({"lights": [(1, "across"), (3, "down")], "clue": "Second lead (3,2)",
+                              "enumeration": "3,2"}, None)])
+check("item filed", [i["group"] for i in joined["entries"][0]["alsoLeads"]], [["1-across", "3-down"]])
+check("stand-in read See 1", joined["entries"][2]["clue"]["text"], "See 1")
+
+print("POINTER_UNHELD: a pointer no group lists, at a light whose group already fills its count")
+import see_clue
+lost = copy.deepcopy(puzzle)
+lost["entries"][0].pop("alsoLeads")
+lost["entries"].append(entry(4, "down", 0, 2, 3, "XYZ", "See 1"))
+lost["entries"][3]["position"] = {"x": 2, "y": 1}
+check("the lost second clue's pointer is found",
+      [(groups.entry_id(p), groups.entry_id(t), how) for p, t, how in see_clue.unheld_pointers(lost["entries"])],
+      [("3-down", "1-across", "full"), ("4-down", "1-across", "full")])
+check("held pointers are not found", see_clue.unheld_pointers(entries), [])
+two = copy.deepcopy(puzzle)
+two["entries"][1]["clue"]["text"] = "See 1, 3"
+check("a pointer at two numbers is not one", see_clue.unheld_pointers(two["entries"]), [])
+
+print("the static page lists an item's clue straight after its light")
+import build_seo_pages
+html = build_seo_pages.clue_html(groups.item_entry(entries[0], 0), pid="genius-999", puz=puzzle, anchor="1-across~2")
+check("item article", ('id="1-across~2"' in html, "Second lead" in html), (True, True))
+
 print("FAIL" if fails else "PASS")
 sys.exit(1 if fails else 0)

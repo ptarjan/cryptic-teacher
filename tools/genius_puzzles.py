@@ -1310,7 +1310,7 @@ def split_shared_leaders(pdf, answers):
     starts on (No 209: "22,17,3" and "22,2,5" both start at 22 across), and
     stand its other lights in as one-light clues, so build() files the
     light's first answer as usual. Returns [(clue, its answer or None)] for
-    join_shared_leaders. `answers` gains each stand-in light's letters."""
+    groups.join_shared. `answers` gains each stand-in light's letters."""
     first, out, keep = set(), [], []
     for c in pdf["clues"]:
         if c["enumeration"] and c["lights"][0] in first:
@@ -1374,22 +1374,6 @@ def printed_order(puzzle, clues):
             by_id[eid]["clue"].pop("separators", None)
             if seps:
                 by_id[eid]["clue"]["separators"] = seps
-    return puzzle
-
-
-def join_shared_leaders(puzzle, shared):
-    """Put each split_shared_leaders clue back as its leader's alsoLeads, its
-    stand-in lights back to "See N" continuations."""
-    by_id = {groups.entry_id(e): e for e in puzzle["entries"]}
-    for c, _ in shared:
-        (n, way), ids = c["lights"][0], [f"{x}-{d}" for x, d in c["lights"]]
-        lead = by_id[ids[0]]
-        lead.setdefault("alsoLeads", []).append(
-            {"clue": enumeration.clue(c["clue"]), "group": ids})
-        for x, d in c["lights"][1:]:
-            e = by_id[f"{x}-{d}"]
-            if e["clue"].get("text") == "-":
-                e["clue"] = {"text": f"See {n}" if d == way else f"See {n} {way}"}
     return puzzle
 
 
@@ -1635,7 +1619,7 @@ def assemble(number, pdf, post, date, url):
             return None, ("answers cross wrongly (entries altered)", why)
         return None, (why, "")
     printed_order(puzzle, pdf["clues"])
-    join_shared_leaders(puzzle, shared)
+    groups.join_shared(puzzle, shared)
     if pdf["preamble"]:
         puzzle["preamble"] = pdf["preamble"]
     if pdf.get("jigsaw"):
@@ -1855,7 +1839,7 @@ def unsolved(number, pdf, date, url, withheld=(), unclued=(), loose=False):
             e["clue"] = {"missing": True, **{k: e["clue"][k] for k in ("enumeration", "separators")
                                             if k in e["clue"]}}
     printed_order(puzzle, pdf["clues"])
-    join_shared_leaders(puzzle, shared)
+    groups.join_shared(puzzle, shared)
     # The stand-in counts of clues that print none come off again.
     held = {c["lights"][0] for c in withheld}
     for e in puzzle["entries"]:

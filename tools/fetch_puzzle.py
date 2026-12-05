@@ -3364,9 +3364,12 @@ def unannotated_clues(puzzle):
     rest of the puzzle round it, and a nightly retry of the same text would
     meet the same wall."""
     continuations = groups.leader_of(puzzle["entries"])
-    return [e for e in clued(puzzle["entries"])
-            if "annotation" not in e and entry_id(e) not in continuations
-            and not withheld_stands(e)] + [
+    lights = [e for e in puzzle["entries"] if entry_id(e) not in continuations]
+    # A shared head's further clues (alsoLeads) are clues too, each read as its light's own
+    # (groups.item_entry); a light read as a continuation still has its own items.
+    items = [groups.item_entry(e, k) for e in puzzle["entries"] for k in range(len(e.get("alsoLeads") or []))]
+    return [e for e in clued(lights + items)
+            if "annotation" not in e and not withheld_stands(e)] + [
         groups.as_entry(puzzle, cid) for cid, item in groups.off_grid(puzzle) if "annotation" not in item]
 
 

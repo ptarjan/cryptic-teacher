@@ -151,6 +151,48 @@ def source(entries, entry):
     return src, ""
 
 
+def _total(clue):
+    """The letters a clue's printed count adds up to, or 0 when it prints none."""
+    clue = clue or {}
+    return sum(enumeration.counts(clue.get("enumeration") or enumeration.split(clue.get("text") or "")[1]))
+
+
+def unheld_pointers(entries):
+    """[(pointer entry, the clue it points at, how)] for each bare "See N" that nothing holds.
+
+    A pointer light is held when some linked answer's group lists it (groups.leader_of) and
+    explained when the clue at N names it (source(), the seeClue class). One neither held nor
+    explained, at a light N that heads an answer whose count is already filled, is a second clue
+    the filing lost: the cryptic-21222 misfiling (4A "See 19" where 19-down's group was full) and
+    a shared head's second clue the filer dropped (the FT's "28 and 7", "28 and 11": 11A is left
+    "See 28" with no group). `how` is "full" when N leads a group whose cells fill the answer's count (the pointer
+    belongs to no answer at all: POINTER_UNHELD), "lone" when N has no group and its count is its
+    own light's (link_see_pointers' class, never a refusal). A pointer at a light whose count the
+    cells do not fill is not listed: link_see_pointers' proofs link it."""
+    by_id = {groups.entry_id(e): e for e in entries}
+    held = groups.leader_of(entries)
+    out = []
+    for e in entries:
+        ptr = pointer(e)
+        if ptr is None or groups.entry_id(e) in held or e.get("group") or e.get("alsoLeads"):
+            continue
+        if groups.entry_id(e) in groups.group_of(entries) or source(entries, e)[0] is not None:
+            continue
+        number, said = ptr
+        for t in entries:
+            if t is e or t["number"] != number or (said and t["direction"] != said):
+                continue
+            if _is_blank_or_pointer(t):
+                continue
+            for h in groups.holders(t) or [t]:
+                total = _total(h.get("clue"))
+                cells = sum((by_id.get(g) or {}).get("length") or 0 for g in h.get("group") or [groups.entry_id(t)])
+                if total and total == cells:
+                    out.append((e, t, "full" if groups.holders(t) else "lone"))
+                    break
+    return out
+
+
 def view_fields(entries, entry):
     """What the page reads of a seeClue light, from the source's printed words alone (never its
     solution or its hint): {seeClue, seeClueText, seeAt}."""

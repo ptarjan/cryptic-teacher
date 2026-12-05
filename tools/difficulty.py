@@ -227,6 +227,7 @@ import puzzle_paths
 import puzzle_style
 import row_cache
 import series as series_meta
+import groups
 from groups import entry_id
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -378,7 +379,7 @@ def clue_machinery(e):
 def machinery(puz):
     """Mean operations per clue. None when the puzzle is not fully annotated,
     by the same rule as device()."""
-    ops = [m for m in (clue_machinery(e) for e in puz["entries"]) if m is not None]
+    ops = [m for m in (clue_machinery(e) for e in groups.clue_entries(puz["entries"])) if m is not None]
     if not ops or not puzzle_is_annotated(puz):
         return None
     return sum(ops) / len(ops)
@@ -519,13 +520,10 @@ def answer_words(e, puz=None):
 
 
 def continuation_ids(puz):
-    """Entry ids that carry only a later light of another entry's linked answer."""
-    out = set()
-    for e in puz["entries"]:
-        group = e.get("group") or ()
-        if len(group) > 1:
-            out |= set(group) - {entry_id(e)}
-    return out
+    """Entry ids that carry only a later light of another entry's linked answer,
+    whether that answer is its leader's own clue or an alsoLeads item's (groups.leader_of):
+    "See 28" at 11-across is not an answer of its own."""
+    return set(groups.leader_of(puz["entries"]))
 
 
 def rarity(puz, rank):
@@ -546,9 +544,8 @@ def rarity(puz, rank):
         return None
     found = []  # (rank of the answer's rarest listed word, whether any word is unlisted)
     later = continuation_ids(puz)  # a linked answer is one answer, scored once at its lead
-    for e in puz["entries"]:
-        if later and entry_id(e) in later:
-            continue
+    items = [x for e in puz["entries"] for x in groups.clue_entries([e])[1:]]  # a shared head's further clues
+    for e in [e for e in puz["entries"] if entry_id(e) not in later] + items:
         sol, words = answer_words(e, puz)
         if not sol:
             continue
@@ -843,7 +840,7 @@ def device(puz):
     piece, OPAQUE_PIECE_COST per piece too short to be a synonym. Assembly
     carries the larger share, deliberately; see the note above SEAM_COST.
     """
-    costs = [c for c in (clue_cost(e) for e in puz["entries"]) if c is not None]
+    costs = [c for c in (clue_cost(e) for e in groups.clue_entries(puz["entries"])) if c is not None]
     # A part-annotated puzzle would report whichever clues happened to be done
     # first, which is not a fact about the puzzle. Require all of it, using the
     # same test the index uses for its `annotated` flag: two definitions of
@@ -869,7 +866,7 @@ def question_marks(puz):
     None for a puzzle with no clue text. A cross-reference ("See 5") is not a
     clue and is left out."""
     ends = []
-    for e in puz["entries"]:
+    for e in groups.clue_entries(puz["entries"]):
         clue = e["clue"].get("text", "").strip().rstrip("\"'”’)")
         if clue and not re.match(r"(?i)see\b", clue):
             ends.append(clue.endswith("?") and not acrostic(letters(e.get("solution")), clue))
@@ -879,7 +876,7 @@ def question_marks(puz):
 def clue_count(puz):
     """The number of clues with an answer, cross-references ("See 5") left
     out. None when the puzzle carries no answers."""
-    n = sum(1 for e in puz["entries"] if e.get("solution")
+    n = sum(1 for e in groups.clue_entries(puz["entries"]) if e.get("solution")
             and (c := e["clue"].get("text", "").strip())
             and not re.match(r"(?i)see\b", c))
     return n or None
@@ -1018,7 +1015,7 @@ def check_row(path):
     and raw() rate the file."""
     puz = read_puzzle_view(path)
     clues = []
-    for e in puz["entries"]:
+    for e in groups.clue_entries(puz["entries"]):
         a = e.get("annotation") or {}
         parts = a.get("type") or []
         if parts:

@@ -154,8 +154,18 @@ def check_groups(puzzle, errors):
         for gid in sorted(clued - set(group) | (clued & {entry_id(e)})):
             errors.append(f"{entry_id(e)}: selfClued names {gid}, which is not another "
                           f"light of its group {group}")
+        if holder is not e:
+            # A shared head's further clue (alsoLeads): its group starts on its light (a shared
+            # head prints its own number first), and it is a clue with words, not a pointer.
+            if group[0] != entry_id(e):
+                errors.append(f"{entry_id(e)}: alsoLeads group {group} does not start on this light. "
+                              f"A shared head prints its own number first")
+            if is_pointer_text(holder) or not has_words(holder["clue"].get("text", "")):
+                errors.append(f"{entry_id(e)}: an alsoLeads clue has no words of its own "
+                              f"({holder['clue'].get('text', '')!r}); it must be the clue the paper "
+                              f"printed under this head, not a pointer")
         if group[0] != entry_id(e):
-            if is_pointer_text(e) or not has_words(e["clue"].get("text", "")):
+            if is_pointer_text(holder) or not has_words(holder["clue"].get("text", "")):
                 errors.append(f"{entry_id(e)}: group {group} starts on another light, "
                               f"but this entry prints no clue to lead it from. A group "
                               f"starts with its leader unless the paper printed the "

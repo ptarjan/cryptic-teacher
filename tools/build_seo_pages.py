@@ -107,6 +107,7 @@ from stamp_assets import asset_url  # content-hashed asset URLs
 from make_og_card import alt_text as card_alt
 from make_og_card import DEFAULT_ENTRY, DEFAULT_PUZZLE  # the site card's clue
 import page_card  # the card of every page that is not a puzzle
+import groups  # item_entry(): a shared head's further clues
 from groups import entry_id
 # Which (type, key) pairs a clue's indicators give: shared with the burn's
 # indicator cover (tools/indicator_cover.py).
@@ -501,7 +502,7 @@ def listed(names):
     return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else "".join(names)
 
 
-def clue_html(e, blog_note=True, pid=None, puz=None):
+def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
     """One clue: text, answer, and whatever explanation exists for it.
 
     blog_note=False when the page says once, above the clues, that every
@@ -511,6 +512,10 @@ def clue_html(e, blog_note=True, pid=None, puz=None):
     than an annotated page but it is not filler — it is the specific thing
     somebody searching "guardian cryptic 30073 answers" wants, and it is
     honestly labelled rather than padded out.
+
+    `anchor` is the article's id when it is not the light's own: a shared
+    head's further clue (alsoLeads) is item_entry()'s entry under "28-across~2",
+    the id the app gives its virtual lead.
     """
     ann = e.get("annotation") or blog_annotation(e, puz) or {}
     answer = (None if ann.get("fromBlog") else ann.get("answer")) or annotation.whole_answer(e, puz) or ""  # a linked lead shows its whole answer
@@ -525,7 +530,7 @@ def clue_html(e, blog_note=True, pid=None, puz=None):
     # Under it, the number, the answer and the way into the solver on this
     # clue, its hint ladder ready: most search visitors cannot be told which
     # clue they came for, so every row carries it.
-    bits = [f'<article id="{esc(entry_id(e))}">',
+    bits = [f'<article id="{esc(anchor or entry_id(e))}">',
             # A clue the paper printed blank still heads its row with something.
             f'<h3>{clue_html_text(e["clue"]) or "No clue printed"}</h3>',
             f'<p><span>{esc(num)}</span>'
@@ -887,7 +892,12 @@ def puzzle_page(puz, meta, prev_p, next_p):
                     + "; our own explanations are not written yet.</p>")
     for label, entries in (("Across", across), ("Down", down)):
         body.append(f'<section class="s-list"><h2>{label}</h2>')
-        body.extend(clue_html(e, blog_note=not blog_only, pid=puz["id"], puz=puz) for e in entries)
+        for e in entries:
+            body.append(clue_html(e, blog_note=not blog_only, pid=puz["id"], puz=puz))
+            # a light that heads more than one printed clue lists the others straight after it
+            body.extend(clue_html(groups.item_entry(e, k), blog_note=not blog_only, pid=puz["id"], puz=puz,
+                                  anchor=f"{entry_id(e)}~{k + 2}")
+                        for k in range(len(e.get("alsoLeads") or [])))
         body.append("</section>")
 
     if nav:

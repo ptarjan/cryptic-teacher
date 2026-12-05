@@ -205,6 +205,7 @@ import definitions
 import enumeration
 import errata
 import groups  # linked answers
+import see_clue  # unheld_pointers: POINTER_UNHELD
 import leading_quote
 import ocr_clues
 import parallel
@@ -259,7 +260,7 @@ from reconstruct_grid import grid_of, lights_from_grid, lights_of
 # The flags, in the order they are reported. One tuple, read by both the
 # per-finding listing and the tally, so a check cannot be added to one and
 # missed from the other.
-FLAGS = ("LENGTH", "ORDER", "APOSTROPHE", "CROSS", "CELLS", "ALTERED", "SWAPPED", "GRID", "NUMBER", "DATE", "SETTER", "SHAPE", "PROV", "QUOTE", "CURLY", "LIGATURE", "MACROMAN", "DASH", "LEAD", "FILED", "NEARDUP", "REPRINT", "COUNT")
+FLAGS = ("LENGTH", "ORDER", "APOSTROPHE", "CROSS", "CELLS", "ALTERED", "SWAPPED", "GRID", "NUMBER", "DATE", "SETTER", "SHAPE", "PROV", "QUOTE", "CURLY", "LIGATURE", "MACROMAN", "DASH", "LEAD", "FILED", "NEARDUP", "REPRINT", "COUNT", "POINTER_UNHELD")
 
 # No cryptic crossword in this corpus predates the Guardian's, which began in 1929.
 # A date below this is a page the publisher mis-filed or a fetcher that lost one,
@@ -1392,6 +1393,7 @@ def check_puzzle(puzzle, today, flags):
     check_length(puzzle, checkable, flags)
     check_unsolved_counts(puzzle, flags)
     check_semicolon_counts(puzzle, flags)
+    check_unheld_pointers(puzzle, flags)
     check_group_order(puzzle, flags)
     check_printed_counts(puzzle, flags)
     check_apostrophes(puzzle, flags)
@@ -1565,6 +1567,49 @@ def check_semicolon_counts(puzzle, flags):
             flags.append(("COUNT", puzzle.get("id"), (f"{eid}: enumeration ({clue['enumeration']}) "
                           f"fills the light with a \";\", a misread \",\": build it through "
                           f"enumeration.comma_misread")))
+
+
+# POINTER_UNHELD: a bare "See N" that no linked answer lists, at a light N whose own group already
+# fills its printed count (see_clue.unheld_pointers). The pointer belongs to no answer: the filing
+# lost a second clue the paper printed under N's head (ftcryptic-8673 before its hand fix) or took a
+# pointer for the wrong light (cryptic-21222's 4-across). Measured over every series on 2026-12-05
+# (design/pointer-unheld-census.json): 20 puzzles, grandfathered below as {puzzle: pointer light ids}.
+# Each is a reread or a hand look, never a model call; the table only ever shrinks, and a puzzle
+# not in it is allowed none.
+UNHELD_POINTERS_PENDING = {
+    'canberra-850109': ('22-down',),
+    'canberra-880129': ('22-across',),
+    'cryptic-23228': ('13-down', '14-down', '18-down', '19-across', '25-down', '7-down'),
+    'ftcryptic-9033': ('25-across', '26-across'),
+    'ftcryptic-12528': ('19-down', '4-down'),
+    'independent-7718': ('7-across',),
+    'independent-8885': ('27-across',),
+    'sundaytel-455': ('20-across',),
+    'sundaytel-1369': ('21-down',),
+    'times-1898': ('4-down',),
+    'times-2742': ('18-down', '26-across'),
+    'times-4297': ('7-down',),
+    'times-4656': ('14-across', '17-down'),
+    'times-4680': ('21-down',),
+    'times-5429': ('15-down', '17-down'),
+    'times-5575': ('13-across',),
+    'times-5634': ('16-down', '17-down', '20-down'),
+    'times-5740': ('14-down',),
+    'times-5975': ('19-down', '21-across'),
+    'times-6579': ('23-down',),
+}
+
+
+def check_unheld_pointers(puzzle, flags):
+    """POINTER_UNHELD: see UNHELD_POINTERS_PENDING."""
+    allowed = set(UNHELD_POINTERS_PENDING.get(puzzle.get("id"), ()))
+    for ptr, tgt, how in see_clue.unheld_pointers(puzzle.get("entries") or []):
+        if how == "full" and entry_id(ptr) not in allowed:
+            flags.append(("POINTER_UNHELD", puzzle.get("id"), (
+                f"{entry_id(ptr)}: \"{ptr['clue'].get('text')}\" is listed in no group, and "
+                f"{entry_id(tgt)}'s group already fills its count: a second clue under that head "
+                f"was lost, or the pointer is on the wrong light (a shared head files its extra clues "
+                f"as alsoLeads, tools/groups.py join_shared)")))
 
 
 def check_new_bleed(old, new, flags):

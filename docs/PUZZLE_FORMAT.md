@@ -416,6 +416,25 @@ tree.
   answers known and not two whole held phrases. Never linked: a clue that prints a count of its own light, one
   that names the pointer's number (`seeClue`), two pointers at one clue with no phrase to order them.
 
+  A light that heads more than one printed clue (a shared head: the FT's "28 and 7", "28 and 11", "28, 29
+  and 23 across" are three clues under head 28) keeps the first clue as its own `clue`, `group` and
+  annotation. Each further clue is an item of its `alsoLeads`, `{clue, group, annotation}`, in print order,
+  and the item's `group` starts on the light (a shared head prints its own number first). The item's clue
+  has words of its own and is not a pointer. The annotate run keys the item by the clue id
+  `<light>/<k+2>` ("28-across/2" is `alsoLeads[0]`), and the app lists it as the virtual lead
+  `28-across~2` straight after the light's row. The other lights of those answers (11A, 20A, 23A, 29A)
+  keep "See 28" as printed and carry no group or annotation. Never file the extra clue on the pointer
+  light: the paper printed it under the head, and a re-file could move it. A bare "See N" at a light that
+  no group lists, when N's own group is already full, is a lost second clue (`POINTER_UNHELD`).
+
+  ```jsonc
+  {"number": 28, "direction": "across", "clue": {"text": "Drink these on first arriving (3,3)", …},
+   "group": ["28-across", "7-across"], "annotation": {…},
+   "alsoLeads": [{"clue": {"text": "Stars get a breather when working (3,5,4)", …},
+                  "group": ["28-across", "11-across"], "annotation": {…}}]},
+  {"number": 11, "direction": "across", "clue": {"text": "See 28"}, "solution": "…"}
+  ```
+
   ```jsonc
   {"number": 21, "direction": "across",
    "clue": {"text": "‘Army-stopper’ inventor exploded, making a big noise (4,9,6)",

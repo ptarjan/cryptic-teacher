@@ -13,7 +13,11 @@ ONE and 13-across's THOUSAND AND ONE, so it is in both leaders' groups.
 A light may also start more than one answer: Genius 209's 22-across IVOR
 starts both IVOR HUGH JEGO and IVOR SORE BEACH BUM, two printed clues. The
 first is the entry's own clue, group and annotation; each further one is an
-item of the entry's `alsoLeads`, {clue, group, annotation}. The holder of a
+item of the entry's `alsoLeads`, {clue, group, annotation}, in print order,
+and its group starts on the light: the FT prints "28 and 7", "28 and 11" and
+"28, 29 and 23" as three clues under head 28, and 11-across, 29-across and
+23-across keep "See 28" as printed (join_shared files them; the clue is never
+put on the pointer light). The holder of a
 linked answer is the dict carrying its clue, group and annotation: the leader
 entry itself, or one of those items.
 
@@ -97,6 +101,22 @@ def also_clues(entries):
             for k, item in enumerate(e.get("alsoLeads") or [])]
 
 
+def item_entry(e, k):
+    """Entry e's alsoLeads[k] as an entry of its own: the light's number,
+    direction, length and solution, with the item's clue, group and
+    annotation in place of the light's (the light's withheld note and blog
+    facts, which are about the light's own clue, left off). What a reader written for one
+    clue per light reads to score or count that clue."""
+    own = {key: v for key, v in e.items() if key not in ("alsoLeads", "annotation", "annotationWithheld", "blog")}
+    return {**own, **e["alsoLeads"][k]}
+
+
+def clue_entries(entries):
+    """Every printed clue as an entry: each light, then its alsoLeads items
+    (item_entry) straight after it, as the app lists them."""
+    return [x for e in entries for x in [e, *(item_entry(e, k) for k in range(len(e.get("alsoLeads") or [])))]]
+
+
 def as_leader(puzzle, i, k):
     """A copy of puzzle in which entries[i]'s alsoLeads[k] is that light's
     own clue, group and annotation, and it leads nothing else: what a check
@@ -106,6 +126,31 @@ def as_leader(puzzle, i, k):
     e.update(entries[i]["alsoLeads"][k])
     entries[i] = e
     return {**puzzle, "entries": entries}
+
+
+def join_shared(puzzle, shared):
+    """Put each shared-head clue on its light as an alsoLeads item, in print
+    order, and fill the lights it stands in for ("-") with "See N".
+
+    `shared` is [(clue, whole answer or None)], a clue {lights: [(number,
+    direction), ...] in the order its head prints them, clue: its text,
+    enumeration: its count}: a clue whose head starts on a light another
+    clue's head starts on (Genius 209's "22,17,3" and "22,2,5", the FT's "28
+    and 7" and "28 and 11"). The item's group starts on that light. A light
+    that only that clue reaches was laid as "-" and now reads "See N", with
+    the direction when it is not the head's. Any other
+    tail (one the paper printed as "See N") is left as it is."""
+    import enumeration
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    for c, _ in shared:
+        (n, way), ids = c["lights"][0], [f"{x}-{d}" for x, d in c["lights"]]
+        lead = by_id[ids[0]]
+        lead.setdefault("alsoLeads", []).append({"clue": enumeration.clue(c["clue"]), "group": ids})
+        for x, d in c["lights"][1:]:
+            e = by_id[f"{x}-{d}"]
+            if e["clue"].get("text") == "-":
+                e["clue"] = {"text": f"See {n}" if d == way else f"See {n} {way}"}
+    return puzzle
 
 
 OFF_GRID = "offgrid"
