@@ -522,10 +522,12 @@ class LexiconWords:
         return self._set
 
     def __contains__(self, word):
+        if isinstance(word, str) and "\n" in word:
+            return False    # the words are lines: none holds a newline, so the set holds none either
         if self._set is None:
             self._asked += 1
             try:
-                if (self._asked <= self.LOOKUPS_BEFORE_SET and isinstance(word, str) and "\n" not in word
+                if (self._asked <= self.LOOKUPS_BEFORE_SET and isinstance(word, str)
                         and self._text is not None):
                     return b"\n" + word.encode("utf-8") + b"\n" in self._text
             except UnicodeEncodeError:
