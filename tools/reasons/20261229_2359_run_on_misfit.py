@@ -18,7 +18,7 @@ Due: a row read before the cutoff with a verdict laid clue by clue (looseLaid) w
 from fix_reasons import Reason
 
 TEXT = "page whose clue lost its count and the next clue's number was laid whole on the neighbouring light by its count, left to the other readings since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T14:23:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

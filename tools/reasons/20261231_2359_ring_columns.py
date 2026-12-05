@@ -15,7 +15,7 @@ DOWN lists", read before the cutoff."""
 from fix_reasons import Reason
 
 TEXT = "clues-above page refused no ACROSS and DOWN lists, its columns over and right of the grid, ringed with each column's gutter, read since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T14:23:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

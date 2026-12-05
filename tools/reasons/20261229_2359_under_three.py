@@ -14,7 +14,7 @@ reread's clue for 25 of the 30 hand-corrected clues (881 included); a clue that 
 from fix_reasons import Reason
 
 TEXT = "Independent on Sunday Beelzebub page with three clue columns under its grid, read in two windows that ran columns together, cut at the columns' numbers since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the push minute (UTC)
+REREAD = "2026-12-05T14:23:00+00:00"  # placeholder: the push minute (UTC)
 PAGES = frozenset("GaleIndependentSunday" + d[:4] + "UKEnglish/" + d for d in (
     "2013-05-12", "2013-05-19", "2013-06-16", "2013-07-14", "2013-08-11", "2013-09-08", "2013-09-29",
     "2013-10-06", "2013-11-03", "2013-12-01", "2014-02-09", "2015-01-25", "2015-04-19"))
