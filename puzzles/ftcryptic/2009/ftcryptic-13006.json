@@ -16,8 +16,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 62 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,6 +46,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LIGHTINGUPTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's for smokers leaving the pub",
+      "at": 0,
+      "meaning": "smoking is banned inside British pubs, so drinkers who step outdoors get their cigarettes going at that moment"
+     },
+     {
+      "text": "when it starts to get dark?",
+      "at": 33,
+      "meaning": "the moment at dusk when British drivers must by law switch on their headlamps"
+     }
+    ],
+    "explanation": {
+     "surface": "Drinkers slip out of the pub for a cigarette at dusk.",
+     "definitionFit": "Smokers spark up once outside the pub, and the British phrase names the hour at dusk when vehicles must show lamps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -53,6 +83,57 @@
    "clue": {
     "text": "Unseemly behaviour ruined half of comedy turns",
     "enumeration": "9"
+   },
+   "solution": "INDECORUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unseemly behaviour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turns",
+       "at": 41,
+       "note": "to turn is to change or spin about, so letters move into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ruined",
+       "at": 19
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half of",
+         "at": 26,
+         "note": "only one half of a word's letters is wanted, here the opening half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "comedy",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's bad manners spoiled part of the comedy acts.",
+     "walkthrough": "'ruined' looks like the anagram indicator but is fodder: 'turns' rearranges RUINED with COM, which 'half of' takes from 'comedy'.",
+     "definitionFit": "It is the noun for a breach of good taste or propriety."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ruined"
+    }
    }
   },
   {
@@ -66,6 +147,60 @@
    "clue": {
     "text": "One that wallows in power when introduced to fashionable circle",
     "enumeration": "5"
+   },
+   "solution": "HIPPO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One that wallows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "introduced to",
+       "at": 31,
+       "note": "to be introduced to something is to be brought inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "fashionable",
+         "at": 45,
+         "gives": "HIP",
+         "note": "hip means trendy"
+        },
+        {
+         "words": "circle",
+         "at": 57,
+         "gives": "O",
+         "note": "the letter O is drawn as a circle"
+        }
+       ]
+      },
+      {
+       "words": "power",
+       "at": 20,
+       "gives": "P",
+       "note": "P is the physics symbol for power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody revels in influence after being brought into a smart social set.",
+     "walkthrough": "'introduced to' puts P inside HIP + O.",
+     "definitionFit": "The big African animal spends its days lying in mud and water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "wallows"
+    }
    }
   },
   {
@@ -79,6 +214,71 @@
    "clue": {
     "text": "I am right, biology mostly is complicated and causes confusion",
     "enumeration": "9"
+   },
+   "solution": "IMBROGLIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confusion",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 0,
+       "gives": "IM",
+       "note": "shortened to I'm"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is complicated",
+         "at": 27,
+         "note": "something complicated is tangled, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "right",
+         "at": 5,
+         "gives": "R"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 20,
+           "note": "most but not all of a word is used, so its last letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "biology",
+           "at": 12
+          },
+          {
+           "gives": "Y"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody insists that biology is mostly a difficult, baffling subject.",
+     "walkthrough": "'is complicated' rearranges R and BIOLOG (from 'mostly') into BROGLIO.",
+     "definitionFit": "The Italian-derived word means a tangled, muddled situation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -92,6 +292,53 @@
    "clue": {
     "text": "Good game recalled with sentimentality",
     "enumeration": "5"
+   },
+   "solution": "GLOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sentimentality",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good",
+       "at": 0,
+       "gives": "G"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "recalled",
+         "at": 10,
+         "note": "to recall is to call back, so a word is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "game",
+         "at": 5,
+         "gives": "POOL",
+         "note": "pool is a cue game"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan fondly remembers a fine match.",
+     "walkthrough": "'recalled' turns POOL into LOOP.",
+     "definitionFit": "Sticky, sugary stuff is a figure of speech for mawkish emotion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recalled"
+    }
    }
   },
   {
@@ -105,6 +352,59 @@
    "clue": {
     "text": "Gym's expected to take on very enthusiastic teacher",
     "enumeration": "9"
+   },
+   "solution": "PEDAGOGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "teacher",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gym's",
+       "at": 0,
+       "gives": "PE",
+       "note": "gym is a school lesson, physical education, or PE"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to take on",
+         "at": 15,
+         "note": "taking something on means taking it in, so one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "expected",
+         "at": 6,
+         "gives": "DUE",
+         "note": "due means expected, as of a train or baby"
+        },
+        {
+         "words": "very enthusiastic",
+         "at": 26,
+         "gives": "AGOG",
+         "note": "agog means highly eager or excited"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fitness centre is about to hire a keen instructor.",
+     "walkthrough": "'to take on' has DUE hold AGOG.",
+     "definitionFit": "A formal and often mocking word for a schoolmaster or strict instructor."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -118,6 +418,49 @@
    "clue": {
     "text": "Silver perhaps, not copper, used to make 26",
     "enumeration": "5"
+   },
+   "solution": "IRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "26",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 16,
+       "note": "not says that something is left out, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Silver perhaps",
+       "at": 0,
+       "gives": "PIRATE",
+       "note": "Long John Silver of Treasure Island was a pirate, and 'perhaps' marks him as an example"
+      },
+      {
+       "words": "copper",
+       "at": 20,
+       "gives": "P",
+       "note": "a copper is a penny coin, abbreviated P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Precious metal rather than a cheaper one goes into making something.",
+     "walkthrough": "Both metals are decoys. 'not' removes P from PIRATE, and 26 stands for the answer at 26 down.",
+     "definitionFit": "The solution at 26 down has a second sense, angry, and that is what is meant here."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Silver"
+    }
    }
   },
   {
@@ -131,6 +474,52 @@
    "clue": {
     "text": "Ill repute key to Mozart's source of inspiration?",
     "enumeration": "7"
+   },
+   "solution": "EUTERPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mozart's source of inspiration?",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Ill",
+         "at": 0,
+         "note": "ill means unwell or out of sorts, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "repute",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "key",
+       "at": 11,
+       "gives": "E",
+       "note": "E is a musical key"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Did a bad reputation drive Mozart's genius?",
+     "walkthrough": "'Ill' rearranges REPUTE into EUTERP.",
+     "definitionFit": "She was the Greek muse of music, so a composer might look to her."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "key"
+    }
    }
   },
   {
@@ -144,6 +533,40 @@
    "clue": {
     "text": "One unlocks flat, using this to turn off alarm",
     "enumeration": "6"
+   },
+   "solution": "KEYPAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this to turn off alarm",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One unlocks",
+       "at": 0,
+       "gives": "KEY",
+       "note": "a key is a thing that opens locks"
+      },
+      {
+       "words": "flat",
+       "at": 12,
+       "gives": "PAD",
+       "note": "pad is slang for a flat, the British word for an apartment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A resident lets themselves in and silences the burglar alarm.",
+     "definitionFit": "A burglar alarm is silenced by typing a code on its panel of buttons."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -163,6 +586,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ENDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "goal",
+       "at": 9,
+       "gives": "END",
+       "note": "an end is an aim or purpose"
+      },
+      {
+       "words": "ahead",
+       "at": 14,
+       "gives": "UP",
+       "note": "up means in the lead in a game, as in two-nil up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football team wins by a single goal.",
+     "definitionFit": "To arrive finally somewhere, as in 'we might finish in last place'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "goal"
+    }
    }
   },
   {
@@ -176,6 +634,40 @@
    "clue": {
     "text": "Coarse actors in transmission",
     "enumeration": "9"
+   },
+   "solution": "BROADCAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "transmission",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Coarse",
+       "at": 0,
+       "gives": "BROAD",
+       "note": "broad humour is vulgar humour"
+      },
+      {
+       "words": "actors",
+       "at": 7,
+       "gives": "CAST",
+       "note": "a cast is the group of actors in a show"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Foul-mouthed performers are on air.",
+     "definitionFit": "Both are nouns for a radio or television programme sent out."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -189,6 +681,44 @@
    "clue": {
     "text": "In audition, go for a bass instrument",
     "enumeration": "7"
+   },
+   "solution": "PICCOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "instrument",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PICCOLO",
+     "indicators": [
+      {
+       "text": "In audition",
+       "at": 0,
+       "note": "audition is the act of hearing, so a phrase is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "go for a bass",
+       "at": 13,
+       "gives": "PICKALOW",
+       "note": "to go for is to pick, and bass means low, so 'pick a low'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician trying out for a band chooses a deep-toned guitar.",
+     "walkthrough": "'bass instrument' wants to be the definition, but this instrument is among the highest; 'In audition' says the phrase aloud.",
+     "definitionFit": "It is a small, high-pitched flute."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bass"
+    }
    }
   },
   {
@@ -208,6 +738,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PIGSEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mess of things",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PIGSEAR",
+     "indicators": [
+      {
+       "text": "East End villain's announcement",
+       "at": 0,
+       "note": "an announcement is spoken, and an East End of London speaker drops the letter H"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of raid",
+       "at": 32,
+       "gives": "PIGSERE",
+       "note": "in a police raid a Cockney crook might shout 'pigs 'ere!', pigs being slang for police"
+      }
+     ]
+    },
+    "spelling": "PIG'S EAR",
+    "explanation": {
+     "surface": "A London gangster tips people off about a raid and ruins everything.",
+     "walkthrough": "'East End villain's announcement' gives the sound of a Cockney warning that the police have arrived.",
+     "definitionFit": "British slang: to botch a job is to make one of these of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -221,6 +790,82 @@
    "clue": {
     "text": "Return of the cane initially considered to keep one in order",
     "enumeration": "5"
+   },
+   "solution": "DORIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "order",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to keep",
+       "at": 40,
+       "note": "to keep something is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "Return of",
+           "at": 0,
+           "note": "a return is a going back, so a word is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "the cane",
+           "at": 10,
+           "gives": "ROD",
+           "note": "a rod is a stick once used to beat pupils"
+          }
+         ]
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 19,
+           "note": "asks for the first letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "considered",
+           "at": 29
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 48,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school thinks of bringing back corporal punishment to control a pupil.",
+     "walkthrough": "'Return of' turns ROD into DOR, 'initially' takes C from 'considered', and 'to keep' puts I inside.",
+     "definitionFit": "It is one of the classical Greek styles of column, known as orders of architecture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -234,6 +879,57 @@
    "clue": {
     "text": "Chap heard mobile and left church",
     "enumeration": "9"
+   },
+   "solution": "CATHEDRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "church",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chap",
+       "at": 0,
+       "gives": "CAT",
+       "note": "cat is jazz slang for a man"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mobile",
+         "at": 11,
+         "note": "mobile means able to move about, so letters move around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heard",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 22,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's phone rang during a service and he walked out.",
+     "walkthrough": "'heard' hints at a homophone but is fodder: 'mobile' rearranges it into HEDRA.",
+     "definitionFit": "It is the principal place of worship of a bishop's diocese."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    }
    }
   },
   {
@@ -247,6 +943,35 @@
    "clue": {
     "text": "No burial at sea for this German noble?",
     "enumeration": "9"
+   },
+   "solution": "LANDGRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German noble",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LAND GRAVE",
+     "parts": [
+      {
+       "words": "No burial at sea",
+       "at": 0,
+       "note": "someone not buried at sea is laid in a plot on dry ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German aristocrat refuses to have their body dropped in the ocean.",
+     "definitionFit": "The title was held by certain counts and princes of the Holy Roman Empire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -260,6 +985,44 @@
    "clue": {
     "text": "Man meeting city leader reported a terrible experience",
     "enumeration": "9"
+   },
+   "solution": "NIGHTMARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a terrible experience",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NIGHTMARE",
+     "indicators": [
+      {
+       "text": "reported",
+       "at": 24,
+       "note": "what is reported is spoken, so words are taken as they sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Man meeting city leader",
+       "at": 0,
+       "gives": "KNIGHTMAYOR",
+       "note": "a chess man, the knight, next to a mayor, the head of a city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody complained after an awful appointment at the town hall.",
+     "walkthrough": "'reported' says the two words aloud; British speakers say 'mayor' as 'mare'.",
+     "definitionFit": "Beyond bad dreams, the word covers any dreadful ordeal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Man"
+    }
    }
   },
   {
@@ -273,6 +1036,70 @@
    "clue": {
     "text": "One born down under, a dull sort, accepts a drink",
     "enumeration": "9"
+   },
+   "solution": "ABORIGINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One born down under",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 21,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepts",
+         "at": 34,
+         "note": "to accept is to take in, so one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dull sort",
+         "at": 23,
+         "gives": "BORE",
+         "note": "a bore is a tedious person"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 42,
+           "gives": "I",
+           "note": "a means one, and I is the Roman numeral for one"
+          },
+          {
+           "words": "drink",
+           "at": 44,
+           "gives": "GIN",
+           "note": "gin is a spirit"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tedious Australian says yes to a beer.",
+     "walkthrough": "'accepts' has BORE take in I and GIN.",
+     "definitionFit": "An older word for an indigenous native of Australia, 'down under' to the British."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
    }
   },
   {
@@ -286,6 +1113,72 @@
    "clue": {
     "text": "Gun crime reportedly besets Saint Louis",
     "enumeration": "9"
+   },
+   "solution": "ARMSTRONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Louis",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "besets",
+       "at": 21,
+       "note": "to beset is to surround on all sides"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Gun",
+         "at": 0,
+         "gives": "ARM",
+         "note": "an arm is a weapon, as in firearm"
+        },
+        {
+         "op": "homophone",
+         "spelt": "RONG",
+         "indicators": [
+          {
+           "text": "reportedly",
+           "at": 10,
+           "note": "what is reported is spoken, so a word is taken as it sounds"
+          }
+         ],
+         "parts": [
+          {
+           "words": "crime",
+           "at": 4,
+           "gives": "WRONG",
+           "note": "a crime is a wrong"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Saint",
+       "at": 28,
+       "gives": "ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American city is said to be plagued by shootings.",
+     "walkthrough": "'Saint Louis' must be split. 'reportedly' turns WRONG into RONG, and 'besets' puts ARM and RONG around ST.",
+     "definitionFit": "The American jazz trumpeter and singer had this first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Louis"
+    }
    }
   },
   {
@@ -299,6 +1192,69 @@
    "clue": {
     "text": "A bit of a shock involving Chelsea's top player",
     "enumeration": "7"
+   },
+   "solution": "ACTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "player",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 17,
+       "note": "to involve is to include, so something goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "gives": "A"
+        },
+        {
+         "words": "bit of a shock",
+         "at": 2,
+         "gives": "TRESS",
+         "note": "a shock is a thick mass of hair, and a tress is one lock of it"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top",
+         "at": 37,
+         "note": "in a down clue the top of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Chelsea's",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Surprising news breaks about the London football club's star.",
+     "walkthrough": "'top player' must be split: 'top' takes C from Chelsea, and 'involving' puts it inside A TRESS.",
+     "definitionFit": "She is a player in the theatrical sense, a woman performing on stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shock"
+    }
    }
   },
   {
@@ -312,6 +1268,49 @@
    "clue": {
     "text": "Awake memories of fine evening outside",
     "enumeration": "5"
+   },
+   "solution": "EVOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Awake memories of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 31,
+       "note": "one piece stands on the outer sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "evening",
+       "at": 23,
+       "gives": "EVE",
+       "note": "eve is a poetic short form of evening"
+      },
+      {
+       "words": "fine",
+       "at": 18,
+       "gives": "OK",
+       "note": "OK means fine or all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody recalls a lovely night in the open air.",
+     "walkthrough": "'outside' sets EVE around OK.",
+     "definitionFit": "The verb means to call up the past in the mind, as a smell can do for childhood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Awake"
+    }
    }
   },
   {
@@ -325,6 +1324,74 @@
    "clue": {
     "text": "Before close of hunt hound decapitated young bird",
     "enumeration": "6"
+   },
+   "solution": "EAGLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "young bird",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Before",
+       "at": 0,
+       "note": "says that one piece comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "decapitated",
+         "at": 27,
+         "note": "to decapitate is to behead, so a first letter is cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hound",
+         "at": 21,
+         "gives": "BEAGLE",
+         "note": "a beagle is a small hunting dog"
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "close of",
+         "at": 7,
+         "note": "the close of a word is its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hunt",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Late in the chase a dog bites off a chick's head.",
+     "walkthrough": "'decapitated' acts on the dog: BEAGLE loses B, and stands 'Before' T, the 'close of' hunt.",
+     "definitionFit": "It is the chick of a large bird of prey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "decapitated"
+    }
    }
   },
   {
@@ -338,6 +1405,55 @@
    "clue": {
     "text": "Being an artist, little time's needed to begin making part of mosaic",
     "enumeration": "7"
+   },
+   "solution": "TESSERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of mosaic",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needed to begin",
+       "at": 31,
+       "note": "what is needed to begin goes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little time's",
+       "at": 17,
+       "gives": "T",
+       "note": "T is the short form of time"
+      },
+      {
+       "words": "Being",
+       "at": 0,
+       "gives": "ESSE",
+       "note": "esse is Latin for 'to be', used in English for existence"
+      },
+      {
+       "words": "an artist",
+       "at": 6,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of Britain's art academy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creative person quickly gets started on a piece of tiled decoration.",
+     "walkthrough": "'needed to begin' puts T first.",
+     "definitionFit": "It is one of the small square tiles from which a Roman floor was laid."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Being"
+    }
    }
   },
   {
@@ -351,6 +1467,41 @@
    "clue": {
     "text": "Yes, my French is the simple nursery rhyme sort",
     "enumeration": "5"
+   },
+   "solution": "SIMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the simple nursery rhyme sort",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Yes",
+       "at": 0,
+       "gives": "SI",
+       "note": "si is yes in French when contradicting, and in Spanish and Italian"
+      },
+      {
+       "words": "my French",
+       "at": 5,
+       "gives": "MON",
+       "note": "mon is French for my"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody admits that their French is of childish standard.",
+     "definitionFit": "In the English nursery rhyme, 'Simple' is the epithet of the lad who met a pieman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -370,6 +1521,44 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ADLIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "give impromptu speech",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "democratic",
+       "at": 2,
+       "gives": "D"
+      },
+      {
+       "words": "politician",
+       "at": 13,
+       "gives": "LIB",
+       "note": "Lib is short for a Liberal, a member of that British party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elected representative is about to talk off the cuff.",
+     "definitionFit": "The verb means to improvise one's words without a script."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -383,6 +1572,31 @@
    "clue": {
     "text": "Checking for indication of grandfather's operation?",
     "enumeration": "7"
+   },
+   "solution": "TICKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Checking",
+      "at": 0,
+      "meaning": "marking items as correct or done"
+     },
+     {
+      "text": "indication of grandfather's operation?",
+      "at": 13,
+      "meaning": "grandfather is a tall clock, and its steady sound shows that it works"
+     }
+    ],
+    "explanation": {
+     "surface": "A doctor looks for signs of an old man's surgery.",
+     "definitionFit": "Marking off a list in British usage, and also the noise that tells you a grandfather clock is going."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grandfather's"
+    }
    }
   },
   {
@@ -396,6 +1610,65 @@
    "clue": {
     "text": "Ford Escort's interior gets renovated second",
     "enumeration": "5"
+   },
+   "solution": "CROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ford",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "renovated",
+         "at": 28,
+         "note": "to renovate is to make over, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "op": "middle",
+         "indicators": [
+          {
+           "text": "interior",
+           "at": 14,
+           "note": "the inside of a word is what remains without its first and last letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Escort's",
+           "at": 5,
+           "gives": "ESCORT",
+           "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "second",
+       "at": 38,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old car has its inside done up next.",
+     "walkthrough": "'Ford Escort' was a popular British car, but must be split. 'interior' gives SCOR, which 'renovated' makes CROS.",
+     "definitionFit": "As a verb, to ford a river is to get over to the far bank by wading."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ford"
+    }
    }
   },
   {
@@ -409,6 +1682,35 @@
    "clue": {
     "text": "A dead ringer for her admirer",
     "enumeration": "9"
+   },
+   "solution": "ESMERALDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dead ringer for her admirer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A dead ringer for her admirer",
+       "at": 0,
+       "note": "not a lookalike but a bell-ringer: Victor Hugo's hunchback of Notre-Dame, who loved her and died beside her body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman looks exactly like the person who adores her.",
+     "definitionFit": "Quasimodo, the bell-ringer in Hugo's novel, adores this dancer and dies at her side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ringer"
+    }
    }
   },
   {
@@ -422,6 +1724,35 @@
    "clue": {
     "text": "This fruit is all dead",
     "enumeration": "5"
+   },
+   "solution": "OLIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O LIVE",
+     "parts": [
+      {
+       "words": "all dead",
+       "at": 14,
+       "note": "if everyone has died, nobody survives: zero, written as a round letter, are living"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bowl of fruit has gone completely rotten.",
+     "definitionFit": "It is the small oily fruit of a Mediterranean tree, though served as a savoury."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -441,6 +1772,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SINGLEBREASTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of jacket",
+      "at": 0,
+      "meaning": "a tailoring style in which one row of buttons does up the front"
+     },
+     {
+      "text": "suitable for female warrior?",
+      "at": 15,
+      "meaning": "legend says the Amazons cut off part of the chest to draw a bow more easily"
+     }
+    ],
+    "explanation": {
+     "surface": "A tailor suggests a garment for a fighting woman.",
+     "definitionFit": "A coat with one row of buttons, and a description of a legendary Amazon who removed half her bosom to shoot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   }
  ]
