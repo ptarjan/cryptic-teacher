@@ -87,6 +87,7 @@ import apply_annotations
 import await_preamble
 import blog_post
 import discard_alert
+import downloads
 import fetch_puzzle
 import clue_types
 import definitions
@@ -372,7 +373,6 @@ def scan_path(puzzle):
     out = TOOLS / f"_scan_{puzzle['id']}.png"
     if out.exists():
         return out
-    import downloads
     import scan_crop
     if downloads.share_unreachable():
         return None  # the ledgers and pages are on the share: no crop this run, nothing concluded
@@ -936,9 +936,14 @@ def file_rows(path, pending, data=DATA):
             # The corpus check's rule, held at filing: an OCR'd clue's row
             # mends a misread, never rewords the clue, unless read off the scan.
             V = validate_annotations
-            if ((puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
-                    and not v[1].startswith(V.SCAN_READ)
-                    and V.ocr_misread_edits(shown, v[0]) > V.OCR_MISREAD_EDITS):
+            reworded = ((puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
+                        and V.ocr_misread_edits(shown, v[0]) > V.OCR_MISREAD_EDITS)
+            # The validator must open the scan to accept such a row, and ends the whole run without a
+            # verdict while the media disk is away (times-20658, 12-05: 29 checked clues put back).
+            if reworded and v[1].startswith(V.SCAN_READ) and downloads.disk_missing():
+                problems.append("cites the scan, which cannot be opened now (the media disk is away): drop the row, "
+                                "put the clue's text back as it was and leave the entry null")
+            elif reworded and not v[1].startswith(V.SCAN_READ):
                 problems.append(
                     f"changes more than {V.OCR_MISREAD_EDITS} letters of the OCR's {shown!r}: "
                     f"a misread is a letter or two (judge for fudge), not a reword; leave "

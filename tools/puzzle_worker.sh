@@ -1165,7 +1165,9 @@ _worker_finish() {
     # the file goes back as committed and the puzzle stays due, said out loud.
     if ! grep -qE '^  ERROR' "$vlog"; then
       echo "  [$id] the validator failed without naming a clue — file put back, it stays due"
-      alert "$what $id: validate_annotations.py failed before checking it, so its file was put back and it stays due:"$'\n'"\`\`\`"$'\n'"$(worker_validate_errors "$vlog" | head -5)"$'\n'"\`\`\`"
+      # The media disk being away (downloads.py's "deferred:" line) is said by its own alarm, once.
+      grep -q '^deferred: media disk not mounted' "$vlog" ||
+        alert "$what $id: validate_annotations.py failed before checking it, so its file was put back and it stays due:"$'\n'"\`\`\`"$'\n'"$(worker_validate_errors "$vlog" | head -5)"$'\n'"\`\`\`"
       discard_puzzle "$id"
       rm -f "$vlog"
       WORKER_RETURNED=1
