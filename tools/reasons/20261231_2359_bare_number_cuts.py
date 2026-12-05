@@ -9,11 +9,12 @@ Rule (general, measured, no year or paper gate): when no such opening aligns, th
 (column_start(bare=True), the Independent's OPEN_NUMBERS), and moves one pixel left of the leftmost of them. On the cached words of
 1932-10-24 the cut moves 2254 -> 2222 and 22-37 across land in their own column with their numbers.
 Not fixed by this: a recogniser box that joins two sub-columns' rows ("1This creature must2l Musical") and glued numbers ("ofli9").
-Due: a Gale Telegraph row read before the fix that wrote a puzzle unfiled with a light blank."""
+Due: a Gale Telegraph row read before the fix that wrote a puzzle unfiled with a column's worth of one direction's lights unlaid."""
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page whose right-hand clue sub-columns have numbers boxed alone, the four columns cut left of those numbers since"
 REREAD = "2026-12-31T23:59:00+00:00"
+COLUMN = 5  # lights: the fewest clues a sub-column of these lists prints
 
 
 def due(row):
@@ -22,8 +23,14 @@ def due(row):
     if not rel.startswith("GaleTelegraph") or fa.specific_fix_reason(row) \
             or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)):
         return False
-    return any(isinstance(v.get("blank"), dict) and v["blank"] and v.get("unfiled") and not v.get("refused") and not v.get("skip")
-               for v in row.get("verdicts", ()))
+    # A column lost whole leaves a run of one direction's lights with no clue laid; a stray blank or two is another cause's.
+    for v in row.get("verdicts", ()):
+        if not isinstance(v.get("blank"), dict) or not v.get("unfiled") or v.get("refused") or v.get("skip"):
+            continue
+        lost = [str(k).rsplit("-", 1)[-1] for k, why in v["blank"].items() if "no reading laid a clue" in str(why)]
+        if any(lost.count(way) >= COLUMN for way in set(lost)):
+            return True
+    return False
 
 
 REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, blanket=True, kept=True, due=due)

@@ -583,7 +583,6 @@ def load_unit(paper):
     uses: the unit's start, under the code lock. Not the queue's own
     modules (the other papers' filers, the fetchers)."""
     import code_reach
-import cryptic_epoch
     reach = code_reach.modules(UNIT_MODULES.get(paper, UNIT_MODULES[None]))
     load_reach(reach | {"downloads", "edition_commit", "ocr_remote", "scan_queue"}, reach)
 
@@ -642,6 +641,7 @@ if _spec.get("unit", {}).get("kind") in ("scan", "read"):
 # unit's process never loads them.
 import ask_log_fold
 import code_reach
+import cryptic_epoch
 import dir_cache
 import edition_commit
 import fetch_archive_org_editions as fetch_ao
