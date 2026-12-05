@@ -16073,6 +16073,9 @@ def uncrossed(answers, grid, enums=None, probs=None, rivals=None, seen=None):
     # none, the crop's ~5 s classifier read is spared and every answer stands.
     lone = {k: lone_cells(k, lts, on, answers) for k in out}
     near = {k for k in out if any(i in {j for j, _, _ in lone[k]} for i, _ in trove_solution_ocr.one_change(answers[k].upper()))}
+    # An answer no corpus word with two or more lone letters may be read as another word by them together (joint_rival).
+    corpus = trove_solution_ocr.corpus_words()
+    near |= {k for k in out if len(lone[k]) >= 2 and re.sub(r"[^A-Z]", "", answers[k].upper()) not in corpus}
     if not near:
         return set()
     got = probs()
@@ -16135,7 +16138,39 @@ def misread_rival(word, lone, probs):
             rival = w[:i] + t.AZ[j] + w[i + 1:]
             if t.AZ[j] != ch and t.listed(rival):
                 return rival
-    return None
+    return joint_rival(w, lone, probs)
+
+
+def joint_rival(word, lone, probs):
+    """The listed word `word` (capitals) turns into where the classifier reads two or more of its `lone` letters as
+    others at RIVAL_P and over their own, those letters all changed together, or None: no letter alone makes a word
+    (times-4050's SINHA, 23-down "Naturally this is lighting up time": its I, H and A uncrossed, read U, U, P at
+    1.0, .99 and 1.0 for SUNUP). Of the cells' letters over RIVAL_P the likeliest listed word, by the classifier's
+    log likelihood."""
+    t = trove_solution_ocr
+    options = []
+    for i, rc, ch in lone:
+        p = probs.get(rc)
+        if p is None or ch not in t.AZ:
+            continue
+        own = float(p[t.AZ.index(ch)])
+        options.append((i, [(t.AZ[j], float(p[j])) for j in range(26)
+                            if t.AZ[j] != ch and float(p[j]) >= RIVAL_P and float(p[j]) > own]))
+    options = [(i, o) for i, o in options if o]
+    if len(options) < 2:
+        return None
+    best, best_p = None, 0.0
+    for picks in itertools.product(*[[None, *o] for _, o in options]):
+        chosen = [(i, c) for (i, _), c in zip(options, picks) if c]
+        if len(chosen) < 2:
+            continue
+        rival = list(word)
+        for i, (letter, _) in chosen:
+            rival[i] = letter
+        rival, odds = "".join(rival), math.prod(q for _, (_, q) in chosen)
+        if odds > best_p and t.listed(rival):
+            best, best_p = rival, odds
+    return best
 
 
 def rival_stands(word, rival, enum=None):
