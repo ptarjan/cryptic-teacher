@@ -25275,10 +25275,37 @@ def agreed_tokens(text, keyed):
     return out
 
 
+#: COUNT_SPLICED: the early Times prints a clue's word count spelled in its own bracket ("(two words)"), then the
+#: letter count ("(6,5)"). A bracket that closes a clue's text holds only "(NUMBER words)". Another word inside it is a
+#: neighbouring column's line laid where the bracket should close ("A blooming fire-iron (two words hood)": "hood" ended
+#: clue 14, "discover a doctor of divinity in a false-hood", which the row beside it printed), or the bracket's "words" read
+#: as another word ("(two respect)"). The second shape stands only where the clue's count has as many parts as the number
+#: says, so a modern clue's "(two of them)" is none.
+SPELT_COUNT = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
+_SPELT = "(?:" + "|".join(SPELT_COUNT) + ")"
+COUNT_WORDS_OPEN = re.compile(r"\(\s*(" + _SPELT + r")\s+words?\s+(?=[^()\s,;:\-–—])[^()]*\)(?=[^A-Za-z]*$)", re.I)
+COUNT_WORD_MISREAD = re.compile(r"\(\s*(" + _SPELT + r")\s+(?!words?\b)[A-Za-z][^()]*\)(?=[^A-Za-z]*$)", re.I)
+
+
+def count_spliced(text, enum=None):
+    """The reason (str) when the clue `text` closes on a spelled word count with other words inside its bracket (COUNT_SPLICED),
+    else None. `enum` is the clue's count."""
+    text = text or ""
+    if COUNT_WORDS_OPEN.search(text):
+        return "words stand inside its spelled word count: a neighbouring column's line"
+    m = COUNT_WORD_MISREAD.search(text)
+    if m and enum and len(re.findall(r"\d+", str(enum))) == SPELT_COUNT[m.group(1).lower()]:
+        return "its spelled word count holds another word where 'words' is: a neighbouring column's line"
+    return None
+
+
 def unfit_held(text, enum, cells, printed=()):
     """ocr_clues.unfit(), except that a lone letter the clue's `printed` tokens hold (held_strays) is no stray:
-    the clue's other flags, its count and its bleeding still refuse it."""
+    the clue's other flags, its count and its bleeding still refuse it. A word count with a neighbour's words in it
+    (count_spliced) refuses it too."""
     why = ocr_clues.unfit(text, enum, cells, printed)
+    if not why and (spliced := count_spliced(text, enum)):
+        return spliced
     if not why or not printed or not why.endswith(": a stray letter"):
         return why
     if why := ocr_clues.fault(text, enum, cells, printed):
@@ -25488,7 +25515,8 @@ def faults(puzzle):
     for e in puzzle["entries"]:
         clue = e.get("clue") or {}
         cells = sum(length.get(i) or 0 for i in e.get("group") or [lid(e)])
-        why = ocr_clues.fault(clue.get("text"), clue.get("enumeration"), cells, clue.get("asPrinted") or ())
+        why = ocr_clues.fault(clue.get("text"), clue.get("enumeration"), cells, clue.get("asPrinted") or ()) \
+            or count_spliced(clue.get("text"), clue.get("enumeration"))
         if why:
             out[lid(e)] = why
     return out
