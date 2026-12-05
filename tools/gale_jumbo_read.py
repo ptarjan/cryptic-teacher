@@ -743,7 +743,8 @@ def plan_solutions(store=STORE, solutions=SOLUTIONS, docs=DOCS):
     for r in sorted(rows, key=lambda r: r["date"], reverse=True):
         cands = candidates(r, files)
         last = done.get(r["number"]) or {}
-        if cands and (last.get("version") != SOLVED_VERSION or set(cands) - set(last.get("tried") or ())):
+        if cands and (last.get("version") != SOLVED_VERSION or set(cands) - set(last.get("tried") or ())
+                      or (r["number"] in tie_numbers() and last.get("tieFix", 0) < TIE_FIX)):
             out.append({"rel": SOLUTION_PREFIX + str(r["number"]), "rank": fa.RANKS[fa.JUMBO_SOLUTION],
                         "reason": fa.JUMBO_SOLUTION, "needs": []})
     return out
@@ -777,7 +778,7 @@ def solution_box(path, grid, store=STORE, share=GRID_SHARE, scale=1):
         boxes = [[i, b] for i, (img, _) in enumerate(pages) for b in grid_candidates(img, share)]
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_text(json.dumps(boxes))
-    best = None
+    fitted = []
     for i, box in boxes:
         crop = pages[i][0].crop(tuple(box)).convert("L")
         gray = np.asarray(crop.resize((crop.width * scale, crop.height * scale), Image.LANCZOS) if scale > 1 else crop)
@@ -796,9 +797,69 @@ def solution_box(path, grid, store=STORE, share=GRID_SHARE, scale=1):
         fit = max(fits, default=None)
         if fit is None:
             continue
-        if best is None or fit > best[0]:
-            best = (fit, i, tuple(box))
-    return best
+        fitted.append((fit, i, tuple(box)))
+    if not fitted:
+        return None
+    top = max(fitted)
+    if top[0] < FIT:
+        return top
+    # SOLUTION_TIE: two grids with the puzzle's blocks fit alike (a page of Answers prints "Solution to Cryptic Jumbo 856" and
+    # "Solution to Times2 Jumbo 856", one grid set under each, both on the Jumbo's lattice): the one under the Times2's
+    # heading is not the cryptic's. Told apart by the headings over them, else refused, never taken by order.
+    tied = []
+    for f in sorted((f for f in fitted if f[0] >= top[0] - SOLUTION_TIE), reverse=True):
+        if not any(f[1] == g[1] and box_overlap(f[2], g[2]) > 0.5 for g in tied):
+            tied.append(f)
+    if len(tied) > 1:
+        tied = told_apart(tied, pages)
+    return tied[0] if len(tied) == 1 else None
+
+
+#: SOLUTION_TIE 1: grids whose block agreement is within this of the best are alike.
+SOLUTION_TIE = 0.02
+TIE_FIX = 1
+TIE_FILE = ROOT / "tools" / "data" / "jumbo_solution_ties.json"
+_TIE_NUMBERS = None
+CONCISE_HEAD = re.compile(r"\b(?:t2|times\s?2|concise|quick)\b", re.IGNORECASE)
+
+
+def tie_numbers():
+    """The Jumbo numbers TIE_FIX is due on (TIE_FILE: the filed puzzles whose solution page, in the store's boxes, holds
+    two grids of one size: read once before the tie was told apart)."""
+    global _TIE_NUMBERS
+    if _TIE_NUMBERS is None:
+        try:
+            _TIE_NUMBERS = frozenset(json.loads(TIE_FILE.read_text()))
+        except (OSError, ValueError):
+            _TIE_NUMBERS = frozenset()
+    return _TIE_NUMBERS
+
+
+def box_overlap(a, b):
+    """The share of the smaller box `a` or `b` that the other covers."""
+    w = min(a[2], b[2]) - max(a[0], b[0])
+    h = min(a[3], b[3]) - max(a[1], b[1])
+    return max(0, w) * max(0, h) / max(1, min(area(a), area(b)))
+
+
+def told_apart(tied, pages):
+    """[the one of the fits `tied` ((fit, page index, box)) set under no Times2 / T2 / Concise heading], else the one set
+    under a "Cryptic" heading, else []: the words of the lines just over each box (the title and the winner's line)."""
+    import gale_listener as gl
+    heads = []
+    for f in tied:
+        img = pages[f[1]][0]
+        words = gl.page_words(img, gl.image_key(img))
+        lh = gl.line_height(words)
+        box = f[2]
+        text = " ".join(w[4] for w in sorted(words, key=lambda w: (w[1], w[0]))
+                        if box[1] - 4 * lh <= w[3] <= box[1] + lh / 2 and box[0] - 2 * lh <= w[0] <= box[2])
+        heads.append((f, text))
+    plain = [f for f, t in heads if not CONCISE_HEAD.search(t)]
+    if len(plain) == 1:
+        return plain
+    cryptic = [f for f, t in heads if re.search(r"cryptic", t, re.IGNORECASE) and not CONCISE_HEAD.search(t)]
+    return cryptic if len(cryptic) == 1 else []
 
 
 def read_crop(path, index, box, crop, grid):
@@ -810,7 +871,7 @@ def read_crop(path, index, box, crop, grid):
     return {f"{n}-{d}": w for (n, d), w in answers.items()}
 
 
-def solve_puzzle(old, names, solutions=SOLUTIONS, store=STORE, finder=None, reader=None, tool=TOOL):
+def solve_puzzle(old, names, solutions=SOLUTIONS, store=STORE, finder=None, reader=None, tool=TOOL, retake=False):
     """(verdict, new puzzle or None): `old`, the held puzzle this tool filed, with the answers of the
     solution page among `names` whose grid has its blocks. Only a blank light takes an answer that
     fits (merge_answers keep: blog and hand answers stand); refused when the reading does not fit the
@@ -842,6 +903,14 @@ def solve_puzzle(old, names, solutions=SOLUTIONS, store=STORE, finder=None, read
     for e in reading["entries"]:
         e["solution"] = answers.get(fa.entry_id(e))
     new = copy.deepcopy(old)
+    held = {fa.entry_id(e): e["solution"] for e in old["entries"] if e.get("solution")}
+    if retake and 2 * sum(1 for k, a in answers.items() if held.get(k) and held[k] != a) > len(held):
+        # TIE_FIX: most held answers disagree with the grid now chosen, so they are another puzzle's (the Times2's grid taken
+        # for the cryptic's): they are cleared and the chosen grid's answers fill the lights. A held file that mostly agrees is
+        # merged as ever (keep: a blog's or a hand's answers stand).
+        verdict["retaken"] = True
+        for e in new["entries"]:
+            e["solution"] = None
     changed = fa.merge_answers(new, reading, tool=tool, keep=True)
     verdict["read"] = len(answers)
     verdict["filled"] = len(changed)
@@ -858,17 +927,18 @@ def solve_unit(rel, store=STORE, solutions=SOLUTIONS, docs=DOCS):
     row = next((r for r in filed_rows(store) if r["number"] == n), None)
     names = candidates(row, solution_files(solutions, docs, store)) if row else []
     last = load_solved(store).get(n) or {}
-    todo = [x for x in names if x not in (last.get("tried") or ())] if last.get("version") == SOLVED_VERSION else names
+    retake = n in tie_numbers() and last.get("tieFix", 0) < TIE_FIX
+    todo = [x for x in names if x not in (last.get("tried") or ())] if last.get("version") == SOLVED_VERSION and not retake else names
     if not todo:
         return "current"
-    verdict = {"number": n, "version": SOLVED_VERSION}
+    verdict = {"number": n, "version": SOLVED_VERSION, "tieFix": TIE_FIX}
     target = puzzle_path(SERIES, n)
     old = read_puzzle_file(target) if target.exists() else None
     if old is None or (old.get("source") or {}).get("acquiredBy") != TOOL:
         verdict.update(tried=names, refused="the puzzle is not held as this tool filed it")
     else:
         try:
-            found, new = solve_puzzle(old, todo, solutions, store)
+            found, new = solve_puzzle(old, todo, solutions, store, retake=retake)
         except Exception as e:  # any raise: a bad page is a verdict
             found, new = {"tried": todo, "refused": f"crashed: {type(e).__name__}: {e}"}, None
             print(found["refused"], file=sys.stderr)
@@ -887,6 +957,13 @@ def solve_unit(rel, store=STORE, solutions=SOLUTIONS, docs=DOCS):
                     verdict["refused"] = f"provenance: {faults[0]}"
                 else:
                     try:
+                        if found.get("retaken"):
+                            # check_rewrite refuses a write that replaces most of the held answers: the cleared file goes first
+                            # (a light with no answer is no held answer), the chosen grid's answers over it
+                            cleared = copy.deepcopy(old)
+                            for e in cleared["entries"]:
+                                e["solution"] = None
+                            write_puzzle_file(target, cleared, generator=TOOL)
                         write_puzzle_file(target, new, generator=TOOL)
                         verdict["wrote"] = True
                     except Exception as e:  # the write gate's refusal: the file stands as held
@@ -1193,6 +1270,8 @@ CONCISE_RUN, CONCISE_RUN_WORDS = 10, 4.0
 CONCISE_TITLE = re.compile(r"^\W*(?:[tl1]2|times\s?2|concise|quick)\W*$", re.IGNORECASE)
 #: A list is told apart by this many clue numbers at least.
 MASK_LINES = 10
+#: A column whose clues average under this share of the page's median column is the Concise's too (the 1997 Concise, 4.7 words, beside cryptic columns of 7.8 and up).
+CONCISE_RATIO = 0.65
 
 
 def concise_run(puzzle):
@@ -1212,6 +1291,17 @@ def concise_run(puzzle):
     return sorted(out)
 
 
+#: A clue's count is the light's own and is taken off the text; one left on the end of it ("Chairman who works padding upsetting
+#: auntie (6)" on the 11-letter 1-across of 675) is the count of a neighbour's line read into it, the sign of columns merged.
+COUNT_LEFT = re.compile(r"\(\s*\d+(?:\s*[,\-]\s*\d+)*\s*\)\W*$")
+CLASH_LIGHTS = 5
+
+
+def count_left(puzzle):
+    """How many clues of `puzzle` end in a count the filing should have taken off (COUNT_LEFT)."""
+    return sum(1 for e in puzzle.get("entries", ()) if COUNT_LEFT.search(((e.get("clue") or {}).get("text") or "").strip()))
+
+
 def concise_titles(words):
     """The boxes of each "T2 clues" / "times2 clues" / "Concise clues" line on a page's words (cryptic_titles' shape)."""
     out = []
@@ -1227,6 +1317,8 @@ def concise_titles(words):
     return out
 
 
+#: A list restarts where its clue numbers fall to RESTART_TO or under from RESTART_FALL above (down's 1 under across's last).
+RESTART_TO, RESTART_FALL = 3, 8
 #: A run of clue-number lines has no gap over this many line heights between two of them.
 BAND_GAP = 8
 
@@ -1272,7 +1364,16 @@ def text_columns(words, grid, box, gl):
         return []
     top, bottom, _ = clue_band(starts, lh)
     gs = gl.gutters(inside, top, bottom, gl.TIMES_GUTTER * lh)
-    return [(int(a[1]), box[1], int(b[0]), box[3]) for a, b in zip(gs, gs[1:]) if b[0] - a[1] > 4 * lh]
+    out = []
+    for a, b in zip(gs, gs[1:]):
+        if b[0] - a[1] <= 4 * lh:
+            continue
+        mine = [t for t in starts if a[1] - lh <= t[3] <= b[0] + lh]
+        # a column holding two lists one under the other (a list's numbers fall back to 1-3 from well above): cut where they restart
+        cuts = [mine[i][0] for i in range(1, len(mine)) if mine[i][2] <= RESTART_TO and mine[i - 1][2] >= mine[i][2] + RESTART_FALL]
+        ys = [box[1], *[int(c - lh) for c in cuts], box[3]] if cuts else [box[1], box[3]]
+        out += [(int(a[1]), ys[i], int(b[0]), ys[i + 1]) for i in range(len(ys) - 1)]
+    return out
 
 
 def under_title(title, words, grid, gl, bottom):
@@ -1312,7 +1413,8 @@ def concise_masks(words, grid, gl, bottom):
             for c in text_columns(words, grid, box, gl)]
     known = [d[0] for _, d in dens if d]
     if len(known) >= 2 and max(known) >= CONCISE_WORDS:
-        masks += [(int(c[0]), int(d[1] - 3 * lh), int(c[2]), int(c[3])) for c, d in dens if d and d[0] < CONCISE_WORDS]
+        med = sorted(known)[len(known) // 2]
+        masks += [(int(c[0]), int(d[1] - 3 * lh), int(c[2]), int(c[3])) for c, d in dens if d and (d[0] < CONCISE_WORDS or d[0] < CONCISE_RATIO * med)]
     # a mask never covers the grid: one that reaches into it from the right (or left) is cut back to its edge
     out = []
     for m in masks:
@@ -1843,6 +1945,13 @@ def read_page(path, store=STORE, asker=None, supplied=False, masked=False):
     url = f"https://link.gale.com/apps/doc/{doc.group(0)}/TTDA?sid=bookmark-TTDA" if doc else None
     puzzle = fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"Times jumbo cryptic crossword No {n:,}",
                       url=url, printed={**(read.get("asPrinted") or {}), **kept_words} or None)
+    left = count_left(puzzle)
+    if left >= CLASH_LIGHTS and not masked and concise_masks(words, box, gl, img.height):
+        # clues ending in a count that is not theirs: two sets of lists laid together (675's across and down merged); the
+        # page is read again with the Concise's blanked, that reading kept where it leaves fewer such clues
+        again, got = read_page(path, store, asker, supplied, masked=True)
+        if got is not None and not again.get("refused") and again.get("whole") and count_left(got) < left:
+            return again, got
     if concise_set(puzzle) or concise_run(puzzle):
         if not masked and concise_masks(words, box, gl, img.height):
             # MASK_FIX: a column of the Concise's clues was laid on the Jumbo's lights: read again with its lists blanked
@@ -1891,7 +2000,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
         target = puzzle_path(SERIES, verdict["number"])
         if target.exists():
             old = json.loads(Path(target).read_text())
-            fixed = held_mended(old, puzzle) or held_replaced(old, puzzle)
+            fixed = held_replaced(old, puzzle) or held_mended(old, puzzle)
             if fixed and scan_queue.file_puzzle(write_puzzle_file, TOOL, target, old, verdict):
                 verdict["corrected"] = fixed
             else:
@@ -1954,12 +2063,13 @@ def held_mended(old, puzzle, cut=None):
 
 def held_replaced(old, puzzle):
     """{light: new clue text} after setting, in place, every clue of the held puzzle `old` to the reread `puzzle`'s,
-    where the held file has a run of the Concise's clues (concise_run) and the reread, laid on the same lights (the
-    same numbers, directions and lengths), has none: MASK_FIX's reading is the cryptic's, the held clues a column
+    where the held file has a run of the Concise's clues (concise_run) or clues ending in a count left on them
+    (count_left) and the reread, laid on the same lights (the same numbers, directions and lengths), has none: MASK_FIX's reading is the cryptic's, the held clues a column
     of the other puzzle's. A replaced clue loses its annotation, written against the other text."""
     def shape(p):
         return {(e.get("number"), e.get("direction")): e.get("length") for e in p.get("entries") or ()}
-    if not concise_run(old) or concise_run(puzzle) or not shape(old) or shape(old) != shape(puzzle):
+    faulty = (concise_run(old) and not concise_run(puzzle)) or (count_left(old) >= CLASH_LIGHTS and not count_left(puzzle))
+    if not faulty or not shape(old) or shape(old) != shape(puzzle):
         return {}
     now = {(e.get("number"), e.get("direction")): e.get("clue") or {} for e in puzzle["entries"]}
     out = {}

@@ -40,4 +40,13 @@ assert gj.held_replaced(puzzle([LONG] * 12, [LONG] * 15), mixed) == {}
 assert gj.mask_due({"file": "x.pdf", "lights": 60, "clues": 86, "version": gj.VERSION})
 assert not gj.mask_due({"file": "x.pdf", "lights": 60, "clues": 61, "version": gj.VERSION})
 assert not gj.mask_due({"file": "x.pdf", "lights": 60, "clues": 86, "maskFix": gj.MASK_FIX, "version": gj.VERSION})
+# a count left on the end of a clue is a merge's residue; a clean reading replaces the held clues
+left = puzzle([LONG + " (6)"] * 12, [LONG] * 12)
+assert gj.count_left(left) == 12 and gj.count_left(good) == 0
+assert len(gj.held_replaced(left, puzzle([LONG + " b"] * 12, [LONG + " b"] * 12))) == 12
+
+# two grids alike on one solution page: the box overlap is the same grid found twice
+assert gj.box_overlap((0, 0, 100, 100), (10, 10, 100, 100)) > 0.5
+assert gj.box_overlap((0, 0, 100, 100), (0, 200, 100, 300)) == 0
+assert gj.CONCISE_HEAD.search("Solution to Times2 Jumbo 856") and not gj.CONCISE_HEAD.search("Solution to Cryptic Jumbo 856")
 print("ok")
