@@ -24758,6 +24758,31 @@ for _paper, _pins in _FT_WINNERS_FIX.items():
             _keys[_paper] = _pins[2]
     CORPUS_KEYS.update({old: {_paper: _pins[2]} for old in _pins[:2]})
 
+#: {paper key: (scan_key, sized_scan_key, scan_key after)} before read_words read a Tesseract strip whose upscaled side
+#: passed Tesseract's 32,767 px at a smaller factor (ocr_clues.read_scale): an edit to code every paper's scan reaches that moves
+#: no reading that did not crash, so the scans under the old keys stand. The pages whose read crashed "Image too large" are read again
+#: (tools/reasons/*_tess_wide.py).
+_TESS_WIDE_FIX = {
+    "ft": ("75dc49a7b79e8fdc", "dbbdad3f0386fedb", "ee9528d991c0be23"),
+    "gale": ("92504a6a29cb4b22", "30ba19a19bdd144a", "c75e9cfb42bcbf2c"),
+    "galeft": ("acad6ea3ea9cd84c", "d6e1821193962585", "1e81b088909876e5"),
+    "galeindependent": ("d5c9f97161b1a2af", "a7db30b007f17f0e", "e8d5d852b679b1d3"),
+    "galeindysunday": ("a4136c7ca07d9760", "4a6784e6f313721a", "83f8c098b4caf2ed"),
+    "galesundaytelegraph": ("4abcae112f175a91", "a020397495135a42", "58c316d81eef5198"),
+    "galesundaytimes": ("812de5680af0a96b", "06f5781e19cf89f3", "b36d48c9ed2bb1df"),
+    "galetelegraph": ("4842345cd0fd62fd", "d2055169a2dfa1dc", "f71cfbec92ae240b"),
+    "galetls": ("bb167460aac3d22e", "9e0f669937c768df", "b6095489051a3306"),
+    "guardian": ("0de51baf6f52c63a", "8a5f8714013d3e79", "c00a0c7ce97883d4"),
+    "telegraph": ("1058c758013b5a0b", "e41f9f7a6f24b7b0", "43809c42e33f2eb2"),
+    "times": ("95ac24e2f39bcb76", "66dba6c471c1bb65", "376c12c925b08025"),
+    "times1930": ("37ab4f2fa24eee2f", "1b8ef82a9f2ea1c5", "594b48dd7eb72556"),
+}
+for _paper, _pins in _TESS_WIDE_FIX.items():
+    for _keys in CORPUS_KEYS.values():
+        if _keys.get(_paper) == _pins[0]:
+            _keys[_paper] = _pins[2]
+    CORPUS_KEYS.update({old: {_paper: _pins[2]} for old in _pins[:2]})
+
 
 def current_keys(paper):
     """The scanKeys a scan of one of `paper`'s editions stands under."""
