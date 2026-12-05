@@ -106,9 +106,9 @@ assert kept["box"] == [0, 0, 310, 440] and [w[4] for w in kept["words"]] == [l[4
 fa.cited_paper = lambda p: True
 fa.paper_of = lambda d: object()
 fa.page_citation = lambda d: (10383, True)
-fa.cited_settled = lambda d, day, paper: (10383, "vouched")
+fa.cited_settled_lazily = lambda d, day, paper: (10383, "vouched")
 assert fa.cited_printed_number(Path("GaleTelegraph1959UKEnglish/1959-04-09")) == 10383
-fa.cited_settled = lambda d, day, paper: (10388, "pinned")
+fa.cited_settled_lazily = lambda d, day, paper: (10388, "pinned")
 assert fa.cited_printed_number(Path("GaleTelegraph1959UKEnglish/1959-04-09")) is None
 fa.page_citation = lambda d: (None, True)
 assert fa.cited_printed_number(Path("GaleTelegraph1959UKEnglish/1959-04-09")) is None
