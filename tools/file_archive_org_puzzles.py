@@ -19353,7 +19353,107 @@ def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=
                 and len(v.get("blank") or {}) < len(verdict.get("blank") or {}):
             v["gappedAlign"] = True
             verdict, puzzle = v, p
+    puzzle, longer = edge_extended(d, hit, puzzle)
+    if longer:
+        verdict = {**verdict, "edgeExtended": longer}
     return verdict, puzzle
+
+
+#: EDGE_EXTENDED (every paper, read-time, after the window is chosen): a clue line a window cut at its right edge ("1 Obvious fool,
+#: he's a sort" for "... a sort of detective", times-22989: the clues-above window ended OVERHANG past the grid, its DOWN column
+#: runs 130 px further, and 13 clues lost their ends while every light still counted) is not the print. The same page's cached
+#: readings (rapid/{edition}_{number}.{reader}.json, every window each kept) hold the line whole in a wider window: a line of a
+#: window that ends at its right edge (crop_window.EDGE, as window_cut) and the line of a wider window at the same place (left
+#: edge within 6 px, top within 8) that goes on from the same words (all of the cut line's words alike but its last, which the
+#: longer one's starts with) are one line cut and whole. A clue holding the cut line's last words (its last word and the two
+#: before it, once) is laid with the longer line's words from there: only where they are letters (no digit, a count or a stray
+#: mark is no word), at most EDGE_EXTRA of them. The longer, print-agreeing reading wins; every other clue stays as it was; no
+#: grid, scan or solution key reads this.
+EDGE_EXTRA = 4
+_EDGE_HEAD = re.compile(r"^\W{0,2}(\d{1,2})\W{0,2}\s*(?=[A-Z\"'\u2018\u201c(])")
+
+
+def _edge_words(text):
+    """[(word, letters and digits of it, lower case)] of `text`, the clue's number off its front; a dash or stop is no word."""
+    text = text.strip()
+    m = _EDGE_HEAD.match(text)
+    text = text[m.end():] if m else text
+    return [(w, n) for w, n in ((w, re.sub(r"[\W_]+", "", w).lower()) for w in text.split()) if n]
+
+
+def edge_pairs(windows):
+    """[(the last words, normalised, of a line a window cut, the words that line goes on with)] for each pair of lines of
+    `windows` ([(right edge, [(x0, y0, x1, y1, text)])], each a window's reading) that EDGE_EXTENDED says are one line cut and
+    whole."""
+    out = []
+    for right, lines in windows:
+        for wide, others in windows:
+            if wide <= right + 8:
+                continue
+            for a in lines:
+                if a[2] < right - crop_window.EDGE or a[0] >= right - crop_window.EDGE:
+                    continue
+                aw = _edge_words(a[4])
+                n = len(aw)
+                if n < 2:
+                    continue
+                for b in others:
+                    if abs(b[0] - a[0]) > 6 or abs(b[1] - a[1]) > 8 or b[2] <= a[2] + 8 or b[2] >= wide - crop_window.EDGE:
+                        continue
+                    bw = _edge_words(b[4])
+                    if len(bw) < n or [t for _, t in bw[:n - 1]] != [t for _, t in aw[:n - 1]] \
+                            or not bw[n - 1][1].startswith(aw[-1][1]) or (len(bw) == n and bw[n - 1][1] == aw[-1][1]):
+                        continue
+                    tail = [w for w, _ in bw[n - 1:]]
+                    if len(tail) > EDGE_EXTRA or any(re.search(r"\d", t) for _, t in bw[n - 1:]) \
+                            or not any(len(t) >= 2 and t.isalpha() for _, t in bw[n - 1:]):
+                        continue
+                    out.append(([t for _, t in aw[-3:]], tail))
+    return out
+
+
+def edge_laid(text, pairs):
+    """`text` with the words a cut line's last words stand for (edge_pairs') replaced by the longer line's, or `text`: the
+    pair's last words must stand once in the text."""
+    words = text.split()
+    norm = [re.sub(r"[\W_]+", "", w).lower() for w in words]
+    for last, tail in pairs:
+        at = [i for i in range(len(words)) if norm[max(0, i - len(last) + 1):i + 1] == last and i >= len(last) - 1]
+        if len(at) == 1 and len(last) >= 2:
+            i = at[0]
+            if "".join(norm[i:]).startswith("".join(re.sub(r"[\W_]+", "", w).lower() for w in tail)):
+                continue  # the clue already goes on with the longer line's words (spaced as it may be): the line was whole, not cut
+            return " ".join(words[:i] + tail + words[i + 1:])
+    return text
+
+
+def edge_extended(d, hit, puzzle):
+    """(puzzle, n): `puzzle` with each clue a cut line of which a cached window reads whole (EDGE_EXTENDED) laid with the whole
+    line, n of them; the puzzle itself where none, or with no edition dir `d` (tests read with d None)."""
+    if d is None or not isinstance(puzzle, dict) or not hit or hit.get("number") is None:
+        return puzzle, 0
+    windows = []
+    for which in READERS:
+        try:
+            held = json.loads((CROPS / "rapid" / f"{d.name}_{hit['number']}.{reader_key(which)}.json").read_text())
+            for o in [held, *(held.get("more") or ())]:
+                ws = [(w[0], w[1], w[2], w[3], str(w[4])) for w in o.get("words") or () if len(w) >= 5]
+                if ws:
+                    windows.append((o["box"][2], ws))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+            continue
+    pairs = edge_pairs(windows) if len(windows) > 1 else []
+    if not pairs:
+        return puzzle, 0
+    entries, longer = [], 0
+    for e in puzzle.get("entries") or ():
+        text = str((e.get("clue") or {}).get("text") or "")
+        laid = edge_laid(text, pairs) if text.strip() else text
+        if laid != text:
+            e = {**e, "clue": {**e["clue"], "text": laid}}
+            longer += 1
+        entries.append(e)
+    return ({**puzzle, "entries": entries} if longer else puzzle), longer
 
 
 def verdict_refused_blank(verdict, puzzle):
