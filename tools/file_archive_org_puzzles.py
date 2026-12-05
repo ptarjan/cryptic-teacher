@@ -38764,6 +38764,21 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
         commit(None, raw, verdict)
     else:
         commit(None, puzzle, verdict)
+    if held_path.exists() and not verdict.get("answersOnly") and grid_mended(puzzle, held_path):
+        # GRID_MENDED: the held grid is this tool's picture read, a cell short of the half-turn symmetry every printed
+        # blocked grid has; this reading's picture is symmetric. It replaces the held file (answers of unchanged
+        # lights kept), where improves() sees "another grid" and the reading was skipped as already held.
+        held_old = json.loads(held_path.read_text())
+        was = {entry_id(e): e for e in held_old["entries"]}
+        for e in puzzle["entries"]:
+            h = was.get(entry_id(e))
+            if h and h.get("solution") and h["length"] == e["length"] and h["position"] == e["position"]:
+                e["solution"] = h["solution"]
+                if h.get("annotation"):
+                    e["annotation"] = h["annotation"]
+        verdict["gridMended"] = True
+        if commit(held_at, puzzle, verdict):
+            return
     mended = mend_held(puzzle, held_path) if held_path.exists() else None
     # A reading drops no held answer it gives none for, but by a named rule (held_drops): its misread and
     # uncrossed filters left out reads, not the held answers (10-22..25: 312 Times files lost 986 held
@@ -39064,6 +39079,29 @@ def quick_held(puzzle, old, tool=TOOL):
             out.setdefault(e.get("direction"), []).append({"text": (e.get("clue") or {}).get("text") or ""})
         return out
     return quick_set(clues(old)) and not quick_set(clues(puzzle))
+
+
+def half_turn(grid):
+    """Whether block pattern `grid` (rows of "#" and ".") is its own 180-degree rotation."""
+    return all(row == other[::-1] for row, other in zip(grid, grid[::-1]))
+
+
+def grid_mended(puzzle, path, tool=TOOL):
+    """Whether the file at `path` (`tool`'s, its grid the picture's: gridOrigin published, no hand-read light) holds a
+    grid off half-turn symmetry, same size, that `puzzle` (its reading's picture) has symmetric, the held grid's white
+    cells all white there too or the reverse (a light cut short by a speckled cell read as a block, times-252, 164-166,
+    183, 192, ftcryptic-4061, 5216), and no clue the file has goes blank by it. Nothing but the picture's pattern
+    differs; a reading on a grid the held one is not a misread of is left to improves()."""
+    old = json.loads(path.read_text())
+    src = old.get("source") or {}
+    if src.get("acquiredBy") != tool or src.get("gridOrigin") != "published" or provenance.hand_lights(old) \
+            or old.get("dimensions") != puzzle.get("dimensions") or "blog" in (old.get("solutions") or {}):
+        return False
+    held, new = trove_solution_ocr.puzzle_grid(old), trove_solution_ocr.puzzle_grid(puzzle)
+    if held == new or half_turn(held) or not half_turn(new):
+        return False
+    texts = {entry_id(e) for e in puzzle["entries"] if ((e.get("clue") or {}).get("text") or "").strip()}
+    return all(entry_id(e) in texts for e in old["entries"] if ((e.get("clue") or {}).get("text") or "").strip())
 
 
 def improves(puzzle, path, tool=TOOL):
