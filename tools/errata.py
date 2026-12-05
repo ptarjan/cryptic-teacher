@@ -67,6 +67,9 @@ ASTERISKED = re.compile(r"(?:The following )?clues? " + SHOULD + r" be asteriske
 
 ITALIC_WORD = r"(?:in italics|italicised|italicized)"
 ITALIC = re.compile(r"[^.]*\b" + ITALIC_WORD + r"\b[^.]*(?:\.|$)", re.I)
+#: A sentence whose number counts the italicised clues ("lacking from each of the first 12 italicised
+#: clues", Genius 219) is the setter's instruction, no correction to the clue that number names.
+ITALIC_COUNT = re.compile(r"\b\d+\s+(?:italicised|italicized)\s+clues\b|\b\d+\s+clues\s+in\s+italics\b", re.I)
 
 # A dated note in front: "Note added 7 November 2018:", "15/9/2021", "April 20 2023".
 DATE = (r"(?:\w+day )?(?:\d{1,2}\s*[A-Z][a-z]+(?: \d{4})?|[A-Z][a-z]+ \d{1,2}(?: \d{4})?"
@@ -431,7 +434,7 @@ def find(preamble):
     # An italics note names the clue it fixes (_italic acts on no other): a
     # special's "eight clues in italics must be encoded" is an instruction.
     found += [s for s in _sentences(text)
-              if ITALIC.search(s) and re.search(r"\d", s) or CORRECTED.search(s) and not CONDITIONAL.match(s)]
+              if ITALIC.search(s) and re.search(r"\d", s) and not ITALIC_COUNT.search(s) or CORRECTED.search(s) and not CONDITIONAL.match(s)]
     return found
 
 
@@ -456,7 +459,7 @@ def apply(puzzle):
     kept = []
     for sentence in _sentences(text):
         bare = sentence.strip()
-        if ITALIC.search(bare) and _italic(puzzle, bare, unresolved):
+        if ITALIC.search(bare) and not ITALIC_COUNT.search(bare) and _italic(puzzle, bare, unresolved):
             continue
         if CORRECTED.search(bare) and not CONDITIONAL.match(bare):
             before = {entry_id(e): e["clue"].get("text") for e in puzzle.get("entries", [])}

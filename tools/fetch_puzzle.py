@@ -1963,6 +1963,18 @@ def digits_waived(puzzle):
     return p.get("digits") is True and bool((p.get("preamble") or "").strip())
 
 
+#: A preamble that says squares hold figures ("the missing letters must be entered figuratively", Genius 204).
+DIGITS_STATED = re.compile(r"(?i)\b(?:digits?|numerals?|figures?|figuratively)\b")
+
+
+def digits_stated(puzzle):
+    """Whether the puzzle's printed preamble says squares hold digits (DIGITS_STATED) and the puzzle does not
+    yet file `digits: true`: a fill that holds digits may then set the flag (apply_solution), where without the
+    preamble's word a digit in a fill stays refused as a slip."""
+    p = puzzle or {}
+    return not digits_waived(p) and p.get("numeric") is not True and bool(DIGITS_STATED.search(p.get("preamble") or ""))
+
+
 def grid_alphabet(puzzle=None):
     """The characters a solution may hold in `puzzle`, as a regex of the
     forbidden ones: 0-9 only (numerical), A-Z and 0-9 (digits waived by a

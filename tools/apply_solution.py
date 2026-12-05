@@ -49,7 +49,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from fetch_puzzle import (WITHHELD, digits_waived, read_puzzle_file, reindex,
+from fetch_puzzle import (WITHHELD, digits_stated, digits_waived, read_puzzle_file, reindex,
                           resolve_puzzle, write_puzzle_file)
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
 from series import official_key, of as series_of
@@ -60,7 +60,7 @@ import answer_typo
 import sharded_table
 import definitions
 import preamble_grants
-from definitions import LOOKALIKES, misplaced_definitions
+from definitions import LOOKALIKES, definition_anywhere, misplaced_definitions
 import provenance
 import groups
 from groups import entry_id
@@ -260,7 +260,7 @@ def check_off_grid(puzzle, fill):
     is all there is to check."""
     problems = []
     for cid, _ in groups.off_grid(puzzle):
-        answer = normalise(fill.get(cid) or "")
+        answer = normalise(fill.get(cid) or "", digits=digits_waived(puzzle))
         want = groups.as_entry(puzzle, cid)["length"]
         if len(answer) != want:
             problems.append(f"{cid}: {fill.get(cid)!r} is {len(answer)} letters, its clue counts {want}")
@@ -377,7 +377,7 @@ def check_sources(puzzle, fill, sources=None):
     blog when corroborate settles the two, so a disagreement is refused here,
     before it is written, or it ships. A blog answer the fill's own crossings
     rule out (corroborate's grid rule) is the blog's misparse and is let go."""
-    filled = {**puzzle, "entries": [{**e, "solution": normalise(fill.get(entry_id(e), ""))}
+    filled = {**puzzle, "entries": [{**e, "solution": normalise(fill.get(entry_id(e), ""), digits=digits_waived(puzzle))}
                                     for e in puzzle["entries"]]}
     problems = []
     for d in corroborate.resolve(filled, sources):
@@ -449,6 +449,7 @@ def check_definitions(puzzle, definitions, middle=None):
     # A preamble that misplaces each clue (its definition of its own entry is one word
     # from anywhere in a clue that belongs to another) leaves no end to hold it to.
     misplaced = misplaced_definitions(puzzle)
+    anywhere = definition_anywhere(puzzle)
     # Nor does one that defines the answer itself leave a definition to state (nation-3331's colours).
     left_out, or_none = [], "; if the preamble defines this answer and the clue does not, give none"
     for entry in puzzle["entries"]:
@@ -475,6 +476,8 @@ def check_definitions(puzzle, definitions, middle=None):
                     f"{eid}: the preamble says each clue holds a ONE-word definition of its own "
                     f"entry, but {definitions[eid]!r} is more than one word: give that one word, "
                     "verbatim from the clue, wherever it sits in it")
+        elif anywhere:
+            pass    # the preamble puts the definition anywhere in the clue; it was found verbatim above
         elif not any(_only_links(text[:i]) or _only_links(text[i + len(d):])
                      or _spooner_after(text[:i], text[i + len(d):]) for i in spots):
             if middle is not None:
@@ -665,6 +668,10 @@ def main():
     typos, typo_problems = ({}, []) if waiting is not None else answer_typos(
         puzzle, fill, split_fill(fill)[0])
     fill, defs = split_fill(fill)
+    # A preamble that says squares hold figures lets the fill's digits stand: the puzzle files `digits: true`
+    # (the flag a run may not hand-edit), so the checks below read the grid with digits.
+    if digits_stated(puzzle) and any(re.search(r"[0-9]", str(v)) for v in fill.values()):
+        puzzle["digits"] = True
 
     cells, crossings, problems = check_fill(puzzle, fill)
     # The grid before the fill: a fill that agrees with an incoherent grid has
@@ -712,7 +719,7 @@ def main():
             continue
         if (entry.get(WITHHELD) or {}).get("why") == PARTIAL_WHY:
             entry.pop(WITHHELD)     # the retry filled the blank light: it is hinted like any other
-        new = normalise(fill[entry_id(entry)])
+        new = normalise(fill[entry_id(entry)], digits=digits_waived(puzzle))
         # A hint explains the answer it was written for (a reopened puzzle
         # keeps its other clues'), so one whose answer this fill changes goes,
         # and the annotation run writes it again.
@@ -724,13 +731,14 @@ def main():
             import genius_puzzles
             import puzzle_integrity
             builds = definitions.wordplay_builds_entry(puzzle, entry_id(entry))
-            steps = genius_puzzles.steps_for(frm, new, set(puzzle_integrity.ALTERATION_OPS), replace=builds)
+            steps = genius_puzzles.steps_for(frm, new, set(puzzle_integrity.ALTERATION_OPS), replace=builds,
+                                             whole=puzzle_integrity.replaces_word(puzzle))
             if not steps:
                 raise SystemExit(f"{entry_id(entry)}: no alteration turns {frm} into {new}")
             entry["alteration"] = {"from": frm, "steps": steps,
                                    **({"builds": "entered"} if builds else {})}
     for cid, item in groups.off_grid(puzzle):
-        item["solution"] = normalise(fill[cid])
+        item["solution"] = normalise(fill[cid], digits=digits_waived(puzzle))
     answer_rows = file_typos(puzzle, typos) if typos else None
     kept.update({eid: fixed for eid, (_, fixed, _) in typos.items()})
     # A "See N" light whose answer joins its leader's into a phrase the corpus holds is linked to it

@@ -2021,7 +2021,7 @@ def replacement_steps(before, after):
     return None
 
 
-def steps_for(before, after, allowed, replace=False):
+def steps_for(before, after, allowed, replace=False, whole=False):
     """The one alteration step of an op the preamble allows that turns
     `before` into `after`, or None. With `replace` (the preamble says the
     wordplay builds the entry, preamble_grants BUILDS_ENTRY) and deletion and
@@ -2032,7 +2032,13 @@ def steps_for(before, after, allowed, replace=False):
         if op in allowed and ops[op](before, after):
             return [{"op": op}]
     if replace and {"deletion", "insertion"} <= set(allowed):
-        return replacement_steps(before, after)
+        steps = replacement_steps(before, after)
+        if steps:
+            return steps
+    # `whole`: the preamble puts another whole word in the answer's place (puzzle_integrity.replaces_word),
+    # the last resort when no letters relate the two.
+    if whole and before != after and ops["replacement"](before, after):
+        return [{"op": "replacement"}]
     return None
 
 

@@ -755,10 +755,17 @@ def check_length(puzzle, checkable, flags):
                 or (len(group) > 1 and per_light and side == len(solution))
                 for part in enum.split(";")):
             continue
-        # An altered entry's count may be the clue's own word's, not the grid's.
-        if len(group) == 1 and e.get("alteration") and sum(counts) == len(
-                _alpha(e["alteration"].get("from"))):
-            continue
+        # An altered entry's count may be the clue's own word's, not the grid's. A linked answer
+        # is counted light by light: an altered light (alteration.from, the word the clue counts)
+        # by that word, an unaltered one by its cells (genius-80's (5,7) over RIAN, altered from
+        # BRIAN, then BLESSED). Only a group with an altered light is read so; any other is
+        # held to the cells as before.
+        if any(by_id.get(gid, {}).get("alteration") for gid in group):
+            counted = sum(len(_alpha(by_id[gid]["alteration"].get("from"))) if by_id[gid].get("alteration")
+                          else len(normalise(by_id[gid]["solution"], digits=digits_waived(puzzle)))
+                          for gid in group)
+            if sum(counts) == counted:
+                continue
         where = eid if len(group) == 1 else " + ".join(group)
         holds = f"{held}" if len(group) == 1 else f"{len(solution)} alone or {held} linked"
         finding = (f"{where}: clue says ({e['clue']['enumeration']}) = "
@@ -1156,7 +1163,20 @@ ALTERATION_OPS = {
     "deletion": lambda before, after: len(after) < len(before) and _subsequence(after, before),
     "insertion": lambda before, after: len(after) > len(before) and _subsequence(before, after),
     "substitution": lambda before, after: len(before) == len(after) and before != after,
+    # A whole word put in the clue's word's place (ELEPHANT entered as NELLIE): no letters relate them, so
+    # check_alterations accepts it only in a puzzle whose preamble says so (replaces_word).
+    "replacement": lambda before, after: bool(before) and bool(after) and before != after,
 }
+
+#: A preamble that has the entry be another word than the clue's: Genius 105 "the required grid entry, however,
+#: is the other partner in the pairing", Genius 212 "must be switched to another word connected to them all".
+REPLACED_WORD = re.compile(r"(?is)\bis\s+the\s+other\s+partner\b|\bswitched\s+to\s+another\s+word\b")
+
+
+def replaces_word(puzzle):
+    """Whether the puzzle's preamble says answers are replaced by another whole word before entry
+    (REPLACED_WORD): the one case a `replacement` alteration step stands."""
+    return bool(REPLACED_WORD.search((puzzle or {}).get("preamble") or ""))
 
 
 def check_alterations(puzzle, flags):
@@ -1189,6 +1209,10 @@ def check_alterations(puzzle, flags):
                 break
             after = _alpha(e["solution"] if last else step["gives"])
             op = ALTERATION_OPS.get(step.get("op"))
+            if step.get("op") == "replacement" and not replaces_word(puzzle):
+                flags.append(("ALTERED", pid, (f"{where}: step {n} is a `replacement`, but the preamble does "
+                              f"not say the answer is replaced by another word")))
+                break
             if op is None or not op(word, after):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} {step.get('op')!r} does "
                               f"not turn {word} into {after}")))

@@ -56,6 +56,20 @@ def misplaced_definitions(puzzle):
     return bool(MISPLACED_DEFINITION.search((puzzle or {}).get("preamble") or ""))
 
 
+#: A preamble whose clues are running text holding a definition and a jumble of the answer's letters, the two
+#: in no fixed order (Genius 99, "Each clue, presented in the form of a 10, contains a definition and a jumble
+#: of the letters of the solution"): the definition may stand anywhere in the clue, not at an end.
+DEFINITION_ANYWHERE = re.compile(
+    r"(?is)\bcontains?\s+a\s+definition\s+and\s+a\s+(?:jumble|mixture|scramble)\s+of\s+the\s+letters\s+of\s+the\s+"
+    r"(?:solution|answer)\b")
+
+
+def definition_anywhere(puzzle):
+    """Whether the puzzle's preamble says each clue holds its definition and a jumble of the answer's letters
+    in running text (DEFINITION_ANYWHERE), so a definition is not held to an end of the clue."""
+    return bool(DEFINITION_ANYWHERE.search((puzzle or {}).get("preamble") or ""))
+
+
 #: A preamble that says a word of the clue (each clue, each across clue, a number of clues) is redundant:
 #: "there is a redundant word", "a word that must be removed before solving". That word is no definition,
 #: leaf, indicator or link, so an annotation files it as `removedWord`.

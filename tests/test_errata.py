@@ -167,6 +167,13 @@ except ValueError as err:
 flags = []
 puzzle_integrity.check_preamble({"id": "x", "preamble": "Clue 5 down should read: Something"}, flags)
 check("the write gate refuses an erratum left in a preamble", bool(flags), flags)
+count_note = "One (related) element is lacking from each of the first 12 italicised clues."
+check("a sentence counting the italicised clues is no erratum",
+      errata.find(count_note) == [], errata.find(count_note))
+kept_note = {"id": "x", "preamble": count_note,
+             "entries": [{"number": 12, "direction": "across", "clue": {"text": "Some clue", "enumeration": "4"}}]}
+check("and applying it changes nothing and leaves the preamble", errata.apply(kept_note) == set()
+      and kept_note["preamble"] == count_note, kept_note["preamble"])
 if fails:
     raise SystemExit(fails)
 print("all errata checks passed")

@@ -216,6 +216,46 @@ same("`builds: entered` is refused where the preamble does not say so", verdict(
 flagged.update({k: AZED_2324[k] for k in ("preamble", "preambleGrants")})
 same("and accepted where it does", verdict(flagged), "accepted")
 
+# A whole word put in the clue's word's place (Genius 105, 212): a `replacement` step, only where the
+# preamble says so, counted by the clue's own word (`from`).
+def replaced(preamble):
+    def change(p):
+        p["preamble"] = preamble
+        t = next(x for x in p["entries"] if "alteration" in x)
+        t["alteration"] = {"from": "ELEPHANTS" if t["solution"] != "ELEPHANTS" else "GIRAFFES",
+                           "steps": [{"op": "replacement"}]}
+        t["clue"] = {**t["clue"], "enumeration": str(len(t["alteration"]["from"]))}
+    return change
+
+
+broken("REPLACEDSAID", replaced("The required grid entry, however, is the other partner in the pairing."))
+broken("REPLACEDSILENT", replaced("Answers are entered reversed."))
+same("a whole-word replacement stands where the preamble says it", grep("REPLACEDSAID"), "REPLACEDSAID accepted")
+same("and is refused where it does not", grep("REPLACEDSILENT"), "REPLACEDSILENT ALTERED")
+same("steps_for finds no replacement unless told", (
+    __import__("genius_puzzles").steps_for("ELEPHANT", "NELLIE", set(OPS)),
+    __import__("genius_puzzles").steps_for("ELEPHANT", "NELLIE", set(OPS), whole=True)), (None, [{"op": "replacement"}]))
+
+# A linked answer counted light by light: an altered light by its clue's word, the rest by their cells
+# (Genius 80's (5,7) over RIAN altered from BRIAN, then BLESSED).
+linked = {"id": "x-1", "preamble": "Down solutions lose a letter.", "entries": [
+    {"number": 24, "direction": "down", "length": 4, "solution": "RIAN", "group": ["24-down", "17-across"],
+     "alteration": {"from": "BRIAN", "steps": [{"op": "deletion"}]},
+     "clue": {"text": "Actor", "enumeration": "5,7"}},
+    {"number": 17, "direction": "across", "length": 7, "solution": "BLESSED", "clue": {"text": "See 24"}}]}
+
+
+def length_flags(p):
+    out = []
+    puzzle_integrity.check_length(p, p["entries"], out)
+    return [f[0] for f in out]
+
+
+same("a linked answer with an altered light counts it by its clue's word", length_flags(linked), [])
+unaltered = copy.deepcopy(linked)
+del unaltered["entries"][0]["alteration"]
+same("the same count with no alteration is still refused", length_flags(unaltered), ["LENGTH"])
+
 if fails:
     print(f"{fails} failed")
     sys.exit(1)

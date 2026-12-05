@@ -170,8 +170,13 @@ def problems(puzzle):
     if grants is None:
         return []
     preamble = " ".join(str(puzzle.get("preamble") or "").split())
+    if not preamble and puzzle.get("themeClue"):
+        # No preamble: the clue its `themeClue` names states the theme (cyclops-216's 16-across), and
+        # the grants quote that clue.
+        preamble = " ".join(str(next(((e.get("clue") or {}).get("text") for e in puzzle.get("entries") or []
+                                       if _eid(e) == puzzle["themeClue"]), "") or "").split())
     if not preamble:
-        return ["preambleGrants, but the puzzle has no preamble"]
+        return ["preambleGrants, but the puzzle has no preamble (or a themeClue to quote)"]
     ids = {_eid(e) for e in puzzle.get("entries") or []}
     out = []
     for g in grants:
