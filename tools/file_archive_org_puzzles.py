@@ -24867,30 +24867,34 @@ def rekey_scans(ledger):
     import fcntl
     if not ledger.exists():
         return 0
+    def due(r):
+        """The scan key row `r` is re-keyed to, or None when it stays."""
+        paper = paper_of(r.get("edition", ""))
+        new = scan_key(paper)
+        if r.get("scanKey") != new and r.get("scanKey") in current_keys(paper) \
+                and not prize_rescan(paper, r.get("scanKey"), r.get("edition")) \
+                and not (paper is GALE and (inset_rescan(r) or lone_rescan(r) or gf_rescan(r) or gf_unread(r) or footer_rescan(r) or small_rescan(r))) \
+                and not failed_rescan(r) and not joined_rescan(r) and not winners_rescan(r) and not sunday_number_rescan(r) and not winners_number_rescan(r) and not telequick_rescan(r) and not tele_grid_due(r) and not tel_title_far_due(r) and not block_forties_due(r) and not telegraph_dated_rescan(r) and not guardian_set_rescan(r) and not ft_right_rescan(r) and not fix_reasons.rescans(r) and not suntel_bare_due(r) and not telegraph_host(r) \
+                and not indy_host(r) and not ft_host(r) and not ft_small_host(r) and not ft_title_host(r) and not ft_noisy_host(r) and not ios_title_rescan(r) and not tele_sol_stale(r) and not tele_head_stale(r) and not sunday_stale(r):
+            return new
+        return None
+    # Most starts re-key nothing: found a row at a time (scan_queue.each_row holds none), not by parsing
+    # the whole ledger into rows first. jsonl_rows of the two filer ledgers (115 MB + 92 MB of text) put
+    # ~750 MB of rows on the queue parent's heap at every start, beside its long-lived ledger folds:
+    # resident 445 MB -> 1199 MB in a replay, and the live parent then sat at ~970 MB until its
+    # re-exec (12-03). Only a ledger with a row to move is read whole, as before. CT_REKEY_STREAM=0:
+    # always whole.
+    # That look takes no lock (it writes nothing): under the lock it kept every unit of the paper waiting
+    # "held (a run holds the ledger)" for the whole stream, 3 minutes a unit (12-05 01:18, 02:38, 03:34, 03:37
+    # UTC-6: five units, each a slot for 180 s doing nothing, in the minutes after each restart). A row appended
+    # meanwhile is no loss: rows are read again under the lock, and one scanned later is by the new key.
+    if os.environ.get("CT_REKEY_STREAM", "1") not in ("", "0") \
+            and not any(due(r) is not None for r in scan_queue.each_row(ledger)):
+        return 0
     with open(scan_queue.lock_path(ledger), "w") as f:
         try:
             fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            return 0
-        def due(r):
-            """The scan key row `r` is re-keyed to, or None when it stays."""
-            paper = paper_of(r.get("edition", ""))
-            new = scan_key(paper)
-            if r.get("scanKey") != new and r.get("scanKey") in current_keys(paper) \
-                    and not prize_rescan(paper, r.get("scanKey"), r.get("edition")) \
-                    and not (paper is GALE and (inset_rescan(r) or lone_rescan(r) or gf_rescan(r) or gf_unread(r) or footer_rescan(r) or small_rescan(r))) \
-                    and not failed_rescan(r) and not joined_rescan(r) and not winners_rescan(r) and not sunday_number_rescan(r) and not winners_number_rescan(r) and not telequick_rescan(r) and not tele_grid_due(r) and not tel_title_far_due(r) and not block_forties_due(r) and not telegraph_dated_rescan(r) and not guardian_set_rescan(r) and not ft_right_rescan(r) and not fix_reasons.rescans(r) and not suntel_bare_due(r) and not telegraph_host(r) \
-                    and not indy_host(r) and not ft_host(r) and not ft_small_host(r) and not ft_title_host(r) and not ft_noisy_host(r) and not ios_title_rescan(r) and not tele_sol_stale(r) and not tele_head_stale(r) and not sunday_stale(r):
-                return new
-            return None
-        # Most starts re-key nothing: found a row at a time (scan_queue.each_row holds none), not by parsing
-        # the whole ledger into rows first. jsonl_rows of the two filer ledgers (115 MB + 92 MB of text) put
-        # ~750 MB of rows on the queue parent's heap at every start, beside its long-lived ledger folds:
-        # resident 445 MB -> 1199 MB in a replay, and the live parent then sat at ~970 MB until its
-        # re-exec (12-03). Only a ledger with a row to move is read whole, as before. CT_REKEY_STREAM=0:
-        # always whole.
-        if os.environ.get("CT_REKEY_STREAM", "1") not in ("", "0") \
-                and not any(due(r) is not None for r in scan_queue.each_row(ledger)):
             return 0
         rows = scan_queue.jsonl_rows(ledger)
         scan_queue.forget_parsed(ledger)  # a one-off pass: the cache would hold every row for good
