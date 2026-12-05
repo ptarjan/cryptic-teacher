@@ -15,8 +15,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "37 entries, 56 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,11 +42,16 @@
      }
     ]
    },
+   "solution": "THOMAS",
    "group": [
     "1-across",
     "27-across",
     "10-across"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "The answer is an anagram of consecutive letters of the clue (rbogusNoAgahismoth), with no word indicating the hidden run or the anagram. The puzzle preamble that would explain this device is missing from the file. No clue word defines the answer either.",
+    "clue": "Whistler bogus? No Aga, his mother!"
+   }
   },
   {
    "number": 2,
@@ -53,6 +64,59 @@
    "clue": {
     "text": "What's in western parts of Hispaniola, a small island?",
     "enumeration": "5"
+   },
+   "solution": "HAITI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's in western parts of Hispaniola, a small island?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one piece sits within the other, between its letters"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "western parts of",
+         "at": 10,
+         "note": "west is on the left of a map, so this takes letters from the left-hand end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hispaniola",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "a small island",
+       "at": 39,
+       "gives": "AIT",
+       "note": "an ait is a small island, especially one in the River Thames"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A geography question about the western side of a Caribbean island.",
+     "walkthrough": "'western parts of' picks the opening pair of letters, and 'in' places the Thames word for an islet between them.",
+     "definitionFit": "The country occupies the western third of the Caribbean landmass it shares with the Dominican Republic."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -66,6 +130,46 @@
    "clue": {
     "text": "\"Brief Encounter\" — it's fitting",
     "enumeration": "4"
+   },
+   "solution": "MEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fitting",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Brief",
+       "at": 1,
+       "note": "brief means short, so the word it describes is cut down and loses its ending"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Encounter",
+       "at": 7,
+       "gives": "MEETING",
+       "note": "an encounter is a meeting"
+      },
+      {
+       "gives": "ING"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone approves of the choice of a classic British film about a railway-station romance.",
+     "walkthrough": "'Brief' shortens the noun by its last three letters. Brief Encounter is a 1945 British film, which is why the pair looks inseparable.",
+     "definitionFit": "An old adjective for proper or suitable, as in the biblical phrase 'it is right and so to do'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brief"
+    }
    }
   },
   {
@@ -79,6 +183,61 @@
    "clue": {
     "text": "Cast down when taken to court where poor Bud's banged up",
     "enumeration": "7"
+   },
+   "solution": "SUBDUED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cast down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "banged up",
+       "at": 47,
+       "note": "banged up is British slang for locked in prison, so one piece is shut inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "taken to court",
+       "at": 15,
+       "gives": "SUED",
+       "note": "to be taken to court is to be sued"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 36,
+         "note": "poor means in a bad state, so the letters are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bud's",
+         "at": 41,
+         "gives": "BUD",
+         "note": "Bud's is short for Bud is, and only the name supplies letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wretched man named Bud is gloomy after a court case that ends in prison.",
+     "walkthrough": "'Banged up' is British prison slang, so it reads as Bud's sentence when it really locks BDU, the 'poor' version of the name, in place.",
+     "definitionFit": "Both describe someone dejected and quiet, with the spirits lowered."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "banged"
+    }
    }
   },
   {
@@ -91,7 +250,8 @@
    "length": 6,
    "clue": {
     "text": "See 8 down"
-   }
+   },
+   "solution": "FIELDS"
   },
   {
    "number": 5,
@@ -104,6 +264,68 @@
    "clue": {
     "text": "City to its locals is frenzied, sadly lacking a bit of decorum",
     "enumeration": "7"
+   },
+   "solution": "FIRENZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City to its locals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sadly",
+       "at": 32,
+       "note": "sadly suggests things have gone wrong, so the letters fall into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lacking",
+         "at": 38,
+         "note": "lacking means going without, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "frenzied",
+         "at": 22
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "a bit of",
+           "at": 46,
+           "note": "a bit of a word is a small part of it, here its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "decorum",
+           "at": 55
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Residents find their town frantic and a little short on good manners.",
+     "walkthrough": "'a bit of' picks D, 'lacking' removes one D from FRENZIED, and 'sadly' rearranges what remains.",
+     "definitionFit": "Italians use this name for the Tuscan capital that English speakers call Florence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -117,6 +339,39 @@
    "clue": {
     "text": "Where there's more freedom on the Sabbath, among Peruvians",
     "enumeration": "4"
+   },
+   "solution": "ERUV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where there's more freedom on the Sabbath",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 43,
+       "note": "among means in the midst of, so the run of letters lies inside what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Peruvians",
+       "at": 49
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Saturdays are more relaxed in a South American country.",
+     "definitionFit": "A boundary within which observant Jews may carry things on Saturday, which is otherwise forbidden outside the home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -130,6 +385,41 @@
    "clue": {
     "text": "Dry-heated treatment to do this to solids",
     "enumeration": "9"
+   },
+   "solution": "DEHYDRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dry-heated treatment to do this to solids",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "treatment",
+       "at": 11,
+       "note": "treatment means something is worked on and changed, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dry-heated",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An industrial process uses hot, dry air on solid material.",
+     "walkthrough": "'treatment' rearranges DRY-HEATED, and the whole clue describes the process as well.",
+     "definitionFit": "Hot, moisture-free air removes water from food and other solids."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -144,10 +434,15 @@
     "text": "Rochdale cries \"Gif us a song, lass\"",
     "enumeration": "6"
    },
+   "solution": "GRACIE",
    "group": [
     "8-down",
     "5-across"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "The answer is an anagram of consecutive letters of the clue (dalecriesGif), with no word indicating the hidden run or the anagram. The puzzle preamble that would explain this device is missing from the file.",
+    "clue": "Rochdale cries \"Gif us a song, lass\""
+   }
   },
   {
    "number": 9,
@@ -167,10 +462,34 @@
      }
     ]
    },
+   "solution": "RAISE",
    "group": [
     "9-across",
     "12-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did Adam and Eve fail to do this properly?",
+      "at": 0,
+      "meaning": "the first couple's elder son became a murderer, so his upbringing might be blamed"
+     },
+     {
+      "text": "Kick up a stink",
+      "at": 43,
+      "meaning": "to kick up a stink is to make a noisy fuss or cause trouble"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half takes the idiom literally, as parents bringing up a son who killed his brother Abel.",
+     "definitionFit": "The idiom means to cause a commotion, and its literal sense is bringing up the Bible's first murderer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +501,8 @@
    "length": 7,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "BOROUGH"
   },
   {
    "number": 11,
@@ -195,6 +515,44 @@
    "clue": {
     "text": "\"Ring\" orchestra not allowed to be heard",
     "enumeration": "4"
+   },
+   "solution": "BAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Ring\" orchestra",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BAND",
+     "indicators": [
+      {
+       "text": "to be heard",
+       "at": 29,
+       "note": "to be heard means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not allowed",
+       "at": 17,
+       "gives": "BANNED",
+       "note": "something not allowed is banned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wagner's players are forbidden to make a sound.",
+     "walkthrough": "'to be heard' asks for a word that sounds like BANNED. \"Ring\" suggests Wagner's opera cycle, but a ring is also a plain hoop for a finger.",
+     "definitionFit": "A group of musicians playing together, and also a plain hoop such as one worn at a wedding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
    }
   },
   {
@@ -207,7 +565,8 @@
    "length": 4,
    "clue": {
     "text": "See 9"
-   }
+   },
+   "solution": "CAIN"
   },
   {
    "number": 13,
@@ -219,7 +578,8 @@
    "length": 5,
    "clue": {
     "text": "See 35"
-   }
+   },
+   "solution": "BURNS"
   },
   {
    "number": 14,
@@ -232,6 +592,40 @@
    "clue": {
     "text": "\"Rosy-fingered dawn\", a source of Scandinavian folklore",
     "enumeration": "4"
+   },
+   "solution": "EDDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scandinavian folklore",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a source of",
+       "at": 22,
+       "note": "a source is where something comes from, so the run of letters is drawn out of the words beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rosy-fingered dawn",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Homer's poetic description of sunrise inspires Nordic legends.",
+     "walkthrough": "'a source of' says the answer comes out of the quoted phrase, which is Homer's stock description of sunrise.",
+     "definitionFit": "Either of two medieval Icelandic collections that preserve the Norse myths."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -244,7 +638,8 @@
    "length": 5,
    "clue": {
     "text": "See 34 across"
-   }
+   },
+   "solution": "PEERS"
   },
   {
    "number": 16,
@@ -257,6 +652,61 @@
    "clue": {
     "text": "Classically, I love grabbing a returning soldier, my buddy",
     "enumeration": "5"
+   },
+   "solution": "AMIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "my buddy",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grabbing",
+       "at": 20,
+       "note": "grabbing means taking hold of, so one piece closes around the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Classically, I love",
+       "at": 0,
+       "gives": "AMO",
+       "note": "amo is Latin for 'I love', and Latin is a classical language"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 31,
+         "note": "returning means coming back, so what it describes is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soldier",
+         "at": 41,
+         "gives": "GI",
+         "note": "a GI is a US soldier"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone warmly embraces a friend home from the war.",
+     "walkthrough": "'Classically' signals Latin, as it often does in crosswords. 'grabbing' acts on the soldier only after 'returning' has made IG.",
+     "definitionFit": "A Spanish word for a friend, used in English as a familiar way to address one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Classically"
+    }
    }
   },
   {
@@ -270,6 +720,42 @@
    "clue": {
     "text": "American story in Die Tageblatt? More likely Le Monde",
     "enumeration": "5"
+   },
+   "solution": "ETAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American story in Die Tageblatt? More likely Le Monde",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says the run of letters lies within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Die Tageblatt",
+       "at": 18
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A news item from the United States is likelier to run in a French paper than a German one.",
+     "walkthrough": "'in' points to letters inside the German newspaper title. 'Story' is the American spelling of 'storey', and Le Monde shows the word wanted is French.",
+     "definitionFit": "It is the French word for a floor of a building, which Americans spell 'story'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "story"
+    }
    }
   },
   {
@@ -283,6 +769,87 @@
    "clue": {
     "text": "Park your bum awkwardly when getting up in a WC, not finished — and get the very highest in scores",
     "enumeration": "9"
+   },
+   "solution": "ALTISSIMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the very highest in scores",
+      "at": 72
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 43,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 40,
+         "note": "in says that one piece goes within the other"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "not finished",
+           "at": 49,
+           "note": "something not finished stops before its end, so a last letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "WC",
+           "at": 45,
+           "gives": "LOO",
+           "note": "WC, short for water closet, is a British term for a toilet, or loo"
+          },
+          {
+           "gives": "O"
+          }
+         ]
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "getting up",
+           "at": 29,
+           "note": "getting up means rising, so in a down entry the piece is read from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Park your bum awkwardly",
+           "at": 0,
+           "gives": "MISSIT",
+           "note": "to park your bum is to sit, and to do so awkwardly or badly is to mis-sit"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rises clumsily from a public toilet halfway through and still achieves top marks.",
+     "walkthrough": "'getting up' works as a reversal only because this is a down entry. 'not finished' shortens the toilet, and 'in' places TISSIM there. 'Scores' are written music, not marks.",
+     "definitionFit": "The term marks extremely high notes in a piece of written music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "scores"
+    }
    }
   },
   {
@@ -296,6 +863,77 @@
    "clue": {
     "text": "Fellow taking a bit of leave, literally apprehensively? It's the realm of fantasy",
     "enumeration": "9"
+   },
+   "solution": "DREAMLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the realm of fantasy",
+      "at": 61
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "literally",
+       "at": 30,
+       "note": "literally tells you to take a phrase at its word, so being 'in' something means sitting inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apprehensively",
+       "at": 40,
+       "gives": "DREAD",
+       "note": "someone acting apprehensively is in dread"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "taking",
+         "at": 7,
+         "note": "taking means accepting inside, so one piece lets the other in"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fellow",
+         "at": 0,
+         "gives": "MAN",
+         "note": "a fellow is a man"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "a bit of",
+           "at": 14,
+           "note": "a bit of a word is a small part of it, here its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "leave",
+           "at": 23
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous man takes some time off and it all seems unreal.",
+     "walkthrough": "'literally' is the trick: an adverb becomes a phrase starting with 'in', which is then obeyed. 'a bit of' and 'taking' make the MLAN that goes there.",
+     "definitionFit": "An imaginary place that exists only in the mind of a sleeper or an idealist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -310,10 +948,15 @@
     "text": "Here's rosy gore, ruining Trigger's saddle",
     "enumeration": "3"
    },
+   "solution": "ROY",
    "group": [
     "20-down",
     "25-down"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "The answer is an anagram of consecutive letters of the clue (rosygorer), with no word indicating the hidden run or the anagram. The puzzle preamble that would explain this device is missing from the file.",
+    "clue": "Here's rosy gore, ruining Trigger's saddle"
+   }
   },
   {
    "number": 21,
@@ -326,6 +969,58 @@
    "clue": {
     "text": "What might make you to swarm, U-turns out",
     "enumeration": "9"
+   },
+   "solution": "MOTORWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What might make you to swarm, U-turns out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turns",
+       "at": 32,
+       "note": "turns means changes, so the letters move into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 38,
+         "note": "out means removed, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you to swarm",
+         "at": 16
+        },
+        {
+         "words": "U",
+         "at": 30,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A crowd forms and there is no chance of going back.",
+     "walkthrough": "'out' removes U from YOU TO SWARM, and 'turns' rearranges the rest. The whole clue also describes the roads.",
+     "definitionFit": "These fast roads draw swarms of drivers, and turning back on them is banned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -346,10 +1041,15 @@
      }
     ]
    },
+   "solution": "MARY",
    "group": [
     "21-down",
     "26-across"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "The answer is an anagram of consecutive letters of the clue (orryseam), with no word indicating the hidden run or the anagram. The puzzle preamble that would explain this device is missing from the file.",
+    "clue": "She went down, but sorry seamen delighted when ___ ___ again in 1982"
+   }
   },
   {
    "number": 22,
@@ -362,6 +1062,49 @@
    "clue": {
     "text": "Like a mite — one after a main ar'ery? On the contrary",
     "enumeration": "7"
+   },
+   "solution": "ACAROID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a mite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "On the contrary",
+       "at": 39,
+       "note": "on the contrary reverses the order just stated, so 'after' becomes 'before'"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "A",
+       "note": "A means one, as in 'a pound' for 'one pound'"
+      },
+      {
+       "words": "a main ar'ery",
+       "at": 24,
+       "gives": "CAROID",
+       "note": "the carotid is a main artery, and since 'ar'ery' is printed without its T, so is this word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something tiny travels along a blood vessel, or perhaps it does not.",
+     "walkthrough": "'after' is contradicted by 'On the contrary', so the single letter comes first.",
+     "definitionFit": "A zoologist's adjective for the tiny arachnids of the order that includes ticks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mite"
+    }
    }
   },
   {
@@ -375,6 +1118,58 @@
    "clue": {
     "text": "One could be a sort of monetarist out of MIT",
     "enumeration": "7"
+   },
+   "solution": "SENATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One could be a sort of monetarist out of MIT",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a sort of",
+       "at": 13,
+       "note": "to sort things is to arrange them, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out of",
+         "at": 34,
+         "note": "out of means leaving, so some letters go away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "monetarist",
+         "at": 23
+        },
+        {
+         "words": "MIT",
+         "at": 41,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A free-market economist has graduated from a famous American university.",
+     "walkthrough": "'out of' removes M, I and T from MONETARIST, leaving ONEARST, which 'a sort of' rearranges. MIT is the Massachusetts Institute of Technology.",
+     "definitionFit": "A member of the upper house of Congress might be a university-trained believer in controlling the money supply."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -388,6 +1183,69 @@
    "clue": {
     "text": "Reputedly 'er \"Eunuch\" really got heads turning",
     "enumeration": "5"
+   },
+   "solution": "GREER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reputedly 'er \"Eunuch\" really got heads turning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turning",
+       "at": 40,
+       "note": "turning means going round to face the other way, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "heads",
+         "at": 34,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Reputedly",
+         "at": 0
+        },
+        {
+         "words": "'er",
+         "at": 10
+        },
+        {
+         "words": "\"Eunuch\"",
+         "at": 14
+        },
+        {
+         "words": "really",
+         "at": 23
+        },
+        {
+         "words": "got",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A woman's scandalous book attracted everyone's attention.",
+     "walkthrough": "'heads' picks R, E, E, R and G, and 'turning' reads them backwards. The whole clue describes the Australian feminist too.",
+     "definitionFit": "Germaine, the Australian feminist, caused a sensation with The Female Eunuch in 1970."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -400,7 +1258,8 @@
    "length": 6,
    "clue": {
     "text": "See 20"
-   }
+   },
+   "solution": "ROGERS"
   },
   {
    "number": 26,
@@ -412,7 +1271,8 @@
    "length": 4,
    "clue": {
     "text": "See 21 down"
-   }
+   },
+   "solution": "ROSE"
   },
   {
    "number": 27,
@@ -424,7 +1284,8 @@
    "length": 5,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "GAINS"
   },
   {
    "number": 28,
@@ -437,6 +1298,42 @@
    "clue": {
     "text": "Goon song half showing dark feminine principle? Grand!",
     "enumeration": "4"
+   },
+   "solution": "YING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goon song half",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dark feminine principle",
+       "at": 23,
+       "gives": "YIN",
+       "note": "yin is the dark, feminine force in Chinese philosophy, paired with yang"
+      },
+      {
+       "words": "Grand",
+       "at": 48,
+       "gives": "G",
+       "note": "G is an abbreviation for grand, a thousand pounds or dollars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a comic song reveals a splendid, shadowy female force.",
+     "walkthrough": "The Goons were a 1950s British radio comedy group whose nonsense song had a title of two rhyming words.",
+     "definitionFit": "The Goon Show's 1956 novelty hit has this as the opening word, followed by 'Tong'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Grand"
+    }
    }
   },
   {
@@ -450,6 +1347,44 @@
    "clue": {
     "text": "Work out one cockney prisoner's question to another: \"Wot are you ___?\"",
     "enumeration": "5"
+   },
+   "solution": "INFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INFER",
+     "indicators": [
+      {
+       "text": "cockney",
+       "at": 13,
+       "note": "a cockney has a London accent, so the words are taken as that speaker would say them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wot are you ___?",
+       "at": 54,
+       "gives": "INFOR",
+       "note": "one prisoner asks another 'What are you in for?', meaning which crime put you here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two London convicts chat about exercise and their crimes.",
+     "walkthrough": "'cockney' gives the London pronunciation of the words missing from the question.",
+     "definitionFit": "Both mean to reach a conclusion by reasoning from evidence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -463,6 +1398,34 @@
    "clue": {
     "text": "Garment, one that suited Caesar?",
     "enumeration": "4"
+   },
+   "solution": "TOGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garment, one that suited Caesar?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Garment, one that suited Caesar?",
+       "at": 0,
+       "note": "'suited' is read as clothed: the loose robe worn by a Roman citizen took the place of a suit"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Roman citizens such as Julius Caesar wore this draped robe as formal dress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suited"
+    }
    }
   },
   {
@@ -476,6 +1439,40 @@
    "clue": {
     "text": "One of the people from Temple Bar",
     "enumeration": "4"
+   },
+   "solution": "PLEB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 18,
+       "note": "from means taken out of, so the run of letters is drawn from what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Temple Bar",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local lives around a historic part of London or Dublin.",
+     "walkthrough": "'from' draws the letters out of the place name. Temple Bar was a gateway into the City of London.",
+     "definitionFit": "Short for a plebeian, an ordinary citizen of ancient Rome and now an insult for a commoner."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -495,6 +1492,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "IRONOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decrease, as it were",
+      "at": 0,
+      "meaning": "read as de-crease, meaning to take the creases out of clothes"
+     },
+     {
+      "text": "settle those differences",
+      "at": 29,
+      "meaning": "to settle differences is to resolve a disagreement"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'as it were' warns that 'Decrease' is to be split after its first two letters.",
+     "definitionFit": "Pressing a shirt removes its creases, and the same phrase means resolving problems between people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Decrease"
+    }
    }
   },
   {
@@ -508,6 +1530,34 @@
    "clue": {
     "text": "One's inside, but obviously not on Death Row",
     "enumeration": "5"
+   },
+   "solution": "LIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's inside, but obviously not on Death Row",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One's inside, but obviously not on Death Row",
+       "at": 0,
+       "note": "'inside' is slang for in prison, and this inmate's sentence spares them from execution"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A prisoner serving a sentence that lasts until natural death is not awaiting execution."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inside"
+    }
    }
   },
   {
@@ -528,10 +1578,15 @@
      }
     ]
    },
+   "solution": "DONALD",
    "group": [
     "34-across",
     "15-down"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "The answer is an anagram of consecutive letters of the clue (onerlapsedd), with no word indicating the hidden run or the anagram. The puzzle preamble that would explain this device is missing from the file.",
+    "clue": "Crooner: lapsed, dead"
+   }
   },
   {
    "number": 35,
@@ -551,10 +1606,15 @@
      }
     ]
    },
+   "solution": "ROBERT",
    "group": [
     "35-across",
     "13-across"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "The answer is an anagram of consecutive letters of the clue (rsnorbutbr with the e before it), with no word indicating the hidden run or the anagram. The puzzle preamble that would explain this device is missing from the file. No clue word defines the answer either.",
+    "clue": "Ma haem tae an Englander's nor but braes"
+   }
   }
  ]
 }
