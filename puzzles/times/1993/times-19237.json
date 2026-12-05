@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "CRIBBAGE",
    "1-down": "COGNAC",
@@ -45,6 +45,9 @@
    "22-down": "STURDY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +61,60 @@
     "text": "Game to lock up king and emperor with bunch of keys?",
     "enumeration": "8"
    },
-   "solution": "CRIBBAGE"
+   "solution": "CRIBBAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to lock up",
+       "at": 5,
+       "note": "locking something up means shutting it inside, so one part encloses the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bunch of keys",
+       "at": 38,
+       "gives": "CBBAGE",
+       "note": "musical keys are named by the letters A to G, and here are six of them in a bunch"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "king",
+         "at": 16,
+         "gives": "R",
+         "note": "R stands for Rex, Latin for king"
+        },
+        {
+         "words": "emperor",
+         "at": 25,
+         "gives": "I",
+         "note": "I stands for Imperator, Latin for emperor, as once stamped on British coins"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jailers play at imprisoning royalty, jangling their keys.",
+     "walkthrough": "The keys are musical, not metal: C, B, B, A, G and E. 'To lock up' shuts the two royal initials inside them.",
+     "definitionFit": "It is a pastime played with cards, the score kept by moving pegs along a board."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "keys"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,7 +128,64 @@
     "text": "This, corked at opening, can go back!",
     "enumeration": "6"
    },
-   "solution": "COGNAC"
+   "solution": "COGNAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This, corked at opening, can go back!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at opening",
+         "at": 13,
+         "note": "the opening of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "corked",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 32,
+         "note": "back means in the opposite direction, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can go",
+         "at": 25,
+         "note": "these two words supply five letters"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A diner may return a bottle that proves tainted when opened.",
+     "walkthrough": "The whole clue is also the definition. 'At opening' takes the C of corked, and 'back' turns 'can go' into OGNAC.",
+     "definitionFit": "It is a French brandy sold in corked bottles, and a spoilt one could be returned to the seller."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,7 +199,36 @@
     "text": "The sort of assets the man from Wells has?",
     "enumeration": "9"
    },
-   "solution": "INVISIBLE"
+   "solution": "INVISIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of assets the man from Wells has?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort of assets the man from Wells has",
+       "at": 0,
+       "note": "Wells is the novelist H. G. Wells, whose title character cannot be seen; accountants use the same word for assets such as goodwill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what a resident of a Somerset city owns.",
+     "walkthrough": "Wells looks like the small cathedral city in Somerset, England, but it is the author H. G. Wells.",
+     "definitionFit": "Assets with no physical form, such as goodwill, share their description with H. G. Wells's unseen scientist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wells"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +248,30 @@
      }
     ]
    },
-   "solution": "BLOWOUT"
+   "solution": "BLOWOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flat",
+      "at": 0,
+      "meaning": "a flat is a punctured tyre"
+     },
+     {
+      "text": "substantial meal",
+      "at": 9,
+      "meaning": "a lavish feast at which people eat far too much"
+     }
+    ],
+    "explanation": {
+     "surface": "The food was dull, though there was plenty of it.",
+     "definitionFit": "A burst tyre and a huge feast share one informal name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Flat"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +285,49 @@
     "text": "Note on a pipe expresses longing",
     "enumeration": "5"
    },
-   "solution": "GREED"
+   "solution": "GREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "longing",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "in a down answer, one part on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "G",
+       "note": "G is one of the notes of the musical scale"
+      },
+      {
+       "words": "pipe",
+       "at": 10,
+       "gives": "REED",
+       "note": "a reed is a hollow stem made into a simple musical pipe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician plays a wistful sound on a wind instrument.",
+     "walkthrough": "'On' sets the note above the pipe, as the answer runs downwards.",
+     "definitionFit": "It is an excessive desire, especially for food or money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +341,49 @@
     "text": "Do well out of race, though last",
     "enumeration": "6"
    },
-   "solution": "BOTTOM"
+   "solution": "BOTTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "last",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 8,
+       "note": "out of is read as 'outside', so one part goes around the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Do well",
+       "at": 0,
+       "gives": "BOOM",
+       "note": "to boom is to thrive or prosper"
+      },
+      {
+       "words": "race",
+       "at": 15,
+       "gives": "TT",
+       "note": "the TT (Tourist Trophy) is a motorcycle race on the Isle of Man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competitor profits from a race despite finishing behind everyone else.",
+     "walkthrough": "'Out of' usually suggests removing something; here it means 'outside'. The TT is the Isle of Man's famous motorcycle race.",
+     "definitionFit": "A pupil who comes lowest in the class has the final place in the ranking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +397,49 @@
     "text": "Casual worker disappointing at first",
     "enumeration": "7"
    },
-   "solution": "OFFHAND"
+   "solution": "OFFHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Casual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at first",
+       "at": 28,
+       "note": "at first says that one part takes the opening position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disappointing",
+       "at": 14,
+       "gives": "OFF",
+       "note": "off can mean below standard, as in an off day"
+      },
+      {
+       "words": "worker",
+       "at": 7,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as on a farm or ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A temporary employee makes a poor start in the job.",
+     "walkthrough": "'Casual worker' reads as one phrase but splits. 'At first' moves the part for 'disappointing' to the front.",
+     "definitionFit": "A remark made this way is careless and unplanned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Casual"
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +453,30 @@
     "text": "Oliver's chewing-tobacco?",
     "enumeration": "5"
    },
-   "solution": "TWIST"
+   "solution": "TWIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oliver's",
+      "at": 0,
+      "meaning": "the surname belonging to Oliver, the Dickens orphan who asked for more"
+     },
+     {
+      "text": "chewing-tobacco",
+      "at": 9,
+      "meaning": "tobacco leaves wound into a thick cord, from which a piece is cut to chew"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone called Oliver has something to chew.",
+     "definitionFit": "The surname of Dickens's workhouse orphan is also a word for tobacco wound into a roll."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Oliver's"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,7 +490,49 @@
     "text": "Suspicion of corrosion after condensation",
     "enumeration": "8"
    },
-   "solution": "MISTRUST"
+   "solution": "MISTRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suspicion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 23,
+       "note": "after says that one part follows the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "condensation",
+       "at": 29,
+       "gives": "MIST",
+       "note": "mist is water vapour condensed into fine drops, as on a window"
+      },
+      {
+       "words": "corrosion",
+       "at": 13,
+       "gives": "RUST",
+       "note": "rust is the corrosion of iron"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fears that damp has begun to eat into the metal.",
+     "walkthrough": "'After' puts the corrosion second, though the clue mentions it first.",
+     "definitionFit": "Both are a feeling that someone or something cannot be relied on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Suspicion"
+    }
+   }
   },
   {
    "number": 9,
@@ -190,7 +546,53 @@
     "text": "Pierre released on day of victory, let off the hook",
     "enumeration": "8"
    },
-   "solution": "REPRIEVE"
+   "solution": "REPRIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "let off the hook",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "released",
+         "at": 7,
+         "note": "released means set free, so the letters are loose to move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pierre",
+         "at": 0,
+         "note": "the name supplies six letters"
+        }
+       ]
+      },
+      {
+       "words": "day of victory",
+       "at": 19,
+       "gives": "VE",
+       "note": "VE stands for Victory in Europe, the day celebrated on 8 May 1945"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French prisoner goes free as the war is won.",
+     "walkthrough": "'Released' makes REPRIE. VE Day marked the end of the Second World War in Europe.",
+     "definitionFit": "To spare a condemned prisoner is to free them from punishment."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "released"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +616,42 @@
      }
     ]
    },
-   "solution": "GIVEONESELFAIRS"
+   "solution": "GIVEONESELFAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "act pretentiously",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly",
+       "at": 19,
+       "note": "oddly means in a strange way, so the letters fall into an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Life gives reason",
+       "at": 0,
+       "note": "these three words supply all fifteen letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Existence strangely provides people with an excuse for showing off.",
+     "walkthrough": "'Oddly' can signal taking every other letter, but with fifteen letters in the first three words it signals an anagram.",
+     "definitionFit": "Someone who does this puts on a grand manner to seem more important than they are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "oddly"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +665,60 @@
     "text": "Hide of bacon's cooked before daybreak",
     "enumeration": "7"
    },
-   "solution": "ABSCOND"
+   "solution": "ABSCOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 23,
+       "note": "before says that one part stands ahead of the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cooked",
+         "at": 16,
+         "note": "cooking changes the state of the ingredients, so the letters are worked into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bacon's",
+         "at": 8,
+         "note": "the word gives all its letters, including the S"
+        }
+       ]
+      },
+      {
+       "words": "daybreak",
+       "at": 30,
+       "gives": "D",
+       "note": "the break, or beginning, of the word 'day' is D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fries up pork rind in the small hours.",
+     "walkthrough": "'Hide' looks like the skin of a pig, but it is a verb. 'Cooked' makes ABSCON, and 'before' sets that ahead of the D.",
+     "definitionFit": "A person who runs off secretly to escape the law goes into concealment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hide"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +732,42 @@
     "text": "Property manager of true eminence",
     "enumeration": "7"
    },
-   "solution": "REALTOR"
+   "solution": "REALTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Property manager",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "true",
+       "at": 20,
+       "gives": "REAL",
+       "note": "real means genuine or true"
+      },
+      {
+       "words": "eminence",
+       "at": 25,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, and an eminence is a piece of high ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A highly distinguished figure looks after buildings.",
+     "walkthrough": "'Eminence' suggests distinction, but it is high ground: a tor is a rocky hill, as on Dartmoor in south-west England.",
+     "definitionFit": "It is the American term for an estate agent, who handles houses and land for clients."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "eminence"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +781,55 @@
     "text": "Deep sailors' ceasefire reported",
     "enumeration": "8"
    },
-   "solution": "ABSTRUSE"
+   "solution": "ABSTRUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sailors'",
+       "at": 5,
+       "gives": "ABS",
+       "note": "AB is an able-bodied seaman, so several of them are ABs"
+      },
+      {
+       "op": "homophone",
+       "spelt": "TRUSE",
+       "indicators": [
+        {
+         "text": "reported",
+         "at": 24,
+         "note": "reported means spoken, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ceasefire",
+         "at": 14,
+         "gives": "TRUCE",
+         "note": "a truce is an agreed pause in fighting"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News arrives that submariners have stopped fighting.",
+     "walkthrough": "'Deep' looks like the sea but describes a difficult idea. 'Reported' turns the sound of TRUCE into TRUSE.",
+     "definitionFit": "Both describe ideas that are profound and hard to understand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Deep"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +843,49 @@
     "text": "Dressed like a soldier, one does not appear immature",
     "enumeration": "8"
    },
-   "solution": "UNFORMED"
+   "solution": "UNFORMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "immature",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "does not appear",
+       "at": 28,
+       "note": "something that does not appear is missing, so it is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dressed like a soldier",
+       "at": 0,
+       "gives": "UNIFORMED",
+       "note": "uniformed means wearing official matching clothes, as troops do"
+      },
+      {
+       "words": "one",
+       "at": 24,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Putting on army clothes makes a young person look grown up.",
+     "walkthrough": "'One' looks like a person, but it is the Roman numeral, and 'does not appear' removes it.",
+     "definitionFit": "Something not yet fully developed has still to take its final shape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +899,30 @@
     "text": "Newspaper departments that give support to writers",
     "enumeration": "5"
    },
-   "solution": "DESKS"
+   "solution": "DESKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Newspaper departments",
+      "at": 0,
+      "meaning": "the sections of an editorial office, such as the ones for sport, news or foreign affairs"
+     },
+     {
+      "text": "that give support to writers",
+      "at": 22,
+      "meaning": "pieces of furniture that hold up an author's paper and elbows"
+     }
+    ],
+    "explanation": {
+     "surface": "Sections of a newspaper office help its journalists.",
+     "definitionFit": "A paper's sections, such as the news or sports one, share their name with the furniture an author leans on."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,10 +933,57 @@
    },
    "length": 9,
    "clue": {
-    "text": "Anxiety in county rising for the meanly dad person",
+    "text": "Anxiety in county rising for the meanly clad person",
     "enumeration": "9"
    },
-   "solution": "SCARECROW"
+   "solution": "SCARECROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meanly clad person",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Anxiety",
+       "at": 0,
+       "gives": "SCARE",
+       "note": "a scare is a spell of alarm or worry"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 18,
+         "note": "rising means going upwards, so in a down answer the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "county",
+         "at": 11,
+         "gives": "WORC",
+         "note": "Worc is short for Worcestershire, a county in the English Midlands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A district grows more worried about somebody dressed in rags.",
+     "walkthrough": "'Rising' turns WORC, short for the English county of Worcestershire, into CROW.",
+     "definitionFit": "A ragged figure in old clothes stands in a field, so the word is used of anyone shabbily dressed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +997,35 @@
     "text": "Joined forces",
     "enumeration": "8"
    },
-   "solution": "INTERPOL"
+   "solution": "INTERPOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joined forces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Joined forces",
+       "at": 0,
+       "note": "the forces are police forces, and they are joined in an organisation that crosses borders"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase looks like a verb, 'teamed up', but 'forces' is a noun: the police of many countries.",
+     "definitionFit": "It is the organisation that links the police of many countries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forces"
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +1039,44 @@
     "text": "Wants massages, say",
     "enumeration": "5"
    },
-   "solution": "NEEDS"
+   "solution": "NEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NEEDS",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 16,
+       "note": "say means speak it, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "massages",
+       "at": 6,
+       "gives": "KNEADS",
+       "note": "kneads means presses and rubs with the hands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would like a treatment, perhaps a back rub.",
+     "walkthrough": "'Massages' looks like a noun, the thing wanted, but it is a verb. 'Say' signals that KNEADS is heard.",
+     "definitionFit": "A house that wants a coat of paint lacks and requires one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "massages"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,6 +1089,59 @@
    "clue": {
     "text": "Fruit for a new wine when it's fixed up",
     "enumeration": "7"
+   },
+   "solution": "SATSUMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "fixed up",
+       "at": 31,
+       "note": "up in a down answer means towards the top, so the letters are set from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 10,
+         "gives": "A"
+        },
+        {
+         "words": "new wine",
+         "at": 12,
+         "gives": "MUST",
+         "note": "must is grape juice before or during fermentation"
+        },
+        {
+         "words": "when",
+         "at": 21,
+         "gives": "AS",
+         "note": "as can mean when, as in 'as I was leaving'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A winemaker gathers a crop for the latest vintage once it is arranged.",
+     "walkthrough": "'Fixed up' turns the whole run AMUSTAS upside down. 'New wine' is must, unfermented grape juice.",
+     "definitionFit": "It is a small, loose-skinned, seedless kind of mandarin orange."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fixed"
+    }
    }
   },
   {
@@ -353,7 +1156,43 @@
     "text": "If under a shift, it is a kind of slip",
     "enumeration": "8"
    },
-   "solution": "FREUDIAN"
+   "solution": "FREUDIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kind of slip",
+      "at": 26,
+      "note": "the answer is an adjective, naming the kind of slip"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shift",
+       "at": 11,
+       "note": "to shift is to move things about, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "If under a",
+       "at": 0,
+       "note": "these three words supply all eight letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Worn beneath a loose dress, the garment counts as a petticoat.",
+     "walkthrough": "Both garments are disguises: 'shift' signals the anagram, and the 'slip' is one of the tongue.",
+     "definitionFit": "A slip of the tongue that betrays an unconscious thought is named after the founder of psychoanalysis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "slip"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +1206,60 @@
     "text": "This computer will understand Italian, given a Latin base",
     "enumeration": "7"
    },
-   "solution": "DIGITAL"
+   "solution": "DIGITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This computer",
+      "at": 0,
+      "note": "the answer is an adjective, describing the kind of computer"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "base",
+       "at": 53,
+       "note": "the base is the lowest part, so in a down answer this goes at the foot"
+      }
+     ],
+     "parts": [
+      {
+       "words": "understand",
+       "at": 19,
+       "gives": "DIG",
+       "note": "to dig is old slang for to understand or appreciate"
+      },
+      {
+       "words": "Italian",
+       "at": 30,
+       "gives": "IT",
+       "note": "IT is the abbreviation for Italian, as in the vermouth 'gin and it'"
+      },
+      {
+       "words": "a",
+       "at": 45,
+       "gives": "A"
+      },
+      {
+       "words": "Latin",
+       "at": 47,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A translation machine can cope with a modern language if taught its ancestor.",
+     "walkthrough": "'Base' sets the last letters at the foot of the answer, which runs downwards.",
+     "definitionFit": "A machine of this kind works with numbers, usually ones and zeros, unlike an analogue one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "understand"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1273,49 @@
     "text": "The day when motorists go out sounds tough",
     "enumeration": "6"
    },
-   "solution": "STURDY"
+   "solution": "STURDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tough",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "go out",
+       "at": 23,
+       "note": "to go out is to leave, so these letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The day",
+       "at": 0,
+       "gives": "SATURDAY",
+       "note": "the day wanted is Saturday, one of the seven"
+      },
+      {
+       "words": "motorists",
+       "at": 13,
+       "gives": "AA",
+       "note": "the AA is the Automobile Association, a British club for drivers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The busiest time on the roads seems hard going.",
+     "walkthrough": "'Go out' removes both As of SATURDAY, which stand apart. The AA is a British motoring club. 'Sounds' suggests a homophone, but there is none.",
+     "definitionFit": "Boots of this kind are strongly made and stand up to hard wear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sounds"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,7 +1329,52 @@
     "text": "He turns out Epsom's first winner",
     "enumeration": "7"
    },
-   "solution": "EVICTOR"
+   "solution": "EVICTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He turns out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 21,
+         "note": "first asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Epsom's",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "winner",
+       "at": 27,
+       "gives": "VICTOR",
+       "note": "a victor is the one who wins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man proves to be the earliest winner at a racecourse.",
+     "walkthrough": "'First' looks as if it describes the winner, but it picks the E of Epsom, an English racecourse town. 'Turns out' means throws out.",
+     "definitionFit": "A landlord who expels tenants from a house turns them out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 24,
@@ -408,6 +1387,34 @@
    "clue": {
     "text": "But one is not usually struck in the ear",
     "enumeration": "5"
+   },
+   "solution": "INCUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But one is not usually struck in the ear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But one is not usually struck in the ear",
+       "at": 0,
+       "note": "a blacksmith strikes an anvil, but the anvil in the ear is a tiny bone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'One' looks like a person being hit, but it is an anvil: a smith's is struck with a hammer, the ear's is a bone.",
+     "definitionFit": "It is the anatomical name, from Latin, for the anvil bone of the middle ear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "struck"
+    }
    }
   },
   {
@@ -422,7 +1429,65 @@
     "text": "Month the staff came to end of merit increase",
     "enumeration": "7"
    },
-   "solution": "AUGMENT"
+   "solution": "AUGMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "increase",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "came to",
+       "at": 16,
+       "note": "coming to something means arriving next to it, so the parts meet"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Month",
+       "at": 0,
+       "gives": "AUG",
+       "note": "Aug is short for August"
+      },
+      {
+       "words": "staff",
+       "at": 10,
+       "gives": "MEN",
+       "note": "men are the workers or crew under someone's command"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 24,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "merit",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Employees saw their performance-related pay rises stop that month.",
+     "walkthrough": "'Merit increase' reads as a pay rise, but the phrase splits: 'end of' takes the T of merit, and 'came to' joins it on.",
+     "definitionFit": "To add to an income is to make it larger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "merit"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1501,43 @@
     "text": "Some dare, naturally, in the battle-zone",
     "enumeration": "5"
    },
-   "solution": "ARENA"
+   "solution": "ARENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "battle-zone",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means a part only, so a run of letters inside the words is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dare, naturally",
+       "at": 5,
+       "gives": "ARENA",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain soldiers take risks by instinct when they are in combat.",
+     "walkthrough": "'Some' picks out the run of letters. 'In the' only leads to the definition, since the answer is a noun for the place itself.",
+     "definitionFit": "Gladiators fought in this central space of a Roman amphitheatre."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 26,
@@ -455,6 +1556,36 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PICTURERESTORER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who would bring back hanging?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who would bring back hanging",
+       "at": 0,
+       "note": "the hanging is a work of art on a wall, and bringing it back means repairing it to its old condition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A campaigner wants the death penalty reintroduced.",
+     "walkthrough": "The clue sounds like a supporter of capital punishment, but the hanging is on a gallery wall.",
+     "definitionFit": "Paintings hang on walls, and this craftsman returns damaged ones to their original state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hanging"
+    }
    }
   },
   {
@@ -468,6 +1599,46 @@
    "clue": {
     "text": "Sailor from East Indies left a mark",
     "enumeration": "6"
+   },
+   "solution": "LASCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sailor from East Indies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "left",
+       "at": 24,
+       "gives": "L"
+      },
+      {
+       "words": "a",
+       "at": 29,
+       "gives": "A"
+      },
+      {
+       "words": "mark",
+       "at": 31,
+       "gives": "SCAR",
+       "note": "a scar is the mark a wound leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman from Asia made a lasting impression.",
+     "walkthrough": "'Left' reads as a verb, but it is the direction, shortened to its initial.",
+     "definitionFit": "It is an old word for an Indian or south-east Asian seaman on European ships."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -482,7 +1653,50 @@
     "text": "Happy to receive licence here in Scotland?",
     "enumeration": "8"
    },
-   "solution": "DALLOWAY"
+   "solution": "GALLOWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here in Scotland?",
+      "at": 25,
+      "note": "the phrase points to a place that is in Scotland"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to receive",
+       "at": 6,
+       "note": "receiving something means taking it in, so one part holds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Happy",
+       "at": 0,
+       "gives": "GAY",
+       "note": "gay in its older sense means cheerful"
+      },
+      {
+       "words": "licence",
+       "at": 17,
+       "gives": "ALLOW",
+       "note": "read as a verb (usually spelt license), it means to permit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish publican is delighted to be granted a permit.",
+     "walkthrough": "'Licence' looks like a noun but must be a verb, to permit. 'To receive' puts that word inside the one for happy.",
+     "definitionFit": "It is a region in the far south-west of the country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "licence"
+    }
+   }
   }
  ]
 }
