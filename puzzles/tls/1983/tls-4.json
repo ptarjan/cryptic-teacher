@@ -15,8 +15,45 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "CRUSOE",
+   "1-down": "CABOTAGE",
+   "3-down": "OSTROGOTH",
+   "4-across": "EFTSOONS",
+   "5-down": "FRATERNISATION",
+   "6-down": "SLANG",
+   "7-down": "OTRANTO",
+   "8-down": "SOLACE",
+   "9-down": "TRISTRAMSHANDY",
+   "10-across": "BARATARIA",
+   "11-across": "APRIL",
+   "12-across": "TEDIOUS",
+   "13-across": "EUGENIC",
+   "14-across": "GRECO",
+   "15-across": "RINGWOOD",
+   "16-down": "WIDOWHOOD",
+   "17-down": "PATHETIC",
+   "18-across": "BERHYMES",
+   "19-down": "EUSTACE",
+   "20-across": "DIANA",
+   "21-down": "ARABIAN",
+   "22-down": "AMOUNT",
+   "23-across": "MESSIAH",
+   "24-down": "ILIAD",
+   "25-across": "TOWPATH",
+   "26-across": "URALI",
+   "27-across": "NEOLOGIST",
+   "28-across": "TUESDAYS",
+   "29-across": "EDENIC"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +67,11 @@
     "text": "Empty bottle would have disappointed him.",
     "enumeration": "6"
    },
-   "solution": "CRUSOE"
+   "solution": "CRUSOE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Empty bottle would have disappointed him.' The parse is O inside CRUSE (a bottle with nothing in it), so 'Empty' does two jobs: it supplies the O and is the only word that can signal the container.",
+    "clue": "Empty bottle would have disappointed him."
+   }
   },
   {
    "number": 1,
@@ -44,7 +85,30 @@
     "text": "Time of exploration for coastal trading.",
     "enumeration": "8"
    },
-   "solution": "CABOTAGE"
+   "solution": "CABOTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time of exploration",
+      "at": 0,
+      "meaning": "the era of John and Sebastian, father-and-son navigators of Tudor times, named after their family"
+     },
+     {
+      "text": "coastal trading",
+      "at": 24,
+      "meaning": "the carrying of goods by ship between ports of one country"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Put a space after the fifth letter: the 'Cabot age' is the era of the explorers John and Sebastian Cabot.",
+     "definitionFit": "Split in two it names the era of the explorers John and Sebastian Cabot; whole, it is the shipping term for carrying goods along a shore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,6 +121,42 @@
    "clue": {
     "text": "Stanley Featherstonehaugh named after our hill-crest?",
     "enumeration": "7"
+   },
+   "solution": "UKRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stanley Featherstonehaugh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "our",
+       "at": 38,
+       "gives": "UK",
+       "note": "the paper is British, so what is ours belongs to the United Kingdom"
+      },
+      {
+       "words": "hill-crest",
+       "at": 42,
+       "gives": "RIDGE",
+       "note": "the crest of a hill is the long narrow line along its top"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with a grand name may owe it to a local hilltop.",
+     "walkthrough": "Stanley Featherstonehaugh are the first names of P. G. Wodehouse's ever-hopeful schemer, so the clue leaves you to supply his surname.",
+     "definitionFit": "These are the forenames of P. G. Wodehouse's comic schemer, who is usually known by his surname."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "named"
+    }
    }
   },
   {
@@ -71,7 +171,40 @@
     "text": "Tribesman unlikely to go short.",
     "enumeration": "9"
    },
-   "solution": "OSTROGOTH"
+   "solution": "OSTROGOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tribesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unlikely",
+       "at": 10,
+       "note": "unlikely suggests something odd or improbable, so the letters turn up in an unexpected order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to go short",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of a tribe will probably always have enough.",
+     "definitionFit": "A member of the eastern Germanic people who ruled Italy after the fall of Rome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "unlikely"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +218,30 @@
     "text": "How marine killer's hand was dropped later.",
     "enumeration": "8"
    },
-   "solution": "EFTSOONS"
+   "solution": "EFTSOONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How marine killer's hand was dropped",
+      "at": 0,
+      "meaning": "in Coleridge's poem the old sailor who shot the albatross lets go of the wedding guest, and this word says how promptly"
+     },
+     {
+      "text": "later",
+      "at": 37,
+      "meaning": "an archaic adverb meaning soon afterwards"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'marine killer' is Coleridge's Ancient Mariner, who shot the albatross: 'Eftsoons his hand dropt he.'",
+     "definitionFit": "Coleridge uses this archaic adverb, meaning soon afterwards, when the Ancient Mariner lets go of the wedding guest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "marine"
+    }
+   }
   },
   {
    "number": 5,
@@ -99,7 +255,40 @@
     "text": "Not always characteristic of the Karamazovs to infer Tsarina unfit!",
     "enumeration": "14"
    },
-   "solution": "FRATERNISATION"
+   "solution": "FRATERNISATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not always characteristic of the Karamazovs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unfit",
+       "at": 61,
+       "note": "unfit means not in good shape, so the letters have to be put into a different one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to infer Tsarina",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dostoevsky's family do not always conclude that the Russian empress is unsuitable.",
+     "definitionFit": "Dostoevsky's Karamazovs are brothers, yet they often fail to behave in a brotherly, friendly way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "unfit"
+    }
+   }
   },
   {
    "number": 6,
@@ -113,7 +302,28 @@
     "text": "Jargon for watch-chain.",
     "enumeration": "5"
    },
-   "solution": "SLANG"
+   "solution": "SLANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jargon",
+      "at": 0,
+      "meaning": "the informal vocabulary of a particular group or trade"
+     },
+     {
+      "text": "watch-chain",
+      "at": 11,
+      "meaning": "an old underworld word for the chain that holds a pocket watch"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word for a group's informal vocabulary was also old thieves' talk for the chain on a pocket watch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -127,7 +337,30 @@
     "text": "Horace's castle and cape in Italy.",
     "enumeration": "7"
    },
-   "solution": "OTRANTO"
+   "solution": "OTRANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horace's castle",
+      "at": 0,
+      "meaning": "Horace Walpole set his Gothic novel of 1764 in a castle, and the title names it"
+     },
+     {
+      "text": "cape in Italy",
+      "at": 20,
+      "meaning": "a headland at the heel of Italy, its most easterly point"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "\"Horace\" beside Italy suggests the Roman poet; it is Horace Walpole, author of the Gothic novel The Castle of Otranto.",
+     "definitionFit": "Horace Walpole's Gothic novel is set in a castle here, and Italy's easternmost headland has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Horace's"
+    }
+   }
   },
   {
    "number": 8,
@@ -141,7 +374,41 @@
     "text": "Wordsworth found sonnet very good to intertwine.",
     "enumeration": "6"
    },
-   "solution": "SOLACE"
+   "solution": "SOLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wordsworth found sonnet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "very good",
+       "at": 24,
+       "gives": "SO",
+       "note": "said in agreement, as in 'if it please you, so', the little word means very good or very well"
+      },
+      {
+       "words": "to intertwine",
+       "at": 34,
+       "gives": "LACE",
+       "note": "to lace strands is to weave them together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet thought the fourteen-line form was excellent for weaving.",
+     "walkthrough": "Wordsworth's sonnet 'Nuns fret not' hopes that others will find 'brief solace there, as I have found'.",
+     "definitionFit": "Wordsworth wrote that he had found brief comfort in the small space of the sonnet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -161,7 +428,31 @@
      }
     ]
    },
-   "solution": "TRISTRAMSHANDY"
+   "solution": "TRISTRAMSHANDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel",
+      "at": 0,
+      "meaning": "Laurence Sterne's comic novel of the 1760s, named after its narrator"
+     },
+     {
+      "text": "remark-perhaps unworthy of Isolde",
+      "at": 6,
+      "meaning": "a rather coarse thing for the legendary heroine to say about her lover being useful or close by"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Move the space one letter back and the title becomes Isolde's rather unromantic comment that her lover, Tristram, is 'handy'.",
+     "definitionFit": "Sterne's comic masterpiece, respaced, becomes an unromantic comment by Isolde that her lover is useful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Novel"
+    }
+   }
   },
   {
    "number": 10,
@@ -175,7 +466,59 @@
     "text": "Knight without a song for Squire's Isle.",
     "enumeration": "9"
    },
-   "solution": "BARATARIA"
+   "solution": "BARATARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Squire's Isle",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 7,
+         "note": "without has an old sense of outside, so one part stands around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Knight",
+         "at": 0,
+         "gives": "BART",
+         "note": "Bart is short for baronet, a titled man addressed as Sir like a knight"
+        },
+        {
+         "words": "a",
+         "at": 15,
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "song",
+       "at": 17,
+       "gives": "ARIA",
+       "note": "an aria is a solo song in an opera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knight has nothing to sing in honour of a squire's island.",
+     "walkthrough": "'without' means outside here, putting BART around A. The squire is Sancho Panza, given an 'island' to govern in Don Quixote.",
+     "definitionFit": "In Don Quixote, the squire Sancho Panza is made governor of this so-called island."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 11,
@@ -189,7 +532,34 @@
     "text": "Cruellest debutante-of the year.",
     "enumeration": "5"
    },
-   "solution": "APRIL"
+   "solution": "APRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cruellest debutante-of the year",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cruellest debutante-of the year",
+       "at": 0,
+       "note": "the year's debutante is no society girl but a part of the calendar with a girl's name, which T. S. Eliot called the cruellest"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Waste Land by T. S. Eliot opens: 'April is the cruellest month'.",
+     "definitionFit": "T. S. Eliot's The Waste Land calls this month the cruellest, and it doubles as a young woman's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "debutante"
+    }
+   }
   },
   {
    "number": 12,
@@ -203,7 +573,42 @@
     "text": "Spread debts, as royalty according to Dogberry.",
     "enumeration": "7"
    },
-   "solution": "TEDIOUS"
+   "solution": "TEDIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as royalty according to Dogberry",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spread",
+       "at": 0,
+       "gives": "TED",
+       "note": "to ted is to spread out new-mown grass so that it dries into hay"
+      },
+      {
+       "words": "debts",
+       "at": 7,
+       "gives": "IOUS",
+       "note": "IOUs are written promises to pay what is owed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Debts were scattered about in the manner of kings, as a Shakespearean constable tells it.",
+     "walkthrough": "Dogberry is the muddled constable in Much Ado About Nothing, who says: 'if I were as tedious as a king'.",
+     "definitionFit": "Shakespeare's constable Dogberry takes a word for boring as praise, and compares himself to a king."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spread"
+    }
+   }
   },
   {
    "number": 13,
@@ -217,7 +622,41 @@
     "text": "Improving race — well done, Nicaragua!",
     "enumeration": "7"
    },
-   "solution": "EUGENIC"
+   "solution": "EUGENIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improving race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "well done",
+       "at": 17,
+       "gives": "EUGE",
+       "note": "euge is an old exclamation of praise, from Greek by way of Latin"
+      },
+      {
+       "words": "Nicaragua",
+       "at": 28,
+       "gives": "NIC",
+       "note": "NIC is the international vehicle registration code for Nicaragua"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Central American runner is cheered for getting better during a contest.",
+     "definitionFit": "Describes the discredited idea of bettering the human stock by selective breeding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 14,
@@ -231,7 +670,48 @@
     "text": "Noel, the expatriate painter?",
     "enumeration": "5"
    },
-   "solution": "GRECO"
+   "solution": "GRECO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noel, the expatriate painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Noel",
+       "at": 0,
+       "note": "split in two, this name is an instruction to do without a Spanish word for 'the'"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the expatriate painter",
+       "at": 6,
+       "gives": "ELGRECO",
+       "note": "the Cretan-born artist who worked in Toledo in Spain was nicknamed 'the Greek'"
+      },
+      {
+       "gives": "EL"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man called Noel may be an artist living abroad.",
+     "walkthrough": "'Noel' is read as 'no EL', so EL GRECO loses his EL.",
+     "definitionFit": "The Cretan artist who settled in Spain was known as 'the Greek'; this is his name without its article."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Noel"
+    }
+   }
   },
   {
    "number": 15,
@@ -245,7 +725,41 @@
     "text": "Call mad dog's noted name.",
     "enumeration": "8"
    },
-   "solution": "RINGWOOD"
+   "solution": "RINGWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dog's noted name",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Call",
+       "at": 0,
+       "gives": "RING",
+       "note": "to ring someone is to call them on the telephone"
+      },
+      {
+       "words": "mad",
+       "at": 5,
+       "gives": "WOOD",
+       "note": "wood is an archaic word for mad, used by Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shouts for a rabid dog by its famous name.",
+     "definitionFit": "A traditional hound's name, given to one of Actaeon's pack in The Merry Wives of Windsor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mad"
+    }
+   }
   },
   {
    "number": 16,
@@ -259,7 +773,34 @@
     "text": "Bold loss meant this for Warden's daughter.",
     "enumeration": "9"
    },
-   "solution": "WIDOWHOOD"
+   "solution": "WIDOWHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bold loss meant this for Warden's daughter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bold loss meant this for Warden's daughter",
+       "at": 0,
+       "note": "Bold is a surname: in Trollope's Barchester novels John Bold marries Eleanor, daughter of the Warden, and dies young"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "\"Bold\" looks like an adjective; it is John Bold, whose death leaves Eleanor, the daughter in Trollope's The Warden, on her own.",
+     "definitionFit": "Eleanor, the Warden's daughter in Trollope, was left in this state when her husband John Bold died."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bold"
+    }
+   }
   },
   {
    "number": 17,
@@ -273,7 +814,39 @@
     "text": "That epic could be a sort of fallacy.",
     "enumeration": "8"
    },
-   "solution": "PATHETIC"
+   "solution": "PATHETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sort of fallacy",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 10,
+       "note": "could be says the letters have the makings of something else once they are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "That epic",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The long heroic poem may rest on a kind of false reasoning.",
+     "definitionFit": "Ruskin's term for giving human feelings to nature puts this adjective before 'fallacy'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -287,7 +860,36 @@
     "text": "E.g., for instance, what Orlando does in Arden play.",
     "enumeration": "8"
    },
-   "solution": "BERHYMES"
+   "solution": "BERHYMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what Orlando does in Arden play",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BE RHYMES",
+     "parts": [
+      {
+       "words": "E.g., for instance",
+       "at": 0,
+       "note": "take the two letters separately: each, said by name, ends with the same sound as the second letter of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An example is wanted of how Orlando behaves in As You Like It.",
+     "walkthrough": "The letters E and G are, for instance, 'be' rhymes. In As You Like It, Orlando hangs verses about Rosalind on the trees of Arden.",
+     "definitionFit": "In As You Like It, Orlando writes verses about Rosalind, who says she was never so treated before."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "E.g."
+    }
+   }
   },
   {
    "number": 19,
@@ -301,7 +903,34 @@
     "text": "Titled man associated with ice.",
     "enumeration": "7"
    },
-   "solution": "EUSTACE"
+   "solution": "EUSTACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Titled man associated with ice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Titled man associated with ice",
+       "at": 0,
+       "note": "titled means named in the title of a book, and ice is slang for diamonds"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The book is Trollope's The Eustace Diamonds, about a necklace that Sir Florian's widow refuses to give back.",
+     "definitionFit": "Sir Florian's surname stands beside the diamonds in the title of a Trollope novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ice"
+    }
+   }
   },
   {
    "number": 20,
@@ -315,7 +944,48 @@
     "text": "Princess not in State.",
     "enumeration": "5"
    },
-   "solution": "DIANA"
+   "solution": "DIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Princess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 9,
+       "note": "not says that something is absent, so those letters are left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "State",
+       "at": 16,
+       "gives": "INDIANA",
+       "note": "Indiana is a state in the American Midwest"
+      },
+      {
+       "words": "in",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal lady is out of the country.",
+     "walkthrough": "'not' takes IN away from INDIANA.",
+     "definitionFit": "The first wife of the then Prince Charles, who held the title Princess of Wales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 21,
@@ -329,7 +999,34 @@
     "text": "Description of M1 entertainments?",
     "enumeration": "7"
    },
-   "solution": "ARABIAN"
+   "solution": "ARABIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Description of M1 entertainments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Description of M1 entertainments",
+       "at": 0,
+       "note": "M1 is not the British motorway but M, the Roman thousand, and one more: the number of nights Scheherazade told her tales"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "\"M1\" looks like the motorway from London to Leeds; it is 1001, as in The Arabian Nights' Entertainments.",
+     "definitionFit": "The thousand and one tales told by Scheherazade are known in English as this kind of Nights' Entertainments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "M1"
+    }
+   }
   },
   {
    "number": 22,
@@ -343,7 +1040,35 @@
     "text": "Quantity Richard badly needed.",
     "enumeration": "6"
    },
-   "solution": "AMOUNT"
+   "solution": "AMOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quantity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A MOUNT",
+     "parts": [
+      {
+       "words": "Richard badly needed",
+       "at": 9,
+       "note": "Shakespeare's Richard III, on foot at the Battle of Bosworth, offers his kingdom for a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Richard was desperately short of a certain quantity of something.",
+     "definitionFit": "A general word for how much of something there is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Richard"
+    }
+   }
   },
   {
    "number": 23,
@@ -357,7 +1082,46 @@
     "text": "IHS — same, yet different.",
     "enumeration": "7"
    },
-   "solution": "MESSIAH"
+   "solution": "MESSIAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "IHS — same, yet different",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "yet different",
+       "at": 12,
+       "note": "yet different says the letters are all kept but end up in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "IHS",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "same",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A sacred monogram stands for the same person in another form.",
+     "definitionFit": "IHS is a monogram of the name Jesus, so it stands for the same person under a different title."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 24,
@@ -371,7 +1135,53 @@
     "text": "Story written up in the Dailies.",
     "enumeration": "5"
    },
-   "solution": "ILIAD"
+   "solution": "ILIAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Story",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "written up",
+       "at": 6,
+       "note": "in a down entry, written up means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 17,
+         "note": "in says the letters sit inside what is printed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dailies",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The newspapers have covered an event.",
+     "walkthrough": "'in' finds DAILI inside 'Dailies', and 'written up' turns it to read upwards.",
+     "definitionFit": "Homer's epic poem tells of the anger of Achilles during the siege of Troy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 25,
@@ -385,7 +1195,53 @@
     "text": "Isis has more than one, possibly two-way.",
     "enumeration": "7"
    },
-   "solution": "TOWPATH"
+   "solution": "TOWPATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Isis has more than one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 24,
+         "note": "possibly suggests one of several arrangements the letters might take"
+        }
+       ],
+       "parts": [
+        {
+         "words": "two",
+         "at": 33,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "way",
+       "at": 37,
+       "gives": "PATH",
+       "note": "a path is a way to walk along"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Egyptian goddess has several of something, which may run in both directions.",
+     "walkthrough": "\"Isis\" looks like the goddess; it is the name of the Thames at Oxford. 'possibly' turns TWO into TOW.",
+     "definitionFit": "The Isis is the Thames at Oxford, with riverside tracks once used by horses pulling barges."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Isis"
+    }
+   }
   },
   {
    "number": 26,
@@ -399,7 +1255,42 @@
     "text": "Naturalist helps to identify number.",
     "enumeration": "5"
    },
-   "solution": "URALI"
+   "solution": "URALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "number",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "helps to identify",
+       "at": 11,
+       "note": "helps to identify says that part of what is printed spells out the thing wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Naturalist",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert on wildlife assists in working out a figure.",
+     "walkthrough": "\"number\" looks like a figure; read it as 'numb-er', something that numbs. 'helps to identify' points to the letters inside 'Naturalist'.",
+     "definitionFit": "Another name for curare, the South American arrow poison, which paralyses and so numbs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 27,
@@ -413,7 +1304,39 @@
     "text": "Joyce perhaps finding new word for ten igloos.",
     "enumeration": "9"
    },
-   "solution": "NEOLOGIST"
+   "solution": "NEOLOGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joyce perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new word for",
+       "at": 22,
+       "note": "new word for says that a different word is to be made out of the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ten igloos",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "James Joyce may be inventing a term for a group of snow houses.",
+     "definitionFit": "James Joyce coined many new words, above all in Finnegans Wake, so he is an example."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -427,7 +1350,11 @@
     "text": "Drinking nights at the Cross keys in Crossmichael.",
     "enumeration": "8"
    },
-   "solution": "TUESDAYS"
+   "solution": "TUESDAYS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Drinking nights at the Cross keys in Crossmichael.' It appears to rest on a literary reference to the Cross Keys inn at Crossmichael; the source is not identified, and no wordplay accounts for the letters of TUESDAYS.",
+    "clue": "Drinking nights at the Cross keys in Crossmichael."
+   }
   },
   {
    "number": 29,
@@ -441,7 +1368,69 @@
     "text": "Describing Milton's loss eyesight's beginning to cloud in last month.",
     "enumeration": "6"
    },
-   "solution": "EDENIC"
+   "solution": "EDENIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describing Milton's loss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning",
+         "at": 36,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eyesight's",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to cloud",
+         "at": 46,
+         "note": "to cloud is to make muddy or confused, so the letters are stirred into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 55,
+         "note": "taken as written"
+        },
+        {
+         "words": "last month",
+         "at": 58,
+         "gives": "DEC",
+         "note": "Dec. is short for December, the final month of the year"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Milton's sight started to fail a few weeks ago.",
+     "walkthrough": "\"Milton's loss\" looks like his blindness; it is the loss in Paradise Lost. 'beginning' gives E, and 'to cloud' turns IN and DEC into DENIC.",
+     "definitionFit": "What is lost in Milton's Paradise Lost is the garden of Adam and Eve, so this adjective describes it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "loss"
+    }
+   }
   }
  ]
 }
