@@ -1236,10 +1236,14 @@ try:
     same("a wordplay quote in neither clue is flagged", ["QUOTE"], quote_flags(swapped("Fruit", "Dog ran")))
 
     # FOREIGN: answers another puzzle of the series already owns at the same lights are refused at the write.
-    def lights(pid, words, clue="c"):
+    def lights(pid, words):
+        # The clue is words of its own per puzzle and light: alike_text reads letters only, so digits in an id
+        # would leave two puzzles' clues the same words.
+        def clue_words(i):
+            return " ".join("".join(chr(97 + int(d)) for d in f"{pid}{i}{k}" if d.isdigit()) + "x" * k for k in range(3))
         return {"id": pid, "entries": [
             {"number": i + 1, "direction": "down", "position": {"x": 2 * i, "y": 0}, "length": len(w),
-             "clue": {"text": f"{clue} {pid} {i} {w[:2]}"}, "solution": w} for i, w in enumerate(words)]}
+             "clue": {"text": clue_words(i)}, "solution": w} for i, w in enumerate(words)]}
 
     owner = lights("t-10", ["WITHOUT", "NITPICK", "TOUCHED", "GOULASH", "PETERANDTHEWOLF", "EARTHLY", "TANGELO", "TERRIFY"])
     held = {"t-10": owner}

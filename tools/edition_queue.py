@@ -955,9 +955,7 @@ def plan(papers, cache=fa.CACHE, reread=None, out=None):
     try:
         # One scope for the whole plan: each series is listed and the VLM probed once, not per paper.
         with fa.held_once(), plan_fast.scope(fa):
-            planned = _plan_kept(papers, cache, reread, out)
-            # An edition dated before cryptics existed (cryptic_epoch) can file nothing: neither scanned nor read.
-            return arrange_first_reads((cryptic_epoch.without_early(planned[0]), cryptic_epoch.without_early(planned[1]), *planned[2:]), out)
+            return arrange_first_reads(_plan_kept(papers, cache, reread, out), out)
     finally:
         # The listings are a hint for the next process (each stands only while its dir_key does), and
         # pickling them is ~1s CPU a plan: written at most every DIR_SAVE_EVERY seconds, first plan included.
@@ -1754,6 +1752,9 @@ def _plan_kept(papers, cache, reread, out):
         return last["result"]
     notes = []
     result = _plan(papers, cache, reread, notes, asked, stamps)
+    # An edition dated before cryptics existed (cryptic_epoch) can file nothing: neither scanned nor read. Left out
+    # here, before the lists are kept, so a plan that reuses them hands back the same lists, not filtered copies.
+    result = (cryptic_epoch.without_early(result[0]), cryptic_epoch.without_early(result[1]), *result[2:])
     if out is not None:
         out.extend(notes)
     # Notes about a slow plan describe that plan, not the one that reuses it.
