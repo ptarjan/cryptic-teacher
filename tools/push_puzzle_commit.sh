@@ -270,21 +270,6 @@ flush() {
   done
 }
 
-case "${1:-}" in
-  --flush) flush; exit 0 ;;
-  --sync-target)
-    tip=$(git rev-parse -q --verify "$BATCH_REF") && git merge-base --is-ancestor origin/master "$tip" &&
-      { echo "$tip"; exit 0; }
-    git rev-parse origin/master; exit $? ;;
-esac
-
-take_lock
-
-commit=$(git rev-parse --verify -q "${1:-HEAD}^{commit}") || {
-  echo "push_puzzle_commit: no such commit: ${1:-HEAD}" >&2; exit 2; }
-parent=$(git rev-parse --verify -q "$commit^") || {
-  echo "push_puzzle_commit: $commit has no parent to diff against" >&2; exit 2; }
-
 # partial_replay <conflicted tree> <onto> <path>...: <onto>'s tree with the
 # clean merges of the conflicted tree and the conflicted paths left as <onto>
 # has them. Only for a commit of two or more puzzle files whose conflicts are
@@ -378,6 +363,22 @@ settle_conflict() {
   fi
   return 1
 }
+
+# Below every function: --flush replays the batch too, and needs settle_conflict.
+case "${1:-}" in
+  --flush) flush; exit 0 ;;
+  --sync-target)
+    tip=$(git rev-parse -q --verify "$BATCH_REF") && git merge-base --is-ancestor origin/master "$tip" &&
+      { echo "$tip"; exit 0; }
+    git rev-parse origin/master; exit $? ;;
+esac
+
+take_lock
+
+commit=$(git rev-parse --verify -q "${1:-HEAD}^{commit}") || {
+  echo "push_puzzle_commit: no such commit: ${1:-HEAD}" >&2; exit 2; }
+parent=$(git rev-parse --verify -q "$commit^") || {
+  echo "push_puzzle_commit: $commit has no parent to diff against" >&2; exit 2; }
 
 final=0
 for attempt in 1 2 3 4 5 6 7 8 9 10; do
