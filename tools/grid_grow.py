@@ -41,14 +41,20 @@ def boxes(box, why, sizes, limit=None):
     if not m:
         return []
     rows, cols = int(m[1]), int(m[2])
-    need_y, need_x = missing(rows, sizes), missing(cols, sizes)
-    if need_x is None or need_y is None or not (need_x or need_y):
+    if rows == cols and rows in sizes:
         return []
     x0, y0, x1, y1 = box
     px, py = (x1 - x0) / cols, (y1 - y0) / rows
-    xs = [(x0, x1)] if not need_x else [(x0 - round(px * need_x), x1), (x0, x1 + round(px * need_x))]
-    ys = [(y0, y1)] if not need_y else [(y0 - round(py * need_y), y1), (y0, y1 + round(py * need_y))]
-    out = [(a, c, b, d) for a, b in xs for c, d in ys]
+    out = []
+    # The side the lattice is a part of: each size at or over both counts that lacks at most MOST_MISSING cells either way,
+    # the grid's cells missing on the low or the high side of each axis that lacks any. A square lattice of a size lacks none.
+    for side in sizes:
+        need_y, need_x = side - rows, side - cols
+        if side < max(rows, cols) or max(need_x, need_y) > MOST_MISSING or not (need_x or need_y):
+            continue
+        xs = [(x0, x1)] if not need_x else [(x0 - round(px * need_x), x1), (x0, x1 + round(px * need_x))]
+        ys = [(y0, y1)] if not need_y else [(y0 - round(py * need_y), y1), (y0, y1 + round(py * need_y))]
+        out += [(a, c, b, d) for a, b in xs for c, d in ys]
     if limit is not None:
         out = [(max(0, a), max(0, c), min(limit[0], b), min(limit[1], d)) for a, c, b, d in out]
         out = [b for b in out if b != tuple(box) and b[2] > b[0] and b[3] > b[1]]
@@ -92,3 +98,24 @@ def grow(img, box, why, read, sizes):
         if grid:
             found.append((b, grid, buf.getvalue()))
     return found[0] if found and all(f[1] == found[0][1] for f in found) else None
+
+
+def sizes():
+    """The sides a grown crop may be: trove_grid.SIZES and the barred 12 (ios_barred.CELLS)."""
+    import ios_barred
+    import trove_grid
+    return tuple(sorted({*trove_grid.SIZES, ios_barred.CELLS}))
+
+
+def read(source):
+    """(grid, why) of a crop's file or buffer: trove_grid's read, else the Independent on Sunday's barred 12x12 (ios_barred),
+    which reads only a grid with no block whose bars lie half-turn symmetric."""
+    import ios_barred
+    import trove_grid
+    got = trove_grid.read_grid(source)
+    if got[0]:
+        return got
+    if hasattr(source, "seek"):
+        source.seek(0)
+    barred = ios_barred.read_crop(source)
+    return barred if barred[0] else got

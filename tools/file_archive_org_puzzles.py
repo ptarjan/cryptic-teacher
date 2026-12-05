@@ -15208,8 +15208,7 @@ def scaled_grid_read(path):
         return grid, why
     # The Independent on Sunday's 12x12 barred Beelzebub (no blocks, SIZES has no 12): ios_barred reads its bars.
     # A lattice counted a row or column off (11x12, 12x13, 8x12: IOS_EVEN) is the same barred grid, read evenly.
-    if why and re.match(r"the white cells span (?:8|9|1[0-3]) rows and (?:4|8|9|1[0-3]) columns", why) \
-            and re.search(r"\b12\b", why):
+    if why and re.match(r"the white cells span (?:8|9|1[0-3]) rows and (?:4|8|9|1[0-3]) columns", why):
         import ios_barred
         barred_rows, _ = ios_barred.read_grid(path)
         if barred_rows:
@@ -22334,14 +22333,14 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # Cut afresh on every read, so the crop is always of this grid box.
     img.crop((gbox[0] - 6, gbox[1] - 6, gbox[2] + 6, gbox[3] + 6)).save(gpath)
     image, why = scaled_grid(gpath)
-    if not image and grid_grow.boxes(gbox, why, trove_grid.SIZES):
+    if not image and grid_grow.boxes(gbox, why, grid_grow.sizes()):
         # GRID_GROW: a lattice a row or column short of a size is a crop cut short of its frame: the one wider cut that reads stands.
-        grown = grid_grow.grow(img, gbox, why, lambda f: trove_grid.read_grid(f), trove_grid.SIZES)
+        grown = grid_grow.grow(img, gbox, why, grid_grow.read, grid_grow.sizes())
         if grown is not None:
             gpath.write_bytes(grown[2])
             image, why = scaled_grid(gpath)
-            if image:
-                verdict["gridGrown"] = list(grown[0])
+            image, why = (image, why) if image else (grown[1], None)
+            verdict["gridGrown"] = list(grown[0])
     if not image and kind == "iosframe":
         # IOS_FRAME: the crop is the grid's own frame: its 12 x 12 cells read evenly over it, the bars the second reader.
         import ios_barred

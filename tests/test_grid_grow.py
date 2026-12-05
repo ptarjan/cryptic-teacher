@@ -43,4 +43,7 @@ lg = gg.boxes((0, 0, 716, 654), "a 15x15 lattice at 47px a cell is larger than t
 assert lg == [(0, 0, 716, 705)], lg
 assert gg.boxes((0, 0, 716, 700), "a 15x15 lattice at 47px a cell is larger than the 716x700px frame", SIZES) == []
 assert gg.boxes((0, 0, 700, 700), "a 14x14 lattice at 47px a cell is larger than the 700x700px frame", (13, 15)) == []
+# the barred Independent on Sunday: 11 rows and 10 columns is a 12x12 grid's part (or an 11x11's): both sides are tried
+bx = gg.boxes((0, 0, 1000, 1100), "the white cells span 11 rows and 10 columns", (9, 11, 12, 13), limit=(2000, 2000))
+assert (0, 0, 1100, 1100) in bx and (0, 0, 1200, 1200) in bx, bx
 print("ok")

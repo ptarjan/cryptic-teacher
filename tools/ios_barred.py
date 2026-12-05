@@ -258,6 +258,27 @@ _FOUND = {}
 FOUND_MAX = 8
 
 
+def found_in(gray):
+    """The listener_grid 12x12 grid found in `gray` (a crop as a uint8 array), or None (found_grid's search)."""
+    found = [g for g in lg.find_grids(gray) if g.get("rows") and len(g["rows"]) == CELLS
+             and all(len(r) == CELLS for r in g["rows"])]
+    found.sort(key=lambda g: (g["box"][2] - g["box"][0]) * (g["box"][3] - g["box"][1]), reverse=True)
+    if not found:
+        # The rules counted wrong (11x12, 12x11, none at all: a bar or a printed number read as a rule, a
+        # broken rule missed) but the crop is the grid's frame: read the 12 x 12 cells evenly over it.
+        found = [e for e in (evened(gray, g) for g in lg.find_grids(gray)) if e is not None]
+        found.sort(key=lambda g: (g["box"][2] - g["box"][0]) * (g["box"][3] - g["box"][1]), reverse=True)
+    return found[0] if found else None
+
+
+def read_crop(source, wanted=None):
+    """read_grid() of a crop's file or buffer."""
+    with Image.open(source) as im:
+        gray = np.asarray(im.convert("L"), dtype=np.uint8)
+    got = found_in(gray)
+    return read_found(got, wanted) if got else (None, "no 12x12 lattice of rules in the crop")
+
+
 def found_grid(path):
     """(listener_grid grid, None) of the crop at `path`, or (None, why)."""
     import os
@@ -266,17 +287,10 @@ def found_grid(path):
     if key not in _FOUND:
         with Image.open(path) as im:
             gray = np.asarray(im.convert("L"), dtype=np.uint8)
-        found = [g for g in lg.find_grids(gray) if g.get("rows") and len(g["rows"]) == CELLS
-                 and all(len(r) == CELLS for r in g["rows"])]
-        found.sort(key=lambda g: (g["box"][2] - g["box"][0]) * (g["box"][3] - g["box"][1]), reverse=True)
-        if not found:
-            # The rules counted wrong (11x12, 12x11, none at all: a bar or a printed number read as a rule, a
-            # broken rule missed) but the crop is the grid's frame: read the 12 x 12 cells evenly over it.
-            found = [e for e in (evened(gray, g) for g in lg.find_grids(gray)) if e is not None]
-            found.sort(key=lambda g: (g["box"][2] - g["box"][0]) * (g["box"][3] - g["box"][1]), reverse=True)
+        found = [found_in(gray)]
         if len(_FOUND) >= FOUND_MAX:
             _FOUND.pop(next(iter(_FOUND)))
-        _FOUND[key] = found[0] if found else None
+        _FOUND[key] = found[0]
     got = _FOUND[key]
     return (got, None) if got else (None, "no 12x12 lattice of rules in the crop")
 
