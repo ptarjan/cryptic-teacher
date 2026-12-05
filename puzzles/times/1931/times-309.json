@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-17",
-  "check": "45 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 1-down, 10-down, 26-across",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "45 entries, 96 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "RANGOON",
    "2-down": "NOBODY",
@@ -52,6 +52,9 @@
    "41-across": "WIDES"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,11 +65,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "No organ can city.",
+    "text": "No organ (an) city.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "RANGOON"
+   "solution": "RANGOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "city",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "an",
+       "at": 10,
+       "note": "an is the paper's short form of anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No organ",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A city is pictured without a single organ to play.",
+     "definitionFit": "The former capital of Burma, now called Yangon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -81,7 +116,11 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "RESOURCEFULNESS"
+   "solution": "RESOURCEFULNESS",
+   "annotationWithheld": {
+    "why": "Held as 'Nurses cruel foes', whose letters rearrange exactly to the answer, but the label or indicator saying it is an anagram is missing, and there is no definition.",
+    "clue": "Nurses cruel foes"
+   }
   },
   {
    "number": 2,
@@ -96,7 +135,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "NOBODY"
+   "solution": "NOBODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whom did the jolly miller care for?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whom did the jolly miller care for?",
+       "at": 0,
+       "note": "an English folk song about the miller of Dee has him boast of caring for not one person, since not one cares for him"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the English folk song, the Miller of Dee sings that he cares for not a single person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -109,6 +173,33 @@
    "clue": {
     "text": "Roman cure for the unemployment problem.",
     "enumeration": "4"
+   },
+   "solution": "OPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roman cure for the unemployment problem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Roman cure for the unemployment problem",
+       "at": 0,
+       "note": "the cure for unemployment is work, and a Roman would say that in Latin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Latin word for work, which is what the unemployed need."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -123,6 +214,42 @@
     "text": "After 20 down it's before.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "ORE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says what is wanted comes behind some other letters, so those letters are taken off the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it's before",
+       "at": 14,
+       "gives": "BEFORE",
+       "note": "the whole word that the two pieces make together, taken as written"
+      },
+      {
+       "words": "20 down",
+       "at": 6,
+       "gives": "BEF",
+       "note": "the letters entered at 20 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is puzzlingly both after and before the same thing.",
+     "walkthrough": "There is no definition. 'After' means that writing this behind the entry at 20 down spells the last word of the clue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -143,7 +270,34 @@
      }
     ]
    },
-   "solution": "NESTEGG"
+   "solution": "NESTEGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This should enable one to shell out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This should enable one to shell out",
+       "at": 0,
+       "note": "to shell out is to pay, and savings let one do that; the shell also suits something a bird lays"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Savings put by for the future let one pay up, and the image behind the phrase has a shell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shell"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,7 +312,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "POTOMAC"
+   "solution": "POTOMAC",
+   "annotationWithheld": {
+    "why": "Held as 'Nothing keeps this river.' The river fits and Nothing could be O, but no wordplay accounts for the other letters; a word may be missing after 'keeps'.",
+    "clue": "Nothing keeps this river."
+   }
   },
   {
    "number": 6,
@@ -172,7 +330,32 @@
     "text": "Scots plaintiff.",
     "enumeration": "7"
    },
-   "solution": "PURSUER"
+   "solution": "PURSUER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scots plaintiff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scots plaintiff",
+       "at": 0,
+       "note": "Scottish law has its own term for the person who brings a civil action; there is no trick in the words"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Scottish courts this is the term for the party who brings a civil case."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -186,6 +369,47 @@
     "text": "The price backers are interested in would make the poem china.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "ODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the poem",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "would make",
+       "at": 36,
+       "note": "adding one thing would make the other, so taking it away again leaves what is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "china",
+       "at": 56,
+       "gives": "SPODE",
+       "note": "Spode is a make of English china"
+      },
+      {
+       "words": "The price backers are interested in",
+       "at": 0,
+       "gives": "SP",
+       "note": "SP is the starting price, the odds on a horse when the race begins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Investors' favourite price could turn a piece of verse into crockery.",
+     "definitionFit": "A lyric verse addressed to its subject, such as Keats wrote to a nightingale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -200,6 +424,34 @@
     "text": "One may have a disc on this.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "TENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One may have a disc on this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One may have a disc on this",
+       "at": 0,
+       "note": "'disc on' followed by the word wanted runs together into a word for dissatisfaction, which one may have"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A canvas shelter; written after 'disc on' it completes a word for dissatisfaction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "disc"
+    }
    }
   },
   {
@@ -214,6 +466,43 @@
     "text": "Retreat after a month in France.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "MAIDEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 8,
+       "note": "after says which piece comes second, so the one named first is written last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a month in France",
+       "at": 14,
+       "gives": "MAI",
+       "note": "mai is the French for May"
+      },
+      {
+       "words": "Retreat",
+       "at": 0,
+       "gives": "DEN",
+       "note": "a den is a private retreat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army withdraws following four weeks of fighting on French soil.",
+     "walkthrough": "This 1931 clue has no definition. 'after' puts the retreat behind the French month."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Retreat"
+    }
    }
   },
   {
@@ -225,7 +514,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Generally delivered to an audience of one two words",
+    "text": "Generally delivered to an audience of one (two words)",
     "enumeration": "7,8",
     "separators": [
      {
@@ -234,7 +523,32 @@
      }
     ]
    },
-   "solution": "CURTAINLECTURES"
+   "solution": "CURTAINLECTURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Generally delivered to an audience of one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Generally delivered to an audience of one",
+       "at": 0,
+       "note": "the talks are private scoldings, given by a wife to her husband in bed, so only one person hears them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Scoldings given by a wife to her husband in bed, behind the drapes, with only him to hear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 11,
@@ -249,7 +563,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PRELUDE"
+   "solution": "PRELUDE",
+   "annotationWithheld": {
+    "why": "Held as 'Opposite extreme to', which stops before saying what the answer is the opposite extreme to; the rest of the clue is missing.",
+    "clue": "Opposite extreme to"
+   }
   },
   {
    "number": 12,
@@ -264,7 +582,54 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SUBDUES"
+   "solution": "SUBDUES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 9,
+       "note": "to follow is to come behind, so one piece is placed after the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "an overturned",
+         "at": 16,
+         "note": "something overturned has been tipped the other way round, so its letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "'bus",
+         "at": 30,
+         "gives": "BUS",
+         "note": "taken as written; the apostrophe marks the old shortening of omnibus"
+        }
+       ]
+      },
+      {
+       "words": "Payments",
+       "at": 0,
+       "gives": "DUES",
+       "note": "dues are payments owed, such as a club's fees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After a road accident involving a bus, somebody has to pay compensation.",
+     "walkthrough": "This 1931 clue has no definition: 'an overturned' acts on the vehicle alone, and 'follow' puts the payments behind it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +644,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "RENTIER"
+   "solution": "RENTIER",
+   "annotationWithheld": {
+    "why": "Held as 'Fund holder, the sky.' The words 'the sky' appear to have strayed in from the end of 32 across, and the true ending of this clue is not known.",
+    "clue": "Fund holder, the sky."
+   }
   },
   {
    "number": 14,
@@ -294,7 +663,32 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "UNDO"
+   "solution": "UNDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impossible to do it to the past",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Impossible to do it to the past",
+       "at": 0,
+       "note": "what has happened cannot be reversed or cancelled, so 'do it' stands for that act of cancelling"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Past events cannot be cancelled or reversed, so this is the act nobody can perform on them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -309,7 +703,42 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "NEGUS"
+   "solution": "NEGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sort of liquor",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sort",
+       "at": 0,
+       "note": "to sort things is to put them into a different order, here the order of some letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sort",
+       "at": 5,
+       "gives": "GENUS",
+       "note": "a genus is a sort or class, as in biology"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is tidying a drinks cupboard, trading one kind of bottle for another.",
+     "definitionFit": "A hot drink of port or sherry with sugar, lemon and spice, named after an English colonel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    }
+   }
   },
   {
    "number": 15,
@@ -324,7 +753,30 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "NEEDING"
+   "solution": "NEEDING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 9,
+       "note": "anag is the usual short form of anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eden gin",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -339,7 +791,33 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "GROWLER"
+   "solution": "GROWLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad-tempered vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bad-tempered vehicle",
+       "at": 0,
+       "note": "an old four-wheeled horse-drawn cab had a nickname that also suits a surly person or dog"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The nickname of a four-wheeled horse cab, which also suits a dog or person in a surly mood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -354,7 +832,42 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "STRIPED"
+   "solution": "STRIPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "describes the tiger",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "when head to tail",
+       "at": 13,
+       "note": "head to tail says a letter travels between the front of the word and its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Three-footed",
+       "at": 0,
+       "gives": "TRIPEDS",
+       "note": "tripeds are three-footed creatures"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiger curled up nose to tail seems to have only three feet.",
+     "walkthrough": "'when head to tail' works from the answer: send its first letter to the end and it becomes the three-footed creatures.",
+     "definitionFit": "The tiger's coat has dark bands across it, so this adjective describes the animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -368,6 +881,44 @@
     "text": "Sounds as if she'd been thinning.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "LENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounds as if she'd been thinning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LENA",
+     "indicators": [
+      {
+       "text": "Sounds as if",
+       "at": 0,
+       "note": "this points to what the ear hears, so a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "she'd been thinning",
+       "at": 13,
+       "gives": "LEANER",
+       "note": "someone who has been thinning is now leaner"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A woman gives the impression that she has been losing weight.",
+     "definitionFit": "A woman's name, matching the 'she' of the clue, which in British speech suggests someone slimmer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -383,7 +934,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "EGRET"
+   "solution": "EGRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White heron",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "White heron",
+       "at": 0,
+       "note": "a plain description of a wading bird with white plumes; there is no trick in the words"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A wading bird with snowy plumage, once hunted for its plumes to trim hats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -398,7 +974,47 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "BEGORRA"
+   "solution": "BEGORRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Ireland",
+      "at": 72,
+      "note": "this only places the word: it is an exclamation associated with Irish speech"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To be a mendicant",
+       "at": 0,
+       "gives": "BEG",
+       "note": "a mendicant lives by asking for alms, so to be one is to beg"
+      },
+      {
+       "words": "the alternative",
+       "at": 32,
+       "gives": "OR",
+       "note": "or is the word that introduces an alternative"
+      },
+      {
+       "words": "artistic distinction",
+       "at": 51,
+       "gives": "RA",
+       "note": "RA is the abbreviation for Royal Academician, an honour given to British artists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In Ireland, an artist who fails to win honours is left asking strangers for money.",
+     "definitionFit": "A stage-Irish exclamation, a softened form of 'by God'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -412,6 +1028,33 @@
     "text": "Contemptible but not despicable.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "BEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contemptible but not despicable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Contemptible but not despicable",
+       "at": 0,
+       "note": "the British troops sent to France in 1914 called themselves the Old Contemptibles, after an insult credited to the Kaiser"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Initials of the British Expeditionary Force of 1914, whose men proudly called themselves the Old Contemptibles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Contemptible"
+    }
    }
   },
   {
@@ -427,7 +1070,33 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "ASS"
+   "solution": "ASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Double him in for a murderer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Double him in for a murderer",
+       "at": 0,
+       "note": "'him' is a fool: write the word for one twice, put 'in' after it, and the result is a word for a murderer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A fool, whose three letters written twice and followed by 'in' spell a hired killer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Double"
+    }
+   }
   },
   {
    "number": 22,
@@ -442,7 +1111,39 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "ENDUED"
+   "solution": "ENDUED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furnished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in says the needed letters are all to be found within the material, though in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dundee",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has fitted out a home in a Scottish city.",
+     "definitionFit": "Provided or supplied with something, such as a quality; an older spelling of 'endowed' in this sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -457,7 +1158,32 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "DISSUADE"
+   "solution": "DISSUADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discourage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Discourage",
+       "at": 0,
+       "note": "a plain definition: to talk somebody out of doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To talk somebody out of a course of action."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -472,7 +1198,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "ISABEL"
+   "solution": "ISABEL",
+   "annotationWithheld": {
+    "why": "Held as 'Were she what she says she might have played for these in.' The sentence breaks off at 'these in', so what she might have played for, and the wordplay with it, is missing.",
+    "clue": "Were she what she says she might have played for these in."
+   }
   },
   {
    "number": 25,
@@ -487,7 +1217,54 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "BEFRIEND"
+   "solution": "BEFRIEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it sounds companionable",
+      "at": 61,
+      "note": "the clue describes the word's friendly sense, though the word itself is a verb"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 18,
+       "note": "after says which piece comes second, so the one named first follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "20",
+       "at": 24,
+       "gives": "BEF",
+       "note": "the letters entered at 20 down"
+      },
+      {
+       "words": "Nothing in France",
+       "at": 0,
+       "gives": "RIEN",
+       "note": "rien is the French for nothing"
+      },
+      {
+       "words": "a little bad language",
+       "at": 31,
+       "gives": "D",
+       "note": "D is a polite printed form of 'damn', as in 'd—'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Since 1920 France has offered only mild swearing, though in a friendly tone.",
+     "definitionFit": "To make a companion of somebody, so the word has a friendly sound to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -502,7 +1279,33 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "FILLIPS"
+   "solution": "FILLIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Encouraging lips",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Encouraging lips",
+       "at": 0,
+       "note": "the word wanted means things that encourage or stimulate, and its last four letters are the lips"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Boosts or stimulants that spur somebody on, in a word that ends with the mouth's edges."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -513,11 +1316,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Hero-worship with might and manc?",
+    "text": "Hero-worship with might and mane?",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "LIONISE"
+   "solution": "LIONISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hero-worship with might and mane?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hero-worship with might and mane?",
+       "at": 0,
+       "note": "'might and main' means all one's strength; the changed spelling points to the big cat inside a verb for treating someone as a celebrity"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To treat somebody as a celebrity, in a verb that begins with the big cat that has a mane."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mane"
+    }
+   }
   },
   {
    "number": 28,
@@ -532,7 +1362,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ICELAND"
+   "solution": "ICELAND",
+   "annotationWithheld": {
+    "why": "Held as 'Frequent source of 33 depression. No, my dear child, those are elephants'. Part of 33 down's clue has run into this one, so its own words cannot be told apart for certain.",
+    "clue": "Frequent source of 33 depression. No, my dear child, those are elephants"
+   }
   },
   {
    "number": 29,
@@ -547,7 +1381,33 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "NIECE"
+   "solution": "NIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pawnbroker's relation, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pawnbroker's relation, perhaps",
+       "at": 0,
+       "note": "a pawnbroker is called 'uncle' in British slang, so the relation is one that an uncle has"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "British slang calls a pawnbroker 'uncle', and an uncle's relation may be his sibling's daughter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 30,
@@ -561,6 +1421,33 @@
     "text": "Pope did in numbers.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "LISP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pope did in numbers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pope did in numbers",
+       "at": 0,
+       "note": "this is the poet Alexander Pope, who wrote of his childish speech coming out in 'numbers', an old word for verse"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Alexander Pope said he spoke in verse as a child, with th for s, 'for the numbers came'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "numbers"
+    }
    }
   },
   {
@@ -575,6 +1462,29 @@
     "text": "Signal lamps do when turned to danger.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "GORED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GO RED",
+     "parts": [
+      {
+       "words": "Signal lamps do when turned to danger",
+       "at": 0,
+       "note": "a railway signal set to danger changes colour to tell the driver to stop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway signal is switched to warn an approaching train.",
+     "walkthrough": "There is no definition in this 1931 clue: the whole of it describes what the two halves say when the word is split."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -590,7 +1500,42 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "TROT"
+   "solution": "TROT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "deprived of",
+       "at": 6,
+       "note": "to be deprived of something is to have it taken away, so some letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Exile",
+       "at": 0,
+       "gives": "TROTSKY",
+       "note": "Leon Trotsky, the Russian revolutionary, was expelled from the Soviet Union in 1929"
+      },
+      {
+       "words": "the sky",
+       "at": 18,
+       "gives": "SKY",
+       "note": "taken as written, without its 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A banished prisoner is shut away where no daylight reaches.",
+     "walkthrough": "The clue dates from 1931, when Trotsky was the exile in the news. It has no definition: 'deprived of' simply takes the end off the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 33,
@@ -604,7 +1549,35 @@
     "text": "No, my dear child, those are elephants not kangaroos (hidden).",
     "enumeration": "4"
    },
-   "solution": "REEL"
+   "solution": "REEL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 54,
+       "note": "hidden says the letters wanted stand in a row inside the words of the clue"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No, my dear child, those are elephants not kangaroos",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At the zoo, a patient adult corrects a child who has mixed up the animals.",
+     "walkthrough": "There is no definition: the sentence is only a place for the letters, and 'hidden' says so openly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 34,
@@ -618,6 +1591,40 @@
     "text": "This dish may go west.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "STEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may go",
+       "at": 10,
+       "note": "letters that may go are free to move about, so they can settle in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "west",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plate of food might be sent off towards the sunset.",
+     "definitionFit": "Meat and vegetables cooked slowly in liquid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "west"
+    }
    }
   },
   {
@@ -632,6 +1639,11 @@
     "text": "We reach the south-east after a time",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "ERASE",
+   "annotationWithheld": {
+    "why": "Held as 'We reach the south-east after a time', with no closing stop. ERA (a time) and SE (south-east) give the letters, but the words that define the answer are missing.",
+    "clue": "We reach the south-east after a time"
    }
   },
   {
@@ -647,7 +1659,11 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "THEIR"
+   "solution": "THEIR",
+   "annotationWithheld": {
+    "why": "The clue held here, 'She would be a rich man in a manuscript', does not fit the answer. The last across clues are out of step: 'He and I are after a meal, not ours', held at 37 across, is the clue for this light.",
+    "clue": "She would be a rich man in a manuscript."
+   }
   },
   {
    "number": 37,
@@ -662,7 +1678,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ESSENCE"
+   "solution": "ESSENCE",
+   "annotationWithheld": {
+    "why": "The clue held here, 'He and I are after a meal, not ours,', does not fit the answer. The last across clues are out of step: 'Nothing can be itself without this', held at 39 across, is the clue for this light.",
+    "clue": "He and I are after a meal, not ours,"
+   }
   },
   {
    "number": 38,
@@ -676,6 +1696,32 @@
     "text": "Half 9 down.",
     "enumeration": "2",
     "countFrom": "grid"
+   },
+   "solution": "EN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half 9 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Half 9 down",
+       "at": 0,
+       "note": "9 down is a cricket over with no runs scored, written M; that letter's name is also a printer's measure, and half of it is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A printer's measure half the width of an em, and M is how cricket scorers write 9 down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -691,7 +1737,11 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "STEAL"
+   "solution": "STEAL",
+   "annotationWithheld": {
+    "why": "The clue held here, 'Nothing can be itself without this', does not fit the answer. The last across clues are out of step: 'Go furtively to break the law', held at 40 across, is the clue for this light.",
+    "clue": "Nothing can be itself without this."
+   }
   },
   {
    "number": 40,
@@ -706,7 +1756,11 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "END"
+   "solution": "END",
+   "annotationWithheld": {
+    "why": "The clue held here, 'Go furtively to break the law', does not fit the answer and belongs to 39 across. The clue for this light is probably the unfinished 'In its right place in', held at 41 across.",
+    "clue": "Go furtively to break the law."
+   }
   },
   {
    "number": 41,
@@ -721,7 +1775,11 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "WIDES"
+   "solution": "WIDES",
+   "annotationWithheld": {
+    "why": "Held as 'In its right place in', which breaks off and does not fit the answer; the last across clues are out of step and the true clue for this light is missing.",
+    "clue": "In its right place in"
+   }
   }
  ]
 }
