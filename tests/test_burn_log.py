@@ -236,6 +236,27 @@ for i, a in enumerate(["ABC", "XYZ"]):
     held_log.feed(f"  [times-{200 + i}] not annotating: " + withdrew.format(a), T + 60 + i)
 check(len(sent_h), 2, "real withdrawals still wake after holds (two classes: the answer's letters split them)")
 
+# The run's own withdrawals are one class for the hourly alarm: 5 in an hour wakes (once an hour), each id with its reason's start.
+import failed_inputs
+wd = B.Log()
+sent_w = []
+wd.notify = sent_w.append
+def wdr(i, t, ans):
+    return wd.feed(f"  [times-{300 + i}] not annotating: {failed_inputs.WITHDRAWN} held printed answer {ans} is wrong", T + t)
+wdr(0, 0, "ABC")
+check(len(sent_w), 1, "a lone withdrawal still wakes")
+for i, a in enumerate(["QRS", "XYZ", "MNO"], 1):
+    wdr(i, i, a)
+check(len(sent_w), 1 + 3, "withdrawals of new reasons still wake one by one below the burst")
+wdr(4, 4, "XYZ")
+check(len(sent_w), 5, "the fifth in an hour wakes as a burst even when its reason repeats a class")
+check("5 puzzles withdrawn by the run" in sent_w[-1] and "times-300: held printed answer ABC" in sent_w[-1], True, "the burst lists each id with its reason's start")
+wdr(5, 5, "XYZ")
+check(len(sent_w), 5, "not again within the hour")
+wdr(6, 3700, "XYZ")
+check(len(sent_w), 5, "fewer than five in the new hour: no burst")
+check(failed_inputs.reason_class(failed_inputs.WITHDRAWN + " held printed answer ABC is wrong") != failed_inputs.reason_class(failed_inputs.WITHDRAWN + " held printed answer XYZ is wrong"), True, "reason_class itself is unchanged")
+
 # A reload starts the filter afresh: a class the ledger already holds is not told again.
 reloaded = B.Log()
 sent_r = []
