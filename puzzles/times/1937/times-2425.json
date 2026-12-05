@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "36 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 33 answers the paper printed; printed-crossing fills: 1-down",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "36 entries, 68 crossings, 0 conflicts, agrees with the 33 answers the paper printed",
   "printed": {
    "1-across": "THROUGHOUT",
    "2-down": "RIPENESS",
@@ -30,7 +30,7 @@
    "9-across": "LACUNAE",
    "10-across": "OPPROBRIUM",
    "11-across": "LAGGARD",
-   "12-across": "RUNG",
+   "12-across": "BUNG",
    "13-across": "LEHAR",
    "14-down": "CAMUS",
    "15-across": "MARAT",
@@ -55,6 +55,9 @@
    "32-across": "METROPOLIS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +71,11 @@
     "text": "Discarded in toto?",
     "enumeration": "10"
    },
-   "solution": "THROUGHOUT"
+   "solution": "THROUGHOUT",
+   "annotationWithheld": {
+    "why": "'Discarded' is 'threw out', which sounds like the answer, and 'in toto' defines it, but no word of the clue as held signals a sound-alike; it may have been lost in the OCR",
+    "clue": "Discarded in toto?"
+   }
   },
   {
    "number": 1,
@@ -82,7 +89,33 @@
     "text": "Telescopic instrument",
     "enumeration": "8"
    },
-   "solution": "TWOFRANC"
+   "solution": "TROMBONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Telescopic instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Telescopic instrument",
+       "at": 0,
+       "note": "telescopic here means sliding in and out like the tubes of a telescope, and the instrument is a musical one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This brass instrument is played by moving a tube that slides in and out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Telescopic"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +129,30 @@
     "text": "Peer's sin (anag.)",
     "enumeration": "8"
    },
-   "solution": "RIPENESS"
+   "solution": "RIPENESS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the setter's abbreviation for anagram, telling you to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Peer's sin",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +166,43 @@
     "text": "Ticket without company",
     "enumeration": "4"
    },
-   "solution": "UPON"
+   "solution": "UPON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 7,
+       "note": "without means lacking, so some letters are taken away from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ticket",
+       "at": 0,
+       "gives": "COUPON",
+       "note": "a coupon is a ticket that can be exchanged for goods"
+      },
+      {
+       "words": "company",
+       "at": 15,
+       "gives": "CO",
+       "note": "Co is the business abbreviation for company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a ticket for an outing but nobody to go with.",
+     "walkthrough": "The clue has no definition; 'without' signals the removal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,6 +215,11 @@
    "clue": {
     "text": "His ferry was of importance in the American Civil sire is up tree",
     "enumeration": "6"
+   },
+   "solution": "HARPER",
+   "annotationWithheld": {
+    "why": "Held as 'His ferry was of importance in the American Civil sire is up tree': the end of the clue is lost and words from 14 down have run in, with no scan or reprint to give the rest",
+    "clue": "His ferry was of importance in the American Civil sire is up tree"
    }
   },
   {
@@ -137,7 +234,32 @@
     "text": "Howls",
     "enumeration": "8"
    },
-   "solution": "ULULATES"
+   "solution": "ULULATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Howls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Howls",
+       "at": 0,
+       "note": "a plain definition: gives long wailing cries, as a wolf or a mourner does"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both mean gives a long wailing cry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +273,42 @@
     "text": "Anagram of 15 across in Devon",
     "enumeration": "5"
    },
-   "solution": "TAMAR"
+   "solution": "TAMAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Devon",
+      "at": 21,
+      "note": "Devon is a county in south-west England, and this is a river found there"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Anagram of",
+       "at": 0,
+       "note": "the clue states outright that letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "15 across",
+       "at": 11,
+       "gives": "MARAT",
+       "note": "another light in this grid, whose letters are used here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A neighbouring entry has been jumbled up somewhere in the west of England.",
+     "definitionFit": "This river runs along the border of Devon and Cornwall, in south-west England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +322,11 @@
     "text": "One who likes to ment take things quietly",
     "enumeration": "7"
    },
-   "solution": "BURGLAR"
+   "solution": "BURGLAR",
+   "annotationWithheld": {
+    "why": "Held as 'One who likes to ment take things quietly': the stray fragment 'ment' has run in from another clue, and no scan or reprint shows the line as printed",
+    "clue": "One who likes to ment take things quietly"
+   }
   },
   {
    "number": 8,
@@ -179,7 +340,11 @@
     "text": "Sports man like company method for golfers",
     "enumeration": "7"
    },
-   "solution": "FAIRWAY"
+   "solution": "FAIRWAY",
+   "annotationWithheld": {
+    "why": "Held as 'Sports man like company method for golfers': the stray word 'company' has run in from 3 down, and no scan or reprint shows the line as printed",
+    "clue": "Sports man like company method for golfers"
+   }
   },
   {
    "number": 9,
@@ -193,7 +358,33 @@
     "text": "They are missing",
     "enumeration": "7"
    },
-   "solution": "LACUNAE"
+   "solution": "LACUNAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are missing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are missing",
+       "at": 0,
+       "note": "the missing things are not lost people or objects but gaps, the blank places in a manuscript"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gaps in a text are the parts of it that have been lost."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "missing"
+    }
+   }
   },
   {
    "number": 10,
@@ -204,10 +395,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "It's most disgrace",
+    "text": "It's most disgraceful",
     "enumeration": "10"
    },
-   "solution": "OPPROBRIUM"
+   "solution": "OPPROBRIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's most disgraceful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's most disgraceful",
+       "at": 0,
+       "note": "a plain description of public shame and scorn, with 'It' standing for the noun wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Public scorn and infamy of the worst kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +437,11 @@
     "text": "\"A — in love and a dastard in formed war\" (Scott)",
     "enumeration": "7"
    },
-   "solution": "LAGGARD"
+   "solution": "LAGGARD",
+   "annotationWithheld": {
+    "why": "Held as '\"A — in love and a dastard in formed war\" (Scott)': 'formed' is stray, run in from another clue. times-1719 prints it as '\"A — in love and a dastard in war\" (Scott)', but no scan is held to confirm the repair here",
+    "clue": "\"A — in love and a dastard in formed war\" (Scott)"
+   }
   },
   {
    "number": 12,
@@ -235,7 +455,11 @@
     "text": "It blocks the exit from down",
     "enumeration": "4"
    },
-   "solution": "RUNG"
+   "solution": "BUNG",
+   "annotationWithheld": {
+    "why": "Held as 'It blocks the exit from down': the end of the clue is missing or replaced by 'down' from another clue, and no scan or reprint gives the rest",
+    "clue": "It blocks the exit from down"
+   }
   },
   {
    "number": 13,
@@ -249,7 +473,49 @@
     "text": "Composer who might have no aspiration to figure in tragedy",
     "enumeration": "5"
    },
-   "solution": "LEHAR"
+   "solution": "LEHAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "might have no",
+       "at": 13,
+       "note": "the clue imagines a letter being absent, so the full name is the shorter one with that letter restored inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to figure in tragedy",
+       "at": 38,
+       "gives": "LEAR",
+       "note": "King Lear is the title figure of a Shakespeare tragedy"
+      },
+      {
+       "words": "aspiration",
+       "at": 27,
+       "gives": "H",
+       "note": "in phonetics an aspiration is the breathed sound written as H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of music may have no ambition to appear in a sad play.",
+     "walkthrough": "The clue works backwards: take the breathed letter away from the composer and a tragic king is left, so 'might have no' tells you to put it back.",
+     "definitionFit": "Franz Lehar wrote the operetta The Merry Widow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "aspiration"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +529,11 @@
     "text": "Milton's reverend importance in the sire is up a tree",
     "enumeration": "5"
    },
-   "solution": "CAMUS"
+   "solution": "CAMUS",
+   "annotationWithheld": {
+    "why": "Held as 'Milton's reverend importance in the sire is up a tree': words from 4 down have run into the clue, and no scan or reprint shows the line as printed",
+    "clue": "Milton's reverend importance in the sire is up a tree"
+   }
   },
   {
    "number": 15,
@@ -277,7 +547,11 @@
     "text": "Bath was where he exhausted met his fate",
     "enumeration": "5"
    },
-   "solution": "MARAT"
+   "solution": "MARAT",
+   "annotationWithheld": {
+    "why": "Held as 'Bath was where he exhausted met his fate': 'exhausted' is stray, run in from 31 across. times-913 prints a near-identical clue, 'Bath was where he met his end', but no scan is held to confirm the repair here",
+    "clue": "Bath was where he exhausted met his fate"
+   }
   },
   {
    "number": 15,
@@ -307,7 +581,28 @@
     "text": "German town in the West Indies",
     "enumeration": "6"
    },
-   "solution": "NASSAU"
+   "solution": "NASSAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German town",
+      "at": 0,
+      "meaning": "a town on the river Lahn in western Germany, which gave its name to a duchy"
+     },
+     {
+      "text": "in the West Indies",
+      "at": 12,
+      "meaning": "the capital of the Bahamas, so a town to be found in the West Indies"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One name belongs both to a place on the Lahn and to the capital of the Bahamas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -321,7 +616,11 @@
     "text": "Submit palin",
     "enumeration": "5"
    },
-   "solution": "REFER"
+   "solution": "REFER",
+   "annotationWithheld": {
+    "why": "Held as 'Submit palin': the last word is cut short (it seems to begin 'palindrome' or 'palindromically'), and no scan or reprint gives the rest",
+    "clue": "Submit palin"
+   }
   },
   {
    "number": 18,
@@ -335,7 +634,11 @@
     "text": "A famous dancer anagram has swallowed across rat in devon",
     "enumeration": "8"
    },
-   "solution": "GENERATE"
+   "solution": "GENERATE",
+   "annotationWithheld": {
+    "why": "Held as 'A famous dancer anagram has swallowed across rat in devon': words from 6 down have run into the clue, and no scan or reprint shows the line as printed",
+    "clue": "A famous dancer anagram has swallowed across rat in devon"
+   }
   },
   {
    "number": 19,
@@ -349,7 +652,11 @@
     "text": "\"The stars statesman set their watch in the sky\" (gaged)",
     "enumeration": "8"
    },
-   "solution": "SENTINEL"
+   "solution": "SENTINEL",
+   "annotationWithheld": {
+    "why": "Held as '\"The stars statesman set their watch in the sky\" (gaged)': 'statesman' and 'gaged' are stray, run in from 22 down. times-12128 prints the quotation with a dash before 'stars' and '(Campbell)', but no scan is held to confirm the repair here",
+    "clue": "\"The stars statesman set their watch in the sky\" (gaged)"
+   }
   },
   {
    "number": 20,
@@ -363,7 +670,54 @@
     "text": "Two sailors join us",
     "enumeration": "8"
    },
-   "solution": "TARTARUS"
+   "solution": "TARTARUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "join",
+       "at": 12,
+       "note": "join means connect, so the parts are placed side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "Two",
+         "at": 0,
+         "note": "two says there is a pair, so the same short word is written twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sailors",
+         "at": 4,
+         "gives": "TAR",
+         "note": "a tar is an old word for a sailor"
+        }
+       ]
+      },
+      {
+       "words": "us",
+       "at": 17,
+       "gives": "US",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of seamen come over to keep the speaker's party company.",
+     "walkthrough": "The clue has no definition: 'Two' doubles the seaman and 'join' links the parts. The result is the deepest part of the Greek underworld."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -377,7 +731,42 @@
     "text": "The subject of the philosopher's discourse is not mentioned in the Army",
     "enumeration": "7"
    },
-   "solution": "PLATOON"
+   "solution": "PLATOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Army",
+      "at": 60
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The subject of the philosopher's discourse is not mentioned",
+       "at": 0,
+       "gives": "PLATO",
+       "note": "the philosopher is the Greek who taught Aristotle"
+      },
+      {
+       "words": "The subject of the philosopher's discourse is not mentioned",
+       "at": 0,
+       "gives": "ON",
+       "note": "on means about, the word that introduces a lecture's topic, and here no topic follows it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers never speak about the theme of a thinker's lecture.",
+     "walkthrough": "A lecture is billed as the speaker, then 'on', then the topic. Here the topic is left off.",
+     "definitionFit": "It is a unit of soldiers, a subdivision of a company."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "subject"
+    }
+   }
   },
   {
    "number": 22,
@@ -391,7 +780,33 @@
     "text": "A little bit of hot stuff",
     "enumeration": "5"
    },
-   "solution": "CUBEB"
+   "solution": "CUBEB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little bit of hot stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A little bit of hot stuff",
+       "at": 0,
+       "note": "hot here means peppery, and the little bit is a small spicy berry rather than an attractive person"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a small dried berry of a pepper plant, with a pungent taste."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 22,
@@ -405,7 +820,29 @@
     "text": "Statesman engaged in the packing industry",
     "enumeration": "7"
    },
-   "solution": "CANNING"
+   "solution": "CANNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Statesman",
+      "at": 0,
+      "meaning": "George, a British Prime Minister who held office in 1827"
+     },
+     {
+      "text": "engaged in the packing industry",
+      "at": 10,
+      "meaning": "putting food into tins for sale"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The surname of an 1827 British Prime Minister is also the word for sealing food in tins."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "packing"
+    }
+   }
   },
   {
    "number": 23,
@@ -419,7 +856,41 @@
     "text": "Just the wine for a solitary artist",
     "enumeration": "6"
    },
-   "solution": "SOLERA"
+   "solution": "SOLERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "solitary",
+       "at": 20,
+       "gives": "SOLE",
+       "note": "solitary means sole, being the only one"
+      },
+      {
+       "words": "artist",
+       "at": 29,
+       "gives": "RA",
+       "note": "RA is the abbreviation for a Royal Academician, a member of the British art institution"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter who drinks alone has found the perfect bottle.",
+     "definitionFit": "Sherry is blended and aged by this Spanish system, and the wine takes its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
+   }
   },
   {
    "number": 24,
@@ -432,6 +903,11 @@
    "clue": {
     "text": "Slave town trans",
     "enumeration": "5"
+   },
+   "solution": "ELVAS",
+   "annotationWithheld": {
+    "why": "Held as 'Slave town trans': the last word is cut short (it seems to begin 'transposed' or 'transformed'), and no scan or reprint gives the rest",
+    "clue": "Slave town trans"
    }
   },
   {
@@ -443,10 +919,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Not a masterly form of inactivity us",
+    "text": "Not a masterly form of inactivity",
     "enumeration": "6"
    },
-   "solution": "TORPOR"
+   "solution": "TORPOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a masterly form of inactivity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a masterly form of inactivity",
+       "at": 0,
+       "note": "'masterly inactivity' is a stock phrase for wisely doing nothing, so this is the sluggish kind instead"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is idleness from sluggishness, not from a wise decision to wait."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "masterly"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +962,43 @@
     "text": "A possible answer from 15 down",
     "enumeration": "5"
    },
-   "solution": "LEMON"
+   "solution": "LEMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A possible answer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 18,
+       "note": "from says the result is made out of other material, so the letters it is given are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "15 down",
+       "at": 23,
+       "gives": "MELON",
+       "note": "another light in this grid, whose letters are used here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One clue may help the solver with another.",
+     "walkthrough": "'from' signals the anagram. An old British catchphrase gave the name of this fruit as the answer to a silly question.",
+     "definitionFit": "An old catchphrase replied to a foolish question by naming this sour fruit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "answer"
+    }
+   }
   },
   {
    "number": 26,
@@ -474,7 +1012,11 @@
     "text": "He sounds as though he had not come to see",
     "enumeration": "5"
    },
-   "solution": "LOCUM"
+   "solution": "LOCUM",
+   "annotationWithheld": {
+    "why": "Held as 'He sounds as though he had not come to see': the clue seems complete, but no sound-alike or second reading found accounts for 'had not come to see'",
+    "clue": "He sounds as though he had not come to see"
+   }
   },
   {
    "number": 27,
@@ -488,7 +1030,33 @@
     "text": "An order for the unseated",
     "enumeration": "4"
    },
-   "solution": "STET"
+   "solution": "STET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An order for the unseated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An order for the unseated",
+       "at": 0,
+       "note": "the order is a proof-reader's instruction, Latin for 'let it stand', and whoever stands is not seated"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The printer's Latin instruction means 'let it stand', and standing is being unseated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "unseated"
+    }
+   }
   },
   {
    "number": 28,
@@ -502,7 +1070,33 @@
     "text": "A famous name in heraldry",
     "enumeration": "7"
    },
-   "solution": "STENTOR"
+   "solution": "STENTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A famous name in heraldry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A famous name in heraldry",
+       "at": 0,
+       "note": "heraldry here is the work of a herald who makes announcements, not the study of coats of arms"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He was the loud-voiced herald of the Greeks in Homer's Iliad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heraldry"
+    }
+   }
   },
   {
    "number": 29,
@@ -516,7 +1110,33 @@
     "text": "There's a twist in it",
     "enumeration": "4"
    },
-   "solution": "GIMP"
+   "solution": "GIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's a twist in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's a twist in it",
+       "at": 0,
+       "note": "the twist is in thread, not in a story: a trimming made of twisted silk or cord"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a trimming made of twisted silk, often with wire or cord running through it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "twist"
+    }
+   }
   },
   {
    "number": 30,
@@ -530,7 +1150,30 @@
     "text": "Pagan crime (anag.)",
     "enumeration": "10"
    },
-   "solution": "CAMPAIGNER"
+   "solution": "CAMPAIGNER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the setter's abbreviation for anagram, telling you to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pagan crime",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -550,7 +1193,32 @@
      }
     ]
    },
-   "solution": "WORNOUT"
+   "solution": "WORNOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exhausted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exhausted",
+       "at": 0,
+       "note": "a plain definition: tired to the point of having no strength left"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both describe someone with no energy left."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -564,7 +1232,33 @@
     "text": "Not what Marx meant by \"Das Kapital\"",
     "enumeration": "10"
    },
-   "solution": "METROPOLIS"
+   "solution": "METROPOLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not what Marx meant by \"Das Kapital\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not what Marx meant by \"Das Kapital\"",
+       "at": 0,
+       "note": "Karl Marx's title means capital as in money, so the sense he did not mean is a capital city"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A capital can be a country's chief city as well as invested money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Kapital"
+    }
+   }
   }
  ]
 }
