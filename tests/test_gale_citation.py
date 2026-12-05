@@ -93,5 +93,49 @@ check("read page rescanned", fa.cited_stale({**row, "inputs": "x", "verdicts": [
 check("looked over once", fa.cited_stale({**row, "scan": {**row["scan"], fa.CITED_READ: True}}), False)
 check("no scan", fa.cited_stale({k: v for k, v in row.items() if k != "scan"}), False)
 
+# --- bracketed: the filed puzzles either side count an untitled issue exactly (BRACKET_TITLE) ---
+D = datetime.date
+run = [D(2998, 3, 3) + datetime.timedelta(days=i) for i in range(40) if (D(2998, 3, 3) + datetime.timedelta(days=i)).weekday() != 6]
+nums = {d: 7000 + i for i, d in enumerate(run)}          # one number an issue, Monday to Saturday
+target = run[17]
+rest = sorted((d, n) for d, n in nums.items() if d != target)
+check("bracketed", g.bracketed(target, rest, run), nums[target])
+check("settled brackets with no citation", g.settled(target, None, [], rest, run), (nums[target], "bracketed"))
+check("settled citation agreeing", g.settled(target, nums[target], [], rest, run), (nums[target], "bracketed"))
+check("settled citation contradicting", g.settled(target, nums[target] + 1, [], rest, run), (None, "contradicted"))
+check("settled without a series", g.settled(target, None, []), (None, "no number"))
+# a number skipped between the neighbours (the issues held count one short), or an issue not held: no count
+skipped = [(d, n + (1 if d > target else 0)) for d, n in rest]
+check("skipped number", g.bracketed(target, skipped, run), None)
+check("issue not held among the neighbours", g.bracketed(target, rest, [d for d in run if d != run[19]]), None)
+check("page not an issue held", g.bracketed(target, rest, [d for d in run if d != target]), None)
+# one misfiled neighbour (a number one off) is a pair that does not count: no number, not a wrong one
+misfiled = [(d, n + (1 if d == run[16] else 0)) for d, n in rest]
+check("misfiled neighbour", g.bracketed(target, misfiled, run), None)
+# one filed puzzle on a side is not a bracket (BRACKET_EACH_SIDE)
+check("one each side", g.bracketed(target, [x for x in rest if x[0] in (run[16], run[18])], run), None)
+check("day filed already", g.bracketed(target, sorted(nums.items()), run), None)
+# a weekly (one issue a week) counts its own days
+weeks = [D(2998, 3, 1) + datetime.timedelta(days=7 * i) for i in range(12)]
+wk = {d: 500 + i for i, d in enumerate(weeks)}
+check("weekly", g.bracketed(weeks[6], sorted((d, n) for d, n in wk.items() if d != weeks[6]), weeks), wk[weeks[6]])
+check("rows with a grid", g.grid_rows([{"cited": "Crossword", "grid": True}, {"cited": "Quick Crossword", "grid": True}, {"grid": False}]), 1)
+
+# --- bracket_stale: due once where the count numbers the page, not where it does not or where it was looked over ---
+fa.page_citation = lambda d: (None, True)
+fa.page_grid_rows = lambda d: 1
+fa.cited_paper = lambda paper: False
+fa.series_issues = lambda paper: (rest, run)
+fa.paper_of = lambda rel: fa.GALE_TELEGRAPH
+fa.current_keys = lambda paper: ("k",)
+brow = {"edition": f"GaleTelegraph2998UKEnglish/{target.isoformat()}", "scanKey": "k",
+        "scan": {"puzzles": [], "solutions": [], "wholeUntitled": True, fa.CITED_READ: True}}
+check("bracket due though cited-looked", fa.bracket_stale(brow), True)
+check("bracket looked over", fa.bracket_stale({**brow, "scan": {**brow["scan"], fa.BRACKET_READ: True}}), False)
+check("bracket page read to a verdict", fa.bracket_stale({**brow, "verdicts": [{"number": 1}]}), False)
+check("bracket not an issue", fa.bracket_stale({**brow, "edition": "GaleTelegraph2998UKEnglish/2998-04-30"}), False)
+fa.page_grid_rows = lambda d: 2
+check("two crosswords on the page", fa.bracket_stale(brow), False)
+
 print(f"gale citation check FAILED: {BAD}" if BAD else "gale citation check: all cases pass")
 sys.exit(1 if BAD else 0)

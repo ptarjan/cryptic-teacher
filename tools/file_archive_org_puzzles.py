@@ -9178,6 +9178,9 @@ def gale_clue_dated_titled(d, found):
 #: CITED_TITLE: the stamp of a scan (scan_anywhere's) of a Gale page of a CITED paper no title was read on, looked over by cited_titled
 #: (titled by it or not): its CITED_TITLE rescan is done.
 CITED_READ = "citedRead"
+#: BRACKET_TITLE: the stamp of a scan looked over by cited_titled once the number the filed puzzles either side count to (gale_citation.bracketed)
+#: could title a page of any Gale paper; a scan stamped CITED_READ alone is scanned again when that rule numbers it (bracket_stale).
+BRACKET_READ = "bracketRead"
 #: How many days either side a page's issue the neighbouring issues that vouch its cited number are taken from (cited_neighbours).
 CITED_NEAR_DAYS = 10
 #: How like the cited number's figures a heading's must read to be that number's heading (SequenceMatcher ratio): a misread digit
@@ -9212,7 +9215,41 @@ def page_citation(d):
                     continue
                 rows += got if isinstance(got, list) else []
         _CITED_PAGES[d] = gale_citation.of_rows(rows)
+        _CITED_GRIDS[d] = gale_citation.grid_rows(rows)
     return _CITED_PAGES[d]
+
+
+def page_grid_rows(d):
+    """How many crosswords with a grid (not the Quick, a Concise, the Financial Crossword) the index of edition directory `d`'s page cites."""
+    page_citation(d)
+    return _CITED_GRIDS[Path(d)]
+
+
+#: {edition dir: crosswords with a grid its citation names} (gale_citation.grid_rows), read with _CITED_PAGES.
+_CITED_GRIDS = {}
+
+
+def series_issues(paper):
+    """([(day, number)], [day]) of `paper`'s series: the days it filed one puzzle on, and every day an issue exists (the days of the
+    edition directories of its Gale items and the filed days), both sorted. What gale_citation.bracketed counts the issues of."""
+    held = held_dates(filing_series(paper))
+    got = _SERIES_ISSUES.get(paper.key)
+    if got is None or got[0] is not held:
+        filed = sorted((day, ns[0]) for day, ns in held.on_day.items() if len(ns) == 1)
+        days = set(held.on_day)
+        for item in dir_cache.listed(CACHE):
+            if paper.item.match(item):
+                for name in dir_cache.listed(CACHE / item):
+                    try:
+                        days.add(datetime.date.fromisoformat(name))
+                    except ValueError:
+                        pass
+        got = _SERIES_ISSUES[paper.key] = (held, filed, sorted(days))
+    return got[1], got[2]
+
+
+#: {paper key: (held, filed, issue days)} of series_issues, made again when the filed puzzles change (held_dates' identity).
+_SERIES_ISSUES = {}
 
 
 def cited_neighbours(d, day, paper):
@@ -9237,13 +9274,20 @@ def cited_neighbours(d, day, paper):
 
 def cited_settled(d, day, paper):
     """(number, how) Gale's citation of `d`'s page makes it (gale_citation.settled: the number the neighbouring issues pin, else the
-    citation they vouch), or (None, why): a page of a CITED paper, a weekday, citing a page with a grid on it."""
-    if d is None or not cited_paper(paper) or day.weekday() == 6:
-        return None, "not a cited paper's weekday page"
+    citation they vouch, else the number the filed puzzles either side count to, "bracketed": BRACKET_TITLE), or (None, why). A page whose
+    citation names a grid; the first two need a paper whose citations carry numbers (cited_paper) and a weekday, the last a page that
+    cites exactly one crossword with a grid, in any Gale paper (a weekly's too: its issues are counted by the editions held) that files
+    one series (not the Independent on Sunday's two, FILED_AS)."""
+    if d is None or not str(Path(d).parent.name).startswith("Gale"):
+        return None, "not a Gale page"
     n, grid = page_citation(d)
     if not grid:
         return None, "its citation names no grid"
-    return gale_citation.settled(day, n, cited_neighbours(d, day, paper))
+    near = cited_neighbours(d, day, paper) if cited_paper(paper) and day.weekday() != 6 else []
+    filed, issues = series_issues(paper) if page_grid_rows(d) == 1 and paper.key not in FILED_AS else (None, None)
+    if not near and filed is None:
+        return None, "not a cited paper's weekday page"
+    return gale_citation.settled(day, n, near, filed, issues)
 
 
 def cited_placed(n, day, held, paper):
@@ -9327,15 +9371,15 @@ def cited_titled(d, found):
     would move: it titles only pages scan() titled none on; `d` None (a test) gives the page back."""
     paper = paper_of(d) if d is not None else None
     if d is None or found.get("failed") or any(not p.get("fromSolutions") for p in found.get("puzzles") or ()) \
-            or not cited_paper(paper):
+            or not str(Path(d).parent.name).startswith("Gale"):
         return found
     try:
         day = datetime.date.fromisoformat(found["date"])
         leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())
                          if (d / f"leaf_{p['leaf']:04d}.jpg").exists()})
     except (OSError, ValueError, KeyError, TypeError):
-        return {**found, CITED_READ: True}  # looked over: no second rescan (cited_stale)
-    stamped = {**found, CITED_READ: True}
+        return {**found, CITED_READ: True, BRACKET_READ: True}  # looked over: no second rescan (cited_stale, bracket_stale)
+    stamped = {**found, CITED_READ: True, BRACKET_READ: True}
     number, how = cited_settled(d, day, paper)
     if number is None:
         return stamped
@@ -9379,6 +9423,26 @@ def cited_stale(row):
     if not cited_paper(paper) or row.get("scanKey") not in current_keys(paper):
         return False
     return page_citation(CACHE / rel)[1]
+
+
+def bracket_stale(row):
+    """Whether Gale ledger `row` holds a scan under a current key that titled no puzzle (not failed, none a heading read) and was not
+    looked over since cited_titled took the number the filed puzzles either side count to (BRACKET_READ), whose page's index cites exactly
+    one crossword with a grid and that count numbers (cited_settled "bracketed", the day's issues from the edition directories held): scanned
+    again once, before its first read when it has none. Any Gale paper; only the rows the count numbers are due."""
+    scan = (row or {}).get("scan") or {}
+    rel = (row or {}).get("edition") or ""
+    if not scan or scan.get(BRACKET_READ) or scan.get("failed") or row.get("verdicts") \
+            or any(not p.get("fromSolutions") for p in scan.get("puzzles") or ()) or not rel.startswith("Gale"):
+        return False
+    paper = paper_of(rel)
+    if row.get("scanKey") not in current_keys(paper):
+        return False
+    d = CACHE / rel
+    try:
+        return cited_settled(d, datetime.date.fromisoformat(d.name), paper)[1] == "bracketed"
+    except (OSError, ValueError):
+        return False
 
 
 #: The key of a Gale Times scan (scan_anywhere's) of a SMALL_YEARS page no title was read on whose cached
@@ -13625,7 +13689,7 @@ def _filed_number(d, found, hit):
     held = held_dates(filing_series(paper))
     # CITED_TITLE: a title read off Gale's citation (titleReadBy "cited") whose number the neighbouring issues still vouch (cited_settled)
     # is weighed by its place among the filed numbers alone: the date-implied count it would otherwise be held to is wrong before 1970.
-    if "cited" in (hit.get("titleReadBy") or ()) and paper.key in gale_citation.TRUST:
+    if "cited" in (hit.get("titleReadBy") or ()) and (paper.key in gale_citation.TRUST or hit.get("citedHow") == "bracketed"):
         settled, _ = cited_settled(d, day, paper)
         if settled is not None:
             number, why = cited_placed(settled, day, held, paper)

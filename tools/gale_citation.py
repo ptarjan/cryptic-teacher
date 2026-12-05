@@ -10,6 +10,7 @@ a closed day or two apart), not by any anchored count of dates, which is 40-70 o
 
 Pure functions only (no OCR, no ledger): the parsing and the vouching are tested by tests/test_gale_citation.py.
 """
+import bisect
 import datetime
 import re
 
@@ -46,6 +47,11 @@ def of_rows(rows):
         if n is not None:
             nums.add(n)
     return (next(iter(nums)) if len(nums) == 1 else None), grid
+
+
+def grid_rows(rows):
+    """How many crosswords with a grid the page `rows` (a sources-*.json) cite, not counting another puzzle's (OTHER)."""
+    return sum(1 for row in rows if isinstance(row, dict) and row.get("grid", True) and not OTHER.search(row.get("cited") or ""))
 
 
 #: The fixed day issues are counted from (any: only differences count).
@@ -99,14 +105,50 @@ def pinned(day, near):
     return off + issue_index(day)
 
 
-def settled(day, cited, near):
+#: How many filed puzzles each side of an issue must count exactly (bracketed): the pair nearest it, and the pair beyond each.
+BRACKET_EACH_SIDE = 2
+
+
+def counts(pub, first, second):
+    """Whether the issues in `pub` (sorted days) standing in (first day, second day] number as many as the numbers of the filed puzzles
+    `first` and `second`, (day, number), differ by: no number skipped or repeated between them."""
+    return bisect.bisect_right(pub, second[0]) - bisect.bisect_right(pub, first[0]) == second[1] - first[1] > 0
+
+
+def bracketed(day, filed, pub):
+    """The number `day`'s issue must have when the filed puzzles either side of it count it exactly, else None. `filed` is [(day, number)]
+    of the series' filed puzzles (sorted), `pub` the sorted days an issue exists (the paper's editions held and the filed days), `day` among them.
+    The nearest filed puzzle before and the nearest after bracket it when the issues standing in (before, after] number as many as the
+    numbers differ, and the filed pair before them and the pair after them count likewise (BRACKET_EACH_SIDE: one misfiled neighbour, or an
+    edition not held among two filed days, shows as a pair that does not count): no number was skipped or repeated, so each issue between
+    has one possible number, counted from the earlier. No tolerance, no calendar: a closed day the editions do not hold breaks the count."""
+    at = bisect.bisect_left(pub, day)
+    if at == len(pub) or pub[at] != day:
+        return None
+    i, j = bisect.bisect_left(filed, (day,)), bisect.bisect_right(filed, (day, float("inf")))
+    if i != j:
+        return None
+    before, after = filed[max(0, i - BRACKET_EACH_SIDE):i], filed[j:j + BRACKET_EACH_SIDE]
+    if len(before) < BRACKET_EACH_SIDE or len(after) < BRACKET_EACH_SIDE:
+        return None
+    chain = before + after
+    if not all(counts(pub, x, y) for x, y in zip(chain, chain[1:])):
+        return None
+    return before[-1][1] + bisect.bisect_right(pub, day) - bisect.bisect_right(pub, before[-1][0])
+
+
+def settled(day, cited, near, filed=None, pub=None):
     """(number, how) a page of `day` is, or (None, why): the number its neighbours pin ("pinned"; it overrules a citation they contradict,
-    the misread digit), else the citation they vouch ("vouched")."""
+    the misread digit), else the citation they vouch ("vouched"), else, with `filed` and `pub` (bracketed), the number the filed puzzles
+    either side count to ("bracketed"): a citation that names another number refuses the page ("contradicted")."""
     pin = pinned(day, near)
     if pin is not None:
         return pin, "pinned"
     if cited is not None and vouched(cited, day, near):
         return cited, "vouched"
+    counted = bracketed(day, filed, pub) if filed is not None and pub is not None else None
+    if counted is not None:
+        return (counted, "bracketed") if cited in (None, counted) else (None, "contradicted")
     return None, "unvouched" if cited is not None else "no number"
 
 
