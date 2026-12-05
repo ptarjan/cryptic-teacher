@@ -15,9 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "BALDER",
+   "2-down": "ATOLL",
+   "3-down": "DISPENSER",
+   "4-down": "REMAIN",
+   "5-across": "ATAPINCH",
+   "5-down": "AGAINSTTHEGRAIN",
+   "6-down": "AMENABLE",
+   "7-down": "IRONS",
+   "8-down": "CONTINENT",
+   "9-across": "CONSUMMATE",
+   "10-across": "OWNS",
+   "11-across": "ALGERIAN",
+   "12-across": "ASSAIL",
+   "13-across": "IRIS",
+   "14-down": "REPROBATE",
+   "15-across": "TALKOVER",
+   "16-down": "OBEISANCE",
+   "17-down": "LANDMARK",
+   "18-across": "APPROACH",
+   "19-across": "EATS",
+   "20-down": "MISUSE",
+   "21-across": "COWARD",
+   "22-down": "ALDER",
+   "25-across": "HARD",
+   "26-across": "AMANUENSIS",
+   "27-across": "BEARSKIN",
+   "28-across": "EMERGE"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +65,30 @@
     "text": "Norse god losing his hair?",
     "enumeration": "6"
    },
-   "solution": "BALDER"
+   "solution": "BALDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Norse god",
+      "at": 0,
+      "meaning": "a son of Odin, killed by a dart of mistletoe in the myths"
+     },
+     {
+      "text": "losing his hair?",
+      "at": 10,
+      "meaning": "having less on top than before, a comparative; the question mark admits the stretch"
+     }
+    ],
+    "explanation": {
+     "surface": "A Viking deity is going thin on top.",
+     "definitionFit": "The son of Odin has a name that also describes a man whose scalp shows more than it did."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -45,7 +102,47 @@
     "text": "An island everyone gets around to",
     "enumeration": "5"
    },
-   "solution": "ATOLL"
+   "solution": "ATOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets around",
+       "at": 19,
+       "note": "to get around something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "everyone",
+       "at": 10,
+       "gives": "ALL",
+       "note": "everyone means all the people"
+      },
+      {
+       "words": "to",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a holiday island that all visitors eventually reach.",
+     "walkthrough": "'gets around to' reads as finally managing a visit, but 'gets around' is the container signal and 'to' is the word enclosed.",
+     "definitionFit": "A ring of coral enclosing a lagoon is one kind of isle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 3,
@@ -56,10 +153,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Coin-in-the-slot source, medication?",
+    "text": "Coin-in-the-slot source of medication?",
     "enumeration": "9"
    },
-   "solution": "DISPENSER"
+   "solution": "DISPENSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coin-in-the-slot source of medication?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coin-in-the-slot source of medication?",
+       "at": 0,
+       "note": "one word serves both for a vending machine and for a pharmacist who hands out medicines"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word covers a machine that releases goods for money and a chemist who makes up prescriptions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -70,10 +192,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Don't leave a graduate in",
+    "text": "Don't leave a graduate in control",
     "enumeration": "6"
    },
-   "solution": "REMAIN"
+   "solution": "REMAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one piece is placed within another, so it sits inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "control",
+       "at": 26,
+       "gives": "REIN",
+       "note": "to rein something is to keep it in check, as with a horse"
+      },
+      {
+       "words": "a graduate",
+       "at": 12,
+       "gives": "MA",
+       "note": "MA is Master of Arts, a degree holder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning against letting someone with a degree run things.",
+     "definitionFit": "Someone told to stay put is told not to go."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,7 +260,43 @@
      }
     ]
    },
-   "solution": "ATAPINCH"
+   "solution": "ATAPINCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in case of necessity",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a water-supply",
+       "at": 10,
+       "gives": "ATAP",
+       "note": "a tap supplies water, and the article comes with it"
+      },
+      {
+       "words": "in",
+       "at": 25
+      },
+      {
+       "words": "church",
+       "at": 28,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chapel has its plumbing installed as an emergency precaution.",
+     "definitionFit": "The British idiom means only if you really have to, as when money or time is tight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -121,7 +320,41 @@
      }
     ]
    },
-   "solution": "AGAINSTTHEGRAIN"
+   "solution": "AGAINSTTHEGRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not from choice",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Converts",
+       "at": 0,
+       "note": "to convert something is to change its form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sat in a gathering",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newly religious people were made to sit through a meeting.",
+     "walkthrough": "'Converts' poses as a noun, the people at the meeting; it is a verb telling you to rearrange.",
+     "definitionFit": "Something done contrary to your natural inclination is not what you would have picked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Converts"
+    }
+   }
   },
   {
    "number": 6,
@@ -135,7 +368,44 @@
     "text": "A people with the necessary power ready to co-operate",
     "enumeration": "8"
    },
-   "solution": "AMENABLE"
+   "solution": "AMENABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ready to co-operate",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "people",
+       "at": 2,
+       "gives": "MEN",
+       "note": "men, in the old sense of human beings generally"
+      },
+      {
+       "words": "with the necessary power",
+       "at": 9,
+       "gives": "ABLE",
+       "note": "someone with the power to do a thing is able to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mighty nation is willing to work with others.",
+     "definitionFit": "A person open to suggestion and easily persuaded will work with you willingly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -149,7 +419,31 @@
     "text": "Does some evening work for clubs",
     "enumeration": "5"
    },
-   "solution": "IRONS"
+   "solution": "IRONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does some evening work",
+      "at": 0,
+      "meaning": "evening here is making even: smoothing the creases out of clothes"
+     },
+     {
+      "text": "clubs",
+      "at": 27,
+      "meaning": "the metal-headed sort carried by a golfer"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone takes shifts after dark at nightspots.",
+     "definitionFit": "Pressing clothes makes them even and smooth, and golfers carry a set numbered by loft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "evening"
+    }
+   }
   },
   {
    "number": 8,
@@ -163,7 +457,48 @@
     "text": "Satisfied about trendy moderate",
     "enumeration": "9"
    },
-   "solution": "CONTINENT"
+   "solution": "CONTINENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moderate",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Satisfied",
+       "at": 0,
+       "gives": "CONTENT",
+       "note": "a satisfied person is content"
+      },
+      {
+       "words": "trendy",
+       "at": 16,
+       "gives": "IN",
+       "note": "what is trendy is in fashion, or simply in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is pleased with a fashionable middle-of-the-road politician.",
+     "definitionFit": "Both adjectives describe someone who shows self-restraint, especially over appetites."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 9,
@@ -177,7 +512,48 @@
     "text": "Having a rug, eat outside — it's perfect",
     "enumeration": "10"
    },
-   "solution": "CONSUMMATE"
+   "solution": "CONSUMMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perfect",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 18,
+       "note": "one piece lies on the outer side of another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eat",
+       "at": 14,
+       "gives": "CONSUME",
+       "note": "to eat something is to consume it"
+      },
+      {
+       "words": "a rug",
+       "at": 7,
+       "gives": "MAT",
+       "note": "a rug is a floor covering, a mat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With a blanket to sit on, a picnic is ideal.",
+     "definitionFit": "Both adjectives mean supremely accomplished, as in a flawless artist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 10,
@@ -191,7 +567,42 @@
     "text": "Grants to get ball-points",
     "enumeration": "4"
    },
-   "solution": "OWNS"
+   "solution": "OWNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ball",
+       "at": 14,
+       "gives": "O",
+       "note": "a ball is round, like the letter O"
+      },
+      {
+       "words": "points",
+       "at": 19,
+       "gives": "WNS",
+       "note": "three points of the compass: West, North and South"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Student funding is needed to buy pens.",
+     "walkthrough": "The hyphen in 'ball-points' disguises two separate pieces.",
+     "definitionFit": "Both verbs can mean admits or concedes that something is true."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Grants"
+    }
+   }
   },
   {
    "number": 11,
@@ -205,7 +616,44 @@
     "text": "A North African brews ale with grain",
     "enumeration": "8"
    },
-   "solution": "ALGERIAN"
+   "solution": "ALGERIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A North African",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "brews",
+       "at": 16,
+       "note": "brewing mixes and ferments ingredients, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ale",
+       "at": 22
+      },
+      {
+       "words": "grain",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the Maghreb is making beer from cereal.",
+     "definitionFit": "The country whose capital is Algiers lies on Africa's Mediterranean coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "brews"
+    }
+   }
   },
   {
    "number": 12,
@@ -219,7 +667,47 @@
     "text": "Set about a fool and feel unwell afterwards",
     "enumeration": "6"
    },
-   "solution": "ASSAIL"
+   "solution": "ASSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "afterwards",
+       "at": 33,
+       "note": "afterwards means later, so this piece follows the other one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fool",
+       "at": 10,
+       "gives": "ASS",
+       "note": "a foolish person is an ass"
+      },
+      {
+       "words": "feel unwell",
+       "at": 21,
+       "gives": "AIL",
+       "note": "to ail is to be ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone beats up an idiot and then feels sick about it.",
+     "definitionFit": "To set about someone, in British usage, is to attack them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -233,7 +721,35 @@
     "text": "Her make-up is in rainbow colours!",
     "enumeration": "4"
    },
-   "solution": "IRIS"
+   "solution": "IRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her make-up is in rainbow colours!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her make-up is in rainbow colours!",
+       "at": 0,
+       "note": "make-up is what she consists of, not cosmetics: a Greek goddess who personified the rainbow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has painted her face very brightly.",
+     "definitionFit": "The Greek goddess of the rainbow was herself made of all its hues."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "make-up"
+    }
+   }
   },
   {
    "number": 14,
@@ -244,10 +760,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "Discount housing for ne'er-do-well",
+    "text": "Discount housing for a ne'er-do-well",
     "enumeration": "9"
    },
-   "solution": "REPROBATE"
+   "solution": "REPROBATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ne'er-do-well",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "housing",
+       "at": 9,
+       "note": "to house something is to hold it inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Discount",
+       "at": 0,
+       "gives": "REBATE",
+       "note": "a discount is a rebate, money taken off"
+      },
+      {
+       "words": "for",
+       "at": 17,
+       "gives": "PRO",
+       "note": "pro means for, in favour of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A good-for-nothing gets a cheap place to live.",
+     "definitionFit": "Both nouns name an unprincipled, worthless person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "housing"
+    }
+   }
   },
   {
    "number": 15,
@@ -267,7 +824,40 @@
      }
     ]
    },
-   "solution": "TALKOVER"
+   "solution": "TALKOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discuss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 22,
+       "note": "an arrangement is an ordering, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "OK travel",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People debate and approve the plans for a trip.",
+     "definitionFit": "To go through a matter in conversation is to debate it together."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "arrangement"
+    }
+   }
   },
   {
    "number": 16,
@@ -281,7 +871,52 @@
     "text": "Bow decoration, nice as can be",
     "enumeration": "9"
    },
-   "solution": "OBEISANCE"
+   "solution": "OBEISANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "decoration",
+       "at": 4,
+       "gives": "OBE",
+       "note": "OBE is Officer of the Order of the British Empire, an honour"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "can be",
+         "at": 24,
+         "note": "what something can be is another form it may take, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nice as",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pretty ribbon is as lovely as possible.",
+     "walkthrough": "'Bow' is the bending kind, not the ribbon, and a 'decoration' is a British honour. 'can be' turns NICE AS into ISANCE.",
+     "definitionFit": "A respectful bend of the body before a superior."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bow"
+    }
+   }
   },
   {
    "number": 17,
@@ -295,7 +930,40 @@
     "text": "Acquire foreign currency and it's sure to be noticed",
     "enumeration": "8"
    },
-   "solution": "LANDMARK"
+   "solution": "LANDMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's sure to be noticed",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Acquire",
+       "at": 0,
+       "gives": "LAND",
+       "note": "to land something, such as a job or a fish, is to secure it"
+      },
+      {
+       "words": "foreign currency",
+       "at": 8,
+       "gives": "MARK",
+       "note": "the mark was Germany's money before the euro"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Changing large sums of money abroad will attract attention.",
+     "definitionFit": "A conspicuous feature of the scenery catches the eye from far off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 18,
@@ -309,7 +977,44 @@
     "text": "Move towards a very soft kind of fish",
     "enumeration": "8"
    },
-   "solution": "APPROACH"
+   "solution": "APPROACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Move towards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "words": "very soft",
+       "at": 15,
+       "gives": "PP",
+       "note": "PP is pianissimo, very quiet in music"
+      },
+      {
+       "words": "kind of fish",
+       "at": 25,
+       "gives": "ROACH",
+       "note": "a roach is a freshwater fish of the carp family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swimmer closes in on a squashy sea creature.",
+     "definitionFit": "To come nearer to something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -323,7 +1028,39 @@
     "text": "Has a meal in haste at some fast-food place",
     "enumeration": "4"
    },
-   "solution": "EATS"
+   "solution": "EATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has a meal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "the letters are to be found within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "haste at some fast-food place",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grabs a quick burger.",
+     "definitionFit": "Someone dining or lunching takes in food."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -337,7 +1074,49 @@
     "text": "Think about one's ill-considered application",
     "enumeration": "6"
    },
-   "solution": "MISUSE"
+   "solution": "MISUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ill-considered application",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Think",
+       "at": 0,
+       "gives": "MUSE",
+       "note": "to muse is to ponder"
+      },
+      {
+       "words": "one's",
+       "at": 12,
+       "gives": "IS",
+       "note": "I is the Roman numeral one, and its 'S follows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reflects ruefully on a badly written job form.",
+     "walkthrough": "'Think about' belongs together only on the surface: 'about' is the container signal.",
+     "definitionFit": "To apply something wrongly or unwisely is to put it to a bad purpose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "application"
+    }
+   }
   },
   {
    "number": 21,
@@ -351,7 +1130,51 @@
     "text": "One easily scared in company — drawback, that",
     "enumeration": "6"
    },
-   "solution": "COWARD"
+   "solution": "COWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One easily scared",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "company",
+       "at": 21,
+       "gives": "CO",
+       "note": "CO is the business abbreviation for company"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 35,
+         "note": "back means going the other way, so something is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "draw",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being timid among other people is a handicap.",
+     "definitionFit": "A person lacking courage takes fright at little."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drawback"
+    }
+   }
   },
   {
    "number": 22,
@@ -365,7 +1188,69 @@
     "text": "A tree not quite completely turned colour",
     "enumeration": "5"
    },
-   "solution": "ALDER"
+   "solution": "ALDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not quite",
+         "at": 7,
+         "note": "not quite means falling just short, so the end is cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "completely",
+         "at": 17,
+         "gives": "ALL",
+         "note": "all can mean completely, as in 'all alone'"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 28,
+         "note": "turned means facing the other way, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "colour",
+         "at": 35,
+         "gives": "RED",
+         "note": "red is a colour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Autumn has come, and one tree still has some green leaves.",
+     "walkthrough": "'not quite' cuts ALL to AL, and 'turned' makes RED into DER.",
+     "definitionFit": "A catkin-bearing relative of the birch that likes wet ground."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 23,
@@ -378,6 +1263,49 @@
    "clue": {
     "text": "Denied assistance, gets ahead",
     "enumeration": "8"
+   },
+   "solution": "GAINSAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Denied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "ahead",
+       "at": 24,
+       "note": "ahead means in front, so this piece comes before the other one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gets",
+       "at": 19,
+       "gives": "GAINS",
+       "note": "someone who gets a thing gains it"
+      },
+      {
+       "words": "assistance",
+       "at": 7,
+       "gives": "AID",
+       "note": "assistance is aid, or help"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refused help succeeds anyway.",
+     "walkthrough": "'Denied' is not 'refused' but 'contradicted', and 'ahead' puts the later clue word first.",
+     "definitionFit": "The past tense of a formal verb meaning to contradict or speak against."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Denied"
+    }
    }
   },
   {
@@ -391,6 +1319,29 @@
    "clue": {
     "text": "Kind of sugar often found on aeroplanes",
     "enumeration": "5"
+   },
+   "solution": "ICING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of sugar",
+      "at": 0,
+      "meaning": "the fine powdered sort used for decorating cakes"
+     },
+     {
+      "text": "often found on aeroplanes",
+      "at": 14,
+      "meaning": "the frozen coating that builds up on wings in cold air"
+     }
+    ],
+    "explanation": {
+     "surface": "Airlines hand out a particular sweetener with the coffee.",
+     "definitionFit": "The powdered sort used on cakes is called this in Britain, and ice forming on wings is a hazard to pilots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -405,7 +1356,29 @@
     "text": "Ruthless firm",
     "enumeration": "4"
    },
-   "solution": "HARD"
+   "solution": "HARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruthless",
+      "at": 0,
+      "meaning": "showing no pity, like a tough taskmaster"
+     },
+     {
+      "text": "firm",
+      "at": 9,
+      "meaning": "solid, not yielding to pressure"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A pitiless person is described so, and so is a solid surface."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
+   }
   },
   {
    "number": 26,
@@ -419,7 +1392,42 @@
     "text": "Various names (in USA) may be given to a secretary",
     "enumeration": "10"
    },
-   "solution": "AMANUENSIS"
+   "solution": "AMANUENSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a secretary",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Various",
+       "at": 0,
+       "note": "various means differing, so letters appear in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "names (in USA)",
+       "at": 8,
+       "gives": "NAMESINUSA",
+       "note": "taken as written, brackets ignored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Americans have several job titles for an office assistant.",
+     "definitionFit": "A literary assistant who takes dictation or copies manuscripts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Various"
+    }
+   }
   },
   {
    "number": 27,
@@ -433,7 +1441,43 @@
     "text": "Puts up with relations — is on guard",
     "enumeration": "8"
    },
-   "solution": "BEARSKIN"
+   "solution": "BEARSKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is on guard",
+      "at": 25,
+      "note": "it names the thing that sits on a guardsman"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Puts up with",
+       "at": 0,
+       "gives": "BEARS",
+       "note": "someone who puts up with a thing bears it"
+      },
+      {
+       "words": "relations",
+       "at": 13,
+       "gives": "KIN",
+       "note": "kin are family members"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tolerates the family but stays wary of them.",
+     "definitionFit": "The tall fur hat sits on the head of a soldier of the Guards, as outside Buckingham Palace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "guard"
+    }
+   }
   },
   {
    "number": 28,
@@ -447,7 +1491,29 @@
     "text": "Spring issue",
     "enumeration": "6"
    },
-   "solution": "EMERGE"
+   "solution": "EMERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spring",
+      "at": 0,
+      "meaning": "to arise or come forth, as water does from a source"
+     },
+     {
+      "text": "issue",
+      "at": 7,
+      "meaning": "to come out, as smoke does from a chimney"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both verbs mean to come out or come into being."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spring"
+    }
+   }
   }
  ]
 }
