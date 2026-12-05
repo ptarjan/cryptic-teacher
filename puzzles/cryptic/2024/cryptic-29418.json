@@ -814,68 +814,66 @@
      }
     ],
     "wordplay": {
-     "op": "container",
-     "unchecked": true,
-     "gives": "ZEROS",
+     "op": "charade",
      "indicators": [
       {
        "text": "covering",
-       "note": "covering means wrapping around another set of letters"
+       "at": 36,
+       "note": "in a down entry, what covers something sits on top of it, so it comes first"
       }
      ],
      "parts": [
       {
-       "op": "charade",
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "limits of",
+         "at": 21,
+         "note": "the limits of something are its boundaries, so only the letters at each edge are used"
+        }
+       ],
        "parts": [
         {
-         "op": "outer",
-         "indicators": [
-          {
-           "text": "limits of",
-           "note": "the limits of a word are its two boundary letters, first and last"
-          }
-         ],
-         "parts": [
-          {
-           "words": "zone",
-           "note": "the first and last letters of zone"
-          }
-         ]
+         "words": "zone",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "banning",
+         "at": 51,
+         "note": "to ban something is to shut it out, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "roads",
+         "at": 45,
+         "note": "taken as written, before any letters go"
         },
         {
-         "op": "deletion",
-         "indicators": [
-          {
-           "text": "banning",
-           "note": "banning means the next items are thrown out of the word before"
-          }
-         ],
+         "op": "charade",
          "parts": [
           {
-           "words": "roads",
-           "note": "taken as written"
+           "words": "a",
+           "at": 59
           },
           {
-           "op": "charade",
+           "op": "first",
+           "indicators": [
+            {
+             "text": "lead",
+             "at": 70,
+             "note": "the lead is whatever goes at the front, so only an initial letter is taken"
+            }
+           ],
            "parts": [
             {
-             "words": "a",
-             "note": "taken as written"
-            },
-            {
-             "op": "first",
-             "indicators": [
-              {
-               "text": "lead",
-               "note": "a word's lead is the letter at its front"
-              }
-             ],
-             "parts": [
-              {
-               "words": "diesel's",
-               "note": "the opening letter of diesel"
-              }
-             ]
+             "words": "diesel's",
+             "at": 61
             }
            ]
           }
@@ -886,14 +884,14 @@
      ]
     },
     "explanation": {
-     "surface": "Clean-air zone limits banning diesel vehicles from roads are set at the lowest level.",
-     "walkthrough": "Take A and D out of ROADS to leave ROS, then put it between Z and E.",
-     "definitionFit": "Zeros are the lowest possible values or points on a scale, so these are the bottom readings."
+     "surface": "A low-emission area has the tightest rules, keeping diesel cars off its streets.",
+     "walkthrough": "'limits of', 'covering' and 'banning' sound like one traffic rule, but each does a separate job, and 'lead' is only an initial letter.",
+     "definitionFit": "Nothing is the smallest amount you can count, so these figures sit at the bottom of the scale."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "limits"
+     "misdirectedWord": "covering"
     }
    }
   },
