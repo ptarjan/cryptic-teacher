@@ -98,6 +98,8 @@ except scan_crop.NoCrop as why:
 (d / "leaf_0015.jpg").rename(d / "leaf_gone.jpg")
 check("a page no longer cached fails the scan read", not V.scan_read(*key))
 (d / "leaf_gone.jpg").rename(d / "leaf_0015.jpg")
+reading.with_name("held-aside.json").rename(reading)  # the window's reading is back for the lookups below
+scan_crop._LISTINGS.clear()
 filer.CACHE = tmp / "nowhere"
 check("a scan read with no scan to show fails", not V.scan_read(*key))
 # The id index: indexed lookups give what streaming the ledger gives, also after an append.

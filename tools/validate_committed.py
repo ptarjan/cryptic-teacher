@@ -379,6 +379,18 @@ def clue_row_problems(served, printed, why):
     return problems
 
 
+#: A closing count of words in a digit, "(7, 2 words)": the Independent on Sunday Beelzebub's print, which
+#: its clue text keeps (file_archive_org_puzzles.restore_worded; enumeration.WORDED has the spelt "(7, two words)").
+DIGIT_WORDED = re.compile(r"\(\s*\d{1,2}\s*,\s*\d\s+words?\s*\)\s*$", re.IGNORECASE)
+
+
+def count_off(text):
+    """`text` without the printed count of words it ends in. The count is the enumeration, not a word of
+    the clue, so a SOURCE_CLUE_WRONG row that prints the clue with it and one that prints it without name
+    the same clue as a file text that keeps it."""
+    return DIGIT_WORDED.sub("", enumeration.WORDED.sub("", text or "")).rstrip()
+
+
 def clue_row_disk_problems(disk_text, served, printed, why):
     """What stops a SOURCE_CLUE_WRONG row being true of the puzzle file: the
     file's clue text must hold the row's printed clue (compared as clue_words),
@@ -388,7 +400,7 @@ def clue_row_disk_problems(disk_text, served, printed, why):
     13-across: 'Deliver reformedsinner' against a file 'O deliver reformed
     sinner')."""
     problems = []
-    if clue_words(disk_text) != clue_words(printed):
+    if clue_words(count_off(disk_text)) != clue_words(count_off(printed)):
         problems.append(f"stored {disk_text!r}, table prints {printed!r}")
     return problems + clue_row_problems(served, printed, why)
 

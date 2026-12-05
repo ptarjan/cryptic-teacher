@@ -60,8 +60,11 @@ def _attested():
         def build():
             return (lean_tables.PairText((ba.letters_of(w), k) for k, ws in ba.table().items() for w in ws),
                     lean_tables.TextMap((ba.letters_of(w), v) for w, v in lean_tables.json_rows(blocks, raw=True)))
-        # Built once and kept (lean_tables.cached), keyed on every file the table comes from.
-        return lean_tables.cached("attested", [ba.DICTIONARY, ba.LEXICON, ba.CORPUS, Path(ba.__file__), blocks,
+        # Built once and kept (lean_tables.cached), keyed on every file the table comes from. blocks.json is
+        # named by the local `blocks`, not ba.LEXICON: a module-level path read here would key the view
+        # digests (row_cache.keyed_inputs) on blocks.json's bytes, which they are keyed on through
+        # build_abbreviations.table() alone (row_cache.DERIVED).
+        return lean_tables.cached("attested", [ba.DICTIONARY, ba.CORPUS, Path(ba.__file__), blocks,
                                                Path(__file__)], build)
     except (OSError, ValueError, ImportError):
         return set(), {}
