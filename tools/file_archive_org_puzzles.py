@@ -24334,7 +24334,9 @@ _SOLUTION_KEY = []
 #: only a grid every ink box was refused for: those rows are due once as REFUSED_GRID. So is
 #: name_only (a surname cmudict alone lists decodes only where every cell is sure: TROEGER), which
 #: only takes fewer lights: a row read before it reads no more for it.
-_SOLUTION_PINS = {"8e4b770296908774": "432a5818529a9b11",  # zeros_read moved into clue_text: the same read
+_SOLUTION_PINS = {# wordnet() inflects by part of speech: the misread words it took are due once as GUESSED_KEY.
+                  "9ff3ed21e28ff949": "432a5818529a9b11",
+                  "8e4b770296908774": "432a5818529a9b11",  # zeros_read moved into clue_text: the same read
                   # clue_text.own_number_mended / ocr_clues (TELEGRAPH_OWN): clue text only, no solution grid's reading moves.
                   "edce9031f340db29": "432a5818529a9b11",
                   # gale_telegraph_headings keeps a Monday's clean prize heading out of the one-digit-off mend: the
@@ -24522,15 +24524,22 @@ def solved(sol, grid, above=False, lean=False, enums=None):
             kept = {}  # an empty/torn kept read (a write cut short): read again, the write below replaces it
         if (kept.get("key") == key and not ranked_stale(kept, d, sol["number"], grid)
                 and not blurred_stale(kept, d, sol["number"]) and not lettered_stale(kept, d, sol["number"])
-                and not printed_stale(kept, d)):
+                and not printed_stale(kept, d) and not guessed_stale(kept)):
             return kept["answers"], kept["stats"]
     answers, stats = read_solution(page(d, leaf), sol, grid, above=above, lean=lean, enums=enums)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(f".{os.getpid()}.part")
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
-                               "lettered": True, "printed": True, "telegraph": True, "faint": True}))
+                               "lettered": True, "printed": True, "telegraph": True, "faint": True, "inflected": True}))
     tmp.replace(path)
     return answers, stats
+
+
+def guessed_stale(kept):
+    """Whether solved()'s kept reading `kept` took an answer guessed_keys lists as a misread's word (BULLBATER) before
+    wordnet() inflected by part of speech (no "inflected" mark): read again once, the kept code key the same."""
+    return not kept.get("inflected") and any(
+        a == (kept.get("answers") or {}).get(light) for wrong in guessed_keys().values() for light, a in wrong.items())
 
 
 def ranked_stale(kept, d, number, grid):
@@ -24584,7 +24593,9 @@ _SOLVED_CODE = []
 #: {_SOLVED_CODE of newer code: the one it stands in for}, for a change that reads the same: the
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
-_SOLVED_PINS = {"113156e3aaee30b5": "050e93ff674ff62c",  # zeros_read moved into clue_text: the same read
+_SOLVED_PINS = {# wordnet() inflects by part of speech: a kept reading with a misread's word is read again (guessed_stale).
+                "c4d86f683a55f4db": "26cc0e7582bbd31f",
+                "113156e3aaee30b5": "050e93ff674ff62c",  # zeros_read moved into clue_text: the same read
                 "5310567b45418049": "050e93ff674ff62c",  # SUNDAY_TIMES_TITLE refuses a winners entry: the same read
                 "3b6d1b1294812f64": "07caaedc892a5b03",
                 # rendered_cell, read_lattice's `blocks`, read_framed's framing kept for cell_probs
