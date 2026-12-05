@@ -184,8 +184,37 @@ def read_done(row):
     if row and row.get("headsFix", 0) < CRYPTIC_HEADS_FIX and row.get("refused") == CONCISE_REFUSAL \
             and row.get("file") in cryptic_heads_names():
         return False  # refused as the Concise's before a "Cryptic clues" title's lost headings were supplied (CRYPTIC_HEADS_FIX)
+    if mask_due(row):
+        return False  # read before a column of the Concise's clues laid on the Jumbo's lights was blanked off the page (MASK_FIX)
     return bool(row) and row.get("version") == VERSION and not (
         row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX))
+
+
+#: MASK_FIX due: the pages of MASK_FILE (tools/data/jumbo_concise_columns.json, the filed puzzles clue_cutoff's concise
+#: measure found, by their page's file name) and any read page whose clues outnumber its lights by MASK_CLUES (two
+#: sets of lists were read), whole or not, not yet read with MASK_FIX.
+MASK_FILE = ROOT / "tools" / "data" / "jumbo_concise_columns.json"
+MASK_CLUES = 1.2
+_MASK_NAMES = None
+
+
+def mask_names():
+    global _MASK_NAMES
+    if _MASK_NAMES is None:
+        try:
+            _MASK_NAMES = frozenset(json.loads(MASK_FILE.read_text()))
+        except (OSError, ValueError):
+            _MASK_NAMES = frozenset()
+    return _MASK_NAMES
+
+
+def mask_due(row):
+    """Whether a ledger row is a read MASK_FIX is due on (see MASK_FILE)."""
+    if not row or row.get("maskFix", 0) >= MASK_FIX or row.get("failed") or row.get("refused") == NO_NUMBER:
+        return False
+    if row.get("file") in mask_names():
+        return True
+    return bool(row.get("lights")) and row.get("clues", 0) >= MASK_CLUES * row["lights"]
 
 
 #: RESUME_FIX 1: a page whose columns are interrupted by text between clues (a prize box, an advert: a gap or a
@@ -1150,6 +1179,172 @@ def reaching_cuts(cuts, gl, grid=None):
     return wrapped
 
 
+#: MASK_FIX 1: the Times prints the Concise's lists (headed "T2 clues", "times2 clues", "Concise clues", or set in a
+#: graphic the OCR loses) beside or under the Jumbo's, on the same grid. The readers lay every list of the page's
+#: columns on the grid's lights, and the vote keeps whichever reads, so a column of the Concise's short definitions
+#: ("Rotating coupling (6)") lands on the cryptic's lights while the whole puzzle's average stays over CONCISE_WORDS.
+#: A reading with a run of CONCISE_RUN same-direction clues averaging under CONCISE_RUN_WORDS words (the measure
+#: tools/clue_cutoff.py found on the 29 filed Jumbos with the Concise's column: every other file runs 4.5 or more) is read
+#: again with the Concise's lists blanked white off the page (concise_masks), kept only where that reading is whole and
+#: has no such run; where no list can be told apart (no mask) or the masked reading is still short or incomplete, the
+#: page is refused (CONCISE_REFUSAL) instead of filed.
+MASK_FIX = 1
+CONCISE_RUN, CONCISE_RUN_WORDS = 10, 4.0
+CONCISE_TITLE = re.compile(r"^\W*(?:[tl1]2|times\s?2|concise|quick)\W*$", re.IGNORECASE)
+#: A list is told apart by this many clue numbers at least.
+MASK_LINES = 10
+
+
+def concise_run(puzzle):
+    """[(number, direction)] of the lights of `puzzle` in a run of CONCISE_RUN clues of one direction (number order,
+    "See N" pointers and blanks left out) averaging under CONCISE_RUN_WORDS words: a column of the Concise's clues."""
+    out = set()
+    for way in ("across", "down"):
+        sized = []
+        for e in sorted((e for e in puzzle.get("entries", ()) if e.get("direction") == way), key=lambda e: e["number"]):
+            text = ((e.get("clue") or {}).get("text") or "").strip()
+            if text and not re.search(r"\bsee\s+\d", text, re.IGNORECASE):
+                sized.append(((e["number"], way), len(text.split())))
+        for i in range(len(sized) - CONCISE_RUN + 1):
+            run = sized[i:i + CONCISE_RUN]
+            if sum(n for _, n in run) < CONCISE_RUN_WORDS * CONCISE_RUN:
+                out.update(k for k, _ in run)
+    return sorted(out)
+
+
+def concise_titles(words):
+    """The boxes of each "T2 clues" / "times2 clues" / "Concise clues" line on a page's words (cryptic_titles' shape)."""
+    out = []
+    for w in words:
+        if not CONCISE_TITLE.match(w[4]):
+            continue
+        h = w[3] - w[1]
+        mid = (w[1] + w[3]) / 2
+        nxt = [o for o in words if CLUES_WORD.match(o[4]) and abs((o[1] + o[3]) / 2 - mid) < h / 2
+               and 0 <= o[0] - w[2] < 2 * h]
+        if nxt:
+            out.append((w[0], w[1], max(o[2] for o in nxt), w[3]))
+    return out
+
+
+#: A run of clue-number lines has no gap over this many line heights between two of them.
+BAND_GAP = 8
+
+
+def clue_band(starts, lh):
+    """(top, bottom) of the longest run of the clue-number lines `starts` (gale_tls_read.line_numbers) with no gap over
+    BAND_GAP line heights: the lists' own lines, not a stray numbered line of another puzzle over them."""
+    runs = [[starts[0]]]
+    for s in starts[1:]:
+        if s[0] - runs[-1][-1][1] > BAND_GAP * lh:
+            runs.append([])
+        runs[-1].append(s)
+    run = max(runs, key=len)
+    return min(s[0] for s in run), max(s[1] for s in run), len(run)
+
+
+def list_density(words, box, lh):
+    """(words per clue, y of the first clue number) of the clue lines in `box`, or None under MASK_LINES clue numbers.
+    Only words between the first and the last numbered line count; clue numbers and counts do not."""
+    import gale_tls_read as tr
+    ws = [w for w in words if box[0] <= (w[0] + w[2]) / 2 <= box[2] and box[1] <= (w[1] + w[3]) / 2 <= box[3]]
+    starts = tr.line_numbers(ws, lh)
+    if not starts:
+        return None
+    top, bottom, n = clue_band(starts, lh)
+    if n < MASK_LINES:
+        return None
+    got = [w for w in ws if w[1] >= top - 2 and w[3] <= bottom + 2 and re.search(r"[A-Za-z]", w[4])
+           and not tr.COUNT_WORD.search(w[4]) and not tr.HEAD_WORD.match(w[4])]
+    return len(got) / n, top
+
+
+def text_columns(words, grid, box, gl):
+    """[box] the text columns inside `box` (a layout column, which may hold several side by side where no gutter showed
+    in the band the layout was found in): the gutters no word of the box crosses over its clue numbers' lines, the
+    grid's words left out."""
+    import gale_tls_read as tr
+    lh = gl.line_height(words)
+    inside = [w for w in words if box[0] <= (w[0] + w[2]) / 2 <= box[2] and box[1] <= (w[1] + w[3]) / 2 <= box[3]
+              and not (grid[0] <= (w[0] + w[2]) / 2 <= grid[2] and grid[1] <= (w[1] + w[3]) / 2 <= grid[3])]
+    starts = tr.line_numbers(inside, lh)
+    if not starts:
+        return []
+    top, bottom, _ = clue_band(starts, lh)
+    gs = gl.gutters(inside, top, bottom, gl.TIMES_GUTTER * lh)
+    return [(int(a[1]), box[1], int(b[0]), box[3]) for a, b in zip(gs, gs[1:]) if b[0] - a[1] > 4 * lh]
+
+
+def under_title(title, words, grid, gl, bottom):
+    """The box of the lists standing under a "T2 clues" title: the text column the title opens, and the columns
+    right of it that hold clue numbers (gale_listener.TIMES_NUMBERED of their lines) and start no higher than
+    the title; from the title down. None where fewer than MASK_LINES clue numbers stand in it."""
+    import gale_tls_read as tr
+    lh = gl.line_height(words)
+    rest = [w for w in words if not (grid[0] <= (w[0] + w[2]) / 2 <= grid[2] and grid[1] <= (w[1] + w[3]) / 2 <= grid[3])]
+    gs = gl.gutters(rest, title[3], bottom, gl.TIMES_GUTTER * lh)
+    cols = [(a[1], b[0]) for a, b in zip(gs, gs[1:])]
+    first = next((i for i, (left, right) in enumerate(cols) if left - lh <= title[0] <= right), None)
+    if first is None:
+        return None
+    last, seen = first, 0
+    for i in range(first, len(cols)):
+        left, right = cols[i]
+        ws = [w for w in rest if left <= (w[0] + w[2]) / 2 <= right and w[1] >= title[3] - 2]
+        starts = tr.line_numbers(ws, lh)
+        if i > first and (not starts or starts[0][0] < title[1] - 3 * lh
+                          or gl.numbered_share(rest, left, right, title[3], bottom) < gl.TIMES_NUMBERED):
+            break
+        last, seen = i, seen + len(starts)
+    if seen < MASK_LINES:
+        return None
+    return (int(cols[first][0]), int(title[1] - lh / 4), int(cols[last][1] + lh / 4), int(bottom))
+
+
+def concise_masks(words, grid, gl, bottom):
+    """[box] of the page the Concise's lists stand in: under a printed Concise title (concise_titles), and the
+    layout columns (gale_tls_read.layout_columns) whose clues average under CONCISE_WORDS words where another column
+    of the page averages CONCISE_WORDS or more. None of them touches the grid."""
+    import gale_tls_read as tr
+    lh = gl.line_height(words)
+    masks = [m for t in concise_titles(words) if (m := under_title(t, words, grid, gl, bottom))]
+    dens = [(c, list_density(words, c, lh)) for box in tr.layout_columns(words, grid)
+            for c in text_columns(words, grid, box, gl)]
+    known = [d[0] for _, d in dens if d]
+    if len(known) >= 2 and max(known) >= CONCISE_WORDS:
+        masks += [(int(c[0]), int(d[1] - 3 * lh), int(c[2]), int(c[3])) for c, d in dens if d and d[0] < CONCISE_WORDS]
+    # a mask never covers the grid: one that reaches into it from the right (or left) is cut back to its edge
+    out = []
+    for m in masks:
+        if m[0] < grid[2] and grid[0] < m[2] and m[1] < grid[3] and grid[1] < m[3]:
+            if (m[0] + m[2]) / 2 > (grid[0] + grid[2]) / 2 and m[2] - grid[2] > 4 * lh:
+                m = (int(grid[2]) + 1, m[1], m[2], m[3])
+            elif (m[0] + m[2]) / 2 < (grid[0] + grid[2]) / 2 and grid[0] - m[0] > 4 * lh:
+                m = (m[0], m[1], int(grid[0]) - 1, m[3])
+            else:
+                continue
+        out.append(m)
+    return out
+
+
+def masked_page(img, words, masks, gl):
+    """(image with `masks` blanked white, its key, the words outside them): the words are seeded into the page-words
+    cache under the new image's key, so the readers find the page's words without a second whole-page OCR."""
+    import ocr_clues
+    from PIL import ImageDraw
+    out = img.copy()
+    draw = ImageDraw.Draw(out)
+    for m in masks:
+        draw.rectangle(m, fill="white")
+    kept = [w for w in words if not any(m[0] <= (w[0] + w[2]) / 2 <= m[2] and m[1] <= (w[1] + w[3]) / 2 <= m[3] for m in masks)]
+    key = gl.image_key(out)
+    path = gl.OCR_CACHE / f"{key}.page.{ocr_clues.reader_key('times')}.json"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        gl.write_whole(path, json.dumps(kept))
+    return out, key, kept
+
+
 #: A Jumbo's clue set averaging fewer words than this is the Concise's beside it ("Water-living (7)"): the
 #: filed cryptic Jumbos average 6.3 to 9+, the four Concise sets read 3.0 to 3.5.
 CONCISE_WORDS = 4.5
@@ -1511,10 +1706,11 @@ def resume_retry(gl, lengths, blocks, read, laid, score, reader=None):
     return read, laid, False
 
 
-def read_page(path, store=STORE, asker=None, supplied=False):
+def read_page(path, store=STORE, asker=None, supplied=False, masked=False):
     """(verdict, puzzle or None) of one saved page. `asker` stands in for the VLM (vlm_mended). `supplied`: the
     page is read with its "Cryptic clues" title's lost headings supplied (cryptic_heads), as read_page asks of
-    itself for a page it first refuses as the Concise's."""
+    itself for a page it first refuses as the Concise's. `masked`: the Concise's lists on the page are blanked first
+    (concise_masks), as read_page asks of itself for a reading with a run of the Concise's clues in it."""
     import gale_listener as gl
     import archive_org_jumbo as aj
     import trove_grid
@@ -1556,6 +1752,13 @@ def read_page(path, store=STORE, asker=None, supplied=False):
     if not g:
         verdict.update(refused=f"{GRID_UNREAD}: {why}", gridded=GRID_FIX)
         return verdict, None
+    verdict["maskFix"] = MASK_FIX
+    if masked:
+        masks = concise_masks(words, box, gl, img.height)
+        if masks:
+            img, key, words = masked_page(img, words, masks, gl)
+            verdict["masked"] = len(masks)
+
     def cut_blocks(reach):
         old, old_titles, old_cuts, old_heads = gl.TITLE_WORD, gl.times_titles, gl.times_cuts, gl.times_heads
         gl.TITLE_WORD = TITLE_WORD
@@ -1640,11 +1843,17 @@ def read_page(path, store=STORE, asker=None, supplied=False):
     url = f"https://link.gale.com/apps/doc/{doc.group(0)}/TTDA?sid=bookmark-TTDA" if doc else None
     puzzle = fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"Times jumbo cryptic crossword No {n:,}",
                       url=url, printed={**(read.get("asPrinted") or {}), **kept_words} or None)
-    if concise_set(puzzle):
+    if concise_set(puzzle) or concise_run(puzzle):
+        if not masked and concise_masks(words, box, gl, img.height):
+            # MASK_FIX: a column of the Concise's clues was laid on the Jumbo's lights: read again with its lists blanked
+            again, got = read_page(path, store, asker, supplied, masked=True)
+            if got is not None and not again.get("refused") and again.get("whole"):
+                return again, got
+            verdict["masked"] = 0
         if not supplied and headless_titles(words, gl):
             # The cut found no cryptic lists under the "Cryptic clues" title (its headings lost): the Concise's
             # were read. Read again with the headings supplied; kept only if that reading is not the Concise's.
-            again, got = read_page(path, store, asker, supplied=True)
+            again, got = read_page(path, store, asker, supplied=True, masked=masked)
             if got is not None and not again.get("refused"):
                 again["headsFix"] = CRYPTIC_HEADS_FIX
                 return again, got
@@ -1682,7 +1891,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
         target = puzzle_path(SERIES, verdict["number"])
         if target.exists():
             old = json.loads(Path(target).read_text())
-            fixed = held_mended(old, puzzle)
+            fixed = held_mended(old, puzzle) or held_replaced(old, puzzle)
             if fixed and scan_queue.file_puzzle(write_puzzle_file, TOOL, target, old, verdict):
                 verdict["corrected"] = fixed
             else:
@@ -1739,6 +1948,28 @@ def held_mended(old, puzzle, cut=None):
         e["clue"] = {**e["clue"], "text": new}
         if not empty and not dashed:
             e.pop("annotation", None)
+        out[f"{key[0]}-{key[1]}"] = new
+    return out
+
+
+def held_replaced(old, puzzle):
+    """{light: new clue text} after setting, in place, every clue of the held puzzle `old` to the reread `puzzle`'s,
+    where the held file has a run of the Concise's clues (concise_run) and the reread, laid on the same lights (the
+    same numbers, directions and lengths), has none: MASK_FIX's reading is the cryptic's, the held clues a column
+    of the other puzzle's. A replaced clue loses its annotation, written against the other text."""
+    def shape(p):
+        return {(e.get("number"), e.get("direction")): e.get("length") for e in p.get("entries") or ()}
+    if not concise_run(old) or concise_run(puzzle) or not shape(old) or shape(old) != shape(puzzle):
+        return {}
+    now = {(e.get("number"), e.get("direction")): e.get("clue") or {} for e in puzzle["entries"]}
+    out = {}
+    for e in old["entries"]:
+        key = (e.get("number"), e.get("direction"))
+        new = (now.get(key) or {}).get("text") or ""
+        if not new or new == (e.get("clue") or {}).get("text"):
+            continue
+        e["clue"] = dict(now[key])
+        e.pop("annotation", None)
         out[f"{key[0]}-{key[1]}"] = new
     return out
 
