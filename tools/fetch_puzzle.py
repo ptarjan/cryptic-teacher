@@ -76,6 +76,7 @@ import groups  # linked answers; see tools/groups.py
 from groups import entry_id
 import definitions  # where each definition sits in its clue; see tools/definitions.py
 import enumeration  # a clue's printed letter counts; see tools/enumeration.py
+import count_leak  # the count kept out of a scan's clue text; see tools/count_leak.py
 import boilerplate  # the paper's publishing notes in the preamble; see tools/boilerplate.py
 import small_print  # the page's competition small print in a clue; see tools/small_print.py
 import errata  # a paper's corrections in the preamble; see tools/errata.py
@@ -2616,6 +2617,7 @@ def mend_left_counts(puzzle):
     if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
         return puzzle
     entries = puzzle.get("entries") or []
+    lights = {x.get("number") for x in entries}
     out = None
     misfit = {}  # light id: index, of each light whose cut count is not its own
     for i, e in enumerate(entries):
@@ -2624,21 +2626,31 @@ def mend_left_counts(puzzle):
             continue
         totals = left_count_totals(puzzle, e)
         text = clue.get("text") or ""
-        words = enumeration.left_count(text, totals)
-        if words is None:
+        cut = enumeration.left_count(text, totals)
+        words = text if cut is None else cut
+        # The count left after the words or inside them, and a count of words said twice (tools/count_leak.py).
+        words = count_leak.mended(words, clue.get("enumeration"), max(totals, default=None), lights)
+        twice = count_leak.worded_twice(clue)
+        if words == text and not twice:
             continue
         entry = json.loads(json.dumps(e))
         # what points into the words (italics, an annotation's offsets and quotes) moves with the cut
-        enumeration.rewrite_entry(entry, lambda t: (words, [min(i, len(words)) for i in range(len(t) + 1)])
-                                  if t == text else (t, list(range(len(t) + 1))))
-        if "enumeration" not in clue and (tail := enumeration.split(text)[1]) and sum(enumeration.counts(tail)) in totals:
+        if words != text:
+            enumeration.rewrite_entry(entry, lambda t: (words, count_leak.offsets(t, words))
+                                      if t == text else (t, list(range(len(t) + 1))))
+        if twice:
+            # the print's count of words stays in the text; the bare total the grid gave is no second count
+            for key in ("enumeration", "countFrom"):
+                entry["clue"].pop(key, None)
+        tail = (enumeration.split(text)[1] or (enumeration.glued_count(text, totals) or (0, None))[1]) if cut is not None else None
+        if "enumeration" not in clue and tail and sum(enumeration.counts(tail)) in totals:
             entry["clue"]["enumeration"] = tail
         if isinstance(e.get("annotation"), dict) and not all(q in words for q in quoted(e["annotation"])):
             entry.pop("annotation")
         if out is None:
             out = list(entries)
         out[i] = entry
-        figures = enumeration.counts(text[len(words):])
+        figures = enumeration.counts(text[len(cut):]) if cut is not None else None
         if figures and sum(figures) not in totals:
             misfit[entry_id(e)] = i
     for ids in duplicated_clues(out or (), one_list=True):

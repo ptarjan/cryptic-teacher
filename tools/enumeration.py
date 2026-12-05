@@ -458,7 +458,8 @@ def left_count(text, totals=()):
     left to the caller."""
     m = _LEFT.search(text or "")
     if not m:
-        return None
+        glued = glued_count(text, totals)
+        return glued[0] if glued else None
     words = text[:m.start()].rstrip()
     if not re.search(r"[^\W\d_]", words):
         return None
@@ -472,3 +473,28 @@ def left_count(text, totals=()):
         if not reach & set(totals):
             return None
     return words
+
+
+#: A count whose "(" was lost, or read as a glyph, with its ")" kept, glued after the last word ("wordl7)" for
+#: "word (7)", "word 7)"): the figures, after a letter, with nothing opened before them to close.
+_GLUED = re.compile(r"(?<=[^\W\d_])\s?(?:[|!\[{]\s?)?(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*\)\W{0,2}$")
+
+
+def glued_count(text, totals=()):
+    """(words, the count spelt as enumeration stores it) when `text` ends in a count that lost its opening bracket
+    and stands glued to the last word ("wordl7)", "word 7)", "word17)" for "(7)": the bracket read as an l, a 1 or
+    nothing), else None. With no bracket opened to anchor it, the figures must fill one of `totals` (the light's,
+    its group's), the way a count does: a ")" closing a bracket the words opened ("(Othello, Act 4)") is no count,
+    nor is a figure that fills no light. A glyph standing against the last letter ("wordl") stays on the word:
+    it may be the word's own letter, and the clue is read again for it, not guessed here."""
+    m = _GLUED.search(text or "")
+    if not m:
+        return None
+    words = text[:m.start()].rstrip()
+    if words.count("(") > words.count(")") or not re.search(r"[^\W\d_]", words):
+        return None
+    figure = m.group(1)
+    for printed in (figure, re.sub(r"^1(?=\d)", "", figure)):
+        if counts(printed) and sum(counts(printed)) in set(totals):
+            return words, _spelling(printed)
+    return None

@@ -16,6 +16,7 @@ import copy, json, sys
 
 import _path  # puts tools/ on sys.path
 import enumeration
+import count_leak
 import puzzle_integrity as pi
 
 fails = 0
@@ -149,4 +150,22 @@ left = copy.deepcopy(puzzle)
 left["source"] = {**left.get("source", {}), "retrievedFrom": "newspaper"}
 left["entries"][0]["clue"]["text"] += " (3)"
 check("the write gate flags a count left on a scan's clue", len(shape(left)) >= 1, True)
+# The count kept out of a scan's text in every other way it leaks in (tools/count_leak.py).
+check("a count glued to the last word, its bracket lost", enumeration.left_count("Poet moving unhurriedly7)", {7}), "Poet moving unhurriedly")
+check("a glued figure that fills no light stays", enumeration.left_count("Poet moving unhurriedly 9)", {7}), None)
+check("a bracket the words opened stays", enumeration.left_count("Quoted (Othello, Act 4)", {4}), None)
+for name, text, enum, want in [
+        ("figures after the last word", "Song of joy 141", "4", "Song of joy"),
+        ("a cross-reference stays", "One side of canal from 1 down 10?", "4,2,4", "One side of canal from 1 down 10?"),
+        ("a verse in an open bracket stays", "Mine eyes do (Othello, Act 4", "4", "Mine eyes do (Othello, Act 4"),
+        ("a sum stays", "Ill feeling when made to solve 1000+1+51", "6", "Ill feeling when made to solve 1000+1+51"),
+        ("a count inside the words", "Tear demon off church (5.4) the reason for its invention", "5,4",
+         "Tear demon off church the reason for its invention"),
+        ("a bracket of words inside stays", "26 by 8? (5 or 2,3) is odd", "5", "26 by 8? (5 or 2,3) is odd")]:
+    cells = sum(enumeration.counts(enum))
+    check(name, count_leak.mended(text, enum, cells if name != "figures after the last word" else 4, {1, 2, 3}), want)
+worded = {"text": "Bend gold into shape, say (6, hyphenated)", "enumeration": "6", "countFrom": "grid"}
+got = fetch_puzzle.mend_left_counts(scan(worded["text"], enumeration="6", countFrom="grid"))["entries"][0]["clue"]
+check("a count of words over the grid's bare total is one count", got, {"text": worded["text"]})
+check("a broken count of words is kept", count_leak.worded_twice({"text": "Pair (5, 2 words)", "enumeration": "2,3"}), False)
 sys.exit(1 if fails else 0)

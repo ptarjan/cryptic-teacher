@@ -198,6 +198,7 @@ from itertools import combinations, pairwise, zip_longest
 from pathlib import Path
 
 import boilerplate
+import count_leak
 import cryptic_epoch
 import dashes
 import definitions
@@ -610,6 +611,17 @@ def check_shape(puzzle, today, flags):
               and enumeration.left_count(clue, {e.get("length"), group_total}) is not None):
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} ends in a count the scan's reader "
                           f"left on its words; cut it (fetch_puzzle.mend_left_counts)"))
+        # The same count kept after the words, inside them, or said twice beside a count of words: the print's count has its
+        # own key and the grid's bare total is no second one (count_leak; the writer cuts it, fetch_puzzle.mend_left_counts).
+        elif ((puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
+              and not e["clue"].get("pairedCount")
+              and (count_leak.worded_twice(e["clue"])
+                   or count_leak.mended(clue,
+                                        e["clue"].get("enumeration"), max(e.get("length") or 0, group_total) or None,
+                                        {x.get("number") for x in puzzle["entries"]}) != clue)):
+            flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} keeps the letter count its own key holds "
+                          f"(after its words, inside them, or twice beside a count of words); "
+                          f"cut it (count_leak, fetch_puzzle.mend_left_counts)"))
         # A count the source printed that this entry cannot have: the text is
         # another entry's or the count was misread. It is the evidence of
         # which, so it is never cut; the clue is re-read from its source.
