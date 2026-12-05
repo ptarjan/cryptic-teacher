@@ -206,13 +206,14 @@ emit("placed-words", G.placed_words("<p>\u2013 SA CAUTION / CAU SA TION Heading 
 f = glob.glob("puzzles/genius/*/genius-233.json")
 if f:
     z = json.load(open(f[0]))
-    emit("filed-233", z["solutions"]["origin"],
+    # A live file: the burn may have solved it since, so only "not off a post" holds.
+    emit("filed-233", z["solutions"]["origin"] != "writeup",
           sum("enumeration" not in e["clue"] for e in z["entries"] if e["direction"] == "across"),
           sum("enumeration" in e["clue"] for e in z["entries"] if e["direction"] == "down"))
 f = glob.glob("puzzles/genius/*/genius-7.json")
 if f:
     z = json.load(open(f[0]))
-    emit("unsolved-nosetter", z["solutions"]["origin"], z.get("setter"))
+    emit("unsolved-nosetter", z["solutions"]["origin"] != "writeup", z.get("setter"))
 # A post whose answers do not go in files unsolved only once the grid matched
 # the clue list: no grid-mismatch class falls back.
 emit("fallback-classes", sorted(G.UNSOLVED_FALLBACK - G.ALTERABLE),
@@ -500,8 +501,8 @@ if get('filed-250'):
 check("a jigsaw clue's answer and entry come off the post row printing it (250)",
       get('placed-words'), "['CAUTION', 'CAUSATION']")
 if get('filed-233'):
-    check('genius-233 files unsolved with no post, its 14 across clues printed without counts',
-          get('filed-233'), 'unsolved 14 14')
+    check('genius-233 files with no post, its 14 across clues printed without counts',
+          get('filed-233'), 'True 14 14')
 if get('filed-112'):
     check("genius-112's quotation lights file unclued, their letters the post's quotation (article marks, no preamble)",
           get('filed-112'), '28 5')
@@ -512,8 +513,8 @@ if get('setter-84'):
     check('genius-84 files with no setter (series.py unbylined)',
           get('setter-84'), 'None')
 if get('unsolved-nosetter'):
-    check('an early Genius with no post and no setter named files unsolved with no setter (7)',
-          get('unsolved-nosetter'), 'unsolved None')
+    check('an early Genius with no post and no setter named files with no setter (7)',
+          get('unsolved-nosetter'), 'True None')
 check('a numbered list no grid takes is held clues-only, by direction',
       get('hold-clues'), 'True True')
 check('a held numbered Genius has a builder (queued for the solve)',
