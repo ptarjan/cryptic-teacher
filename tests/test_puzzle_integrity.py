@@ -1235,6 +1235,29 @@ try:
     same("a swapped entry's definition must be in its own clue", ["QUOTE"], quote_flags(swapped("Cat", "Cat sat")))
     same("a wordplay quote in neither clue is flagged", ["QUOTE"], quote_flags(swapped("Fruit", "Dog ran")))
 
+    # FOREIGN: answers another puzzle of the series already owns at the same lights are refused at the write.
+    def lights(pid, words, clue="c"):
+        return {"id": pid, "entries": [
+            {"number": i + 1, "direction": "down", "position": {"x": 2 * i, "y": 0}, "length": len(w),
+             "clue": {"text": f"{clue} {pid} {i} {w[:2]}"}, "solution": w} for i, w in enumerate(words)]}
+
+    owner = lights("t-10", ["WITHOUT", "NITPICK", "TOUCHED", "GOULASH", "PETERANDTHEWOLF", "EARTHLY", "TANGELO", "TERRIFY"])
+    held = {"t-10": owner}
+    thief = lights("t-11", ["WITHOUT", "NITPICK", "TOUCHED", "GOULASH"])
+    same("four answers of the neighbour's at the same lights are foreign",
+         (pi.foreign_answers(thief, held.get) or ("",))[0], "t-10")
+    same("one digit away is a neighbour too (a misread heading)",
+         (pi.foreign_answers({**thief, "id": "t-61"}, {"t-11": owner}.get) or ("",))[0], "t-11")
+    same("three shared answers are chance", None, pi.foreign_answers(lights("t-11", ["WITHOUT", "NITPICK", "TOUCHED", "OTHER"]), held.get))
+    same("an answer set that is mostly its own passes",
+         None, pi.foreign_answers(lights("t-11", ["WITHOUT", "NITPICK", "TOUCHED", "GOULASH", "AAA", "BBB", "CCC", "DDD"]), held.get))
+    same("the same clues are a reprint, not a borrowed grid",
+         None, pi.foreign_answers({**owner, "id": "t-11", "entries": [dict(e, clue=dict(owner["entries"][i]["clue"]))
+                                                                       for i, e in enumerate(thief["entries"])]}, held.get))
+    fl = []
+    pi.check_new_foreign_answers(thief, thief, fl)
+    same("answers the file already held are not asked again", [], fl)
+
     print("puzzle_integrity: all checks passed" if not fails else f"puzzle_integrity: {fails} FAILED")
 
 finally:

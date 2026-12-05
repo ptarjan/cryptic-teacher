@@ -1714,6 +1714,88 @@ def check_new_misfit(old, new, flags):
         flags.append(("FIT", new.get("id"), f"the answers cannot be these clues': {why}"))
 
 
+FOREIGN_MIN = 4       # answers a held puzzle of the series owns at the same lights, for a write to be refused
+FOREIGN_SHARE = 0.8   # ... and this share of the answers the write holds
+FOREIGN_OWNER = 0.85  # ... while the write holds at most this share of the owner's answers (two whole files are not asked)
+FOREIGN_SPAN = 20     # numbers either side of the puzzle looked at, and every number one digit away (a misread heading)
+
+
+def foreign_peers(pid):
+    """Ids of the puzzles of `pid`'s series whose solution grid a page can print as this one's: the numbers within
+    FOREIGN_SPAN and those that differ in one digit (ftcryptic-3203 held ftcryptic-5203's, 4471 held 4171's)."""
+    m = re.match(r"^(.*?)(\d+)$", pid or "")
+    if not m:
+        return []
+    head, digits = m.group(1), m.group(2)
+    near = {int(digits) + off for off in range(-FOREIGN_SPAN, FOREIGN_SPAN + 1)}
+    for i in range(len(digits)):
+        near |= {int(digits[:i] + d + digits[i + 1:]) for d in "0123456789"}
+    return [f"{head}{n}" for n in sorted(near) if n > 0 and f"{head}{n}" != pid]
+
+
+def _answers_at_lights(puzzle):
+    """{(direction, x, y, length): (answer, clue text)} for every answered light."""
+    out = {}
+    for e in puzzle.get("entries") or []:
+        pos = e.get("position") or {}
+        if e.get("solution") and pos:
+            out[(e.get("direction"), pos.get("x"), pos.get("y"), e.get("length"))] = (
+                e["solution"], (e.get("clue") or {}).get("text") or "")
+    return out
+
+
+def foreign_answers(puzzle, load):
+    """(owner id, [light, ...]) when the answers `puzzle` holds are mostly another puzzle's of the series, else None:
+    a held puzzle (`load(id)` -> dict or None) that answers at least FOREIGN_MIN of the same lights (same direction,
+    place and length) with the same words under other clues, those being FOREIGN_SHARE of what `puzzle` holds, while
+    `puzzle` holds no more than FOREIGN_OWNER of the owner's answers. A page prints one puzzle's solution grid beside
+    another's: times-22187 held 3-down WITHOUT, 6-down NITPICK, 17-down TOUCHED, 19-down GOULASH and 21-across
+    TONSUREDOCULIST (times-22186's TONSURE and OCULIST run together), sundaytimes-3914 twelve of sundaytimes-3911's.
+    Measured on the filed corpus (101,337 files): of the files holding fewer answers than lights, those sharing 4 or more
+    with one puzzle of the series, all or nearly all they hold, were 39, none of them a chance meeting (2 or 3
+    coincident answers are common between grids of one pattern; 4 of 4 never was, beside the 3 of 4 at the tail)."""
+    import clue_answer_fit
+    mine = _answers_at_lights(puzzle)
+    if len(mine) < FOREIGN_MIN:
+        return None
+    for other_id in foreign_peers(puzzle.get("id")):
+        other = load(other_id)
+        theirs = _answers_at_lights(other) if other else {}
+        if len(mine) > FOREIGN_OWNER * len(theirs):
+            continue
+        shared = [k for k, (w, text) in mine.items()
+                  if k in theirs and theirs[k][0] == w and not clue_answer_fit.alike_text(theirs[k][1], text)]
+        if len(shared) >= FOREIGN_MIN and len(shared) >= FOREIGN_SHARE * len(mine):
+            return other_id, sorted(f"{k[1]},{k[2]} {k[0]} {mine[k][0]}" for k in shared)
+    return None
+
+
+def check_new_foreign_answers(old, new, flags):
+    """A write that brings answers refuses a puzzle whose answers are another puzzle's of the series at the same
+    lights (foreign_answers), unless a person or a model gave them (solutions.hand, .model, .blog) or none is new.
+    One rule for every filer: a solution grid read for the wrong puzzle fills the lights that agree."""
+    detail = provenance.solution_detail(new)
+    if any(k in detail for k in ("model", "hand", "blog")) or "blog" in (new.get("solutions") or {}) \
+            or "hand" in (new.get("solutions") or {}):
+        return
+    held = _answers_at_lights(old or {})
+    mine = _answers_at_lights(new)
+    if all(held.get(k) == v for k, v in mine.items()):
+        return
+    import puzzle_paths
+
+    def load(pid):
+        path = puzzle_paths.find(pid)
+        try:
+            return json.loads(Path(path).read_text(encoding="utf-8")) if path else None
+        except (OSError, ValueError):
+            return None
+    found = foreign_answers(new, load)
+    if found:
+        flags.append(("FIT", new.get("id"), f"its answers are {found[0]}'s at the same lights, under other clues "
+                      f"({len(found[1])}: {', '.join(found[1][:5])}): a solution grid read for the wrong puzzle"))
+
+
 def misplaced_key(puzzle):
     """Why the key `puzzle` holds is a nearby puzzle's (key_fit.belongs_to: that neighbour's clues prove
     more of it than the puzzle's own, tls-125 holding tls-128's), or None. Reads the neighbours' files."""
@@ -1856,6 +1938,7 @@ def refuse_bad_write(puzzle, old=None):
     check_new_spaces(old, puzzle, flags)
     check_new_punctuation(old, puzzle, flags)
     check_new_misfit(old, puzzle, flags)
+    check_new_foreign_answers(old, puzzle, flags)
     if flags:
         raise RefusedWrite(f"refusing to write {puzzle['id']}: "
                            + "; ".join(f"{flag} {what}" for flag, _, what in flags), flags)
