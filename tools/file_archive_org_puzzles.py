@@ -22314,6 +22314,12 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             if sg is not None:
                 g, why = sg, None
                 verdict["gridFromPicture"] = True
+        if g is None and not image:
+            # HELD_GRID: the paper's own filed grids (setters reuse whole grids): the one the clue list's numbers and counts lie on.
+            sg = held_grid(parsed, filing_series(paper))
+            if sg is not None:
+                g, why = sg, None
+                verdict["gridFromHeld"] = True
         if g is None and image and not backsolve:
             # No grid fits the clues, so the misreads are the clues': the
             # scan's grid stands, its unlaid lights blank for the clue
@@ -22575,7 +22581,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         verdict["solutionFrom"] = solution_source(sol)
         verdict["solution"] = info
         verdict["answers"] = trove_solution_ocr.fill(puzzle, answers)
-    if sol and (verdict.get("gridFromSolution") or verdict.get("gridFromPicture")) and not (answers and not info.get("refused")):
+    if sol and (verdict.get("gridFromSolution") or verdict.get("gridFromPicture") or verdict.get("gridFromHeld")) and not (answers and not info.get("refused")):
         # SOLUTION_GRID: a pattern taken off the solution's picture stands only when that picture reads answers on it
         # (their letters cross, their counts fit): otherwise it is no grid the evidence allows. PICTURE_NEAR's grid, where the
         # page has a solution, is held to the same.
@@ -23645,6 +23651,41 @@ def solution_grid(sol, parsed, above=False):
     if laid is None or len(rg.light_cells(grid)) - len(laid) > ftp.MOST_LOST:
         return None
     return grid
+
+
+def _held_pattern(puzzle):
+    """A held puzzle's block pattern when it is a square unbarred grid, else None."""
+    dims = puzzle.get("dimensions") or {}
+    if puzzle.get("bars") or not puzzle.get("entries") or dims.get("cols") != dims.get("rows"):
+        return None
+    try:
+        return tuple(rg.grid_of(puzzle))
+    except Exception:
+        return None
+
+
+_HELD_PATTERNS = {}
+
+
+def held_patterns(series):
+    """The distinct block patterns the filed puzzles of `series` print (HELD_GRID), read once a process."""
+    if series not in _HELD_PATTERNS:
+        grids = {}
+        for path in puzzle_paths.puzzle_files(series):
+            try:
+                g = dir_cache.derived(path, _held_pattern)
+            except (OSError, ValueError):
+                continue
+            if g:
+                grids[g] = None
+        _HELD_PATTERNS[series] = list(grids)
+    return _HELD_PATTERNS[series]
+
+
+def held_grid(parsed, series):
+    """HELD_GRID: the one block pattern the paper has printed that the clue list lies on, or None (ftp.held_fit). A clue list the
+    search found no grid for (a count or number misread) still names, by its numbers and counts, a grid the setter reused whole."""
+    return ftp.held_fit(parsed, held_patterns(series))
 
 
 def picture_grid(parsed, gpath, sol=None, above=False):

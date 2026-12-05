@@ -1250,6 +1250,22 @@ def rebuild_picture(parsed, patterns):
     return None, why
 
 
+def held_fit(parsed, grids):
+    """The one grid of `grids` (square block patterns a paper has printed, rows of "#" and ".") the clue list lies on, else None
+    (HELD_GRID). Setters reuse whole grids, so a clue list whose numbers, directions and counts lie on exactly one held grid is
+    that grid's: match() lays every clue the page kept on a light of its number and count (a digit slip aside), and at most
+    MOST_LOST of the grid's lights are left without a clue. A second held grid the list lies on ends it (ambiguous stays unfiled)."""
+    fits = []
+    for grid in dict.fromkeys(tuple(g) for g in grids):
+        laid, _ = match(parsed, grid)
+        # Numbers alone fit another grid by chance: every light but MOST_LOST must be laid by a clue whose count agrees.
+        if laid is not None and len(rg.light_cells(grid)) - sum(1 for _, enum, group in laid.values() if enum is not None or group) <= MOST_LOST:
+            fits.append(grid)
+            if len(fits) > 1:
+                return None
+    return list(fits[0]) if fits else None
+
+
 def counts_off(parsed, image):
     """(`parsed` with the counts the scan's grid refuses dropped, those
     lights) when the scan reads as a symmetric grid and at most
