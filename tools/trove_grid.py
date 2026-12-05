@@ -56,6 +56,10 @@ LATTICE_PAIRS = 30
 
 SOLID = 0.9  # share of the best score a cell needs to be a block unmirrored
 BARE = 0.02  # share of the best score a cell may hold and still be a light against a solid mirror (a pale stippled block holds more)
+#: A cell scoring SOLID needs at least this share of the typical such cell's ink (the share of its middle under Otsu's
+#: level) to be a block whatever its mirror reads: a light a dirty scan speckled through spreads as far as a block but holds
+#: a tenth of its ink (times-23197 and 22989: a cell in the second row from the foot, sundaytel-38: one in the foot row; 0.03-0.20 of 1.0).
+INKED = 0.5
 
 
 def otsu(gray):
@@ -350,11 +354,13 @@ def read_grid(path, cuts=None, partial=None, refused=None):
     t = max(2, round(big / 10))
     half = 0.32 * big
     score = np.zeros((nr, nc))
+    dark = np.zeros((nr, nc))
     for r in range(nr):
         for c in range(nc):
             cy, cx = centre(r, c)
             cy, cx = cy * step + y0, cx * step + x0
             m = not_paper[max(0, int(cy - half)):int(cy + half), max(0, int(cx - half)):int(cx + half)]
+            dark[r, c] = ink[max(0, int(cy - half)):int(cy + half), max(0, int(cx - half)):int(cx + half)].mean() if m.size else 0.0
             th, tw = m.shape[0] // t, m.shape[1] // t
             if not th or not tw:
                 return None, f"r{r + 1}c{c + 1} lies outside the image"
@@ -394,7 +400,9 @@ def read_grid(path, cuts=None, partial=None, refused=None):
     # Likewise a cell bare on its own (no ink but paper), whose mirror is solid, is a
     # light.
     top = score.max()
-    pair = np.where((score >= SOLID * top) & ~hidden, score,
+    spread = score >= SOLID * top
+    inked = dark >= INKED * np.median(dark[spread])
+    pair = np.where(spread & inked & ~hidden, score,
                     np.where((score <= BARE * top) & ~hidden & ~hidden[::-1, ::-1] & (mirror >= SOLID * top), score, pair))
     if short:
         # A lattice short of a square has no mirror in it: each cell is read on its own.
