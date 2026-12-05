@@ -1273,6 +1273,50 @@ def held_fit(parsed, grids, sigs=None):
     return list(fits[0]) if fits else None
 
 
+def held_best(parsed, grids, sigs, near=None):
+    """(grid, `parsed` without the clues the grid takes no light for, {"misses": the grid's, "next": the runner-up's}) or None: the
+    held grid (HELD_GRID) a clue list lies on all but a few clues of, when held_fit's exact fit failed (a number or count misread,
+    or several grids fitting). A clue (number, direction, a count it can be read as) is a miss on a grid with no such light. The
+    grid with fewest misses stands when it misses at most MOST_DIGIT_SLIPS + MOST_LOST clues and every other grid misses more
+    than twice as many (the evidence's own margin: the clues that miss the best are no more than the gap that parts it from the
+    next); with several grids tied, `near` ({grid: how many cells the page's own picture disagrees on}) names the one nearest by
+    NEAR_MARGIN. Its missing clues are dropped, never forced onto a light; the rest must lie on it (match) with at most
+    MOST_LOST + misses lights clueless."""
+    asked = [(next(iter(c["tokens"][0])), d, {count(x) for e in c["enums"] for x in (e, *digit_slips(e))}, c)
+             for d in ("across", "down") for c in parsed[d]
+             if c["see"] is None and len(c["tokens"]) == 1 and len(c["tokens"][0]) == 1 and c["enums"]]
+    if not asked or not sigs:
+        return None
+    miss = {}
+    for grid in dict.fromkeys(tuple(g) for g in grids):
+        sig = sigs.get(grid)
+        if sig is not None:
+            miss[grid] = [c for n, d, ks, c in asked if not any((n, d, k) in sig for k in ks)]
+    ranked = sorted(miss, key=lambda g: len(miss[g]))
+    if not ranked:
+        return None
+    best = [g for g in ranked if len(miss[g]) == len(miss[ranked[0]])]
+    m1 = len(miss[ranked[0]])
+    rest = [len(miss[g]) for g in ranked[len(best):]]
+    if len(best) > 1:
+        # Several grids lie on the list alike: only the page's own picture (the printed solution's pattern) parts them.
+        cost = sorted((near.get(g, len(g) * len(g[0])), g) for g in best) if near else []
+        if len(cost) < 2 or cost[1][0] - cost[0][0] < NEAR_MARGIN:
+            return None
+        best, m2 = [cost[0][1]], rest[0] if rest else None
+    else:
+        m2 = rest[0] if rest else None
+    if m1 > MOST_DIGIT_SLIPS + MOST_LOST or (m2 is None and m1) or (m2 is not None and m2 - m1 <= m1):
+        return None
+    grid = best[0]
+    gone = {id(c) for c in miss[grid]}
+    pruned = {d: [c for c in parsed[d] if id(c) not in gone] for d in ("across", "down")}
+    laid, _ = match(pruned, grid)
+    if laid is None or len(rg.light_cells(grid)) - len(laid) > MOST_LOST + m1:
+        return None
+    return list(grid), pruned, {"misses": m1, "next": m2}
+
+
 def counts_off(parsed, image):
     """(`parsed` with the counts the scan's grid refuses dropped, those
     lights) when the scan reads as a symmetric grid and at most

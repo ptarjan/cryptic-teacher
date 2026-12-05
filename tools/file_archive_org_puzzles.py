@@ -22597,10 +22597,15 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 verdict["gridFromPicture"] = True
         if g is None and not image:
             # HELD_GRID: the paper's own filed grids (setters reuse whole grids): the one the clue list's numbers and counts lie on.
-            sg = held_grid(parsed, filing_series(paper))
+            parsed_before_held = parsed
+            sg, kept, held_info = held_grid(parsed, filing_series(paper), solutions.get(n), paper)
+            if held_info:
+                verdict["heldMisses"] = held_info
             if sg is not None:
-                g, why = sg, None
+                g, why, parsed = sg, None, kept
                 verdict["gridFromHeld"] = True
+                if kept is not None and kept is not parsed_before_held:
+                    verdict["complete"] = False
         if g is None and image and not backsolve:
             # No grid fits the clues, so the misreads are the clues': the
             # scan's grid stands, its unlaid lights blank for the clue
@@ -23955,11 +23960,22 @@ def held_patterns(series):
     return _HELD_PATTERNS[series]
 
 
-def held_grid(parsed, series):
-    """HELD_GRID: the one block pattern the paper has printed that the clue list lies on, or None (ftp.held_fit). A clue list the
-    search found no grid for (a count or number misread) still names, by its numbers and counts, a grid the setter reused whole."""
+def held_grid(parsed, series, sol=None, paper=None):
+    """HELD_GRID: (the one block pattern the paper has printed that the clue list lies on, the clue list to lay on it, {"misses",
+    "next"} or None). A clue list the search found no grid for (a count or number misread) still names, by its numbers and counts,
+    a grid the setter reused whole: exactly (ftp.held_fit), else all but a few clues (ftp.held_best; the clues that miss are
+    dropped from the list returned, several exact fits parted by the printed solution's picture). (None, parsed, info) when none."""
     grids, sigs = held_patterns(series)
-    return ftp.held_fit(parsed, grids, sigs)
+    got = ftp.held_fit(parsed, grids, sigs)
+    if got is not None:
+        return got, parsed, None
+    near = None
+    if sol and paper is not None and sol.get("box") is not None and paper_of(sol["dir"]).key != "galeindysunday":
+        pats = solution_patterns(sol, paper_of(sol["dir"]).solution_above)
+        near = {g: min((sum(a != b for ra, rb in zip(g, p) for a, b in zip(ra, rb)) for ps in pats.values() for p in ps
+                        if len(p) == len(g) and len(p[0]) == len(g[0])), default=len(g) * len(g[0])) for g in grids}
+    best = ftp.held_best(parsed, grids, sigs, near)
+    return (best[0], best[1], best[2]) if best else (None, parsed, None)
 
 
 def picture_grid(parsed, gpath, sol=None, above=False):
