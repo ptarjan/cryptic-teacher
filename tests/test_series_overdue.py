@@ -54,7 +54,7 @@ check(S.grace_for([99] * 10), S.MAX_GRACE, "capped grace")
 jumbo = {date(2026, 11, 14) - timedelta(7 * n) for n in range(0, 52)}
 late = S.grace_for([15])
 check(S.find_gaps(jumbo, date(2026, 12, 5), late), {}, "the Jumbo of 11-21 is not overdue on 12-05")
-check(list(S.find_gaps(jumbo, date(2026, 12, 8), late)), [":2026-11-21"], "a Jumbo past its lag is overdue")
+check(list(S.find_gaps(jumbo, date(2026, 12, 8), late)), ["@2026-11-14"], "a Jumbo past its lag is overdue")
 
 # observe: first run seeds, second records lag
 state = {}
