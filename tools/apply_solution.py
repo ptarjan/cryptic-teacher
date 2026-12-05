@@ -551,7 +551,8 @@ def promote_clues_only(record, fill):
                 # Imported here: puzzle_integrity imports this module.
                 import genius_puzzles
                 import puzzle_integrity
-                steps = genius_puzzles.steps_for(frm, entered, set(puzzle_integrity.ALTERATION_OPS))
+                builds = definitions.wordplay_builds_entry(puzzle, entry_id(e))
+                steps = genius_puzzles.steps_for(frm, entered, set(puzzle_integrity.ALTERATION_OPS), replace=builds)
                 if not steps:
                     return None, None, [f"{entry_id(e)}: no alteration turns {frm} into {entered}"]
                 e["alteration"] = {"from": frm, "steps": steps,
@@ -722,11 +723,12 @@ def main():
         if frm and frm != new:
             import genius_puzzles
             import puzzle_integrity
-            steps = genius_puzzles.steps_for(frm, new, set(puzzle_integrity.ALTERATION_OPS))
+            builds = definitions.wordplay_builds_entry(puzzle, entry_id(entry))
+            steps = genius_puzzles.steps_for(frm, new, set(puzzle_integrity.ALTERATION_OPS), replace=builds)
             if not steps:
                 raise SystemExit(f"{entry_id(entry)}: no alteration turns {frm} into {new}")
             entry["alteration"] = {"from": frm, "steps": steps,
-                                   **({"builds": "entered"} if definitions.wordplay_builds_entry(puzzle, entry_id(entry)) else {})}
+                                   **({"builds": "entered"} if builds else {})}
     for cid, item in groups.off_grid(puzzle):
         item["solution"] = normalise(fill[cid])
     answer_rows = file_typos(puzzle, typos) if typos else None

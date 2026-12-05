@@ -704,6 +704,27 @@ pdf["clues"] = pdf["clues"][1:]
 check("a post line whose count is not the light's length restores nothing",
       G.restore_from_post(dict(pdf, clues=[c for c in pdf["clues"]]), {"content": {"rendered": "<p>1 Wine merchant gets chain (5)</p>"}}), [])
 
+# Genius 231: each across swaps one unit of length for another, a deletion then
+# an insertion; found only where the preamble says the wordplay builds the entry.
+import puzzle_integrity as PI
+ALL = set(PI.ALTERATION_OPS)
+swap = G.steps_for("GULLIVERSTRAVELS", "GULLIMILERAVELS", ALL, replace=True)
+check("a replaced run is a deletion then an insertion (231)", swap,
+      [{"op": "deletion", "gives": "GULLIRAVELS"}, {"op": "insertion"}])
+check("the two steps turn the word into the entry",
+      (PI.ALTERATION_OPS["deletion"]("GULLIVERSTRAVELS", swap[0]["gives"]),
+       PI.ALTERATION_OPS["insertion"](swap[0]["gives"], "GULLIMILERAVELS")), (True, True))
+check("a run swapped at the start (231)", G.steps_for("PALMA", "VERSTA", ALL, replace=True),
+      [{"op": "deletion", "gives": "A"}, {"op": "insertion"}])
+check("without the preamble's grant a replaced run is refused",
+      G.steps_for("PALMA", "VERSTA", ALL), None)
+check("a replaced run needs deletion and insertion both allowed",
+      G.steps_for("PALMA", "VERSTA", {"deletion"}, replace=True), None)
+check("a one-step change still takes its one step",
+      G.steps_for("CLINK", "LINK", ALL, replace=True), [{"op": "deletion"}])
+check("steps that could be read two ways are refused",
+      G.replacement_steps("AXB", "XAB"), None)
+
 if fails:
     print(f"{fails} failed")
     sys.exit(1)

@@ -2002,13 +2002,37 @@ def unique_fill(slots, limit=2):
     return found
 
 
-def steps_for(before, after, allowed):
+def replacement_steps(before, after):
+    """[deletion, insertion] turning `before` into `after` by cutting out one
+    run of letters and putting another in its place (a unit of length swapped
+    for another), or None. The run cut is the shortest that does it; the
+    letters left between the two steps (`gives`) must be the only choice of
+    them, else the steps would be a guess."""
+    n = len(before)
+    for cut in range(1, n):
+        mids = {before[:i] + before[i + cut:] for i in range(n - cut + 1)}
+        mids = {m for m in mids if m and len(m) < len(after)
+                and any(after[:t] + after[t + len(after) - len(m):] == m
+                        for t in range(len(m) + 1))}
+        if mids:
+            if len(mids) > 1:
+                return None
+            return [{"op": "deletion", "gives": next(iter(mids))}, {"op": "insertion"}]
+    return None
+
+
+def steps_for(before, after, allowed, replace=False):
     """The one alteration step of an op the preamble allows that turns
-    `before` into `after`, or None."""
+    `before` into `after`, or None. With `replace` (the preamble says the
+    wordplay builds the entry, preamble_grants BUILDS_ENTRY) and deletion and
+    insertion both allowed, a replaced run of letters is a deletion then an
+    insertion when no single step fits."""
     ops = puzzle_integrity.ALTERATION_OPS
     for op in ("reversal", "move", "anagram", "deletion", "insertion", "substitution"):
         if op in allowed and ops[op](before, after):
             return [{"op": op}]
+    if replace and {"deletion", "insertion"} <= set(allowed):
+        return replacement_steps(before, after)
     return None
 
 
