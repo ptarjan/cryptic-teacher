@@ -36,6 +36,28 @@ def cpu_ticks(pid):
         return None
 
 
+def tree_ticks(pid, depth=3):
+    """cpu_ticks of `pid` and of every process below it (a plan child plans each paper in a child of its own and
+    only waits: the parent must not take its silence for a hang while those work). None when `pid` is unreadable."""
+    total = cpu_ticks(pid)
+    if total is None or depth <= 0:
+        return total
+    try:
+        tids = os.listdir(f"/proc/{pid}/task")
+    except OSError:
+        return total
+    for tid in tids:
+        try:
+            with open(f"/proc/{pid}/task/{tid}/children") as f:
+                kids = [int(x) for x in f.read().split()]
+        except (OSError, ValueError):
+            continue
+        for kid in kids:
+            more = tree_ticks(kid, depth - 1)
+            total += more or 0
+    return total
+
+
 def enabled():
     return os.environ.get("CT_PLAN_FORK", "1") not in ("", "0")
 
@@ -84,7 +106,8 @@ def run(fn, locks=()):
                 answer = ("ok", fn())
             except BaseException as e:
                 try:  # the parent's traceback stops at its re-raise: ship the child's call sites with the error
-                    e.plan_child_traceback = traceback.format_exc()
+                    if getattr(e, "plan_child_traceback", None) is None:  # a child's own (its child's error re-raised here) stands
+                        e.plan_child_traceback = traceback.format_exc()
                 except Exception:
                     pass
                 answer = ("err", e)
@@ -115,7 +138,7 @@ def run(fn, locks=()):
             else:
                 return "failed", "child ended with no answer"
             now = time.monotonic()
-            got = cpu_ticks(pid)
+            got = tree_ticks(pid)
             if got is None or got != ticks:
                 ticks, moved = got, now
             why = None

@@ -951,22 +951,23 @@ def plan(papers, cache=fa.CACHE, reread=None, out=None):
     first: by rank, then the paper's place in `papers`, then plan's order.
     A paper whose ledger a batch run holds throughout is left out (its units
     could not add their rows)."""
-    load_caches()
+    own = per_paper()
+    if not own:
+        load_caches()
     _HELD_SEEN.clear()
     try:
         # One scope for the whole plan: each series is listed and the VLM probed once, not per paper.
         with fa.held_once(), plan_fast.scope(fa):
+            if own:
+                fa.vlm_seen()  # probed once here: each paper's child forks with the answer
             return arrange_first_reads(_plan_kept(papers, cache, reread, out), out)
     finally:
         # The listings are a hint for the next process (each stands only while its dir_key does), and
         # pickling them is ~1s CPU a plan: written at most every DIR_SAVE_EVERY seconds, first plan included.
         # So are the parse caches (~35 MB, rewritten on nearly every plan as puzzles are filed): each entry
         # stands only while its file's stat does, so an older snapshot costs the next process a few re-parses.
-        if time.monotonic() - _DIR_SAVED[0] >= DIR_SAVE_EVERY:
-            dir_cache.save(DIR_CACHE)
-            fa.save_held(HELD_CACHE)
-            fa.save_likely(LIKELY_CACHE)
-            scan_queue.save_count_left(COUNT_LEFT_CACHE)
+        if not own and time.monotonic() - _DIR_SAVED[0] >= DIR_SAVE_EVERY:
+            save_caches()
             _DIR_SAVED[0] = time.monotonic()
         give_back_memory()
 
@@ -1022,8 +1023,10 @@ def plan_forked(papers, cache=fa.CACHE, reread=None, out=None):
 
     def work():
         _PLAN_CHILD[0] = True
+        began = time.monotonic()
         made = plan(papers, cache, reread, notes)
-        return made, notes, dict(fa._PLANNED_DIRS), _DIR_SAVED[0]
+        text = plan_stats(began, notes)
+        return made, notes, dict(fa._PLANNED_DIRS), _DIR_SAVED[0], text
     status, got = plan_fork.run(work, [(dir_cache, "_THREADS_LOCK"), (scan_queue, "_KEPT_LOCK"), (vlm_reader, "_DRAINING_LOCK"),
                                        (vlm_reader, "_MINE_LOCK"), (fa, "_HELD_LOCKS"), (sys.modules[__name__], "_LOAD_LOCK")])
     if status == "err":
@@ -1045,7 +1048,8 @@ def plan_forked(papers, cache=fa.CACHE, reread=None, out=None):
             raise PlanDeferred(got)
         log(f"plan fork failed ({got}); planned in this process")
         return plan(papers, cache, reread, out)
-    made, notes, dirs, saved = got
+    made, notes, dirs, saved, *stats = got
+    _PLAN_STATS[0] = stats[0] if stats else ""
     shed_parent()
     fa._PLANNED_DIRS.update(dirs)
     _DIR_SAVED[0] = max(_DIR_SAVED[0], saved)
@@ -1057,6 +1061,162 @@ def plan_forked(papers, cache=fa.CACHE, reread=None, out=None):
 #: Seconds between plan()'s writes of DIR_CACHE, and when the last was (monotonic).
 DIR_SAVE_EVERY = 600
 _DIR_SAVED = [float("-inf")]
+
+
+def save_caches():
+    """Write the caches a plan fills (the edition listings, the held puzzles' parses, what likely read, the count-left
+    verdicts), each only when it moved: for the next process to start warm."""
+    dir_cache.save(DIR_CACHE)
+    fa.save_held(HELD_CACHE)
+    fa.save_likely(LIKELY_CACHE)
+    scan_queue.save_count_left(COUNT_LEFT_CACHE)
+
+
+#: What the plan child reports of itself, shown with the "planned:" line (set by plan_forked from the child's answer).
+_PLAN_STATS = [""]
+#: (what was planned, its stats) of each own_child of this plan child: {"secs", "peak" MB, "read" MB, "disk" MB, "loaded" MB}.
+_CHILD_STATS = []
+#: Whether this process is one of a plan child's own children (it plans one thing and exits).
+_OWN_CHILD = [False]
+
+
+def per_paper():
+    """Whether this plan child gives each paper (and the asks, the Listener, Trove) a short-lived child of its own, so
+    its heap goes with it and only the largest paper's is ever live: the plan child held every paper's
+    (~2 GB resident at 5 minutes, 12-05). CT_PLAN_PER_PAPER=0: all in this process."""
+    return (_PLAN_CHILD[0] and not _OWN_CHILD[0] and plan_fork.enabled()
+            and os.environ.get("CT_PLAN_PER_PAPER", "1") not in ("", "0"))
+
+
+def plan_locks():
+    return [(dir_cache, "_THREADS_LOCK"), (scan_queue, "_KEPT_LOCK"), (vlm_reader, "_DRAINING_LOCK"),
+            (vlm_reader, "_MINE_LOCK"), (fa, "_HELD_LOCKS"), (sys.modules[__name__], "_LOAD_LOCK")]
+
+
+def process_stats():
+    """{"peak": the largest resident MB this process reached, "rss": now, "read": MB its read calls returned,
+    "disk": MB its reads took from the disk (the page cache's hits are not)}."""
+    import resource
+    out = {"peak": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, "rss": 0, "read": 0, "disk": 0}
+    try:
+        with open("/proc/self/status") as f:
+            out["rss"] = next(int(l.split()[1]) // 1024 for l in f if l.startswith("VmRSS"))
+        with open("/proc/self/io") as f:
+            io = dict(l.split(": ") for l in f.read().splitlines() if ": " in l)
+        out["read"], out["disk"] = int(io["rchar"]) >> 20, int(io["read_bytes"]) >> 20
+    except (OSError, StopIteration, KeyError, ValueError):
+        pass
+    return out
+
+
+def plan_stats(began, notes=None):
+    """One line of the plan child's peak resident MB and bytes read, its own children's counted in (and a note of
+    each paper's in `notes`): "plan child peak 1210 MB (gale), read 2310 MB, 640 MB of it from the disk"."""
+    me = process_stats()
+    peak, who, read, disk = me["peak"], "plan child", me["read"], me["disk"]
+    for name, st in _CHILD_STATS:
+        read += st["read"]
+        disk += st["disk"]
+        if st["peak"] > peak:
+            peak, who = st["peak"], name
+    if notes is not None and _CHILD_STATS:
+        parts = ", ".join(f"{name} {st['peak']} MB (loaded {st.get('loaded', 0)}, read {st['read']}, {st['secs']:.0f}s)"
+                          for name, st in sorted(_CHILD_STATS, key=lambda t: -t[1]["peak"]))
+        notes.append(f"plan child memory: itself {me['peak']} MB; each child's peak: {parts}")
+    return f"plan child peak {peak} MB ({who}), read {read} MB, {disk} MB of it from the disk, {time.monotonic() - began:.0f}s"
+
+
+def drop_reads(*paths):
+    """In a plan child's own child: hand back the VM's page cache of what it loaded (the pickles of the caches, the
+    ledger folds, the saved plans, the ledgers given), clean pages only; what is read again is read from the disk."""
+    if os.environ.get("CT_DROP_READ_CACHE", "1") == "0":
+        return
+    try:
+        import mem_frugal
+        mem_frugal.drop_files(DIR_CACHE, HELD_CACHE, LIKELY_CACHE, COUNT_LEFT_CACHE, f"{fa.LEDGER_FOLDS}/*.pickle",
+                              *([f"{fa.HELD_SERIES_CACHE}/*.pickle"] if fa.HELD_SERIES_CACHE else []),
+                              "~/.cache/cryptic-teacher/scan-kept-*.pickle", f"{plan_saved.dir_()}/*.pickle", *paths)
+    except Exception:
+        pass
+
+
+def own_child(name, fn):
+    """fn()'s answer, made in a child of this plan child that exits with it (so the heap it fills is not kept), its
+    stats noted in _CHILD_STATS. Outside a plan child, or on CT_PLAN_PER_PAPER=0, fn() is called here. A child that dies
+    or hangs: fn() is called here after all."""
+    if not per_paper():
+        return fn()
+
+    def work():
+        _OWN_CHILD[0] = True
+        began = time.monotonic()
+        got = fn()
+        st = process_stats()
+        st["secs"] = time.monotonic() - began
+        return got, st
+    status, got = plan_fork.run(work, plan_locks())
+    if status == "ok":
+        answer, st = got
+        _CHILD_STATS.append((name, st))
+        return answer
+    if status == "err":
+        raise got
+    log(f"plan child of {name} failed ({got}); planned in the plan child")
+    return fn()
+
+
+def planned_paper(key, cache, reread, asked, stamps, out=None):
+    """saved_paper_plan's answer: in a child of its own when this plan child plans each paper so (per_paper). That
+    child loads the caches itself (a cache entry stands only while its file's stat does), stamps the paper, plans
+    it and saves the caches it filled, so the next paper's child starts from them."""
+    if not per_paper():
+        return saved_paper_plan(key, cache, reread, asked, stamps, out)
+    paper = fa.FILERS[key]
+
+    def work():
+        _LOADED.clear()
+        load_caches()
+        drop_reads()
+        loaded = process_stats()["rss"]
+        stamp = fa.plan_stamp(paper, cache, reread, asked)
+        mine = {key: None if stamp is None else (stamp, ledger_held(fa.ledger_of(cache, paper)))}
+        notes = []
+        sc, rd = saved_paper_plan(key, cache, reread, asked, mine, notes)
+        save_caches()
+        drop_reads(str(fa.ledger_of(cache, paper)))
+        return sc, rd, notes, fa._PLANNED_DIRS.get((str(cache), paper.key)), loaded
+    sc, rd, notes, dirs, loaded = own_child(key, work)
+    if _CHILD_STATS and _CHILD_STATS[-1][0] == key:
+        _CHILD_STATS[-1][1]["loaded"] = loaded
+    if dirs is not None:
+        fa._PLANNED_DIRS[(str(cache), paper.key)] = dirs
+    if out is not None:
+        out.extend(notes)
+    return sc, rd
+
+
+def asked_planned():
+    """_asked()'s answer, worked out in a child of its own (it reads the three ledgers' last rows) when per_paper:
+    the child's _REDO and _ASKED_WHY come back with it."""
+    if not per_paper():
+        return _asked()
+
+    def work():
+        got = (_asked(), set(_REDO), dict(_ASKED_WHY))
+        drop_reads(*map(str, scan_queue.LEDGERS.values()))
+        return got
+    asked, redo, why = own_child("asks", work)
+    _REDO.clear()
+    _REDO.update(redo)
+    _ASKED_WHY.clear()
+    _ASKED_WHY.update(why)
+    return asked
+
+
+def listener_units():
+    """The Listener's reads before the blanket filter: Mephisto, Jumbo, TLS and Listener pages."""
+    return (gale_mephisto_read.plan() + gale_jumbo_read.plan() + gale_tls_read.plan_back() + gale_tls_read.plan()
+            + gale_listener.plan() + gale_listener.plan_rejoin())
 
 
 def load_caches():
@@ -1749,10 +1909,13 @@ def _plan_kept(papers, cache, reread, out):
     VLM, the request, CT_NEWEST_FIRST) derives it again, whole, as before:
     each paper through fa's own per-paper memo, so only what moved is worked
     out."""
-    asked = _asked()
-    key, stamps, extra = plan_inputs(papers, cache, reread, asked)
+    asked = asked_planned()
+    if per_paper():  # a fresh child has no last plan to reuse; each paper's child stamps its own
+        key, stamps, extra = (tuple(papers), str(cache), reread, tuple(sorted(newest_first_papers())), blanket_rereads()), {}, {}
+    else:
+        key, stamps, extra = plan_inputs(papers, cache, reread, asked)
     last = _QUEUE.get("last")
-    if (last is not None and last["key"] == key and None not in stamps.values() and last["stamps"] == stamps
+    if (not per_paper() and last is not None and last["key"] == key and None not in stamps.values() and last["stamps"] == stamps
             and last["extra"] == extra and time.monotonic() - last["made"] < fa.PLAN_REUSE):
         if out is not None:
             out.extend(last["notes"])
@@ -1808,8 +1971,9 @@ def _plan(papers, cache, reread, out, asked=None, stamps=None):
     began, took, later = time.monotonic(), {}, []
 
     def paper_units(k, key):
-        sc, rd = saved_paper_plan(key, cache, reread, asked.get(key, ()), stamps, out)
-        shed_words()
+        sc, rd = planned_paper(key, cache, reread, asked.get(key, ()), stamps, out)
+        if not per_paper():
+            shed_words()
         if not blanket:
             sc, rd = only_evidence(key, sc, rd, out)
         scans.extend((u["rank"], k, n, u) for n, u in enumerate(sc))
@@ -1819,7 +1983,7 @@ def _plan(papers, cache, reread, out, asked=None, stamps=None):
         took[key] = time.monotonic()
         if key == "listener":
             reads += [(u["rank"], k, n, {**u, "kind": "read", "paper": "listener"})
-                      for n, u in enumerate(gale_mephisto_read.plan() + gale_jumbo_read.plan() + gale_tls_read.plan_back() + gale_tls_read.plan() + gale_listener.plan() + gale_listener.plan_rejoin()) if blanket or evidence_reason(u["reason"])]
+                      for n, u in enumerate(own_child("listener", listener_units)) if blanket or evidence_reason(u["reason"])]
             continue
         if key == "trove":
             led = media_manifest.trove_ledger(ftp.CACHE)
@@ -1827,7 +1991,7 @@ def _plan(papers, cache, reread, out, asked=None, stamps=None):
                 if out is not None:
                     out.append(f"trove: a run holds {led.with_suffix('.lock')}; left out")
                 continue
-            _, tr = (None, trove_plan(reread, asked.get("trove", ())))
+            _, tr = (None, own_child("trove", lambda: trove_plan(reread, asked.get("trove", ()))))
             if not blanket:
                 _, tr = only_evidence("trove", [], tr)
             reads += [(u["rank"], k, n, u) for n, u in enumerate(tr)]
@@ -4799,7 +4963,8 @@ class _Poller:
                 log(n)
             log(f"planned: {len(self.scans)} scans, {len(self.reads)} reads"
                 + (", fetches next" if box.get("partial") else f", {len(self.fetches)} fetches" if self.fetch else "")
-                + f" due in {time.monotonic() - self.planned:.0f}s; running {len(self.running) + len(self.adopted)}")
+                + f" due in {time.monotonic() - self.planned:.0f}s; running {len(self.running) + len(self.adopted)}"
+                + (f"; {_PLAN_STATS[0]}" if _PLAN_STATS[0] else ""))
 
 
 class _FetchPool:
