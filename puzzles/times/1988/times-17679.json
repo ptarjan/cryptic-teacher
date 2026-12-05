@@ -15,8 +15,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "CHAFF",
+   "1-down": "COPYRIGHT",
+   "2-down": "APRIL",
+   "3-down": "FAIRYTALE",
+   "4-across": "DEVELOPER",
+   "4-down": "DOGBANE",
+   "5-down": "VARNISH",
+   "6-down": "LUPIN",
+   "7-down": "POSTERIOR",
+   "8-down": "ROAST",
+   "9-across": "PORRINGER",
+   "10-across": "PASTA",
+   "11-across": "RALLY",
+   "12-across": "ALIGNMENT",
+   "13-across": "GESTATE",
+   "14-down": "STEERSMAN",
+   "15-across": "HELLISH",
+   "16-down": "LIVESTOCK",
+   "17-down": "HOLLYHOCK",
+   "18-across": "THERESA",
+   "19-down": "ANOTHER",
+   "20-across": "SEVERAL",
+   "20-down": "SCOTTIE",
+   "21-across": "MARCOPOLO",
+   "21-down": "MEDOC",
+   "22-down": "OUNCE",
+   "23-across": "SALLY",
+   "24-down": "LEAKY",
+   "25-across": "DEMON",
+   "26-across": "HOTPOTATO",
+   "28-across": "KAYAK"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +69,29 @@
     "text": "Refuse to mock",
     "enumeration": "5"
    },
-   "solution": "CHAFF"
+   "solution": "CHAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuse",
+      "at": 0,
+      "meaning": "refuse as a noun: rubbish, such as the husks thrown away after threshing"
+     },
+     {
+      "text": "to mock",
+      "at": 7,
+      "meaning": "to tease someone or make fun of them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Chaff is the waste husks of threshed corn, and to chaff someone is to tease them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Refuse"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +105,41 @@
     "text": "Follow Tories, getting control over work",
     "enumeration": "9"
    },
-   "solution": "COPYRIGHT"
+   "solution": "COPYRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "control over work",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Follow",
+       "at": 0,
+       "gives": "COPY",
+       "note": "to follow someone's example is to copy it"
+      },
+      {
+       "words": "Tories",
+       "at": 7,
+       "gives": "RIGHT",
+       "note": "Tories, members of Britain's Conservative Party, are the right in politics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Support the Conservatives and gain power over employment.",
+     "definitionFit": "It is the legal power an author or artist has over how a creation is used."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +153,33 @@
     "text": "Leader of female trio appearing annually",
     "enumeration": "5"
    },
-   "solution": "APRIL"
+   "solution": "APRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leader of female trio appearing annually",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leader of female trio appearing annually",
+       "at": 0,
+       "note": "three things in a row that come round every year are also women's names; this is the first of them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "April, May and June are months that are all women's names, and April comes first."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "trio"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +199,65 @@
      }
     ]
    },
-   "solution": "FAIRYTALE"
+   "solution": "FAIRYTALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beginning in fantasy, a distortion of reality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Beginning in",
+         "at": 0,
+         "note": "the beginning of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fantasy",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 22
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distortion of",
+         "at": 24,
+         "note": "a distortion twists something out of shape, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reality",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A made-up story starts in the imagination and twists the truth.",
+     "definitionFit": "A story of magic starts from imagination and bends the real world out of shape."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +271,29 @@
     "text": "Property man employed by picture's producer",
     "enumeration": "9"
    },
-   "solution": "DEVELOPER"
+   "solution": "DEVELOPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Property man",
+      "at": 0,
+      "meaning": "someone who builds on land or does up buildings for profit"
+     },
+     {
+      "text": "employed by picture's producer",
+      "at": 13,
+      "meaning": "a chemical that a photographer uses to bring out the image on film"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A developer may be a person who puts up buildings, or the chemical a photographer uses to bring out a print."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "producer"
+    }
+   }
   },
   {
    "number": 4,
@@ -106,7 +307,35 @@
     "text": "Bloomer possibly fatal for boxer",
     "enumeration": "7"
    },
-   "solution": "DOGBANE"
+   "solution": "DOGBANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bloomer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DOG BANE",
+     "parts": [
+      {
+       "words": "possibly fatal for boxer",
+       "at": 8,
+       "note": "a boxer is a breed of pet, and a bane is a poison or cause of death"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mistake in the ring might cost a fighter his life.",
+     "definitionFit": "It blooms: a flowering plant said to be poisonous to the animals in its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "boxer"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,7 +349,58 @@
     "text": "Disappear with end of emperor in Japan, perhaps",
     "enumeration": "7"
    },
-   "solution": "VARNISH"
+   "solution": "VARNISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Japan, perhaps",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Disappear",
+       "at": 0,
+       "gives": "VANISH",
+       "note": "to disappear is to vanish"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 15,
+         "note": "the end of a word is its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "emperor",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes missing in the Far East as an imperial reign closes.",
+     "definitionFit": "Japan is also a hard black lacquer, one kind of glossy coating; 'perhaps' marks the example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Japan"
+    }
+   }
   },
   {
    "number": 6,
@@ -134,7 +414,34 @@
     "text": "Nobody's child called after this flower?",
     "enumeration": "5"
    },
-   "solution": "LUPIN"
+   "solution": "LUPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobody's child called after this flower?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nobody's child called after this flower?",
+       "at": 0,
+       "note": "Nobody is Mr Pooter, narrator of the comic novel The Diary of a Nobody, and the son's name is also a garden plant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lupin Pooter is the son in The Diary of a Nobody, and a lupin is a garden plant with tall spikes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Nobody's"
+    }
+   }
   },
   {
    "number": 7,
@@ -148,7 +455,48 @@
     "text": "Behind Bill, going round South American city",
     "enumeration": "9"
    },
-   "solution": "POSTERIOR"
+   "solution": "POSTERIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Behind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 13,
+       "note": "to go round something is to surround it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 7,
+       "gives": "POSTER",
+       "note": "a bill is a poster, as in 'stick no bills'"
+      },
+      {
+       "words": "South American city",
+       "at": 25,
+       "gives": "RIO",
+       "note": "Rio is the short name of Rio de Janeiro in Brazil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist trails after Bill on a walk about Lima or Bogota.",
+     "definitionFit": "Both are nouns for the buttocks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Behind"
+    }
+   }
   },
   {
    "number": 8,
@@ -162,7 +510,39 @@
     "text": "Food of a sort that's been cooked",
     "enumeration": "5"
    },
-   "solution": "ROAST"
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that's been cooked",
+       "at": 15,
+       "note": "cooking changes what goes into the pot, so the letters are changed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sort",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some kind of meal has come out of the oven.",
+     "definitionFit": "It is a joint of meat done in the oven, a common main dish."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -176,7 +556,44 @@
     "text": "Dish for a penny, or something very similar",
     "enumeration": "9"
    },
-   "solution": "PORRINGER"
+   "solution": "PORRINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a penny",
+       "at": 9,
+       "gives": "P",
+       "note": "P is the abbreviation for a penny in British money"
+      },
+      {
+       "words": "or",
+       "at": 18
+      },
+      {
+       "words": "something very similar",
+       "at": 21,
+       "gives": "RINGER",
+       "note": "a ringer, or dead ringer, is a lookalike"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheap bowl is on sale at a penny, or at some price close to it.",
+     "definitionFit": "A porringer is a small bowl, often with a handle, for soup or porridge."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -190,7 +607,52 @@
     "text": "Succeeded as student, say, with a course of Italian",
     "enumeration": "5"
    },
-   "solution": "PASTA"
+   "solution": "PASTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "course of Italian",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "PAST",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 22,
+         "note": "say asks for something to be spoken, so it is taken by ear and not as spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Succeeded as student",
+         "at": 0,
+         "gives": "PASSED",
+         "note": "a student who succeeded in an exam passed"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student has done well in language classes in Italian.",
+     "definitionFit": "Pasta is a dish that is often served as one of the courses of an Italian meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 11,
@@ -204,7 +666,29 @@
     "text": "Recollect meeting",
     "enumeration": "5"
    },
-   "solution": "RALLY"
+   "solution": "RALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recollect",
+      "at": 0,
+      "meaning": "read as re-collect: to gather together again, as scattered troops do"
+     },
+     {
+      "text": "meeting",
+      "at": 10,
+      "meaning": "a mass gathering, often a political one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To rally troops is to gather them again, and a rally is a mass gathering of supporters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Recollect"
+    }
+   }
   },
   {
    "number": 12,
@@ -218,7 +702,40 @@
     "text": "Lamenting reform in dressing",
     "enumeration": "9"
    },
-   "solution": "ALIGNMENT"
+   "solution": "ALIGNMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dressing",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reform",
+       "at": 10,
+       "note": "to reform is to form again, so the letters take on a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lamenting",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bemoans a change in the way people dress.",
+     "definitionFit": "In drill, dressing is the act of soldiers getting themselves into a straight line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dressing"
+    }
+   }
   },
   {
    "number": 13,
@@ -232,7 +749,41 @@
     "text": "Key property to develop in one's mind",
     "enumeration": "7"
    },
-   "solution": "GESTATE"
+   "solution": "GESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to develop in one's mind",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Key",
+       "at": 0,
+       "gives": "G",
+       "note": "G is one of the musical keys"
+      },
+      {
+       "words": "property",
+       "at": 4,
+       "gives": "ESTATE",
+       "note": "an estate is a property, especially a large one in the country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A builder daydreams about plans for an important site.",
+     "definitionFit": "Besides carrying unborn young, gestate means to let an idea or plan slowly grow in the head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "develop"
+    }
+   }
   },
   {
    "number": 14,
@@ -246,7 +797,53 @@
     "text": ".He produces changes in steamer's direction",
     "enumeration": "9"
    },
-   "solution": "STEERSMAN"
+   "solution": "STEERSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He produces changes in steamer's direction",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes in",
+         "at": 13,
+         "note": "changes in something call for its letters to take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steamer's",
+         "at": 24,
+         "gives": "STEAMERS",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      },
+      {
+       "words": "direction",
+       "at": 34,
+       "gives": "N",
+       "note": "N, for north, is a direction on the compass"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone at the wheel of a steamship alters its course.",
+     "definitionFit": "The person at the helm of a ship turns it on to a new course."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 15,
@@ -260,7 +857,58 @@
     "text": "Diabolical measure is hard on both sides",
     "enumeration": "7"
    },
-   "solution": "HELLISH"
+   "solution": "HELLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diabolical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on both sides",
+       "at": 27,
+       "note": "being on both sides means standing at the left and again at the right"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hard",
+       "at": 22,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as on pencils"
+      },
+      {
+       "words": "measure",
+       "at": 11,
+       "gives": "ELL",
+       "note": "an ell is an old measure of length for cloth"
+      },
+      {
+       "words": "is",
+       "at": 19
+      },
+      {
+       "words": "hard",
+       "at": 22,
+       "gives": "H",
+       "note": "the same abbreviation for hard, used a second time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dreadful policy brings hardship to each party in a dispute.",
+     "definitionFit": "Both words describe something devilish, or so bad that it belongs to the devil's realm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +922,41 @@
     "text": "Farm animals exist to breed",
     "enumeration": "9"
    },
-   "solution": "LIVESTOCK"
+   "solution": "LIVESTOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farm animals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "exist",
+       "at": 13,
+       "gives": "LIVE",
+       "note": "to exist is to live"
+      },
+      {
+       "words": "breed",
+       "at": 22,
+       "gives": "STOCK",
+       "note": "breed as a noun is stock: a line of descent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cattle and sheep have one purpose in life, to have young.",
+     "definitionFit": "The word covers cattle, sheep, pigs and other creatures kept by farmers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "breed"
+    }
+   }
   },
   {
    "number": 17,
@@ -288,7 +970,48 @@
     "text": "Joint support for tree and another plant",
     "enumeration": "9"
    },
-   "solution": "HOLLYHOCK"
+   "solution": "HOLLYHOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another plant",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "support for",
+       "at": 6,
+       "note": "a support stands underneath, so in a down clue one piece goes below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tree",
+       "at": 18,
+       "gives": "HOLLY",
+       "note": "holly is an evergreen tree with prickly leaves"
+      },
+      {
+       "words": "Joint",
+       "at": 0,
+       "gives": "HOCK",
+       "note": "a hock is a joint in an animal's hind leg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener uses a single prop to hold up two things.",
+     "definitionFit": "It is a tall garden flower of the mallow family, so a plant different from the tree before it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Joint"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,7 +1025,38 @@
     "text": "Yonder stands a saint",
     "enumeration": "7"
    },
-   "solution": "THERESA"
+   "solution": "THERESA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "saint",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Yonder stands",
+       "at": 0,
+       "gives": "THERES",
+       "note": "an old-fashioned way to say there's, when pointing something out"
+      },
+      {
+       "words": "a",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out a holy figure in the distance.",
+     "definitionFit": "The name belongs to several holy women, such as Theresa of Avila and Mother Teresa's namesake, Theresa of Lisieux."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -316,7 +1070,29 @@
     "text": "A second eleven's unidentified player",
     "enumeration": "7"
    },
-   "solution": "ANOTHER"
+   "solution": "ANOTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A second",
+      "at": 0,
+      "meaning": "one more of the same"
+     },
+     {
+      "text": "eleven's unidentified player",
+      "at": 9,
+      "meaning": "a cricket or football team sheet uses a stand-in name for a person not yet chosen"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Another is one more, and 'A N Other' is the British team-sheet name for a player not yet named."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 20,
@@ -330,7 +1106,48 @@
     "text": "In 23, in short, always different",
     "enumeration": "7"
    },
-   "solution": "SEVERAL"
+   "solution": "SEVERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "different",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "23, in short",
+       "at": 3,
+       "gives": "SAL",
+       "note": "the solution at 23 is also a girl's name, and Sal is its short form"
+      },
+      {
+       "words": "always",
+       "at": 17,
+       "gives": "EVER",
+       "note": "ever is an old word for always, as in ever faithful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something about the number 23 is never the same.",
+     "definitionFit": "In the older sense of separate or distinct, as in 'they went their several ways', each way is its own."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "different"
+    }
+   }
   },
   {
    "number": 20,
@@ -344,7 +1161,48 @@
     "text": "Dog that is following author from same country",
     "enumeration": "7"
    },
-   "solution": "SCOTTIE"
+   "solution": "SCOTTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 12,
+       "note": "following says that one piece comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "author from same country",
+       "at": 22,
+       "gives": "SCOTT",
+       "note": "Sir Walter Scott, the novelist, came from Scotland"
+      },
+      {
+       "words": "that is",
+       "at": 4,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin for 'that is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet trails along behind a writer who is a compatriot.",
+     "walkthrough": "'From same country' links the two: the author and the dog both come from Scotland.",
+     "definitionFit": "It is the everyday name for the Scottish terrier."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1222,54 @@
      }
     ]
    },
-   "solution": "MARCOPOLO"
+   "solution": "MARCOPOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Merchant of Venice",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 9,
+       "note": "after shows that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "month",
+       "at": 15,
+       "gives": "MAR",
+       "note": "Mar is the abbreviation for March"
+      },
+      {
+       "words": "Company",
+       "at": 0,
+       "gives": "CO",
+       "note": "Co is the abbreviation for company in a business name"
+      },
+      {
+       "words": "game",
+       "at": 22,
+       "gives": "POLO",
+       "note": "polo is a game played on horseback"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre troupe, a month on, is ready to take on Shakespeare's play.",
+     "definitionFit": "The explorer who travelled to China in the 13th century came from a Venetian family of traders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Merchant"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1283,41 @@
     "text": "Wine warmed occasionally? Some of it is",
     "enumeration": "5"
    },
-   "solution": "MEDOC"
+   "solution": "MEDOC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some of it",
+       "at": 26,
+       "note": "Some of it says the answer is a run of letters hidden inside the words that it points to"
+      }
+     ],
+     "parts": [
+      {
+       "words": "warmed occasionally",
+       "at": 5,
+       "gives": "MEDOC",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker wonders if any wine is ever heated before serving.",
+     "definitionFit": "It is a red from the Bordeaux district of the same name in France."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +1331,60 @@
     "text": "Previously you reportedly trapped this wild animal",
     "enumeration": "5"
    },
-   "solution": "OUNCE"
+   "solution": "OUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wild animal",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "trapped",
+       "at": 26,
+       "note": "to trap something is to shut it in on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Previously",
+       "at": 0,
+       "gives": "ONCE",
+       "note": "previously means once, at an earlier time"
+      },
+      {
+       "op": "homophone",
+       "spelt": "U",
+       "indicators": [
+        {
+         "text": "reportedly",
+         "at": 15,
+         "note": "reportedly means something is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 11,
+         "gives": "YOU",
+         "note": "you is said just like the name of a letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People say that a hunter once caught this very beast.",
+     "definitionFit": "Besides the unit of weight, it is another name for the snow leopard."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1398,29 @@
     "text": "Jocular retort as reaction to investment",
     "enumeration": "5"
    },
-   "solution": "SALLY"
+   "solution": "SALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jocular retort",
+      "at": 0,
+      "meaning": "a quick, witty remark made in reply"
+     },
+     {
+      "text": "reaction to investment",
+      "at": 18,
+      "meaning": "investment here is a siege, and one response is a sudden charge out by the people trapped"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A sally is a witty comeback, and also a rush out by besieged troops; to invest a town is to besiege it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "investment"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1434,60 @@
     "text": "Lake disaster with yacht's bow letting in water",
     "enumeration": "5"
    },
-   "solution": "LEAKY"
+   "solution": "LEAKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "letting in water",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disaster",
+         "at": 5,
+         "note": "a disaster wrecks things, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lake",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "bow",
+         "at": 27,
+         "note": "the bow is the front of a boat, so take the front letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yacht's",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailing boat is holed at the front and is taking on water.",
+     "definitionFit": "A boat with holes in its hull allows the sea to seep inside."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1501,48 @@
     "text": "Genius adds point to political protest",
     "enumeration": "5"
    },
-   "solution": "DEMON"
+   "solution": "DEMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Genius",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "adds",
+       "at": 7,
+       "note": "adds means one thing is joined on to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "political protest",
+       "at": 21,
+       "gives": "DEMO",
+       "note": "demo is short for demonstration, a political protest"
+      },
+      {
+       "words": "point",
+       "at": 12,
+       "gives": "N",
+       "note": "N, for north, is a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brilliant mind makes a street march more meaningful.",
+     "definitionFit": "A genius was originally a guiding spirit attached to a person or place, as a demon (or daemon) was."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 26,
@@ -454,7 +1562,41 @@
      }
     ]
    },
-   "solution": "HOTPOTATO"
+   "solution": "HOTPOTATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Awkward situation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "inflamed",
+       "at": 18,
+       "gives": "HOT",
+       "note": "something inflamed is hot, as sore skin is"
+      },
+      {
+       "words": "King Edward, perhaps",
+       "at": 27,
+       "gives": "POTATO",
+       "note": "King Edward is a British variety of potato, and 'perhaps' marks it as an example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tricky moment at court made a monarch furious.",
+     "definitionFit": "The idiom means an issue so tricky to handle that nobody wants to hold it for long."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Edward"
+    }
+   }
   },
   {
    "number": 27,
@@ -467,6 +1609,28 @@
    "clue": {
     "text": "Person given something as attender of meeting",
     "enumeration": "9"
+   },
+   "solution": "CONFERREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person given something",
+      "at": 0,
+      "meaning": "someone on whom a title, degree or the like is bestowed"
+     },
+     {
+      "text": "attender of meeting",
+      "at": 26,
+      "meaning": "someone who takes part in a formal discussion"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To confer is to bestow or to hold talks, so a conferree may receive an honour or sit in on discussions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -481,7 +1645,57 @@
     "text": "Craft shown by putting Arthurian knight in front of a king",
     "enumeration": "5"
    },
-   "solution": "KAYAK"
+   "solution": "KAYAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Craft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "putting",
+       "at": 15,
+       "note": "putting says that a piece is to be set in a certain place"
+      },
+      {
+       "text": "in front of",
+       "at": 40,
+       "note": "in front of says that one piece comes before the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arthurian knight",
+       "at": 23,
+       "gives": "KAY",
+       "note": "Sir Kay was King Arthur's foster-brother and one of his knights"
+      },
+      {
+       "words": "a",
+       "at": 52
+      },
+      {
+       "words": "king",
+       "at": 54,
+       "gives": "K",
+       "note": "K is the abbreviation for king in chess and cards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cunningly arranges for a knight of the Round Table to stand before his ruler.",
+     "definitionFit": "Craft can mean a boat, and this is the Inuit kind paddled by one person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Craft"
+    }
+   }
   }
  ]
 }
