@@ -9960,9 +9960,11 @@ def cited_first_scan(d):
     number = cited_number(d)
     if number is None:
         return _scan(d)
-    _GRID_FIRST.skip_far = True
+    _GRID_FIRST.skip_far, _GRID_FIRST.skipped = True, False
     try:
         found = _scan(d)
+        if not _GRID_FIRST.skipped or found.get("solutions") and any(not p.get("fromSolutions") for p in found["puzzles"]):
+            return found  # no far band was wanted, or the title and the solution heading were read without it
         if not found.get("failed") and not any(not p.get("fromSolutions") for p in found["puzzles"]):
             early = cited_titled(d, found, early=True)
             if any(not p.get("fromSolutions") for p in early["puzzles"]) and early["solutions"]:
@@ -10034,6 +10036,7 @@ def _grid_first_install():
         if getattr(_GRID_FIRST, "paper", None) is None:
             return _PLAIN["band_words"](img, band, which, cache_path)
         if getattr(_GRID_FIRST, "skip_far", False) and far_title_band(img, band, sys._getframe(1)):
+            _GRID_FIRST.skipped = True
             return []  # cited_first_scan: not read (nor cached)
         if which not in PAGE_READERS:
             return _PLAIN["band_words"](img, band, which, cache_path)
