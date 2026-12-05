@@ -15,8 +15,45 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 45 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-down": "GETIN",
+   "2-down": "BUTTRESS",
+   "3-down": "PETREL",
+   "4-down": "BLOW",
+   "5-down": "RUSHES",
+   "6-down": "CHILDSTAR",
+   "7-across": "REPUTEDLY",
+   "8-across": "OUGHT",
+   "9-down": "STRIKE",
+   "10-across": "LITTER",
+   "11-across": "WITHHOLD",
+   "12-across": "SEALED",
+   "13-down": "DONOR",
+   "14-across": "INSIST",
+   "15-down": "PENITENCE",
+   "16-across": "BEDS",
+   "17-across": "MINCE",
+   "17-down": "MINUTE",
+   "18-across": "FLAT",
+   "18-down": "FIREWOOD",
+   "19-across": "KITTEN",
+   "20-down": "TOOBAD",
+   "21-across": "REPORT",
+   "22-down": "PIPING",
+   "23-down": "REPEL",
+   "24-across": "DEPORTED",
+   "26-across": "PAWNED",
+   "27-across": "SCRAP",
+   "28-across": "GOINGOVER"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +73,28 @@
      }
     ]
    },
-   "solution": "GETIN"
+   "solution": "GETIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Find time for",
+      "at": 0,
+      "meaning": "to fit something into a busy day"
+     },
+     {
+      "text": "are elected",
+      "at": 24,
+      "meaning": "win a seat in Parliament, as a successful candidate does"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "You squeeze a task into a full schedule, and a politician with enough votes wins a place in Parliament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -50,7 +108,41 @@
     "text": "Support the objection to the lock",
     "enumeration": "8"
    },
-   "solution": "BUTTRESS"
+   "solution": "BUTTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "objection",
+       "at": 12,
+       "gives": "BUT",
+       "note": "a but is an objection, as in 'no ifs or buts'"
+      },
+      {
+       "words": "lock",
+       "at": 29,
+       "gives": "TRESS",
+       "note": "a tress is a long lock of hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to back a complaint about a door's lock.",
+     "definitionFit": "Both words mean to prop up or strengthen, as masonry built against a wall does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lock"
+    }
+   }
   },
   {
    "number": 3,
@@ -64,7 +156,56 @@
     "text": "It is, dear, not a real bird",
     "enumeration": "6"
    },
-   "solution": "PETREL"
+   "solution": "PETREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dear",
+       "at": 7,
+       "gives": "PET",
+       "note": "pet is an affectionate way to address someone, like dear"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 13,
+         "note": "not rules something out, so a letter is left out of what is written"
+        }
+       ],
+       "parts": [
+        {
+         "words": "real",
+         "at": 19
+        },
+        {
+         "words": "a",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gently explains to a loved one that the bird is a fake.",
+     "walkthrough": "'not a' reads as an instruction: 'not' takes the A out of REAL, leaving REL.",
+     "definitionFit": "This one is a seabird that lives far out over the ocean, such as the storm variety."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
+   }
   },
   {
    "number": 4,
@@ -78,7 +219,29 @@
     "text": "Blast! A slug!",
     "enumeration": "4"
    },
-   "solution": "BLOW"
+   "solution": "BLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blast",
+      "at": 0,
+      "meaning": "a mild oath said in annoyance, like 'bother!'"
+     },
+     {
+      "text": "slug",
+      "at": 9,
+      "meaning": "a hard punch, as in to slug someone"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One is a mild curse for when things go wrong, the other a hard punch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "slug"
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +255,29 @@
     "text": "Plants mean flies",
     "enumeration": "6"
    },
-   "solution": "RUSHES"
+   "solution": "RUSHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plants",
+      "at": 0,
+      "meaning": "tall marsh growth with hollow stems, used for weaving baskets"
+     },
+     {
+      "text": "flies",
+      "at": 12,
+      "meaning": "hurries along, as in 'she flies from one meeting to the next'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The waterside growth is used for basketwork, and someone who flies about is hurrying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flies"
+    }
+   }
   },
   {
    "number": 6,
@@ -112,7 +297,33 @@
      }
     ]
    },
-   "solution": "CHILDSTAR"
+   "solution": "CHILDSTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lead from very early on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lead from very early on",
+       "at": 0,
+       "note": "the lead is the main performer in a film or play, and 'very early on' means early in that performer's life"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A lead is a principal actor, and this one was famous while still very young."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lead"
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +337,58 @@
     "text": "It's said the duet was composed in answer to it",
     "enumeration": "9"
    },
-   "solution": "REPUTEDLY"
+   "solution": "REPUTEDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "answer to it",
+       "at": 35,
+       "gives": "REPLY",
+       "note": "a reply is an answer to something"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "was composed",
+         "at": 19,
+         "note": "composing is putting parts together in an order, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "duet",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a piece for two musicians was written as a response.",
+     "definitionFit": "Both tell you that a claim rests on what people say and not on proof."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "composed"
+    }
+   }
   },
   {
    "number": 8,
@@ -140,7 +402,45 @@
     "text": "Should have tried to get the top off",
     "enumeration": "5"
    },
-   "solution": "OUGHT"
+   "solution": "OUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "the top off",
+       "at": 25,
+       "note": "the top is the beginning of a word, so its first letter comes off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tried to get",
+       "at": 12,
+       "gives": "SOUGHT",
+       "note": "sought means tried to get or find"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone regrets not attempting to remove a lid.",
+     "definitionFit": "Both express duty or what is right, though this one is followed by 'to'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 9,
@@ -154,7 +454,33 @@
     "text": "Do nothing to put pressure on the employers",
     "enumeration": "6"
    },
-   "solution": "STRIKE"
+   "solution": "STRIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do nothing to put pressure on the employers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do nothing to put pressure on the employers",
+       "at": 0,
+       "note": "it sounds like advice to leave the bosses alone, but here doing nothing is itself the way to press them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Workers who stop working press their bosses for better pay or conditions by doing nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 10,
@@ -168,7 +494,29 @@
     "text": "Young? Rubbish!",
     "enumeration": "6"
    },
-   "solution": "LITTER"
+   "solution": "LITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young",
+      "at": 0,
+      "meaning": "a noun here: the baby animals born to one mother at one time"
+     },
+     {
+      "text": "Rubbish",
+      "at": 7,
+      "meaning": "British for trash, such as paper dropped in the street"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Puppies born together are a mother's young, and dropped wrappers in the street are rubbish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Young"
+    }
+   }
   },
   {
    "number": 11,
@@ -182,7 +530,35 @@
     "text": "Don't hand over, not having lost one's grip",
     "enumeration": "8"
    },
-   "solution": "WITHHOLD"
+   "solution": "WITHHOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't hand over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WITH HOLD",
+     "parts": [
+      {
+       "words": "not having lost one's grip",
+       "at": 17,
+       "note": "someone who has not lost their grip still has it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a firm grasp is told to keep the thing.",
+     "definitionFit": "Both mean to keep something back, as a landlord may do with a deposit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grip"
+    }
+   }
   },
   {
    "number": 12,
@@ -196,7 +572,41 @@
     "text": "The water was first shut off",
     "enumeration": "6"
    },
-   "solution": "SEALED"
+   "solution": "SEALED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shut off",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "water",
+       "at": 4,
+       "gives": "SEA",
+       "note": "the sea is a large body of water"
+      },
+      {
+       "words": "was first",
+       "at": 10,
+       "gives": "LED",
+       "note": "led means was in first place, as in a race"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Before any other work began, the supply of water was turned off.",
+     "definitionFit": "Both describe a place closed so that nobody can get in or out, as police do to a street."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 13,
@@ -210,7 +620,44 @@
     "text": "He gives a party and has no right to",
     "enumeration": "5"
    },
-   "solution": "DONOR"
+   "solution": "DONOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gives",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "party",
+       "at": 11,
+       "gives": "DO",
+       "note": "a do is British informal for a party"
+      },
+      {
+       "words": "no",
+       "at": 25
+      },
+      {
+       "words": "right",
+       "at": 28,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man hosts a celebration without permission.",
+     "definitionFit": "The person meant is one who makes a gift, of money to charity or of blood, for example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 14,
@@ -224,7 +671,57 @@
     "text": "Will have it sins are absolved in it",
     "enumeration": "6"
    },
-   "solution": "INSIST"
+   "solution": "INSIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will have it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 34,
+       "gives": "IT"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "are absolved",
+         "at": 18,
+         "note": "to absolve is to set free, so the letters are released from their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sins",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims that a ritual brings forgiveness.",
+     "definitionFit": "People who 'will have it that' something is true maintain it firmly, whatever others say."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "absolved"
+    }
+   }
   },
   {
    "number": 15,
@@ -238,7 +735,63 @@
     "text": "Regret, I figure, taking the money out",
     "enumeration": "9"
    },
-   "solution": "PENITENCE"
+   "solution": "PENITENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regret",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 18,
+       "note": "taking means acquiring something, here a set of letters that goes round the others"
+      },
+      {
+       "text": "out",
+       "at": 35,
+       "note": "out means on the outside, so one set of letters surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 29,
+       "gives": "PENCE",
+       "note": "pence are British coins, a hundred to the pound"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 8
+        },
+        {
+         "words": "figure",
+         "at": 10,
+         "gives": "TEN",
+         "note": "ten is a number, or figure"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks they may be sorry about withdrawing cash.",
+     "walkthrough": "'taking' and 'out' together say that the money is on the outside, with I and TEN within.",
+     "definitionFit": "Both are sorrow for something one has done wrong."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 16,
@@ -252,7 +805,33 @@
     "text": "They're not for those tired of gardening!",
     "enumeration": "4"
    },
-   "solution": "BEDS"
+   "solution": "BEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're not for those tired of gardening!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're not for those tired of gardening!",
+       "at": 0,
+       "note": "tired people usually want somewhere to lie down, but the ones in a garden are plots of soil that need digging"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A weary person wants to sleep in one, but the garden kind is for planting flowers and means more work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tired"
+    }
+   }
   },
   {
    "number": 17,
@@ -266,7 +845,48 @@
     "text": "My own is stuffed with cold meat",
     "enumeration": "5"
    },
-   "solution": "MINCE"
+   "solution": "MINCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meat",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is stuffed with",
+       "at": 7,
+       "note": "something stuffed has a filling, so a letter goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "My own",
+       "at": 0,
+       "gives": "MINE",
+       "note": "mine means belonging to me, my own"
+      },
+      {
+       "words": "cold",
+       "at": 23,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner says what filling is in their own dish.",
+     "definitionFit": "This is the British name for ground beef or lamb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cold"
+    }
+   }
   },
   {
    "number": 17,
@@ -280,7 +900,46 @@
     "text": "Not speaking about in time",
     "enumeration": "6"
    },
-   "solution": "MINUTE"
+   "solution": "MINUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "time",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean around, so one set of letters surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not speaking",
+       "at": 0,
+       "gives": "MUTE",
+       "note": "mute means silent, not speaking"
+      },
+      {
+       "words": "in",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps quiet about a matter until the right moment.",
+     "definitionFit": "It is a short period, sixty seconds long."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 18,
@@ -294,7 +953,29 @@
     "text": "Not charged for the accommodation",
     "enumeration": "4"
    },
-   "solution": "FLAT"
+   "solution": "FLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not charged",
+      "at": 0,
+      "meaning": "said of a battery that has run out of power"
+     },
+     {
+      "text": "accommodation",
+      "at": 20,
+      "meaning": "the British word for an apartment"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A battery with no power left is this, and so in Britain is an apartment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "charged"
+    }
+   }
   },
   {
    "number": 18,
@@ -308,7 +989,56 @@
     "text": "Sticks pieces of wire into the food",
     "enumeration": "8"
    },
-   "solution": "FIREWOOD"
+   "solution": "FIREWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sticks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 22,
+       "note": "into puts one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "food",
+       "at": 31
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "pieces of",
+         "at": 7,
+         "note": "something in pieces is broken up, so the letters are separated and put back differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wire",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A saboteur pushes bits of metal into somebody's dinner.",
+     "definitionFit": "Sticks are gathered as fuel to burn in a hearth or camp blaze."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sticks"
+    }
+   }
   },
   {
    "number": 19,
@@ -322,7 +1052,59 @@
     "text": "Enemy-to be a wild tit will know about",
     "enumeration": "6"
    },
-   "solution": "KITTEN"
+   "solution": "KITTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enemy-to be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 33,
+       "note": "about can mean around, so one set of letters surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "know",
+       "at": 28,
+       "gives": "KEN",
+       "note": "ken is a Scots word for know"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 14,
+         "note": "wild means out of control, so the letters run into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tit",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small garden bird will be aware of a future foe.",
+     "walkthrough": "A tit is a small British garden bird, so the whole clue also describes the creature it fears.",
+     "definitionFit": "A young cat will grow up to hunt small birds, so it is their future foe."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "know"
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +1124,28 @@
      }
     ]
    },
-   "solution": "TOOBAD"
+   "solution": "TOOBAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm sorry",
+      "at": 0,
+      "meaning": "a remark of sympathy, or mock sympathy, at someone's bad luck"
+     },
+     {
+      "text": "not good enough",
+      "at": 25,
+      "meaning": "of such poor quality that it cannot be accepted"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is said in sympathy at bad luck, and literally describes something of unacceptably poor quality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -356,7 +1159,29 @@
     "text": "Noise that tells you what the children are up to",
     "enumeration": "6"
    },
-   "solution": "REPORT"
+   "solution": "REPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noise",
+      "at": 0,
+      "meaning": "the loud bang of a gun going off"
+     },
+     {
+      "text": "that tells you what the children are up to",
+      "at": 6,
+      "meaning": "the written account of a pupil's progress that a school sends home to parents"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A gun's bang is one, and so is the account of a pupil's progress that a school sends to parents."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Noise"
+    }
+   }
   },
   {
    "number": 22,
@@ -370,7 +1195,29 @@
     "text": "Playing with the strips of cord",
     "enumeration": "6"
    },
-   "solution": "PIPING"
+   "solution": "PIPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playing",
+      "at": 0,
+      "meaning": "making music on a simple wind instrument, as a shepherd might"
+     },
+     {
+      "text": "strips of cord",
+      "at": 17,
+      "meaning": "the covered cord sewn along the seams of cushions and clothes as trimming"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A musician with a simple wind instrument is doing this, and cushion seams are trimmed with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Playing"
+    }
+   }
   },
   {
    "number": 23,
@@ -384,7 +1231,48 @@
     "text": "Drive off quietly and take a spin around",
     "enumeration": "5"
    },
-   "solution": "REPEL"
+   "solution": "REPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drive off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 34,
+       "note": "around means one set of letters surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "take a spin",
+       "at": 22,
+       "gives": "REEL",
+       "note": "to reel is to whirl round and round"
+      },
+      {
+       "words": "quietly",
+       "at": 10,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quietly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist leaves without fuss and goes for a short ride.",
+     "definitionFit": "Both mean to force back an attacker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drive"
+    }
+   }
   },
   {
    "number": 24,
@@ -398,7 +1286,49 @@
     "text": "Made to leave, indeed left",
     "enumeration": "8"
    },
-   "solution": "DEPORTED"
+   "solution": "DEPORTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made to leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deed",
+       "at": 17,
+       "gives": "DEED",
+       "note": "taken as written"
+      },
+      {
+       "words": "left",
+       "at": 22,
+       "gives": "PORT",
+       "note": "port is the left side of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was forced to go, and did go.",
+     "walkthrough": "'indeed' is printed as one word but has to be read as two, 'in' and 'deed', a common crossword trick.",
+     "definitionFit": "Both describe someone expelled from a country by its government."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
+   }
   },
   {
    "number": 25,
@@ -411,6 +1341,29 @@
    "clue": {
     "text": "Decline to have a little drink",
     "enumeration": "4"
+   },
+   "solution": "DROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decline",
+      "at": 0,
+      "meaning": "a fall, as in a decline in sales"
+     },
+     {
+      "text": "little drink",
+      "at": 18,
+      "meaning": "a very small amount of liquid, such as a taste of whisky"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A fall in prices or numbers is one, and so is a tiny amount of whisky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Decline"
+    }
    }
   },
   {
@@ -425,7 +1378,58 @@
     "text": "Raised money for a new built home on the outskirts",
     "enumeration": "6"
    },
-   "solution": "PAWMED"
+   "solution": "PAWNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raised money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on the outskirts",
+       "at": 34,
+       "note": "outskirts are the outer edges, so one set of letters goes round the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "home",
+       "at": 29,
+       "gives": "PAD",
+       "note": "a pad is an informal word for someone's home"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "built",
+         "at": 23,
+         "note": "building is putting parts together, so the letters are assembled into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "new",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone found the funds for a new house at the edge of town.",
+     "definitionFit": "Someone short of cash left a valuable with a lender as security for a loan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outskirts"
+    }
+   }
   },
   {
    "number": 27,
@@ -439,7 +1443,29 @@
     "text": "Not much difference",
     "enumeration": "5"
    },
-   "solution": "SCRAP"
+   "solution": "SCRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not much",
+      "at": 0,
+      "meaning": "a tiny piece or amount, as of paper or evidence"
+     },
+     {
+      "text": "difference",
+      "at": 9,
+      "meaning": "a quarrel, as when two people have had a difference"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A tiny piece of something is not much, and people who have a difference have a quarrel or fight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "difference"
+    }
+   }
   },
   {
    "number": 28,
@@ -459,7 +1485,29 @@
      }
     ]
    },
-   "solution": "GOINGOVER"
+   "solution": "GOINGOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beating",
+      "at": 2,
+      "meaning": "a violent attack on someone, as by a gang of thugs"
+     },
+     {
+      "text": "defecting",
+      "at": 14,
+      "meaning": "changing sides to join the enemy"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Thugs may give a victim one, and a spy who changes sides is doing this to the enemy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "defecting"
+    }
+   }
   }
  ]
 }
