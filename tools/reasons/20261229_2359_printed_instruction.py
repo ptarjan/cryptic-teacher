@@ -9,34 +9,21 @@ Due: a row read before the cutoff whose cached clue-window words (CROPS/rapid, e
 from fix_reasons import Reason
 
 TEXT = "newspaper crossword printing an instruction over its ACROSS list and stars after clue numbers, read with them since"
-REREAD = "2999-01-01T00:00:00+00:00"  # the lander stamps the real minute
+REREAD = "2026-11-19T23:59:00+00:00"  # cutoff placeholder: the lander stamps the real minute
 
 
 def due(row):
-    import json
+    """A Gale row (edition "GaleFT2010UKEnglish/2010-04-14", verdicts [{"number": 13359, ...}]) read before the cutoff, a verdict of
+    which is not refused and whose cached clue-window words (CROPS/rapid/<date>_<number>) hold a voted instruction over ACROSS."""
     import file_archive_org_puzzles as fa
     import clue_preamble as cp
     rel = (row or {}).get("edition") or ""
-    if not rel.startswith(("GaleFT", "GaleTimes", "Gale", "GaleTelegraph", "GaleIndependent")) or fa.specific_fix_reason(row) \
+    if not rel.startswith("Gale") or fa.specific_fix_reason(row) \
             or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)):
         return False
-    name, n = rel.rsplit("/", 1)[-1], (row.get("number") or row.get("n"))
-    if not n:
-        return False
-    readers = {}
-    for which in ("en5", "ch"):
-        try:
-            held = json.loads((fa.CROPS / "rapid" / f"{name}_{n}.{which}.json").read_text())
-        except (OSError, ValueError):
-            continue
-        words = [tuple(w) for w in held.get("words") or ()]
-        win = held.get("box")
-        head = next((w for w in words if w[4].strip().upper() == "ACROSS"), None)
-        if head and win:
-            rows = cp.stack_over(words, (head[1], head[3], head[0], head[2], head[4]), (win[0], win[2]))
-            if len(" ".join(t for _, t in rows).split()) >= 3:
-                readers[which] = rows
-    return len(readers) >= 2
+    date = rel.rsplit("/", 1)[-1]
+    return any(isinstance(v, dict) and v.get("number") and not v.get("refused")
+               and cp.cached(str(fa.CROPS / "rapid"), f"{date}_{v['number']}") for v in row.get("verdicts") or ())
 
 
 REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, blanket=True, kept=True, due=due)

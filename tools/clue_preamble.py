@@ -90,6 +90,18 @@ def stack_over(words, heading, window):
     return out
 
 
+#: An instruction is a sentence: at least PRE_WORDS words, over half of them lower-case words ("SP FOR 18A", a clue's hint
+#: set in capitals, is none).
+PRE_WORDS = 5
+
+
+def sentence(text):
+    """Whether `text` reads as a sentence of instruction: PRE_WORDS words or more, most of them words in lower case."""
+    words = text.split()
+    lower = [w for w in words if re.fullmatch(r"\W*[a-z]+[a-z'\u2019-]*\W*", w)]
+    return len(words) >= PRE_WORDS and 2 * len(lower) > len(words)
+
+
 def preamble(readers, grid_windows):
     """The page's printed instruction (a string) or None. `readers` {reader: (words, columns)}: each reader's boxes
     and its columns() output ([[(y0, y1, x0, x1, text)]]); `grid_windows` the clue windows' (x0, x1, ...)."""
@@ -106,7 +118,7 @@ def preamble(readers, grid_windows):
     if not got or len(got) * 2 <= len(texts):
         return None
     text = gp.vote([t for t, _ in got], [f for _, f in got])
-    if not text or len(text.split()) < gp.MIN_WORDS or gp.NOT_PREAMBLE.search(text) or not gp.OPENED.match(text) \
+    if not text or not sentence(text) or gp.NOT_PREAMBLE.search(text) or not gp.OPENED.match(text) \
             or gp.CAPITAL_INSIDE.search(text) or gp.COMMA_CAPITAL.search(text) or gp.HANGING.search(text) \
             or gp.AMBIGUOUS.search(text):
         return None
@@ -150,3 +162,25 @@ def apply(puzzle, cols_by_reader, readers, windows):
             clue["text"] = "*" + clue["text"]
             lit.append(f"{e['number']}-{e['direction']}")
     return text, lit
+
+
+def cached(rapid_dir, key):
+    """The instruction the cached clue-window words of page `key` ("2010-04-14_13359", CROPS/rapid) hold over their ACROSS
+    heading, voted as preamble() votes, or None (also with fewer than two cached readers): the rows a reread is due for."""
+    import json
+    import os
+    readers, box = {}, None
+    for tag in ("en5", "ch", "times-c8d8d4712b"):
+        path = os.path.join(rapid_dir, f"{key}.{tag}.json")
+        try:
+            held = json.load(open(path))
+        except (OSError, ValueError):
+            continue
+        words = [tuple(w) for w in held.get("words") or ()]
+        head = next((w for w in words if w[4].strip().upper() == "ACROSS"), None)
+        if head and held.get("box"):
+            readers[tag.split("-")[0]] = (words, [[(head[1], head[3], head[0], head[2], head[4])]])
+            box = held["box"]
+    if len(readers) < 2:
+        return None
+    return preamble(readers, [(box[0], box[2], box[2], box[1])])

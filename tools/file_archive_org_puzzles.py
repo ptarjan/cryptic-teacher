@@ -4696,11 +4696,7 @@ def ft_foot(img, grid, right):
     its far edge x1 moved out to the gutter (ft_clear_edge) its second column's lines end at."""
     x1, bottom, *rest = right
     bottom = min(img.height, max(bottom, int(grid[3] + FT_DROP * (grid[3] - grid[1]))))
-    # FT_EDGE_WINDOW: a gutter is free of ink down the whole clue window, not only down the grid's height: over the grid's
-    # band alone a word gap shared by the few lines standing beside the grid passed for it (2010-04-14 No 13,359: the second
-    # column's lines run to x 1830, the window cut at 1711-1753 through "something", "further", "composed", "restrictions").
-    top = max(0, int(grid[1] - rise_of(right)))
-    return (ft_clear_edge(img, grid, x1, top, bottom), bottom, *rest)
+    return (ft_clear_edge(img, grid, x1, grid[1], grid[3]), bottom, *rest)
 #: SUNTEL_FOOT: the Gale Sunday Telegraph 1995-99's clue columns right of its left-edge grid run on under the
 #: RIGHT_DROP cut (1999-09-05: grid y 3911-4677, crop foot 4906, "30 Got even" read at 4868 over the cut): the last
 #: 1-3 down and across clues of 52 + 4 pages stood "no reading laid a clue on it". They run SUNTEL_DROP of the
@@ -23308,13 +23304,14 @@ def preamble_read(puzzle, verdict, scope):
     """PREAMBLE_OVER / STAR_LEAD (clue_preamble): the instruction printed over the ACROSS heading, and the stars clues print
     after their numbers, laid on `puzzle` from the readers `scope` (the read's locals) voted. A read without them
     (no clue window, a reading that holds none) files as before."""
-    try:
-        cols, rapid, lines, wins = scope["cols"], scope["rapid"], scope["lines"], scope["wins"]
-        readers = {"djvu": (flat_words(lines), cols["djvu"])}
-        readers.update({w: (flat_words(rapid[w]), cols[w]) for w in READERS if w in cols and w in rapid})
-        text, lit = clue_preamble.apply(puzzle, cols, readers, wins)
-    except (KeyError, TypeError, ValueError, IndexError, AttributeError):
+    # The build point's own variables (_read_window_routed): `cols` {reader: columns}, `rapid`, `lines`, `wins` are set on every
+    # path that reaches the build but the Beelzebub's four-column one (`wins` holds None there: no preamble is read).
+    if scope["paper"].four or not isinstance(scope.get("cols"), dict) or not scope.get("wins"):
         return
+    cols, rapid, lines, wins = scope["cols"], scope["rapid"], scope["lines"], scope["wins"]
+    readers = {"djvu": (flat_words(lines), cols["djvu"])} if "djvu" in cols else {}
+    readers.update({w: (flat_words(rapid[w]), cols[w]) for w in READERS if w in cols and w in rapid})
+    text, lit = clue_preamble.apply(puzzle, cols, readers, wins)
     if text:
         verdict["preamble"] = text
     if lit:
