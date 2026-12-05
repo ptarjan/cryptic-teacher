@@ -277,13 +277,27 @@ def tries(row):
     return row.get("tries", 1 if row.get("tried") else 0)
 
 
+#: The commit that made a redo coming out unchanged settle a row filed for a preamble or a mended clue
+#: (confirms_on_same). A try made before it could not settle such a row, so it does not count to the cap.
+SETTLE_RULE_SHA = "91adda4c98"
+
+
+def capped(row):
+    """True when the row has used up its MAX_TRIES. For a row whose reason confirms_on_same() settles,
+    tries made before SETTLE_RULE_SHA do not count: one more run settles it, and the cap then holds."""
+    if tries(row) < MAX_TRIES:
+        return False
+    return not (confirms_on_same(model_reason(row.get("reason", "")))
+                and not _has(row.get("tried_code"), SETTLE_RULE_SHA))
+
+
 def rearmed(row, sha=None):
     """True for a tried row the burn should take again: the annotate code changed since its last
     try (tried_code differs; rows tried before it was kept count as changed) and it is under
-    MAX_TRIES. Past the cap it stays hidden; exhausted() lists it."""
+    MAX_TRIES (capped). Past the cap it stays hidden; exhausted() lists it."""
     sha = sha or code_sha()
     tried = row.get("tried_code")
-    return bool(sha) and tries(row) < MAX_TRIES and tried != sha and not _has(tried, sha)
+    return bool(sha) and not capped(row) and tried != sha and not _has(tried, sha)
 
 
 _has_cache = {}
@@ -331,7 +345,7 @@ def _save_has_cache():
 
 def exhausted():
     """Row ids tried MAX_TRIES times and still flagged: the report of clues the model cannot fix."""
-    return [r["id"] for r in rows() if r.get("tried") and tries(r) >= MAX_TRIES]
+    return [r["id"] for r in rows() if r.get("tried") and capped(r)]
 
 
 _live_cache = {}

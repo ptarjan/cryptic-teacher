@@ -33,6 +33,14 @@ check("annotate code changed since a legacy tried row: re-armed", Q.rearmed({"tr
 check("tried under this code: not re-armed", not Q.rearmed({"tried": True, "tries": 1, "tried_code": "abc"}))
 check("tried under older code: re-armed", Q.rearmed({"tried": True, "tries": 2, "tried_code": "old"}))
 check("three tries: capped", not Q.rearmed({"tried": True, "tries": 3, "tried_code": "old"}))
+# A settle-rule row (preamble filed) at the cap is re-armed while its last try predates
+# SETTLE_RULE_SHA; once that try contains it, the cap holds again. Other reasons stay capped.
+Q._has_cache.update({f"old:{Q.SETTLE_RULE_SHA}": False, f"new:{Q.SETTLE_RULE_SHA}": True,
+                     "old:abc": False, "new:abc": False})
+pre = {"tried": True, "tries": 3, "tried_code": "old", "reason": Q.PREAMBLE_FILED}
+check("settle row at the cap, tried before the rule: re-armed", Q.rearmed(pre) and not Q.capped(pre))
+check("settle row at the cap, tried after the rule: capped", not Q.rearmed({**pre, "tried_code": "new"}))
+check("other reason at the cap stays capped", not Q.rearmed({**pre, "reason": "noIndicator: x"}))
 Q._sha_cache.update(sha=None)
 
 # metaCoincidence is repaired in code (repairs.r_meta_coincidence): no row asks the model for it.
