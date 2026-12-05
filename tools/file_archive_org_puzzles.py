@@ -3487,6 +3487,92 @@ def across_notices(readings, gutters, word_level=()):
     return out
 
 
+#: JOINED_GAPS (JOINED_BOXES): ((y0, y1, x), ...) the page's rows, in its word-level reading, that have white at a gutter `x`
+#: between two clue windows (gap_rows). A recogniser's box that runs across such a gutter in such a row is two columns' lines
+#: read as one box: a continuation line has no clue number at the gutter for split_across to cut at ("10 Injury that did not
+#: go" and "like the hay crop (three" as one box x 3877-4593 over the gutter at 4238, 1943-06-11), and columns() took the
+#: box by its left edge into the left column, past that column's right edge, so it dropped it (a clue's first line lost
+#: with the opening line of the column beside it). The word-level reading shows it: its words stop at the gutter and the
+#: next word starts further right than one word height (the measure joined_through's word space uses). Set by the page's read.
+JOINED_GAPS = contextvars.ContextVar("JOINED_GAPS", default=())
+
+
+def gap_rows(words, gutters):
+    """((y0, y1, x), ...) of the rows of `words` (boxes of a word-level reading) that have white at a gutter of `gutters`: a row
+    (words whose boxes share over half a word's height) with no word across the gutter, a word ending at or left of it and one
+    starting at or right of it, more than the median word height apart (joined_through's word space)."""
+    words = sorted((w for w in words if w[3] > w[1]), key=lambda w: (w[1] + w[3]) / 2)
+    if not words or not gutters:
+        return ()
+    height = sorted(w[3] - w[1] for w in words)[len(words) // 2]
+    rows = []
+    for w in words:
+        last = rows[-1] if rows else None
+        if last and min(w[3], last[0][3]) - max(w[1], last[0][1]) > 0.5 * (w[3] - w[1]):
+            last.append(w)
+        else:
+            rows.append([w])
+    out = []
+    for row in rows:
+        for x in gutters:
+            if any(w[0] < x < w[2] for w in row):
+                continue
+            before = [w[2] for w in row if w[2] <= x]
+            after = [w[0] for w in row if w[0] >= x]
+            if before and after and min(after) - max(before) > height:
+                out.append((min(w[1] for w in row), max(w[3] for w in row), x))
+    return tuple(out)
+
+
+def joined_boxes(boxes, words):
+    """The boxes of `boxes` (a recogniser's, (x0, y0, x1, y1, text)) that a row of `words` (the word-level reading's) shows
+    to be two columns' lines: in the box's row, two neighbouring words with more than the median word height of white
+    between them inside the box's x's (gap_rows' measure, any gutter)."""
+    words = [w for w in words if w[3] > w[1]]
+    if not words:
+        return []
+    height = sorted(w[3] - w[1] for w in words)[len(words) // 2]
+    out = []
+    for b in boxes:
+        row = sorted((w for w in words if b[0] <= (w[0] + w[2]) / 2 <= b[2]
+                      and min(w[3], b[3]) - max(w[1], b[1]) > 0.5 * (w[3] - w[1])), key=lambda w: w[0])
+        if " " in str(b[4]).strip() and any(q[0] - p[2] > height for p, q in zip(row, row[1:])):
+            out.append(b)
+    return out
+
+
+def joined_cut(ws, gaps, gutters, height=None):
+    """`ws` (one row's boxes, split_across's) with each box that runs across one of `gutters` over a row of `gaps`
+    (JOINED_GAPS) cut at the gutter: its text at the same share of its width, snapped to the nearest space, each half in
+    its own column. The same list when none is."""
+    if not gaps:
+        return ws
+    reach = at_line(ACROSS_GUTTER, height)
+    out, changed = [], False
+    for w in ws:
+        rest = [w]
+        for x in gutters:
+            nxt = []
+            for v in rest:
+                text = str(v[4])
+                if not (v[0] < x - reach and v[2] > x + reach and " " in text.strip()
+                        and any(g[2] == x and min(v[3], g[1]) - max(v[1], g[0]) > 0.5 * (v[3] - v[1]) for g in gaps)):
+                    nxt.append(v)
+                    continue
+                share = len(text) * (x - v[0]) / (v[2] - v[0])
+                spaces = [i for i, c in enumerate(text) if c == " " and text[:i].strip() and text[i:].strip()]
+                if not spaces:
+                    nxt.append(v)
+                    continue
+                at = min(spaces, key=lambda i: abs(i - share))
+                nxt.append((v[0], v[1], x - 1, v[3], text[:at].rstrip(), *v[5:]))
+                nxt.append((x, v[1], v[2], v[3], text[at:].lstrip(), *v[5:]))
+                changed = True
+            rest = nxt
+        out.extend(rest)
+    return out if changed else ws
+
+
 def notice_dropped(ws, notices):
     """`ws` (one row's boxes) without the boxes that stand inside a notice box of `notices` (their centre within its
     x's, their rows overlapping by more than half the box's height), the notice's own box kept."""
@@ -3558,6 +3644,7 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
     height = heights[len(heights) // 2] if heights else None
     gap, gutter = at_line(GAP, height), at_line(ACROSS_GUTTER, height)
     notices = NOTICE_BOXES.get() if len(main) > 1 else ()
+    joined_gaps = JOINED_GAPS.get() if len(main) > 1 else ()
     for ws in lines:
         # INDY_BANNER: the Independent's help-line banner under the clue columns, one box across them.
         if ws and INDY_BANNER_LINE.search(" ".join(str(w[4]) for w in ws)):
@@ -3573,6 +3660,8 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             gaps = [w[1] for w in wins[len(main):-1]]
             ws = [w for w in ws if not strip[0] <= w[1] <= strip[1]] + \
                 split_across([w for w in ws if strip[0] <= w[1] <= strip[1]], gaps, height)
+        if joined_gaps:
+            ws = joined_cut(ws, joined_gaps, [w[1] for w in main[:-1]], height)
         if notices:
             ws = notice_dropped(ws, notices)
         for side, (x0, x1, right, top, *foot) in enumerate(wins):
@@ -21654,6 +21743,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     try."""
     cols = None  # each reader's column boxes, when this window is read by columns
     NOTICE_BOXES.set(())  # the page's own (across_notices) is set once its windows are
+    JOINED_GAPS.set(())
     kind, alt_x = alt or (None, None)
     # CENTRED_WORDS: the layout's own window, its words assigned to the clue columns by their centres (centred_lines).
     centred = kind == "centred"
@@ -22563,6 +22653,9 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         notices = across_notices({"djvu": lines, **{w: rapid[w] for w in READERS}}, [e[1] for e in main_edges[:-1]],
                                  [w for w in READERS if w in ocr_clues.TESS_MODELS])
         NOTICE_BOXES.set(frozenset(notices))
+        # JOINED_GAPS: the word-level reading's rows with white at a gutter, where a recogniser's box across it is two columns' lines.
+        JOINED_GAPS.set(gap_rows([w for name in READERS if name in ocr_clues.TESS_MODELS for ws in rapid[name] for w in ws],
+                                 [e[1] for e in main_edges[:-1]]))
         cols = {"djvu": columns(lines, gbox, third, m, above, left, split, lead, right, strip)}
         for which in READERS:
             cols[which] = columns(rapid[which], gbox, third, m, above, left, split, lead, right, strip)
