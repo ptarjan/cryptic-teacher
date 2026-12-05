@@ -16,8 +16,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "PICKLE",
+   "1-down": "PADDY",
+   "2-down": "COMPLAINING",
+   "3-down": "LIEDOWN",
+   "4-across": "FONDANTS",
+   "5-down": "OVERBALANCE",
+   "6-down": "DEFRAUD",
+   "8-down": "SMOKEDHAM",
+   "9-across": "DAMSEL",
+   "10-across": "PERFECTO",
+   "11-across": "YELLOWSUBMARINE",
+   "12-down": "SISTERINLAW",
+   "13-down": "INITIATIVES",
+   "14-across": "BRIAN",
+   "14-down": "BREADLINE",
+   "15-across": "SALADDISH",
+   "16-across": "EPICUREAN",
+   "17-down": "UPSCALE",
+   "18-across": "PRISM",
+   "18-down": "PRYTHEE",
+   "19-across": "DIGESTIVESYSTEM",
+   "20-down": "MUSHY",
+   "21-across": "ICEFALLS",
+   "22-down": "EGG",
+   "23-across": "CHIVES",
+   "24-across": "EAGLEOWL",
+   "25-across": "YEASTY"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +66,29 @@
     "text": "Preserve is jam",
     "enumeration": "6"
    },
-   "solution": "PICKLE"
+   "solution": "PICKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preserve",
+      "at": 0,
+      "meaning": "to preserve food by keeping it in vinegar or brine"
+     },
+     {
+      "text": "jam",
+      "at": 12,
+      "meaning": "an awkward situation, as in being in a jam"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Storing vegetables in vinegar is one sense; an awkward predicament is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "jam"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +102,30 @@
     "text": "It makes rice soft?",
     "enumeration": "5"
    },
-   "solution": "PADDY"
+   "solution": "PADDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It makes rice",
+      "at": 0,
+      "meaning": "a flooded field in which the cereal is grown"
+     },
+     {
+      "text": "soft?",
+      "at": 14,
+      "meaning": "a whimsical adjective for something like a cushion, which the question mark admits"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Rice grows in such a flooded field; something like a pad would be cushioned, hence soft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "makes"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +139,11 @@
     "text": "Vanilla slices on the way — sweets with beef",
     "enumeration": "11"
    },
-   "solution": "COMPLAINING"
+   "solution": "COMPLAINING",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Vanilla slices on the way — sweets with beef'. PLAIN (vanilla) inside COMING (on the way) gives COMPLAINING, defined by 'with beef', but 'sweets' has no job and looks strayed from 4-across; no scan is held.",
+    "clue": "Vanilla slices on the way — sweets with beef"
+   }
   },
   {
    "number": 3,
@@ -79,7 +163,11 @@
      }
     ]
    },
-   "solution": "LIEDOWN"
+   "solution": "LIEDOWN",
+   "annotationWithheld": {
+    "why": "Clue as held: 'What kipper needs is to crackers have air above'. LIED (air) above OWN (have) gives LIE-DOWN, but 'crackers' has no job and looks strayed from 9-across; no scan is held.",
+    "clue": "What kipper needs is to crackers have air above"
+   }
   },
   {
    "number": 4,
@@ -93,7 +181,57 @@
     "text": "Fine nuts and not square sweets",
     "enumeration": "8"
    },
-   "solution": "FONDANTS"
+   "solution": "FONDANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sweets",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fine",
+       "at": 0,
+       "gives": "F",
+       "note": "F is the abbreviation for fine, as on pencils"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "nuts",
+         "at": 5,
+         "note": "nuts is slang for crazy, so the letters are thrown into a wild new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and not",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "square",
+       "at": 18,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confectioner is offering good nuts rather than square-shaped candies.",
+     "walkthrough": "'nuts' looks like an ingredient, but it signals the anagram: AND NOT becomes ONDANT.",
+     "definitionFit": "These are soft confections made from a creamy sugar paste."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nuts"
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +245,70 @@
     "text": "Upset when eating a mouthful first of all",
     "enumeration": "11"
    },
-   "solution": "OVERBALANCE"
+   "solution": "OVERBALANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upset",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "eating",
+       "at": 11,
+       "note": "what is eaten goes inside, so one piece takes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "when",
+       "at": 6,
+       "gives": "ONCE",
+       "note": "once can mean when or as soon as, as in 'once you arrive'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a mouthful",
+         "at": 18,
+         "gives": "VERBAL",
+         "note": "a verbal is slang for a torrent of abuse, as is a mouthful"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first of",
+           "at": 29,
+           "note": "first of asks for the opening letter only"
+          }
+         ],
+         "parts": [
+          {
+           "words": "all",
+           "at": 38
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gets distressed at taking the very first bite of a meal.",
+     "walkthrough": "'first of' takes the A of all, and 'eating' puts VERBAL and that A inside ONCE. The mouthful is abuse, not food.",
+     "definitionFit": "To upset something is to tip it so that it topples."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mouthful"
+    }
+   }
   },
   {
    "number": 6,
@@ -121,7 +322,59 @@
     "text": "Turkey stuffing unusual fare for do?",
     "enumeration": "7"
    },
-   "solution": "DEFRAUD"
+   "solution": "DEFRAUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "do?",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stuffing",
+       "at": 7,
+       "note": "stuffing is what goes inside, so one piece fills another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Turkey",
+       "at": 0,
+       "gives": "DUD",
+       "note": "a turkey is slang for a flop or failure, as is a dud"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual",
+         "at": 16,
+         "note": "unusual means out of the normal way, so the letters are out of their normal order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fare",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Would the filling from a Christmas bird be odd food for a party?",
+     "walkthrough": "'unusual' makes EFRA from FARE, and 'stuffing' puts it inside DUD. 'Do' looks like a party but is a verb.",
+     "definitionFit": "In British slang, to do someone is to cheat or swindle them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "do"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,6 +387,11 @@
    "clue": {
     "text": "Big Apple, somewhat tiny very",
     "enumeration": "3"
+   },
+   "solution": "NYC",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Big Apple, somewhat tiny very'. 'Big Apple' defines NYC and 'somewhat' marks a hidden word starting in 'tiny', but the next word must begin with C; 'very' looks strayed from 14-across in its place. No scan is held.",
+    "clue": "Big Apple, somewhat tiny very"
    }
   },
   {
@@ -154,7 +412,71 @@
      }
     ]
    },
-   "solution": "SMOKEDHAM"
+   "solution": "SMOKEDHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cured meat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "roughly",
+           "at": 19,
+           "note": "roughly means in a rough, careless way, so the letters are knocked about"
+          }
+         ],
+         "parts": [
+          {
+           "words": "mashed",
+           "at": 27,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "medium",
+         "at": 34,
+         "gives": "M",
+         "note": "M is the abbreviation for medium, as on clothes labels"
+        }
+       ]
+      },
+      {
+       "words": "good",
+       "at": 11,
+       "gives": "OK",
+       "note": "OK means all right or good"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Preserved pork tastes nice when served in a coarse purée.",
+     "walkthrough": "'roughly' looks like it describes the mash, but it makes SMEDHA from MASHED; 'in' then puts OK inside that.",
+     "definitionFit": "It is pork from the leg, preserved over a wood fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "medium"
+    }
+   }
   },
   {
    "number": 9,
@@ -168,7 +490,62 @@
     "text": "Miss World's last meal's crackers",
     "enumeration": "6"
    },
-   "solution": "DAMSEL"
+   "solution": "DAMSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last",
+         "at": 13,
+         "note": "last asks for only the closing letter, ignoring the possessive ending"
+        }
+       ],
+       "parts": [
+        {
+         "words": "World's",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crackers",
+         "at": 25,
+         "note": "crackers is British slang for mad, so the letters go into a crazy new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meal's",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beauty queen finishes her dinner with some dry biscuits.",
+     "walkthrough": "'last' takes the D of World, and 'crackers', British slang for mad, makes AMSEL from MEALS. Miss World is a beauty contest.",
+     "definitionFit": "Both are old-fashioned words for a young unmarried woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crackers"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +559,11 @@
     "text": "A cat with no area reserved for a cigar",
     "enumeration": "8"
    },
-   "solution": "PERFECTO"
+   "solution": "PERFECTO",
+   "annotationWithheld": {
+    "why": "Clue as held: 'A cat with no area reserved for a cigar'. 'a cigar' defines PERFECTO, but CT (cat with no area) leaves PERFEO unexplained by 'A' and 'reserved for'. Other clues in this puzzle have stray words from neighbouring columns, so this text is probably garbled too; no scan is held.",
+    "clue": "A cat with no area reserved for a cigar"
+   }
   },
   {
    "number": 11,
@@ -202,7 +583,66 @@
      }
     ]
    },
-   "solution": "YELLOWSUBMARINE"
+   "solution": "YELLOWSUBMARINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "song",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chicken",
+       "at": 0,
+       "gives": "YELLOW",
+       "note": "chicken and yellow are both slang for cowardly"
+      },
+      {
+       "words": "sandwich",
+       "at": 8,
+       "gives": "SUB",
+       "note": "a sub is a long filled roll"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "swallows",
+         "at": 23,
+         "note": "what is swallowed ends up inside, so one piece takes in another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "horse",
+         "at": 17,
+         "gives": "MARE",
+         "note": "a mare is a female horse"
+        },
+        {
+         "words": "in",
+         "at": 32,
+         "gives": "IN",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse gulps down a poultry snack in the lyrics of a tune.",
+     "walkthrough": "'Chicken sandwich' reads as one snack but is two separate pieces; 'swallows' puts IN inside MARE.",
+     "definitionFit": "The Beatles released this track in 1966, with Ringo Starr singing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Chicken"
+    }
+   }
   },
   {
    "number": 12,
@@ -226,7 +666,69 @@
      }
     ]
    },
-   "solution": "SISTERINLAW"
+   "solution": "SISTERINLAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a relative",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Mixed",
+         "at": 0,
+         "note": "mixed means stirred together, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "raisins",
+         "at": 6,
+         "note": "taken as written"
+        },
+        {
+         "words": "let's",
+         "at": 16,
+         "gives": "LET",
+         "note": "the word without its 's, which only joins"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start to",
+         "at": 22,
+         "note": "the start of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "weigh",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baker with a bowl of dried fruit begins measuring out ingredients for a family member.",
+     "walkthrough": "'Mixed' makes SISTERINLA from RAISINS and LET, and 'start to' takes the W of weigh.",
+     "definitionFit": "Your brother's wife, for instance, is family by marriage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "let's"
+    }
+   }
   },
   {
    "number": 13,
@@ -240,7 +742,60 @@
     "text": "Plans tea in visit arranged after one",
     "enumeration": "11"
    },
-   "solution": "INITIATIVES"
+   "solution": "INITIATIVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 28,
+       "note": "after says that one part follows another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 34,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranged",
+         "at": 19,
+         "note": "arranged means put into an order, so the letters take a new one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea in visit",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone schedules a hot drink during a call, to take place past one o'clock.",
+     "walkthrough": "'arranged' makes NITIATIVES from TEA IN VISIT, and 'after' puts that behind I.",
+     "definitionFit": "Government schemes launched to tackle a problem go by either name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plans"
+    }
+   }
   },
   {
    "number": 14,
@@ -254,7 +809,49 @@
     "text": "Tucking into cereal, one very naughty boy!",
     "enumeration": "5"
    },
-   "solution": "BRIAN"
+   "solution": "BRIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very naughty boy!",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Tucking into",
+       "at": 0,
+       "note": "to tuck something into another is to place it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cereal",
+       "at": 13,
+       "gives": "BRAN",
+       "note": "bran is the husk of grain, eaten as a breakfast cereal"
+      },
+      {
+       "words": "one",
+       "at": 21,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badly behaved child is eating breakfast.",
+     "walkthrough": "'Tucking into' sounds like eating, but it puts I inside BRAN. The definition quotes the Monty Python film about a man mistaken for the Messiah.",
+     "definitionFit": "In the Monty Python film, his mother tells the crowd he's not the Messiah but this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Tucking"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +865,11 @@
     "text": "People getting free food, slugs and salty water, as beginning to see frozen Spooner would say",
     "enumeration": "9"
    },
-   "solution": "BREADLINE"
+   "solution": "BREADLINE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'People getting free food, slugs and salty water, as beginning to see frozen Spooner would say'. A Spoonerism of LEAD (slugs) BRINE (salty water) gives BREADLINE, but 'beginning to see frozen' is text from 21-across run into this clue; no scan is held.",
+    "clue": "People getting free food, slugs and salty water, as beginning to see frozen Spooner would say"
+   }
   },
   {
    "number": 15,
@@ -288,7 +889,42 @@
      }
     ]
    },
-   "solution": "SALADDISH"
+   "solution": "SALADDISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piece of tableware",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "it's",
+       "at": 21,
+       "gives": "SA",
+       "note": "'it' is sex appeal, abbreviated to SA; the 's only joins"
+      },
+      {
+       "words": "unsophisticated",
+       "at": 26,
+       "gives": "LADDISH",
+       "note": "laddish means behaving in a rowdy, macho, immature way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns up their nose at a rather plain plate or bowl.",
+     "walkthrough": "'It' for sex appeal, as in the silent-film star called the It Girl, is a long-standing crossword convention.",
+     "definitionFit": "It is a bowl for serving lettuce and tomatoes at the table."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "it's"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +938,77 @@
     "text": "One kipper in skillet behind English gourmet",
     "enumeration": "9"
    },
-   "solution": "EPICUREAN"
+   "solution": "EPICUREAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gourmet",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 22,
+       "note": "behind says that one part follows another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English",
+       "at": 29,
+       "gives": "E"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 11,
+         "note": "in says that one part sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "skillet",
+         "at": 14,
+         "gives": "PAN",
+         "note": "a skillet is a frying pan"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "One",
+           "at": 0,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          },
+          {
+           "words": "kipper",
+           "at": 4,
+           "gives": "CURE",
+           "note": "to kipper a fish is to preserve it by salting and smoking"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smoked fish is frying at the back of an English food lover.",
+     "walkthrough": "A kipper is a smoked herring, but here it is a verb. 'in' puts I and CURE inside PAN, and 'behind' puts that after E.",
+     "definitionFit": "Both are people who take refined pleasure in fine food and drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "kipper"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +1022,48 @@
     "text": "Company delivering cold beer of high quality",
     "enumeration": "7"
    },
-   "solution": "UPSCALE"
+   "solution": "UPSCALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of high quality",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Company delivering",
+       "at": 0,
+       "gives": "UPS",
+       "note": "UPS is the parcel firm United Parcel Service"
+      },
+      {
+       "words": "cold",
+       "at": 19,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on taps"
+      },
+      {
+       "words": "beer",
+       "at": 24,
+       "gives": "ALE",
+       "note": "ale is a type of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinks firm brings round excellent chilled pints.",
+     "walkthrough": "The company delivers parcels, not drinks, so 'delivering' belongs with 'Company' rather than with the beer.",
+     "definitionFit": "Expensive shops and restaurants aimed at the rich are described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "delivering"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +1077,11 @@
     "text": "A solid empty pepper is relative",
     "enumeration": "5"
    },
-   "solution": "PRISM"
+   "solution": "PRISM",
+   "annotationWithheld": {
+    "why": "Clue as held: 'A solid empty pepper is relative'. PR (empty pepper) + IS leaves M, which 'relative' does not give. The word looks strayed from 12-down ('for a relative') in place of the printed one; no scan is held.",
+    "clue": "A solid empty pepper is relative"
+   }
   },
   {
    "number": 18,
@@ -344,7 +1095,80 @@
     "text": "If you would start to peel bananas, they will be accepted by soldiers",
     "enumeration": "7"
    },
-   "solution": "PRYTHEE"
+   "solution": "PRYTHEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If you would",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start to",
+         "at": 13,
+         "note": "the start of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "peel",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepted by",
+         "at": 49,
+         "note": "something accepted is taken in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soldiers",
+         "at": 61,
+         "gives": "RE",
+         "note": "RE is the Royal Engineers, a corps of the British Army"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "bananas",
+           "at": 27,
+           "note": "bananas is slang for mad, so the letters go into a crazy order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "they",
+           "at": 36
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Begin skinning some fruit and the troops will gladly take it.",
+     "walkthrough": "'start to' takes the P of peel, 'bananas' makes YTHE from THEY, and 'accepted by' puts that inside RE.",
+     "definitionFit": "It is an archaic way of saying please, from 'I pray thee'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bananas"
+    }
+   }
   },
   {
    "number": 19,
@@ -364,7 +1188,58 @@
      }
     ]
    },
-   "solution": "DIGESTIVESYSTEM"
+   "solution": "DIGESTIVESYSTEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food processor",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Stupid",
+         "at": 0,
+         "note": "stupid suggests muddled, so the letters are put into a confused order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "git",
+         "at": 7,
+         "note": "taken as written"
+        },
+        {
+         "words": "ivy seeds",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "block",
+       "at": 23,
+       "gives": "STEM",
+       "note": "to stem a flow is to block it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some idiot has let bits of a climbing plant clog up a kitchen gadget.",
+     "walkthrough": "'Stupid' makes DIGESTIVESY from GIT IVY SEEDS. The processor is in the body, not the kitchen.",
+     "definitionFit": "The stomach and intestines break down what we eat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "processor"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +1253,52 @@
     "text": "Menu extremely reserved, as peas may be served",
     "enumeration": "5"
    },
-   "solution": "MUSHY"
+   "solution": "MUSHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as peas may be served",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremely",
+         "at": 5,
+         "note": "extremely points to the extremes of a word, its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Menu",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "reserved",
+       "at": 15,
+       "gives": "SHY",
+       "note": "a reserved person is shy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The restaurant's list of dishes is very restrained, much like its vegetables.",
+     "walkthrough": "'extremely' takes the first and last letters of Menu. Soft, boiled marrowfat peas are a traditional British side dish with fish and chips.",
+     "definitionFit": "In British chip shops, marrowfat peas are cooked to a soft green pulp."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reserved"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1312,80 @@
     "text": "New cafe in trouble, beginning to see frozen faces?",
     "enumeration": "8"
    },
-   "solution": "ICEFALLS"
+   "solution": "ICEFALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "frozen faces?",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 9,
+         "note": "in says that one part sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trouble",
+         "at": 12,
+         "gives": "ILL",
+         "note": "ill as a noun means trouble or harm"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "New",
+           "at": 0,
+           "note": "new suggests a fresh arrangement of the letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "cafe",
+           "at": 4
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 21,
+         "note": "the beginning of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "see",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recently opened coffee shop is struggling and its customers look chilly.",
+     "walkthrough": "'New' makes CEFA from CAFE, 'in' puts it inside ILL, and 'beginning to' takes the S of see.",
+     "definitionFit": "These are steep parts of a glacier, so the faces are like cliff faces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "faces"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1399,42 @@
     "text": "Breakfast food for one thousand",
     "enumeration": "3"
    },
-   "solution": "EGG"
+   "solution": "EGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breakfast food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for one",
+       "at": 15,
+       "gives": "EG",
+       "note": "EG is short for 'for example', which is what 'for one' can mean"
+      },
+      {
+       "words": "thousand",
+       "at": 23,
+       "gives": "G",
+       "note": "G is short for grand, slang for a thousand pounds or dollars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caterer is feeding a huge crowd in the morning.",
+     "walkthrough": "'one thousand' reads as a single number, but 'one' belongs with 'for'.",
+     "definitionFit": "It is commonly boiled, fried or scrambled first thing in the morning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +1448,49 @@
     "text": "Sort of gas bottles to shelter herbs",
     "enumeration": "6"
    },
-   "solution": "CHIVES"
+   "solution": "CHIVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "herbs",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bottles",
+       "at": 12,
+       "note": "to bottle something is to put it inside a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sort of gas",
+       "at": 0,
+       "gives": "CS",
+       "note": "CS gas is a tear gas used in riot control"
+      },
+      {
+       "words": "to shelter",
+       "at": 20,
+       "gives": "HIVE",
+       "note": "to hive bees is to house them, and so to give shelter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gas canisters are being used to protect plants in a kitchen garden.",
+     "walkthrough": "'bottles' looks like a noun but is a verb: CS bottles HIVE, so HIVE goes inside.",
+     "definitionFit": "These thin green stems taste of onion and are snipped over food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bottles"
+    }
+   }
   },
   {
    "number": 24,
@@ -440,7 +1510,88 @@
      }
     ]
    },
-   "solution": "EAGLEOWL"
+   "solution": "EAGLEOWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "bagging",
+         "at": 8,
+         "note": "to bag something is to put it inside, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "For one",
+         "at": 0,
+         "gives": "EG",
+         "note": "EG is short for 'for example', which is what 'for one' can mean"
+        },
+        {
+         "words": "a",
+         "at": 16,
+         "gives": "A",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entertained by",
+         "at": 24,
+         "note": "a guest who is entertained is taken in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "cooked",
+           "at": 44,
+           "note": "cooked food is changed from its original state, so the letters are altered in order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "well",
+           "at": 39
+          }
+         ]
+        },
+        {
+         "words": "duck",
+         "at": 18,
+         "gives": "O",
+         "note": "a duck is a score of zero in cricket, written O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunter who shot a duck enjoys eating it thoroughly roasted.",
+     "walkthrough": "'bagging' puts A inside EG. 'cooked' makes LEWL from WELL, and 'entertained by' puts O inside that.",
+     "definitionFit": "It is a very large nocturnal hunter with prominent ear tufts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 25,
@@ -454,7 +1605,11 @@
     "text": "Like a fungus, wanting reserved, as peas may be really dirty place",
     "enumeration": "6"
    },
-   "solution": "YEASTY"
+   "solution": "YEASTY",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Like a fungus, wanting reserved, as peas may be really dirty place'. YEA (really) + STY (dirty place) gives YEASTY, but 'reserved, as peas may be' is text from 20-down run into this clue; no scan is held to show the printed wording.",
+    "clue": "Like a fungus, wanting reserved, as peas may be really dirty place"
+   }
   }
  ]
 }
