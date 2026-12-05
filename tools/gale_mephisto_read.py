@@ -855,6 +855,9 @@ def read_done(row, done=None):
                 "no reading parses", "no clue list on the page"):
         # Refused with the Across/Down headings hanging in the margin on their first clue's line (HANG_FIX 1).
         return False
+    if row and row.get("downLeft", 0) < DOWN_LEFT and row.get("version") == VERSION and not row.get("refused") \
+            and not row.get("failed") and row.get("file") in down_left_names():
+        return False  # read before a DOWN list's hanging lines were cut at the column's edge (DOWN_LEFT)
     if row and row.get("leftGap", 0) < LEFT_GAP and row.get("version") == VERSION and not row.get("whole") \
             and "1960" <= (row.get("date") or "9") < "1970" and row.get("refused") in (
                 "no reading parses", "no clue list on the page"):
@@ -3064,6 +3067,19 @@ BARE_STEP, BARE_RUN = 12, 4
 #: alone (hung_heads), and the cut under the grid takes in a hanging Across heading (lists_cut): the pages refused
 #: "no reading parses" or "no clue list on the page" are read again once.
 HANG_FIX = 1
+#: Bumped when a DOWN list whose lines hang left of its clue numbers is cut at its column's own edge
+#: (gale_listener.down_left / hanging_left): only the pages in tools/data/mephisto_down_left.json (a committed list nothing
+#: writes: the pages whose cached readings' clue text that cut changes) are read again.
+DOWN_LEFT = 1
+DOWN_LEFT_FILE = ROOT / "tools" / "data" / "mephisto_down_left.json"
+
+
+def down_left_names():
+    """The bare GALE_*.pdf names DOWN_LEFT is due on (none when the list is missing)."""
+    try:
+        return frozenset(json.loads(DOWN_LEFT_FILE.read_text()))
+    except (OSError, ValueError):
+        return frozenset()
 
 
 def hung_heads(words, gl):
@@ -4576,7 +4592,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "leftFix": LEFT_FIX, "midFix": MID_FIX, "headFix": HEAD_FIX,
                 "solutionFix": SOLUTION_FIX, "downFix": DOWN_FIX, "headRowFix": HEAD_ROW_FIX,
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
-                "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
+                "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "downLeft": DOWN_LEFT, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
                 "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "barPitch": BAR_PITCH, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "gapEdge": GAP_EDGE, "printedFix": PRINTED_FIX, "windowFix": WINDOW, "windowRead": WINDOW_READ, "splitFix": SPLIT_FIX}, store), store)
     print(json.dumps(verdict))
