@@ -76,6 +76,7 @@ import groups  # linked answers; see tools/groups.py
 from groups import entry_id
 import definitions  # where each definition sits in its clue; see tools/definitions.py
 import enumeration  # a clue's printed letter counts; see tools/enumeration.py
+import label_words  # the label words kept out of a leader's clue; see tools/label_words.py
 import count_leak  # the count kept out of a scan's clue text; see tools/count_leak.py
 import boilerplate  # the paper's publishing notes in the preamble; see tools/boilerplate.py
 import small_print  # the page's competition small print in a clue; see tools/small_print.py
@@ -1176,6 +1177,7 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     puzzle = drop_stale_annotations(puzzle, *written)
     # The count a scan reader left on a clue's words goes; no filer's reading keeps it (enumeration.left_count).
     puzzle = mend_left_counts(puzzle)
+    puzzle = label_words.mended(puzzle)
     # A puzzle built fresh from a page names only its url; the file's own
     # source says when it was acquired, and re-fetching it does not change
     # that. The old answers' origin is carried under whatever solutions the
