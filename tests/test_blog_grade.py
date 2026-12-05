@@ -22,6 +22,7 @@ import _path  # puts tools/ on sys.path
 import cross_validate as cv
 import fetch_puzzle
 import provenance
+import sharded_table
 
 fails = 0
 
@@ -126,6 +127,69 @@ held = [(Blog(), cv.witness(copy_of("BYE")))]
 new, wrong, _, _ = grade(grid(), *held)
 same("a blog typo in the answer table is no miss", (wrong, new["entries"][3]["solution"]), ([], "BEE"))
 del fetch_puzzle.SOURCE_ANSWER_WRONG[("toughie-1", "3-across")]
+
+# A blog's typo the model's exact wordplay refutes (timesjumbo-998 30-across: the
+# blog's AGNESGRAY against the anagram of "Eyre's gang" that spells AGNESGREY, its
+# differing letter crossed by nothing): not a miss. The key is filed as the
+# publisher's misprint, the annotation stays, the light is graded.
+sharded_table.DATA = root / "tools" / "data"
+sharded_table.DATA.mkdir(parents=True, exist_ok=True)
+FAREWELL = "Farewell, yeb muddled"
+ANAGRAM = {"definitions": [{"text": "Farewell", "at": 0}],
+           "wordplay": {"op": "anagram", "indicators": [{"text": "muddled", "at": 14}],
+                        "parts": [{"words": "yeb", "at": 10}]}}
+
+
+def farewell(three):
+    g = grid(three)
+    g["entries"][3]["clue"]["text"] = FAREWELL
+    return g
+
+
+MISSES.unlink(missing_ok=True)
+ours = farewell("BYE")
+ours["annotatedBy"] = ["model"]
+ours["entries"][3]["annotation"] = ANAGRAM
+new, wrong, marked, _ = grade(ours, (Blog(), farewell("BEE")))
+same("a published typo the anagram refutes is no miss", wrong, [])
+same("our answer stands over the blog's", new["entries"][3]["solution"], "BYE")
+same("and keeps its annotation", new["entries"][3].get("annotation"), ANAGRAM)
+same("the light is graded", "3-across" in new["solutions"]["graded"], True)
+same("nothing is written to blind_misses.json", misses(), {})
+same("the misprint is filed in source_answer_wrong",
+     [v[:2] for v in sharded_table.load("source_answer_wrong").values()], [["BEE", "BYE"]])
+same("under the puzzle and light", list(sharded_table.load("source_answer_wrong")),
+     ["toughie-1/3-across"])
+fetch_puzzle.SOURCE_ANSWER_WRONG.pop(("toughie-1", "3-across"), None)
+
+# The published answer wins where a crossing holds its letters (timesjumbo-1006 51-down:
+# ours ERICA by an anagram of "I care", published EVITA, whose V and T the two downs
+# there hold), though the wordplay is exact.
+MISSES.unlink(missing_ok=True)
+sharded_table.save("source_answer_wrong", {})
+
+
+def evita(across, **kw):
+    g = {"id": "toughie-2", "dimensions": {"cols": 5, "rows": 3},
+         "entries": [entry(1, "across", 0, 0, across), entry(2, "down", 1, 0, "VAN"),
+                     entry(3, "down", 3, 0, "TAB")], **kw}
+    g["entries"][0]["clue"]["text"] = "Girl, I care upset"
+    return g
+
+
+held = evita("ERICA", annotatedBy=["model"])
+held["entries"][0]["annotation"] = {
+    "definitions": [{"text": "Girl", "at": 0}],
+    "wordplay": {"op": "anagram", "indicators": [{"text": "upset", "at": 13}],
+                 "parts": [{"words": "I care", "at": 6}]}}
+published = evita("EVITA")
+wrong = fetch_puzzle.grade_model_fill(published, {"1-across": "ERICA"}, held=held)
+same("a crossing that holds the published letters makes it a miss", wrong,
+     [("1-across", "ERICA", "EVITA")])
+same("the published answer stands", published["entries"][0]["solution"], "EVITA")
+same("and our annotation is dropped", "annotation" in published["entries"][0], False)
+same("no misprint is filed", sharded_table.load("source_answer_wrong"), {})
+same("the miss is recorded", misses(), {"toughie-2": {"1-across": "ERICA"}})
 
 # Two copies that dispute a light leave it ungraded, a lead for the next copy.
 graded = grade(grid("BYE"), (Blog("bigdave44"), copy_of()), (Blog("georgeho"), copy_of("BOE")))

@@ -1861,7 +1861,7 @@ def grade_model(ours, held_copies, found, verdicts):
     if not marked:
         return None
     import fetch_puzzle
-    wrong = fetch_puzzle.grade_model_fill(new, marked)
+    wrong = fetch_puzzle.grade_model_fill(new, marked, held=ours)
     graded = {**((new.get("solutions") or {}).get("graded") or {}),
               **{eid: "+".join(sorted(said[eid])) for eid in marked}}
     new["solutions"] = {**new["solutions"], "graded": graded}

@@ -3070,7 +3070,7 @@ def merge_annotations(new_puzzle, old_puzzle):
                 e["solution"] = held[entry_id(e)]
         new_puzzle["solutions"] = old_puzzle["solutions"]
         return None
-    return grade_model_fill(new_puzzle, provenance.model_answers(old_puzzle))
+    return grade_model_fill(new_puzzle, provenance.model_answers(old_puzzle), held=old_puzzle)
 
 
 def carry_recovered_clues(new_puzzle, old_puzzle):
@@ -3112,7 +3112,7 @@ def carry_recovered_clues(new_puzzle, old_puzzle):
             e["group"] = was["group"]
 
 
-def grade_model_fill(puzzle, guessed):
+def grade_model_fill(puzzle, guessed, held=None):
     """Mark a model's fill against answers that have now been published.
 
     `puzzle` already holds the published answers; `guessed` maps each entry
@@ -3120,6 +3120,12 @@ def grade_model_fill(puzzle, guessed):
     (provenance.model_answers: a light the source printed, or one already
     graded, is not marked again). Returns the misses as (entry id, ours,
     theirs), which is the ONLY automatic grading a cold solve ever gets.
+
+    A published answer can be the typo: where our stored annotation is an exact
+    letter-level wordplay (answer_typo.blind_typos) that builds ours and not
+    theirs, and no crossing holds theirs, it is filed as the publisher's
+    misprint, not a miss, and the annotation stays. `held` is the puzzle as the
+    model left it, for a vote that has already dropped the annotation.
 
     Every road to that moment grades here, so all grade the same way: the
     Guardian re-fetches a whole page and merges, Everyman
@@ -3130,6 +3136,8 @@ def grade_model_fill(puzzle, guessed):
     have = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
     wrong = [(eid, mine, have[eid]) for eid, mine in guessed.items()
              if eid in have and mine != have[eid]]
+    import answer_typo
+    _, wrong = answer_typo.blind_typos(puzzle, wrong, held)
     # An annotation explains how the clue yields the answer, so an annotation
     # written off a wrong answer is wrong all the way through — definition,
     # blocks, walkthrough. Drop it and let the queue write it again against

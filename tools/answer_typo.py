@@ -57,6 +57,76 @@ def judge(puzzle, eid, value, served, fixes):
     return problems
 
 
+# The wordplays that spell their answer letter for letter from the clue's own words.
+EXACT_OPS = ("anagram", "hidden", "reversal")
+
+
+def exact_wordplay_builds(puzzle, entry, ann, mine, theirs):
+    """Whether `ann` is an exact letter-level wordplay (an anagram, a hidden or
+    a reversal of the clue's own words, no part built further) that yields
+    `mine` and cannot yield `theirs`. annotation.view judges each: it raises
+    when the tree does not spell the answer it is given."""
+    import annotation
+    tree = ann.get("wordplay") if isinstance(ann, dict) else None
+    if (not isinstance(tree, dict) or tree.get("op") not in EXACT_OPS or "spelling" in ann
+            or annotation.alteration_from(entry)
+            or any("op" in p or "words" not in p for p in tree.get("parts") or [])):
+        return False
+
+    def builds(word):
+        try:
+            annotation.view(ann, {**entry, "solution": word}, puzzle)
+        except ValueError:      # wordplay.WordplayError is one
+            return False
+        return True
+    return builds(mine) and not builds(theirs)
+
+
+def blind_typos(puzzle, wrong, held=None, data=None):
+    """The misses of a model's graded solve that are the publisher's typo.
+
+    `wrong` is grade_model_fill's [(entry id, ours, theirs)] against `puzzle`,
+    which holds the published answers; `held` is the puzzle as the model left it,
+    where an annotation the vote dropped is still found. A miss is a typo when
+    our stored annotation is an exact letter-level wordplay that builds our
+    answer and not theirs, and answer_typo_problems (the refusals of an
+    annotation's `answerTypo`: same length, at most TYPO_LETTERS letters, no
+    crossing light holding another letter) finds nothing against it.
+
+    Each typo is filed through file_row (the table saved, the corrected letters
+    put in `puzzle`'s grid, the annotation put back). Returns (the typos filed
+    as (entry id, ours, theirs), the misses that stand)."""
+    import sharded_table
+    data = data or sharded_table.DATA
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    was = {entry_id(e): e for e in (held or {}).get("entries", [])}
+    rows, filed, standing = None, [], []
+    for eid, mine, theirs in wrong:
+        entry = by_id[eid]
+        ann = entry.get("annotation") or (was.get(eid) or {}).get("annotation")
+        ours = letters(mine)
+        theirs_letters = letters(theirs)
+        if (not ann or not exact_wordplay_builds(puzzle, entry, ann, ours, theirs_letters)
+                or answer_typo_problems(puzzle, eid, ours, theirs_letters, {eid: ours})):
+            standing.append((eid, mine, theirs))
+            continue
+        op = ann["wordplay"]["op"]
+        cells = ", ".join(str(i + 1) for i, (a, b) in enumerate(zip(ours, theirs_letters, strict=True)) if a != b)
+        why = (f"The published key has {theirs_letters}, but the stored {op} wordplay spells {ours} "
+               f"letter for letter and cannot spell {theirs_letters}; letter(s) {cells} of the "
+               f"answer are held by no crossing light.")
+        rows = sharded_table.load("source_answer_wrong", data) if rows is None else rows
+        file_row(puzzle["id"], entry, theirs_letters, ours, why, rows)
+        entry["annotation"] = ann
+        filed.append((eid, mine, theirs))
+        print(f"  published typo {eid}: answer is {ours}, the key printed {theirs_letters}")
+    if filed:
+        sharded_table.save("source_answer_wrong", rows, data)
+        if held and held.get("annotatedBy") and not puzzle.get("annotatedBy"):
+            puzzle["annotatedBy"] = held["annotatedBy"]
+    return filed, standing
+
+
 def file_row(puzzle_id, entry, served, corrected, why, rows):
     """File the claim: the row into `rows` (the table, saved by the caller) and
     this process's SOURCE_ANSWER_WRONG, the corrected letters into `entry`'s
