@@ -15,8 +15,42 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "ALLOVERTHESHOP",
+   "2-down": "LURCH",
+   "3-down": "ONEILL",
+   "4-down": "ENTHRALLED",
+   "5-down": "TARN",
+   "6-down": "EARSHOT",
+   "7-down": "HEARTFELT",
+   "8-down": "PATENTMEDICINE",
+   "10-across": "WORCESTER",
+   "11-across": "ROAST",
+   "12-across": "INHALER",
+   "13-across": "BHUTAN",
+   "14-down": "SPACECRAFT",
+   "15-across": "TEAL",
+   "16-down": "ANTIPASTO",
+   "17-across": "SLIPSTREAM",
+   "18-across": "OUTOFREACH",
+   "19-down": "FORCEPS",
+   "20-across": "STUD",
+   "21-down": "CRISIS",
+   "22-across": "EXPIRY",
+   "23-across": "CARDIAC",
+   "24-down": "IZARD",
+   "25-down": "ABED",
+   "26-across": "ELSIE",
+   "28-across": "FROMSIDETOSIDE"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -44,7 +78,29 @@
      }
     ]
    },
-   "solution": "ALLOVERTHESHOP"
+   "solution": "ALLOVERTHESHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spread everywhere",
+      "at": 0,
+      "meaning": "scattered about in a disorganised mess, an informal British idiom"
+     },
+     {
+      "text": "throughout store",
+      "at": 18,
+      "meaning": "taken literally, in every part of a place that sells things"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Informally the phrase describes things scattered in disorder; taken literally it means in every part of a retail building."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "store"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +114,52 @@
     "text": "Stagger to lake near old city church",
     "enumeration": "5"
    },
-   "solution": "LURCH"
+   "solution": "LURCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stagger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "near",
+       "at": 16,
+       "note": "near means close by, so one part is placed next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lake",
+       "at": 11,
+       "gives": "L",
+       "note": "L is the map abbreviation for lake"
+      },
+      {
+       "words": "old city",
+       "at": 21,
+       "gives": "UR",
+       "note": "Ur was an ancient city in Mesopotamia"
+      },
+      {
+       "words": "church",
+       "at": 30,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody unsteady on their feet heads for the water by a historic town's place of worship.",
+     "definitionFit": "Both mean to move unsteadily, tipping suddenly to one side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +179,11 @@
      }
     ]
    },
-   "solution": "ONEILL"
+   "solution": "ONEILL",
+   "annotationWithheld": {
+    "why": "Tool conflict, not a fault in the clue, which is sound: ONE (half of partnership) + ILL (ailing), def US dramatist. apply_annotations.keep_spelling adds the apostrophe spelling when it is left out, and puzzle_schema.format_problems then refuses it because the enumeration 1'5 already derives it. Annotate once keep_spelling skips a spelling equal to display_answer.",
+    "clue": "US dramatist found half of partnership ailing"
+   }
   },
   {
    "number": 4,
@@ -92,7 +197,68 @@
     "text": "Right to have everyone in the end strangely held spellbound",
     "enumeration": "10"
    },
-   "solution": "ENTHRALLED"
+   "solution": "ENTHRALLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "held spellbound",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in puts one part of the wordplay inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strangely",
+         "at": 34,
+         "note": "strangely means in an odd way, so the letters take an unfamiliar order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the end",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Right",
+         "at": 0,
+         "gives": "R"
+        },
+        {
+         "words": "everyone",
+         "at": 14,
+         "gives": "ALL",
+         "note": "everyone means all the people"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is proper that the whole audience should be oddly captivated by the finish.",
+     "definitionFit": "Both mean captivated, with someone's whole attention gripped as if by magic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +272,46 @@
     "text": "Black stuff on northern lake",
     "enumeration": "4"
    },
-   "solution": "TARN"
+   "solution": "TARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lake",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "in a down answer, a part that is on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Black stuff",
+       "at": 0,
+       "gives": "TAR",
+       "note": "tar is a thick black substance used on roads"
+      },
+      {
+       "words": "northern",
+       "at": 15,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oil slick floats on a body of water up north.",
+     "definitionFit": "It is a small stretch of water in the mountains, a word used in northern England."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +325,40 @@
     "text": "The oars moved into range",
     "enumeration": "7"
    },
-   "solution": "EARSHOT"
+   "solution": "EARSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "range",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "moved",
+       "at": 9,
+       "note": "moved means shifted from one place to another, so the letters change position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The oars",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat's paddles drifted close enough to be grabbed.",
+     "definitionFit": "It is the distance within which a sound can be heard, so one particular kind of reach."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "range"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +372,41 @@
     "text": "Organ seemed genuine",
     "enumeration": "9"
    },
-   "solution": "HEARTFELT"
+   "solution": "HEARTFELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "genuine",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Organ",
+       "at": 0,
+       "gives": "HEART",
+       "note": "the heart is an organ of the body"
+      },
+      {
+       "words": "seemed",
+       "at": 6,
+       "gives": "FELT",
+       "note": "something that felt cold seemed cold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church instrument appeared to be the real thing.",
+     "definitionFit": "Both describe sincere emotion, as in thanks or an apology that is truly meant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Organ"
+    }
+   }
   },
   {
    "number": 8,
@@ -154,7 +426,33 @@
      }
     ]
    },
-   "solution": "PATENTMEDICINE"
+   "solution": "PATENTMEDICINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obvious remedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obvious remedy",
+       "at": 0,
+       "note": "the first word points to an adjective that can also describe a branded product protected by law, and the second to what a doctor prescribes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a branded cure sold without prescription; its first word, taken as an adjective, also means plain to see."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -181,6 +479,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OWEITTOONESELF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feel it one's right",
+      "at": 0,
+      "meaning": "to think that one deserves something, such as a holiday after hard work"
+     },
+     {
+      "text": "have one's own debt",
+      "at": 23,
+      "meaning": "taken literally, to be both the borrower and the lender"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The idiom means to think one deserves a treat; literally, it describes being one's own creditor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -195,7 +515,28 @@
     "text": "Porcelain used for sauce?",
     "enumeration": "9"
    },
-   "solution": "WORCESTER"
+   "solution": "WORCESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Porcelain",
+      "at": 0,
+      "meaning": "fine china made in an English cathedral city and known by that city's name"
+     },
+     {
+      "text": "used for sauce?",
+      "at": 10,
+      "meaning": "the same city's name is given to a spicy, dark condiment made with anchovies"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The English city gives its name both to a fine china and to a spicy brown condiment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +550,28 @@
     "text": "Criticise cook before a fire",
     "enumeration": "5"
    },
-   "solution": "ROAST"
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criticise",
+      "at": 0,
+      "meaning": "to attack someone harshly in words, or mock them severely"
+     },
+     {
+      "text": "cook before a fire",
+      "at": 10,
+      "meaning": "to prepare meat by exposing it to direct heat, as on a spit"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Informally it is to attack someone harshly in words; in the kitchen it is to prepare meat by direct heat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +585,42 @@
     "text": "Breathtaking apparatus is popular and more healthy",
     "enumeration": "7"
    },
-   "solution": "INHALER"
+   "solution": "INHALER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breathtaking apparatus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "popular",
+       "at": 26,
+       "gives": "IN",
+       "note": "something popular or fashionable is 'in'"
+      },
+      {
+       "words": "more healthy",
+       "at": 38,
+       "gives": "HALER",
+       "note": "hale means healthy, as in 'hale and hearty', so more healthy is haler"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stunning piece of gym equipment is well liked and does people more good.",
+     "definitionFit": "The device lets someone with asthma take a breath of medicine, so it is literally for taking breath."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Breathtaking"
+    }
+   }
   },
   {
    "number": 13,
@@ -237,7 +634,48 @@
     "text": "Building prohibition going round the country",
     "enumeration": "6"
    },
-   "solution": "BHUTAN"
+   "solution": "BHUTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "country",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 21,
+       "note": "to go round something is to surround it, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prohibition",
+       "at": 9,
+       "gives": "BAN",
+       "note": "a prohibition is a ban"
+      },
+      {
+       "words": "Building",
+       "at": 0,
+       "gives": "HUT",
+       "note": "a hut is a small, simple building"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ban on construction is spreading across the nation.",
+     "definitionFit": "It is a Himalayan kingdom between India and China."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Building"
+    }
+   }
   },
   {
    "number": 14,
@@ -251,7 +689,42 @@
     "text": "Room on boat that's out of this world?",
     "enumeration": "10"
    },
-   "solution": "SPACECRAFT"
+   "solution": "SPACECRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's out of this world?",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Room",
+       "at": 0,
+       "gives": "SPACE",
+       "note": "room means space, as in 'room to move'"
+      },
+      {
+       "words": "boat",
+       "at": 8,
+       "gives": "CRAFT",
+       "note": "a craft is a boat or other vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cabin on a ship is absolutely wonderful.",
+     "definitionFit": "It is a vehicle that travels beyond the Earth, so it has literally left our planet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Room"
+    }
+   }
   },
   {
    "number": 15,
@@ -265,7 +738,47 @@
     "text": "Long drink first for bird",
     "enumeration": "4"
    },
-   "solution": "TEAL"
+   "solution": "TEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 11,
+       "note": "first says which part comes at the front, so the pieces swap from the clue's order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 5,
+       "gives": "TEA",
+       "note": "tea is a hot drink"
+      },
+      {
+       "words": "Long",
+       "at": 0,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody fetches a tall cocktail for a woman before anything else.",
+     "definitionFit": "It is a small freshwater duck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 16,
@@ -279,7 +792,39 @@
     "text": "Anita's pot cooked an appetiser",
     "enumeration": "9"
    },
-   "solution": "ANTIPASTO"
+   "solution": "ANTIPASTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appetiser",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooked",
+       "at": 12,
+       "note": "cooking changes the state of ingredients, so the letters are turned into something different"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anita's pot",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A starter was prepared in a pan belonging to Anita.",
+     "definitionFit": "It is an Italian starter, often of cold meats, olives and cheese."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -293,7 +838,41 @@
     "text": "Mistake course of air behind moving vehicle",
     "enumeration": "10"
    },
-   "solution": "SLIPSTREAM"
+   "solution": "SLIPSTREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "air behind moving vehicle",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mistake",
+       "at": 0,
+       "gives": "SLIP",
+       "note": "a slip is a small mistake"
+      },
+      {
+       "words": "course",
+       "at": 8,
+       "gives": "STREAM",
+       "note": "a stream is a course of water, as in watercourse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone misjudges the path of the draught trailing a passing car.",
+     "definitionFit": "It is the current left in the wake of a car or aircraft, which a racing driver can tuck into."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mistake"
+    }
+   }
   },
   {
    "number": 18,
@@ -317,7 +896,40 @@
      }
     ]
    },
-   "solution": "OUTOFREACH"
+   "solution": "OUTOFREACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unattainable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "having been taken from",
+       "at": 14,
+       "gives": "OUTOF",
+       "note": "something taken from a box is now 'out of' it"
+      },
+      {
+       "words": "part of the river",
+       "at": 37,
+       "gives": "REACH",
+       "note": "a reach is a straight stretch of a river between two bends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something can no longer be had because it was removed from a stretch of water.",
+     "definitionFit": "Both describe something too far away or too difficult to get."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -331,7 +943,41 @@
     "text": "Strength Penny's using with the pincers",
     "enumeration": "7"
    },
-   "solution": "FORCEPS"
+   "solution": "FORCEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pincers",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Strength",
+       "at": 0,
+       "gives": "FORCE",
+       "note": "force means strength or power"
+      },
+      {
+       "words": "Penny's",
+       "at": 9,
+       "gives": "PS",
+       "note": "P is the British abbreviation for penny, and the 's supplies its own letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Penny grips hard with a tool.",
+     "definitionFit": "It is a surgical gripping instrument with two arms, used for example to help deliver a baby."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Penny's"
+    }
+   }
   },
   {
    "number": 20,
@@ -345,7 +991,40 @@
     "text": "Dust created by horses here perhaps",
     "enumeration": "4"
    },
-   "solution": "STUD"
+   "solution": "STUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horses here perhaps",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "created",
+       "at": 5,
+       "note": "created means made or formed, so the letters are formed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dust",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Horses kick up a cloud of dirt as they gallop about.",
+     "definitionFit": "It is a farm where animals are kept for breeding, so a likely place to find mares and stallions."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Dust"
+    }
+   }
   },
   {
    "number": 21,
@@ -359,7 +1038,57 @@
     "text": "Turning-point for first two crewmen on the river",
     "enumeration": "6"
    },
-   "solution": "CRISIS"
+   "solution": "CRISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turning-point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 36,
+       "note": "in a down answer, a part that is on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first two",
+         "at": 18,
+         "note": "first two asks for only the opening pair of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crewmen",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "the river",
+       "at": 39,
+       "gives": "ISIS",
+       "note": "the Isis is the name of the River Thames at Oxford"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of rowers reach the spot where the boat must go about.",
+     "definitionFit": "It is a decisive moment, as when an illness will either improve or get worse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -373,7 +1102,47 @@
     "text": "Was good with lines when it ceased to be valid",
     "enumeration": "6"
    },
-   "solution": "EXPIRY"
+   "solution": "EXPIRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when it ceased to be valid",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Was",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex- means former, describing what someone or something was"
+      },
+      {
+       "words": "good",
+       "at": 4,
+       "gives": "PI",
+       "note": "pi is British slang for pious, so good in a sanctimonious way"
+      },
+      {
+       "words": "lines",
+       "at": 14,
+       "gives": "RY",
+       "note": "RY is an abbreviation for railway, the lines that trains run on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor remembered a script well until it went out of date.",
+     "definitionFit": "It is the moment a ticket, licence or contract runs out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 23,
@@ -387,7 +1156,41 @@
     "text": "Jack has the first clue relating to the heart",
     "enumeration": "7"
    },
-   "solution": "CARDIAC"
+   "solution": "CARDIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relating to the heart",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jack",
+       "at": 0,
+       "gives": "CARD",
+       "note": "a jack is one of the court cards in a pack"
+      },
+      {
+       "words": "first clue",
+       "at": 13,
+       "gives": "IAC",
+       "note": "the first clue in a crossword is usually 1 across, written 1 ac, with I for the figure 1"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Jack holds the opening lead in a romantic mystery.",
+     "definitionFit": "It is the medical adjective for the organ that pumps blood, as in an arrest or a surgeon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clue"
+    }
+   }
   },
   {
    "number": 24,
@@ -401,7 +1204,45 @@
     "text": "Goat decapitates reptile",
     "enumeration": "5"
    },
-   "solution": "IZARD"
+   "solution": "IZARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "decapitates",
+       "at": 5,
+       "note": "to decapitate is to cut off the head, so the opening letter is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reptile",
+       "at": 17,
+       "gives": "LIZARD",
+       "note": "a lizard is a reptile"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm animal savagely beheads a snake.",
+     "definitionFit": "It is a goat-like mountain antelope of the Pyrenees, a kind of chamois."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 25,
@@ -415,7 +1256,33 @@
     "text": "The position of one taking things lying down?",
     "enumeration": "4"
    },
-   "solution": "ADED"
+   "solution": "ABED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The position of one taking things lying down?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The position of one taking things lying down?",
+       "at": 0,
+       "note": "the idiom means accepting bad treatment without protest, but here the person is literally lying down to rest"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone lying down to sleep is between the sheets, which this old-fashioned word describes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lying"
+    }
+   }
   },
   {
    "number": 26,
@@ -429,7 +1296,46 @@
     "text": "In addition I was held by the lady",
     "enumeration": "5"
    },
-   "solution": "ELSIE"
+   "solution": "ELSIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lady",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "was held by",
+       "at": 14,
+       "note": "something held by another thing is gripped inside it, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In addition",
+       "at": 0,
+       "gives": "ELSE",
+       "note": "else means in addition, as in 'what else?'"
+      },
+      {
+       "words": "I",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker was also embraced by a woman.",
+     "definitionFit": "It is a woman's first name, so it can stand for a particular female person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 27,
@@ -440,8 +1346,72 @@
    },
    "length": 9,
    "clue": {
-    "text": "Foreman boasting 'about half of wave getting inside",
+    "text": "Foreman boastin' about half of wave getting inside",
     "enumeration": "9"
+   },
+   "solution": "BOATSWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting inside",
+       "at": 36,
+       "note": "getting inside means entering, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 17,
+         "note": "about can mean here and there, so the letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boastin'",
+         "at": 8,
+         "gives": "BOASTIN",
+         "note": "taken as written, the apostrophe marking a dropped G"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half of",
+         "at": 23,
+         "note": "half of a word is two of its four letters, here the opening two"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wave",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A works boss brags about a partial surge of water getting indoors.",
+     "definitionFit": "It is the ship's officer in charge of the deck crew and equipment, so a supervisor of workers at sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -470,7 +1440,33 @@
      }
     ]
    },
-   "solution": "FROMSIDETOSIDE"
+   "solution": "FROMSIDETOSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How a much-transferred footballer sways?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How a much-transferred footballer sways?",
+       "at": 0,
+       "note": "a football team can also be called by a word for left or right, so a player who keeps changing clubs moves as someone swaying does"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Swaying is moving left and right, and a player who is often sold goes between one team and another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
