@@ -720,7 +720,8 @@ def main():
             continue
         if (entry.get(WITHHELD) or {}).get("why") == PARTIAL_WHY:
             entry.pop(WITHHELD)     # the retry filled the blank light: it is hinted like any other
-        new = normalise(fill[entry_id(entry)], digits=digits_waived(puzzle))
+        # Read as check_fill read it: a numerical's digits passed there and were stripped here (listener-1996).
+        new = normalise(fill[entry_id(entry)], puzzle.get("numeric") is True, digits_waived(puzzle))
         # A hint explains the answer it was written for (a reopened puzzle
         # keeps its other clues'), so one whose answer this fill changes goes,
         # and the annotation run writes it again.
