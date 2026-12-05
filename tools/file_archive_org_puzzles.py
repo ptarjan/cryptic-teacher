@@ -5301,6 +5301,39 @@ def indy_under_columns(lines, grid, split, margin):
     return (heads[1] - INDY_UNDER_GAP, heads[2] - INDY_UNDER_GAP, min(split[2], int(heads[2] + INDY_UNDER_END * pitch[1])))
 
 
+#: UNDER_THREE (r364: Beelzebub 1223, 1231, 1299 and 881's twins, filed with a neighbouring column's line in 24 clues, "Chapter
+#: lacking interest including British food" for "... about physicist"): three print columns of clue numbers stand under a grid
+#: and inside its width (x 999, 1254, 1509 under a grid 1001-1721, pitch 255), no third column overhanging it (overhang() None),
+#: so the default read cut TWO windows at the grid's middle (1351): the first held print columns one and two, and every row where
+#: a line of each stood level (within the row's jitter) was read as one line, the second column's words inserted in the first's
+#: clue ("some (6) losing good areas of skin", "22 Chapter lacking interest including British"). Readings that agree on the
+#: joined text vote it in, so nothing looked poor. The page's own evidence is the clue numbers: with three evenly pitched
+#: print columns of number starts (each at least INDY_COLUMN_MIN starts, strays thinner than half the third biggest dropped) and the
+#: middle gutter between the second and third, the windows are cut just left of the second and third columns' numbers
+#: (INDY_UNDER_GAP), the last ending where the crop does (RIGHT_REACH past the grid). The paper does not matter: any two-window
+#: read whose words show three evenly pitched number columns holds two print columns in its first window.
+UNDER_THREE = True
+
+
+def under_three(lines, grid, split, margin):
+    """`split` (a number: the gutter between two windows under the grid) as the three windows' tuple (first, second, end)
+    cut at the left edges of the clue numbers of three evenly pitched print columns under the grid when the old gutter lies
+    between the second and third (UNDER_THREE), or `split` as it was."""
+    if not UNDER_THREE or split is None or isinstance(split, tuple):
+        return split
+    gx0, _, gx1, gy1 = grid
+    groups = [g for g in indy_starts([w for ws in lines for w in ws], gx0 - margin, gx1 + 5, gy1, gy1 + 1.8 * (gx1 - gx0))
+              if len(g) >= INDY_COLUMN_MIN]
+    if len(groups) > 3:
+        # A short last list (5 clues of 30) is a column: the thin test is against the third biggest, as indy_columns().
+        big = sorted(len(g) for g in groups)[-3]
+        groups = [g for g in groups if len(g) >= INDY_COLUMN_THIN * big]
+    heads = [g[len(g) // 2] for g in groups]
+    if len(heads) != 3 or not pitch_even(heads) or not heads[1] < split < heads[2]:
+        return split
+    return (heads[1] - INDY_UNDER_GAP, heads[2] - INDY_UNDER_GAP, gx1 + RIGHT_REACH)
+
+
 #: INDY_NUMBER_GUTTER (r327: ~60 Gale Independent 2000-05 rows, one DOWN light blank "no reading laid a clue on it", its neighbour across
 #: holding "5 English coasta"; 2004-12-21 No 5672's 5 down): three print columns under the grid whose clue numbers are boxes of
 #: their own (x 1418, 1787, 2158, words from 1460, 1831, 2200). over_gutters() put the first gutter at 1822, right of the second
@@ -22297,6 +22330,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         # CLIPPED_TOP: a column whose first line the window's top edge cuts has its lead lines read from the strip above.
         rapid = {w: top_lifted(img, ls, windows(gbox, third, m, above, left, split, lead, right, strip), key, w)
                  if w not in ocr_clues.TESS_MODELS else ls for w, ls in rapid.items()}
+        if kind is None and not (over or right or left or above or lead or third or paper.four):
+            split = under_three(every, gbox, split, m)
         # CENTRED_WORDS: the words a column's edge cut (a head number a few pixels left of its gutter, a head line's
         # box a few pixels past the right edge) assigned to the column holding their centre, read after a poor default
         # read (alt "centred"), kept only if _read_best scores it better.
