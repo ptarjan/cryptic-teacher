@@ -16,8 +16,44 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "BUFFET",
+   "1-down": "BLINDER",
+   "2-down": "FORTUNATE",
+   "3-down": "EXETER",
+   "4-across": "WARPAINT",
+   "6-down": "PURULENT",
+   "7-down": "ISSUE",
+   "8-down": "TRANNIE",
+   "9-across": "ISRAEL",
+   "10-across": "CHARISMA",
+   "11-down": "PIRANHA",
+   "12-across": "DIURETIC",
+   "13-across": "GLUEON",
+   "14-down": "POACHER",
+   "16-across": "MAYONNAISE",
+   "17-down": "INCENTIVE",
+   "18-down": "FLOUNDER",
+   "19-across": "SHELLSHOCK",
+   "19-down": "SOANDSO",
+   "20-across": "SCAM",
+   "21-down": "MAEWEST",
+   "22-down": "STRAIN",
+   "23-across": "ARMOUR",
+   "25-across": "SENTENCE",
+   "26-down": "ACNE",
+   "27-across": "DEADDUCK",
+   "29-across": "ONSCREEN",
+   "30-across": "INSECT"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +67,28 @@
     "text": "Food counter, a blast!",
     "enumeration": "6"
    },
-   "solution": "BUFFET"
+   "solution": "BUFFET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food counter",
+      "at": 0,
+      "meaning": "a place in a station or on a train where snacks are served"
+     },
+     {
+      "text": "a blast",
+      "at": 14,
+      "meaning": "a blow or knock, as from a strong wind"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The noun is a refreshment bar when said the French way, and a violent blow when the final T is sounded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +102,29 @@
     "text": "Great performance gets a poke in the eye, perhaps?",
     "enumeration": "7"
    },
-   "solution": "BLINDER"
+   "solution": "BLINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great performance",
+      "at": 0,
+      "meaning": "British slang for a dazzling display, especially in sport"
+     },
+     {
+      "text": "a poke in the eye, perhaps",
+      "at": 23,
+      "meaning": "something that could take away a person's sight"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In British slang it is a dazzling display, and literally it is anything that robs someone of sight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +138,48 @@
     "text": "Strong to consume fish, as jammy!",
     "enumeration": "9"
    },
-   "solution": "FORTUNATE"
+   "solution": "FORTUNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jammy",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to consume",
+       "at": 7,
+       "note": "to consume is to eat up, so one piece takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Strong",
+       "at": 0,
+       "gives": "FORTE",
+       "note": "forte is the musical direction for loud and strong"
+      },
+      {
+       "words": "fish",
+       "at": 18,
+       "gives": "TUNA",
+       "note": "tuna is a large sea fish, often tinned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It takes a tough stomach to eat seafood that is covered in fruit preserve.",
+     "definitionFit": "The adjective is British slang for lucky, and has nothing to do with fruit spread."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "jammy"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +193,46 @@
     "text": "City showing old film, The Queen",
     "enumeration": "6"
    },
-   "solution": "EXETER"
+   "solution": "EXETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old",
+       "at": 13,
+       "gives": "EX",
+       "note": "ex means former, as in an old boyfriend"
+      },
+      {
+       "words": "film",
+       "at": 17,
+       "gives": "ET",
+       "note": "E.T. is Steven Spielberg's 1982 film about a stranded alien"
+      },
+      {
+       "words": "The Queen",
+       "at": 23,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, Queen Elizabeth II, on the throne when this was set"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town's cinemas are screening the 2006 drama starring Helen Mirren.",
+     "definitionFit": "It is the cathedral city and county town of Devon, in south-west England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +246,34 @@
     "text": "Brave face put on with this?",
     "enumeration": "8"
    },
-   "solution": "WARPAINT"
+   "solution": "WARPAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brave face put on with this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brave face put on with this",
+       "at": 0,
+       "note": "brave is a noun here, a Native American warrior, and the face is one he decorates before battle"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Warriors coloured their faces with it before a battle, so it literally puts on a brave's face."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Brave"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,6 +286,41 @@
    "clue": {
     "text": "A mousy grey",
     "enumeration": "4"
+   },
+   "solution": "ASHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grey",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "words": "mousy",
+       "at": 2,
+       "gives": "SHY",
+       "note": "a mousy person is shy, quiet and timid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is describing a dull, drab colour.",
+     "definitionFit": "It describes the pale colour of what is left after a fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mousy"
+    }
    }
   },
   {
@@ -114,7 +335,49 @@
     "text": "Bet wraps order for pussy?",
     "enumeration": "8"
    },
-   "solution": "PURULENT"
+   "solution": "PURULENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pussy",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wraps",
+       "at": 4,
+       "note": "wraps means goes round the outside of, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bet",
+       "at": 0,
+       "gives": "PUNT",
+       "note": "a punt is a bet in British slang"
+      },
+      {
+       "words": "order",
+       "at": 10,
+       "gives": "RULE",
+       "note": "a rule is an order that must be obeyed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Bet is parcelling up goods for the cat.",
+     "definitionFit": "The adjective here rhymes with 'fussy' and describes an infected wound that oozes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pussy"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +391,45 @@
     "text": "Publication topping paper",
     "enumeration": "5"
    },
-   "solution": "ISSUE"
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Publication",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "topping",
+       "at": 12,
+       "note": "to top something can mean to cut off its head, so a first letter is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "paper",
+       "at": 20,
+       "gives": "TISSUE",
+       "note": "tissue is thin, soft paper"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magazine is outselling a daily.",
+     "definitionFit": "It is one edition of a magazine or journal, or the act of putting it out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "topping"
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +443,53 @@
     "text": "Tango with Romeo on musical radio",
     "enumeration": "7"
    },
-   "solution": "TRANNIE"
+   "solution": "TRANNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "radio",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "in a down entry, a thing on another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tango",
+       "at": 0,
+       "gives": "T",
+       "note": "Tango stands for T in the NATO phonetic alphabet"
+      },
+      {
+       "words": "Romeo",
+       "at": 11,
+       "gives": "R",
+       "note": "Romeo stands for R in the NATO phonetic alphabet"
+      },
+      {
+       "words": "musical",
+       "at": 20,
+       "gives": "ANNIE",
+       "note": "Annie is the Broadway musical about a red-haired orphan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dances with a great lover to show tunes being broadcast.",
+     "definitionFit": "It is dated British slang for a portable transistor set."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +503,52 @@
     "text": "Republic with one's king overthrown",
     "enumeration": "6"
    },
-   "solution": "ISRAEL"
+   "solution": "ISRAEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Republic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one's",
+       "at": 14,
+       "gives": "IS",
+       "note": "one is the Roman numeral I, and the 's stays with it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "overthrown",
+         "at": 25,
+         "note": "overthrown means toppled or turned over, so what it describes is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "king",
+         "at": 20,
+         "gives": "LEAR",
+         "note": "Lear is Shakespeare's unhappy king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country has become a republic by deposing its monarch.",
+     "definitionFit": "The Middle Eastern state has a president as its head, not a monarch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -170,7 +562,59 @@
     "text": "Attraction to nurse is a magnetic quality",
     "enumeration": "8"
    },
-   "solution": "CHARISMA"
+   "solution": "CHARISMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "magnetic quality",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to nurse",
+         "at": 11,
+         "note": "to nurse is to hold close in the arms, so one piece cradles another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Attraction",
+         "at": 0,
+         "gives": "CHARM",
+         "note": "attraction is charm, the power to please"
+        },
+        {
+         "words": "is",
+         "at": 20,
+         "gives": "IS",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 23,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being drawn to a hospital worker is put down to magnetism.",
+     "definitionFit": "Someone who has it draws people in by sheer force of personality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nurse"
+    }
+   }
   },
   {
    "number": 11,
@@ -184,7 +628,72 @@
     "text": "Underwater stripper managed to break a joint when cartwheeling",
     "enumeration": "7"
    },
-   "solution": "PIRANHA"
+   "solution": "PIRANHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underwater stripper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to break",
+       "at": 28,
+       "note": "to break something is to split it, so one piece goes into the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "cartwheeling",
+         "at": 50,
+         "note": "cartwheeling means turning over and over, so what it describes is read the other way round"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 37,
+           "gives": "A",
+           "note": "taken as written"
+          },
+          {
+           "words": "joint",
+           "at": 39,
+           "gives": "HIP",
+           "note": "the hip is the joint at the top of the leg"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "managed",
+       "at": 20,
+       "gives": "RAN",
+       "note": "someone who managed a business ran it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exotic dancer performing in a tank injured themselves doing acrobatics.",
+     "definitionFit": "Shoals of this South American river fish are famed for tearing the flesh off their prey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stripper"
+    }
+   }
   },
   {
    "number": 12,
@@ -198,7 +707,58 @@
     "text": "University feeding awful jerk tea, perhaps",
     "enumeration": "8"
    },
-   "solution": "DIURETIC"
+   "solution": "DIURETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tea, perhaps",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "feeding",
+         "at": 11,
+         "note": "feeding something means going into it as food does, so one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "awful",
+         "at": 19,
+         "gives": "DIRE",
+         "note": "awful means dire, dreadful"
+        },
+        {
+         "words": "University",
+         "at": 0,
+         "gives": "U"
+        }
+       ]
+      },
+      {
+       "words": "jerk",
+       "at": 25,
+       "gives": "TIC",
+       "note": "a tic is a sudden involuntary twitch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A college serves its students dreadful spicy Caribbean food for their evening meal.",
+     "definitionFit": "Such a substance makes you urinate more, and the caffeine in a cuppa is a familiar example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "jerk"
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +778,41 @@
      }
     ]
    },
-   "solution": "GLUEON"
+   "solution": "GLUEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new appearance to",
+       "at": 7,
+       "note": "a new appearance means a changed look, so the letters are put in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lounge",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is redecorating the living room.",
+     "definitionFit": "It is to fix something in place with adhesive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lounge"
+    }
+   }
   },
   {
    "number": 14,
@@ -232,7 +826,29 @@
     "text": "One stealing food for the breakfast chef?",
     "enumeration": "7"
    },
-   "solution": "POACHER"
+   "solution": "POACHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One stealing food",
+      "at": 0,
+      "meaning": "a person who illegally takes game or fish from another's land"
+     },
+     {
+      "text": "the breakfast chef",
+      "at": 22,
+      "meaning": "a cook who simmers eggs out of their shells in water"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense takes game illegally from someone's land; the other cooks eggs gently in water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -245,6 +861,39 @@
    "clue": {
     "text": "Bring up in the protection of Mother Earth",
     "enumeration": "4"
+   },
+   "solution": "REAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in the protection of",
+       "at": 9,
+       "note": "something in the protection of others is sheltered within them, so look for a run of letters inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mother Earth",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child is to be raised in the care of nature.",
+     "definitionFit": "Parents do this to children and farmers to livestock: they raise them to maturity."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -259,7 +908,52 @@
     "text": "During movies, I annoy a man, facing backwards, the sauce!",
     "enumeration": "10"
    },
-   "solution": "MAYONNAISE"
+   "solution": "MAYONNAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the sauce",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "facing backwards",
+       "at": 30,
+       "note": "facing backwards means pointing the other way, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "During",
+         "at": 0,
+         "note": "during means in the course of, so a run of letters is found within the text"
+        }
+       ],
+       "parts": [
+        {
+         "words": "movies, I annoy a man",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cinema-goer turns round in their seat and irritates someone, which is sheer cheek.",
+     "definitionFit": "It is a creamy dressing made from egg yolks, oil and vinegar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sauce"
+    }
+   }
   },
   {
    "number": 17,
@@ -273,7 +967,61 @@
     "text": "Motivation in money I have, when short",
     "enumeration": "9"
    },
-   "solution": "INCENTIVE"
+   "solution": "INCENTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Motivation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 11,
+       "gives": "IN",
+       "note": "taken as written"
+      },
+      {
+       "words": "money",
+       "at": 14,
+       "gives": "CENT",
+       "note": "a cent is a small coin"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "when short",
+         "at": 28,
+         "note": "when short means in the contracted form, so some letters drop out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I have",
+         "at": 20,
+         "gives": "IHAVE",
+         "note": "taken as written before it is contracted"
+        },
+        {
+         "gives": "HA"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who is hard up finds that cash spurs them on.",
+     "definitionFit": "It is something, often a bonus, that encourages a person to act."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -287,7 +1035,28 @@
     "text": "Fish hit a bad patch",
     "enumeration": "8"
    },
-   "solution": "FLOUNDER"
+   "solution": "FLOUNDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a flat sea creature related to plaice"
+     },
+     {
+      "text": "hit a bad patch",
+      "at": 5,
+      "meaning": "to struggle or get into difficulties"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The noun is an edible flatfish, and the verb is to struggle helplessly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -301,7 +1070,47 @@
     "text": "Woman will put on hair, bringing trauma",
     "enumeration": "10"
    },
-   "solution": "SHELLSHOCK"
+   "solution": "SHELLSHOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trauma",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 11,
+       "note": "put on means attached to, so one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Woman will",
+       "at": 0,
+       "gives": "SHELL",
+       "note": "the woman is 'she', and 'will' shortens to 'll after it"
+      },
+      {
+       "words": "hair",
+       "at": 18,
+       "gives": "SHOCK",
+       "note": "a shock is a thick, untidy mass of hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is going to wear a wig, with upsetting results.",
+     "definitionFit": "It is the First World War name for the psychological damage soldiers suffered under bombardment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -325,7 +1134,48 @@
      }
     ]
    },
-   "solution": "SOANDSO"
+   "solution": "SOANDSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Git",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to open",
+       "at": 17,
+       "note": "to open something is to part it, so one piece goes into the gap made in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fair",
+       "at": 25,
+       "gives": "SOSO",
+       "note": "fair means so-so, middling"
+      },
+      {
+       "words": "'elp",
+       "at": 12,
+       "gives": "AND",
+       "note": "help is a hand, and the dropped H in the clue is dropped here too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An annoying person wants assistance in launching a fête.",
+     "definitionFit": "Each is a mild insult for an unpleasant person, the first being British slang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fair"
+    }
+   }
   },
   {
    "number": 20,
@@ -339,7 +1189,45 @@
     "text": "Swindle the rascal detailed?",
     "enumeration": "4"
    },
-   "solution": "SCAM"
+   "solution": "SCAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swindle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "detailed",
+       "at": 19,
+       "note": "read as de-tailed, it means having the tail removed, so a last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rascal",
+       "at": 12,
+       "gives": "SCAMP",
+       "note": "a scamp is a mischievous rascal"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders whether to cheat a rogue who has been fully described.",
+     "definitionFit": "Both are words for a fraud that tricks people out of money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "detailed"
+    }
+   }
   },
   {
    "number": 21,
@@ -359,7 +1247,48 @@
      }
     ]
    },
-   "solution": "MAEWEST"
+   "solution": "MAEWEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Life-saver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 28,
+       "note": "put in means placed inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "post",
+       "at": 39,
+       "gives": "MAST",
+       "note": "a mast is a tall upright post on a ship"
+      },
+      {
+       "words": "producer of milk",
+       "at": 11,
+       "gives": "EWE",
+       "note": "a ewe is a female sheep, which gives milk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dairy farmer who rescued somebody has been sent off by mail.",
+     "definitionFit": "It was the wartime airmen's name for an inflatable life jacket, after the buxom film star."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "post"
+    }
+   }
   },
   {
    "number": 22,
@@ -373,7 +1302,29 @@
     "text": "Tension in the air",
     "enumeration": "6"
    },
-   "solution": "STRAIN"
+   "solution": "STRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tension",
+      "at": 0,
+      "meaning": "the pull on a stretched rope, or mental pressure"
+     },
+     {
+      "text": "air",
+      "at": 15,
+      "meaning": "a tune or passage of music"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is both the stress on something stretched and a passage of music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 23,
@@ -387,7 +1338,47 @@
     "text": "Protector sees king in love",
     "enumeration": "6"
    },
-   "solution": "ARMOUR"
+   "solution": "ARMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protector",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "love",
+       "at": 23,
+       "gives": "AMOUR",
+       "note": "an amour is a love affair, from the French for love"
+      },
+      {
+       "words": "king",
+       "at": 15,
+       "gives": "R",
+       "note": "R is the abbreviation for Rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bodyguard notices that the monarch has fallen for someone.",
+     "definitionFit": "A knight's metal suit shields the body from weapons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -400,6 +1391,29 @@
    "clue": {
     "text": "Intends to find capital",
     "enumeration": "5"
+   },
+   "solution": "MEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intends",
+      "at": 0,
+      "meaning": "has as a purpose or plan"
+     },
+     {
+      "text": "capital",
+      "at": 16,
+      "meaning": "money or wealth, as in living beyond what you can afford"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The verb is to have in mind as a purpose, and the noun is a person's money or resources."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -414,7 +1428,29 @@
     "text": "Book unit for an amount of time",
     "enumeration": "8"
    },
-   "solution": "SENTENCE"
+   "solution": "SENTENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book unit",
+      "at": 0,
+      "meaning": "a set of words ending in a full stop, many of which make up a book"
+     },
+     {
+      "text": "an amount of time",
+      "at": 14,
+      "meaning": "the term a judge gives a criminal to serve, 'time' being slang for prison"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A book is built from these grammatical units, and a convict serves one as a set period in jail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 26,
@@ -428,7 +1464,47 @@
     "text": "Spots card North secreted",
     "enumeration": "4"
    },
-   "solution": "ACNE"
+   "solution": "ACNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "secreted",
+       "at": 17,
+       "note": "secreted means hidden away, so one piece is concealed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "card",
+       "at": 6,
+       "gives": "ACE",
+       "note": "an ace is a playing card"
+      },
+      {
+       "words": "North",
+       "at": 11,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notices the card that a bridge player has hidden.",
+     "definitionFit": "It is the skin condition that gives many teenagers pimples."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spots"
+    }
+   }
   },
   {
    "number": 27,
@@ -448,7 +1524,30 @@
      }
     ]
    },
-   "solution": "DEADDUCK"
+   "solution": "DEADDUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pond life that's croaked?",
+      "at": 0,
+      "meaning": "croaked is slang for died, so this is a pond bird that is no longer alive"
+     },
+     {
+      "text": "it's defunct",
+      "at": 26,
+      "meaning": "a plan or project that is finished and has no hope of success"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Taken literally it is a deceased pond bird; as an idiom it is a project with no future."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "croaked"
+    }
+   }
   },
   {
    "number": 28,
@@ -461,6 +1560,47 @@
    "clue": {
     "text": "Dog given stick to bury at home",
     "enumeration": "6"
+   },
+   "solution": "CANINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to bury",
+       "at": 16,
+       "note": "to bury something is to cover it all round, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stick",
+       "at": 10,
+       "gives": "CANE",
+       "note": "a cane is a walking stick"
+      },
+      {
+       "words": "at home",
+       "at": 24,
+       "gives": "IN",
+       "note": "someone at home is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet has been handed a piece of wood to hide in its own garden.",
+     "definitionFit": "As a noun, it is any member of the animal family that includes wolves and household pets."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -481,7 +1621,67 @@
      }
     ]
    },
-   "solution": "ONSCREEN"
+   "solution": "ONSCREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "blurred",
+         "at": 14,
+         "note": "blurred means made unclear or smudged, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "censor's",
+         "at": 5,
+         "gives": "CENSOR",
+         "note": "the 's is short for 'is' and adds no letter"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 30,
+         "note": "cut means trimmed short, so a final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "climax",
+         "at": 22,
+         "gives": "END",
+         "note": "the climax of a story is its end"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The authorities have obscured and then removed a movie's big finish.",
+     "definitionFit": "Used before a noun, both describe what happens in the movies, as in a film romance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -495,7 +1695,41 @@
     "text": "Fly, perhaps, among body of religious followers",
     "enumeration": "6"
    },
-   "solution": "INSECT"
+   "solution": "INSECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fly, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "among",
+       "at": 14,
+       "gives": "IN",
+       "note": "among means in, as in 'in the crowd'"
+      },
+      {
+       "words": "body of religious followers",
+       "at": 20,
+       "gives": "SECT",
+       "note": "a sect is a religious group, often a breakaway one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody may be travelling by air with a party of worshippers.",
+     "definitionFit": "The buzzing creature is one example of this six-legged class of animals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fly"
+    }
+   }
   }
  ]
 }
