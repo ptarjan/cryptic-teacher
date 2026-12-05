@@ -15,8 +15,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "GOON",
+   "1-down": "GREYHOUNDS",
+   "2-down": "ONAIR",
+   "3-across": "PARTICULAR",
+   "4-down": "ARTEMIS",
+   "5-down": "THEORBO",
+   "6-down": "CORGI",
+   "7-down": "LETHARGIC",
+   "8-down": "ROOK",
+   "9-down": "BLIZZARD",
+   "10-across": "EPAULETTE",
+   "11-across": "RATIO",
+   "12-across": "HERTZ",
+   "13-across": "MARGINAL",
+   "14-down": "UNDERLINES",
+   "15-across": "UNSEALS",
+   "16-down": "SUCCESSOR",
+   "17-across": "OCTAGON",
+   "18-down": "TENNYSON",
+   "19-across": "DECIDED",
+   "21-across": "MONOCLE",
+   "21-down": "MEDDLER",
+   "22-across": "BELLOWED",
+   "23-down": "LETUP",
+   "24-across": "YOKEL",
+   "25-down": "KITES",
+   "26-down": "IRIS",
+   "27-across": "RESIT",
+   "28-across": "ILLGOTTEN",
+   "29-across": "SHROPSHIRE",
+   "30-across": "ISIS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +69,30 @@
     "text": "He's stupid to continue the trip",
     "enumeration": "4"
    },
-   "solution": "GOON"
+   "solution": "GOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's stupid",
+      "at": 0,
+      "meaning": "a foolish person, a blockhead"
+     },
+     {
+      "text": "to continue the trip",
+      "at": 12,
+      "meaning": "to carry on travelling instead of stopping; here the letters are read as two words"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A blockhead is one sense; split in two, the same letters mean to keep travelling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trip"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +106,78 @@
     "text": "Reason for ambassador turning up inside holding yard dogs",
     "enumeration": "10"
    },
-   "solution": "GREYHOUNDS"
+   "solution": "GREYHOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dogs",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 33,
+       "note": "inside says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reason",
+       "at": 0,
+       "gives": "GROUNDS",
+       "note": "grounds are the reason for doing something, as in grounds for divorce"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 40,
+         "note": "holding something means having it in one's grip, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "turning up",
+           "at": 22,
+           "note": "in a down clue, turning up means the letters run from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "ambassador",
+           "at": 11,
+           "gives": "HE",
+           "note": "HE is His or Her Excellency, an ambassador's title"
+          }
+         ]
+        },
+        {
+         "words": "yard",
+         "at": 48,
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diplomat has arrived at a kennels, and somebody explains why.",
+     "walkthrough": "'turning up' makes EH, 'holding' wraps it round Y, and 'inside' puts EYH within GROUNDS. 'yard dogs' looks like one phrase but must be split.",
+     "definitionFit": "They are a lean, fast breed, raced round tracks after a mechanical hare."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "yard"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +197,28 @@
      }
     ]
    },
-   "solution": "ONAIR"
+   "solution": "ONAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buoyant",
+      "at": 0,
+      "meaning": "in high spirits, as someone delighted is said to be walking"
+     },
+     {
+      "text": "broadcaster",
+      "at": 8,
+      "meaning": "someone going out live on radio or television; the clue names the person, the answer the state they are in"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A very happy person walks this way, and a radio presenter is in this state while transmitting live."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +232,28 @@
     "text": "Fussy as to detail",
     "enumeration": "10"
    },
-   "solution": "PARTICULAR"
+   "solution": "PARTICULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fussy",
+      "at": 0,
+      "meaning": "hard to please, insisting on everything being just so"
+     },
+     {
+      "text": "detail",
+      "at": 12,
+      "meaning": "one item of information, as on a form asking for someone's details"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A choosy person is hard to please; as a noun, the word is a single item of information."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +267,69 @@
     "text": "Huntress with skill is ensnaring half of them",
     "enumeration": "7"
    },
-   "solution": "ARTEMIS"
+   "solution": "ARTEMIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Huntress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "ensnaring",
+       "at": 23,
+       "note": "ensnaring something means trapping it, so one piece closes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "skill",
+         "at": 14,
+         "gives": "ART",
+         "note": "an art is a skill, as in the art of conversation"
+        },
+        {
+         "words": "is",
+         "at": 20,
+         "gives": "IS",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "half of",
+         "at": 33,
+         "note": "half of a word is one of its two equal parts, here the later one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "them",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skilled woman hunter is catching every second animal in her traps.",
+     "walkthrough": "'half of' does not say which half, so the solver must try both before 'ensnaring' makes sense.",
+     "definitionFit": "She is the Greek goddess of the chase, shown with a bow and arrows."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +343,41 @@
     "text": "Instrument transported in her boot",
     "enumeration": "7"
    },
-   "solution": "THEORBO"
+   "solution": "THEORBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "transported",
+       "at": 11,
+       "note": "things transported are moved from place to place, so the letters change position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her boot",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician carries her instrument in the back of the car.",
+     "walkthrough": "'transported' signals the anagram. A boot is what Americans call the trunk of a car.",
+     "definitionFit": "It is a large lute with a long neck and extra bass strings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "boot"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +391,54 @@
     "text": "Fabulous bird flushed by gun-man with dog",
     "enumeration": "5"
    },
-   "solution": "CORGI"
+   "solution": "CORGI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dog",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "flushed",
+         "at": 14,
+         "note": "a flushed bird is driven up into the air, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fabulous bird",
+         "at": 0,
+         "gives": "ROC",
+         "note": "the roc is a giant bird of fable, met by Sinbad"
+        }
+       ]
+      },
+      {
+       "words": "gun-man",
+       "at": 25,
+       "gives": "GI",
+       "note": "a GI is an American soldier, a man with a gun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunter and their hound drive a splendid bird out of the undergrowth.",
+     "walkthrough": "'flushed' sends ROC upwards to make COR. 'Fabulous' means found in fables here, not wonderful.",
+     "definitionFit": "It is a short-legged Welsh breed, well known as Queen Elizabeth II's favourite."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Fabulous"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +452,39 @@
     "text": "Heavy? It could be the garlic",
     "enumeration": "9"
    },
-   "solution": "LETHARGIC"
+   "solution": "LETHARGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 10,
+       "note": "could be suggests the letters have the potential to become something else when reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the garlic",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feeling weighed down after a meal blames one of the ingredients.",
+     "definitionFit": "Someone sluggish and drowsy feels weighed down, with no energy to move."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +498,29 @@
     "text": "Bird in the castle",
     "enumeration": "4"
    },
-   "solution": "ROOK"
+   "solution": "ROOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0,
+      "meaning": "a black member of the crow family that nests in colonies"
+     },
+     {
+      "text": "the castle",
+      "at": 8,
+      "meaning": "the chess piece shaped like a tower, which starts in the corner"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is both a member of the crow family and the corner piece on a chessboard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "castle"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +534,60 @@
     "text": "Bachelor from Zambia put in to monitor storm",
     "enumeration": "8"
    },
-   "solution": "BLIZZARD"
+   "solution": "BLIZZARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "storm",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bachelor",
+       "at": 0,
+       "gives": "B",
+       "note": "B is the abbreviation for Bachelor in degrees such as BA"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "put in",
+         "at": 21,
+         "note": "put in says that one piece is inserted into another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "monitor",
+         "at": 31,
+         "gives": "LIZARD",
+         "note": "a monitor is a large tropical lizard"
+        },
+        {
+         "words": "Zambia",
+         "at": 14,
+         "gives": "Z",
+         "note": "Z is the international vehicle registration code for Zambia"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unmarried African man is given the job of tracking bad weather.",
+     "walkthrough": "'put in' drops Z into LIZARD. 'monitor' looks like a verb meaning watch, but it is a reptile.",
+     "definitionFit": "It is a severe kind of bad weather, with driving snow and high winds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "monitor"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +601,44 @@
     "text": "Key girl getting the pip perhaps",
     "enumeration": "9"
    },
-   "solution": "EPAULETTE"
+   "solution": "EPAULETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "getting the pip perhaps",
+      "at": 9,
+      "note": "describes a thing that may be given a pip, the star showing an officer's rank"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Key",
+       "at": 0,
+       "gives": "E",
+       "note": "E is one of the musical keys"
+      },
+      {
+       "words": "girl",
+       "at": 4,
+       "gives": "PAULETTE",
+       "note": "Paulette is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl who matters is perhaps becoming annoyed.",
+     "walkthrough": "To 'get the pip' is old British slang for being annoyed; here the pip is the star on an army officer's shoulder.",
+     "definitionFit": "This shoulder ornament on a uniform is where an army officer's star of rank is pinned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pip"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +652,60 @@
     "text": "Gunners turn it round to get correlation",
     "enumeration": "5"
    },
-   "solution": "RATIO"
+   "solution": "RATIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "correlation",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gunners",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is the Royal Artillery, the British Army's gunners"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 8,
+         "note": "to turn something is to make it face the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 13,
+         "gives": "IT",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "round",
+       "at": 16,
+       "gives": "O",
+       "note": "the letter O is round in shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Artillerymen swing a gun about to make their figures match.",
+     "walkthrough": "'turn' makes TI. 'turn it round' looks like one instruction, but 'round' supplies a letter of its own.",
+     "definitionFit": "Each is a relationship between two quantities, such as three to one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +719,42 @@
     "text": "Unit of frequency that's painful, we hear",
     "enumeration": "5"
    },
-   "solution": "HERTZ"
+   "solution": "HERTZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unit of frequency",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HERTZ",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 34,
+       "note": "what we hear is a matter of sound, so a word is taken by ear, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that's painful",
+       "at": 18,
+       "gives": "HURTS",
+       "note": "something that is painful hurts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People report that a certain measurement of sound waves is hard on the ears.",
+     "definitionFit": "Radio waves are measured in this, one cycle per second."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +768,41 @@
     "text": "Alarming, perhaps, to be a politician in this seat",
     "enumeration": "8"
    },
-   "solution": "MARGINAL"
+   "solution": "MARGINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be a politician in this seat",
+      "at": 19,
+      "note": "points to the kind of seat a politician may hold; the answer names that seat"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 10,
+       "note": "perhaps suggests another possibility, so the letters may be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alarming",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being an MP whose majority is tiny might be frightening.",
+     "walkthrough": "'perhaps' signals the anagram. A British MP's constituency is called a seat, and one won by few votes may easily be lost, so 'Alarming' suits the definition too.",
+     "definitionFit": "A constituency held by only a few votes is called this, an anxious place for its MP."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 14,
@@ -232,7 +816,35 @@
     "text": "Makes a ruling over words? No, just the reverse",
     "enumeration": "10"
    },
-   "solution": "UNDERLINES"
+   "solution": "UNDERLINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes a ruling over words? No, just the reverse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Makes a ruling over words? No, just the reverse",
+       "at": 0,
+       "note": "a ruling can be a stroke drawn with a ruler, and the reverse of over is beneath"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'ruling' suggests a judge's decision about language, but it is a stroke made with a ruler. 'the reverse' applies to 'over', giving its position on the page.",
+     "definitionFit": "Someone stressing a piece of text draws a stroke beneath it, not above."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ruling"
+    }
+   }
   },
   {
    "number": 15,
@@ -246,7 +858,40 @@
     "text": "Opens up in sensual fashion",
     "enumeration": "7"
    },
-   "solution": "UNSEALS"
+   "solution": "UNSEALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opens up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fashion",
+       "at": 20,
+       "note": "to fashion something is to shape or make it, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sensual",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reveals their feelings in a seductive way.",
+     "definitionFit": "Breaking the wax on a letter or the lid on a jar gives access to the contents."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
+   }
   },
   {
    "number": 16,
@@ -260,7 +905,45 @@
     "text": "One following winner's achievement gets nothing right",
     "enumeration": "9"
    },
-   "solution": "SUCCESSOR"
+   "solution": "SUCCESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One following",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "winner's achievement",
+       "at": 14,
+       "gives": "SUCCESS",
+       "note": "success is what a winner achieves"
+      },
+      {
+       "words": "nothing",
+       "at": 40,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      },
+      {
+       "words": "right",
+       "at": 48,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whoever comes after a champion makes a mess of everything.",
+     "definitionFit": "The next person to hold a post comes after the one who held it before."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -274,7 +957,42 @@
     "text": "Figure the commandant is to follow in the rear",
     "enumeration": "7"
    },
-   "solution": "OCTAGON"
+   "solution": "OCTAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the commandant",
+       "at": 7,
+       "gives": "OC",
+       "note": "OC is the military abbreviation for officer commanding"
+      },
+      {
+       "words": "to follow in the rear",
+       "at": 25,
+       "gives": "TAGON",
+       "note": "to tag on is to follow along at the back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reckons that the officer in charge will march behind the troops.",
+     "walkthrough": "'Figure' looks like a verb meaning reckon, but it is a noun from geometry.",
+     "definitionFit": "It is a flat geometrical shape with eight sides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Figure"
+    }
+   }
   },
   {
    "number": 18,
@@ -288,7 +1006,59 @@
     "text": "Poet's rewriting sonnet about the Big Apple",
     "enumeration": "8"
    },
-   "solution": "TENNYSON"
+   "solution": "TENNYSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean around, so one part goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rewriting",
+         "at": 7,
+         "note": "rewriting means setting something down differently, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sonnet",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "the Big Apple",
+       "at": 30,
+       "gives": "NY",
+       "note": "NY is New York, nicknamed the Big Apple"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer is revising some verse on the subject of New York.",
+     "walkthrough": "'rewriting' makes TENSON, and 'about' puts it around NY. The 's after 'Poet' is short for 'is' and adds no letters.",
+     "definitionFit": "He was a Victorian writer of verse, author of The Charge of the Light Brigade."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -302,7 +1072,48 @@
     "text": "Determined to get something done about the police",
     "enumeration": "7"
    },
-   "solution": "DECIDED"
+   "solution": "DECIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Determined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 33,
+       "note": "about can mean around, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "something done",
+       "at": 18,
+       "gives": "DEED",
+       "note": "a deed is an act, a thing someone has done"
+      },
+      {
+       "words": "the police",
+       "at": 39,
+       "gives": "CID",
+       "note": "CID is the Criminal Investigation Department, the British police's detectives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A campaigner is resolved to have the police force dealt with.",
+     "definitionFit": "Both can mean settled or resolved, as when a judge has ruled on an outcome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 20,
@@ -315,6 +1126,49 @@
    "clue": {
     "text": "Place tool aboard the vessel",
     "enumeration": "7"
+   },
+   "solution": "DAWLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "aboard",
+       "at": 11,
+       "note": "aboard means on or inside a ship, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the vessel",
+       "at": 18,
+       "gives": "DISH",
+       "note": "a dish is a vessel for holding food"
+      },
+      {
+       "words": "tool",
+       "at": 6,
+       "gives": "AWL",
+       "note": "an awl is a pointed tool for making holes in leather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor is told to put a piece of equipment on the ship.",
+     "walkthrough": "'Place' looks like an instruction to put something down, but it is a noun, and 'aboard' just means inside.",
+     "definitionFit": "It is a seaside town in Devon, in south-west England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Place"
+    }
    }
   },
   {
@@ -329,7 +1183,60 @@
     "text": "Single clue we hear you missed, even with its help",
     "enumeration": "7"
    },
-   "solution": "MONOCLE"
+   "solution": "MONOCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "even with its help",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Single",
+       "at": 0,
+       "gives": "MONO",
+       "note": "mono means single, as in a record with one sound channel"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missed",
+         "at": 24,
+         "note": "something missed is not there, so a letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clue",
+         "at": 7,
+         "gives": "CLUE",
+         "note": "taken as written"
+        },
+        {
+         "words": "you",
+         "at": 20,
+         "gives": "U",
+         "note": "the letter U sounds like 'you', which is what 'we hear' tells us"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solver overlooked one clue despite having an aid.",
+     "walkthrough": "'we hear' turns 'you' into U, and 'missed' drops it, leaving CLE. The definition only says that 'it' is a help: here, a help to the eyesight.",
+     "definitionFit": "The thing that helps is a lens for one eye, with which a reader should miss less."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "you"
+    }
+   }
   },
   {
    "number": 21,
@@ -343,7 +1250,45 @@
     "text": "He interfered officiously when doctor led me off",
     "enumeration": "7"
    },
-   "solution": "MEDDLER"
+   "solution": "MEDDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He interfered officiously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 45,
+       "note": "something off is not as it should be, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 31,
+       "gives": "DR"
+      },
+      {
+       "words": "led me",
+       "at": 38,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A busybody got in the way as a patient was being taken away by a medic.",
+     "definitionFit": "A busybody is someone who pokes their nose into other people's affairs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -357,7 +1302,39 @@
     "text": "Bawled loudly-led below for punishment",
     "enumeration": "8"
    },
-   "solution": "BELLOWED"
+   "solution": "BELLOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bawled loudly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for punishment",
+       "at": 24,
+       "note": "to punish something is to knock it about, so the letters are roughly handled and reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "led below",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor yelled while being taken below deck to be punished.",
+     "definitionFit": "Each means roared or shouted at the top of one's voice."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -377,7 +1354,48 @@
      }
     ]
    },
-   "solution": "LETUP"
+   "solution": "LETUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pound",
+       "at": 8,
+       "gives": "L",
+       "note": "L stands for a pound sterling, from the Latin libra"
+      },
+      {
+       "words": "point",
+       "at": 18,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      },
+      {
+       "words": "ram",
+       "at": 27,
+       "gives": "TUP",
+       "note": "a tup is a male sheep, chiefly in northern English and farming use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor is told to halt at the animal enclosure and indicate the male sheep.",
+     "walkthrough": "'pound' looks like an enclosure for stray animals, but it is the British currency.",
+     "definitionFit": "Both can mean a pause or an easing off, as when rain falls without one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
+   }
   },
   {
    "number": 24,
@@ -391,7 +1409,60 @@
     "text": "No point 'in low-key treatment for him",
     "enumeration": "5"
    },
-   "solution": "YOKEL"
+   "solution": "YOKEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "treatment",
+       "at": 21,
+       "note": "treatment changes a thing's condition, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "No",
+         "at": 0,
+         "note": "no says that something is absent, so a letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "low-key",
+         "at": 13,
+         "note": "taken as written"
+        },
+        {
+         "words": "point",
+         "at": 3,
+         "gives": "W",
+         "note": "W is west, a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gentle medical care would be useless for this patient.",
+     "walkthrough": "'No' removes W, leaving LOKEY for 'treatment' to rearrange. The definition is just 'him', so the solver learns only that the answer is a man.",
+     "definitionFit": "The word names a man, a country bumpkin, so he can be called by a masculine pronoun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 25,
@@ -405,7 +1476,30 @@
     "text": "Birds that get blown up",
     "enumeration": "5"
    },
-   "solution": "KITES"
+   "solution": "KITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0,
+      "meaning": "birds of prey with forked tails"
+     },
+     {
+      "text": "that get blown up",
+      "at": 6,
+      "meaning": "toys on strings that the wind lifts into the sky"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "They are fork-tailed birds of prey, and also toys flown on a string in the wind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blown"
+    }
+   }
   },
   {
    "number": 26,
@@ -419,7 +1513,30 @@
     "text": "Girl embracing a pupil",
     "enumeration": "4"
    },
-   "solution": "IRIS"
+   "solution": "IRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0,
+      "meaning": "a girl's name, shared with a Greek goddess of the rainbow"
+     },
+     {
+      "text": "embracing a pupil",
+      "at": 5,
+      "meaning": "describes the coloured ring of the eye, which surrounds the dark opening at its centre"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a female name, and also the coloured part of the eye around the dark centre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pupil"
+    }
+   }
   },
   {
    "number": 27,
@@ -433,7 +1550,46 @@
     "text": "The others and I go in to take the test again",
     "enumeration": "5"
    },
-   "solution": "RESIT"
+   "solution": "RESIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "take the test again",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "go in",
+       "at": 17,
+       "note": "to go in is to enter, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The others",
+       "at": 0,
+       "gives": "REST",
+       "note": "the rest are the others, those remaining"
+      },
+      {
+       "words": "I",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of failed candidates enter the hall for another try at an exam.",
+     "definitionFit": "A candidate who failed an exam does this for a second chance at passing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -447,7 +1603,36 @@
     "text": "Improperly acquired sickness benefit, for example?",
     "enumeration": "9"
    },
-   "solution": "ILLGOTTEN"
+   "solution": "ILLGOTTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improperly acquired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ILL GOTTEN",
+     "parts": [
+      {
+       "words": "sickness benefit, for example",
+       "at": 20,
+       "note": "sickness benefit was a British state payment, obtained by people while they were unwell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has perhaps been cheating the state by claiming to be unwell.",
+     "walkthrough": "Sickness benefit was a British payment to people too unwell to work, so it is money obtained when poorly.",
+     "definitionFit": "Both describe gains made by dishonest means, such as a thief's loot."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 29,
@@ -458,10 +1643,60 @@
    },
    "length": 10,
    "clue": {
-    "text": "Businesses to let right in the country",
+    "text": "Businesses to let right in the county",
     "enumeration": "10"
    },
-   "solution": "SHROPSHIRE"
+   "solution": "SHROPSHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the county",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 24,
+         "note": "in says that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Businesses",
+         "at": 0,
+         "gives": "SHOPS",
+         "note": "shops are retail businesses"
+        },
+        {
+         "words": "right",
+         "at": 18,
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "to let",
+       "at": 11,
+       "gives": "HIRE",
+       "note": "to hire out property is to let it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Commercial premises are available to rent in the heart of the shire.",
+     "definitionFit": "It is an English administrative area on the Welsh border, with Shrewsbury as its main town."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -475,7 +1710,44 @@
     "text": "Oxford runner has double life",
     "enumeration": "4"
    },
-   "solution": "ISIS"
+   "solution": "ISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oxford runner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "double",
+       "at": 18,
+       "note": "double means two times over, so the piece is used twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "life",
+       "at": 25,
+       "gives": "IS",
+       "note": "'is' can mean exists, and to exist is to have life"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete at the university is secretly living as two people.",
+     "walkthrough": "A 'runner' in crosswords is often a river, because it flows. This one is the Thames where it passes through Oxford.",
+     "definitionFit": "It is the local name for the River Thames as it flows through that university city."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "runner"
+    }
+   }
   }
  ]
 }
