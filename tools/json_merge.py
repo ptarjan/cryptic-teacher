@@ -205,7 +205,7 @@ def merge_puzzle(o, a, b, path=""):
     raise Conflict(path or "/")
 
 
-def reapply_puzzle(o, a, b, notes, path=""):
+def reapply_puzzle(o, a, b, notes, path="", wrote=None):
     """`b`'s change (from `o`) re-applied onto `a`, for a replay merge_puzzle
     refused: `a` (origin) wins every field both sides changed differently, so
     nothing origin holds is reverted; `b`'s annotations, `annotatedBy` and
@@ -218,6 +218,9 @@ def reapply_puzzle(o, a, b, notes, path=""):
         return b
     key = path.rsplit("/", 1)[-1]
     if not path:
+        # the lights as `b` wrote them: annotated_for_clue asks them for the
+        # answer each annotation was written for
+        wrote = {entry_key(e): e for e in b.get("entries") or []} if isinstance(b, dict) else {}
         b = _under_origin_solutions(o, a, b)
     if key == "solutions":
         # one record (origin, model, date, check go together): both sides
@@ -235,7 +238,7 @@ def reapply_puzzle(o, a, b, notes, path=""):
         out = {}
         for k in list(a) + [k for k in b if k not in a]:
             v = reapply_puzzle(base.get(k, MISSING), a.get(k, MISSING),
-                               b.get(k, MISSING), notes, f"{path}/{k}")
+                               b.get(k, MISSING), notes, f"{path}/{k}", wrote)
             if v is not MISSING:
                 out[k] = v
         return out
@@ -248,8 +251,8 @@ def reapply_puzzle(o, a, b, notes, path=""):
             return [annotated_for_clue(
                         reapply_puzzle(olds.get(entry_key(e), MISSING), e,
                                        news.get(entry_key(e), MISSING), notes,
-                                       f"{path}/{entry_key(e)}"), e,
-                        news.get(entry_key(e), MISSING))
+                                       f"{path}/{entry_key(e)}", wrote), e,
+                        (wrote or news).get(entry_key(e), MISSING))
                     for e in a]
     if a is not MISSING:
         notes.append(f"{path or '/'}: kept origin's value")
