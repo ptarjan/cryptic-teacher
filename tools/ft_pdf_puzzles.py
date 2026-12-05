@@ -49,6 +49,7 @@ import media_manifest
 import parse_timesforthetimes as tftt
 import puzzle_integrity
 import puzzle_paths
+import groups  # linked answers: join_shared
 import reconstruct_grid as rg
 import clue_text
 import downloads
@@ -1081,6 +1082,59 @@ def blog_posts():
 
 # ------------------------------------------------------------------ join
 
+def split_shared_leaders(pdf, answers):
+    """Take out of pdf["clues"] each clue starting on a light an earlier clue
+    starts on (No 209: "22,17,3" and "22,2,5" both start at 22 across), and
+    stand its other lights in as one-light clues, so build() files the
+    light's first answer as usual. Returns [(clue, its answer or None)] for
+    groups.join_shared. `answers` gains each stand-in light's letters."""
+    first, out, keep = set(), [], []
+    for c in pdf["clues"]:
+        if c["enumeration"] and c["lights"][0] in first:
+            out.append(c)
+        else:
+            keep.append(c)
+            if c["enumeration"]:
+                first.add(c["lights"][0])
+    if not out:
+        return []
+    lights = rg.light_cells(pdf["grid"])
+    taken, shared = {l for c in keep if c["enumeration"] for l in c["lights"]}, []
+    for c in out:
+        whole, at = (answers or {}).get(("shared", len(shared))), 0
+        for light in c["lights"]:
+            k = len(lights[light])
+            if light not in taken:
+                keep = [x for x in keep if x["lights"] != [light]]
+                keep.append({"lights": [light], "clue": "-", "enumeration": str(k)})
+                if whole and answers is not None:
+                    answers[light] = whole[at:at + k]
+            at += k
+        shared.append((c, whole))
+    pdf["clues"] = keep
+    return shared
+
+
+def shared_answers(rendered, clues, read=None):
+    """`read` (blog_answers by default), where two clues starting on one light would collide on
+    its key: each later one is read with the clues before it on that light
+    left out, and kept under ("shared", i) for split_shared_leaders."""
+    starts, later = [], []
+    for c in clues:
+        if c["enumeration"] and c["lights"][0] in starts:
+            later.append(c)
+        elif c["enumeration"]:
+            starts.append(c["lights"][0])
+    read = read or blog_answers
+    out = read(rendered, [c for c in clues if not any(c is x for x in later)])
+    for i, c in enumerate(later):
+        rest = [x for x in clues if x is c or not (x["enumeration"] and x["lights"][0] == c["lights"][0])]
+        got = read(rendered, rest).get(c["lights"][0])
+        if got:
+            out[("shared", i)] = got
+    return out
+
+
 def entries_of(pdf, answers, grid):
     """build()'s entries: one per light, a linked clue's answer shared out by
     the grid's light lengths. None when a light has no answer; answers=None
@@ -1147,7 +1201,7 @@ def assemble(number, pdf, post, date, pdf_url, how):
                             "neighbours, or in a fit")
     # Only the clues are mandatory: with no write-up, or one missing an
     # answer, the puzzle files unsolved and the nightly backfill solves it.
-    answers = blog_answers(post["content"]["rendered"], pdf["clues"]) if post else {}
+    answers = shared_answers(post["content"]["rendered"], pdf["clues"]) if post else {}
     grid, backsolved = pdf["grid"], None
     why = "PDF has no vector grid" if grid is None else grid_matches(grid, pdf["clues"])
     if why:
@@ -1161,6 +1215,8 @@ def assemble(number, pdf, post, date, pdf_url, how):
         why = grid_matches(grid, pdf["clues"])
         if why:
             return None, why
+    # A head that starts a light an earlier clue starts ("28 and 7", "28 and 11") is that light's alsoLeads.
+    shared = split_shared_leaders(pdf, answers)
     entries = entries_of(pdf, answers, grid) or entries_of(pdf, None, grid)
     unsolved = not entries[0].get("answer")
     rec = {"post_id": f"fifteensquared-{post['id']}" if post else None,
@@ -1172,6 +1228,7 @@ def assemble(number, pdf, post, date, pdf_url, how):
     puzzle, why = file_blog_puzzles.build(rec, row, SERIES, date, pdf["setter"])
     if why:
         return None, refuse(file_blog_puzzles.CAUSE_OF[why], why)
+    groups.join_shared(puzzle, shared)
     if pdf.get("preamble"):
         puzzle["preamble"] = pdf["preamble"]
     puzzle["source"] = {"url": pdf_url,

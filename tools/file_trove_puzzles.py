@@ -105,7 +105,7 @@ import trove_solution_ocr
 import vlm_reader as vlm
 from fetch_puzzle import puzzle_path, source_clue, write_puzzle_file
 from file_penguin_puzzle import separators
-from groups import entry_id
+from groups import entry_id, join_shared
 from clue_text import SEE_RE, see_number
 import puzzle_paths
 
@@ -760,6 +760,39 @@ def numbering(options, top):
     return out
 
 
+class Parsed(dict):
+    """A parsed clue list ({"across": [...], "down": [...]}) that also carries `shared`: the linked clues
+    split_shared took out, [(direction, clue)]. A dict, so every reader of the lists is unchanged; one that
+    rebuilds the lists drops `shared`, and those clues are then lost as they were before."""
+    shared = ()
+
+
+def split_shared(parsed):
+    """`parsed` with each linked clue whose head number a clue before it in the list already heads taken out,
+    kept in `.shared` (a Parsed). A shared head prints one number over several clues: the FT's "28 and 7",
+    "28 and 11" and "28, 29 and 23 across" are three clues under head 28. A list that repeats a number would
+    fail numbering() and match(); the extra clues are filed as the light's alsoLeads (groups.join_shared,
+    shared_clues). `parsed` itself when no clue repeats a head."""
+    out, shared = {}, []
+    for direction in ("across", "down"):
+        seen, keep = set(), []
+        for clue in parsed[direction]:
+            lead = clue["tokens"][0] if clue["tokens"] else None
+            head = next(iter(lead)) if lead and len(lead) == 1 and clue["see"] is None else None
+            if head is not None and len(clue["tokens"]) > 1 and head in seen:
+                shared.append((direction, clue))
+                continue
+            if head is not None:
+                seen.add(head)
+            keep.append(clue)
+        out[direction] = keep
+    if not shared:
+        return parsed
+    got = Parsed({**parsed, **out})
+    got.shared = [*getattr(parsed, "shared", ()), *shared]
+    return got
+
+
 def renumber(parsed):
     """`parsed` with its lists' clue numbers put in order (numbering()), and
     a list that runs on into the other's heading put back: the down list's
@@ -767,6 +800,8 @@ def renumber(parsed):
     too early, and an across list's "... 28, 1, 2" the down list's head. The
     split moves only when it stands at least HEADLESS_RUN more numbers."""
     parsed, _ = clue_repair.split_run_on(parsed)
+    parsed = split_shared(parsed)
+    shared = getattr(parsed, "shared", ())
     across, down = parsed["across"], parsed["down"]
     every = across + down
     top = max(TOP_NUMBER, len(every))
@@ -783,6 +818,9 @@ def renumber(parsed):
                                   ("down", every[split:], leads[split:])):
         out[direction] = [{**c, "tokens": [n] + c["tokens"][1:]}
                           for c, n in zip(part, numbering(opts, top))]
+    if shared:
+        out = Parsed(out)
+        out.shared = list(shared)
     return out, split != here
 
 
@@ -811,11 +849,56 @@ def digit_slips(enum):
             for k, ch in enumerate(enum) for to in slips.get(ch, "")}
 
 
+def linked_group(clue, lid, direction, length):
+    """([light ids of the clue's answer], None) for the clue headed at light `lid`, or (None, why): its head
+    light, then each further number's light (the head's own direction word, "24dn", names it, else the only
+    light a number has, else the list's direction). `length` is {light id: its cells}."""
+    group = [lid]
+    ways = clue.get("ways") or []
+    for ti, t in enumerate(clue["tokens"][1:], 1):
+        if len(t) != 1:
+            return None, f"{lid}: unreadable linked number"
+        m = next(iter(t))
+        other = [f"{m}-{d}" for d in ("across", "down") if f"{m}-{d}" in length]
+        if not other:
+            return None, f"{lid} links to {m}, which the grid does not number"
+        # LINKED_WAY: the head's own direction word for this number ("24dn", "20A") names its light.
+        way = ways[ti] if ti < len(ways) else None
+        group.append(f"{m}-{way}" if way and f"{m}-{way}" in other else other[0] if len(other) == 1 else
+                     (f"{m}-{direction}" if f"{m}-{direction}" in other else other[0]))
+    return group, None
+
+
+def shared_clues(parsed, grid):
+    """[(clue, None)] for groups.join_shared: each clue split_shared kept in `parsed.shared`, laid on `grid`
+    as a head of its own light, its group read as match reads it, its count the one reading that fills the
+    group's cells. A clue that fits no light or count is left out (it was refused with the whole list before)."""
+    import fetch_puzzle
+    length = {f"{n}-{d}": len(c) for (n, d), c in rg.light_cells(grid).items()}
+    out = []
+    for direction, clue in getattr(parsed, "shared", ()):
+        lead = clue["tokens"][0]
+        lid = f"{next(iter(lead))}-{direction}" if len(lead) == 1 else None
+        if lid not in length:
+            continue
+        group, why = linked_group(clue, lid, direction, length)
+        if why or not (clue["text"] or "").strip():
+            continue
+        fits = sorted({e for e in clue["enums"] if count(e) == sum(length[g] for g in group)})
+        if len(fits) != 1:
+            continue
+        seps = fetch_puzzle.separators(fits[0], [length[g] for g in group])[0]
+        out.append(({"lights": [(int(g.split("-")[0]), g.split("-")[1]) for g in group],
+                     "clue": f"{clue['text']} ({fits[0]})", "separators": seps or None}, None))
+    return out
+
+
 def match(parsed, grid):
     """Lay the parsed clues on the grid's lights. Returns ({light id:
     (clue text, enumeration or None, group or None)}, None) when every clue
     the OCR kept agrees with the grid, else (None, the first disagreement).
     A light the OCR lost is absent from the map."""
+    parsed = split_shared(parsed)
     lights = rg.light_cells(grid)
     length = {f"{n}-{d}": len(c) for (n, d), c in lights.items()}
     out, slipped = {}, []
@@ -857,19 +940,9 @@ def match(parsed, grid):
             n = expected[j]
             i = j + 1
             lid = f"{n}-{direction}"
-            group = [lid]
-            ways = clue.get("ways") or []
-            for ti, t in enumerate(clue["tokens"][1:], 1):
-                if len(t) != 1:
-                    return None, f"{lid}: unreadable linked number"
-                m = next(iter(t))
-                other = [f"{m}-{d}" for d in ("across", "down") if f"{m}-{d}" in length]
-                if not other:
-                    return None, f"{lid} links to {m}, which the grid does not number"
-                # LINKED_WAY: the head's own direction word for this number ("24dn", "20A") names its light.
-                way = ways[ti] if ti < len(ways) else None
-                group.append(f"{m}-{way}" if way and f"{m}-{way}" in other else other[0] if len(other) == 1 else
-                             (f"{m}-{direction}" if f"{m}-{direction}" in other else other[0]))
+            group, why = linked_group(clue, lid, direction, length)
+            if why:
+                return None, why
             if clue["see"] is not None:
                 if not any(f"{clue['see']}-{d}" in length for d in ("across", "down")):
                     return None, f"{lid} says see {clue['see']}, which the grid does not number"
@@ -1875,6 +1948,7 @@ def consider(d, taken):
             texts.update(vlm_reading(d))
         parsed, repairs = clue_repair.repaired(parsed, texts.values())
     parsed, moved = renumber(parsed)
+    numbered = parsed  # keeps the clues split_shared took out (shared_clues)
     verdict = {"clues": sum(len(v) for v in parsed.values())}
     if repairs:
         verdict["clueRepairs"] = repairs
@@ -1922,6 +1996,7 @@ def consider(d, taken):
         verdict["skip"] = f"already held as {held}"
         return verdict, None, None
     puzzle = build(meta["id"], meta, ocr, grid, how, laid, day)
+    join_shared(puzzle, shared_clues(numbered, grid))  # a shared head's further clues, as alsoLeads
     answers, info = trove_solution_ocr.answers_for(d, grid, day, d.parent)
     verdict["answersRead"] = trove_solution_ocr.fill(puzzle, answers)
     verdict["answersFrom"] = info.get("ocr")

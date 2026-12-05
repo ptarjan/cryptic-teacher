@@ -200,7 +200,7 @@ import trove_solution_ocr
 import ocr_retry
 import vlm_reader as vlm
 from file_penguin_puzzle import separators
-from groups import entry_id
+from groups import entry_id, join_shared
 import dir_cache
 import media_manifest
 import puzzle_paths
@@ -6995,6 +6995,7 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=Fa
     leave between them, one each in order: the lights outside `taken`, or
     failing that every light this reading left free, when there are as many
     lights as clues and each count fills its light."""
+    parsed = ftp.split_shared(parsed)  # a second head on one number is the light's alsoLeads (ftp.shared_clues)
     lights = rg.light_cells(grid)
     out, bad = {}, []
     for direction in ("across", "down"):
@@ -19017,6 +19018,13 @@ def settled_light(puzzle, lid):
     return False
 
 
+def mine_unheld(mine):
+    """The ids of the readers' own lights that are already unheld pointers (see_clue.unheld_pointers): the
+    merge neither made nor can mend those."""
+    import see_clue
+    return {f"{e['number']}-{e['direction']}" for e, _, how in see_clue.unheld_pointers(list(mine.values())) if how == "full"}
+
+
 def merged_read(verdict, puzzle, v, p, asked):
     """(verdict, puzzle): the readers' own `puzzle` with each light of `asked`, and each
     light it left blank, taken from the VLM pass's `p` when that pass filed a clue for it.
@@ -19039,10 +19047,24 @@ def merged_read(verdict, puzzle, v, p, asked):
     for k in list(want):
         for e in (mine.get(k), theirs.get(k)):
             want |= set((e or {}).get("group") or ())
-    took = {k for k in want if k in theirs and text(theirs[k])}
+    import groups as linked
+    import see_clue
+    # A light the readers laid as part of a linked answer (or that heads several clues) is no light for the
+    # VLM pass's bare "See N": cryptic-21222's 4-across took "See 19" from it, and 19-down's group was full.
+    held = set(linked.leader_of(list(mine.values()))) | {k for k, e in mine.items() if e.get("group")}
+    pinned = {k for k, e in mine.items() if e.get("alsoLeads")}
+    took = {k for k in want if k in theirs and text(theirs[k]) and k not in pinned
+            and not (k in held and linked.is_pointer(text(theirs[k]), counted=True))}
     for k in list(took):
-        took |= set(theirs[k].get("group") or ()) & set(theirs)
+        took |= (set(theirs[k].get("group") or ()) & set(theirs)) - pinned
     out = dict(puzzle)
+    out["entries"] = [theirs[lid(e)] if lid(e) in took else e for e in puzzle.get("entries") or ()]
+    # A pointer taken that no group lists, at a light whose own group is already full, is a lost second clue
+    # (see_clue.unheld_pointers): the readers' own light stands.
+    for ptr, _, how in see_clue.unheld_pointers(out["entries"]):
+        k = lid(ptr)
+        if how == "full" and k in took and k not in mine_unheld(mine):
+            took.discard(k)
     out["entries"] = [theirs[lid(e)] if lid(e) in took else e for e in puzzle.get("entries") or ()]
     got = dict(v)
     blank = {k: why for k, why in (verdict.get("blank") or {}).items() if k not in took}
@@ -23494,6 +23516,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         verdict["blank"] = blank
     puzzle = build(n, day, grid, how, laid, edition_of(d, found), leaf, series=filing_series(paper),
                    name=paper.name.format(n), url=page_url(d, found, leaf), printed=alike)
+    join_shared(puzzle, ftp.shared_clues(parsed, grid))  # a shared head's further clues, as alsoLeads
     if worded:
         restore_worded(puzzle, worded)
     setter = byline(img, hit, filing_series(paper), day)

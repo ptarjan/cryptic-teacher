@@ -136,7 +136,8 @@ def join_shared(puzzle, shared):
     direction), ...] in the order its head prints them, clue: its text,
     enumeration: its count}: a clue whose head starts on a light another
     clue's head starts on (Genius 209's "22,17,3" and "22,2,5", the FT's "28
-    and 7" and "28 and 11"). The item's group starts on that light. A light
+    and 7" and "28 and 11"), with the clue's `separators` over its first light
+    when it has them. The item's group starts on that light. A light
     that only that clue reaches was laid as "-" and now reads "See N", with
     the direction when it is not the head's. Any other
     tail (one the paper printed as "See N") is left as it is."""
@@ -145,7 +146,8 @@ def join_shared(puzzle, shared):
     for c, _ in shared:
         (n, way), ids = c["lights"][0], [f"{x}-{d}" for x, d in c["lights"]]
         lead = by_id[ids[0]]
-        lead.setdefault("alsoLeads", []).append({"clue": enumeration.clue(c["clue"]), "group": ids})
+        keys = {"separators": c["separators"]} if c.get("separators") else {}
+        lead.setdefault("alsoLeads", []).append({"clue": enumeration.clue(c["clue"], **keys), "group": ids})
         for x, d in c["lights"][1:]:
             e = by_id[f"{x}-{d}"]
             if e["clue"].get("text") == "-":

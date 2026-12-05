@@ -1305,58 +1305,6 @@ LOST = {6: "not-on-guardian", 20: "not-on-guardian", 33: "not-on-guardian",
                                          136, 137, 139)}}
 
 
-def split_shared_leaders(pdf, answers):
-    """Take out of pdf["clues"] each clue starting on a light an earlier clue
-    starts on (No 209: "22,17,3" and "22,2,5" both start at 22 across), and
-    stand its other lights in as one-light clues, so build() files the
-    light's first answer as usual. Returns [(clue, its answer or None)] for
-    groups.join_shared. `answers` gains each stand-in light's letters."""
-    first, out, keep = set(), [], []
-    for c in pdf["clues"]:
-        if c["enumeration"] and c["lights"][0] in first:
-            out.append(c)
-        else:
-            keep.append(c)
-            if c["enumeration"]:
-                first.add(c["lights"][0])
-    if not out:
-        return []
-    lights = rg.light_cells(pdf["grid"])
-    taken, shared = {l for c in keep if c["enumeration"] for l in c["lights"]}, []
-    for c in out:
-        whole, at = (answers or {}).get(("shared", len(shared))), 0
-        for light in c["lights"]:
-            k = len(lights[light])
-            if light not in taken:
-                keep = [x for x in keep if x["lights"] != [light]]
-                keep.append({"lights": [light], "clue": "-", "enumeration": str(k)})
-                if whole and answers is not None:
-                    answers[light] = whole[at:at + k]
-            at += k
-        shared.append((c, whole))
-    pdf["clues"] = keep
-    return shared
-
-
-def shared_answers(rendered, clues):
-    """blog_answers, where two clues starting on one light would collide on
-    its key: each later one is read with the clues before it on that light
-    left out, and kept under ("shared", i) for split_shared_leaders."""
-    starts, later = [], []
-    for c in clues:
-        if c["enumeration"] and c["lights"][0] in starts:
-            later.append(c)
-        elif c["enumeration"]:
-            starts.append(c["lights"][0])
-    out = blog_answers(rendered, [c for c in clues if not any(c is x for x in later)])
-    for i, c in enumerate(later):
-        rest = [x for x in clues if x is c or not (x["enumeration"] and x["lights"][0] == c["lights"][0])]
-        got = blog_answers(rendered, rest).get(c["lights"][0])
-        if got:
-            out[("shared", i)] = got
-    return out
-
-
 def printed_order(puzzle, clues):
     """Each linked clue's group in the order its heading prints its lights
     ("22,17,3": IVOR HUGH JEGO), its separators placed again over that order:
@@ -1601,8 +1549,8 @@ def assemble(number, pdf, post, date, url):
         return None, ("preamble alters entries (needs an alteration per answer)", "")
     if post is None:
         return None, ("no fifteensquared post", "")
-    answers = shared_answers(post["content"]["rendered"], pdf["clues"])
-    shared = split_shared_leaders(pdf, answers)
+    answers = fpp.shared_answers(post["content"]["rendered"], pdf["clues"], blog_answers)
+    shared = fpp.split_shared_leaders(pdf, answers)
     entries = fpp.entries_of(pdf, answers, pdf["grid"])
     if entries is None or not all(whole for _, whole in shared):
         missing = [c["lights"][0] for c in pdf["clues"]
@@ -1816,7 +1764,7 @@ def unsolved(number, pdf, date, url, withheld=(), unclued=(), loose=False):
         return None, (f"{len(counted)} clues print only a count", "unsolved")
     for c in counted:
         c["clue"] = f"Unclued ({c['enumeration']})"
-    shared = split_shared_leaders(pdf, None)
+    shared = fpp.split_shared_leaders(pdf, None)
     entries = fpp.entries_of(pdf, None, pdf["grid"])
     lights = rg.light_cells(pdf["grid"])
     # build() wants words and a count on every light; the blank goes in after.
