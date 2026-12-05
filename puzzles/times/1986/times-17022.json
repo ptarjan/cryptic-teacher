@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "JAFFA",
    "1-down": "JACKSTRAW",
@@ -49,6 +49,9 @@
    "27-across": "NADIR"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,29 @@
     "text": "Orange section of Tel Aviv",
     "enumeration": "5"
    },
-   "solution": "JAFFA"
+   "solution": "JAFFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orange",
+      "at": 0,
+      "meaning": "a large, thick-skinned variety of the fruit, grown in Israel"
+     },
+     {
+      "text": "section of Tel Aviv",
+      "at": 7,
+      "meaning": "the ancient port that is now a district of the Israeli city"
+     }
+    ],
+    "explanation": {
+     "surface": "A city district is marked in orange.",
+     "definitionFit": "The thick-skinned fruit is named after the old port, which was merged with its neighbour Tel Aviv in 1950."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -82,7 +107,54 @@
      }
     ]
    },
-   "solution": "JACKSTRAW"
+   "solution": "JACKSTRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sailor's",
+       "at": 12,
+       "gives": "JACKS",
+       "note": "a sailor is a jack, as in Jack Tar, and the possessive adds an S"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "come up",
+         "at": 34,
+         "note": "in a down entry, coming up means being read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "skin-blemish",
+         "at": 21,
+         "gives": "WART",
+         "note": "a wart is a small growth on the skin"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something splashed on a seaman brings him out in spots.",
+     "walkthrough": "'Spill' is short for spillikin. 'Come up' turns WART into TRAW.",
+     "definitionFit": "A spill, or spillikin, is one of the thin sticks picked from a heap in a game of skill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spill"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +168,31 @@
     "text": "Effect of Cumbrian's cataract?",
     "enumeration": "5"
    },
-   "solution": "FORCE"
+   "solution": "FORCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Effect",
+      "at": 0,
+      "meaning": "to bring something about by strength, or the strength with which something acts"
+     },
+     {
+      "text": "Cumbrian's cataract",
+      "at": 10,
+      "meaning": "a northern English dialect word for a waterfall; Cumbria is the county of the Lake District"
+     }
+    ],
+    "explanation": {
+     "surface": "How has an eye complaint affected someone from the Lake District?",
+     "walkthrough": "The cataract is a waterfall, not an eye disease; in Cumbria, in north-west England, waterfalls carry this name.",
+     "definitionFit": "Its power is the effect a thing has, and northern English waterfalls such as High and Aira carry this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cataract"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +206,50 @@
     "text": "In final examination, Beecher Stowe's girl gets gold first",
     "enumeration": "7"
    },
-   "solution": "AUTOPSY"
+   "solution": "AUTOPSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "final examination",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 53,
+       "note": "this says which piece comes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gold",
+       "at": 48,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold"
+      },
+      {
+       "words": "Beecher Stowe's girl",
+       "at": 22,
+       "gives": "TOPSY",
+       "note": "Topsy is the enslaved girl in Harriet Beecher Stowe's novel Uncle Tom's Cabin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist's daughter wins top prize in her finals.",
+     "walkthrough": "'First' puts the gold at the front.",
+     "definitionFit": "The last inspection a body can have is the one carried out after death."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "final"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +263,35 @@
     "text": "Put in hardly a dash, as one does with soda-water",
     "enumeration": "9"
    },
-   "solution": "HYPHENATE"
+   "solution": "HYPHENATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put in hardly a dash, as one does with soda-water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put in hardly a dash, as one does with soda-water",
+       "at": 0,
+       "note": "the dash is no splash of drink but a punctuation mark: look at what stands between 'soda' and 'water' in print"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone mixing a drink adds only the tiniest splash of soda.",
+     "definitionFit": "The short stroke joining the two halves of a compound is a mark smaller than a dash, and inserting it is this verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dash"
+    }
+   }
   },
   {
    "number": 4,
@@ -138,7 +305,58 @@
     "text": "One with family in Dad's Army, going on foot",
     "enumeration": "6"
    },
-   "solution": "HIKING"
+   "solution": "HIKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "going on foot",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dad's Army",
+       "at": 19,
+       "gives": "HG",
+       "note": "HG is the Home Guard, Britain's wartime volunteer defence force, nicknamed Dad's Army after a BBC sitcom"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "one is the Roman numeral I"
+        },
+        {
+         "words": "family",
+         "at": 9,
+         "gives": "KIN",
+         "note": "one's family is one's kin"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A married volunteer in the wartime Home Guard marches along.",
+     "definitionFit": "Taking a long walk, especially across country."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -152,7 +370,42 @@
     "text": "Person taking off from Port Said perhaps?",
     "enumeration": "8"
    },
-   "solution": "PARODIST"
+   "solution": "PARODIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person taking off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 33,
+       "note": "suggests another possibility, so the letters may be ordered differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Port Said",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An air passenger may be leaving Egypt.",
+     "definitionFit": "To take someone off is to mimic them for comic effect, which a writer of spoofs does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taking"
+    }
+   }
   },
   {
    "number": 6,
@@ -166,7 +419,58 @@
     "text": "Pick-me-up to strengthen grasp",
     "enumeration": "7"
    },
-   "solution": "EMBRACE"
+   "solution": "EMBRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grasp",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Pick",
+         "at": 0,
+         "note": "works together with the later word of 'pick up', telling you to lift something"
+        },
+        {
+         "text": "up",
+         "at": 8,
+         "note": "in a down entry, up means being read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "strengthen",
+       "at": 14,
+       "gives": "BRACE",
+       "note": "to brace something is to strengthen it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tonic is needed to improve someone's grip.",
+     "walkthrough": "The hyphenated 'Pick-me-up' is an instruction: 'Pick' and 'up' turn ME into EM.",
+     "definitionFit": "To clasp someone in one's arms, or to seize an idea eagerly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pick"
+    }
+   }
   },
   {
    "number": 7,
@@ -180,7 +484,41 @@
     "text": "Breaking a leg, Asian is feeling no pain",
     "enumeration": "9"
    },
-   "solution": "ANALGESIA"
+   "solution": "ANALGESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "feeling no pain",
+      "at": 25,
+      "note": "read as a noun phrase: the state of not feeling pain"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Breaking",
+       "at": 0,
+       "note": "smashing to pieces, so the letters come apart and are put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a leg, Asian",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from the East fractures a limb without being hurt.",
+     "definitionFit": "The medical term for insensibility to hurt, as produced by certain drugs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -194,7 +532,55 @@
     "text": "This affair shows first lady not without heart",
     "enumeration": "5"
    },
-   "solution": "EVENT"
+   "solution": "EVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This affair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "first lady",
+       "at": 18,
+       "gives": "EVE",
+       "note": "Eve was the first woman in the Bible"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without heart",
+         "at": 33,
+         "note": "lacking its centre, so the middle letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 29,
+         "note": "taken as written before it loses a letter"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A romance proves that the president's wife has feelings.",
+     "definitionFit": "An occasion or happening, as a grand affair is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "affair"
+    }
+   }
   },
   {
    "number": 9,
@@ -208,7 +594,62 @@
     "text": "Kind of government almost all take in course of life",
     "enumeration": "9"
    },
-   "solution": "CARETAKER"
+   "solution": "CARETAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of government",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "course of life",
+       "at": 38,
+       "gives": "CAREER",
+       "note": "a person's progress through working life is a career"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost all",
+         "at": 19,
+         "note": "nearly the whole of something, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "take",
+         "at": 30,
+         "note": "taken as written before it is shortened"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A form of government that nearly everyone accepts as they go through life.",
+     "definitionFit": "An administration holding office temporarily until a new one is elected is described by this word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 10,
@@ -221,6 +662,30 @@
    "clue": {
     "text": "Flare-path indicator",
     "enumeration": "5"
+   },
+   "solution": "BLAZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flare",
+      "at": 0,
+      "meaning": "to burn up brightly and suddenly, or a fire that does so"
+     },
+     {
+      "text": "path indicator",
+      "at": 6,
+      "meaning": "a white mark cut on a tree to show walkers the trail"
+     }
+    ],
+    "explanation": {
+     "surface": "Lights on an airfield runway guide a plane down.",
+     "definitionFit": "A sudden bright fire shares its name with the mark cut in tree bark to show a route."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "path"
+    }
    }
   },
   {
@@ -241,7 +706,41 @@
      }
     ]
    },
-   "solution": "SLEEPINGDRAUGHT"
+   "solution": "SLEEPINGDRAUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dispense night drug, please",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Dispense",
+       "at": 0,
+       "note": "to dispense is to make up and give out a mixture, so the letters are mixed afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "night drug, please",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A customer asks a pharmacist for something to take at bedtime.",
+     "definitionFit": "The whole request describes a drink of medicine taken at bedtime to bring on slumber."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 12,
@@ -261,7 +760,30 @@
      }
     ]
    },
-   "solution": "REDEYE"
+   "solution": "REDEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rudd",
+      "at": 0,
+      "meaning": "a freshwater fish of the carp family, known by another name for its colouring"
+     },
+     {
+      "text": "signs of weeping",
+      "at": 11,
+      "meaning": "a bloodshot look of the kind that crying leaves behind"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone called Rudd has plainly been crying.",
+     "definitionFit": "The rudd, a freshwater fish, has this alternative name, and tears leave someone bloodshot in just this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rudd"
+    }
+   }
   },
   {
    "number": 13,
@@ -275,7 +797,29 @@
     "text": "Management's oversight",
     "enumeration": "9"
    },
-   "solution": "DIRECTION"
+   "solution": "DIRECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Management",
+      "at": 0,
+      "meaning": "the running of an organisation or a film"
+     },
+     {
+      "text": "oversight",
+      "at": 13,
+      "meaning": "here it means supervision, not a mistake"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Being in charge of something, as a film's boss is, is both managing it and overseeing it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "oversight"
+    }
+   }
   },
   {
    "number": 14,
@@ -289,7 +833,40 @@
     "text": "Ross Sea's stormy — loss-adjuster needed here",
     "enumeration": "8"
    },
-   "solution": "ASSESSOR"
+   "solution": "ASSESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loss-adjuster needed here",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stormy",
+       "at": 11,
+       "note": "wild and turbulent, so the letters are tossed about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ross Sea's",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad weather in Antarctic waters calls for an insurance expert.",
+     "definitionFit": "An insurance official who works out the value of damage for a claim goes by either title."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -303,7 +880,32 @@
     "text": "British record-holder who could become a consultant",
     "enumeration": "9"
    },
-   "solution": "REGISTRAR"
+   "solution": "REGISTRAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "British record-holder",
+      "at": 0,
+      "meaning": "an official who keeps the records of births, marriages and deaths"
+     },
+     {
+      "text": "who could become a consultant",
+      "at": 22,
+      "meaning": "in a British hospital, a doctor one rank below consultant"
+     }
+    ],
+    "explanation": {
+     "surface": "A champion athlete from Britain might go on to be an adviser.",
+     "walkthrough": "The records are of births, marriages and deaths. In British hospitals a consultant is a senior specialist.",
+     "definitionFit": "The official keeping births and deaths on file shares a title with the hospital doctor training as a specialist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "record-holder"
+    }
+   }
   },
   {
    "number": 16,
@@ -317,7 +919,30 @@
     "text": "French overseas department's social gatherings",
     "enumeration": "8"
    },
-   "solution": "REUNIONS"
+   "solution": "REUNIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French overseas department's",
+      "at": 0,
+      "meaning": "an island in the Indian Ocean governed as part of France, with its possessive S"
+     },
+     {
+      "text": "social gatherings",
+      "at": 29,
+      "meaning": "get-togethers of old friends or family"
+     }
+    ],
+    "explanation": {
+     "surface": "Civil servants on a tropical French island meet for parties.",
+     "definitionFit": "The Indian Ocean island near Mauritius, in the possessive, matches the word for get-togethers of old friends."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "department's"
+    }
+   }
   },
   {
    "number": 17,
@@ -337,7 +962,41 @@
      }
     ]
    },
-   "solution": "WORKOVER"
+   "solution": "WORKOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thoroughly examine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "job",
+       "at": 19,
+       "gives": "WORK",
+       "note": "a job is work"
+      },
+      {
+       "words": "done",
+       "at": 23,
+       "gives": "OVER",
+       "note": "something done is finished, or over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careful inspection has been completed.",
+     "definitionFit": "To go through something in detail from end to end, checking every part."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "job"
+    }
+   }
   },
   {
    "number": 18,
@@ -351,7 +1010,58 @@
     "text": "Repulsive person holding degree in Science with English",
     "enumeration": "7"
    },
-   "solution": "OBSCENE"
+   "solution": "OBSCENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repulsive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 17,
+       "note": "keeping something within its grasp, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "person",
+       "at": 10,
+       "gives": "ONE",
+       "note": "a person is one, as in 'one does one's best'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "degree in Science",
+         "at": 25,
+         "gives": "BSC",
+         "note": "BSc is a Bachelor of Science degree"
+        },
+        {
+         "words": "English",
+         "at": 48,
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty graduate has studied both sciences and arts.",
+     "definitionFit": "Offensive or disgusting to the senses or to decency."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Repulsive"
+    }
+   }
   },
   {
    "number": 19,
@@ -364,6 +1074,42 @@
    "clue": {
     "text": "Quarter called Ceram",
     "enumeration": "6"
+   },
+   "solution": "SERANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ceram",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quarter",
+       "at": 0,
+       "gives": "SE",
+       "note": "a quarter is a compass direction, here south-east"
+      },
+      {
+       "words": "called",
+       "at": 8,
+       "gives": "RANG",
+       "note": "telephoned, or rang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A district goes by the name of Ceram.",
+     "walkthrough": "'Called' looks as if it is introducing a name; it means telephoned.",
+     "definitionFit": "The Indonesian island in the Moluccas is known by both names."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "called"
+    }
    }
   },
   {
@@ -378,7 +1124,40 @@
     "text": "Describe former wife? Unattractive!",
     "enumeration": "7"
    },
-   "solution": "EXPLAIN"
+   "solution": "EXPLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former wife",
+       "at": 9,
+       "gives": "EX",
+       "note": "a former wife is an ex"
+      },
+      {
+       "words": "Unattractive",
+       "at": 22,
+       "gives": "PLAIN",
+       "note": "someone unattractive is plain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked about his divorced spouse, a man is rude about her looks.",
+     "definitionFit": "To set out in detail what something is like or how it works."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1171,30 @@
     "text": "Provide space for books put aside",
     "enumeration": "6"
    },
-   "solution": "SHELVE"
+   "solution": "SHELVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provide space for books",
+      "at": 0,
+      "meaning": "to fit out a library or study with ledges"
+     },
+     {
+      "text": "put aside",
+      "at": 24,
+      "meaning": "to postpone or abandon a plan"
+     }
+    ],
+    "explanation": {
+     "surface": "Room must be made for some books that have been set apart.",
+     "definitionFit": "Fitting a library with ledges and postponing a plan are the same verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "aside"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,7 +1222,32 @@
      }
     ]
    },
-   "solution": "KICKSINTHEPANTS"
+   "solution": "KICKSINTHEPANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nether Wallop's",
+      "at": 0,
+      "meaning": "Nether Wallop is an English village, but read plainly the words suggest blows to the lower parts"
+     },
+     {
+      "text": "set-backs",
+      "at": 16,
+      "meaning": "discouraging reverses or rebuffs, in an informal phrase"
+     }
+    ],
+    "explanation": {
+     "surface": "A Hampshire village has had some misfortunes.",
+     "walkthrough": "Nether Wallop is a real village in Hampshire, England; here 'nether' means lower and a 'wallop' is a blow.",
+     "definitionFit": "A wallop to the nether regions is a boot to the behind, and the phrase also describes humiliating reverses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wallop's"
+    }
+   }
   },
   {
    "number": 22,
@@ -434,7 +1261,44 @@
     "text": "They say there's nothing to flog here",
     "enumeration": "5"
    },
-   "solution": "KNOUT"
+   "solution": "KNOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to flog",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNOUT",
+     "indicators": [
+      {
+       "text": "They say",
+       "at": 0,
+       "note": "speech is what counts, so a word is taken as it is pronounced and not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 17,
+       "gives": "NOWT",
+       "note": "nowt is northern English dialect for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that the stall has run out of things to sell.",
+     "walkthrough": "'Flog' looks like British slang for sell, but it means whip.",
+     "definitionFit": "To whip with the Russian scourge of that name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flog"
+    }
+   }
   },
   {
    "number": 23,
@@ -448,7 +1312,55 @@
     "text": "Defenceless, having initially narked a karate expert dreadfully",
     "enumeration": "5"
    },
-   "solution": "NAKED"
+   "solution": "NAKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defenceless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "initially",
+       "at": 20,
+       "note": "at the beginning, so only the opening letter of each word counts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "narked",
+       "at": 30
+      },
+      {
+       "words": "a",
+       "at": 37
+      },
+      {
+       "words": "karate",
+       "at": 39
+      },
+      {
+       "words": "expert",
+       "at": 46
+      },
+      {
+       "words": "dreadfully",
+       "at": 53
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone helpless has made the mistake of annoying a martial artist.",
+     "definitionFit": "Unprotected or exposed, as someone without clothes or armour is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -462,7 +1374,54 @@
     "text": "Lady-love with bad back",
     "enumeration": "5"
    },
-   "solution": "OLIVE"
+   "solution": "OLIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "love",
+       "at": 5,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as a zero, O"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 19,
+         "note": "going back, so what it points at is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bad",
+         "at": 15,
+         "gives": "EVIL",
+         "note": "wicked, or evil"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sweetheart is suffering from spinal trouble.",
+     "walkthrough": "'Lady-love' has to be split at the hyphen, and 'back' is no body part but the signal to turn a word round.",
+     "definitionFit": "A woman's first name, so an example of a lady."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 25,
@@ -482,7 +1441,35 @@
      }
     ]
    },
-   "solution": "OILTANKER"
+   "solution": "OILTANKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A slick producer when on the rocks?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A slick producer when on the rocks?",
+       "at": 0,
+       "note": "the slick is no adjective but a film on the sea, and the rocks are real ones that can hole a hull"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smooth impresario has fallen on hard times.",
+     "definitionFit": "A ship carrying crude that runs aground spills its cargo and leaves a slick on the water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "slick"
+    }
+   }
   },
   {
    "number": 26,
@@ -496,7 +1483,54 @@
     "text": "State trumpet call rejected by witness,",
     "enumeration": "9"
    },
-   "solution": "TENNESSEE"
+   "solution": "TENNESSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 19,
+         "note": "thrown back, so what it points at is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trumpet call",
+         "at": 6,
+         "gives": "SENNET",
+         "note": "a sennet is a trumpet call announcing a stage entrance in Elizabethan drama"
+        }
+       ]
+      },
+      {
+       "words": "witness",
+       "at": 31,
+       "gives": "SEE",
+       "note": "to witness something is to see it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An onlooker turns down the official fanfare.",
+     "walkthrough": "SENNET is an old stage direction for a fanfare; 'rejected' turns it into TENNES.",
+     "definitionFit": "One of the fifty US states, with Nashville as its capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 27,
@@ -510,7 +1544,53 @@
     "text": "Free article sent back? That's the bottom!",
     "enumeration": "5"
    },
-   "solution": "NADIR"
+   "solution": "NADIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bottom",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "sent back",
+       "at": 13,
+       "note": "returned the way it came, so everything is read from its end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Free",
+         "at": 0,
+         "gives": "RID",
+         "note": "to free someone of something is to rid them of it"
+        },
+        {
+         "words": "article",
+         "at": 5,
+         "gives": "AN",
+         "note": "an is an indefinite article in grammar"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper is outraged that a giveaway item has been returned.",
+     "definitionFit": "The lowest point of anything, the opposite of a zenith."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   }
  ]
 }
