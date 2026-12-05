@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 16-down",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "29 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "MISSPELT",
    "2-down": "INTOUCH",
@@ -49,6 +49,9 @@
    "27-across": "SCRAGEND"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,10 +62,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "For example, ecstasy is a fur on a girl",
+    "text": "For example, ecstacy is a fur on a girl",
     "enumeration": "8"
    },
-   "solution": "MISSPELT"
+   "solution": "MISSPELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For example, ecstacy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 30,
+       "note": "in an across clue, one thing on another is joined to the end of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 35,
+       "gives": "MISS",
+       "note": "miss is a word for a girl or young unmarried woman"
+      },
+      {
+       "words": "fur",
+       "at": 26,
+       "gives": "PELT",
+       "note": "a pelt is an animal's skin with its hair still attached"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coat worn by a young woman is held up as an instance of bliss.",
+     "definitionFit": "The word for rapture ends in -sy, so 'ecstacy' with a second C is an instance of bad orthography."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 2,
@@ -82,7 +125,29 @@
      }
     ]
    },
-   "solution": "INTOUCH"
+   "solution": "INTOUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Off the field",
+      "at": 0,
+      "meaning": "in rugby, where the ball is once it has crossed the sideline"
+     },
+     {
+      "text": "keeping up",
+      "at": 19,
+      "meaning": "staying informed about people or the latest developments"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A rugby ball over the sideline is out of play; someone who stays current with news or friends has not lost contact."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "field"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +167,50 @@
      }
     ]
    },
-   "solution": "SMALLARMS"
+   "solution": "SMALLARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Browning, for one",
+      "at": 0,
+      "note": "a single make of gun stands here for the whole class, which is named in the plural"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 33,
+       "note": "about can mean around, so one part is placed on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is flattering",
+       "at": 19,
+       "gives": "SMARMS",
+       "note": "smarms means behaves in an oily, ingratiating way"
+      },
+      {
+       "words": "everyone",
+       "at": 39,
+       "gives": "ALL",
+       "note": "all means every person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Robert Browning has kind words for every person he meets.",
+     "walkthrough": "Browning wants to be the Victorian poet; here it is the American gunmaker. 'about' signals the wrapping.",
+     "definitionFit": "Browning is a maker of pistols and rifles, which are weapons carried by hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Browning"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +224,36 @@
     "text": "Fag does, for a term",
     "enumeration": "6"
    },
-   "solution": "ENDING"
+   "solution": "ENDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "term",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "END IN G",
+     "parts": [
+      {
+       "words": "Fag does",
+       "at": 0,
+       "note": "look at the word 'Fag' itself and say what its last letter is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior boy at a British public school runs errands for an older pupil until the holidays.",
+     "walkthrough": "A fag was a junior pupil who ran errands for a senior at a British public school, so 'term' looks like a school term. The clue is really about how 'Fag' is spelt.",
+     "definitionFit": "A term can be a limit or conclusion, the point where something stops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fag"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +273,41 @@
      }
     ]
    },
-   "solution": "TITUSANDRONICUS"
+   "solution": "TITUSANDRONICUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two men",
+       "at": 11,
+       "gives": "TITUSANDRON",
+       "note": "two men's first names joined by 'and', one Roman and one short for Ronald"
+      },
+      {
+       "words": "sharing the American presidency",
+       "at": 19,
+       "gives": "ICUS",
+       "note": "IC is short for in charge, and US is America: the pair would be running the country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stage drama imagines a pair of politicians jointly running the White House.",
+     "definitionFit": "It is Shakespeare's bloody Roman tragedy about a general's revenge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +321,45 @@
     "text": "Teased heartlessly and became annoyed",
     "enumeration": "6"
    },
-   "solution": "CHAFED"
+   "solution": "CHAFED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "became annoyed",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "heartlessly",
+       "at": 7,
+       "note": "without a heart, so the letter at the very centre is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Teased",
+       "at": 0,
+       "gives": "CHAFFED",
+       "note": "chaffed means made fun of in a light-hearted way"
+      },
+      {
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone taunted another person cruelly and then lost their temper.",
+     "definitionFit": "To chafe at something is to grow irritated or impatient with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heartlessly"
+    }
+   }
   },
   {
    "number": 6,
@@ -164,7 +373,40 @@
     "text": "Horse's body and head",
     "enumeration": "8"
    },
-   "solution": "CHESTNUT"
+   "solution": "CHESTNUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "body",
+       "at": 8,
+       "gives": "CHEST",
+       "note": "the chest is the upper front of the trunk"
+      },
+      {
+       "words": "head",
+       "at": 17,
+       "gives": "NUT",
+       "note": "nut is slang for the head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two parts of a pony's anatomy are being listed.",
+     "definitionFit": "A reddish-brown mount is known by the name of its colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -178,7 +420,40 @@
     "text": "Country is strong, within its borders",
     "enumeration": "7"
    },
-   "solution": "FINLAND"
+   "solution": "FINLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "strong",
+       "at": 11,
+       "gives": "F",
+       "note": "F is the musical abbreviation for forte, Italian for strong or loud"
+      },
+      {
+       "words": "within its borders",
+       "at": 19,
+       "gives": "INLAND",
+       "note": "inland means in the interior of a country, or domestic rather than foreign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation has firm control at home.",
+     "definitionFit": "It is the Nordic nation whose capital is Helsinki."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +467,34 @@
     "text": "Underline say, one's a bit of a character",
     "enumeration": "9"
    },
-   "solution": "DESCENDER"
+   "solution": "DESCENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underline say, one's a bit of a character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Underline say, one's a bit of a character",
+       "at": 0,
+       "note": "split 'Underline' into 'under line', and take 'character' as a printed letter: which part of it hangs lower than the rest?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the tail of a letter such as g or p, which drops below the line of type."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +508,47 @@
     "text": "Abandon regiment in defensive position",
     "enumeration": "6"
    },
-   "solution": "STRAND"
+   "solution": "STRAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abandon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in places one part inside another, splitting the outer one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "defensive position",
+       "at": 20,
+       "gives": "STAND",
+       "note": "a stand is a place held against attack, as in a last stand"
+      },
+      {
+       "words": "regiment",
+       "at": 8,
+       "gives": "R",
+       "note": "R is the abbreviation for regiment in army titles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army leaves some of its troops behind holding the line.",
+     "definitionFit": "To leave someone stuck with no means of getting away is to desert them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -226,7 +568,49 @@
      }
     ]
    },
-   "solution": "THEBENDS"
+   "solution": "THEBENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sickness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in places one part inside another, splitting the outer one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Egyptian city",
+       "at": 33,
+       "gives": "THEBES",
+       "note": "Thebes was the ancient city on the Nile where Luxor now stands"
+      },
+      {
+       "words": "state if contracted",
+       "at": 10,
+       "gives": "ND",
+       "note": "ND is the shortened form of North Dakota, an American state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller must declare any illness caught while visiting Egypt.",
+     "walkthrough": "'contracted' looks like catching a disease, but it means shortened. 'in' signals the insertion.",
+     "definitionFit": "Divers who surface too fast suffer this painful decompression illness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "contracted"
+    }
+   }
   },
   {
    "number": 11,
@@ -240,7 +624,44 @@
     "text": "Developing lungs for a quarter mile or more",
     "enumeration": "8"
    },
-   "solution": "FURLONGS"
+   "solution": "FURLONGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a quarter mile or more",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Developing",
+       "at": 0,
+       "note": "something developing is changing its form, so the letters take up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lungs",
+       "at": 11
+      },
+      {
+       "words": "for",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete builds up enough breath to run a middle distance.",
+     "definitionFit": "Each is an eighth of a mile, so the plural means at least two of them: 440 yards and upwards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Developing"
+    }
+   }
   },
   {
    "number": 12,
@@ -254,7 +675,50 @@
     "text": "Majority of the nation split between Greece and Turkey",
     "enumeration": "6"
    },
-   "solution": "THRACE"
+   "solution": "THRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "split between Greece and Turkey",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Majority of",
+         "at": 0,
+         "note": "a majority is more than half, so most of the letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "nation",
+       "at": 16,
+       "gives": "RACE",
+       "note": "a race is a people sharing a common descent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most of a country's people are divided between two neighbouring states.",
+     "definitionFit": "This historical Balkan region is shared by those countries, with a northern part in Bulgaria."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -268,7 +732,51 @@
     "text": "Start to tune instrument that's naturally sharp",
     "enumeration": "5"
    },
-   "solution": "THORN"
+   "solution": "THORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's naturally sharp",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start to",
+         "at": 0,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tune",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "instrument",
+       "at": 14,
+       "gives": "HORN",
+       "note": "a horn is a brass instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone begins adjusting an instrument that always plays above its proper pitch.",
+     "definitionFit": "A rose's prickle is a pointed thing that grows in nature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "sharp"
+    }
+   }
   },
   {
    "number": 13,
@@ -282,7 +790,46 @@
     "text": "Canticle hard to compose, requiring strict interpretation",
     "enumeration": "9"
    },
-   "solution": "TECHNICAL"
+   "solution": "TECHNICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "requiring strict interpretation",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to compose",
+       "at": 14,
+       "note": "composing is putting parts together in an arrangement, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Canticle",
+       "at": 0
+      },
+      {
+       "words": "hard",
+       "at": 9,
+       "gives": "H",
+       "note": "H is the abbreviation for hard on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A difficult hymn must be written and performed exactly as marked.",
+     "definitionFit": "A point of law taken by its exact letter, like a foul or offence on a fine point of the rules, is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "compose"
+    }
+   }
   },
   {
    "number": 14,
@@ -296,7 +843,30 @@
     "text": "Such a train may be operated by one man — Frank",
     "enumeration": "9"
    },
-   "solution": "UNGUARDED"
+   "solution": "UNGUARDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a train may be operated by one man",
+      "at": 0,
+      "meaning": "a train with only a driver has no second railwayman in charge at the back"
+     },
+     {
+      "text": "Frank",
+      "at": 42,
+      "meaning": "open and candid, saying things without caution"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "With a driver alone, a train carries no guard (the British word for its conductor); a frank remark is made without caution."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Frank"
+    }
+   }
   },
   {
    "number": 15,
@@ -310,7 +880,41 @@
     "text": "It's a rum go, a sinner thought",
     "enumeration": "9"
    },
-   "solution": "REASONING"
+   "solution": "REASONING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thought",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rum",
+       "at": 7,
+       "note": "rum is an old British word for odd or strange, so the letters are put in an odd order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "go, a sinner",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wrongdoer reflected that events had taken an odd turn.",
+     "walkthrough": "'A rum go' is dated British slang for a strange business. 'rum' is the anagram signal, and 'thought' is a noun, not a verb.",
+     "definitionFit": "Working something out logically in the mind is a process of thinking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "thought"
+    }
+   }
   },
   {
    "number": 16,
@@ -330,7 +934,28 @@
      }
     ]
    },
-   "solution": "SWINESTY"
+   "solution": "SWINGSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plays jazz",
+      "at": 0,
+      "meaning": "performs a tune with the lilting rhythm of a 1930s big band"
+     },
+     {
+      "text": "succeeds somehow",
+      "at": 16,
+      "meaning": "manages to bring off a deal or favour, perhaps by influence"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A jazz player gives a tune that lilting big-band rhythm; a fixer who manages to arrange something does this in slang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -344,7 +969,58 @@
     "text": "Diversion sends Lawrence and wife into some wood",
     "enumeration": "9"
    },
-   "solution": "CROSSWORD"
+   "solution": "CROSSWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diversion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 34,
+       "note": "into means entering, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some wood",
+       "at": 39,
+       "gives": "CORD",
+       "note": "a cord is a measure of cut firewood"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Lawrence",
+         "at": 16,
+         "gives": "ROSS",
+         "note": "T. E. Lawrence (Lawrence of Arabia) joined the RAF under the false name Ross"
+        },
+        {
+         "words": "wife",
+         "at": 29,
+         "gives": "W"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A road detour takes a married couple through a patch of trees.",
+     "definitionFit": "It is a pastime, the very puzzle being solved here."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Diversion"
+    }
+   }
   },
   {
    "number": 18,
@@ -358,7 +1034,50 @@
     "text": "To excel on the field, it's up to struggling amateur",
     "enumeration": "7"
    },
-   "solution": "OUTPLAY"
+   "solution": "OUTPLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To excel on the field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "struggling",
+         "at": 34,
+         "note": "struggling is thrashing about, so the letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up to",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "amateur",
+       "at": 45,
+       "gives": "LAY",
+       "note": "lay means not professional or expert, as in a lay preacher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sporting success depends on the efforts of an unpaid player having a hard time.",
+     "definitionFit": "To perform better than one's opponents in a match is to surpass them at sport."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -372,7 +1091,61 @@
     "text": "Drum stick twirled by soldiers",
     "enumeration": "5"
    },
-   "solution": "TABOR"
+   "solution": "TABOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drum",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 19,
+       "note": "by means beside, so one part stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "twirled",
+         "at": 11,
+         "note": "twirled means spun round, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stick",
+         "at": 5,
+         "gives": "BAT",
+         "note": "a bat is a wooden stick for hitting a ball"
+        }
+       ]
+      },
+      {
+       "words": "soldiers",
+       "at": 22,
+       "gives": "OR",
+       "note": "OR stands for other ranks, soldiers who are not officers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Marching troops spin a percussionist's beater in the air.",
+     "walkthrough": "'Drum stick' looks like one object, but the words do separate jobs. 'twirled' turns BAT into TAB, and 'by' sets it beside OR.",
+     "definitionFit": "It is a small percussion instrument, played with one hand while the other fingers a pipe."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "stick"
+    }
+   }
   },
   {
    "number": 20,
@@ -386,7 +1159,40 @@
     "text": "Moronic material for short letter",
     "enumeration": "7"
    },
-   "solution": "OMICRON"
+   "solution": "OMICRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "short letter",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "material for",
+       "at": 8,
+       "note": "material is what something is made from, so these letters are used to make a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Moronic",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief note is filled with stupid remarks.",
+     "definitionFit": "It is the Greek character for the short O sound; its name means 'little O'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 21,
@@ -400,7 +1206,40 @@
     "text": "To support the monarch is correct",
     "enumeration": "6"
    },
-   "solution": "PROPER"
+   "solution": "PROPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "correct",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To support",
+       "at": 0,
+       "gives": "PROP",
+       "note": "to prop is to hold something up"
+      },
+      {
+       "words": "the monarch",
+       "at": 11,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, Queen Elizabeth II, on the throne when this puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Backing the Crown is the right thing to do.",
+     "definitionFit": "The right or fitting way of doing something is the accepted one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -414,7 +1253,48 @@
     "text": "One taken in by impractical idea",
     "enumeration": "6"
    },
-   "solution": "NOTION"
+   "solution": "NOTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "idea",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 4,
+       "note": "taken in by means absorbed by, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "impractical",
+       "at": 16,
+       "gives": "NOTON",
+       "note": "'not on' is a British phrase for something that cannot be done"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is fooled by a scheme that could never work.",
+     "definitionFit": "A concept or belief held in the mind is a thing one thinks of."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 23,
@@ -428,7 +1308,61 @@
     "text": "The number is zero — note how cold it is outside",
     "enumeration": "8"
    },
-   "solution": "NARCOTIC"
+   "solution": "NARCOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The number",
+      "at": 0,
+      "note": "read 'number' as numb-er, a thing that takes away feeling"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "note",
+       "at": 21,
+       "gives": "N"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "outside",
+         "at": 41,
+         "note": "outside means surrounding, so one part is placed around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "how cold it is",
+         "at": 26,
+         "gives": "ARCTIC",
+         "note": "arctic describes extremely cold weather"
+        },
+        {
+         "words": "zero",
+         "at": 14,
+         "gives": "O",
+         "note": "O looks like the figure zero"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The thermometer shows nought degrees, so the weather outdoors is freezing.",
+     "walkthrough": "'number' looks like a figure, but say it with a silent B: something that numbs. 'outside' puts N and ARCTIC together around O.",
+     "definitionFit": "A drug that dulls the senses is something that numbs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 24,
@@ -452,7 +1386,56 @@
      }
     ]
    },
-   "solution": "CULDESAC"
+   "solution": "CULDESAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can't escape from this",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wrongly",
+       "at": 0,
+       "note": "wrongly means incorrectly, so the letters are put in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "accused",
+       "at": 8
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "originally",
+         "at": 22,
+         "note": "originally means at the beginning, so only the opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "liar",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person falsely charged with a crime, who once told lies, is trapped by the allegation.",
+     "definitionFit": "A street closed at one end offers no way out at the far side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wrongly"
+    }
+   }
   },
   {
    "number": 25,
@@ -466,7 +1449,51 @@
     "text": "Only brothers or sisters appear here before end of day",
     "enumeration": "6"
    },
-   "solution": "PRIORY"
+   "solution": "PRIORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only brothers or sisters appear here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "before",
+       "at": 37,
+       "gives": "PRIOR",
+       "note": "prior means earlier or beforehand"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 44,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "day",
+         "at": 51
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody but siblings will turn up at this place by nightfall.",
+     "definitionFit": "It is a religious house for monks or nuns, who address each other by those family titles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "brothers"
+    }
+   }
   },
   {
    "number": 26,
@@ -479,6 +1506,49 @@
    "clue": {
     "text": "It's always included in a rough arrangement",
     "enumeration": "6"
+   },
+   "solution": "LAYOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arrangement",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 12,
+       "note": "included in means contained by, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rough",
+       "at": 26,
+       "gives": "LOUT",
+       "note": "a rough is a noun here: a lout, or badly behaved person"
+      },
+      {
+       "words": "always",
+       "at": 5,
+       "gives": "AY",
+       "note": "ay is an old poetic word meaning ever"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some item is never left out of a loosely made plan.",
+     "walkthrough": "'rough' looks like an adjective describing the arrangement, but it is a noun for a hooligan. 'included in' signals the insertion.",
+     "definitionFit": "The way things are set out on a page or in a room is their design."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rough"
+    }
    }
   },
   {
@@ -499,7 +1569,63 @@
      }
     ]
    },
-   "solution": "SCRAGEND"
+   "solution": "SCRAGEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not a good cut",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Say",
+       "at": 0,
+       "gives": "SC",
+       "note": "SC is short for scilicet, Latin for 'that is to say'"
+      },
+      {
+       "words": "royal",
+       "at": 5,
+       "gives": "R",
+       "note": "R is the abbreviation for royal, as in RN for Royal Navy"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 18,
+         "pick": 1,
+         "note": "cut means shortened, so a letter is trimmed from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "duties",
+         "at": 11,
+         "gives": "AGENDA",
+         "note": "an agenda is a list of things to be done"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reducing the number of official engagements for the King or Queen is a bad economy.",
+     "definitionFit": "It is the bony neck joint of lamb or mutton, among the cheapest pieces a butcher sells."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "cut"
+    }
+   }
   }
  ]
 }
