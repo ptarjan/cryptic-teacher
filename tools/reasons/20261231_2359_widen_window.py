@@ -16,7 +16,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale page whose clue window cut a clue column short at its right edge, read since in a window widened to the column"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-05T17:51:00+00:00"  # placeholder land_batch.sh stamps with the push time
 EDITIONS = Path(__file__).resolve().parent.parent / "data" / "widen_window_editions.json"
 
 

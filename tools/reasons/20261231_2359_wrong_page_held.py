@@ -7,7 +7,7 @@ Due: a row of EDITIONS read before REREAD."""
 from fix_reasons import Reason
 
 TEXT = "a Gale page whose puzzle file held another day's text, the file removed, read again on its own page"
-REREAD = "2026-12-05T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T17:51:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 EDITIONS = frozenset({"GaleIndependent2015UKEnglish/2015-05-15"})
 
 
