@@ -220,7 +220,10 @@ def reapply_puzzle(o, a, b, notes, path=""):
     if key == "annotationWithheld":
         return a
     if key == "annotation":
-        return b if b is not MISSING else a
+        # a != o here: origin annotated (or redid) this light since the base,
+        # so its annotation stands over the replayed one. A light origin left
+        # as the base had it takes the replayed side's (the a == o case above).
+        return a if a is not MISSING else b
     if isinstance(a, dict) and isinstance(b, dict):
         base = o if isinstance(o, dict) else {}
         out = {}
@@ -276,7 +279,16 @@ def reapply(o, a, b):
     withheld = new_withheld(o, b)
     if not wanted and not withheld:
         raise Conflict("the replayed side wrote no annotation")
-    got = {entry_key(e): e.get("annotation") for e in merged.get("entries") or []
+    # Lights origin annotated itself since the base: its annotation stands and
+    # the replayed one is already done there, which is no loss.
+    done = superseded(o, a, b)
+    wanted = {k: v for k, v in wanted.items() if k not in done}
+    withheld = {k: v for k, v in withheld.items() if k not in done}
+    notes += [f"{k[0]}-{k[1]}: origin already annotated it, its annotation stands"
+              for k in sorted(done)]
+    if not wanted and not withheld:
+        return puzzle_schema.order(a), notes
+    got ={entry_key(e): e.get("annotation") for e in merged.get("entries") or []
            if isinstance(e, dict)}
     held = {entry_key(e) for e in merged.get("entries") or []
             if isinstance(e, dict) and ("annotation" in e or "annotationWithheld" in e)}
@@ -285,10 +297,21 @@ def reapply(o, a, b):
     # reason or annotation stands over it (one value per clue)
     lost_withheld = [k for k in withheld if k not in held]
     if len(lost) + len(lost_withheld) == len(wanted) + len(withheld):
+        if done:
+            return puzzle_schema.order(a), notes
         raise Conflict("every annotation the replayed side wrote")
     lost += lost_withheld
     notes += [f"{k}: annotation dropped, origin's clue words differ" for k in lost]
     return merged, notes
+
+
+def superseded(o, a, b):
+    """The lights `b` annotated or withheld that origin `a` annotated itself
+    since the base `o`: a concurrent run did the same clue, and a replay must
+    never leave the puzzle with fewer annotated lights than origin has."""
+    mine = new_annotations(o, a)
+    return {k for k in list(new_annotations(o, b)) + list(new_withheld(o, b))
+            if k in mine}
 
 
 def clue_text(e):

@@ -183,6 +183,8 @@ python3() {
         *) [ "$2" = --unsolved ] && [ "$3" = "$UNSOLVED_ID" ] ;;
       esac ;;
     tools/failed_inputs.py) : ;;
+    # `running daily annotate:<id>`: the nightly's unit for DAILY_HELD holds its lock
+    tools/unit_queue.py) [ "$2 $3 $4" = "running daily annotate:${DAILY_HELD:-none}" ] ;;
     tools/apply_solution.py) echo "applied $2 $*" >>"$EVENTS" ;;
     tools/provenance.py) echo "Trailer: x" ;;
     tools/solve_misses.py) [ "$2" = keep-log ] ;;
@@ -209,6 +211,15 @@ out=$(run_pool "Annotate" "Annotate @ in @PATH@" 0 2>&1)
 rc=$?
 [ "$rc" = 0 ] || { echo "--- run_pool output, last lines"; tail -n 15 <<<"$out"; }
 check "run_pool returns 0 with nothing stopping it" 0 $rc
+
+# A puzzle the nightly has running (its unit's lock is held) is not bought a
+# second time by the burn: no run, nothing in flight, and the line says why.
+DAILY_HELD="pooltest-$$-held"
+held_out=$(pool_launch "$DAILY_HELD" 2>&1); held_rc=$?
+check "pool_launch skips a puzzle the nightly is annotating" 1 $held_rc
+check "that skip starts no run" 0 ${#POOL_RUNS[@]}
+case "$held_out" in *"the nightly is annotating it now"*) check "the skip says why" 1 1 ;; *) check "the skip says why" 1 0 ;; esac
+unset DAILY_HELD
 
 # One verdict per property, computed from the event log in time order.
 verdicts=$(awk -v gap="$POOL_LAUNCH_GAP" -v n="${#ids[@]}" '

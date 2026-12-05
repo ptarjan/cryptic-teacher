@@ -163,8 +163,23 @@ out=$(q tick slots)
 grep -q "start u1" <<<"$out" && grep -q "start u2" <<<"$out" || fail "two slots did not start two units: $out"
 grep -q "start u3" <<<"$out" && fail "a third unit started with both trees taken: $out"
 log="$tmp/repo/slots.log"
+# `running` is what the burn asks before buying a puzzle the nightly has in flight.
+q running slots u1 || fail "running: a unit holding its lock was said not to run"
+q running slots u3 && fail "running: a unit that never started was said to run"
 for _ in $(seq 600); do [ "$(grep -c 'end: rc=0' "$log" 2>/dev/null)" = 2 ] && break; sleep 0.2; done
 [ "$(grep -c 'end: rc=0' "$log")" = 2 ] || { cat "$log"; fail "the slot units did not both end well"; }
+q running slots u1 && fail "running: a unit that ended was said to run"
+# The nightly leaves a new arrival to the burn that already has a run on it
+# (tools/daily_update.sh, burn_has_in_flight): its log with no .rc yet.
+eval "$(sed -n '/^burn_has_in_flight() {/,/^}/p' tools/daily_update.sh)"
+declare -F burn_has_in_flight >/dev/null || fail "tools/daily_update.sh no longer defines burn_has_in_flight()"
+bid="uqtest-$$"
+trap 'rm -f /tmp/ct-prereset-$bid.*; pkill -KILL -f "$tmp/" 2>/dev/null || true; rm -rf "$tmp"' EXIT
+burn_has_in_flight "$bid" && fail "burn_has_in_flight: a puzzle the burn never ran was said to be in flight"
+: >"/tmp/ct-prereset-$bid.txt"
+burn_has_in_flight "$bid" || fail "burn_has_in_flight: a run with a log and no status was said not to be in flight"
+echo 0 >"/tmp/ct-prereset-$bid.rc"
+burn_has_in_flight "$bid" && fail "burn_has_in_flight: a finished run was said to be in flight"
 trees=$(grep -o "in slot-[12] main repo job unset" "$log" | sort -u | wc -l || true)
 [ "$trees" = 2 ] || { cat "$log"; fail "the two units did not run in trees slot-1 and slot-2, each with the main checkout's state and CT_JOB kept from their children"; }
 out=$(q tick slots)

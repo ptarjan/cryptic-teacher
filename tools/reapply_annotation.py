@@ -14,6 +14,12 @@ base: origin wins every field both sides changed, and the commit's
 annotations, annotatedBy and every field only it changed are written onto it
 (json_merge.reapply). What origin kept is noted on stderr.
 
+A light origin annotated itself since the commit's base keeps origin's
+annotation (a concurrent run did the same clue: 12-05 timesjumbo-445, annotated
+by the daily run and the burn at once). When that covers everything the commit
+annotated, the replay is dropped as already done, with no alert; the shared data
+rows of those lights (tools/data/*.json "<id>/<light>" keys) stay origin's too.
+
 TREE is merge-tree's conflicted result; PATH... its conflicted paths. Prints
 the settled tree, or exits 1 with nothing on stdout when a path is not a
 puzzle file both sides hold or no annotation the commit wrote survives (the
@@ -42,6 +48,40 @@ def blob(rev, path):
         return None
 
 
+def origin_rows(parent, base, commit, tree, pid, done):
+    """{path: text} for the shared data tables the commit changed, with the rows
+    of the lights in `done` ("<pid>/<number>-<direction>" keys, as
+    tools/data/source_clue_wrong/*.json holds them) put back as origin `base`
+    has them: those lights keep origin's annotation, so the rows that go with
+    its clue words stay origin's too (the table merge takes the replayed side's
+    row where both sides wrote one)."""
+    keys = {f"{pid}/{n}-{d}" for n, d in done}
+    out = {}
+    changed = git("diff-tree", "-r", "--name-only", "--no-commit-id", parent, commit,
+                  "--", "tools/data/").split()
+    for path in changed:
+        if not path.endswith(".json"):
+            continue
+        try:
+            ours = json.loads(git("cat-file", "-p", f"{tree}:{path}"))
+        except (subprocess.CalledProcessError, ValueError):
+            continue
+        theirs = blob(base, path) or {}
+        if not isinstance(ours, dict) or not isinstance(theirs, dict):
+            continue
+        fixed = dict(ours)
+        for k in keys & (set(ours) | set(theirs)):
+            if k in theirs:
+                fixed[k] = theirs[k]
+            else:
+                fixed.pop(k, None)
+        if fixed != ours:
+            out[path] = json_merge.dump_lines(fixed)
+            print(f"reapply_annotation: {path}: kept origin's rows for "
+                  f"{', '.join(sorted(keys & (set(ours) | set(theirs))))}", file=sys.stderr)
+    return out
+
+
 def main(argv):
     if len(argv) < 5:
         print(__doc__, file=sys.stderr)
@@ -61,9 +101,19 @@ def main(argv):
             return 1
         for note in notes:
             print(f"reapply_annotation: {path}: {note}", file=sys.stderr)
-        print(f"reapply_annotation: {path}: annotation re-applied onto origin's file",
-              file=sys.stderr)
-        rewrites[path] = json.dumps(merged, indent=1, ensure_ascii=False) + "\n"
+        if merged == a:
+            # origin already holds all of it: its file, byte for byte
+            print(f"reapply_annotation: {path}: origin already annotated it; "
+                  "the replay is dropped as done", file=sys.stderr)
+            rewrites[path] = git("cat-file", "-p", f"{base}:{path}")
+        else:
+            print(f"reapply_annotation: {path}: annotation re-applied onto origin's file",
+                  file=sys.stderr)
+            rewrites[path] = json.dumps(merged, indent=1, ensure_ascii=False) + "\n"
+        done = json_merge.superseded(o or {}, a, b)
+        if done:
+            rewrites.update(origin_rows(parent, base, commit, tree,
+                                        os.path.basename(path)[:-5], done))
     with tempfile.TemporaryDirectory() as tmp:
         env = {**os.environ, "GIT_INDEX_FILE": os.path.join(tmp, "index")}
         git("read-tree", tree, env=env)

@@ -299,5 +299,58 @@ git cat-file -p origin/master:puzzles/mm/mm-4.json | grep Fish4 >/dev/null ||
 git cat-file -e origin/master:puzzles/mm/mm-5.json 2>/dev/null &&
   { echo "FAIL: the deleted mm-5 was resurrected"; rc=1; }
 
+# The same puzzle annotated twice at once (12-05 timesjumbo-445: the daily run
+# and the burn). Origin's copy is whole, the replayed one differs on every light
+# and in the shared source_clue_wrong row for one of them. The replay is dropped
+# as already done: no CONFLICT, origin's puzzle and rows stand byte for byte.
+mkdir -p puzzles/cc tools/data/source_clue_wrong
+g config merge.json-keys.driver "python3 $here/json_merge.py %O %A %B"
+printf 'tools/data/source_clue_wrong/*.json merge=json-keys\n' >.gitattributes
+g -C "$tmp/other" config merge.json-keys.driver "python3 $here/json_merge.py %O %A %B"
+cc_puzzle() {  # $1 file, $2 annotation tag or "", $3 clue text of 2-down
+  python3 - "$@" <<'EOF'
+import json, sys
+f, tag, clue2 = sys.argv[1:4]
+es = [{"number": 1, "direction": "across", "clue": {"text": "Fish tale"}, "solution": "COD"},
+      {"number": 2, "direction": "down", "clue": {"text": clue2}, "solution": "BUSH"}]
+if tag:
+    for e in es:
+        e["annotation"] = {"definition": f"{tag}{e['number']}"}
+open(f, "w").write(json.dumps({"id": "cc-1", "date": "2011-07-01", "entries": es,
+                               **({"annotatedBy": ["model"]} if tag else {})}, indent=1) + "\n")
+EOF
+}
+cc_rows() {  # $1 file, $2 text of the 2-down row
+  python3 - "$@" "$here" <<'EOF'
+import json, sys
+sys.path.insert(0, sys.argv[3])
+from json_merge import dump_lines
+open(sys.argv[1], "w").write(dump_lines({"cc-1/9-down": ["a", "b", "c"], "cc-1/2-down": ["Odd shrub", "Odd shrub", sys.argv[2]]}))
+EOF
+}
+cc_puzzle puzzles/cc/cc-1.json "" "Odd shrub"
+cc_rows tools/data/source_clue_wrong/cc-00.json base
+g add -A puzzles/cc tools/data .gitattributes && g commit -qm "File cc-1" -- puzzles/cc tools/data .gitattributes && "$push" 2>/dev/null
+g -C "$tmp/other" pull -q --rebase origin master 2>/dev/null
+mkdir -p "$tmp/other/tools/data/source_clue_wrong"
+cc_puzzle "$tmp/other/puzzles/cc/cc-1.json" Origin "Odd shrub!"
+cc_rows "$tmp/other/tools/data/source_clue_wrong/cc-00.json" origin-row
+g -C "$tmp/other" commit -qam "Annotate cc-1 (the nightly)" && g -C "$tmp/other" push -q origin HEAD:master
+cc_puzzle puzzles/cc/cc-1.json Burn "Odd shrub"
+cc_rows tools/data/source_clue_wrong/cc-00.json burn-row
+g commit -qm "Annotate cc-1" -- puzzles/cc/cc-1.json tools/data/source_clue_wrong/cc-00.json
+git fetch -q origin master
+before=$(git rev-parse origin/master)
+"$push" 2>"$tmp/twice.err" || { echo "FAIL: a puzzle origin already annotated was refused or alerted (rc $?):"; cat "$tmp/twice.err"; rc=1; }
+git fetch -q origin master
+[ "$(git rev-parse origin/master)" = "$before" ] ||
+  { echo "FAIL: replaying a copy origin already has changed origin"; cat "$tmp/twice.err"; rc=1; }
+git show origin/master:puzzles/cc/cc-1.json | grep -q Origin2 || { echo "FAIL: origin's annotation of 2-down was lost"; rc=1; }
+git show origin/master:puzzles/cc/cc-1.json | grep -q Burn && { echo "FAIL: the replayed annotation replaced origin's"; rc=1; }
+git show origin/master:tools/data/source_clue_wrong/cc-00.json | grep -q origin-row ||
+  { echo "FAIL: the replay overwrote origin's source_clue_wrong row"; rc=1; }
+git show origin/master:tools/data/source_clue_wrong/cc-00.json | grep -q burn-row &&
+  { echo "FAIL: the replayed source_clue_wrong row reached origin"; rc=1; }
+
 [ "$rc" = 0 ] && echo "PASS"
 exit "$rc"

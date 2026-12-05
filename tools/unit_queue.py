@@ -4,6 +4,7 @@
     python3 tools/unit_queue.py tick <queue> [--dry-run]   # start every due unit, detached; returns at once
     python3 tools/unit_queue.py plan <queue>               # what is due and why; starts nothing
     python3 tools/unit_queue.py status <queue>             # each unit's last outcome, and what runs now
+    python3 tools/unit_queue.py running <queue> <key>      # exit 0 when that unit runs now (its lock is held)
     python3 tools/unit_queue.py run --timeout S [--cls C] <queue> <key> -- <argv...>   # one unit (what tick starts)
 
 The queues are the nightly's (tools/daily_units.py, run by
@@ -611,6 +612,9 @@ def main(argv=None):
         p.add_argument("queue")
     sub.choices["tick"].add_argument("--dry-run", action="store_true")
     sub.add_parser("idle").add_argument("queue")
+    w = sub.add_parser("running")  # exit 0 when the unit's lock is held now
+    w.add_argument("queue")
+    w.add_argument("key")
     r = sub.add_parser("run")
     r.add_argument("queue")
     r.add_argument("key")
@@ -623,6 +627,8 @@ def main(argv=None):
         return tick(args.queue, args.dry_run)
     if args.cmd == "idle":
         return idle(args.queue)
+    if args.cmd == "running":
+        return 0 if Ledger(args.queue).running(args.key) else 1
     if args.cmd == "plan":
         mod = queue_module(args.queue)
         for unit, why in due_units(mod, Ledger(args.queue)):

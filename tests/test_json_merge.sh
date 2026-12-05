@@ -352,4 +352,46 @@ changed reason over annotated origin: ['annotation']
 reapply withheld over annotated origin: ['annotation']
 reapply annotation over withheld origin: ['annotation']"
 
+# A replay never leaves a puzzle with fewer annotated lights than origin has
+# (12-05 timesjumbo-445: the daily run and the burn annotated it at once, and the
+# replay of the burn's copy dropped 35-down, whose clue words origin had fixed).
+# A light origin annotated since the base keeps origin's annotation; a light
+# only the replay annotated, or a redo of one origin left alone, lands.
+rcheck() { python3 -c '
+import sys
+sys.path.insert(0, sys.argv[1] + "/tools")
+import json_merge as J
+def pz(clue2="Two", **ann):
+    es = [{"number": n, "direction": "down", "solution": s, "clue": {"text": t}}
+          for n, s, t in ((1, "AB", "One"), (2, "CD", clue2), (3, "EF", "Three"))]
+    for e in es:
+        if e["number"] in ann:
+            e["annotation"] = {"by": ann[e["number"]]}
+    return {"id": "x-9", "entries": es}
+def by(p): return [(e.get("annotation") or {}).get("by") for e in p["entries"]]
+o = pz()
+# both annotated everything; origin fixed 2-down'"'"'s clue words, so the replay conflicts there
+merged, notes = J.reapply(o, pz(clue2="Two fixed", **{1: "o", 2: "o", 3: "o"}), pz(**{1: "r", 2: "r", 3: "r"}))
+print("concurrent copies, origin stands:", by(merged), merged["entries"][1]["clue"]["text"])
+print("concurrent copies, annotated lights:", sum(1 for x in by(merged) if x))
+# the replay annotated a light origin has not: it lands beside origin'"'"'s
+merged, _ = J.reapply(o, pz(**{1: "o"}), pz(**{1: "r", 3: "r"}))
+print("replay adds a light:", by(merged))
+# a redo of a light origin left as it was lands
+base = pz(**{1: "old", 2: "old"})
+merged, _ = J.reapply(base, pz(**{1: "old", 2: "old", 3: "o"}), pz(**{1: "old", 2: "redo"}))
+print("redo lands:", by(merged))
+# a replay that wrote nothing origin lacks still refuses when origin has none of it
+try:
+    J.reapply(o, pz(clue2="Two fixed"), pz())
+except J.Conflict:
+    print("no annotation written: refused")
+' "$ROOT"; }
+check "a replay never leaves fewer annotated lights than origin has" "$(rcheck)" \
+"concurrent copies, origin stands: ['o', 'o', 'o'] Two fixed
+concurrent copies, annotated lights: 3
+replay adds a light: ['o', None, 'r']
+redo lands: ['old', 'redo', 'o']
+no annotation written: refused"
+
 [ "$fails" = 0 ] && echo "json_merge: all checks passed" || { echo "json_merge: $fails FAILED"; exit 1; }

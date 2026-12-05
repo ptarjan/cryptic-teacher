@@ -745,6 +745,12 @@ pool_launch() {
   # A queued id whose file is gone from this tree (renamed or unfiled since the plan was read): no run, no alert.
   pfile=$(python3 tools/puzzle_paths.py "$id" 2>/dev/null)
   [ -f "$pfile" ] || { echo "  [$id] no puzzle file in this tree (renamed or unfiled), skipped"; return 1; }
+  # The nightly's own unit for this puzzle is running (its lock is held): it
+  # buys the annotation, so the burn does not buy it a second time (12-05
+  # timesjumbo-445, annotated by both at once). The daily skips the burn's
+  # in-flight puzzles the same way (daily_update.sh, burn_has_in_flight).
+  [ "$DRY_RUN" != 1 ] && python3 tools/unit_queue.py running daily "annotate:$id" 2>/dev/null &&
+    { echo "  [$id] skipped: the nightly is annotating it now"; return 1; }
   # A clue list no grid can hold is recorded, not solved (worker_implausible);
   # a conversation already under way is left to finish.
   [ "$WAVE_WHAT" = Annotate ] && [ ! -s "$RUNS/$id.sid" ] && [ "$DRY_RUN" != 1 ] &&

@@ -1422,9 +1422,30 @@ pending="${fresh:+$fresh }$pending"
 # is bought twice by the two jobs at once; new arrivals stay here. Its lock
 # names its pid (see its own lock_is_dead).
 burn_pid=$(cat "${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/prereset_backfill/.prereset.lock/pid" 2>/dev/null)
-if [ -n "$kept" ] && [ -n "$burn_pid" ] && ps -o command= -p "$burn_pid" 2>/dev/null | grep prereset_backfill >/dev/null; then
+burn_up=""
+[ -n "$burn_pid" ] && ps -o command= -p "$burn_pid" 2>/dev/null | grep prereset_backfill >/dev/null && burn_up=1
+if [ -n "$kept" ] && [ -n "$burn_up" ]; then
   echo "the burn (pid $burn_pid) is draining the backlog; leaving it $kept"
   kept=""
+fi
+# New arrivals stay here, except one the burn already has a run on: it started
+# its run first, and a second annotation of the same puzzle only races it (12-05
+# timesjumbo-445). The burn skips the puzzles this job has running in the same way.
+# The burn's record of a run in flight is its log /tmp/ct-prereset-<id>.txt with
+# no /tmp/ct-prereset-<id>.rc yet (written when the run ends, removed at launch).
+burn_has_in_flight() {  # id
+  [ -e "/tmp/ct-prereset-$1.txt" ] && [ ! -e "/tmp/ct-prereset-$1.rc" ]
+}
+if [ -n "$burn_up" ] && [ -n "$fresh" ]; then
+  mine=""
+  for num in $fresh; do
+    if burn_has_in_flight "$num"; then
+      echo "the burn already has a run on $num; leaving it"
+    else
+      mine="$mine $num"
+    fi
+  done
+  fresh=$(echo $mine)
 fi
 # The index the next tick reads, rebuilt now that this one has chosen.
 start_index_rebuild
