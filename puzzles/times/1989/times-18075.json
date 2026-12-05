@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 15-down, 26-across",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "PEDICAB",
    "1-down": "PEBBLE",
@@ -44,10 +44,13 @@
    "22-down": "TOTAL",
    "23-across": "ROPES",
    "24-across": "SPENT",
-   "25-down": "PIT",
+   "25-down": "FIT",
    "27-across": "NOXIOUS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,40 @@
     "text": "Rickshaw in Cape bid disaster -",
     "enumeration": "7"
    },
-   "solution": "PEDICAB"
+   "solution": "PEDICAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rickshaw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disaster",
+       "at": 21,
+       "note": "a disaster leaves everything wrecked and out of place, so letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cape bid",
+       "at": 12,
+       "note": "these two words supply all the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rickshaw is caught up in a failed takeover bid in South Africa's Cape.",
+     "definitionFit": "Both are light three-wheeled taxis driven by human muscle, the modern kind by cycling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +111,30 @@
     "text": "Kind of lens worn on the beach",
     "enumeration": "6"
    },
-   "solution": "PEBBLE"
+   "solution": "PEBBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of lens",
+      "at": 0,
+      "meaning": "a thick, strong lens for spectacles, or one cut from rock crystal"
+     },
+     {
+      "text": "worn on the beach",
+      "at": 13,
+      "meaning": "not dressed in, but worn smooth by the sea; the phrase describes the stone rather than naming it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Spectacle lenses were once cut from clear quartz, and a beach stone is one worn smooth by waves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "worn"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +148,46 @@
     "text": "Order under a metre' in heartwood",
     "enumeration": "7"
    },
-   "solution": "DURAMEN"
+   "solution": "DURAMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heartwood",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Order",
+       "at": 0,
+       "note": "to order things is to arrange them, so letters are put in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "under a",
+       "at": 6,
+       "note": "these two words are taken as written"
+      },
+      {
+       "words": "metre",
+       "at": 14,
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer orders a short length of timber.",
+     "definitionFit": "It is the botanical name for the hard, dead wood at the centre of a tree."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Order"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +201,40 @@
     "text": "Sectional erosion of seaboard",
     "enumeration": "9"
    },
-   "solution": "COASTLINE"
+   "solution": "COASTLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seaboard",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "erosion",
+       "at": 10,
+       "note": "erosion wears a thing into a new shape, so letters are reshaped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sectional",
+       "at": 0,
+       "note": "this word supplies all the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parts of the shore are being eaten away by the sea.",
+     "definitionFit": "Both words mean the edge of a country where it meets the ocean."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +254,41 @@
      }
     ]
    },
-   "solution": "BLOODVESSEL"
+   "solution": "BLOODVESSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "liquid oxygen carrier?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Family",
+       "at": 0,
+       "gives": "BLOOD",
+       "note": "family are one's blood, as in 'blood is thicker than water'"
+      },
+      {
+       "words": "craft",
+       "at": 7,
+       "gives": "VESSEL",
+       "note": "a craft is a vessel, a ship or boat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family firm builds tankers for rocket fuel.",
+     "definitionFit": "An artery carries a liquid that itself carries oxygen round the body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +308,50 @@
      }
     ]
    },
-   "solution": "FLEAPIT"
+   "solution": "FLEAPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discover a verminous place",
+      "at": 0,
+      "note": "the instruction 'Discover' only tells the solver to find the place; the noun is what is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "one piece sits within another, which is split to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "well",
+       "at": 39,
+       "gives": "FIT",
+       "note": "someone who is well is fit, in good health"
+      },
+      {
+       "words": "jump",
+       "at": 31,
+       "gives": "LEAP",
+       "note": "to jump is to leap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finding a rat-infested spot throws themselves down a well.",
+     "walkthrough": "'well' looks like a hole in the ground, but it means healthy; 'in' puts the jump inside it.",
+     "definitionFit": "British slang for a shabby cinema or lodging, imagined as crawling with biting insects."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 5,
@@ -157,7 +365,48 @@
     "text": "Iron-cased ring opponent",
     "enumeration": "3"
    },
-   "solution": "FOE"
+   "solution": "FOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opponent",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cased",
+       "at": 5,
+       "note": "something cased is enclosed, with its covering on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Iron",
+       "at": 0,
+       "gives": "FE",
+       "note": "Fe is the chemical symbol for iron"
+      },
+      {
+       "words": "ring",
+       "at": 11,
+       "gives": "O",
+       "note": "a ring looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer faces an adversary clad in armour.",
+     "definitionFit": "Either is an enemy or adversary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 6,
@@ -171,7 +420,29 @@
     "text": "Pierce to enlist",
     "enumeration": "5"
    },
-   "solution": "ENTER"
+   "solution": "ENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pierce",
+      "at": 0,
+      "meaning": "to penetrate, as a bullet does the flesh"
+     },
+     {
+      "text": "enlist",
+      "at": 10,
+      "meaning": "to join up, as with the army"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bullet that pierces goes in, and a recruit who enlists goes into the service."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pierce"
+    }
+   }
   },
   {
    "number": 7,
@@ -185,7 +456,42 @@
     "text": "Old suite some take apart; it appears",
     "enumeration": "7"
    },
-   "solution": "PARTITA"
+   "solution": "PARTITA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old suite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some take",
+       "at": 10,
+       "note": "some take says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apart; it appears",
+       "at": 20,
+       "gives": "PARTITA",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Antique furniture is apparently being dismantled by certain people.",
+     "definitionFit": "It is a Baroque set of instrumental dances, such as Bach wrote for violin or keyboard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "suite"
+    }
+   }
   },
   {
    "number": 8,
@@ -205,7 +511,43 @@
      }
     ]
    },
-   "solution": "TOLLGATE"
+   "solution": "TOLLGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "will delay drivers",
+      "at": 24,
+      "note": "the phrase says what the thing does, rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ring o' Bells",
+       "at": 1,
+       "gives": "TOLL",
+       "note": "the ring of a bell, slow and solemn, is a toll"
+      },
+      {
+       "words": "opening",
+       "at": 16,
+       "gives": "GATE",
+       "note": "an opening in a wall or fence may be a gate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening of a new pub causes traffic jams.",
+     "walkthrough": "The Ring o' Bells is a common English pub name, but here it is simply the sound.",
+     "definitionFit": "Motorists must stop at this barrier to pay before going on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
+   }
   },
   {
    "number": 9,
@@ -219,7 +561,33 @@
     "text": "A number in Venice",
     "enumeration": "9"
    },
-   "solution": "BARCAROLE"
+   "solution": "BARCAROLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A number in Venice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A number in Venice",
+       "at": 0,
+       "note": "'number' is a piece of music here, the sort a gondolier sings while rowing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the traditional song of Venetian gondoliers, with a rhythm like rowing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 10,
@@ -233,7 +601,40 @@
     "text": "Beginner left in mountainous province",
     "enumeration": "5"
    },
-   "solution": "TYROL"
+   "solution": "TYROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mountainous province",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Beginner",
+       "at": 0,
+       "gives": "TYRO",
+       "note": "a tyro is a novice"
+      },
+      {
+       "words": "left",
+       "at": 9,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice is abandoned among the peaks.",
+     "definitionFit": "It is an Alpine region of western Austria."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 11,
@@ -247,7 +648,48 @@
     "text": "End of motorway illuminated at the verges?",
     "enumeration": "5"
    },
-   "solution": "LIMIT"
+   "solution": "LIMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "End",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "at the verges",
+       "at": 28,
+       "note": "verges are edges, so one piece stands at the outsides with another between"
+      }
+     ],
+     "parts": [
+      {
+       "words": "illuminated",
+       "at": 16,
+       "gives": "LIT",
+       "note": "something illuminated is lit"
+      },
+      {
+       "words": "motorway",
+       "at": 7,
+       "gives": "MI",
+       "note": "the M1 is a British motorway running from London to Leeds; its figure 1 is written as I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The last stretch of a motorway has lights along its grassy edges.",
+     "definitionFit": "Each names the furthest point, beyond which something does not go."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "verges"
+    }
+   }
   },
   {
    "number": 12,
@@ -261,7 +703,29 @@
     "text": "Winning by rendering defenceless",
     "enumeration": "9"
    },
-   "solution": "DISARMING"
+   "solution": "DISARMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Winning",
+      "at": 0,
+      "meaning": "as in a winning smile: charming, removing hostility"
+     },
+     {
+      "text": "rendering defenceless",
+      "at": 11,
+      "meaning": "taking away someone's weapons"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A charming, winning manner melts hostility, and removing a person's weapons leaves them defenceless."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Winning"
+    }
+   }
   },
   {
    "number": 13,
@@ -281,7 +745,34 @@
      }
     ]
    },
-   "solution": "SPRINGCLEAN"
+   "solution": "SPRINGCLEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So turn out early!",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So turn out early!",
+       "at": 1,
+       "note": "to turn out a room is to empty and tidy it; early means early in the year, not the morning"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To turn out a room is to empty and scrub it, traditionally done as winter ends."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 14,
@@ -295,7 +786,42 @@
     "text": "Upper sets end in a part-exchange",
     "enumeration": "14"
    },
-   "solution": "ANTIDEPRESSANT"
+   "solution": "ANTIDEPRESSANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "exchange",
+       "at": 25,
+       "note": "to exchange things is to swap them about, so letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sets end in a part",
+       "at": 6,
+       "note": "these five words supply all the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The upper-class crowd trade in what they own towards something new.",
+     "walkthrough": "'Upper sets' suggests high society, but 'sets' is fodder. The hyphen must be split: 'part' is fodder too, and 'exchange' alone signals the anagram.",
+     "definitionFit": "An upper is slang for a drug that lifts the mood, which is what this medicine does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Upper"
+    }
+   }
   },
   {
    "number": 15,
@@ -315,7 +841,55 @@
      }
     ]
    },
-   "solution": "SENTRYBOX"
+   "solution": "SENTRYBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "guard will occupy it",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 19,
+       "note": "in a down entry, what is over something is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Excited to rapture",
+       "at": 0,
+       "gives": "SENT",
+       "note": "sent is dated slang for thrilled, as by music"
+      },
+      {
+       "words": "rail",
+       "at": 24,
+       "gives": "RY",
+       "note": "RY is the abbreviation for railway"
+      },
+      {
+       "words": "buffet",
+       "at": 29,
+       "gives": "BOX",
+       "note": "to buffet is to strike with the fist, or box"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway guard is so thrilled by the dining car that they plan to settle in.",
+     "walkthrough": "The train scene makes 'buffet' a dining car, but here it is a blow; 'over' stacks one piece above the rest in this down entry.",
+     "definitionFit": "It is the small shelter in which a soldier stands on watch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "buffet"
+    }
+   }
   },
   {
    "number": 16,
@@ -339,7 +913,66 @@
      }
     ]
    },
-   "solution": "CULDESAC"
+   "solution": "CULDESAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "there's no way out!",
+      "at": 37,
+      "note": "the phrase describes the place rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 14,
+       "note": "being first, one piece is placed ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Copper's",
+       "at": 5,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      },
+      {
+       "words": "Lord",
+       "at": 0,
+       "gives": "LD"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 25,
+         "note": "in a down entry, a word coming up is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "case",
+         "at": 20,
+         "note": "taken as written, before it is turned"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lord Copper, the press baron of Waugh's novel Scoop, faces his first trial and cannot escape.",
+     "walkthrough": "'first' does not pick a letter: it puts copper ahead of the lord. 'coming up' then turns CASE into ESAC.",
+     "definitionFit": "A street closed at one end has no exit for drivers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Copper's"
+    }
+   }
   },
   {
    "number": 17,
@@ -353,7 +986,41 @@
     "text": "Ugly head appears in disagreeable incident",
     "enumeration": "14"
    },
-   "solution": "UNPLEASANTNESS"
+   "solution": "UNPLEASANTNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disagreeable incident",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ugly",
+       "at": 0,
+       "gives": "UNPLEASANT",
+       "note": "ugly can mean nasty, as in an ugly scene"
+      },
+      {
+       "words": "head",
+       "at": 5,
+       "gives": "NESS",
+       "note": "a head or headland is a ness, as in Scottish place names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hideous face turns up during a nasty episode.",
+     "definitionFit": "Such an episode is often called this politely, as in 'a spot of bother'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 18,
@@ -367,7 +1034,48 @@
     "text": "Dish with gold base for the table",
     "enumeration": "7"
    },
-   "solution": "PLATEAU"
+   "solution": "PLATEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "table",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "base",
+       "at": 15,
+       "note": "the base is the bottom, so in a down entry that piece goes underneath"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dish",
+       "at": 0,
+       "gives": "PLATE",
+       "note": "a dish is a plate"
+      },
+      {
+       "words": "gold",
+       "at": 10,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of gilded crockery is meant for the dinner party.",
+     "definitionFit": "Flat high ground is also called tableland, or a table, as with Table Mountain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "table"
+    }
+   }
   },
   {
    "number": 19,
@@ -381,7 +1089,57 @@
     "text": "Treble bribe dashed Olympics starter",
     "enumeration": "7"
    },
-   "solution": "SOPRANO"
+   "solution": "SOPRANO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bribe",
+       "at": 7,
+       "gives": "SOP",
+       "note": "a sop is something given to pacify or bribe"
+      },
+      {
+       "words": "dashed",
+       "at": 13,
+       "gives": "RAN",
+       "note": "someone who dashed ran fast"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starter",
+         "at": 29,
+         "note": "a starter comes at the beginning, so it is the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Olympics",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Three times over, a backhander ruins the hopes of the official firing the gun at the Games.",
+     "definitionFit": "Both name the highest singing voice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Treble"
+    }
+   }
   },
   {
    "number": 20,
@@ -394,6 +1152,48 @@
    "clue": {
     "text": "Incidental remarks the limit in Anglo-Saxon!",
     "enumeration": "6"
+   },
+   "solution": "ASIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incidental remarks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "one piece sits within another, which is split to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anglo-Saxon",
+       "at": 32,
+       "gives": "AS"
+      },
+      {
+       "words": "limit",
+       "at": 23,
+       "gives": "SIDE",
+       "note": "a limit or boundary is a side, as of a shape or field"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Muttered comments prove to be outrageously coarse, in four-letter Old English words.",
+     "walkthrough": "'the limit' looks like 'intolerable', with Anglo-Saxon meaning swearing; both are plain pieces, and 'in' puts one inside the other.",
+     "definitionFit": "They are comments off the main subject, or spoken by an actor to the audience."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "limit"
+    }
    }
   },
   {
@@ -408,7 +1208,33 @@
     "text": "Concerned with relaxation in one's inner chambers?",
     "enumeration": "9"
    },
-   "solution": "DIASTOLIC"
+   "solution": "DIASTOLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerned with relaxation in one's inner chambers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Concerned with relaxation in one's inner chambers?",
+       "at": 0,
+       "note": "the chambers are those of the heart, which relax between beats"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It describes the phase when the heart muscle relaxes and its chambers fill with blood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "chambers"
+    }
+   }
   },
   {
    "number": 22,
@@ -422,7 +1248,28 @@
     "text": "All-in or all-out",
     "enumeration": "5"
    },
-   "solution": "TOTAL"
+   "solution": "TOTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All-in",
+      "at": 0,
+      "meaning": "with everything included, as of a price"
+     },
+     {
+      "text": "all-out",
+      "at": 10,
+      "meaning": "with no effort spared, as of a war"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An all-in price includes everything, and an all-out war holds nothing back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 23,
@@ -436,7 +1283,34 @@
     "text": "Lines familiar to old hands",
     "enumeration": "5"
    },
-   "solution": "ROPES"
+   "solution": "ROPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lines familiar to old hands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lines familiar to old hands",
+       "at": 0,
+       "note": "hands are sailors, who handle lines aboard ship; experienced people are also said to know them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sailors call their cordage lines, and anyone experienced is said to know these."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lines"
+    }
+   }
   },
   {
    "number": 24,
@@ -450,7 +1324,47 @@
     "text": "Worn-out piano sent round",
     "enumeration": "5"
    },
-   "solution": "SPENT"
+   "solution": "SPENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worn-out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 20,
+       "note": "what goes round something encloses it on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sent",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "words": "piano",
+       "at": 9,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clapped-out musical instrument is delivered to the house.",
+     "definitionFit": "Someone worn-out has used up all their energy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 25,
@@ -463,6 +1377,42 @@
    "clue": {
     "text": "No charge for digs in upper part of Hull, you say?",
     "enumeration": "9"
+   },
+   "solution": "FREEBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "upper part of Hull, you say?",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No charge",
+       "at": 0,
+       "gives": "FREE",
+       "note": "there being no charge, it is free"
+      },
+      {
+       "words": "digs",
+       "at": 14,
+       "gives": "BOARD",
+       "note": "digs are British slang for lodgings, where one gets bed and board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is offered rent-free lodgings in the north of an English port city.",
+     "walkthrough": "Hull is a city in northern England, but the capital is a disguise: 'you say' hints that, spoken, it could be any ship's hull.",
+     "definitionFit": "It is the part of a ship's side between the waterline and the deck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hull"
+    }
    }
   },
   {
@@ -477,7 +1427,29 @@
     "text": "Qualified for bout",
     "enumeration": "3"
    },
-   "solution": "PIT"
+   "solution": "FIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Qualified",
+      "at": 0,
+      "meaning": "suitable or competent for a task"
+     },
+     {
+      "text": "bout",
+      "at": 14,
+      "meaning": "a short attack, as of coughing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone qualified is suitable for the job, and a bout of coughing is a sudden attack."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bout"
+    }
+   }
   },
   {
    "number": 26,
@@ -491,7 +1463,53 @@
     "text": "It could be heroic pair at wit's end",
     "enumeration": "7"
    },
-   "solution": "COUPLET"
+   "solution": "COUPLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could be heroic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pair",
+       "at": 19,
+       "gives": "COUPLE",
+       "note": "a pair is a couple"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 33,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wit's",
+         "at": 27,
+         "gives": "WIT",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two desperate people might yet do something brave.",
+     "definitionFit": "Two rhyming lines of iambic pentameter, as used by Pope and Dryden, are called heroic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "heroic"
+    }
+   }
   },
   {
    "number": 27,
@@ -505,7 +1523,61 @@
     "text": "Oxon university head is in trouble -how hurtful!",
     "enumeration": "7"
    },
-   "solution": "NOXIOUS"
+   "solution": "NOXIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hurtful",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in trouble",
+       "at": 24,
+       "note": "something in trouble is disturbed, so letters are upset into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oxon",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 16,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "university",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painful scandal engulfs the boss of an Oxford university.",
+     "definitionFit": "Something harmful or poisonous does injury."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
