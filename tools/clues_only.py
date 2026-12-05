@@ -728,7 +728,8 @@ def copy_of(record, index=None):
     """(held id, shared, of) when the clues of `record` are another held
     puzzle's, else None: the comparison that refuses the puzzle once solved
     (fetch_puzzle.check_not_copy: clue_index matches, a listed reprint pair
-    not counting), run on the clue list so a copy is not paid for first.
+    not counting; garbled_matches adds the misread ones), run on the clue list
+    so a copy is not paid for first.
     book-11052's answers were bought, then refused: "the page served the
     clues of times-23059 (28 of 28 clues)". Many books reprint Times and
     Telegraph puzzles, and the Canberra Times ones. `index` is the clue index
@@ -737,8 +738,12 @@ def copy_of(record, index=None):
     from fetch_puzzle import clue_index as held_index
     texts = [(light.get("clue") or {}).get("text")
              for lights in (record.get("clues") or {}).values() for light in lights]
-    hits = (index or held_index()).matches(
-        record["id"], clue_index.clue_keys({"entries": [{"clue": t} for t in texts if t]}))
+    index = index or held_index()
+    keys = clue_index.clue_keys({"entries": [{"clue": t} for t in texts if t]})
+    # An OCR misread (a stray clue number, a cut tail) drops the exact clues
+    # under the filing's 80%, the solve's repairs lift it over again: so a
+    # copy is also a puzzle whose other clues are these misread (garbled_matches).
+    hits = index.matches(record["id"], keys) or index.garbled_matches(record["id"], keys)
     return (hits[0][0], hits[0][1], hits[0][2]) if hits else None
 
 

@@ -11,6 +11,7 @@ StoredClueIndex answers the same questions off a sqlite store of every file
 content's clue keys, keyed by git blob sha, so a write looks up its own clues
 instead of parsing the whole corpus first.
 """
+import difflib
 import hashlib
 import inspect
 import json
@@ -104,6 +105,58 @@ def clue_keys(puzzle):
     return keys
 
 
+#: A misread copy (a stray clue number, a cut tail) shares fewer than THRESHOLD
+#: of its clues exactly, so a copy is looked for among puzzles sharing this many
+#: exact clues, and counts when exact and fuzzy matches together reach
+#: GARBLED_THRESHOLD of the smaller puzzle's clues. Measured over every
+#: clues_only/book record against the held corpus: the records whose best
+#: candidate had too few exact clues for THRESHOLD split into 0.72 to 1.0
+#: (read: the same puzzle, misread) and at most 0.45 (a rerun with reworded
+#: clues, or two puzzles sharing a few).
+GARBLED_MIN_SHARED = 5
+GARBLED_THRESHOLD = 0.6
+#: Two clue keys are one clue misread at this edit similarity, or when one is a
+#: prefix of the other (a cut tail) and at least GARBLED_PREFIX letters long.
+GARBLED_SIMILARITY = 0.8
+GARBLED_PREFIX = 12
+
+
+def _chunks(items, n):
+    for i in range(0, len(items), n):
+        yield items[i:i + n]
+
+
+def _same_clue(a, b):
+    """Whether clue keys `a` and `b` are one clue, one of them misread."""
+    if min(len(a), len(b)) >= GARBLED_PREFIX and (a.startswith(b) or b.startswith(a)):
+        return True
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= GARBLED_SIMILARITY
+
+
+def _garbled(pid, keys, hits, size_of, keys_of):
+    """[(other id, matched, mine, theirs)] best first, for the puzzles in `hits`
+    (id -> exact clues shared with `keys`) with at least GARBLED_MIN_SHARED
+    shared whose other clues are, one for one, the same clue misread
+    (_same_clue) for GARBLED_THRESHOLD of the smaller puzzle's clues."""
+    out = []
+    for other, shared in hits.items():
+        small = min(len(keys), size_of(other))
+        if small < MIN_CLUES or shared < GARBLED_MIN_SHARED or known_copy(pid, other):
+            continue
+        theirs = keys_of(other)
+        rest = [t for t in theirs if t not in keys]
+        matched = shared
+        for k in sorted(keys - theirs):
+            for i, t in enumerate(rest):
+                if _same_clue(k, t):
+                    del rest[i]
+                    matched += 1
+                    break
+        if matched >= GARBLED_THRESHOLD * small:
+            out.append((other, matched, len(keys), size_of(other)))
+    return sorted(out, key=lambda m: (-m[1], m[0]))
+
+
 class ClueIndex:
     def __init__(self):
         self.by_clue = defaultdict(set)   # clue key -> ids
@@ -153,6 +206,12 @@ class ClueIndex:
                     and not known_copy(pid, other)):
                 out.append((other, shared, len(keys), self.size[other]))
         return sorted(out, key=lambda m: -m[1])
+
+    def garbled_matches(self, pid, keys):
+        """matches() for a puzzle whose clues were misread: see _garbled."""
+        keys = set(keys)
+        hits = Counter(other for k in keys for other in self.by_clue.get(k, ()) if other != pid)
+        return _garbled(pid, keys, hits, self.size.get, self.keys.get)
 
     def pairs(self):
         """Every near-duplicate pair (a, b, shared, na, nb) with a < b.
@@ -327,6 +386,37 @@ class StoredClueIndex:
                     and not known_copy(pid, other)):
                 out.append((other, shared, len(keys), self._size(other)))
         return sorted(out, key=lambda m: (-m[1], m[0]))
+
+    def garbled_matches(self, pid, keys):
+        """ClueIndex.garbled_matches, from the store."""
+        if self.fallback:
+            return self.fallback.garbled_matches(pid, keys)
+        keys = set(keys)
+        try:
+            per_row = Counter()
+            for part in _chunks(sorted(keys), 500):
+                per_row.update(dict(self.conn.execute(
+                    f"SELECT id, count(*) FROM clues WHERE key IN ({','.join('?' * len(part))})"
+                    " GROUP BY id", part)))
+            hits = Counter()
+            for row, shared in per_row.items():
+                for other in self.of_row.get(row, ()):
+                    if other not in self.mine:
+                        hits[other] = shared
+            for other, theirs in self.mine.items():
+                if theirs:
+                    hits[other] = sum(k in theirs for k in keys)
+            hits.pop(pid, None)
+
+            def theirs_of(other):
+                if other in self.mine:
+                    return self.mine[other]
+                return {k for (k,) in self.conn.execute(
+                    "SELECT key FROM clues WHERE id=?", (self.by_pid[other][0],))}
+            return _garbled(pid, keys, hits, self._size, theirs_of)
+        except sqlite3.Error as err:
+            print(f"clue index store: {err!r}; building in memory", file=sys.stderr)
+            return self._memory().garbled_matches(pid, keys)
 
     def pairs(self):
         """ClueIndex.pairs, over every key in the store."""

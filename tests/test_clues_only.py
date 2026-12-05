@@ -208,6 +208,51 @@ spec = [[1, 5, "x", {"clue": "Quiet place", "enumeration": "5"}], [None, None, "
 if len(clues_only.lights_from_spec(spec, spec)[0]["down"]) != 1:
     fails.append("lights_from_spec kept an OCR scrap as the last light of a direction")
 
+# copy_of: a book puzzle whose OCR garbled a quarter of a held puzzle's clues is
+# that puzzle; one sharing a few clues with it is not.
+import clue_index
+held_clues = [
+    "Sailor takes a short break in the hot sun", "Cheers for a wicked old queen of the north",
+    "Dog chased by hard-up poet on the river", "Turn up at the end of the street for a bite",
+    "Tree sheds one leaf after storm in October", "Revolutionary leader holds forth about nothing",
+    "Mother's ruin put to the test by bishop", "Mostly cold spirit found in a Scottish glen",
+    "Thin copper wire sent back for a comfortable seat", "Fruit one stuffs in a vase at night",
+    "Painter's first stroke is spotted by a doctor", "Poor ship in trouble with an unruly mob",
+    "Girl hides in the middle of Spanish castle", "Pale river runs through the French capital",
+    "Boxer's final round hits the nail on the head", "Rare bird ordered a drink at the bar",
+    "Soldiers entering county for a feast of lamb", "Cook sees red after losing the head",
+    "Number two on the list is upset by a rule", "Strange hero returns with a nice reward",
+    "Quiet worker backs out of a deal in the dark", "Drunk with power as a king overturns it",
+    "Heartless cad got the better of a clergyman", "Old flame takes up a place in the choir",
+    "Deer goes round a large hill for a short while", "Speaker gets a hand from a clever fellow",
+    "Alien lands in my garden with a loud bang", "Fish finally caught by a young lad at sea",
+    "Stout fellow wearing a coat for the opening", "Bring up some crumbs from the tables of the rich"]
+elsewhere = [
+    "Gloomy hat worn by a tall person in London", "Capital offence for one in the army",
+    "Eastern bloc's entry in the festival of lights", "Unusual feature of a lasting storm"]
+
+
+def book_record(texts):
+    return {"id": "book-99999", "clues": {"across": [{"clue": {"text": t, "enumeration": "5"}} for t in texts]}}
+
+
+held_index = clue_index.ClueIndex()
+held_index.add("times-1", {"entries": [{"clue": t} for t in held_clues]})
+garbled = ([f"{n} {t}" for n, t in enumerate(held_clues[:3], 3)]            # a stray clue number
+           + [t[:len(t) - 12] for t in held_clues[3:8]]                      # a cut tail
+           + held_clues[8:26] + elsewhere)                                   # 18 exact, 4 other
+if len(clue_index.clue_keys({"entries": [{"clue": t} for t in garbled]})
+       & clue_index.clue_keys({"entries": [{"clue": t} for t in held_clues]})) >= 0.8 * 30:
+    fails.append("the garbled copy fixture shares too many exact clues to test anything")
+got = clues_only.copy_of(book_record(garbled), held_index)
+if not got or got[0] != "times-1":
+    fails.append(f"copy_of missed a copy whose clues the OCR garbled: {got}")
+few = held_clues[:7] + [f"Unrelated filler {w} here" for w in "abcdefghijklmnopqrstuvw"]
+if got := clues_only.copy_of(book_record(few), held_index):
+    fails.append(f"copy_of called a puzzle sharing 7 of its clues a copy: {got}")
+if not clues_only.copy_of(book_record(held_clues), held_index):
+    fails.append("copy_of missed an exact copy")
+
 if fails:
     print("FAIL test_clues_only:\n  " + "\n  ".join(fails))
     sys.exit(1)
