@@ -6178,6 +6178,7 @@ def tidied_lines(lines, wins):
                         and re.match(r"\d{1,2}\s+\S", str(w[4])) and win[0] <= w[0] < win[1])
         edges.append(starts[len(starts) // 2] if len(starts) >= TIDIED_NUMBERED_MIN else None)
     out, changed = [], False
+    num_edges = number_edges(lines, height)
     for ws in lines:
         row = []
         for w in ws:
@@ -6202,9 +6203,92 @@ def tidied_lines(lines, wins):
                     changed = True
                     continue
             row.append(w)
+        if row and len(num_edges) > 1:
+            cut = edge_cut(row, num_edges, height)
+            if cut is not row:
+                row, changed = cut, True
         if row:
             out.append(row)
     return out if changed else lines
+
+
+#: EDGE_CUT (r373; rides TIDIED_WORDS' alternate window, so it is tried only after a poor read, kept only if _read_best scores it
+#: better, every paper offered the alternate windows; no scan key moves): a recogniser's box that runs across a print column's
+#: number edge is two columns' lines read as one. Telegraph 1932-49 pages, the newest 40 first reads: ~26 lost clues "no reading
+#: laid a clue on it", and of 8 pages examined the cached words of 3 held the lost clue in a joined box that columns() then took
+#: for a notice or left in the wrong column: 1943-06-28's 18 across, "18 Behind to the last two| at in the embassy (7)" x 3861-4544
+#: (the second column's first line, level with the ACROSS heading, joined to the line beside it: the word-level reading's gap
+#: there is 16 px, under a word's height, so JOINED_GAPS saw no white), 1943-06-25's "2 Not the kind of peoplei4 With it a
+#: graduate27 The last ..." x 3498-4574 (three columns' first lines, each number glued to the word before it with a space after
+#: it: GLUED_NEXT wants none), 1942-06-17's "accepted33 Choose". split_across cuts only at the windows' gutters, and tidied_lines
+#: only where a window starts within 5 px of the box's own window's right edge; the print's columns do not always stand on them.
+#: The page measures its own columns: the left edge shared by TIDIED_NUMBERED_MIN or more lines that open a clue (the median of
+#: each run of edges within one ACROSS_GUTTER of each other) is a column's number edge. A box that starts a gutter left of such an
+#: edge and ends a gutter right of it cannot be one column's line: it is cut there, at the clue number near the edge
+#: (split_across's cut, plus a number glued to the word before it behind a space: GLUED_SPACED), else, when the box itself opens
+#: a clue, at the space nearest its share of the width (the rest is the clue before it, carried over from the column before).
+#: A box that opens no clue and holds no number at the edge (a notice printed across the columns) is left whole.
+GLUED_SPACED = re.compile(r"(?<=[A-Za-z?!.,;|¦)])(\d{1,2})(?=\s[A-Z\"'‘“])")
+#: Rule marks the print's column rule leaves at the end of the half before the cut.
+EDGE_RULE = "|¦ "
+
+
+def number_edges(lines, height):
+    """[x] the left edge of each print column of `lines` (rows of (x0, y0, x1, y1, text)): the median left edge of each run of at
+    least TIDIED_NUMBERED_MIN boxes that open a clue (NUMBERED_LINE), the run's edges within at_line(ACROSS_GUTTER) of each other."""
+    reach = at_line(ACROSS_GUTTER, height)
+    starts = sorted(w[0] for ws in lines for w in ws if NUMBERED_LINE.match(str(w[4])))
+    edges, run = [], []
+    for x in [*starts, None]:
+        if run and (x is None or x - run[-1] > reach):
+            if len(run) >= TIDIED_NUMBERED_MIN:
+                edges.append(run[len(run) // 2])
+            run = []
+        if x is not None:
+            run.append(x)
+    return edges
+
+
+def edge_cut(ws, edges, height):
+    """`ws` (one row's boxes) with each box that starts at least at_line(ACROSS_GUTTER) left of a column number edge of `edges`
+    (number_edges) and ends as far right of it cut there (EDGE_CUT); `ws` itself when none is."""
+    reach, slack = at_line(ACROSS_GUTTER, height), at_line(SPLIT_SLACK, height)
+    out, changed = [], False
+    for w in ws:
+        rest = [w]
+        for e in edges:
+            nxt = []
+            for v in rest:
+                text = str(v[4])
+                if not (v[0] < e - reach and v[2] > e + reach and text.strip()):
+                    nxt.append(v)
+                    continue
+                x = e - 4
+                # Only a box that opens a clue is cut at a number by split_across: the run-in solution under the lists
+                # ("2. Archaic; 3. Door; 4. Retinue") holds numbers at every edge and is no clue's line.
+                pieces = split_across([v], [x], height) if NUMBERED_LINE.match(text) else [v]
+                if len(pieces) > 1:
+                    nxt.extend(pieces)
+                    changed = True
+                    continue
+                width = v[2] - v[0]
+                share = len(text) * (x - v[0]) / width
+                glued = [m.start(1) for m in GLUED_SPACED.finditer(text)
+                         if abs(v[0] + width * m.start(1) / len(text) - x) <= slack and text[:m.start(1)].strip()]
+                spaces = [i for i, c in enumerate(text) if c == " " and text[:i].strip() and text[i:].strip()]
+                if glued:
+                    at = min(glued, key=lambda i: abs(i - share))
+                elif NUMBERED_LINE.match(text) and spaces:
+                    at = min(spaces, key=lambda i: abs(i - share))
+                else:
+                    nxt.append(v)
+                    continue
+                nxt.append((v[0], v[1], x - 1, v[3], text[:at].rstrip(EDGE_RULE), *v[5:]))
+                nxt.append((x, v[1], v[2], v[3], text[at:].lstrip(), *v[5:]))
+                changed = True
+            rest = nxt
+        out.extend(rest)
+    return out if changed else ws
 
 
 #: WIDEN_WINDOW (an alternate window, read-time, no scan key moves): a window under the grid whose right edge runs through a
