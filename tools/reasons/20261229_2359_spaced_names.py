@@ -13,7 +13,7 @@ letter (fa.spaced_unfiled), its puzzle not held with every clue, no specific fix
 from fix_reasons import Reason
 
 TEXT = "page unfiled with a clue blank as a stray letter, a capitalised letter-spaced name or proper adjective now closed up (Tennysonian), for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T14:02:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

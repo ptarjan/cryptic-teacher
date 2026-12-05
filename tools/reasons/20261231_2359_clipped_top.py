@@ -12,7 +12,7 @@ Ends by itself: a row read at or after REREAD is no longer due."""
 from fix_reasons import Reason
 
 TEXT = "a light filed with the clue before it (a clue window that cut a column's first line, or two columns' first lines read as one row), read again since"
-REREAD = "2026-12-05T23:59:00+00:00"  # land_batch stamps the push time
+REREAD = "2026-12-05T14:02:00+00:00"  # land_batch stamps the push time
 
 
 def copied(puzzle):
