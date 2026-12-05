@@ -44,6 +44,14 @@ try:
     import gale_inbox
     import prereset_plan
 
+    # A disk is there when its folder lists the marker.
+    listed = Path(tmp) / "listed"
+    same("an absent folder lists no marker", downloads.lists_marker(listed), False)
+    listed.mkdir()
+    same("an empty folder lists no marker", downloads.lists_marker(listed), False)
+    (listed / ".on-media-disk").touch()
+    same("a folder with the marker lists it", downloads.lists_marker(listed), True)
+
     state = {"missing": True}
     downloads.disk_missing = lambda: state["missing"]
     post = downloads.ROOT / "fifteensquared" / "posts" / "1.json"

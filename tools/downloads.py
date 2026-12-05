@@ -82,15 +82,26 @@ class MediaMissing(OSError):
         super().__init__(errno.EHOSTDOWN, f"{ROOT}/.on-media-disk is missing: the media disk is not mounted", os.fspath(path))
 
 
+def lists_marker(root):
+    """Whether the folder `root` lists `.on-media-disk`. Listed, not stat'ed: when the disk
+    dropped off the host behind the share (12-05), a stat of the marker still answered from
+    what the server remembered, over a folder that listed empty."""
+    try:
+        with os.scandir(root) as entries:
+            return any(e.name == ".on-media-disk" for e in entries)
+    except FileNotFoundError:
+        return False
+
+
 def disk_missing():
-    """Whether the media disk is not there: ROOT has no `.on-media-disk` (Media unmounted, or a
+    """Whether the media disk is not there: ROOT lists no `.on-media-disk` (Media unmounted, or a
     box with no media disk at all, where the path is an empty folder Docker made or absent).
     A share that does not answer (media_down's errnos) is no boot-disk folder: nothing can be
     written there either. CT_DOWNLOADS (a test's own root) is never missing."""
     if os.environ.get("CT_DOWNLOADS"):
         return False
     try:
-        return not (ROOT / ".on-media-disk").exists()
+        return not lists_marker(ROOT)
     except OSError as e:
         if e.errno in MEDIA_DOWN_ERRNOS:
             return False

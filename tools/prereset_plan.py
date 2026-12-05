@@ -4013,6 +4013,15 @@ def cover_first(pinned):
     return 0
 
 
+def media_held(pid):
+    """Whether filing `pid`'s answers needs the media disk's blog posts while the disk is
+    missing or its share does not answer: the burn takes other work and picks the puzzle up
+    once the disk is back."""
+    import corroborate
+    import downloads
+    return corroborate.needs_posts(pid) and (downloads.share_unreachable() or downloads.disk_missing())
+
+
 def main():
     if "--cover-first" in sys.argv or "--backlog" in sys.argv:
         # one plan lists the corpus once: each row map asks the same listing
@@ -4045,11 +4054,7 @@ def main():
         _lock = single_instance_lock()  # held until the process exits
         return print_backlog(args[0], args[1])
     if "--media-held" in sys.argv:
-        # Exit 0 when ID's filing needs the media disk's blog posts and the disk is missing:
-        # the burn takes other work and picks the puzzle up once the disk is back.
-        import corroborate
-        import downloads
-        return 0 if corroborate.needs_posts(sys.argv[sys.argv.index("--media-held") + 1]) and downloads.disk_missing() else 1
+        return 0 if media_held(sys.argv[sys.argv.index("--media-held") + 1]) else 1
     if "--unsolved" in sys.argv:
         return 0 if unsolved(sys.argv[sys.argv.index("--unsolved") + 1]) else 1
     if "--why" in sys.argv:  # the cap behind the last width, for the burn's pause line
