@@ -1396,7 +1396,12 @@ def vlm_laid(texts, laid, blank, lengths, voted):
         if not own or not why.startswith("its count"):
             continue
         agree = []
+        printed = fa.ocr_clues.shape((voted.get(lid) or ("", None))[1])
         for k, w, c in here:
+            if printed and fa.ocr_clues.shape(c) == printed:
+                # Two readers print the same count short of the light: the print stands and the light is what is
+                # wrong (a grid count never overrules a count both readers read; 1968-12-29 17-across "(4)", light 7).
+                continue
             cut = re.split(r"\s\(\s*\d", w)[0].strip()
             if cut and fa.ocr_clues.similar(cut.lower(), own.lower()[:len(cut) + 6]) >= ALIKE:
                 agree.append(cut)

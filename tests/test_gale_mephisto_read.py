@@ -689,5 +689,9 @@ check("a crashed Down row is due whatever its attempts", False, bool(gm.read_don
 check("a crashed Down row plans as a stamp reread", gm.STAMP_REREAD, gm.due_reason(_dr))
 check("a crashed Down row adds no attempts", 0, _gj.crash_attempts(_dr))
 
+# BAR_PITCH: the named pages are due once, a stamped one is done, an unnamed one is no more due.
+check("a named page read before BAR_PITCH is due", False, gm.read_done({"file": "GALE_FP1802187313.pdf", "number": 513, "version": gm.VERSION, "whole": True}))
+check("a named page stamped barPitch is done", True, bool(gm.read_done({"file": "GALE_FP1802187313.pdf", "number": 513, "version": gm.VERSION, "whole": True, "barPitch": gm.BAR_PITCH})))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

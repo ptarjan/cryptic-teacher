@@ -954,6 +954,11 @@ def read_done(row, done=None):
     if row and row.get("barWindow", 0) < BAR_WINDOW and row.get("file") in bar_window_names():
         # Refused "grid unread" with the lattice on the block beside the grid (BAR_WINDOW 1): only the pages the fix reads.
         return False
+    if row and row.get("barPitch", 0) < BAR_PITCH and row.get("file") in bar_pitch_names():
+        # Read with the pitch across the grid fitted to the long bars alone, so one-cell bars at the edges were lost, and
+        # a count both readers printed short of the light was overruled by the grid's (BAR_PITCH 1): only the pages
+        # whose filed clue took a grid count over a printed short one (tools/data/mephisto_bar_pitch.json).
+        return False
     if row and row.get("bracketFix", 0) < BRACKET_FIX and row.get("file") in bracket_names():
         # Refused for want of a number the filed series' bracket gives (BRACKET_FIX 1): only the pages it numbers.
         return False
@@ -1221,6 +1226,45 @@ def lattices_1d(pos, lo=PITCH[0], hi=PITCH[1], need=MATCHED, limit=6):
     return [[icept + slope * k for k in range(CELLS + 1)] for icept, slope in out]
 
 
+#: BAR_PITCH 1: the pitch across a Mephisto's cells is scored by the ink on the lines it lays (line_ink), not only by the
+#: long bars' centres; a one-cell bar far from the middle was read off the wrong rule. Pages due: mephisto_bar_pitch.json.
+BAR_PITCH = 1
+BAR_PITCH_FILE = ROOT / "tools" / "data" / "mephisto_bar_pitch.json"
+_BAR_PITCH_NAMES = None
+#: The reach of a line's ink either side, in pitches (a thin rule is a few px, a bar a tenth of a pitch).
+LINE_REACH = 0.04
+
+
+def bar_pitch_names():
+    """The bare GALE_*.pdf names BAR_PITCH is due on (a committed list; none when it is missing)."""
+    global _BAR_PITCH_NAMES
+    if _BAR_PITCH_NAMES is None:
+        try:
+            _BAR_PITCH_NAMES = frozenset(json.loads(BAR_PITCH_FILE.read_text()))
+        except (OSError, ValueError):
+            _BAR_PITCH_NAMES = frozenset()
+    return _BAR_PITCH_NAMES
+
+
+def line_ink(prof, centres, p, pitch):
+    """The mean ink share (of the band's height) on the 13 vertical lines a pitch `p` lays, their phase the circular
+    mean of the bars' `centres` at `p`, the first line the first one at or after the profile's first inked column."""
+    import math
+    import numpy as np
+    ang = [2 * math.pi * c / p for c in centres]
+    phase = math.atan2(sum(math.sin(a) for a in ang), sum(math.cos(a) for a in ang)) * p / (2 * math.pi)
+    inked = np.flatnonzero(prof > 0)
+    first = inked[0] if len(inked) else 0
+    x0 = phase + math.ceil((first - p / 4 - phase) / p) * p
+    reach = max(2, int(LINE_REACH * pitch))
+    top = max(float(prof.max()), 1.0)
+    got = []
+    for i in range(CELLS + 1):
+        x = int(round(x0 + p * i))
+        got.append(float(prof[max(0, x - reach):max(0, x + reach + 1)].max(initial=0)) / top)
+    return sum(got) / len(got)
+
+
 def bar_fit(band, pitch, rules):
     """The 13 x lines of the grid in `band` (the ink between its first and last rule), or None: the thick vertical
     bars (columns with ink over a fifth of the band's height, 8-40 px wide: not the frame's 5 px or a thin rule)
@@ -1249,6 +1293,13 @@ def bar_fit(band, pitch, rules):
         p = pitch * (1 + SQUARE_SKEW * k / SKEW_STEPS)
         ang = [2 * math.pi * c / p for c in centres]
         r = math.hypot(sum(math.sin(a) for a in ang), sum(math.cos(a) for a in ang)) - 0.02 * abs(k)
+        if BAR_PITCH:
+            # BAR_PITCH: the long bars that give `centres` stand near the middle (a Mephisto's runs of bars), so their
+            # circular mean cannot tell a pitch a few per cent off: the lattice drifted half a cell by the edges and
+            # read the one-cell bars there off the wrong rule (1968-12-29: 6 bars lost at columns 0-2 and 8-11). The
+            # pitch is also scored by the ink on the 13 lines it lays (the thin rules and every bar, long or not), as
+            # a share of the centres counted, so the bars' own agreement is kept in the same units.
+            r = r / len(centres) + line_ink(prof, centres, p, pitch)
         if best is None or r > best[0]:
             best = (r, p)
     pitch = best[1]
@@ -4473,7 +4524,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "gapEdge": GAP_EDGE, "printedFix": PRINTED_FIX, "windowFix": WINDOW, "windowRead": WINDOW_READ}, store), store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "barPitch": BAR_PITCH, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "gapEdge": GAP_EDGE, "printedFix": PRINTED_FIX, "windowFix": WINDOW, "windowRead": WINDOW_READ}, store), store)
     print(json.dumps(verdict))
     return "read"
 
