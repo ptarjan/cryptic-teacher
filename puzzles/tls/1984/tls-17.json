@@ -15,8 +15,45 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "GARUDA",
+   "2-down": "RATINGS",
+   "3-down": "DOCTRINAL",
+   "4-across": "STENDHAL",
+   "5-down": "THEGAMECHICKEN",
+   "6-down": "NOGGS",
+   "7-down": "HOLBEIN",
+   "8-down": "LANCET",
+   "9-down": "COMPTONBURNETT",
+   "10-across": "ARTICHOKE",
+   "11-across": "GALEN",
+   "12-across": "CANTRIP",
+   "13-across": "AUSTERE",
+   "14-across": "URSON",
+   "15-across": "OVERDONE",
+   "16-down": "DECALOGUE",
+   "17-down": "NUISANCE",
+   "18-across": "COOLABAH",
+   "19-down": "OLYMPIA",
+   "20-across": "CORFU",
+   "21-down": "RAIMENT",
+   "22-down": "ARAMIS",
+   "23-across": "ROYSTER",
+   "24-down": "TWAIN",
+   "25-across": "COLLINS",
+   "26-across": "MOPSA",
+   "27-across": "EVERGREEN",
+   "28-across": "STAGNATE",
+   "29-across": "PESTLE"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +67,48 @@
     "text": "Lake housing upper-class deity.",
     "enumeration": "6"
    },
-   "solution": "GARUDA"
+   "solution": "GARUDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deity",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "housing",
+       "at": 5,
+       "note": "housing means giving shelter to, so one part takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lake",
+       "at": 0,
+       "gives": "GARDA",
+       "note": "Garda is the largest lake in Italy"
+      },
+      {
+       "words": "upper-class",
+       "at": 13,
+       "gives": "U",
+       "note": "U is the British shorthand for upper-class speech and manners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lake is home to an aristocratic god.",
+     "definitionFit": "In Hindu myth this is the bird god who carries Vishnu."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "housing"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +121,35 @@
    "clue": {
     "text": "Cornelian jewel.",
     "enumeration": "8"
+   },
+   "solution": "GRACCHUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cornelian jewel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cornelian jewel",
+       "at": 0,
+       "note": "Cornelian can mean belonging to Cornelia, the Roman mother who pointed to her sons and called them her jewels"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A cornelian is a red gemstone, but here the word means 'of Cornelia'. Her sons were the Roman reformers Tiberius and Gaius Gracchus.",
+     "definitionFit": "Cornelia called her two sons her jewels, and this was their family name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cornelian"
+    }
    }
   },
   {
@@ -57,7 +164,58 @@
     "text": "Sailors first to abandon ship having swallowed mixed gin.",
     "enumeration": "7"
    },
-   "solution": "RATINGS"
+   "solution": "RATINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sailors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having swallowed",
+       "at": 30,
+       "note": "what has been swallowed is now inside, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "first to abandon ship",
+       "at": 8,
+       "gives": "RATS",
+       "note": "rats are proverbially the first to leave a sinking ship"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 47,
+         "note": "mixed means stirred together, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 53
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drunken seamen are the first to leave a sinking vessel.",
+     "walkthrough": "'mixed' rearranges GIN into ING, and 'having swallowed' puts that inside RATS.",
+     "definitionFit": "In the Royal Navy these are the ordinary seamen, as opposed to officers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -71,7 +229,41 @@
     "text": "Misrepresenting the Lord in act of teaching?",
     "enumeration": "9"
    },
-   "solution": "DOCTRINAL"
+   "solution": "DOCTRINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of teaching",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Misrepresenting",
+       "at": 0,
+       "note": "to misrepresent is to present something wrongly, so the letters appear in a false order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lord in act",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious teacher may be giving a false picture of God.",
+     "walkthrough": "'Misrepresenting' rearranges LORD IN ACT. 'Act of teaching' looks like one phrase, but 'act' belongs to the letters being rearranged.",
+     "definitionFit": "A doctrine is a body of beliefs that is taught, and this is its adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +277,57 @@
     "text": "Author handles the introduction badly.",
     "enumeration": "8"
    },
-   "solution": "STENDHAL"
+   "solution": "STENDHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 32,
+       "note": "badly means in a faulty way, so the letters come out in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "handles",
+       "at": 7
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "introduction",
+         "at": 19,
+         "note": "an introduction is an opening, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer makes a mess of the opening pages of a book.",
+     "walkthrough": "'introduction' gives the T of 'the', and 'badly' rearranges it with HANDLES. The introduction belongs to the word 'the', not to a book.",
+     "definitionFit": "This was the pen name of the French novelist who wrote The Red and the Black."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "introduction"
+    }
+   }
   },
   {
    "number": 5,
@@ -109,7 +351,35 @@
      }
     ]
    },
-   "solution": "THEGAMECHICKEN"
+   "solution": "THEGAMECHICKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bantam-weight prize-fighter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bantam-weight prize-fighter",
+       "at": 0,
+       "note": "a bantam is a small farmyard fowl as well as a boxing weight, so the boxer's nickname suggests a plucky bird"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Game Chicken was the nickname of the English boxer Hen Pearce, and of the boxer who trains Mr Toots in Dickens's Dombey and Son.",
+     "definitionFit": "It was a boxer's ring name, and a bantam is a small bird bred for fighting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bantam-weight"
+    }
+   }
   },
   {
    "number": 6,
@@ -123,7 +393,43 @@
     "text": "Horseless clerk who had seen better days.",
     "enumeration": "5"
    },
-   "solution": "NOGGS"
+   "solution": "NOGGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clerk who had seen better days",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Horseless",
+       "at": 0,
+       "gives": "NO",
+       "note": "the ending -less means without any"
+      },
+      {
+       "words": "Horseless",
+       "at": 0,
+       "gives": "GGS",
+       "note": "gee-gees is a British child's word for horses, and each gee is written as the letter G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office worker who has come down in the world can no longer keep a horse.",
+     "walkthrough": "'Horseless' supplies everything: NO, then GGS for gee-gees.",
+     "definitionFit": "Newman, the shabby clerk in Dickens's Nicholas Nickleby, was once a gentleman."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Horseless"
+    }
+   }
   },
   {
    "number": 7,
@@ -137,7 +443,59 @@
     "text": "Painter once filling gap with British at home.",
     "enumeration": "7"
    },
-   "solution": "HOLBEIN"
+   "solution": "HOLBEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "filling",
+         "at": 13,
+         "note": "filling means occupying the space within, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gap",
+         "at": 21,
+         "gives": "HOLE",
+         "note": "a hole is a gap or opening"
+        },
+        {
+         "words": "British",
+         "at": 30,
+         "gives": "B"
+        }
+       ]
+      },
+      {
+       "words": "at home",
+       "at": 38,
+       "gives": "IN",
+       "note": "someone who is at home is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decorator once patched a crack in the house with British materials.",
+     "walkthrough": "'filling' puts B inside HOLE.",
+     "definitionFit": "Hans was the German artist who painted Henry VIII and his court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "filling"
+    }
+   }
   },
   {
    "number": 8,
@@ -151,7 +509,49 @@
     "text": "Kind of window look-out for Arthurian knight.",
     "enumeration": "6"
    },
-   "solution": "LANCET"
+   "solution": "LANCET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of window",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 20,
+       "note": "out means gone or removed, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arthurian knight",
+       "at": 28,
+       "gives": "LANCELOT",
+       "note": "Lancelot was the Round Table knight who loved Queen Guinevere"
+      },
+      {
+       "words": "look",
+       "at": 15,
+       "gives": "LO",
+       "note": "lo is an old word meaning look or see"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knight of the Round Table keeps watch through a castle window.",
+     "walkthrough": "'out' removes LO from LANCELOT. 'Look-out' has to be split, because only 'look' names the letters that go.",
+     "definitionFit": "It is a tall, narrow window with a pointed top, common in Gothic churches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "look-out"
+    }
+   }
   },
   {
    "number": 9,
@@ -171,7 +571,34 @@
      }
     ]
    },
-   "solution": "COMPTONBURNETT"
+   "solution": "COMPTONBURNETT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer of Dolores and thereafter this and that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Writer of Dolores and thereafter this and that",
+       "at": 0,
+       "note": "Dolores was a first novel, and nearly all the later ones had titles of the form 'this and that', such as Brothers and Sisters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'This and that' sounds vague, but it is the pattern of Ivy Compton-Burnett's later titles: Men and Wives, Parents and Children. Swinburne's poem Dolores is a false trail.",
+     "definitionFit": "Ivy, the English novelist, began with Dolores in 1911 and then used paired titles such as Men and Wives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "this"
+    }
+   }
   },
   {
    "number": 10,
@@ -185,7 +612,31 @@
     "text": "Cynara, a tasty dish!",
     "enumeration": "9"
    },
-   "solution": "ARTICHOKE"
+   "solution": "ARTICHOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cynara",
+      "at": 0,
+      "meaning": "Cynara is the botanical name of a group of thistle-like plants"
+     },
+     {
+      "text": "a tasty dish",
+      "at": 8,
+      "meaning": "a dish here is food, a vegetable served leaf by leaf with butter"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Readers of poetry will think first of the lost love in Ernest Dowson's poem, whom 'a tasty dish' would describe as an attractive woman. Here Cynara is a plant.",
+     "definitionFit": "The thistle-like plant of the first part has edible flower heads, which are the food in the second."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dish"
+    }
+   }
   },
   {
    "number": 11,
@@ -199,7 +650,42 @@
     "text": "Leg an old doctor could mend.",
     "enumeration": "5"
    },
-   "solution": "GALEN"
+   "solution": "GALEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leg an old doctor could mend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could mend",
+       "at": 18,
+       "note": "to mend something is to put it into a new and better order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Leg an",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A physician of long ago might have been able to heal a broken limb.",
+     "walkthrough": "'could mend' rearranges LEG AN. The whole clue also describes the man, an 'old doctor' who treated injuries such as broken legs.",
+     "definitionFit": "He was the Greek physician of Roman times who treated wounded gladiators."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "mend"
+    }
+   }
   },
   {
    "number": 12,
@@ -213,7 +699,35 @@
     "text": "A spell and what it's able to do.",
     "enumeration": "7"
    },
-   "solution": "CANTRIP"
+   "solution": "CANTRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A spell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAN TRIP",
+     "parts": [
+      {
+       "words": "what it's able to do",
+       "at": 12,
+       "note": "a spell is able to make someone stumble, which two short words can say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone describes a piece of magic and its powers.",
+     "walkthrough": "The answer splits into CAN TRIP, which is what a spell may do to its victim.",
+     "definitionFit": "It is a Scots word for a witch's charm or piece of magic."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -227,7 +741,42 @@
     "text": "Severe wind from south-east.",
     "enumeration": "7"
    },
-   "solution": "AUSTERE"
+   "solution": "AUSTERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Severe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wind from south",
+       "at": 7,
+       "gives": "AUSTER",
+       "note": "Auster was the Roman name for the south wind"
+      },
+      {
+       "words": "east",
+       "at": 23,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fierce gale is blowing in from the south-east.",
+     "walkthrough": "'Severe wind' looks like one phrase, and 'south-east' like one direction. Both have to be split.",
+     "definitionFit": "Both words describe a stern, harsh manner or a style with no comforts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Severe"
+    }
+   }
   },
   {
    "number": 14,
@@ -241,7 +790,42 @@
     "text": "Original offspring from transatlantic \"fretful porpentine\".",
     "enumeration": "5"
    },
-   "solution": "URSON"
+   "solution": "URSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "transatlantic \"fretful porpentine\"",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Original",
+       "at": 0,
+       "gives": "UR",
+       "note": "ur- is a German prefix meaning original or earliest, as in ur-text"
+      },
+      {
+       "words": "offspring",
+       "at": 9,
+       "gives": "SON",
+       "note": "a son is a male child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American porcupine has produced an unusual youngster.",
+     "walkthrough": "'Fretful porpentine' is the porcupine that the Ghost mentions in Hamlet. 'Transatlantic' moves the animal to America.",
+     "definitionFit": "This is a name for the North American porcupine, and 'porpentine' is Shakespeare's spelling of the animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Original"
+    }
+   }
   },
   {
    "number": 15,
@@ -255,7 +839,31 @@
     "text": "Hard-boiled mistress.",
     "enumeration": "8"
    },
-   "solution": "OVERDONE"
+   "solution": "OVERDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard-boiled",
+      "at": 0,
+      "meaning": "hard-boiled here means cooked for too long, like an egg left in the pan"
+     },
+     {
+      "text": "mistress",
+      "at": 12,
+      "meaning": "a Mistress in Shakespeare's Measure for Measure, who keeps a brothel in Vienna"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Mistress' is a title here: Mistress Overdone is the brothel-keeper in Measure for Measure.",
+     "definitionFit": "An egg left too long in the pan is this, and so is the Shakespearean brothel-keeper by surname."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hard-boiled"
+    }
+   }
   },
   {
    "number": 16,
@@ -269,7 +877,33 @@
     "text": "Negative imperatives updated by Clough.",
     "enumeration": "9"
    },
-   "solution": "DECALOGUE"
+   "solution": "DECALOGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Negative imperatives updated by Clough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Negative imperatives updated by Clough",
+       "at": 0,
+       "note": "the imperatives are the Bible's 'thou shalt not' rules, which the Victorian poet Arthur Hugh Clough rewrote as satire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Clough's satirical poem is The Latest Decalogue, with lines such as 'Thou shalt not kill; but need'st not strive / Officiously to keep alive'.",
+     "definitionFit": "This is another name for the Ten Commandments, most of which begin 'Thou shalt not'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -283,7 +917,49 @@
     "text": "Is indifference Mill's limitation upon Liberty?",
     "enumeration": "8"
    },
-   "solution": "NUISANCE"
+   "solution": "NUISANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mill's limitation upon Liberty",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 3,
+       "note": "in means inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "difference",
+       "at": 5,
+       "gives": "NUANCE",
+       "note": "a nuance is a slight difference in meaning or tone"
+      },
+      {
+       "words": "Is",
+       "at": 0,
+       "gives": "IS",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether the philosopher Mill thought apathy a threat to freedom.",
+     "walkthrough": "'Indifference' has to be read as two words, 'in difference': 'in' puts IS inside NUANCE.",
+     "definitionFit": "In On Liberty, John Stuart Mill says a person's freedom stops where they become a pest to others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "indifference"
+    }
+   }
   },
   {
    "number": 18,
@@ -297,7 +973,71 @@
     "text": "A bear retreating in China to a eucalyptus tree.",
     "enumeration": "8"
    },
-   "solution": "COOLABAH"
+   "solution": "COOLABAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eucalyptus tree",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "China",
+       "at": 21,
+       "gives": "CH",
+       "note": "Ch is an abbreviation for China"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retreating",
+         "at": 7,
+         "note": "retreating means going back the way you came, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "A",
+           "at": 0,
+           "gives": "A"
+          },
+          {
+           "words": "bear",
+           "at": 2,
+           "gives": "BALOO",
+           "note": "Baloo is the bear in Kipling's The Jungle Book"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bear in Asia backs away towards a gum tree.",
+     "walkthrough": "'retreating' turns A BALOO into OOLABA, and 'in' puts that inside CH.",
+     "definitionFit": "It is an Australian gum tree, the one the swagman camps under in Waltzing Matilda."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bear"
+    }
+   }
   },
   {
    "number": 19,
@@ -311,7 +1051,29 @@
     "text": "Holy ground once for Manet's subject.",
     "enumeration": "7"
    },
-   "solution": "OLYMPIA"
+   "solution": "OLYMPIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holy ground once",
+      "at": 0,
+      "meaning": "the sanctuary of Zeus in ancient Greece, where the Games were held"
+     },
+     {
+      "text": "Manet's subject",
+      "at": 21,
+      "meaning": "the reclining nude in a painting by Manet that shocked Paris in 1865"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface suggests that Manet painted a sacred place. His subject was a naked woman on a bed.",
+     "definitionFit": "The Greek sanctuary of Zeus shares its name with the nude in Manet's famous painting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -325,7 +1087,34 @@
     "text": "Site of Prospero's cell, according to Lawrence.",
     "enumeration": "5"
    },
-   "solution": "CORFU"
+   "solution": "CORFU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Site of Prospero's cell, according to Lawrence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Site of Prospero's cell, according to Lawrence",
+       "at": 0,
+       "note": "Lawrence is the writer Lawrence Durrell, whose book Prospero's Cell describes the Greek island where he lived"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "\"Lawrence\" suggests D. H. Lawrence writing about The Tempest, but it is the first name of Lawrence Durrell.",
+     "definitionFit": "Durrell's travel book Prospero's Cell is set on this Greek island in the Ionian Sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lawrence"
+    }
+   }
   },
   {
    "number": 21,
@@ -339,7 +1128,49 @@
     "text": "Object to getting into torn old dress.",
     "enumeration": "7"
    },
-   "solution": "RAIMENT"
+   "solution": "RAIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old dress",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting into",
+       "at": 10,
+       "note": "getting into means entering, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "torn",
+       "at": 23,
+       "gives": "RENT",
+       "note": "rent is the past form of rend, to tear"
+      },
+      {
+       "words": "Object",
+       "at": 0,
+       "gives": "AIM",
+       "note": "an object can be an aim, the thing you hope to achieve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refuses to put on a ragged old frock.",
+     "walkthrough": "'getting into' puts AIM inside RENT. 'Object' looks like a verb meaning protest, but it is a noun.",
+     "definitionFit": "It is an archaic word for clothing in general, and 'dress' can mean clothing too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Object"
+    }
+   }
   },
   {
    "number": 22,
@@ -353,7 +1184,40 @@
     "text": "Eugene is one of the famous three.",
     "enumeration": "6"
    },
-   "solution": "ARAMIS"
+   "solution": "ARAMIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of the famous three",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eugene",
+       "at": 0,
+       "gives": "ARAM",
+       "note": "Eugene Aram was an 18th-century English scholar hanged for murder, and the subject of a poem by Thomas Hood"
+      },
+      {
+       "words": "is",
+       "at": 7,
+       "gives": "IS",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Eugene belongs to a celebrated trio.",
+     "definitionFit": "He is one of Dumas's Three Musketeers, with Athos and Porthos."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -367,7 +1231,44 @@
     "text": "Half-playful sounding reveller.",
     "enumeration": "7"
    },
-   "solution": "ROYSTER"
+   "solution": "ROYSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reveller",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ROYSTER",
+     "indicators": [
+      {
+       "text": "sounding",
+       "at": 13,
+       "note": "sounding means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Half-playful",
+       "at": 0,
+       "gives": "ROISTER",
+       "note": "half of the name that fills a play's title: Ralph Roister Doister, an early English comedy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A partygoer sounds as though they are only partly joking.",
+     "walkthrough": "'Playful' means belonging to a play. Ralph Roister Doister is a 16th-century comedy by Nicholas Udall, and 'sounding' allows the different spelling.",
+     "definitionFit": "It is an old word for a noisy merrymaker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Half-playful"
+    }
+   }
   },
   {
    "number": 24,
@@ -381,7 +1282,42 @@
     "text": "Mark of the northern constellation",
     "enumeration": "5"
    },
-   "solution": "TWAIN"
+   "solution": "TWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the northern",
+       "at": 8,
+       "gives": "T",
+       "note": "in northern English dialect 'the' is shortened to t', as in 'down t'pub'"
+      },
+      {
+       "words": "constellation",
+       "at": 21,
+       "gives": "WAIN",
+       "note": "the Wain, or Charles's Wain, is an old name for the Plough or Big Dipper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sign belongs to a group of stars in the northern sky.",
+     "walkthrough": "'Northern' does not describe the stars. It tells you how 'the' is said in the north of England.",
+     "definitionFit": "Mark is the first name of the American author of Huckleberry Finn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "northern"
+    }
+   }
   },
   {
    "number": 25,
@@ -395,7 +1331,29 @@
     "text": "Poet's thank-you for hospitality.",
     "enumeration": "7"
    },
-   "solution": "COLLINS"
+   "solution": "COLLINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0,
+      "meaning": "William, the 18th-century English poet who wrote Ode to Evening"
+     },
+     {
+      "text": "thank-you for hospitality",
+      "at": 7,
+      "meaning": "a letter of thanks sent by a guest after a stay, named after a clergyman in Pride and Prejudice"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In Pride and Prejudice Mr Collins promises his hosts a letter of thanks, so such a letter is called a Collins.",
+     "definitionFit": "William wrote odes in the 18th century, and a guest's letter of thanks is named after Jane Austen's clergyman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 26,
@@ -409,7 +1367,58 @@
     "text": "One of the leading characters in making of Philip Sidney's Arcadia.",
     "enumeration": "5"
    },
-   "solution": "MOPSA"
+   "solution": "MOPSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the leading characters in making of Philip Sidney's Arcadia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "leading characters in",
+       "at": 11,
+       "note": "characters are letters, and the leading ones are those that come first in each word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "making",
+       "at": 33
+      },
+      {
+       "words": "of",
+       "at": 4
+      },
+      {
+       "words": "Philip",
+       "at": 43
+      },
+      {
+       "words": "Sidney's",
+       "at": 50
+      },
+      {
+       "words": "Arcadia",
+       "at": 59
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone plays a big part in Sir Philip Sidney's romance.",
+     "walkthrough": "'leading characters in' takes the first letters of the five words after it. The whole clue also describes a person in Sidney's Arcadia.",
+     "definitionFit": "She is the foolish daughter of the herdsman Dametas in Sidney's 16th-century romance."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 27,
@@ -423,7 +1432,36 @@
     "text": "Inviting passage from Ramsay's anthology.",
     "enumeration": "9"
    },
-   "solution": "EVERGREEN"
+   "solution": "EVERGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ramsay's anthology",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "EVER GREEN",
+     "parts": [
+      {
+       "words": "Inviting passage",
+       "at": 0,
+       "note": "passage is the act of going through, and a traffic light that never changed to red would always invite it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An attractive extract comes from a book of collected writing.",
+     "walkthrough": "'Passage' looks like an extract from a book, but it is the right to go through: a light that is EVER GREEN always invites it.",
+     "definitionFit": "The Scottish poet Allan Ramsay published a collection of old Scots poems under this title in 1724."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "passage"
+    }
+   }
   },
   {
    "number": 28,
@@ -437,7 +1475,69 @@
     "text": "To be still a secret agent on track of the Saint.",
     "enumeration": "8"
    },
-   "solution": "STAGNATE"
+   "solution": "STAGNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To be still",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on track of",
+       "at": 27,
+       "note": "on the track of something means following it, so one part comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Saint",
+       "at": 43,
+       "gives": "ST"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 12,
+         "note": "taken as written"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "secret",
+           "at": 14,
+           "note": "secret means concealed, so the letters are disguised by a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "agent",
+           "at": 21,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spy is still hunting Simon Templar, the Saint of the thrillers.",
+     "walkthrough": "'Still' means motionless here, not 'even now'. 'secret' rearranges only AGENT, into GNATE, and 'on track of' puts A and GNATE after ST.",
+     "definitionFit": "Water that does not move or flow does this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
+   }
   },
   {
    "number": 29,
@@ -451,7 +1551,35 @@
     "text": "Grocery apprentice's burning pound!",
     "enumeration": "6"
    },
-   "solution": "PESTLE"
+   "solution": "PESTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grocery apprentice's burning pound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Grocery apprentice's burning pound",
+       "at": 0,
+       "note": "a pound is a thing that pounds, and a grocer's apprentice carries a burning one as his emblem in a comedy by Beaumont"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Beaumont's comedy The Knight of the Burning Pestle, a grocer's apprentice plays the knight. 'Pound' is neither money nor weight, but a tool for pounding.",
+     "definitionFit": "It is the crushing tool used with a mortar, shown in flames on the apprentice's shield in Beaumont's comedy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pound"
+    }
+   }
   }
  ]
 }
