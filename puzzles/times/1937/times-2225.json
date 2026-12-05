@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-31",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 32 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "34 entries, 62 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
   "printed": {
    "1-across": "PHAETON",
    "1-down": "PASCHAL",
@@ -54,6 +54,9 @@
    "29-across": "ENNOBLE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +70,32 @@
     "text": "Just the vehicle for reckless driver",
     "enumeration": "7"
    },
-   "solution": "PHAETON"
+   "solution": "PHAETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the vehicle for reckless driver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the vehicle for reckless driver",
+       "at": 0,
+       "note": "an open carriage shares its name with the youth of Greek myth who lost control of the sun's chariot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This light horse-drawn carriage is named after the son of Helios, who crashed his father's sun chariot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -81,7 +109,29 @@
     "text": "A festal antipope",
     "enumeration": "7"
    },
-   "solution": "PASCHAL"
+   "solution": "PASCHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "festal",
+      "at": 2,
+      "meaning": "an adjective for things to do with the feast of Easter or Passover"
+     },
+     {
+      "text": "antipope",
+      "at": 9,
+      "meaning": "the name taken by a 12th-century rival to Pope Alexander III"
+     }
+    ],
+    "explanation": {
+     "surface": "A rival pope is in a party mood.",
+     "definitionFit": "It is an adjective for the feast of Easter, and the name of a medieval claimant to the papacy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +145,32 @@
     "text": "\"Nature I loved, and, next to Nature, —\" (W. S. Landor)",
     "enumeration": "3"
    },
-   "solution": "ART"
+   "solution": "ART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Nature I loved, and, next to Nature, —\" (W. S. Landor)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Nature I loved, and, next to Nature, —\" (W. S. Landor)",
+       "at": 0,
+       "note": "a line of verse by Walter Savage Landor with its last word left out, for the solver to supply"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing word in Landor's line is his second love, the work of painters and poets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +184,53 @@
     "text": "Three points about a waistcoat",
     "enumeration": "8"
    },
-   "solution": "TRAVESTY"
+   "solution": "TRAVESTY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about means around, so one part surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Three points",
+       "at": 0,
+       "gives": "TRY",
+       "note": "a try in rugby was worth three points when this puzzle was printed"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 19,
+         "gives": "A",
+         "note": "taken as written"
+        },
+        {
+         "words": "waistcoat",
+         "at": 21,
+         "gives": "VEST",
+         "note": "vest is the tailor's and American word for a waistcoat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has three remarks to make on an item of clothing.",
+     "walkthrough": "No word here defines the answer, which older Times puzzles allowed. 'about' reads as concerning, but it means around."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +244,36 @@
     "text": "I can enter (anag this.)",
     "enumeration": "9"
    },
-   "solution": "NECTARINE"
+   "solution": "NECTARINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag this",
+       "at": 13,
+       "note": "anag is short for anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I can enter",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at the door says they are allowed to come inside.",
+     "walkthrough": "No word here defines the answer, which older Times puzzles allowed. 'anag this' is the setter openly asking for the letters to be rearranged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "enter"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +287,32 @@
     "text": "Commit",
     "enumeration": "7"
    },
-   "solution": "COMMEND"
+   "solution": "COMMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Commit",
+       "at": 0,
+       "note": "a plain definition, in the sense of entrusting something to another's care"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs can mean to entrust, as when a dying person hands their soul to God."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +326,32 @@
     "text": "Upbraid",
     "enumeration": "5"
    },
-   "solution": "CHIDE"
+   "solution": "CHIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upbraid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Upbraid",
+       "at": 0,
+       "note": "a plain definition, in the sense of telling someone off"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean to scold someone for a fault."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -164,6 +364,29 @@
    "clue": {
     "text": "A signal colour",
     "enumeration": "6"
+   },
+   "solution": "MAROON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A signal",
+      "at": 0,
+      "meaning": "a firework that goes off with a loud bang, used as a warning or to call out a lifeboat crew"
+     },
+     {
+      "text": "colour",
+      "at": 9,
+      "meaning": "a dark brownish red"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is describing the shade of a warning light.",
+     "definitionFit": "It is a loud firework set off as a warning, and also a dark brownish red."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -178,7 +401,33 @@
     "text": "Part of the tactics of generals and correspondents",
     "enumeration": "11"
    },
-   "solution": "ENVELOPMENT"
+   "solution": "ENVELOPMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the tactics of generals and correspondents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part of the tactics of generals and correspondents",
+       "at": 0,
+       "note": "a general surrounds an enemy, and a letter writer puts a sheet of paper inside a cover"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Surrounding the enemy is a battle manoeuvre, and a letter is likewise wrapped in its cover before posting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +441,34 @@
     "text": "Many a maid has had a brush with this",
     "enumeration": "7"
    },
-   "solution": "DUSTPAN"
+   "solution": "DUSTPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many a maid has had a brush with this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many a maid has had a brush with this",
+       "at": 0,
+       "note": "the brush is a real one for sweeping floors, not a quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A housemaid sweeps dirt into this flat scoop, using the brush that goes with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "brush"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +482,34 @@
     "text": "Wells of authorship",
     "enumeration": "3"
    },
-   "solution": "SIT"
+   "solution": "SIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wells of authorship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wells of authorship",
+       "at": 0,
+       "note": "three letters placed before 'Wells' complete the surname of a family of writers: Edith, Osbert and Sacheverell"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wells' suggests H. G. Wells, but here it is the end of a longer surname, belonging to three English literary siblings of the 1920s.",
+     "definitionFit": "Joined to the front of 'Wells', these letters name a famous English literary family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wells"
+    }
+   }
   },
   {
    "number": 10,
@@ -220,7 +523,48 @@
     "text": "Roguish, then it shouts incoherently",
     "enumeration": "11"
    },
-   "solution": "ARCHITRAVES"
+   "solution": "ARCHITRAVES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 9,
+       "note": "then says that what comes next in the clue also comes next in the grid"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roguish",
+       "at": 0,
+       "gives": "ARCH",
+       "note": "arch means playfully mischievous, as in an arch smile"
+      },
+      {
+       "words": "it",
+       "at": 14,
+       "gives": "IT",
+       "note": "taken as written"
+      },
+      {
+       "words": "shouts incoherently",
+       "at": 17,
+       "gives": "RAVES",
+       "note": "someone who raves talks or yells wildly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mischievous creature suddenly starts yelling nonsense.",
+     "walkthrough": "No word here defines the answer, which older Times puzzles allowed. 'then' simply sets the pieces in order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -231,7 +575,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Acompetitionlike a nation having talked too much (two words)",
+    "text": "A competition like a nation having talked too much (two words)",
     "enumeration": "5,4",
     "separators": [
      {
@@ -240,7 +584,45 @@
      }
     ]
    },
-   "solution": "HORSERACE"
+   "solution": "HORSERACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A competition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HORSERACE",
+     "indicators": [
+      {
+       "text": "like",
+       "at": 14,
+       "note": "like points to a resemblance, here one of sound and not of spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a nation having talked too much",
+       "at": 19,
+       "gives": "HOARSERACE",
+       "note": "a nation is a race, and people who have talked too much are hoarse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contest resembles a whole country that has chattered itself out.",
+     "walkthrough": "'like' asks for something that sounds like a croaky people, though it reads as an ordinary comparison.",
+     "definitionFit": "The Derby, run by thoroughbreds and jockeys, is one example of such a contest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 12,
@@ -254,7 +636,42 @@
     "text": "5 across in 20",
     "enumeration": "11"
    },
-   "solution": "RECOMMENDED"
+   "solution": "RECOMMENDED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says that one part is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "20",
+       "at": 12,
+       "gives": "REED",
+       "note": "the solution at 20 across"
+      },
+      {
+       "words": "5 across",
+       "at": 0,
+       "gives": "COMMEND",
+       "note": "the solution at 5 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five things out of every twenty are found lying crosswise.",
+     "walkthrough": "No word here defines the answer, which older Times puzzles allowed. 'in' puts one numbered solution inside the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -268,7 +685,42 @@
     "text": "Alternatively cut the deck",
     "enumeration": "5"
    },
-   "solution": "ORLOP"
+   "solution": "ORLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the deck",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Alternatively",
+       "at": 0,
+       "gives": "OR",
+       "note": "or introduces an alternative"
+      },
+      {
+       "words": "cut",
+       "at": 14,
+       "gives": "LOP",
+       "note": "to lop is to cut off, as with branches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player is offered another option: cutting the pack.",
+     "walkthrough": "\"Deck\" suggests playing cards, but it belongs to a ship.",
+     "definitionFit": "On an old sailing warship this was the lowest floor, where the cables were stowed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deck"
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +734,32 @@
     "text": "Legal",
     "enumeration": "5"
    },
-   "solution": "LICIT"
+   "solution": "LICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Legal",
+       "at": 0,
+       "note": "a plain definition, in the sense of allowed by law"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both adjectives describe something permitted, the opposite of forbidden."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -293,10 +770,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "It happensthebet's off",
+    "text": "It happens the bet's off",
     "enumeration": "4"
    },
-   "solution": "IDES"
+   "solution": "IDES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 21,
+       "note": "off means removed, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It happens",
+       "at": 0,
+       "gives": "BETIDES",
+       "note": "betides is an old word for happens, as in 'woe betide'"
+      },
+      {
+       "words": "the bet's",
+       "at": 11,
+       "gives": "BET",
+       "note": "bet is taken as written, and 's is short for is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sometimes a wager gets called off.",
+     "walkthrough": "No word here defines the answer, which older Times puzzles allowed. 'off' reads as cancelled, but it removes the wager from the old verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -316,7 +828,33 @@
      }
     ]
    },
-   "solution": "ELDERTREE"
+   "solution": "ELDERTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It suggests botanical seniority",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It suggests botanical seniority",
+       "at": 0,
+       "note": "the name of this plant sounds as if it were senior to its neighbours"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This plant, with white flowers and dark berries, has a name that also means more advanced in age."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -330,7 +868,33 @@
     "text": "A hand outstretched, but not necessarily in welcome",
     "enumeration": "4"
    },
-   "solution": "SPAN"
+   "solution": "SPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hand outstretched, but not necessarily in welcome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A hand outstretched, but not necessarily in welcome",
+       "at": 0,
+       "note": "the hand is stretched out to measure with, not to greet anyone"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This old measure, nine inches, is the distance from thumb tip to little finger tip when the fingers are spread."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outstretched"
+    }
+   }
   },
   {
    "number": 18,
@@ -344,7 +908,33 @@
     "text": "Book-end, but not in the current sense",
     "enumeration": "8"
    },
-   "solution": "COLOPHON"
+   "solution": "COLOPHON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book-end, but not in the current sense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Book-end, but not in the current sense",
+       "at": 0,
+       "note": "not the prop that holds books up on a shelf, but something printed at the end of a book"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is the note on a volume's last page giving details of its printing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Book-end"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,7 +948,11 @@
     "text": "The colonel and driver the doctor in the lake",
     "enumeration": "4"
    },
-   "solution": "COMO"
+   "solution": "COMO",
+   "annotationWithheld": {
+    "why": "The clue as held is 'The colonel and driver the doctor in the lake'. CO + MO accounts for the answer, but 'driver' does no job and looks like a stray word from 1 across; no scan is held to confirm the printed clue.",
+    "clue": "The colonel and driver the doctor in the lake"
+   }
   },
   {
    "number": 19,
@@ -372,7 +966,32 @@
     "text": "The pipe of peace",
     "enumeration": "7"
    },
-   "solution": "CALUMET"
+   "solution": "CALUMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The pipe of peace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The pipe of peace",
+       "at": 0,
+       "note": "a plain definition of the long ceremonial pipe smoked by some Native American peoples"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Some Native Americans smoked this long ceremonial tobacco holder when making a treaty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -402,7 +1021,32 @@
     "text": "Fat",
     "enumeration": "5"
    },
-   "solution": "OBESE"
+   "solution": "OBESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fat",
+       "at": 0,
+       "note": "a plain definition, as an adjective describing a person's weight"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both adjectives describe someone very overweight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -416,7 +1060,11 @@
     "text": "Doreen's anagram cal seniority two",
     "enumeration": "7"
    },
-   "solution": "ENDORSE"
+   "solution": "ENDORSE",
+   "annotationWithheld": {
+    "why": "The clue as held is 'Doreen's anagram cal seniority two'. The anagram of DOREENS gives the answer, but 'cal seniority two' looks like a stray piece of 16 down; no scan is held to confirm the printed clue.",
+    "clue": "Doreen's anagram cal seniority two"
+   }
   },
   {
    "number": 23,
@@ -430,7 +1078,32 @@
     "text": "Scene of congress in 1878.",
     "enumeration": "6"
    },
-   "solution": "BERLIN"
+   "solution": "BERLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of congress in 1878.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of congress in 1878.",
+       "at": 0,
+       "note": "a plain definition: in 1878 the European powers met to settle the Balkans after the Russo-Turkish War"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bismarck hosted the European powers in the German capital that year to redraw the Balkans."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -444,7 +1117,29 @@
     "text": "A city in subjection",
     "enumeration": "5"
    },
-   "solution": "LIEGE"
+   "solution": "LIEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A city",
+      "at": 0,
+      "meaning": "a city in eastern Belgium, on the Meuse"
+     },
+     {
+      "text": "in subjection",
+      "at": 7,
+      "meaning": "in the feudal system, bound to serve a lord"
+     }
+    ],
+    "explanation": {
+     "surface": "A town has been conquered and is under foreign rule.",
+     "definitionFit": "It is a Belgian place on the Meuse, and also an adjective for a vassal bound to a feudal lord."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -458,7 +1153,32 @@
     "text": "Professed",
     "enumeration": "9"
    },
-   "solution": "PURPORTED"
+   "solution": "PURPORTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Professed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Professed",
+       "at": 0,
+       "note": "a plain definition, in the sense of claimed, perhaps falsely"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both words mean claimed to be something, often with a hint that the claim is untrue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -472,7 +1192,34 @@
     "text": "Pedestrian waterworks",
     "enumeration": "5"
    },
-   "solution": "PUMPS"
+   "solution": "PUMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pedestrian waterworks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pedestrian waterworks",
+       "at": 0,
+       "note": "one word covers both light shoes worn on the feet and machines that move water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are light shoes for the feet and also machines for raising water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pedestrian"
+    }
+   }
   },
   {
    "number": 26,
@@ -486,7 +1233,36 @@
     "text": "Novel form of 15",
     "enumeration": "11"
    },
-   "solution": "MIDDLEMARCH"
+   "solution": "MIDDLEMARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MIDDLE MARCH",
+     "parts": [
+      {
+       "words": "form of 15",
+       "at": 6,
+       "note": "15 across is the Roman date on which Caesar was killed, so this is another way of giving that time of year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The number fifteen takes on a fresh and unusual shape.",
+     "walkthrough": "\"Novel\" looks like an adjective meaning new, but it is a book.",
+     "definitionFit": "George Eliot wrote this long work of fiction about life in an English provincial town."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Novel"
+    }
+   }
   },
   {
    "number": 27,
@@ -500,7 +1276,32 @@
     "text": "Part of 6 and part of 26",
     "enumeration": "3"
    },
-   "solution": "MAR"
+   "solution": "MAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of 6 and part of 26",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part of 6 and part of 26",
+       "at": 0,
+       "note": "the numbers are other clues, and the same three letters in a row are found in both of their solutions"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These three letters run together inside the solutions at both of the numbered clues."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -514,7 +1315,11 @@
     "text": "Turned at bay in",
     "enumeration": "3"
    },
-   "solution": "MOB"
+   "solution": "MOB",
+   "annotationWithheld": {
+    "why": "The clue as held is 'Turned at bay in', which stops at 'in'. The answer turned round is BOM, which with 'bay' makes BOMBAY, so a place such as India seems to be missing; no scan is held to supply the missing words.",
+    "clue": "Turned at bay in"
+   }
   },
   {
    "number": 28,
@@ -528,7 +1333,33 @@
     "text": "Intelligence",
     "enumeration": "7"
    },
-   "solution": "TIDINGS"
+   "solution": "TIDINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intelligence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Intelligence",
+       "at": 0,
+       "note": "a plain definition, in the sense of information received and not of brainpower"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both words can mean news, as in a report brought by a messenger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Intelligence"
+    }
+   }
   },
   {
    "number": 29,
@@ -542,7 +1373,32 @@
     "text": "What can sots or slaves or cowards? Alas, not all the blood of all the Howards (Pope)",
     "enumeration": "7"
    },
-   "solution": "ENNOBLE"
+   "solution": "ENNOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What can sots or slaves or cowards? Alas, not all the blood of all the Howards (Pope)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What can sots or slaves or cowards? Alas, not all the blood of all the Howards (Pope)",
+       "at": 0,
+       "note": "a quotation from Alexander Pope's Essay on Man with its verb left out, for the solver to supply"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pope's missing verb means to raise in rank or character, which he says aristocratic ancestry cannot do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
