@@ -198,6 +198,7 @@ from itertools import combinations, pairwise, zip_longest
 from pathlib import Path
 
 import boilerplate
+import cryptic_epoch
 import dashes
 import definitions
 import enumeration
@@ -265,7 +266,7 @@ FLAGS = ("LENGTH", "ORDER", "APOSTROPHE", "CROSS", "CELLS", "ALTERED", "SWAPPED"
 # /crosswords/cryptic/1183 answers 200 with Quiptic 1,183's clues under a date of
 # 1934-01-18 — but 1934 clears this bar, so what actually refuses it is the
 # date-against-webPublicationDate check in fetch_puzzle.convert().
-EARLIEST_YEAR = 1930
+EARLIEST_YEAR = cryptic_epoch.EARLIEST_YEAR
 
 # The findings that are the PAPER, not the data we made of it: an enumeration no
 # reading of the grid the Guardian published can satisfy, or a numbering the

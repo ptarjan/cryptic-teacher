@@ -583,6 +583,7 @@ def load_unit(paper):
     uses: the unit's start, under the code lock. Not the queue's own
     modules (the other papers' filers, the fetchers)."""
     import code_reach
+import cryptic_epoch
     reach = code_reach.modules(UNIT_MODULES.get(paper, UNIT_MODULES[None]))
     load_reach(reach | {"downloads", "edition_commit", "ocr_remote", "scan_queue"}, reach)
 
@@ -954,7 +955,9 @@ def plan(papers, cache=fa.CACHE, reread=None, out=None):
     try:
         # One scope for the whole plan: each series is listed and the VLM probed once, not per paper.
         with fa.held_once(), plan_fast.scope(fa):
-            return arrange_first_reads(_plan_kept(papers, cache, reread, out), out)
+            planned = _plan_kept(papers, cache, reread, out)
+            # An edition dated before cryptics existed (cryptic_epoch) can file nothing: neither scanned nor read.
+            return arrange_first_reads((cryptic_epoch.without_early(planned[0]), cryptic_epoch.without_early(planned[1]), *planned[2:]), out)
     finally:
         # The listings are a hint for the next process (each stands only while its dir_key does), and
         # pickling them is ~1s CPU a plan: written at most every DIR_SAVE_EVERY seconds, first plan included.
