@@ -18048,6 +18048,37 @@ def solution_crop(sol, number):
     return CROPS / "solutions" / f"{Path(sol['dir']).name}_{sol.get('number', number)}.png"
 
 
+def lone_answers(answers, grid, info, spared=()):
+    """(answers, info) of a solution grid's reading `answers` ({"12-across": word}) without the answers nothing
+    corroborates, when the page's blocks did not settle that it is the puzzle's grid: a reading of blocks under
+    trove_solution_ocr.SURE_BLOCKS that no heavy print's every block found (info "heavy": the classifier read its cells)
+    vouches for keeps only a light bounded_light passed, which a word of another puzzle's grid can by one chance fit
+    (sundaytel-29, 1961: STOCKING off the 1977-02-13 page, blocks 0.858, 8 of the puzzle's 65 blocks read as lights). An
+    answer stands there only when another answer crosses it on the same letter; one that none crosses so (a lone answer,
+    or two crossing on different letters) goes, {light: word} in info["lone"]. A light of `spared` (read twice over: the
+    VLM's, the agreed ones) stands. A sure grid, or a reading with no blocks, is returned as read."""
+    blocks = info.get("blocks")
+    if not answers or info.get("refused") or info.get("heavy") or not isinstance(blocks, (int, float)) \
+            or not 0 < blocks < trove_solution_ocr.SURE_BLOCKS:
+        return answers, info
+    lts = trove_solution_ocr.lights(grid)
+    at = {}
+    for k, w in answers.items():
+        for rc, ch in zip(lts.get(_light_key(k), ()), w):
+            at.setdefault(rc, []).append((k, ch))
+    lone = {}
+    for k, w in answers.items():
+        cells = lts.get(_light_key(k))
+        if k in spared or cells is None or len(cells) != len(w):
+            continue
+        if not any(o != k and ch == c for rc, c in zip(cells, w) for o, ch in at.get(rc, ())):
+            lone[k] = w
+    if not lone:
+        return answers, info
+    return ({k: w for k, w in answers.items() if k not in lone},
+            {**info, "lone": {**(info.get("lone") or {}), **lone}, "accepted": info.get("accepted", 0) - len(lone)})
+
+
 def checked_answers(entries, answers, grid, enums, info, crop=None, crossed=True, every=False, blog=False, agreed=(),
                     vlm=(), pid=None):
     """(answers, info, clash) of a solution grid's reading `answers` ({"12-across": word}) of a puzzle
@@ -18071,6 +18102,7 @@ def checked_answers(entries, answers, grid, enums, info, crop=None, crossed=True
     spell the word alike) skip misread_word; every other check stands. A word of `vlm` (lights whose words vlm_word
     took off the VLM's strips) that uncrossed or held_blank_unchecked would drop for misread_rival's rival stands
     where vlm_stands keeps it ("vlmStood", VLM_RIVALED)."""
+    answers, info = lone_answers(answers, grid, info, set(agreed) | set(vlm))
     # An answer no word (worded) that one letter's change makes one is a misread, not a name: dropped.
     misread = {k for k, a in answers.items() if k not in agreed and misread_word(a, enums.get(_light_key(k)))}
     if misread:
@@ -18207,7 +18239,9 @@ def full_read_answers(paper, number, puzzle, sol, grid, answers, info):
     reading, and another puzzle's grid (wrong_grid: decide files none of its answers, judged on the
     reading as read), are returned as read. The held file's entries settle a clash only when it is
     this tool's on the same grid; else the reading's own (no held answer) do."""
-    if paper.key not in CELLS_CLASSIFIED or not answers or "refused" in info:
+    if paper.key not in CELLS_CLASSIFIED:
+        return lone_answers(answers, grid, info)
+    if not answers or "refused" in info:
         return answers, info
     old = held_file(filing_series(paper), number) or {}
     held = bool((old.get("source") or {}).get("acquiredBy") == TOOL and old.get("entries")
@@ -38739,6 +38773,8 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
         cleared = other_grid_cleared(verdict, series, puzzle["number"], held_path, before)
     if cleared is None:
         cleared = guessed_cleared(verdict, puzzle, held_path)
+    if cleared is None:
+        cleared = lone_cleared(verdict, puzzle["id"], held_path, before)
     if cleared is not None:
         commit(held_at, cleared, verdict)
     if verdict.get("solutionFrom") and not verdict.get("answersOnly"):
@@ -38974,6 +39010,35 @@ def other_grid_cleared(verdict, series, number, held_path, before=None):
     if not changed:
         return None
     verdict["otherGrid"] = changed
+    return old
+
+
+def lone_cleared(verdict, pid, held_path, before=None):
+    """The held file `pid` with the answers blanked that this reading's lone_answers dropped (verdict["solution"]["lone"]:
+    {light: word}), or None: a light whose held answer is that very word, read off the same page (the edition's previous
+    ledger verdict `before` names the same solutionFrom with answers), neither read by hand nor vouched for
+    (clear_unvouched's rules). merge_answers drops no held answer a reading gives none for, so the lone word would stay."""
+    lone = (verdict.get("solution") or {}).get("lone") if isinstance(verdict.get("solution"), dict) else None
+    prior = (before or {}).get(pid) or {}
+    if not lone or not held_path.exists() or not prior.get("solutionFrom") \
+            or prior["solutionFrom"] != verdict.get("solutionFrom") or not prior.get("answers"):
+        return None
+    old = json.loads(held_path.read_text())
+    if (old.get("source") or {}).get("acquiredBy") != TOOL or "blog" in (old.get("solutions") or {}):
+        return None
+    hand = provenance.hand_lights(old)
+    vouched = vouched_held(pid, old["entries"])
+    changed = {}
+    for e in old["entries"]:
+        lid = entry_id(e)
+        if e.get("solution") and e["solution"] == lone.get(lid) and lid not in hand and lid not in vouched:
+            e["solution"] = None
+            e.pop("annotation", None)
+            changed[lid] = None
+    if not changed:
+        return None
+    sync_printed(old, changed)
+    verdict["loneCleared"] = sorted(changed)
     return old
 
 
