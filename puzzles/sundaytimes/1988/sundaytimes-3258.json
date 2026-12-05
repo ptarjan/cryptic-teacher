@@ -15,8 +15,44 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 61 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "PIECEOFCAKE",
+   "2-down": "IDEA",
+   "3-down": "COPE",
+   "4-down": "OUSTED",
+   "5-down": "COUNTERATTACKED",
+   "6-down": "KRUGER",
+   "7-down": "UNHARNESSED",
+   "8-down": "INFANTRYMAN",
+   "9-across": "ANON",
+   "10-across": "TEMPESTUOUS",
+   "11-across": "DATA",
+   "12-down": "CHAINSTORES",
+   "13-down": "PRESUMPTION",
+   "14-across": "FEATHER",
+   "14-down": "FLEABAG",
+   "15-down": "REBOUND",
+   "16-across": "HERALD",
+   "17-across": "RENNET",
+   "18-across": "INSTANTANEOUSLY",
+   "19-across": "SAMBAS",
+   "20-down": "SAVOUR",
+   "21-across": "ENTERA",
+   "21-down": "EAGLET",
+   "22-across": "GALAHAD",
+   "23-across": "OTTO",
+   "24-down": "NEMO",
+   "27-across": "ETON",
+   "28-across": "TRADITIONAL"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,7 +76,28 @@
      }
     ]
    },
-   "solution": "PIECEOFCAKE"
+   "solution": "PIECEOFCAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Easy thing",
+      "at": 0,
+      "meaning": "in the idiom, any task that can be done without effort"
+     },
+     {
+      "text": "to have at teatime",
+      "at": 11,
+      "meaning": "taken literally, a slice of something sweet eaten with the afternoon cuppa"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The idiom means a task needing no effort; literally it is a sweet slice eaten at the British mid-afternoon meal."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -54,7 +111,49 @@
     "text": "Thought a girl brought round the note",
     "enumeration": "4"
    },
-   "solution": "IDEA"
+   "solution": "IDEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thought",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "brought round",
+       "at": 15,
+       "note": "something brought round another thing encircles it, so one piece goes outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 8,
+       "gives": "IDA",
+       "note": "Ida is a girl's name"
+      },
+      {
+       "words": "the note",
+       "at": 29,
+       "gives": "E",
+       "note": "E is a note of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone believed that a young woman had delivered the letter.",
+     "walkthrough": "'Thought' reads as a verb on the surface, but the definition is the noun.",
+     "definitionFit": "A notion formed in the mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Thought"
+    }
+   }
   },
   {
    "number": 3,
@@ -68,7 +167,33 @@
     "text": "How horse traders manage",
     "enumeration": "4"
    },
-   "solution": "COPE"
+   "solution": "COPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How horse traders manage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How horse traders manage",
+       "at": 0,
+       "note": "a dealer in horses has an old trade name, and the verb behind that name also means to get by"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A horse-dealer is a 'coper', so by the pun this verb for getting by is what one does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -82,7 +207,70 @@
     "text": "Dismissed banker dead, Times leader held",
     "enumeration": "6"
    },
-   "solution": "OUSTED"
+   "solution": "OUSTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dismissed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "held",
+         "at": 36,
+         "note": "what is held is kept inside, so a piece goes within the others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "banker",
+         "at": 10,
+         "gives": "OUSE",
+         "note": "a river has banks, and the Ouse is an English river"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 29,
+           "note": "the leader is whatever stands at the front, so an initial letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Times",
+           "at": 23
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "dead",
+       "at": 17,
+       "gives": "D",
+       "note": "d is the abbreviation for died or dead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sacked financier has died, and the newspaper is holding back its editorial.",
+     "walkthrough": "The banker is a river, which has banks; 'leader' gives T from Times, and 'held' puts it inside.",
+     "definitionFit": "Both mean thrown out of a job or position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "banker"
+    }
+   }
   },
   {
    "number": 5,
@@ -96,7 +284,42 @@
     "text": "Teller came under fire but hit back",
     "enumeration": "15"
    },
-   "solution": "COUNTERATTACKED"
+   "solution": "COUNTERATTACKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hit back",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Teller",
+       "at": 0,
+       "gives": "COUNTER",
+       "note": "to tell once meant to count, so a teller is one who counts"
+      },
+      {
+       "words": "came under fire",
+       "at": 7,
+       "gives": "ATTACKED",
+       "note": "someone under fire is being assailed by an enemy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bank clerk was shot at during a raid, but retaliated.",
+     "walkthrough": "The clue's 'came under fire' is loose for the second piece, which is what the person under fire was.",
+     "definitionFit": "Responded to an assault with an assault of one's own."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Teller"
+    }
+   }
   },
   {
    "number": 6,
@@ -110,7 +333,65 @@
     "text": "Former president Kelvin has mad urge to succeed the Queen",
     "enumeration": "6"
    },
-   "solution": "KRUGER"
+   "solution": "KRUGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former president",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to succeed",
+       "at": 37,
+       "note": "to succeed is to come next after, so it tells you which piece follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kelvin",
+       "at": 17,
+       "gives": "K",
+       "note": "K is the symbol for the kelvin, the unit of temperature"
+      },
+      {
+       "words": "the Queen",
+       "at": 48,
+       "gives": "R",
+       "note": "R stands for Regina, Latin for queen"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mad",
+         "at": 28,
+         "note": "mad means deranged, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "urge",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ex-leader has a crazy longing to take over the British throne.",
+     "walkthrough": "The surface suggests an ex-leader hoping to inherit a throne, but 'to succeed' only says what comes after the Queen's letter, once 'mad' has done its stirring.",
+     "definitionFit": "Paul, who led the Transvaal in the Boer era of South Africa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "succeed"
+    }
+   }
   },
   {
    "number": 7,
@@ -124,7 +405,34 @@
     "text": "All traces removed?",
     "enumeration": "11"
    },
-   "solution": "UNHARNESSED"
+   "solution": "UNHARNESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All traces removed?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All traces removed?",
+       "at": 0,
+       "note": "traces are also the straps joining a horse to the cart it pulls"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Traces are the straps by which a horse pulls a cart, so taking them off frees the animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "traces"
+    }
+   }
   },
   {
    "number": 8,
@@ -138,7 +446,58 @@
     "text": "Soldier's child Mary is embarrassed at bearing",
     "enumeration": "11"
    },
-   "solution": "INFANTRYMAN"
+   "solution": "INFANTRYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "child",
+       "at": 10,
+       "gives": "INFANT",
+       "note": "an infant is a very young child"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is embarrassed",
+         "at": 21,
+         "note": "to be embarrassed is to be confused, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mary",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "bearing",
+       "at": 39,
+       "gives": "N",
+       "note": "north is a compass bearing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young girl from a military family is uncomfortable with how she carries herself.",
+     "walkthrough": "'is embarrassed' makes MARY into RYMA.",
+     "definitionFit": "A member of the army who fights on foot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bearing"
+    }
+   }
   },
   {
    "number": 9,
@@ -152,7 +511,48 @@
     "text": "Article about Japanese drama appearing shortly",
     "enumeration": "4"
    },
-   "solution": "ANON"
+   "solution": "ANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shortly",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article"
+      },
+      {
+       "words": "Japanese drama",
+       "at": 14,
+       "gives": "NO",
+       "note": "No (or Noh) is the classical Japanese theatre form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece on the theatre of Tokyo is due in print soon.",
+     "definitionFit": "An old-fashioned adverb for soon, before much time has passed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
+   }
   },
   {
    "number": 10,
@@ -166,7 +566,42 @@
     "text": "Seems put out? Immoderately so!",
     "enumeration": "11"
    },
-   "solution": "TEMPESTUOUS"
+   "solution": "TEMPESTUOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seems put out? Immoderately so!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Immoderately so",
+       "at": 15,
+       "note": "without moderation means wildly, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Seems put out",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody appears annoyed, and to a wildly excessive degree.",
+     "walkthrough": "'out' looks like the anagram signal, but its letters are needed; 'Immoderately so' does the stirring. The whole clue also describes the answer.",
+     "definitionFit": "Someone upset beyond all restraint is stormy in temper."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 11,
@@ -180,7 +615,51 @@
     "text": "At short notice sent back some information",
     "enumeration": "4"
    },
-   "solution": "DATA"
+   "solution": "DATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some information",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "sent back",
+       "at": 16,
+       "note": "something sent back travels the opposite way, so letters are read right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "At",
+         "at": 0
+        },
+        {
+         "words": "short notice",
+         "at": 3,
+         "gives": "AD",
+         "note": "ad is a shortened form of advertisement, a public notice"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Facts are returned in a hurry with hardly any warning.",
+     "definitionFit": "Facts and figures collected for use, such as a computer holds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "notice"
+    }
+   }
   },
   {
    "number": 12,
@@ -200,7 +679,59 @@
      }
     ]
    },
-   "solution": "CHAINSTORES"
+   "solution": "CHAINSTORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "retail premises",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to restrict",
+       "at": 9,
+       "note": "to restrict is to confine, so one piece holds others within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Measures",
+       "at": 0,
+       "gives": "CHAINS",
+       "note": "a chain is an old measure of length, 22 yards"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "south",
+         "at": 29,
+         "gives": "S"
+        },
+        {
+         "words": "rent",
+         "at": 21,
+         "gives": "TORE",
+         "note": "rent and tore both mean ripped"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The government plans to cap what shopkeepers pay their landlords in one part of the country.",
+     "walkthrough": "'rent' is ripped, not money; it follows the S of south, and 'to restrict' puts both inside the measures.",
+     "definitionFit": "Shops that are branches of one company, found on many high streets."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 13,
@@ -214,7 +745,41 @@
     "text": "Parking allowed again? What a cheek!",
     "enumeration": "11"
    },
-   "solution": "PRESUMPTION"
+   "solution": "PRESUMPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a cheek!",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Parking",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the road-sign abbreviation for parking"
+      },
+      {
+       "words": "allowed again",
+       "at": 8,
+       "gives": "RESUMPTION",
+       "note": "if a thing is permitted once more, that is its restarting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is indignant that cars may be left here once more.",
+     "definitionFit": "Taking liberties: impudence that draws an indignant exclamation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cheek"
+    }
+   }
   },
   {
    "number": 14,
@@ -228,7 +793,47 @@
     "text": "An accomplishment to carry the girl — although of so light a weight?",
     "enumeration": "7"
    },
-   "solution": "FEATHER"
+   "solution": "FEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of so light a weight",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to carry",
+       "at": 18,
+       "note": "one who carries has the load attached, so one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An accomplishment",
+       "at": 0,
+       "gives": "FEAT",
+       "note": "a feat is an impressive achievement"
+      },
+      {
+       "words": "the girl",
+       "at": 27,
+       "gives": "HER",
+       "note": "her is the pronoun standing for a girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lifting the young woman is quite an achievement, even though she weighs next to nothing.",
+     "definitionFit": "A bird's plume is the proverbial example of something weighing almost nothing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 14,
@@ -248,7 +853,59 @@
      }
     ]
    },
-   "solution": "FLEABAG"
+   "solution": "FLEABAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the dirty scruff!",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 9,
+       "note": "to embrace is to wrap the arms round, so one piece encloses others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Iris",
+       "at": 4,
+       "gives": "FLAG",
+       "note": "flag is another name for the iris plant"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 19,
+         "gives": "E"
+        },
+        {
+         "words": "seaman",
+         "at": 27,
+         "gives": "AB",
+         "note": "AB stands for able-bodied seaman"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look at that woman hugging a grubby sailor!",
+     "walkthrough": "Iris is a plant rather than a woman.",
+     "definitionFit": "British slang for an unkempt person, as if crawling with insects."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Iris"
+    }
+   }
   },
   {
    "number": 15,
@@ -262,7 +919,41 @@
     "text": "Come back again in spring.",
     "enumeration": "7"
    },
-   "solution": "REBOUND"
+   "solution": "REBOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "again",
+       "at": 10,
+       "gives": "RE",
+       "note": "re- is the prefix meaning again"
+      },
+      {
+       "words": "spring",
+       "at": 19,
+       "gives": "BOUND",
+       "note": "to spring is to leap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor is asked to return once winter is over.",
+     "definitionFit": "To bounce off something and return, as a ball does from a wall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 16,
@@ -276,7 +967,57 @@
     "text": "Usher in. a student among the group",
     "enumeration": "6"
    },
-   "solution": "HERALD"
+   "solution": "HERALD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Usher in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 20,
+       "note": "among means in the midst of, so some letters sit inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the group",
+       "at": 26,
+       "gives": "HERD",
+       "note": "a herd is a group of animals"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 10
+        },
+        {
+         "words": "student",
+         "at": 12,
+         "gives": "L",
+         "note": "L stands for learner"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Show one pupil into the room with the rest of the party.",
+     "definitionFit": "As a verb, to announce the coming of something, as a messenger proclaims a new era."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Usher"
+    }
+   }
   },
   {
    "number": 17,
@@ -290,7 +1031,43 @@
     "text": "Cheese-maker returning the note,",
     "enumeration": "6"
    },
-   "solution": "RENNET"
+   "solution": "RENNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheese-maker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 13,
+       "note": "returning means going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the note",
+       "at": 23,
+       "gives": "TENNER",
+       "note": "a tenner is a British ten-pound banknote"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody from the dairy hands back a message.",
+     "walkthrough": "The note is money, not music or a letter: a ten-pound note, TENNER, which 'returning' reads backwards.",
+     "definitionFit": "The substance from a calf's stomach that curdles milk, the first step in producing Cheddar and the like."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 18,
@@ -304,7 +1081,41 @@
     "text": "Taking immediate action, hurling insults at anyone",
     "enumeration": "15"
    },
-   "solution": "INSTANTANEOUSLY"
+   "solution": "INSTANTANEOUSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking immediate action",
+      "at": 0,
+      "note": "the clue gives a participle phrase for the manner in which something is done at once"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "hurling",
+       "at": 25,
+       "note": "hurling means throwing violently, so the letters land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "insults at anyone",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wastes no time in abusing everybody within range.",
+     "definitionFit": "Doing something in this way means doing it at once, with no delay at all."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hurling"
+    }
+   }
   },
   {
    "number": 19,
@@ -318,7 +1129,49 @@
     "text": "Uncle leads the scholars in the, dancing",
     "enumeration": "6"
    },
-   "solution": "SAMBAS"
+   "solution": "SAMBAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dancing",
+      "at": 33,
+      "note": "the clue's word is a singular activity, where the grid has several kinds of it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leads",
+       "at": 6,
+       "note": "to lead is to go in front, so one piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Uncle",
+       "at": 0,
+       "gives": "SAM",
+       "note": "Uncle Sam is the figure who personifies the United States"
+      },
+      {
+       "words": "the scholars",
+       "at": 12,
+       "gives": "BAS",
+       "note": "BAs are Bachelors of Arts, university graduates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly relative takes the learned guests round the ballroom floor.",
+     "definitionFit": "Lively Brazilian numbers performed on the ballroom floor or at carnival."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Uncle"
+    }
+   }
   },
   {
    "number": 20,
@@ -332,7 +1185,44 @@
     "text": "Specific smell of a hedge, it's said",
     "enumeration": "6"
    },
-   "solution": "SAVOUR"
+   "solution": "SAVOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Specific smell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SAVOUR",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 27,
+       "note": "what is said is heard, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hedge",
+       "at": 18,
+       "gives": "SAVER",
+       "note": "in betting, a saver is a hedge, a second bet laid to cover a loss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People claim that a row of bushes has its own distinctive scent.",
+     "walkthrough": "The hedge belongs to the bookmaker's, not the garden: a saver is a bet that insures another.",
+     "definitionFit": "A distinctive taste or odour belonging to a particular thing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hedge"
+    }
+   }
   },
   {
    "number": 21,
@@ -346,7 +1236,41 @@
     "text": "Inner tubes — ten are twisted",
     "enumeration": "6"
    },
-   "solution": "ENTERA"
+   "solution": "ENTERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inner tubes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "twisted",
+       "at": 22,
+       "note": "twisted means bent out of shape, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ten are",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batch of bicycle tyre parts has got badly tangled.",
+     "walkthrough": "The inner tubes belong to a body, not a bicycle.",
+     "definitionFit": "The plural medical word for intestines, the pipes inside the body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "tubes"
+    }
+   }
   },
   {
    "number": 21,
@@ -360,7 +1284,47 @@
     "text": "Small bird could be teal, for example:",
     "enumeration": "6"
    },
-   "solution": "EAGLET"
+   "solution": "EAGLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 11,
+       "note": "what could be something else may be made into it, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "teal",
+       "at": 20
+      },
+      {
+       "words": "for example",
+       "at": 26,
+       "gives": "EG",
+       "note": "e.g. is the abbreviation meaning for example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One little duck might be what we are looking at.",
+     "walkthrough": "'teal' is only there for its letters, joined by EG and rearranged by 'could be'.",
+     "definitionFit": "The young of a large bird of prey, still a chick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "teal"
+    }
+   }
   },
   {
    "number": 22,
@@ -374,7 +1338,63 @@
     "text": "A convict travelling west conned a knight",
     "enumeration": "7"
    },
-   "solution": "GALAHAD"
+   "solution": "GALAHAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a knight",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "travelling west",
+         "at": 10,
+         "note": "on a map west is to the left, so an across entry's letters run right to left"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "A",
+           "at": 0
+          },
+          {
+           "words": "convict",
+           "at": 2,
+           "gives": "LAG",
+           "note": "lag is British slang for a convict"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "conned",
+       "at": 26,
+       "gives": "HAD",
+       "note": "had means tricked, as in 'you've been had'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A criminal heading for America swindled a man with a title.",
+     "walkthrough": "'travelling west' turns A LAG into GALA.",
+     "definitionFit": "The purest member of King Arthur's Round Table, who found the Holy Grail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "west"
+    }
+   }
   },
   {
    "number": 23,
@@ -389,7 +1409,50 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "OTTO"
+   "solution": "OTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The chap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 12,
+         "note": "to turn is to face the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is the man to ask for help.",
+     "walkthrough": "'to' is used twice: first turned to make OT, then as it stands.",
+     "definitionFit": "A man's first name, as in Bismarck's."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 24,
@@ -403,7 +1466,40 @@
     "text": "Bad omen for a submariner",
     "enumeration": "4"
    },
-   "solution": "NEMO"
+   "solution": "NEMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a submariner",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Bad",
+       "at": 0,
+       "note": "bad means faulty or gone wrong, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "omen",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor beneath the waves sees a sign of trouble ahead.",
+     "definitionFit": "The captain of the Nautilus in Jules Verne's Twenty Thousand Leagues Under the Sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bad"
+    }
+   }
   },
   {
    "number": 25,
@@ -416,6 +1512,38 @@
    "clue": {
     "text": "A girl composing an opera",
     "enumeration": "4"
+   },
+   "solution": "AIDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an opera",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "girl",
+       "at": 2,
+       "gives": "IDA",
+       "note": "Ida is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is writing music for the stage.",
+     "definitionFit": "Verdi's work set in ancient Egypt, named after its Ethiopian heroine."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -439,6 +1567,11 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "COCKALEEKIE",
+   "annotationWithheld": {
+    "why": "Held clue: 'I keel over just before finish of the soup course'. 'I keel' reversed gives LEEKI and the last letter of 'the' gives E, but nothing supplies COCKA; words seem to be missing from the print.",
+    "clue": "I keel over just before finish of the soup course"
    }
   },
   {
@@ -453,7 +1586,46 @@
     "text": "School attended point-to-point",
     "enumeration": "4"
    },
-   "solution": "ETON"
+   "solution": "ETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "School",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "point",
+       "at": 16,
+       "gives": "E",
+       "note": "east is a point of the compass"
+      },
+      {
+       "words": "to",
+       "at": 22
+      },
+      {
+       "words": "point",
+       "at": 25,
+       "gives": "N",
+       "note": "north is a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils and staff had a day out at the steeplechase races.",
+     "walkthrough": "A point-to-point is an amateur British steeplechase; here the points are on the compass.",
+     "definitionFit": "The famous English boarding establishment for boys, near Windsor."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "point-to-point"
+    }
+   }
   },
   {
    "number": 28,
@@ -467,7 +1639,40 @@
     "text": "Restyle and tailor it according to custom",
     "enumeration": "11"
    },
-   "solution": "TRADITIONAL"
+   "solution": "TRADITIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "according to custom",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Restyle",
+       "at": 0,
+       "note": "to restyle is to give a new design, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and tailor it",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Redesign a garment and cut it to suit the customer's order.",
+     "definitionFit": "Done as handed down through the generations, in the long-established way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "custom"
+    }
+   }
   }
  ]
 }
