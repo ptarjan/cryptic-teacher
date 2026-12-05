@@ -117,6 +117,56 @@ def agreement(rows, wanted):
     return score
 
 
+def cut_clue(rows, side, wanted):
+    """(length the clue lists, the lengths of the two pieces a bar at `side` (r, c, "r"|"b") would cut the light to, the
+    light's length) for the light of puzzle-format `rows` that runs across `side`, or None when no listed clue of one count
+    stands on it."""
+    r, c, s = side
+    direction = "across" if s == "r" else "down"
+    two = {(r, c), (r, c + 1)} if s == "r" else {(r, c), (r + 1, c)}
+    for (n, d), cells in rg.light_cells(rows).items():
+        if d == direction and two <= set(cells):
+            for numbers, dd, length in wanted:
+                if dd == d and n in numbers and length is not None:
+                    k = cells.index((r, c)) + 1
+                    return length, (k, len(cells) - k), len(cells)
+    return None
+
+
+def confirmed_bars(found, bars, wanted, lay, best):
+    """`bars` (mirror-pair keys) with each thin pair added whose two sides are both counted by the print: the 180-degree
+    mirror of a bar is one more bar, so a pair not drawn (a rule printed thin one side or both: 865's 13 across, 135's 14 and
+    31 across) is a bar when the clue listed at each of its two sides names exactly the length of one of the two pieces the bar
+    would cut its light to (the light running on past it otherwise) and the lights lie on the lists better with it (agreement). One misread count
+    (a "(0)" for 10, a neighbour's number) is no such pair: its mirror clue does not say the same."""
+    n = len(found["rows"])
+    ratios = pair_ratios(found)
+    while True:
+        rows = lay(bars)
+        added = []
+        for r in range(n):
+            for c in range(n):
+                for s in "rb":
+                    p = (r, c, s)
+                    m = mirror_of(p, n)
+                    if p >= m or min(p, m) in bars or not (0 <= m[0] < n and 0 <= m[1] < n) \
+                            or (s == "r" and c + 1 >= n) or (s == "b" and r + 1 >= n) \
+                            or (s == "r" and m[1] + 1 >= n) or (s == "b" and m[0] + 1 >= n):
+                        continue
+                    cuts = [cut_clue(rows, side, wanted) for side in (p, m)]
+                    if all(x and x[0] != x[2] and x[0] in x[1] and x[0] > 1 for x in cuts):
+                        added.append((sum(ratios.get(p, (0.0, 0.0))), p))
+        # Where the print fits more than one cut (14 across's 6 of 7 cells: after its 6th cell or its 1st), the pair whose
+        # rules read thickest is the bar.
+        for _, p in sorted(added, reverse=True):
+            score = agreement(lay(bars | {p}), wanted)
+            if score > best + 1e-9:
+                bars, best = bars | {p}, score
+                break
+        else:
+            return bars
+
+
 def fit_rows(found, wanted=None):
     """The rows of listener_grid grid `found` with its bars set as mirror pairs (module docstring); with
     `wanted` the unsure pairs flipped where the lights agree better with the listed clues."""
@@ -137,6 +187,7 @@ def fit_rows(found, wanted=None):
                 break
             bars ^= {p}
             best = score
+        bars = confirmed_bars(found, bars, wanted, lay, best)
     n = len(found["rows"])
     return rows_of({s for p in bars for s in (p, mirror_of(p, n))}, n)
 
