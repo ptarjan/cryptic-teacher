@@ -11,7 +11,7 @@ stamped INDY_STACKED_LOOKED, read before the push (or scanned, never read), no s
 from fix_reasons import Reason
 
 TEXT = "Gale Independent page whose heading stood on stacked lines with a one to three figure number (THE INDEPENDENT over CROSSWORD over No. 130 by Setter), read since"
-REREAD = "2026-12-04T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T01:01:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def rescan(row):
