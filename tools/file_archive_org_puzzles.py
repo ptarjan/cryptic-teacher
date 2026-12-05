@@ -4105,10 +4105,15 @@ def opening_cut(lines, grid, cut):
     gx0, _, gx1, gy1 = grid
     bottom = gy1 + 1.8 * (gx1 - gx0)
     start = column_start(lines, cut - OPEN_REACH, cut + OPEN_REACH, gy1, bottom, cut)
+    # OPEN_NUMBERS: a column whose numbers are boxes of their own ("22", then its words) opens where those boxes align
+    # (1932-10-24's Telegraph: the right sub-columns' numbers at x 2232, the gutter by crossings at 2254, inside them).
+    bare = start is None
+    if bare:
+        start = column_start(lines, cut - OPEN_REACH, cut + OPEN_REACH, gy1, bottom, cut, bare=True)
     if start is None:
         return cut
     edge = min(w[0] for ws in lines for w in ws if gy1 <= w[1] < bottom and abs(w[0] - start) <= OPEN_ALIGN
-               and CLUE_OPENING.match(str(w[4])))
+               and (CLUE_OPENING.match(str(w[4])) or bare and _BARE_NUMBER.match(str(w[4]))))
     return min(cut, edge - 1)
 
 
