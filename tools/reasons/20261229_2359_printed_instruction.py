@@ -12,18 +12,30 @@ TEXT = "newspaper crossword printing an instruction over its ACROSS list and sta
 REREAD = "2026-11-19T23:59:00+00:00"  # cutoff placeholder: the lander stamps the real minute
 
 
+_PAGES = []
+
+
+def pages():
+    """The set of "edition:number" keys of tools/data/printed_instruction_pages.json (every page of CROPS/rapid whose cached
+    clue-window words hold a voted instruction over ACROSS, clue_preamble.cached), loaded once."""
+    if not _PAGES:
+        import json
+        from pathlib import Path
+        _PAGES.append(frozenset(json.loads((Path(__file__).resolve().parents[1] / "data" / "printed_instruction_pages.json").read_text())))
+    return _PAGES[0]
+
+
 def due(row):
     """A Gale row (edition "GaleFT2010UKEnglish/2010-04-14", verdicts [{"number": 13359, ...}]) read before the cutoff, a verdict of
-    which is not refused and whose cached clue-window words (CROPS/rapid/<date>_<number>) hold a voted instruction over ACROSS."""
+    which is not refused and whose page is in the list: no page file is opened here."""
     import file_archive_org_puzzles as fa
-    import clue_preamble as cp
     rel = (row or {}).get("edition") or ""
     if not rel.startswith("Gale") or fa.specific_fix_reason(row) \
             or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)):
         return False
-    date = rel.rsplit("/", 1)[-1]
-    return any(isinstance(v, dict) and v.get("number") and not v.get("refused")
-               and cp.cached(str(fa.CROPS / "rapid"), f"{date}_{v['number']}") for v in row.get("verdicts") or ())
+    held = pages()
+    return any(isinstance(v, dict) and v.get("number") and not v.get("refused") and f"{rel}:{v['number']}" in held
+               for v in row.get("verdicts") or ())
 
 
 REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, blanket=True, kept=True, due=due)

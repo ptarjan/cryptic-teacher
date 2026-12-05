@@ -169,7 +169,7 @@ def cached(rapid_dir, key):
     heading, voted as preamble() votes, or None (also with fewer than two cached readers): the rows a reread is due for."""
     import json
     import os
-    readers, box = {}, None
+    readers, box, shown = {}, None, False
     for tag in ("en5", "ch", "times-c8d8d4712b"):
         path = os.path.join(rapid_dir, f"{key}.{tag}.json")
         try:
@@ -181,6 +181,11 @@ def cached(rapid_dir, key):
         if head and held.get("box"):
             readers[tag.split("-")[0]] = (words, [[(head[1], head[3], head[0], head[2], head[4])]])
             box = held["box"]
+            # The two RapidOCR readers are read first: a page where neither shows a line over the heading is none (the
+            # Tesseract file, the largest, is only opened for a page that may hold one).
+            shown = shown or bool(stack_over(words, readers[tag.split("-")[0]][1][0][0], (held["box"][0], held["box"][2])))
+        if tag == "ch" and not shown:
+            return None
     if len(readers) < 2:
         return None
     return preamble(readers, [(box[0], box[2], box[2], box[1])])
