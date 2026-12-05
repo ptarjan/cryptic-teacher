@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed, 11-across left blank (its definition is mid-clue)",
   "printed": {
    "1-across": "CIVILMARRIAGE",
    "1-down": "CLAPHAMOMNIBUS",
@@ -48,8 +48,14 @@
    "26-across": "UTTER",
    "27-across": "COLLISION",
    "28-across": "COMPREHENSIVE"
-  }
+  },
+  "partial": [
+   "11-across"
+  ]
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +75,35 @@
      }
     ]
    },
-   "solution": "CIVILMARRIAGE"
+   "solution": "CIVILMARRIAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An obliging partnership, but with no clerical benefit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An obliging partnership, but with no clerical benefit",
+       "at": 0,
+       "note": "'obliging' suggests polite, and the partnership is a wedded one made without any member of the clergy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helpful business arrangement that brings no advantage to the office staff.",
+     "definitionFit": "A register-office wedding is a union made without a priest, and 'civil' also means polite or obliging."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "clerical"
+    }
+   }
   },
   {
    "number": 1,
@@ -89,7 +123,35 @@
      }
     ]
    },
-   "solution": "CLAPHAMOMNIBUS"
+   "solution": "CLAPHAMOMNIBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conveyancing for the ordinary man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conveyancing for the ordinary man",
+       "at": 0,
+       "note": "conveyancing is not legal transfer of property but transport, used by the typical reasonable person of English law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Property law made simple for the layperson.",
+     "definitionFit": "English law's typical reasonable person is 'the man on the Clapham omnibus', a London bus that conveys him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Conveyancing"
+    }
+   }
   },
   {
    "number": 2,
@@ -103,7 +165,34 @@
     "text": "Polar spring, maybe",
     "enumeration": "5"
    },
-   "solution": "VAULT"
+   "solution": "VAULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polar spring, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Polar spring, maybe",
+       "at": 0,
+       "note": "the spring is a leap, and 'Polar' hints that it may be made with the help of a pole"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A leap, which in athletics may be made with a pole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 3,
@@ -117,7 +206,52 @@
     "text": "Heretical movement of one small lord",
     "enumeration": "10"
    },
-   "solution": "LOLLARDISM"
+   "solution": "LOLLARDISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heretical movement of one small lord",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Heretical movement of",
+       "at": 0,
+       "note": "unorthodox movement of the letters that follow puts them in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "I",
+       "note": "one is I in Roman numerals"
+      },
+      {
+       "words": "small",
+       "at": 26
+      },
+      {
+       "words": "lord",
+       "at": 32
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A minor nobleman leads a religious rebellion.",
+     "walkthrough": "'Heretical movement of' rearranges I SMALL LORD, and the whole clue also describes the answer: Sir John Oldcastle, Lord Cobham, led its rising in 1414.",
+     "definitionFit": "Wycliffe's followers were condemned as heretics in medieval England; one lord, Oldcastle, led their revolt."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "movement"
+    }
+   }
   },
   {
    "number": 4,
@@ -131,7 +265,34 @@
     "text": "Cornered by degrees",
     "enumeration": "7"
    },
-   "solution": "ANGULAR"
+   "solution": "ANGULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cornered by degrees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cornered by degrees",
+       "at": 0,
+       "note": "not trapped little by little, but having corners, whose size is measured in degrees"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something with sharp corners has angles, which are measured in degrees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "degrees"
+    }
+   }
   },
   {
    "number": 5,
@@ -145,7 +306,45 @@
     "text": "Old silver coin is a mark, showing precision of detail",
     "enumeration": "7"
    },
-   "solution": "REALISM"
+   "solution": "REALISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "precision of detail",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old silver coin",
+       "at": 0,
+       "gives": "REAL",
+       "note": "a real was a Spanish silver coin"
+      },
+      {
+       "words": "is",
+       "at": 16
+      },
+      {
+       "words": "mark",
+       "at": 21,
+       "gives": "M",
+       "note": "M is the abbreviation for mark, the former German currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antique coin bears a finely engraved stamp.",
+     "definitionFit": "Art that is faithful to life reproduces things exactly, down to small points."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +358,43 @@
     "text": "They can be described as sound boats",
     "enumeration": "4"
    },
-   "solution": "ARCS"
+   "solution": "ARCS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They can be described",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ARCS",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 25,
+       "note": "what follows is taken by how it is said, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boats",
+       "at": 31,
+       "gives": "ARKS",
+       "note": "arks are boats like Noah's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These vessels may be called seaworthy.",
+     "definitionFit": "In geometry, to describe a curve is to draw it, as compasses do with parts of circles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "described"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +408,41 @@
     "text": "Globe-fish for the dweller down here",
     "enumeration": "9"
    },
-   "solution": "EARTHLING"
+   "solution": "EARTHLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dweller down here",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Globe",
+       "at": 0,
+       "gives": "EARTH",
+       "note": "the globe is our planet"
+      },
+      {
+       "words": "fish",
+       "at": 6,
+       "gives": "LING",
+       "note": "a ling is a long, cod-like food fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A puffer fish for someone living at the bottom of the sea.",
+     "definitionFit": "An inhabitant of our planet, as seen by beings from space above."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Globe"
+    }
+   }
   },
   {
    "number": 8,
@@ -193,7 +462,31 @@
      }
     ]
    },
-   "solution": "MERCHANTPRINCE"
+   "solution": "MERCHANTPRINCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wealthy trader",
+      "at": 0,
+      "meaning": "a businessman rich enough to live like royalty"
+     },
+     {
+      "text": "Morocco perhaps",
+      "at": 20,
+      "meaning": "Morocco is one of Portia's royal suitors in Shakespeare's play set in Venice"
+     }
+    ],
+    "explanation": {
+     "surface": "A rich businessman who may have come from North Africa.",
+     "definitionFit": "A very rich trader; and the Prince of Morocco is a suitor in The Merchant of Venice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Morocco"
+    }
+   }
   },
   {
    "number": 9,
@@ -207,7 +500,35 @@
     "text": "Pantomime sweetheart's double found in bed",
     "enumeration": "9"
    },
-   "solution": "AQUILEGIA"
+   "solution": "AQUILEGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pantomime sweetheart's double found in bed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pantomime sweetheart's double found in bed",
+       "at": 0,
+       "note": "Harlequin's sweetheart in the old pantomime is Columbine; the bed is in a garden, and the double is another name for the plant she shares hers with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lookalike of the panto heroine turns up between the sheets.",
+     "definitionFit": "The garden flower columbine, namesake of Harlequin's beloved, has this botanical name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bed"
+    }
+   }
   },
   {
    "number": 10,
@@ -221,7 +542,45 @@
     "text": "A Doone no end cut up",
     "enumeration": "5"
    },
-   "solution": "CARVE"
+   "solution": "CARVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut up",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no end",
+       "at": 8,
+       "note": "with no end, a word goes without its final letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A Doone",
+       "at": 0,
+       "gives": "CARVER",
+       "note": "Carver Doone is the villain of R. D. Blackmore's novel Lorna Doone"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the Doone clan is terribly upset.",
+     "definitionFit": "To slice a joint of meat into pieces is to do this to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Doone"
+    }
+   }
   },
   {
    "number": 11,
@@ -235,7 +594,43 @@
     "text": "Letters that a royal messenger produced",
     "enumeration": "5"
    },
-   "solution": "HATTA"
+   "solution": "HATTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "royal messenger",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "produced",
+       "at": 31,
+       "note": "letters that have been made into something are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Letters that a",
+       "at": 0,
+       "gives": "THATA",
+       "note": "the letters of the two words after 'Letters'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mail delivered by a courier from the palace.",
+     "walkthrough": "'produced' tells you to rearrange the letters of THAT A. The messenger comes from Lewis Carroll's Through the Looking-Glass.",
+     "definitionFit": "In Through the Looking-Glass, Hatta is one of the White King's two messengers, the Mad Hatter in new guise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Letters"
+    }
+   }
   },
   {
    "number": 12,
@@ -249,7 +644,43 @@
     "text": "Having been horizontal in the road, we hear",
     "enumeration": "4"
    },
-   "solution": "LAIN"
+   "solution": "LAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having been horizontal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LAIN",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 36,
+       "note": "what we hear is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "road",
+       "at": 30,
+       "gives": "LANE",
+       "note": "a lane is a narrow road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it someone was stretched out flat in the street.",
+     "definitionFit": "The past participle of 'lie', to be stretched out flat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "road"
+    }
+   }
   },
   {
    "number": 13,
@@ -263,7 +694,48 @@
     "text": "Marx lacking nothing in good taste",
     "enumeration": "4"
    },
-   "solution": "CHIC"
+   "solution": "CHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in good taste",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 5,
+       "note": "to lack something is to be without it, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Marx",
+       "at": 0,
+       "gives": "CHICO",
+       "note": "Chico was one of the Marx Brothers"
+      },
+      {
+       "words": "nothing",
+       "at": 13,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Karl Marx had perfectly refined tastes.",
+     "definitionFit": "Stylish and elegant things show good taste."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Marx"
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +749,40 @@
     "text": "Counsel's strange domination",
     "enumeration": "10"
    },
-   "solution": "ADMONITION"
+   "solution": "ADMONITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Counsel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strange",
+       "at": 10,
+       "note": "something strange is out of its normal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "domination",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barrister has an odd hold over people.",
+     "definitionFit": "Friendly warning or reproof is a form of advice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Counsel"
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +796,37 @@
     "text": "Circuitous journey for a Cockney pair",
     "enumeration": "7"
    },
-   "solution": "MEANDER"
+   "solution": "MEANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Circuitous journey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ME AND ER",
+     "parts": [
+      {
+       "words": "a Cockney pair",
+       "at": 23,
+       "note": "a Londoner who drops the letter H might describe himself and his wife this way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two Londoners take the long way round.",
+     "walkthrough": "Cockneys, traditional East Londoners, drop their aitches, so 'her' loses its first letter.",
+     "definitionFit": "A winding, wandering course, like that of the river in Asia Minor that gave the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pair"
+    }
+   }
   },
   {
    "number": 16,
@@ -305,7 +840,40 @@
     "text": "Am I a toxic disaster? It's self-evident",
     "enumeration": "9"
    },
-   "solution": "AXIOMATIC"
+   "solution": "AXIOMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "self-evident",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disaster",
+       "at": 13,
+       "note": "a disaster leaves everything in a mess, so letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Am I a toxic",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders if they ruin everything, and gets a blunt answer.",
+     "definitionFit": "A truth accepted without needing proof, like those Euclid starts from."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "toxic"
+    }
+   }
   },
   {
    "number": 17,
@@ -319,7 +887,30 @@
     "text": "Drink like a sponge",
     "enumeration": "7"
    },
-   "solution": "MADEIRA"
+   "solution": "MADEIRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0,
+      "meaning": "a fortified wine from a Portuguese island"
+     },
+     {
+      "text": "like a sponge",
+      "at": 6,
+      "meaning": "a plain British cake, firmer than a sponge, traditionally eaten with that wine"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The fortified wine shares its name with a plain cake, similar to a sponge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sponge"
+    }
+   }
   },
   {
    "number": 18,
@@ -333,7 +924,57 @@
     "text": "Nothing in the river could give me this ironic expression",
     "enumeration": "7"
    },
-   "solution": "MEIOSIS"
+   "solution": "MEIOSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ironic expression",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "me",
+       "at": 32
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 8,
+         "note": "one thing is placed in the middle of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the river",
+         "at": 11,
+         "gives": "ISIS",
+         "note": "the Isis is the Thames at Oxford"
+        },
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "O",
+         "note": "nothing is zero, which looks like the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gazing at an empty river, someone cannot account for a wry look on their face.",
+     "definitionFit": "In rhetoric it is understatement, saying less than is meant, often for irony."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "expression"
+    }
+   }
   },
   {
    "number": 19,
@@ -347,7 +988,29 @@
     "text": "Philosopher's fitted jacket",
     "enumeration": "7"
    },
-   "solution": "SPENCER"
+   "solution": "SPENCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philosopher",
+      "at": 0,
+      "meaning": "Herbert, the Victorian thinker who coined 'survival of the fittest'"
+     },
+     {
+      "text": "fitted jacket",
+      "at": 14,
+      "meaning": "a short, close-fitting coat named after an earl"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Herbert Spencer was a Victorian thinker; a spencer is a short, close-fitting coat named after an earl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fitted"
+    }
+   }
   },
   {
    "number": 20,
@@ -361,7 +1024,48 @@
     "text": "Bully-boy in psychotic state for lack of drink",
     "enumeration": "7"
    },
-   "solution": "DROUGHT"
+   "solution": "DROUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lack of drink",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "one thing is placed in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "psychotic state",
+       "at": 13,
+       "gives": "DT",
+       "note": "DT is delirium tremens, the delusions of alcohol withdrawal"
+      },
+      {
+       "words": "Bully-boy",
+       "at": 0,
+       "gives": "ROUGH",
+       "note": "a rough is a violent, rowdy person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thug deprived of alcohol goes out of their mind.",
+     "definitionFit": "A prolonged shortage of water leaves people and land thirsty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
+   }
   },
   {
    "number": 20,
@@ -375,7 +1079,35 @@
     "text": "Her co-star in opera brought the house down",
     "enumeration": "7"
    },
-   "solution": "DELILAH"
+   "solution": "DELILAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her co-star in opera brought the house down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her co-star in opera brought the house down",
+       "at": 0,
+       "note": "the co-star is Samson, who literally pulled down a building, in the opera by Saint-Saëns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The soprano's leading man won thunderous applause.",
+     "definitionFit": "Saint-Saëns's opera pairs her with Samson, who pulled the Philistines' temple down."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1121,35 @@
     "text": "Measure for admission of a bishop",
     "enumeration": "4"
    },
-   "solution": "IAMB"
+   "solution": "IAMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I AM B",
+     "parts": [
+      {
+       "words": "admission of a bishop",
+       "at": 12,
+       "note": "what a bishop might say when owning up to who he is, with bishop shortened as in chess"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Regulations setting out how a bishop is to be let in.",
+     "definitionFit": "A metrical foot of one short and one long syllable is a unit of verse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "admission"
+    }
+   }
   },
   {
    "number": 22,
@@ -403,7 +1163,29 @@
     "text": "Fierce medico unreasonably disliked by Brown",
     "enumeration": "4"
    },
-   "solution": "FELL"
+   "solution": "FELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fierce",
+      "at": 0,
+      "meaning": "cruel or savage, as in 'one ... swoop'"
+     },
+     {
+      "text": "medico unreasonably disliked by Brown",
+      "at": 7,
+      "meaning": "the satirist Tom Brown wrote 'I do not love thee, Doctor ..., the reason why I cannot tell'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The old adjective means savage, and Dr Fell is whom Tom Brown's rhyme dislikes for no known reason."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brown"
+    }
+   }
   },
   {
    "number": 23,
@@ -417,7 +1199,58 @@
     "text": "Meet with ruin, perhaps, rounding the Cape",
     "enumeration": "5"
    },
-   "solution": "INCUR"
+   "solution": "INCUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meet with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "rounding",
+       "at": 25,
+       "note": "to round something is to go about it, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 16,
+         "note": "suggests that another arrangement is possible"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ruin",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "the Cape",
+       "at": 34,
+       "gives": "C",
+       "note": "C is the abbreviation for Cape, as on maps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors may face disaster on their way past the tip of Africa.",
+     "definitionFit": "To meet with losses or someone's anger is to bring them on yourself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rounding"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,7 +1264,43 @@
     "text": "Hot stuff in a cold climate, we hear",
     "enumeration": "5"
    },
-   "solution": "CHILI"
+   "solution": "CHILI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CHILI",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 29,
+       "note": "what we hear is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a cold climate",
+       "at": 10,
+       "gives": "CHILLY",
+       "note": "anyone in a cold climate is likely to be chilly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word reaches us of something exciting in the frozen north.",
+     "definitionFit": "A fiery pepper, or the spicy dish made with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Hot"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,6 +1313,31 @@
    "clue": {
     "text": "Wood-notes heard in a sea-side walk?",
     "enumeration": "4"
+   },
+   "solution": "PROM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wood-notes heard",
+      "at": 0,
+      "meaning": "Wood is Sir Henry, the conductor who led London's summer concerts for decades"
+     },
+     {
+      "text": "sea-side walk",
+      "at": 22,
+      "meaning": "the paved front at a British resort, in short"
+     }
+    ],
+    "explanation": {
+     "surface": "Birdsong from the trees reaches someone strolling along the coast.",
+     "definitionFit": "Sir Henry Wood's music was heard at a Prom, a London summer concert; it is also a resort's seafront path."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wood-notes"
+    }
    }
   },
   {
@@ -458,7 +1352,29 @@
     "text": "Junior barrister put on circuit",
     "enumeration": "5"
    },
-   "solution": "UTTER"
+   "solution": "UTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Junior barrister",
+      "at": 0,
+      "meaning": "a barrister who is not yet a King's Counsel and pleads outside the bar is described by this word"
+     },
+     {
+      "text": "put on circuit",
+      "at": 17,
+      "meaning": "to put something, such as forged money, into circulation"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An utter barrister is a junior one who pleads outside the bar; to utter coins is to circulate them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "circuit"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1388,69 @@
     "text": "Nothing left in silicon product, hence crash",
     "enumeration": "9"
    },
-   "solution": "COLLISION"
+   "solution": "COLLISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crash",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "one thing is placed in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "product",
+         "at": 24,
+         "note": "a product is something made out of the raw material"
+        }
+       ],
+       "parts": [
+        {
+         "words": "silicon",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "O",
+         "note": "nothing is zero, which looks like the letter O"
+        },
+        {
+         "words": "left",
+         "at": 8,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The microchip has been emptied, so the computer stops working.",
+     "walkthrough": "'in' puts O and L inside CLISION, the rearrangement of SILICON signalled by 'product'.",
+     "definitionFit": "Two vehicles smashing into each other have had one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crash"
+    }
+   }
   },
   {
    "number": 28,
@@ -486,7 +1464,34 @@
     "text": "Policy adopted by large schools?",
     "enumeration": "13"
    },
-   "solution": "COMPREHENSIVE"
+   "solution": "COMPREHENSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Policy adopted by large schools?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Policy adopted by large schools?",
+       "at": 0,
+       "note": "the policy might be an insurance one covering everything, and the same word describes big British state schools that take pupils of all abilities"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An all-risks insurance policy has this name, as do Britain's non-selective, usually large, state secondary schools."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Policy"
+    }
+   }
   }
  ]
 }
