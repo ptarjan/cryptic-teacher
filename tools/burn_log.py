@@ -315,7 +315,7 @@ class Log:
             self.costs.append((now, tok, clues or 1, rule, pid))
             self.cost_hist.append((now, tok, clues or 1))
 
-    def warn(self, now, kind, text, evidence, wake=True, wake_kind=None):
+    def warn(self, now, kind, text, evidence, wake=True, wake_kind=None, keep=3):
         """A ⚠️ line, plus a wake (at most one per kind of warning per hour) with its evidence."""
         line = self.out(now, "⚠️", text)
         key = wake_kind or kind.split(":")[0]
@@ -324,7 +324,7 @@ class Log:
         if now - self.wake_at.get(key, -WAKE_EVERY_S) >= WAKE_EVERY_S:
             more = self.wake_more.pop(key, 0)
             body = "Burn: " + text + (f" ({more} more warnings of this kind in the last hour)" if more else "")
-            body += "".join("\n  " + clip(e, 200) for e in list(evidence)[-3:])
+            body += "".join("\n  " + clip(e, 200) for e in list(evidence)[-keep:])
             self.wake_at[key] = now
             self.wakes.append((now, key, body))
             if self.notify:
@@ -379,7 +379,8 @@ class Log:
                 evidence = [f"{pid}: {reason[:200]}"]
                 detail = f": {clip(reason, 160)}"
             out += self.warn(now, "parked", f"{lead}{detail}; every class: `failed_inputs.py triage annotate`",
-                             evidence, wake_kind=("parked-burst:" if burst else "parked:") + key)
+                             evidence, wake_kind=("parked-burst:" + key if burst else "parked:" + cls),
+                             keep=len(evidence))
         return out
 
     def condition(self, now, kind, bad, text, evidence, clear_text, held_for=0):

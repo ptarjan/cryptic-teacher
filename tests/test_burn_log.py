@@ -250,7 +250,7 @@ for i, a in enumerate(["QRS", "XYZ", "MNO"], 1):
 check(len(sent_w), 1 + 3, "withdrawals of new reasons still wake one by one below the burst")
 wdr(4, 4, "XYZ")
 check(len(sent_w), 5, "the fifth in an hour wakes as a burst even when its reason repeats a class")
-check("5 puzzles withdrawn by the run" in sent_w[-1] and "times-300: held printed answer ABC" in sent_w[-1], True, "the burst lists each id with its reason's start")
+check("5 puzzles withdrawn by the run" in sent_w[-1] and all(f"times-{300 + i}: held printed answer" in sent_w[-1] for i in range(5)), True, "the burst lists each id with its reason's start")
 wdr(5, 5, "XYZ")
 check(len(sent_w), 5, "not again within the hour")
 wdr(6, 3700, "XYZ")
