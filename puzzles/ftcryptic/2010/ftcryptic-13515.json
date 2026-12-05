@@ -16,8 +16,25 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 9 answers the paper printed",
+  "printed": {
+   "3-down": "IGLOO",
+   "9-across": "MEMEL",
+   "15-across": "POLE",
+   "17-down": "AMUNDSEN",
+   "18-across": "PASS",
+   "19-down": "SHEBEEN",
+   "23-across": "BLACK",
+   "25-down": "SCOTT",
+   "28-across": "NEY"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,6 +53,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TALKINGSHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speaking of work",
+      "at": 0,
+      "meaning": "chatting about your job with colleagues, often when off duty"
+     },
+     {
+      "text": "where nothing gets done?",
+      "at": 17,
+      "meaning": "a dismissive name for a body or meeting that debates endlessly and never acts"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Colleagues chatting about their jobs do the first; a committee that only debates and never acts is the second."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -49,6 +88,73 @@
    "clue": {
     "text": "Fear of unknown following small boy, nothing less than a fool",
     "enumeration": "8"
+   },
+   "solution": "TIMIDITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 16,
+       "note": "following means coming after, so one part stands behind the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small boy",
+       "at": 26,
+       "gives": "TIM",
+       "note": "Tiny Tim is the little boy in Dickens's A Christmas Carol, and Tim is a short boy's name"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "less than",
+         "at": 45,
+         "note": "less means minus, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a fool",
+         "at": 55,
+         "gives": "IDIOT",
+         "note": "an idiot is a fool"
+        },
+        {
+         "words": "nothing",
+         "at": 37,
+         "gives": "O",
+         "note": "O looks like a zero"
+        }
+       ]
+      },
+      {
+       "words": "unknown",
+       "at": 8,
+       "gives": "Y",
+       "note": "y is a common algebraic unknown"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An utter fool is scared of whatever might be trailing a little lad.",
+     "walkthrough": "'nothing less than' reads as 'an absolute', but 'less than' is a subtraction. 'following' sends the algebraic unknown to the end.",
+     "definitionFit": "Each is a readiness to be frightened, a lack of courage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -63,6 +169,41 @@
     "text": "The sun that shines on Peru is found in Cyprus",
     "enumeration": "8",
     "countFrom": "grid"
+   },
+   "solution": "LIMASSOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found in Cyprus",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "that shines on Peru",
+       "at": 8,
+       "gives": "LIMAS",
+       "note": "Lima is the capital of Peru, so what shines there is Lima's"
+      },
+      {
+       "words": "The sun",
+       "at": 0,
+       "gives": "SOL",
+       "note": "Sol is the Latin name for the sun, and the Roman sun god"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The same sunshine reaches South America and a Mediterranean island.",
+     "walkthrough": "Peru's own currency is also called the sol, which suits the clue.",
+     "definitionFit": "It is a port city on the south coast of that Mediterranean island."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -77,7 +218,53 @@
     "text": "I stick, reportedly, with home in the north",
     "enumeration": "5"
    },
-   "solution": "IGLOO"
+   "solution": "IGLOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "home in the north",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "op": "homophone",
+       "spelt": "GLOO",
+       "indicators": [
+        {
+         "text": "reportedly",
+         "at": 9,
+         "note": "reportedly means a word is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stick",
+         "at": 2,
+         "gives": "GLUE",
+         "note": "to glue things is to stick them together"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is said to be staying loyal to their house up north.",
+     "walkthrough": "'reportedly' signals a homophone, and it applies only to 'stick'. The north is the Arctic.",
+     "definitionFit": "Inuit hunters in the Arctic built this domed shelter from blocks of snow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stick"
+    }
+   }
   },
   {
    "number": 4,
@@ -96,6 +283,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GAPYEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "continuum of education now interrupted",
+      "at": 11,
+      "note": "a break in someone's otherwise continuous studies"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Space",
+       "at": 0,
+       "gives": "GAP",
+       "note": "a gap is an empty space between things"
+      },
+      {
+       "words": "time",
+       "at": 6,
+       "gives": "YEAR",
+       "note": "a year is a length of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lessons on Einstein's physics have been broken off.",
+     "walkthrough": "'Space-time continuum' is a phrase from physics, but the clue splits after 'time'.",
+     "definitionFit": "Students take this break from their studies, usually between school and university."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "continuum"
+    }
    }
   },
   {
@@ -115,6 +339,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HURRYUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get on with it!",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Producer of Ben Hur",
+       "at": 0,
+       "gives": "HUR",
+       "note": "Ben means 'son of' in Hebrew, so the man who fathered Ben Hur was Hur"
+      },
+      {
+       "words": "Right",
+       "at": 21,
+       "gives": "R"
+      },
+      {
+       "words": "yes",
+       "at": 28,
+       "gives": "YUP",
+       "note": "yup is an informal yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone impatiently tells the maker of a Hollywood epic to start work.",
+     "walkthrough": "The producer is a father, not a film-maker.",
+     "definitionFit": "Either is an impatient order to somebody who is being slow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Producer"
+    }
    }
   },
   {
@@ -134,6 +400,56 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PORTSALUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French cheese",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "harbour",
+       "at": 17,
+       "gives": "PORT",
+       "note": "a port is a harbour"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with no",
+         "at": 25,
+         "note": "with no means lacking, so something has to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "acknowledgement",
+         "at": 41,
+         "gives": "SALUTE",
+         "note": "a salute is a gesture acknowledging someone"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cargo of cheese from France sits at the docks and nobody English has noticed it.",
+     "walkthrough": "'with no' takes the E from SALUTE, leaving SALUT.",
+     "definitionFit": "Trappist monks in Brittany and Maine first made this mild, orange-rinded variety."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -148,10 +464,46 @@
     "text": "Place marshal on the Thames",
     "enumeration": "6"
    },
+   "solution": "PUT",
    "group": [
     "7-across",
     "28-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the Thames",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Place",
+       "at": 0,
+       "gives": "PUT",
+       "note": "to place something is to put it somewhere"
+      },
+      {
+       "words": "marshal",
+       "at": 6,
+       "gives": "NEY",
+       "note": "Michel Ney was one of Napoleon's marshals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to station an officer beside London's river.",
+     "walkthrough": "'Place' reads as an order to station someone, and the marshal is a real one, from Napoleon's army.",
+     "definitionFit": "It is a riverside district of south-west London, where the Oxford and Cambridge Boat Race starts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "marshal"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,6 +516,53 @@
    "clue": {
     "text": "Soapbox — at its heart, general dislike incurred",
     "enumeration": "6"
+   },
+   "solution": "PODIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soapbox",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "heart",
+         "at": 17,
+         "note": "the heart of something is its centre, so only the central letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "its",
+         "at": 13,
+         "gives": "SOAPBOX",
+         "note": "'its' refers back to the soapbox, so this is the word soapbox"
+        }
+       ]
+      },
+      {
+       "words": "general dislike incurred",
+       "at": 24,
+       "gives": "ODIUM",
+       "note": "odium is widespread hatred that someone has brought on themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A street speaker's ranting has made them unpopular with everyone.",
+     "walkthrough": "'heart' picks the P from the centre of SOAPBOX, the word 'its' stands for.",
+     "definitionFit": "Each is a raised platform for a person making a speech."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -177,6 +576,42 @@
    "clue": {
     "text": "Have problems (probably) with starter article",
     "enumeration": "6"
+   },
+   "solution": "TEETHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have problems (probably)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "starter",
+       "at": 30,
+       "gives": "TEE",
+       "note": "a tee is where play on a golf hole starts"
+      },
+      {
+       "words": "article",
+       "at": 38,
+       "gives": "THE",
+       "note": "the is the definite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer is likely to struggle with the first piece they have to produce.",
+     "walkthrough": "Early difficulties in a new project are called teething troubles, which is why the definition talks of problems.",
+     "definitionFit": "A baby growing its first gnashers is likely to be sore and fretful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "starter"
+    }
    }
   },
   {
@@ -191,7 +626,53 @@
     "text": "Double self-assertion by student of the Baltic",
     "enumeration": "5"
    },
-   "solution": "MEMEL"
+   "solution": "MEMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the Baltic",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "Double",
+         "at": 0,
+         "note": "double tells you to write the same thing down two times over"
+        }
+       ],
+       "parts": [
+        {
+         "words": "self-assertion",
+         "at": 7,
+         "gives": "ME",
+         "note": "someone asserting themselves says 'me!'"
+        }
+       ]
+      },
+      {
+       "words": "student",
+       "at": 25,
+       "gives": "L",
+       "note": "L is for learner, as on a learner driver's plate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone studying the Baltic region insists on their own importance twice over.",
+     "walkthrough": "'Double' repeats ME. The port is now Klaipėda in Lithuania; the clue uses its old German name.",
+     "definitionFit": "This is the German name of a port on that sea, now Klaipėda in Lithuania."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -204,6 +685,41 @@
    "clue": {
     "text": "Leave higher ground for game",
     "enumeration": "9"
+   },
+   "solution": "PARTRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Leave",
+       "at": 0,
+       "gives": "PART",
+       "note": "to part is to leave or go away"
+      },
+      {
+       "words": "higher ground",
+       "at": 6,
+       "gives": "RIDGE",
+       "note": "a ridge is a long raised strip of land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone comes down off the hill to go and play a match.",
+     "definitionFit": "Game here means wild birds and animals shot for sport or food, and this bird is one of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -217,6 +733,60 @@
    "clue": {
     "text": "Craft of explorers going without liquor, including one's fellow",
     "enumeration": "9"
+   },
+   "solution": "DISCOVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Craft of explorers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 41,
+       "note": "including means having something within, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "going without liquor",
+       "at": 19,
+       "gives": "DRY",
+       "note": "someone who is dry drinks no alcohol"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one's",
+         "at": 51,
+         "gives": "IS",
+         "note": "one is I in Roman numerals, and the 's stays"
+        },
+        {
+         "words": "fellow",
+         "at": 57,
+         "gives": "COVE",
+         "note": "cove is old British slang for a chap"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expedition ship sails with no alcohol aboard, even for one's companion.",
+     "walkthrough": "'including' puts the later pieces inside DRY. The craft is a ship, not a skill.",
+     "definitionFit": "This was the ship that carried Scott and Shackleton to the Antarctic in 1901."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Craft"
+    }
    }
   },
   {
@@ -237,10 +807,62 @@
      }
     ]
    },
+   "solution": "SOUTH",
    "group": [
     "12-across",
     "15-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goal of explorers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to keep",
+       "at": 25,
+       "note": "to keep something is to hold it, so one part holds the others within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 20,
+       "gives": "SOLE",
+       "note": "a sole is a flat sea fish"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "out",
+         "at": 33
+        },
+        {
+         "words": "sauce",
+         "at": 37,
+         "gives": "HP",
+         "note": "HP is a well-known British brand of brown sauce"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Explorers are after a fish that does not need any sauce.",
+     "walkthrough": "'keep out' looks like one phrase meaning exclude, but the clue splits it: 'to keep' signals the container, and the next word is taken as written.",
+     "definitionFit": "Amundsen and Scott raced each other to reach this most southerly point on Earth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "keep"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,6 +875,58 @@
    "clue": {
     "text": "Line on screen given to blade with pound inside",
     "enumeration": "7"
+   },
+   "solution": "TOOLBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Line on screen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 21
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "inside",
+         "at": 41,
+         "note": "inside says that one part sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blade",
+         "at": 24,
+         "gives": "OAR",
+         "note": "rowers call an oar a blade"
+        },
+        {
+         "words": "pound",
+         "at": 35,
+         "gives": "LB",
+         "note": "lb is the abbreviation for a pound in weight"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A film line is handed to a dashing young man who has a pound coin on him.",
+     "walkthrough": "'inside' signals the container. The screen is a computer's, and the line is a row of icons rather than dialogue.",
+     "definitionFit": "A computer program shows its clickable icons in a row across the display."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Line"
+    }
    }
   },
   {
@@ -272,6 +946,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BLANKWALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no further progress possible",
+      "at": 20,
+      "note": "a state of being completely stuck, named as a thing"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "…",
+       "at": 0,
+       "gives": "BLANK",
+       "note": "a row of dots marks a gap to be filled in"
+      },
+      {
+       "words": "with",
+       "at": 3,
+       "gives": "W"
+      },
+      {
+       "words": "everything",
+       "at": 8,
+       "gives": "ALL",
+       "note": "all means everything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has tried everything they can and is stuck.",
+     "walkthrough": "The dots look like a link from an earlier clue, but they are part of the wordplay.",
+     "definitionFit": "Someone who comes up against this obstacle can get nowhere with an enquiry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "everything"
+    }
    }
   },
   {
@@ -285,7 +1001,7 @@
    "clue": {
     "text": "See 12"
    },
-   "solution": "ROLE"
+   "solution": "POLE"
   },
   {
    "number": 16,
@@ -298,6 +1014,42 @@
    "clue": {
     "text": "It stores work of painter and poet",
     "enumeration": "8"
+   },
+   "solution": "ROSSETTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "painter and poet",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "work of",
+       "at": 10,
+       "note": "to work something is to shape it, so the letters are fashioned into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It stores",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gallery or archive keeps what an artist and writer produced.",
+     "walkthrough": "'work of' looks like the artist's output, but it signals the anagram.",
+     "definitionFit": "Dante Gabriel of this surname was a Victorian Pre-Raphaelite who both wrote verse and made pictures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -312,7 +1064,43 @@
     "text": "Nude man's disguised as explorer",
     "enumeration": "8"
    },
-   "solution": "AMUNDSEN"
+   "solution": "AMUNDSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "explorer",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disguised",
+       "at": 11,
+       "note": "something disguised has its appearance changed, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nude man's",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with no clothes on is pretending to be an adventurer.",
+     "walkthrough": "'disguised' signals the anagram.",
+     "definitionFit": "Roald, a Norwegian of this surname, led the first party to reach the southernmost point on Earth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "disguised"
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +1114,28 @@
     "text": "Expression of ignorance produces success at exam",
     "enumeration": "4"
    },
-   "solution": "PASS"
+   "solution": "PASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expression of ignorance",
+      "at": 0,
+      "meaning": "what a quiz contestant says when they do not know"
+     },
+     {
+      "text": "success at exam",
+      "at": 33,
+      "meaning": "a mark good enough not to fail"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A quiz contestant who cannot reply says it, and a candidate with good enough marks gets one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -340,7 +1149,37 @@
     "text": "Moonshine here? Have we had visit from her?",
     "enumeration": "7"
    },
-   "solution": "SHEBEEN"
+   "solution": "SHEBEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moonshine here?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SHE BEEN",
+     "parts": [
+      {
+       "words": "Have we had visit from her?",
+       "at": 16,
+       "note": "a casual way to ask whether a certain woman has called, leaving out the opening 'has'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks about illegal liquor and whether a woman has called round.",
+     "walkthrough": "Moonshine is illicitly made alcohol, not nonsense or the light of the moon.",
+     "definitionFit": "Illegal alcohol is sold in this unlicensed bar, a word used in Ireland, Scotland and South Africa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Moonshine"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,6 +1192,47 @@
    "clue": {
     "text": "Caterpillar for copper with a couple of marines",
     "enumeration": "7"
+   },
+   "solution": "CUTWORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caterpillar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "copper",
+       "at": 16,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      },
+      {
+       "words": "a couple",
+       "at": 28,
+       "gives": "TWO",
+       "note": "a couple is a pair, so the number 2"
+      },
+      {
+       "words": "marines",
+       "at": 40,
+       "gives": "RM",
+       "note": "RM stands for Royal Marines, the British naval infantry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tracked vehicle is meant for a police officer accompanied by two soldiers.",
+     "definitionFit": "This moth larva feeds at night and bites through young plants at ground level."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "copper"
+    }
    }
   },
   {
@@ -366,6 +1246,47 @@
    "clue": {
     "text": "Revolutionary left waves to summer's bride",
     "enumeration": "7"
+   },
+   "solution": "CHELSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "summer's bride",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Revolutionary",
+       "at": 0,
+       "gives": "CHE",
+       "note": "Che Guevara was a leader of the Cuban revolution"
+      },
+      {
+       "words": "left",
+       "at": 14,
+       "gives": "L"
+      },
+      {
+       "words": "waves",
+       "at": 19,
+       "gives": "SEA",
+       "note": "the sea is made up of waves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A departing rebel waves goodbye to a woman getting married in the sunshine.",
+     "walkthrough": "The puzzle dates from 2010. 'waves' looks like a verb, but it is a noun.",
+     "definitionFit": "Bill and Hillary Clinton's daughter was married in July 2010, the year of this puzzle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "waves"
+    }
    }
   },
   {
@@ -379,6 +1300,47 @@
    "clue": {
     "text": "One rotten article in West Africa",
     "enumeration": "6"
+   },
+   "solution": "IBADAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in West Africa",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "rotten",
+       "at": 4,
+       "gives": "BAD",
+       "note": "food that is rotten has gone bad"
+      },
+      {
+       "words": "article",
+       "at": 11,
+       "gives": "AN",
+       "note": "an is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper in Ghana or Senegal has printed a single poor piece.",
+     "definitionFit": "It is a large city in south-west Nigeria."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -392,6 +1354,61 @@
    "clue": {
     "text": "Refined in time? In time",
     "enumeration": "6"
+   },
+   "solution": "DAINTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 17,
+       "pick": 2,
+       "note": "in says that some parts sit within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 20,
+       "gives": "DAY",
+       "note": "a day is a length of time"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "in",
+         "at": 8,
+         "gives": "IN",
+         "note": "taken as written"
+        },
+        {
+         "words": "time",
+         "at": 11,
+         "gives": "T",
+         "note": "a day is a length of time"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether manners will improve, and is told that they will eventually.",
+     "walkthrough": "The repeated phrase does two different jobs: the first 'in time' supplies letters, and the second says where they go.",
+     "definitionFit": "Each can describe delicate, fastidious manners or taste."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -416,7 +1433,60 @@
    "group": [
     "23-across",
     "24-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 34,
+       "note": "during means in the course of, so some parts come within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prohibition",
+       "at": 41,
+       "gives": "BAN",
+       "note": "a ban is an order forbidding something"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "was hanger-on",
+         "at": 12,
+         "gives": "LACKEYED",
+         "note": "to lackey is to attend someone slavishly, here in the past tense"
+        },
+        {
+         "words": "suspect",
+         "at": 26,
+         "gives": "SUS",
+         "note": "sus is slang for suspect or suspicious"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In 1920s America, a girl selling flowers was thought to be a hanger-on.",
+     "walkthrough": "'during' signals a container, not a period of history. The flower girl is a bloom with a girl's name, not a seller of bouquets.",
+     "definitionFit": "This yellow, dark-centred daisy-like bloom has a woman's name as part of its own."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "girl"
+    }
+   }
   },
   {
    "number": 24,
@@ -434,7 +1504,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "EYEDSUSAN"
   },
   {
    "number": 25,
@@ -448,7 +1519,35 @@
     "text": "Great explorer?",
     "enumeration": "5"
    },
-   "solution": "SCOTT"
+   "solution": "SCOTT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great explorer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Great explorer?",
+       "at": 0,
+       "note": "the polar explorer's surname also follows 'Great' in an old-fashioned cry of surprise"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Great' is not praise: it is the first word of a mild exclamation.",
+     "definitionFit": "The captain who died returning from the Antarctic in 1912 shares his surname with an exclamation of surprise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Great"
+    }
+   }
   },
   {
    "number": 26,
@@ -461,6 +1560,59 @@
    "clue": {
     "text": "Overall effect of rage among sandhills",
     "enumeration": "9"
+   },
+   "solution": "DUNGAREES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 23,
+       "note": "among means in the midst of, so one part goes in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sandhills",
+       "at": 29,
+       "gives": "DUNES",
+       "note": "dunes are hills of sand heaped up by wind"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "effect of",
+         "at": 8,
+         "note": "the effect of something is what it produces, so the letters are worked into a new result"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rage",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sums up what anger has done out in the desert.",
+     "walkthrough": "'among' signals the container and 'effect of' the anagram. 'Overall' looks like an adjective, but it is clothing.",
+     "definitionFit": "Both are hard-wearing work clothes, trousers with a bib held up by straps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Overall"
+    }
    }
   },
   {
@@ -474,6 +1626,44 @@
    "clue": {
     "text": "Explorer's porridge, say",
     "enumeration": "5"
+   },
+   "solution": "OATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explorer's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "OATES",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 21,
+       "note": "say tells you to speak a word aloud and write down a different spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "porridge",
+       "at": 11,
+       "gives": "OATS",
+       "note": "porridge is made from oats, and the cereal's name can mean the dish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone names the sort of breakfast a polar traveller might eat.",
+     "walkthrough": "'say' looks like 'for example', but it signals a homophone.",
+     "definitionFit": "Captain Lawrence of this surname went with Scott to the Antarctic and walked out into a blizzard to die."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -500,6 +1690,47 @@
    "clue": {
     "text": "County guy, saint with carnal distraction?",
     "enumeration": "11"
+   },
+   "solution": "LANCASTRIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "County guy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distraction",
+       "at": 30,
+       "note": "distraction can mean a disturbed state of mind, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "saint",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "carnal",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man from the shires is tempted by thoughts of sex.",
+     "walkthrough": "'distraction' signals the anagram. The county is in north-west England.",
+     "definitionFit": "He comes from Lancashire, in north-west England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "distraction"
+    }
    }
   }
  ]
