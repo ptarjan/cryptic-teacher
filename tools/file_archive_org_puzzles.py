@@ -21907,6 +21907,13 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             rule = column_rule(img, gbox, top)
             if rule is not None:
                 above = (above[0], above[1], rule - 2, *above[3:])
+    # RING_SIDES: a page whose title stands just over its grid takes the sides window (clue columns either side of the grid, ending at
+    # sides_columns' edge) as its default read; where that edge runs through print (window_cut, measured on the cached and read words),
+    # the clue block over and right of the grid is read as the window after it, as for the over-the-grid window above: kept only
+    # if _read_best scores it better, so a page that reads cannot read worse.
+    elif alts is not None and kind is None and sides and top is not None and clues_above_page(paper) and headed is None \
+            and not beside and window_cut([lines, *rapid.values()], sides[1][0]):
+        alts.insert(0, (RING_ALT, None))
     if beside:
         left = left_columns(every, gbox)
         if sunday_times_beside(paper, side):
