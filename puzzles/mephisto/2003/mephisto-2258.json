@@ -29,8 +29,18 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "36 entries, 88 crossings, 0 conflicts, 34-across, 5-down left blank (its definition is mid-clue)",
+  "partial": [
+   "34-across",
+   "5-down"
+  ]
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -41,7 +51,23 @@
    },
    "length": 9,
    "clue": {
-    "text": "Ratings restricted by buffet in beastly place"
+    "text": "Ratings restricted by buffet in beastly place",
+    "enumeration": "9,4,4",
+    "separators": [
+     {
+      "at": 9,
+      "mark": ","
+     }
+    ]
+   },
+   "solution": "BATTERSEA",
+   "group": [
+    "1-across",
+    "21-across"
+   ],
+   "annotationWithheld": {
+    "why": "The clue is sound and parses (SEADOGS in BATTER + HOME, 'beastly place'), but apply_solution.py added the count (9,4,4) when it linked 21-across, and check_clue_unchanged refuses any annotation on a clue whose count differs from the committed file. Annotate it once the linked count is committed.",
+    "clue": "Ratings restricted by buffet in beastly place"
    }
   },
   {
@@ -55,6 +81,49 @@
    "clue": {
     "text": "Roll in bed, alongside partner at first",
     "enumeration": "3"
+   },
+   "solution": "BAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roll",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "at first",
+       "at": 31,
+       "note": "at first points to the beginning of each word, so only the opening letters are used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 8
+      },
+      {
+       "words": "alongside",
+       "at": 13
+      },
+      {
+       "words": "partner",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns over in bed to lie next to their partner.",
+     "walkthrough": "'Roll' is bread, not a movement; 'at first' takes the opening letters of three words.",
+     "definitionFit": "This is a soft, flat piece of bread sold in British bakeries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Roll"
+    }
    }
   },
   {
@@ -68,6 +137,48 @@
    "clue": {
     "text": "Yoga position succeeded inside three times before",
     "enumeration": "5"
+   },
+   "solution": "ASANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yoga position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 24,
+       "note": "inside says that one part sits within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "three times before",
+       "at": 31,
+       "gives": "AANA",
+       "note": "before is ante in Latin, shortened to a. or an.; three of these are A, AN and A"
+      },
+      {
+       "words": "succeeded",
+       "at": 14,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A yoga student has managed a pose indoors on three earlier occasions.",
+     "walkthrough": "'Before' is the Latin 'ante', which has two short forms, a. and an.; 'inside' puts the S within three of them.",
+     "definitionFit": "It is the Sanskrit word for any of the postures held in the exercise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -81,6 +192,11 @@
    "clue": {
     "text": "Get me an Irish drink for the gig!",
     "enumeration": "10"
+   },
+   "solution": "TIMWHISKEY",
+   "annotationWithheld": {
+    "why": "Held as 'Get me an Irish drink for the gig!': 'Irish drink' gives WHISKEY and 'gig' defines the answer, but no word of the clue accounts for TIM.",
+    "clue": "Get me an Irish drink for the gig!"
    }
   },
   {
@@ -94,6 +210,59 @@
    "clue": {
     "text": "Extras about to leave playing with precision",
     "enumeration": "8"
+   },
+   "solution": "RIPIENOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extras",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "playing",
+       "at": 22,
+       "note": "playing suggests free movement, so the letters move about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to leave",
+         "at": 13,
+         "note": "to leave is to go away, so something departs from the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "precision",
+         "at": 35
+        },
+        {
+         "words": "about",
+         "at": 7,
+         "gives": "C",
+         "note": "C is short for circa, meaning about"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Minor actors or musicians perform accurately just before they go.",
+     "walkthrough": "'To leave' takes C out of PRECISION before 'playing' rearranges what remains.",
+     "definitionFit": "In a baroque orchestra these are the supplementary players who fill out the sound behind the soloists."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -107,6 +276,10 @@
    "clue": {
     "text": "Special appetiser wanted? Not with beastly place",
     "enumeration": "4"
+   },
+   "annotationWithheld": {
+    "why": "Held as 'Special appetiser wanted? Not with beastly place': 'beastly place' has strayed in from 1-across, and the clue's own ending seems to be lost, so no definition can be confirmed.",
+    "clue": "Special appetiser wanted? Not with beastly place"
    }
   },
   {
@@ -120,6 +293,46 @@
    "clue": {
     "text": "Senior joiner blowing his top",
     "enumeration": "5"
+   },
+   "solution": "ELDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Senior",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "blowing his top",
+       "at": 14,
+       "note": "blowing his top is losing the uppermost part, so in a down entry the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "joiner",
+       "at": 7,
+       "gives": "WELDER",
+       "note": "a welder joins pieces of metal together"
+      },
+      {
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An experienced carpenter loses his temper.",
+     "walkthrough": "The 'joiner' works in metal rather than wood, and 'blowing his top' removes the W.",
+     "definitionFit": "Both describe someone of greater age or rank, as in a church or tribe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "joiner"
+    }
    }
   },
   {
@@ -133,6 +346,42 @@
    "clue": {
     "text": "Turn of hand and turn of string",
     "enumeration": "3"
+   },
+   "solution": "WAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "turn of string",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Turn of",
+       "at": 0,
+       "note": "a turn sends something round to face the other way, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hand",
+       "at": 8,
+       "gives": "PAW",
+       "note": "paw is an informal word for a hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flick of the wrist winds some twine.",
+     "walkthrough": "The first 'Turn of' reverses PAW; the second 'turn' belongs to the definition, a dialect word found in large dictionaries.",
+     "definitionFit": "It is a dialect word for one wrap of twine round something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -146,6 +395,60 @@
    "clue": {
     "text": "Was bachelor in drag capable of being made cleaner?",
     "enumeration": "8"
+   },
+   "solution": "WASHABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capable of being made cleaner",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Was",
+       "at": 0,
+       "gives": "WAS",
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 13,
+         "note": "in places one part within the letters of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drag",
+         "at": 16,
+         "gives": "HALE",
+         "note": "to hale is to drag someone by force, as in 'haled before the court'"
+        },
+        {
+         "words": "bachelor",
+         "at": 4,
+         "gives": "B",
+         "note": "B is the abbreviation for bachelor, as in BA"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Could an unmarried man in women's clothes be made to clean up his act?",
+     "walkthrough": "'Drag' is pulling rather than clothing, and 'in' puts B inside HALE.",
+     "definitionFit": "Such a fabric can go through the laundry without harm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drag"
+    }
    }
   },
   {
@@ -159,6 +462,44 @@
    "clue": {
     "text": "A new girl with panpipes",
     "enumeration": "6"
+   },
+   "solution": "ANTARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "panpipes",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "new",
+       "at": 2,
+       "gives": "N"
+      },
+      {
+       "words": "girl",
+       "at": 6,
+       "gives": "TARA",
+       "note": "Tara is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young newcomer arrives carrying a folk instrument.",
+     "definitionFit": "It is the name of a wind instrument of the Andes made from a row of cane tubes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -172,6 +513,59 @@
    "clue": {
     "text": "Deliberate harm done in small talk",
     "enumeration": "9"
+   },
+   "solution": "PONDERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deliberate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in places one part within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small talk",
+       "at": 24,
+       "gives": "PRATE",
+       "note": "prate is idle or trivial chatter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "harm",
+         "at": 11,
+         "note": "to harm is to damage, so the letters are knocked out of their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "done",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone causes intentional hurt during polite chat.",
+     "walkthrough": "'Deliberate' is a verb here. 'Harm' rearranges DONE as ONDE, and 'in' puts that inside PRATE.",
+     "definitionFit": "As verbs, both mean to weigh a matter up carefully; this one is a rare form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Deliberate"
+    }
    }
   },
   {
@@ -185,6 +579,57 @@
    "clue": {
     "text": "Second time out at one Italian town",
     "enumeration": "6"
+   },
+   "solution": "ASSISI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian town",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 12,
+         "note": "out means removed or absent, so something is dropped from the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Second",
+         "at": 0,
+         "gives": "ASSIST",
+         "note": "to second a boxer or duellist is to assist them"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes another trip to a place in Italy.",
+     "walkthrough": "'Second' is a verb, what a boxer's helper does, and 'out' removes one T from it.",
+     "definitionFit": "This hill settlement in Umbria is the birthplace of St Francis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Second"
+    }
    }
   },
   {
@@ -198,6 +643,63 @@
    "clue": {
     "text": "Plain lines are present mostly",
     "enumeration": "5"
+   },
+   "solution": "LLANO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "lines",
+       "at": 6,
+       "gives": "LL",
+       "note": "L is the abbreviation for line, so two of them make lines"
+      },
+      {
+       "words": "are",
+       "at": 12,
+       "gives": "A",
+       "note": "an are is a metric unit of area, 100 square metres, abbreviated to A"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 24,
+         "note": "mostly means not completely, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "present",
+         "at": 16,
+         "gives": "NOW",
+         "note": "the present is now"
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Simple lines can be seen nearly everywhere.",
+     "walkthrough": "'Are' is a unit of area, not a verb, and 'mostly' trims the W from NOW.",
+     "definitionFit": "It is a broad, treeless stretch of grassland in South America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "are"
+    }
    }
   },
   {
@@ -211,6 +713,48 @@
    "clue": {
     "text": "Gull eg in tree, one seen by small walker",
     "enumeration": "8"
+   },
+   "solution": "PALMIPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gull eg",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tree",
+       "at": 11,
+       "gives": "PALM",
+       "note": "a palm is a tropical tree"
+      },
+      {
+       "words": "one",
+       "at": 17,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "small walker",
+       "at": 29,
+       "gives": "PED",
+       "note": "ped is a short form of pedestrian, a walker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little person out for a stroll notices a seabird on a branch.",
+     "walkthrough": "'Small' means the word for the walker is abbreviated.",
+     "definitionFit": "The word means a web-footed bird, and seabirds of this kind have webbed feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
    }
   },
   {
@@ -224,6 +768,52 @@
    "clue": {
     "text": "Assessing movement of The Planets, maestro upset by effort",
     "enumeration": "10"
+   },
+   "solution": "ASTROMETRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assessing movement of The Planets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 43,
+         "note": "upset means disturbed or knocked over, so the letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "maestro",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "words": "effort",
+       "at": 52,
+       "gives": "TRY",
+       "note": "a try is an effort or attempt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conductor judging part of Holst's suite is distressed by the orchestra's attempt.",
+     "walkthrough": "The capitals point to Holst's orchestral suite, but these are real planets. 'Upset' rearranges MAESTRO.",
+     "definitionFit": "This branch of science measures the positions and motions of bodies in the sky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "movement"
+    }
    }
   },
   {
@@ -237,6 +827,42 @@
    "clue": {
     "text": "One's used to manoeuvres on the board in fashionable Bank",
     "enumeration": "9"
+   },
+   "solution": "HOTDOGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's used to manoeuvres on the board",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fashionable",
+       "at": 41,
+       "gives": "HOT",
+       "note": "something hot is currently in fashion"
+      },
+      {
+       "words": "Bank",
+       "at": 53,
+       "gives": "DOGGER",
+       "note": "Dogger Bank is a large sandbank in the North Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A director of a trendy bank is well practised in boardroom politics.",
+     "walkthrough": "The 'board' is for surfing or skiing, not for directors. Dogger Bank lies in the North Sea off England and names a British shipping forecast area.",
+     "definitionFit": "This is a surfer or skier who performs showy stunts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -250,6 +876,63 @@
    "clue": {
     "text": "Right away, the trays conveyed fish",
     "enumeration": "10"
+   },
+   "solution": "TWAITESHAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 12,
+       "gives": "T",
+       "note": "T' is how the is shortened in northern English dialect"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "away",
+         "at": 6,
+         "note": "away means gone, so something is missing from the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trays",
+         "at": 16,
+         "gives": "WAITERS",
+         "note": "a waiter is a small tray or salver as well as a person"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "conveyed",
+       "at": 22,
+       "gives": "HAD",
+       "note": "conveyed is an old euphemism for stole or took, so had"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Serving trays bring a seafood course to the table immediately.",
+     "walkthrough": "'Right away' is not 'immediately': 'away' takes R out of the word for trays.",
+     "definitionFit": "It is a European species of the herring family that enters rivers to spawn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
    }
   },
   {
@@ -263,6 +946,49 @@
    "clue": {
     "text": "Curses in this sense on song",
     "enumeration": "5"
+   },
+   "solution": "OATHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Curses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "on means joined to the end of something, so one part follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "song",
+       "at": 24,
+       "gives": "OAT",
+       "note": "an oat is a shepherd's pipe, and in poetry a pastoral song"
+      },
+      {
+       "words": "in this sense",
+       "at": 7,
+       "gives": "HS",
+       "note": "HS is the abbreviation for hoc sensu, Latin for in this sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer performing well swears in one meaning of the word.",
+     "walkthrough": "'On' puts the Latin abbreviation after the song; oat as a pastoral song comes from Milton.",
+     "definitionFit": "Both are swear words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -276,6 +1002,48 @@
    "clue": {
     "text": "End of a play? This setter and Mike like grammatical analysis",
     "enumeration": "8"
+   },
+   "solution": "TAGMEMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like grammatical analysis",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "End of a play",
+       "at": 0,
+       "gives": "TAG",
+       "note": "a tag is the closing speech or line of a play"
+      },
+      {
+       "words": "This setter",
+       "at": 15,
+       "gives": "ME",
+       "note": "the setter of the crossword refers to himself or herself as me"
+      },
+      {
+       "words": "Mike",
+       "at": 31,
+       "gives": "MIC",
+       "note": "mike and mic are both short for microphone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two friends, the setter and Mike, enjoy studying grammar after the theatre.",
+     "walkthrough": "'Like' is not a verb here: it makes the definition an adjective.",
+     "definitionFit": "The adjective describes a linguistic method that studies a word's role together with the words that can fill it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -287,8 +1055,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Imam nude? Impossible see without hurt",
+    "text": "Imam nude? Impossible without hurt",
     "enumeration": "8"
+   },
+   "solution": "UNMAIMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without hurt",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Impossible",
+       "at": 11,
+       "note": "impossible describes something that cannot stay as it is, so the letters must be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Imam nude",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Muslim cleric could not appear naked without causing offence.",
+     "walkthrough": "'Impossible' rearranges IMAM NUDE.",
+     "definitionFit": "Someone in this state has escaped injury."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Impossible"
+    }
    }
   },
   {
@@ -302,6 +1105,11 @@
    "clue": {
     "text": "Bond reportedly is concerned with board in fashionable bank an eastern country",
     "enumeration": "4"
+   },
+   "solution": "THAI",
+   "annotationWithheld": {
+    "why": "Held as 'Bond reportedly is concerned with board in fashionable bank an eastern country': 'board in fashionable bank' has strayed in from 14-down, and no print of the clue without it is held.",
+    "clue": "Bond reportedly is concerned with board in fashionable bank an eastern country"
    }
   },
   {
@@ -315,6 +1123,11 @@
    "clue": {
     "text": "What plea bargain holds for top like",
     "enumeration": "8"
+   },
+   "solution": "INNERBAR",
+   "annotationWithheld": {
+    "why": "Held as 'What plea bargain holds for top like': the last word seems to have strayed in from 17-down and the end of the definition is lost.",
+    "clue": "What plea bargain holds for top like"
    }
   },
   {
@@ -326,8 +1139,15 @@
    },
    "length": 8,
    "clue": {
-    "text": "See 1"
-   }
+    "text": "See 1",
+    "separators": [
+     {
+      "at": 4,
+      "mark": ","
+     }
+    ]
+   },
+   "solution": "DOGSHOME"
   },
   {
    "number": 22,
@@ -340,6 +1160,61 @@
    "clue": {
     "text": "Individual cases brought up nothing linked to other PCs",
     "enumeration": "6"
+   },
+   "solution": "ONLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "linked to other PCs",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cases",
+       "at": 11,
+       "note": "to case something is to enclose it, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Individual",
+       "at": 0,
+       "gives": "ONE",
+       "note": "an individual is one person or thing"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brought up",
+         "at": 17,
+         "note": "brought up means raised, so in a down entry the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 28,
+         "gives": "NIL",
+         "note": "nil means nothing, as in a football score"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Separate police cases were raised, but none involved other constables.",
+     "walkthrough": "'PCs' are computers, not police constables. 'Cases' is a verb that puts LIN inside ONE, after 'brought up' turns NIL.",
+     "definitionFit": "A computer in this state is connected to a network."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cases"
+    }
    }
   },
   {
@@ -353,6 +1228,58 @@
    "clue": {
     "text": "Let's cut around jar",
     "enumeration": "4"
+   },
+   "solution": "OLLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jar",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 10,
+       "note": "around means turned to face the other way, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 6,
+         "note": "cut means shortened, so the last letter is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Let's",
+         "at": 0,
+         "gives": "ALLOW",
+         "note": "to let is to allow; the 's is short for is"
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests trimming round the edge of a pot.",
+     "walkthrough": "'Let's' reads as 'let is'. 'Cut' removes the W, and 'around' turns the ALLO that is left.",
+     "definitionFit": "It is a Spanish earthenware pot used for storage or cooking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Let's"
+    }
    }
   },
   {
@@ -366,6 +1293,11 @@
    "clue": {
     "text": "See me tucking into outstanding wrap chanteuse",
     "enumeration": "5"
+   },
+   "solution": "AMICE",
+   "annotationWithheld": {
+    "why": "Held as 'See me tucking into outstanding wrap chanteuse': 'chanteuse' has strayed in from 27-across, and no print of the clue without it is held.",
+    "clue": "See me tucking into outstanding wrap chanteuse"
    }
   },
   {
@@ -379,6 +1311,28 @@
    "clue": {
     "text": "Savoured fish",
     "enumeration": "5"
+   },
+   "solution": "SMELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Savoured",
+      "at": 0,
+      "meaning": "to savour can mean to take in the scent of something, so this is noticed with the nose"
+     },
+     {
+      "text": "fish",
+      "at": 9,
+      "meaning": "a small silvery food species related to salmon"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is perceived by the nose; the other is a small silvery swimmer eaten as food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -392,6 +1346,11 @@
    "clue": {
     "text": "Funny complaint you heard in it's childish Funny Girl",
     "enumeration": "5"
+   },
+   "solution": "LURGI",
+   "annotationWithheld": {
+    "why": "Held as 'Funny complaint you heard in it's childish Funny Girl': 'it's childish' has strayed in from 29-across, and no print of the clue without it is held.",
+    "clue": "Funny complaint you heard in it's childish Funny Girl"
    }
   },
   {
@@ -405,6 +1364,47 @@
    "clue": {
     "text": "Good shelter over early chanteuse",
     "enumeration": "10"
+   },
+   "solution": "GLEEMAIDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "early chanteuse",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good",
+       "at": 0,
+       "gives": "G"
+      },
+      {
+       "words": "shelter",
+       "at": 5,
+       "gives": "LEE",
+       "note": "the lee is the side sheltered from the wind"
+      },
+      {
+       "words": "over",
+       "at": 13,
+       "gives": "MAIDEN",
+       "note": "in cricket, a maiden is an over in which no runs are scored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer from long ago has a sound roof above her.",
+     "walkthrough": "'Over' is a noun: in cricket it is a set of six balls, and a maiden is one with no runs scored.",
+     "definitionFit": "She was a female minstrel in the Middle Ages."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -418,6 +1418,11 @@
    "clue": {
     "text": "Egyptian artist climbing in computer exotic tree",
     "enumeration": "4"
+   },
+   "solution": "AMLA",
+   "annotationWithheld": {
+    "why": "Held as 'Egyptian artist climbing in computer exotic tree': 'computer' has strayed in from 31-across, and no print of the clue without it is held.",
+    "clue": "Egyptian artist climbing in computer exotic tree"
    }
   },
   {
@@ -431,6 +1436,49 @@
    "clue": {
     "text": "Shut up about bit of a kip — it's childish",
     "enumeration": "8"
+   },
+   "solution": "IMMATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "childish",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shut up",
+       "at": 0,
+       "gives": "IMMURE",
+       "note": "to immure is to shut someone up within walls"
+      },
+      {
+       "words": "bit of a kip",
+       "at": 14,
+       "gives": "AT",
+       "note": "the kip is the currency of Laos, and an at is a hundredth of one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells a person to stop fussing over a short nap.",
+     "walkthrough": "'Kip' is British slang for a sleep, but here it is Laotian money. 'About' puts the coin inside the verb.",
+     "definitionFit": "Both describe behaviour that is not yet grown-up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "kip"
+    }
    }
   },
   {
@@ -442,8 +1490,49 @@
    },
    "length": 3,
    "clue": {
-    "text": "Missing soprano recognised exactly and",
+    "text": "Missing soprano recognised exactly",
     "enumeration": "3"
+   },
+   "solution": "EEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exactly",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Missing",
+       "at": 0,
+       "note": "missing means lacking, so something is absent from the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "recognised",
+       "at": 16,
+       "gives": "SEEN",
+       "note": "if you have seen a point, you have recognised it"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "spelling": "E'EN",
+    "explanation": {
+     "surface": "A singer who had disappeared is identified with certainty.",
+     "walkthrough": "'Missing' removes the S; it does not describe the singer.",
+     "definitionFit": "It is a poetic short form of 'even', which once meant precisely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Missing"
+    }
    }
   },
   {
@@ -457,6 +1546,42 @@
    "clue": {
     "text": "Sir Michael returns with old computer",
     "enumeration": "5"
+   },
+   "solution": "ENIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old computer",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 12,
+       "note": "returns means goes back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sir Michael",
+       "at": 0,
+       "gives": "CAINE",
+       "note": "Sir Michael Caine is an English film actor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knight comes back carrying an outdated machine.",
+     "walkthrough": "'Returns' reverses the actor's surname.",
+     "definitionFit": "It was an American electronic calculating machine completed in 1945."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -470,6 +1595,55 @@
    "clue": {
     "text": "French revolutionary group, say, and English composer recalled",
     "enumeration": "6"
+   },
+   "solution": "ENRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French revolutionary group",
+      "at": 0,
+      "note": "the group is usually named in the plural; the singular is one of its members"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "recalled",
+       "at": 54,
+       "note": "recalled means called back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "say",
+         "at": 28,
+         "gives": "EG",
+         "note": "eg means for example, or say"
+        },
+        {
+         "words": "English composer",
+         "at": 37,
+         "gives": "ARNE",
+         "note": "Thomas Arne wrote the music of Rule, Britannia!"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remembers a band of rebels in France and a musician from England.",
+     "walkthrough": "'Recalled' turns both pieces together. Thomas Arne wrote the tune of Rule, Britannia!",
+     "definitionFit": "The name was given to the extreme radicals of 1793 who demanded price controls for the poor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recalled"
+    }
    }
   },
   {
@@ -483,6 +1657,28 @@
    "clue": {
     "text": "A ground record",
     "enumeration": "3"
+   },
+   "solution": "REC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A ground",
+      "at": 0,
+      "meaning": "a British informal short form for a public recreation ground"
+     },
+     {
+      "text": "record",
+      "at": 9,
+      "meaning": "a short form used for a recording, as on the button of a tape machine"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is a public playing field, shortened from 'recreation'; the other is shortened from 'recording'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -496,6 +1692,10 @@
    "clue": {
     "text": "Insensitive and powerful substance causing The? chambers dictionary",
     "enumeration": "9"
+   },
+   "annotationWithheld": {
+    "why": "Held as 'Insensitive and powerful substance causing The? chambers dictionary': the end of the clue is lost and a line about the recommended dictionary stands in its place, so there is no definition.",
+    "clue": "Insensitive and powerful substance causing The? chambers dictionary"
    }
   }
  ]
