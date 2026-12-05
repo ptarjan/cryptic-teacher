@@ -7,8 +7,8 @@ window was offered only when no sides window was taken (`not sides`), so these p
 Rule (any clues-above paper, decided by the page's own words): a default window that is sides_columns' and whose right edge cuts print
 (window_cut on the cached and read words: crop_window.CUT or more boxes ending at the edge) is followed by the ringed window, first of the other
 windows, kept only if crop_window.score reads better, so a page that reads cannot read worse. Same measure as the over-the-grid window's.
-Due: a clues-above row read before the cutoff whose verdict is incomplete (not refused, not complete) with lights no reading laid a clue on, read by
-a window other than ringed or overhang.
+Due: a clues-above row read before the cutoff whose verdict is incomplete (not refused, not complete) with lights no reading laid a clue on, whose best
+read came from the "lead" or "titleover" window, the pages this was seen on (other rows wait on those rereads' yield).
 Not measured offline (no OCR, Paul 12-01): live rereads are the A/B."""
 from fix_reasons import Reason
 
@@ -24,7 +24,7 @@ def due(row):
     if not fa.paper_of(rel).clues_above:
         return False
     for v in row.get("verdicts") or ():
-        if isinstance(v, dict) and not v.get("refused") and v.get("complete") is False and v.get("window") not in ("ringed", "overhang") \
+        if isinstance(v, dict) and not v.get("refused") and v.get("complete") is False and v.get("window") in ("lead", "titleover") \
                 and any("no reading laid a clue" in str(t) for t in (v.get("blank") or {}).values()):
             return True
     return False
