@@ -23653,39 +23653,29 @@ def solution_grid(sol, parsed, above=False):
     return grid
 
 
-def _held_pattern(puzzle):
-    """A held puzzle's block pattern when it is a square unbarred grid, else None."""
-    dims = puzzle.get("dimensions") or {}
-    if puzzle.get("bars") or not puzzle.get("entries") or dims.get("cols") != dims.get("rows"):
-        return None
-    try:
-        return tuple(rg.grid_of(puzzle))
-    except Exception:
-        return None
-
-
 _HELD_PATTERNS = {}
 
 
 def held_patterns(series):
-    """The distinct block patterns the filed puzzles of `series` print (HELD_GRID), read once a process."""
+    """(patterns, {pattern: light signature}) the filed puzzles of `series` print (HELD_GRID), from tools/held_patterns.py's
+    table: one query, read once a process. A missing or day-old table is built by one background process; until it exists a page
+    goes without held grids."""
     if series not in _HELD_PATTERNS:
-        grids = {}
-        for path in puzzle_paths.puzzle_files(series):
-            try:
-                g = dir_cache.derived(path, _held_pattern)
-            except (OSError, ValueError):
-                continue
-            if g:
-                grids[g] = None
-        _HELD_PATTERNS[series] = list(grids)
+        import held_patterns
+        grids, sigs, age = held_patterns.read(series)
+        held_patterns.wanted(series)
+        if grids:
+            _HELD_PATTERNS[series] = (grids, sigs)
+        else:
+            return grids, sigs
     return _HELD_PATTERNS[series]
 
 
 def held_grid(parsed, series):
     """HELD_GRID: the one block pattern the paper has printed that the clue list lies on, or None (ftp.held_fit). A clue list the
     search found no grid for (a count or number misread) still names, by its numbers and counts, a grid the setter reused whole."""
-    return ftp.held_fit(parsed, held_patterns(series))
+    grids, sigs = held_patterns(series)
+    return ftp.held_fit(parsed, grids, sigs)
 
 
 def picture_grid(parsed, gpath, sol=None, above=False):
