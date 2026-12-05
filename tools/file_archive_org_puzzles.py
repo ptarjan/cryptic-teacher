@@ -1829,13 +1829,32 @@ def sunday_notice_end(line, last, later=()):
     return True
 
 
+#: A line opening on ACROSS or DOWN and a colon with words after it: the printed solutions of the Quickie, not a clue list's heading.
+SOLUTION_BLOCK = re.compile(r"^\W*(?:ACROSS|DOWN)\s*:\s*\S", re.I)
+
+
+#: A line opening on a clue list's ACROSS or DOWN heading, its first clue maybe on the row after it (not a SOLUTION_BLOCK's colon).
+CLUE_HEAD_WORD = re.compile(r"^\W*(?:ACROSS|DOWN)\b(?!\s*:)", re.I)
+
+
 def first_clue_set(text):
     """`text` cut where a second ACROSS heading follows a DOWN one: the Two-in-One crossword prints its
     cryptic clues, then the straightforward set for the same grid, which are not the puzzle's clues."""
     seen, out = [], []
     last = 0
     lines = text.splitlines()
+    skipping = False
     for at, line in enumerate(lines):
+        # The solutions of the Quickie printed under the clues ("Across: 7 Dog (9) 8 Fiend (5)", "Down:1 Swindle (5) 2 Padre (8)"):
+        # a heading with its words after a colon, no clue list's own (those stand alone), leaves out the lines up to the next heading
+        # (2000-10-01: the DOWN column ran on into them, 25 Quickie words laid as the cryptic's Down clues).
+        if seen and SOLUTION_BLOCK.match(line.strip()):
+            skipping = True
+            continue
+        if skipping:
+            if not CLUE_HEAD_WORD.match(line.strip()):
+                continue
+            skipping = False
         # The 1975-79 print runs the cryptic DOWN list into the "CROSSWORD COMPETITION No. N" notice and the Quickie's
         # clues under it, headed only by a "Quickie No." the OCR often garbles away (SUNDAY_NOTICE_CUT).
         if "DOWN" in seen and sunday_notice_end(line, last, lines[at + 1:at + 8]):
