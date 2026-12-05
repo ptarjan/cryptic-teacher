@@ -60,7 +60,8 @@ class Belongs(unittest.TestCase):
 
     def test_judge_refuses_a_key_nothing_proves(self):
         plain = [entry(1, "across", "Plain definition", "BRONXCHEER")]
-        self.assertEqual(key_fit.judge(plain, {}, require_proof=True)[0], False)
+        self.assertEqual(key_fit.judge(plain, {"tls-2": plain}, require_proof=True)[0], False)
+        self.assertEqual(key_fit.judge(plain, {}, require_proof=True)[0], True)   # no other puzzle could own it
         self.assertEqual(key_fit.judge(plain, {})[0], True)
 
     def test_judge_names_the_owner(self):

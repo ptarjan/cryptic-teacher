@@ -148,12 +148,12 @@ def judge(entries, candidates, require_proof=False):
     """(ok, why) for the key held in `entries` against `candidates` ({id: entries}: the other puzzles it
     could be, e.g. the numbers whose solution one issue may print, each with the same grid).
 
-    Not ok when a candidate is named by belongs_to; and, with `require_proof`, when neither the puzzle's own
+    Not ok when a candidate is named by belongs_to; and, with `require_proof` and a candidate, when neither the puzzle's own
     clues nor any candidate's prove a single answer of it (nothing says whose key it is)."""
     got = belongs_to(entries, candidates)
     if got:
         return False, f"its answers belong to {got[0]}: {got[1]} of them are proved by that puzzle's clues, {got[2]} by its own"
-    if require_proof:
+    if require_proof and candidates:
         key = {s: a for s, (_, a) in slots(entries).items()}
         if key and not fits(key, clues_of(entries))[0] and not any(fits(key, clues_of(c))[0] for c in candidates.values()):
             return False, "no clue of this puzzle or of the candidates proves any answer of the key"
