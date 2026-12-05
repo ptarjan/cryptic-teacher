@@ -6858,6 +6858,15 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=Fa
                 if j in misfit and misfit_duplicate(clue, [clues[k] for k in at]):
                     continue
                 cand = [(n, e) for n in free for e in clue["enums"] if ftp.count(e) == len(lights[(n, direction)])]
+                # RUN_ON_MISFIT: a clue whose own number names a light still free that its count does not fill, and whose
+                # count fills a light no clue of the list is numbered for, is no clue to lay there: the list lost its own
+                # count and the next clue's number, and read the two as one ("3 Appropriate Eastern garment" + "Bung
+                # rudely loosened ... (8)" laid on 4-down by its count: independent-2207). Both lights stay for the other
+                # readings; the write gate refuses the glued text laid anyway (puzzle_integrity.check_new_interleaved).
+                named = {n for c in clues for t in c["tokens"] for n in t}
+                if j in misfit and any((n, direction) in lights and f"{n}-{direction}" not in out for n in clue["tokens"][0]) \
+                        and cand and all(n not in named for n, _ in cand):
+                    continue
                 if len({n for n, _ in cand}) == 1 and sum(len(lights[(m, direction)]) == len(lights[(cand[0][0], direction)])
                                                           for m in free) == 1 and len(cand) == 1:
                     wants.append((j, cand[0][0], cand[0][1]))
@@ -39839,6 +39848,9 @@ def interleaved_clues(texts):
         for o in texts:
             if o != k and toks[o] != toks[k] and grams[k] & grams[o] and not shared_ends(toks[k], toks[o]):
                 out[k] = f"holds a run of {INTERLEAVED_RUN} words or more of {o}'s clue"
+                break
+            if o != k and (edge := clue_repair.edge_run_in(toks[k], toks[o])):
+                out[k] = f"{'opens' if edge == 'start' else 'ends'} on the whole of {o}'s clue"
                 break
         else:
             m = _STRAY_MARK.search(text or "") or _COUNT_THEN_WORDS.search(text or "") or _COUNT_WITH_WORDS.search(text or "")
