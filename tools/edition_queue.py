@@ -4772,7 +4772,7 @@ class _Poller:
         move to origin/master follows). With a handoff the main loop then hands
         the running units over and ends; without one they are waited for, and
         after CT_RELOAD_GRACE TERMed and left deferred, as a game does."""
-        if self.watcher is not None and self.watcher.hit and not self.reload and not self.plan_owed():
+        if self.watcher is not None and self.watcher.hit and not self.reload and not self.plan_owed() and not self.game_waits():
             self.reload.append(f"origin/master changed {hot_reload.summary(self.watcher.hit)}")
         if not self.reload:
             return
@@ -4842,7 +4842,13 @@ class _Poller:
     # its own first: changes landing faster than a plan takes still get plans
     # made on new code, and the chain re-execs without one at most once.
     def may_reexec(self):
-        return not self.plan_owed() and (self.plan_done is not None or not os.environ.get(REEXEC_ENV))
+        return not self.plan_owed() and not self.game_waits() and (self.plan_done is not None or not os.environ.get(REEXEC_ENV))
+
+    def game_waits(self):
+        """Whether a game is on and a plan is in hand: no read may start, so new code on origin/master and the next plan
+        wait for its end. 12-05: a game saw two reloads for pushes, each planning every ledger again off a page cache
+        the game's drops had emptied, and the machine stalled on io (25% of a minute, twice) with no read started."""
+        return self.game_now[0] and self.plan_at is not None
 
     def plan_owed(self):
         """Whether the plan in force is over PLAN_REUSE old and the next is being made while this run still starts
@@ -4913,7 +4919,7 @@ class _Poller:
             self.fresh_scans, self.fresh_reads = unchanged_eq(self.fresh_scans, self.new_scans), unchanged_eq(self.fresh_reads, self.new_reads)
 
     def poll_plan(self):
-        if self.may_start() and self.planner is None and not self.media.held() and time.monotonic() >= getattr(self, "plan_defer_until", 0) and (
+        if self.may_start() and self.planner is None and not self.game_waits() and not self.media.held() and time.monotonic() >= getattr(self, "plan_defer_until", 0) and (
                 self.plan_done is None or time.monotonic() - self.plan_done >= self.replan and time.monotonic() - self.plan_done >= self.replan_after()):
             box = {"begun": time.monotonic(), "notes": []}
 
@@ -6411,11 +6417,11 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
                 continue
             self.reexec_on_new_code()
             self.poll_fresh()
-            self.poll_plan()
-            self.drop_stopped_fetches()
             self.count_slots()
             self.gate_vlm()
             self.gate_host()
+            self.poll_plan()  # past gate_host: a game's plan waits (game_waits)
+            self.drop_stopped_fetches()
             self.load_queue()
             self.count_reasons()  # cap_listener asks which Times reads their reason's cap holds
             self.cap_listener()
