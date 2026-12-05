@@ -23,6 +23,9 @@ TRIM_EVERY = 10.0
 
 _STARTED = []
 
+#: The puzzle tree this code stands in: its files are the 138k the plan reads.
+_TREE = str(Path(os.path.abspath(__file__)).parent.parent) + os.sep
+
 
 def trim():
     """Hand the heaps' free pages back to the OS (glibc malloc_trim); True when it ran."""
@@ -56,6 +59,8 @@ def read_dropping(path_read):
     """`path_read` (Path.read_text or read_bytes) wrapped to drop the file's cached pages after the read."""
     def wrapped(self, *args, **kw):
         out = path_read(self, *args, **kw)
+        if not os.path.abspath(self).startswith(_TREE):
+            return out  # the network drive's files: a second open there is a round trip each
         try:
             fd = os.open(self, os.O_RDONLY)
             try:
