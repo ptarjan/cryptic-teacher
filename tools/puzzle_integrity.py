@@ -1566,7 +1566,7 @@ def check_new_bleed(old, new, flags):
 
 def check_new_interleaved(old, new, flags):
     """SHAPE: a clue an OCR channel's write brings that holds another light's clue as a run of five words or more, a clue
-    number inside its text, words past its count or a stray mark (file_archive_org_puzzles.interleaved_clues: the lines of
+    number inside its text, a whole other clue at its start or end (clue_repair.edge_run_in), words past its count or a stray mark (file_archive_org_puzzles.interleaved_clues: the lines of
     two neighbouring narrow columns laid as one clue, Gale Times 1931-39). A clue the held file already had as it is stays
     for the re-read (COLUMN_GLUE's glue_dropped replaces it)."""
     if (new.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:

@@ -489,6 +489,29 @@ def spliced(text, rivals):
     return text
 
 
+#: A whole other clue at the start or end of this one (edge_run_in): fewest words and letters it needs (shorter
+#: ones, "Square", "An exclamation.", are a setter's phrase), and fewest words of the clue's own that must remain.
+EDGE_RUN_WORDS = 2
+EDGE_RUN_LETTERS = 16
+EDGE_RUN_REST = 2
+
+
+def edge_run_in(mine, other):
+    """"start" or "end" when the word list `mine` (a clue's lower-cased words) opens or closes on the whole of
+    another clue's words `other` with at least EDGE_RUN_REST words of its own left: the scan ran a neighbouring
+    column's clue into this one (independent-3174 3d "Minute precipitate Ring in Ben shows the time", 2d
+    "Minute precipitate"; times-754 17d). interleaved_clues' five-word run misses the short ones. None for equal
+    words (a repeated or linked clue), a clue too short to be one (EDGE_RUN_WORDS, EDGE_RUN_LETTERS) or no match."""
+    n = len(other)
+    if mine == other or n < EDGE_RUN_WORDS or sum(map(len, other)) < EDGE_RUN_LETTERS or len(mine) - n < EDGE_RUN_REST:
+        return None
+    if mine[:n] == other:
+        return "start"
+    if mine[-n:] == other:
+        return "end"
+    return None
+
+
 def lead_speck(text, is_word, uses):
     """`text` without a lone letter in front of its first word that is no
     word: a drop capital printed beside the clue ("S Sound judgment") or a

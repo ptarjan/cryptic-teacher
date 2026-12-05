@@ -2889,6 +2889,10 @@ def convert(data):
         line = line.lstrip(LEADING_SPACE)
         text, enum = enumeration.split(line)
         eid = f"{e['number']}-{e['direction']}"
+        # The feed serves the word "null" for a clue it holds none of (cryptic-24379 16-down, "null (3)"): the paper
+        # printed nothing, so the clue is blank, not the word.
+        if text.strip() == "null":
+            text, italics = "", []
         if (printed := source_clue(pid, eid, text)) != text:
             text, italics = printed, []
         rebuilt = text == corrected_clue(pid, eid) and reconstructed_clue(pid, eid)
