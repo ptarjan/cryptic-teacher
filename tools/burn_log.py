@@ -343,7 +343,7 @@ class Log:
             cls = failed_inputs.reason_class(reason)
         except Exception:
             cls = re.sub(r"\d+", "N", reason)[:90]
-        if what in LOG_ONLY_PARKS:
+        if what in LOG_ONLY_PARKS or held_on_purpose(reason):
             return [self.out(now, "✗", f"{pid} not {what}: {clip(reason)} — skipped until the puzzle changes")]
         first = cls not in self.parked and not (self.on_record and self.on_record(cls, pid))
         times = self.parked.setdefault(cls, collections.deque())
@@ -823,6 +823,20 @@ class TokenIndex:
                     self.scan()
                 time.sleep(every)
         threading.Thread(target=loop, daemon=True).start()
+
+
+def held_on_purpose(reason):
+    """Whether a park's reason is a known hold, one a gate sets on purpose for #cryptic-desktop's reread and releases by
+    itself (12-05 13:13 ABT: 20 parked led with quick_set_held's hold and hid ~14 real withdrawals). Each text is read
+    from the module that defines it, so its wording lives once. A hold stays in the ledger and the triage list; it only
+    leaves this alarm's count and lead."""
+    try:
+        import grid_halfturn
+        import quick_set_held
+    except ImportError:
+        return False
+    text = (reason or "").strip()
+    return text == quick_set_held.HELD or text.startswith(grid_halfturn.HELD.split("{", 1)[0])
 
 
 def class_on_record(cls, pid):

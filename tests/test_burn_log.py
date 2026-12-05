@@ -220,6 +220,22 @@ check(len(sent_p), 2, "and only once per six hours")
 parker.feed("  [azed-1] not annotating: its clue list cannot fit the grid: 40 clues for 30 entries", T + 101)
 check(len(sent_p), 3, "a different class wakes at once")
 
+# A known hold (quick_set_held, grid_halfturn) is a log line: it neither counts toward the burst nor leads the alarm.
+import quick_set_held, grid_halfturn
+held_log = B.Log()
+sent_h = []
+held_log.notify = sent_h.append
+for i in range(B.PARKED_BURST + 2):
+    out_h = held_log.feed(f"  [timesquick-{i}] not annotating: {quick_set_held.HELD}", T + i)
+held_log.feed("  [cyclops-5] not annotating: " + grid_halfturn.HELD.format(n=2, x=3, y=4), T + 50)
+check(len(sent_h), 0, "a known hold never wakes, however many")
+check([x for x in bare(out_h) if x.startswith("✗")], [f"✗ timesquick-21 not annotating: {B.clip(quick_set_held.HELD)} — skipped until the puzzle changes"],
+      "a hold is still a log line")
+withdrew = "the run withdrew its own work: it ran annotate_check.py --withdraw: held printed answer {} is wrong"
+for i, a in enumerate(["ABC", "XYZ"]):
+    held_log.feed(f"  [times-{200 + i}] not annotating: " + withdrew.format(a), T + 60 + i)
+check(len(sent_h), 2, "real withdrawals still wake after holds (two classes: the answer's letters split them)")
+
 # A reload starts the filter afresh: a class the ledger already holds is not told again.
 reloaded = B.Log()
 sent_r = []
