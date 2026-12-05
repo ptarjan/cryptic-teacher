@@ -2252,7 +2252,7 @@ def held_replaced(old, puzzle):
     where the held file has a run of the Concise's clues (concise_run) or clues ending in a count left on them
     (count_left) and the reread, laid on the same lights (the same numbers, directions and lengths), has none: MASK_FIX's reading is the cryptic's, the held clues a column
     of the other puzzle's. Where the held file shows no such run (a partial mix, 1068's eleven downs, or a file no
-    run of ten marks), a light whose held clue is another clue than the reread's (other_clue) is replaced alone, so a
+    run of ten marks), a light whose held clue is another clue than the reread's (other_clue) is replaced alone (CLASH_LIGHTS short clues or more), so a
     reread under LIST_FIX is not skipped "already held". A replaced clue loses its annotation, written against the other text."""
     def shape(p):
         return {(e.get("number"), e.get("direction")): e.get("length") for e in p.get("entries") or ()}
@@ -2260,14 +2260,18 @@ def held_replaced(old, puzzle):
     if not shape(old) or shape(old) != shape(puzzle):
         return {}
     now = {(e.get("number"), e.get("direction")): e.get("clue") or {} for e in puzzle["entries"]}
+    def texts(e):
+        return (e.get("clue") or {}).get("text") or "", (now.get((e.get("number"), e.get("direction"))) or {}).get("text") or ""
+    mixed = () if faulty else {
+        (e.get("number"), e.get("direction")) for e in old["entries"] if len(texts(e)[0].split()) < CONCISE_WORDS
+        and texts(e)[1] and other_clue(*texts(e), now[(e.get("number"), e.get("direction"))], e.get("length"))}
+    if not faulty and len(mixed) < CLASH_LIGHTS:
+        return {}  # a clue or two apart is a misread or a correction by hand, not the Concise's list
     out = {}
     for e in old["entries"]:
         key = (e.get("number"), e.get("direction"))
-        new = (now.get(key) or {}).get("text") or ""
-        was = (e.get("clue") or {}).get("text") or ""
-        if not new or new == was:
-            continue
-        if not faulty and not other_clue(was, new, now[key], e.get("length")):
+        was, new = texts(e)
+        if not new or new == was or not faulty and key not in mixed:
             continue
         e["clue"] = dict(now[key])
         e.pop("annotation", None)

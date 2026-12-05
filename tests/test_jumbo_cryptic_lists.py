@@ -65,12 +65,15 @@ def puzzle(downs):
 
 LONG = ["Presentable girl going to clubs picked up and assaulted", "Ten depending on a wall for bottle green",
         "Observe a make out"]
-held = puzzle([LONG[0], "Dusk drink", LONG[2], "Peru mountains", "Of the moon"] + [LONG[0]] * 3)
-fresh = puzzle([LONG[0], LONG[1], LONG[2] + "s", "Peru mountains", "Of the moon"] + [LONG[0]] * 3)
+SHORT = ["Dusk drink", "Laundry maid", "Peru mountains", "Of the moon", "Quick look"]
+held = puzzle([LONG[0], LONG[2]] + SHORT)
+fresh = puzzle([LONG[0], LONG[2] + "s"] + [LONG[1]] * 5)
 assert not gj.concise_run(held)
 fixed = gj.held_replaced(held, fresh)
-assert fixed == {"2-down": LONG[1]}, fixed  # the same clue read differently (alike), or one not longer, stays
-assert "annotationWithheld" not in held["entries"][1] and "annotationWithheld" in held["entries"][0]
+assert fixed == {f"{n}-down": LONG[1] for n in range(3, 8)}, fixed  # the same clue read differently (alike) stays
+assert "annotationWithheld" not in held["entries"][2] and "annotationWithheld" in held["entries"][0]
+# one clue apart is no Concise list: it stays (a misread, or a clue corrected by hand)
+assert gj.held_replaced(puzzle([LONG[0], SHORT[0]]), puzzle([LONG[0], LONG[1]])) == {}
 # a held file on other lights is left alone
 assert gj.held_replaced(puzzle(["a b c d e f", "x"]), puzzle(["a b c d e f g h"])) == {}
 print("ok")
