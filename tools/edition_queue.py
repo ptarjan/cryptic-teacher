@@ -591,6 +591,8 @@ _snapshot = snapshot() if __name__ == "__main__" else None
 _spec = json.loads(os.environ.get("CT_EDITION_UNIT") or "{}") if sys.argv[1:2] == ["unit"] else {}
 if _spec.get("unit"):
     cap_memory()
+    import mem_frugal
+    mem_frugal.give_back_every()  # a unit's freed heap went back to the OS only when it ended
     # The recogniser's batches side by side on idle cores (a sizing, left out of the code keys: only a unit calls it).
     import ocr_parallel
     ocr_parallel.hook()

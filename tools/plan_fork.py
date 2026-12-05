@@ -74,6 +74,12 @@ def run(fn, locks=()):
             except (OSError, AttributeError):
                 pass
             fresh_locks(locks)
+            if os.environ.get("CT_DROP_READ_CACHE", "1") != "0":
+                try:  # its reads leave ~3 GB in the VM's page cache, which Windows only gets back by a drop
+                    import mem_frugal
+                    mem_frugal.drop_read_cache()
+                except Exception:
+                    pass
             try:
                 answer = ("ok", fn())
             except BaseException as e:

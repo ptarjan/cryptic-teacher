@@ -127,6 +127,11 @@ def serve(fd, modules):
     # server's title in ps (run_full_pass_adopt.sh kills orphans by title).
     import setproctitle
     setproctitle.setproctitle(setproctitle.getproctitle())
+    # What the imports built is never freed: the collector's walks over it write every object's header, which
+    # copies the shared pages into each unit (copy-on-write). Frozen, a unit's collections leave them alone.
+    import gc
+    gc.collect()
+    gc.freeze()
     sock.sendall(b"ready\n")
     for line in sock.makefile("rb"):
         try:
