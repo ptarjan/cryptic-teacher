@@ -39177,11 +39177,41 @@ DANGLING_END = re.compile(r"\b(?:a|an|the|of|to|in|on|at|by|for|from|with|and|or
                           r"about|over|under|up|out|off|down|across|between|against|after|before|through|upon|see|one)$", re.I)
 
 
+#: What the print sets after a clue's words: its count, "(two words)", "(anag.)", "(hyphen)". Many clues of a list have the same
+#: one, so it is no neighbour's line.
+CLUE_NOTE = re.compile(r"\(\s*(?:\d{1,2}(?:\s*[,-]\s*\d{1,2})*|(?:two|three|four|five|six|seven|eight)\s+words|anag(?:ram|\.)?|"
+                       r"hyphen(?:ed|ated)?)\s*\)", re.I)
+#: Function words DANGLING_END does not list, since a clue may end on one ("What one goes without").
+FUNCTION_WORDS = {"without", "within", "among", "behind", "beyond", "beside", "beneath", "below", "above", "until", "since", "while"}
+
+
+def function_word(w):
+    """Whether the word `w` sits in any clue: DANGLING_END's, _REFERS' or FUNCTION_WORDS'."""
+    return bool(w.lower() in FUNCTION_WORDS or DANGLING_END.match(w) or _REFERS.search(w))
+
+
+def gains_neighbour(was, now, others):
+    """Whether the reread `now` holds words of another of its clues (`others`) that the held `was` lacks: the reread joined the columns,
+    so it is no better than the held clue ("H and Y twice (two words)" to "H and Y twice writings (6)", 9 across's last line:
+    times-2736, 12-05)."""
+    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")]
+    old, new = toks(CLUE_NOTE.sub(" ", was or "")), toks(CLUE_NOTE.sub(" ", now or ""))
+    pool = [toks(t) for t in others.values()]
+    return any(op in ("insert", "replace") and not all(map(function_word, new[j0:j1])) and any(token_run(new[j0:j1], t) for t in pool)
+               for op, _, _, j0, j1 in SequenceMatcher(None, old, new, autojunk=False).get_opcodes())
+
+
+def foreign_count(text, cells):
+    """Whether the clue `text` ends on a printed count that does not fill its `cells`: another clue's line end."""
+    m = re.search(r"\((\d{1,2}(?:\s*[,-]\s*\d{1,2})*)\)\W*$", text or "")
+    return bool(m and cells and sum(int(n) for n in re.findall(r"\d+", m[1])) != cells)
+
+
 def reread_clean(text, enum, cells, others, printed=()):
     """Whether the reread clue `text` passes what the write gate asks of a new clue: ocr_clues.unfit (bleeding, a count that
     fills `cells`, words no lexicon knows, a stray letter), punctuation.faults, not one of `others`' ({light: text}) mixed
     clues (interleaved_clues), its brackets and double quotes paired, and not ending on a dash, comma or open bracket."""
-    if not (text or "").strip() or unfit_held(text, enum, cells, printed) or punctuation.faults(text) \
+    if not (text or "").strip() or unfit_held(text, enum, cells, printed) or punctuation.faults(text) or foreign_count(text, cells) \
             or interleaved_clues({**others, "": text}).get("") or DANGLING_END.search(text.rstrip(" .?!")) \
             or any(" ".join(t.lower().split()) == " ".join(text.lower().split()) for t in others.values()):
         return False
@@ -39201,8 +39231,8 @@ def glued_run(was, now, others):
     letters = lambda ws: "".join(re.sub(r"[\W_]+", "", w) for w in ws)
     toked = [toks(t) for t in others.values()]
     pool = [letters(ws) for ws in toked]
-    plain = lambda w: not (DANGLING_END.match(w) or _REFERS.search(w))
-    old, new = toks(was), toks(now)
+    plain = lambda w: not function_word(w)
+    old, new = toks(CLUE_NOTE.sub(" ", was or "")), toks(CLUE_NOTE.sub(" ", now or ""))
     # 2 for a run of two words or more that the reread replaces with words of its own, 1 for any other, which a clue may share with another by chance.
     strength = lambda ws, end: 2 if len(ws) > 1 else 1
     for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
@@ -39266,7 +39296,7 @@ def covered_by_pieces(ws, pool, letters, plain):
 def content_words(text):
     """The dictionary words of `text` that are no function word (DANGLING_END's, _REFERS'), lower-cased."""
     return {m.group().lower() for m in CLUE_TOKEN.finditer(text or "")
-            if ocr_clues.is_word(m.group().lower()) and not DANGLING_END.match(m.group().lower()) and not _REFERS.search(m.group())}
+            if ocr_clues.is_word(m.group().lower()) and not function_word(m.group())}
 
 
 def joined_replaced(old, now, by_run=None, strong=None):
@@ -39423,7 +39453,17 @@ def glue_mended(old, puzzle, level=None):
     """glue_counted's lights, and those crossed_replaced takes on the read's measured evidence (`level`, else CROSS_LEVEL):
     a held clue holding a word that stood in another column, level with the clue's own lines, in a file of any count."""
     now = {entry_id(e): e["clue"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
-    return glue_counted(old, puzzle) | crossed_replaced(old, now, level)
+    held = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in old.get("entries") or ()}
+    lights = by_light(old)
+
+    def worse(lid):
+        """A held clue that is clean, over which the reread lays another of its own clues' words (a held clue cut short is not
+        clean: the tail the reread gives it back may stand in a neighbour that took it)."""
+        e = lights.get(lid) or {}
+        cells = sum((lights.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in lights) or e.get("length")
+        return gains_neighbour(held.get(lid), now[lid]["text"], {k: c["text"] for k, c in now.items() if k != lid}) \
+            and reread_clean(held.get(lid), (e.get("clue") or {}).get("enumeration"), cells, {k: t for k, t in held.items() if k != lid})
+    return {lid for lid in glue_counted(old, puzzle) | crossed_replaced(old, now, level) if not worse(lid)}
 
 
 #: CROSS_LEVEL: set by decide() / guard_held() to the reading's verdict["crossLevel"] ({light: [line words]}, level_lines).
