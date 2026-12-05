@@ -44,4 +44,32 @@ assert lines[1].split("\t")[1:3] == ["2026-11-03", "retries=2"] and "no clean pa
 
 fi.cmd_clear(SimpleNamespace(kind="annotate", ids=["a-1"], reason=None, all=False))
 assert "a-1" not in fi.load()["annotate"], "clear releases it"
+
+# A withdrawn retry of a model's partial solve spends the solve's retry, not the puzzle's hints.
+def partial_puzzle(model=True):
+    sol = {"model": "test", "partial": ["18-down"]} if model else {"partial": ["18-down"]}
+    return {"id": "p-1", "solutions": sol,
+            "entries": [{"number": 1, "direction": "across", "length": 3, "solution": "CAT"},
+                        {"number": 18, "direction": "down", "length": 3, "solution": ""}]}
+
+
+def record(pid, held, withdrawn=True):
+    fi.committed = lambda _pid: held
+    fi.save({"annotate": {}, "solve": {}})
+    fi.cmd_record(SimpleNamespace(kind="annotate", id=pid, reason=W, judged=True, hold=False,
+                                  withdrawn=withdrawn))
+    return fi.load()
+
+
+with contextlib.redirect_stdout(io.StringIO()):
+    got = record("p-1", ("puzzle", partial_puzzle()))
+    assert "p-1" in got["solve"] and "p-1" not in got["annotate"], "the retry is spent on the solve ledger"
+    assert "p-1" in fi.skipped(got, "solve") and "p-1" not in fi.skipped(got, "annotate"), \
+        "so the puzzle is hinted, not parked"
+    fi.cmd_record(SimpleNamespace(kind="annotate", id="p-1", reason=W, judged=True, hold=False, withdrawn=True))
+    assert "p-1" in fi.load()["annotate"], "a second withdrawal, the retry already spent, parks the puzzle"
+    got = record("p-1", ("puzzle", partial_puzzle(model=False)))
+    assert "p-1" in got["annotate"] and "p-1" not in got["solve"], "a blog's partial key is not a model's"
+    got = record("p-1", ("puzzle", partial_puzzle()), withdrawn=False)
+    assert "p-1" in got["annotate"], "only a withdrawal is moved"
 print("ok")

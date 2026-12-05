@@ -372,6 +372,16 @@ def skipped(data, kind):
     return sorted(i for i, rec in data[kind].items() if not due(kind, i, rec))
 
 
+def spent_retry(held, data, pid):
+    """Whether `held` (committed()) is a model's partial solve whose one retry the solve ledger has
+    not yet recorded: a run withdrawing now is the retry failing, and the puzzle stays queued for
+    hints on its answered lights (prereset_plan.unsolved)."""
+    if not held or held[0] != "puzzle":
+        return False
+    import provenance
+    return bool(provenance.model_partial(held[1])) and pid not in skipped(data, "solve")
+
+
 def cmd_record(args):
     if MEDIA_DOWN.search(args.reason or ""):   # even --judged: no media disk says nothing about the puzzle
         print(f"not recording {args.id}: the media disk is missing, it stays due")
@@ -382,21 +392,27 @@ def cmd_record(args):
         sys.exit(3)   # a caller that alerts on a real failure tests for this
     data = load()
     reason = args.reason or ""   # whole: a judgement is read later, never cut
-    puzzle = input_hash(args.id, committed(args.id))
-    old = data[args.kind].get(args.id)
+    held = committed(args.id)
+    kind = args.kind
+    if args.withdrawn and kind == "annotate" and spent_retry(held, data, args.id):
+        # A run that took back the retry of a model's partial solve has spent the retry, not the
+        # puzzle: record it against the solve, so the puzzle is hinted round its blank lights.
+        kind = "solve"
+    puzzle = input_hash(args.id, held)
+    old = data[kind].get(args.id)
     # Bought again on the same puzzle (released by a code change alone):
     # back off the next code-only release.
     retries = old.get("retries", 0) + 1 if old and old.get("puzzle") == puzzle else 0
-    data[args.kind][args.id] = {
+    data[kind][args.id] = {
         "retries": retries,
         "puzzle": puzzle,
-        "code": code_version(args.kind, args.id, reason),
+        "code": code_version(kind, args.id, reason),
         "date": datetime.now(UTC).isoformat(timespec="seconds"),
         "reason": reason,
     }
     hold = args.hold or bool(old and old.get("hold"))
     if hold:
-        data[args.kind][args.id]["hold"] = True
+        data[kind][args.id]["hold"] = True
     save(data)
     print(f"{args.id} is held until `clear`, whatever changes" if hold else
           f"{args.id} failed on this puzzle and is skipped until it changes")
@@ -572,6 +588,9 @@ def main():
                    help="a checker rejected the output: never treated as transient")
     p.add_argument("--hold", action="store_true",
                    help="skip the id until `clear`, even when its puzzle changes (a scan being re-read in batches)")
+    p.add_argument("--withdrawn", action="store_true",
+                   help="the run withdrew its own work: a failed retry of a model's partial solve is "
+                        "recorded against the solve, not the puzzle's hints")
     p.set_defaults(func=cmd_record)
     p = sub.add_parser("clear", help="forget failures: an item succeeded, or the code that failed them changed")
     p.add_argument("kind", choices=KINDS)

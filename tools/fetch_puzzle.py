@@ -2304,6 +2304,12 @@ PRINTED_COUNT_WRONG = {
         "(13-across starts in the sixth) and the puzzle's rule is that each "
         "clue belongs to a word of its own light's length; the definition "
         "'treasure' is CACHE, five letters; every crossing agrees"),
+    ("azed-2174", "31-across"): (
+        "7", "9",
+        "the Observer's PDF prints \"A Trieste don? His ability to survive alone in the jungle! (7)\", "
+        "but the grid gives 31-across nine cells; the hidden answer BALLADIST, closed up in "
+        "\"A tri[BALLADIST]este don? ...\" (\"A tribal lad is tested on his ability ...\"), is nine "
+        "letters, and every crossing agrees"),
     ("azed-2267", "22-down"): (
         "7", "6",
         "the Observer's PDF prints \"Is this last in deli after strike closes "

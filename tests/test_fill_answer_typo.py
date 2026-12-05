@@ -86,4 +86,25 @@ check("a fill that keeps the printed answer is untouched",
       run(puzzle(), {"1-across": {"answer": "COPE", "definition": "drug"},
                      "1-down": {"answer": "CAT", "definition": "x"}})[1] == [])
 
+def stored_down(letters):
+    """The same puzzle after an earlier model fill gave the crossing light `letters` (not printed)."""
+    p = puzzle()
+    p["entries"][1]["solution"] = letters
+    return p
+
+
+typos, problems = run(stored_down("CAT"), fill(down="DIG"))
+check("a crossing light held from an earlier model fill is judged by the new fill's letters",
+      problems == [] and list(typos) == ["1-across"])
+
+typos, problems = run(stored_down("DIG"), fill(down="CAT"))
+check("a new fill that contradicts the correction is refused even when the stored light agrees",
+      not typos and any("crossing 1-down has C there" in x for x in problems))
+
+p = stored_down("CAT")
+p["solutions"]["printed"]["1-down"] = "CAT"
+typos, problems = run(p, fill(down="DIG"))
+check("a crossing light the paper printed keeps its printed letters",
+      not typos and any("crossing 1-down has C there" in x for x in problems))
+
 raise SystemExit(1 if fails else 0)

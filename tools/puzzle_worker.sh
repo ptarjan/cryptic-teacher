@@ -901,7 +901,7 @@ worker_withdraw() {   # id why [fill]
   worker_keep_fill "$1" "${3:-}"
   discard_puzzle "$1"
   rm -f "tools/_ann_$1.json" "tools/_withdrawn_$1.txt"
-  python3 tools/failed_inputs.py record annotate "$1" --judged \
+  python3 tools/failed_inputs.py record annotate "$1" --judged --withdrawn \
     --reason "the run withdrew its own work: $2" || true
 }
 

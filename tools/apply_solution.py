@@ -305,8 +305,11 @@ def answer_typos(puzzle, raw, fill):
             problems.append(f'{eid}: answerTypo must be ["<letters the wordplay builds>", "<evidence>"]')
         else:
             fixes[eid] = answer_typo.letters(v[0])
+    # A light the paper printed keeps its held letters; any other light's held letters are an
+    # earlier model fill (times-2425 1-down TWOFRANC), so the new fill's letters judge the crossings.
     filled = {**puzzle, "entries": [
-        {**e, "solution": e.get("solution") or normalise(fill.get(entry_id(e), ""))}
+        {**e, "solution": (e.get("solution") if entry_id(e) in printed else None)
+         or normalise(fill.get(entry_id(e), "")) or e.get("solution")}
         for e in puzzle["entries"]]}
     accepted = {}
     for eid, fixed in fixes.items():
