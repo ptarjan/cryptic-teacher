@@ -2696,6 +2696,12 @@ def best_effort_self_test():
             print("FAIL best_effort: a stopped fn did not give `empty`; a cold cache "
                   "would sink the whole re-plan", file=sys.stderr)
             bad += 1
+
+        def gone():
+            raise FileNotFoundError(2, "No such file or directory", "puzzles/x.json")
+        if best_effort("t", gone, "empty", 0.5) != "empty":
+            print("FAIL best_effort: a puzzle file gone mid-read did not give `empty`", file=sys.stderr)
+            bad += 1
         whole = os.environ["CT_DEADLINE"]
         got = best_effort("t", budget.left, None, 0.5)
         if not (got is not None and 40 < got <= 50 and os.environ["CT_DEADLINE"] == whole):
@@ -3922,6 +3928,11 @@ def best_effort(what, fn, empty, share):
     except budget.Stopped:
         print(f"{what}: its row cache is cold, so this re-plan goes without it; "
               "the rows made are kept for the next", file=sys.stderr)
+        return empty
+    except FileNotFoundError as err:
+        # A push replaying its commits takes new puzzle files off the disk for a moment.
+        print(f"{what}: {err.filename} went while it was read (a push was replaying commits), "
+              "so this re-plan goes without it", file=sys.stderr)
         return empty
     finally:
         if whole is not None:
