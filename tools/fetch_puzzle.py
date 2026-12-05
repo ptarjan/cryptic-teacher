@@ -1166,6 +1166,9 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     # An absent key means empty, so no writer can put a null or an empty value
     # on disk: tools/puzzle_schema.py.
     puzzle = puzzle_schema.prune(puzzle)
+    # A kept annotation follows a clue text that changed (a reread's new dash): its wordplay
+    # offsets move with the words, as set_clue_text moves them.
+    puzzle = definitions.carry_changed_texts(old, puzzle)
     # Writers name a definition's words; its offset in the clue is computed.
     puzzle = definitions.place_puzzle(puzzle)
     # Every object's keys in the schema's order, so no writer's order survives.

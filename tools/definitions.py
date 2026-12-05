@@ -646,26 +646,61 @@ def mend_stale_offsets(puzzle):
     return mended, refused
 
 
+def _carried(ann, old, text):
+    """[(item, new `at`)] for each located span of `ann` outside its definitions
+    (a wordplay indicator or part's words, in the first route and in each
+    `alsoWordplay`, and a definition's own indicators), carried from `old` to
+    `text` by an alignment of the two (difflib), so a repeated word keeps the
+    copy it was on. Raises ValueError naming the span whose words are not, whole
+    and in one piece, in `text`. A span not at its words in `old` is left."""
+    import difflib
+    import annotation
+    import wordplay
+    to = {}
+    for a, b, n in difflib.SequenceMatcher(None, old, text, autojunk=False).get_matching_blocks():
+        to.update((a + k, b + k) for k in range(n))
+    items = [(s, k) for tree in annotation.trees(ann) for s, k in wordplay._spans(tree)]
+    items += [(i, "text") for d in ann.get("definitions") or () if isinstance(d, dict)
+              for i in d.get("indicators") or () if isinstance(i, dict)]
+    out = []
+    for s, k in items:
+        at, words = s.get("at"), s.get(k)
+        if not isinstance(at, int) or not isinstance(words, str) or not words or old[at:at + len(words)] != words:
+            continue
+        new = to.get(at)
+        if new is None or text[new:new + len(words)] != words or any(
+                to.get(at + j) != new + j for j in range(len(words))):
+            raise ValueError(f"{words!r} (at {at}) is not in the clue")
+        out.append((s, new))
+    return out
+
+
 def set_clue_text(holder, text, label=""):
     """Give `holder` (an entry, or an alsoLeads item: the dict carrying a clue and
     its annotation) the clue `text`, and move everything that points into the
     text with it: each italic span follows its words (dropped when the new text
-    lacks them), and every definition `at` is placed again by `place`. The one
-    way a stored clue's text changes, so no offset outlives the words it indexes.
-    Whether the text changed. Raises ValueError naming `label` (the clue) when a
-    definition no longer occurs exactly once; nothing is changed then."""
+    lacks them), every definition `at` is placed again by `place`, and every
+    other located span of the annotation (wordplay indicators and parts, in each
+    route, and a definition's indicators) is carried to its place in the new text
+    by an alignment of old and new. The one way a stored clue's text changes, so
+    no offset outlives the words it indexes. Whether the text changed. Raises
+    ValueError naming `label` (the clue) when a definition no longer occurs
+    exactly once or a span's words are no longer there; nothing is changed then."""
     clue = holder["clue"]
     old = clue.get("text") or ""
     if text == old:
         return False
     ann = holder.get("annotation")
     placed = None
-    if (isinstance(ann, dict) and isinstance(ann.get("definitions"), list)
-            and all(isinstance(d, dict) for d in ann["definitions"]) and text.strip()):
-        try:
+    carried = []
+    try:
+        if (isinstance(ann, dict) and isinstance(ann.get("definitions"), list)
+                and all(isinstance(d, dict) for d in ann["definitions"]) and text.strip()):
             placed = place(ann["definitions"], text)
-        except ValueError as err:
-            raise ValueError(f"{label or 'clue'}: new clue text {text!r} breaks its annotation: {err}") from None
+        if isinstance(ann, dict) and text.strip():
+            carried = _carried(ann, old, text)
+    except ValueError as err:
+        raise ValueError(f"{label or 'clue'}: new clue text {text!r} breaks its annotation: {err}") from None
     italics = []
     for r in clue.get("italics") or []:
         span = old[r["at"]:r["at"] + r["length"]]
@@ -678,7 +713,36 @@ def set_clue_text(holder, text, label=""):
         clue["italics"] = italics
     if placed is not None:
         ann["definitions"] = placed
+    for s, at in carried:
+        s["at"] = at
     return True
+
+
+def carry_changed_texts(old, puzzle):
+    """`puzzle` with each entry that keeps `old`'s annotation word for word, under a clue
+    text that differs from `old`'s, given that annotation moved to the new text
+    (set_clue_text on a copy of the old entry), so a writer that changes the text and keeps
+    the annotation (a reread adding " — ") does not leave the wordplay's offsets on the
+    old text. An entry whose spans cannot be carried is left as it is. Itself when nothing
+    changes, else a copy."""
+    import copy
+    was = {entry_id(e): e for e in (old or {}).get("entries") or ()}
+    out = None
+    for i, e in enumerate(puzzle.get("entries") or ()):
+        h = was.get(entry_id(e))
+        text = (e.get("clue") or {}).get("text")
+        if (h is None or not isinstance(e.get("annotation"), dict) or not isinstance(text, str)
+                or e["annotation"] != h.get("annotation") or text == (h.get("clue") or {}).get("text")):
+            continue
+        moved = copy.deepcopy(h)
+        try:
+            set_clue_text(moved, text)
+        except ValueError:
+            continue
+        if out is None:
+            out = copy.deepcopy(puzzle)
+        out["entries"][i]["annotation"] = moved["annotation"]
+    return puzzle if out is None else out
 
 
 def texts(ann):

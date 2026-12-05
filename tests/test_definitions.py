@@ -78,6 +78,42 @@ except ValueError as e:
 check("set_clue_text: a lost definition is refused, naming the clue", True, err.startswith("t-1 2-down:") and "not in the clue" in err)
 check("set_clue_text: nothing changed after a refusal", ("Big cat", 4), (h["clue"]["text"], h["annotation"]["definitions"][0]["at"]))
 
+# Wordplay spans follow the text too (timesjumbo-1062 27-down: a reread added " — ").
+def anagram_held(text, ind_at, route2=False):
+    ann = {"definitions": [{"text": "it'll lead to disaster", "at": max(0, text.find("it'll"))}],
+           "wordplay": {"op": "anagram", "indicators": [{"text": "possibly", "at": ind_at}],
+                        "parts": [{"words": "Circus lion loose", "at": 0}]}}
+    if route2:
+        ann["alsoWordplay"] = [{"op": "anagram", "indicators": [{"text": "loose", "at": 12}],
+                                "parts": [{"words": "Circus lion", "at": 0}]}]
+    return {"clue": {"text": text, "enumeration": "9,6"}, "annotation": ann}
+
+h = anagram_held("Circus lion loose possibly, it'll lead to disaster", 18, route2=True)
+D.set_clue_text(h, "Circus lion loose — possibly, it'll lead to disaster", "t-1 27-down")
+w = h["annotation"]["wordplay"]
+check("set_clue_text: a wordplay indicator's `at` follows its words", 20, w["indicators"][0]["at"])
+check("set_clue_text: a part's `at` stays on its words", 0, w["parts"][0]["at"])
+check("set_clue_text: an alsoWordplay indicator follows too", 12, h["annotation"]["alsoWordplay"][0]["indicators"][0]["at"])
+h = anagram_held("loose cat, loose dog possibly", 0)
+h["annotation"]["wordplay"]["indicators"][0] = {"text": "loose", "at": 11}
+h["annotation"]["definitions"] = []
+D.set_clue_text(h, "loose cat, a loose dog possibly", "t-1")
+check("set_clue_text: a repeated word keeps the copy it was on", 13, h["annotation"]["wordplay"]["indicators"][0]["at"])
+h = anagram_held("Circus lion loose possibly, it'll lead to disaster", 18)
+before = (h["clue"]["text"], h["annotation"]["wordplay"]["indicators"][0]["at"])
+try:
+    D.set_clue_text(h, "Circus lion loose maybe, it'll lead to disaster", "t-1 27-down")
+    err = ""
+except ValueError as e:
+    err = str(e)
+check("set_clue_text: a lost indicator is refused, naming the clue", True, err.startswith("t-1 27-down:") and "'possibly'" in err)
+check("set_clue_text: nothing changed after that refusal", before, (h["clue"]["text"], h["annotation"]["wordplay"]["indicators"][0]["at"]))
+old = {"entries": [{"number": 27, "direction": "down", **anagram_held("Circus lion loose possibly, it'll lead to disaster", 18)}]}
+new = {"entries": [{"number": 27, "direction": "down", **anagram_held("Circus lion loose — possibly, it'll lead to disaster", 18)}]}
+new["entries"][0]["annotation"]["definitions"] = old["entries"][0]["annotation"]["definitions"]
+check("carry_changed_texts: a kept annotation follows a reread's new text", 20,
+      D.carry_changed_texts(old, new)["entries"][0]["annotation"]["wordplay"]["indicators"][0]["at"])
+
 def errors(defs, pid="t-1"):
     puzzle = {"id": pid, "entries": [{"number": 1, "direction": "across",
               "clue": {"text": "Changes colour", "enumeration": "9"}, "solution": "TURNSTONE",
