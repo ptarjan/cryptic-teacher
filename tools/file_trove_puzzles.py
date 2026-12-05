@@ -768,22 +768,22 @@ class Parsed(dict):
 
 
 def split_shared(parsed):
-    """`parsed` with each linked clue whose head number a clue before it in the list already heads taken out,
-    kept in `.shared` (a Parsed). A shared head prints one number over several clues: the FT's "28 and 7",
+    """`parsed` with each linked clue whose head number the clue just before it in the list also heads taken out,
+    kept in `.shared` (a Parsed). Only the clue right after: a repeated number further on is a misread number
+    (Times 13,683's "1.4" for 24, left for the grid to place), not a shared head. A shared head prints one number over several clues: the FT's "28 and 7",
     "28 and 11" and "28, 29 and 23 across" are three clues under head 28. A list that repeats a number would
     fail numbering() and match(); the extra clues are filed as the light's alsoLeads (groups.join_shared,
     shared_clues). `parsed` itself when no clue repeats a head."""
     out, shared = {}, []
     for direction in ("across", "down"):
-        seen, keep = set(), []
+        prev, keep = None, []
         for clue in parsed[direction]:
             lead = clue["tokens"][0] if clue["tokens"] else None
             head = next(iter(lead)) if lead and len(lead) == 1 and clue["see"] is None else None
-            if head is not None and len(clue["tokens"]) > 1 and head in seen:
+            was, prev = prev, head
+            if head is not None and len(clue["tokens"]) > 1 and head == was:
                 shared.append((direction, clue))
                 continue
-            if head is not None:
-                seen.add(head)
             keep.append(clue)
         out[direction] = keep
     if not shared:

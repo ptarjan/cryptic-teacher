@@ -68,7 +68,7 @@ moved("render_page's code", fp(edit("    text = relative_links(page, PUZZLE_ROOT
 moved("a new signature on render_page", fp(edit("def render_page(i, mark):", "def render_page(i, mark, unused=None):")))
 moved("write_output's assertions", fp(edit("    assert_no_root_relative(p, text)", "    assert_no_root_relative(p, text + '')")))
 moved("restamp", fp(edit("def restamp(path, moved, check):", "def restamp(path, moved, check, unused=None):")))
-moved("clue_html", fp(edit("def clue_html(e, blog_note=True, pid=None, puz=None):", "def clue_html(e, blog_note=True, pid=None, puz=None, unused=None):")))
+moved("clue_html", fp(edit("def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):", "def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None, unused=None):")))
 # The app is the seven app-*.js files: pages are keyed on the ladder parsed from them, not their bytes.
 import app_src
 Z0 = "0" * 40

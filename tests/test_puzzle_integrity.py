@@ -192,6 +192,14 @@ def block_out1():
         by["2-down"]["alteration"] = {"from": "YANKS", "steps": [{"op": "anagram"}]}
 
 
+    def unheld_pointer(p, by):
+        # A bare "See 13" at a light 13-across's group (ALL AND SUN DRY) does not list, its count already filled.
+        light = next(e for e in p["entries"] if entry_id(e) not in by["13-across"]["group"]
+                     and not e.get("group") and not e.get("alsoLeads"))
+        light.pop("annotation", None)
+        light["clue"] = {"text": "See 13"}
+
+
     def off_board(p, by):
         # Unanswered, so the shifted light breaks no crossing: GRID alone.
         by["1-across"]["position"]["x"] = 1
@@ -208,6 +216,7 @@ def block_out1():
         # A wordplaySource naming the entry itself (and no preamble to swap by).
         "SWAPPED": ("cryptic-24104", lambda p, by: by["1-across"].update(wordplaySource="1-across")),
         "GRID": ("cryptic-24104", off_board),
+        "POINTER_UNHELD": ("cryptic-24447", unheld_pointer),
         "NUMBER": ("cryptic-24104", lambda p, by: by["30-across"].update(number=31)),
         "SETTER": ("cryptic-24104", lambda p, by: p.update(setter="Unknown")),
         "SHAPE": ("cryptic-24104", lambda p, by: (by["2-down"].pop("annotation", None),
