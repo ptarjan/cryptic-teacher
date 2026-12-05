@@ -13690,9 +13690,9 @@ def linked_solutions(paper, found, held):
     puzzle's solution never prints with it); else it is dropped. A title
     read off a solution heading's own print (heading_titles) is no title."""
     if paper is GALE_TELEGRAPH and found["solutions"]:
-        return telegraph_vetted(found)
+        return telegraph_vetted(found, held)
     if paper in (FT, GALE_FT) and found["solutions"]:
-        return ft_vetted(found)
+        return ft_vetted(found, held)
     if paper not in (TIMES, GALE) or not found["solutions"]:
         return found["solutions"]
     expected = hosted(found, held)
@@ -13712,12 +13712,32 @@ def linked_solutions(paper, found, held):
 TELEGRAPH_HEADING_REACH = 12
 
 
-def telegraph_vetted(found):
+def dated_titles(found, own, held):
+    """`own` (the numbers of `found`'s titles) as the edition's date lets them stand, for the heading vets below: the
+    number the filed neighbours either side of the edition's date imply for it (implied: the numbers run one an
+    issue) and each title within TELEGRAPH_HEADING_REACH of that number; a title further off is a misread and
+    anchors nothing. A heading is misread with its title (1999-03-23 printed "No. 22,760" under its own 22,761, the
+    scan read 22,780 and 22,781, one window: telegraph-22780 was filed with 22,760's grid; the FT's 2010-01-15
+    13,283 read 13263, ftcryptic-13263 the same), so a window of the titles alone vets nothing. `own` as it is where
+    no number is implied (no held neighbours, or a broken run) or `held` is None."""
+    if held is None:
+        return own
+    try:
+        fixed = implied(datetime.date.fromisoformat(str(found["date"])), held)
+    except (KeyError, ValueError, TypeError):
+        return own
+    if fixed is None:
+        return own
+    return [t for t in own if abs(t - fixed) <= TELEGRAPH_HEADING_REACH] + [fixed]
+
+
+def telegraph_vetted(found, held=None):
     """`found["solutions"]` (a Gale Telegraph edition's) less each heading whose number is not within
-    TELEGRAPH_HEADING_REACH issues of one of the edition's own titles, as linked_solutions vets the Times's: a far
-    one stands as the number solution_number reads it as of those the titles' window holds, else it is dropped. A
-    number that is no digits, or an edition with no title, stands as read."""
+    TELEGRAPH_HEADING_REACH issues of one of the edition's own titles (dated_titles), as linked_solutions vets the
+    Times's: a far one stands as the number solution_number reads it as of those the titles' window holds, else it is
+    dropped. A number that is no digits, or an edition with no title, stands as read."""
     own = [p["number"] for p in found["puzzles"] if "fromSolutions" not in p and isinstance(p["number"], int)]
+    own = dated_titles(found, own, held) if own else own
     if not own:
         return found["solutions"]
     window = {t + k for t in own for k in range(-TELEGRAPH_HEADING_REACH, 3)}
@@ -13743,12 +13763,13 @@ FT_HEADING_REACH = 12
 FT_HEADING_AFTER = 2
 
 
-def ft_vetted(found):
+def ft_vetted(found, held=None):
     """`found["solutions"]` (a Financial Times edition's) less each heading whose number is not within FT_HEADING_REACH
     issues before, or FT_HEADING_AFTER after, one of the edition's own titles. Unlike telegraph_vetted a far one is
     dropped, not mended onto the window: a 4-digit misread sits within a digit's cost of several window numbers
     (3483 of 3585 mends to 3583 as readily). A number that is no digits, or an edition with no title, stands as read."""
     own = [p["number"] for p in found["puzzles"] if "fromSolutions" not in p and isinstance(p["number"], int)]
+    own = dated_titles(found, own, held) if own else own
     if not own:
         return found["solutions"]
     window = {t + k for t in own for k in range(-FT_HEADING_REACH, FT_HEADING_AFTER + 1)}
@@ -18645,7 +18666,7 @@ def wrong_grid(entries, answers, series, number, printed=None):
     both = [k for k in read if k in held]
     agree = sum(held[k] == read[k] for k in both)
     whole = sorted(k for k in both if whole_word(held[k], read[k]) and k not in strays)
-    if len(whole) >= 2 and len(whole) > agree:
+    if len(whole) >= 2 and len(whole) > agree and not held_outvoted(entries, read, both):
         return (f"it reads other words than {len(whole)} held answers ({', '.join(whole[:4])}) "
                 f"and agrees on {agree}")
     for n, (other, theirs) in near.items():
@@ -18655,6 +18676,45 @@ def wrong_grid(entries, answers, series, number, printed=None):
         if alike >= WRONG_GRID_ALIKE and alike > agree:
             return f"{alike} of its answers are No {n}'s held ones at the same lights ({agree} this one's)"
     return foreign_owner(entries, read, series, number)
+
+
+def held_outvoted(entries, read, both):
+    """Whether a solution grid's reading `read` ({light: word}) is a whole grid that the few held answers it
+    shares lights with (`both`) cannot outvote: it accepted NEAR_SHARE or more of the puzzle's lights (`entries`), and
+    the held answers cover under NEAR_SHARE of what it read. A grid read clean (26 of 28, 29 of 30, every word its
+    clue's) was refused as "other words than 6 held answers" and "than 2" (telegraph-22780, 22996), the held few
+    being a stranger's grid's unsure read (few_unsure); a held file answered on most of the reading's lights is
+    still the evidence against it (another puzzle's grid alike in blocks)."""
+    lights = len(entries or ())
+    return bool(lights) and len(read) >= NEAR_SHARE * lights and len(both) < NEAR_SHARE * len(read)
+
+
+def clear_outvoted(old, puzzle, verdict):
+    """The lights of the held file `old` (changed in place) whose answers the full reading `puzzle` (its solution's
+    verdict `verdict`) outvotes (held_outvoted), sorted, or []: each held answer the reading gives as another word
+    (whole_word), but a light read by hand or vouched for beyond a grid's reading (clear_unvouched's rules) and a
+    blog's file stay. Blanked, so that the keep-merge of a held whole file (decide) fills them from the reading;
+    without it a wrong first reading kept its answers beside every right one (sundaytimes-3590: 10 answers of the
+    next week's grid, then the right grid's 32 skipped as "already held")."""
+    if verdict.get("wrongGrid") or (old.get("source") or {}).get("acquiredBy") != TOOL or "blog" in (old.get("solutions") or {}):
+        return []
+    read = {entry_id(e): e["solution"] for e in puzzle["entries"] if e.get("solution")}
+    held = {entry_id(e): e["solution"] for e in old["entries"] if e.get("solution")}
+    both = [k for k in read if k in held]
+    if not held_outvoted(old["entries"], read, both):
+        return []
+    hand = provenance.hand_lights(old)
+    vouched = vouched_held(old.get("id"), old["entries"])
+    changed = {}
+    for e in old["entries"]:
+        lid = entry_id(e)
+        if lid in both and whole_word(held[lid], read[lid]) and lid not in hand and lid not in vouched:
+            e["solution"] = None
+            e.pop("annotation", None)
+            changed[lid] = None
+    if changed:
+        sync_printed(old, changed)
+    return sorted(changed)
 
 
 def foreign_owner(entries, read, series, number):
@@ -25761,7 +25821,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
         if (kept.get("key") == key and not ranked_stale(kept, d, sol["number"], grid)
                 and not blurred_stale(kept, d, sol["number"]) and not lettered_stale(kept, d, sol["number"])
                 and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)):
-            return kept["answers"], kept["stats"]
+            return few_unsure(kept["answers"], kept["stats"], grid)
     answers, stats = read_solution(page(d, leaf), sol, grid, above=above, lean=lean, enums=enums)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(f".{os.getpid()}.part")
@@ -25769,7 +25829,24 @@ def solved(sol, grid, above=False, lean=False, enums=None):
                                "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True,
                                "clashed": True}))
     tmp.replace(path)
-    return answers, stats
+    return few_unsure(answers, stats, grid)
+
+
+def few_unsure(answers, stats, grid):
+    """(answers, stats) of a solution grid's reading, or ({}, stats refused) when its blocks read below
+    trove_solution_ocr.SURE_BLOCKS (the picture is not surely the puzzle's) and it accepted fewer than NEAR_SHARE of the
+    grid's lights: a few lights of a grid that may be a stranger's, or a lattice off the cells, are words no crossing
+    backs. near_read holds that share only for blocks under SOLUTION_BLOCKS, so a grid read at 0.85-0.97 filed
+    whatever few lights it took: telegraph-22780 6 of 28 at 0.867 (22,760's grid, a heading misread), telegraph-22996
+    2 of 30 at 0.862, ftcryptic-13263 1 of 32 at 0.858, sundaytimes-3590 10 of 30 at 0.929 (the next week's grid), times-19179
+    8 of 32 at 0.858 (23-across MELEE for RAJAH). Outside read_solution's reach, so the reader's key stays; solved()'s
+    kept readings pass through it too. A reading that is refused already, has no blocks, or is sure stands as it is."""
+    blocks = stats.get("blocks") if isinstance(stats, dict) else None
+    if not answers or stats.get("refused") or not isinstance(blocks, (int, float)) \
+            or blocks >= trove_solution_ocr.SURE_BLOCKS \
+            or len(answers) >= NEAR_SHARE * len(trove_solution_ocr.lights(grid)):
+        return answers, stats
+    return {}, {**stats, "refused": "its blocks are not the puzzle's", "fewUnsure": len(answers)}
 
 
 def guessed_stale(kept):
@@ -39104,7 +39181,12 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
             and filled(old)[0] == len(old.get("entries") or ()) > 0 \
             and trove_solution_ocr.puzzle_grid(old) == trove_solution_ocr.puzzle_grid(puzzle):
         verdict["heldWhole"] = True
+        outvoted = clear_outvoted(old, puzzle, verdict)
+        if outvoted:
+            verdict["outvoted"] = outvoted
         answered = merge_answers(old, puzzle, keep=True)
+        if outvoted:
+            answered = {**{k: None for k in outvoted}, **(answered or {})}
         if answered:
             verdict["answered"] = answered
             commit(held_at, old, verdict)
