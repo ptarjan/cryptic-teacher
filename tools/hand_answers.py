@@ -9,7 +9,10 @@ Each line is "<puzzle id> <light> <ANSWER>", e.g. "times-1234 14A MARSHALL". The
 number and A (across) or D (down); blank lines and "#" comments are skipped. A line is refused,
 and nothing of it written, unless the answer is letters only, as long as the light, agrees with
 every letter its crossings already hold, and the light is blank (a held answer is replaced only
-with --replace). A filled light is marked in the file's solutions.hand ({entry id: date}): the
+with --replace). With --replace a puzzle's lines are judged together as one final state: a new word
+must agree with the other new words at shared cells and with every crossing answer not itself replaced
+in the same run, so a crossing pair goes in one run. Anything else is refused, the puzzle still
+all-or-nothing, and no crossing is ever blanked. A filled light is marked in the file's solutions.hand ({entry id: date}): the
 print's answer, certain, which no reread, repair or merge changes or drops
 (file_archive_org_puzzles._merge_answers and improves, repair_fetched's blankers). The file's
 origin stays as it was; a model-solved file's solutions.printed takes the answer too.
@@ -49,8 +52,10 @@ def cells(e):
     return [(x + i * across, y + i * (not across)) for i in range(e["length"])]
 
 
-def fill(puzzle, number, direction, word, replace=False, today=None):
-    """Put `word` in the light in place and mark it solutions.hand; the refusal as a string, else None."""
+def fill(puzzle, number, direction, word, replace=False, today=None, together=()):
+    """Put `word` in the light in place and mark it solutions.hand; the refusal as a string, else None.
+    `together` is the (number, direction) lights replaced in the same run: their held answers are not
+    crossings to agree with (apply has checked the new words against each other)."""
     light = next((e for e in puzzle["entries"] if e["number"] == number and e["direction"] == direction), None)
     if light is None:
         return f"no {number} {direction} in {puzzle['id']}"
@@ -58,7 +63,7 @@ def fill(puzzle, number, direction, word, replace=False, today=None):
         return f"{number} {direction} is {light['length']} long, {word} is {len(word)}"
     held = {}
     for e in puzzle["entries"]:
-        if e is not light and e.get("solution") and len(e["solution"]) == e["length"]:
+        if e is not light and (e["number"], e["direction"]) not in together and e.get("solution") and len(e["solution"]) == e["length"]:
             held.update(zip(cells(e), e["solution"].upper()))
     clash = [(i, held[rc], ch) for i, (rc, ch) in enumerate(zip(cells(light), word)) if held.get(rc, ch) != ch]
     if clash:
@@ -86,6 +91,23 @@ def fill(puzzle, number, direction, word, replace=False, today=None):
     return None
 
 
+def clashing(puzzle, items):
+    """The refusal, else None, when the new words of `items` disagree at a shared cell (or name a light twice)."""
+    seen = {}
+    for _, number, direction, word in items:
+        light = next((e for e in puzzle["entries"] if e["number"] == number and e["direction"] == direction), None)
+        if light is None or len(word) != light["length"]:
+            continue  # fill words that refusal
+        if (number, direction) in seen:
+            return f"{number} {direction} is given twice"
+        seen[(number, direction)] = None
+        for i, (rc, ch) in enumerate(zip(cells(light), word)):
+            if seen.setdefault(rc, (number, direction, ch))[2] != ch:
+                o = seen[rc]
+                return f"{number} {direction} puts {ch} where {o[0]} {o[1]} puts {o[2]} (letter {i + 1})"
+    return None
+
+
 def apply(rows, write=False, replace=False):
     """Fill `rows` (parse's); {"done": [...], "refused": [(row, why)]}. Each puzzle is written once, only
     if every line of it was taken and the file's provenance findings gain none."""
@@ -101,8 +123,13 @@ def apply(rows, write=False, replace=False):
         puzzle = read_puzzle_file(path)
         before = set(provenance.check(puzzle))
         failed = False
+        together = {(r[1], r[2]) for r in items} if replace else set()
+        mutual = clashing(puzzle, items) if replace else None
+        if mutual:
+            out["refused"] += [(r, mutual) for r in items]
+            continue
         for r in items:
-            why = fill(puzzle, r[1], r[2], r[3], replace)
+            why = fill(puzzle, r[1], r[2], r[3], replace, together=together)
             if why:
                 out["refused"].append((r, why))
                 failed = True
