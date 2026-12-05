@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-across": "REFORMCLUB",
    "2-down": "ENIGMA",
@@ -43,6 +43,9 @@
    "27-across": "THEOSOPHER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,41 @@
      }
     ]
    },
-   "solution": "REFORMCLUB"
+   "solution": "REFORMCLUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London society",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Correct",
+       "at": 0,
+       "gives": "REFORM",
+       "note": "to correct something is to put it right, or reform it"
+      },
+      {
+       "words": "suit",
+       "at": 8,
+       "gives": "CLUB",
+       "note": "a suit in a pack of cards; a single card of one suit is a club"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is choosing the right clothes to wear among fashionable people in the capital.",
+     "definitionFit": "A private members' establishment in Pall Mall, founded by Liberals in the 1830s; such a club is a society of members."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 2,
@@ -73,10 +110,62 @@
    },
    "length": 6,
    "clue": {
-    "text": "A problem one doesn't be-to imagine, somehow",
+    "text": "A problem one doesn't begin to imagine, somehow",
     "enumeration": "6"
    },
-   "solution": "ENIGMA"
+   "solution": "ENIGMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A problem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 40,
+       "note": "somehow means in one way or another, so the letters take some other order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "doesn't begin to",
+         "at": 14,
+         "note": "something that should start the word is not there, so its opening letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "imagine",
+         "at": 31
+        },
+        {
+         "words": "one",
+         "at": 10,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a difficulty so strange that nobody could picture it.",
+     "walkthrough": "'Doesn't begin to' takes the opening I off 'imagine'; the last word of the clue rearranges the MAGINE that is left.",
+     "definitionFit": "Something baffling that is hard to solve or explain."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 3,
@@ -90,7 +179,59 @@
     "text": "Naiad concealed by sea monster from islander",
     "enumeration": "8"
    },
-   "solution": "ORCADIAN"
+   "solution": "ORCADIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "islander",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 16,
+       "note": "by means next to, so one part stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sea monster",
+       "at": 19,
+       "gives": "ORC",
+       "note": "an orc was a sea monster in old poetry, long before Tolkien's goblins"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "concealed",
+         "at": 6,
+         "note": "something concealed is disguised, so its letters appear in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Naiad",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A water nymph is hidden from an island dweller by a beast of the deep.",
+     "walkthrough": "'Concealed' looks like an instruction to hide one thing inside another, but it means disguised: Naiad becomes ADIAN. 'By' sets that next to the monster.",
+     "definitionFit": "A native of Orkney, the group of isles off the north coast of Scotland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "concealed"
+    }
+   }
   },
   {
    "number": 4,
@@ -110,7 +251,42 @@
      }
     ]
    },
-   "solution": "MEADOWLARK"
+   "solution": "MEADOWLARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early, riser",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 31,
+       "note": "perhaps suggests one possible arrangement, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a work medal",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone up at dawn every day may be given an award for industry.",
+     "walkthrough": "The paper prints 'Early riser' with no comma. 'Riser' is literal too: the bird climbs into the air as it sings.",
+     "definitionFit": "Larks are proverbially up with the dawn, and people who wake then are said to rise with them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "riser"
+    }
+   }
   },
   {
    "number": 5,
@@ -124,7 +300,41 @@
     "text": "Lucerne, for example, is allowed a little water",
     "enumeration": "7"
    },
-   "solution": "LAKELET"
+   "solution": "LAKELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a little water",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lucerne, for example",
+       "at": 0,
+       "gives": "LAKE",
+       "note": "Lucerne is an example of a lake, in Switzerland"
+      },
+      {
+       "words": "allowed",
+       "at": 25,
+       "gives": "LET",
+       "note": "to have allowed something is to have let it happen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thirsty crop of lucerne, the fodder plant, is given some irrigation.",
+     "definitionFit": "The -let ending makes a small version, so this is a small inland body of water."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Lucerne"
+    }
+   }
   },
   {
    "number": 6,
@@ -138,7 +348,29 @@
     "text": "Bowed to talent",
     "enumeration": "4"
    },
-   "solution": "BENT"
+   "solution": "BENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bowed",
+      "at": 0,
+      "meaning": "curved or stooped, no longer straight"
+     },
+     {
+      "text": "talent",
+      "at": 9,
+      "meaning": "a natural gift or inclination, as for music"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something bowed is curved out of straight; as a noun, a natural aptitude for something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bowed"
+    }
+   }
   },
   {
    "number": 7,
@@ -152,7 +384,46 @@
     "text": "Busy outside at start",
     "enumeration": "8"
    },
-   "solution": "ACTIVATE"
+   "solution": "ACTIVATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "start",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 5,
+       "note": "one part goes round the outside of another, holding it in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Busy",
+       "at": 0,
+       "gives": "ACTIVE",
+       "note": "someone busy is active"
+      },
+      {
+       "words": "at",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a crowd out of doors as the event begins.",
+     "definitionFit": "To set a machine or process going."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 8,
@@ -165,6 +436,46 @@
    "clue": {
     "text": "Address a postal order to half the chorus",
     "enumeration": "10"
+   },
+   "solution": "APOSTROPHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Address",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "postal order",
+       "at": 10,
+       "gives": "PO",
+       "note": "PO is the abbreviation for postal order, a British way of sending money by post"
+      },
+      {
+       "words": "half the chorus",
+       "at": 26,
+       "gives": "STROPHE",
+       "note": "a Greek chorus sang its ode in two parts, strophe and antistrophe, so one of them is half"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An envelope with money in it is being sent to some of the singers.",
+     "walkthrough": "'Half the chorus' is not three letters of 'chorus' but half of what a Greek chorus sang.",
+     "definitionFit": "In rhetoric, a speaker's turning aside to speak to an absent person or a thing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Address"
+    }
    }
   },
   {
@@ -185,7 +496,35 @@
      }
     ]
    },
-   "solution": "EGGCUP"
+   "solution": "EGGCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support for what is laid on the table",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Support for what is laid on the table",
+       "at": 0,
+       "note": "'laid' is what a hen does, so the support is the small holder for her produce at breakfast"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Laid on the table' suggests cutlery, or a proposal put to a meeting; 'laid' is really the hen's work.",
+     "definitionFit": "It is the little stand that holds a boiled breakfast item, one that was laid by a hen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "laid"
+    }
+   }
   },
   {
    "number": 10,
@@ -199,7 +538,62 @@
     "text": "Witticism by Jim sounds cheap",
     "enumeration": "8"
    },
-   "solution": "GIMCRACK"
+   "solution": "GIMCRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheap",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 10,
+       "note": "by means next to, so one part stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "GIM",
+       "indicators": [
+        {
+         "text": "sounds",
+         "at": 17,
+         "note": "what matters is how something is heard, so it may be spelt another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Jim",
+         "at": 13,
+         "gives": "JIM",
+         "note": "the man's name, as it stands in the clue"
+        }
+       ]
+      },
+      {
+       "words": "Witticism",
+       "at": 0,
+       "gives": "CRACK",
+       "note": "a witty remark is a crack, as in a wisecrack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jim's joke comes across as a rather tasteless one.",
+     "walkthrough": "'Sounds' belongs to Jim, whose name is heard as GIM; 'by' then sets the witticism next to it.",
+     "definitionFit": "As an adjective it describes something showy but shoddy and of little worth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sounds"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,6 +606,35 @@
    "clue": {
     "text": "Basis for the diviner studies of the Romans",
     "enumeration": "8"
+   },
+   "solution": "ENTRAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Basis for the diviner studies of the Romans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Basis for the diviner studies of the Romans",
+       "at": 0,
+       "note": "a Roman diviner foretold the future by studying the insides of sacrificed animals"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Diviner studies' sounds like theology of a holier kind, but 'diviner' is a noun: a fortune-teller.",
+     "definitionFit": "The haruspex of ancient Rome read omens in the innards of slaughtered beasts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "diviner"
+    }
    }
   },
   {
@@ -226,7 +649,44 @@
     "text": "The spirit of Japan echoed by this writer",
     "enumeration": "4"
    },
-   "solution": "SAKI"
+   "solution": "SAKI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this writer",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SAKI",
+     "indicators": [
+      {
+       "text": "echoed by",
+       "at": 20,
+       "note": "an echo repeats a sound, so one word is heard as another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The spirit of Japan",
+       "at": 0,
+       "gives": "SAKE",
+       "note": "spirit as in strong drink: sake is the Japanese one, made from rice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author captures the national character of Japan in prose.",
+     "definitionFit": "The pen name of H. H. Munro, the British author of witty short stories."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +700,42 @@
     "text": "Material witness to a shooting",
     "enumeration": "10"
    },
-   "solution": "SEERSUCKER"
+   "solution": "SEERSUCKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "witness",
+       "at": 9,
+       "gives": "SEER",
+       "note": "a witness is one who sees, so a seer"
+      },
+      {
+       "words": "a shooting",
+       "at": 20,
+       "gives": "SUCKER",
+       "note": "a plant's shooting is a new growth: a sucker is a shoot from the root"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone saw a gun crime and has vital evidence to give.",
+     "definitionFit": "A light crinkled cotton fabric, often striped, used for summer suits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Material"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +749,41 @@
     "text": "Ferris takes seat in manually-controlled vehicle",
     "enumeration": "10"
    },
-   "solution": "WHEELCHAIR"
+   "solution": "WHEELCHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "manually-controlled vehicle",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ferris",
+       "at": 0,
+       "gives": "WHEEL",
+       "note": "the engineer Ferris gave his name to a fairground wheel"
+      },
+      {
+       "words": "seat",
+       "at": 13,
+       "gives": "CHAIR",
+       "note": "a seat is a chair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Ferris climbs aboard a car that has no automatic gearbox.",
+     "definitionFit": "The user propels it by pushing the rims by hand, hence 'manually-controlled'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Ferris"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +797,42 @@
     "text": "Editorial reduced — there's no one in the van",
     "enumeration": "10"
    },
-   "solution": "LEADERLESS"
+   "solution": "LEADERLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "there's no one in the van",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Editorial",
+       "at": 0,
+       "gives": "LEADER",
+       "note": "a newspaper's main opinion article is called a leader in Britain"
+      },
+      {
+       "words": "reduced",
+       "at": 10,
+       "gives": "LESS",
+       "note": "something reduced has become less"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper article is cut short, and a delivery vehicle stands empty.",
+     "definitionFit": "The van is the vanguard, the front of an advance, so with nobody there, nobody is in charge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "van"
+    }
+   }
   },
   {
    "number": 15,
@@ -282,7 +846,54 @@
     "text": "Schoolman returns annotation to Scots boy",
     "enumeration": "7"
    },
-   "solution": "ETONIAN"
+   "solution": "ETONIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Schoolman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 10,
+         "note": "to return is to go back, so something here is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "annotation",
+         "at": 18,
+         "gives": "NOTE",
+         "note": "an annotation is a note added to a text"
+        }
+       ]
+      },
+      {
+       "words": "Scots boy",
+       "at": 32,
+       "gives": "IAN",
+       "note": "Ian is the Scottish form of John"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher hands a marked-up page back to a lad from Scotland.",
+     "walkthrough": "'Returns' turns NOTE into ETON. A 'schoolman' is properly a medieval scholar; here it is a man of a famous English school.",
+     "definitionFit": "A pupil or former pupil of Eton, the English boarding school, so a man of that school."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Schoolman"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +913,41 @@
      }
     ]
    },
-   "solution": "ONRECORD"
+   "solution": "ONRECORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Written down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 13,
+       "gives": "ON",
+       "note": "a book about birds is one on birds"
+      },
+      {
+       "words": "the best performance",
+       "at": 19,
+       "gives": "RECORD",
+       "note": "the best performance yet achieved in a sport is the record"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic has made notes praising the finest show.",
+     "definitionFit": "Facts noted in an official document are publicly known in this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 17,
@@ -321,6 +966,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PASTEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "size",
+       "at": 8,
+       "gives": "PASTE",
+       "note": "size is a thin glue used by decorators and artists, so a kind of paste"
+      },
+      {
+       "words": "increased",
+       "at": 13,
+       "gives": "UP",
+       "note": "a figure that has increased is up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artwork made of scraps has been made bigger.",
+     "definitionFit": "Pictures or pages made by gluing scraps on a sheet go by both names."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "size"
+    }
    }
   },
   {
@@ -340,6 +1020,43 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TEARDROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "greeted with this? Surely not",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rent",
+       "at": 0,
+       "gives": "TEAR",
+       "note": "a rent is a rip in cloth, so a tear"
+      },
+      {
+       "words": "reduction",
+       "at": 5,
+       "gives": "DROP",
+       "note": "a reduction in price or number is a drop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Surely no tenant would be upset to hear they must pay less.",
+     "walkthrough": "The definition leans on the whole clue: cheaper rent is good news, so it would hardly make anyone cry.",
+     "definitionFit": "A sign of weeping is what a tenant would not show on hearing such good news."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rent"
+    }
    }
   },
   {
@@ -354,7 +1071,42 @@
     "text": "Head's side gives old boy some lines",
     "enumeration": "7"
    },
-   "solution": "OBVERSE"
+   "solution": "OBVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head's side",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old boy",
+       "at": 18,
+       "gives": "OB",
+       "note": "OB is the abbreviation for old boy, a former pupil of a school"
+      },
+      {
+       "words": "some lines",
+       "at": 26,
+       "gives": "VERSE",
+       "note": "lines of poetry make up verse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The headteacher's team hands out a punishment to a former pupil.",
+     "definitionFit": "The face of a coin that bears the monarch's portrait, as opposed to tails."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Head's"
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +1120,42 @@
     "text": "Psychiatrist can be liable to contract",
     "enumeration": "10"
    },
-   "solution": "SHRINKABLE"
+   "solution": "SHRINKABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "liable to contract",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Psychiatrist",
+       "at": 0,
+       "gives": "SHRINK",
+       "note": "shrink is slang for a psychiatrist"
+      },
+      {
+       "words": "can be",
+       "at": 13,
+       "gives": "ABLE",
+       "note": "someone who can do a thing is able to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mental health doctor may be legally bound to sign an agreement.",
+     "definitionFit": "To contract is to get smaller, as a wool jumper may in a hot wash."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "contract"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,6 +1168,40 @@
    "clue": {
     "text": "Assistant gets the wrong idea",
     "enumeration": "4"
+   },
+   "solution": "AIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assistant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 19,
+       "note": "something wrong is out of order, so letters must be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "idea",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helper has misunderstood what was wanted.",
+     "definitionFit": "A person who helps an important figure, such as a president or general."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
    }
   },
   {
@@ -394,6 +1215,29 @@
    "clue": {
     "text": "The cost, commonly, of injury",
     "enumeration": "6"
+   },
+   "solution": "DAMAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cost, commonly",
+      "at": 0,
+      "meaning": "'commonly' marks slang: a customer asks this of the bill, meaning how much to pay"
+     },
+     {
+      "text": "injury",
+      "at": 23,
+      "meaning": "harm done to a person or thing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "'What's the damage?' is slang for asking the price, and harm done is the everyday sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "commonly"
+    }
    }
   },
   {
@@ -405,10 +1249,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Tuny, boru dragoman",
+    "text": "Tully, born dragoman",
     "enumeration": "8"
    },
-   "solution": "CICERONE"
+   "solution": "CICERONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dragoman",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tully",
+       "at": 0,
+       "gives": "CICERO",
+       "note": "Tully is the old English name for the Roman orator Marcus Tullius Cicero"
+      },
+      {
+       "words": "born",
+       "at": 7,
+       "gives": "NE",
+       "note": "né is French for born, used before a man's original name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Tully is a natural interpreter and guide.",
+     "definitionFit": "A dragoman is an interpreter and guide in the Middle East; this Italian word likewise names one who shows visitors round."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "born"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1300,45 @@
     "text": "Kind of house where love finds a way",
     "enumeration": "4"
    },
-   "solution": "OAST"
+   "solution": "OAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "love",
+       "at": 20,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, so the letter O"
+      },
+      {
+       "words": "a",
+       "at": 31
+      },
+      {
+       "words": "way",
+       "at": 33,
+       "gives": "ST",
+       "note": "a way is a street, abbreviated to ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Romance always manages to flourish in a certain sort of home.",
+     "definitionFit": "It goes before 'house' to name the Kentish building with a kiln for drying hops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 25,
@@ -442,7 +1358,41 @@
      }
     ]
    },
-   "solution": "RYEBREAD"
+   "solution": "RYEBREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "health food",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gipsy gent",
+       "at": 0,
+       "gives": "RYE",
+       "note": "rye is the Romany word for a gentleman, as in George Borrow's book The Romany Rye"
+      },
+      {
+       "words": "money",
+       "at": 16,
+       "gives": "BREAD",
+       "note": "bread is slang for money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-off traveller can afford to pay for a wholesome diet.",
+     "definitionFit": "A dark, fibre-rich loaf, often chosen as a wholesome alternative to white."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gent"
+    }
+   }
   },
   {
    "number": 26,
@@ -456,7 +1406,46 @@
     "text": "Exit the anonymous Dark Lady",
     "enumeration": "6"
    },
-   "solution": "EGRESS"
+   "solution": "EGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "anonymous",
+       "at": 9,
+       "note": "anonymous means without a name, so the abbreviation for name is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dark Lady",
+       "at": 19,
+       "gives": "NEGRESS",
+       "note": "an old word for a black woman, now offensive: negress"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The mysterious unnamed woman of Shakespeare's sonnets leaves the stage.",
+     "walkthrough": "'Anonymous' removes N (name). The clue dates from 1986 and leans on a word now considered offensive.",
+     "definitionFit": "A formal word for a way out, or the act of leaving."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "anonymous"
+    }
+   }
   },
   {
    "number": 27,
@@ -470,7 +1459,42 @@
     "text": "Pooh's there, representing a believer in divine intuition",
     "enumeration": "10"
    },
-   "solution": "THEOSOPHER"
+   "solution": "THEOSOPHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a believer in divine intuition",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "representing",
+       "at": 14,
+       "note": "read as re-presenting, it means showing the same letters in a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pooh's there",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Winnie the Pooh turns up to stand for those with a mystical faith.",
+     "walkthrough": "'Representing' is to be read as 're-presenting'. The S of Pooh's counts among the letters.",
+     "definitionFit": "Theosophy holds that God is known through mystical insight, and this is one of its followers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "representing"
+    }
+   }
   }
  ]
 }
