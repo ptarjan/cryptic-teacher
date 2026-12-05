@@ -58,12 +58,17 @@ def media_down(e):
     """Whether exception `e` (or what it was raised from, its __cause__) is the media share
     not answering: an OSError of MEDIA_DOWN_ERRNOS on a path under the media root. Such a
     unit is deferred and the edition queue waits for the share (edition_queue.MediaGate);
-    any other error, or one of these errnos elsewhere, stays the bug it is."""
+    any other error, or one of these errnos elsewhere, stays the bug it is. A missing file
+    (ENOENT) under the media root counts too while disk_missing(): nothing may conclude
+    "the file is not there" from a disk that is not."""
     seen = set()
     while e is not None and id(e) not in seen:
         seen.add(id(e))
-        if (isinstance(e, OSError) and e.errno in MEDIA_DOWN_ERRNOS
-                and (on_media(e.filename) or on_media(e.filename2))):
+        if (isinstance(e, OSError) and (on_media(e.filename) or on_media(e.filename2))
+                and (e.errno in MEDIA_DOWN_ERRNOS
+                     # A file "absent" from a disk that is not there (the mount point left empty
+                     # when Media dropped off, 12-05) is the outage, not a verdict on the file.
+                     or (e.errno == errno.ENOENT and disk_missing()))):
             return True
         e = e.__cause__
     return False

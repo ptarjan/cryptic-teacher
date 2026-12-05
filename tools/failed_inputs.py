@@ -82,7 +82,19 @@ TRANSIENT = re.compile(
     r"hit your (?:weekly |session |usage )?limit|weekly limit", re.IGNORECASE)
 
 # The machine's, never the puzzle's: downloads.MediaMissing / the old import-time exit.
-MEDIA_DOWN = re.compile(r"\.on-media-disk is missing|media disk is not mounted", re.IGNORECASE)
+MEDIA_DOWN = re.compile(r"\.on-media-disk is missing|media disk (?:is )?not mounted", re.IGNORECASE)
+
+
+def media_outage(reason):
+    """Whether `reason` is the media disk's absence: MEDIA_DOWN's wording, or a FileNotFoundError
+    naming a path under the media root while the disk is missing (12-05: the empty mount point
+    made every missing blog post look like the puzzle's own failure)."""
+    if MEDIA_DOWN.search(reason or ""):
+        return True
+    import downloads
+    return bool(re.search(r"FileNotFoundError|No such file", reason or "")
+                and downloads.disk_missing()
+                and any(str(root) in reason for root in {downloads.ROOT, downloads.MEDIA_ROOT}))
 
 
 # Entry fields that are the puzzle and not our work on it, after the entry's id.
@@ -387,7 +399,7 @@ def spent_retry(held, data, pid):
 
 
 def cmd_record(args):
-    if MEDIA_DOWN.search(args.reason or ""):   # even --judged: no media disk says nothing about the puzzle
+    if media_outage(args.reason):   # even --judged: no media disk says nothing about the puzzle
         print(f"not recording {args.id}: the media disk is missing, it stays due")
         sys.exit(3)
     if not args.judged and TRANSIENT.search(args.reason or ""):

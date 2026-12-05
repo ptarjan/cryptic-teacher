@@ -468,6 +468,13 @@ def _fifteensquared_index():
 BLOG_SERIES_NAMED = {series for _pattern, series in BLOG_SERIES if series}
 
 
+def needs_posts(puzzle_id):
+    """Whether filing `puzzle_id`'s answers reads the blog posts cached on the media disk
+    (fifteensquared()): its series is one a fifteensquared title can name. The burn holds a
+    cold solve of such a puzzle while downloads.disk_missing()."""
+    return series_meta.parse_id(puzzle_id)[0] in BLOG_SERIES_NAMED
+
+
 @same_grid_only
 def fifteensquared(puzzle):
     """fifteensquared.net's posts, from tools/fetch_fifteensquared.py's cache."""
@@ -482,6 +489,8 @@ def fifteensquared(puzzle):
             held[(m["number"], m["direction"])].update(
                 filter(None, (m.get("solution"), unit_value(members))))
     out = []
+    if _posts["ids"].get(puzzle["id"]):
+        downloads.require_disk(FIFTEENSQUARED_POSTS)    # an absent disk is no absent post
     for post_id in _posts["ids"].get(puzzle["id"], ()):
         post = json.loads((FIFTEENSQUARED_POSTS / f"{post_id}.json").read_text())
         title = html.unescape(post["title"]["rendered"])

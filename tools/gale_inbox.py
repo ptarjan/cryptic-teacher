@@ -40,6 +40,7 @@ import sys
 import time
 from pathlib import Path
 import archive_coverage
+import downloads
 import file_archive_org_puzzles as fa
 import gale_docs
 import gale_fetch
@@ -630,6 +631,8 @@ def publish(path=CHECKLIST, host_inbox=GALE_ROOT, out=sys.stdout, now=None):
     last copy and PUBLISH_EVERY has passed. A slow or absent disk is the
     next tick's retry, never the tick's failure. Returns whether it copied."""
     now = time.time() if now is None else now
+    if downloads.disk_missing():    # no write attempt at all while the media disk is away
+        return False
     data = path.read_bytes()
     sha = hashlib.sha1(STAMP.sub(b"", data)).hexdigest()
     try:
@@ -664,6 +667,8 @@ def publish_mephisto(out=sys.stdout, now=None, force=False):
     last copy. Rebuilds the export from the index first when the index is
     newer than it (a missed write). Returns whether it copied."""
     now = time.time() if now is None else now
+    if downloads.disk_missing():    # the Mac's media disk is away: no write attempt
+        return False
     src = gale_docs.MEPHISTO_EXPORT
     if not src.exists() or gale_docs.CACHE.stat().st_mtime > src.stat().st_mtime + 3600:
         gale_docs.export_mephisto()

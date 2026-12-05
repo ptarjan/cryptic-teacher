@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+# Is the media disk's absence an outage everywhere, and never a puzzle's own failure?
+#
+#     python3 tests/test_media_outage.py
+#
+# 12-05: Media dropped off, its mount point stayed as an empty folder, and six cold solves
+# ended "solve rejected" with a FileNotFoundError on a cached blog post, each recorded in the
+# failure ledger as the puzzle's own. Checked here, in a temp downloads root with the disk's
+# absence stubbed (downloads.disk_missing): a missing file under the media root is an outage
+# (media_down); the blog-post reader raises MediaMissing; the failure ledger refuses the
+# reason; the burn's hold (prereset_plan.media_held) covers the series that read the posts and
+# no other; gale_inbox's progress page makes no write attempt.
+import errno
+import io
+import os
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parent.parent / "tools"
+os.chdir(TOOLS)
+import _path  # puts tools/ on sys.path
+
+tmp = tempfile.mkdtemp()
+os.environ["CT_DOWNLOADS"] = os.path.join(tmp, "dl")
+os.environ["FAILED_INPUTS_FILE"] = os.path.join(tmp, "failed.json")
+fails = 0
+
+
+def same(name, got, want):
+    global fails
+    if got == want:
+        print(f"  ok: {name}")
+    else:
+        print(f"  FAIL: {name}\n    want {want}\n    got  {got}")
+        fails += 1
+
+
+try:
+    import corroborate
+    import downloads
+    import failed_inputs
+    import gale_inbox
+    import prereset_plan
+
+    state = {"missing": True}
+    downloads.disk_missing = lambda: state["missing"]
+    post = downloads.ROOT / "fifteensquared" / "posts" / "1.json"
+    enoent = FileNotFoundError(errno.ENOENT, "No such file or directory", str(post))
+    elsewhere = FileNotFoundError(errno.ENOENT, "No such file or directory", os.path.join(tmp, "other", "x.json"))
+    # CT_DOWNLOADS is the media root here, so "elsewhere" must be outside it.
+    elsewhere.filename = "/nowhere/else.json"
+
+    # 1. one place: media_down.
+    same("a missing file under the media root, disk missing, is an outage", downloads.media_down(enoent), True)
+    wrapped = RuntimeError("solve")
+    wrapped.__cause__ = enoent
+    same("the same, wrapped as a cause", downloads.media_down(wrapped), True)
+    same("a missing file elsewhere stays an error", downloads.media_down(elsewhere), False)
+    state["missing"] = False
+    same("a missing file with the disk there is a missing file", downloads.media_down(enoent), False)
+    state["missing"] = True
+
+    # the post reader: an absent disk is no absent post.
+    corroborate._posts["ids"] = {"independent-8564": [1]}
+    puzzle = {"id": "independent-8564", "series": "independent", "entries": []}
+    try:
+        corroborate.fifteensquared.every(puzzle)
+        raised = None
+    except downloads.MediaMissing as e:
+        raised = e
+    same("the blog-post reader raises MediaMissing while the disk is missing", raised is not None, True)
+    same("and that is an outage by media_down", raised is not None and downloads.media_down(raised), True)
+    corroborate._posts.clear()
+
+    # failed_inputs recognises it.
+    same("MEDIA_DOWN reads the uncaught-hook line", bool(failed_inputs.MEDIA_DOWN.search(
+        "deferred: media disk not mounted (/x)")), True)
+    same("a FileNotFoundError on a post is an outage while the disk is missing", failed_inputs.media_outage(
+        f"FileNotFoundError: [Errno 2] No such file or directory: '{post}'"), True)
+    state["missing"] = False
+    same("and a puzzle's own FileNotFoundError, disk there, is not", failed_inputs.media_outage(
+        f"FileNotFoundError: [Errno 2] No such file or directory: '{post}'"), False)
+    state["missing"] = True
+    same("an unrelated reason is not", failed_inputs.media_outage("clue 5 across has no definition"), False)
+
+    # 2. the burn's hold.
+    same("a blog series' cold solve is held while the disk is missing", prereset_plan.media_held("independent-8564"), True)
+    same("a series with no blog is not held", prereset_plan.media_held("timesjumbo-445"), False)
+    state["missing"] = False
+    same("nothing is held once the disk is back", prereset_plan.media_held("independent-8564"), False)
+    state["missing"] = True
+
+    # 3. the progress page: no write attempt while the disk is missing.
+    page = Path(tmp) / "Checklist.html"
+    page.write_text("<p>x</p>")
+    gale_inbox.PUBLISHED = Path(tmp) / "published.json"
+    calls = []
+    gale_inbox.ssh = lambda *a, **k: calls.append(a)
+    same("publish returns False without an ssh while the disk is missing",
+         (gale_inbox.publish(path=page, out=io.StringIO()), calls), (False, []))
+    state["missing"] = False
+    same("and writes once the disk is back", (gale_inbox.publish(path=page, out=io.StringIO()), len(calls)), (True, 1))
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
+
+print("media outage: all checks passed" if fails == 0 else f"media outage: {fails} FAILED")
+sys.exit(1 if fails else 0)

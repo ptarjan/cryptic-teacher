@@ -70,6 +70,7 @@ rest in round-robin order). The cover never reorders that tail.
     tools/prereset_plan.py --why  # the cap that set the last width, in words
     tools/prereset_plan.py --backlog "ANNOTATE_BLOCKED" "SOLVE_BLOCKED"  # the queue
     tools/prereset_plan.py --unsolved ID      # exit 0 when ID lacks any answer
+    tools/prereset_plan.py --media-held ID    # exit 0 when ID's filing needs the media disk's blog posts and it is missing
     ids | tools/prereset_plan.py --cover-first "PINNED"   # the queue, cover first
     tools/prereset_plan.py --rush [MINUTES]   # burn flat out until the weekly meter hits 100% or its reset (MINUTES is optional, unused)
     tools/prereset_plan.py --weekly           # pace the weekly meter, a window per manual reset (the default)
@@ -4043,6 +4044,12 @@ def main():
         args = sys.argv[at + 1:] + ["", ""]
         _lock = single_instance_lock()  # held until the process exits
         return print_backlog(args[0], args[1])
+    if "--media-held" in sys.argv:
+        # Exit 0 when ID's filing needs the media disk's blog posts and the disk is missing:
+        # the burn takes other work and picks the puzzle up once the disk is back.
+        import corroborate
+        import downloads
+        return 0 if corroborate.needs_posts(sys.argv[sys.argv.index("--media-held") + 1]) and downloads.disk_missing() else 1
     if "--unsolved" in sys.argv:
         return 0 if unsolved(sys.argv[sys.argv.index("--unsolved") + 1]) else 1
     if "--why" in sys.argv:  # the cap behind the last width, for the burn's pause line
