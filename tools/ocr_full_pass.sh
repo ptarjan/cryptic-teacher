@@ -108,6 +108,10 @@ GRACE=1800
 # never put 20 reads on this 4-core host.
 export OCR_REMOTE="${OCR_REMOTE-$(python3 "$(dirname "$0")/desktop_hosts.py" remote)}"
 export OCR_THREADS="${OCR_THREADS:-1}"
+# The OCR takes and frees blocks of megabytes all the time (the memory arena is off: ocr_clues.frugal_memory), and
+# each was faulted in 4 KB at a time: 45% of a unit's CPU was the kernel's (12-05). Huge pages for glibc's blocks:
+# the same 8-24 MB blocks took a third of the time. glibc reads it at exec, so it is set here; other libcs ignore it.
+export GLIBC_TUNABLES="${GLIBC_TUNABLES:-glibc.malloc.hugetlb=1}"
 WORKERS="${OCR_FULL_PASS_WORKERS:-25}"
 # The last change to the scan filers that should alter past readings: a
 # column ends at a solution heading whose opening is misread ("cotution of
