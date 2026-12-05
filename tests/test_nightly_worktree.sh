@@ -23,7 +23,7 @@ git config --global --get init.defaultBranch >/dev/null 2>&1 || true
 git init -q --bare "$tmp/origin.git"
 git init -q "$tmp/main"
 mkdir -p "$tmp/main/tools"
-cp "$ROOT/tools/nightly_worktree.sh" "$ROOT/tools/same_history.sh" "$ROOT/tools/unstage_unparsable.sh" "$ROOT/tools/commit_puzzles.sh" "$ROOT/tools/drop_clues_only_twin.py" "$ROOT/tools/commit_subject.py" "$ROOT/tools/renamed_ids.py" "$ROOT/tools/gitlog_cache.py" "$ROOT/tools/alert.sh" "$ROOT/tools/puzzle_worker.sh" "$ROOT/tools/low_cpu.sh" "$ROOT/tools/puzzle_schema.py" "$tmp/main/tools/"
+cp "$ROOT/tools/nightly_worktree.sh" "$ROOT/tools/same_history.sh" "$ROOT/tools/unstage_unparsable.sh" "$ROOT/tools/commit_puzzles.sh" "$ROOT/tools/drop_clues_only_twin.py" "$ROOT/tools/commit_subject.py" "$ROOT/tools/renamed_ids.py" "$ROOT/tools/gitlog_cache.py" "$ROOT/tools/alert.sh" "$ROOT/tools/puzzle_worker.sh" "$ROOT/tools/index_lock.sh" "$ROOT/tools/low_cpu.sh" "$ROOT/tools/puzzle_schema.py" "$tmp/main/tools/"
 mkdir -p "$tmp/main/tools/data" && cp "$ROOT/tools/data/puzzle.schema.json" "$tmp/main/tools/data/"
 for stub in fetch_puzzle build_abbreviations; do
   printf '%s\n' '#!/usr/bin/env python3' 'import os, sys' \
@@ -221,6 +221,7 @@ check "once it is put back the next start fast-forwards" "$(at_origin)" yes
 upstream manifest.toml 'schedule = "weekly"'
 touch "$tmp/main/.git/index.lock"
 export CT_FF_RETRY_SLEEP=0 CT_FF_LOCK_STARTS=3
+export CT_LOCK_MIN_AGE_SECS=100000   # this lock must stay "fresh" however slow the runs are
 out="$(run "$tmp/trees")"
 check "a lock-blocked start raises no alert" "$(echo "$out" | grep -c '^ALERT: ')" 0
 check "and the job still runs" "$(echo "$out" | grep -c '^RAN IN ')" 1
@@ -235,7 +236,87 @@ rm -f "$tmp/main/.git/index.lock"
 out="$(run "$tmp/trees")"
 check "once the lock is gone it fast-forwards" "$(at_origin)" yes
 check "and clears the count" "$(test -e "$tmp/main/.git/ct-follow-behind" && echo kept || echo gone)" gone
-unset CT_FF_RETRY_SLEEP CT_FF_LOCK_STARTS
+unset CT_FF_RETRY_SLEEP CT_FF_LOCK_STARTS CT_LOCK_MIN_AGE_SECS
+
+# 6c. A fast-forward killed partway (the OOM killer) leaves: an empty index.lock
+#     no git holds, tracked files already holding origin/master's content, one
+#     cut short (a strict prefix), one emptied, and untracked files origin/master
+#     adds, identical or cut short. The next start heals all of it, to the same
+#     commit, clean, and sets the untracked files and the lock aside.
+body() { awk -v n="$2" 'BEGIN { for (i = 0; i < n; i++) printf "line %s of %s\n", i, "'"$1"'" }'; }
+for i in 1 2 3 4 5 6; do body "t$i" 40 > "$tmp/other/t$i.txt"; done
+body keep 10 > "$tmp/other/keep.txt"
+git -C "$tmp/other" add -A
+git -C "$tmp/other" -c user.email=t@t -c user.name=t commit -qm "tracked files"
+git -C "$tmp/other" push -q origin HEAD:master
+out="$(run "$tmp/trees")"
+check "setup: main holds the tracked files" "$(at_origin)" yes
+for i in 1 2 3 4 5 6; do body "t$i" 80 > "$tmp/other/t$i.txt"; done
+body n1 30 > "$tmp/other/n1.txt"
+body n2 30 > "$tmp/other/n2.txt"
+body n3 30 > "$tmp/other/n3.txt"
+git -C "$tmp/other" add -A
+git -C "$tmp/other" -c user.email=t@t -c user.name=t commit -qm "grow them"
+git -C "$tmp/other" push -q origin HEAD:master
+git -C "$tmp/main" fetch -q origin master
+for i in 1 2 3; do git -C "$tmp/main" show "origin/master:t$i.txt" > "$tmp/main/t$i.txt"; done  # written whole
+git -C "$tmp/main" show origin/master:t4.txt | head -c 700 > "$tmp/main/t4.txt"                  # cut short
+: > "$tmp/main/t5.txt"                                                                          # emptied
+git -C "$tmp/main" show origin/master:n1.txt > "$tmp/main/n1.txt"                               # untracked, identical
+git -C "$tmp/main" show origin/master:n2.txt | head -c 100 > "$tmp/main/n2.txt"                 # untracked, cut short
+: > "$tmp/main/.git/index.lock"
+touch -d '10 minutes ago' "$tmp/main/.git/index.lock"
+out="$(run "$tmp/trees")"
+check "a killed fast-forward's wreckage ends at origin/master" "$(at_origin)" yes
+check "and the checkout is clean" "$(git -C "$tmp/main" status --porcelain)" ""
+check "the stale index.lock is gone" "$(test -e "$tmp/main/.git/index.lock" && echo kept || echo gone)" gone
+check "it and the untracked files are set aside, not deleted" \
+  "$(cd "$tmp/main/.git/ct-aside" && find . -type f | sed 's#^\./[^/]*/##' | sort | tr '\n' ' ')" "index.lock n1.txt n2.txt "
+check "all the tracked ones came back in one checkout" "$(echo "$out" | grep -c 'put back [0-9]* file')" 1
+check "and no alert was raised" "$(echo "$out" | grep -c '^ALERT: ')" 0
+rm -rf "$tmp/main/.git/ct-aside"
+
+# A local edit and a differing untracked file are left alone: the start still
+# alerts, and the checkout stays behind.
+for i in 1 2; do body "t$i" 120 > "$tmp/other/t$i.txt"; done
+body n4 30 > "$tmp/other/n4.txt"
+git -C "$tmp/other" add -A
+git -C "$tmp/other" -c user.email=t@t -c user.name=t commit -qm "grow again"
+git -C "$tmp/other" push -q origin HEAD:master
+printf 'my edit\n' > "$tmp/main/t1.txt"
+git -C "$tmp/main" show origin/master:t2.txt | head -c 50 | sed 's/line/LINE/' > "$tmp/main/t2.txt"
+echo mine > "$tmp/main/n4.txt"
+: > "$tmp/main/keep.txt"
+touch -d '10 minutes ago' "$tmp/main/keep.txt"
+out="$(run "$tmp/trees")"
+check "a real edit is not put back" "$(cat "$tmp/main/t1.txt")" "my edit"
+check "a changed prefix is not a cut-short write" "$(head -c 4 "$tmp/main/t2.txt")" "LINE"
+check "a differing untracked file stays" "$(cat "$tmp/main/n4.txt")" mine
+check "and the checkout stays behind" "$(at_origin)" no
+check "with the alert naming the edits" \
+  "$(echo "$out" | grep '^ALERT: ' | grep -c 'uncommitted edits to tracked files')" 1
+check "and nothing set aside" "$(test -e "$tmp/main/.git/ct-aside" && echo some || echo none)" none
+git -C "$tmp/main" checkout -q -- t1.txt t2.txt
+rm -f "$tmp/main/n4.txt"
+out="$(run "$tmp/trees")"
+check "setup undone: it fast-forwards" "$(at_origin)" yes
+check "an emptied file the merge does not change stays emptied" "$(wc -c < "$tmp/main/keep.txt" | tr -d ' ')" 0
+git -C "$tmp/main" checkout -q -- keep.txt
+
+# The liveness rule counts this checkout's gits, not another worktree's of the
+# same repository (the main checkout holds .claude/worktrees/*).
+. "$ROOT/tools/index_lock.sh"
+git -C "$tmp/main" worktree add -q --detach "$tmp/main/.claude/wt" >/dev/null 2>&1
+mkfifo "$tmp/hold"; exec 8<>"$tmp/hold"
+git -C "$tmp/main/.claude/wt" cat-file --batch <"$tmp/hold" >/dev/null & nested_pid=$!
+sleep 1
+tree_has_live_git "$tmp/main"; check "a git in a nested worktree is not the checkout's" "$?" 1
+git -C "$tmp/main" cat-file --batch <"$tmp/hold" >/dev/null & own_pid=$!
+sleep 1
+tree_has_live_git "$tmp/main"; check "a git in the checkout itself is" "$?" 0
+kill "$nested_pid" "$own_pid" 2>/dev/null; exec 8>&-
+git -C "$tmp/main" worktree remove --force "$tmp/main/.claude/wt"
+rm -rf "$tmp/main/.claude"
 
 # 6. An existing tree is reused, not re-cut: after origin moves, the next start
 #    fetches and resets the same worktree to it. A file the reset does not

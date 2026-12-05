@@ -436,9 +436,9 @@ echo "a discard salvages what the run wrote, and tools/salvaged.sh restores it"
 salvage_flow() (
   repo=$(mktemp -d)
   trap 'rm -rf "$repo"' EXIT
-  cp tools/puzzle_worker.sh tools/salvaged.sh "$repo/" 2>/dev/null
+  cp tools/puzzle_worker.sh tools/index_lock.sh tools/salvaged.sh "$repo/" 2>/dev/null
   cd "$repo" || exit 1
-  mkdir -p tools puzzles/pw/2020 .ct-runs/job && mv puzzle_worker.sh salvaged.sh tools/
+  mkdir -p tools puzzles/pw/2020 .ct-runs/job && mv puzzle_worker.sh index_lock.sh salvaged.sh tools/
   git init -q . && git config user.email t@t && git config user.name t
   echo '{}' >puzzles/pw/2020/pw-salv.json && git add puzzles && git commit -qm base
   printf '.ct-runs/\ntools/_*\n' >.gitignore

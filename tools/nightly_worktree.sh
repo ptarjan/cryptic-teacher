@@ -116,37 +116,102 @@ _ct_cfg merge.puzzle-json.driver "python3 tools/json_merge.py --puzzle %O %A %B"
 # code until it moves. The alert text names no count, so it repeats only on
 # alert.sh's schedule while the cause is unchanged.
 #
+# A fast-forward killed partway (the OOM killer, 12-05 17:30) leaves its own
+# wreckage, healed at the next start without a person: an index.lock no live git
+# holds, tracked files already holding origin/master's content or cut short (a
+# strict prefix of it), and untracked files origin/master adds, identical or cut
+# short. The lock and the untracked files are moved aside under
+# $common/ct-aside/<time>, the tracked ones put back with one checkout.
+#
 # Lock contention is not a stuck checkout: a long git process in the shared repo
 # can hold a lock past the retries, and the next start fast-forwards anyway. So
 # a failure that is only a lock is counted in $common/ct-follow-behind and
 # alerts, with its own message, once the checkout has stayed behind for
 # CT_FF_LOCK_STARTS (3) starts running; any success or any other cause clears it.
+# _ct_cut_short <tree> <commit> <path>: 0 when the file in the tree is a strict
+# byte prefix (an empty file included) of the commit's version of it.
+_ct_cut_short() {
+  local f="$1/$3" have want
+  [ -f "$f" ] && [ ! -L "$f" ] || return 1
+  want="$(git -C "$1" cat-file -s "$2:$3" 2>/dev/null)" || return 1
+  have="$(wc -c <"$f")"
+  [ "$((have + 0))" -lt "$want" ] || return 1
+  cmp -s -n "$((have + 0))" "$f" <(git -C "$1" cat-file blob "$2:$3")
+}
 _ct_follow_origin() {
-  local common home path cur edits why clobber target locked=0 count state msg
+  local common home path cur want lock aside edits why clobber target locked=0 count state msg
+  local -a putback
   common="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --path-format=absolute --git-common-dir)"
   home="$(dirname "$common")"
   # One job at a time; a job that finds another mid-update leaves it to that one.
   exec 7>"$common/ct-follow-origin.lock"
   flock -w 60 7 || { exec 7>&-; return 0; }
   if [ "$(git -C "$home" symbolic-ref -q --short HEAD)" = master ]; then
+    # Every worktree's push moves origin/master in this shared repo, so every
+    # comparison below, the merge and the alert aim at this one commit.
+    target="$(git -C "$home" rev-parse -q --verify origin/master)"
+    # An index.lock no live git of this checkout holds is a killed git's (the
+    # fast-forward itself, killed by the OOM killer 12-05 17:30): every checkout
+    # and merge below would fail on it, and nothing else clears it. The rule is
+    # the puzzle worker's (tools/index_lock.sh); other worktrees' gits share this
+    # common dir but not this index, and are not counted. Moved aside, not
+    # deleted, beside the files set aside below.
+    . "$(dirname "${BASH_SOURCE[0]}")/index_lock.sh"
+    lock="$(git -C "$home" rev-parse --path-format=absolute --git-path index.lock)"
+    aside="$common/ct-aside/$(date +%Y%m%d-%H%M%S)"
+    if index_lock_stale "$lock" "$home"; then
+      mkdir -p "$aside" && mv -f "$lock" "$aside/index.lock" &&
+        echo "WORKTREE: moved aside a stale index.lock in $home (no live git behind it) to $aside" >&2
+    fi
+    # What a killed fast-forward left. Files it had already written hold
+    # origin/master's content; the one it was writing is cut short, a strict byte
+    # prefix of origin/master's version; untracked files it added are identical
+    # to origin/master's (or cut short) and would stop the merge.
+    putback=()
     while IFS= read -r path; do
       [ -n "$path" ] && [ -f "$home/$path" ] || continue
+      want="$(git -C "$home" rev-parse -q --verify "$target:$path")"
       cur="$(git -C "$home" hash-object -- "$path")"
-      if [ "$cur" = "$(git -C "$home" rev-parse -q --verify "origin/master:$path")" ] ||
+      # A write cut short counts only in a file the merge changes (its target
+      # version differs from HEAD's), so only the merge could have written it.
+      # An empty file is a prefix of everything: a killed write leaves one when
+      # it died just after truncating, but a person emptying a file leaves one
+      # too. Where the merge changes the file anyway the empty one is put back
+      # (the merge would overwrite it, and what a person emptied is one commit's
+      # version away); anywhere else it is a local edit and alerts as before.
+      if [ -n "$want" ] &&
+         { [ "$cur" = "$want" ] ||
+           { [ "$want" != "$(git -C "$home" rev-parse -q --verify "HEAD:$path")" ] &&
+             _ct_cut_short "$home" "$target" "$path"; }; } ||
          { [ "$path" = index.html ] &&
            [ "$(cd "$home" && python3 -c 'import sys; sys.path.insert(0, "tools"); import stamp_assets as s
 sys.stdout.buffer.write(s.unstamp(s.INDEX_HTML.read_text(encoding="utf-8")).encode("utf-8"))' 2>/dev/null |
                 git -C "$home" hash-object --path index.html --stdin)" = \
              "$(git -C "$home" rev-parse -q --verify HEAD:index.html)" ]; }; then
-        git -C "$home" checkout -q -- "$path" &&
-          echo "WORKTREE: put back $path in $home — its edit was already on origin/master or only asset stamps" >&2
+        putback+=("$path")
       fi
-    done < <(git -C "$home" diff --name-only HEAD --)
+    done < <([ -n "$target" ] && git -C "$home" diff --name-only HEAD --)
+    # One checkout for the whole list (each one takes index.lock).
+    if [ "${#putback[@]}" -gt 0 ] &&
+       printf '%s\0' "${putback[@]}" |
+         git --literal-pathspecs -C "$home" checkout -q --pathspec-from-file=- --pathspec-file-nul; then
+      echo "WORKTREE: put back ${#putback[@]} file(s) in $home ($(printf '%s ' "${putback[@]:0:4}")...) — their edit was already on origin/master, cut short, or only asset stamps" >&2
+    fi
+    # An untracked file origin/master adds, already there with the same content
+    # (or cut short), is what the same merge wrote before it died, and would
+    # stop it ("would be overwritten"). Set aside, not deleted. Any other
+    # untracked file origin/master adds stays, and alerts below.
+    while IFS= read -r path; do
+      [ -n "$path" ] && [ -f "$home/$path" ] && [ ! -L "$home/$path" ] || continue
+      [ "$(git -C "$home" hash-object --no-filters -- "$path")" = "$(git -C "$home" rev-parse -q --verify "$target:$path")" ] ||
+        _ct_cut_short "$home" "$target" "$path" || continue
+      mkdir -p "$aside/$(dirname "$path")" && mv -f "$home/$path" "$aside/$path" &&
+        echo "WORKTREE: moved aside untracked $path in $home (what origin/master adds, left by a cut-off fast-forward) to $aside" >&2
+    done < <([ -n "$target" ] && comm -12 <(git -C "$home" ls-files --others --exclude-standard | sort) \
+                                         <(git -C "$home" diff --name-only --diff-filter=A HEAD "$target" | sort))
     # A commit, fetch or push holds index.lock, HEAD.lock or a ref lock for a
     # moment; wait any of them out, and keep git's own words for the alert.
-    # Every worktree's push moves origin/master in this shared repo, so aim at
-    # one commit: a push landing after the merge is no failure to move.
-    target="$(git -C "$home" rev-parse -q --verify origin/master)"
+    # A push landing after the merge is no failure to move: the target is fixed.
     ff_err=""
     for _ in 1 2 3 4 5 6; do
       git -C "$home" merge-base --is-ancestor "$target" HEAD && break
@@ -163,7 +228,7 @@ sys.stdout.buffer.write(s.unstamp(s.INDEX_HTML.read_text(encoding="utf-8")).enco
   else
     edits="$(git -C "$home" diff --name-only HEAD -- | head -8 | tr '\n' ' ')"
     clobber="$(comm -12 <(git -C "$home" ls-files --others --exclude-standard | sort) \
-                        <(git -C "$home" diff --name-only --diff-filter=A HEAD origin/master | sort) | head -8 | tr '\n' ' ')"
+                        <(git -C "$home" diff --name-only --diff-filter=A HEAD "${target:-origin/master}" | sort) | head -8 | tr '\n' ' ')"
     if [ "$(git -C "$home" symbolic-ref -q --short HEAD)" != master ]; then
       why="HEAD is $(git -C "$home" symbolic-ref -q --short HEAD || echo detached), not master"
     elif ! git -C "$home" merge-base --is-ancestor HEAD origin/master; then
