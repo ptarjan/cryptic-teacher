@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-down": "LAMPSHADE",
    "3-down": "EVERGREEN",
@@ -50,6 +50,9 @@
    "28-across": "THROW"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,29 @@
     "text": "Don't take a holiday",
     "enumeration": "5"
    },
-   "solution": "LEAVE"
+   "solution": "LEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't take",
+      "at": 0,
+      "meaning": "not to take something is to let it stay where it is"
+     },
+     {
+      "text": "a holiday",
+      "at": 11,
+      "meaning": "time off work, as granted to a soldier or employee"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To let something remain is not to take it, and authorised time away from work is a holiday."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +102,34 @@
     "text": "A light covering",
     "enumeration": "9"
    },
-   "solution": "LAMPSHADE"
+   "solution": "LAMPSHADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A light covering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A light covering",
+       "at": 0,
+       "note": "'light' is a noun here: the thing that covers is fitted over a bulb, rather than being thin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the cover fitted round an electric bulb to soften its glare."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,6 +142,41 @@
    "clue": {
     "text": "An emotion some people consider dangerous",
     "enumeration": "5"
+   },
+   "solution": "ANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An emotion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some people consider",
+       "at": 11,
+       "note": "people are invited to look at only some of what follows, so a part of it is taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dangerous",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people think a particular feeling carries risks.",
+     "walkthrough": "'some' looks tied to 'people', but it means a portion of the letters that follow 'consider'.",
+     "definitionFit": "Rage or fury is one of the basic human feelings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
    }
   },
   {
@@ -104,7 +191,34 @@
     "text": "One such as Myrtle never leaves off",
     "enumeration": "9"
    },
-   "solution": "EVERGREEN"
+   "solution": "EVERGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One such as Myrtle never leaves off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One such as Myrtle never leaves off",
+       "at": 0,
+       "note": "Myrtle is a shrub, not a woman, and 'leaves' is a noun: its foliage is never off"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Myrtle is a shrub that keeps its foliage all year, so its leaves are never off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +232,59 @@
     "text": "Many captivated by fearsome heights get guides",
     "enumeration": "9"
    },
-   "solution": "DIRECTORS"
+   "solution": "DIRECTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "guides",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "captivated by",
+       "at": 5,
+       "note": "to be captivated is to be held captive, so one part is held within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "fearsome",
+         "at": 19,
+         "gives": "DIRE",
+         "note": "fearsome means dire, dreadful"
+        },
+        {
+         "words": "heights",
+         "at": 28,
+         "gives": "TORS",
+         "note": "tors are rocky hills, as on Dartmoor in south-west England"
+        }
+       ]
+      },
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tourists fascinated by terrifying mountains hire people to lead them.",
+     "definitionFit": "People who steer or manage others show them the way, as guides do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "guides"
+    }
+   }
   },
   {
    "number": 4,
@@ -132,7 +298,61 @@
     "text": "Aimless type turning colour about the rent demanded",
     "enumeration": "7"
    },
-   "solution": "DRIFTER"
+   "solution": "DRIFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aimless type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about means around, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 13,
+         "note": "turning means going the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "colour",
+         "at": 21,
+         "gives": "RED",
+         "note": "red is a colour"
+        }
+       ]
+      },
+      {
+       "words": "the rent",
+       "at": 34,
+       "gives": "RIFT",
+       "note": "a rent is a tear or split, a rift"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idler changes complexion on being asked for the money owed to the landlord.",
+     "walkthrough": "'rent' looks like a payment because of 'demanded', but it is a tear.",
+     "definitionFit": "Someone who wanders through life with no fixed purpose is an aimless type."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +366,42 @@
     "text": "Sheepish creature with some defence",
     "enumeration": "7"
    },
-   "solution": "RAMPART"
+   "solution": "RAMPART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "defence",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sheepish creature",
+       "at": 0,
+       "gives": "RAM",
+       "note": "a ram is a male sheep, so literally a sheepish creature"
+      },
+      {
+       "words": "some",
+       "at": 23,
+       "gives": "PART",
+       "note": "some of a thing is part of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timid animal has a little protection.",
+     "definitionFit": "A fortified bank or wall round a castle protects it from attack."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sheepish"
+    }
+   }
   },
   {
    "number": 6,
@@ -160,7 +415,28 @@
     "text": "\"X\"\" is far from pleased",
     "enumeration": "5"
    },
-   "solution": "CROSS"
+   "solution": "CROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "X",
+      "at": 1,
+      "meaning": "the letter looks like two strokes meeting, the mark on a ballot paper"
+     },
+     {
+      "text": "far from pleased",
+      "at": 8,
+      "meaning": "annoyed, in a bad temper"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An X is the mark made by two intersecting strokes, and an annoyed person is far from pleased."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -180,7 +456,34 @@
      }
     ]
    },
-   "solution": "OFFCOLOUR"
+   "solution": "OFFCOLOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously not in the pink!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obviously not in the pink!",
+       "at": 0,
+       "note": "'in the pink' means in good health, but pink is also a shade, so someone not in it is unwell and pale too"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone unwell is not in the pink, an idiom for good health, and pink is itself a hue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pink"
+    }
+   }
   },
   {
    "number": 8,
@@ -194,7 +497,28 @@
     "text": "Disunited place in Dalmatia",
     "enumeration": "5"
    },
-   "solution": "SPLIT"
+   "solution": "SPLIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disunited",
+      "at": 0,
+      "meaning": "divided into factions or parts"
+     },
+     {
+      "text": "place in Dalmatia",
+      "at": 10,
+      "meaning": "a port on Croatia's Adriatic coast, where the Roman emperor Diocletian built a palace"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A divided party is disunited, and the Croatian port of this name is Dalmatia's largest city."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -208,7 +532,34 @@
     "text": "It's a draw — naturally",
     "enumeration": "9"
    },
-   "solution": "MAGNETISM"
+   "solution": "MAGNETISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a draw — naturally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's a draw — naturally",
+       "at": 0,
+       "note": "'draw' is not a tied game but a pull, and it is one found in nature"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a natural force of attraction, one that draws iron towards it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "draw"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +573,45 @@
     "text": "Unavailable to a trainee? Rubbish!",
     "enumeration": "5"
    },
-   "solution": "OFFAL"
+   "solution": "OFFAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubbish",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unavailable",
+       "at": 0,
+       "gives": "OFF",
+       "note": "a dish that is off the menu is unavailable"
+      },
+      {
+       "words": "a",
+       "at": 15,
+       "gives": "A"
+      },
+      {
+       "words": "trainee",
+       "at": 17,
+       "gives": "L",
+       "note": "L is for learner, as on the L-plates of British learner drivers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scoffs at the idea that a thing is out of a beginner's reach.",
+     "definitionFit": "Besides animal innards, the word once meant any waste or refuse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +625,40 @@
     "text": "Looking different grips youth",
     "enumeration": "5"
    },
-   "solution": "SPRIG"
+   "solution": "SPRIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "youth",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Looking different",
+       "at": 0,
+       "note": "something looking different has changed its appearance, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grips",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having an unusual appearance has a hold on the young.",
+     "definitionFit": "A small shoot of a plant is also an old, slightly mocking word for a young man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grips"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +672,30 @@
     "text": "Carriage entrance",
     "enumeration": "9"
    },
-   "solution": "TRANSPORT"
+   "solution": "TRANSPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carriage",
+      "at": 0,
+      "meaning": "the carrying of goods or people from place to place"
+     },
+     {
+      "text": "entrance",
+      "at": 9,
+      "meaning": "a verb, stressed on the second syllable: to fill with delight"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Carriage is the conveying of goods, and to entrance someone is to carry them away with delight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "entrance"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +709,55 @@
     "text": "A degree with true potential for the non-professional",
     "enumeration": "7"
    },
-   "solution": "AMATEUR"
+   "solution": "AMATEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the non-professional",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "degree",
+       "at": 2,
+       "gives": "MA",
+       "note": "an MA is a Master of Arts degree"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "potential",
+         "at": 19,
+         "note": "potential means capable of becoming something else, so the letters can be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "true",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A university course offers real promise to someone who is not in the business.",
+     "definitionFit": "Someone who plays or works for love, not pay, is not a professional."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +771,68 @@
     "text": "Looking for a soft fruit in middle of undergrowth",
     "enumeration": "9"
    },
-   "solution": "APPEARING"
+   "solution": "APPEARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12,
+       "gives": "A"
+      },
+      {
+       "words": "soft",
+       "at": 14,
+       "gives": "P",
+       "note": "P is for piano, the musical instruction to play softly"
+      },
+      {
+       "words": "fruit",
+       "at": 19,
+       "gives": "PEAR",
+       "note": "a pear is a fruit"
+      },
+      {
+       "words": "in",
+       "at": 25,
+       "gives": "IN"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle of",
+         "at": 28,
+         "note": "the middle of a word is its central letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "undergrowth",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is hunting for a squashy berry among the bushes.",
+     "walkthrough": "'Looking for' reads as hunting, but 'Looking' alone is the definition, in the sense of seeming.",
+     "definitionFit": "To look tired is to seem tired, so looking is seeming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Looking"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +846,42 @@
     "text": "Restraint shown by a game painter",
     "enumeration": "7"
    },
-   "solution": "TIEPOLO"
+   "solution": "TIEPOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "painter",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Restraint",
+       "at": 0,
+       "gives": "TIE",
+       "note": "a tie is something that binds or restrains"
+      },
+      {
+       "words": "a game",
+       "at": 19,
+       "gives": "POLO",
+       "note": "polo is a game played on horseback"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plucky artist keeps his feelings under control.",
+     "walkthrough": "'game' looks like an adjective meaning plucky, but it is a noun.",
+     "definitionFit": "Giovanni Battista Tiepolo was an 18th-century Venetian artist known for his frescoes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +895,28 @@
     "text": "A device serving one's purpose",
     "enumeration": "9"
    },
-   "solution": "EXPEDIENT"
+   "solution": "EXPEDIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A device",
+      "at": 0,
+      "meaning": "a noun: a means resorted to in order to get something done"
+     },
+     {
+      "text": "serving one's purpose",
+      "at": 9,
+      "meaning": "an adjective: useful or advantageous to oneself, if not always right"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a noun it is a means or device to an end; as an adjective it means convenient, serving one's purpose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +930,42 @@
     "text": "Member of order is not even a don",
     "enumeration": "9"
    },
-   "solution": "ODDFELLOW"
+   "solution": "ODDFELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Member of order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not even",
+       "at": 19,
+       "gives": "ODD",
+       "note": "a number that is not even is odd"
+      },
+      {
+       "words": "a don",
+       "at": 28,
+       "gives": "FELLOW",
+       "note": "a don, an Oxford or Cambridge academic, is usually a fellow of a college"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone belonging to a monastic community lacks even an academic post.",
+     "walkthrough": "'even' is about numbers here.",
+     "definitionFit": "The Oddfellows are a fraternal order, founded in Britain, with secret rites like the Freemasons'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +979,48 @@
     "text": "A stretch of river accommodating some vessels",
     "enumeration": "7"
    },
-   "solution": "EXPANSE"
+   "solution": "EXPANSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stretch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accommodating",
+       "at": 19,
+       "note": "to accommodate is to give room to, so one part houses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 13,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "words": "some vessels",
+       "at": 33,
+       "gives": "PANS",
+       "note": "pans are cooking vessels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A length of water has room for several boats.",
+     "definitionFit": "A wide area of sea or sky is a broad stretch of it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "vessels"
+    }
+   }
   },
   {
    "number": 19,
@@ -348,7 +1034,48 @@
     "text": "Right in but it's taken out",
     "enumeration": "7"
    },
-   "solution": "EXCERPT"
+   "solution": "EXCERPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's taken out",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in signals that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "but",
+       "at": 9,
+       "gives": "EXCEPT",
+       "note": "but can mean except, as in 'all but one'"
+      },
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is correctly put in place, only to be removed.",
+     "walkthrough": "'but' looks like a joining word; it supplies most of the letters.",
+     "definitionFit": "A passage extracted from a book or film has been taken out of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "but"
+    }
+   }
   },
   {
    "number": 20,
@@ -362,7 +1089,48 @@
     "text": "Skipped — was concerned about exercise",
     "enumeration": "7"
    },
-   "solution": "CAPERED"
+   "solution": "CAPERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skipped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "was concerned",
+       "at": 10,
+       "gives": "CARED",
+       "note": "someone who was concerned cared"
+      },
+      {
+       "words": "exercise",
+       "at": 30,
+       "gives": "PE",
+       "note": "PE is physical education, the school exercise lesson"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone missed the gym and then worried about getting fit.",
+     "definitionFit": "To leap about playfully is to skip and frolic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Skipped"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1144,59 @@
     "text": "Loads cleaners carry back for example",
     "enumeration": "7"
    },
-   "solution": "CHARGES"
+   "solution": "CHARGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carry",
+       "at": 15,
+       "note": "to carry something is to hold it, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cleaners",
+       "at": 6,
+       "gives": "CHARS",
+       "note": "chars are cleaning women, short for British 'charwomen'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 21,
+         "note": "back means in the other direction, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for example",
+         "at": 26,
+         "gives": "EG",
+         "note": "e.g. means for example"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Domestic staff haul heavy burdens, for instance.",
+     "definitionFit": "To put powder in a gun or electricity in a battery is to load it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -400,7 +1220,53 @@
      }
     ]
    },
-   "solution": "CHACHACHA"
+   "solution": "CHACHACHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tea",
+       "at": 17,
+       "gives": "CHA",
+       "note": "cha, or char, is an informal British word for tea"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "repeatedly",
+         "at": 21,
+         "note": "repeatedly means again and again, so one piece is written several times over"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 17,
+         "gives": "CHA",
+         "note": "the same word for tea, used twice more"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes to the floor every time they are handed a cuppa.",
+     "definitionFit": "It is a Latin American ballroom style from Cuba, named after its three quick steps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dance"
+    }
+   }
   },
   {
    "number": 21,
@@ -413,6 +1279,54 @@
    "clue": {
     "text": "Small firms getting together over a drink",
     "enumeration": "5"
+   },
+   "solution": "COCOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting together over",
+       "at": 12,
+       "note": "the pieces come together, and in a down answer those over another stand above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Small firms",
+       "at": 0,
+       "gives": "CO",
+       "note": "co. is short for company, a firm made small"
+      },
+      {
+       "words": "Small firms",
+       "at": 0,
+       "gives": "CO",
+       "note": "firms is plural, so the abbreviation is used a second time"
+      },
+      {
+       "words": "a",
+       "at": 34,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Little companies meet to talk in the pub.",
+     "walkthrough": "'Small' means abbreviated here, and the plural 'firms' calls for two companies.",
+     "definitionFit": "Hot chocolate is a warming bedtime beverage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Small"
+    }
    }
   },
   {
@@ -427,7 +1341,47 @@
     "text": "It's swell up in Paradise without end",
     "enumeration": "5"
    },
-   "solution": "HEAVE"
+   "solution": "HEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "swell up",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without end",
+       "at": 26,
+       "note": "without its end, a word loses its final letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Paradise",
+       "at": 17,
+       "gives": "HEAVEN",
+       "note": "paradise is heaven"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Life is wonderful for ever up in the next world.",
+     "walkthrough": "'swell' looks like slang for wonderful and 'without end' like eternity, but one is a verb and the other cuts off a letter.",
+     "definitionFit": "The sea, or a chest, that rises and falls is said to do this as it swells up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "swell"
+    }
+   }
   },
   {
    "number": 23,
@@ -441,7 +1395,28 @@
     "text": "A lot of cattle went on the road",
     "enumeration": "5"
    },
-   "solution": "DROVE"
+   "solution": "DROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lot of cattle",
+      "at": 0,
+      "meaning": "a herd being moved along together"
+     },
+     {
+      "text": "went on the road",
+      "at": 16,
+      "meaning": "travelled by car"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A herd moved along together is a lot of cattle, and someone who took the car went on the road."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -455,7 +1430,42 @@
     "text": "Present from the queen",
     "enumeration": "5"
    },
-   "solution": "OFFER"
+   "solution": "OFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Present",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "from",
+       "at": 8,
+       "gives": "OFF",
+       "note": "from can mean off, as in falling off a wall"
+      },
+      {
+       "words": "the queen",
+       "at": 13,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the late British queen's initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gift arrives from the monarch.",
+     "walkthrough": "'Present' looks like a noun, a gift, but it is a verb.",
+     "definitionFit": "To present a choice or an apology is to put it forward for acceptance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Present"
+    }
+   }
   },
   {
    "number": 25,
@@ -468,6 +1478,41 @@
    "clue": {
     "text": "Feature a — The Land of Smiles",
     "enumeration": "5"
+   },
+   "solution": "CHINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Land of Smiles",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Feature",
+       "at": 0,
+       "gives": "CHIN",
+       "note": "the chin is a feature of the face"
+      },
+      {
+       "words": "a",
+       "at": 8,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A programme is to star Lehár's operetta.",
+     "walkthrough": "'Feature' looks like a verb, but it is part of the face.",
+     "definitionFit": "Lehár's operetta 'The Land of Smiles' takes its Viennese heroine to Peking, the land of its title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Feature"
+    }
    }
   },
   {
@@ -482,7 +1527,59 @@
     "text": "Unhappily forget rule-love lost — so sorry!",
     "enumeration": "9"
    },
-   "solution": "REGRETFUL"
+   "solution": "REGRETFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so sorry",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unhappily",
+       "at": 0,
+       "note": "unhappily means not in a good state, so the letters end up out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost",
+         "at": 27,
+         "note": "lost means gone, so something is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "forget rule",
+         "at": 10,
+         "note": "taken as written"
+        },
+        {
+         "words": "love",
+         "at": 22,
+         "gives": "O",
+         "note": "love is a score of nothing in tennis, so O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sadly breaks the code, loses a sweetheart and apologises.",
+     "definitionFit": "Someone full of remorse is so sorry for what they have done."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 27,
@@ -496,7 +1593,40 @@
     "text": "Feathers wild tigers eat",
     "enumeration": "9"
    },
-   "solution": "AIGRETTES"
+   "solution": "AIGRETTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feathers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wild",
+       "at": 9,
+       "note": "wild means out of control, so the letters run into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tigers eat",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Big cats in the jungle swallow a bird's plumage.",
+     "definitionFit": "These are egret plumes, worn as ornaments on hats or in the hair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wild"
+    }
+   }
   },
   {
    "number": 28,
@@ -510,7 +1640,59 @@
     "text": "The cast will find this line is to be omitted",
     "enumeration": "5"
    },
-   "solution": "THROW"
+   "solution": "THROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to be omitted",
+         "at": 32,
+         "note": "omitted means left out, so some letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "this",
+         "at": 19,
+         "note": "taken as written"
+        },
+        {
+         "words": "is",
+         "at": 29,
+         "gives": "IS",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "line",
+       "at": 24,
+       "gives": "ROW",
+       "note": "a line of people or things is a row"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Actors will discover that one of their speeches has been cut.",
+     "walkthrough": "'is' is not a verb here: it is what must 'be omitted' from 'this', leaving TH.",
+     "definitionFit": "A cast of the dice or of a fishing line is a toss of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cast"
+    }
+   }
   }
  ]
 }
