@@ -7,7 +7,7 @@
 set -u
 export PUSH_BATCH_SECS=0  # every push at once, not batched 5 min apart (tools/push_puzzle_commit.sh)
 here=$(cd "$(dirname "$0")/../tools" && pwd)
-eval "$(sed -n '/^sync_attempt() {/,/^}/p;/^publish_commits() {/,/^}/p;/^sync_tree() {/,/^}/p;/^json_unchanged() {/,/^}/p;/^shelve_code_edits() {/,/^}/p;/^sync_tree_around_dirty() {/,/^}/p;/^merge_held_data() {/,/^}/p;/^put_merged_data() {/,/^}/p' "$here/prereset_backfill.sh")"
+eval "$(sed -n '/^sync_attempt() {/,/^}/p;/^publish_commits() {/,/^}/p;/^sync_tree() {/,/^}/p;/^json_unchanged() {/,/^}/p;/^shelve_code_edits() {/,/^}/p;/^sync_tree_around_dirty() {/,/^}/p;/^merge_edited_data() {/,/^}/p' "$here/prereset_backfill.sh")"
 eval "$(sed -n '/^under_index_lock() {/,/^}/p' "$here/puzzle_worker.sh")"
 alert() { echo "$*" >>"$t/alerts"; }
 tools/push_puzzle_commit.sh() { bash "$here/push_puzzle_commit.sh" "$@" 2>/dev/null; }
@@ -109,23 +109,27 @@ check "and is neither shelved nor alerted" '[ ! -e "$t/shelf" ] && ! grep -q c.j
 check "a real JSON change is left alone" '[ "$(cat tools/d.json)" = "{\"k\": 2}" ]'
 
 # The burn's own list files (the shape_reannotate shards, the source tables) are
-# edited in the tree and shipped with the puzzle commit, so they are held at every
-# sync: merged per row from the version HEAD had, not kept whole. A row origin
-# added arrives; a row the burn settled stays settled; a row origin removed goes;
-# a row both changed keeps the burn's value per field.
+# edited in the tree and shipped with the puzzle commit, so they are dirty at
+# nearly every sync. Merged per row (tools/merge_held_rows.py) from the version
+# HEAD had: a row origin added arrives; a row the burn settled stays settled; a
+# row origin removed goes; a field both changed keeps the burn's value.
 rows() { printf '[\n'; local i=0 r; for r in "$@"; do [ $i -gt 0 ] && printf ',\n'; printf '%s' "$r"; i=1; done; printf '\n]\n'; }
+ids_of() { python3 -c 'import json,sys; print(" ".join(r["id"].split("#")[1] for r in json.load(open(sys.argv[1]))))' "$1"; }
+has() { case " $1 " in *" $2 "*) return 0;; esac; return 1; }
 cd "$t/m"; g pull -q origin master 2>/dev/null
-mkdir -p tools/data/shape_reannotate; cp "$here/json_merge.py" tools/
+mkdir -p tools/data/shape_reannotate; cp "$here/json_merge.py" "$here/merge_held_rows.py" tools/
+# merge_held_rows.py takes the list's lock; the temp repo has no list code, so a no-op one.
+printf 'import contextlib\n@contextlib.contextmanager\ndef locked():\n    yield\n' > tools/shape_queue.py
 printf 'tools/data/shape_reannotate/*.json merge=json-keys\n' > .gitattributes
 L=tools/data/shape_reannotate/x-00.json
 rows '{"id": "x-1#1a", "reason": "r"}' '{"id": "x-1#2a", "reason": "r"}' '{"id": "x-1#3a", "reason": "r"}' \
   '{"id": "x-1#4a", "reason": "r"}' '{"id": "x-1#5a", "reason": "r"}' > $L
 g add -A; g commit -qm list; g push -q origin HEAD:master
 cd "$t/b"; git fetch -q origin master; g reset -q --hard origin/master
-# The burn settles 2a, marks 4a tried, edits 5a's reason, adds 6a; run in flight on q.json.
+# The burn settles 2a, marks 4a tried, edits 5a's reason, adds 6a.
 rows '{"id": "x-1#1a", "reason": "r"}' '{"id": "x-1#3a", "reason": "r"}' '{"id": "x-1#4a", "reason": "r", "tried": true}' \
   '{"id": "x-1#5a", "reason": "local"}' '{"id": "x-1#6a", "reason": "r"}' > $L
-# Origin adds 7a, removes 3a, changes 4a's reason and 5a's reason.
+# Origin adds 7a, removes 3a, changes 4a's and 5a's reasons.
 cd "$t/m"
 rows '{"id": "x-1#1a", "reason": "r"}' '{"id": "x-1#2a", "reason": "r"}' '{"id": "x-1#4a", "reason": "new"}' \
   '{"id": "x-1#5a", "reason": "origin"}' '{"id": "x-1#7a", "reason": "r"}' > $L
@@ -134,14 +138,31 @@ cd "$t/b"; git fetch -q origin master
 git reset -q --keep origin/master 2>/dev/null; rc=$?
 check "the list, edited in the tree and changed by origin, refuses reset --keep" '[ "$rc" -ne 0 ]'
 sync_tree >"$t/out" 2>&1; rc=$?
-ids=$(python3 -c 'import json,sys; print(" ".join(r["id"].split("#")[1] for r in json.load(open(sys.argv[1]))))' $L)
+ids=$(ids_of $L)
 check "the move succeeds" '[ "$rc" -eq 0 ] && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/master)" ]'
-check "a row origin added arrives" 'case " $ids " in *" 7a "*) true;; *) false;; esac'
-check "a row the burn settled stays settled" 'case " $ids " in *" 2a "*) false;; *) true;; esac'
-check "a row origin removed is not kept" 'case " $ids " in *" 3a "*) false;; *) true;; esac'
-check "the burn's own new row stays" 'case " $ids " in *" 6a "*) true;; *) false;; esac'
+check "a row origin added arrives" 'has "$ids" 7a'
+check "a row the burn settled stays settled" '! has "$ids" 2a'
+check "a row origin removed is not kept" '! has "$ids" 3a'
+check "the burn's own new row stays" 'has "$ids" 6a'
 check "the burn's mark and origin's new reason of one row both land" \
   'grep -q "\"x-1#4a\", \"reason\": \"new\", \"tried\": true" $L'
 check "a field both changed keeps the burn's value" 'grep -q "\"x-1#5a\", \"reason\": \"local\"" $L'
 check "the merge stays the burn's own edit over origin's index" 'g diff --name-only HEAD | grep -qx "$L"'
+
+# A copy that went stale while HEAD moved on (the old sync kept it whole): the
+# tree is at origin, the file is days behind. Origin's rows come back; the one
+# row the burn settled since stays settled.
+cd "$t/m"; g pull -q origin master 2>/dev/null
+rows '{"id": "x-1#1a", "reason": "r"}' '{"id": "x-1#2a", "reason": "r"}' '{"id": "x-1#4a", "reason": "new"}' \
+  '{"id": "x-1#5a", "reason": "origin"}' '{"id": "x-1#7a", "reason": "r"}' '{"id": "x-1#8a", "reason": "r"}' '{"id": "x-1#9a", "reason": "r"}' > $L
+g commit -qam "two more rows"; g push -q origin HEAD:master
+cd "$t/b"; git fetch -q origin master; g reset -q --hard origin/master
+rows '{"id": "x-1#1a", "reason": "r"}' '{"id": "x-1#3a", "reason": "r"}' '{"id": "x-1#4a", "reason": "r", "tried": true}' \
+  '{"id": "x-1#5a", "reason": "r"}' > $L
+sync_tree >"$t/out" 2>&1; rc=$?
+ids=$(ids_of $L)
+check "a stale copy takes the rows origin added since" '[ "$rc" -eq 0 ] && has "$ids" 7a && has "$ids" 8a && has "$ids" 9a'
+check "and the row settled since stays settled" '! has "$ids" 2a'
+check "and the row origin removed since is gone" '! has "$ids" 3a'
+check "and the burn's mark lands beside origin's new reason" 'grep -q "\"x-1#4a\", \"reason\": \"new\", \"tried\": true" $L'
 exit $fail
