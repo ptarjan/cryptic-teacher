@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 24-across",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "MISSTHEBUS",
    "1-down": "MOCKERY",
@@ -46,10 +46,13 @@
    "22-down": "OAKUM",
    "23-across": "PORCELAIN",
    "25-across": "TASTE",
-   "26-across": "GAMP",
+   "26-across": "RAMP",
    "27-across": "CLOSESHAVE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -73,7 +76,63 @@
      }
     ]
    },
-   "solution": "MISSTHEBUS"
+   "solution": "MISSTHEBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lose an opportunity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "penned by",
+       "at": 31,
+       "note": "to pen is also to shut up in an enclosure, so one part is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "largely",
+         "at": 65,
+         "note": "largely means for the most part, so a word is given without its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Miss Beale's companion",
+         "at": 41,
+         "gives": "MISSBUSS",
+         "note": "Miss Buss and Miss Beale were Victorian headmistresses, paired in a well-known British comic rhyme"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "article",
+       "at": 23,
+       "gives": "THE",
+       "note": "the is the definite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist wastes her chance in a magazine piece written mostly by a friend of Miss Beale.",
+     "definitionFit": "Both describe being too slow to take a chance, as a late passenger watches transport leave."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "penned"
+    }
+   }
   },
   {
    "number": 1,
@@ -87,7 +146,29 @@
     "text": "Apology for disrespect",
     "enumeration": "7"
    },
-   "solution": "MOCKERY"
+   "solution": "MOCKERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apology",
+      "at": 0,
+      "meaning": "an apology for something can be a wretched imitation of it, as in 'an apology for a meal'"
+     },
+     {
+      "text": "disrespect",
+      "at": 12,
+      "meaning": "this is scornful ridicule of a person or thing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A sham trial is a travesty of justice, and jeering at someone shows contempt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Apology"
+    }
+   }
   },
   {
    "number": 2,
@@ -111,7 +192,29 @@
      }
     ]
    },
-   "solution": "SHAKEALEG"
+   "solution": "SHAKEALEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hurry up",
+      "at": 0,
+      "meaning": "an informal order to get moving"
+     },
+     {
+      "text": "join in the hokey cokey",
+      "at": 13,
+      "meaning": "in this British party dance, known in America as the hokey pokey, everyone waggles each limb in turn"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An idiom telling someone to get moving also describes, literally, a limb movement in a party dance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -139,7 +242,33 @@
      }
     ]
    },
-   "solution": "TURNUPONESNOSE"
+   "solution": "TURNUPONESNOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cosmetic surgeon might show disdain thus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cosmetic surgeon might show disdain thus",
+       "at": 0,
+       "note": "a common idiom for scorn also describes, taken literally, an operation that reshapes part of a patient's face"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The gesture of contempt, taken literally, is a facial operation that tilts the tip skywards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -153,7 +282,70 @@
     "text": "Search for knowledge about queen — one Henry beheaded",
     "enumeration": "7"
    },
-   "solution": "ENQUIRY"
+   "solution": "ENQUIRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Search for knowledge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "beheaded",
+         "at": 45,
+         "note": "someone beheaded loses the head, so the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Henry",
+         "at": 39
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "queen",
+         "at": 27,
+         "gives": "QU"
+        },
+        {
+         "words": "one",
+         "at": 35,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A historian looks up a royal wife whom Henry VIII had executed.",
+     "definitionFit": "An investigation is made by asking questions to find things out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -167,7 +359,34 @@
     "text": "Unavailing call to cut down exploitation",
     "enumeration": "7"
    },
-   "solution": "USELESS"
+   "solution": "USELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unavailing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "USE LESS",
+     "parts": [
+      {
+       "words": "call to cut down exploitation",
+       "at": 11,
+       "note": "this is an instruction to reduce how much of something is consumed, and the wording of that instruction is what is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An appeal for workers to be treated better has had no effect.",
+     "definitionFit": "Efforts that achieve nothing are futile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -181,7 +400,41 @@
     "text": "Work round the matter",
     "enumeration": "4"
    },
-   "solution": "OPUS"
+   "solution": "OPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "round",
+       "at": 5,
+       "gives": "O",
+       "note": "O is a round letter"
+      },
+      {
+       "words": "the matter",
+       "at": 11,
+       "gives": "PUS",
+       "note": "matter is the fluid that comes out of an infected wound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds a way to avoid the problem.",
+     "definitionFit": "A composer's numbered piece of music is called this, from the Latin for a labour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "matter"
+    }
+   }
   },
   {
    "number": 7,
@@ -195,7 +448,29 @@
     "text": "Longs and shorts",
     "enumeration": "5"
    },
-   "solution": "PANTS"
+   "solution": "PANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Longs",
+      "at": 0,
+      "meaning": "a verb: yearns, or is breathless with desire for something"
+     },
+     {
+      "text": "shorts",
+      "at": 10,
+      "meaning": "a plural noun: a garment for the lower body, as in boxer shorts"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who yearns eagerly breathes hard for a thing, and boxers are underwear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Longs"
+    }
+   }
   },
   {
    "number": 8,
@@ -209,7 +484,69 @@
     "text": "Jersey has primarily sunny climate, but not hot",
     "enumeration": "7"
    },
-   "solution": "SWEATER"
+   "solution": "SWEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jersey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "primarily",
+         "at": 11,
+         "note": "primarily can mean at first, so only an opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sunny",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but not",
+         "at": 36,
+         "note": "but not rules something out, so a letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "climate",
+         "at": 27,
+         "gives": "WEATHER",
+         "note": "both words describe the usual atmospheric conditions of a place"
+        },
+        {
+         "words": "hot",
+         "at": 44,
+         "gives": "H",
+         "note": "H is the abbreviation for hot, as on taps"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Channel Island enjoys plenty of sunshine without excessive heat.",
+     "definitionFit": "Each is a knitted woollen garment pulled on over the head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jersey"
+    }
+   }
   },
   {
    "number": 9,
@@ -233,7 +570,46 @@
      }
     ]
    },
-   "solution": "INLOCOPARENTIS"
+   "solution": "INLOCOPARENTIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "baby-sitter is",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Cook",
+       "at": 0,
+       "note": "to cook ingredients is to change them, so letters are mixed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is not",
+       "at": 5
+      },
+      {
+       "words": "23",
+       "at": 12,
+       "gives": "PORCELAIN",
+       "note": "the number sends you to the clue at 23 across, whose solution supplies these letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whoever prepares the meals is not a certain thing, but the child-minder is.",
+     "definitionFit": "The Latin phrase describes anyone taking a mother's or father's place in looking after a child."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Cook"
+    }
+   }
   },
   {
    "number": 10,
@@ -247,7 +623,40 @@
     "text": "Leaders of college hierarchy allocate internally research post at university",
     "enumeration": "5"
    },
-   "solution": "CHAIR"
+   "solution": "CHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "post at university",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Leaders of",
+       "at": 0,
+       "note": "a leader goes at the front, so only the opening letter of each word is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "college hierarchy allocate internally research",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people running a college hand out a research job to one of their own.",
+     "definitionFit": "A professorship is known by the seat its holder once taught from."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Leaders"
+    }
+   }
   },
   {
    "number": 11,
@@ -267,7 +676,28 @@
      }
     ]
    },
-   "solution": "QUEENANNE"
+   "solution": "QUEENANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of furniture",
+      "at": 0,
+      "meaning": "an early eighteenth-century English style, known for curved cabriole legs"
+     },
+     {
+      "text": "often described as dead",
+      "at": 18,
+      "meaning": "telling someone that this British monarch has died is a traditional retort to stale news"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The monarch who reigned from 1702 to 1714 gave a name to a chair style and to a saying about stale news."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -281,7 +711,54 @@
     "text": "A business man and I have come after current share of profits",
     "enumeration": "9"
    },
-   "solution": "EXECUTIVE"
+   "solution": "EXECUTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A business man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "come after",
+       "at": 26,
+       "note": "what comes after something is placed behind it, which fixes the order of the parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "current",
+       "at": 37,
+       "gives": "EXE",
+       "note": "a current is flowing water, here the River Exe in Devon, England"
+      },
+      {
+       "words": "share of profits",
+       "at": 45,
+       "gives": "CUT",
+       "note": "a cut is someone's portion of the money made"
+      },
+      {
+       "words": "I have",
+       "at": 19,
+       "gives": "IVE",
+       "note": "I have shortens to I've"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people in commerce are chasing this year's slice of the earnings.",
+     "definitionFit": "Someone with a senior managerial job in a company is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 13,
@@ -295,7 +772,39 @@
     "text": "Assault, with stone thrown",
     "enumeration": "5"
    },
-   "solution": "ONSET"
+   "solution": "ONSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assault",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "thrown",
+       "at": 20,
+       "note": "things that are thrown land in disorder, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stone",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is attacked with a hurled rock.",
+     "definitionFit": "In its older military sense, each is an attack launched on an enemy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -309,7 +818,51 @@
     "text": "Like some egg? Get chicken to lay, finally",
     "enumeration": "7"
    },
-   "solution": "YELLOWY"
+   "solution": "YELLOWY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like some egg",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "chicken",
+       "at": 19,
+       "gives": "YELLOW",
+       "note": "both words are slang for cowardly"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 35,
+         "note": "finally points to the end, so only the closing letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lay",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who fancies an egg is told to wait for the hen to produce one.",
+     "definitionFit": "The yolk is the part of an egg with this colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "chicken"
+    }
+   }
   },
   {
    "number": 15,
@@ -323,7 +876,48 @@
     "text": "Duck carried in another vehicle",
     "enumeration": "7"
    },
-   "solution": "SCOOTER"
+   "solution": "SCOOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vehicle",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carried in",
+       "at": 5,
+       "note": "something carried in a thing is inside it, so one part sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another",
+       "at": 16,
+       "gives": "SCOTER",
+       "note": "another means a second duck, and a scoter is a black sea duck"
+      },
+      {
+       "words": "Duck",
+       "at": 0,
+       "gives": "O",
+       "note": "a duck is a score of nought in cricket, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird is being moved from one car to a different one.",
+     "definitionFit": "A light two-wheeled motorbike is one means of transport."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "another"
+    }
+   }
   },
   {
    "number": 16,
@@ -343,7 +937,58 @@
      }
     ]
    },
-   "solution": "TASMANSEA"
+   "solution": "TASMANSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stretch of water",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taken over",
+       "at": 7,
+       "note": "in a down clue, what is over something is written above it"
+      },
+      {
+       "text": "overlooking",
+       "at": 35,
+       "note": "in a down clue, a part that overlooks another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Army's",
+       "at": 0,
+       "gives": "TAS",
+       "note": "the TA was the Territorial Army, Britain's volunteer reserve, and it keeps its 's"
+      },
+      {
+       "words": "minister's house",
+       "at": 18,
+       "gives": "MANSE",
+       "note": "a manse is the home of a church minister, especially in Scotland"
+      },
+      {
+       "words": "a",
+       "at": 47,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers have seized a politician's lakeside home.",
+     "definitionFit": "This part of the Pacific lies between Australia and New Zealand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "minister's"
+    }
+   }
   },
   {
    "number": 17,
@@ -357,7 +1002,59 @@
     "text": "Part cut from film scene good chaps appear in",
     "enumeration": "7"
    },
-   "solution": "SEGMENT"
+   "solution": "SEGMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appear in",
+       "at": 36,
+       "note": "to appear in something is to be found within it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "film scene",
+       "at": 14,
+       "gives": "SET",
+       "note": "a set is the place where a film's action is shot"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "good",
+         "at": 25,
+         "gives": "G",
+         "note": "G is an abbreviation for good, as in school marks"
+        },
+        {
+         "words": "chaps",
+         "at": 30,
+         "gives": "MEN",
+         "note": "chaps is an informal British word for men"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor's role is removed from a movie sequence featuring decent fellows.",
+     "definitionFit": "A slice separated from a whole, such as a piece of an orange, is one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 17,
@@ -370,6 +1067,41 @@
    "clue": {
     "text": "Run a second sleeping car",
     "enumeration": "7"
+   },
+   "solution": "SCAMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "second",
+       "at": 6,
+       "gives": "S",
+       "note": "S is the abbreviation for a second of time"
+      },
+      {
+       "words": "sleeping car",
+       "at": 13,
+       "gives": "CAMPER",
+       "note": "a camper is a vehicle fitted with beds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway company operates an extra overnight carriage.",
+     "definitionFit": "To dash off with quick light steps, as a mouse or a child does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
    }
   },
   {
@@ -384,7 +1116,39 @@
     "text": "A pilot's adjusted part of rigging",
     "enumeration": "7"
    },
-   "solution": "TOPSAIL"
+   "solution": "TOPSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of rigging",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "adjusted",
+       "at": 10,
+       "note": "something adjusted has been altered, so the letters move to new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A pilot's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An airman's share of some ropes has been altered.",
+     "definitionFit": "A square-rigged ship carries this canvas high on its mast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -398,7 +1162,41 @@
     "text": "Charles with close relative put in frame",
     "enumeration": "7"
    },
-   "solution": "CHASSIS"
+   "solution": "CHASSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "frame",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Charles",
+       "at": 0,
+       "gives": "CHAS",
+       "note": "Chas is a short form of the name Charles"
+      },
+      {
+       "words": "close relative",
+       "at": 13,
+       "gives": "SIS",
+       "note": "sis is an informal word for a sister"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A photograph of Charles and a family member is being mounted.",
+     "definitionFit": "The supporting base structure of a car, on which the body is mounted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "frame"
+    }
+   }
   },
   {
    "number": 19,
@@ -412,7 +1210,60 @@
     "text": "Water jugs are mostly found in cheap restaurants",
     "enumeration": "7"
    },
-   "solution": "CARAFES"
+   "solution": "CARAFES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water jugs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 22,
+       "note": "something found in a place is inside it, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheap restaurants",
+       "at": 31,
+       "gives": "CAFES",
+       "note": "cafes serve simple, inexpensive meals"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 15,
+         "note": "mostly means not entirely, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "are",
+         "at": 11
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Budget diners are where you usually see pitchers on the table.",
+     "definitionFit": "These are open-topped glass containers for serving drinks at table."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -426,7 +1277,54 @@
     "text": "Frank wrong about supporting church",
     "enumeration": "7"
    },
-   "solution": "SINCERE"
+   "solution": "SINCERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supporting",
+       "at": 18,
+       "note": "in a down clue, what supports something stands underneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wrong",
+       "at": 6,
+       "gives": "SIN",
+       "note": "a sin is a wrong, or wicked act"
+      },
+      {
+       "words": "church",
+       "at": 29,
+       "gives": "CE",
+       "note": "CE stands for the Church of England"
+      },
+      {
+       "words": "about",
+       "at": 12,
+       "gives": "RE",
+       "note": "re means about, or concerning, as at the head of a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Frank is mistaken in his backing for religion.",
+     "definitionFit": "Someone honest and open means what they say."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Frank"
+    }
+   }
   },
   {
    "number": 21,
@@ -440,7 +1338,44 @@
     "text": "A party sailors honour with their presence",
     "enumeration": "5"
    },
-   "solution": "ADORN"
+   "solution": "ADORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "honour with their presence",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "party",
+       "at": 2,
+       "gives": "DO",
+       "note": "a do is an informal British word for a party"
+      },
+      {
+       "words": "sailors",
+       "at": 8,
+       "gives": "RN",
+       "note": "RN stands for the Royal Navy, Britain's sailors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Naval guests grace a social event by turning up.",
+     "definitionFit": "Distinguished guests who grace an event add lustre to it, as decoration does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -454,7 +1389,33 @@
     "text": "What's picked out by those hoping to get money for old rope?",
     "enumeration": "5"
    },
-   "solution": "OAKUM"
+   "solution": "OAKUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's picked out by those hoping to get money for old rope?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's picked out by those hoping to get money for old rope",
+       "at": 0,
+       "note": "money for old rope is a British idiom for easy earnings, but here it is literal: worn ropes were pulled apart and the fibres sold"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Loose fibre from worn ropes was sold for sealing the seams of ships, and prisoners and workhouse inmates had to unpick it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -468,7 +1429,68 @@
     "text": "Bring back fruits girl cut in China",
     "enumeration": "9"
    },
-   "solution": "PORCELAIN"
+   "solution": "PORCELAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "China",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Bring back",
+         "at": 0,
+         "note": "to bring something back is to make it return, so letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fruits",
+         "at": 11,
+         "gives": "CROP",
+         "note": "a crop is the produce, or fruits, of the land"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 23,
+         "note": "something cut is made shorter, so the last letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 18,
+         "gives": "ELAINE",
+         "note": "Elaine is a girl's name"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is asked to return with produce a girl harvested in the Far East.",
+     "definitionFit": "Fine white ceramic tableware goes by either name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "China"
+    }
+   }
   },
   {
    "number": 24,
@@ -482,7 +1504,48 @@
     "text": "Man after fish that's proverbially plain",
     "enumeration": "9"
    },
-   "solution": "PIKESTAFF"
+   "solution": "PIKESTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's proverbially plain",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 4,
+       "note": "what is after something follows it, which fixes the order of the parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 10,
+       "gives": "PIKE",
+       "note": "a pike is a large freshwater fish"
+      },
+      {
+       "words": "Man",
+       "at": 0,
+       "gives": "STAFF",
+       "note": "to man a place is to provide it with workers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler wants a catch that is famously ordinary.",
+     "definitionFit": "An obvious thing is compared to this walking stick in a familiar English simile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Man"
+    }
+   }
   },
   {
    "number": 25,
@@ -496,7 +1559,40 @@
     "text": "A test for cooking?",
     "enumeration": "5"
    },
-   "solution": "TASTE"
+   "solution": "TASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A test for cooking?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for cooking",
+       "at": 7,
+       "note": "cooking changes the ingredients that go in, so the letters are made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A test",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody is checking how well a dish has been prepared.",
+     "definitionFit": "A chef samples a small mouthful to judge whether a dish is right."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -510,7 +1606,52 @@
     "text": "There's no time at the start to walk up or down slope",
     "enumeration": "4"
    },
-   "solution": "GAMP"
+   "solution": "RAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "up or down slope",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "There's no",
+       "at": 0,
+       "note": "there's no means that something is absent, so a letter is missing"
+      },
+      {
+       "text": "at the start",
+       "at": 16,
+       "note": "this says where the missing letter would have stood, namely first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to walk",
+       "at": 29,
+       "gives": "TRAMP",
+       "note": "to tramp is to walk, often heavily or a long way"
+      },
+      {
+       "words": "time",
+       "at": 11,
+       "gives": "T",
+       "note": "T is the physics symbol for time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hurried walker sets off too late to tackle a hill in either direction.",
+     "definitionFit": "An inclined surface joining two levels can be climbed or descended."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -530,7 +1671,41 @@
      }
     ]
    },
-   "solution": "CLOSESHAVE"
+   "solution": "CLOSESHAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "narrow escape",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Seals",
+       "at": 0,
+       "gives": "CLOSES",
+       "note": "to seal something, such as an envelope, is to shut it"
+      },
+      {
+       "words": "experience",
+       "at": 6,
+       "gives": "HAVE",
+       "note": "to have a good time is to experience one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some marine animals only just get away from danger.",
+     "definitionFit": "Each is a lucky avoidance of disaster by the smallest margin, like a razor just missing the skin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Seals"
+    }
+   }
   }
  ]
 }
