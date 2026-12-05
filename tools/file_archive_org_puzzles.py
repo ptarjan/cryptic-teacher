@@ -16283,12 +16283,13 @@ def uncrossed(answers, grid, enums=None, probs=None, rivals=None, seen=None):
     near = {k for k in out if any(i in {j for j, _, _ in lone[k]} for i, _ in trove_solution_ocr.one_change(answers[k].upper()))}
     # An answer no corpus word with two or more lone letters may be read as another word by them together (joint_rival).
     corpus = trove_solution_ocr.corpus_words()
-    near |= {k for k in out if len(lone[k]) >= 2 and re.sub(r"[^A-Z]", "", answers[k].upper()) not in corpus}
-    if not near:
+    # (Only the classifier can tell so: a grid it has no reading of leaves such an answer standing, only `near` is judged.)
+    joint = {k for k in out if len(lone[k]) >= 2 and re.sub(r"[^A-Z]", "", answers[k].upper()) not in corpus}
+    if not near | joint:
         return set()
     got = probs()
     if got:
-        named = {k: misread_rival(answers[k], lone[k], got) for k in near}
+        named = {k: misread_rival(answers[k], lone[k], got) for k in near | joint}
         out = {k for k, rival in named.items() if rival}
         if seen is not None:
             seen.update({k: rival for k, rival in named.items() if rival})
