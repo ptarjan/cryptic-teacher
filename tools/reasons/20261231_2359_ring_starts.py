@@ -10,7 +10,7 @@ Due: a clues-above row read before the cutoff, refused "no reading parses" with 
 from fix_reasons import Reason
 
 TEXT = "clues-above page whose ringed columns were not found (heading glued to the number, gutters hidden by merged lines, top under the heading), read since from the columns' left edges"
-REREAD = "2026-12-04T14:16:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T02:00:00+00:00"  # past the push, so the new code does the reading
 
 
 def due(row):
