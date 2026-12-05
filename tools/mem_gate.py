@@ -762,7 +762,10 @@ def ceiling_controller(metrics=None):
     if host.strip() in ("", "0"):
         return None
     return CeilingController(host.strip(), os.environ.get("CT_CEILING_METRICS") or metrics,
-                             os.environ.get("CT_GAME_DROP_CACHE", "").strip())
+                             # (the ceiling's own command frees only cache not used lately: the full drop, every
+                             # ~2 min, had every unit read its models and files off the disk again, 12-05)
+                             (os.environ.get("CT_CEILING_DROP_CACHE")
+                              or os.environ.get("CT_GAME_DROP_CACHE", "")).strip())
 
 
 def pressure():
