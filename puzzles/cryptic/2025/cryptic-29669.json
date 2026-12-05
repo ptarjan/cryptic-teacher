@@ -1416,44 +1416,55 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "some of",
+       "at": 5,
+       "note": "'some of' means only a part of what follows is used, so letters at the edges are dropped"
+      }
+     ],
      "parts": [
       {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "some of",
-         "note": "'some of' means only a part of what follows is used, so letters at the edges are dropped"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "words": "sun's heat",
-         "note": "taken as written, with the first letter then dropped"
+         "words": "sun's",
+         "at": 13,
+         "note": "taken as written"
         },
         {
-         "gives": "S"
+         "op": "repeat",
+         "indicators": [
+          {
+           "text": "twice",
+           "at": 24,
+           "note": "twice says the same thing happens two times over, so the letters are set down again"
+          }
+         ],
+         "parts": [
+          {
+           "words": "heat",
+           "at": 19,
+           "note": "taken as written"
+          }
+         ]
         }
        ]
       },
       {
-       "op": "deletion",
-       "parts": [
-        {
-         "words": "twice",
-         "gives": "HEAT",
-         "note": "the word heat written a second time, of which only its opening pair is kept"
-        },
-        {
-         "gives": "AT"
-        }
-       ]
+       "gives": "S",
+       "note": "before the stretch that is kept"
+      },
+      {
+       "gives": "AT",
+       "note": "after the stretch that is kept"
       }
      ]
     },
     "explanation": {
      "surface": "Sketch part of the sun's warmth, two times over.",
-     "walkthrough": "'Twice' means heat is written out two times; the answer is then a stretch from the middle of sun's heat heat.",
+     "walkthrough": "'Twice' belongs to 'heat' alone: write out SUNSHEATHEAT, and 'some of' it, one unbroken stretch in the middle, is the answer.",
      "definitionFit": "To draw a sword is to pull it from its scabbard, freeing it from its cover."
     },
     "features": {

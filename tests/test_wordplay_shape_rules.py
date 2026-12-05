@@ -263,6 +263,21 @@ check("the redo gate names the nested container", True, any(
     f.startswith("nestedContainer") for f in shape_queue.findings(
         {"clue": {"text": "x"}, "solution": "ABUSE"}, {"wordplay": abuse, "definitions": []})))
 
+# A linked answer (cryptic-30114 24d 25d FAIR PLAY): the wordplay builds both lights, so that is what the rules are told.
+fair = {"number": 24, "direction": "down", "solution": "FAIR", "group": ["24-down", "25-down"],
+        "clue": {"text": "Rather keeping quiet about a principle cheat violates", "enumeration": "4,4"}}
+play = {"number": 25, "direction": "down", "solution": "PLAY", "group": ["24-down", "25-down"]}
+fair["annotation"] = {"definitions": [], "wordplay": {"op": "container", "indicators": [{"text": "about"}], "parts": [
+    {"op": "container", "indicators": [{"text": "keeping"}], "parts": [
+        {"words": "Rather", "gives": "FAIRLY"}, {"words": "quiet", "gives": "P"}]}, {"words": "a"}]}}
+linked = {"entries": [fair, play]}
+check("a linked answer's two separate insertions settle its row", True, shape_queue.settled(fair, "model-fixable: x", linked))
+check("a linked answer is judged whole", "FAIRPLAY", shape_queue._whole_light(fair, linked)["solution"])
+check("near miss: an unlinked entry keeps its own answer", "FAIR",
+      shape_queue._whole_light({**fair, "group": []}, linked)["solution"])
+check("near miss: a tree that gives only the first light stays queued", False, shape_queue.settled(
+    {**fair, "annotation": {"definitions": [], "wordplay": {"words": "Rather", "gives": "FAIR"}}}, "model-fixable: x", linked))
+
 def del_over(ind, removed, *pieces):
     return {"op": "deletion", "indicators": [{"text": ind}], "parts": [
         {"op": "charade", "parts": [{"words": "w", "gives": g} for g in pieces]}, {"words": "x", "gives": removed}]}

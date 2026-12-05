@@ -480,8 +480,33 @@ def findings(entry, ann=None, pid=None):
     """The precise detectors' findings on `ann` (default: the entry's own
     annotation) as "detector: what" strings; [] when they pass it. Given the
     puzzle id `pid`, the findings of a shape rule its profile exempts (a few Azed/Genius ones) are dropped."""
-    got = _findings(entry, ann, _misplaced(entry, pid), _running_text(pid), _partner(entry, pid))
+    got = _findings(_whole_light(entry, _linked_puzzle(entry, pid)), ann, _misplaced(entry, pid), _running_text(pid),
+                    _partner(entry, pid))
     return [f for f in got if not exempt(pid, f.split(":")[0])] if pid else got
+
+
+def _linked_puzzle(entry, pid):
+    """The puzzle of a linked entry, read only for one (its other lights hold the rest of the answer); else None."""
+    if not pid or len(entry.get("group") or []) < 2:
+        return None
+    import json
+    import puzzle_paths
+    path = puzzle_paths.find_listed(pid)
+    return json.loads(open(path, encoding="utf-8").read()) if path else None
+
+
+def _whole_light(entry, puzzle):
+    """A linked answer's leader with the whole answer as its `solution`: the wordplay builds FAIRPLAY, not the
+    leader's own FAIR, and a rule told FAIR can never pass a right tree (cryptic-30114 24d, cryptic-22608 14a).
+    `entry` as it is when unlinked or the puzzle is not at hand."""
+    if not puzzle or len(entry.get("group") or []) < 2:
+        return entry
+    import annotation
+    import wordplay
+    try:
+        return {**entry, "solution": wordplay.letters(annotation.display_answer(entry, puzzle)) or entry.get("solution", "")}
+    except (KeyError, TypeError):
+        return entry       # a light of the group is missing from the file
 
 
 def _misplaced(entry, pid):
@@ -1105,13 +1130,14 @@ def settled(entry, reason, puzzle=None):
     if not names or any(n not in rules and n not in ss.PRECISION and n not in _ENTRY_RULES
                         for n in names):
         return False
-    if any(n in _ENTRY_RULES and _ENTRY_RULES[n](entry, ann) for n in names):
+    whole = _whole_light(entry, puzzle)      # findings() reads the whole answer itself
+    if any(n in _ENTRY_RULES and _ENTRY_RULES[n](whole, ann) for n in names):
         return False
     pid = (puzzle or {}).get("id")
     fired = {f.split(":")[0] for f in findings(entry, pid=pid)}
     clue = (entry.get("clue") or {}).get("text", "")
     import annotation
-    judged = [_judged(entry, r, _misplaced(entry, pid), _running_text(pid), _partner(entry, pid)) for r in annotation.routes(ann)]
+    judged = [_judged(whole, r, _misplaced(entry, pid), _running_text(pid), _partner(entry, pid)) for r in annotation.routes(ann)]
     for n in names:
         if n in fired:
             return False
