@@ -15,9 +15,33 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
+  "printed": {
+   "1-across": "SCRAPE",
+   "2-down": "CALVE",
+   "3-down": "ARTEMISIA",
+   "4-down": "EALING",
+   "6-down": "EARNINGS",
+   "7-down": "PIQUE",
+   "8-down": "ORIGINATE",
+   "9-across": "PLATELAYER",
+   "10-across": "QUIP",
+   "11-across": "GERMINAL",
+   "12-across": "IBERIA",
+   "13-across": "MONS",
+   "15-across": "LOGICIAN",
+   "16-down": "CARDBOARD",
+   "18-across": "DELAWARE",
+   "19-across": "REEF",
+   "21-across": "ZAGREB"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +55,29 @@
     "text": "Not much butter or jam",
     "enumeration": "6"
    },
-   "solution": "SCRAPE"
+   "solution": "SCRAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not much butter",
+      "at": 0,
+      "meaning": "a mean, thin layer spread on bread, as in an old British phrase for a meagre tea"
+     },
+     {
+      "text": "jam",
+      "at": 19,
+      "meaning": "a jam here is an awkward predicament, not the fruit spread"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A thinly spread layer on bread and an awkward predicament share this one word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "jam"
+    }
+   }
   },
   {
    "number": 2,
@@ -45,7 +91,35 @@
     "text": "What one must do to get a little lower",
     "enumeration": "5"
    },
-   "solution": "CALVE"
+   "solution": "CALVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one must do to get a little lower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What one must do to get a little lower",
+       "at": 0,
+       "note": "a lower is an animal that lows, or moos, so a little one is a newborn on the farm"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'lower' looks like the opposite of higher, but it rhymes with 'mower': cattle low when they moo. 'one' is the mother.",
+     "definitionFit": "A cow has to give birth to have a little animal that lows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lower"
+    }
+   }
   },
   {
    "number": 3,
@@ -59,7 +133,86 @@
     "text": "Plant I found more than once in a sort of stream",
     "enumeration": "9"
    },
-   "solution": "ARTEMISIA"
+   "solution": "ARTEMISIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found more than once",
+       "at": 8,
+       "note": "more than once means the same letter is put in a second time"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 29,
+         "note": "in says that one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 32,
+           "note": "taken as written"
+          },
+          {
+           "op": "anagram",
+           "indicators": [
+            {
+             "text": "sort of",
+             "at": 34,
+             "note": "sort of suggests a loose version of something, so the letters are arranged differently"
+            }
+           ],
+           "parts": [
+            {
+             "words": "stream",
+             "at": 42,
+             "note": "taken as written"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "words": "I",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 6,
+       "note": "taken as written, the second time it is used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A walker keeps coming across the same vegetation growing in a brook.",
+     "walkthrough": "'I found' looks like a person's discovery, but the letter I is what is found. 'sort of' makes RTEMSA from 'stream', and 'found more than once' with 'in' puts two I's inside.",
+     "definitionFit": "It is the botanical genus that includes wormwood and tarragon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 4,
@@ -73,7 +226,46 @@
     "text": "Sort of comedy that could be therapeutic for a Cockney",
     "enumeration": "6"
    },
-   "solution": "EALING"
+   "solution": "EALING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of comedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "for a Cockney",
+       "at": 41,
+       "note": "a Cockney, a working-class East Londoner, traditionally drops the h at the start of a word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "therapeutic",
+       "at": 29,
+       "gives": "HEALING",
+       "note": "therapeutic means healing, helping to cure"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain style of humour might make an East Londoner feel better.",
+     "walkthrough": "'for a Cockney' drops the H from HEALING. The comedies are British films such as The Ladykillers, named after the west London studios that made them.",
+     "definitionFit": "A London film studio of this name made famous British comedies in the 1940s and 1950s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cockney"
+    }
+   }
   },
   {
    "number": 5,
@@ -84,8 +276,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Military operation merely com confused recruit again",
+    "text": "Military operation merely confused recruit again",
     "enumeration": "8"
+   },
+   "solution": "REEMPLOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "recruit again",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 26,
+       "note": "confused means muddled, so the letters concerned lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Military operation",
+       "at": 0,
+       "gives": "OP",
+       "note": "op is the usual short form for a military operation"
+      },
+      {
+       "words": "merely",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army campaign does nothing except bewilder a new soldier once more.",
+     "walkthrough": "'recruit' looks like a noun, a new soldier, but it is a verb. 'confused' mixes the two letters of OP in with those of 'merely'.",
+     "definitionFit": "Both mean to take a former worker back on the payroll."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recruit"
+    }
    }
   },
   {
@@ -109,6 +343,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROYALALBERTHALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "building in London",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 18,
+       "note": "new suggests a fresh version, so the letters are put into a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Abhor",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "really",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "words": "tall",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to hate a modern skyscraper in the capital.",
+     "walkthrough": "'new' seems to describe the building, which is in fact Victorian. It rearranges the three words before it.",
+     "definitionFit": "It is the domed Victorian concert venue in Kensington where the Proms are held."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
    }
   },
   {
@@ -123,7 +403,54 @@
     "text": "Wishes not to have unknown starting pay",
     "enumeration": "8"
    },
-   "solution": "EARNINGS"
+   "solution": "EARNINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pay",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not to have",
+       "at": 7,
+       "note": "not to have something is to be without it, so a letter is left out"
+      },
+      {
+       "text": "starting",
+       "at": 27,
+       "note": "starting says that the letter left out is the one at the beginning"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wishes",
+       "at": 0,
+       "gives": "YEARNINGS",
+       "note": "yearnings are strong wishes"
+      },
+      {
+       "words": "unknown",
+       "at": 19,
+       "gives": "Y",
+       "note": "Y is one of the letters used for an unknown quantity in algebra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A job applicant wants to be told the initial salary.",
+     "walkthrough": "'Wishes' looks like a verb but is a plural noun. 'not to have' and 'starting' take the first Y off YEARNINGS.",
+     "definitionFit": "Both are the money a person receives for working."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wishes"
+    }
+   }
   },
   {
    "number": 7,
@@ -137,7 +464,44 @@
     "text": "Displease the crown in speech",
     "enumeration": "5"
    },
-   "solution": "PIQUE"
+   "solution": "PIQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Displease",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PIQUE",
+     "indicators": [
+      {
+       "text": "in speech",
+       "at": 20,
+       "note": "in speech means spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crown",
+       "at": 14,
+       "gives": "PEAK",
+       "note": "the crown of a hill is its peak"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody giving a talk offends the monarch.",
+     "walkthrough": "'the crown' suggests the monarchy, but it is the top of something. 'in speech' turns PEAK into a word that sounds the same.",
+     "definitionFit": "Both are verbs meaning to annoy someone, often by hurting their pride."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crown"
+    }
+   }
   },
   {
    "number": 8,
@@ -151,7 +515,60 @@
     "text": "Decorated one soldier invading in spring",
     "enumeration": "9"
    },
-   "solution": "ORIGINATE"
+   "solution": "ORIGINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spring",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "invading",
+       "at": 22,
+       "note": "invading means forcing a way in, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Decorated",
+       "at": 0,
+       "gives": "ORNATE",
+       "note": "something ornate is heavily decorated"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 10,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "soldier",
+         "at": 14,
+         "gives": "GI",
+         "note": "a GI is an American soldier"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who took part in an attack one April was given a medal.",
+     "walkthrough": "'spring' looks like the season, but it is a verb. 'invading' puts I and GI inside ORNATE.",
+     "definitionFit": "To spring from something is to arise or begin there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 9,
@@ -165,7 +582,35 @@
     "text": "Restaurant worker whose job is on the line?",
     "enumeration": "10"
    },
-   "solution": "PLATELAYER"
+   "solution": "PLATELAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restaurant worker whose job is on the line?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Restaurant worker whose job is on the line?",
+       "at": 0,
+       "note": "the line is a railway track; the restaurant is there because someone setting tables also puts crockery down"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A job 'on the line' sounds like one at risk of being lost. In Britain this is the name for someone who fits and maintains railway track.",
+     "definitionFit": "British railway track is fitted and repaired by this worker, whose name could also suit someone setting out dishes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 10,
@@ -179,7 +624,46 @@
     "text": "Dress originally cut for Sally",
     "enumeration": "4"
    },
-   "solution": "QUIP"
+   "solution": "QUIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sally",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "originally cut",
+       "at": 6,
+       "note": "originally points to the beginning and cut means removed, so the opening letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dress",
+       "at": 0,
+       "gives": "EQUIP",
+       "note": "to dress someone is to equip them, to fit them out"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frock was first tailored for a woman called Sally.",
+     "walkthrough": "'Sally' is no woman here; the capital disguises an ordinary noun. 'originally cut' removes the first E of EQUIP.",
+     "definitionFit": "A sally can be a witty remark, a clever retort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sally"
+    }
+   }
   },
   {
    "number": 11,
@@ -193,7 +677,29 @@
     "text": "Book of the month in France, once",
     "enumeration": "8"
    },
-   "solution": "GERMINAL"
+   "solution": "GERMINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0,
+      "meaning": "a novel by Émile Zola, published in 1885, about a miners' strike"
+     },
+     {
+      "text": "month in France, once",
+      "at": 12,
+      "meaning": "a spring month, from March to April, in the calendar used after the French Revolution"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Zola's novel about striking miners takes its title from a spring month of the French Revolutionary calendar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
+   }
   },
   {
    "number": 12,
@@ -207,7 +713,49 @@
     "text": "Where in Europe an African appears extremely deprived",
     "enumeration": "6"
    },
-   "solution": "IBERIA"
+   "solution": "IBERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where in Europe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "extremely deprived",
+       "at": 35,
+       "note": "extremely points to the extremes, and deprived means they are taken away, so both outside letters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an African",
+       "at": 16,
+       "gives": "LIBERIAN",
+       "note": "a Liberian is someone from Liberia, in West Africa"
+      },
+      {
+       "gives": "L"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody asks which part of Europe has a very poor African living in it.",
+     "walkthrough": "'extremely deprived' reads as very poor, but it removes the L and N from the ends of LIBERIAN.",
+     "definitionFit": "It is the peninsula of Spain and Portugal, so it names a place in Europe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extremely"
+    }
+   }
   },
   {
    "number": 13,
@@ -221,7 +769,42 @@
     "text": "Engagement as result of instant partnership",
     "enumeration": "4"
    },
-   "solution": "MONS"
+   "solution": "MONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Engagement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "instant",
+       "at": 24,
+       "gives": "MO",
+       "note": "a mo, short for moment, is an instant"
+      },
+      {
+       "words": "partnership",
+       "at": 32,
+       "gives": "NS",
+       "note": "N and S, North and South, are partners at the bridge table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people hit it off at once and are soon planning to marry.",
+     "walkthrough": "'Engagement' suggests a wedding to come, but it is a military one, fought in Belgium in August 1914.",
+     "definitionFit": "An engagement can be a battle, and this Belgian town saw one in 1914."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Engagement"
+    }
+   }
   },
   {
    "number": 14,
@@ -234,6 +817,29 @@
    "clue": {
     "text": "Standing, as a machinist might be",
     "enumeration": "9"
+   },
+   "solution": "OPERATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standing",
+      "at": 0,
+      "meaning": "in force, as a standing order or rule is"
+     },
+     {
+      "text": "as a machinist might be",
+      "at": 10,
+      "meaning": "a machinist is a worker with a practical skill, such as a factory hand"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A standing rule is in force, and a machinist is a skilled factory worker; one word covers both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Standing"
+    }
    }
   },
   {
@@ -248,7 +854,47 @@
     "text": "Ailing company reorganised in a rational way, one thinks",
     "enumeration": "8"
    },
-   "solution": "LOGICIAN"
+   "solution": "LOGICIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a rational way, one thinks",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reorganised",
+       "at": 15,
+       "note": "reorganised means put into a different arrangement, so the letters are placed in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ailing",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "company",
+       "at": 7,
+       "gives": "CO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody believes a struggling business has been sensibly restructured.",
+     "walkthrough": "'one thinks' looks like an aside, but 'one' is the person being defined. 'reorganised' covers 'Ailing' and CO together.",
+     "definitionFit": "The definition describes a person: someone who reasons by strict rules of argument."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 16,
@@ -262,7 +908,42 @@
     "text": "Eccentric examining group producing stiff paper",
     "enumeration": "9"
    },
-   "solution": "CARDBOARD"
+   "solution": "CARDBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stiff paper",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eccentric",
+       "at": 0,
+       "gives": "CARD",
+       "note": "a card is an old-fashioned word for an odd or amusing person"
+      },
+      {
+       "words": "examining group",
+       "at": 10,
+       "gives": "BOARD",
+       "note": "a board is a group of people who set or judge exams"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd set of examiners has written a very difficult test.",
+     "walkthrough": "'stiff paper' sounds like a hard exam, but it is something you could fold into a box. 'Eccentric' is a noun, not a description of the group.",
+     "definitionFit": "It is the thick, rigid material that boxes are made of."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "paper"
+    }
+   }
   },
   {
    "number": 17,
@@ -275,6 +956,54 @@
    "clue": {
     "text": "A lot of troops assembled to penetrate East after trouble",
     "enumeration": "8"
+   },
+   "solution": "JAMBOREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lot of troops assembled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 44,
+       "note": "after says that the other pieces follow this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trouble",
+       "at": 50,
+       "gives": "JAM",
+       "note": "to be in a jam is to be in trouble"
+      },
+      {
+       "words": "to penetrate",
+       "at": 26,
+       "gives": "BORE",
+       "note": "to bore is to penetrate, as a drill does"
+      },
+      {
+       "words": "East",
+       "at": 39,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army gathers to push into eastern territory following unrest.",
+     "walkthrough": "'troops' suggests soldiers, but these are Scouts, who are also organised in troops. 'after' puts BORE and E behind JAM.",
+     "definitionFit": "It is a large rally of Scouts, whose local groups are called troops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "troops"
+    }
    }
   },
   {
@@ -289,7 +1018,59 @@
     "text": "State of the French before (and English after) fighting",
     "enumeration": "8"
    },
-   "solution": "DELAWARE"
+   "solution": "DELAWARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 20,
+       "note": "before says that one piece stands in front of the next"
+      },
+      {
+       "text": "after",
+       "at": 40,
+       "note": "after says that a piece comes later, behind the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of the French",
+       "at": 6,
+       "gives": "DELA",
+       "note": "'de la' is French for 'of the'"
+      },
+      {
+       "words": "fighting",
+       "at": 47,
+       "gives": "WAR",
+       "note": "war is fighting between countries"
+      },
+      {
+       "words": "English",
+       "at": 32,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The condition of two old enemies is compared, one before a battle and the other following it.",
+     "walkthrough": "'State' reads as condition, but it is one of the United States. 'before' and 'after' place DE LA and E on either side of WAR.",
+     "definitionFit": "It is one of the fifty that make up the USA, the first to ratify the Constitution."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 19,
@@ -303,7 +1084,49 @@
     "text": "Key point accepted by judge",
     "enumeration": "4"
    },
-   "solution": "REEF"
+   "solution": "REEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Key",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepted by",
+       "at": 10,
+       "note": "something accepted is taken in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "judge",
+       "at": 22,
+       "gives": "REF",
+       "note": "a ref, or referee, judges what happens in a match"
+      },
+      {
+       "words": "point",
+       "at": 4,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge in court agrees with a crucial argument.",
+     "walkthrough": "'Key' looks like an adjective meaning crucial, but it is a noun, as in Florida's Key West. 'accepted by' puts E inside REF.",
+     "definitionFit": "A key is a low bank of coral or sand in the sea, as off Florida."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Key"
+    }
+   }
   },
   {
    "number": 20,
@@ -316,6 +1139,70 @@
    "clue": {
     "text": "Partner once given roasting about initially rash bid",
     "enumeration": "6"
+   },
+   "solution": "EXHORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bid",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Partner once",
+       "at": 0,
+       "gives": "EX",
+       "note": "an ex is someone who used to be your partner"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 28,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "roasting",
+         "at": 19,
+         "gives": "HOT",
+         "note": "roasting weather is very hot"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 34,
+           "note": "initially means at the beginning, so only the opening letter is used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rash",
+           "at": 44
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridge player's former partner was told off for a reckless opening call.",
+     "walkthrough": "'bid' looks like a noun from the card table, but it is a verb. 'initially' takes the R of 'rash', and 'about' wraps HOT around it.",
+     "definitionFit": "To bid someone do something is to urge or command them to do it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bid"
+    }
    }
   },
   {
@@ -330,7 +1217,69 @@
     "text": "City, capital of Zaire, with a mountain seen from the east",
     "enumeration": "6"
    },
-   "solution": "ZAGREB"
+   "solution": "ZAGREB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital of",
+         "at": 6,
+         "note": "a capital is the large letter that begins a name, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Zaire",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 29,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "seen from the east",
+         "at": 40,
+         "note": "from the east means starting at the right-hand side, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mountain",
+         "at": 31,
+         "gives": "BERG",
+         "note": "berg is a word for a mountain, used in South Africa"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kinshasa, an African city, has a peak visible on one side.",
+     "walkthrough": "The capital of Zaire was Kinshasa, but 'capital of' takes just the Z. 'seen from the east' turns BERG into GREB.",
+     "definitionFit": "It is the largest urban centre in Croatia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 22,
@@ -343,6 +1292,40 @@
    "clue": {
     "text": "Puzzling representation from leisure business",
     "enumeration": "5"
+   },
+   "solution": "REBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puzzling representation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 24,
+       "note": "from says that a run of letters is to be taken out of a longer stretch of text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leisure business",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company in the holiday trade has sent a baffling picture of itself.",
+     "definitionFit": "It is a puzzle that stands for words by using pictures and letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "representation"
+    }
    }
   },
   {
@@ -356,6 +1339,29 @@
    "clue": {
     "text": "Exemplary work seen in school",
     "enumeration": "8"
+   },
+   "solution": "TEXTBOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exemplary",
+      "at": 0,
+      "meaning": "so well done that it could serve as a model, as in a perfect landing"
+     },
+     {
+      "text": "work seen in school",
+      "at": 10,
+      "meaning": "a work here is a published volume, the sort pupils study from"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A model example and a volume that pupils study from in class share this one word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -369,6 +1375,35 @@
    "clue": {
     "text": "Early hooter",
     "enumeration": "5"
+   },
+   "solution": "OWLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early hooter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Early hooter",
+       "at": 0,
+       "note": "the hooter is a bird that hoots, and early means at an early stage of its life"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A hooter in Britain is a car horn or a factory siren, so this sounds like a noise that wakes people at dawn. 'Early' is about age, not the time of day.",
+     "definitionFit": "It is a young bird of a kind known for hooting at night."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hooter"
+    }
    }
   },
   {
@@ -382,6 +1417,49 @@
    "clue": {
     "text": "Nothing's nicked from prison wing, possibly",
     "enumeration": "4"
+   },
+   "solution": "LIMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wing, possibly",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "nicked from",
+       "at": 10,
+       "note": "nicked is British slang for stolen, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prison",
+       "at": 22,
+       "gives": "LIMBO",
+       "note": "limbo is an old word for prison or confinement"
+      },
+      {
+       "words": "Nothing's",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like a zero, which is nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There may have been no thefts from one section of a jail.",
+     "walkthrough": "'prison wing' wants to be one phrase, but the two words belong to different halves of the clue. 'nicked from' takes the O off LIMBO.",
+     "definitionFit": "A wing is one example, being a bird's equivalent of an arm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wing"
+    }
    }
   },
   {
@@ -395,6 +1473,42 @@
    "clue": {
     "text": "Aim to get fit — that's wise",
     "enumeration": "10"
+   },
+   "solution": "REASONABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wise",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Aim",
+       "at": 0,
+       "gives": "REASON",
+       "note": "an aim is a reason for doing something"
+      },
+      {
+       "words": "fit",
+       "at": 11,
+       "gives": "ABLE",
+       "note": "fit can mean able, capable of doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone approves of a plan to get into good physical shape.",
+     "walkthrough": "'fit' suggests exercise, but it means capable.",
+     "definitionFit": "Both describe a decision that shows sound judgement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
    }
   },
   {
@@ -408,6 +1522,47 @@
    "clue": {
     "text": "Lens we're developing for the latest in pictures",
     "enumeration": "8"
+   },
+   "solution": "NEWSREEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the latest in pictures",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "developing",
+       "at": 11,
+       "note": "developing means changing into something new, so the letters take on a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lens",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "we're",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Camera makers are working on new equipment for up-to-date photography.",
+     "walkthrough": "'the latest' means recent events and 'pictures' are the cinema, where such short films were shown before television. 'developing' rearranges 'Lens we're'.",
+     "definitionFit": "It was a short film of current events shown in cinemas, so it gave the latest in moving images."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "latest"
+    }
    }
   },
   {
@@ -427,6 +1582,57 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TODATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As yet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "inconclusive",
+         "at": 7,
+         "note": "inconclusive means lacking a conclusion, so the final letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "summit",
+         "at": 20,
+         "gives": "TOP",
+         "note": "the summit of a mountain is its top"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      },
+      {
+       "words": "meeting",
+       "at": 27,
+       "gives": "DATE",
+       "note": "a date is an arranged meeting, often a romantic one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Talks between world leaders have still not reached any agreement.",
+     "walkthrough": "'summit meeting' reads as one phrase but gives two pieces. 'inconclusive' takes the P off TOP.",
+     "definitionFit": "Both mean up until now."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "summit"
+    }
    }
   }
  ]
