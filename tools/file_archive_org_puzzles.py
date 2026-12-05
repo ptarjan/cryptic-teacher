@@ -179,6 +179,7 @@ import byline as byline_mod
 import clue_text, gale_citation
 import quotes
 import crop_window
+import grid_grow
 from clue_text import (CAPS_HEADING, COUNT_END, HEADING_ALONE, NUMBERED_HEADING, OPENING_NUMBER, OPENING_SPECK,
                        count_left, counts_mended, direction, heading_of, number_digits, numbered_heading,
                        uncounted_dropped)
@@ -22333,6 +22334,14 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # Cut afresh on every read, so the crop is always of this grid box.
     img.crop((gbox[0] - 6, gbox[1] - 6, gbox[2] + 6, gbox[3] + 6)).save(gpath)
     image, why = scaled_grid(gpath)
+    if not image and grid_grow.boxes(gbox, why, trove_grid.SIZES):
+        # GRID_GROW: a lattice a row or column short of a size is a crop cut short of its frame: the one wider cut that reads stands.
+        grown = grid_grow.grow(img, gbox, why, lambda f: trove_grid.read_grid(f), trove_grid.SIZES)
+        if grown is not None:
+            gpath.write_bytes(grown[2])
+            image, why = scaled_grid(gpath)
+            if image:
+                verdict["gridGrown"] = list(grown[0])
     if not image and kind == "iosframe":
         # IOS_FRAME: the crop is the grid's own frame: its 12 x 12 cells read evenly over it, the bars the second reader.
         import ios_barred
