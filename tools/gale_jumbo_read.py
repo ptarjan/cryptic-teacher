@@ -175,6 +175,8 @@ def read_done(row):
     if row and row.get("vlmColumns") and not row.get("whole") and row.get("printedFix") != PRINTED_FIX \
             and not row.get("refused"):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX)
+    if row and row.get("hangFix", 0) < HANG_FIX and not row.get("refused") and row.get("file") in hang_fix_names():
+        return False  # read before a DOWN list's hanging second lines were kept with it (HANG_FIX)
     if lost_short_due(row):
         return False  # read before a count-short light's clue was read again with its count's wrapped tail (LOST_SHORT)
     if dispute_due(row):
@@ -554,6 +556,27 @@ def opens_fix_names():
 VLM_ALL_FIX = 1
 VLM_ALL_FILE = ROOT / "tools" / "data" / "jumbo_vlm_all.json"
 _VLM_ALL_NAMES = None
+#: Bumped when a DOWN list whose lines hang left of its clue numbers (a Jumbo's second lines start at the column's edge)
+#: is cut at that edge, not at the numbers (gale_listener.down_left / hanging_left): the cut at the numbers dropped
+#: every second line crossing it as a title over both columns and gave the column's other second lines to the lines
+#: beside them (675's 1 across took 1 down's "upsetting auntie"). Only the pages in tools/data/jumbo_hang_fix.json (a
+#: committed list nothing writes: the pages whose cached readings' clue text the new cut changes) are read again.
+HANG_FIX = 1
+HANG_FIX_FILE = ROOT / "tools" / "data" / "jumbo_hang_fix.json"
+_HANG_FIX_NAMES = None
+
+
+def hang_fix_names():
+    """The bare GALE_*.pdf names HANG_FIX is due on (HANG_FIX_FILE; none when it is missing)."""
+    global _HANG_FIX_NAMES
+    if _HANG_FIX_NAMES is None:
+        try:
+            _HANG_FIX_NAMES = frozenset(json.loads(HANG_FIX_FILE.read_text()))
+        except (OSError, ValueError):
+            _HANG_FIX_NAMES = frozenset()
+    return _HANG_FIX_NAMES
+
+
 #: The share of a page's lights the OCR laid a clue on at which its lists count as found.
 LISTS_FOUND = 0.5
 
@@ -2008,6 +2031,7 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
         return verdict, None
     verdict["maskFix"] = MASK_FIX
     verdict["listFix"] = LIST_FIX
+    verdict["hangFix"] = HANG_FIX
     if masked:
         masks = concise_masks(words, box, gl, img.height)
         if masks:
@@ -2209,6 +2233,7 @@ def held_mended(old, puzzle, cut=None):
     if not shape(old) or shape(old) != shape(puzzle):
         return {}
     now = {(e.get("number"), e.get("direction")): e.get("clue") or {} for e in puzzle["entries"]}
+    moved = spliced_lights(old, now)
     out = {}
     for e in old["entries"]:
         key = (e.get("number"), e.get("direction"))
@@ -2218,6 +2243,10 @@ def held_mended(old, puzzle, cut=None):
         b = new.split()
         bare = re.sub(r"\s*\(\s*\)", "", was).split()
         empty = "()" in was and bare == b
+        if key in moved:
+            # SPLICED: the held clue holds words the reread gives another clue, or lacks words the reread has and another
+            # held clue holds; the reread's own text for it stands (still tested below for a fault of its own)
+            empty = True
         dashed = bool(re.search(r"[\u2014\u2013]", new)) and not re.search(r"[\u2014\u2013]", was) \
             and re.sub(r"\s*[\u2014\u2013]\s*", " ", new).split() == was.split()
         longer = len(bare) > len(b) and bare[:len(b)] == b
@@ -2228,7 +2257,7 @@ def held_mended(old, puzzle, cut=None):
                 new, clue.get("enumeration"), e.get("length"), clue.get("asPrinted") or ()):
             continue
         e["clue"] = {**e["clue"], "text": new}
-        if not empty and not dashed:
+        if (not empty and not dashed) or key in moved:
             e.pop("annotation", None)
         out[f"{key[0]}-{key[1]}"] = new
     return out
@@ -2245,6 +2274,32 @@ def other_clue(was, new, clue, length):
         return False
     return not (fa.ocr_clues.suspect(new, printed=clue.get("asPrinted") or ())
                 or fa.ocr_clues.fault(new, clue.get("enumeration"), length, clue.get("asPrinted") or ()))
+
+
+def spliced_lights(old, now):
+    """{(number, direction)} of the held puzzle `old`'s lights whose clue words moved between clues: a held clue and the
+    reread's (`now`, {light: clue}) differ by words, and the words one has over the other are words another light's pair
+    has the other way round (the held 1 across's "upsetting auntie" is the reread's 1 down's, which the held 1 down
+    lacks), or the held clue is the reread's cut short (its words only the reread's first ones) in a puzzle where such a
+    move was found: its column's second line went with the others. Words are compared lower-cased as tokens."""
+    held, extra, missing = {}, {}, {}
+    for e in old.get("entries") or ():
+        key = (e.get("number"), e.get("direction"))
+        was = ((e.get("clue") or {}).get("text") or "").lower().split()
+        new = (((now.get(key) or {}).get("text")) or "").lower().split()
+        if not was or not new or was == new:
+            continue
+        held[key] = (was, new)
+        extra[key] = [w for w in was if w not in new]
+        missing[key] = [w for w in new if w not in was]
+    linked = set()
+    for j in held:
+        for k in held:
+            if j != k and extra[j] and missing[k] and (set(missing[k]) <= set(extra[j]) or set(extra[j]) <= set(missing[k])):
+                linked |= {j, k}
+    if not linked:
+        return set()
+    return linked | {k for k, (was, new) in held.items() if len(was) < len(new) and new[:len(was)] == was}
 
 
 def held_replaced(old, puzzle):
