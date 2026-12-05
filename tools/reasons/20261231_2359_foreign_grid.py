@@ -10,7 +10,7 @@ import edition_commit  # noqa: F401  (full_row: the last full read behind an ans
 from fix_reasons import Reason
 
 TEXT = "answers read off another puzzle's solution grid (a misread heading), cleared, read again off the grid that fits"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T17:10:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 IDS = frozenset("""ftcryptic-12450 ftcryptic-13067 ftcryptic-13363 ftcryptic-3203 ftcryptic-3335 ftcryptic-4471
 ftcryptic-4486 ftcryptic-5085 ftcryptic-5447 ftcryptic-5537 ftcryptic-5991 ftcryptic-6753 ftcryptic-6968 ftcryptic-7277
 ftcryptic-8357 ftcryptic-8494 independent-3876 independent-4401 sundaytel-113 sundaytel-1178 sundaytel-142 sundaytel-732

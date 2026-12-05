@@ -18,7 +18,7 @@ import json
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page whose recogniser boxes run two clue columns together, cut at the gutter where the word-level reading shows white since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-05T17:10:00+00:00"  # placeholder land_batch.sh stamps with the push time
 
 
 def due(row):
