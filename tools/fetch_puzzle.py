@@ -1184,6 +1184,8 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     # copy filed by the same run is refused too.
     # An unsolved, unannotated book file of its clues gives way (unsolved_book_yields): retired once this is written.
     yielded = check_not_copy(puzzle, record=not dry_run) if corpus and held is None else []
+    if corpus and old is not None:
+        check_not_become_copy(old, puzzle)
     dest = puzzle_paths.file_for(puzzle) if corpus else path
     if dry_run:
         return dest
@@ -4491,6 +4493,20 @@ def check_not_copy(puzzle, record=True):
             f"{other} ({shared} of {m} clues are the same) — refusing to file a copy",
             [("NEARDUP", puzzle["id"], why)])
     return yields
+
+
+def check_not_become_copy(old, puzzle):
+    """Refuse the rewrite of held `old` as `puzzle` when it makes the file a
+    copy of another held puzzle: its clues cross clue_index's threshold (the
+    NEARDUP test) that the held file's did not. A solve or an annotation
+    corrects the OCR's clue text, so a book file at 23 of 30 clues, which
+    check_not_copy let in on its first write, reached 24 of 30 as the burn
+    solved it (book-23005 = telegraph-19859, five more pairs). A file that
+    already matched is left to be repaired by whatever rewrites it."""
+    idx = clue_index()
+    if idx.matches(puzzle["id"], clue_keys(old)):
+        return
+    check_not_copy(puzzle, record=False)
 
 
 def fetch_number(num, series="cryptic", reindexed=True):

@@ -110,5 +110,20 @@ check("a puzzle sharing half its clues is filed",
 check("a genuine new puzzle is filed", raises(fp.check_not_copy, served(2546, clues("delta"))) is None)
 check("a puzzle is not a copy of itself on refresh",
       raises(fp.check_not_copy, served(25545, clues("beta"))) is None)
+# A held file below the threshold that a solve's corrected clue text lifts over it
+# (book-23005 at 23 of 30 became 24 of 30 of telegraph-19859) is refused as a copy.
+below = clues("beta")[:7] + clues("eps")[7:]
+rewritten = clues("beta")[:9] + clues("eps")[9:]
+held_puzzle("book-23999", "2011-03-16", below)
+fp._CLUE_INDEX = None
+old = {"id": "book-23999", "entries": below}
+msg = raises(fp.check_not_become_copy, old, {"id": "book-23999", "entries": rewritten})
+check("a rewrite that lifts a held file over the threshold is refused, naming the other",
+      msg is not None and "cryptic-25545" in msg and "9 of 10" in msg)
+check("a rewrite that stays under the threshold is allowed",
+      raises(fp.check_not_become_copy, old, {"id": "book-23999", "entries": below}) is None)
+check("a file already over the threshold is not refused again on rewrite",
+      raises(fp.check_not_become_copy, {"id": "book-23998", "entries": clues("beta")},
+             {"id": "book-23998", "entries": clues("beta")}) is None)
 print("FAILED: %d" % fails if fails else "all ok")
 sys.exit(1 if fails else 0)
