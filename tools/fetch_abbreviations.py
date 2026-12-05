@@ -40,6 +40,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import lean_tables
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "tools" / "data" / "lexicons" / "abbreviations.json"
 BASE = "https://kaikki.org/dictionary/"
@@ -163,8 +165,9 @@ def list_senses(wikitext, words=frozenset()):
 
 
 def lexicon_words():
-    return frozenset(line.split("\t", 1)[0] for line in LEXICON.read_text(encoding="utf-8")
-                     .splitlines() if line and not line.startswith("#"))
+    # Asked `in` only: text per first letters (tools/lean_tables.py), not a ~20 MB set.
+    return lean_tables.WordBuckets(line.split("\t", 1)[0] for line in LEXICON.read_text(encoding="utf-8")
+                                   .splitlines() if line and not line.startswith("#"))
 
 
 def get_json(url):

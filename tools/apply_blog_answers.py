@@ -40,6 +40,7 @@ from pathlib import Path
 import apply_solution
 import bigdave_layout
 import blog_comment_rows
+import lean_tables
 import parse_timesforthetimes as ptt
 import provenance
 from fetch_puzzle import read_puzzle_file, reindex, write_puzzle_file
@@ -531,8 +532,12 @@ def lexicon():
     misprint's repair from a string of letters that is no word."""
     if not _LEXICON:
         path = Path(__file__).resolve().parent / "data" / "lexicon.tsv"
-        _LEXICON.append({re.sub(r"[^A-Z]", "", line.split("\t", 1)[0].upper())
-                         for line in path.open(encoding="utf-8") if not line.startswith("#")})
+        def build():
+            with path.open(encoding="utf-8") as f:
+                return lean_tables.WordBuckets(re.sub(r"[^A-Z]", "", line.split("\t", 1)[0].upper())
+                                               for line in f if not line.startswith("#"))
+        # Asked `in` only: text per first letters, built once and kept (tools/lean_tables.py), not a ~20 MB set.
+        _LEXICON.append(lean_tables.cached("lexicon_upper_letters", [path, Path(__file__)], build))
     return _LEXICON[0]
 
 

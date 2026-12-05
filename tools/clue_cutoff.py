@@ -44,6 +44,8 @@ import re
 import sys
 from pathlib import Path
 
+import lean_tables
+
 HERE = Path(__file__).resolve().parent
 
 #: Words a clue cannot stop on: it was cut before their object.
@@ -56,12 +58,13 @@ SHORT_OK = frozenset(["a", "i", "o", "am", "an", "as", "at", "be", "by", "do", "
 
 @functools.lru_cache(maxsize=1)
 def lexicon():
-    words = set()
-    with open(HERE / "data" / "lexicon.tsv", encoding="utf-8", errors="replace") as f:
-        for line in f:
-            if not line.startswith("#"):
-                words.add(line.split("\t", 1)[0].lower())
-    return words
+    path = HERE / "data" / "lexicon.tsv"
+
+    def build():
+        with open(path, encoding="utf-8", errors="replace") as f:
+            return lean_tables.WordBuckets(line.split("\t", 1)[0].lower() for line in f if not line.startswith("#"))
+    # Asked `in` only: the words as text per first letters, built once and kept (tools/lean_tables.py), not a ~20 MB set.
+    return lean_tables.cached("lexicon_lower", [path, Path(__file__)], build)
 
 
 @functools.lru_cache(maxsize=1)
