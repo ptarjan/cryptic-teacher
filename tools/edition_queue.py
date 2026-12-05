@@ -1139,8 +1139,8 @@ def shed_sources():
 def shed_words():
     """In a plan fork's child, after each paper's plan: drop trove_solution_ocr's word caches (WordNet lemmas
     and inflections _WORDS, the synsets, the one-fit and printed-fit memos: ~300 MB resident after gale on
-    12-02). A later paper loads them again (WordNet in ~1 s). fa's _WHOLE and _HELD are kept: the next paper
-    reads them. CT_PLAN_SHED=0 keeps all."""
+    12-02) and fa's per-paper plan memos (_PAPER_PLANS, _PLANNED). A later paper loads them again (WordNet in
+    ~1 s). fa's _WHOLE and _HELD are kept: the next paper reads them. CT_PLAN_SHED=0 keeps all."""
     if not _PLAN_CHILD[0] or os.environ.get("CT_PLAN_SHED", "1") in ("", "0"):
         return
     import trove_solution_ocr as tso
@@ -1149,6 +1149,12 @@ def shed_words():
     tso._SYNSETS.clear()
     tso._WORDS = None
     tso._JOINS = None
+    # This child plans each paper once and exits, and the next plan is another process: fa's per-paper memos
+    # (PaperPlan: each edition's reason, likely and text-link tuples, kept for a long-lived process's next plan)
+    # and the unfiltered unit lists _PLANNED keeps for the stamp's reuse stand for nothing after the paper's
+    # units are in `scans` and `reads` (and its raw plan saved by plan_saved). Not the units lists themselves.
+    fa._PAPER_PLANS.clear()
+    fa._PLANNED.clear()
     try:
         ctypes.CDLL("libc.so.6").malloc_trim(0)
     except (OSError, AttributeError):

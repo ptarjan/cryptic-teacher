@@ -26442,7 +26442,7 @@ def _planned_known(ledger):
     whose dict is this thread's own: the planner thread and the queue's main
     thread, via sister_solutions, both read it)."""
     keep = _fold_keep()
-    return dir_cache.appended(ledger, dict, _fold_known, keep=keep, shared=True)
+    return dir_cache.appended(ledger, dict, _fold_known, keep=keep, shared=True, compact_rows=True)
 
 
 #: Where plan()'s fold of a sister ledger is kept between processes (a unit's sister_solutions would else
@@ -26479,7 +26479,7 @@ def _standing(ledger):
     # scan_stands and reads its ledger) held every row twice: +362 MB resident for filed.jsonl and
     # filed-gale.jsonl on 12-03. Both are shared accs whose readers change none. CT_ONE_FOLD=0: one each.
     fold = _fold_known if os.environ.get("CT_ONE_FOLD", "1") not in ("", "0") else _fold_standing
-    return dir_cache.appended(ledger, dict, fold, keep=_fold_keep(), shared=True)
+    return dir_cache.appended(ledger, dict, fold, keep=_fold_keep(), shared=True, compact_rows=True)
 
 
 def scan_stands(paper, rel, cache=CACHE, rows=None, keys=None, host=False):

@@ -143,7 +143,54 @@ def shared_on():
     return os.environ.get("CT_SHARED_FOLDS", "1") not in ("", "0")
 
 
-def appended(ledger, start, fold, keep=None, shared=False):
+def compact(obj, memo):
+    """`obj` (a ledger row: dicts, lists, strs and ints as json.loads makes them) rebuilt so that equal strings,
+    dict keys and ints above 256 are one object, through `memo` ({value: its one object}). Each parsed line makes
+    its own copy of every key and value, ~1.55M of the 1.8M str objects in the filed.jsonl fold were another's
+    equal: a fold of 43k rows held 223 MB resident, 137 MB once its equal strings are shared (filed-gale 154 ->
+    92 MB), and a pickle of shared strings is smaller (33 -> 19 MB) and loads shared. Equal in value, so nothing
+    that reads the row can tell; the containers are new, the atoms shared."""
+    t = type(obj)
+    if t is str:
+        return memo.setdefault(obj, obj)
+    if t is dict:
+        return {memo.setdefault(k, k) if type(k) is str else k: compact(v, memo) for k, v in obj.items()}
+    if t is list:
+        return [compact(v, memo) for v in obj]
+    if t is int and obj > 256:
+        return memo.setdefault(obj, obj)
+    return obj
+
+
+def compacted(acc, sample=12):
+    """Whether the rows of the folded `acc` (a dict of dicts) already share their key strings: a few rows'
+    equal keys being one object each says so (a fold kept before compact() was added holds a copy per row).
+    An acc that is no dict of dicts, or is empty, has nothing to share."""
+    if not isinstance(acc, dict):
+        return True
+    seen, n = {}, 0
+    for row in acc.values():
+        if not isinstance(row, dict):
+            return True
+        for key in row:
+            if seen.setdefault(key, key) is not key:
+                return False
+        n += 1
+        if n >= sample:
+            break
+    return True
+
+
+def compact_changed(acc, base):
+    """In dict `acc`, compact() each value that is not the object `base` holds under its key (a row a fold
+    just replaced or added); the rest were compacted when they came."""
+    memo = {}
+    for k, v in list(acc.items()):
+        if base.get(k) is not v and type(v) in (dict, list):
+            acc[k] = compact(v, memo)
+
+
+def appended(ledger, start, fold, keep=None, shared=False, compact_rows=False):
     """fold(acc, line) over each whole line of `ledger` (bytes, no newline)
     into acc = start(), carried from the last call with this `fold` so only
     the lines appended since are folded. A missing ledger is start().
@@ -155,14 +202,17 @@ def appended(ledger, start, fold, keep=None, shared=False):
     acc it was given sees no change (CT_SHARED_FOLDS=0: per thread). `keep`: a dir where
     the folded acc is also kept between processes (a fresh process starts
     from it and folds only what was appended since; written again once it
-    trails the ledger by KEEP_EVERY bytes): the acc must pickle."""
+    trails the ledger by KEEP_EVERY bytes): the acc must pickle. `compact_rows` (a shared fold that is a dict
+    of json rows): the rows a call folds in, and a kept fold's every row once, are compact()ed, and a kept fold
+    found uncompacted is written again compacted (CT_COMPACT_ROWS=0: not)."""
     if shared and shared_on():
         with _SHARED_LOCK:
-            return _appended(ledger, start, fold, keep, (os.fspath(ledger), fold, None), True)
+            return _appended(ledger, start, fold, keep, (os.fspath(ledger), fold, None), True,
+                             compact_rows and os.environ.get("CT_COMPACT_ROWS", "1") not in ("", "0"))
     return _appended(ledger, start, fold, keep, (os.fspath(ledger), fold, _thread_key()), False)
 
 
-def _appended(ledger, start, fold, keep, k, copy):
+def _appended(ledger, start, fold, keep, k, copy, squeeze=False):
     try:
         sst = os.stat(ledger)
     except FileNotFoundError:
@@ -179,6 +229,9 @@ def _appended(ledger, start, fold, keep, k, copy):
     with fh:
         st = os.fstat(fh.fileno())
         ino, done, tail, acc = (_READ.get(k) or (None, 0, b"", None))[:4]
+        # What the rows of `acc` are compared with to find those this call folds in; {} when a kept fold's
+        # rows each hold their own copy of every string, so all of them are compacted (and the fold written again).
+        base, rewrite = acc, False
         if (acc is None or ino != st.st_ino or st.st_size < done
                 or os.pread(fh.fileno(), len(tail), done - len(tail)) != tail):
             done, tail, acc = 0, b"", start()
@@ -186,19 +239,32 @@ def _appended(ledger, start, fold, keep, k, copy):
             if kept:
                 ino, done, tail, acc = kept
             _KEPT[k] = done
+            base = acc
+            if squeeze and kept and not compacted(acc):  # only a kept fold is looked at: rows folded since share per call
+                base, rewrite = {}, True
         fh.seek(done)
         data = fh.read()
         if copy and acc is not None and data:
             acc = dict(acc)  # readers of the acc given before keep theirs, unchanged
     end = data.rfind(b"\n") + 1
-    for line in data[:end].split(b"\n"):
+    # Line by line off `data`, not data[:end].split(): that was a copy of the appended bytes and a list of every
+    # line of them, ~3x a whole ledger at a cold start (the filed.jsonl fold's ~125 MB of lines).
+    pos = 0
+    while pos < end:
+        nl = data.find(b"\n", pos, end)
+        line = data[pos:nl]
+        pos = nl + 1
         if line.strip():
             fold(acc, line)
+    if squeeze and copy and acc is not None:
+        compact_changed(acc, base)
     done += end
-    if keep and done - _KEPT.get(k, 0) >= KEEP_EVERY:
-        _keep_save(_keep_path(keep, ledger), (st.st_ino, done, (tail + data[:end])[-64:], acc))
+    # The last 64 bytes of the bytes consumed so far, without joining them to all that was appended.
+    last = data[end - 64:end] if end >= 64 else (tail + data[:end])[-64:]
+    if keep and (rewrite or done - _KEPT.get(k, 0) >= KEEP_EVERY):
+        _keep_save(_keep_path(keep, ledger), (st.st_ino, done, last, acc))
         _KEPT[k] = done
-    _READ[k] = (st.st_ino, done, (tail + data[:end])[-64:], acc,
+    _READ[k] = (st.st_ino, done, last, acc,
                 (st.st_ino, st.st_size, st.st_mtime_ns) if done == st.st_size else None)
     return acc
 
