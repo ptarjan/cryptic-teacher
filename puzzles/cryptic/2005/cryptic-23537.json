@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
  ],
  "entries": [
   {
@@ -411,13 +412,8 @@
      }
     ],
     "wordplay": {
-     "op": "composite",
+     "op": "anagram",
      "indicators": [
-      {
-       "text": "lacking",
-       "at": 8,
-       "note": "lacking says the drug letter is missing from the letter pool"
-      },
       {
        "text": "that spreads",
        "at": 31,
@@ -426,21 +422,30 @@
      ],
      "parts": [
       {
-       "words": "the mission",
-       "at": 19,
-       "note": "taken as written for the letter pool"
-      },
-      {
-       "words": "Ecstacy",
-       "at": 0,
-       "gives": "E",
-       "note": "E is the slang abbreviation for the drug ecstasy"
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Ecstacy lacking in",
+         "at": 0,
+         "note": "lacking in marks something as missing from what follows, so the drug's letter is taken out of the next words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the mission",
+         "at": 19,
+         "note": "taken as written for the letter pool"
+        },
+        {
+         "gives": "E"
+        }
+       ]
       }
      ]
     },
     "explanation": {
      "surface": "A mission without drugs spreads its faith.",
-     "walkthrough": "Remove E from THE MISSION and rearrange THMISSION.",
+     "walkthrough": "Remove E (the drug, from 'Ecstacy lacking in') from THE MISSION and rearrange what is left, THMISSION.",
      "definitionFit": "Shinto is the native religion of Japan, and this is its name as an -ism."
     },
     "features": {
