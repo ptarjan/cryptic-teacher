@@ -15,12 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model",
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "1-across": "STOPOVER",
+   "2-down": "TEAMSTER",
+   "3-down": "PRIMENUMBERS",
+   "4-down": "VITREOUS",
+   "5-down": "RIMBAUD",
+   "6-down": "SCHOOL",
+   "7-down": "WAGE",
+   "8-down": "FEASTDAY",
+   "9-across": "INCREASE",
+   "10-across": "TAXI",
+   "11-across": "MARXBROTHERS",
+   "12-down": "HEARTTOHEART",
+   "13-across": "STINGO",
+   "14-across": "UNLEADED",
+   "15-across": "PREMISS",
+   "15-down": "PASSPORT",
+   "16-across": "STATELY",
+   "17-down": "TASMANIA",
+   "18-down": "LEONARDO",
+   "20-across": "SWEETPEA",
+   "21-down": "PARTLY",
+   "22-across": "SPOTON",
+   "23-across": "PRESSRELEASE",
+   "25-across": "AGRA"
+  },
   "hand": {
    "21-down": "2026-12-05"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,7 +71,31 @@
      }
     ]
    },
-   "solution": "STOPOVER"
+   "solution": "STOPOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take rest as traveller",
+      "at": 0,
+      "meaning": "to break a journey for a night or a few hours"
+     },
+     {
+      "text": "make no more deliveries",
+      "at": 28,
+      "meaning": "in cricket the balls are bowled in sets of six, and a bowler who makes no more deliveries ends the set early"
+     }
+    ],
+    "explanation": {
+     "surface": "A travelling delivery driver takes a break and drops off nothing further.",
+     "walkthrough": "The deliveries are balls bowled in cricket, not parcels.",
+     "definitionFit": "A traveller breaks a journey for the night; a cricketer ends a set of six balls early."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deliveries"
+    }
+   }
   },
   {
    "number": 2,
@@ -54,7 +109,57 @@
     "text": "Examiner enters a mark for driver",
     "enumeration": "8"
    },
-   "solution": "TEAMSTER"
+   "solution": "TEAMSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "driver",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 9,
+       "note": "to enter something in a book is to put it in, so one part takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Examiner",
+       "at": 0,
+       "gives": "TESTER",
+       "note": "an examiner tests people, as at a driving test"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 16
+        },
+        {
+         "words": "mark",
+         "at": 18,
+         "gives": "M",
+         "note": "M is the abbreviation for mark, the old German currency"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driving examiner writes down a score for a learner.",
+     "definitionFit": "In America this is someone who drives a truck for a living."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 3,
@@ -74,7 +179,34 @@
      }
     ]
    },
-   "solution": "PRIMENUMBERS"
+   "solution": "PRIMENUMBERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The figures before and after, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The figures before and after, for example",
+       "at": 0,
+       "note": "look at what is printed on either side of the clue: 3 comes before it, and 5 and 7 come after it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue's own number and its letter count are part of the puzzle: 3 in front, (5,7) behind.",
+     "definitionFit": "3, 5 and 7 can each be divided only by one and themselves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "figures"
+    }
+   }
   },
   {
    "number": 4,
@@ -88,7 +220,64 @@
     "text": "Rum I mostly serve out of glass",
     "enumeration": "8"
    },
-   "solution": "VITREOUS"
+   "solution": "VITREOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of glass",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Rum",
+       "at": 0,
+       "note": "rum can mean odd or peculiar, so letters appear in a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 4
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 6,
+         "note": "mostly means not completely, so a word loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "serve",
+         "at": 13
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "out",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bartender usually pours rum from a tumbler.",
+     "walkthrough": "'Rum' is the adjective meaning odd, not the drink. 'mostly' cuts SERVE to SERV before the letters are mixed.",
+     "definitionFit": "It is the adjective for material that is glassy, from the Latin vitrum."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rum"
+    }
+   }
   },
   {
    "number": 5,
@@ -99,10 +288,14 @@
    },
    "length": 7,
    "clue": {
-    "text": "French poet introduced another: \"i'm a Baudelaire\"",
+    "text": "French poet introduced to another: \"I'm a Baudelaire\"",
     "enumeration": "7"
    },
-   "solution": "RIMBAUD"
+   "solution": "RIMBAUD",
+   "annotationWithheld": {
+    "why": "The scan prints 'French poet introduced to another: \"I'm a Baudelaire\"'. The hidden run is RIMABAUD, one letter too many for RIMBAUD: the setter's slip is an extra 'a', which setterError cannot express for a hidden word (only a wrong or swapped letter).",
+    "clue": "French poet introduced to another: \"I'm a Baudelaire\""
+   }
   },
   {
    "number": 6,
@@ -116,7 +309,30 @@
     "text": "Control a lot of gamblers",
     "enumeration": "6"
    },
-   "solution": "SCHOOL"
+   "solution": "SCHOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Control",
+      "at": 0,
+      "meaning": "to control a horse or your features is to train or discipline them"
+     },
+     {
+      "text": "a lot of gamblers",
+      "at": 8,
+      "meaning": "a group of people who meet to play cards for money"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone must keep a crowd of betting people in order.",
+     "definitionFit": "As a verb it means to discipline or train; as a noun it is a group playing cards for money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Control"
+    }
+   }
   },
   {
    "number": 7,
@@ -130,7 +346,49 @@
     "text": "Prosecute pair at table pinching the silver",
     "enumeration": "4"
    },
-   "solution": "WAGE"
+   "solution": "WAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prosecute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "pinching",
+       "at": 24,
+       "note": "to pinch something is to grip it from both sides, so one part is squeezed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pair at table",
+       "at": 10,
+       "gives": "WE",
+       "note": "West and East are partners at the bridge table, written W and E"
+      },
+      {
+       "words": "the silver",
+       "at": 33,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two dinner guests should be taken to court for stealing the cutlery.",
+     "walkthrough": "'pinching' means stealing in British slang, but here it grips AG between W and E.",
+     "definitionFit": "To prosecute a war or campaign is to carry it on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Prosecute"
+    }
+   }
   },
   {
    "number": 8,
@@ -150,7 +408,55 @@
      }
     ]
    },
-   "solution": "FEASTDAY"
+   "solution": "FEASTDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "anniversary",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "F",
+       "note": "F is a musical note, one of the seven from A to G"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly fixed",
+         "at": 16,
+         "note": "something possibly fixed may be arranged in another way, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "date",
+         "at": 5
+        },
+        {
+         "words": "say",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Write down the day that may have been chosen for a yearly celebration.",
+     "definitionFit": "It is a yearly religious celebration, such as that of a saint."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 9,
@@ -164,7 +470,56 @@
     "text": "Mount in frantic race (point-to-point)",
     "enumeration": "8"
    },
-   "solution": "INCREASE"
+   "solution": "INCREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mount",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 6
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "frantic",
+         "at": 9,
+         "note": "frantic means wildly agitated, so letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "race",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "point-to-point",
+       "at": 23,
+       "gives": "SE",
+       "note": "two points of the compass side by side, south then east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse is ridden in a frenzied cross-country steeplechase.",
+     "walkthrough": "A point-to-point is an amateur steeplechase in Britain, which makes 'Mount' look like a horse; here it is a verb. 'frantic' turns RACE into CREA.",
+     "definitionFit": "When costs or tensions mount, they grow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mount"
+    }
+   }
   },
   {
    "number": 10,
@@ -178,7 +533,46 @@
     "text": "Strain I put on vehicle",
     "enumeration": "4"
    },
-   "solution": "TAXI"
+   "solution": "TAXI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vehicle",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 9,
+       "note": "something put on is added to what is already there, so it joins at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Strain",
+       "at": 0,
+       "gives": "TAX",
+       "note": "to strain someone's patience is to tax it"
+      },
+      {
+       "words": "I",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits to overloading their car.",
+     "definitionFit": "It is a car hired with its driver for a single journey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Strain"
+    }
+   }
   },
   {
    "number": 11,
@@ -198,7 +592,42 @@
      }
     ]
    },
-   "solution": "MARXBROTHERS"
+   "solution": "MARXBROTHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entertaining family",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Communist",
+       "at": 0,
+       "gives": "MARX",
+       "note": "Karl Marx co-wrote The Communist Manifesto"
+      },
+      {
+       "words": "trade unionists",
+       "at": 14,
+       "gives": "BROTHERS",
+       "note": "British trade unionists traditionally address their fellow members this way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A left-winger and some union members have relatives round as guests.",
+     "walkthrough": "'entertaining' looks like a verb with the family as its guests, but it describes the family.",
+     "definitionFit": "Groucho, Harpo and Chico were siblings who made comic films."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "entertaining"
+    }
+   }
   },
   {
    "number": 12,
@@ -222,7 +651,41 @@
      }
     ]
    },
-   "solution": "HEARTTOHEART"
+   "solution": "HEARTTOHEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intimate remarks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mad",
+       "at": 22,
+       "note": "mad means crazy, so letters are put into a crazy order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hatter to Hare",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At the tea party in Alice in Wonderland, one guest confides in another.",
+     "walkthrough": "The Hatter and the March Hare share a tea party in Alice in Wonderland, so 'Mad' looks like part of a name. It is the anagram signal.",
+     "definitionFit": "It is a frank private talk between two people about their feelings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Mad"
+    }
+   }
   },
   {
    "number": 13,
@@ -236,7 +699,41 @@
     "text": "Traditional drink in smart circle",
     "enumeration": "6"
    },
-   "solution": "STINGO"
+   "solution": "STINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traditional drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "smart",
+       "at": 21,
+       "gives": "STING",
+       "note": "to smart is to feel a sharp pain, as a grazed knee does"
+      },
+      {
+       "words": "circle",
+       "at": 27,
+       "gives": "O",
+       "note": "the letter O is drawn as a circle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fashionable society people sip a time-honoured tipple.",
+     "definitionFit": "It is an old British name for strong beer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "smart"
+    }
+   }
   },
   {
    "number": 14,
@@ -250,7 +747,31 @@
     "text": "Sort of fuel not like the old-fashioned type",
     "enumeration": "8"
    },
-   "solution": "UNLEADED"
+   "solution": "UNLEADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of fuel",
+      "at": 0,
+      "meaning": "petrol sold without a toxic metal additive"
+     },
+     {
+      "text": "not like the old-fashioned type",
+      "at": 13,
+      "meaning": "printers' type was once cast from a heavy grey metal and spaced with strips of it; modern type has none"
+     }
+    ],
+    "explanation": {
+     "surface": "A modern fuel differs from the kind once sold.",
+     "walkthrough": "'type' means printing type, not a kind of fuel.",
+     "definitionFit": "Modern petrol has no heavy metal added, and neither does type set on a computer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
+   }
   },
   {
    "number": 15,
@@ -264,7 +785,48 @@
     "text": "Basis for argument in papers about road",
     "enumeration": "7"
    },
-   "solution": "PREMISS"
+   "solution": "PREMISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Basis for argument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "papers",
+       "at": 22,
+       "gives": "PRESS",
+       "note": "newspapers as a group are the press"
+      },
+      {
+       "words": "road",
+       "at": 35,
+       "gives": "MI",
+       "note": "the M1 is the motorway from London to Leeds, with its 1 written as a Roman numeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Documents concerning a planned road give people something to quarrel over.",
+     "definitionFit": "In logic, it is a proposition from which a conclusion is drawn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 15,
@@ -278,7 +840,35 @@
     "text": "Right to enter laconic post-prandial request",
     "enumeration": "8"
    },
-   "solution": "PASSPORT"
+   "solution": "PASSPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Right to enter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PASS PORT",
+     "parts": [
+      {
+       "words": "laconic post-prandial request",
+       "at": 15,
+       "note": "post-prandial means after dinner, when a fortified wine goes round the table; a guest of few words asks for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is proper to write down a brief demand made after dinner.",
+     "definitionFit": "It is the document that lets a traveller into a country, or anything that gains admission."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,7 +882,48 @@
     "text": "Imposing gallery framed by arch",
     "enumeration": "7"
    },
-   "solution": "STATELY"
+   "solution": "STATELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imposing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "framed by",
+       "at": 17,
+       "note": "a frame goes round the edge of a picture, so one part has another on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "arch",
+       "at": 27,
+       "gives": "SLY",
+       "note": "an arch look is a knowing, mischievous one"
+      },
+      {
+       "words": "gallery",
+       "at": 9,
+       "gives": "TATE",
+       "note": "the Tate is a famous art gallery in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grand art museum is seen through a curved stone gateway.",
+     "definitionFit": "Both describe something grand and dignified, such as a country mansion."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "arch"
+    }
+   }
   },
   {
    "number": 17,
@@ -306,7 +937,77 @@
     "text": "Island in distant continent, covered by trees originally",
     "enumeration": "8"
    },
-   "solution": "TASMANIA"
+   "solution": "TASMANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island in distant continent, covered by trees originally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 37,
+       "note": "in a down entry, whatever something is covered by sits above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "originally",
+         "at": 46,
+         "note": "originally means at the start, so only an opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trees",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 7,
+         "note": "in signals that one part sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "distant continent",
+         "at": 10,
+         "gives": "ASIA",
+         "note": "Asia is a continent far away from Britain"
+        },
+        {
+         "words": "Island",
+         "at": 0,
+         "gives": "MAN",
+         "note": "the Isle of Man lies between Britain and Ireland"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A faraway piece of land was once thick with forest.",
+     "walkthrough": "The whole clue is both definition and wordplay. This is a down entry, so being 'covered by' a letter means having it on top.",
+     "definitionFit": "This forested Australian state lies in the sea south of Melbourne."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 18,
@@ -320,7 +1021,40 @@
     "text": "Old RA one wrongly viewed as great painter",
     "enumeration": "8"
    },
-   "solution": "LEONARDO"
+   "solution": "LEONARDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "great painter",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrongly",
+       "at": 11,
+       "note": "wrongly means not in the right way, so letters are in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old RA one",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly member of the Royal Academy is mistakenly thought a master.",
+     "walkthrough": "An RA is a member of the Royal Academy, the British art institution, but here the letters are just used as they stand.",
+     "definitionFit": "Da Vinci created the Mona Lisa and The Last Supper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -333,6 +1067,57 @@
    "clue": {
     "text": "Poem a couple of learners get instructed about",
     "enumeration": "7"
+   },
+   "solution": "BALLADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 41,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "instructed",
+       "at": 30,
+       "gives": "BADE",
+       "note": "bade is the past tense of bid, meaning to order someone"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 5
+        },
+        {
+         "words": "couple of learners",
+         "at": 7,
+         "gives": "LL",
+         "note": "L is the sign for a learner driver on British cars, used twice"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two students are taught a piece of verse.",
+     "definitionFit": "It is an old French verse form whose stanzas share a refrain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -353,7 +1138,59 @@
      }
     ]
    },
-   "solution": "SWEETPEA"
+   "solution": "SWEETPEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside of",
+       "at": 15,
+       "note": "what is outside of something surrounds it, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damaged",
+         "at": 7,
+         "note": "something damaged is no longer in its proper form, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A pest",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "small",
+       "at": 26,
+       "gives": "WEE",
+       "note": "wee is the Scottish word for small"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greenfly or slug has chewed the outer leaves of a little seedling.",
+     "walkthrough": "'small' seems to describe the plant, but it is a separate piece. 'damaged' turns A PEST into STPEA, and 'outside of' puts that round WEE.",
+     "definitionFit": "It is a climbing garden flower with a strong scent."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +1204,48 @@
     "text": "Liberal in political alliance — up to a point",
     "enumeration": "6"
    },
-   "solution": "PARTLY"
+   "solution": "PARTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "up to a point",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in signals that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "political alliance",
+       "at": 11,
+       "gives": "PARTY",
+       "note": "a party is a group of people allied for political ends"
+      },
+      {
+       "words": "Liberal",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the abbreviation for Liberal in British politics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A centrist politician gives a coalition limited support.",
+     "definitionFit": "Both mean to some extent but not completely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +1256,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Chub in West End? Just the opposite, to be exact",
+    "text": "Club in West End? Just the opposite, to be exact",
     "enumeration": "4-2",
     "separators": [
      {
@@ -387,7 +1265,64 @@
      }
     ]
    },
-   "solution": "SPOTON"
+   "solution": "SPOTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exact",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in signals that one part sits inside another"
+      },
+      {
+       "text": "Just the opposite",
+       "at": 18,
+       "note": "the opposite arrangement is wanted, so what was said to be inside becomes the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Club",
+       "at": 0,
+       "gives": "SPOON",
+       "note": "a spoon is an old golf club with a slightly hollowed face"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "End",
+         "at": 13,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "West",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a nightclub is in London's theatre district, and is told it is quite the reverse.",
+     "walkthrough": "The West End is London's theatre district, but 'West End' here is the letter T. 'Just the opposite' swaps the roles that 'in' gives the two parts.",
+     "definitionFit": "A guess that is precisely right earns this description."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "End"
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1342,29 @@
      }
     ]
    },
-   "solution": "PRESSRELEASE"
+   "solution": "PRESSRELEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Announcement",
+      "at": 0,
+      "meaning": "a statement that an organisation issues to journalists"
+     },
+     {
+      "text": "instructing how to get out of parachute",
+      "at": 13,
+      "meaning": "a parachute harness has a catch that is pushed to undo it, and these words tell the wearer to do so"
+     }
+    ],
+    "explanation": {
+     "surface": "A voice tells parachutists how to free themselves from their harnesses.",
+     "definitionFit": "It is a statement issued to journalists, or an order to push the catch that undoes a harness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -420,6 +1377,45 @@
    "clue": {
     "text": "Diplomat purged of old sin",
     "enumeration": "4"
+   },
+   "solution": "ENVY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sin",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "purged of",
+       "at": 9,
+       "note": "to be purged of something is to be rid of it, so a letter is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Diplomat",
+       "at": 0,
+       "gives": "ENVOY",
+       "note": "an envoy is a diplomat sent to represent a government"
+      },
+      {
+       "gives": "O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ambassador is cleansed of a past misdeed.",
+     "definitionFit": "Resenting what others have is one of the seven deadly ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -434,7 +1430,48 @@
     "text": "Ring from marketplace in Eastern city",
     "enumeration": "4"
    },
-   "solution": "AGRA"
+   "solution": "AGRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern city",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 5,
+       "note": "from signals that something is taken away from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marketplace",
+       "at": 10,
+       "gives": "AGORA",
+       "note": "the agora was the marketplace of an ancient Greek city"
+      },
+      {
+       "words": "Ring",
+       "at": 0,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of jewellery was bought at a bazaar in Asia.",
+     "definitionFit": "The Taj Mahal stands in this Indian city."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
+   }
   },
   {
    "number": 26,
@@ -447,6 +1484,41 @@
    "clue": {
     "text": "Composer was first entangled",
     "enumeration": "8"
+   },
+   "solution": "RAVELLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entangled",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Composer",
+       "at": 0,
+       "gives": "RAVEL",
+       "note": "Maurice Ravel was the French composer of Bolero"
+      },
+      {
+       "words": "was first",
+       "at": 9,
+       "gives": "LED",
+       "note": "whoever was first in a race led it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician was the earliest to become caught up in something.",
+     "definitionFit": "Threads in this state are knotted together, though the verb can also mean to undo them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -460,6 +1532,41 @@
    "clue": {
     "text": "Former partner fighting illegal demand",
     "enumeration": "8"
+   },
+   "solution": "EXACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "illegal demand",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former partner",
+       "at": 0,
+       "gives": "EX",
+       "note": "an ex is a former husband, wife or lover"
+      },
+      {
+       "words": "fighting",
+       "at": 15,
+       "gives": "ACTION",
+       "note": "soldiers who see action take part in fighting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A divorced spouse resists an unlawful claim for money.",
+     "definitionFit": "The word covers extortion, such as an official insisting on a fee that is not due."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fighting"
+    }
    }
   }
  ]
