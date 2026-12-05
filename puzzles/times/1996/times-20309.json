@@ -15,8 +15,40 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "1-across": "INCAMERA",
+   "1-down": "INCOME",
+   "2-down": "CANUTE",
+   "3-down": "MAELSTROM",
+   "4-down": "RIPVANWINKLE",
+   "5-across": "WARMUP",
+   "6-down": "AZTEC",
+   "7-down": "METEORIC",
+   "8-down": "PERVERSE",
+   "9-across": "CONTEMPT",
+   "10-across": "STATER",
+   "11-down": "STANDARDLAMP",
+   "12-across": "MATHS",
+   "13-across": "ARTICHOKE",
+   "14-across": "GROWINGPAINS",
+   "15-down": "POLARBEAR",
+   "18-across": "ORNAMENTALLY",
+   "19-down": "SCARAB",
+   "20-down": "PRATIE",
+   "21-across": "CORNSALAD",
+   "22-down": "SUITE",
+   "23-across": "RACER",
+   "25-across": "WATERRAT",
+   "27-across": "SPARABLE"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +68,29 @@
      }
     ]
    },
-   "solution": "INCAMERA"
+   "solution": "INCAMERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film may be kept",
+      "at": 0,
+      "meaning": "a roll of photographic film sits inside the device that takes the pictures"
+     },
+     {
+      "text": "under wraps",
+      "at": 17,
+      "meaning": "kept secret, as when a judge hears evidence privately"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A roll of film stays inside the photographer's device, and the Latin legal phrase describes a hearing held in private."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Film"
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +104,45 @@
     "text": "Immigrant suffering cut in earnings",
     "enumeration": "6"
    },
-   "solution": "INCOME"
+   "solution": "INCOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "earnings",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "suffering cut",
+       "at": 10,
+       "note": "something that suffers a cut is made shorter, so a letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Immigrant",
+       "at": 0,
+       "gives": "INCOMER",
+       "note": "an incomer is someone who has moved into a place from elsewhere"
+      },
+      {
+       "gives": "R",
+       "note": "the last letter, lost in the cut"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker from overseas has had their wages reduced.",
+     "definitionFit": "Both are the money a person receives from work or investments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +156,55 @@
     "text": "A name adopted by clever king",
     "enumeration": "6"
    },
-   "solution": "CANUTE"
+   "solution": "CANUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "king",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "adopted by",
+       "at": 7,
+       "note": "something adopted is taken into a family, so one piece is taken inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clever",
+       "at": 18,
+       "gives": "CUTE",
+       "note": "cute can mean clever or shrewd, as in acute"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "name",
+         "at": 2,
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shrewd monarch chooses a new title to rule under.",
+     "definitionFit": "He ruled England and Denmark, and legend says he ordered the tide to turn back."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +218,41 @@
     "text": "Eddy, noted for violence, transferred to slammer",
     "enumeration": "9"
    },
-   "solution": "MAELSTROM"
+   "solution": "MAELSTROM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eddy, noted for violence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "transferred",
+       "at": 26,
+       "note": "something transferred is moved to another place, so the letters change position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to slammer",
+       "at": 38,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brutal criminal called Eddy is moved to prison.",
+     "definitionFit": "It is a powerful whirlpool, named after one off the coast of Norway."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Eddy"
+    }
+   }
   },
   {
    "number": 4,
@@ -102,7 +276,63 @@
      }
     ]
    },
-   "solution": "RIPVANWINKLE"
+   "solution": "RIPVANWINKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "split",
+       "at": 8,
+       "gives": "RIP",
+       "note": "to rip something is to split it"
+      },
+      {
+       "words": "wagon",
+       "at": 16,
+       "gives": "VAN",
+       "note": "a van is a railway wagon in Britain, as in a guard's van"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out of",
+         "at": 28,
+         "note": "being out of something is having left it, so a letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "line",
+         "at": 35,
+         "gives": "WRINKLE",
+         "note": "a wrinkle is a line on the skin"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway sleeper breaks and a wagon comes off the track.",
+     "walkthrough": "A sleeper is the British word for a railroad tie, so the clue looks like a train accident. 'out of' takes R from WRINKLE.",
+     "definitionFit": "Washington Irving's character dozed for twenty years and missed the American Revolution."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sleeper"
+    }
+   }
   },
   {
    "number": 5,
@@ -122,7 +352,60 @@
      }
     ]
    },
-   "solution": "WARMUP"
+   "solution": "WARMUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "preparation for future",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hostilities",
+       "at": 26,
+       "gives": "WAR",
+       "note": "hostilities are fighting between nations, a war"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 56,
+         "note": "one piece sits inside another, with letters on either side of it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "army corps",
+         "at": 59,
+         "gives": "MP",
+         "note": "MP is the abbreviation for the Military Police, a corps of the British Army"
+        },
+        {
+         "words": "accepted",
+         "at": 47,
+         "gives": "U",
+         "note": "U is old British slang for upper-class, so socially accepted"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone joins the army to be ready for a conflict that is on its way.",
+     "walkthrough": "'in' puts U inside MP. U comes from the 1950s British split between 'U' (upper-class) and 'non-U' manners.",
+     "definitionFit": "Gentle exercise or practice gets you ready for the main event still to come."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "accepted"
+    }
+   }
   },
   {
    "number": 6,
@@ -136,7 +419,43 @@
     "text": "Language used when investigator reported",
     "enumeration": "5"
    },
-   "solution": "AZTEC"
+   "solution": "AZTEC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "AZTEC",
+     "indicators": [
+      {
+       "text": "reported",
+       "at": 32,
+       "note": "reported means spoken to others, so the words are taken as they sound, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "when investigator",
+       "at": 14,
+       "gives": "ASTEC",
+       "note": "when is 'as', and a 'tec is old slang for a detective"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective's choice of words in delivering their findings is being discussed.",
+     "definitionFit": "Nahuatl, spoken in Mexico before the Spanish conquest, also goes by its people's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reported"
+    }
+   }
   },
   {
    "number": 7,
@@ -150,7 +469,31 @@
     "text": "Like rise in popularity of Space Invaders?",
     "enumeration": "8"
    },
-   "solution": "METEORIC"
+   "solution": "METEORIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like rise in popularity",
+      "at": 0,
+      "meaning": "describing a very fast rise to fame or success"
+     },
+     {
+      "text": "of Space Invaders?",
+      "at": 24,
+      "meaning": "relating to lumps of rock that enter the atmosphere from space"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Space Invaders is a hugely successful arcade game from 1978. The question mark hints that the invaders may be rocks instead.",
+     "definitionFit": "A sudden climb to fame is described this way, and so is anything to do with rocks falling from space."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Invaders"
+    }
+   }
   },
   {
    "number": 8,
@@ -164,7 +507,42 @@
     "text": "Delinquent given a lot of lines",
     "enumeration": "8"
    },
-   "solution": "PERVERSE"
+   "solution": "PERVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delinquent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 17,
+       "gives": "PER",
+       "note": "per means 'a' in a rate, as in ten pounds a head"
+      },
+      {
+       "words": "lot of lines",
+       "at": 19,
+       "gives": "VERSE",
+       "note": "verse is poetry, which is made up of many lines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badly behaved pupil has to write lines as a punishment.",
+     "walkthrough": "In British schools, being 'given lines' means copying out a sentence many times as a punishment. These are lines of poetry.",
+     "definitionFit": "As adjectives, both describe someone who wilfully departs from what is right."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 9,
@@ -178,7 +556,41 @@
     "text": "Scorn using trick to allure",
     "enumeration": "8"
    },
-   "solution": "CONTEMPT"
+   "solution": "CONTEMPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scorn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "trick",
+       "at": 12,
+       "gives": "CON",
+       "note": "a con is a trick or swindle"
+      },
+      {
+       "words": "allure",
+       "at": 21,
+       "gives": "TEMPT",
+       "note": "to allure someone is to tempt them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refuses to stoop to trickery to attract another person.",
+     "definitionFit": "Both are the feeling that someone is worthless and deserves no respect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Scorn"
+    }
+   }
   },
   {
    "number": 10,
@@ -192,7 +604,42 @@
     "text": "Old coin — say, sovereign",
     "enumeration": "6"
    },
-   "solution": "STATER"
+   "solution": "STATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old coin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "say",
+       "at": 11,
+       "gives": "STATE",
+       "note": "to say something formally is to state it"
+      },
+      {
+       "words": "sovereign",
+       "at": 16,
+       "gives": "R",
+       "note": "R stands for Rex or Regina, Latin for king or queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old coin is mentioned, with the gold sovereign given as an example.",
+     "walkthrough": "A sovereign is a British gold coin, so it looks like an example of the old coin. Here it is a monarch.",
+     "definitionFit": "This was a gold or silver piece of money in ancient Greece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sovereign"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,7 +659,34 @@
      }
     ]
    },
-   "solution": "STANDARDLAMP"
+   "solution": "STANDARDLAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though starting from a low base, it provides highlight, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though starting from a low base, it provides highlight, so to speak",
+       "at": 0,
+       "note": "split 'highlight' into two words: the thing has its base on the floor and shines from high up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a tall piece of lighting on a pole whose foot rests on the floor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "highlight"
+    }
+   }
   },
   {
    "number": 12,
@@ -226,7 +700,57 @@
     "text": "An arts scholar. I must abandon this science",
     "enumeration": "5"
    },
-   "solution": "MATHS"
+   "solution": "MATHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "science",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An arts scholar",
+       "at": 0,
+       "gives": "MA",
+       "note": "MA is Master of Arts, a degree and the person who holds it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "must abandon",
+         "at": 19,
+         "note": "to abandon something is to leave it, so a letter departs from a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "this",
+         "at": 32,
+         "note": "taken as written"
+        },
+        {
+         "words": "I",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A humanities graduate decides to give up studying a scientific subject.",
+     "definitionFit": "The study of numbers and shapes, shortened as British schools say it, is often counted among the sciences."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 13,
@@ -240,7 +764,44 @@
     "text": "With skill, I slow growth of edible flower",
     "enumeration": "9"
    },
-   "solution": "ARTICHOKE"
+   "solution": "ARTICHOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "edible flower",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "skill",
+       "at": 5,
+       "gives": "ART",
+       "note": "an art is a skill, as in the art of conversation"
+      },
+      {
+       "words": "I",
+       "at": 12
+      },
+      {
+       "words": "slow growth of",
+       "at": 14,
+       "gives": "CHOKE",
+       "note": "to choke a plant is to hold back its growth, as weeds do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever gardener holds back a bloom that can be eaten.",
+     "definitionFit": "The globe vegetable is a thistle's bud, picked and eaten before it blooms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -260,7 +821,34 @@
      }
     ]
    },
-   "solution": "GROWINGPAINS"
+   "solution": "GROWINGPAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Problems as issue is raised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Problems as issue is raised",
+       "at": 0,
+       "note": "issue can mean children, and to raise them is to bring them up, so these are troubles met on the way to adulthood"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Aches and difficulties come as children get bigger, and 'issue' is a legal word for offspring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "issue"
+    }
+   }
   },
   {
    "number": 15,
@@ -280,7 +868,33 @@
      }
     ]
    },
-   "solution": "POLARBEAR"
+   "solution": "POLARBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wearer of fur coat for protection against extreme cold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wearer of fur coat for protection against extreme cold",
+       "at": 0,
+       "note": "the coat is the wearer's own, grown by an animal and not bought in a shop"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This Arctic animal has thick white fur that keeps it warm on the ice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Wearer"
+    }
+   }
   },
   {
    "number": 16,
@@ -293,6 +907,29 @@
    "clue": {
     "text": "Moving about",
     "enumeration": "8"
+   },
+   "solution": "TOUCHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moving",
+      "at": 0,
+      "meaning": "stirring the emotions, as a sad film does"
+     },
+     {
+      "text": "about",
+      "at": 7,
+      "meaning": "on the subject of, concerning"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A moving story affects the emotions, and the same word is an old-fashioned preposition for 'concerning'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Moving"
+    }
    }
   },
   {
@@ -306,6 +943,42 @@
    "clue": {
     "text": "As nude appears and prude goes wild",
     "enumeration": "8"
+   },
+   "solution": "UNDRAPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As nude appears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "goes wild",
+       "at": 26,
+       "note": "to go wild is to lose all order, so the letters run into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and prude",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naked person walks in and a prim onlooker is furious.",
+     "walkthrough": "'and' looks like a joining word, but its letters are needed: 'goes wild' rearranges AND PRUDE.",
+     "definitionFit": "A nude model has no clothes or cloth covering the body."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -320,7 +993,52 @@
     "text": "Soldiers cite new record with decoration",
     "enumeration": "12"
    },
-   "solution": "ORNAMENTALLY"
+   "solution": "ORNAMENTALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with decoration",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldiers",
+       "at": 0,
+       "gives": "OR",
+       "note": "OR is other ranks, British Army soldiers who are not officers"
+      },
+      {
+       "words": "cite",
+       "at": 9,
+       "gives": "NAME",
+       "note": "to cite someone is to name them"
+      },
+      {
+       "words": "new",
+       "at": 14,
+       "gives": "N"
+      },
+      {
+       "words": "record",
+       "at": 18,
+       "gives": "TALLY",
+       "note": "a tally is a running record or count"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops praise a fresh achievement that has been honoured with a medal.",
+     "definitionFit": "Something done this way is there to look pretty, with no practical purpose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "decoration"
+    }
+   }
   },
   {
    "number": 19,
@@ -334,7 +1052,54 @@
     "text": "Jack's after second motor, a Beetle",
     "enumeration": "6"
    },
-   "solution": "SCARAB"
+   "solution": "SCARAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Beetle",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 7,
+       "note": "one piece comes after the others in the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "second",
+       "at": 13,
+       "gives": "S"
+      },
+      {
+       "words": "motor",
+       "at": 20,
+       "gives": "CAR",
+       "note": "a motor is British slang for a car"
+      },
+      {
+       "words": "Jack's",
+       "at": 0,
+       "gives": "AB",
+       "note": "a jack is a sailor, and AB is able-bodied seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jack is looking to buy another car, a Volkswagen.",
+     "walkthrough": "The capital on 'Beetle' points to the Volkswagen, but the insect is meant.",
+     "definitionFit": "This is the dung-rolling insect that the ancient Egyptians held sacred."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Beetle"
+    }
+   }
   },
   {
    "number": 20,
@@ -348,7 +1113,41 @@
     "text": "A nerd — that's Murphy",
     "enumeration": "6"
    },
-   "solution": "PRATIE"
+   "solution": "PRATIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Murphy",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A nerd",
+       "at": 0,
+       "gives": "PRAT",
+       "note": "a prat is British slang for a foolish person"
+      },
+      {
+       "words": "that's",
+       "at": 9,
+       "gives": "IE",
+       "note": "IE is short for id est, Latin for 'that is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Murphy is being dismissed as a geek.",
+     "definitionFit": "Both are informal words for a potato, with Irish roots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Murphy"
+    }
+   }
   },
   {
    "number": 21,
@@ -368,7 +1167,40 @@
      }
     ]
    },
-   "solution": "CORNSALAD"
+   "solution": "CORNSALAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "growing out of",
+       "at": 6,
+       "note": "what grows out of something is formed from its material, so the letters develop into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coral sand",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something green has taken root on a tropical beach.",
+     "definitionFit": "Also called lamb's lettuce, this is a small leafy herb eaten raw."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -382,7 +1214,44 @@
     "text": "Musical compositions with melodious sound",
     "enumeration": "5"
    },
-   "solution": "SUITE"
+   "solution": "SUITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical compositions",
+      "at": 0,
+      "note": "plural in the clue, but the entry is a single word for a set of them"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SUITE",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 36,
+       "note": "sound tells you to go by what the ear hears, not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "melodious",
+       "at": 26,
+       "gives": "SWEET",
+       "note": "a melodious voice is a sweet one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some pieces of music are pleasant to listen to.",
+     "definitionFit": "It is a set of instrumental pieces played together, such as Holst's The Planets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 23,
@@ -396,7 +1265,53 @@
     "text": "Formula one driver, perhaps, needs backing of engineers with vehicle",
     "enumeration": "5"
    },
-   "solution": "RACER"
+   "solution": "RACER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formula one driver, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backing of",
+       "at": 35,
+       "note": "backing is going backwards, so the letters it governs are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "engineers",
+         "at": 46,
+         "gives": "RE",
+         "note": "RE is the Royal Engineers, a corps of the British Army"
+        },
+        {
+         "words": "vehicle",
+         "at": 61,
+         "gives": "CAR",
+         "note": "a car is a vehicle"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grand prix driver relies on the support of a technical team and a good machine.",
+     "definitionFit": "Grand prix competitors are one example of people who compete for speed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 24,
@@ -409,6 +1324,58 @@
    "clue": {
     "text": "Damage caused by native troops capturing a castle?",
     "enumeration": "6"
+   },
+   "solution": "IMPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Damage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "capturing",
+         "at": 31,
+         "note": "capturing something means holding it within, so one piece closes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "native troops",
+         "at": 17,
+         "gives": "IMPI",
+         "note": "an impi is a body of Zulu warriors"
+        },
+        {
+         "words": "a",
+         "at": 41
+        }
+       ]
+      },
+      {
+       "words": "castle",
+       "at": 43,
+       "gives": "R",
+       "note": "R is chess notation for rook, the piece also called a castle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Local soldiers storm a fortress and leave it battered.",
+     "walkthrough": "'capturing' puts A inside IMPI. The castle is not captured: its R follows at the end.",
+     "definitionFit": "Both verbs mean to make something weaker or worse, as loud noise does to hearing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "castle"
+    }
    }
   },
   {
@@ -429,7 +1396,66 @@
      }
     ]
    },
-   "solution": "WATERRAT"
+   "solution": "WATERRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 26,
+       "note": "holding something means having it in your grasp, so one piece goes round the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "inventor",
+       "at": 17,
+       "gives": "WATT",
+       "note": "James Watt was the Scottish engineer who improved the steam engine"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "queen",
+         "at": 34,
+         "gives": "ER",
+         "note": "ER is Elizabeth Regina, Queen Elizabeth II"
+        },
+        {
+         "words": "king",
+         "at": 41,
+         "gives": "R",
+         "note": "R is Rex, Latin for king"
+        },
+        {
+         "words": "ace",
+         "at": 47,
+         "gives": "A",
+         "note": "A is the abbreviation for an ace in cards"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player who invents things wins every trick with three top cards.",
+     "walkthrough": "In some card games a vole is the winning of every trick, which is why it sits so well with the queen, king and ace.",
+     "definitionFit": "Ratty in The Wind in the Willows is this riverbank rodent, whose British name misleads about its family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Vole"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,6 +1468,41 @@
    "clue": {
     "text": "Go round and fetch device",
     "enumeration": "6"
+   },
+   "solution": "GADGET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "device",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go round",
+       "at": 0,
+       "gives": "GAD",
+       "note": "to gad is to go round from place to place for pleasure"
+      },
+      {
+       "words": "fetch",
+       "at": 13,
+       "gives": "GET",
+       "note": "to fetch something is to go and get it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to pop round and pick up a piece of equipment.",
+     "definitionFit": "Each is a small, clever tool or machine, such as an electric tin opener."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -456,7 +1517,29 @@
     "text": "Nail that's not essential?",
     "enumeration": "8"
    },
-   "solution": "SPARABLE"
+   "solution": "SPARABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nail",
+      "at": 0,
+      "meaning": "a small headless nail used by shoemakers on soles and heels"
+     },
+     {
+      "text": "that's not essential?",
+      "at": 5,
+      "meaning": "something you could spare; the question mark owns up to a playful, invented sense"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Shoemakers use this small headless nail, and the word looks as if it describes a thing you can do without."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
