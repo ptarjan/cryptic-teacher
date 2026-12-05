@@ -15,8 +15,35 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 48 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
+  "printed": {
+   "1-down": "COMPOUND",
+   "2-down": "ETON",
+   "3-down": "CRECHE",
+   "4-down": "INCREASE",
+   "6-down": "CLINIC",
+   "7-across": "DOCTORED",
+   "8-down": "DANISH",
+   "10-across": "OPEN",
+   "11-across": "CONTRABAND",
+   "12-across": "PUMICE",
+   "13-down": "INSOUCIANT",
+   "14-across": "SHAMROCK",
+   "15-across": "DISMAL",
+   "18-down": "EXERCISE",
+   "20-across": "ACCURATE",
+   "21-down": "CRAVAT",
+   "22-down": "SPELLS",
+   "23-across": "MAGISTRATE",
+   "26-across": "EELGRASS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +57,29 @@
     "text": "To make up is far from simple",
     "enumeration": "8"
    },
-   "solution": "COMPOUND"
+   "solution": "COMPOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To make up",
+      "at": 0,
+      "meaning": "to mix ingredients together, as a pharmacist does with a medicine"
+     },
+     {
+      "text": "far from simple",
+      "at": 14,
+      "meaning": "consisting of several parts, like a complicated fracture or a sentence with two main clauses"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A pharmacist who mixes ingredients makes them up, and anything built of several parts is the opposite of simple."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "simple"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +93,42 @@
     "text": "A school of note, as it should be",
     "enumeration": "4"
    },
-   "solution": "ETON"
+   "solution": "ETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A school",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as it should be",
+       "at": 18,
+       "note": "this says the letters are not yet in their proper order and need putting right"
+      }
+     ],
+     "parts": [
+      {
+       "words": "note",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distinguished school is living up to what is expected of it.",
+     "walkthrough": "'As it should be' is the anagram signal, asking for the letters to be put right. The school is a famous English boarding school for boys.",
+     "definitionFit": "It is a famous boarding establishment for boys near Windsor, in England."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +142,43 @@
     "text": "Some wisacre checking out a place for youngsters",
     "enumeration": "6"
    },
-   "solution": "CRECHE"
+   "solution": "CRECHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a place for youngsters",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says that only part of the words that follow is wanted, a run of letters inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wisacre checking",
+       "at": 5,
+       "gives": "CRECHE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A know-all is inspecting a nursery or playground.",
+     "walkthrough": "'Some' signals the hidden run. 'Out' belongs to 'checking out' in the surface, not to the definition, which starts at 'a place'.",
+     "definitionFit": "It is a nursery where small children are looked after while their parents work."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "checking"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +192,36 @@
     "text": "The batsman's situation is swell!",
     "enumeration": "8"
    },
-   "solution": "INCREASE"
+   "solution": "INCREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "swell",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN CREASE",
+     "parts": [
+      {
+       "words": "The batsman's situation",
+       "at": 0,
+       "note": "a cricketer who is batting stands behind a line marked on the pitch, and these words describe that position"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer who is batting is having a splendid time of it.",
+     "walkthrough": "'Swell' looks like old slang for 'splendid', but it is a verb here. In cricket, the batsman stands at a marked line near the wicket.",
+     "definitionFit": "To swell is to grow larger or greater in number."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "swell"
+    }
+   }
   },
   {
    "number": 5,
@@ -85,6 +234,48 @@
    "clue": {
     "text": "Assailing the doctor involved in providing lodgings",
     "enumeration": "10"
+   },
+   "solution": "BOMBARDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assailing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 21,
+       "note": "something involved in another thing is wrapped up inside it, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "providing lodgings",
+       "at": 33,
+       "gives": "BOARDING",
+       "note": "to board someone is to give them a room and meals for payment"
+      },
+      {
+       "words": "the doctor",
+       "at": 10,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a British doctor's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is attacking the doctor who helps to house lodgers.",
+     "definitionFit": "Both mean attacking without let-up, whether with shells or with questions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
    }
   },
   {
@@ -99,7 +290,33 @@
     "text": "A health resort",
     "enumeration": "6"
    },
-   "solution": "CLINIC"
+   "solution": "CLINIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A health resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A health resort",
+       "at": 0,
+       "note": "a resort can be somewhere you turn to for help, so this is where people go for medical care, not a spa holiday"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Patients resort to it, meaning they turn to it, when they need medical treatment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 7,
@@ -113,7 +330,33 @@
     "text": "Not well treated",
     "enumeration": "8"
    },
-   "solution": "DOCTORED"
+   "solution": "DOCTORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not well treated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not well treated",
+       "at": 0,
+       "note": "this sounds like someone handled badly, but read it as a person who was not well and was given medical care"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who was ill and then received medical attention was 'not well' and 'treated'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 8,
@@ -127,7 +370,48 @@
     "text": "Foreign article discovered in food served",
     "enumeration": "6"
    },
-   "solution": "DANISH"
+   "solution": "DANISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "discovered in",
+       "at": 16,
+       "note": "something discovered in another thing is found inside it, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "food served",
+       "at": 30,
+       "gives": "DISH",
+       "note": "a dish is a particular food prepared for the table"
+      },
+      {
+       "words": "article",
+       "at": 8,
+       "gives": "AN",
+       "note": "AN is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner finds a foreign object in their meal.",
+     "definitionFit": "People or things from Copenhagen are from abroad to a British reader, so this is an example of foreign."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 9,
@@ -140,6 +424,29 @@
    "clue": {
     "text": "A nincompoop in the soup?",
     "enumeration": "6"
+   },
+   "solution": "NOODLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A nincompoop",
+      "at": 0,
+      "meaning": "a silly person, in old-fashioned informal English"
+     },
+     {
+      "text": "in the soup?",
+      "at": 13,
+      "meaning": "this points to a strip of pasta that may be floating in a bowl of broth"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an old word for a fool, and also a strip of pasta often found in broth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "soup"
+    }
    }
   },
   {
@@ -154,7 +461,48 @@
     "text": "Frank gets on without exercise",
     "enumeration": "4"
    },
-   "solution": "OPEN"
+   "solution": "OPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 14,
+       "note": "without has an old sense, 'outside', as the opposite of within, so one piece goes around the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "exercise",
+       "at": 22,
+       "gives": "PE",
+       "note": "PE is physical education, the school lesson"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Frank manages perfectly well without keeping fit.",
+     "walkthrough": "'Without' means 'outside' here, the opposite of 'within', so nothing is removed. The capital F makes an ordinary adjective look like a man's name.",
+     "definitionFit": "Both describe someone candid who hides nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Frank"
+    }
+   }
   },
   {
    "number": 11,
@@ -168,7 +516,41 @@
     "text": "Black market at odds with society",
     "enumeration": "10"
    },
-   "solution": "CONTRABAND"
+   "solution": "CONTRABAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black market",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at odds with",
+       "at": 13,
+       "gives": "CONTRA",
+       "note": "contra is Latin for against, also used in English"
+      },
+      {
+       "words": "society",
+       "at": 26,
+       "gives": "BAND",
+       "note": "a band is a group of people joined together for a purpose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Illegal trading goes against the interests of the community.",
+     "definitionFit": "Both describe goods that are smuggled or traded illegally."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "society"
+    }
+   }
   },
   {
    "number": 12,
@@ -182,7 +564,53 @@
     "text": "Turning up rodents for a cleaner",
     "enumeration": "6"
    },
-   "solution": "PUMICE"
+   "solution": "PUMICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cleaner",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turning",
+         "at": 0,
+         "note": "turning means going round to face the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "rodents",
+       "at": 11,
+       "gives": "MICE",
+       "note": "mice are small rodents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps finding mice or rats for the cleaning lady to deal with.",
+     "walkthrough": "'Turning up' reads as one phrase, 'finding', but 'Turning' is the reversal signal and 'up' is the word it turns, making PU.",
+     "definitionFit": "This light volcanic stone is used to scrub hard skin and stains away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cleaner"
+    }
+   }
   },
   {
    "number": 13,
@@ -196,7 +624,42 @@
     "text": "Appearing in a tunic- so awfully nonchalant",
     "enumeration": "10"
    },
-   "solution": "INSOUCIANT"
+   "solution": "INSOUCIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nonchalant",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "awfully",
+       "at": 25,
+       "note": "awfully means badly, so the letters are put in a bad or jumbled order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a tunic- so",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns up in a tunic, looking terribly cool about it.",
+     "walkthrough": "'So awfully nonchalant' reads as one phrase, but 'so' belongs to the anagram letters and 'awfully' is the anagram signal.",
+     "definitionFit": "Both describe someone casually unconcerned, without a care."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "awfully"
+    }
+   }
   },
   {
    "number": 14,
@@ -210,7 +673,58 @@
     "text": "Plant for a man in distress",
     "enumeration": "8"
    },
-   "solution": "SHAMROCK"
+   "solution": "SHAMROCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "distress",
+       "at": 19,
+       "gives": "SHOCK",
+       "note": "shock is a state of great distress after something upsetting"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 10,
+         "note": "taken as written"
+        },
+        {
+         "words": "man",
+         "at": 12,
+         "gives": "MR",
+         "note": "Mr is the title used for a man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brings a pot plant to cheer up an unhappy man.",
+     "definitionFit": "It is a clover-like growth with three leaves, the national emblem of Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "distress"
+    }
+   }
   },
   {
    "number": 15,
@@ -224,7 +738,42 @@
     "text": "Mild as can be-so dreary",
     "enumeration": "6"
    },
-   "solution": "DISMAL"
+   "solution": "DISMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dreary",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be-so",
+       "at": 8,
+       "note": "can be so says the letters could be arranged in another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mild as",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains that a spell of very mild weather is dull.",
+     "walkthrough": "'Mild as can be' is a set phrase, but it splits after 'as': 'can be-so' is the anagram signal.",
+     "definitionFit": "Both describe something gloomy and cheerless, such as a wet grey day."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Mild"
+    }
+   }
   },
   {
    "number": 16,
@@ -237,6 +786,52 @@
    "clue": {
     "text": "Looking for a singer in key",
     "enumeration": "8"
+   },
+   "solution": "AWAITING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looking for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "singer",
+       "at": 14,
+       "gives": "WAIT",
+       "note": "a wait is an old British name for a street singer of Christmas carols"
+      },
+      {
+       "words": "in",
+       "at": 21,
+       "note": "taken as written"
+      },
+      {
+       "words": "key",
+       "at": 24,
+       "gives": "G",
+       "note": "G is a musical key"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is trying to find a vocalist who can hold a tune.",
+     "walkthrough": "'In' is not a container signal here: its two letters go straight into the answer.",
+     "definitionFit": "Both mean expecting something to come, as in looking for a reply by Friday."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Looking"
+    }
    }
   },
   {
@@ -250,6 +845,33 @@
    "clue": {
     "text": "Change places",
     "enumeration": "6"
+   },
+   "solution": "RESITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Change places",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Change places",
+       "at": 0,
+       "note": "this sounds like two people swapping seats, but read it as moving something from one location to another"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To move a building or business to a new location is to change the place where it stands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "places"
+    }
    }
   },
   {
@@ -264,7 +886,49 @@
     "text": "A duty carrying the queen's train",
     "enumeration": "8"
    },
-   "solution": "EXERCISE"
+   "solution": "EXERCISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "train",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 7,
+       "note": "carrying something means holding it, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A duty",
+       "at": 0,
+       "gives": "EXCISE",
+       "note": "excise is a tax charged on goods such as alcohol and tobacco"
+      },
+      {
+       "words": "the queen's",
+       "at": 16,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, Queen Elizabeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An attendant has the job of holding up the back of the queen's dress.",
+     "walkthrough": "'Train' looks like the trailing part of a royal gown, but it is a verb here.",
+     "definitionFit": "Both mean to work the body to get fit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "train"
+    }
+   }
   },
   {
    "number": 19,
@@ -277,6 +941,60 @@
    "clue": {
     "text": "Rage in a frenzy over the French feast",
     "enumeration": "6"
+   },
+   "solution": "REGALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "feast",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 17,
+       "note": "in a down answer, over means one piece is written above the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in a frenzy",
+         "at": 5,
+         "note": "a frenzy is wild, disordered activity, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rage",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the French",
+       "at": 22,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is furious about a French banquet.",
+     "walkthrough": "'In a frenzy' turns RAGE into REGA, and 'over' puts that above the French word in this down answer.",
+     "definitionFit": "Both mean to entertain someone lavishly with food and drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -291,7 +1009,48 @@
     "text": "The bill the dog chewed up? That's right!",
     "enumeration": "8"
    },
-   "solution": "ACCURATE"
+   "solution": "ACCURATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "right",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is short for account, a bill to be paid"
+      },
+      {
+       "words": "the dog",
+       "at": 9,
+       "gives": "CUR",
+       "note": "a cur is a mongrel or bad-tempered dog"
+      },
+      {
+       "words": "chewed up",
+       "at": 17,
+       "gives": "ATE",
+       "note": "if you chewed up your food, you ate it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confirms that the invoice was destroyed by their pet.",
+     "walkthrough": "'Chewed up' looks like an anagram signal, but it simply gives a word for eating.",
+     "definitionFit": "Both mean correct and free from error."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 21,
@@ -305,7 +1064,34 @@
     "text": "Forever at a dandy's throat",
     "enumeration": "6"
    },
-   "solution": "CRAVAT"
+   "solution": "CRAVAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forever at a dandy's throat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Forever at a dandy's throat",
+       "at": 0,
+       "note": "being at someone's throat sounds like quarrelling, but read it as something a stylish man always wears around his neck"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a neckcloth, the usual wear of a fashionable man of the Regency period."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "throat"
+    }
+   }
   },
   {
    "number": 22,
@@ -318,6 +1104,42 @@
    "clue": {
     "text": "Fashion design with a name to it",
     "enumeration": "6"
+   },
+   "solution": "SIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with a name to it",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Fashion",
+       "at": 0,
+       "note": "to fashion is to make or shape something, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "design",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of couture carries a famous label.",
+     "walkthrough": "'Fashion design' reads as one phrase, but 'Fashion' is a verb here and the anagram signal.",
+     "definitionFit": "A letter or painting with its author's signature has a name to it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Fashion"
+    }
    }
   },
   {
@@ -332,7 +1154,29 @@
     "text": "Gives the letters of magic formulae",
     "enumeration": "6"
    },
-   "solution": "SPELLS"
+   "solution": "SPELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gives the letters of",
+      "at": 0,
+      "meaning": "says a word one letter at a time"
+     },
+     {
+      "text": "magic formulae",
+      "at": 21,
+      "meaning": "words a witch or wizard chants to make something happen"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Saying a word letter by letter, and the incantations of a witch, share this one word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 23,
@@ -346,7 +1190,34 @@
     "text": "An individual who tries and tries",
     "enumeration": "10"
    },
-   "solution": "MAGISTRATE"
+   "solution": "MAGISTRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An individual who tries and tries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An individual who tries and tries",
+       "at": 0,
+       "note": "this sounds like someone who never gives up, but to try can also mean to hear a case in court"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This person sits in court and hears one case after another, so tries people repeatedly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tries"
+    }
+   }
   },
   {
    "number": 24,
@@ -359,6 +1230,29 @@
    "clue": {
     "text": "Boot bag",
     "enumeration": "4"
+   },
+   "solution": "SACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boot",
+      "at": 0,
+      "meaning": "to boot someone out is to dismiss them from a job"
+     },
+     {
+      "text": "bag",
+      "at": 5,
+      "meaning": "a large, strong container for coal or potatoes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To boot an employee out is to dismiss them, and a coal or potato bag has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Boot"
+    }
    }
   },
   {
@@ -372,6 +1266,48 @@
    "clue": {
     "text": "The kind alternative in a way",
     "enumeration": "4"
+   },
+   "solution": "SORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kind",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a way",
+       "at": 24,
+       "gives": "ST",
+       "note": "ST is short for street, a way through a town"
+      },
+      {
+       "words": "alternative",
+       "at": 9,
+       "gives": "OR",
+       "note": "or is the word that introduces an alternative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One option is, in some respects, the more considerate one.",
+     "definitionFit": "Both mean a type or class of thing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "kind"
+    }
    }
   },
   {
@@ -385,6 +1321,49 @@
    "clue": {
     "text": "Read about a woman's gun",
     "enumeration": "6"
+   },
+   "solution": "CANNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gun",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean around, so one piece goes around the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Read",
+       "at": 0,
+       "gives": "CON",
+       "note": "con is an old verb meaning to study or read carefully"
+      },
+      {
+       "words": "a woman's",
+       "at": 11,
+       "gives": "ANN",
+       "note": "Ann is a woman's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone studies an article on a weapon belonging to a woman.",
+     "walkthrough": "'Read about' reads as one phrase, but 'about' means 'around' here and is the container signal.",
+     "definitionFit": "It is a large, heavy weapon, once used to fire iron balls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -399,7 +1378,43 @@
     "text": "A slippery informer in the main?",
     "enumeration": "8"
    },
-   "solution": "EELGRASS"
+   "solution": "EELGRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the main",
+      "at": 20,
+      "note": "the main is an old word for the open sea, so these words say where the thing is found instead of naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A slippery",
+       "at": 0,
+       "gives": "EEL",
+       "note": "an eel is the proverbial slippery creature, as in 'slippery as an eel'"
+      },
+      {
+       "words": "informer",
+       "at": 11,
+       "gives": "GRASS",
+       "note": "grass is British slang for someone who informs on criminals to the police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a shifty police informant is, on the whole, what they are dealing with.",
+     "walkthrough": "'In the main' usually means 'mostly', but the main is also the sea. The definition gives only the place where this plant lives.",
+     "definitionFit": "It is a plant with long narrow leaves that grows under the sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   }
  ]
 }
