@@ -71,6 +71,15 @@ def why_failed(out, most=15):
     return [x.strip()[:400] for x in hits[:most]] + more
 
 
+def annotate(item, lines):
+    """Name a failed script and why on the run's page (an ::error annotation, at most ten a step): the
+    log needs a GitHub login to read, an annotation does not."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    text = "\n".join([item, *lines]).replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+    print(f"::error::{text}")
+
+
 def tree_state(early=False):
     # While the index builds beside the scripts, index.html (the one tracked file the build
     # restamps) changes under them; everything else the build writes is ignored by git.
@@ -156,6 +165,7 @@ def main():
             print(f"  - {item}")
             for line in why.get(item, ()):
                 print(f"      {line}")
+            annotate(item, why.get(item, ()))
         return 1
     print(f"{len(items)} script(s) passed")
     return 0
