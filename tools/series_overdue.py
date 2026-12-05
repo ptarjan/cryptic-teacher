@@ -13,8 +13,8 @@ Pure code, no model call. For each series in the puzzle index:
     least 60% of the busiest weekday's puzzles AND occurred in at least WEEKLY_MIN of the weeks.
     Series too sparse for that (monthly, fortnightly) are judged by their usual interval
     instead: overdue once the days since the last puzzle exceed 1.5x the median gap + 3.
-  * An expected day in the last WINDOW days with no puzzle is a gap once it is older than the
-    series' grace. The grace is the 90th percentile of the arrival lags this script itself has
+  * An expected day in the last WINDOW days (more for a series whose grace would leave less than
+    a week of them) with no puzzle is a gap once it is older than the series' grace. The grace is the 90th percentile of the arrival lags this script itself has
     observed (days between a puzzle's date and the first run that saw it; prize puzzles that
     arrive only with their solutions show up as a long lag), never below DEFAULT_GRACE.
   * A series whose whole window is missing is one gap, keyed "series@last-seen-date"; a series
@@ -44,7 +44,7 @@ DEAD_AFTER = 90
 SHARE = 0.6
 WEEKLY_MIN = 36  # a weekday must occur in this many of the year's ~52 weeks (a fortnightly paper has ~26)
 DEFAULT_GRACE = 2
-MAX_GRACE = 14
+MAX_GRACE = 21  # the Times Jumbo is blogged 14 days after it ran and filed a day later
 LAG_KEEP = 60  # observed lags kept per series
 
 
@@ -104,12 +104,13 @@ def find_gaps(dates, today, grace):
     gaps = {}
     if weekdays:
         missing = []
-        for back in range(grace, WINDOW + 1):
+        window = max(WINDOW, grace + 6)
+        for back in range(grace, window + 1):
             d = today - timedelta(back)
             if d.weekday() in weekdays and d not in dates:
                 missing.append(d)
         missing.sort()
-        window_start = today - timedelta(WINDOW)
+        window_start = today - timedelta(window)
         if missing and last < window_start + timedelta(1):
             shown = _fmt(missing[:3]) + (f" and {len(missing) - 3} more" if len(missing) > 3 else "")
             return {f"@{last}": f"nothing since {last}; missing {shown}"}

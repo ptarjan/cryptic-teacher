@@ -50,6 +50,12 @@ check(S.grace_for([]), S.DEFAULT_GRACE, "default grace")
 check(S.grace_for([5] * 10), 6, "learned grace, a day past the usual lag")
 check(S.grace_for([99] * 10), S.MAX_GRACE, "capped grace")
 
+# a Saturday paper filed 15 days after it ran is on time that day, and overdue once its lag has passed
+jumbo = {date(2026, 11, 14) - timedelta(7 * n) for n in range(0, 52)}
+late = S.grace_for([15])
+check(S.find_gaps(jumbo, date(2026, 12, 5), late), {}, "the Jumbo of 11-21 is not overdue on 12-05")
+check(list(S.find_gaps(jumbo, date(2026, 12, 8), late)), [":2026-11-21"], "a Jumbo past its lag is overdue")
+
 # observe: first run seeds, second records lag
 state = {}
 S.observe(state, {"x": {today - timedelta(1)}}, today)
