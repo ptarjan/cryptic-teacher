@@ -23227,7 +23227,8 @@ def picture_grid(parsed, gpath, sol=None, above=False):
     lattice of `gpath` measured but its cells are no crossword's (trove_grid.unchecked): trove_grid.read_grid's `refused` cells,
     with the printed solution's block pattern on the same side where it was read, are the evidence ftp.rebuild_picture searches
     with. As solution_grid: the grid must keep reconstruct_grid's conventions and ftp.match must lay the kept clues on it, with
-    at most ftp.MOST_LOST lights clueless."""
+    at most ftp.MOST_LOST lights clueless. A picture that is a crossword's in every way but one connected patch (ftp.detached_picture:
+    half-turn symmetric, every light two cells or more, each light numbered and counted as the clue list says) is the grid itself."""
     refused = []
     try:
         trove_grid.read_grid(gpath, refused=refused)
@@ -23236,6 +23237,9 @@ def picture_grid(parsed, gpath, sol=None, above=False):
     if not refused:
         return None
     side = len(refused[0])
+    detached = ftp.detached_picture(parsed, tuple(refused[0]))
+    if detached is not None:
+        return detached
     patterns = [tuple(refused[0])]
     if sol is not None and sol.get("box") is not None and paper_of(sol["dir"]).key != "galeindysunday":
         try:

@@ -1204,6 +1204,29 @@ def refused_picture(unread):
     return str(unread or "").startswith(("the lights are not one connected patch", "the light at "))
 
 
+#: The one convention a detached picture may break (reconstruct_grid.conventions_broken's words).
+DETACHED = ["white cells cut off from the rest of the grid"]
+
+
+def detached_picture(parsed, picture):
+    """`picture` (rows of "#" and ".") when it is the grid itself though its lights fall in more than one patch, else None.
+    Early printed grids (the Times of the 1940s-50s) have blocks that wall off part of the lights, and the lattice read them
+    right: the pattern is half-turn symmetric, breaks no other convention (a lone light or an all-block line would be a
+    misread), and match() lays every clue the page kept on a light of its number, direction and count, with every light
+    clued and at most MOST_LOST of them counted by no clue. A misread cell changes four lights' numbers, so that agreement is
+    the picture's proof, not the search's."""
+    if rg.conventions_broken(picture) != DETACHED:
+        return None
+    laid, _ = match(parsed, picture)
+    lights = rg.light_cells(picture)
+    inside = {cell for cells in lights.values() for cell in cells}
+    if laid is None or len(laid) != len(lights) \
+            or any(ch == "." and (y, x) not in inside for y, row in enumerate(picture) for x, ch in enumerate(row)) \
+            or sum(1 for text, enum, group in laid.values() if enum is None and not group) > MOST_LOST:
+        return None
+    return picture
+
+
 def rebuild_picture(parsed, patterns):
     """(grid, None) or (None, why): the grid of rebuild_near over the picture `patterns` (equal square block patterns, rows of "#"
     and ".") the page's own lattice measured, the one the clue list's numbers and counts allow that the picture disagrees with

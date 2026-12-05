@@ -52,4 +52,21 @@ check("a picture that says nothing files nothing", ftp.rebuild_picture(parsed, [
 check("no picture, no grid", ftp.rebuild_picture(parsed, [])[0] is None)
 check("read_grid takes refused", "refused" in inspect.signature(trove_grid.read_grid).parameters)
 
+# DETACHED_PICTURE: a symmetric picture whose blocks wall off part of the lights, every light clued (the 1946-09-26 Times grid).
+walled = ("..........#.###", ".#.#.#.#.......", "..........#.#.#", ".#.#.#.#.......", "..........#.#.#", ".#.#.#.#.......",
+          "#.#.#.....#.#.#", ".....#####.....", "#.#.#.....#.#.#", ".......#.#.#.#.", "#.#.#..........", ".......#.#.#.#.",
+          "#.#.#..........", ".......#.#.#.#.", "###.#..........")
+lit = R.light_cells(walled)
+walled_clues = {"across": [], "down": []}
+for (number, way), cells in sorted(lit.items()):
+    walled_clues[way].append({"tokens": [{number}], "text": "", "see": None, "enums": {str(len(cells))}})
+check("the walled picture breaks only connectivity", R.conventions_broken(walled) == ftp.DETACHED)
+check("a walled picture every clue lies on is the grid", ftp.detached_picture(walled_clues, walled) == walled)
+short = {w: [dict(c, enums={str(int(next(iter(c["enums"]))) + 1)}) if i == 3 and w == "across" else c
+             for i, c in enumerate(cs)] for w, cs in walled_clues.items()}
+check("a count the picture refuses leaves it unfiled", ftp.detached_picture(short, walled) is None)
+check("a clue list missing a light's clue leaves it unfiled", ftp.detached_picture(
+    {"across": walled_clues["across"][:-3], "down": walled_clues["down"]}, walled) is None)
+check("a connected picture is not this rule's", ftp.detached_picture(parsed, want) is None)
+
 sys.exit(1 if fails else 0)
