@@ -58,6 +58,21 @@ class Belongs(unittest.TestCase):
         found = key_fit.belongs_to(right, {"tls-128": self.other})
         self.assertIsNone(found)
 
+    def test_judge_refuses_a_key_nothing_proves(self):
+        plain = [entry(1, "across", "Plain definition", "BRONXCHEER")]
+        self.assertEqual(key_fit.judge(plain, {}, require_proof=True)[0], False)
+        self.assertEqual(key_fit.judge(plain, {})[0], True)
+
+    def test_judge_names_the_owner(self):
+        ok, why = key_fit.judge(self.own_clues, {"tls-128": self.other})
+        self.assertFalse(ok)
+        self.assertIn("tls-128", why)
+
+    def test_a_reprint_that_fits_both_is_not_moved(self):
+        both = [entry(2, "down", "Raise cost somehow to exclude from one's group", "OSTRACISE"),
+                entry(3, "down", "The rare TB contracted by American poet-consul", "BRETHARTE")]
+        self.assertIsNone(key_fit.belongs_to(both, {"x-2": self.other}))
+
     def test_no_clue_proves_nothing(self):
         self.assertIsNone(key_fit.belongs_to([entry(1, "across", "Plain definition", "BRONXCHEER")],
                                              {"x-2": [entry(1, "across", "Another one")]}))

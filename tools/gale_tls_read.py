@@ -394,6 +394,30 @@ def deadline(seconds):
         signal.signal(signal.SIGALRM, before)
 
 
+def key_verdict(n, new, found, store=STORE):
+    """(ok, why) for the key `new` (puzzle n, answers just read) takes from the page found["solutionFrom"]: a
+    grid is reused by many TLS puzzles (tls-125 took tls-128's key off the issue-129 page, caption unread, the
+    solution there printed one issue on, not the four the lags try), so the lags are chosen by clues. Every held
+    puzzle of the same blocks among the numbers the page may print (1 to 6 before its own, and n's neighbours)
+    is a candidate: not ok when another candidate's clues prove the key better than n's own, and, with
+    nothing proving any of it, not filed (key_fit.judge)."""
+    from fetch_puzzle import puzzle_path, read_puzzle_file
+    import key_fit
+    page = load_ledger(store).get(found.get("solutionFrom")) or {}
+    top = page.get("number") or n + SOLUTION_LAGS[0]
+    wanted = ({top - k for k in range(1, 7)} | set(range(n - 3, n + 4))) - {n}
+
+    def blocks(entries):
+        return {(e["number"], e["direction"], e["length"]) for e in entries}
+    cands = {}
+    for m in sorted(wanted):
+        path = puzzle_path(SERIES, m)
+        other = read_puzzle_file(path) if m > 0 and path.exists() else None
+        if other and blocks(other["entries"]) == blocks(new["entries"]):
+            cands[f"{SERIES}-{m}"] = other["entries"]
+    return key_fit.judge(new["entries"], cands, require_proof=True)
+
+
 def solve_unit(rel, store=STORE, saved=SAVED):
     """Take the solution grid printed in a later issue into the held puzzle `rel` ("tls:solution:N") names
     (a blank light only, as jr.solve_puzzle: refused when the grid's blocks are not the puzzle's or the
@@ -425,6 +449,11 @@ def solve_unit(rel, store=STORE, saved=SAVED):
         found["tool"] = TOOL
         verdict.update(found)
         verdict["tried"] = sorted(set(found.get("tried") or ()) | set(last.get("tried") or ()))
+        if new is not None:
+            ok, why = key_verdict(n, new, found, store)
+            if not ok:
+                verdict["refused"] = f"key not filed: {why}"
+                new = None
         if new is not None:
             before = provenance.check(old)
             try:

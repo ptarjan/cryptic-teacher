@@ -1699,8 +1699,28 @@ def check_new_misfit(old, new, flags):
     if not why and new.get("id"):
         why = clue_answer_fit.borrowed_grid(new, clue_answer_fit.neighbour_loader(new["id"]))
         why = why and f"its answers are {why}'s, the same grid under other clues"
+    if not why and new.get("id"):
+        why = misplaced_key(new)
     if why:
         flags.append(("FIT", new.get("id"), f"the answers cannot be these clues': {why}"))
+
+
+def misplaced_key(puzzle):
+    """Why the key `puzzle` holds is a nearby puzzle's (key_fit.belongs_to: that neighbour's clues prove
+    more of it than the puzzle's own, tls-125 holding tls-128's), or None. Reads the neighbours' files."""
+    import clue_answer_fit
+    import key_fit
+    load = clue_answer_fit.neighbour_loader(puzzle["id"])
+    near = {}
+    for off in range(-key_fit.NEIGHBOUR_SPAN, key_fit.NEIGHBOUR_SPAN + 1):
+        other = load(off) if off else None
+        if other and other.get("entries"):
+            near[other.get("id") or f"{off:+d}"] = other["entries"]
+    found = key_fit.belongs_to(puzzle.get("entries") or [], near)
+    if found:
+        return (f"its key is {found[0]}'s: that puzzle's clues prove {found[1]} of its answers, "
+                f"this puzzle's own {found[2]}")
+    return None
 
 
 def check_rewrite(old, new, flags):
