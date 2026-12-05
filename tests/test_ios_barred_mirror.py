@@ -8,7 +8,7 @@ import ios_barred as ib
 # Beelzebub 865's bars with the pair (3, 5, "r") / (8, 5, "r") left out: 13 across runs 7 cells, 27 across 7.
 ROWS = ["..b...br..b.", "..brrr....b.", "..b.......b.", "..b...r++rr.", "+rr+rr..b...", "...b..rrb...",
         "...+r...b..b", "...bbrrrr+r.", "r+rrr....b..", ".b.......b..", ".b...+rr.b..", "...r........"]
-found = {"rows": ROWS}
+found = {"rows": ROWS, "thin": 1.0, "sides": {}}
 bars = {min(s, ib.mirror_of(s)) for s in ib.sides_of(ROWS)}
 
 

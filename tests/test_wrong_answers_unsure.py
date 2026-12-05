@@ -51,7 +51,7 @@ fa.clue_answer_fit.answers_misfit = lambda pairs: None
 fa.held_file = lambda series, n: None
 fa.foreign_owner = lambda entries, read, series, number: None
 ents = [{"number": i, "direction": "across", "position": {"x": 0, "y": i}, "length": 5, "clue": {"enumeration": "5"},
-         "solution": ("ABCDE" if i < 2 else None)} for i in range(1, 29)]
+         "solution": ("ABCDE" if i <= 2 else None)} for i in range(1, 29)]
 grid_read = {f"{i}-across": "FGHIJ" for i in range(1, 27)}
 check("a grid of 26 stands against 2 held strays", None, fa.wrong_grid(ents, grid_read, "telegraph", 22780))
 full = [{**e, "solution": "ABCDE"} for e in ents]

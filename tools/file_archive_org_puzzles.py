@@ -25666,6 +25666,8 @@ _SOLUTION_PINS = {# wordnet() inflects by part of speech: the misread words it t
                 # sure_clashes (take() refuses another lattice's word against the lead's sure letters): a few lights read
                 # otherwise, due once as CLASH_STALE (a kept reading with a light clash_lights finds is read again).
                 "3fadfaf574ae7eef": "432a5818529a9b11",
+                # ios_barred.confirmed_bars: a barred puzzle grid's bars off its clue lists, no solution grid's reading moves.
+                "f546e3b5f8588792": "432a5818529a9b11",
                   "9ff3ed21e28ff949": "432a5818529a9b11",
                   "662de021abadb2c7": "432a5818529a9b11",
                   "8e4b770296908774": "432a5818529a9b11",  # zeros_read moved into clue_text: the same read
