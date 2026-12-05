@@ -455,13 +455,6 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "to start with",
-       "at": 61,
-       "note": "to start with puts the jumbled piece at the front, ahead of the country"
-      }
-     ],
      "parts": [
       {
        "op": "container",
@@ -469,7 +462,8 @@
         {
          "text": "in",
          "at": 40,
-         "note": "in places the thousand inside the jumbled letters"
+         "pick": 2,
+         "note": "in places one piece inside another"
         }
        ],
        "parts": [
@@ -479,20 +473,21 @@
           {
            "text": "disorderly",
            "at": 43,
-           "note": "disorderly says these letters are out of order and must be rearranged"
+           "note": "disorderly means not in proper order, so the letters are rearranged"
           }
          ],
          "parts": [
           {
-           "words": "action",
+           "words": "action to start with",
            "at": 54,
-           "note": "taken as written"
+           "gives": "ACTION",
+           "note": "action is used as written, and 'to start with' says this part comes first"
           }
          ]
         },
         {
-         "words": "a thousand",
-         "at": 29,
+         "words": "thousand",
+         "at": 31,
          "gives": "M",
          "note": "M is the Roman numeral for a thousand"
         }
@@ -502,17 +497,16 @@
        "words": "country",
        "at": 13,
        "gives": "NATION",
-       "note": "a nation is a country"
+       "note": "a country is a nation"
       }
      ]
     },
     "explanation": {
-     "surface": "An environmental report on pollution across a country, with a thousand cases of disorderly action.",
-     "walkthrough": "'disorderly' turns action into CONTAI, M goes 'in' it, and 'to start with' places that before NATION.",
-     "definitionFit": "Contamination is the fouling of air, water or land by harmful substances, which is what pollution means."
+     "surface": "A nation's pollution problem brings a thousand people out in a rowdy protest.",
+     "definitionFit": "Both describe the fouling of something, such as a river, by harmful substances."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "action"
     }

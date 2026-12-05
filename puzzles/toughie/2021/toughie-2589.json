@@ -996,26 +996,22 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "to start with",
-       "note": "this places the piece it follows at the very front of the answer"
-      }
-     ],
      "parts": [
       {
        "op": "deletion",
        "indicators": [
         {
          "text": "short",
-         "note": "something short is lacking its full length, so the word loses its final letter"
+         "at": 38,
+         "note": "short means not full length, so a word loses its last letter"
         }
        ],
        "parts": [
         {
-         "words": "task",
+         "words": "task to start with",
+         "at": 44,
          "gives": "JOB",
-         "note": "a job is a task"
+         "note": "a task is a job, and 'to start with' says it comes first"
         },
         {
          "gives": "B"
@@ -1023,31 +1019,44 @@
        ]
       },
       {
-       "op": "anagram",
+       "op": "container",
        "indicators": [
         {
-         "text": "getting whipped",
-         "note": "whipping beats things up like eggs, so the letters are churned into a new order"
+         "text": "in",
+         "at": 11,
+         "note": "in places one piece inside another"
         }
        ],
        "parts": [
         {
-         "words": "one",
-         "gives": "I",
-         "note": "I = one, the Roman numeral"
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "getting whipped",
+           "at": 20,
+           "note": "whipped means beaten and stirred up, as cream is, so the letters are mixed"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Seoul",
+           "at": 14
+          }
+         ]
         },
         {
-         "words": "Seoul",
-         "note": "as printed"
+         "words": "one",
+         "at": 7,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A boxer in Seoul takes a beating after a brief job.",
-     "walkthrough": "The I goes into SEOUL and the mix is jumbled; the task, minus its last letter, leads.",
-     "definitionFit": "The American 'Brown Bomber' was world heavyweight champion from 1937 to 1949."
+     "surface": "A fighter takes a beating in South Korea, in what began as a quick job.",
+     "definitionFit": "The American known as the Brown Bomber was world heavyweight champion from 1937 to 1949."
     },
     "features": {
      "answerInScene": true,
