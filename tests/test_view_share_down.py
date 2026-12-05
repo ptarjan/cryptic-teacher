@@ -30,8 +30,7 @@ def check(name, ok):
     fails += not ok
 
 
-stamp_dir = tempfile.TemporaryDirectory()
-downloads.SHARE_DOWN = Path(stamp_dir.name) / "share-down"   # this test's own, never the machine's
+real_silent, downloads._share_server_silent = downloads._share_server_silent, lambda: None   # no server asked
 pid = "azed-9998"
 puzzle = {"id": pid, "source": {"retrievedFrom": "newspaper"}}
 out = AC.TOOLS / f"_scan_{pid}.png"
@@ -63,10 +62,9 @@ try:
     check("no crop while the share is unreachable", AC.scan_path(puzzle) is None)
     check("a second read does not probe again", AC.scan_path(puzzle) is None and len(stats) == 1)
     downloads._SHARE_PROBE.clear()
-    check("another process takes this one's word", downloads.share_unreachable() and len(stats) == 1)
-    os.utime(downloads.SHARE_DOWN, (0, 0))
-    downloads._SHARE_PROBE.clear()
-    check("...until it is old, then it probes", downloads.share_unreachable() and len(stats) == 2)
+    downloads._share_server_silent = lambda: True
+    check("a silent server is down without a stat of the mount", downloads.share_unreachable() and len(stats) == 1)
+    downloads._share_server_silent = lambda: None
 finally:
     Path.stat = real_stat
     scan_crop.crop = real_crop

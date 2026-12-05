@@ -14,8 +14,8 @@ they stay on the media disk, under its "Gale crosswords" folder
 import errno
 import os
 import shutil
+import socket
 import sys
-import time
 from pathlib import Path
 
 import local_config
@@ -95,10 +95,29 @@ def disk_missing():
 _SHARE_PROBE = []
 
 
-#: Touched by a process that found the share down: for SHARE_DOWN_STANDS seconds the others
-#: take its word, since one stat of a dead share waits over 40 s (12-05).
-SHARE_DOWN = Path.home() / ".cache" / "cryptic-teacher" / "share-down"
-SHARE_DOWN_STANDS = 300
+def _share_server_silent():
+    """Whether the SMB server behind ROOT's mount refuses or ignores a connection: None when
+    ROOT is on no CIFS mount. Asked of the server, not the mount: a stat of a dead share waits
+    minutes, uninterruptible, and every other process's stat queues behind it (12-05)."""
+    try:
+        mounts = [line.split() for line in Path("/proc/mounts").read_text().splitlines()]
+    except OSError:
+        return None
+    root, best = os.fspath(ROOT), None
+    for _, point, kind, options, *_ in mounts:
+        point = point.replace("\\040", " ")
+        if (root + "/").startswith(point.rstrip("/") + "/") and (best is None or len(point) >= len(best[0])):
+            best = point, kind, options
+    if not best or best[1] not in ("cifs", "smb3"):
+        return None
+    addr = next((o[5:] for o in best[2].split(",") if o.startswith("addr=")), None)
+    if not addr:
+        return None
+    try:
+        socket.create_connection((addr, 445), timeout=3).close()
+        return False
+    except OSError:
+        return True
 
 
 def share_unreachable():
@@ -111,23 +130,14 @@ def share_unreachable():
     if os.environ.get("CT_DOWNLOADS"):
         return False
     if not _SHARE_PROBE:
-        try:
-            if time.time() - SHARE_DOWN.stat().st_mtime < SHARE_DOWN_STANDS:
-                _SHARE_PROBE.append(True)
-                return True
-        except OSError:
-            pass
+        if _share_server_silent():
+            _SHARE_PROBE.append(True)
+            return True
         try:
             (ROOT / ".on-media-disk").stat()
             _SHARE_PROBE.append(False)
         except OSError as e:
             _SHARE_PROBE.append(e.errno in MEDIA_DOWN_ERRNOS)
-            if _SHARE_PROBE[0]:
-                try:
-                    SHARE_DOWN.parent.mkdir(parents=True, exist_ok=True)
-                    SHARE_DOWN.touch()
-                except OSError:
-                    pass
     return _SHARE_PROBE[0]
 
 
