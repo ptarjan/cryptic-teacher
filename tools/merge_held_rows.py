@@ -17,11 +17,13 @@ row both changed keeps origin's changes in the fields the tree left alone and th
 tree's value in a field both changed (its run is still writing it).
 
 The common version is not remembered anywhere, so it is found: the version of
-the file, among HEAD's and the last commits that touched it, that differs from the
-tree's copy in the fewest rows. A tree that already moved past a stale copy (HEAD
-at origin, the file as it was days ago) is mended the same way, and a copy that
-is HEAD plus a run's few edits finds HEAD itself. A copy the merge cannot read
-is left as it is, and its path said on stderr."""
+the file, among HEAD's and the last commits that touched it, that holds all but
+the fewest rows of the tree's copy (common_version). A tree that already moved
+past a stale copy (HEAD at origin, the file as it was days ago) is mended the
+same way. A row the tree settled stays settled even when origin changed its text
+since: bringing those back would queue rows the tree's own detectors no longer
+flag, every sync. A copy the merge cannot read is left as it is, its path said
+on stderr."""
 import json
 import subprocess
 import sys
@@ -48,32 +50,50 @@ def parse(text):
         return None
 
 
-def items(x):
-    """The units a version is compared by: its rows, or the key/value pairs."""
+def keys(x):
+    """The ids a version holds: its rows', or its keys."""
     if isinstance(x, list):
-        return {json.dumps(r, sort_keys=True) for r in x}
-    if isinstance(x, dict):
-        return {json.dumps([k, v], sort_keys=True) for k, v in x.items()}
-    return set()
+        return {r.get("id") for r in x if isinstance(r, dict)}
+    return set(x) if isinstance(x, dict) else set()
 
 
-def common_version(path, head, mine):
-    """The text of `path` at HEAD or a recent commit of it that is closest to `mine`."""
-    best, best_d, seen = head, len(items(parse(head)) ^ mine), {head}
+def versions(path, head):
+    """The texts of `path`: HEAD's, then those of the last commits that touched it, newest first."""
     shas = (git("log", f"-n{HISTORY}", "--format=%H", "HEAD", "--", path) or "").split()
-    for sha in shas:
-        if best_d == 0:
-            break
-        text = git("show", f"{sha}:{path}")
-        if text is None or text in seen:
-            continue
-        seen.add(text)
+    r = subprocess.run(["git", "cat-file", "--batch"], input="".join(f"{s}:{path}\n" for s in shas).encode(),
+                       capture_output=True)
+    out, buf, i = [head], r.stdout, 0
+    while i < len(buf):
+        nl = buf.index(b"\n", i)
+        fields = buf[i:nl].split()
+        i = nl + 1
+        if len(fields) == 3 and fields[1] == b"blob":
+            size = int(fields[2])
+            out.append(buf[i:i + size].decode("utf-8", "replace"))
+            i += size + 1
+    return out
+
+
+def common_version(path, head, work):
+    """The version of `path` the tree's copy `work` grew from. Its copy is that
+    version less the rows it settled plus the rows it added, so the version holds
+    every row of the copy but the added ones: the fewest rows the copy has and
+    the version lacks. A version newer than the one the copy grew from lacks rows
+    origin has since removed (the copy still has them), a version older lacks rows
+    added since (the copy has them too), so only the right ones, and the older
+    versions that hold the same rows, come out at the fewest. Of those the oldest
+    is taken: a row the copy lacks and the version holds is a row the copy
+    settled, while a newer version would turn the rows origin added since into
+    rows the copy settled, and they would never arrive."""
+    mine = keys(work)
+    best, best_n = head, None
+    for text in versions(path, head):
         v = parse(text)
         if v is None:
             continue
-        d = len(items(v) ^ mine)
-        if d < best_d:
-            best, best_d = text, d
+        n = len(mine - keys(v))
+        if best_n is None or n <= best_n:
+            best, best_n = text, n
     return best
 
 
@@ -99,7 +119,7 @@ def merge_unlocked(path):
         return False
     if h == w:
         return False
-    base = common_version(path, head, items(w))
+    base = common_version(path, head, w)
     with tempfile.TemporaryDirectory() as d:
         o, a, b = (Path(d) / n for n in "oab")
         o.write_text(base)
