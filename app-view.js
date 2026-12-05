@@ -1202,14 +1202,33 @@
   // annotation stored, in clue order. A word the clue uses twice has one true
   // position here, where a search can only guess.
   function treeSpans(ann) {
-    const leaves = [];
+    const inds = [], leaves = [];
     const visit = (n) => {
       if (!n || typeof n !== "object") return;
       if (typeof n.words === "string" && typeof n.at === "number") leaves.push({ text: n.words, at: n.at });
+      (n.indicators || []).forEach((i) => { if (i && typeof i.text === "string" && typeof i.at === "number") inds.push({ text: i.text, at: i.at }); });
       (n.parts || []).forEach(visit);
     };
     visit(ann.wordplay);
-    return { leaves: leaves.sort((a, b) => a.at - b.at) };
+    const byAt = (a, b) => a.at - b.at;
+    return { inds: inds.sort(byAt), leaves: leaves.sort(byAt) };
+  }
+  // The tree's offset for each of ann.indicators, for an annotation that has a
+  // located tree but no markAt (a page built before markAt existed): the nth
+  // item of a text takes the nth tree indicator of that text, only when both
+  // lists hold the same number of it and the clue really has the text there.
+  function treeIndicatorAts(e, ann) {
+    const out = [], list = ann.indicators || [];
+    if (!ann.wordplay) return out;
+    const { inds } = treeSpans(ann), text = clueText(e), seen = {};
+    list.forEach((t, k) => {
+      const mine = inds.filter((x) => x.text === t.text);
+      const n = seen[t.text] = (seen[t.text] || 0) + 1;
+      if (mine.length !== list.filter((x) => x.text === t.text).length) return;
+      const i = cpToIdx(text, mine[n - 1].at);
+      if (i >= 0 && text.slice(i, i + t.text.length) === t.text) out[k] = mine[n - 1].at;
+    });
+    return out;
   }
   function placedFragments(e) {
     const ann = annOf(e);
@@ -1222,7 +1241,8 @@
       // by index into `indicators` and `linkWords`); an annotation without it
       // (a blog's marks) is searched.
       const at = ann.markAt || {};
-      (ann.indicators || []).forEach((t, k) => add(t.text, "ind", (at.indicators || [])[k], k));
+      const indAt = ann.markAt ? at.indicators || [] : treeIndicatorAts(e, ann);
+      (ann.indicators || []).forEach((t, k) => add(t.text, "ind", indAt[k], k));
       (ann.linkWords || []).forEach((t, k) => add(t, "link", (at.linkWords || [])[k]));
     }
     // A definition's position is stored, so it claims that span before anything
