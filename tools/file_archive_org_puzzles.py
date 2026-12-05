@@ -18506,6 +18506,26 @@ def wrong_grid(entries, answers, series, number, printed=None):
         alike = sum(theirs.get(k) == a for k, a in read.items())
         if alike >= WRONG_GRID_ALIKE and alike > agree:
             return f"{alike} of its answers are No {n}'s held ones at the same lights ({agree} this one's)"
+    return foreign_owner(entries, read, series, number)
+
+
+def foreign_owner(entries, read, series, number):
+    """Why a solution grid's reading `read` ({"12-across": word}) is a held puzzle's of the series, not No `number`'s, or
+    None: puzzle_integrity.foreign_answers, the rule the write gate refuses a file by, put to the reading before it is
+    taken. Its peers are every number within its span and every number one digit from `number`, which a misread
+    heading names (ftcryptic-3203 took 5203's grid, 4471 4171's, off a heading read a digit out): wrong_grid's
+    WRONG_GRID_REACH sees only the near ones, and a held title's date (printed) is no test of a grid another puzzle owns."""
+    import puzzle_integrity
+    places = {entry_id(e): e for e in entries or () if e.get("position")}
+    mine = {"id": f"{series}-{number}",
+            "entries": [{**places[k], "solution": a} for k, a in read.items() if a and k in places]}
+
+    def load(pid):
+        tail = pid.rsplit("-", 1)[1]
+        return held_file(series, int(tail)) if tail.isdigit() else None
+    found = puzzle_integrity.foreign_answers(mine, load)
+    if found:
+        return f"{len(found[1])} of its answers are {found[0]}'s held ones at the same lights"
     return None
 
 
@@ -23021,6 +23041,12 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 else:
                     answers, other_grid = {}, OTHER_GRID
                     info = {**info, "refused": OTHER_GRID}
+        if not other_grid and answers and not info.get("refused"):
+            # FOREIGN_OWNER: a first filing has no held file for wrong_grid to hold the reading against; a held puzzle of
+            # the series (a number near, or one digit from this one's: a heading misread) that owns these answers does.
+            other_grid = foreign_owner(puzzle["entries"], answers, filing_series(paper), n)
+            if other_grid:
+                answers, info = {}, {**info, "refused": other_grid}
         if other_grid:
             verdict["wrongGrid"] = other_grid
         else:
