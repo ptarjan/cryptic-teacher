@@ -33,8 +33,12 @@ assert "ran out of turns" in sf.why_no_fill("Error: Reached max turns (30)")
 assert "refused" in sf.why_no_fill("I can't help with that request.")
 
 # --- the grid refused: which clue lacks an answer -----------------------------
-record = clues_only.read("book-12017")
-assert record, "book-12017's clues-only file is tracked"
+# A fixed list, not the held file: book-12017's has since lost the junk 17th clue.
+record = {"dimensions": {"cols": 15, "rows": 15}, "clues": {
+    d: [{"clue": {"text": f"{d} {i}", "enumeration": str(n)}, "length": n} for i, n in enumerate(lens)]
+    for d, lens in (("across", [8, 6, 5, 9, 7, 7, 4, 10, 10, 4, 7, 7, 9, 5, 6, 8]),
+                    ("down", [8, 5, 14, 7, 7, 9, 6, 4, 14, 9, 8, 7, 7, 6, 5, 4, 4]))}}
+clues_only.read = lambda pid, root=None: record if pid == "book-12017" else None
 verdict = tmp / "verdict"
 verdict.write_text("book-12017: REJECTED, held clues-only, nothing written:\n"
                    "  no single grid holds these answers: 16 down answers for 17 down clues\n")

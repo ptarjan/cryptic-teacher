@@ -323,7 +323,14 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
     # line per percent into a log somebody has to read a failure out of.
     # A sparse job (CT_SPARSE set) is made without a checkout and narrowed below,
     # so its first run never writes the 97k puzzle files it will not read.
-    git -C "$_ct_main" worktree add -q --detach ${CT_SPARSE:+--no-checkout} "$_ct_tree" origin/master || {
+    # One add at a time: git reads every other tree's record as it adds one, and
+    # dies on a record another add has half written ("failed to read .../commondir").
+    # The lock covers the record alone; a full tree's files are written after it.
+    { (
+      flock -w 60 5 || exit 1
+      git -C "$_ct_main" worktree add -q --detach --no-checkout "$_ct_tree" origin/master 5>&-
+    ) 5>"$(git -C "$_ct_main" rev-parse --path-format=absolute --git-common-dir)/ct-worktree-add.lock" &&
+      { [ -n "${CT_SPARSE:-}" ] || git -C "$_ct_tree" reset -q --hard; }; } || {
       echo "WORKTREE: cannot create $_ct_tree" >&2
       _ct_tree=""
     }
