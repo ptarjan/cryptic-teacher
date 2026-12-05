@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "1-across": "DISCOMPOSE",
    "2-down": "IRISES",
@@ -42,6 +42,9 @@
    "24-down": "BENT"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,7 +58,60 @@
     "text": "Nightclub model without a male is upset",
     "enumeration": "10"
    },
-   "solution": "DISCOMPOSE"
+   "solution": "DISCOMPOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "upset",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 16,
+       "note": "without has an old sense of 'on the outside of', so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Nightclub",
+         "at": 0,
+         "gives": "DISCO",
+         "note": "a disco is a club for dancing at night"
+        },
+        {
+         "words": "model",
+         "at": 10,
+         "gives": "POSE",
+         "note": "to model for an artist is to pose"
+        }
+       ]
+      },
+      {
+       "words": "a male",
+       "at": 24,
+       "gives": "M",
+       "note": "M is the usual abbreviation for male"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nightclub's model is distressed because there is no man in their life.",
+     "walkthrough": "'without' looks like 'lacking', but here it means 'outside', as in the hymn's 'without a city wall'.",
+     "definitionFit": "Both verbs mean to disturb someone's calm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 2,
@@ -69,7 +125,42 @@
     "text": "A family of flowering plants-one climbs",
     "enumeration": "6"
    },
-   "solution": "IRISES"
+   "solution": "IRISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A family of flowering plants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 29,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "climbs",
+       "at": 33,
+       "gives": "RISES",
+       "note": "to climb is to rise, so 'climbs' gives 'rises'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a group of garden plants, a single member grows up the wall.",
+     "walkthrough": "'climbs' suggests a climbing plant or letters going upwards in a down clue; it is just a synonym.",
+     "definitionFit": "Flags and their relatives, with sword-shaped leaves and showy blooms, make up this group."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "climbs"
+    }
+   }
   },
   {
    "number": 3,
@@ -83,7 +174,42 @@
     "text": "Scheme to study a high church feature",
     "enumeration": "8"
    },
-   "solution": "CONSPIRE"
+   "solution": "CONSPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scheme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "study",
+       "at": 10,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "a high church feature",
+       "at": 16,
+       "gives": "SPIRE",
+       "note": "a spire is the tall pointed structure on top of a church tower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a plan to research something found in ritual-loving Anglican worship.",
+     "walkthrough": "'High church' suggests the Anglican wing fond of ceremony, but the feature is simply a long way up.",
+     "definitionFit": "As verbs, both mean to plot secretly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 4,
@@ -97,7 +223,35 @@
     "text": "A means of increasing the viewer's interest",
     "enumeration": "10"
    },
-   "solution": "MICROSCOPE"
+   "solution": "MICROSCOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A means of increasing the viewer's interest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A means of increasing the viewer's interest",
+       "at": 0,
+       "note": "the viewer's interest can be the thing being looked at, which is made to appear larger"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a trick for winning a television audience, but the viewer is looking through a lens.",
+     "definitionFit": "This instrument magnifies the tiny object that interests the person looking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "viewer's"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,7 +265,42 @@
     "text": "When done, carry out ham",
     "enumeration": "7"
    },
-   "solution": "OVERACT"
+   "solution": "OVERACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ham",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "When done",
+       "at": 0,
+       "gives": "OVER",
+       "note": "something is over when it is done"
+      },
+      {
+       "words": "carry out",
+       "at": 11,
+       "gives": "ACT",
+       "note": "to carry out a deed is to act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook is told to take the meat from the kitchen once it is ready.",
+     "walkthrough": "The ham looks like a joint of meat, but it is a verb from the theatre.",
+     "definitionFit": "To ham is to perform on stage with exaggerated emotion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ham"
+    }
+   }
   },
   {
    "number": 6,
@@ -125,7 +314,41 @@
     "text": "Some keep icily cool, being heroic",
     "enumeration": "4"
    },
-   "solution": "EPIC"
+   "solution": "EPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heroic",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part, so a stretch of the letters is wanted and the rest is ignored"
+      }
+     ],
+     "parts": [
+      {
+       "words": "keep icily cool",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain brave people stay perfectly calm.",
+     "walkthrough": "'Some' reads as 'some people', but it signals that part of the following text is taken.",
+     "definitionFit": "Both describe deeds on the grand scale of Homer's poems."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 7,
@@ -139,7 +362,50 @@
     "text": "Having to interview many fewer, one doesn't get the pip",
     "enumeration": "8"
    },
-   "solution": "SEEDLESS"
+   "solution": "SEEDLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one doesn't get the pip",
+      "at": 32,
+      "note": "the clue gives a sentence where the answer is an adjective: with such fruit, no pip is found"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "interview",
+       "at": 10,
+       "gives": "SEE",
+       "note": "to interview a candidate is to see them"
+      },
+      {
+       "words": "many",
+       "at": 20,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      },
+      {
+       "words": "fewer",
+       "at": 25,
+       "gives": "LESS",
+       "note": "fewer is used for a smaller number, as less is for a smaller amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An interviewer with a shorter list of candidates is not so irritated.",
+     "walkthrough": "To 'get the pip' is British slang for becoming annoyed; here the pip is the one in a grape or an orange.",
+     "definitionFit": "Grapes of this kind have no pips for the eater to find."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pip"
+    }
+   }
   },
   {
    "number": 8,
@@ -158,6 +424,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HAIRSTROKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fine line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a musical",
+       "at": 13,
+       "gives": "HAIR",
+       "note": "Hair is the 1967 rock musical about hippies"
+      },
+      {
+       "words": "hit",
+       "at": 23,
+       "gives": "STROKE",
+       "note": "a hit with a bat or racket is a stroke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A successful show contains a splendid lyric.",
+     "walkthrough": "'musical hit' reads as one successful show, but the two words work separately.",
+     "definitionFit": "In handwriting, it is a very thin mark made by the pen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hit"
+    }
    }
   },
   {
@@ -172,7 +474,52 @@
     "text": "A woman needs ample change, note",
     "enumeration": "6"
    },
-   "solution": "PAMELA"
+   "solution": "PAMELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 20,
+         "note": "to change something is to alter it, so these letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ample",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "note",
+       "at": 28,
+       "gives": "A",
+       "note": "A is one of the notes of the musical scale, A to G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone out shopping has to carry plenty of coins and a banknote.",
+     "walkthrough": "'change' reads as coins and 'note' as paper money; the first signals the anagram and the second is musical.",
+     "definitionFit": "It is a female first name, one example of the many that could be meant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 10,
@@ -186,7 +533,49 @@
     "text": "Tip-top boat carrying cash",
     "enumeration": "8"
    },
-   "solution": "PINNACLE"
+   "solution": "PINNACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tip-top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 13,
+       "note": "something carrying a load has it inside, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boat",
+       "at": 8,
+       "gives": "PINNACE",
+       "note": "a pinnace is a small boat that served a larger ship"
+      },
+      {
+       "words": "cash",
+       "at": 22,
+       "gives": "L",
+       "note": "L stands for pounds, the British currency, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A first-rate vessel is transporting money.",
+     "walkthrough": "'Tip-top' reads as an adjective praising the boat, but it is a noun here. 'carrying' puts the pound sign's letter inside the boat.",
+     "definitionFit": "As a noun, a tip-top is the very highest point, the summit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tip-top"
+    }
+   }
   },
   {
    "number": 11,
@@ -197,8 +586,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "It An instrument of the law?",
+    "text": "An instrument of the law?",
     "enumeration": "8"
+   },
+   "solution": "RECORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An instrument of the law?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An instrument of the law?",
+       "at": 0,
+       "note": "the instrument can be one that is played, while the same word names a judge in England and Wales"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An 'instrument of the law' sounds like a statute or a writ. In England and Wales a barrister or solicitor can sit as a part-time judge under this title.",
+     "definitionFit": "The word names both a woodwind pipe taught in schools and a part-time judge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "instrument"
+    }
    }
   },
   {
@@ -213,7 +631,41 @@
     "text": "It's a backward province in Italy",
     "enumeration": "4"
    },
-   "solution": "ASTI"
+   "solution": "ASTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "province in Italy",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backward",
+       "at": 7,
+       "note": "backward means in the opposite direction, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of Italy is dismissed as undeveloped.",
+     "walkthrough": "'backward' reads as an insult to the province, but it signals the reversal.",
+     "definitionFit": "It is a city and province of Piedmont, known for sparkling wine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 12,
@@ -226,6 +678,35 @@
    "clue": {
     "text": "Room for a house here!",
     "enumeration": "10"
+   },
+   "solution": "AUDITORIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Room for a house here!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Room for a house here!",
+       "at": 0,
+       "note": "in the theatre, a house is the audience, as in 'a full house'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like an estate agent selling a building plot, but a theatre's 'house' is the people watching.",
+     "definitionFit": "This is the part of a theatre where the audience sits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "house"
+    }
    }
   },
   {
@@ -246,7 +727,68 @@
      }
     ]
    },
-   "solution": "SECONDBEST"
+   "solution": "SECONDBEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inferior",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 16,
+       "note": "what is held is kept within, so one part surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 9,
+       "gives": "SECT",
+       "note": "a school of thought or belief can be a sect"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "on",
+         "at": 24
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "falling to bits",
+           "at": 37,
+           "note": "something falling to bits breaks up, so its letters come apart and settle in another order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "beds",
+           "at": 32
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor boarding school struggles on although its dormitory furniture is collapsing.",
+     "walkthrough": "The surface suggests a run-down boarding school, but this 'school' is one of belief. 'falling to bits' gives DBES, which 'holding' puts inside.",
+     "definitionFit": "Something ranked just below the top choice is not as good as it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "school"
+    }
+   }
   },
   {
    "number": 14,
@@ -260,7 +802,41 @@
     "text": "They reckon Amos Turner needs sorting out",
     "enumeration": "10"
    },
-   "solution": "NUMERATORS"
+   "solution": "NUMERATORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They reckon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sorting out",
+       "at": 30,
+       "note": "sorting things out means putting them into a different arrangement, as happens to these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Amos Turner",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People think a man called Amos should be dealt with.",
+     "walkthrough": "'They reckon' reads as 'people think', but here reckoning is counting. Amos Turner is nobody in particular.",
+     "definitionFit": "Besides the top parts of fractions, the word can mean people who count."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reckon"
+    }
+   }
   },
   {
    "number": 15,
@@ -274,7 +850,11 @@
     "text": "Form loved PE",
     "enumeration": "7"
    },
-   "solution": "DEVELOP"
+   "solution": "DEVELOP",
+   "annotationWithheld": {
+    "why": "Form loved PE (7), as the scan prints it: DEVELOP is an anagram of LOVED PE, but 'Form' is the only word left and must be both the definition and the anagram indicator.",
+    "clue": "Form loved PE"
+   }
   },
   {
    "number": 16,
@@ -287,6 +867,49 @@
    "clue": {
     "text": "A country-dweller takes a drink after 6.50",
     "enumeration": "8"
+   },
+   "solution": "VILLAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A country-dweller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 32,
+       "note": "after means following, so one part comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "6.50",
+       "at": 38,
+       "gives": "VIL",
+       "note": "six is VI and fifty is L in Roman numerals"
+      },
+      {
+       "words": "a drink",
+       "at": 24,
+       "gives": "LAGER",
+       "note": "lager is a light beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from the countryside has a pint in the early evening.",
+     "walkthrough": "6.50 looks like a time of day, but it is two separate numbers, six and fifty.",
+     "definitionFit": "A person whose home is in a small rural community lives in the country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "6.50"
+    }
    }
   },
   {
@@ -300,6 +923,43 @@
    "clue": {
     "text": "A little devil in the matter of laying it on thick",
     "enumeration": "7"
+   },
+   "solution": "IMPASTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "laying it on thick",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A little devil",
+       "at": 0,
+       "gives": "IMP",
+       "note": "an imp is a small demon"
+      },
+      {
+       "words": "in the matter of",
+       "at": 15,
+       "gives": "ASTO",
+       "note": "'as to' means concerning, or in the matter of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is wickedly good at exaggerated flattery.",
+     "walkthrough": "'Laying it on thick' usually means flattering someone too much; here the stuff laid on is paint.",
+     "definitionFit": "This is the painter's technique of applying colour in heavy layers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "laying"
+    }
    }
   },
   {
@@ -314,7 +974,51 @@
     "text": "A more sober individual is needed for an artist's little boys",
     "enumeration": "8"
    },
-   "solution": "AMORETTI"
+   "solution": "AMORETTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "artist's little boys",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "more",
+       "at": 2,
+       "note": "taken as written"
+      },
+      {
+       "words": "sober",
+       "at": 7,
+       "gives": "TT",
+       "note": "TT is short for teetotal, never drinking alcohol"
+      },
+      {
+       "words": "individual",
+       "at": 13,
+       "gives": "I",
+       "note": "an individual is a single one, and I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter's young sons require a carer who drinks less.",
+     "walkthrough": "'more sober' reads as one comparative, but the two words work separately. The boys are painted, not the artist's sons.",
+     "definitionFit": "They are the chubby cupids seen in Italian paintings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "boys"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +1032,41 @@
     "text": "The senior magistrate making a report",
     "enumeration": "7"
    },
-   "solution": "PRAETOR"
+   "solution": "PRAETOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The senior magistrate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "making",
+       "at": 22,
+       "note": "making suggests building something new from materials, so the letters are used to construct another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a report",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leading judge is delivering an official account.",
+     "walkthrough": "'making' reads as 'delivering', but it signals the anagram. The magistrate belongs to ancient Rome.",
+     "definitionFit": "In ancient Rome this official ranked just below a consul and administered justice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "making"
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +1080,35 @@
     "text": "No philanthropist, though he does give things away",
     "enumeration": "10"
    },
-   "solution": "TALEBEARER"
+   "solution": "TALEBEARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No philanthropist, though he does give things away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No philanthropist, though he does give things away",
+       "at": 0,
+       "note": "giving things away can mean revealing secrets, not making gifts"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Give things away' suggests donations, but what this person gives away is other people's secrets.",
+     "definitionFit": "Someone who spreads gossip gives secrets away, which is hardly charity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "give"
+    }
+   }
   },
   {
    "number": 21,
@@ -356,7 +1122,42 @@
     "text": "Duck take advantage of the river",
     "enumeration": "4"
    },
-   "solution": "OUSE"
+   "solution": "OUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the river",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Duck",
+       "at": 0,
+       "gives": "O",
+       "note": "a duck is a batsman's score of nought in cricket, written 0 and read as O"
+      },
+      {
+       "words": "take advantage of",
+       "at": 5,
+       "gives": "USE",
+       "note": "to take advantage of something is to use it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Waterfowl make the most of the flowing water.",
+     "walkthrough": "The bird is a cricket score: a batsman out for nought has made a duck.",
+     "definitionFit": "Several English waterways have this name, including the one that flows through York."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Duck"
+    }
+   }
   },
   {
    "number": 22,
@@ -370,7 +1171,60 @@
     "text": "See about article about a spirited meeting",
     "enumeration": "6"
    },
-   "solution": "SEANCE"
+   "solution": "SEANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a spirited meeting",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean around, so one part surrounds the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "article",
+         "at": 10,
+         "gives": "AN",
+         "note": "'an' is the indefinite article in grammar"
+        },
+        {
+         "words": "about",
+         "at": 18,
+         "gives": "C",
+         "note": "C is short for circa, Latin for about, used with dates"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to deal with a newspaper piece on a lively gathering.",
+     "walkthrough": "The two 'about's do different jobs: the first means 'around' and the second is an abbreviation.",
+     "definitionFit": "People gather at one to contact the spirits of the dead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirited"
+    }
+   }
   },
   {
    "number": 23,
@@ -384,7 +1238,45 @@
     "text": "Bread and ale can be easy to digest",
     "enumeration": "8"
    },
-   "solution": "READABLE"
+   "solution": "READABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "easy to digest",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be",
+       "at": 14,
+       "note": "what something can be is what it may turn into, so the letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bread",
+       "at": 0
+      },
+      {
+       "words": "ale",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A simple meal of a loaf and beer may sit lightly on the stomach.",
+     "walkthrough": "'Digest' belongs to food on the surface, but here it means taking in what is written.",
+     "definitionFit": "Clear, enjoyable prose is taken in by the mind without effort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "digest"
+    }
+   }
   },
   {
    "number": 24,
@@ -398,7 +1290,29 @@
     "text": "A natural inclination to be crooked?",
     "enumeration": "4"
    },
-   "solution": "BENT"
+   "solution": "BENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A natural inclination",
+      "at": 0,
+      "meaning": "a leaning or talent someone is born with, such as a gift for music"
+     },
+     {
+      "text": "crooked?",
+      "at": 28,
+      "meaning": "not straight, and so also dishonest or corrupt in British slang"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is a person's aptitude or leaning; the other is curved, or dishonest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "inclination"
+    }
+   }
   },
   {
    "number": 25,
@@ -411,6 +1325,49 @@
    "clue": {
     "text": "Collecting recyclable stuff without the right means moving briskly!",
     "enumeration": "8"
+   },
+   "solution": "TROTTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moving briskly",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 28,
+       "note": "without can mean 'on the outside of', so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Collecting recyclable stuff",
+       "at": 0,
+       "gives": "TOTTING",
+       "note": "totting is British slang for picking saleable items out of rubbish, as a rag-and-bone man does"
+      },
+      {
+       "words": "the right",
+       "at": 36,
+       "gives": "R",
+       "note": "R is the usual abbreviation for right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scavenger with no permission to take scrap had better hurry off.",
+     "walkthrough": "'without' reads as 'lacking', so R seems to be removed; it means 'outside', so R goes in.",
+     "definitionFit": "A horse doing this goes faster than a walk but slower than a canter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -424,6 +1381,42 @@
    "clue": {
     "text": "Irregular wanting a Continental uniform",
     "enumeration": "6"
+   },
+   "solution": "UNEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irregular",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a Continental",
+       "at": 18,
+       "gives": "UN",
+       "note": "'un' is the word for 'a' in French, a language of continental Europe"
+      },
+      {
+       "words": "uniform",
+       "at": 32,
+       "gives": "EVEN",
+       "note": "something uniform is even, the same all over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier outside the regular army would like to wear foreign military dress.",
+     "walkthrough": "'Irregular' reads as a guerrilla fighter and 'uniform' as his clothes, but both are plain adjectives.",
+     "definitionFit": "A surface with bumps and dips is not level or regular."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "uniform"
+    }
    }
   },
   {
@@ -438,7 +1431,35 @@
     "text": "Revolutionary devices for fans",
     "enumeration": "10"
    },
-   "solution": "TURNSTILES"
+   "solution": "TURNSTILES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolutionary devices for fans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Revolutionary devices for fans",
+       "at": 0,
+       "note": "'revolutionary' can mean going round, and the fans can be supporters arriving at a match"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The fans are not cooling machines but football supporters, who push through rotating gates to get into the ground.",
+     "definitionFit": "These gates revolve to let sports supporters into a stadium one at a time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fans"
+    }
+   }
   }
  ]
 }
