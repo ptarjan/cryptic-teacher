@@ -2278,11 +2278,15 @@ def other_clue(was, new, clue, length):
 
 def spliced_lights(old, now):
     """{(number, direction)} of the held puzzle `old`'s lights whose clue words moved between clues: a held clue and the
-    reread's (`now`, {light: clue}) differ by words, and the words one has over the other are words another light's pair
-    has the other way round (the held 1 across's "upsetting auntie" is the reread's 1 down's, which the held 1 down
-    lacks), or the held clue is the reread's cut short (its words only the reread's first ones) in a puzzle where such a
-    move was found: its column's second line went with the others. Words are compared lower-cased as tokens."""
-    held, extra, missing = {}, {}, {}
+    reread's (`now`, {light: clue}) differ by words, and a run of words one holds at its start or end (a printed line or
+    tail, its count left out) is a run the reread has at the start or end of another light's clue, which the other held
+    clue lacks as that run (the held 1 across's "upsetting auntie" is the reread's 1 down's tail, which the held 1 down
+    lacks), the rest of both clues agreeing: the held clue's other words open or close the reread's, and the other held
+    clue's words outside the run are the reread's outside it. A word two clues merely share (a "the" misread in two
+    unrelated clues) is no such run. Also a held clue that is the reread's cut short (its words only the reread's first
+    ones) in a puzzle where such a move was found: its column's second line went with the others. Words are compared
+    lower-cased as tokens."""
+    held = {}
     for e in old.get("entries") or ():
         key = (e.get("number"), e.get("direction"))
         was = ((e.get("clue") or {}).get("text") or "").lower().split()
@@ -2290,16 +2294,49 @@ def spliced_lights(old, now):
         if not was or not new or was == new:
             continue
         held[key] = (was, new)
-        extra[key] = [w for w in was if w not in new]
-        missing[key] = [w for w in new if w not in was]
+    count = re.compile(r"^\([\d,\-; ]*\)?$|^[\d,\-; ]+\)$")
+    def bare(tokens):
+        return [t for t in tokens if not count.match(t)]
+    def edge_run(was, new):
+        """The held clue's words that the reread's lack at the held clue's start or end, else []: the reread's words
+        are the held ones before (or after) them, and the words left are the reread's own beginning or end."""
+        out = []
+        for i in range(len(was), 0, -1):
+            tail, rest = bare(was[i - 1:]), was[:i - 1]
+            if tail and rest and new[:len(rest)] == rest and not _inside(tail, new):
+                out.append(tail)
+                break
+        for i in range(1, len(was)):
+            head, rest = bare(was[:i]), was[i:]
+            if head and rest and new[len(new) - len(rest):] == rest and not _inside(head, new):
+                out.append(head)
+                break
+        return out
+    def arrives(run, was, new):
+        """Whether the run `run` is the reread's start or end and not a run of the held clue, the held clue's words outside
+        the run being the reread's."""
+        n = len(run)
+        if not n or _inside(run, was) or len(new) <= n:
+            return False
+        for rest in (new[:-n] if new[-n:] == run else None, new[n:] if new[:n] == run else None):
+            if rest and [t for t in was if t not in run] == rest:
+                return True
+        return False
     linked = set()
-    for j in held:
-        for k in held:
-            if j != k and extra[j] and missing[k] and (set(missing[k]) <= set(extra[j]) or set(extra[j]) <= set(missing[k])):
-                linked |= {j, k}
+    for j, (was_j, new_j) in held.items():
+        for run in edge_run(was_j, new_j):
+            for k, (was_k, new_k) in held.items():
+                if k != j and arrives(run, was_k, new_k):
+                    linked |= {j, k}
     if not linked:
         return set()
     return linked | {k for k, (was, new) in held.items() if len(was) < len(new) and new[:len(was)] == was}
+
+
+def _inside(run, tokens):
+    """Whether the token list `run` stands in `tokens` as one unbroken run."""
+    n = len(run)
+    return any(tokens[i:i + n] == run for i in range(len(tokens) - n + 1))
 
 
 def held_replaced(old, puzzle):

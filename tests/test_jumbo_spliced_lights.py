@@ -24,6 +24,17 @@ def main():
     # no move of words between clues: nothing is taken for a splice, a cut-short clue alone is not one
     old2 = {"entries": [entry(3, "down", "Dogmatic reader set fire to period")]}
     assert jr.spliced_lights(old2, {(3, "down"): {"text": "Dogmatic reader set fire to period record"}}) == set()
+    # one common word misread in two unrelated clues is no move: each held clue keeps its own text
+    old3 = {"entries": [entry(4, "across", "Drink the wine (5)"), entry(5, "down", "Sailor in boat")]}
+    now3 = {(4, "across"): {"text": "Drink wine"}, (5, "down"): {"text": "Sailor in the boat"}}
+    assert jr.spliced_lights(old3, now3) == set()
+    # a printed tail that left one clue and arrived at the end of another, the rest of each agreeing
+    old5 = {"entries": [entry(6, "across", "Pitch black before the sun rises (5)"), entry(7, "down", "Gloomy cellar")]}
+    now5 = {(6, "across"): {"text": "Pitch black"}, (7, "down"): {"text": "Gloomy cellar before the sun rises"}}
+    assert jr.spliced_lights(old5, now5) == {(6, "across"), (7, "down")}
+    # the same run arriving mid-clue, or the other clue's own words changed besides: not a move
+    now6 = {(6, "across"): {"text": "Pitch black"}, (7, "down"): {"text": "Gloomy before the sun rises cellar"}}
+    assert jr.spliced_lights(old5, now6) == set()
     print("ok")
 
 
