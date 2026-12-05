@@ -13565,11 +13565,39 @@ def held_scans(series):
 _HELD_SCANS = {}
 
 
+#: Gale's document id in a page url (link.gale.com/apps/doc/IM4202889632/INDA?...).
+GALE_DOC = re.compile(r"link\.gale\.com/apps/doc/([A-Za-z0-9]+)")
+
+
+def gale_doc(url):
+    """The Gale document id `url` names, else None."""
+    m = GALE_DOC.search(url or "")
+    return m.group(1) if m else None
+
+
+def held_gale_docs(series):
+    """{Gale document id: [numbers]} of every filed puzzle in a series that
+    names one, whatever its date. Callers must not mutate it."""
+    def make(files):
+        out = {}
+        for n, (_, url, _day) in files:
+            if doc := gale_doc(url):
+                out.setdefault(doc, []).append(n)
+        return out
+    return _held_memo(_HELD_GALE_DOCS, series, make)
+
+
+#: {series: {listing version: held_gale_docs' answer}}
+_HELD_GALE_DOCS = {}
+
+
 def same_scan(number, url, day, series):
     """Why `number` cannot file (None if it can): another number in the series
-    already holds this scan page `url` for `day`, so the OCR misread one
-    number."""
+    already holds this scan page `url` for `day` (a Gale document, one page of
+    one day's paper, for any date), so the OCR misread one number."""
     others = [m for m in held_scans(series).get((url, day.isoformat()), ()) if m != number]
+    if doc := gale_doc(url):
+        others = others or [m for m in held_gale_docs(series).get(doc, ()) if m != number]
     if others:
         return f"No {number} is the scan page No {others[0]} already holds ({url}, {day})"
     return None

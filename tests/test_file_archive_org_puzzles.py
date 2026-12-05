@@ -3524,6 +3524,13 @@ check("a scan page held under another number that day is refused, naming both",
 check("a refile of the number holding the page, and the page on another day, are not",
       [None, None], [f.same_scan(19129, url, D("1993-01-16"), "times"),
                      f.same_scan(19130, url, D("1993-01-18"), "times")])
+gale_url = "https://link.gale.com/apps/doc/IM4202889632/INDA?u=x&sid=bookmark-INDA"
+(scan_root / "puzzles" / "times" / "1993" / "times-19131.json").write_text(
+    json.dumps({"date": "1993-01-19", "source": {"url": gale_url}}))
+check("a Gale document held under another number is refused on any date; the holder's own refile and a plain url on another day are not",
+      [True, None, None], ["19131" in (f.same_scan(19132, gale_url, D("1993-01-20"), "times") or ""),
+                           f.same_scan(19131, gale_url, D("1993-01-19"), "times"),
+                           f.same_scan(19132, url, D("1993-01-20"), "times")])
 
 # held_dates() and held_scans() share one parse per file (held_files): a
 # read unit forked after plan() warmed it parses no file of the series,
