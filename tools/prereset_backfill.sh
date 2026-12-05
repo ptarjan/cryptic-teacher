@@ -798,6 +798,12 @@ pool_launch() {
     worker_quickset "$id" && return 1
   # A finished fill the media disk's absence kept (worker_apply's 4) is applied now, before any model call.
   pool_fill_kept "$id" && return 1
+  # A cold solve is checked against reference data on the media share (corroboration reads it): with the
+  # share silent its apply would defer, so no model call is paid for now. Left queued, nothing ledgered.
+  [ "$WAVE_WHAT" = Annotate ] && [ "$DRY_RUN" != 1 ] &&
+    { [ "$(worker_kind "$RUNS/$id.sid")" = solve ] || needs_solve "$id"; } &&
+    python3 tools/downloads.py unreachable &&
+    { echo "  [$id] skipped: it needs a solve and the media share does not answer, so it waits"; return 1; }
   # Memory pressure gate: while the machine is refaulting file cache (PSI some
   # avg10 above 1) a new run only deepens it, so hold the launch. Bounded, so
   # a stuck reading cannot stall the burn: worker count is untouched, launches
@@ -1138,10 +1144,18 @@ pool_replan() {
       echo "--- re-plan still running after ${waited}s: stopped, the queue keeps its order ---"
       break
     fi
+    # A reload was asked (USR1/HUP): reload_due holds it while POOL_PLAN_BUSY, so a slow outage kept
+    # old, broken code running for the whole budget. The planner is killed, the queue keeps its
+    # order, and run_pool's loop top reloads.
+    if [ "$RELOAD_ASKED" = 1 ] && [ "$POOL_HOLD" = 0 ]; then
+      pool_kill_tree "$pid"
+      echo "--- re-plan abandoned: a reload was asked, the queue keeps its order ---"
+      break
+    fi
     pool_topup
     # Not past the budget: every run finished is one more serial commit, and
     # the turn must come back round to the check above.
-    while [ $(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 )) -lt "$POOL_PLAN_SECS" ] &&
+    while [ $(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 )) -lt "$POOL_PLAN_SECS" ] && [ "$RELOAD_ASKED" != 1 ] &&
           p=$(pool_finished) && [ -n "$p" ]; do pool_reap; done
     sleep "$POOL_PLAN_POLL"
   done

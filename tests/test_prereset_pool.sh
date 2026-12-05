@@ -185,6 +185,7 @@ python3() {
         *) [ "$2" = --unsolved ] && [ "$3" = "$UNSOLVED_ID" ] ;;
       esac ;;
     tools/failed_inputs.py) : ;;
+    tools/downloads.py) [ -n "${SHARE_AWAY:-}" ] ;;   # `unreachable`: 0 when the share does not answer
     # `running daily annotate:<id>`: the nightly's unit for DAILY_HELD holds its lock
     tools/unit_queue.py) [ "$2 $3 $4" = "running daily annotate:${DAILY_HELD:-none}" ] ;;
     tools/apply_solution.py) echo "applied $2 $*" >>"$EVENTS"
@@ -330,6 +331,15 @@ check "with the disk still away it is tried, kept and marked, with no run and no
 launch_kept
 check "and is not tried again within the retry window" "1" "$(grep -c "^applied $KEPT" "$EVENTS")"
 APPLY_RC=0
+# A puzzle that needs a solve is not launched while the media share does not answer: no model
+# call, nothing ledgered; with the share back it launches as before.
+: >"$EVENTS"
+WAVE_WHAT=Annotate
+SHARE_AWAY=1
+away_out=$(pool_launch "$UNSOLVED_ID" 2>&1); away_rc=$?
+check "a solve is held while the share is down: skipped, no run" "1 0" "$away_rc $(grep -c "^start $UNSOLVED_ID" "$EVENTS")"
+case "$away_out" in *"the media share does not answer"*) check "and the line says why" 1 1 ;; *) check "and the line says why" 1 0 ;; esac
+unset SHARE_AWAY
 rm -f "$RUNS/$KEPT".* "$tree/tools/_ann_$KEPT.json"
 : >"$EVENTS"
 # The re-plan blocks the shell for minutes on a loaded machine, so a reordering

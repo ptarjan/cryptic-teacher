@@ -338,4 +338,8 @@ def migrate():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["unreachable"]:
+        # Exit 0 when the share does not answer (share_unreachable), for a shell to hold work
+        # that reads it before a model call is paid for.
+        sys.exit(0 if share_unreachable() else 1)
     print(os.fspath(ROOT))
