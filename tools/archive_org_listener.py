@@ -817,6 +817,28 @@ def spaced(text):
     return sum(ocr_clues.known(w.lower()) for w in re.findall(r"[A-Za-z]+", text))
 
 
+#: A clue's number with its asterisk (or dagger) hard after it: "16* Wine and Water (7)".
+STAR_LINE = re.compile(r"^\W{0,2}(\d{1,2})[A-Z]?\s?[*\u2020\u2021]")
+
+
+def starred(raws):
+    """{light id} the print stars: a line of the lists read "N*" under the ACROSS (DOWN) heading in at least half
+    of the readings' texts `raws`. The clue parsers drop a star by the number (a speck before the words), so the
+    clues of a puzzle that stars those with hints ("Clues asterisked contain hints") lost their marks."""
+    raws = list(raws)
+    seen = {}
+    for text in raws:
+        side, mine = None, set()
+        for line in text.splitlines():
+            if head := clue_text.heading_of(line.strip()):
+                side = head.lower()
+            elif side and (m := STAR_LINE.match(line)):
+                mine.add(f"{int(m.group(1))}-{side}")
+        for lid in mine:
+            seen[lid] = seen.get(lid, 0) + 1
+    return {lid for lid, n in seen.items() if raws and 2 * n >= len(raws)}
+
+
 def vote(words, verdict, cols=None, lengths=None, figures=False):
     """(verdict, {light: (text, enumeration, None)} or None) from each
     reader's words ({reader: [(x0, y0, x1, y1, text)]}): each reading's
@@ -829,7 +851,9 @@ def vote(words, verdict, cols=None, lengths=None, figures=False):
     words one reading doubled once (undoubled); tools/gale_listener.py's
     lists. Shared by every Listener page reader (tools/gale_listener.py's too)."""
     cols = cols or columns
-    texts = unjoined({k: fa.tidy(ellipsis_heads(text_of(cols(w)))) for k, w in words.items()})
+    raws = {k: ellipsis_heads(text_of(cols(w))) for k, w in words.items()}
+    texts = unjoined({k: fa.tidy(t) for k, t in raws.items()})
+    stars = starred(raws.values())
     tried = []
     for k, t in texts.items():
         parsed, why = parse(t, per_list=figures) if t.strip() else (None, "no words")
@@ -902,6 +926,10 @@ def vote(words, verdict, cols=None, lengths=None, figures=False):
                        or ocr_clues.single_opened(t, own)):
                 laid[lid] = (got, e, g)
                 continue
+            # A quotation the print itself leaves open ("'Who came from Ballywhacmacrew'. ...", a quote carried on
+            # over a gap of dots) is read alike, mark for mark, by two readers: those words are the print's own.
+            if sum(1 for o in own if o and o.replace(" ", "") == t.replace(" ", "")) >= 2:
+                continue
             # A quotation's end or start lost: a printed blank ("——'") no
             # reader sees, or a mark the vote dropped that no reading kept.
             laid[lid] = ("", e, g)
@@ -931,6 +959,9 @@ def vote(words, verdict, cols=None, lengths=None, figures=False):
             continue
         laid[tail] = (f"See {', '.join(nums)}", None, None)
         blank.pop(tail, None)
+    for lid, (t, e, g) in list(laid.items()):
+        if t and lid in stars and not t.startswith(("*", "\u2020")):
+            laid[lid] = ("*" + t, e, g)  # the print's asterisk (clues "contain hints"), kept as the filed lists keep it
     verdict["clues"] = len(laid)
     verdict["agreed"] = sum(1 for t, _, _ in laid.values() if t)
     if blank:

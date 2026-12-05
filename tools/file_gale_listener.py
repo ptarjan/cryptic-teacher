@@ -303,8 +303,13 @@ def mended(rows, clues, theme=None, lenient=False):
     # light's group names stay.
     last = max((number_of(lid)[0] for lid in have), default=10 ** 9)
     named = {g for c in clues.values() for g in (c.get("group") or ())}
-    for lid in sorted(set(clues) - set(have), key=order):
-        if text.get(lid) and number_of(lid)[0] > last and lid not in named:
+    # Noise is the few: more clues past the last light than stand on lights mean the grid is the misread part (No 1177
+    # prints five squares and a third list, "Through", of which one square's 5x5 grid took six clues and dropped 17),
+    # so none is dropped and the list does not fit that grid.
+    beyond = [lid for lid in sorted(set(clues) - set(have), key=order)
+              if text.get(lid) and number_of(lid)[0] > last and lid not in named]
+    if len(beyond) <= sum(1 for lid in clues if lid in have):
+        for lid in beyond:
             del clues[lid]
             notes[lid] = f"read beyond the grid's last light ({last}): not a clue"
     # A linked clue's tail ("See 30", No 261's 19 across of "(30) & (19
