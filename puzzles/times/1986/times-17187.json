@@ -15,9 +15,35 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
+  "printed": {
+   "1-across": "TRAVELLER",
+   "1-down": "TIMID",
+   "2-down": "ASIATIC",
+   "3-down": "EMBROIDER",
+   "4-down": "LEGERDEMAIN",
+   "5-down": "RIB",
+   "8-down": "STONECROP",
+   "9-across": "MAILBAG",
+   "11-across": "DITTO",
+   "16-down": "ALEXANDER",
+   "17-across": "ALTERNATIVE",
+   "18-down": "TEAROSE",
+   "19-across": "CAP",
+   "19-down": "CAESURA",
+   "21-down": "ELAND",
+   "24-across": "ISOLATE",
+   "26-across": "BEDOUIN",
+   "27-across": "GREED",
+   "28-across": "OVERREACH"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +57,29 @@
     "text": "The salesman who told Shelley of Ozymandias?",
     "enumeration": "9"
    },
-   "solution": "TRAVELLER"
+   "solution": "TRAVELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "salesman",
+      "at": 4,
+      "meaning": "a commercial representative who goes from town to town selling goods"
+     },
+     {
+      "text": "who told Shelley of Ozymandias",
+      "at": 13,
+      "meaning": "the person from an antique land whom the poet meets in the sonnet's opening line"
+     }
+    ],
+    "explanation": {
+     "surface": "A sales rep tells the poet Shelley about an ancient king.",
+     "definitionFit": "A commercial rep was once called this, and Shelley's sonnet begins 'I met a traveller from an antique land'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +93,58 @@
     "text": "Cotton fabric goes up endlessly — makes us apprehensive",
     "enumeration": "5"
    },
-   "solution": "TIMID"
+   "solution": "TIMID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "apprehensive",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "goes up",
+       "at": 14,
+       "note": "in a down entry, going up means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 22,
+         "note": "endlessly means without an end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cotton fabric",
+         "at": 0,
+         "gives": "DIMITY",
+         "note": "dimity is a stout cotton cloth with raised stripes"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cloth keeps rising in price, which worries us.",
+     "walkthrough": "'endlessly' cuts DIMITY to DIMIT, and 'goes up' turns that over.",
+     "definitionFit": "A shy or fearful person is easily made nervous."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +158,58 @@
     "text": "Mikado, perhaps? A second one with a muscular twitch",
     "enumeration": "7"
    },
-   "solution": "ASIATIC"
+   "solution": "ASIATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mikado, perhaps",
+      "at": 0,
+      "note": "the Mikado is one example, as 'perhaps' warns"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 17,
+       "note": "taken as written"
+      },
+      {
+       "words": "second",
+       "at": 19,
+       "gives": "S"
+      },
+      {
+       "words": "one",
+       "at": 26,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "a",
+       "at": 35,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "words": "muscular twitch",
+       "at": 37,
+       "gives": "TIC",
+       "note": "a tic is an involuntary twitch of a muscle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another production of the Gilbert and Sullivan opera has a lead whose muscles jerk.",
+     "definitionFit": "The Mikado was the emperor of Japan, so he came from that continent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +223,53 @@
     "text": "Do 5 mere forms add fictitious details?",
     "enumeration": "9"
    },
-   "solution": "EMBROIDER"
+   "solution": "EMBROIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "add fictitious details",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "forms",
+       "at": 10,
+       "note": "forms means shapes, so the letters are moulded into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Do",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "5",
+       "at": 3,
+       "gives": "RIB",
+       "note": "use the word entered at 5 down"
+      },
+      {
+       "words": "mere",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Do five paltry documents contain invented information?",
+     "walkthrough": "The figure 5 is a cross-reference: the word at 5 down joins the letters rearranged by 'forms'.",
+     "definitionFit": "Decorating a story with invented touches is like adding fancy stitching to cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "forms"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +283,70 @@
     "text": "Drunken greed in false menial leads to trickery",
     "enumeration": "11"
    },
-   "solution": "LEGERDEMAIN"
+   "solution": "LEGERDEMAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trickery",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says that one piece sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "false",
+         "at": 17,
+         "note": "false means wrong, so the letters are put in a wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "menial",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Drunken",
+         "at": 0,
+         "note": "drunken suggests reeling about, so the letters are unsteady"
+        }
+       ],
+       "parts": [
+        {
+         "words": "greed",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dishonest servant, greedy and full of drink, turns to deceit.",
+     "walkthrough": "Two separate jumbles: 'Drunken' and 'false' each disturb the word next to them, and 'in' then puts one result (EGERD) inside the other (LEMAIN).",
+     "definitionFit": "It is sleight of hand, the conjuror's nimble deception, from French for 'light of hand'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +360,29 @@
     "text": "Make fun of a woman humorously",
     "enumeration": "3"
    },
-   "solution": "RIT"
+   "solution": "RIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make fun of",
+      "at": 0,
+      "meaning": "to tease somebody in a friendly way"
+     },
+     {
+      "text": "a woman humorously",
+      "at": 12,
+      "meaning": "a joking word for a wife, from the story of how Eve was made from part of Adam"
+     }
+    ],
+    "explanation": {
+     "surface": "Tease a lady in a witty way.",
+     "definitionFit": "To rib is to tease, and a woman is jocularly a rib because Eve was made from Adam's."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -114,6 +395,54 @@
    "clue": {
     "text": "Liabilities of a girl coming out the back way",
     "enumeration": "5"
+   },
+   "solution": "DEBTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liabilities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "girl coming out",
+       "at": 17,
+       "gives": "DEB",
+       "note": "a deb, or debutante, is a young woman making her formal entry into society, known as coming out"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 37,
+         "note": "back means in the opposite direction, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "way",
+         "at": 42,
+         "gives": "ST",
+         "note": "ST is the abbreviation for street, a way"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The drawbacks of a young woman who slips out by the rear exit.",
+     "walkthrough": "'Coming out' belongs with 'girl', not with the exit; 'back' turns ST into TS.",
+     "definitionFit": "Sums of money owed are what an accountant lists as liabilities."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coming"
+    }
    }
   },
   {
@@ -127,6 +456,49 @@
    "clue": {
     "text": "Put off loudly interrupting 15's game",
     "enumeration": "5"
+   },
+   "solution": "DEFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupting",
+       "at": 15,
+       "note": "to interrupt is to break in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "15's game",
+       "at": 28,
+       "gives": "DEER",
+       "note": "the hunter named at 15 across pursues deer"
+      },
+      {
+       "words": "loudly",
+       "at": 8,
+       "gives": "F",
+       "note": "F is forte, the musical instruction to play loudly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone noisily breaks into a match and distracts the players.",
+     "walkthrough": "'15's game' is the quarry of the hunter at 15 across, and 'interrupting' puts the musical F inside it.",
+     "definitionFit": "Both mean to delay something until later."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -140,6 +512,54 @@
    "clue": {
     "text": "Repeatedly strike and steal, say, being a Bohemian",
     "enumeration": "7"
+   },
+   "solution": "BEATNIK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Bohemian",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Repeatedly strike",
+       "at": 0,
+       "gives": "BEAT",
+       "note": "to beat is to hit again and again"
+      },
+      {
+       "op": "homophone",
+       "spelt": "NIK",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 29,
+         "note": "say means speak, so a word is taken as it sounds and not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steal",
+         "at": 22,
+         "gives": "NICK",
+         "note": "to nick is British slang for to steal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An arty layabout keeps downing tools and thieving.",
+     "definitionFit": "Members of the 1950s Beat movement lived unconventionally, as bohemians do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
    }
   },
   {
@@ -154,7 +574,60 @@
     "text": "Cease to admit a certain creditor to the plant",
     "enumeration": "9"
    },
-   "solution": "STONECROP"
+   "solution": "STONECROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to admit",
+       "at": 6,
+       "note": "to admit is to let in, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cease",
+       "at": 0,
+       "gives": "STOP",
+       "note": "to cease is to stop"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a certain",
+         "at": 15,
+         "gives": "ONE",
+         "note": "a certain person is one person, as in 'one Mr Smith'"
+        },
+        {
+         "words": "creditor",
+         "at": 25,
+         "gives": "CR",
+         "note": "CR is the bookkeeping abbreviation for creditor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory stops letting in someone to whom it owes money.",
+     "walkthrough": "'to admit' opens the word for 'Cease' to take in the other two pieces.",
+     "definitionFit": "It is a fleshy-leaved sedum that grows on rocks and walls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 9,
@@ -174,7 +647,54 @@
      }
     ]
    },
-   "solution": "MAILBAG"
+   "solution": "MAILBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carrier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 38,
+       "note": "returned means sent back, so everything before it is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "speaker's gift",
+         "at": 11,
+         "gives": "GAB",
+         "note": "a fluent talker is said to have the gift of the gab"
+        },
+        {
+         "words": "an Irishman",
+         "at": 26,
+         "gives": "LIAM",
+         "note": "Liam is a common Irish man's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone carries a present from a speaker that an Irishman sent back.",
+     "walkthrough": "'returned' turns the whole run GABLIAM round at once.",
+     "definitionFit": "A postal worker's sack carries letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gift"
+    }
+   }
   },
   {
    "number": 10,
@@ -187,6 +707,48 @@
    "clue": {
     "text": "Jazz singer in comic role in the Empire State",
     "enumeration": "7"
+   },
+   "solution": "BUFFALO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Empire State",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "pick": 1,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "comic role",
+       "at": 15,
+       "gives": "BUFFO",
+       "note": "a buffo is a comic part, usually a bass, in Italian opera"
+      },
+      {
+       "words": "Jazz singer",
+       "at": 0,
+       "gives": "AL",
+       "note": "Al Jolson starred in the 1927 film The Jazz Singer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jazz vocalist plays a funny part in New York.",
+     "definitionFit": "It is a city in New York, whose nickname is the Empire State."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -201,7 +763,34 @@
     "text": "It's the same even without its central characters",
     "enumeration": "5"
    },
-   "solution": "DITTO"
+   "solution": "DITTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's the same even without its central characters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's the same even without its central characters",
+       "at": 0,
+       "note": "a word for a repeat, whose first and last letters alone are its usual abbreviation, so cutting the middle leaves the meaning unchanged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drama is no different when its main characters are removed.",
+     "definitionFit": "It means 'the same again', and losing its middle three letters leaves 'do', its standard abbreviation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 12,
@@ -214,6 +803,64 @@
    "clue": {
     "text": "Allusion to soldiers having barrier for self-protection",
     "enumeration": "9"
+   },
+   "solution": "REFERENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allusion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 9,
+       "gives": "RE",
+       "note": "re means regarding, or to the matter of"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "having",
+         "at": 21,
+         "note": "having something for cover suggests being enclosed by it"
+        },
+        {
+         "text": "for self-protection",
+         "at": 36,
+         "note": "something worn for protection goes round its owner, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "barrier",
+         "at": 28,
+         "gives": "FENCE",
+         "note": "a fence is a barrier"
+        },
+        {
+         "words": "soldiers",
+         "at": 12,
+         "gives": "RE",
+         "note": "RE is the Royal Engineers, a British army corps"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone mentions troops who shelter behind a barricade.",
+     "walkthrough": "'having ... for self-protection' puts the Royal Engineers inside their barrier; a separate RE, from 'to', goes in front.",
+     "definitionFit": "Alluding to something is mentioning it, so either noun names a passing mention."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -227,6 +874,59 @@
    "clue": {
     "text": "Quiet island in story is all the rage now",
     "enumeration": "11"
+   },
+   "solution": "FASHIONABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all the rage now",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "story",
+       "at": 16,
+       "gives": "FABLE",
+       "note": "a fable is a story with a moral"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Quiet",
+         "at": 0,
+         "gives": "SH",
+         "note": "sh is a request for quiet"
+        },
+        {
+         "words": "island",
+         "at": 6,
+         "gives": "IONA",
+         "note": "Iona is a small island off the west coast of Scotland"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tale set on a peaceful isle is currently a bestseller.",
+     "definitionFit": "Something that is all the rage is in vogue and wanted by everyone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "island"
+    }
    }
   },
   {
@@ -240,6 +940,39 @@
    "clue": {
     "text": "In marsupials, a capacious pouch",
     "enumeration": "3"
+   },
+   "solution": "SAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pouch",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in tells you to look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marsupials, a capacious",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kangaroos and their kin have a roomy pocket.",
+     "definitionFit": "In biology it is a baglike cavity in an animal or plant."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -253,6 +986,63 @@
    "clue": {
     "text": "A fellow in scorching surroundings, like the Ancient Mariner",
     "enumeration": "9"
+   },
+   "solution": "SEAFARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like the Ancient Mariner",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says that one part sits inside another"
+      },
+      {
+       "text": "surroundings",
+       "at": 22,
+       "note": "surroundings are what lies all around, so one piece encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scorching",
+       "at": 12,
+       "gives": "SEARING",
+       "note": "searing means scorching"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "fellow",
+         "at": 2,
+         "gives": "F",
+         "note": "F is the abbreviation for fellow, as of a learned society"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man stuck under a hot sun resembles Coleridge's old sailor.",
+     "walkthrough": "'in' and 'surroundings' together put A and F inside the word for 'scorching'.",
+     "definitionFit": "Coleridge's Mariner was a sailor, one who travelled the oceans."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -266,6 +1056,52 @@
    "clue": {
     "text": "Injured kestrel with a red 19 ac",
     "enumeration": "11"
+   },
+   "solution": "DEERSTALKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "19 ac",
+      "at": 27,
+      "note": "put the solution at 19 across here: a thing worn on the head"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Injured",
+       "at": 0,
+       "note": "injured means damaged, so the letters are knocked out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kestrel",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "a",
+       "at": 21,
+       "note": "taken as written"
+      },
+      {
+       "words": "red",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wounded bird of prey is wearing something red.",
+     "walkthrough": "The bird and its colour are only fodder; the cross-reference alone is the definition.",
+     "definitionFit": "It is the tweed headgear with ear flaps, a kind of cap, linked with Sherlock Holmes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -280,7 +1116,47 @@
     "text": "Man accompanied by cockney woman — a noted bandleader",
     "enumeration": "9"
    },
-   "solution": "ALEXANDER"
+   "solution": "ALEXANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a noted bandleader",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Man",
+       "at": 0,
+       "gives": "ALEX",
+       "note": "Alex is a man's name"
+      },
+      {
+       "words": "accompanied by",
+       "at": 4,
+       "gives": "AND",
+       "note": "and joins one thing with another that goes along with it"
+      },
+      {
+       "words": "cockney woman",
+       "at": 19,
+       "gives": "ER",
+       "note": "a Cockney, a working-class Londoner, drops the H of 'her' to say 'er"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-known musician arrives with a woman from London's East End.",
+     "definitionFit": "Irving Berlin's 1911 hit invites everyone to hear this man's Ragtime Band."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "accompanied"
+    }
+   }
   },
   {
    "number": 17,
@@ -294,7 +1170,41 @@
     "text": "Transmute indigenous plant, with possibility of choice",
     "enumeration": "11"
    },
-   "solution": "ALTERNATIVE"
+   "solution": "ALTERNATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with possibility of choice",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Transmute",
+       "at": 0,
+       "gives": "ALTER",
+       "note": "to transmute is to alter"
+      },
+      {
+       "words": "indigenous plant",
+       "at": 10,
+       "gives": "NATIVE",
+       "note": "a plant growing where it originated is called a native"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener may, if they choose, transform a local plant.",
+     "definitionFit": "As an adjective it describes something offering another option."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 18,
@@ -305,7 +1215,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Plant for 1 7 erected in 5",
+    "text": "Plant for 17 erected in 5",
     "enumeration": "3-4",
     "separators": [
      {
@@ -314,7 +1224,61 @@
      }
     ]
    },
-   "solution": "TEAROSE"
+   "solution": "TEAROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "5",
+       "at": 24,
+       "gives": "TEASE",
+       "note": "the word at 5 down can mean tease"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "erected",
+         "at": 13,
+         "note": "in a down entry, erected means stood up, so read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "17",
+         "at": 10,
+         "gives": "OR",
+         "note": "the conjunction 'or' introduces the kind of thing named at 17 across"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory is put up in five stages for seventeen.",
+     "walkthrough": "Both numbers are cross-references, but neither light's own letters are used: each needs a synonym or an example. 'erected' works only because this is a down clue, and 'in' is the container.",
+     "definitionFit": "It is a garden flower with a scent like a hot drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plant"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +1292,30 @@
     "text": "Follow with a better collection at the meet",
     "enumeration": "3"
    },
-   "solution": "CAP"
+   "solution": "CAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follow with a better",
+      "at": 0,
+      "meaning": "to outdo someone's story or joke by telling a superior one"
+     },
+     {
+      "text": "collection at the meet",
+      "at": 21,
+      "meaning": "the money gathered from riders at a fox hunt"
+     }
+    ],
+    "explanation": {
+     "surface": "Come next with a bigger whip-round at the hunt.",
+     "definitionFit": "You cap a story with a better one, and a hunt's cap is the money collected from non-subscribers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Follow"
+    }
+   }
   },
   {
    "number": 19,
@@ -342,7 +1329,42 @@
     "text": "Break a curse, a terrible sort",
     "enumeration": "7"
    },
-   "solution": "CAESURA"
+   "solution": "CAESURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "terrible sort",
+       "at": 17,
+       "note": "to sort is to arrange, and a terrible sort leaves the letters in a mess"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a curse, a",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must lift a hex of a nasty kind.",
+     "walkthrough": "'sort' looks like 'kind', but with 'terrible' it means a bad arrangement of the letters.",
+     "definitionFit": "In verse it is a pause in the middle of a line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Break"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,6 +1377,66 @@
    "clue": {
     "text": "Morning diversion with no point for a Mycenaean king",
     "enumeration": "9"
+   },
+   "solution": "AGAMEMNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Mycenaean king",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "with",
+         "at": 18,
+         "note": "with can mean having or holding, so one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Morning",
+         "at": 0,
+         "gives": "AM",
+         "note": "AM marks the hours before noon"
+        },
+        {
+         "words": "diversion",
+         "at": 8,
+         "gives": "GAME",
+         "note": "a game is a diversion or amusement"
+        }
+       ]
+      },
+      {
+       "words": "no",
+       "at": 23,
+       "gives": "NO",
+       "note": "taken as written"
+      },
+      {
+       "words": "point",
+       "at": 26,
+       "gives": "N",
+       "note": "N is north, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient ruler is bored by a pointless entertainment before lunch.",
+     "walkthrough": "'with' has the morning letters A and M holding the diversion; 'no point' is then simply NO and a compass point.",
+     "definitionFit": "In Homer he rules Mycenae and leads the Greeks against Troy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -369,7 +1451,48 @@
     "text": "Californian city finally obtains animal from Africa",
     "enumeration": "5"
    },
-   "solution": "ELAND"
+   "solution": "ELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal from Africa",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "obtains",
+       "at": 25,
+       "note": "to obtain is to get hold of, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finally",
+       "at": 17,
+       "gives": "END",
+       "note": "the end is what comes finally"
+      },
+      {
+       "words": "Californian city",
+       "at": 0,
+       "gives": "LA",
+       "note": "LA is Los Angeles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "San Diego's zoo at last acquires a new exhibit.",
+     "walkthrough": "'obtains' has the piece from 'finally' take in the city.",
+     "definitionFit": "It is a large spiral-horned antelope of the African plains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -382,6 +1505,40 @@
    "clue": {
     "text": "Regarding an area of medical specialization",
     "enumeration": "5"
+   },
+   "solution": "ANENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regarding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "area of medical specialization",
+       "at": 13,
+       "gives": "ENT",
+       "note": "ENT is the hospital department for ear, nose and throat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A note about one branch of medicine.",
+     "definitionFit": "It is an old-fashioned or Scots preposition meaning about or concerning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Regarding"
+    }
    }
   },
   {
@@ -395,6 +1552,47 @@
    "clue": {
     "text": "Second such fish to create a smell?",
     "enumeration": "5"
+   },
+   "solution": "TENCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Second such fish to create a smell?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "such fish to create",
+       "at": 7,
+       "note": "the fish needs something extra to make the larger word, so that extra must be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a smell",
+       "at": 27,
+       "gives": "STENCH",
+       "note": "a stench is a strong, foul smell"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Another fish of the same kind is brought in to stink the place out.",
+     "walkthrough": "The clue works backwards: 'such fish to create' says that S in front of the fish makes a smell, so take S away.",
+     "definitionFit": "It is a freshwater fish of the carp family, and S before it makes 'stench'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Second"
+    }
    }
   },
   {
@@ -409,7 +1607,46 @@
     "text": "One very recently in quarantine",
     "enumeration": "7"
    },
-   "solution": "ISOLATE"
+   "solution": "ISOLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quarantine",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "very",
+       "at": 4,
+       "gives": "SO",
+       "note": "so can mean very, as in 'so kind'"
+      },
+      {
+       "words": "recently",
+       "at": 9,
+       "gives": "LATE",
+       "note": "late can mean recently, as in 'late of this parish'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person has only just been shut away to stop a disease spreading.",
+     "definitionFit": "Keeping an infectious person apart from others is what either verb describes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -422,6 +1659,51 @@
    "clue": {
     "text": "For example, initially oneself",
     "enumeration": "3"
+   },
+   "solution": "EGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "self",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "For example",
+       "at": 0,
+       "gives": "EG",
+       "note": "e.g. is short for the Latin exempli gratia, meaning for example"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 13,
+         "note": "initially means at the start, so only an opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Think of yourself first, for instance.",
+     "walkthrough": "Split 'oneself': its first three letters go with 'initially', and the rest is the definition.",
+     "definitionFit": "It is the Latin for 'I', used in psychology for one's own identity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -433,10 +1715,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Wanderer's resting-place in Paris where it's sophis- Licated",
+    "text": "Wanderer's resting-place in Paris where it's sophisticated",
     "enumeration": "7"
    },
-   "solution": "BEDOUIN"
+   "solution": "BEDOUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wanderer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "resting-place",
+       "at": 11,
+       "gives": "BED",
+       "note": "a bed is a place to rest"
+      },
+      {
+       "words": "in Paris where",
+       "at": 25,
+       "gives": "OU",
+       "note": "the French for 'where' is où"
+      },
+      {
+       "words": "sophisticated",
+       "at": 45,
+       "gives": "IN",
+       "note": "in can mean fashionable, as sophisticated people are"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller finds lodging in the chic part of the French capital.",
+     "walkthrough": "Paris tells you to translate the next word, 'where', into French.",
+     "definitionFit": "These desert Arabs are nomads, wandering from place to place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "where"
+    }
+   }
   },
   {
    "number": 27,
@@ -450,7 +1773,54 @@
     "text": "Longing for food, settled on a starter",
     "enumeration": "5"
    },
-   "solution": "GREED"
+   "solution": "GREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Longing for food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 26,
+       "note": "on says what the rest is attached to, so the attachment must come away"
+      },
+      {
+       "text": "starter",
+       "at": 31,
+       "note": "a starter comes at the beginning, so it is the front that is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "settled",
+       "at": 18,
+       "gives": "AGREED",
+       "note": "settled can mean agreed, as of terms"
+      },
+      {
+       "words": "a",
+       "at": 29,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungry diner picks a first course.",
+     "walkthrough": "The clue works backwards: set the solution on 'a' as a starter and you get a word for 'settled'. So 'on' and 'starter' have you take that A off.",
+     "definitionFit": "A glutton's excessive appetite is one form of this vice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "starter"
+    }
+   }
   },
   {
    "number": 28,
@@ -464,7 +1834,41 @@
     "text": "Go too far across a stretch of water",
     "enumeration": "9"
    },
-   "solution": "OVERREACH"
+   "solution": "OVERREACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go too far",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "across",
+       "at": 11,
+       "gives": "OVER",
+       "note": "over means across"
+      },
+      {
+       "words": "stretch of water",
+       "at": 20,
+       "gives": "REACH",
+       "note": "a reach is a straight stretch of a river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swimmer or sailor travels a risky distance over a lake.",
+     "definitionFit": "Trying to do more than you are able is going beyond your limits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stretch"
+    }
+   }
   }
  ]
 }
