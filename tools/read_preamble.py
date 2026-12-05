@@ -25,7 +25,6 @@ from groups import entry_id
 ASK = """A cryptic crossword's preamble may change the rules for some of its clues. Say which of these it does:
 
 - "noDefinition": the clue has no word defining its answer (it is undefined, partial, incomplete, unclued, wordplay only, or the preamble defines it).
-- A preamble that says a word (often given by clue numbers, "20,9 is missing from each clue") is missing from every clue: that word may be the definition, so grant "noDefinition" with those words and no "clues".
 - "letterStep": the clue's wordplay lacks letters of the answer, or builds extra ones, and no clue word says so. Add "letters": "any" when that is not exactly one letter. A word or letter printed in the clue that the solver removes first is not this.
 - "buildsEntry": the answer is altered before entry and the clue's wordplay builds the ALTERED form, not the full answer. Grant it when the preamble says the subsidiary indications (anagrams and the like) refer to the altered, mutilated or entered forms, even when its definitions refer to the full answers.
 - "partnerClue": the preamble says some clues are run together, so one entry's printed text holds the partner's clue as well (the other entry reads "See 12"). Grant it only for the entry whose text holds both, with "clues" naming it, or "across" when every across clue is a pair; it excuses only the words that belong to the partner clue.

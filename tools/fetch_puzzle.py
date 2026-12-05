@@ -1964,7 +1964,9 @@ def digits_waived(puzzle):
 
 
 #: A preamble that says squares hold figures ("the missing letters must be entered figuratively", Genius 204).
-DIGITS_STATED = re.compile(r"(?i)\b(?:digits?|numerals?|figures?|figuratively)\b")
+DIGITS_STATED = re.compile(
+    r"(?i)\b(?:entered|entering|enter|written|put|filled|inserted)\s+(?:figuratively|as\s+(?:figures|digits|numerals))\b"
+    r"|\b(?:squares?|cells?|entries|answers|solutions)\s+(?:contain|hold|have|take)\s+(?:digits?|numerals?|figures?)\b")
 
 
 def digits_stated(puzzle):

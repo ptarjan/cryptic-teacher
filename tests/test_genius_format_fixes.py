@@ -75,6 +75,8 @@ same("but not under a preamble that does not say so", replaced("Answers are ente
 
 same("a preamble that says figures are in squares is read as stating digits",
      fetch_puzzle.digits_stated({"preamble": "the missing letters must be entered figuratively."}), True)
+for text in ("The theme is historical figures.", "Figures of speech abound.", "Ten digits are missing from the clues."):
+    same(f"{text!r} does not say squares hold figures", fetch_puzzle.digits_stated({"preamble": text}), False)
 same("a puzzle with no such preamble is not", fetch_puzzle.digits_stated({"preamble": "Answers are reversed."}), False)
 same("nor one with no preamble at all", fetch_puzzle.digits_stated({}), False)
 same("digits already filed are not stated again",
@@ -90,11 +92,8 @@ themed = {"id": "x-3", "themeClue": "2-across", "preambleGrants": [
     "entries": [{"number": 1, "direction": "down", "clue": {"text": "Jerk", "enumeration": "4"}},
                 {"number": 2, "direction": "across", "clue": {"text": "Observer's warning about habitual tendency to 24 25 etc.?",
                                                               "enumeration": "7"}}]}
-same("grants may quote the clue a themeClue names when no preamble is printed", preamble_grants.problems(themed), [])
-themed["preambleGrants"][0]["words"] = "words that appear nowhere"
-same("and must still quote it verbatim", len(preamble_grants.problems(themed)), 1)
-del themed["themeClue"]
-same("with neither preamble nor themeClue grants are refused", len(preamble_grants.problems(themed)), 1)
+same("grants on a puzzle with no preamble are refused, a themeClue notwithstanding",
+     len(preamble_grants.problems(themed)), 1)
 
 if fails:
     print(f"{fails} failed")
