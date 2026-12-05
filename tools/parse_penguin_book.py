@@ -927,7 +927,7 @@ def continued_down(down: list[dict], trailing_idxs: list[int],
     page. Those clues are taken while each one's number is above the last
     one read, so the grid's own noise and the next puzzle's clues never join.
     """
-    last = max((n for n in map(_number, down) if n is not None), default=0)
+    last = max((n for n in map(_number, down) if n is not None), default=None)
     found = []
     for i in trailing_idxs:
         lines = tidy_leaf(leaves[i]).split("\n")
@@ -949,6 +949,8 @@ def continued_down(down: list[dict], trailing_idxs: list[int],
                         and clues_only.implausible_lengths([], lengths(down + found + more)) is None):
                     found += more
             continue
+        if last is None:
+            continue   # no number read yet: nothing says these clues follow on
         # A chunk opens only at a numbered line, so grid noise between
         # clues is dropped rather than glued to the front of one.
         chunks, current = [], None

@@ -163,8 +163,10 @@ out sailor’s ejection (7, 5
 3 Trinket, for example, made in 4
 Northants (9)
 5 Little boys used to pinch (7)"""
+# The Guardian leaf prints 1, 8/9, 11, 12, 25, 26 Across and 1, 2, 3, 5 Down: a
+# clue whose count lost its bracket still ends where the next number opens.
 for name, text, want in (("Times 'DOwNn'", times, (4, 3)),
-                         ("Guardian, no heading", guardian, (4, 3))):
+                         ("Guardian, no heading", guardian, (6, 4))):
     p = P.build_puzzle(1, 0, [], [text])
     check(f"{name}: across/down counts", (len(p["across"]), len(p["down"])), want)
     check(f"{name}: Down opens at 1", p["down"][0]["number"], "1")
