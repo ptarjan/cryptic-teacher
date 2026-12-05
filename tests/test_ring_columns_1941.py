@@ -14,7 +14,7 @@ def _words():
     for col, x in enumerate((3287, 3536, 3806, 4040)):
         for row in range(6):
             y = 4120 + 60 * row
-            out.append((x, y, x + 20, y + 26, f"{col * 6 + row + 1}"))
+            out.append((x, y, x + 20, y + 26, f"{col * 6 + row + 1}."))  # printed numbers end in a full stop (_RING_LEAD wants a mark or letter after the digits)
             out.append((x + 30, y, x + 200, y + 26, "word"))
     return out
 

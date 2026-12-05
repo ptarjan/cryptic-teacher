@@ -23,7 +23,8 @@ def test_wide_tesseract_strips_fit():
         scale = ocr_clues.read_scale(width, height, _tess())
         assert 0 < scale <= ocr_clues.UPSCALE
         assert int(width * scale) <= ocr_clues.TESS_MAX_SIDE and int(height * scale) <= ocr_clues.TESS_MAX_SIDE, (width, height)
-        assert max(int(width * scale), int(height * scale)) >= ocr_clues.TESS_MAX_SIDE - 1, (width, height)  # no smaller than needed
+        # no smaller than needed: the full UPSCALE when that fits, else the side filled to the cap
+        assert scale == ocr_clues.UPSCALE or max(int(width * scale), int(height * scale)) >= ocr_clues.TESS_MAX_SIDE - 1, (width, height)
 
 
 def test_planes_follow_the_scale():
