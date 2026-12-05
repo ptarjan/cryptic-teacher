@@ -53,8 +53,11 @@ function codeFiles() {
       queue.push(base, `${base}.js`, `${base}.json`);
     }
     for (const m of src.matchAll(/["'`]([\w./-]+\.(?:js|json|css|html))["'`]/g)) queue.push(m[1]);
-    for (const m of src.matchAll(/path\.join\(\s*ROOT\s*,\s*((?:"[^"]+"\s*(?:,\s*)?)+)\)/g)) {
-      queue.push([...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]).join("/"));
+    // path.join(ROOT, "a", "b"): the arguments are read up to the closing bracket, then checked
+    // to be nothing but quoted names and separators (one pass each, so no nested repeat).
+    for (const m of src.matchAll(/path\.join\(\s*ROOT\s*,\s*([^()]*)\)/g)) {
+      const names = [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]);
+      if (names.length && !/[^\s,]/.test(m[1].replace(/"[^"]+"/g, ""))) queue.push(names.join("/"));
     }
   }
   return found;
