@@ -33,8 +33,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "40 entries, 88 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,6 +53,30 @@
    "clue": {
     "text": "One type of horse — a member of the Gorbals Die- hards?",
     "enumeration": "7"
+   },
+   "solution": "ARABIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One type of horse",
+      "at": 0,
+      "meaning": "a breed from the desert, known for speed and stamina"
+     },
+     {
+      "text": "a member of the Gorbals Die- hards?",
+      "at": 20,
+      "meaning": "the Die-hards are the Glasgow slum boys of John Buchan's Huntingtower; such a ragged urchin was called a street Arab"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The question mark covers the second half, which stretches the name for a street urchin to its longer form.",
+     "definitionFit": "The desert breed shares its name with the old term for a ragged street urchin, which is what Buchan's Glasgow boys are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -60,6 +90,58 @@
    "clue": {
     "text": "Worn in lieu of a kilt in a back-street — an old line",
     "enumeration": "5"
+   },
+   "solution": "TREWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worn in lieu of a kilt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in places one part inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 28,
+         "note": "back tells you to read a piece from its far end to its near end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "street",
+         "at": 33,
+         "gives": "ST"
+        }
+       ]
+      },
+      {
+       "words": "an old line",
+       "at": 42,
+       "gives": "REW",
+       "note": "rew is an obsolete spelling of row, a line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a shabby lane has put on an old range of clothing instead of a kilt.",
+     "definitionFit": "Tartan trousers are the other traditional Highland garment, put on when a man does not choose a kilt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -73,6 +155,49 @@
    "clue": {
     "text": "Letter put in to soften is released",
     "enumeration": "5"
+   },
+   "solution": "RELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "released",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 7,
+       "note": "put in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to soften",
+       "at": 14,
+       "gives": "RET",
+       "note": "to ret flax is to soak it until the fibres loosen"
+      },
+      {
+       "words": "Letter",
+       "at": 0,
+       "gives": "EL",
+       "note": "el is the spelt-out name of the letter L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A letter with some gentle words added to it is made public.",
+     "definitionFit": "Read as re-leased, the word describes a property rented out again to a tenant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "released"
+    }
    }
   },
   {
@@ -86,6 +211,41 @@
    "clue": {
     "text": "Larus expresses pity in creolised English",
     "enumeration": "6"
+   },
+   "solution": "GULLAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "creolised English",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Larus",
+       "at": 0,
+       "gives": "GULL",
+       "note": "Larus is the scientific name of a genus of seabirds, the gulls"
+      },
+      {
+       "words": "expresses pity",
+       "at": 6,
+       "gives": "AH",
+       "note": "ah is an exclamation of pity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Larus shows sympathy, speaking a mixed dialect.",
+     "definitionFit": "It is the creole spoken by Black communities on the coast of South Carolina and Georgia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Larus"
+    }
    }
   },
   {
@@ -99,6 +259,40 @@
    "clue": {
     "text": "An ample measure used to make more fertile",
     "enumeration": "6"
+   },
+   "solution": "RICHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make more fertile",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ample",
+       "at": 3,
+       "gives": "RICH",
+       "note": "ample means abundant, as in rich pickings"
+      },
+      {
+       "words": "measure",
+       "at": 9,
+       "gives": "EN",
+       "note": "an en is a printer's unit of width"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A generous quantity of something is spread to improve the soil.",
+     "definitionFit": "Soil that is given more nutrients is improved, so crops grow better in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -112,6 +306,54 @@
    "clue": {
     "text": "Let in the North-the French unit blend",
     "enumeration": "6"
+   },
+   "solution": "LUITEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let in the North",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the French",
+       "at": 17,
+       "gives": "L",
+       "note": "the French for 'the' is shortened to L' before a vowel"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "blend",
+         "at": 33,
+         "note": "to blend things is to mix them together, so the letters are mixed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unit",
+         "at": 28,
+         "gives": "UNITE",
+         "note": "unité is French for unit; 'French' applies to both words"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French group is allowed into the North and mixes in.",
+     "walkthrough": "'French' covers both 'the' and 'unit', and 'blend' acts only on the second. 'The North' is Scotland, whose past participle of 'let' is wanted.",
+     "definitionFit": "In Scotland this is a past participle meaning allowed or permitted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Let"
+    }
    }
   },
   {
@@ -125,6 +367,41 @@
    "clue": {
     "text": "The piece of lead attached to a fish-hook backs into an old French coin",
     "enumeration": "5"
+   },
+   "solution": "LIARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old French coin",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backs into",
+       "at": 42,
+       "note": "something that backs goes the opposite way, so the letters are taken from last to first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The piece of lead attached to a fish-hook",
+       "at": 0,
+       "gives": "DRAIL",
+       "note": "a drail is a fish-hook weighted with lead round its shank, for dragging through water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler's lead weight drifts backwards and knocks against an antique coin.",
+     "definitionFit": "It was a small piece of money in France, worth a quarter of a sou."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -138,6 +415,52 @@
    "clue": {
     "text": "To provide cover one needs a piled-up rock fall and heart",
     "enumeration": "6"
+   },
+   "solution": "SCREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To provide cover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a piled-up rock fall",
+       "at": 27,
+       "gives": "SCREE",
+       "note": "scree is the loose stones heaped at the foot of a cliff"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "heart",
+         "at": 52,
+         "note": "the heart of something is its centre, so only the central letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Finding shelter on a mountain takes fallen boulders and some courage.",
+     "walkthrough": "'and heart' looks like a second ingredient joined on, but 'heart' acts on the word 'and' itself.",
+     "definitionFit": "To shield something from view or danger is to put a barrier in front of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -151,6 +474,59 @@
    "clue": {
     "text": "Lithe returns franc in French saint",
     "enumeration": "6"
+   },
+   "solution": "SVELTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lithe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in places one part inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French saint",
+       "at": 23,
+       "gives": "STE",
+       "note": "Ste is the abbreviation for Sainte, a female saint in French"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 6,
+         "note": "returns means goes back, so the piece is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "franc",
+         "at": 14,
+         "gives": "LEV",
+         "note": "the lev is the Bulgarian unit of money, which Chambers also calls a franc"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A supple person gives money back to a holy figure in France.",
+     "definitionFit": "Both words describe a slim, graceful and supple figure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -164,6 +540,40 @@
    "clue": {
     "text": "A decoy-party is a blade",
     "enumeration": "6"
+   },
+   "solution": "TOLEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a blade",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "decoy",
+       "at": 2,
+       "gives": "TOLE",
+       "note": "to tole is to lure or decoy game"
+      },
+      {
+       "words": "party",
+       "at": 8,
+       "gives": "DO",
+       "note": "a do is an informal word for a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group sent out to lure the enemy turns out to be a sharp young man.",
+     "definitionFit": "A fine sword takes its name from the Spanish city where it was made."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -175,8 +585,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "Fish gets a Scots one if this type of vine is the rc whortleberry",
+    "text": "Fish gets a Scots one if this type of vine is the red whortleberry",
     "enumeration": "6"
+   },
+   "solution": "IDAEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this type of vine is the red whortleberry",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "ID",
+       "note": "the id, also spelt ide, is a freshwater fish of the carp family"
+      },
+      {
+       "words": "Scots one",
+       "at": 12,
+       "gives": "AE",
+       "note": "ae is a Scots word for one"
+      },
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "AN",
+       "note": "an is the form of 'a' used before a vowel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish is rewarded with a Scottish something, if a berry plant is correctly named.",
+     "definitionFit": "The adjective comes from Mount Ida, and with 'vine' it names a shrub with red berries, the cowberry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -188,11 +638,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "Not after to plunge in like hedge elippings",
-    "enumeration": "6",
-    "asPrinted": [
-     "elippings"
-    ]
+    "text": "Not after to plunge in like hedge clippings",
+    "enumeration": "6"
+   },
+   "solution": "BRASHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like hedge clippings",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in places one part inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not after",
+       "at": 0,
+       "gives": "BY",
+       "note": "by a certain time means no later than it"
+      },
+      {
+       "words": "to plunge",
+       "at": 10,
+       "gives": "RASH",
+       "note": "to rash is an old verb meaning to rush or dash"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone does not want to dive in headlong like garden waste.",
+     "definitionFit": "Brash is the name for loose twigs and trimmings, and the adjective describes anything resembling them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -206,6 +694,53 @@
    "clue": {
     "text": "Surmounts clips of film: a novel set in the old country",
     "enumeration": "6"
+   },
+   "solution": "RUSHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surmounts",
+      "at": 0,
+      "meaning": "gets over an obstacle by a sudden charge"
+     },
+     {
+      "text": "clips of film",
+      "at": 10,
+      "meaning": "the first unedited prints of a day's shooting"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "set in",
+       "at": 33,
+       "note": "set in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the old country",
+       "at": 40,
+       "gives": "RUS",
+       "note": "rus is the Latin for country, 'old' because Latin is an ancient language"
+      },
+      {
+       "words": "a novel",
+       "at": 25,
+       "gives": "SHE",
+       "note": "She is an adventure novel by H. Rider Haggard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Film extracts show a story that takes place in the homeland.",
+     "definitionFit": "A rider who charges a fence gets over it, and a director views the day's unedited prints."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -219,6 +754,48 @@
    "clue": {
     "text": "To bet on Lear's whoreson being satinwood",
     "enumeration": "5"
+   },
+   "solution": "ZANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "satinwood",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "on says that one piece is attached to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lear's whoreson",
+       "at": 10,
+       "gives": "Z",
+       "note": "in King Lear, Kent insults Oswald as 'Thou whoreson zed! thou unnecessary letter!'"
+      },
+      {
+       "words": "To bet",
+       "at": 0,
+       "gives": "ANTE",
+       "note": "to ante is to put up a stake in poker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gambles that King Lear's illegitimate son is made of timber.",
+     "definitionFit": "The name of a Greek island is also given to a yellowish timber used by cabinet-makers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "whoreson"
+    }
    }
   },
   {
@@ -232,6 +809,53 @@
    "clue": {
     "text": "As sloth and market-place return Etruscan divinity appears",
     "enumeration": "6"
+   },
+   "solution": "NORTIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Etruscan divinity",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "return",
+       "at": 26,
+       "note": "to return is to go back, so everything is read from its end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "sloth",
+         "at": 3,
+         "gives": "AI",
+         "note": "the ai is the three-toed sloth of South America"
+        },
+        {
+         "words": "market-place",
+         "at": 13,
+         "gives": "TRON",
+         "note": "tron is a Scots word for the public weighing machine, and so for the market-place where it stood"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Laziness and trade come back to town, and an ancient god shows up.",
+     "definitionFit": "She was the goddess of fate and fortune worshipped at Volsinii in ancient Italy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sloth"
+    }
    }
   },
   {
@@ -245,6 +869,47 @@
    "clue": {
     "text": "Course covers rare metal vaulting-rib",
     "enumeration": "6"
+   },
+   "solution": "LIERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vaulting-rib",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covers",
+       "at": 7,
+       "note": "to cover something is to surround it, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Course",
+       "at": 0,
+       "gives": "LINE",
+       "note": "a line is a course or direction followed"
+      },
+      {
+       "words": "rare metal",
+       "at": 14,
+       "gives": "ER",
+       "note": "Er is the chemical symbol for erbium, a rare-earth metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A training course deals with an unusual metal used in church roofs.",
+     "definitionFit": "In Gothic ceilings it is a short cross-piece connecting the main ribs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -258,6 +923,59 @@
    "clue": {
     "text": "i.e., dragons, losing cries of joy, become not in the least petite",
     "enumeration": "6"
+   },
+   "solution": "GRANDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not in the least petite",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "become",
+       "at": 36,
+       "note": "to become is to change into something else, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "losing",
+         "at": 15,
+         "note": "losing something means it is taken away, so some letters drop out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "i.e., dragons",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "cries of joy",
+         "at": 22,
+         "gives": "IOS",
+         "note": "io is an ancient Greek and Latin shout of joy, here in the plural"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain dragons stop cheering and grow to a great size.",
+     "walkthrough": "'losing' takes out I, O and S, leaving EDRAGN, and 'become' rearranges what is left.",
+     "definitionFit": "In French, the feminine word for small has this as its opposite, meaning big."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -271,6 +989,40 @@
    "clue": {
     "text": "A tree, one of the Caprifoliaceae, (the Hispano- German)",
     "enumeration": "5"
+   },
+   "solution": "ELDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tree, one of the Caprifoliaceae",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Hispano",
+       "at": 36,
+       "gives": "EL",
+       "note": "el is the Spanish for 'the'"
+      },
+      {
+       "words": "German",
+       "at": 49,
+       "gives": "DER",
+       "note": "der is the German for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A botanist lists a species that is part Spanish and part German.",
+     "definitionFit": "This shrubby tree with white flowers and dark berries was long placed in the honeysuckle family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -284,6 +1036,30 @@
    "clue": {
     "text": "To thread lying before 28 features the miller of Trumpington",
     "enumeration": "5"
+   },
+   "solution": "REEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To thread",
+      "at": 0,
+      "meaning": "a sailor's term for passing a rope through a ring or block"
+     },
+     {
+      "text": "lying before 28 features the miller of Trumpington",
+      "at": 10,
+      "meaning": "put in front of the solution at 28 and said aloud, it gives the Canterbury Tale about the Trumpington miller"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The miller of Trumpington is cheated in one of Chaucer's Canterbury Tales. The number 28 refers to another light, which sounds like the second half of that tale's title.",
+     "definitionFit": "Sailors use the verb for passing a rope through a hole, and Chaucer's pilgrim of that name tells of the Trumpington miller."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -297,6 +1073,30 @@
    "clue": {
     "text": "Of limited vision, one like Brontes-99 below",
     "enumeration": "7"
+   },
+   "solution": "ONEEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of limited vision",
+      "at": 0,
+      "meaning": "able to see on only a single side"
+     },
+     {
+      "text": "one like Brontes-99 below",
+      "at": 19,
+      "meaning": "Brontes was a Cyclops, so his count is ninety-nine short of the hundred belonging to a watchful giant of Greek myth"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone short-sighted resembles Brontes and peers at the number 99 underneath.",
+     "definitionFit": "A Cyclops such as Brontes has a single organ of sight, and anyone in that state sees less."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "below"
+    }
    }
   },
   {
@@ -310,6 +1110,32 @@
    "clue": {
     "text": "Watcher's vigilant-sent to sleep by lyre music",
     "enumeration": "5"
+   },
+   "solution": "ARGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watcher's vigilant-sent to sleep by lyre music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Watcher's vigilant-sent to sleep by lyre music",
+       "at": 0,
+       "note": "a hundred-eyed giant of Greek myth was set to guard Io, until Hermes lulled him to sleep with music"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The hundred-eyed guard of Greek myth never fully slept until Hermes lulled him with a tune."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -323,6 +1149,41 @@
    "clue": {
     "text": "Entice on each side the river",
     "enumeration": "6"
+   },
+   "solution": "ALLURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on each side",
+       "at": 7,
+       "gives": "ALL",
+       "note": "all is used in scores for 'on each side', as in fifteen all"
+      },
+      {
+       "words": "the river",
+       "at": 20,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, in northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to tempt people over from both banks of the water.",
+     "definitionFit": "Both verbs mean to tempt or attract with the promise of something pleasant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
    }
   },
   {
@@ -336,6 +1197,46 @@
    "clue": {
     "text": "Is almost an opinion but counterfeit",
     "enumeration": "5"
+   },
+   "solution": "BELIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "counterfeit",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 3,
+       "note": "almost means not quite complete, so the last letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an opinion",
+       "at": 10,
+       "gives": "BELIEF",
+       "note": "a belief is an opinion held to be true"
+      },
+      {
+       "gives": "F",
+       "note": "the final letter, the one that is missing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something comes close to being a view, but it is a fake.",
+     "definitionFit": "Both can be verbs meaning to misrepresent or give a false picture of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "counterfeit"
+    }
    }
   },
   {
@@ -349,6 +1250,48 @@
    "clue": {
     "text": "In a poet we find immediately a divine sprung from a head",
     "enumeration": "6"
+   },
+   "solution": "ATHENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a divine sprung from a head",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in places one part inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a poet",
+       "at": 3,
+       "gives": "AE",
+       "note": "AE was the pen name of the Irish poet George Russell"
+      },
+      {
+       "words": "immediately",
+       "at": 18,
+       "gives": "THEN",
+       "note": "then can mean at that time, straight away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reading a poet, we at once find a clergyman born of imagination.",
+     "definitionFit": "The Greek goddess of wisdom was born fully armed from the skull of Zeus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "divine"
+    }
    }
   },
   {
@@ -362,6 +1305,39 @@
    "clue": {
     "text": "A lamp creator, being German with a name like Hoffmann",
     "enumeration": "6"
+   },
+   "solution": "NERNST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lamp creator, being German",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "name",
+       "at": 36,
+       "gives": "N"
+      },
+      {
+       "words": "like Hoffmann",
+       "at": 41,
+       "gives": "ERNST",
+       "note": "the German writer E.T.A. Hoffmann had Ernst as his first name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German inventor of lights has a surname similar to Hoffmann.",
+     "definitionFit": "Walther, a physicist and chemist from Prussia, invented an early electric light with a ceramic rod."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -375,6 +1351,49 @@
    "clue": {
     "text": "Into a stream, as Falstaff got a shake-up, so will you!",
     "enumeration": "6"
+   },
+   "solution": "TRILLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a shake-up",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in places one part inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 2,
+       "gives": "TO",
+       "note": "taken as written"
+      },
+      {
+       "words": "a stream",
+       "at": 5,
+       "gives": "RILL",
+       "note": "a rill is a small stream"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Falstaff was tipped into the water and given a fright, and the same will happen to you.",
+     "walkthrough": "'Into' is split as 'In to'. Falstaff is thrown into the Thames in The Merry Wives of Windsor, which is only there for the story.",
+     "definitionFit": "In music a shake is a rapid alternation of two notes, and this is the Italian name for that ornament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shake-up"
+    }
    }
   },
   {
@@ -388,6 +1407,41 @@
    "clue": {
     "text": "Letter's old and a Scottish hydrocarbon",
     "enumeration": "6"
+   },
+   "solution": "ETHANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hydrocarbon",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Letter's old",
+       "at": 0,
+       "gives": "ETH",
+       "note": "eth is a letter of the Old English alphabet"
+      },
+      {
+       "words": "a Scottish",
+       "at": 17,
+       "gives": "ANE",
+       "note": "ane is a Scots word for 'a' or 'one'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient piece of mail turns up with a Scottish fuel.",
+     "definitionFit": "It is a colourless gas made of carbon and hydrogen, found in natural gas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Letter's"
+    }
    }
   },
   {
@@ -401,6 +1455,42 @@
    "clue": {
     "text": "The location that suggests springtime!",
     "enumeration": "5"
+   },
+   "solution": "WHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The location",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WHERE",
+     "indicators": [
+      {
+       "text": "that suggests",
+       "at": 13,
+       "note": "one word suggests another when it calls it to mind by its sound rather than its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "springtime",
+       "at": 27,
+       "gives": "WARE",
+       "note": "ware is a Scots and dialect word for spring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain spot brings the season of blossom to mind.",
+     "definitionFit": "Used as a noun, as in 'the when and the ...', it means the place in which something happens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -414,6 +1504,47 @@
    "clue": {
     "text": "The fellow you may find in Arbuthnot is said to be happy",
     "enumeration": "7"
+   },
+   "solution": "SANDBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is said to be happy",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "you may find in",
+       "at": 11,
+       "note": "what you find in something is inside it, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arbuthnot",
+       "at": 27,
+       "gives": "SANDY",
+       "note": "Sandy Arbuthnot is a character in John Buchan's Greenmantle"
+      },
+      {
+       "words": "fellow",
+       "at": 4,
+       "gives": "BO",
+       "note": "bo is an American way of addressing a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man met in the pages of Arbuthnot is reported to be cheerful.",
+     "definitionFit": "A common British simile makes this seller of sand the model of cheerfulness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -427,6 +1558,42 @@
    "clue": {
     "text": "A spring flower-six-headed monster is heard",
     "enumeration": "6"
+   },
+   "solution": "SCILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A spring flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SCILLA",
+     "indicators": [
+      {
+       "text": "is heard",
+       "at": 35,
+       "note": "what is heard reaches the ear, so a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "six-headed monster",
+       "at": 16,
+       "gives": "SCYLLA",
+       "note": "Scylla is the monster who snatched sailors from Odysseus's ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Among the early blooms a terrible beast is roaring.",
+     "definitionFit": "It is a small blue plant of the squill family that blooms early in the year."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -440,6 +1607,48 @@
    "clue": {
     "text": "Point lost by excessive drinker is strikingly effective",
     "enumeration": "7"
+   },
+   "solution": "SIZZLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strikingly effective",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lost by",
+       "at": 6,
+       "note": "what is lost is no longer there, so a letter drops out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "excessive drinker",
+       "at": 14,
+       "gives": "SWIZZLER",
+       "note": "to swizzle is to drink to excess, so a swizzler does that"
+      },
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "W",
+       "note": "W is west, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunkard's failure to make an argument has a powerful impact.",
+     "definitionFit": "This informal noun is used of something fierce or impressive, such as a fast shot or a very hot day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Point"
+    }
    }
   },
   {
@@ -453,6 +1662,30 @@
    "clue": {
     "text": "It won't go far if there isn't any timbre- Corsican mill product",
     "enumeration": "6"
+   },
+   "solution": "LETTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It won't go far if there isn't any timbre",
+      "at": 0,
+      "meaning": "timbre is the French for a postage stamp, without which the post will not carry it"
+     },
+     {
+      "text": "Corsican mill product",
+      "at": 43,
+      "meaning": "Alphonse Daudet wrote a famous book of tales as if posted from his windmill, some of them set in Corsica"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "French mail needs a stamp, and Daudet's book presents its tales as mail sent from his windmill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "timbre"
+    }
    }
   },
   {
@@ -466,6 +1699,47 @@
    "clue": {
     "text": "Stipend and river comprise supplementary structure",
     "enumeration": "6"
+   },
+   "solution": "ANNEXE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supplementary structure",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comprise",
+       "at": 18,
+       "note": "to comprise is used here for making up a whole together, so the pieces are joined side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stipend",
+       "at": 0,
+       "gives": "ANN",
+       "note": "in Scots law ann is the half-year's stipend paid to a dead minister's family"
+      },
+      {
+       "words": "river",
+       "at": 12,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's pay and a stretch of water make up an additional arrangement.",
+     "definitionFit": "It is an extra building added on to a main one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -479,6 +1753,35 @@
    "clue": {
     "text": "It's where a match is made in a double line of trees",
     "enumeration": "6"
+   },
+   "solution": "AVENUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a double line of trees",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A VENUE",
+     "parts": [
+      {
+       "words": "where a match is made",
+       "at": 5,
+       "note": "the place where a sporting fixture is arranged to be held"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two lovers become engaged as they walk between rows of trees.",
+     "definitionFit": "A road or approach to a country house is often planted with a row on either side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    }
    }
   },
   {
@@ -492,6 +1795,35 @@
    "clue": {
     "text": "Apparently all the world remains, not I!",
     "enumeration": "6"
+   },
+   "solution": "NONEGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apparently all the world remains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NON EGO",
+     "parts": [
+      {
+       "words": "not I",
+       "at": 34,
+       "note": "put into Latin, word for word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone else seems to be staying, but the speaker is leaving.",
+     "definitionFit": "In philosophy it is everything outside the conscious self, the object as opposed to the subject."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "remains"
+    }
    }
   },
   {
@@ -505,6 +1837,58 @@
    "clue": {
     "text": "In shoe-making you'll need to go up in the coarser parts",
     "enumeration": "6"
+   },
+   "solution": "BROGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shoe",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in places one part inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the coarser parts",
+       "at": 39,
+       "gives": "BRAN",
+       "note": "bran is the coarse husks left when grain is sifted"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 33,
+         "note": "in a down entry up means towards the top, so the piece is read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "go",
+         "at": 30,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cobbler's trainee must climb to where the rougher pieces are kept.",
+     "definitionFit": "It is a stout, heavy piece of leather footwear, originally worn in Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -518,6 +1902,48 @@
    "clue": {
     "text": "To make a rumpus be chary, getting in a state",
     "enumeration": "6"
+   },
+   "solution": "SHINDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rumpus",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting in",
+       "at": 27,
+       "note": "getting in means entering, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chary",
+       "at": 20,
+       "gives": "SHY",
+       "note": "chary and shy both mean cautious or wary"
+      },
+      {
+       "words": "a state",
+       "at": 38,
+       "gives": "IND",
+       "note": "Ind is the abbreviation for the US state of Indiana"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone who wants to cause trouble should be careful about becoming upset.",
+     "definitionFit": "Both are informal words for a noisy row or disturbance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -531,6 +1957,48 @@
    "clue": {
     "text": "Like one of those who lack guile, I may be seen in the main part",
     "enumeration": "5"
+   },
+   "solution": "NAIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like one of those who lack guile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "may be seen in",
+       "at": 36,
+       "note": "what is seen in something is inside it, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the main part",
+       "at": 51,
+       "gives": "NAVE",
+       "note": "the nave is the main part of a church"
+      },
+      {
+       "words": "I",
+       "at": 34,
+       "gives": "I",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An innocent sort of actor could be playing the leading role.",
+     "definitionFit": "Someone without cunning is innocent and too trusting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -544,6 +2012,28 @@
    "clue": {
     "text": "As Hamlet's world, flat and altered by age",
     "enumeration": "5"
+   },
+   "solution": "STALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As Hamlet's world",
+      "at": 0,
+      "meaning": "Hamlet complains of how weary, flat and unprofitable the world seems, with one more adjective in the list"
+     },
+     {
+      "text": "flat and altered by age",
+      "at": 19,
+      "meaning": "said of beer or bread that has been kept too long"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Hamlet uses the adjective of the world's weary uses, and it describes beer that has lost its freshness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -557,6 +2047,73 @@
    "clue": {
     "text": "A gap's produced when Roderick loses his head over a dead-end",
     "enumeration": "5"
+   },
+   "solution": "SHERD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A gap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 46,
+       "note": "in a down entry over means above, so one piece stands on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses his head",
+         "at": 31,
+         "note": "the head of a name is its first letter, which is taken off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Roderick",
+         "at": 22,
+         "gives": "USHER",
+         "note": "Roderick Usher is the doomed owner in Poe's The Fall of the House of Usher"
+        },
+        {
+         "gives": "U"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 58,
+         "note": "the end of a word is its final letter, so only that is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dead",
+         "at": 53
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Roderick panics in a blocked road and leaves an opening behind him.",
+     "definitionFit": "Chambers gives this spelling of shard, which can be an opening in a hedge or bank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   }
  ]
