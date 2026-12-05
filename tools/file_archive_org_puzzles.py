@@ -13986,6 +13986,11 @@ def _filed_number(d, found, hit):
         moved = title_day(n, held)
         if moved is not None and moved != day:
             day = moved
+    # The same page read again: its title is filed off this very page under that day, so it keeps both (1935-05-27's page,
+    # filed as 1,638 of 05-14, else takes its edition's count again).
+    elif vouched and n == hit["number"] and held.get(n) not in (None, day) and n in held_scans(filing_series(paper)).get(
+            (page_url(d, found, hit["leaf"]), held[n].isoformat()), ()):
+        return n, held[n], None
     number, why = placed(n, day, held, vouched)
     # SAME_DAY_COUNT: a page never files as the count of a day another page already holds that number for (1648's page under
     # the 1,638 filed for its date): the count is that other page's.
