@@ -25,7 +25,9 @@ counts. The signals:
                of the repeat, or "Unclued" (repeated_lights)
   concise      (scanned Times Jumbos) CONCISE_RUN clues in a row of one direction
                average under CONCISE_WORDS words: the concise crossword printed
-               beside the Jumbo on the same grid (timesjumbo-798's 30 downs)
+               beside the Jumbo on the same grid (timesjumbo-798's 30 downs), or a
+               direction with CONCISE_SHORT_CLUES plain clues of 3 words or fewer
+               among cryptic ones (timesjumbo-1068's downs)
   blog         the puzzle's .blog file quotes a clue fragment ("clueFragment")
                with a word the held clue does not contain: the blog saw words
                the file lost (toughie-144's "cad")
@@ -172,6 +174,30 @@ CONCISE_SERIES = "timesjumbo"
 CONCISE_RUN, CONCISE_WORDS = 10, 4.0
 
 
+#: A direction of a scanned Jumbo holding this many plain clues of CONCISE_SHORT words or fewer (no "?" or "!" ending) holds
+#: the concise's, whether or not they stand in a run (timesjumbo-1068's down list has them among cryptic ones). Measured in CI
+#: (tools/jumbo_concise_measure.py, 12-05) over every direction of 8+ clues: the 246 Gale Jumbos have 0-4 of them in 462
+#: directions, 6 to 32 in 34; the 537 born-digital Jumbos 0-4 and the Sunday Times 0-5. The daily Times (scanned 1930s-40s
+#: clues are brief) runs to 20, so it is no control. Nothing falls between 4 and 6 in the Jumbos.
+CONCISE_SHORT_WORDS, CONCISE_SHORT_CLUES = 3, 6
+
+
+def short_plain_lights(entries):
+    """[(number, direction)] of the plain short clues (CONCISE_SHORT_WORDS words or fewer, not ending in "?" or "!", no
+    "See N" pointer) of each direction of `entries` that holds CONCISE_SHORT_CLUES or more of them, else []."""
+    out = []
+    for way in ("across", "down"):
+        short = []
+        for e in sorted((e for e in entries if e.get("direction") == way), key=lambda e: e["number"]):
+            text = ((e.get("clue") or {}).get("text") or "").strip()
+            if (text and len(text.split()) <= CONCISE_SHORT_WORDS and not text.endswith(("?", "!"))
+                    and not re.search(r"\bsee\s+\d", text, re.IGNORECASE)):
+                short.append((e["number"], way))
+        if len(short) >= CONCISE_SHORT_CLUES:
+            out.extend(short)
+    return out
+
+
 def concise_lights(puzzle):
     """[entry id] of the lights of a scanned Times Jumbo that hold the clues of the concise crossword on its
     page: the reader laid a column of one list on the other's lights. A pointer ("See 4") and a blank are no
@@ -192,6 +218,7 @@ def concise_lights(puzzle):
             run = sized[i:i + CONCISE_RUN]
             if sum(n for _, n in run) < CONCISE_WORDS * CONCISE_RUN:
                 out.update(eid for eid, _ in run)
+    out.update(f"{n}-{way}" for n, way in short_plain_lights(puzzle.get("entries", ())))
     return sorted(out)
 
 

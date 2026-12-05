@@ -25,7 +25,7 @@ assert gj.concise_run(good) == []
 run = gj.concise_run(mixed)
 assert {(i, "down") for i in range(4, 14)} <= set(run) and not [k for k in run if k[1] == "across"], run
 # a short clue among long ones, and "See N" pointers, are no run
-assert gj.concise_run(puzzle([LONG, SHORT] * 8, ["See 4"] * 12)) == []
+assert gj.concise_run(puzzle([LONG, SHORT] * 5 + [LONG] * 4, ["See 4"] * 12)) == []
 
 # the held file's column is replaced by the clean reading laid on the same lights
 held = puzzle([LONG] * 12, [LONG] * 3 + [SHORT] * 10 + [LONG] * 2)

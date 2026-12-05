@@ -1327,7 +1327,8 @@ CONCISE_RATIO = 0.65
 
 def concise_run(puzzle):
     """[(number, direction)] of the lights of `puzzle` in a run of CONCISE_RUN clues of one direction (number order,
-    "See N" pointers and blanks left out) averaging under CONCISE_RUN_WORDS words: a column of the Concise's clues."""
+    "See N" pointers and blanks left out) averaging under CONCISE_RUN_WORDS words, or in a direction holding
+    clue_cutoff.CONCISE_SHORT_CLUES plain clues of 3 words or fewer: a column of the Concise's clues."""
     out = set()
     for way in ("across", "down"):
         sized = []
@@ -1339,6 +1340,8 @@ def concise_run(puzzle):
             run = sized[i:i + CONCISE_RUN]
             if sum(n for _, n in run) < CONCISE_RUN_WORDS * CONCISE_RUN:
                 out.update(k for k, _ in run)
+    import clue_cutoff  # the one rule: a direction holding CONCISE_SHORT_CLUES plain short clues among cryptic ones
+    out.update(clue_cutoff.short_plain_lights(puzzle.get("entries", ())))
     return sorted(out)
 
 
