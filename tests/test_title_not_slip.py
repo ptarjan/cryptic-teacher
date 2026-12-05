@@ -19,6 +19,17 @@ class DigitSlip(unittest.TestCase):
         self.assertFalse(fa.digit_slip(5205, 5075))
 
 
+class TitleDay(unittest.TestCase):
+    def test_neighbours_leave_one_day(self):
+        self.assertEqual(fa.title_day(1648, HELD), D(1935, 5, 25))
+        self.assertEqual(fa.title_day(1649, HELD), D(1935, 5, 27))
+
+    def test_a_taken_day_or_a_missing_side_settles_nothing(self):
+        self.assertIsNone(fa.title_day(1648, fa.Held({**HELD, 1646: D(1935, 5, 25)})))
+        self.assertIsNone(fa.title_day(1651, HELD))
+        self.assertIsNone(fa.title_day(1648, fa.Held({1647: D(1935, 5, 24), 1651: D(1935, 5, 28)})))
+
+
 class Placed(unittest.TestCase):
     def test_count_is_the_unvouched_titles_number(self):
         self.assertEqual(fa.placed(1638, DAY, HELD, False), (1649, None))

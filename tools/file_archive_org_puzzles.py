@@ -13644,6 +13644,22 @@ def ft_count_off(n, day, held):
     return None
 
 
+def title_day(n, held):
+    """The one issue day No `n` has between the filed puzzles of `held` ({number: date}), or None: the nearest filed number
+    below it counts forward (issue_step: six a week, none on Sunday) and the nearest above it counts back to the same day,
+    and no filed puzzle holds that day. The 1935-05-14 directory prints 1,648 and the 05-25 one 1,649 while their filed
+    neighbours 1,647 (05-24) and 1,650 (05-28) leave 05-25 and 05-27: each page is that day's. None when a side is missing,
+    the sides count to two days, or the day is taken."""
+    below = max(((m, d) for m, d in held.items() if isinstance(m, int) and m < n), default=None)
+    above = min(((m, d) for m, d in held.items() if isinstance(m, int) and m > n), default=None)
+    if below is None or above is None:
+        return None
+    day = issue_step(below[1], n - below[0])
+    if issue_step(above[1], -(above[0] - n)) != day or day in set(held.values()):
+        return None
+    return day
+
+
 def digit_slip(n, other):
     """Whether number `n` is one digit's misread of `other`, or has a digit lost or gained: what an OCR slip of the same digit
     in a title and in the solution heading beside it can make. Two or more digits off at the same length is no slip."""
@@ -13964,7 +13980,18 @@ def _filed_number(d, found, hit):
         moved = weekly_prior_week_number(n, day, held)
         run_fixed = moved is not None
         n = moved or n
+    # TITLE_DAY: a vouched title no filed puzzle holds files under the one issue day its filed neighbours either side leave it,
+    # not the edition's date (the swapped 1935 directories), when no filed puzzle holds that day.
+    if vouched and n == hit["number"] and n not in held:
+        moved = title_day(n, held)
+        if moved is not None and moved != day:
+            day = moved
     number, why = placed(n, day, held, vouched)
+    # SAME_DAY_COUNT: a page never files as the count of a day another page already holds that number for (1648's page under
+    # the 1,638 filed for its date): the count is that other page's.
+    if number is not None and number != n and held.get(number) == day \
+            and number not in held_scans(filing_series(paper)).get((page_url(d, found, hit["leaf"]), day.isoformat()), ()):
+        number, why = None, f"No {number}, the count of {day}, is already filed for it off another page; this page prints No {n}"
     # A filed number far off its date (10,825 on 2002-02-02 for 10,925: a misread filed) is a neighbour no title is
     # in order with: the title is placed among the filed numbers near their dates alone (ft_stray).
     if number is None and paper in (FT, GALE_FT) and "out of date order" in (why or ""):
