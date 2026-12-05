@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "PEDESTRIAN",
+   "1-down": "PUCK",
+   "2-down": "DYER",
+   "3-down": "SHIPSCOMPANY",
+   "4-down": "READE",
+   "5-down": "ALLOTMENT",
+   "6-across": "SPUD",
+   "7-down": "PRONOMINAL",
+   "8-down": "DISCLAIMER",
+   "9-across": "CREDITABLE",
+   "10-across": "MOSS",
+   "11-down": "BACHELORFLAT",
+   "12-across": "ESSENTIALOIL",
+   "13-down": "FRICANDEAU",
+   "14-down": "STREAMLINE",
+   "15-across": "RATIONALE",
+   "16-down": "ARTILLERY",
+   "17-across": "HAITI",
+   "18-across": "CHEAP",
+   "19-across": "TITILLATE",
+   "20-across": "NOMENCLATURE",
+   "21-down": "THREW",
+   "22-down": "JUTE",
+   "24-across": "EPIC",
+   "25-across": "PETROLPUMP",
+   "26-across": "USED",
+   "27-across": "EYEWITNESS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +65,30 @@
     "text": "Uninspired legman",
     "enumeration": "10"
    },
-   "solution": "PEDESTRIAN"
+   "solution": "PEDESTRIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uninspired",
+      "at": 0,
+      "meaning": "dull and plodding, as prose can be"
+     },
+     {
+      "text": "legman",
+      "at": 11,
+      "meaning": "read literally, a person who gets about by using the legs"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Dull, plodding writing gets this adjective, and the noun is someone travelling on foot, hence a 'leg man'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "legman"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +102,29 @@
     "text": "Mischief-maker on the rink",
     "enumeration": "4"
    },
-   "solution": "PUCK"
+   "solution": "PUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mischief-maker",
+      "at": 0,
+      "meaning": "a sprite who plays tricks, as in A Midsummer Night's Dream"
+     },
+     {
+      "text": "on the rink",
+      "at": 15,
+      "meaning": "a rubber disc found on the ice in a hockey match"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Shakespeare's prankish sprite shares his name with the disc struck about the ice in hockey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,10 +135,46 @@
    },
    "length": 4,
    "clue": {
-    "text": "He changes colour'- sounds dreadful",
+    "text": "He changes colour — sounds dreadful",
     "enumeration": "4"
    },
-   "solution": "DYER"
+   "solution": "DYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He changes colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DYER",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 20,
+       "note": "a word is to be taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dreadful",
+       "at": 27,
+       "gives": "DIRE",
+       "note": "dire means dreadful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man turns pale or red, and his voice is awful too.",
+     "definitionFit": "A worker in textiles whose job is to tint cloth changes its colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "changes"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +194,40 @@
      }
     ]
    },
-   "solution": "SHIPSCOMPANY"
+   "solution": "SHIPSCOMPANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Group of mariners",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "transports",
+       "at": 18,
+       "gives": "SHIPS",
+       "note": "ships, as a verb, means transports goods"
+      },
+      {
+       "words": "part of regiment",
+       "at": 29,
+       "gives": "COMPANY",
+       "note": "a company is a subdivision of a regiment or battalion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors are carrying some soldiers.",
+     "definitionFit": "The whole crew of a vessel is a body of sailors."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +241,45 @@
     "text": "Author as lecturer? Not quite",
     "enumeration": "5"
    },
-   "solution": "READE"
+   "solution": "READE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not quite",
+       "at": 20,
+       "note": "not quite means falling a little short, so a letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lecturer",
+       "at": 10,
+       "gives": "READER",
+       "note": "a reader is a senior university teacher in Britain"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer almost makes the grade as a university teacher.",
+     "walkthrough": "'Not quite' stops READER, a British university rank above lecturer, one letter early.",
+     "definitionFit": "Charles Reade was the Victorian novelist who wrote The Cloister and the Hearth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -103,10 +290,57 @@
    },
    "length": 9,
    "clue": {
-    "text": "books said to be intended for sharing out",
+    "text": "39 books said to be intended for sharing out",
     "enumeration": "9"
    },
-   "solution": "ALLOTMENT"
+   "solution": "ALLOTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sharing out",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "39 books",
+       "at": 0,
+       "gives": "ALLOT",
+       "note": "the Old Testament (OT) has 39 books in the Protestant Bible, so 39 is the whole of it: 'all OT'"
+      },
+      {
+       "op": "homophone",
+       "spelt": "MENT",
+       "indicators": [
+        {
+         "text": "said to be",
+         "at": 9,
+         "note": "said means spoken, so a word is taken as it sounds"
+        }
+       ],
+       "parts": [
+        {
+         "words": "intended",
+         "at": 20,
+         "gives": "MEANT",
+         "note": "meant is another word for intended"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stack of library books is apparently there to be passed around.",
+     "walkthrough": "'said to be' applies only to MEANT, which gives MENT; the 39 books are all of the Old Testament.",
+     "definitionFit": "The act of distributing portions of something among people is an apportioning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +354,31 @@
     "text": "Murphy, usefully employed in removing weeds?",
     "enumeration": "4"
    },
-   "solution": "SPUD"
+   "solution": "SPUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Murphy",
+      "at": 0,
+      "meaning": "an informal word for a potato, from the Irish surname"
+     },
+     {
+      "text": "usefully employed in removing weeds",
+      "at": 8,
+      "meaning": "describes a small narrow spade that gardeners use to dig out roots"
+     }
+    ],
+    "explanation": {
+     "surface": "A man called Murphy has found worthwhile work clearing a garden.",
+     "definitionFit": "Both senses come from the garden: slang for a potato, and a narrow-bladed digging tool for cutting out weeds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Murphy"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +392,42 @@
     "text": "Professional (so-called) relating to him, perhaps",
     "enumeration": "10"
    },
-   "solution": "PRONOMINAL"
+   "solution": "PRONOMINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relating to him, perhaps",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Professional",
+       "at": 0,
+       "gives": "PRO",
+       "note": "a pro is a professional"
+      },
+      {
+       "words": "so-called",
+       "at": 14,
+       "gives": "NOMINAL",
+       "note": "nominal means in name only"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who only claims to be an expert has something to do with a certain man.",
+     "walkthrough": "'him' is to be taken as a word, not a person: grammatically, it is a pronoun.",
+     "definitionFit": "This is the adjective for pronouns, of which 'him' is an example, as 'perhaps' signals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "him"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +441,53 @@
     "text": "Renunciation of underworld — a sort of miracle",
     "enumeration": "10"
    },
-   "solution": "DISCLAIMER"
+   "solution": "DISCLAIMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Renunciation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "underworld",
+       "at": 16,
+       "gives": "DIS",
+       "note": "Dis is a Roman name for the underworld and its god"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a sort of",
+         "at": 29,
+         "note": "to sort is to arrange, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "miracle",
+         "at": 39,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "For a gangster to give up crime would be quite a wonder.",
+     "walkthrough": "'a sort of' rearranges MIRACLE into CLAIMER.",
+     "definitionFit": "A formal statement denying or giving up a right or responsibility renounces it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "underworld"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +501,60 @@
     "text": "Revolutionary object in message is praiseworthy",
     "enumeration": "10"
    },
-   "solution": "CREDITABLE"
+   "solution": "CREDITABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "praiseworthy",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "one part of the wordplay sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "message",
+       "at": 24,
+       "gives": "CABLE",
+       "note": "a cable is a telegram"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Revolutionary",
+         "at": 0,
+         "gives": "RED",
+         "note": "a Red is a communist or revolutionary"
+        },
+        {
+         "words": "object",
+         "at": 14,
+         "gives": "IT",
+         "note": "an object or thing is referred to as 'it'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rebel's aim, set out in a communication, deserves admiration.",
+     "walkthrough": "'Revolutionary' often signals a turnaround, but here it is simply a left-winger.",
+     "definitionFit": "An effort that does someone honour deserves approval."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Revolutionary"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +568,39 @@
     "text": "Missouri's southern peat-bog",
     "enumeration": "4"
    },
-   "solution": "MOSS"
+   "solution": "MOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "peat-bog",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Missouri's",
+       "at": 0,
+       "gives": "MOS",
+       "note": "MO is the postal abbreviation for the US state, and the 's adds its own letter"
+      },
+      {
+       "words": "southern",
+       "at": 11,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marsh lies in the south of an American state.",
+     "definitionFit": "In Scotland and northern England a boggy moor is called by this word, as in many place names."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -196,7 +620,40 @@
      }
     ]
    },
-   "solution": "BACHELORFLAT"
+   "solution": "BACHELORFLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retreat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "young bull-seal",
+       "at": 14,
+       "gives": "BACHELOR",
+       "note": "a bachelor is a young male seal kept from mating by older bulls"
+      },
+      {
+       "words": "laid low",
+       "at": 30,
+       "gives": "FLAT",
+       "note": "someone laid low is flat on the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stricken young sea creature needs somewhere to hide away.",
+     "definitionFit": "An unmarried man's apartment is the private refuge to which he withdraws."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -216,7 +673,34 @@
      }
     ]
    },
-   "solution": "ESSENTIALOIL"
+   "solution": "ESSENTIALOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aromatic agent not, however, necessary for motorists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Aromatic agent not, however, necessary for motorists",
+       "at": 0,
+       "note": "a perfumer's fragrant extract, whose name sounds like something a car engine cannot run without"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a fragrant plant extract; taken word by word, its name suggests a lubricant no driver can do without."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "necessary"
+    }
+   }
   },
   {
    "number": 13,
@@ -230,7 +714,41 @@
     "text": "I'd run a cafe, distributing this dish",
     "enumeration": "10"
    },
-   "solution": "FRICANDEAU"
+   "solution": "FRICANDEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this dish",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distributing",
+       "at": 16,
+       "note": "distributing means spreading things about, so letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd run a cafe",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dreams of owning a little restaurant and serving a favourite plate.",
+     "definitionFit": "It is a French preparation of larded veal, braised and glazed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "distributing"
+    }
+   }
   },
   {
    "number": 14,
@@ -244,7 +762,41 @@
     "text": "Current row makes us improve efficiency.",
     "enumeration": "10"
    },
-   "solution": "STREAMLINE"
+   "solution": "STREAMLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "improve efficiency",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Current",
+       "at": 0,
+       "gives": "STREAM",
+       "note": "a stream is a current of water"
+      },
+      {
+       "words": "row",
+       "at": 8,
+       "gives": "LINE",
+       "note": "a line is a row of things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The present quarrel forces us to work better.",
+     "definitionFit": "To make an organisation or process simpler and faster is to help it run better."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 15,
@@ -258,7 +810,58 @@
     "text": "Logical basis for island during new alert",
     "enumeration": "9"
    },
-   "solution": "RATIONALE"
+   "solution": "RATIONALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Logical basis",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 25,
+       "note": "during means in the course of, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 32,
+         "note": "new suggests a fresh arrangement of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "alert",
+         "at": 36,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "island",
+       "at": 18,
+       "gives": "IONA",
+       "note": "Iona is a Scottish island in the Inner Hebrides"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Islanders have a sound reason for something while a fresh alarm is on.",
+     "definitionFit": "The reasoning that underlies a decision is the logic on which it rests."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -272,7 +875,50 @@
     "text": "Soldiers sick in the bloody Tube!",
     "enumeration": "9"
    },
-   "solution": "ARTILLERY"
+   "solution": "ARTILLERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldiers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one part of the wordplay sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bloody Tube",
+       "at": 17,
+       "gives": "ARTERY",
+       "note": "an artery is literally a tube full of blood"
+      },
+      {
+       "words": "sick",
+       "at": 9,
+       "gives": "ILL",
+       "note": "ill means sick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops throw up on the wretched London Underground.",
+     "walkthrough": "The capital T suggests London's Underground railway, nicknamed the Tube; it is really a blood vessel.",
+     "definitionFit": "The gunners of an army are troops collectively known by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bloody"
+    }
+   }
   },
   {
    "number": 17,
@@ -286,7 +932,43 @@
     "text": "Even characters from 18, in this republic?",
     "enumeration": "5"
    },
-   "solution": "HAITI"
+   "solution": "HAITI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "republic",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "Even characters from",
+       "at": 0,
+       "note": "only the letters in second, fourth, sixth place and so on are taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "18, in this",
+       "at": 21,
+       "gives": "CHEAPINTHIS",
+       "note": "the number points to the answer at 18 across, CHEAP, which is followed by the words 'in this'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Level-headed people, some as young as eighteen, live in this country.",
+     "walkthrough": "The number must be replaced by the answer to 18 across before the letters are counted straight through.",
+     "definitionFit": "The Caribbean country has been a republic for most of its time since independence from France in 1804."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Even"
+    }
+   }
   },
   {
    "number": 18,
@@ -300,7 +982,45 @@
     "text": "Robin's juvenile saying is of little account",
     "enumeration": "5"
    },
-   "solution": "CHEAP"
+   "solution": "CHEAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of little account",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CHEAP",
+     "indicators": [
+      {
+       "text": "saying",
+       "at": 17,
+       "note": "saying means a word is spoken, so it is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Robin's juvenile",
+       "at": 0,
+       "gives": "CHEEP",
+       "note": "a cheep is the call that comes from a young bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Robin's childish remark can be ignored.",
+     "walkthrough": "'saying' also helps to suggest what a chick utters: a cheep.",
+     "definitionFit": "Something held to have little worth is held this way, as in the phrase 'life is cheap'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Robin's"
+    }
+   }
   },
   {
    "number": 19,
@@ -314,7 +1034,70 @@
     "text": "It returns up to tea-break to cause stimulation",
     "enumeration": "9"
    },
-   "solution": "TITILLATE"
+   "solution": "TITILLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cause stimulation",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 3,
+         "note": "returns means goes back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "up to",
+       "at": 11,
+       "gives": "TILL",
+       "note": "till means up to a point in time"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break",
+         "at": 21,
+         "note": "to break something is to disturb its letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something keeps coming back until the mid-afternoon pause to perk people up.",
+     "walkthrough": "The hyphen in 'tea-break' is there for the surface: the two halves do separate jobs, the second acting on the first.",
+     "definitionFit": "To excite or tickle someone pleasurably is to stimulate them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tea-break"
+    }
+   }
   },
   {
    "number": 20,
@@ -328,7 +1111,59 @@
     "text": "Terminology strangely unclear to people inside",
     "enumeration": "12"
    },
-   "solution": "NOMENCLATURE"
+   "solution": "NOMENCLATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terminology",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 40,
+       "note": "one part of the wordplay is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strangely",
+         "at": 12,
+         "note": "strangely means in an odd way, so letters are put in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unclear to",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "people",
+       "at": 33,
+       "gives": "MEN",
+       "note": "men can mean people in general"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jargon is, oddly, baffling even to insiders.",
+     "walkthrough": "'inside' puts MEN into NOCLATURE, which is UNCLEAR TO rearranged by 'strangely'.",
+     "definitionFit": "The system of names used in a science or other field is its set of terms."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -342,7 +1177,44 @@
     "text": "Had a fling and was finished, say",
     "enumeration": "5"
    },
-   "solution": "THREW"
+   "solution": "THREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had a fling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "THREW",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 30,
+       "note": "say means speak, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finished",
+       "at": 20,
+       "gives": "THROUGH",
+       "note": "through means finished, as in 'I'm through with it'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoyed a brief romance, then it was over.",
+     "definitionFit": "A fling is a toss, so someone who had one hurled something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fling"
+    }
+   }
   },
   {
    "number": 22,
@@ -356,7 +1228,29 @@
     "text": "Old tribesman of this fibre?",
     "enumeration": "4"
    },
-   "solution": "JUTE"
+   "solution": "JUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old tribesman",
+      "at": 0,
+      "meaning": "one of the Germanic people who invaded Britain with the Angles and Saxons"
+     },
+     {
+      "text": "this fibre",
+      "at": 17,
+      "meaning": "plant material used to make sacking and rope"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One of the Germanic invaders of fifth-century Britain shares his name with the plant fibre woven into sacking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fibre"
+    }
+   }
   },
   {
    "number": 23,
@@ -369,6 +1263,47 @@
    "clue": {
     "text": "Star sacrifices can work",
     "enumeration": "4"
+   },
+   "solution": "OPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "sacrifices",
+       "at": 5,
+       "note": "to sacrifice something is to give it up, so letters are lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Star",
+       "at": 0,
+       "gives": "CANOPUS",
+       "note": "Canopus is the second brightest star in the night sky"
+      },
+      {
+       "words": "can",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity's willingness to give things up may prove effective.",
+     "definitionFit": "A musical or other artistic composition is called by this Latin word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
    }
   },
   {
@@ -383,7 +1318,48 @@
     "text": "Record one hundred heroic works",
     "enumeration": "4"
    },
-   "solution": "EPIC"
+   "solution": "EPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heroic works",
+      "at": 19,
+      "note": "the plural stands for a whole genre of poetry, named in the singular"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Record",
+       "at": 0,
+       "gives": "EP",
+       "note": "an EP is an extended-play record"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "hundred",
+       "at": 11,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A century of grand achievements is to be written down.",
+     "definitionFit": "The genre of long narrative poems about heroes, such as the Iliad, is spoken of in the singular."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Record"
+    }
+   }
   },
   {
    "number": 25,
@@ -403,7 +1379,74 @@
      }
     ]
    },
-   "solution": "PETROLPUMP"
+   "solution": "PETROLPUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fuel supplier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about means around, so some letters surround others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "favourite",
+         "at": 16,
+         "gives": "PET",
+         "note": "pet means favourite, as in a pet subject"
+        },
+        {
+         "words": "question",
+         "at": 26,
+         "gives": "PUMP",
+         "note": "to pump someone is to question them persistently for information"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "incomplete",
+         "at": 41,
+         "note": "incomplete means not all there, so a letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "list",
+         "at": 52,
+         "gives": "ROLL",
+         "note": "a roll is a list of names"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coal merchant or oil man always asks the same thing about an unfinished list.",
+     "definitionFit": "It delivers what Britons call petrol (gasoline) to cars at a filling station."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "question"
+    }
+   }
   },
   {
    "number": 26,
@@ -417,7 +1460,48 @@
     "text": "It's exercised but once after university",
     "enumeration": "4"
    },
-   "solution": "USED"
+   "solution": "USED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exercised",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 24,
+       "note": "one piece follows the other, whatever order the clue gives them in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "university",
+       "at": 30,
+       "gives": "U"
+      },
+      {
+       "words": "but once",
+       "at": 15,
+       "gives": "SED",
+       "note": "'sed' is the Latin for 'but', and Latin is a language of once upon a time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A graduate works out just a single time.",
+     "walkthrough": "'once' tells you that the word for 'but' is from a former time: Latin 'sed'.",
+     "definitionFit": "A right or power that has been exercised has been put into practice or employed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
+   }
   },
   {
    "number": 27,
@@ -431,7 +1515,34 @@
     "text": "Seer, presumably, but not Manoah's captive son",
     "enumeration": "10"
    },
-   "solution": "EYEWITNESS"
+   "solution": "EYEWITNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seer, presumably, but not Manoah's captive son",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seer, presumably, but not Manoah's captive son",
+       "at": 0,
+       "note": "a seer here is simply someone who saw; Manoah's son Samson, held by the Philistines, had been blinded and so could not be one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who saw an event is literally a see-er, a role the blinded Samson, 'eyeless in Gaza', could not fill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Seer"
+    }
+   }
   }
  ]
 }
