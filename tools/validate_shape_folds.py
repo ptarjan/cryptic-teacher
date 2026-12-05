@@ -149,7 +149,9 @@ ORDERING_INDICATORS = frozenset(
 #: perhaps" = VAN); on a charade of plain leaves they are the setter's hedge, not an anagram.
 EXAMPLE_MARKERS = frozenset("perhaps|say|maybe|for example|for instance|for one|as an example|possibly".split("|"))
 #: Round 18: "originally", "primarily", "firstly" read as "initially" does (UPRIGHTS, WASTED: A primarily B = A first).
-POSITION_INDICATORS = frozenset("initially|originally|primarily|firstly|covers|covering|covered by|to cover".split("|"))
+#: Round 23: "at the outset" reads as "initially" (SPECIFY: spice* + outer, "at the outset"), "introducing" as "then"
+#: (TOPSYTURVY: A introducing B = A then B); the charade rule below still holds.
+POSITION_INDICATORS = frozenset("initially|originally|primarily|firstly|at the outset|introducing|covers|covering|covered by|to cover".split("|"))
 
 
 #: An inner container whose indicator says its piece goes in apart from the other
@@ -520,12 +522,32 @@ DELETION_LEAF_WORD = re.compile(
     r"sheds?|removing|removed|ejecting|abandoning|dumping|skipping|omitting|lacking)\b", re.I)
 
 
+#: Words that name which end an indicator takes ("far edges of", "last extremity"): with one of them the
+#: indicator picks one end, so a first/last op is right (round 23, cryptic-29759 ENCHANT).
+END_NAMING_WORD = re.compile(r"\b(?:far|farthest|furthest|last|final|ultimate|rear|tail|back|trailing|end|"
+                            r"first|initial|leading|front|head|top|opening)\b", re.I)
+
+
 def extremes_as_one_end(tree):
     """A first/last op whose indicator says both ends ("extremely", "extremities", "outer",
-    "edges"): it picks one letter, so the op should be outer."""
-    return sum(1 for node in _walk(tree)
-               if node.get("op") in ("first", "last") and not node.get("unchecked")
-               and any(EXTREMES_WORD.search(i.get("text") or "") for i in node.get("indicators") or []))
+    "edges"): it picks one letter, so the op should be outer. Not counted (round 23: SPARSE, IDEALISE,
+    ESTATE, ENCHANT): an indicator that names the end too ("far edges of"), and "extremely" over a
+    single word, where the answer's one letter from the word's extreme is the whole reading."""
+    n = 0
+    for node in _walk(tree):
+        if node.get("op") not in ("first", "last") or node.get("unchecked"):
+            continue
+        parts = [p for p in node.get("parts") or [] if isinstance(p, dict)]
+        for i in node.get("indicators") or []:
+            text = i.get("text") or ""
+            if not EXTREMES_WORD.search(text) or END_NAMING_WORD.search(text):
+                continue
+            if re.fullmatch(r"\W*extremely\W*", text, re.I) and len(parts) == 1 and "op" not in parts[0] \
+                    and len(str(parts[0].get("words") or "").split()) == 1:
+                continue
+            n += 1
+            break
+    return n
 
 
 #: Deletion words that are also plain words ("Get left behind" = LAG, "leaf on left" = VO,
@@ -566,18 +588,35 @@ def _is_subsequence(small, big):
     return all(c in it for c in small)
 
 
+def _one_run_cut(g, w):
+    """Whether letters `g` are word `w` with one run of letters taken out (PUP from "pupils": ILS goes)."""
+    return any(w[:i] + w[j:] == g for i in range(len(w) + 1) for j in range(i + 1, len(w) + 1))
+
+
 def _cut_evidence(node):
     """Whether a leaf folds a cut into its words rather than meaning a short word. It does only when its
-    letters run in order through one of its own clue words (pupils -> PUP). Round 18: a deletion verb among the
-    words ("sweetheart removing old", "couple losing millions" = ITE) and a longer word its note names (ITEM less
-    M) no longer count: 12 of 13 sampled flags of those shapes were judged fine, a phrase read as one synonym."""
+    letters are one of its own clue words with one run cut out (pupils -> PUP, 2+ letters left), or a single
+    letter that is the first or last of a word an active deletion word ("man dropping article") follows at once.
+    Round 18: a deletion verb among the words ("sweetheart removing old", "couple losing millions" = ITE) and a
+    longer word its note names (ITEM less M) no longer count: 12 of 13 sampled flags of those shapes were judged
+    fine, a phrase read as one synonym. Round 23: letters scattered through a word ("Soldiers without officers" =
+    OR, "'Without date' classically" = SA) and one letter inside it ("character dropped in EastEnders" = H,
+    "1:00 having colon removed" = C, "colon" being what goes) are a phrase meaning the letters, not a cut."""
     g = wordplay.letters(node["gives"])
-    for t in str(node["words"]).split():
+    toks = str(node["words"]).split()
+    for at, t in enumerate(toks):
         bare = re.sub(r"\W", "", t)
         w = wordplay.letters(bare)
         if DELETION_LEAF_WORD.fullmatch(bare):
             continue  # round 18: "lacking good manners" = RUDE, "losing millions" = ITE read as one phrase (8 of 9 judged fine)
-        if len(w) > len(g) and _is_subsequence(g, w):
+        if len(w) <= len(g) or not _is_subsequence(g, w):
+            continue
+        if len(g) >= 2:
+            if _one_run_cut(g, w):
+                return True
+        elif g in (w[0], w[-1]) and at + 1 < len(toks) and re.fullmatch(
+                r"\w+(?:ing|s)", re.sub(r"\W", "", toks[at + 1]).lower()) \
+                and DELETION_LEAF_WORD.fullmatch(re.sub(r"\W", "", toks[at + 1])):
             return True
     return False  # round 18: a note naming a longer word (ITEM less M, UNION less O) is a synonym phrase, 12 of 13 judged fine
 
@@ -653,13 +692,14 @@ def _positional_charade(node, key):
     selection op among its pieces has no indicator of its own (quiptic-170 1a ADAMANT
     first(talk): the word belongs to that op), nor "initially" over a run of one-letter pieces
     (cryptic-29255 SCAM: it picks the initials), nor a cover word beside a container or outer
-    op (cryptic-29703 HIJACK: "covering" is the container's)."""
+    op (cryptic-29703 HIJACK: "covering" is the container's), or an outer op with no indicator of its own."""
     parts = [p for p in node.get("parts") or [] if isinstance(p, dict)]
     if any(p.get("op") in wordplay.SELECT and not p.get("indicators") for p in parts):
         return False
-    if key in ("initially", "originally", "primarily", "firstly"):
+    if key in ("initially", "originally", "primarily", "firstly", "at the outset"):
         return not (len(parts) >= 3 and all("op" not in p and len(wordplay.letters(p.get("gives"))) == 1 for p in parts))
-    return not any(p.get("op") in ("container", "outer") for p in parts)
+    # an outer piece that carries its own indicator ("limits of zone", ZEROS) is no sign the cover word is its own
+    return not any(p.get("op") == "container" or (p.get("op") == "outer" and not p.get("indicators")) for p in parts)
 
 
 def misplaced_indicators(tree):

@@ -9,7 +9,7 @@ import re
 import wordplay
 
 from validate_shape_base import _walk, _OP_LEXICON, indicator_role_key, _role_counts, CUT_WORDS
-from validate_shape_folds import ROLE_MIN_USES, _lacks_role
+from validate_shape_folds import ROLE_MIN_USES, _lacks_role, _lexicon_letters
 from validate_shape_inside import _DEL_END, _DEL_HEAD
 
 #: The ops a single indicator word signals one of: one indicator per op (Paul, 10-18: "Beginning is
@@ -145,6 +145,34 @@ def traded_indicators(tree):
     return len({(a[0], a[1]) for a in mutual | hid})
 
 
+#: Phrases a setter splits round the fodder that the corpus lacks joined ("no money left", "leave me out of",
+#: "turn quarters upside down"): each half's words, the second half following the first.
+_SPLIT_FRAMES = (("no", "left"), ("leave", "out of"), ("turn", "upside down"), ("turned", "upside down"))
+
+
+def _split_phrase(node, ins):
+    """Whether the two indicators of reversal/deletion `node` are the two halves of one phrase round its
+    fodder, which the clue sets apart ("cut ... short", "turning ... up"): the halves joined, in clue order,
+    are an indicator the corpus files under this op's type in half of 5+ uses, or a listed frame. A
+    deletion also needs one cut letter or a cut the clue names (a leaf with words), so two cuts still count."""
+    if len(ins) != 2 or node.get("op") not in ("reversal", "deletion"):
+        return False
+    first, second = sorted(ins, key=lambda i: i.get("at") if isinstance(i.get("at"), int) else 0) \
+        if all(isinstance(i.get("at"), int) for i in ins) else ins
+    a, b = (str(i.get("text") or "").lower().strip() for i in (first, second))
+    joined = indicator_role_key(f"{a} {b}")
+    counts = _role_counts(joined)
+    total = sum(counts.values())
+    known = (total >= 5 and counts.get(_OP_LEXICON[node["op"]], 0) >= 0.5 * total) \
+        or (re.sub(r"\W", "", a), b) in {(x, y) for x, y in _SPLIT_FRAMES}
+    if not known:
+        return False
+    if node["op"] == "deletion":
+        cut = [p for p in node.get("parts") or [] if isinstance(p, dict)][1:]
+        return len(cut) == 1 and "op" not in cut[0] and (len(wordplay.letters(cut[0].get("gives"))) == 1 or bool(cut[0].get("words")))
+    return True
+
+
 def double_indicators(tree):
     """Reversals, deletions, hidden words and selections that file two indicators (cryptic-29317
     6d NEEDIER rev<turned up><elevated>: two reversals; independent-12251 2d IRON
@@ -158,7 +186,7 @@ def double_indicators(tree):
             continue
         ins = [i for i in node.get("indicators") or [] if isinstance(i, dict)]
         if len(ins) >= 2 and not all(_ind_adjacent(ins[k], ins[k + 1]) for k in range(len(ins) - 1)) \
-                and sum(_own_word(op, i.get("text")) for i in ins) >= 2:
+                and sum(_own_word(op, i.get("text")) for i in ins) >= 2 and not _split_phrase(node, ins):
             n += 1
         elif op == "hidden" and not ins:
             continue
@@ -280,6 +308,8 @@ def _whole_reversal_needed(node):
     kids = [p for p in node.get("parts") or [] if isinstance(p, dict)]
     if len(kids) == 1 and kids[0].get("op") == "charade" and not kids[0].get("indicators"):
         kids = [p for p in kids[0].get("parts") or [] if isinstance(p, dict)]
+    elif len(kids) == 1 and kids[0].get("op") == "container":
+        return _whole_container_reversal_needed(node, kids[0])
     # a homophone or spoonerism piece gives the letters it is spelt with, in "spelt" and not "gives"
     pieces = [wordplay.letters(p.get("spelt") if p.get("op") in ("homophone", "spoonerism") and p.get("spelt") else p.get("gives"))
               for p in kids]
@@ -289,6 +319,31 @@ def _whole_reversal_needed(node):
     for i in range(len(pieces)):
         for order in itertools.permutations(range(len(pieces))):
             if "".join(pieces[k][::-1] if k == i else pieces[k] for k in order) == target:
+                return False
+    return True
+
+
+def _whole_container_reversal_needed(node, box):
+    """_whole_reversal_needed for a reversal over a container of two leaves (STEROID: DIETS round OR,
+    reversed): needed when the answer comes from no reading with one leaf turned and the other put in
+    it at any place, either way round. Undecidable (a leaf without letters, no answer) counts as not needed."""
+    kids = [p for p in box.get("parts") or [] if isinstance(p, dict)]
+    if len(kids) != 2 or any("op" in k for k in kids):
+        return False
+    a, b = (wordplay.letters(k.get("gives")) for k in kids)
+    lex = _lexicon_letters()
+    if not a or not b or not lex:
+        return False
+
+    def puts(outer, inner):
+        return {outer[:i] + inner + outer[i:] for i in range(len(outer) + 1)}
+    whole = {r[::-1] for r in puts(a, b)} | {r[::-1] for r in puts(b, a)}
+    targets = {t for t in whole if t.lower() in lex}      # the words the whole reversal can spell
+    if not targets:
+        return False
+    for outer, inner in ((a, b), (b, a)):
+        for o, i in ((outer[::-1], inner), (outer, inner[::-1])):
+            if targets & puts(o, i):
                 return False
     return True
 
@@ -359,11 +414,25 @@ def reversed_charade_order(tree, clue):
         spans = [_extent(p, clue, low) for p in pieces]
         if len(pieces) < 2 or not all(spans):
             continue
-        if all(spans[i + 1][0] >= spans[i][0] for i in range(len(spans) - 1)):
+        # a container piece stands where its holder does ("Covering area" puts A in NY: the piece sits at NY);
+        # its indicator and what it holds may lie before the pieces beside it (round 23: YANKEES, EMPORIA)
+        starts = [_holder_start(p, clue, low, sp) for p, sp in zip(pieces, spans)]
+        if all(starts[i + 1] >= starts[i] for i in range(len(starts) - 1)):
             continue
         if not ORDER_FLIPPERS.search(clue[min(a for a, _ in spans):max(b for _, b in spans)]):
             n += 1
     return n
+
+
+def _holder_start(piece, clue, low, span):
+    """Where a charade piece starts in the clue: a container (no indicator-less nesting) starts at its
+    holder, the first of its two parts; anything else at its own first word."""
+    kids = [k for k in piece.get("parts") or [] if isinstance(k, dict)]
+    if piece.get("op") == "container" and len(kids) == 2:
+        held = _extent(kids[0], clue, low)
+        if held:
+            return held[0]
+    return span[0]
 
 
 CUT_IN_LEAF = "leaf opens with a cut word (short, half, first) and gives fewer letters than its other words"

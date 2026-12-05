@@ -226,6 +226,29 @@ def scoping_indicators(node):
     return [i for i in node.get("indicators") or [] if isinstance(i, dict) and str(i.get("text") or "").strip()]
 
 
+#: An indicator that speaks for every word it stands over ("without bottoms", "half-heartedly": a bottom, a
+#: heart for each word), so one deletion over the charade takes one letter from each piece.
+_DISTRIBUTED = re.compile(r"\b(?:bottoms|tops|heads|tails|ends|fronts|backs|firsts|lasts|extremes|extremities|"
+                          r"half-?heartedly|half-?hearted|heartlessly|heartless|disheartened|endlessly|headlessly)\b", re.I)
+
+
+def _distributed_cut(text, cvals, cuts):
+    """Whether the deletion's indicator `text` is a plural or an adverb for each word, the charade has as
+    many pieces as the deletion takes letters, and every piece loses exactly one of them (UNCLE+OTHER
+    less E and R, "without bottoms"; KEEP+LEER less EE, "half-heartedly"). Round 23: the indicator acts on
+    each piece, so nothing narrows it to one: the deletion over the charade is the right tree."""
+    if not _DISTRIBUTED.search(text) or len(cvals) < 2:
+        return False
+    letters = "".join(v[0] for v in cuts)
+    if len(letters) != len(cvals):
+        return False
+    for combo in itertools.product(*cvals):
+        for order in set(itertools.permutations(letters)):
+            if all(ch in piece for ch, piece in zip(order, combo)):
+                return True
+    return False
+
+
 def deletion_inside_node(node, clue, want=None, in_fodder=False):
     """Whether deletion_inside_component counts `node` itself (not its subtree): the one judgment the
     deletionInside detector and every repair that moves a deletion into a piece share. `want`: the
@@ -247,6 +270,8 @@ def deletion_inside_node(node, clue, want=None, in_fodder=False):
     except Exception:
         return False
     if any(not v for v in cvals) or any(not v for v in cuts):
+        return False
+    if _distributed_cut(text, cvals, cuts):
         return False
     heart, half = bool(_DEL_HEART.search(text)), bool(_DEL_HALF.search(text))
     named = bool(_DEL_END.search(text) or _DEL_HEAD.search(text) or (_DEL_MIDDLE.search(text) and not heart))

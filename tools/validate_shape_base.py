@@ -102,7 +102,10 @@ _EXTRA_PAIRS = frozenset({("PLAYED", "P"), ("ELECTRONICALLY", "E"), ("ELECTRONIC
                           ("KRONOR", "K"), ("KRONER", "K"),
                           # round 22 (12-04): Collins (via dictionary.com) "Q." quartermaster; English Wiktionary "Q",
                           # proper noun (literature, pseudonym) Arthur Quiller-Couch
-                          ("QUARTERMASTER", "Q"), ("QUILLERCOUCH", "Q")})
+                          ("QUARTERMASTER", "Q"), ("QUILLERCOUCH", "Q"),
+                          # round 23 (12-04, the owner's pick): "favourite" F, the crossword convention (fifteensquared
+                          # accepts it); the other one-letter readings of that group (damned D, distance D) were not picked
+                          ("FAVOURITE", "F"), ("FAVORITE", "F")})
 
 
 def _known_pair(words, gives):
