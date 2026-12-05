@@ -629,11 +629,30 @@ def copy_of(record, index=None):
     return (hits[0][0], hits[0][1], hits[0][2]) if hits else None
 
 
+def junk_in_clue(record):
+    """Why a clue of `record` is not a clue's own text, or None: ocr_clues.bled
+    (a clue number or another clue run in, the page's words, a heading, an
+    unpaired bracket) or an enumeration of (0). The solve is refused over such
+    a clue ("holds a clue number and text"), so it is not paid for."""
+    import ocr_clues
+    for direction, lights in (record.get("clues") or {}).items():
+        for i, light in enumerate(lights, 1):
+            clue = light.get("clue") or {}
+            why = ocr_clues.bled(clue.get("text"))
+            if not why and str(clue.get("enumeration") or "").strip("() ") == "0":
+                why = "has an enumeration of (0)"
+            if why:
+                return f"clue {i} of {direction} {why}: an OCR misread, the solve would be refused"
+    return None
+
+
 def not_solvable_why(record, index=None):
     """Why a model's cold solve of `record` would be wasted before it starts:
-    implausible(), else copy_of(). None when it may be solved."""
+    implausible(), else junk_in_clue(), else copy_of(). None when it may be solved."""
     if why := implausible(record):
         return f"no grid can hold this clue list: {why}"
+    if why := junk_in_clue(record):
+        return why
     if copy := copy_of(record, index):
         return (f"its clues are {copy[0]}'s ({copy[1]} of {copy[2]} clues), a copy "
                 f"filing would refuse; the record stays, unsolved")

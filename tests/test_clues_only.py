@@ -199,6 +199,11 @@ for text, length, count, scrap in (("mortahwn-=", None, None, True), ("won =", N
                                    ("m ONAN", None, "5", False)):
     if clues_only.is_scrap(text, length, count) is not scrap:
         fails.append(f"is_scrap({text!r}, {length}, {count}) is not {scrap}")
+for text, count, junk in (("Quiet place", "5", False), ("1 1 Speed with cap?", "4", True),
+                          ("ry PAST)", None, True), ("Quiet place", "0", True)):
+    got = clues_only.junk_in_clue({"clues": {"across": [{"clue": {"text": text, "enumeration": count}}]}})
+    if bool(got) is not junk:
+        fails.append(f"junk_in_clue({text!r}, {count}) = {got}")
 spec = [[1, 5, "x", {"clue": "Quiet place", "enumeration": "5"}], [None, None, "x", {"clue": "m ONAN"}]]
 if len(clues_only.lights_from_spec(spec, spec)[0]["down"]) != 1:
     fails.append("lights_from_spec kept an OCR scrap as the last light of a direction")
