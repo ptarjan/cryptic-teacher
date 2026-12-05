@@ -39343,7 +39343,10 @@ def glued_run(was, now, others):
     toked = [toks(t) for t in others.values()]
     pool = [letters(ws) for ws in toked]
     plain = lambda w: not function_word(w)
-    old, new = toks(CLUE_NOTE.sub(" ", was or "")), toks(CLUE_NOTE.sub(" ", now or ""))
+    # A note the held clue has broken by a neighbour's words ("(anag the bee.)" for "(anag.)") stays in the reread: its words match there.
+    noted = {"".join(m.group().lower().split()) for m in CLUE_NOTE.finditer(was or "")}
+    old = toks(CLUE_NOTE.sub(" ", was or ""))
+    new = toks(CLUE_NOTE.sub(lambda m: " " if "".join(m.group().lower().split()) in noted else m.group(), now or ""))
     # 2 for a run of two words or more that the reread replaces with words of its own, 1 for any other, which a clue may share with another by chance.
     strength = lambda ws, end: 2 if len(ws) > 1 else 1
     for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
