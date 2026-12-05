@@ -9,7 +9,7 @@ patch", no specific fix due."""
 from fix_reasons import Reason
 
 TEXT = "page unfiled because its grid picture, read right, has blocks walling off part of the lights, now kept as the grid when every clue lies on it by number, direction and count, for every paper"
-REREAD = "2026-12-05T01:40:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T02:00:00+00:00"  # past the push, so the new code does the reading
 
 
 def due(row):
