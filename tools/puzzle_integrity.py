@@ -1576,7 +1576,16 @@ def check_new_interleaved(old, new, flags):
            if isinstance(e.get("clue"), dict)}
     texts = {entry_id(e): (e.get("clue") or {}).get("text") for e in new.get("entries") or []
              if isinstance(e.get("clue"), dict) and (e.get("clue") or {}).get("text")}
-    for lid, why in fa.interleaved_clues(texts).items():
+    found = dict(fa.interleaved_clues(texts))
+    # A whole other clue at the start or end (clue_repair.edge_run_in): the short strays the five-word run
+    # misses (independent-3174 3d, 138 17d, 2207 4d).
+    import clue_repair
+    toks = {k: [m.group().lower() for m in fa.CLUE_TOKEN.finditer(t)] for k, t in texts.items()}
+    for lid in texts:
+        for other in texts:
+            if lid != other and lid not in found and (edge := clue_repair.edge_run_in(toks[lid], toks[other])):
+                found[lid] = f"{'opens' if edge == 'start' else 'ends'} on the whole of {other}'s clue"
+    for lid, why in found.items():
         if was.get(lid) != texts[lid]:
             flags.append(("SHAPE", new.get("id"), f"{lid}: clue {why}; file the clue blank for the re-read"))
 

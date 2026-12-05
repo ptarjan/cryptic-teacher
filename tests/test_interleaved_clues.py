@@ -32,15 +32,6 @@ clean = {
     "8d": "Double (take two words)",
     "9d": "Famous female linguist.",
 }
-short = {
-    "2d": "Minute precipitate",
-    "3d": "Minute precipitate Ring in Ben shows the time",
-    "5d": "Philosopher retraces Argosy path",
-    "4d": "Puts a question to initiate all scientific knowledge somehow Philosopher retraces Argosy path",
-}
-check("whole neighbour clue at an edge flagged", {"3d", "4d"}, set(fa.interleaved_clues(short)))
-check("short or equal neighbours not flagged", {}, fa.interleaved_clues({
-    "1a": "Square", "2a": "Square peg in a round hole", "3a": "Fine hat today", "4a": "Fine hat today"}))
 check("clean clues not flagged", {}, fa.interleaved_clues(clean))
 print("FAILED" if fails else "ok")
 sys.exit(1 if fails else 0)

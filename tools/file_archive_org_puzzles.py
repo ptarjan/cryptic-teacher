@@ -39802,9 +39802,6 @@ def interleaved_clues(texts):
             if o != k and toks[o] != toks[k] and grams[k] & grams[o] and not shared_ends(toks[k], toks[o]):
                 out[k] = f"holds a run of {INTERLEAVED_RUN} words or more of {o}'s clue"
                 break
-            if o != k and (edge := clue_repair.edge_run_in(toks[k], toks[o])):
-                out[k] = f"{'opens' if edge == 'start' else 'ends'} on the whole of {o}'s clue"
-                break
         else:
             m = _STRAY_MARK.search(text or "") or _COUNT_THEN_WORDS.search(text or "") or _COUNT_WITH_WORDS.search(text or "")
             if m:
