@@ -875,6 +875,10 @@ def derive(puzzle, claimed, acquired_on, previously=None):
         solutions["previousOrigin"] = previously
     if origin in DETAIL_REQUIRED:
         solutions.update(solution_detail(puzzle))
+    # A hand-read mark is the file's whatever its origin (it is no detail backing a claim the answers are
+    # not the publisher's, so SOLUTION_DETAIL leaves it out): kept on every write, or a reread overwrites it.
+    if hand_lights(puzzle):
+        solutions["hand"] = hand_lights(puzzle)
     # Only the run that wrote the hints knew its model; dropped with the hints.
     credits = puzzle.get("annotatedBy") if has_hints(puzzle) else None
     return {"source": source, "solutions": solutions,

@@ -619,6 +619,10 @@ Other fields:
   index row's `modelPartial` has the solve queue offer the blank lights once more (the packet shows the
   filed answers as the crossing pattern; a retry that changes one is refused; the solve ledger stops a
   second try on the same inputs). A retry that fills them drops `partial` and the withheld record.
+- `solutions.hand` ({entry id: ISO date}) marks lights a person read off the paper's printed solution
+  grid (`tools/hand_answers.py`). No reread, repair or merge changes or drops them. It is no solution
+  detail (not in `provenance.SOLUTION_DETAIL`), so any origin carries it, and `provenance.derive` keeps
+  it on every write.
 - `solutions.previousOrigin` appears when the answers in the file replaced
   answers of a different origin. Example: a grid was cold-solved, then the
   paper published the same answers.

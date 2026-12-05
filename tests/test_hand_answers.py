@@ -77,5 +77,18 @@ reading["entries"][0]["solution"] = "CUR"
 archive.merge_answers(other, reading)
 check("a reading crossing a hand letter is not taken", other["entries"][0]["solution"] is None)
 
+# The mark survives every write (provenance.stamp), whatever the solution origin.
+for origin, detail in (("published", {}), ("writeup", {"blog": "fifteensquared", "url": "https://x.test/a",
+                                                          "date": "2026-01-01", "check": "x"})):
+    marked = puzzle()
+    marked["solutions"] = {"origin": origin, **detail}
+    H.fill(marked, 2, "down", "TEA", today="2026-11-06")
+    stamped = provenance.stamp(copy.deepcopy(marked), archive.TOOL)
+    check(f"stamp keeps solutions.hand on a {origin} file", stamped["solutions"].get("hand") == {"2-down": "2026-11-06"})
+    check(f"a second stamp leaves it too ({origin})", provenance.stamp(copy.deepcopy(stamped), archive.TOOL)["solutions"].get("hand")
+          == {"2-down": "2026-11-06"})
+unmarked = provenance.stamp(puzzle(), archive.TOOL)
+check("an unmarked file gains no hand key", "hand" not in unmarked["solutions"])
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)
