@@ -16,8 +16,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 60 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,7 +41,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "DECOMMISSIONING"
   },
   {
    "number": 1,
@@ -48,6 +55,29 @@
    "clue": {
     "text": "A bit mad with a tendency to go down?",
     "enumeration": "5"
+   },
+   "solution": "DIPPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit mad",
+      "at": 0,
+      "meaning": "mildly eccentric or scatterbrained, in informal British use"
+     },
+     {
+      "text": "with a tendency to go down?",
+      "at": 10,
+      "meaning": "inclined to sink or drop now and then, like a road with hollows; the question mark owns up to a made-up sense"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is informal British for eccentric, and could playfully describe anything that keeps sinking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -67,6 +97,60 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CUTTHROAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruthless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "conceals",
+       "at": 14,
+       "note": "to conceal something is to wrap around it, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "film",
+       "at": 9,
+       "gives": "COAT",
+       "note": "a film of paint or dust is a thin coat"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awful",
+         "at": 23,
+         "note": "something awful is in a bad state, so the letters are in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "truth",
+         "at": 29,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A merciless movie covers up the terrible facts.",
+     "walkthrough": "'Film' is a thin layer, not a movie. 'Awful' describes the truth on the surface, but it is the anagram signal, and 'conceals' wraps the film around the result.",
+     "definitionFit": "Merciless competition, where rivals stop at nothing, is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "film"
+    }
    }
   },
   {
@@ -80,6 +164,42 @@
    "clue": {
     "text": "What angry Commons sounds like?",
     "enumeration": "8"
+   },
+   "solution": "MADHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What angry Commons sounds like?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "angry",
+       "at": 5,
+       "gives": "MAD",
+       "note": "angry means mad, especially in American use"
+      },
+      {
+       "words": "Commons",
+       "at": 11,
+       "gives": "HOUSE",
+       "note": "the Commons is the elected House of the British Parliament"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Furious MPs are making a din in Parliament.",
+     "walkthrough": "The whole clue also serves as the definition: the Commons, the elected chamber of the British Parliament, is notorious for rowdy shouting.",
+     "definitionFit": "A chamber full of furious, shouting MPs would be a scene of noisy chaos."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -93,6 +213,60 @@
    "clue": {
     "text": "Prisoner's close friend not getting it up",
     "enumeration": "6"
+   },
+   "solution": "INMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prisoner's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not getting",
+       "at": 24,
+       "note": "someone not getting a thing goes without it, so letters are left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "close friend",
+       "at": 11,
+       "gives": "INTIMATE",
+       "note": "an intimate, as a noun, is a close friend"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 39,
+         "note": "in a down entry, going up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 36,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A convict's companion is having trouble with arousal.",
+     "walkthrough": "'Up' turns IT into TI, and 'not getting' takes that TI out of INTIMATE. The 's on 'Prisoner's' reads as 'is'.",
+     "definitionFit": "Someone locked up in a jail is one of its residents."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -106,6 +280,42 @@
    "clue": {
     "text": "Pisspoor Taki's was a sign of fascism",
     "enumeration": "8"
+   },
+   "solution": "SWASTIKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sign of fascism",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Pisspoor",
+       "at": 0,
+       "note": "slang for very badly done, so the letters are badly arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Taki's was",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feeble effort by the columnist Taki betrayed far-right leanings.",
+     "walkthrough": "Taki is a society columnist for The Spectator, a British magazine. 'Pisspoor' signals the anagram, and 'sign' means an emblem, not a symptom.",
+     "definitionFit": "The hooked cross was the emblem of Nazi Germany."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -124,7 +334,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "OFARMS"
   },
   {
    "number": 7,
@@ -137,6 +348,53 @@
    "clue": {
     "text": "State aid botched by House",
     "enumeration": "5"
+   },
+   "solution": "IDAHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "botched",
+         "at": 10,
+         "note": "a botched job is bungled, so the letters end up in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aid",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "House",
+       "at": 21,
+       "gives": "HO",
+       "note": "HO is a written abbreviation for house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parliament has made a mess of government assistance.",
+     "walkthrough": "'State aid' looks like one phrase meaning government money, but it splits after 'State', which is an American one. 'Botched' is the anagram signal.",
+     "definitionFit": "It is one of the fifty in the USA, in the north-west and famous for potatoes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
    }
   },
   {
@@ -150,6 +408,43 @@
    "clue": {
     "text": "Serious crime investigators and where they eventually get laid?",
     "enumeration": "9"
+   },
+   "solution": "GRAVEYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where they eventually get laid?",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Serious",
+       "at": 0,
+       "gives": "GRAVE",
+       "note": "a serious matter is a grave one"
+      },
+      {
+       "words": "crime investigators",
+       "at": 8,
+       "gives": "YARD",
+       "note": "the Yard is short for Scotland Yard, the headquarters of London's police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Detectives on major cases finally find some sexual success.",
+     "walkthrough": "'Serious crime' looks like one phrase, but it splits after 'Serious'. 'Laid' means laid to rest.",
+     "definitionFit": "The dead are laid to rest in this burial ground, as everyone eventually is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "laid"
+    }
    }
   },
   {
@@ -163,6 +458,54 @@
    "clue": {
     "text": "Puts balls away to join flipping stupid conference",
     "enumeration": "7"
+   },
+   "solution": "POTSDAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "conference",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Puts balls away",
+       "at": 0,
+       "gives": "POTS",
+       "note": "in snooker or pool, a player who puts balls away in the pockets pots them"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "flipping",
+         "at": 24,
+         "note": "to flip something is to turn it over, so letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stupid",
+         "at": 33,
+         "gives": "MAD",
+         "note": "a stupid idea is a mad one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stops playing to attend a tedious, idiotic meeting.",
+     "walkthrough": "'Flipping' sounds like a mild British swear word, but it turns MAD into DAM.",
+     "definitionFit": "Truman, Stalin and Churchill met in this German city in 1945 to settle the post-war order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flipping"
+    }
    }
   },
   {
@@ -182,6 +525,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AGASAGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trollope novel",
+      "at": 0,
+      "meaning": "Joanna Trollope's books of comfortable English country life gave rise to this name for the genre"
+     },
+     {
+      "text": "the account of the roasting it got?",
+      "at": 19,
+      "meaning": "read literally, a long story about a kitchen range cooker, where a joint gets roasted"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Joanna Trollope's rural domestic fiction is nicknamed after a costly range cooker, so the name could also mean a cooker's story."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "roasting"
+    }
    }
   },
   {
@@ -195,6 +562,61 @@
    "clue": {
     "text": "Yobby type Straw's back on rounds",
     "enumeration": "5"
+   },
+   "solution": "YAHOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yobby type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "on places one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 19,
+         "note": "back means going the other way, so letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Straw's",
+         "at": 11,
+         "gives": "HAY",
+         "note": "straw is loosely hay, dried stalks from the farm; the 's is short for 'is'"
+        }
+       ]
+      },
+      {
+       "words": "rounds",
+       "at": 27,
+       "gives": "OO",
+       "note": "each O is a round shape, and the plural gives two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loutish Jack Straw is doing his circuit again.",
+     "walkthrough": "Jack Straw was Britain's Home Secretary in 1998; here he is dried grass. 'Back' turns HAY into YAH, and 'on' joins it to OO.",
+     "definitionFit": "Swift's brutish creatures in Gulliver's Travels gave English this word for a lout."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Straw's"
+    }
    }
   },
   {
@@ -214,6 +636,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOTEMPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a phallic symbol",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Transport",
+       "at": 0,
+       "gives": "TOTE",
+       "note": "to transport something is to tote it, or carry it"
+      },
+      {
+       "words": "politician",
+       "at": 15,
+       "gives": "MP",
+       "note": "MP stands for Member of Parliament"
+      },
+      {
+       "words": "aged, some say",
+       "at": 27,
+       "gives": "OLE",
+       "note": "ole is how some dialects say and write 'old'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly politician's flashy car is compensating for something.",
+     "walkthrough": "'Transport' is a verb here, to carry, not a vehicle.",
+     "definitionFit": "A tall carved post standing upright is readily seen, in Freudian terms, as male."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Transport"
+    }
    }
   },
   {
@@ -227,6 +691,34 @@
    "clue": {
     "text": "Getting examination material — it takes something out of a body",
     "enumeration": "6"
+   },
+   "solution": "BIOPSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting examination material — it takes something out of a body",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Getting examination material — it takes something out of a body",
+       "at": 0,
+       "note": "the examination is done in a laboratory, not a school, and what is taken out is a sample of tissue, not energy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Collecting papers for a school test is exhausting.",
+     "definitionFit": "A doctor removes a little living tissue from a patient so that it can be tested for disease."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "examination"
+    }
    }
   },
   {
@@ -246,6 +738,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BLOWTORCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hot tool",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To perform fellatio",
+       "at": 0,
+       "gives": "BLOW",
+       "note": "blow is slang for giving oral sex"
+      },
+      {
+       "words": "light aid",
+       "at": 29,
+       "gives": "TORCH",
+       "note": "a torch is what the British call a flashlight, an aid to seeing in the dark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Oral sex calls for a lamp and an aroused partner.",
+     "walkthrough": "'Hot tool' sounds anatomical, but it is an ordinary piece of workshop equipment.",
+     "definitionFit": "It shoots out a flame for stripping paint or soldering pipes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "tool"
+    }
    }
   },
   {
@@ -259,6 +787,51 @@
    "clue": {
     "text": "Broadcaster renders Charlie's temporary refuge pointless",
     "enumeration": "3"
+   },
+   "solution": "SKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broadcaster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "renders",
+       "at": 12,
+       "note": "to render something is to make it so, and here it goes with the last word of the clue"
+      },
+      {
+       "text": "pointless",
+       "at": 47,
+       "note": "pointless is read as 'without a point', and a compass point is a single letter that is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Charlie's temporary refuge",
+       "at": 20,
+       "gives": "SKYE",
+       "note": "Bonnie Prince Charlie fled to the Isle of Skye in Scotland after his defeat at Culloden in 1746"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A TV company makes Charlie's short-term hideaway useless.",
+     "walkthrough": "'Renders ... pointless' removes E, the compass point east, from the Scottish island.",
+     "definitionFit": "It is a satellite television company in Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pointless"
+    }
    }
   },
   {
@@ -272,6 +845,35 @@
    "clue": {
     "text": "His is the dyke that gets walked all over …",
     "enumeration": "4"
+   },
+   "solution": "OFFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His is the dyke that gets walked all over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His is the dyke that gets walked all over",
+       "at": 0,
+       "note": "the dyke is an ancient earthwork on the border of England and Wales, named after a king and now followed by a long-distance footpath"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's lesbian friend lets everyone treat them badly.",
+     "definitionFit": "This eighth-century king of Mercia gave his name to the earthwork that hikers follow along the Welsh border."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dyke"
+    }
    }
   },
   {
@@ -291,6 +893,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FATCHANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not bloody likely!",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get screwed",
+       "at": 13,
+       "note": "to get screwed is to be twisted, so the letters are twisted round"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can't a chef",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Will a cook ever find a sexual partner? No way.",
+     "walkthrough": "'Get screwed' is the anagram signal, twisting the letters rather than having sex.",
+     "definitionFit": "Both are scornful ways to say that something will almost certainly never happen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "screwed"
+    }
    }
   },
   {
@@ -310,6 +948,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THERIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conservatives",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean around, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pissed",
+       "at": 18,
+       "gives": "TIGHT",
+       "note": "pissed is British slang for drunk, and so is tight"
+      },
+      {
+       "words": "The woman",
+       "at": 0,
+       "gives": "HER",
+       "note": "the woman, as an object, is her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tories are messing a woman around.",
+     "walkthrough": "'Pissed about' looks like one phrase meaning messed around, but it splits: 'pissed' is British slang for drunk, and 'about' is the container signal.",
+     "definitionFit": "Conservatives sit on that side of the political spectrum, opposite socialists."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pissed"
+    }
    }
   },
   {
@@ -323,6 +1004,29 @@
    "clue": {
     "text": "Stoop, British-style, to employ gutter press tactics?",
     "enumeration": "8"
+   },
+   "solution": "DOORSTEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stoop, British-style",
+      "at": 0,
+      "meaning": "a stoop is an American word for the steps at a house's entrance, so the clue asks for the British word"
+     },
+     {
+      "text": "to employ gutter press tactics?",
+      "at": 22,
+      "meaning": "to wait outside someone's home to pester them for an interview or a photograph, as tabloid reporters do"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Britons use it for the stone at a home's entrance, and as a verb for journalists lying in wait there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stoop"
+    }
    }
   },
   {
@@ -336,6 +1040,30 @@
    "clue": {
     "text": "… sounds like serial sex",
     "enumeration": "4"
+   },
+   "solution": "OATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sounds like serial",
+      "at": 2,
+      "meaning": "'serial' sounds like 'cereal', and this is an example of one"
+     },
+     {
+      "text": "sex",
+      "at": 21,
+      "meaning": "in British slang, to get your share of these is to have sex regularly"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "They are a cereal, which sounds like 'serial', and British slang for regular sexual satisfaction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "serial"
+    }
    }
   },
   {
@@ -356,11 +1084,40 @@
      }
     ]
    },
+   "solution": "THE",
    "group": [
     "20-across",
     "1-across",
     "6-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something the IRA has qualms about? Yes and no (though knees a speciality)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something the IRA has qualms about? Yes and no (though knees a speciality)",
+       "at": 0,
+       "note": "the yes is about giving up weapons; the no is about putting people's limbs out of action, as the group was notorious for shooting victims in the knees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The IRA is in two minds, but is good at kneecapping.",
+     "walkthrough": "The IRA was the Irish republican paramilitary group. In 1998, whether it would give up its weapons was a central issue in the Northern Ireland peace process.",
+     "definitionFit": "Surrendering its weapons was what the IRA resisted, while disabling people's limbs never troubled it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,6 +1130,52 @@
    "clue": {
     "text": "MP finally revealed as gay, acted the sex symbol",
     "enumeration": "6"
+   },
+   "solution": "POUTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "acted the sex symbol",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 3,
+         "note": "finally points to the end of a word, so only its closing letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "MP",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "revealed as gay",
+       "at": 11,
+       "gives": "OUTED",
+       "note": "someone outed has had their homosexuality made public"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician whose sexuality has come out was playing the heartthrob.",
+     "walkthrough": "'Finally' seems to go with 'revealed', but it belongs to 'MP' and picks its last letter.",
+     "definitionFit": "Pushing the lips out in a sultry way is the classic pin-up's pose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "finally"
+    }
    }
   },
   {
@@ -386,6 +1189,35 @@
    "clue": {
     "text": "Having been hoisted out of bed, this is supposed to make you randy?",
     "enumeration": "6"
+   },
+   "solution": "OYSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having been hoisted out of bed, this is supposed to make you randy?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having been hoisted out of bed, this is supposed to make you randy?",
+       "at": 0,
+       "note": "the bed is on the sea floor, and what is hauled up from it is a shellfish with a reputation as an aphrodisiac"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being dragged up in the morning is meant to arouse you.",
+     "definitionFit": "This shellfish is lifted from its bed on the sea floor and is reputed to be an aphrodisiac."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bed"
+    }
    }
   },
   {
@@ -405,6 +1237,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TORYPARTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fractious bunch of politicians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for reform",
+       "at": 43,
+       "note": "to re-form something is to give it a new shape, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "try to pray",
+       "at": 31,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Squabbling MPs appeal to God for change.",
+     "walkthrough": "'For reform' is the anagram signal. In 1998 the British Conservatives were bitterly divided over Europe.",
+     "definitionFit": "Britain's Conservatives were notorious in the 1990s for quarrelling over Europe."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "reform"
+    }
    }
   },
   {
@@ -418,6 +1286,42 @@
    "clue": {
     "text": "Free Brenda? There's a proviso",
     "enumeration": "5"
+   },
+   "solution": "RIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a proviso",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Free",
+       "at": 0,
+       "gives": "RID",
+       "note": "to free someone of a thing is to rid them of it"
+      },
+      {
+       "words": "Brenda",
+       "at": 5,
+       "gives": "ER",
+       "note": "Brenda is Private Eye magazine's nickname for Queen Elizabeth II, whose royal initials were ER"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brenda can be released, but on one condition.",
+     "walkthrough": "Brenda is the satirical magazine Private Eye's name for Queen Elizabeth II, and ER is Elizabeth Regina.",
+     "definitionFit": "It is an extra clause or condition added to a document or statement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brenda"
+    }
    }
   },
   {
@@ -431,6 +1335,59 @@
    "clue": {
     "text": "Embraced by both black and white, Michael finally put on stone upon stone",
     "enumeration": "5"
+   },
+   "solution": "PILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put on stone upon stone",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Embraced by",
+       "at": 0,
+       "note": "what is embraced has arms around it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "both black and white",
+       "at": 12,
+       "gives": "PIED",
+       "note": "pied means having two colours, often black and white, like a magpie"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 42,
+         "note": "finally points to the end of a word, so only its closing letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Michael",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loved by people of every race, Michael ended up getting very fat.",
+     "walkthrough": "A stone is a British unit of body weight, 14 pounds, but here the stones are rocks. 'Finally' picks the last letter of 'Michael', and 'Embraced by' puts it inside PIED.",
+     "definitionFit": "Laying one rock on top of another makes a heap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stone"
+    }
    }
   },
   {
@@ -444,6 +1401,61 @@
    "clue": {
     "text": "The man among lawyers back for a brief return to normal life",
     "enumeration": "5"
+   },
+   "solution": "REHAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a brief return to normal life",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 22,
+       "note": "back means going the other way, so letters are read from the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "among",
+         "at": 8,
+         "note": "something among others has them on both sides, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lawyers",
+         "at": 14,
+         "gives": "BAR",
+         "note": "the Bar is the collective name for barristers, British courtroom lawyers"
+        },
+        {
+         "words": "The man",
+         "at": 0,
+         "gives": "HE",
+         "note": "the man is he"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has left his legal colleagues for a short spell of normality.",
+     "walkthrough": "'Brief' says that the answer is a shortened word, not that the return is a short one. 'Among' acts first, then 'back' turns the whole result round.",
+     "definitionFit": "It is the short form of a longer word for restoring someone to ordinary living, as after addiction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "brief"
+    }
    }
   },
   {
@@ -457,6 +1469,49 @@
    "clue": {
     "text": "Women's underwear on elite corps high-ranking officers",
     "enumeration": "5"
+   },
+   "solution": "BRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "high-ranking officers",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "in a down entry, a piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Women's underwear",
+       "at": 0,
+       "gives": "BRA",
+       "note": "a bra is an item of women's underwear"
+      },
+      {
+       "words": "elite corps",
+       "at": 21,
+       "gives": "SS",
+       "note": "the SS was the Nazi elite force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Top military men are wearing lingerie.",
+     "walkthrough": "'On' sets one piece above the other, as this is a down entry.",
+     "definitionFit": "Senior military commanders are called this, as in 'top ...', after the metal on their caps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -476,6 +1531,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REDFLAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Now more a danger signal to New Labour?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Now more a danger signal to New Labour?",
+       "at": 0,
+       "note": "a warning of danger is also the title of the British Labour Party's old socialist anthem, which Tony Blair's modernisers found embarrassing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has become a warning to Tony Blair's party.",
+     "definitionFit": "It is a warning signal, and the title of the socialist anthem that Blair's modernised party shied away from."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -489,6 +1571,60 @@
    "clue": {
     "text": "Leading fairy knocker, note, getting, some say, own back",
     "enumeration": "7"
+   },
+   "solution": "TITANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leading fairy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "knocker",
+       "at": 14,
+       "gives": "TIT",
+       "note": "knocker and tit are both slang for a breast"
+      },
+      {
+       "words": "note",
+       "at": 23,
+       "gives": "A",
+       "note": "A is a musical note"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 52,
+         "note": "back means going the other way, so letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "some say, own",
+         "at": 38,
+         "gives": "AIN",
+         "note": "ain is how some people, such as Scots, say 'own'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The top fairy's critic is, they say, having revenge.",
+     "walkthrough": "'Getting own back' suggests revenge, but 'back' only turns AIN into NIA.",
+     "definitionFit": "She is the queen of the fairies in Shakespeare's A Midsummer Night's Dream."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "knocker"
+    }
    }
   },
   {
@@ -508,6 +1644,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HEREDITARYPEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A political anachronism in modern Britain?",
+      "at": 28,
+      "note": "singular in the clue, though it describes a whole group of people"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not self-made",
+       "at": 0,
+       "gives": "HEREDITARY",
+       "note": "what is inherited from your family is hereditary, not earned by yourself"
+      },
+      {
+       "words": "piss-artists",
+       "at": 14,
+       "gives": "PEERS",
+       "note": "people who pee could be called peers; the phrase is really British slang for drunkards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drunkards who owe everything to their families are out of date in politics.",
+     "walkthrough": "'Piss-artists' is British slang for drunkards, but here it means people who pee.",
+     "definitionFit": "Lords who sat in Parliament by birth alone seemed outdated by 1998, and most lost their seats in 1999."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "piss-artists"
+    }
    }
   }
  ]
