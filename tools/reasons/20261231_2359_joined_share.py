@@ -8,7 +8,7 @@ pages (ch and en5 words with a second number: 2848 10 of 44 and 10 of 52 opens, 
 19:38 read of 2848 was not recorded as joined. Both readers hold 10 or more such boxes.
 Rule (any Gale page, no year gate): the share is dropped; the four joined lines in every reader and the four columns' own numbered
 lines stay, and the four-column read is scored against the two-column one as before.
-Due: the two editions of tools/data/joined_share_editions.json (times-1725 is in no earlier list; 2848's last read was not joined),
+Due: the editions of tools/data/joined_share_editions.json (1725, 2848 and the withdrawn files whose held text is still spliced),
 read before REREAD, which must be set about 25 minutes past the push (read-time code: old code keeps reading for minutes)."""
 import json
 from pathlib import Path
@@ -16,7 +16,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale Times page whose RapidOCR boxes run two clue columns together too rarely to pass a share of numbered lines, read in four columns since"
-REREAD = "2026-12-05T03:00:00+00:00"  # PLACEHOLDER: about 25 minutes past the push of this commit
+REREAD = "2026-12-05T02:25:00+00:00"  # past the push, so the new code does the reading
 EDITIONS = Path(__file__).resolve().parent.parent / "data" / "joined_share_editions.json"
 
 
