@@ -40,7 +40,9 @@ Image.new("L", (400, 600), 255).save(d / "leaf_0015.jpg")
     "verdicts": [{"number": 18826, "leaf": 15, "id": "times-18826", "wrote": True}]}) + "\n")
 reading = crops / "rapid" / "1992-01-28_64240_18826.ch.json"
 reading.parent.mkdir(parents=True)
-reading.write_text(json.dumps({"box": [10, 300, 210, 580], "words": []}))
+# The window's reading holds the clue words the puzzle was filed with (none would cut the page's full width).
+clue_words = sorted(scan_crop._wanted(scan_crop.read_puzzle_file(scan_crop.resolve_puzzle("times-18826"))))
+reading.write_text(json.dumps({"box": [10, 300, 210, 580], "words": [[10, 300, 210, 580, " ".join(clue_words)]]}))
 
 fails = 0
 def check(what, ok):

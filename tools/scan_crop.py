@@ -270,7 +270,7 @@ def crop(pid, cache=None, crops=None):
             raise
         memo.parent.mkdir(parents=True, exist_ok=True)
         try:  # kept before the reading is looked for, so a missing reading does not send every rerun back over the ledgers
-            memo.write_text(json.dumps({"edition": d.name, "number": v["number"], "leaf": v["leaf"]}))
+            memo.write_text(json.dumps({"edition": str(d.relative_to(cache)), "number": v["number"], "leaf": v["leaf"]}))
         except OSError:
             pass
         box, reading = clue_box(d, v["number"], crops, wanted)

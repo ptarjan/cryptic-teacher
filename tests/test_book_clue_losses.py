@@ -103,7 +103,7 @@ check("broken tail", ppb.broken_tail("Ready, in many places, to take part in ama
 check("see tail", ppb.broken_tail("See 5)"), None)
 
 # A correction that drops a held clue's words is no correction.
-check("words lost", clues_only.words_lost(held_good, {"across": [light(1, 5, "clue 1 across")], "down": []}) > 0, True)
+check("words lost", clues_only.words_lost(held_good, {"across": [{"clue": {"text": "clue 1 across"}, "length": 5}], "down": []}) > 0, True)
 check("no words lost", clues_only.words_lost(held_good, clues_only.lights_from_spec(across_ok, down_ok)[0]), 0)
 
 # A mark of the page's edge before a clue number, and a count whose close was lost.
