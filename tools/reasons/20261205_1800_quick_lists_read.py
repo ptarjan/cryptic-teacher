@@ -8,7 +8,7 @@ was refused "quick-set" or whose filed puzzle's list is the Quick's."""
 from fix_reasons import Reason
 
 TEXT = "a Gale Telegraph or Sunday Telegraph page filed with (or refused for) the Quick's clue list, the cryptic's own clue columns read since"
-REREAD = "2026-12-31T23:59:00+00:00"
+REREAD = "2026-12-05T15:25:00+00:00"
 
 
 #: The 87 filed puzzles whose clue list was the Quick's (concise_gale's test over every filed Telegraph and Sunday Telegraph file, 12-05).

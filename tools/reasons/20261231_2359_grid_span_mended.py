@@ -9,7 +9,7 @@ filed, no specific fix due."""
 from fix_reasons import Reason
 
 TEXT = "page whose grid picture was refused as 'the white cells span N rows and M columns' (a stray patch, dashed rules), read again"
-REREAD = "2026-12-31T23:59:00+00:00"  # the placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-05T15:25:00+00:00"  # the placeholder land_batch.sh stamps with the push time
 
 
 def due(row):

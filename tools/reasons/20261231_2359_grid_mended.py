@@ -11,7 +11,7 @@ as already held, no specific fix due."""
 from fix_reasons import Reason
 
 TEXT = "page whose picture grid was never allowed to replace a held grid off half-turn symmetry (a cell read as a block), read again"
-REREAD = "2026-12-31T23:59:00+00:00"  # the placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-05T15:25:00+00:00"  # the placeholder land_batch.sh stamps with the push time
 
 
 def due(row):
