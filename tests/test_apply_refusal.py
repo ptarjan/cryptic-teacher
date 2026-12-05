@@ -160,5 +160,16 @@ with tempfile.TemporaryDirectory() as tmp:
 check("apply's gate says the same of it", "downgraded" in (A.redo_refusal(
     ent, {**ent["annotation"], "wordplay": {"op": "cryptic", "parts": [{"words": "x", "at": 0}]}}, {}, fx.get("id")) or ""))
 check("the clue's own annotation passes the gate", A.redo_refusal(ent, ent["annotation"], {}, fx.get("id")) is None)
+# A clue that is not on the list is held to the validator's shape rules too: a redo may keep a fault it had but
+# adds none (cyclops-175 1a: a single leaf passed --try and the gate, and the validator refused it).
+import copy
+one_leaf = copy.deepcopy(ent["annotation"])
+one_leaf["wordplay"] = {"words": ent["clue"]["text"].split(" (")[0], "gives": ent["solution"], "at": 0}
+said = A.redo_refusal(ent, one_leaf, {}, fx.get("id")) or ""
+check("a redo of an unlisted clue that adds a single-leaf wordplay is refused",
+      "adds what the validator refuses" in said and "singleLeaf" in said)
+had_leaf = {**ent, "annotation": one_leaf}
+check("a redo that keeps the fault the clue already had is not refused for it",
+      "adds what the validator refuses" not in (A.redo_refusal(had_leaf, copy.deepcopy(one_leaf), {}, fx.get("id")) or ""))
 print("apply_refusal: all checks passed" if not fails else "apply_refusal: FAILED")
 raise SystemExit(1 if fails else 0)

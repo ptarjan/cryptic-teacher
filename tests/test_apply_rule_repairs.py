@@ -301,6 +301,16 @@ for wp, clue, ans, want in [
         ("[US sportsman]JOCK + [Watching]EYEING", "US sportsman watching", "JOCKEYING", "[Watching]EYING")]:
     msg = mend(wp, clue, ans)
     check("doesNotGive cuts the one leaf a letter long inside: " + ans, want.lower() in msg.lower() and not msg.startswith("REFUSED"))
+# cryptic-22005 12d: DEFENCE round ASAN shares its N with the reversed NASA. The cut would leave DEFECE, no word,
+# and filed it as the leaf; the validator's own no-word test (leaf_is_no_word) now keeps the mend from writing it.
+msg = mend("ins<involving>([Legal case]DEFENCE, rev<reversal>([space experts']NASA))",
+           "Legal case involving space experts' reversal and undoing", "DEFEASANCE")
+check("doesNotGive does not cut a leaf to a non-word: DEFENCE is not filed as DEFECE",
+      msg.startswith("REFUSED") and "DEFECE" not in msg)
+check("the one rule: DEFECE is a no-word leaf, DEFENCE and a short cut (GAL) are not",
+      A.V.leaf_is_no_word({"words": "Legal case", "gives": "DEFECE"})
+      and not A.V.leaf_is_no_word({"words": "Legal case", "gives": "DEFENCE"})
+      and not A.V.leaf_is_no_word({"words": "girl", "gives": "GAL"}))
 msg = mend("[popular]IN + ins<in>([cube]DICE, [pet]CAT)", "popular pet in cube", "INDICATE")
 check("doesNotGive names both leaves a letter long, inside or at an end", msg.startswith("REFUSED") and "[cube]DIE or [pet]AT" in msg)
 # doesNotGive, round 3 (10-31 audit): a plural S at a join, the one surplus leaf cut in place; partial reversal and

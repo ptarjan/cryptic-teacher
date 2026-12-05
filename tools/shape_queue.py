@@ -32,6 +32,7 @@ one file it grew past the 512 KB size gate (12-03, 975 KB, the burn's own rows),
 and every row a run touched rewrote the whole 2 MB blob. A run's read-modify-write
 (done, mark_tried) touches only its puzzle's shard. PATH set to a `.json` file
 (the tests, a planner dry run) is the one-file list of old, read and written whole."""
+import collections
 import contextlib
 import functools
 import hashlib
@@ -1177,6 +1178,23 @@ def regressions(entry, new):
     comparison lives in the one validator, validate_annotations.redo_regressions."""
     import validate_annotations as V
     return V.redo_regressions(entry.get("annotation"), new, (entry.get("clue") or {}).get("text", ""))
+
+
+def introduced(entry, new, pid=None):
+    """The detectors' findings on `new` that the entry's own annotation on file does not have, as
+    "detector: what" strings; [] when the redo adds no fault. The validator holds every annotated
+    clue to these rules (a puzzle's ratchet allows only the faults it already had), so a redo of a
+    clue that is not on the list is held to them too: it may keep what it had, never add one
+    (--try and the gate passed trees the validator then refused: cyclops-175 1a, sundaytough-129 4d)."""
+    had = collections.Counter(f.split(":")[0] for f in findings(entry, pid=pid))
+    out = []
+    for f in findings(entry, new, pid):
+        name = f.split(":")[0]
+        if had[name] > 0:
+            had[name] -= 1
+        else:
+            out.append(f)
+    return out
 
 
 def still_flagged(entry, pid=None):

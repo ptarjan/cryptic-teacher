@@ -2071,6 +2071,14 @@ def _surplus_piece_hint(node, want):
             f"at the definition, it is a link word and needs no leaf")
 
 
+def _no_word_leaf(leaf):
+    """The validator's own test (validate_shape_leaf.leaf_is_no_word) of a leaf this module would suggest: a cut
+    that leaves letters that are no word (DEFENCE cut to DEFECE) is no advice. Imported where used: the
+    validator imports this module."""
+    from validate_shape_leaf import leaf_is_no_word
+    return leaf_is_no_word(leaf)
+
+
 def _leaf_trim_hint(node, want, choice=False):
     """[article]AN in ins(MINE, AN) for MAINE: one leaf's letters are one letter too long. Every leaf that,
     with one letter dropped (an end, or inside: [cube]DICE -> DIE), makes `node` give `want` is named; one
@@ -2089,7 +2097,7 @@ def _leaf_trim_hint(node, want, choice=False):
             seen.add((k, short))
             new = copy.deepcopy(node)
             _walk(new)[k]["gives"] = short
-            if _tree_gives(new, want):
+            if _tree_gives(new, want) and not _no_word_leaf({**n, "gives": short}):
                 where = "end" if i == len(g) - 1 else "start" if i == 0 else f"inside, its {g[i]}"
                 found.append((n, short, where))
     if not found or len(found) > 3 or (len(found) > 1 and not choice):

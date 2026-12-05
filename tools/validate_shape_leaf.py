@@ -89,25 +89,33 @@ def del_straddle(tree):
     return n
 
 
+def leaf_is_no_word(p):
+    """True when leaf `p` gives 5+ letters that are no word and no attested pair of its clue words: two
+    synonyms run together, or a word cut to fit (DEFENCE with its N dropped is DEFECE). The one rule
+    non_word_operands counts and the doesNotGive mend (fix_shape_notes) and its hint (wordplay) test a
+    leaf they would write against, so a mend never files what the validator would then count. False
+    when there is no lexicon."""
+    lex = _lexicon_letters()
+    if not lex or not isinstance(p, dict):
+        return False
+    g = wordplay.letters(p.get("gives")).lower()
+    if "op" in p or not p.get("words") or p.get("unchecked") or len(g) < 5 or g in lex \
+            or p.get("select") or p.get("soundsLike") or re.search(r"\d", str(p["words"])):
+        return False
+    return not _known_pair(p["words"], wordplay.letters(p["gives"]))
+
+
 def non_word_operands(tree):
     """Deletions, substitutions and homophones whose operand leaf gives letters that are no word and no
     attested pair (r23 FN: sub(OXCOW), del(DICKEYE), sound(BOYCOT): two synonyms run together in one leaf,
     so the cut or the sound acts on one of them). Needs the lexicon."""
-    lex = _lexicon_letters()
-    if not lex:
-        return 0
     n = 0
     for node in _walk(tree):
         if node.get("op") not in ("deletion", "substitution", "homophone"):
             continue
         ps = [p for p in node.get("parts") or [] if isinstance(p, dict)]
         for p in ps[:1] if node["op"] != "homophone" else ps:
-            g = wordplay.letters(p.get("gives")).lower()
-            if "op" in p or not p.get("words") or p.get("unchecked") or len(g) < 5 or g in lex \
-                    or p.get("select") or p.get("soundsLike") or re.search(r"\d", str(p["words"])):
-                continue
-            if not _known_pair(p["words"], wordplay.letters(p["gives"])):
-                n += 1
+            n += leaf_is_no_word(p)
     return n
 
 

@@ -245,8 +245,8 @@ from validate_shape_order import (
 )
 from validate_shape_leaf import (
     ANA_SELECT_EDGE, NON_WORD_OPERAND, DEL_WIDE, IND_LEAF_OVERLAP, ANA_DOUBLE_IND, DEL_STRADDLE,
-    _stand_in_or_select, ana_select_edge, _select_edge_swapped, del_straddle, non_word_operands, del_wide,
-    ind_leaf_overlap, SWAPPED_PAIR, LINK_IN_LEAF, _LEAF_LINKS, ANA_STAND_IN, _role_share, swapped_pair,
+    _stand_in_or_select, ana_select_edge, _select_edge_swapped, del_straddle, non_word_operands, leaf_is_no_word,
+    del_wide, ind_leaf_overlap, SWAPPED_PAIR, LINK_IN_LEAF, _LEAF_LINKS, ANA_STAND_IN, _role_share, swapped_pair,
     link_in_leaf, _initial_abbreviation, ana_stand_in, SELECT_WORD_IN_LEAF, SELECT_PHRASE_IN_LEAF,
     HALVED_AS_DELETION, SPLIT_SHARED_INDICATOR, _NOT_A_HALVING, _HALVING, select_word_in_leaf,
     select_phrase_in_leaf, SELECTOR_AS_CUT, selector_as_cut, halved_as_deletion, TRIM_AS_SELECTION,

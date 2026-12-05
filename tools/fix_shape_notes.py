@@ -164,11 +164,28 @@ def r_does_not_give(node, parent, ctx):
                     W.evaluate(copy.deepcopy(new), answer)
                 except (W.WordplayError, W._NeedTarget, IndexError, KeyError, TypeError, ValueError):
                     continue
+                if _coins_no_word(node, new):
+                    continue
                 key = json.dumps(new, sort_keys=True)
                 if key not in seen:
                     seen.add(key)
                     found.append(new)
     return found[0] if len(found) == 1 else None
+
+
+def _coins_no_word(old, new):
+    """True when the mended `new` holds a leaf giving letters that are no word (validate_shape_leaf.leaf_is_no_word,
+    the rule the validator counts) where `old` had none like it. A mend that cuts a leaf to make the pieces
+    fit must leave a word: ins([Legal case]DEFENCE, rev(NASA)) for DEFEASANCE was cut to DEFECE and passed.
+    Refused, the model is told the tree does not give the answer."""
+    had = [(n.get("words"), n.get("gives")) for n, _ in walk(old) if V.leaf_is_no_word(n)]
+    for n, _ in walk(new):
+        if V.leaf_is_no_word(n):
+            key = (n.get("words"), n.get("gives"))
+            if key not in had:
+                return True
+            had.remove(key)
+    return False
 
 
 def _trim_leaves(node, answer):
@@ -184,8 +201,10 @@ def _trim_leaves(node, answer):
             new = copy.deepcopy(node)
             list(walk(new))[k][0]["gives"] = g[:i] + g[i + 1:]
             try:
-                W.evaluate(new, answer)
+                W.evaluate(copy.deepcopy(new), answer)
             except (W.WordplayError, W._NeedTarget, IndexError, KeyError, TypeError, ValueError):
+                continue
+            if _coins_no_word(node, new):
                 continue
             cands.add((k, g[:i] + g[i + 1:]))
     return {k for k, _ in cands}
