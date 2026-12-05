@@ -20546,6 +20546,18 @@ def window_cut(readings, edge):
                >= crop_window.CUT for r in readings)
 
 
+_RING_DOWN = re.compile(r"(?<![A-Za-z])D[O0]WN\W*$")
+
+
+def down_unread(readings):
+    """Whether `readings` (lists of word-box lists, one per reader) hold an ACROSS heading and no DOWN heading in any: the window
+    ended before the DOWN column. A sliver of print a few px into a column cut by the window's edge reads as no word at all,
+    which window_cut cannot see (Gale Telegraph 1941-11-07 and 1942-01-09: the fourth column of a page whose lists run on right of
+    the grid stood 13 px inside the window, every reader found "ACROSS" and none "DOWN"). RINGED_COLUMNS reads such a page."""
+    words = [w for r in readings for ws in r for w in ws]
+    return any(ring_heading(w[4]) for w in words) and not any(_RING_DOWN.search(w[4]) for w in words)
+
+
 #: RING_LIFT_ROWS: a window whose top cuts the heading row (the scan's title box lies under the heading) is raised a line at a
 #: time, this many lines at most, until its words hold the ACROSS heading. RING_MIN_STARTS: the fewest words whose left edges
 #: make a column's own (a heading or a lone word is not one).
@@ -20642,8 +20654,18 @@ def ringed_columns(img, gbox, title, key, paper):
         return len(spans) >= RING_MIN_COLUMNS and spans[-1][0] >= gx1 - RING_BESIDE * gw \
             and any(a - RING_FOOT <= w[0] < b + RING_FOOT for w in downs for a, b in spans[-1:])
     spans = column_spans(inked)
-    if not beside(spans):
-        spans = ring_start_columns([w for w in words if top <= w[1] < gy1], x0, reach)
+    # RING_STARTS_FIRST: a word box that spans a gutter ("1 With this support 13 Material", a line the reader joined across two
+    # columns) hides it from the ink runs, so two columns read as one (Gale Telegraph 1941-03-11 and -14: four columns of numbered
+    # lines gave three windows, the first holding two). The clusters of the lines' left edges show every gutter, so where they
+    # find more columns than the runs, they set the windows; the last column is then one column's width (the columns of a
+    # justified page share one), not the probe's whole reach.
+    starts = ring_start_columns([w for w in words if top <= w[1] < gy1], x0, reach)
+    if len(starts) > len(spans) and beside(starts):
+        widths = sorted(b - a for a, b in starts[:-1])
+        starts[-1] = (starts[-1][0], min(starts[-1][1], starts[-1][0] + widths[len(widths) // 2]))
+        spans = starts
+    elif not beside(spans):
+        spans = starts
         if not beside(spans):
             return None
     edges = [x0, *[(a[1] + b[0]) // 2 for a, b in zip(spans, spans[1:])], spans[-1][1] + RING_FOOT]
@@ -22202,8 +22224,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         above = (top, gutter(every, gbox, top, *mid), gutter(every, gbox, top, gbox[2] - OVERHANG, gbox[2] + OVERHANG), x0)
         # RINGED_COLUMNS: a window whose right edge runs through print (a column of the page right of the grid) is read again as
         # the block over and right of the grid, first of the other windows, kept only if _read_best scores it better.
-        if alts is not None and kind is None and clues_above_page(paper) and window_cut(
-                [lines, *rapid.values()], gbox[2] + OVERHANG):
+        if alts is not None and kind is None and clues_above_page(paper) and (window_cut(
+                [lines, *rapid.values()], gbox[2] + OVERHANG) or down_unread([lines, *rapid.values()])):
             alts.insert(0, (RING_ALT, None))
             # OVERHANG_ALT: the same window ended at the column rule when that stands further right, read before the ringed one.
             if column_rule(img, gbox, top) is not None and column_rule(img, gbox, top) > gbox[2] + OVERHANG:
