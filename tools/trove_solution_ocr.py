@@ -2144,6 +2144,42 @@ def wordnet():
     return _WORDS
 
 
+_BLANKET = []
+
+
+def blanket_only(word):
+    """Whether `word` was a word only through the generator wordnet() used before it inflected by part of
+    speech (every ending -s -ed -ing -er -est and e's -d -r -st on every lemma: BULLBATER off the noun
+    bullbat): known() then, not now, and not listed() either (lexicon, cmudict, corpus). Such a held
+    answer was a misread's, not a read word (times-3390's 16-down, PULLBAKER)."""
+    if not _BLANKET:
+        old = set()
+        for w in {re.sub(r"[^a-z]", "", w.lower()) for w in _wordnet_lemmas()}:
+            if len(w) > 2:
+                old.update(w + end for end in ("s", "ed", "ing", "er", "est"))
+                if w.endswith("e"):
+                    old.update(w + end for end in ("d", "r", "st"))
+                    old.update((w[:-1] + "ing", w[:-1] + "ed"))
+                if w.endswith(ES_AFTER):
+                    old.add(w + "es")
+                if w.endswith("y"):
+                    old.update((w[:-1] + "ies", w[:-1] + "ied"))
+        _BLANKET.append(old | wordnet())
+    w = word.lower()
+    parts = {0: 0}
+    for i in range(1, len(w) + 1):
+        best = min((parts[j] + 1 for j in parts if j < i and w[j:i] in _BLANKET[0]
+                    and (i - j > 3 or w[j:i] in SHORT_WORDS or (j, i) == (0, len(w)))), default=None)
+        if best is not None and best <= 4:
+            parts[i] = best
+    return len(w) in parts and not known(word) and not listed(word)
+
+
+def _wordnet_lemmas():
+    with gzip.open(TOOLS / "data" / "wordnet.json.gz", "rt", encoding="utf-8") as f:
+        return list(json.load(f)["words"])
+
+
 def known(word):
     """Whether an answer is WordNet's (a lemma or a regular inflection of one),
     or up to four such words run together, each of four letters or more

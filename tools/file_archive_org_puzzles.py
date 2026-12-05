@@ -37677,6 +37677,8 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
     held_at = ("held", puzzle["number"])
     held_path = path(held_at, series, puzzles)
     cleared = far_lag_cleared(verdict, puzzle, series, held_path, before)
+    if cleared is None:
+        cleared = guessed_cleared(verdict, held_path)
     if cleared is not None:
         commit(held_at, cleared, verdict)
     if verdict.get("solutionFrom") and not verdict.get("answersOnly"):
@@ -37868,6 +37870,43 @@ def far_lag_cleared(verdict, puzzle, series, held_path, before=None):
         return None
     sync_printed(old, changed)
     verdict["farLag"] = sorted(changed)
+    return old
+
+
+def guessed_lights(held):
+    """[light] of the held file `held` (parsed) whose answer a solution key's reading gave that was a word only
+    through wordnet()'s old every-ending generator (trove_solution_ocr.blanket_only: BULLBATER for PULLBAKER, whose
+    wrong crossing letter forced FREEBIE for THESPIS): in a file this tool filed from a published key, not read by
+    hand, not a blog's write-up, not vouched (vouched_held). Such an answer was a misread's word, not a read one."""
+    if (held.get("source") or {}).get("acquiredBy") != TOOL or "blog" in (held.get("solutions") or {}) \
+            or (held.get("solutions") or {}).get("origin") != "published":
+        return []
+    hand = provenance.hand_lights(held)
+    vouched = vouched_held(held.get("id"), held.get("entries"))
+    return [entry_id(e) for e in held.get("entries") or ()
+            if e.get("solution") and entry_id(e) not in hand and entry_id(e) not in vouched
+            and str(e["solution"]).isalpha() and trove_solution_ocr.blanket_only(e["solution"])]
+
+
+def guessed_cleared(verdict, held_path):
+    """The held file at `held_path` with the guessed_lights' answers blank (and their crossings' that the
+    reading made from them cannot be told: they are read again with the key), or None. An answer that was not
+    read is left blank, not guessed: merge_answers drops no held answer a reading gives none for, so a misread
+    word would stay beside the right ones. Marks verdict["guessedKey"] with the lights."""
+    if not held_path.exists():
+        return None
+    old = json.loads(held_path.read_text())
+    lights = guessed_lights(old)
+    if not lights:
+        return None
+    changed = {}
+    for e in old["entries"]:
+        if entry_id(e) in lights:
+            e["solution"] = None
+            e.pop("annotation", None)
+            changed[entry_id(e)] = None
+    sync_printed(old, changed)
+    verdict["guessedKey"] = sorted(changed)
     return old
 
 
