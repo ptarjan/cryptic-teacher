@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 25-across",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 64 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "COMMA",
    "1-down": "COPYBOOKS",
@@ -49,6 +49,9 @@
    "26-across": "LEGAL"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,60 @@
     "text": "Stop bullets being returned by clubs",
     "enumeration": "5"
    },
-   "solution": "COMMA"
+   "solution": "COMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 28,
+       "note": "by means next to, so the two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clubs",
+       "at": 31,
+       "gives": "C",
+       "note": "C is the card-player's abbreviation for clubs"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "being returned",
+         "at": 13,
+         "note": "something being returned is sent back, so the letters it acts on are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bullets",
+         "at": 5,
+         "gives": "AMMO",
+         "note": "bullets are ammo, short for ammunition"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nightclubs are told to stop sending ammunition back.",
+     "definitionFit": "It is a punctuation mark showing a brief pause in a sentence, so it is loosely one of the stops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stop"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +132,42 @@
     "text": "As examples of good writing, material for article is engaging",
     "enumeration": "9"
    },
-   "solution": "COPYBOOKS"
+   "solution": "COPYBOOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "examples of good writing",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "material for article",
+       "at": 29,
+       "gives": "COPY",
+       "note": "copy is the journalist's word for text to be printed"
+      },
+      {
+       "words": "is engaging",
+       "at": 50,
+       "gives": "BOOKS",
+       "note": "to engage a performer is to book them, so 'is engaging' gives books"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist's notes are so fascinating that they serve as models of fine prose.",
+     "walkthrough": "'Engaging' looks like an adjective meaning charming, but it is a verb meaning hiring.",
+     "definitionFit": "They held model handwriting for pupils to imitate, so the writing is penmanship and not prose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "engaging"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +181,42 @@
     "text": "Destroyed fir, to my shame",
     "enumeration": "7"
    },
-   "solution": "MORTIFY"
+   "solution": "MORTIFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shame",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Destroyed",
+       "at": 0,
+       "note": "something destroyed is broken up, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fir, to my",
+       "at": 10,
+       "note": "taken as written, ignoring the comma"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is embarrassed at having killed a tree.",
+     "walkthrough": "The phrase 'to my shame' has to be split: its first two words belong with 'fir', and 'Destroyed' rearranges FIR TO MY.",
+     "definitionFit": "Both verbs mean to humiliate someone or make them deeply embarrassed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shame"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +230,56 @@
     "text": "A plant's first buried sucker in the garden",
     "enumeration": "5"
    },
-   "solution": "APHID"
+   "solution": "APHID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sucker in the garden",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 10,
+         "note": "first means the one at the start, so only an opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "plant's",
+         "at": 2
+        }
+       ]
+      },
+      {
+       "words": "buried",
+       "at": 16,
+       "gives": "HID",
+       "note": "to have buried something is to have hidden it, so buried gives hid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener describes the first shoot that a plant sent up from underground.",
+     "walkthrough": "A 'sucker' in gardening is a shoot growing from a plant's root, which is what the surface suggests. Here it is a thing that sucks.",
+     "definitionFit": "It is a small insect, such as a greenfly, that feeds on the sap of plants."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "sucker"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +293,60 @@
     "text": "Girl's chance to drop piano, being out of form",
     "enumeration": "9"
    },
-   "solution": "MISSHAPEN"
+   "solution": "MISSHAPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "out of form",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl's",
+       "at": 0,
+       "gives": "MISS",
+       "note": "a girl is a miss"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to drop",
+         "at": 14,
+         "note": "to drop something is to let it go, so a letter is lost here"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chance",
+         "at": 7,
+         "gives": "HAPPEN",
+         "note": "to chance is to happen, as in 'I chanced to see it'"
+        },
+        {
+         "words": "piano",
+         "at": 22,
+         "gives": "P",
+         "note": "P is the musical abbreviation for piano, meaning softly"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl who is playing badly gets the opportunity to give up the piano.",
+     "walkthrough": "'Chance' looks like a noun, an opportunity, but it is a verb here. 'To drop' takes one P out of HAPPEN, leaving HAPEN.",
+     "definitionFit": "Something out of form has lost its proper outline and is deformed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 4,
@@ -132,7 +360,35 @@
     "text": "Chess-player, soon to be mated by her opponent",
     "enumeration": "7"
    },
-   "solution": "MIRANDA"
+   "solution": "MIRANDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chess-player, soon to be mated by her opponent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chess-player, soon to be mated by her opponent",
+       "at": 0,
+       "note": "mated suggests checkmate, but it also means married, and the opponent is the player's fiancé, in Shakespeare's The Tempest"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Near the end of The Tempest, Prospero's daughter is discovered playing chess with Ferdinand, whom she is about to marry.",
+     "definitionFit": "Prospero's daughter in The Tempest plays chess with Ferdinand, her future husband."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mated"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +402,41 @@
     "text": "Wrong treatments for cavities in skull",
     "enumeration": "7"
    },
-   "solution": "SINUSES"
+   "solution": "SINUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cavities in skull",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wrong",
+       "at": 0,
+       "gives": "SIN",
+       "note": "a wrong is a sin, an immoral act"
+      },
+      {
+       "words": "treatments",
+       "at": 6,
+       "gives": "USES",
+       "note": "treatments are uses, ways in which a thing or person is handled, as in ill use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor has given the incorrect remedy for holes in somebody's head.",
+     "definitionFit": "They are the air-filled hollows in the bones around the nose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wrong"
+    }
+   }
   },
   {
    "number": 6,
@@ -160,7 +450,72 @@
     "text": "Text shown up in their version as a fraud",
     "enumeration": "9"
    },
-   "solution": "HYPOCRITE"
+   "solution": "HYPOCRITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fraud",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in means within, so one part goes between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "version",
+         "at": 23,
+         "note": "a version is a different form of something, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "their",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "shown up",
+         "at": 5,
+         "note": "in a down clue, up means towards the top, so the letters it acts on are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Text",
+         "at": 0,
+         "gives": "COPY",
+         "note": "copy is text to be printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A document is exposed as a forgery when it appears in someone's edition.",
+     "walkthrough": "'Shown up' reads as exposed, but in a down clue 'up' is a direction. 'Version' rearranges its neighbour into HRITE, and 'in' says where the other part goes.",
+     "definitionFit": "Such a person pretends to virtues or beliefs they do not have, so is a sham."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shown"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +529,47 @@
     "text": "Threaten haven with closure",
     "enumeration": "7"
    },
-   "solution": "PORTEND"
+   "solution": "PORTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Threaten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 15,
+       "note": "with means accompanied by, so the two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "haven",
+       "at": 9,
+       "gives": "PORT",
+       "note": "a haven is a port, a place of shelter for ships"
+      },
+      {
+       "words": "closure",
+       "at": 20,
+       "gives": "END",
+       "note": "a closure is an end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officials warn that a place of refuge may be shut down.",
+     "definitionFit": "Both can mean to be a sign that something bad is coming, as dark clouds do for a storm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -188,7 +583,47 @@
     "text": "No way in — that's disagreeable",
     "enumeration": "5"
    },
-   "solution": "NASTY"
+   "solution": "NASTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disagreeable",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in means within, so one part goes between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No",
+       "at": 0,
+       "gives": "NAY",
+       "note": "nay is an old or dialect word for no"
+      },
+      {
+       "words": "way",
+       "at": 3,
+       "gives": "ST",
+       "note": "a way is a street, abbreviated to ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is annoyed to find there is no entrance.",
+     "definitionFit": "Both mean unpleasant, as of a person's manner or a taste."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +637,38 @@
     "text": "One sitting casually on horse",
     "enumeration": "9"
    },
-   "solution": "PERCHERON"
+   "solution": "PERCHERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horse",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One sitting casually",
+       "at": 0,
+       "gives": "PERCHER",
+       "note": "to perch is to sit lightly on an edge, so someone doing it is a percher"
+      },
+      {
+       "words": "on",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relaxed rider is in the saddle.",
+     "definitionFit": "This is a heavy draught breed from northern France."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -216,7 +682,35 @@
     "text": "He precipitated long-term investment in the City",
     "enumeration": "5"
    },
-   "solution": "PARIS"
+   "solution": "PARIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He precipitated long-term investment in the City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He precipitated long-term investment in the City",
+       "at": 0,
+       "note": "to invest a place is also to besiege it, and the city here is Troy, surrounded for ten years"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The City with a capital is London's financial district, which makes 'investment' look like money. An old military sense of the word is a siege.",
+     "definitionFit": "The Trojan prince carried off Helen, which brought the Greeks to besiege Troy for ten years."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "investment"
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +730,35 @@
      }
     ]
    },
-   "solution": "BUILDINGSOCIETY"
+   "solution": "BUILDINGSOCIETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One takes interest in making sure you get home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One takes interest in making sure you get home",
+       "at": 0,
+       "note": "the interest is money charged on a loan, and to get home is to acquire a house"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface suggests a kind person seeing you safely to your door. In Britain this is a mutual lender, owned by its members, that provides mortgages.",
+     "definitionFit": "This British mortgage lender charges interest on the money it lends people to buy a house."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "interest"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +772,29 @@
     "text": "Where in London to see Manet's work?",
     "enumeration": "7"
    },
-   "solution": "OLYMPIA"
+   "solution": "OLYMPIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where in London",
+      "at": 0,
+      "meaning": "a place in London: a large exhibition hall in the west of the city"
+     },
+     {
+      "text": "Manet's work",
+      "at": 23,
+      "meaning": "a painting by Manet: his 1863 nude, now in the Musée d'Orsay"
+     }
+    ],
+    "explanation": {
+     "surface": "An art lover asks which London gallery has paintings by Manet.",
+     "definitionFit": "One name belongs both to an exhibition centre in west London and to Manet's scandalous nude of a reclining woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +808,35 @@
     "text": "If not chicken, you could ask him for game",
     "enumeration": "9"
    },
-   "solution": "POULTERER"
+   "solution": "POULTERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If not chicken, you could ask him for game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If not chicken, you could ask him for game",
+       "at": 0,
+       "note": "chicken suggests cowardly and game suggests a contest, but both are meat for the table"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface is a dare to challenge someone at sport. Game is also the meat of wild birds and animals, such as pheasant.",
+     "definitionFit": "This shopkeeper sells chickens, and usually pheasant and other wild birds as well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +850,48 @@
     "text": "Railway town where boy has received blow",
     "enumeration": "7"
    },
-   "solution": "SWINDON"
+   "solution": "SWINDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Railway town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has received",
+       "at": 23,
+       "note": "to receive something is to take it in, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boy",
+       "at": 19,
+       "gives": "SON",
+       "note": "a boy is a son to his parents"
+      },
+      {
+       "words": "blow",
+       "at": 36,
+       "gives": "WIND",
+       "note": "a blow is a wind, as in a strong blow at sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad has been hit in a town known for its trains.",
+     "definitionFit": "The Wiltshire town in south-west England grew up around the Great Western Railway's locomotive works."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +911,50 @@
      }
     ]
    },
-   "solution": "NERVECELL"
+   "solution": "NERVECELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One acts on impulse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to join",
+       "at": 37,
+       "note": "to join is to connect, so the two parts are put side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "courage",
+       "at": 29,
+       "gives": "NERVE",
+       "note": "courage is nerve, as in having the nerve to do something"
+      },
+      {
+       "words": "small group",
+       "at": 45,
+       "gives": "CELL",
+       "note": "a cell is a small group, for instance of political activists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rash person bravely becomes a member of a tiny band.",
+     "walkthrough": "'Impulse' suggests a sudden whim, but it is an electrical signal in the body.",
+     "definitionFit": "A neuron works by receiving and passing on electrical impulses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "impulse"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +968,60 @@
     "text": "Marine creature has to pull back inside, as this flies over?",
     "enumeration": "7"
    },
-   "solution": "SEAGULL"
+   "solution": "SEAGULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this flies over",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 33,
+       "note": "inside means within, so one part is placed between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Marine creature",
+       "at": 0,
+       "gives": "SEAL",
+       "note": "a seal is a sea mammal"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 28,
+         "note": "back means in the opposite direction, so the letters it acts on are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pull",
+         "at": 23,
+         "gives": "LUG",
+         "note": "to pull something heavy is to lug it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sea animal retreats into its shell as something passes overhead.",
+     "walkthrough": "'This' is the answer itself, so the definition comes at the end: the bird passes over the sea animal that the clue starts with.",
+     "definitionFit": "It is a coastal bird, likely to be seen in the air above a marine creature."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +1035,35 @@
     "text": "Reveals itself to be one of several",
     "enumeration": "7"
    },
-   "solution": "ANAGRAM"
+   "solution": "ANAGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reveals itself to be one of several",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reveals itself to be one of several",
+       "at": 0,
+       "note": "take the first and last words as strings of letters: the word 'Reveals' uses exactly the letters of 'several'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Itself' points at the word 'Reveals', not at some unnamed thing being uncovered.",
+     "definitionFit": "The word 'reveals' is made by rearranging the letters of 'several', so it is an example of the device."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Reveals"
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +1083,40 @@
      }
     ]
    },
-   "solution": "LIESLOW"
+   "solution": "LIESLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waits for chance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "story",
+       "at": 28,
+       "gives": "LIE",
+       "note": "a story can be a lie, as when a child is told not to tell stories"
+      },
+      {
+       "words": "in no hurry",
+       "at": 36,
+       "gives": "SLOW",
+       "note": "someone in no hurry is slow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient writer holds on for the right moment to publish a tale.",
+     "definitionFit": "Someone who keeps quietly out of sight may be biding their time until an opportunity comes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +1130,35 @@
     "text": "Incompetent driver may be caught by one",
     "enumeration": "7"
    },
-   "solution": "FIELDER"
+   "solution": "FIELDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incompetent driver may be caught by one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Incompetent driver may be caught by one",
+       "at": 0,
+       "note": "the driver is a batsman in cricket, where a drive is a forward stroke, and a mishit ball can be caught"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface suggests a bad motorist and the police. In cricket a batsman who drives badly hits the ball in the air, and is out if it is caught.",
+     "definitionFit": "In cricket, a player on the bowling side can catch a ball that a batsman drives badly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "driver"
+    }
+   }
   },
   {
    "number": 19,
@@ -374,7 +1172,58 @@
     "text": "Fine drink offered up that's a business gift",
     "enumeration": "7"
    },
-   "solution": "FREEBIE"
+   "solution": "FREEBIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a business gift",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fine",
+       "at": 0,
+       "gives": "F",
+       "note": "F is the abbreviation for fine, used on pencils"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "offered up",
+         "at": 11,
+         "note": "in a down clue, up means towards the top, so the letters it acts on are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 5,
+         "gives": "BEER",
+         "note": "beer is a drink"
+        }
+       ]
+      },
+      {
+       "words": "that's",
+       "at": 22,
+       "gives": "IE",
+       "note": "IE is short for the Latin id est, meaning that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company hands a client a good bottle of wine.",
+     "definitionFit": "It is something a company gives away without charge, often as a promotion."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -388,7 +1237,48 @@
     "text": "Grease gets good new soundtrack thereby",
     "enumeration": "7"
    },
-   "solution": "DUBBING"
+   "solution": "DUBBING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "new soundtrack thereby",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 7,
+       "note": "to get something is to gain it, so one part is added to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grease",
+       "at": 0,
+       "gives": "DUBBIN",
+       "note": "dubbin is a grease for softening and waterproofing leather, used in Britain on boots"
+      },
+      {
+       "words": "good",
+       "at": 12,
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The film musical Grease is given fine new music.",
+     "walkthrough": "'Grease' looks like the 1978 film musical, but it is the stuff rubbed into leather boots.",
+     "definitionFit": "Replacing a film's recorded voices, often in another language, gives it a new soundtrack."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Grease"
+    }
+   }
   },
   {
    "number": 21,
@@ -412,7 +1302,33 @@
      }
     ]
    },
-   "solution": "IVANTHETERRIBLE"
+   "solution": "IVANTHETERRIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I have a dreadful reputation as tyrant, haven't I?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I have a dreadful reputation as tyrant, haven't I?",
+       "at": 0,
+       "note": "the speaker is a Russian tsar, and 'dreadful' is close to the nickname by which history knows him"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dreadful reputation' is exact: the word describing the tyrant is part of the name he is known by.",
+     "definitionFit": "The sixteenth-century Russian tsar was notorious for cruelty, and his nickname says so."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -425,6 +1341,52 @@
    "clue": {
     "text": "River in South of France going north",
     "enumeration": "5"
+   },
+   "solution": "INDUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 6
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going north",
+         "at": 25,
+         "note": "in a down clue, north is towards the top, so the letters it acts on are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "South of France",
+         "at": 9,
+         "gives": "SUD",
+         "note": "sud is the French word for south"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French waterway runs up from the Mediterranean coast.",
+     "walkthrough": "The river is not in France: 'South of France' means the word the French use for south.",
+     "definitionFit": "It flows from Tibet through Pakistan to the Arabian Sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "France"
+    }
    }
   },
   {
@@ -438,7 +1400,41 @@
    "clue": {
     "text": "One flowing through Russia, away from towns"
    },
-   "solution": "RURAL"
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "away from towns",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One flowing through Russia",
+       "at": 0,
+       "gives": "R",
+       "note": "what flows is a river, and R is the map abbreviation for river"
+      },
+      {
+       "words": "One flowing through Russia",
+       "at": 0,
+       "gives": "URAL",
+       "note": "the Ural is a river that rises in Russia and runs to the Caspian Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Russian river keeps clear of built-up areas.",
+     "walkthrough": "The whole phrase describes one river, written as it is on a map, with the abbreviation before the name.",
+     "definitionFit": "Places away from towns are in the countryside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -451,6 +1447,48 @@
    "clue": {
     "text": "Artist less cheerful, deprived of love",
     "enumeration": "5"
+   },
+   "solution": "DURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "deprived of",
+       "at": 22,
+       "note": "to be deprived of something is to have it taken away, so a letter is lost here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "less cheerful",
+       "at": 7,
+       "gives": "DOURER",
+       "note": "dour means gloomy and stern, so dourer is less cheerful"
+      },
+      {
+       "words": "love",
+       "at": 34,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is gloomier now that nobody loves them.",
+     "definitionFit": "Albrecht was the German Renaissance painter and engraver of Nuremberg."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -465,7 +1503,47 @@
     "text": "Melodic sequence French composer held to be decadent",
     "enumeration": "9"
    },
-   "solution": "LIBERTINE"
+   "solution": "LIBERTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decadent",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held",
+       "at": 33,
+       "note": "to hold something is to have it in one's grasp, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Melodic sequence",
+       "at": 0,
+       "gives": "LINE",
+       "note": "a line in music is a sequence of notes forming a melody"
+      },
+      {
+       "words": "French composer",
+       "at": 17,
+       "gives": "IBERT",
+       "note": "Jacques Ibert was a French composer of the twentieth century"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Critics think a tune by a French composer is morally corrupt.",
+     "definitionFit": "Both describe a person given to immoral self-indulgence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -485,7 +1563,49 @@
      }
     ]
    },
-   "solution": "SAMBROWNE"
+   "solution": "SAMBROWNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's worn by officer",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 7,
+       "note": "used in means employed within, so one part is placed between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "uniform",
+       "at": 15,
+       "gives": "SAME",
+       "note": "uniform means unvarying, the same throughout"
+      },
+      {
+       "words": "Colour",
+       "at": 0,
+       "gives": "BROWN",
+       "note": "brown is a colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The dye chosen for an army officer's outfit is described.",
+     "walkthrough": "'Uniform' looks like military clothing, but it is an adjective meaning the same. The thing worn is named after a British general.",
+     "definitionFit": "It is a military belt with a strap over the right shoulder, part of an army officer's dress."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "uniform"
+    }
+   }
   },
   {
    "number": 26,
@@ -499,7 +1619,61 @@
     "text": "Allowed us to leave 16 in a mess",
     "enumeration": "5"
    },
-   "solution": "LEGAL"
+   "solution": "LEGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allowed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a mess",
+       "at": 23,
+       "note": "things in a mess are out of order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to leave",
+         "at": 11,
+         "note": "to leave is to go away, so some letters are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "16",
+         "at": 20,
+         "gives": "SEAGULL",
+         "note": "16 refers to the answer at 16 across"
+        },
+        {
+         "gives": "U"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone let a group go without tidying up after sixteen people.",
+     "walkthrough": "'To leave' removes a U and an S from SEAGULL, and 'in a mess' rearranges the remaining EAGLL.",
+     "definitionFit": "What is allowed is permitted by law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "16"
+    }
+   }
   }
  ]
 }
