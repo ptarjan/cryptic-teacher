@@ -271,7 +271,39 @@ def lattice(img, width=LATTICE_WIDTH):
     return False
 
 
+def stray_patch(place):
+    """The index in `place` ((row, column) of each patch) of the one patch that stands alone on an outermost row or column,
+    when taking it away leaves a square of a usual size (SIZES) the lattice was not, else None."""
+    rows, cols = max(p[0] for p in place) + 1, max(p[1] for p in place) + 1
+    if rows == cols and rows in SIZES:
+        return None
+    found = []
+    for axis, n in ((0, rows), (1, cols)):
+        for edge in (0, n - 1):
+            on = [i for i, p in enumerate(place) if p[axis] == edge]
+            if len(on) == 1:
+                sides = [rows - (axis == 0), cols - (axis == 1)]
+                if sides[0] == sides[1] and sides[0] in SIZES:
+                    found.append(on[0])
+    return found[0] if len(found) == 1 else None
+
+
 def read_grid(path, cuts=None, partial=None, refused=None):
+    """read_grid_with(path, ...), else read again with the rules mended (white_cells' `mend`: a rule printed dashed or
+    broken by the scan, ftcryptic-4083's 1979 crop, walls its cells apart only so) when the lattice came out a row or
+    column short or long ("the white cells span 14 rows and 15 columns"): only a grid the first read refused is read so."""
+    got = read_grid_with(path, cuts, partial, refused)
+    if got[0] is None and str(got[1]).startswith("the white cells span"):
+        kept = list(partial) if partial is not None else None
+        again = read_grid_with(path, cuts, [] if partial is not None else None, refused, mend=True)
+        if again[0] is not None:
+            return again
+        if partial is not None:
+            partial[:] = kept
+    return got
+
+
+def read_grid_with(path, cuts=None, partial=None, refused=None, mend=False):
     """(rows, None) or (None, why): see the module docstring. `cuts`, a list, is given each other
     grid the lattice's scores split into (every gap between pair scores, as the widest is the one read; a grid
     the checks below pass, fewest blocks first, the read one left out), for a caller with a clue count to choose by.
@@ -280,7 +312,7 @@ def read_grid(path, cuts=None, partial=None, refused=None):
     read is still refused as before. `refused`, a list, is given the grid (rows of "#" and ".", a full square) whose
     cells were measured but which unchecked() turns away (a light with no neighbour, lights in separate patches): a
     picture with a few cells misread, evidence for a caller that has the clue list (file_trove_puzzles.rebuild_near)."""
-    got, why = white_cells(np.asarray(Image.open(path).convert("L"), dtype=np.uint8))
+    got, why = white_cells(np.asarray(Image.open(path).convert("L"), dtype=np.uint8), mend)
     if got is None:
         return None, why
     ink, not_paper, (x0, y0, x1, y1), walls, step, patches, side, across, down = got
@@ -293,6 +325,14 @@ def read_grid(path, cuts=None, partial=None, refused=None):
     inv = np.linalg.inv(m)
     frac = [inv @ np.array([c[1] - seed[1], c[2] - seed[2]]) for c in patches]
     place = list(zip(steps([float(f[0]) for f in frac]), steps([float(f[1]) for f in frac])))
+    stray = stray_patch(place)
+    if stray is not None:
+        # A paper patch alone on an outer line the lattice would be square without (a letter's loop of the
+        # heading under the grid, joined to its frame): no crossword row or column holds one white cell.
+        patches = patches[:stray] + patches[stray + 1:]
+        seed = min(patches, key=lambda c: c[1] + c[2])
+        frac = [inv @ np.array([c[1] - seed[1], c[2] - seed[2]]) for c in patches]
+        place = list(zip(steps([float(f[0]) for f in frac]), steps([float(f[1]) for f in frac])))
     a = np.array([[1, r, c] for r, c in place], dtype=float)
     fy, *_ = np.linalg.lstsq(a, np.array([c[1] for c in patches]), rcond=None)
     fx, *_ = np.linalg.lstsq(a, np.array([c[2] for c in patches]), rcond=None)
