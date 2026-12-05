@@ -123,6 +123,9 @@ Terms used below:
   costs nothing more (`tools/smoke/rung_rules.js`). "More" (always in the markup, `hidden` until
   tapped) holds Reveal answer, Report a bad hint and the blog link; Reveal
   answer moves into the bar row when no step is left to show.
+  All of this unsaved panel state is keyed by clue ("1-down"), not by puzzle, so `openPuzzle`
+  drops it (`forgetPanel`); new state of that kind is cleared there too
+  (`tools/smoke/puzzle_switch.js`).
 - **Locked rungs are shown disabled, not hidden**, so the solver sees what is
   coming. Each button reads "N · <rung question>". The recommended next rung
   leads as the plain button; the rest of its tier are quiet ghost buttons. A rung keeps its ladder number

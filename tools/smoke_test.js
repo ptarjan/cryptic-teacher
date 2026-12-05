@@ -50,6 +50,7 @@ section("typing_reports", () => require("./smoke/typing_reports"));
 section("stats", () => require("./smoke/stats"));
 section("linked_answers", () => require("./smoke/linked_answers"));
 section("puzzle_format", () => require("./smoke/puzzle_format"));
+section("puzzle_switch", () => require("./smoke/puzzle_switch"));
 console.log("(smoke seconds by section: " + times.sort((a, b) => b[1] - a[1])
   .map(([name, s]) => `${name} ${s.toFixed(1)}`).join(", ")
   + `; ${process.uptime().toFixed(0)} s since the process started)`);

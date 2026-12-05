@@ -293,8 +293,7 @@
       timing = {};
       // The wheel is dealt once per clue per attempt: a fresh attempt starts
       // every clue's letters over and deals them again.
-      wheelDealt.clear(); wheelOn = null;
-      Object.keys(rings).forEach((k) => delete rings[k]); ring = null;
+      forgetWheels();
       if (paper.on && paperable()) setOnPaper(P.id, true);
       refreshAll();
       syncPushSoon();

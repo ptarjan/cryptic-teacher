@@ -32,6 +32,11 @@
   // Pieces step), so a tab picked over it stays in front. In memory only: the
   // save format does not change.
   const wheelDealt = new Set();
+  // A fresh attempt, or another puzzle: every clue's letters start over.
+  function forgetWheels() {
+    wheelDealt.clear(); wheelOn = null;
+    Object.keys(rings).forEach((k) => delete rings[k]); ring = null;
+  }
 
   // Deal an order that is neither the fodder as written nor the answer as
   // spelled. Landing on either would make a shuffle look broken, and landing on

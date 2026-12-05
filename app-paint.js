@@ -380,16 +380,18 @@
     const el = $("rp-note");
     const note = ((el && el.value) || "").trim();
     if (!note) return;
-    const key = entryKey(e);
+    const key = entryKey(e), from = P;
     fetch(SYNC_ENDPOINT.replace(/\/$/, "") + "/r", {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ puzzle: P && P.id, clue: entryId(e),
                              rung: shownRungs(e).slice(-1)[0] || "", note }),
     }).then((r) => {
       if (!r.ok) throw new Error("HTTP " + r.status);
+      if (P !== from) return;   // the panel is another puzzle's by now
       report = { key, phase: "sent" };
       refreshAll();
     }).catch((err) => {
+      if (P !== from) return;
       report = { key, phase: "failed", msg: (err && err.message) || String(err) };
       refreshAll();
     });
@@ -479,6 +481,18 @@
     arrivedAt = key;
     if (!e || guessing || tourHoldsQuestions()) return;
     advanceLadder(e);
+  }
+  // What the panel remembers is keyed by clue ("1-down"), and every puzzle has
+  // a 1 down. Carried into the next puzzle, a question about one clue's second
+  // indicator would be asked of a clue that has only one, so openPuzzle drops
+  // all of it.
+  function forgetPanel() {
+    guessing = lastGuess = helpOn = helpMore = report = null;
+    arrivedAt = hintFocus = drag = null;
+    tabPick.clear();
+    rulesOpen.clear();
+    disarmBlock(false);
+    forgetWheels();
   }
   // The tour's welcome and "these buttons are hints" lines are teaching the row,
   // and a question over them would answer a lesson that was not given.
