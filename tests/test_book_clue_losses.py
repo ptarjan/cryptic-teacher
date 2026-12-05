@@ -136,6 +136,52 @@ check("either side could carry it", clues_only.digit_repair(rec((5, 7, 9, 6, 5),
 check("grid already", clues_only.digit_repair(rec((5, 7, 9, 7, 5), (5, 5, 7, 7, 9))), None)
 check("two ways", clues_only.digit_repair(rec((5, 7, 9, 8, 5, 9), (5, 5, 7, 7, 9, 9))), None)
 
+# A count with a speck after it, or a letter inside it, still closes its clue.
+check("speck after count", ppb.restore_count("It holds fish caught on rod (5) ag"), "It holds fish caught on rod (5)")
+check("digit after count", ppb.restore_count("(6) 3"), "(6)")
+check("letter in count", ppb.restore_count("Id returned to have donkey fed (5S)"), "Id returned to have donkey fed (5)")
+check("words after count kept", ppb.restore_count("Cut (4) in two"), "Cut (4) in two")
+# A light is never one letter: "1)" alone is noise, not a count.
+check("count of one", ppb.restore_count("1)"), "1)")
+# The grid page's noise above the heading is not a clue.
+check("noise above heading", ppb.clues_above_heading(["l", "10", "(2)"]), [])
+
+# A Down list that printed no numbers continues on the next page by that page's numbered clues, in number order.
+check("numbered rest", [c["number"] for c in ppb.numbered_clues(
+    ["by Lucifer", "", "24 Refuse to move around cunning and quiet (5)", "", "23 Id returned to have donkey fed (5)"])],
+    ["23", "24"])
+
+# A held list that pairs off but misses its last lights is corrected by a longer re-read of the same puzzle.
+def spec(texts):
+    return [[i, 5, None, {"clue": t, "enumeration": "5"}] for i, t in enumerate(texts, 1)]
+held = {"id": "book-1", "clues": {
+    "across": [{"clue": {"text": "Alpha beta gamma", "enumeration": "5"}, "length": 5}] * 2,
+    "down": [{"clue": {"text": "Delta epsilon zeta", "enumeration": "5"}, "length": 5}] * 2}}
+check("short list corrected", clues_only.corrects(held, spec(["Alpha beta gamma"] * 2),
+      spec(["Delta epsilon zeta"] * 4)), True)
+check("equal list left", clues_only.corrects(held, spec(["Alpha beta gamma"] * 2),
+      spec(["Delta epsilon zeta"] * 2)), False)
+
+# Text after the last counted clue is not a light; a cross reference and a clue counted in the middle stay.
+def tail(text, length=None, count=None):
+    return [None, length, "plain", {"clue": text, "enumeration": count}]
+check("note after list", clues_only.is_uncounted_tail(tail("NOTES ICARUS The whole clue")), True)
+check("counted tail", clues_only.is_uncounted_tail(tail("Cut short", 5, "5")), False)
+check("see tail", clues_only.is_uncounted_tail(tail("See 11")), False)
+got, _ = clues_only.lights_from_spec([tail("Cut short", 5, "5"), tail("Lost its count"), tail("Last one", 5, "5"), tail("SIAN AAA HEWN")],
+                                     [tail("Down one", 5, "5")])
+check("tail dropped, middle kept", [l["clue"]["text"] for l in got["across"]], ["Cut short", "Lost its count", "Last one"])
+
+# A printed "See 11" that lost its number is the linked light's slot, not a second one.
+import light_spec
+a, d, _n, _x = light_spec.build_spec({"across": [
+    {"number": "11,27", "clue": "A feature of the diagram", "enumeration": "5,5"},
+    {"number": None, "clue": "Tax head", "enumeration": "4"},
+    {"number": None, "clue": "See 11", "enumeration": None}], "down": []})
+check("no repeated see", sum(1 for l in a if "See 11" in ((l[3] or {}).get("clue") or "")), 1)
+
+check("punctuation speck", ppb.restore_count("French engagement (8), : %"), "French engagement (8)")
+
 if failed:
     print("\n".join(failed))
     raise SystemExit(1)

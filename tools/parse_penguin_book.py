@@ -138,6 +138,16 @@ ENUMERATION_RE = re.compile(r"\(\s*([\d]+(?:(?:\s*" + COUNT_MARK + r"\s*|\s)[\d]
 LOST_OPEN_COUNT_RE = re.compile(
     r"(?<![\w(])[CG¢\[{<|]?\s?(\d{1,2}(?:\s*" + COUNT_MARK + r"\s*\d{1,2})*)\s*\)"
     r"(?=[^\w()]{0,4}$)")
+# A count with a speck for a letter after its last figure ("(5S)", "(7l)"): the
+# figures are the print's, the letter is not one. Closing the line only, and
+# one letter right after the digits, so a word in brackets is left alone.
+SPECK_COUNT_RE = re.compile(r"\((\d{1,2}(?:\s*" + COUNT_MARK + r"\s*\d{1,2})*)[A-Za-z]\s*\)(?=[^\w()]{0,4}$)")
+# A count ends its clue, so one or two characters after it on the line are a
+# speck of the page or the next clue's number, never the clue's own words ("(5)
+# ag", "(8); te", "(6) 3"). Cut off, the count closes the clue; kept, the clue
+# runs on into the next one and a light is lost.
+STRAY_AFTER_COUNT_RE = re.compile(
+    r"^(.*?\(\d{1,2}(?:\s*" + COUNT_MARK + r"\s*\d{1,2})*\))(?=[\s.,;:%|*_'\"-]*[A-Za-z0-9]{0,2}$)[\s.,;:%|*_'\"-]*[A-Za-z0-9]{0,2}$")
 # Two clues OCR'd onto one line: an enumeration, then the next clue's number.
 # The line is cut after the enumeration so each clue closes its own chunk.
 RUN_ON_RE = re.compile(r"(?<=\))[.]?\s+(?=\d{1,2}\s+[A-Z‘“\"'])")
@@ -190,10 +200,14 @@ def restore_count(line: str) -> str:
     "(n)": the digits are the print's own, only the bracket is put back. A line
     that already ends in a count, or opens as many brackets as it closes, is
     returned as it was."""
+    line = STRAY_AFTER_COUNT_RE.sub(r"\1", line.rstrip())
+    line = SPECK_COUNT_RE.sub(r"(\1)", line.rstrip()) if SPECK_COUNT_RE.search(line.rstrip()) else line
     if ENUMERATION_RE.search(line.strip()) or line.count(")") <= line.count("("):
         return line
     m = LOST_OPEN_COUNT_RE.search(line.rstrip())
-    if not m:
+    # A light is never one letter long: "1]" or "1)" on a line of its own is
+    # the grid page's noise, and writing a bracket on it would close a clue.
+    if not m or clue_text.count_total(m.group(1)) == 1:
         return line
     return line[:m.start()] + "(" + m.group(1) + ")" + line[m.end():]
 
@@ -341,6 +355,13 @@ def is_garbage_line(line: str) -> bool:
     words = stripped.split()
     if len(words) == 1 and len(re.sub(r"[^A-Za-z]", "", words[0])) < 5:
         return True
+    # Nor is a lone word set in capitals that the lexicon does not know
+    # ("OMAAIDAMNWN-", a grid's letters run together on the page between two
+    # lines of a clue): a clue's words are never all capitals but an acronym.
+    if len(words) == 1:
+        letters = re.sub(r"[^A-Za-z]", "", words[0])
+        if letters.isupper() and not ocr_clues.is_word(letters.lower()):
+            return True
     for token in re.findall(r"[A-Za-z]+", stripped):
         if len(token) < 3 or _case_transitions(token) > 1:
             continue
@@ -551,7 +572,10 @@ def clues_above_heading(lines: list[str]) -> list[str]:
             # Only the block's own clues: segment_clues drops the noise lines,
             # and a block with text left open at its end is not one.
             chunks = segment_clues(block)
-            if all(ENUMERATION_RE.search(c) for c in chunks):
+            # and each chunk holds a word before its count: "l / 10 / 1)" is
+            # the grid page's noise, not a clue
+            if all(ENUMERATION_RE.search(c)
+                   and re.search(r"[A-Za-z]{2}", ENUMERATION_RE.sub("", c)) for c in chunks):
                 out += block
         block = []
     return out
@@ -920,6 +944,28 @@ def _number(clue: dict) -> int | None:
     return int(n) if n.isdigit() else None
 
 
+def numbered_clues(lines: list[str]) -> list[dict]:
+    """The clues a page prints with their numbers, in printed order of number:
+    a chunk opens at a numbered line and closes on its count, grid noise
+    between clues is dropped. A column the OCR read out of order (24 above 23)
+    is put back by the numbers it prints."""
+    chunks, current = [], None
+    for line in (ln.strip() for ln in lines):
+        if LEADING_NUMBER_RE.match(line):
+            current = [line]
+        elif current is None or not line:
+            continue
+        else:
+            current.append(line)
+        if ENUMERATION_RE.search(line):
+            chunks.append(" ".join(current))
+            current = None
+    clues = [parse_clue_chunk(c) for c in chunks]
+    if all(_number(c) is not None for c in clues):
+        clues.sort(key=_number)
+    return clues
+
+
 def continued_down(down: list[dict], trailing_idxs: list[int],
                    leaves: list[str]) -> list[dict]:
     """The Down clues printed on the pages after the clue page.
@@ -951,7 +997,17 @@ def continued_down(down: list[dict], trailing_idxs: list[int],
                     found += more
             continue
         if last is None:
-            continue   # no number read yet: nothing says these clues follow on
+            # No number read in the Down list (a print whose list lost them
+            # all): the page's own numbered clues are taken when they are what
+            # the list lacked, by the count test the unnumbered page gets.
+            numbered = numbered_clues(lines)
+            import clues_only
+            def lengths(items):
+                return [clue_text.count_total(c["enumeration"]) or None for c in items]
+            if (numbered and all(c["enumeration"] for c in numbered)
+                    and clues_only.implausible_lengths([], lengths(down + found + numbered)) is None):
+                found += numbered
+            continue
         # A chunk opens only at a numbered line, so grid noise between
         # clues is dropped rather than glued to the front of one.
         chunks, current = [], None

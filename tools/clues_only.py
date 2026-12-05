@@ -93,6 +93,18 @@ def is_trailing_scrap(light):
     return bool(text) and is_scrap(text, light[1], printed.get("enumeration"))
 
 
+def is_uncounted_tail(light):
+    """Whether a light_spec light at the END of a list is text after the last
+    counted clue (a printed note, a caption, the next column's words): a list
+    ends on a clue with its count or a cross reference ("See 22"), so what
+    follows is not a light. A clue whose count was lost in the MIDDLE of a
+    list is kept: only the tail is judged."""
+    printed = (light[3] if len(light) > 3 else None) or {}
+    text = printed.get("clue") or ""
+    return bool(text) and not (light[1] or printed.get("enumeration")
+                               or re.match(r"\s*see\b", text, re.I))
+
+
 def lights_from_spec(across, down):
     """({"across": [...], "down": [...]}, problems) from light_spec lights
     ([number, length, source, printed]). A light with no clue text is a problem:
@@ -107,7 +119,7 @@ def lights_from_spec(across, down):
                             f"puzzle's clues")
         out = []
         spec = list(spec or ())
-        while spec and is_trailing_scrap(spec[-1]):
+        while spec and (is_trailing_scrap(spec[-1]) or is_uncounted_tail(spec[-1])):
             spec.pop()
         for i, light in enumerate(spec, 1):
             printed = light[3] if len(light) > 3 else None
@@ -135,12 +147,23 @@ def corrects(record, across, down):
     clue number or another clue run in), and the re-read's has neither fault.
     The held list is then replaced whole; one the re-read does not better is
     left as it is, and a count or clue the text does not give is never
-    supplied. A held record has no answers or annotations (cluesOnly carries
+    supplied. A held list that is a grid's already is corrected too when the
+    re-read has more lights and loses none of its words: a list can lose its
+    last clues and still pair off (book-16008, 16031). A held record has no answers or annotations (cluesOnly carries
     none): a puzzle that does is in puzzles/ and a re-read never reaches it
     (acquire_book.select_unfiled)."""
-    if not record or not (implausible(record) or junk_in_clue(record)):
+    if not record:
         return False
     clues, problems = lights_from_spec(across, down)
+    faulty = implausible(record) or junk_in_clue(record)
+    if not faulty and not problems:
+        # Plausible but short: the re-read holds more lights, in every direction
+        # it holds at least as many as the held list.
+        held = record.get("clues") or {}
+        faulty = (all(len(clues.get(d) or []) >= len(held.get(d) or []) for d in DIRECTIONS)
+                  and sum(len(v) for v in clues.values()) > sum(len(v) for v in held.values()))
+    if not faulty:
+        return False
     new = {"id": record["id"], "clues": clues}
     return (not problems and same_puzzle(record, clues)
             and implausible(new) is None and junk_in_clue(new) is None
@@ -149,18 +172,23 @@ def corrects(record, across, down):
 
 def _words(clues):
     """Counter of the words of four letters or more over a clues dict's clue
-    texts, lower-cased."""
+    texts, lower-cased, a word broken across a line ("Parlia- ment") put whole."""
     from collections import Counter
     return Counter(w for lights in (clues or {}).values() for l in lights
-                   for w in re.findall(r"[a-z]{4,}", ((l.get("clue") or {}).get("text") or "").lower()))
+                   for w in re.findall(r"[a-z]{4,}", re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "",
+                                             ((l.get("clue") or {}).get("text") or "").lower())))
 
 
 def words_lost(record, clues):
     """How many words the held `record` has that `clues` (a re-read) does not:
     a correction is made only where the list gets plainly better, and a clue
     word dropped is not (a clue number or a run-in clue only adds words)."""
+    import ocr_clues
     new = _words(clues)
-    return sum(max(0, n - new[w]) for w, n in _words(record.get("clues")).items())
+    # A held word the lexicon lacks is the OCR's noise ("omaaidamnwnangry"):
+    # a re-read that drops it loses nothing.
+    return sum(max(0, n - new[w]) for w, n in _words(record.get("clues")).items()
+               if ocr_clues.is_word(w))
 
 
 def digit_repair(record):

@@ -342,6 +342,17 @@ def build_spec(puzzle):
                                  f"{number} and {od} none; filed as {od}")
                 else:
                     ins = d
+                # A printed "See <leader>" whose own number the OCR lost is
+                # this light's slot: filling it keeps the list at the count
+                # the print has, where a second "See" light repeats one.
+                bare = next((lg for lg in parsed[ins] if lg[0] is None and lg[2] == "redirect"
+                             and re.match(rf"\s*See\s+{leader}\b", (lg[3] or {}).get("clue") or "")),
+                            None)
+                if bare is not None:
+                    bare[0], bare[1], bare[2] = number, length, "linked"
+                    notes.append(f"{ins} {number}: its printed 'See {leader}' lost its number; "
+                                 f"the slot is this light's")
+                    continue
                 _insert_sorted(parsed[ins], number, length, "linked", notes, ins,
                                {"clue": f"See {leader}", "enumeration": None,
                                 "synthesised": True})
