@@ -114,6 +114,14 @@ def fork_unit(req, sock):
     return int(text)
 
 
+def requests(sock):
+    """The queue's request lines until it goes. A queue that stops with a reply still unread resets the socket: that is its end too."""
+    try:
+        yield from sock.makefile("rb")
+    except ConnectionResetError:
+        return
+
+
 def serve(fd, modules):
     import socket
     for var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -133,7 +141,7 @@ def serve(fd, modules):
     gc.collect()
     gc.freeze()
     sock.sendall(b"ready\n")
-    for line in sock.makefile("rb"):
+    for line in requests(sock):
         try:
             if code_reach._signature_of() != sig:
                 sock.sendall(b'{"stale": true}\n')
