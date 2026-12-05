@@ -74,6 +74,19 @@ check("the same definition is refused without the preamble",
       "sits in the middle" in "".join(apply_solution.check_definitions({**az16, "preamble": ""}, {"16-across": "flag"})))
 check("a definition of two words is refused under it",
       "ONE-word" in "".join(apply_solution.check_definitions(az16, {"16-across": "uniform hoisting"})))
+# The Listener's wordings: 1385 (a phrase may define) and 2062 (the answer goes elsewhere, reversed).
+l1385 = ("Each of the clues marked* contains a word or phrase which defines the light required at the number where it "
+         "stands, but the clue belongs as a whole to a light of the same length elsewhere. The other clues are normal.")
+l2062 = ("Each clue contains a one-word definition of the light required at the number where it stands. The letters of "
+         "the solution to each clue are to be reversed to form a new word, which is to be filled in the diagram elsewhere.")
+check("the Listener's misplaced-definition preambles are recognised",
+      all(definitions.misplaced_definitions({"preamble": p}) for p in (l1385, l2062)))
+check("a definition of the light required where it stands alone is not",
+      not definitions.misplaced_definitions({"preamble": l2062.split(". ")[0] + ". Down clues are normal."}))
+check("a phrase passes where the preamble says a phrase may define",
+      not apply_solution.check_definitions({**az16, "preamble": l1385}, {"16-across": "uniform hoisting"}))
+check("and is refused where it says one word",
+      "ONE-word" in "".join(apply_solution.check_definitions({**az16, "preamble": l2062}, {"16-across": "uniform hoisting"})))
 check("a definition not in the clue is still refused under it",
       "not words of the clue" in "".join(apply_solution.check_definitions(az16, {"16-across": "rainbow"})))
 

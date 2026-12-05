@@ -235,6 +235,19 @@ check("alteration message in clue order must match in order", True,
       hm.message_problems(puzzle(moved, [{**amsg[0], "text": "SSE", "order": "clues"}])))
 check("alteration message needs an order of clues or unordered", True,
       hm.message_problems(puzzle(moved, [{**amsg[0], "text": "SES", "order": "alphabetical"}])))
+# Answers entered with a misprint whose correct letters spell the phrase (listener-2794).
+slips = [{"number": n, "direction": "across", "solution": got, "clue": {"text": "x"},
+          "alteration": {"from": frm, "steps": [{"op": "substitution"}]}}
+         for n, (frm, got) in enumerate([("CAT", "COT"), ("DIN", "DUN"), ("DOG", "DOT")], 1)]
+slip = {"text": "AIG", "kind": "alteration", "order": "clues"}
+check("a misprinted entry's correct letters spell the message", False,
+      hm.message_problems({"entries": slips, "messages": [{**slip, "correct": True}]}))
+check("without `correct` the entered letters are read", True,
+      hm.message_problems({"entries": slips, "messages": [slip]}))
+check("the entered letters are not the correct ones", True,
+      hm.message_problems({"entries": slips, "messages": [{**slip, "text": "OUT", "correct": True}]}))
+check("`correct` reads alterations only", True,
+      hm.message_problems({"entries": slips, "messages": [{**slip, "kind": "extra", "correct": True}]}))
 check("alteration kind passes the schema", False,
       [m for m in puzzle_schema.validate(puzzle_schema.order(puzzle(moved, [{**amsg[0], "text": "SES"}]))) if "messages" in str(m)])
 

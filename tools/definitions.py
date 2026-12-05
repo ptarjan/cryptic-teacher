@@ -26,10 +26,16 @@ from groups import entry_id
 #: A preamble whose clues each hold a short definition of their own entry but belong, as a
 #: whole, to another entry (Azed's "misplaced definition" specials): "Each clue contains a
 #: one-word definition of the word required at the number where it stands but belongs as a
-#: whole to a word of the same length elsewhere".
+#: whole to a word of the same length elsewhere". The Listener calls the entry a light (1385), and may say
+#: only where the definition's light stands and that the clue's answer goes elsewhere, reversed (2062).
 MISPLACED_DEFINITION = re.compile(
-    r"(?is)\bdefinition\s+of\s+the\s+(?:word|answer|solution)\b.{0,80}?\bbut\s+belongs?\s+as\s+a\s+whole\s+to\b"
-    r"|\bclue\b.{0,60}?\bbelongs?\s+as\s+a\s+whole\s+to\s+(?:a|another)\s+(?:word|answer|entry|solution)\b")
+    r"(?is)\bdefinition\s+of\s+the\s+(?:word|answer|solution|light)\b.{0,80}?\bbut\s+belongs?\s+as\s+a\s+whole\s+to\b"
+    r"|\bclue\b.{0,60}?\bbelongs?\s+as\s+a\s+whole\s+to\s+(?:a|another)\s+(?:word|answer|entry|solution|light)\b"
+    r"|\bdefinition\s+of\s+the\s+(?:word|answer|solution|light)\s+required\s+at\s+the\s+number\s+where\s+it\s+stands\b"
+    r".{0,200}?\bin\s+the\s+diagram\s+elsewhere\b")
+
+#: ...whose stray definition may be a phrase: "contains a word or phrase which defines the light required".
+DEFINING_PHRASE = re.compile(r"(?i)\bwords?\s+or\s+phrases?\s+(?:which|that)\s+defines?\b")
 
 
 #: A preamble whose clues are running text (a "mini-review", a "couplet") that holds, for each of several
@@ -54,6 +60,11 @@ def misplaced_definitions(puzzle):
     its clue: the clue's own definition and wordplay build a different answer (the entry's
     `wordplaySource`), and the entry's own definition is the one word the setter put in."""
     return bool(MISPLACED_DEFINITION.search((puzzle or {}).get("preamble") or ""))
+
+
+def misplaced_phrases(puzzle):
+    """Whether a misplaced_definitions() preamble lets the stray definition be a phrase, not one word."""
+    return misplaced_definitions(puzzle) and bool(DEFINING_PHRASE.search(puzzle["preamble"]))
 
 
 #: A preamble whose clues are running text holding a definition and a jumble of the answer's letters, the two

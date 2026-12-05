@@ -502,7 +502,9 @@ tree.
   `placement` is absent when the preamble only asks that it be read. A message
   of `kind` `alteration` (`unordered`, or `clues`) reads the letters a preamble moves
   between entries: the one letter each `alteration` drops, gains or substitutes in
-  (same length: the letter entered) against its solution; no clue carries a `hiddenLetter`. The
+  (same length: the letter entered, or with `correct: true` the one it replaced: answers
+  entered with a misprint whose correct letters spell the phrase, Listener 2794) against its
+  solution; no clue carries a `hiddenLetter`. The
   validator checks every letter against its clue and, once every clue a message
   reads is annotated, that they spell `text`. A preamble that names such a
   device on an annotated puzzle with no `messages` is counted by the ratchet

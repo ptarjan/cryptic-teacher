@@ -149,16 +149,17 @@ def clue_order(entries):
     return sorted(entries, key=lambda e: (e["direction"] != "across", e["number"]))
 
 
-def alteration_letter(entry):
+def alteration_letter(entry, correct=False):
     """The one letter an entry's `alteration` drops (from is longer than the
     solution), gains (the solution is longer) or substitutes (the two are the
-    same length and differ in one place: the letter entered), or None."""
+    same length and differ in one place: the letter entered, or with `correct`
+    the one `from` has there), or None."""
     alt = entry.get("alteration")
     if not isinstance(alt, dict) or not alt.get("from"):
         return None
     a, b = letters(alt["from"]), letters(entry.get("solution"))
     if len(a) == len(b):
-        diff = [y for x, y in zip(a, b) if x != y]
+        diff = [x if correct else y for x, y in zip(a, b) if x != y]
         return diff[0] if len(diff) == 1 else None
     long, short = (a, b) if len(a) > len(b) else (b, a)
     if len(long) != len(short) + 1:
@@ -182,7 +183,7 @@ def message_letters(puzzle, msg):
         if msg.get("direction") and e["direction"] != msg["direction"]:
             continue
         if msg.get("kind") == ALTERATION:
-            got.append(alteration_letter(e))
+            got.append(alteration_letter(e, bool(msg.get("correct"))))
             continue
         ann = e.get("annotation")
         if not ann:
@@ -272,6 +273,10 @@ def message_problems(puzzle):
             out.append(f"message {msg['text']!r}: `printed` reads misprints, and it "
                        f"reads {msg.get('kind')} letters")
             continue
+        if msg.get("correct") and msg.get("kind") != ALTERATION:
+            out.append(f"message {msg['text']!r}: `correct` reads alterations, and it "
+                       f"reads {msg.get('kind')} letters")
+            continue
         got, complete = message_letters(puzzle, msg)
         want = letters(msg.get("text"))
         if not complete:
@@ -282,7 +287,8 @@ def message_problems(puzzle):
             where = f"{msg.get('direction')} " if msg.get("direction") else ""
             out.append(f"message {msg['text']!r}: the {where}clues' {msg.get('kind')} "
                        f"letters read {got or 'nothing'}, not {want}. "
-                       + ("Each entry's `alteration` must drop or gain one letter"
+                       + ("Each entry's `alteration` must drop, gain or change one letter; "
+                          "`correct: true` reads the letter a misprinted entry should have"
                           if msg.get("kind") == ALTERATION else
                           "Each clue that gives a letter needs `hiddenLetter`, in clue order"))
     for e in puzzle["entries"]:

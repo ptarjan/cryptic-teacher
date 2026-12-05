@@ -60,7 +60,7 @@ import answer_typo
 import sharded_table
 import definitions
 import preamble_grants
-from definitions import LOOKALIKES, definition_anywhere, misplaced_definitions
+from definitions import LOOKALIKES, definition_anywhere, misplaced_definitions, misplaced_phrases
 import provenance
 import groups
 from groups import entry_id
@@ -449,6 +449,7 @@ def check_definitions(puzzle, definitions, middle=None):
     # A preamble that misplaces each clue (its definition of its own entry is one word
     # from anywhere in a clue that belongs to another) leaves no end to hold it to.
     misplaced = misplaced_definitions(puzzle)
+    phrases = misplaced_phrases(puzzle)
     anywhere = definition_anywhere(puzzle)
     # Nor does one that defines the answer itself leave a definition to state (nation-3331's colours).
     left_out, or_none = [], "; if the preamble defines this answer and the clue does not, give none"
@@ -471,7 +472,7 @@ def check_definitions(puzzle, definitions, middle=None):
             problems.append(f"{eid}: the definition {definitions[eid]!r} is not "
                             f"words of the clue {clue!r}; give them verbatim{or_none if undefined else ''}")
         elif misplaced:
-            if len(re.findall(r"[a-z0-9]+", d.replace("'", ""))) != 1:
+            if not phrases and len(re.findall(r"[a-z0-9]+", d.replace("'", ""))) != 1:
                 problems.append(
                     f"{eid}: the preamble says each clue holds a ONE-word definition of its own "
                     f"entry, but {definitions[eid]!r} is more than one word: give that one word, "
