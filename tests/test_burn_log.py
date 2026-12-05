@@ -220,6 +220,14 @@ check(len(sent_p), 2, "and only once per six hours")
 parker.feed("  [azed-1] not annotating: its clue list cannot fit the grid: 40 clues for 30 entries", T + 101)
 check(len(sent_p), 3, "a different class wakes at once")
 
+# A reload starts the filter afresh: a class the ledger already holds is not told again.
+reloaded = B.Log()
+sent_r = []
+reloaded.notify = sent_r.append
+reloaded.on_record = lambda cls, pid: True
+reloaded.feed(f"  [times-101] not annotating: {why}", T)
+check(len(sent_r), 0, "a class the ledger already holds does not wake after a reload")
+
 # A clues-only puzzle parked by worker_implausible ("not solving") is the guard working: logged, never a wake.
 guard = B.Log()
 sent_g = []

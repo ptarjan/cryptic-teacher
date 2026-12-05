@@ -204,6 +204,7 @@ class Log:
         self.parked = {}          # failure class -> times its puzzles were parked, last hour
         self.parked_woke = {}     # failure class -> when a burst of it last woke the room
         self.notify = None        # callable(text) that files a wake
+        self.on_record = None     # callable(failure class, puzzle) -> the ledger holds another puzzle of the class
         self.tokens_of = None     # callable(puzzle) -> tokens its backfill session spent
         self.cost_hist = collections.deque()   # (time, tokens, clues) of the last 6 hours: the trailing baseline for the cost alert
         self.costs = collections.deque()   # (time, tokens, clues, rule, puzzle) of the last hour's backfills
@@ -333,7 +334,8 @@ class Log:
     def park(self, now, pid, what, reason):
         """A gate refused a puzzle before a session and recorded it in the failed-inputs ledger
         (12-03: 1,267 puzzles sat there unseen since 11-24, because only withdrawals woke the
-        room). The first puzzle of a failure class wakes the room once, naming the class; after
+        room). The first puzzle of a failure class wakes the room once, naming the class (the
+        ledger remembers it: each reload starts this filter afresh, see on_record); after
         that a burst of PARKED_BURST in an hour wakes it again, at most once per 6 hours, and
         the rest are log lines. `failed_inputs.py triage annotate` lists every class."""
         try:
@@ -343,7 +345,7 @@ class Log:
             cls = re.sub(r"\d+", "N", reason)[:90]
         if what in LOG_ONLY_PARKS:
             return [self.out(now, "✗", f"{pid} not {what}: {clip(reason)} — skipped until the puzzle changes")]
-        first = cls not in self.parked
+        first = cls not in self.parked and not (self.on_record and self.on_record(cls, pid))
         times = self.parked.setdefault(cls, collections.deque())
         times.append(now)
         while times and now - times[0] > 3600:
@@ -823,6 +825,17 @@ class TokenIndex:
         threading.Thread(target=loop, daemon=True).start()
 
 
+def class_on_record(cls, pid):
+    """Whether the failed-inputs ledger already holds another puzzle parked for this class of
+    reason: the room was told of the class then (12-05: each reload told it again)."""
+    try:
+        import failed_inputs
+        records = json.loads(failed_inputs.LEDGER.read_text()).get("annotate") or {}
+        return any(i != pid and failed_inputs.reason_class(rec.get("reason")) == cls for i, rec in records.items())
+    except (ImportError, OSError, ValueError, AttributeError):
+        return False
+
+
 def send_wake(text):
     """Wake the room: a warning is news it must act on, so no -q (that only files a note for its
     next turn). Only warnings call this, at most one per kind per hour (Log.warn)."""
@@ -865,6 +878,7 @@ def main(argv):
     path = argv[1]
     log = Log(argv[2] if len(argv) > 2 else None)
     log.notify = send_wake
+    log.on_record = class_on_record
     log.tokens_of = TokenIndex()
     log.tokens_of.keep_fresh()
     fresh = not os.path.exists(path) or os.path.getsize(path) == 0
