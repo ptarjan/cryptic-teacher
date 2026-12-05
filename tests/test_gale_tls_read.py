@@ -175,4 +175,22 @@ _tr = {"file": _page, "version": t.VERSION, "whole": True, "blank": [], "clues":
 assert t.tail_due(_tr) and not t.read_done(_tr)
 assert not t.tail_due({**_tr, "tailFix": t.TAIL_FIX})
 assert not t.tail_due({**_tr, "file": "GALE_NOT_LISTED.pdf"}) and not t.tail_due({**_tr, "file": "tlsback-1337"})
+# tls-525: the printed solution's own black squares cut lights (14-across VIV, 3 cells, printed as 4 in the clues' grid)
+_g = [".....", ".#.#.", "....."]
+_seen = {(r, c): ch == "#" for r, row in enumerate(_g) for c, ch in enumerate(row)}
+assert t.printed_cut(_g, _seen) is None  # nothing blacker than the puzzle's own grid
+assert t.printed_cut(_g, {**_seen, (2, 4): True}) == [".....", ".#.#.", "....#"]  # two lights end a cell short
+assert t.printed_cut(_g, {**_seen, (0, 2): True}) is None  # a block mid-light splits it and numbers a new one
+assert t.printed_cut(_g, {**_seen, (0, 0): True}) is None  # the light's number would move
+_cut = t.printed_cut(_g, {**_seen, (2, 4): True})
+def _ent(n, d, x, y, k, **c):
+    return {"number": n, "direction": d, "position": {"x": x, "y": y}, "length": k,
+            "clue": {"text": "c", "enumeration": str(k), **c}}
+_held = {"entries": [_ent(1, "across", 0, 0, 5), _ent(1, "down", 0, 0, 3), _ent(2, "down", 2, 0, 3),
+                     _ent(3, "down", 4, 0, 3, countFrom="grid"), _ent(4, "across", 0, 2, 5, countFrom="grid")]}
+_new = t.reshaped(_held, _cut)
+assert [(e["position"]["x"], e["length"], e["clue"]["enumeration"]) for e in _new["entries"][3:]] == [(4, 2, "2"), (0, 4, "4")]
+assert _held["entries"][4]["length"] == 5 and t.reshaped(_held, None) is _held
+# a cut light whose count was printed (no countFrom) is not cut: the print says what the grid says
+assert t.reshaped({"entries": [dict(e, clue={**e["clue"], "countFrom": None}) for e in _held["entries"]]}, _cut)["entries"][4]["length"] == 5
 print("ok")

@@ -172,7 +172,7 @@ def plan(saved=SAVED, store=STORE):
 #: of puzzle n + SOLUTION_LAG (the page then held one of the numbers around it, tried nearest first).
 SOLUTION_PREFIX = PREFIX + "solution:"
 SOLUTION_LAGS = (4, 3, 5)
-SOLVED_VERSION = 5
+SOLVED_VERSION = 6
 FIT = 0.97
 
 
@@ -348,20 +348,80 @@ def captioned(n):
     return find
 
 
-def read_crop(path, index, box, crop, grid):
+def printed_cut(grid, blocks):
+    """`grid` ("#" and "." rows) with the cells the solution prints as blocks where the puzzle has light made
+    blocks too, when that only shortens lights at their ends (each light keeps its number and a run of its own
+    cells, none lost or split), else None. `blocks` is trove_solution_ocr.blocks_read of the solution crop.
+    11-15: tls-525's printed solution has two more black squares than the grid printed with its clues (a misprint
+    there), so its 14-across VIV was a 4-cell light no letter fills and the unit filed the other 26 only."""
+    import trove_solution_ocr as t
+    extra = [(r, c) for (r, c), b in blocks.items() if b and grid[r][c] != "#"]
+    if not extra:
+        return None
+    rows = [list(row) for row in grid]
+    for r, c in extra:
+        rows[r][c] = "#"
+    cut = ["".join(row) for row in rows]
+    was, now = t.lights(grid), t.lights(cut)
+    if set(was) != set(now):
+        return None
+    for key, cells in now.items():
+        old = was[key]
+        if not any(old[i:i + len(cells)] == cells for i in range(len(old) - len(cells) + 1)):
+            return None
+    return cut
+
+
+def read_crop(path, index, box, crop, grid, shaped=None):
     """jr.read_crop with the names rule (trove_solution_ocr.named_reads): a light every cell of which is read
-    and the whole light read as the same word, a name or a phrase too."""
+    and the whole light read as the same word, a name or a phrase too. Where the solution prints blocks the
+    puzzle's grid has as light (printed_cut) and every light so cut is read, those answers are returned and the
+    cut grid is kept in `shaped` (a dict) for reshaped()."""
     import numpy as np
     import trove_solution_ocr
     crop.parent.mkdir(parents=True, exist_ok=True)
     small = gi.images(Path(path))[index][0].crop(tuple(box))
     big = small.resize((small.width * SOLUTION_SCALE, small.height * SOLUTION_SCALE))
     big.save(crop)
-    fit, lat = square_lattice(np.asarray(big.convert("L")), grid)
+    gray = np.asarray(big.convert("L"))
+    fit, lat = square_lattice(gray, grid)
     # the square lattice is one more framing, only where it is the one that fits the puzzle's blocks
     framing = lat if fit >= jr.FIT else None
+    if framing is not None and shaped is not None:
+        cut = printed_cut(grid, trove_solution_ocr.blocks_read(gray, framing, len(grid)))
+        if cut is not None:
+            answers, _ = trove_solution_ocr.read_answers(crop, cut, tight=True, named=True, framing=framing)
+            # the solution's own blocks stand only when it fills every light but where they are black
+            if set(answers) == set(trove_solution_ocr.lights(cut)):
+                shaped["grid"] = cut
+                return {f"{k[0]}-{k[1]}": w for k, w in answers.items()}
     answers, _ = trove_solution_ocr.read_answers(crop, grid, tight=True, named=True, framing=framing)
     return {f"{k[0]}-{k[1]}": w for k, w in answers.items()}
+
+
+def reshaped(old, cut):
+    """`old` (a held puzzle) with each light the printed solution's blocks (`cut`, printed_cut's grid) shorten
+    set to the cut grid's, its count (counted from the grid, no print to contradict it) with it; `old` itself when
+    nothing is cut, or a shortened light holds an answer or a printed count."""
+    import copy
+    import trove_solution_ocr as t
+    if cut is None:
+        return old
+    now = t.lights(cut)
+    new = copy.deepcopy(old)
+    for e in new["entries"]:
+        cells = now.get((e["number"], e["direction"]))
+        if cells is None:
+            return old
+        if len(cells) == e["length"]:
+            continue
+        clue = e.get("clue") or {}
+        if e.get("solution") or clue.get("countFrom") != "grid" or clue.get("enumeration") != str(e["length"]):
+            return old
+        e["position"] = {"x": cells[0][1], "y": cells[0][0]}
+        e["length"] = len(cells)
+        clue["enumeration"] = str(len(cells))
+    return new
 
 
 def load_solved(store=STORE):
@@ -394,7 +454,7 @@ def deadline(seconds):
         signal.signal(signal.SIGALRM, before)
 
 
-def key_verdict(n, new, found, store=STORE):
+def key_verdict(n, new, found, store=STORE, like=None):
     """(ok, why) for the key `new` (puzzle n, answers just read) takes from the page found["solutionFrom"]: a
     grid is reused by many TLS puzzles (tls-125 took tls-128's key off the issue-129 page, caption unread, the
     solution there printed one issue on, not the four the lags try), so the lags are chosen by clues. Every held
@@ -413,7 +473,7 @@ def key_verdict(n, new, found, store=STORE):
     for m in sorted(wanted):
         path = puzzle_path(SERIES, m)
         other = read_puzzle_file(path) if m > 0 and path.exists() else None
-        if other and blocks(other["entries"]) == blocks(new["entries"]):
+        if other and blocks(other["entries"]) == blocks((like or new)["entries"]):
             cands[f"{SERIES}-{m}"] = other["entries"]
     return key_fit.judge(new["entries"], cands, require_proof=True)
 
@@ -441,8 +501,10 @@ def solve_unit(rel, store=STORE, saved=SAVED):
     else:
         try:
             with deadline(UNIT_SECONDS):
-                found, new = jr.solve_puzzle(old, todo, saved, store, finder=captioned(n), reader=read_crop,
-                                         tool=TOOL)
+                shaped = {}
+                found, new = jr.solve_puzzle(old, todo, saved, store, finder=captioned(n),
+                                             reader=functools.partial(read_crop, shaped=shaped), tool=TOOL,
+                                             reshape=lambda o: reshaped(o, shaped.get("grid")))
         except Exception as e:  # any raise (or the deadline): a bad page is a verdict
             found, new = {"tried": todo, "refused": f"crashed: {type(e).__name__}: {e}"}, None
             print(found["refused"], file=sys.stderr)
@@ -450,7 +512,9 @@ def solve_unit(rel, store=STORE, saved=SAVED):
         verdict.update(found)
         verdict["tried"] = sorted(set(found.get("tried") or ()) | set(last.get("tried") or ()))
         if new is not None:
-            ok, why = key_verdict(n, new, found, store)
+            if new["entries"] != old["entries"] and [e["length"] for e in new["entries"]] != [e["length"] for e in old["entries"]]:
+                found["reshaped"] = True  # the printed solution's own blocks cut lights of the grid printed with the clues
+            ok, why = key_verdict(n, new, found, store, like=old)
             if not ok:
                 verdict["refused"] = f"key not filed: {why}"
                 new = None

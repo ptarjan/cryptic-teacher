@@ -894,7 +894,7 @@ def read_crop(path, index, box, crop, grid, enums=None):
     return {f"{n}-{d}": w for (n, d), w in answers.items()}
 
 
-def solve_puzzle(old, names, solutions=SOLUTIONS, store=STORE, finder=None, reader=None, tool=TOOL, retake=False, replace=False):
+def solve_puzzle(old, names, solutions=SOLUTIONS, store=STORE, finder=None, reader=None, tool=TOOL, retake=False, replace=False, reshape=None):
     """(verdict, new puzzle or None): `old`, the held puzzle this tool filed, with the answers of the
     solution page among `names` whose grid has its blocks. Only a blank light takes an answer that
     fits (merge_answers keep: blog and hand answers stand); refused when the reading does not fit the
@@ -921,6 +921,7 @@ def solve_puzzle(old, names, solutions=SOLUTIONS, store=STORE, finder=None, read
     if not answers:
         verdict["refused"] = "no answer read off the solution grid"
         return verdict, None
+    old = reshape(old) if reshape else old  # the lights the printed solution's own blocks cut (gale_tls_read.reshaped)
     if not fa.fits_lights(old["entries"], answers):
         verdict["refused"] = "the reading does not fit the grid's lights and crossings"
         return verdict, None
