@@ -2079,9 +2079,9 @@ SHORT_WORDS = {"a", "i", "am", "an", "as", "at", "be", "by", "do", "go", "he", "
 
 #: The regular inflections known() adds to a lemma, by the part of speech WordNet gives it
 #: (tools/data/wordnet_pos.json.gz, tools/build_wordnet_pos.py): a noun takes a plural, a verb -s -ed -ing -er,
-#: an adjective or adverb -er -est. Every ending on every lemma made BULLBAT (a noun) BULLBATER, a word a
+#: an adjective or adverb -er -est, an adjective used as a noun its plural too (AUGUSTANS, ELIGIBLES). Every ending on every lemma made BULLBAT (a noun) BULLBATER, a word a
 #: recogniser misread of PULLBAKER passed on.
-ENDINGS = {"n": ("s",), "v": ("s", "ed", "ing", "er"), "a": ("er", "est"), "r": ("er", "est")}
+ENDINGS = {"n": ("s",), "v": ("s", "ed", "ing", "er"), "a": ("s", "er", "est"), "r": ("er", "est")}
 #: The endings that inflect only a lemma ending in e (wise: wised, wiser,
 #: wisest), by part of speech. On any other lemma they make a misread a word: WOOF + R passed
 #: WOOER read as WOOFR.
@@ -2092,7 +2092,7 @@ ES_AFTER = ("s", "x", "z", "ch", "sh", "o")
 
 def inflected(lemma, pos):
     """The regular inflections of `lemma` (letters only) for the parts of speech `pos` (letters of "nvar"):
-    a noun's plural, a verb's -s -ed -ing -er, an adjective's or adverb's -er -est, with the spelling rules
+    a noun's (or an adjective's, used as one) plural, a verb's -s -ed -ing -er, an adjective's or adverb's -er -est, with the spelling rules
     of e, -es and y."""
     out = set()
     for p in pos:
@@ -2142,42 +2142,6 @@ def wordnet():
             if len(w) > 2:
                 _WORDS.update(inflected(w, pos))
     return _WORDS
-
-
-_BLANKET = []
-
-
-def blanket_only(word):
-    """Whether `word` was a word only through the generator wordnet() used before it inflected by part of
-    speech (every ending -s -ed -ing -er -est and e's -d -r -st on every lemma: BULLBATER off the noun
-    bullbat): known() then, not now, and not listed() either (lexicon, cmudict, corpus). Such a held
-    answer was a misread's, not a read word (times-3390's 16-down, PULLBAKER)."""
-    if not _BLANKET:
-        old = set()
-        for w in {re.sub(r"[^a-z]", "", w.lower()) for w in _wordnet_lemmas()}:
-            if len(w) > 2:
-                old.update(w + end for end in ("s", "ed", "ing", "er", "est"))
-                if w.endswith("e"):
-                    old.update(w + end for end in ("d", "r", "st"))
-                    old.update((w[:-1] + "ing", w[:-1] + "ed"))
-                if w.endswith(ES_AFTER):
-                    old.add(w + "es")
-                if w.endswith("y"):
-                    old.update((w[:-1] + "ies", w[:-1] + "ied"))
-        _BLANKET.append(old | wordnet())
-    w = word.lower()
-    parts = {0: 0}
-    for i in range(1, len(w) + 1):
-        best = min((parts[j] + 1 for j in parts if j < i and w[j:i] in _BLANKET[0]
-                    and (i - j > 3 or w[j:i] in SHORT_WORDS or (j, i) == (0, len(w)))), default=None)
-        if best is not None and best <= 4:
-            parts[i] = best
-    return len(w) in parts and not known(word) and not listed(word)
-
-
-def _wordnet_lemmas():
-    with gzip.open(TOOLS / "data" / "wordnet.json.gz", "rt", encoding="utf-8") as f:
-        return list(json.load(f)["words"])
 
 
 def known(word):
