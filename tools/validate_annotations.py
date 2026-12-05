@@ -750,6 +750,16 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                               f"{', '.join(map(str, definitions.candidates(text, clue)))}. "
                               f"`at` is the offset in code points, filled in when "
                               f"the puzzle is written, if the text occurs once")
+        # A wordplay indicator or part whose `at` does not hold its words went stale when the clue text
+        # changed (timesjumbo-1062 27D). Only a warning here, so a full run lists the class without
+        # blocking a deploy; definitions.set_clue_text now carries these offsets with the text.
+        for tree in annotation.trees(wann):
+            for span, key in wordplay._spans(tree):
+                at, words = span.get("at"), span.get(key)
+                if (isinstance(at, int) and isinstance(words, str) and words
+                        and wc[at:at + len(words)] != words):
+                    warnings.append(f"{tag}: wordplay {words!r} is not at {at} in {wc!r}: a clue text change "
+                                    f"left its offset behind")
         if "removedWord" in ann:
             if not definitions.removed_word_device(puzzle):
                 errors.append(f"{tag}: removedWord {ann['removedWord']!r}, but the preamble describes no word "
