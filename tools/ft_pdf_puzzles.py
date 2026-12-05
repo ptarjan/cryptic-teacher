@@ -1270,12 +1270,12 @@ def printed_note(note):
 
 
 def preamble_backlog():
-    """{number: path}: the stored FT puzzles read off fifteensquared's write-up,
-    which never carries the paper's note, and so have no preamble."""
+    """{number: path}: every stored FT puzzle with no preamble. Those read off
+    fifteensquared's write-up never carry the paper's note; those read from a
+    Gale scan may have lost it; the FT's PDF prints it for either."""
     out = {}
     for path in (TOOLS.parent / "puzzles" / SERIES).glob("*/ftcryptic-*.json"):
-        head = path.read_text()
-        if '"retrievedFrom": "blog"' in head and '"preamble"' not in head:
+        if '"preamble"' not in path.read_text():
             out[int(path.stem.rsplit("-", 1)[1])] = path
     return out
 
@@ -1307,7 +1307,12 @@ def fill_preambles(write=True, numbers=None, log=print):
         puzzle = json.loads(path.read_text())
         url = idx.get(str(n), {}).get("url") or "the FT's PDF"
         puzzle["preamble"] = note
-        puzzle["solutions"]["check"] += f"; preamble read from the FT's PDF {url}"
+        why = f"preamble read from the FT's PDF {url}"
+        check = puzzle.setdefault("solutions", {}).get("check")
+        if check:
+            puzzle["solutions"]["check"] = f"{check}; {why}"
+        elif "origin" in puzzle["solutions"]:
+            puzzle["solutions"]["check"] = why
         try:
             write_puzzle_file(path, puzzle, dry_run=not write)
         except ValueError as e:
@@ -1326,13 +1331,16 @@ def main(argv=None):
     ap.add_argument("--limit", type=int)
     ap.add_argument("--numbers", help="A-B: only puzzle numbers in this range")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--cached", action="store_true",
+                    help="preambles: read only the PDFs already held; no listing or download")
     a = ap.parse_args(argv)
     numbers = tuple(int(x) for x in a.numbers.split("-")) if a.numbers else None
     if a.step == "preambles":
         # One pass over the backlog: index the listing pages (strided), fetch the
         # PDFs of the puzzles that lack a preamble, then fill what they print.
-        index(stride_days=a.stride_days or 21)
-        fetch(a.limit, numbers, only=set(preamble_backlog()))
+        if not a.cached:
+            index(stride_days=a.stride_days or 21)
+            fetch(a.limit, numbers, only=set(preamble_backlog()))
         filled, skipped = fill_preambles(write=not a.dry_run, numbers=numbers)
         print(f"{'would fill' if a.dry_run else 'filled'} {len(filled)}")
         for why, k in skipped.most_common():

@@ -468,6 +468,34 @@ try:
 finally:
     F.urllib.request.urlopen, F.time.sleep = real_urlopen, real_sleep
 
+# The backlog is every stored puzzle with no preamble, whatever source it was read from, and a
+# puzzle whose solutions carry no `check` (a Gale scan) still takes the note.
+_tmp = Path(tempfile.mkdtemp())
+(_tmp / "puzzles" / F.SERIES / "2010").mkdir(parents=True)
+for _n, _src, _sol, _pre in ((1, "newspaper", {"origin": "unsolved"}, False), (2, "blog", {"origin": "x", "check": "c"}, False),
+                             (3, "newspaper", {"origin": "unsolved"}, True)):
+    _p = {"id": f"ftcryptic-{_n}", "solutions": _sol, "source": {"retrievedFrom": _src}}
+    if _pre:
+        _p["preamble"] = "Has one"
+    (_tmp / "puzzles" / F.SERIES / "2010" / f"ftcryptic-{_n}.json").write_text(json.dumps(_p))
+_saved = (F.TOOLS, F.pdf_path, F.read_pdf, F.write_puzzle_file, F.INDEX)
+_wrote = {}
+try:
+    F.TOOLS = _tmp / "tools"
+    F.pdf_path = lambda n: _tmp / f"{n}.pdf"
+    for _n in (1, 2):
+        (_tmp / f"{_n}.pdf").write_text("")
+    F.read_pdf = lambda path: {"number": int(path.stem), "preamble": "Asterisked clues lack definition"}
+    F.write_puzzle_file = lambda path, puzzle, dry_run=False: _wrote.update({puzzle["id"]: puzzle["solutions"]})
+    F.INDEX = _tmp / "none.json"
+    check("preamble backlog: every puzzle without a note", sorted(F.preamble_backlog()), [1, 2])
+    _filled, _skipped = F.fill_preambles(log=lambda *a: None)
+    check("preamble fill: both sources", _filled, ["ftcryptic-1", "ftcryptic-2"])
+    check("preamble fill: no check to append to", _wrote["ftcryptic-1"]["check"].startswith("preamble read from"), True)
+    check("preamble fill: check appended", _wrote["ftcryptic-2"]["check"].startswith("c; preamble read from"), True)
+finally:
+    F.TOOLS, F.pdf_path, F.read_pdf, F.write_puzzle_file, F.INDEX = _saved
+
 if not fails:
     print("all passed")
 else:
