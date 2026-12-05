@@ -12,7 +12,7 @@ whose file went with its renumbering to ftcryptic-3729), and the pages carrying 
 from fix_reasons import Reason
 
 TEXT = "page filed or refused by its edition's date though its title and solution heading name a number whose day the filed neighbours fix, read again"
-REREAD = "2026-11-19T23:59:00+00:00"
+REREAD = "2026-12-05T06:35:00+00:00"
 EDITIONS = frozenset({"GaleTimes1935UKEnglish/1935-05-14", "GaleTimes1935UKEnglish/1935-05-25",
                       "FinancialTimes1978UKEnglish/1978-06-27_27595", "GaleTimes1935UKEnglish/1935-05-15",
                       "FinancialTimes1978UKEnglish/1978-07-28_27622"})

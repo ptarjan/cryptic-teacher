@@ -14,7 +14,7 @@ A refusal leaves the held file; those files are to be cleared by hand (times-164
 from fix_reasons import Reason
 
 TEXT = "page filed as the date's count though its title and solution heading agree on a number two digits off it, now refused as no issue of that day"
-REREAD = "2026-11-19T23:59:00+00:00"
+REREAD = "2026-12-05T06:35:00+00:00"
 
 
 def due(row):
