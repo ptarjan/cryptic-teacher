@@ -2806,7 +2806,7 @@ def read_one(p, h, idx, rows, store, out=sys.stdout, reader=read_file, before=No
     number than it now matches is dropped (disown)."""
     import scan_queue
     entry = {"file": p.name, "version": VERSION, "listFix": LIST_FIX, "joinFix": JOIN_FIX, "flipFix": FLIP_FIX, "headFix": HEAD_FIX,
-             "gapFix": GAP_FIX, "colFix": COL_FIX, "susFix": SUS_FIX, "lostFix": LOST_FIX, "fillFix": FILL_FIX, "cropFix": CROP_FIX, "enumFix": ENUM_FIX, "ownFix": OWN_FIX, "blockFix": BLOCK_FIX, "ruleFix": RULE_FIX,
+             "gapFix": GAP_FIX, "colFix": COL_FIX, "susFix": SUS_FIX, "lostFix": LOST_FIX, "fillFix": FILL_FIX, "cropFix": CROP_FIX, "enumFix": ENUM_FIX, "ownFix": OWN_FIX, "blockFix": BLOCK_FIX, "ruleFix": RULE_FIX, "paraFix": PARA_FIX,
              "readOn": datetime.datetime.now().astimezone().date().isoformat()}
     m = None
     failed = False
@@ -3010,7 +3010,8 @@ def plan(inbox=SAVED, store=STORE):
                                  or (p.name in enum_fix_names() and (row or {}).get("enumFix", 0) < ENUM_FIX)
                                  or (p.name in own_fix_names() and (row or {}).get("ownFix", 0) < OWN_FIX)
                                  or (p.name in block_fix_names() and (row or {}).get("blockFix", 0) < BLOCK_FIX)
-                                 or (p.name in rule_fix_names() and (row or {}).get("ruleFix", 0) < RULE_FIX))
+                                 or (p.name in rule_fix_names() and (row or {}).get("ruleFix", 0) < RULE_FIX)
+                                 or (p.name in para_fix_names() and (row or {}).get("paraFix", 0) < PARA_FIX))
                        and not is_times(p) else TIMES_REREAD) if (row or {}).get("version") == VERSION
                    else due_reason(row))
                   for p, row in todo.items()),
@@ -3408,6 +3409,26 @@ def rule_fix_names():
     return _RULE_FIX_NAMES
 
 
+#: Bumped when PARA_MARK takes a clue's bracket of lights joined by "and" or "&", and "rev." after a comma ("(5 and 15)
+#: An emperor's cartwheel", "(23, rev.) Castled if English": No 530's 5 and 23 down had no clue). Only the pages of the
+#: puzzles filed with a light "printed with no clue" or "no clue read" (tools/data/listener_para_clues.json, taken from the
+#: ledger's mended notes, not a scan of the words) are read again; a page the rule does not change reads as before.
+PARA_FIX = 1
+PARA_FIX_FILE = ROOT / "tools" / "data" / "listener_para_clues.json"
+_PARA_FIX_NAMES = None
+
+
+def para_fix_names():
+    """The saved pages' names PARA_FIX changes (a committed list nothing writes)."""
+    global _PARA_FIX_NAMES
+    if _PARA_FIX_NAMES is None:
+        try:
+            _PARA_FIX_NAMES = frozenset(json.loads(PARA_FIX_FILE.read_text()))
+        except (OSError, ValueError):
+            _PARA_FIX_NAMES = frozenset()
+    return _PARA_FIX_NAMES
+
+
 #: Bumped when listener_gaps.fill_columns takes a blank light's clue the page's own OCR line for its number spells
 #: out (the words the OCR misreads, or a clue that repeats another's, no longer refuse it). Only the pages of the
 #: refused numbers it gains clues for (tools/data/listener_own_clues.json, found on the cached VLM replies) are read
@@ -3447,7 +3468,8 @@ def current(p, row):
             and not (row.get("enumFix", 0) < ENUM_FIX and p.name in enum_fix_names())
             and not (row.get("ownFix", 0) < OWN_FIX and p.name in own_fix_names())
             and not (row.get("blockFix", 0) < BLOCK_FIX and p.name in block_fix_names())
-            and not (row.get("ruleFix", 0) < RULE_FIX and p.name in rule_fix_names()))
+            and not (row.get("ruleFix", 0) < RULE_FIX and p.name in rule_fix_names())
+            and not (row.get("paraFix", 0) < PARA_FIX and p.name in para_fix_names()))
 
 
 def due_reason(row):
