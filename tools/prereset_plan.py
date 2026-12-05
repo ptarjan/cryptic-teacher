@@ -35,15 +35,18 @@ puzzle held as its clues alone (tools/clues_only.py), whose solve derives its
 grid in tools/apply_solution.py as the nightly's does. Those rank by the same
 rules as an index row: clues_only_rows() gives them one. Its order
 is head_of_queue()'s: the puzzles a lockout cut off first, the hand requests,
+then the redo puzzles (redo_first: hinted, with a live row on the shape
+re-annotation list; owner 12-04: "Can you prioritize them?", which wins over
+the 10-20 recent-first rule where they conflict),
 then the newest answered puzzles of the PRIORITY_SERIES (priority_ids: the
 series that bring the site's search traffic, each with its own window of newest
 puzzles; the nightly's picker reads the same list),
 then the series to finish off (finish_off_series: under FINISH_OFF unhinted
 puzzles left, fewest left first; owner 10-22: "Can we finish off series who has
 less than 200 unhinted puzzles first?"),
-then the recent tier (recent_first: dated within a year of today, never
-annotated first, then its redo work, newest first; owner 10-20: "puzzles newer
-than a year should go first"), then the partly hinted ones (some clues hinted, some not; fewest clues missing
+then the recent tier (recent_first: never annotated puzzles dated within a year
+of today, newest first; owner 10-20: "puzzles newer than a year should go
+first"), then the partly hinted ones (some clues hinted, some not; fewest clues missing
 first; owner 10-15: "Partly hinted puzzles should be first"), then the nearly-done and small series' puzzles (small_series: those at least
 NEARLY_DONE hinted whatever their size, then those under SMALL_SERIES known,
 then filed; each tier fewest left to hint first, so a set completes soonest),
@@ -61,7 +64,7 @@ leave the head and go behind the whole queue. The round-robin rest gets the
 same partition: the final queue is the lockout cut-offs and hand requests, then
 every answered puzzle (pins, the indicator cover, then the round-robin rest),
 then every cold or clues-only one (the formerly pinned in pin order, then the
-rest in round-robin order). The cover and the shape tier never reorder that tail.
+rest in round-robin order). The cover never reorders that tail.
 
     tools/prereset_plan.py [--may-pause] --width [CURRENT]  # runs to keep in flight
     tools/prereset_plan.py --why  # the cap that set the last width, in words
@@ -1584,7 +1587,7 @@ def self_test():
     TODAY = dt.date(1950, 1, 1)
     bad = (cover_self_test(covers) + width_self_test() + tag_self_test()
            + first_self_test() + backlog_self_test() + small_self_test() + fresh_self_test()
-           + reannotate_self_test() + interleave_self_test() + best_effort_self_test()
+           + reannotate_self_test() + redo_pin_self_test() + best_effort_self_test()
            + anchor_self_test() + away_self_test())
     n = (len(covers) + len(WIDTH_CASES) + len(NEED_CASES) + len(MEM_CASES) + len(MEM_DETAIL_CASES)
          + len(CPU_CASES) + len(LOAD_CASES) + len(METER_CASES) + len(REPLAY_CASES) + 21 + len(TAG_CASES) + 2 + len(FIRST_CASES) + 3 + 4
@@ -2271,7 +2274,8 @@ def recent_self_test():
             _dated("a-5", "2025-10-21", True), _dated("a-6", "2026-10-15"), _dated("a-7", "2026-11-30")]
     queue = ["a-1", "a-3", "a-2", "a-5", "a-6", "a-4", "a-7"]
     got = recent_first(queue, ["a-6"], rows, today)
-    want = (["a-6", "a-3", "a-2", "a-1", "a-5"], 2, 2)
+    # a hinted puzzle (a-1, a-5) is redo work, pinned earlier by redo_first
+    want = (["a-6", "a-3", "a-2"], 2)
     if got != want:
         print(f"FAIL recent_first = {got} (want {want})", file=sys.stderr)
         return 1
@@ -2517,7 +2521,7 @@ def reannotate_self_test():
                 print(f"FAIL head_of_queue tier = {got}, pinned {pinned} (the listed redo tails are pinned)",
                       file=sys.stderr)
                 bad += 1
-            # owner 12-04: the redo tails lead the tails, the partly hinted
+            # owner 12-04: the redo puzzles lead, the partly hinted
             # (merely missing) times-99 follows them
             if set(pinned[:2]) != {"times-100", "quiptic-5"} or pinned[2:3] != ["times-99"]:
                 print(f"FAIL redo tails not first: {pinned}", file=sys.stderr)
@@ -2531,36 +2535,30 @@ def reannotate_self_test():
     return bad
 
 
-def interleave_self_test():
-    """interleave_shape: one shape-tier puzzle per SHAPE_EVERY slots after the
-    head, every id once, and the tail's order kept."""
+def redo_pin_self_test():
+    """redo_first: the redo puzzles, tails or not, go right after the
+    cut-offs and requests."""
     import shape_queue
     real = shape_queue.PATH
     import tempfile
     bad = 0
     rows = ([_row(f"n-{i}", "2026-01-01") for i in range(12)]
             + [_row(f"s-{i}", "2026-01-01", annotated=True) for i in range(3)])
-    ordered = ["h-1"] + [f"n-{i}" for i in range(12)] + [f"s-{i}" for i in range(3)]
+    rows[-1]["clues"] = {"present": 27, "total": 28}    # s-2 is no bag tail
+    rows.append(dict(_row("s-9", "2026-01-01", annotated=True), style=True))
+    ordered = [f"n-{i}" for i in range(12)] + [f"s-{i}" for i in range(3)] + ["s-9"]
     with tempfile.TemporaryDirectory() as tmp:
         shape_queue.PATH = Path(tmp) / "shape_reannotate.json"
-        shape_queue.PATH.write_text(json.dumps([{"id": f"s-{i}#1a", "reason": "x"} for i in range(3)]))
+        shape_queue.PATH.write_text(json.dumps(
+            [{"id": f"s-{i}#1a", "reason": "x"} for i in (0, 1, 2, 9)]))
         try:
-            got = interleave_shape(ordered, 1, rows, every=4)
-            want = (["h-1", "n-0", "n-1", "n-2", "s-0", "n-3", "n-4", "n-5", "s-1",
-                     "n-6", "n-7", "n-8", "s-2", "n-9", "n-10", "n-11"])
-            if got != want:
-                print(f"FAIL interleave_shape = {got}", file=sys.stderr)
-                bad += 1
-            # owner 12-04: the redo list goes before the missing hints (every=1)
-            first = interleave_shape(ordered, 1, rows)
-            if SHAPE_EVERY != 1 or first[:4] != ["h-1", "s-0", "s-1", "s-2"] \
-                    or sorted(interleave_shape(ordered, 0, rows)) != sorted(ordered):
-                print(f"FAIL interleave_shape lost or added ids, or redo not first: {first}",
+            # owner 12-04: redo puzzles, tails or not, follow the lockout pin and
+            # the request and lead every new hint; a `style` one stays out
+            _, pinned, stages = head_of_queue(ordered, ["n-5"], rows, asked=["n-7"])
+            if pinned[:5] != ["n-5", "n-7", "s-0", "s-1", "s-2"] or stages[8] != 3 \
+                    or "s-9" in pinned:
+                print(f"FAIL redo puzzles not pinned right after the requests: {pinned} at {stages}",
                       file=sys.stderr)
-                bad += 1
-            few = interleave_shape(["n-0", "s-0", "s-1"], 0, rows, every=4)
-            if few != ["n-0", "s-0", "s-1"]:
-                print(f"FAIL interleave_shape with a short rest = {few}", file=sys.stderr)
                 bad += 1
         finally:
             shape_queue.PATH = real
@@ -3570,23 +3568,23 @@ TODAY = None
 
 
 def recent_first(queue, pinned, rows, today=None):
-    """pinned, then the queue's puzzles dated within RECENT_DAYS of today
-    (owner 10-20: "puzzles newer than a year should go first"): never-annotated
-    ones first, then the tier's redo/backlog work, each newest first. queue is
-    already newest first. Returns (order, never annotated count, redo count)."""
+    """pinned, then the queue's never-annotated puzzles dated within RECENT_DAYS
+    of today (owner 10-20: "puzzles newer than a year should go first"), newest
+    first (queue is already newest first). A hinted puzzle is redo work, which
+    redo_first pins ahead of this tier. Returns (order, count added)."""
     today = today or TODAY or dt.date.today()
     by_id = {r["id"]: r for r in rows}
     taken = set(pinned)
-    new, redo = [], []
+    new = []
     for pid in queue:
         row = by_id.get(pid)
-        if pid in taken or row is None:
+        if pid in taken or row is None or row.get("annotated"):
             continue
         day = series.puzzle_day(row)
         if day is None or not 0 <= (today - day).days <= RECENT_DAYS:
             continue
-        (redo if row.get("annotated") else new).append(pid)
-    return pinned + new + redo, len(new), len(redo)
+        new.append(pid)
+    return pinned + new, len(new)
 
 
 def partly_hinted(rows):
@@ -3610,19 +3608,28 @@ def tails_first(queue, pinned, rows):
     flagged-clue redo count included) in queue order, ahead of the partly
     hinted and the nearly-done/small-series stages. A bag forms only when its leader is a tail, so tails at the
     head are bagged and run together instead of each paying a session's fixed
-    cost; resumes, lockout cut-offs and hand requests stay ahead in `pinned`.
-    Owner 12-04 ("Can you prioritize them?"): the hinted puzzles on the shape
-    redo list come first among the tails, queue order within each group."""
+    cost; resumes, lockout cut-offs, hand requests and the redo puzzles
+    (redo_first) stay ahead in `pinned`."""
     import clue_bag
+    by_id = {r["id"]: r for r in rows}
+    taken = set(pinned)
+    return pinned + [pid for pid in queue
+                     if pid not in taken and clue_bag.row_is_tail(by_id.get(pid))]
+
+
+def redo_first(queue, pinned, rows):
+    """pinned, then the queue's redo puzzles in queue order: hinted (the index's
+    `annotated`) with a live row on the shape re-annotation list
+    (shape_queue.puzzle_ids), tails or not. Owner 12-04 ("How long until they
+    are all redone? Can you prioritize them?"): lockout cut-offs and hand
+    requests, then these, then everything else. Not a puzzle that is not a
+    cryptic (`style`): the caller leaves those out of queue."""
     import shape_queue
     relist = shape_queue.puzzle_ids()
     by_id = {r["id"]: r for r in rows}
     taken = set(pinned)
-    tails = [pid for pid in queue
-             if pid not in taken and clue_bag.row_is_tail(by_id.get(pid))]
-    redo = [pid for pid in tails if pid in relist and by_id[pid].get("annotated")]
-    rset = set(redo)
-    return pinned + redo + [pid for pid in tails if pid not in rset]
+    return pinned + [pid for pid in queue
+                     if pid not in taken and pid in relist and by_id.get(pid, {}).get("annotated")]
 
 
 def cold_row(row, kept=False):
@@ -3637,10 +3644,11 @@ def cold_row(row, kept=False):
 def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(), finish=(), tried=()):
     """(the queue newest first, the ids that go ahead of it in order): pinned
     (cut off by a lockout), then the hand requests (asked, requested()), then
+    the redo puzzles (redo_first; owner 12-04), then
     the newest answered puzzles of the PRIORITY_SERIES (priority_first), then
     the series to finish off (finish, finish_off_series(); owner 10-22: "Can we
     finish off series who has less than 200 unhinted puzzles first?"), then the
-    recent tier (recent_first), then the bag-eligible tails incl. redo ones (tails_first), then the partly hinted (partly_first), then the nearly-done and small series' puzzles
+    recent tier (recent_first), then the bag-eligible tails (tails_first), then the partly hinted (partly_first), then the nearly-done and small series' puzzles
     (small_first), then
     /showcase/'s wanted, then each series' No 1,
     then each series' oldest few, then the notable-tagged; each set in queue
@@ -3660,8 +3668,14 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     front = list(pinned)
     pinned = requested_first(queue, list(pinned), list(asked))
     asked_n = len(pinned) - len(set(pinned) - set(asked)) if asked else 0
-    pinned = priority_first(queue, pinned, rows, tried)
     asked_end = len(pinned)
+    # owner 12-04: the hinted puzzles with a live redo row go right behind the
+    # cut-offs and requests, tails or not (a redo puzzle with many clues due
+    # is no bag tail and used to wait behind every new puzzle).
+    pinned = redo_first([pid for pid in queue if pid not in straight], pinned, rows)
+    redo_end = len(pinned)
+    pinned = priority_first(queue, pinned, rows, tried)
+    priority_end = len(pinned)
     # owner 10-22: "don't add the ones that we tried before or see unlikely to
     # work": only an answered puzzle with no annotate or solve failure on record
     # is lifted; the rest stay where the ordering below puts them.
@@ -3669,12 +3683,9 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
                 and by_id.get(pid, {}).get("hasSolutions")]
     pinned = small_first(liftable, pinned, rows, finish)
     base = len(pinned)
-    pinned, recent_new, recent_redo = recent_first(
+    pinned, recent_new = recent_first(
         [pid for pid in queue if pid not in straight], pinned, rows)
-    recent = recent_new + recent_redo
     cut = len(pinned)
-    # The flagged-clue redo tails are the re-annotation tier (hinted, on the
-    # relist), which `cryptic` leaves out: tails are taken from every cryptic.
     pinned = tails_first([pid for pid in queue if pid not in straight], pinned, rows)
     tails = len(pinned) - cut
     pinned = partly_first(cryptic, pinned, rows)
@@ -3701,8 +3712,9 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     tails_k = kept(cut + tails) - kept(cut)
     partly_k = kept(cut + tails + partly) - kept(cut + tails)
     new_k = sum(1 for pid in pinned[base:base + recent_new] if pid not in cold)
-    redo_k = sum(1 for pid in pinned[base + recent_new:base + recent] if pid not in cold)
-    finish_k = sum(1 for pid in pinned[asked_end:base] if pid not in cold)
+    redo_k = sum(1 for pid in pinned[asked_end:redo_end] if pid not in cold)
+    finish_k = sum(1 for pid in pinned[priority_end:base] if pid not in cold)
+    priority_k = sum(1 for pid in pinned[redo_end:priority_end] if pid not in cold)
     deferred = [pid for pid in pinned if pid in cold]
     pinned = [pid for pid in pinned if pid not in cold]
     # The round-robin rest gets the same partition: every cold or clues-only
@@ -3711,47 +3723,8 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     cold_rest = [pid for pid in queue if cold_row(by_id.get(pid), pid in keep) and pid not in cold]
     gone = cold | set(cold_rest)
     queue = [pid for pid in queue if pid not in gone] + deferred + cold_rest
-    priority_k = sum(1 for pid in pinned[len(front) + asked_n:asked_end] if pid not in cold)
     stages += [partly_k, asked_n, tails_k, new_k, redo_k, finish_k, priority_k]
     return queue, pinned, stages
-
-
-# One queue slot in SHAPE_EVERY after the pinned head goes to the shape
-# re-annotation tier. Was 4 (an older owner comment wanted the hinting slope of
-# new puzzles kept steepest); owner 12-04 ("How long until they are all redone?
-# Can you prioritize them?") asked for the redo list first, so 1: every slot
-# after the head is a redo puzzle until the tier runs out.
-SHAPE_EVERY = 1
-
-
-def interleave_shape(ordered, head, rows, every=SHAPE_EVERY):
-    """`ordered` with the shape-tier puzzles (hinted, on the re-annotation
-    list) past its first `head` ids spread one per `every` slots, the rest of
-    the order kept; the same ids, each once. Fewer shape puzzles than slots
-    leave the others in order; the tier runs out and the rest follow."""
-    import shape_queue
-    relist = shape_queue.puzzle_ids()
-    by_id = {r["id"]: r for r in rows}
-    tail = ordered[head:]
-    shape = [i for i in tail if i in relist and by_id.get(i, {}).get("annotated")]
-    if not shape:
-        return list(ordered)
-    sset = set(shape)
-    rest = iter(i for i in tail if i not in sset)
-    shape = iter(shape)
-    out, done = [], False
-    while not done:
-        for slot in range(every):
-            nxt = next(shape, None) if slot == every - 1 else None
-            if nxt is None:
-                nxt = next(rest, None)
-                if nxt is None:
-                    nxt = next(shape, None)
-            if nxt is None:
-                done = True
-                break
-            out.append(nxt)
-    return list(ordered[:head]) + out
 
 
 def best_effort(what, fn, empty, share):
@@ -3798,13 +3771,15 @@ def cover_first(pinned):
                                      tried_before())
     print(f"requested: {n[5]} queued puzzles on tools/data/burn_requests.json go first"
           + (f" ({', '.join(pinned[cut:cut + n[5]])})" if n[5] else ""), file=sys.stderr)
+    print(f"redo: {n[8]} queued hinted puzzles with a live shape-list row go next "
+          "(redone before any new hint)", file=sys.stderr)
     print(f"priority: {n[10]} queued puzzles of {', '.join(PRIORITY_SERIES) or 'none'} "
           f"(their newest answered) go first", file=sys.stderr)
     print(f"finish off: {n[9]} queued puzzles of {', '.join(finish) or 'none'} (under {FINISH_OFF} "
           f"unhinted each) go first", file=sys.stderr)
-    print(f"recent: {n[7] + n[8]} queued puzzles dated in the last year go first "
-          f"({n[7]} never annotated)", file=sys.stderr)
-    cut += n[7] + n[8] + n[9] + n[10]
+    print(f"recent: {n[7]} queued never-annotated puzzles dated in the last year go first",
+          file=sys.stderr)
+    cut += n[5] + n[7] + n[8] + n[9] + n[10]
     print(f"tails: {n[6]} queued puzzles with a few clues due go first (bagged)",
           file=sys.stderr)
     print(f"partly hinted: {n[4]} queued puzzles with some clues hinted go first",
@@ -3815,8 +3790,8 @@ def cover_first(pinned):
           file=sys.stderr)
     print(f"tagged: {n[3] - n[2]} queued puzzles with a notable tag go first",
           file=sys.stderr)
-    # Cold solves stay behind every answered puzzle: the cover and the shape
-    # tier reorder only the answered part, the cold tail is appended as is.
+    # Cold solves stay behind every answered puzzle: the cover
+    # reorders only the answered part, the cold tail is appended as is.
     by_id, held = {r["id"]: r for r in rows}, set(pinned)
     cold_tail = [p for p in queue if cold_row(by_id.get(p), p in held)]
     gone = set(cold_tail)
@@ -3830,7 +3805,7 @@ def cover_first(pinned):
     head = ", ".join(f"{pid} ({len(m)})" for pid, m in picks[:4])
     print(f"indicator cover: {len(picks)} puzzles reach {len(reached)} of {len(weight)} "
           f"unlinked indicators" + (f"; next {head}" if picks else ""), file=sys.stderr)
-    ordered = interleave_shape(ordered, len(pinned), rows) + cold_tail
+    ordered = ordered + cold_tail
     # Exactly the ids given: one lost on the way (a truncated order) goes
     # last rather than making pool_replan discard the whole plan, and an
     # order short of half of them is no plan at all.
