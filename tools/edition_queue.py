@@ -3787,12 +3787,12 @@ def times_startable(times_reasons, taken, reason_live, cap):
 
 
 #: Gates that only order who gets a slot while it is contended, in the order they give way (idle_relax_level).
-RELAX_FIRST = ("non-Times cap", "reason cap", "scan yield")
+RELAX_FIRST = ("non-Times cap", "reason cap", "scan yield", "slot reserve")
 RELAX_LAST = "fix share"
 
 
 def idle_relax_level(level, begun, ceiling_left, gate_hits):
-    """The give-way level for the next walk: 0 every cap holds; 1 the non-Times cap and the reason cap give way;
+    """The give-way level for the next walk: 0 every cap holds; 1 the RELAX_FIRST caps give way;
     2 the fix share gives way too. A walk that begins nothing with unit slots empty means no unit those caps let
     through could start, so what they hold back would only leave the slots empty: the next walk lifts the caps that
     refused units, never-read work first (level 1: the non-Times cap held never-read Telegraph reads for Times
@@ -5449,6 +5449,11 @@ class _SlotBalancer:
                 and fix_capped(v, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(v),
                                self.fix_exploring))
 
+    def reserve_held(self, v):
+        """Whether the VLM-fill slot reserve refuses unit `v` now. It gives way once a walk left slots empty: the reads
+        it kept them for could not start (12-05: 1-2 of 8 slots empty for 70 minutes, 37,448 units refused)."""
+        return bool(self.idle_relax < 1 and self.reserve and self.ceiling_left <= self.reserve and key_of(v) not in self.fill_keys)
+
     def log_walk_bounds(self):
         if not self.skip_walk:
             if len(self.full_held) != self.spool_held[0] and (time.monotonic() - self.spool_held[1] >= 60 or len(self.full_held) // 10 != self.spool_held[0] // 10):
@@ -5761,7 +5766,7 @@ class _RankPicker:
             return True
         if self.fix_held(v):
             return True
-        if self.reserve and key_of(v) not in self.fill_keys and self.ceiling_left <= self.reserve:
+        if self.reserve_held(v):
             return True
         if (self.cpu_cap is not None and self.cpu_live >= self.cpu_cap and cpu_only_unit(v) and key_of(v) not in self.fill_keys
                 and not (self.listener_wide and slot_of(v) == "listener")):
@@ -5853,7 +5858,7 @@ class _RankPicker:
                 self.fix_capped_n += 1  # the fix rereads hold their share of slots by yield; never-read reads start
                 self.gate_hits["fix share"] = self.gate_hits.get("fix share", 0) + 1
                 continue
-            if self.reserve and ukey not in self.fill_keys and not uslot.startswith("fetch ") and self.ceiling_left <= self.reserve:
+            if not uslot.startswith("fetch ") and self.reserve_held(u):
                 self.reserve_hit = True  # the last slots are for reads that ask the VLM
                 self.gate_hits["slot reserve"] = self.gate_hits.get("slot reserve", 0) + 1
                 continue

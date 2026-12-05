@@ -94,6 +94,7 @@ check("idle: fix share alone has nothing to wait for", irl(0, 0, 1, {"fix share"
 check("idle: a start puts every cap back", irl(2, 1, 1, {"fix share": 3}), 0)
 check("idle: full ceiling puts every cap back", irl(1, 0, 0, {"non-Times cap": 3}), 0)
 check("idle: memory alone relaxes nothing", irl(0, 0, 2, {"memory": 3}), 0)
+check("idle: the slot reserve gives way", irl(0, 0, 2, {"slot reserve": 37448}), 1)
 check("idle: reason cap gives way", irl(0, 0, 1, {"reason cap": 3}), 1)
 check("idle: level 1 stays while nothing starts", irl(1, 0, 1, {"memory": 3}), 1)
 
