@@ -3,7 +3,7 @@
 "use strict";
 const T = require("./harness");
 const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, defTexts, dismissNext, entryId, fs,
-  isAsking, panelHTML, pickerRowFor, registry, shape } = T;
+  isAsking, panelHTML, pickerRowFor, registry, shape, stripTags } = T;
 // --- nothing is charged for without being offered first ---
 // A rung asks even when what is left to point at IS the answer. Skipping the
 // question there, on the grounds that the answer is elimination, would on a

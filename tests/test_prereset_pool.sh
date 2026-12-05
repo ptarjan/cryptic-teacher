@@ -533,6 +533,7 @@ python3() {
     tools/weekly_usage.py) echo 10 ;;
     tools/annotate_check.py) return 1 ;;   # --nothing-due: there is work
     tools/unit_queue.py) return 1 ;;   # the nightly is annotating none of these
+    tools/prereset_plan.py) return 1 ;;   # --media-held: the media disk is there
     *) echo "ALERT unexpected python3 $*" >>"$EVENTS"; return 1 ;;
   esac
 }

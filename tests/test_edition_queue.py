@@ -2432,8 +2432,10 @@ check("media_down: the Gale crosswords folder beside the root (a Jumbo page, 12-
       downloads.media_down(host_down(str(downloads.GALE_CROSSWORDS / "TimesJumbo" / "Fetched"), errno.EIO)))
 check("mirror: the same errno on a path off the share is no outage", False,
       downloads.media_down(host_down(str(T / "filed.jsonl"))))
+real_missing, downloads.disk_missing = downloads.disk_missing, lambda: False  # CI has no media disk
 check("mirror: a missing file on the share is no outage", False,
       downloads.media_down(host_down(on_share + "/x.jsonl", errno.ENOENT)))
+downloads.disk_missing = real_missing
 check("mirror: an error with no path, or no OSError, is no outage", (False, False),
       (downloads.media_down(OSError(errno.EHOSTDOWN, "Host is down")), downloads.media_down(ValueError(on_share))))
 try:
