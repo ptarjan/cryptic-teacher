@@ -51,7 +51,7 @@ puzzle = json.load(open("tests/fixtures/live-telegraph-27152.json"))
 def shape(p):
     flags = []
     pi.check_shape(p, pi.datetime.now(pi.timezone.utc).date(), flags)
-    return [w for _, _, w in flags if "enumeration" in w or "stray" in w or "prints (" in w]
+    return [w for _, _, w in flags if "enumeration" in w or "stray" in w or "prints (" in w or "its words" in w]
 
 
 check("filed puzzle is clean", shape(puzzle), [])
