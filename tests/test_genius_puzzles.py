@@ -669,7 +669,7 @@ got = G.parse_text("Across 22 Encounter resistance (9, 2 words) 25 26 (4) group 
 check("a redacted clue's count goes back after its own head (265)",
       "|".join(f"{c['lights'][0][0]}{c['lights'][0][1][0]}:{c['enumeration']}:{c['clue'][:6]}"
                for c in got["clues"]),
-      "22a:9, 2 words:Encoun|25a:4:(4)|26a:10:group |27a:5:Disinf|1d:6:A clue")
+      "22a:9:Encoun|25a:4:(4)|26a:10:group |27a:5:Disinf|1d:6:A clue")
 check("a head followed by an ordinary clue is left alone",
       G.unredacted("5 6 (4) Upper case (3)"), "5 6 (4) Upper case (3)")
 
