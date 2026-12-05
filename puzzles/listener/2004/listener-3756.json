@@ -6,6 +6,13 @@
  "date": "2004-01-10",
  "preamble": "Each clue contains one or more extra words. Seven of those clues with only one extra word lead to answers entered normally; the initial letters of their extra words may be arranged to give a man in a song (someone who could be described perhaps as a setter). All other clue answers have one or more misprints in the grid, with each misprinted letter belonging correctly to a crossing answer. In these clues each extra word is at a position in the clue corresponding to the position of the misprint. Moreover, the initial letter of each extra word gives the encoded value (A=1, B=2, etc) of the numerical separation between the correct letter and the misprint. Thus if BATSMAN is entered as XAOSMAN, the first word in the clue is an extra word starting V and the third word in the clue is an extra word starting E. Eleven straight lines must be drawn through all the misprints to identify the components in the song. Chambers Dictionary (2003) is the primary reference.",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "EZEKIEL",
+   "kind": "clue",
+   "order": "unordered"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -33,8 +40,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "44 entries, 118 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,6 +60,70 @@
    "clue": {
     "text": "The old man joining institute's staff faces youth's initial mockery",
     "enumeration": "6"
+   },
+   "solution": "PARODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mockery",
+      "at": 60
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 12,
+       "note": "joining brings things together, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The old man",
+       "at": 0,
+       "gives": "PA",
+       "note": "the old man is slang for one's father, Pa"
+      },
+      {
+       "words": "staff",
+       "at": 32,
+       "gives": "ROD",
+       "note": "a staff is a stick, a rod"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initial",
+         "at": 52,
+         "note": "an initial is the letter a word begins with, so only that one is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "youth's",
+         "at": 44
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pensioner starting work at an institute is laughed at by the youngsters there.",
+     "definitionFit": "An imitation that makes fun of its original is a form of ridicule."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "staff"
+    },
+    "removedWord": "institute's",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 20
+    }
    }
   },
   {
@@ -60,6 +137,57 @@
    "clue": {
     "text": "Island Christians fancy abandoning Anglican church",
     "enumeration": "5"
+   },
+   "solution": "CDPRI",
+   "alteration": {
+    "from": "CAPRI",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "abandoning",
+       "at": 24,
+       "note": "abandoning means leaving, so some letters go away from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fancy",
+       "at": 18,
+       "gives": "CAPRICE",
+       "note": "a fancy is a whim, a caprice"
+      },
+      {
+       "words": "Anglican church",
+       "at": 35,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Christians on an island would like to leave the Anglican church.",
+     "definitionFit": "It is a resort in the Bay of Naples, surrounded by sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fancy"
+    },
+    "removedWord": "Christians"
    }
   },
   {
@@ -73,6 +201,64 @@
    "clue": {
     "text": "Ring American entertainer about piano needed for work",
     "enumeration": "4"
+   },
+   "solution": "OPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean around, so one part stands on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Ring",
+         "at": 0,
+         "gives": "O",
+         "note": "a ring is the shape of the letter O"
+        },
+        {
+         "words": "American",
+         "at": 5,
+         "gives": "US"
+        }
+       ]
+      },
+      {
+       "words": "piano",
+       "at": 32,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone telephones a performer from the States because a piano is wanted.",
+     "definitionFit": "A composer's numbered piece of music is called this, from the Latin for labour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    },
+    "removedWord": "entertainer",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 14
+    }
    }
   },
   {
@@ -86,6 +272,62 @@
    "clue": {
     "text": "World's dreadful suffering in which sin plays a part",
     "enumeration": "7"
+   },
+   "solution": "TARRENE",
+   "alteration": {
+    "from": "TERRENE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "World's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 27,
+       "note": "in which says that one thing is to be found inside another"
+      },
+      {
+       "text": "plays a part",
+       "at": 40,
+       "note": "playing a part in something means being included within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "suffering",
+       "at": 17,
+       "gives": "TENE",
+       "note": "tene is an old spelling of teen, meaning grief or affliction"
+      },
+      {
+       "words": "sin",
+       "at": 36,
+       "gives": "ERR",
+       "note": "to sin is to do wrong, to err"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wickedness is partly to blame for the terrible misery on earth.",
+     "definitionFit": "The adjective describes whatever belongs to the earth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plays"
+    },
+    "removedWord": "dreadful"
    }
   },
   {
@@ -99,6 +341,57 @@
    "clue": {
     "text": "American soldiers outside desert drink freely",
     "enumeration": "6"
+   },
+   "solution": "GRATES",
+   "alteration": {
+    "from": "GRATIS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "freely",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 18,
+       "note": "outside says that one piece goes round the exterior of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American soldiers",
+       "at": 0,
+       "gives": "GIS",
+       "note": "GIs are US Army soldiers"
+      },
+      {
+       "words": "desert",
+       "at": 26,
+       "gives": "RAT",
+       "note": "to desert one's side is to rat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Off-duty US troops beyond the sands get through plenty of alcohol.",
+     "definitionFit": "Something handed over without payment is given for nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "desert"
+    },
+    "removedWord": "drink"
    }
   },
   {
@@ -112,6 +405,55 @@
    "clue": {
     "text": "Bird spiritless —— headless chicken",
     "enumeration": "5"
+   },
+   "solution": "RAVHN",
+   "alteration": {
+    "from": "RAVEN",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "headless",
+       "at": 19,
+       "note": "headless means lacking a top, so the opening letter is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spiritless",
+       "at": 5,
+       "gives": "CRAVEN",
+       "note": "a spiritless person is cowardly, craven"
+      },
+      {
+       "gives": "C",
+       "note": "the letter that comes off the front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decapitated hen shows no signs of life.",
+     "definitionFit": "It is a large black member of the crow family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "headless"
+    },
+    "removedWord": "chicken"
    }
   },
   {
@@ -125,6 +467,50 @@
    "clue": {
     "text": "Hot power of two achieving industrial eminence",
     "enumeration": "6"
+   },
+   "solution": "HEIGHK",
+   "alteration": {
+    "from": "HEIGHT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eminence",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hot",
+       "at": 0,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on taps"
+      },
+      {
+       "words": "power of two",
+       "at": 4,
+       "gives": "EIGHT",
+       "note": "eight is two cubed, two to the power of three"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people's influence brings them to the top in manufacturing.",
+     "definitionFit": "A hill or other piece of raised ground can be called either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "power"
+    },
+    "removedWord": "industrial"
    }
   },
   {
@@ -138,6 +524,85 @@
    "clue": {
     "text": "Unimpaired? Not one knackered before end of science course",
     "enumeration": "6"
+   },
+   "solution": "ENTGEE",
+   "alteration": {
+    "from": "ENTREE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "course",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 30,
+       "note": "before says that what has come so far stands first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not",
+         "at": 12,
+         "note": "not rules something out, so it is left out of the longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Unimpaired",
+         "at": 0,
+         "gives": "ENTIRE",
+         "note": "unimpaired means whole, entire"
+        },
+        {
+         "words": "one",
+         "at": 16,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 37,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "science",
+         "at": 44
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone is worn out by the time the physics lectures finish.",
+     "definitionFit": "In a restaurant it is one of the dishes of a meal, served in its turn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    },
+    "removedWord": "knackered"
    }
   },
   {
@@ -151,6 +616,51 @@
    "clue": {
     "text": "Listen finally we hear klaxons!",
     "enumeration": "6"
+   },
+   "solution": "ATTECD",
+   "alteration": {
+    "from": "ATTEND",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Listen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ATTEND",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 15,
+       "note": "we hear means something is taken by its sound, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finally",
+       "at": 7,
+       "gives": "ATEND",
+       "note": "finally means in the last part, when something closes: two short words run together when spoken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is relieved that the warning horns are sounding at last.",
+     "definitionFit": "Both tell someone to pay heed to what is being said."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    },
+    "removedWord": "klaxons"
    }
   },
   {
@@ -164,6 +674,57 @@
    "clue": {
     "text": "Map Asia apart from Thailand's island newly formed",
     "enumeration": "4"
+   },
+   "solution": "CIAR",
+   "alteration": {
+    "from": "CHAR",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "island newly formed",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "apart from",
+       "at": 9,
+       "note": "apart from means except for, so something is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Map",
+       "at": 0,
+       "gives": "CHART",
+       "note": "a map, especially one for sailors, is a chart"
+      },
+      {
+       "words": "Thailand's",
+       "at": 20,
+       "gives": "T",
+       "note": "T is the international vehicle registration for Thailand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An atlas of the continent leaves out a new piece of Thai land.",
+     "definitionFit": "In Bangladesh this is the name for land built up by silt in a river."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Map"
+    },
+    "removedWord": "Asia"
    }
   },
   {
@@ -177,6 +738,38 @@
    "clue": {
     "text": "Bit of old trash that's kept in the kitchen?",
     "enumeration": "4"
+   },
+   "solution": "TRAE",
+   "alteration": {
+    "from": "TRAY",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bit of old",
+      "at": 0,
+      "meaning": "a threepenny bit, a British coin no longer in use, had this slang name, a form of 'trey'"
+     },
+     {
+      "text": "that's kept in the kitchen?",
+      "at": 17,
+      "meaning": "a flat board with a rim, used for carrying cups and plates"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is slang for a threepenny coin; the other is a flat board for carrying crockery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bit"
+    },
+    "removedWord": "trash"
    }
   },
   {
@@ -190,6 +783,68 @@
    "clue": {
     "text": "Bug has corrupted letters file -— one within particular time span",
     "enumeration": "8"
+   },
+   "solution": "LIPHERIA",
+   "alteration": {
+    "from": "LISTERIA",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "file",
+       "at": 26,
+       "gives": "LIST",
+       "note": "a file can be a list, a record of items"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "within",
+         "at": 38,
+         "note": "within says that one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "particular time span",
+         "at": 45,
+         "gives": "ERA",
+         "note": "a particular span of time is an era"
+        },
+        {
+         "words": "one",
+         "at": 34,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A computer virus has damaged a document of correspondence from a certain period.",
+     "definitionFit": "It is a bacterium that causes food poisoning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bug"
+    },
+    "removedWord": "corrupted letters"
    }
   },
   {
@@ -203,6 +858,68 @@
    "clue": {
     "text": "Separate paper etcetera it's collected entering sink",
     "enumeration": "8"
+   },
+   "solution": "DINUKITE",
+   "alteration": {
+    "from": "DISUNITE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Separate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 39,
+       "note": "entering means going in, so some letters go inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sink",
+       "at": 48,
+       "gives": "DIE",
+       "note": "to sink, of someone gravely ill, is to die"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "paper",
+         "at": 9,
+         "gives": "SUN",
+         "note": "the Sun is a British tabloid newspaper"
+        },
+        {
+         "words": "it's",
+         "at": 24,
+         "gives": "IT",
+         "note": "taken as written, without the 's"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sorts out the rubbish that has gone down the plughole.",
+     "definitionFit": "Both mean to break apart what was joined."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sink"
+    },
+    "removedWord": "etcetera"
    }
   },
   {
@@ -216,6 +933,51 @@
    "clue": {
     "text": "Travel about bare, skirt discarded",
     "enumeration": "4"
+   },
+   "solution": "GOTE",
+   "alteration": {
+    "from": "GORE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "skirt discarded",
+      "at": 19,
+      "note": "'discarded' marks a sense no longer in use: an old word for a skirt"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Travel",
+       "at": 0,
+       "gives": "GO",
+       "note": "to travel is to go"
+      },
+      {
+       "words": "about",
+       "at": 7,
+       "gives": "RE",
+       "note": "re means about, concerning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes off a skirt and wanders around with nothing on.",
+     "definitionFit": "It is a triangular panel of cloth, and was once a name for the whole garment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "discarded"
+    },
+    "removedWord": "bare"
    }
   },
   {
@@ -229,6 +991,57 @@
    "clue": {
     "text": "Prevent bishop hiding cherry jam",
     "enumeration": "4"
+   },
+   "solution": "LOCH",
+   "alteration": {
+    "from": "LOCK",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jam",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "hiding",
+       "at": 15,
+       "note": "what is hiding is not to be seen, so it is missing from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Prevent",
+       "at": 0,
+       "gives": "BLOCK",
+       "note": "to prevent something is to block it"
+      },
+      {
+       "words": "bishop",
+       "at": 8,
+       "gives": "B",
+       "note": "B is the chess abbreviation for bishop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman must be stopped from squirrelling away the preserves.",
+     "definitionFit": "Wheels that do either have seized and will not turn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "jam"
+    },
+    "removedWord": "cherry"
    }
   },
   {
@@ -242,6 +1055,54 @@
    "clue": {
     "text": "Don't build grotty buildings for natives —— island needs good toilets",
     "enumeration": "6"
+   },
+   "solution": "EEEOOS",
+   "alteration": {
+    "from": "IGLOOS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "buildings for natives",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "island",
+       "at": 44,
+       "gives": "I",
+       "note": "I is the map abbreviation for island"
+      },
+      {
+       "words": "good",
+       "at": 57,
+       "gives": "G"
+      },
+      {
+       "words": "toilets",
+       "at": 62,
+       "gives": "LOOS",
+       "note": "loos is British slang for toilets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A developer is told that islanders deserve decent housing with proper plumbing.",
+     "definitionFit": "They are domed houses made of snow by the Inuit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "removedWord": "Don't build grotty"
    }
   },
   {
@@ -255,6 +1116,77 @@
    "clue": {
     "text": "Navigation system navigator has on manoeuvring round front of runway",
     "enumeration": "6"
+   },
+   "solution": "SHARAN",
+   "alteration": {
+    "from": "SHORAN",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Navigation system",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 47,
+       "note": "round says that one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "manoeuvring",
+         "at": 35,
+         "note": "manoeuvring means moving about, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "has on",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "front of",
+         "at": 53,
+         "note": "the front of a word is the letter it starts with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "runway",
+         "at": 62
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crew member switches on the guidance equipment while the plane taxis.",
+     "definitionFit": "The name is short for 'short range navigation', a radar aid for aircraft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    },
+    "removedWord": "navigator"
    }
   },
   {
@@ -268,6 +1200,58 @@
    "clue": {
     "text": "Young Conservative beast famously sloshed having swallowed a drink",
     "enumeration": "6"
+   },
+   "solution": "LLOTET",
+   "alteration": {
+    "from": "LIONET",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young Conservative beast",
+      "at": 0,
+      "note": "'Conservative' is an extra word here, so it describes only a young beast"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having swallowed",
+       "at": 42,
+       "note": "what has been swallowed is inside, so some letters go within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sloshed",
+       "at": 34,
+       "gives": "LIT",
+       "note": "lit is slang for drunk"
+      },
+      {
+       "words": "a drink",
+       "at": 59,
+       "gives": "ONE",
+       "note": "a drink is 'one', as in 'have one on me'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boorish young Tory got notoriously drunk on a single glass.",
+     "definitionFit": "The ending means 'small', so this is a cub of the big cat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beast"
+    },
+    "removedWord": "famously"
    }
   },
   {
@@ -281,6 +1265,48 @@
    "clue": {
     "text": "Society regrets quarrelsome Scot creating furore",
     "enumeration": "5"
+   },
+   "solution": "SBINK",
+   "alteration": {
+    "from": "STINK",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "furore",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Society",
+       "at": 0,
+       "gives": "S"
+      },
+      {
+       "words": "quarrelsome Scot",
+       "at": 16,
+       "gives": "TINK",
+       "note": "tink is a Scots word for a tinker or a quarrelsome person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Polite company is sorry about an argumentative Glaswegian who causes uproar.",
+     "definitionFit": "To kick one up is to make a great public fuss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "removedWord": "regrets"
    }
   },
   {
@@ -294,6 +1320,66 @@
    "clue": {
     "text": "Barrier noticed —— legion protecting knight and king",
     "enumeration": "6"
+   },
+   "solution": "SKFEEN",
+   "alteration": {
+    "from": "SKREEN",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barrier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "protecting",
+       "at": 26,
+       "note": "protecting means shielding on all sides, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "noticed",
+       "at": 8,
+       "gives": "SEEN",
+       "note": "noticed means seen"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "knight",
+         "at": 37,
+         "gives": "K"
+        },
+        {
+         "words": "king",
+         "at": 48,
+         "gives": "R",
+         "note": "R is the abbreviation for Rex, Latin for king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops form a visible wall round their monarch and his champion.",
+     "definitionFit": "This is an old spelling of the word for a partition that shelters or conceals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    },
+    "removedWord": "legion"
    }
   },
   {
@@ -307,6 +1393,56 @@
    "clue": {
     "text": "By going into residence gets free meals",
     "enumeration": "7"
+   },
+   "solution": "REPASNS",
+   "alteration": {
+    "from": "REPASTS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meals",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going into",
+       "at": 3,
+       "note": "going into means entering, so one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "residence",
+       "at": 14,
+       "gives": "RES"
+      },
+      {
+       "words": "By",
+       "at": 0,
+       "gives": "PAST",
+       "note": "to go by someone is to go past them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone who moves into the hostel is fed at no charge.",
+     "definitionFit": "Lunches and dinners are formally called these."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "By"
+    },
+    "removedWord": "free"
    }
   },
   {
@@ -320,6 +1456,58 @@
    "clue": {
     "text": "Excellent Somerset not half bad once!",
     "enumeration": "4"
+   },
+   "solution": "ERST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "once",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bad",
+       "at": 28,
+       "note": "bad can mean out of order, so the letters need putting into another order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "not half",
+         "at": 19,
+         "note": "not half says that only one half of a word is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Somerset",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan recalls that a fine West Country side used to be very poor.",
+     "definitionFit": "Both are adverbs for formerly, in times gone by."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    },
+    "removedWord": "Excellent",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 0
+    }
    }
   },
   {
@@ -333,6 +1521,56 @@
    "clue": {
     "text": "Settle alone absorbing Updike's volume",
     "enumeration": "5"
+   },
+   "solution": "SOLAE",
+   "alteration": {
+    "from": "SOLVE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "absorbing",
+       "at": 13,
+       "note": "absorbing means soaking up, so one part takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alone",
+       "at": 7,
+       "gives": "SOLE",
+       "note": "alone means only, sole"
+      },
+      {
+       "words": "volume",
+       "at": 32,
+       "gives": "V"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader sits down in solitude with a gripping novel by John Updike.",
+     "definitionFit": "Both can mean to bring a problem to its conclusion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Settle"
+    },
+    "removedWord": "Updike's"
    }
   },
   {
@@ -346,6 +1584,63 @@
    "clue": {
     "text": "Name of lake poet from past —— initially started prose work",
     "enumeration": "6"
+   },
+   "solution": "BYSSHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name of lake poet",
+      "at": 0,
+      "note": "'lake' is an extra word here, so this is simply a poet's name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "past",
+       "at": 23,
+       "gives": "BY",
+       "note": "to go past is to go by"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 31,
+         "note": "initially means at the start, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "started",
+         "at": 41
+        }
+       ]
+      },
+      {
+       "words": "prose work",
+       "at": 49,
+       "gives": "SHE",
+       "note": "She is an adventure novel by H. Rider Haggard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of Wordsworth's circle long ago began by writing a novel.",
+     "definitionFit": "It was the middle name of Percy Shelley, who wrote 'Ozymandias'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "past"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "L",
+     "at": 8
+    }
    }
   },
   {
@@ -359,6 +1654,82 @@
    "clue": {
     "text": "Duck got by Kent's tail-ender trapped by fine Essex bowler",
     "enumeration": "6"
+   },
+   "solution": "POTHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bowler",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "trapped by",
+       "at": 30,
+       "note": "what is trapped is held inside, so some letters are enclosed by others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fine",
+       "at": 41,
+       "gives": "PHAT",
+       "note": "phat is slang for excellent"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "got by",
+         "at": 5,
+         "note": "what is got by another is next to it, so the two stand together"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Duck",
+         "at": 0,
+         "gives": "O",
+         "note": "a duck is a batsman's score of nought in cricket, O"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "tail-ender",
+           "at": 19,
+           "note": "a tail-ender comes last, so the final letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Kent's",
+           "at": 12
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kent's last batsman is out without scoring, beaten by a skilful Essex cricketer.",
+     "definitionFit": "Both are names for a stiff felt hat with a rounded crown."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bowler"
+    },
+    "removedWord": "Essex",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 46
+    }
    }
   },
   {
@@ -372,6 +1743,85 @@
    "clue": {
     "text": "Upsetting atmosphere in which moralist loses head ——' frightful place for romantic adventure",
     "enumeration": "9"
+   },
+   "solution": "RURITANOA",
+   "alteration": {
+    "from": "RURITANIA",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place for romantic adventure",
+      "at": 64
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 21,
+       "note": "in which says that one thing is to be found inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Upsetting",
+         "at": 0,
+         "note": "upsetting means turning upside down, so letters in a down entry run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "atmosphere",
+         "at": 10,
+         "gives": "AIR",
+         "note": "the atmosphere is the air"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses head",
+         "at": 39,
+         "note": "a head lost from a word is its opening letter gone"
+        }
+       ],
+       "parts": [
+        {
+         "words": "moralist",
+         "at": 30,
+         "gives": "PURITAN",
+         "note": "a strict moralist is a puritan"
+        },
+        {
+         "gives": "P",
+         "note": "the letter that comes off the front"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prude panics in the tense mood of a spot known for wild affairs.",
+     "definitionFit": "It is the imaginary kingdom of Anthony Hope's swashbuckling novel 'The Prisoner of Zenda'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Upsetting"
+    },
+    "removedWord": "frightful"
    }
   },
   {
@@ -385,6 +1835,47 @@
    "clue": {
     "text": "Indian circle knows someone who knows",
     "enumeration": "5"
+   },
+   "solution": "OSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "circle",
+       "at": 7,
+       "gives": "O",
+       "note": "a circle is the shape of the letter O"
+      },
+      {
+       "words": "someone who knows",
+       "at": 20,
+       "gives": "SAGE",
+       "note": "someone who knows a great deal is a wise person, a sage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group in Delhi is acquainted with a well-informed person.",
+     "definitionFit": "The name belongs to a Native American people of the Great Plains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Indian"
+    },
+    "removedWord": "knows",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "K",
+     "at": 14
+    }
    }
   },
   {
@@ -398,6 +1889,62 @@
    "clue": {
     "text": "Find Edward uplifted clergyman's therapy helped",
     "enumeration": "6"
+   },
+   "solution": "DETHCL",
+   "alteration": {
+    "from": "DETECT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Find",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "uplifted",
+         "at": 12,
+         "note": "uplifted means raised, so letters in a down entry run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Edward",
+         "at": 5,
+         "gives": "TED",
+         "note": "Ted is a short form of Edward"
+        }
+       ]
+      },
+      {
+       "words": "therapy",
+       "at": 33,
+       "gives": "ECT",
+       "note": "ECT is electroconvulsive therapy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edward turns out to be more cheerful after a vicar's counselling.",
+     "definitionFit": "Both mean to discover something, as a sleuth does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "uplifted"
+    },
+    "removedWord": "clergyman's"
    }
   },
   {
@@ -411,6 +1958,57 @@
    "clue": {
     "text": "Jock's good turn overlooked modest, he hides away",
     "enumeration": "4"
+   },
+   "solution": "CASE",
+   "alteration": {
+    "from": "CAST",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jock's good turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "hides away",
+       "at": 39,
+       "note": "what hides away is out of sight, so its letters vanish from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "modest",
+       "at": 28,
+       "gives": "CHASTE",
+       "note": "modest, in behaviour or dress, can mean chaste"
+      },
+      {
+       "words": "he",
+       "at": 36,
+       "gives": "HE",
+       "note": "taken as written, its two letters going one at a time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scotsman's kindness goes unnoticed because the shy fellow keeps out of sight.",
+     "definitionFit": "'Jock' marks a Scots usage: this is a favour such as a lift along the road."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    },
+    "removedWord": "overlooked"
    }
   },
   {
@@ -424,6 +2022,84 @@
    "clue": {
     "text": "Drown making magnanimous dive — rescuer's — first in getting child",
     "enumeration": "6"
+   },
+   "solution": "DRRNCH",
+   "alteration": {
+    "from": "DRENCH",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drown",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 53,
+       "note": "getting means acquiring, so something more is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 50,
+         "note": "in says that one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dive",
+         "at": 25,
+         "gives": "DEN",
+         "note": "a dive is a seedy bar, a den"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first",
+           "at": 44,
+           "note": "first picks out the letter that a word starts with"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rescuer's",
+           "at": 32
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "child",
+       "at": 61,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first person to leap in and save a youngster perishes in the water.",
+     "definitionFit": "Both can mean to soak or flood with liquid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dive"
+    },
+    "removedWord": "magnanimous"
    }
   },
   {
@@ -436,6 +2112,68 @@
    "length": 7,
    "clue": {
     "text": "Dishes containing half portion of food —— little spuds"
+   },
+   "solution": "PRATIEG",
+   "alteration": {
+    "from": "PRATIES",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spuds",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 7,
+       "note": "containing means holding, so one part has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dishes",
+       "at": 0,
+       "gives": "PIES",
+       "note": "pies are dishes baked in pastry"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 18,
+         "note": "half says that only three of the six letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "portion of food",
+         "at": 23,
+         "gives": "RATION",
+         "note": "a ration is a fixed portion of food"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plates hold a small helping of new potatoes.",
+     "definitionFit": "It is an Irish word for potatoes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    },
+    "removedWord": "little"
    }
   },
   {
@@ -449,6 +2187,66 @@
    "clue": {
     "text": "Comes into home —— the woman's outside it dancing (6)",
     "enumeration": "8"
+   },
+   "solution": "INHERITO",
+   "alteration": {
+    "from": "INHERITS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comes into",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "home",
+       "at": 11,
+       "gives": "IN",
+       "note": "someone who is at home is in"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "outside",
+         "at": 31,
+         "note": "outside says that one piece goes round the exterior of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the woman's",
+         "at": 19,
+         "gives": "HERS",
+         "note": "what is the woman's is hers"
+        },
+        {
+         "words": "it",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enters the house while a woman dances in the garden.",
+     "definitionFit": "Someone who comes into money receives it under a will."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Comes"
+    },
+    "removedWord": "dancing"
    }
   },
   {
@@ -462,6 +2260,57 @@
    "clue": {
     "text": "Biology classes given zoological information are excited",
     "enumeration": "6"
+   },
+   "solution": "GENERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biology classes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "information",
+       "at": 33,
+       "gives": "GEN",
+       "note": "gen is British slang for information"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "excited",
+         "at": 49,
+         "note": "excited means stirred up, so the letters are stirred into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "are",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils are thrilled to be taught about animals.",
+     "definitionFit": "They are the groups, ranking above species, into which living things are sorted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "classes"
+    },
+    "removedWord": "zoological",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "Z",
+     "at": 22
+    }
    }
   },
   {
@@ -475,6 +2324,52 @@
    "clue": {
     "text": "Investigating officer drunk — policeman heard kicking stone!",
     "enumeration": "7"
+   },
+   "solution": "TEKDIIE",
+   "alteration": {
+    "from": "TEKTITE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stone",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TEKTITE",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 40,
+       "note": "heard means something is taken by its sound, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Investigating officer drunk",
+       "at": 0,
+       "gives": "TECTIGHT",
+       "note": "an investigating officer is a 'tec, short for detective, and drunk is tight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipsy detective is caught by a constable as they boot a pebble.",
+     "definitionFit": "It is a small glassy body thought to be formed by the impact of a meteorite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drunk"
+    },
+    "removedWord": "policeman"
    }
   },
   {
@@ -488,6 +2383,56 @@
    "clue": {
     "text": "Stranglers who execute worthless Eastern person talk idly about such",
     "enumeration": "9"
+   },
+   "solution": "GAROOTERS",
+   "alteration": {
+    "from": "GAROTTERS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stranglers who execute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about such",
+       "at": 58,
+       "note": "about can mean around, so one part stands on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "talk idly",
+       "at": 48,
+       "gives": "GAS",
+       "note": "to gas is to chatter"
+      },
+      {
+       "words": "worthless Eastern person",
+       "at": 23,
+       "gives": "ROTTER",
+       "note": "'Eastern' is an extra word here; a worthless person is a rotter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People gossip about hired killers who throttle some wretch from the Orient.",
+     "definitionFit": "They kill with a cord or wire tightened round the neck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "removedWord": "Eastern"
    }
   },
   {
@@ -501,6 +2446,19 @@
    "clue": {
     "text": "Clover leaves usually such? Gardeners launch tests",
     "enumeration": "8"
+   },
+   "solution": "TRILHBES",
+   "alteration": {
+    "from": "TRILOBES",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "Clover leaves usually such? Gardeners launch tests: 'Gardeners' is the extra word and TRI(LOB)ES fits, launch (LOB) inside tests (TRIES), but no word in the clue as held signals the container; a word such as 'in' may be missing.",
+    "clue": "Clover leaves usually such? Gardeners launch tests"
    }
   },
   {
@@ -514,6 +2472,74 @@
    "clue": {
     "text": "Organs disturbed Henrietta's sleep girl counting numerous sheep initially",
     "enumeration": "7"
+   },
+   "solution": "SPTELKS",
+   "alteration": {
+    "from": "SPLEENS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Organs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 7,
+         "note": "disturbed means upset, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sleep",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 64,
+         "note": "initially means at the start, so only opening letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "numerous",
+         "at": 49
+        },
+        {
+         "words": "sheep",
+         "at": 58
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Henrietta, kept awake by noise, starts counting sheep.",
+     "definitionFit": "They are parts of the body, near the stomach, that filter blood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Organs"
+    },
+    "removedWord": "girl counting"
    }
   },
   {
@@ -527,6 +2553,57 @@
    "clue": {
     "text": "Permanent attachment belied — outward sign of love not evident",
     "enumeration": "7"
+   },
+   "solution": "EUCRNAL",
+   "alteration": {
+    "from": "ETERNAL",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Permanent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not evident",
+       "at": 51,
+       "note": "what is not evident cannot be seen, so it is missing from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "outward",
+       "at": 30,
+       "gives": "EXTERNAL",
+       "note": "outward means on the outside, external"
+      },
+      {
+       "words": "sign of love",
+       "at": 38,
+       "gives": "X",
+       "note": "X stands for a kiss at the end of a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lasting bond is hard to believe in when a couple show no affection.",
+     "definitionFit": "Both describe something that lasts for ever."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    },
+    "removedWord": "attachment belied"
    }
   },
   {
@@ -540,6 +2617,49 @@
    "clue": {
     "text": "Catch sight of poor little boy and weep",
     "enumeration": "6"
+   },
+   "solution": "DESSRY",
+   "alteration": {
+    "from": "DESCRY",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catch sight of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little boy",
+       "at": 20,
+       "gives": "DES",
+       "note": "Des is a short form of the boy's name Desmond"
+      },
+      {
+       "words": "weep",
+       "at": 35,
+       "gives": "CRY",
+       "note": "to weep is to cry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sight of an unhappy child brings someone to tears.",
+     "definitionFit": "Both mean to spot something, often far off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "removedWord": "poor"
    }
   },
   {
@@ -553,6 +2673,60 @@
    "clue": {
     "text": "King Henry has abolished a religious order",
     "enumeration": "6"
+   },
+   "solution": "KHAKSA",
+   "alteration": {
+    "from": "KHALSA",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "religious order",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "King",
+       "at": 0,
+       "gives": "K"
+      },
+      {
+       "words": "Henry",
+       "at": 5,
+       "gives": "HAL",
+       "note": "Hal is a short form of Henry"
+      },
+      {
+       "words": "has",
+       "at": 11,
+       "gives": "S",
+       "note": "has is shortened to 's, as in 'he's gone'"
+      },
+      {
+       "words": "a",
+       "at": 25,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Tudor monarch has closed down a monastic community.",
+     "definitionFit": "It is the body of initiated Sikhs, founded in 1699."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "has"
+    },
+    "removedWord": "abolished"
    }
   },
   {
@@ -566,6 +2740,38 @@
    "clue": {
     "text": "Cricket bats may be found here — golf clubs too",
     "enumeration": "6"
+   },
+   "solution": "EELFRY",
+   "alteration": {
+    "from": "BELFRY",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bats may be found here",
+      "at": 8,
+      "meaning": "flying bats are said to roost in a church's bell tower"
+     },
+     {
+      "text": "golf clubs too",
+      "at": 33,
+      "meaning": "golf clubs are found at a famous course in the English Midlands, a regular Ryder Cup venue"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bell tower is where bats traditionally roost; a golf course near Birmingham has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bats"
+    },
+    "removedWord": "Cricket"
    }
   },
   {
@@ -578,6 +2784,77 @@
    "length": 6,
    "clue": {
     "text": "Don, perceptive when student abandons lecture finally"
+   },
+   "solution": "ESTUTE",
+   "alteration": {
+    "from": "ASTUTE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perceptive",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "when",
+       "at": 16,
+       "gives": "AS",
+       "note": "as can mean when"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "abandons",
+         "at": 29,
+         "note": "abandons means gives up, so something is dropped from a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "student",
+         "at": 21,
+         "gives": "TUTEE",
+         "note": "a student taught by a tutor is a tutee"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "finally",
+           "at": 46,
+           "note": "finally means at the end, so the last letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "lecture",
+           "at": 38
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An observant university teacher notices a student walking out of a lecture.",
+     "definitionFit": "Both describe someone shrewd who sees what others miss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "removedWord": "Don"
    }
   },
   {
@@ -591,6 +2868,66 @@
    "clue": {
     "text": "English aristocrats, Lords, take out swords",
     "enumeration": "5"
+   },
+   "solution": "EOEES",
+   "alteration": {
+    "from": "EPEES",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "swords",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 33,
+         "note": "out says that something is removed from a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lords",
+         "at": 21,
+         "gives": "PEERS",
+         "note": "lords are peers"
+        },
+        {
+         "words": "take",
+         "at": 28,
+         "gives": "R",
+         "note": "R is short for recipe, Latin for take, on prescriptions"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Noblemen draw their weapons, perhaps for a duel.",
+     "definitionFit": "They are the slender, stiff weapons used in fencing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    },
+    "removedWord": "aristocrats"
    }
   },
   {
@@ -604,6 +2941,48 @@
    "clue": {
     "text": "Imperial princes need to retain old-fashioned slave",
     "enumeration": "4"
+   },
+   "solution": "NSNE",
+   "alteration": {
+    "from": "ESNE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old-fashioned slave",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to retain",
+       "at": 22,
+       "note": "to retain means to keep within, so the letters are held inside these words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "princes need",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Royal heirs must hold on to a traditional servant.",
+     "definitionFit": "It is the Anglo-Saxon word for a person in bondage."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    },
+    "removedWord": "Imperial"
    }
   }
  ]
