@@ -32,8 +32,8 @@ glued.append([(3737, 5400, 3957, 5424, "accepted33 Choose")])
 flat = [w for ws in fa.tidied_lines(glued, wins) for w in ws]
 assert any(w[4] == "accepted" for w in flat) and any(w[4] == "33 Choose" for w in flat), flat
 
-# One print column only, or nothing across an edge: the very list.
-one = rows[:3]
+# One print column only, nothing across an edge (rows[:3] end past the window's right edge at 4040, which tidied_lines cuts): the very list.
+one = [[(3861, 4719 + 22 * i, 4000, 4741 + 22 * i, t)] for i, t in enumerate(["20 This islet down", "21 Having a rest", "22 Be a sap"])]
 assert fa.tidied_lines(one, wins) is one
 
 # RULE_RESIDUE: the column rule read as a letter glued to the half's last word.
