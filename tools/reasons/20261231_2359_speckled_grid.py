@@ -11,7 +11,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "grid with a speckled light read as a block (trove_grid INKED), its light cut short"
-REREAD = "2026-12-31T23:59:00+00:00"  # the placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-05T14:51:00+00:00"  # the placeholder land_batch.sh stamps with the push time
 LIST = Path(__file__).resolve().parent.parent / "data" / "speckle_grids.json"
 
 
