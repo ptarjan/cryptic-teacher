@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed, 5-down left blank (its definition is mid-clue)",
   "printed": {
    "1-across": "ORGANISER",
    "1-down": "OVERSPEND",
@@ -50,8 +50,14 @@
    "26-across": "SNAFFLE",
    "27-across": "ACTAEON",
    "29-across": "TOLERANCE"
-  }
+  },
+  "partial": [
+   "5-down"
+  ]
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +71,40 @@
     "text": "He'll make the arrangements for a singer, or play",
     "enumeration": "9"
    },
-   "solution": "ORGANISER"
+   "solution": "ORGANISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'll make the arrangements",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "play",
+       "at": 45,
+       "note": "play suggests loose, free movement, so the letters may move about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a singer, or",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An agent handles the bookings for a vocalist or a theatre production.",
+     "definitionFit": "Someone who plans an event and settles its details is the person arranging it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +118,51 @@
     "text": "To squander money freely proves the limit",
     "enumeration": "9"
    },
-   "solution": "OVERSPEND"
+   "solution": "OVERSPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To squander money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "freely",
+         "at": 18,
+         "note": "freely means without restraint, so the letters can move into any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "proves",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "the limit",
+       "at": 32,
+       "gives": "END",
+       "note": "an end is the limit or furthest point of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Throwing cash around is more than anyone can tolerate.",
+     "definitionFit": "Someone who squanders money pays out more than they should."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "limit"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +176,41 @@
     "text": "A serving man with a bit of garden may be taunted",
     "enumeration": "5"
    },
-   "solution": "GIBED"
+   "solution": "GIBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taunted",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A serving man",
+       "at": 0,
+       "gives": "GI",
+       "note": "a GI is a soldier serving in the US army"
+      },
+      {
+       "words": "a bit of garden",
+       "at": 19,
+       "gives": "BED",
+       "note": "a bed is a plot in a garden where flowers grow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant who owns a small plot of land might be mocked.",
+     "definitionFit": "Both are past tenses for jeering at someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "serving"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +224,58 @@
     "text": "An old Scandinavian, though having no right, calls up",
     "enumeration": "8"
    },
-   "solution": "NORSEMAN"
+   "solution": "NORSEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An old Scandinavian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 35,
+       "gives": "NO",
+       "note": "taken as written"
+      },
+      {
+       "words": "right",
+       "at": 38,
+       "gives": "R"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 51,
+         "note": "in a down entry, up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "calls",
+         "at": 45,
+         "gives": "NAMES",
+         "note": "to name someone something is to call them it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly Dane telephones despite not being entitled to.",
+     "definitionFit": "The Vikings of medieval Norway and their neighbours were known by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "calls"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +289,34 @@
     "text": "On-and-off restriction of water usage",
     "enumeration": "8"
    },
-   "solution": "STOPCOCK"
+   "solution": "STOPCOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On-and-off restriction of water usage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On-and-off restriction of water usage",
+       "at": 0,
+       "note": "it sounds like an intermittent hosepipe ban in a drought, but think of a device that turns the supply on and off"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This valve on a pipe is turned to let the water supply through or shut it off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "On-and-off"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +330,46 @@
     "text": "The builder loses his head when a clerk appears",
     "enumeration": "6"
    },
-   "solution": "RECTOR"
+   "solution": "RECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a clerk",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses his head",
+       "at": 12,
+       "note": "a word's head is its first letter, so losing it means the opening letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The builder",
+       "at": 0,
+       "gives": "ERECTOR",
+       "note": "an erector is someone who puts up buildings"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A construction worker panics when an office worker turns up.",
+     "walkthrough": "'Clerk' here is the old sense, a clergyman, as in 'clerk in holy orders'. 'Appears' only says that the result turns up.",
+     "definitionFit": "A clerk in holy orders is a clergyman, such as the priest in charge of a parish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clerk"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +383,52 @@
     "text": "Put a non-drinker in charge at the highest level",
     "enumeration": "5"
    },
-   "solution": "ATTIC"
+   "solution": "ATTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the highest level",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put tells you to set the pieces down next to one another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 4,
+       "gives": "A"
+      },
+      {
+       "words": "non-drinker",
+       "at": 6,
+       "gives": "TT",
+       "note": "TT is short for teetotal, describing someone who drinks no alcohol"
+      },
+      {
+       "words": "in charge",
+       "at": 18,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Appoint a teetotaller to run things at the very top.",
+     "definitionFit": "This room is directly under the roof, so it is on the top storey of a house."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "level"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +442,40 @@
     "text": "Approach for a rendezvous?",
     "enumeration": "6"
    },
-   "solution": "AVENUE"
+   "solution": "AVENUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 13,
+       "gives": "A"
+      },
+      {
+       "words": "rendezvous",
+       "at": 15,
+       "gives": "VENUE",
+       "note": "a rendezvous can be a meeting place, and a venue is the place where people meet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a move to arrange a date.",
+     "definitionFit": "A tree-lined road leading up to a country house is the way you approach it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Approach"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +489,48 @@
     "text": "Court officials hired help to divide gratuities",
     "enumeration": "9"
    },
-   "solution": "TIPSTAFFS"
+   "solution": "TIPSTAFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Court officials",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to divide",
+       "at": 27,
+       "note": "to divide something is to split it, so one piece comes between the parts of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gratuities",
+       "at": 37,
+       "gives": "TIPS",
+       "note": "tips are gratuities left for waiters"
+      },
+      {
+       "words": "hired help",
+       "at": 16,
+       "gives": "STAFF",
+       "note": "staff are the people an employer hires"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officers of the court took on somebody to share out the tips.",
+     "definitionFit": "In English courts these officers attend the judges and keep order, named after the metal-tipped rods they carried."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hired"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +544,29 @@
     "text": "Grave sculpture",
     "enumeration": "5"
    },
-   "solution": "CARVE"
+   "solution": "CARVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grave",
+      "at": 0,
+      "meaning": "an old verb meaning to engrave or cut into a surface"
+     },
+     {
+      "text": "sculpture",
+      "at": 6,
+      "meaning": "used as a verb: to shape a figure from stone or wood"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both clue words can be verbs for cutting a design or figure into stone or wood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Grave"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +580,57 @@
     "text": "Half of them stop — go — stop",
     "enumeration": "7"
    },
-   "solution": "EMBARGO"
+   "solution": "EMBARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stop",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Half of",
+         "at": 0,
+         "note": "half of a word means only two of its four letters are used, here the later two"
+        }
+       ],
+       "parts": [
+        {
+         "words": "them",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "stop",
+       "at": 13,
+       "gives": "BAR",
+       "note": "to bar something is to stop or prevent it"
+      },
+      {
+       "words": "go",
+       "at": 20,
+       "gives": "GO",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half of a group keep halting, moving and halting again.",
+     "definitionFit": "An official ban on trade or publication puts a halt to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +644,58 @@
     "text": "Jubilation about a piano being reduced in price",
     "enumeration": "7"
    },
-   "solution": "CHEAPER"
+   "solution": "CHEAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reduced in price",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean around, so one piece goes round the outside of the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jubilation",
+       "at": 0,
+       "gives": "CHEER",
+       "note": "cheer is joy or jubilation"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 17,
+         "gives": "A"
+        },
+        {
+         "words": "piano",
+         "at": 19,
+         "gives": "P",
+         "note": "P is the musical abbreviation for piano, meaning softly"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are delighted that a musical instrument is in the sale.",
+     "definitionFit": "Something marked down in a sale costs less than it did before."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "piano"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +708,47 @@
    "clue": {
     "text": "Get left in the team or make a sideways move?"
    },
-   "solution": "SIDLE"
+   "solution": "SIDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make a sideways move",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in places one piece inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the team",
+       "at": 12,
+       "gives": "SIDE",
+       "note": "a side is a team in sport"
+      },
+      {
+       "words": "left",
+       "at": 4,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player either ends up on the left of the team or shifts across.",
+     "definitionFit": "The verb describes edging along side-on, often furtively."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +762,48 @@
     "text": "A note on game as savoury food",
     "enumeration": "9"
    },
-   "solution": "CROQUETTE"
+   "solution": "CROQUETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "savoury food",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "on attaches one piece to the end of another, as a label is stuck on a parcel"
+      }
+     ],
+     "parts": [
+      {
+       "words": "game",
+       "at": 10,
+       "gives": "CROQUET",
+       "note": "croquet is a lawn game of hitting balls through hoops with mallets"
+      },
+      {
+       "words": "A note",
+       "at": 0,
+       "gives": "TE",
+       "note": "te is the seventh note of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone writes a message about serving pheasant or venison as a savoury dish.",
+     "definitionFit": "It is a small fried roll of mashed potato or minced meat in breadcrumbs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +817,29 @@
     "text": "Going in for charm",
     "enumeration": "8"
    },
-   "solution": "ENTRANCE"
+   "solution": "ENTRANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going in",
+      "at": 0,
+      "meaning": "the act of entering a place, as an actor does from the wings"
+     },
+     {
+      "text": "charm",
+      "at": 13,
+      "meaning": "a verb: to delight or bewitch someone"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Stressed on the first syllable it is the act of entering; stressed on the second, it means to bewitch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "charm"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +853,41 @@
     "text": "Restrained anger and then scoffed",
     "enumeration": "9"
    },
-   "solution": "TEMPERATE"
+   "solution": "TEMPERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restrained",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "anger",
+       "at": 11,
+       "gives": "TEMPER",
+       "note": "a temper is a fit of anger"
+      },
+      {
+       "words": "scoffed",
+       "at": 26,
+       "gives": "ATE",
+       "note": "scoffed is British slang for ate greedily"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody held back their fury and then jeered.",
+     "definitionFit": "A person of moderate habits shows self-control."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "scoffed"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +901,42 @@
     "text": "Some oaf, a rebellious lout and way-out",
     "enumeration": "4"
    },
-   "solution": "AFAR"
+   "solution": "AFAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "way-out",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some says that only part of the text that follows is wanted, read in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oaf, a rebellious lout",
+       "at": 5,
+       "note": "a run of neighbouring letters in this phrase, crossing the gaps between words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people are a stupid, unruly hooligan and rather eccentric.",
+     "walkthrough": "The lout belongs to the phrase being searched, though the hidden run stops before reaching that word. 'Lout' is no part of the definition, which is only 'way-out'.",
+     "definitionFit": "Read literally, way out means a long distance off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way-out"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +950,40 @@
     "text": "Reeds nice for arranging in the home",
     "enumeration": "9"
    },
-   "solution": "RESIDENCE"
+   "solution": "RESIDENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "home",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for arranging",
+       "at": 11,
+       "note": "for arranging says the letters are there to be put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reeds nice",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tall grasses look lovely in a vase indoors.",
+     "definitionFit": "Both are words for the place where a person lives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "arranging"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +997,48 @@
     "text": "Telephone about extra comprehensive protection",
     "enumeration": "8"
    },
-   "solution": "COVERALL"
+   "solution": "COVERALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comprehensive protection",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean around, so one piece goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Telephone",
+       "at": 0,
+       "gives": "CALL",
+       "note": "to call someone is to telephone them"
+      },
+      {
+       "words": "extra",
+       "at": 16,
+       "gives": "OVER",
+       "note": "over can mean extra or remaining, as in money left over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ring the insurance company to ask for a fuller policy.",
+     "definitionFit": "This one-piece garment protects all of the wearer's clothes from dirt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "protection"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +1052,52 @@
     "text": "The worker finding love by a rocky height",
     "enumeration": "8"
    },
-   "solution": "OPERATOR"
+   "solution": "OPERATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "love",
+       "at": 19,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as O"
+      },
+      {
+       "words": "by",
+       "at": 24,
+       "gives": "PER",
+       "note": "per can mean by, as in per post"
+      },
+      {
+       "words": "a",
+       "at": 27,
+       "gives": "A"
+      },
+      {
+       "words": "rocky height",
+       "at": 29,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, as on Dartmoor in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee meets a sweetheart near a crag.",
+     "definitionFit": "A person employed to run a machine or switchboard is one kind of worker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +1111,46 @@
     "text": "Many a politician is wet",
     "enumeration": "4"
    },
-   "solution": "DAMP"
+   "solution": "DAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wet",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      },
+      {
+       "words": "a",
+       "at": 5,
+       "gives": "A"
+      },
+      {
+       "words": "politician",
+       "at": 7,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of people in politics are feeble and indecisive.",
+     "definitionFit": "Both describe something holding moisture, such as washing not yet dry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wet"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1164,29 @@
     "text": "Gets settled and makes up",
     "enumeration": "8"
    },
-   "solution": "COMPOSES"
+   "solution": "COMPOSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets settled",
+      "at": 0,
+      "meaning": "brings a quarrel, or one's own feelings, to a calm state"
+     },
+     {
+      "text": "makes up",
+      "at": 17,
+      "meaning": "creates, as a musician does with a tune"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The verb can mean calming or resolving something, and also creating a piece of music or writing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "settled"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1200,29 @@
     "text": "Strike at the snack-bar?",
     "enumeration": "6"
    },
-   "solution": "BUFFET"
+   "solution": "BUFFET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strike",
+      "at": 0,
+      "meaning": "to hit repeatedly, as strong winds do"
+     },
+     {
+      "text": "snack-bar",
+      "at": 14,
+      "meaning": "a counter selling light meals, as at a railway station"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Said one way it means to batter; said another, it is a counter serving light refreshments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Strike"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1236,29 @@
     "text": "Flagrant licence",
     "enumeration": "6"
    },
-   "solution": "PATENT"
+   "solution": "PATENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flagrant",
+      "at": 0,
+      "meaning": "obvious, as in a flagrant lie"
+     },
+     {
+      "text": "licence",
+      "at": 9,
+      "meaning": "an official grant of the sole right to make or sell an invention"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means glaringly obvious; as a noun it is an inventor's official grant of rights."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "licence"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1272,28 @@
     "text": "Think to put money into high-risk investment",
     "enumeration": "9"
    },
-   "solution": "SPECULATE"
+   "solution": "SPECULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Think",
+      "at": 0,
+      "meaning": "to wonder or form theories without firm evidence"
+     },
+     {
+      "text": "put money into high-risk investment",
+      "at": 9,
+      "meaning": "to gamble on prices rising or falling, as on the stock market"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The verb covers both theorising without proof and gambling on the markets."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -413,6 +1306,40 @@
    "clue": {
     "text": "A woman taking issue unreasonably",
     "enumeration": "5"
+   },
+   "solution": "SUSIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unreasonably",
+       "at": 21,
+       "note": "unreasonably means without sense or order, so the letters are put out of their usual sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "issue",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody objects to something without good cause.",
+     "definitionFit": "It is a female first name, a pet form of Susan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
    }
   },
   {
@@ -427,7 +1354,29 @@
     "text": "Lined as ordered",
     "enumeration": "5"
    },
-   "solution": "RULED"
+   "solution": "RULED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lined",
+      "at": 0,
+      "meaning": "marked with straight parallel lines, like writing paper"
+     },
+     {
+      "text": "ordered",
+      "at": 9,
+      "meaning": "decreed, as a judge does in court"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Writing paper can be marked with parallel lines, and a judge who decreed something gave a command."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
+   }
   },
   {
    "number": 25,
@@ -447,7 +1396,48 @@
      }
     ]
    },
-   "solution": "LIEIN"
+   "solution": "LIEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't rise early",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean around, so one piece goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "right",
+       "at": 39,
+       "gives": "LIEN",
+       "note": "a lien is a legal right to keep someone's property until a debt is paid"
+      },
+      {
+       "words": "one",
+       "at": 25,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stay in bed, as getting up around one o'clock is fine.",
+     "definitionFit": "Someone who stays in bed late in the morning is doing this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1450,29 @@
    "clue": {
     "text": "Pinch a bit"
    },
-   "solution": "SNAFFLE"
+   "solution": "SNAFFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pinch",
+      "at": 0,
+      "meaning": "informally, to steal"
+     },
+     {
+      "text": "a bit",
+      "at": 6,
+      "meaning": "the metal mouthpiece on a horse's bridle"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is slang for steal, and also a simple jointed mouthpiece for a horse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1486,42 @@
     "text": "Peeping Tom having to do time",
     "enumeration": "7"
    },
-   "solution": "ACTAEON"
+   "solution": "ACTAEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peeping Tom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to do",
+       "at": 19,
+       "gives": "ACT",
+       "note": "to act is to do something"
+      },
+      {
+       "words": "time",
+       "at": 25,
+       "gives": "AEON",
+       "note": "an aeon is an immensely long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A voyeur is sent to prison.",
+     "walkthrough": "'Do time' suggests a prison sentence, but the two words belong to separate pieces.",
+     "definitionFit": "In Greek myth this hunter saw the goddess Artemis bathing, and was turned into a stag for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 28,
@@ -488,7 +1535,41 @@
     "text": "Standing up before the court",
     "enumeration": "5"
    },
-   "solution": "ERECT"
+   "solution": "ERECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standing up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "before",
+       "at": 12,
+       "gives": "ERE",
+       "note": "ere is an old or poetic word for before"
+      },
+      {
+       "words": "the court",
+       "at": 19,
+       "gives": "CT",
+       "note": "Ct is the abbreviation for court, as in addresses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A defendant rises to face the judge.",
+     "definitionFit": "Both describe a person or thing in an upright position."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
+   }
   },
   {
    "number": 29,
@@ -502,7 +1583,40 @@
     "text": "Allowance made to cleaner maybe",
     "enumeration": "9"
    },
-   "solution": "TOLERANCE"
+   "solution": "TOLERANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allowance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 26,
+       "note": "maybe signals uncertainty, so the letters need not stay in the order printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to cleaner",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps the person who does the dusting is given some money.",
+     "definitionFit": "In engineering, it is the permitted variation from an exact measurement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Allowance"
+    }
+   }
   }
  ]
 }
