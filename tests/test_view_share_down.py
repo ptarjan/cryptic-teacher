@@ -95,6 +95,30 @@ finally:
     scan_crop.crop = real_crop
     downloads._SHARE_PROBE.clear()
 
+# georgeho's local copy stands while the share is down, probed or dropped mid-read.
+with tempfile.TemporaryDirectory() as tmp:
+    real_local, real_refresh = downloads.LOCAL_SQLITE, downloads._refreshed
+    downloads.LOCAL_SQLITE = Path(tmp)
+    src = downloads.ROOT / "georgeho" / "data.db"
+    (Path(tmp) / "data.db").write_bytes(b"x")
+    try:
+        downloads._SHARE_PROBE[:] = [True]
+        check("an unreachable share leaves the local database copy", downloads.local_sqlite_copy(src) == Path(tmp) / "data.db")
+
+        def refresh_drops(*a):
+            raise down
+
+        downloads._SHARE_PROBE[:] = [False]
+        downloads._refreshed = refresh_drops
+        real_missing, downloads.disk_missing = downloads.disk_missing, lambda: False
+        try:
+            check("a share dropping mid-copy leaves it too", downloads.local_sqlite_copy(src) == Path(tmp) / "data.db")
+        finally:
+            downloads.disk_missing = real_missing
+    finally:
+        downloads.LOCAL_SQLITE, downloads._refreshed = real_local, real_refresh
+        downloads._SHARE_PROBE.clear()
+
 # 4. A test's own CT_DOWNLOADS root is never "unreachable".
 os.environ["CT_DOWNLOADS"] = tempfile.gettempdir()
 check("CT_DOWNLOADS is never unreachable", downloads.share_unreachable() is False)

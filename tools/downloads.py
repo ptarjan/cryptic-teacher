@@ -136,8 +136,18 @@ def local_sqlite_copy(src, name=None):
     and raising here deferred every annotation run on a machine without the share."""
     src = Path(src)
     dst = LOCAL_SQLITE / (name or src.name)
-    if on_media(src) and disk_missing():
+    if on_media(src) and (share_unreachable() or disk_missing()):
         return dst if dst.exists() else None
+    try:
+        return _refreshed(src, dst)
+    except OSError as e:    # the share dropped after the probe
+        if not media_down(e):
+            raise
+        return dst if dst.exists() else None
+
+
+def _refreshed(src, dst):
+    """local_sqlite_copy's refresh: `dst` brought up to `src`, None when `src` is absent."""
     try:
         want = src.stat()
     except FileNotFoundError:
