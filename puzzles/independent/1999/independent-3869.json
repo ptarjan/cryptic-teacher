@@ -16,8 +16,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "MAGICAL",
+   "1-down": "MEASLES",
+   "2-down": "GRASPSTHENETTLE",
+   "3-down": "CONE",
+   "4-down": "LATTICE",
+   "5-across": "INHERIT",
+   "5-down": "INHALES",
+   "6-down": "HACK",
+   "7-down": "ROOMTEMPERATURE",
+   "8-down": "TAKENIN",
+   "9-across": "AGAINSTTHECLOCK",
+   "10-across": "LAPP",
+   "11-across": "SILLY",
+   "12-across": "STUN",
+   "13-down": "READY",
+   "14-down": "POINT",
+   "15-across": "SOTHERE",
+   "16-across": "SNOWMAN",
+   "17-across": "CHEDDAR",
+   "17-down": "COLO",
+   "18-down": "RHONDDA",
+   "19-across": "BONKERS",
+   "19-down": "BEERMAT",
+   "20-down": "SMIDGEN",
+   "21-across": "LEER",
+   "22-across": "MONEY",
+   "23-across": "MALI",
+   "24-down": "GENT",
+   "25-down": "VERA",
+   "27-across": "ELECTRA",
+   "28-across": "TRADEIN"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +70,11 @@
     "text": "Containing silver and a bit of lead — marvellous",
     "enumeration": "7"
    },
-   "solution": "MAGICAL"
+   "solution": "MAGICAL",
+   "annotationWithheld": {
+    "why": "Clue held as 'Containing silver and a bit of lead — marvellous'. The wordplay is AG inside MICA, then L, so the opening word that gives MICA (probably 'Mineral') is missing from the held text.",
+    "clue": "Containing silver and a bit of lead — marvellous"
+   }
   },
   {
    "number": 1,
@@ -45,7 +88,70 @@
     "text": "Appear upset when left inside due to illness",
     "enumeration": "7"
    },
-   "solution": "MEASLES"
+   "solution": "MEASLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "illness",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 23,
+       "note": "inside says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 7,
+         "note": "upset means turned over, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Appear",
+         "at": 0,
+         "gives": "SEEM",
+         "note": "to appear is to seem"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "when",
+         "at": 13,
+         "gives": "AS",
+         "note": "as can mean when, as in 'as I was leaving'"
+        },
+        {
+         "words": "left",
+         "at": 18,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient kept indoors by sickness looks unhappy.",
+     "definitionFit": "It is an infectious disease that brings a fever and a red rash."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 2,
@@ -69,7 +175,34 @@
      }
     ]
    },
-   "solution": "GRASPSTHENETTLE"
+   "solution": "GRASPSTHENETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Takes on a difficult spot of weeding?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Takes on a difficult spot of weeding",
+       "at": 0,
+       "note": "read it as an idiom for tackling a hard problem boldly, and also as a gardener taking hold of a plant that stings"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The idiom is about tackling a problem boldly; a gardener who pulls up a stinging plant does it literally."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spot"
+    }
+   }
   },
   {
    "number": 3,
@@ -83,7 +216,45 @@
     "text": "Solid cake, without topping",
     "enumeration": "4"
    },
-   "solution": "CONE"
+   "solution": "CONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without topping",
+       "at": 12,
+       "note": "in a down entry the topping is the uppermost letter, and without says it is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cake",
+       "at": 6,
+       "gives": "SCONE",
+       "note": "a scone is a small British cake, often eaten with jam and cream"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavy cake has no icing on it.",
+     "definitionFit": "In geometry a solid is a three-dimensional shape, and this one rises from a round base to a point."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Solid"
+    }
+   }
   },
   {
    "number": 4,
@@ -97,7 +268,48 @@
     "text": "The Parisian's draping upper room in mesh",
     "enumeration": "7"
    },
-   "solution": "LATTICE"
+   "solution": "LATTICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mesh",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "draping",
+       "at": 15,
+       "note": "draping means hanging round something, so one part wraps another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Parisian's",
+       "at": 0,
+       "gives": "LE",
+       "note": "a Parisian speaks French, and LE is a French word for 'the'"
+      },
+      {
+       "words": "upper room",
+       "at": 23,
+       "gives": "ATTIC",
+       "note": "an attic is a room at the top of a house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French decorator hangs netting all over a loft.",
+     "definitionFit": "Both are open frameworks of crossing strips or strands with gaps between them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Parisian's"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,7 +323,47 @@
     "text": "Get possession of fashionable girl with sex-appeal",
     "enumeration": "7"
    },
-   "solution": "INHERIT"
+   "solution": "INHERIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get possession of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fashionable",
+       "at": 18,
+       "gives": "IN",
+       "note": "IN means fashionable, as in 'the in crowd'"
+      },
+      {
+       "words": "girl",
+       "at": 30,
+       "gives": "HER",
+       "note": "a girl can be referred to by the pronoun HER"
+      },
+      {
+       "words": "sex-appeal",
+       "at": 40,
+       "gives": "IT",
+       "note": "IT is an old slang word for sex appeal, as in the 1920s 'It girl'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wins over a stylish and alluring young woman.",
+     "definitionFit": "Someone left a house in a will comes to own it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "possession"
+    }
+   }
   },
   {
    "number": 5,
@@ -125,7 +377,51 @@
     "text": "I note Henry has booze — takes draughts?",
     "enumeration": "7"
    },
-   "solution": "INHALES"
+   "solution": "INHALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "takes draughts",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I"
+      },
+      {
+       "words": "note",
+       "at": 2,
+       "gives": "N"
+      },
+      {
+       "words": "Henry",
+       "at": 7,
+       "gives": "H",
+       "note": "H is the symbol for the henry, the unit of inductance"
+      },
+      {
+       "words": "booze",
+       "at": 17,
+       "gives": "ALES",
+       "note": "ales are beers, a kind of booze"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker sees that Henry has a supply of drink and is perhaps swigging it.",
+     "definitionFit": "Here the draughts are of air: someone breathing in draws them into the lungs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "draughts"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,7 +435,29 @@
     "text": "Mercenary work to access computer systems",
     "enumeration": "4"
    },
-   "solution": "HACK"
+   "solution": "HACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mercenary",
+      "at": 0,
+      "meaning": "a person who does writing or other work purely for pay"
+     },
+     {
+      "text": "work to access computer systems",
+      "at": 10,
+      "meaning": "to break into other people's machines or networks"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A drudge who writes only for money is one sense; breaking into a network is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +477,59 @@
      }
     ]
    },
-   "solution": "ROOMTEMPERATURE"
+   "solution": "ROOMTEMPERATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pleasant ambience",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking in",
+       "at": 21,
+       "note": "taking in means absorbing, so one part swallows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Wandering",
+         "at": 0,
+         "note": "wandering means straying from a fixed place, so the letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "roamer out",
+         "at": 10,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "mellow",
+       "at": 31,
+       "gives": "TEMPER",
+       "note": "to mellow something is to temper it, making it less harsh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rambler out for a stroll enjoys the gentle, agreeable atmosphere.",
+     "definitionFit": "It is the comfortable level of warmth indoors, neither hot nor cold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ambience"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +549,29 @@
      }
     ]
    },
-   "solution": "TAKENIN"
+   "solution": "TAKENIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stuffed",
+      "at": 0,
+      "meaning": "an old sense of stuff is to hoax someone, so stuffed can mean fooled"
+     },
+     {
+      "text": "eaten",
+      "at": 16,
+      "meaning": "swallowed, as food is"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone hoaxed has been fooled, and food that is swallowed has gone into the body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stuffed"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +595,41 @@
      }
     ]
    },
-   "solution": "AGAINSTTHECLOCK"
+   "solution": "AGAINSTTHECLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having little time to spare",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Kissing",
+       "at": 0,
+       "gives": "AGAINST",
+       "note": "kissing can mean lightly touching, as snooker balls do when they come to rest together"
+      },
+      {
+       "words": "face",
+       "at": 8,
+       "gives": "THECLOCK",
+       "note": "in British slang a person's face is named after the dial that tells the time, with its article here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a hurry plants a quick kiss on a face.",
+     "definitionFit": "Anyone racing to beat a deadline works in this way, with barely a minute left over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "face"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +643,43 @@
     "text": "One from Northern region circuit, we hear",
     "enumeration": "4"
    },
-   "solution": "LAPP"
+   "solution": "LAPP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One from Northern region",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LAPP",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 34,
+       "note": "we hear says a word is to be taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "circuit",
+       "at": 25,
+       "gives": "LAP",
+       "note": "a lap is one circuit of a running track"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that somebody comes from a northern sporting or legal circuit.",
+     "definitionFit": "The region is Lapland, in the far north of Scandinavia, and this is an older name for one of its Sami people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "circuit"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +703,41 @@
    "group": [
     "11-across",
     "14-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cricketer",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fatuous",
+       "at": 22,
+       "gives": "SILLY",
+       "note": "fatuous means foolish or silly"
+      },
+      {
+       "words": "comment",
+       "at": 30,
+       "gives": "POINT",
+       "note": "a comment made in a discussion is a point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sportsman says something foolish.",
+     "definitionFit": "In cricket this is a fielder who stands very close to the batter on the off side, named after the position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "comment"
+    }
+   }
   },
   {
    "number": 12,
@@ -255,7 +751,42 @@
     "text": "Surprise on turning 19?",
     "enumeration": "4"
    },
-   "solution": "STUN"
+   "solution": "STUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surprise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on turning",
+       "at": 9,
+       "note": "on turning means when going round the other way, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "19",
+       "at": 20,
+       "gives": "NUTS",
+       "note": "the number sends you to 19 across, whose answer means crazy, as NUTS does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets a shock on reaching a nineteenth birthday.",
+     "definitionFit": "To astonish people is to leave them dazed by something unexpected."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "19"
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +810,59 @@
    "group": [
     "13-down",
     "22-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "source of expenses?",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Set",
+       "at": 0,
+       "gives": "READY",
+       "note": "set can mean prepared, as in 'all set'"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to probe",
+         "at": 13,
+         "note": "to probe is to push into something, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the writer's",
+         "at": 22,
+         "gives": "MY",
+         "note": "the writer of the clue would say 'my' for 'the writer's'"
+        },
+        {
+         "words": "a person",
+         "at": 4,
+         "gives": "ONE",
+         "note": "one can mean a person, as in 'one never knows'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investigator is told to find out how an author pays the bills.",
+     "definitionFit": "Expenses can be paid straight away out of cash in hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
+   }
   },
   {
    "number": 14,
@@ -312,7 +895,48 @@
      }
     ]
    },
-   "solution": "SOTHERE"
+   "solution": "SOTHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "expression of defiance",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Angry",
+       "at": 0,
+       "gives": "SORE",
+       "note": "sore means angry or resentful, chiefly in American use"
+      },
+      {
+       "words": "article's",
+       "at": 12,
+       "gives": "THE",
+       "note": "THE is the definite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader is furious at the defiant tone of a newspaper piece.",
+     "definitionFit": "People say it at the end of an argument, like a child sticking out a tongue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article's"
+    }
+   }
   },
   {
    "number": 16,
@@ -326,7 +950,60 @@
     "text": "Currently male's in hospital — he's full of cold!",
     "enumeration": "7"
    },
-   "solution": "SNOWMAN"
+   "solution": "SNOWMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's full of cold",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in shows that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hospital",
+       "at": 20,
+       "gives": "SAN",
+       "note": "SAN is short for sanatorium, a kind of hospital"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Currently",
+         "at": 0,
+         "gives": "NOW",
+         "note": "currently means now"
+        },
+        {
+         "words": "male's",
+         "at": 10,
+         "gives": "M",
+         "note": "M is the abbreviation for male"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with a streaming nose is being treated on a ward.",
+     "definitionFit": "A figure built from frozen flakes is cold all the way through."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cold"
+    }
+   }
   },
   {
    "number": 17,
@@ -340,7 +1017,59 @@
     "text": "Chap had died in vehicle in Somerset village",
     "enumeration": "7"
    },
-   "solution": "CHEDDAR"
+   "solution": "CHEDDAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somerset village",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "pick": 1,
+       "note": "in shows that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 17,
+       "gives": "CAR",
+       "note": "a car is a vehicle"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Chap had",
+         "at": 0,
+         "gives": "HED",
+         "note": "a chap is 'he', so 'chap had' shortens to HE'D"
+        },
+        {
+         "words": "died",
+         "at": 9,
+         "gives": "D",
+         "note": "D is the abbreviation for died, used with dates"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man was found dead in his car in a West Country village.",
+     "definitionFit": "This place in Somerset, a county in south-west England, is known for its gorge and gave its name to a cheese."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -353,7 +1082,11 @@
    "clue": {
     "text": "Company without associates importing good scent from Germany"
    },
-   "solution": "COLO"
+   "solution": "COLO",
+   "annotationWithheld": {
+    "why": "The grid as held cuts this light to 4 cells, with a black square at row 13, column 1 that symmetry says is white. The answer is COLOGNE, 7 letters: CO + G in LONE. The 4 letters filed are only its start.",
+    "clue": "Company without associates importing good scent from Germany"
+   }
   },
   {
    "number": 18,
@@ -367,7 +1100,47 @@
     "text": "Welsh area had no little road dug up",
     "enumeration": "7"
    },
-   "solution": "RHONDDA"
+   "solution": "RHONDDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welsh area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dug up",
+       "at": 30,
+       "note": "dug up means turned over and disturbed, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "had no",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "little road",
+       "at": 18,
+       "gives": "RD",
+       "note": "RD is the short form of road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workmen have excavated a lane somewhere in Wales.",
+     "definitionFit": "It is a former coal-mining valley in South Wales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 19,
@@ -381,7 +1154,54 @@
     "text": "Bowled not caught in schoolboy game? That's crazy",
     "enumeration": "7"
    },
-   "solution": "BONKERS"
+   "solution": "BONKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crazy",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 7,
+       "note": "not says that one thing stands in place of another, so a letter is swapped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "schoolboy game",
+       "at": 21,
+       "gives": "CONKERS",
+       "note": "conkers is a British playground game played with horse chestnuts on strings"
+      },
+      {
+       "words": "caught",
+       "at": 11,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      },
+      {
+       "words": "Bowled",
+       "at": 0,
+       "gives": "B",
+       "note": "B is the cricket abbreviation for bowled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dismissal in a boys' cricket match is recorded in a baffling way.",
+     "definitionFit": "Both are informal ways to call someone or something mad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 19,
@@ -401,7 +1221,59 @@
      }
     ]
    },
-   "solution": "BEERMAT"
+   "solution": "BEERMAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "support for the stout",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "in a down entry, on means sitting above what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Worker",
+       "at": 0,
+       "gives": "BEE",
+       "note": "a worker is a kind of bee in a hive"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "redesigned",
+         "at": 15,
+         "note": "redesigned means given a new layout, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tram",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A transport employee's vehicle is refitted to hold up heavier people.",
+     "definitionFit": "Stout is a dark drink, and its glass rests on this piece of card in a pub."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stout"
+    }
+   }
   },
   {
    "number": 20,
@@ -415,7 +1287,48 @@
     "text": "A little insect is kept in tin",
     "enumeration": "7"
    },
-   "solution": "SMIDGEN"
+   "solution": "SMIDGEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "kept in",
+       "at": 19,
+       "note": "kept in says that one part is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tin",
+       "at": 27,
+       "gives": "SN",
+       "note": "Sn is the chemical symbol for tin"
+      },
+      {
+       "words": "insect",
+       "at": 9,
+       "gives": "MIDGE",
+       "note": "a midge is a tiny biting fly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps a small bug in a metal box.",
+     "definitionFit": "It is an informal word for a very small amount."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tin"
+    }
+   }
   },
   {
    "number": 21,
@@ -429,7 +1342,45 @@
     "text": "Character's heartless expression of lust",
     "enumeration": "4"
    },
-   "solution": "LEER"
+   "solution": "LEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "expression of lust",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "heartless",
+       "at": 12,
+       "note": "heartless means lacking a heart, so the middle is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Character's",
+       "at": 0,
+       "gives": "LETTER",
+       "note": "a character in writing is a letter"
+      },
+      {
+       "gives": "TT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unfeeling person shows desire.",
+     "definitionFit": "The expression is on the face: a lecherous look."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Character's"
+    }
+   }
   },
   {
    "number": 22,
@@ -456,7 +1407,40 @@
     "text": "Country animal identified, though only partly",
     "enumeration": "4"
    },
-   "solution": "MALI"
+   "solution": "MALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "though only partly",
+       "at": 27,
+       "note": "only partly says that just some of the letters in a stretch of the clue are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "animal identified",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone half recognises a creature seen in the fields.",
+     "definitionFit": "It is a West African state whose capital is Bamako."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Country"
+    }
+   }
   },
   {
    "number": 24,
@@ -470,7 +1454,46 @@
     "text": "Courteous chap giving information on time",
     "enumeration": "4"
    },
-   "solution": "GENT"
+   "solution": "GENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Courteous chap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 34,
+       "note": "in a down entry, on means sitting above what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "information",
+       "at": 22,
+       "gives": "GEN",
+       "note": "gen is British slang for information"
+      },
+      {
+       "words": "time",
+       "at": 37,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A polite man tells a stranger what the clock says.",
+     "definitionFit": "It is short for a man with good manners."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -484,7 +1507,48 @@
     "text": "Against getting age from a woman",
     "enumeration": "4"
    },
-   "solution": "VERA"
+   "solution": "VERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a woman",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 8,
+       "note": "getting means acquiring, so one part gains another beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Against",
+       "at": 0,
+       "gives": "V",
+       "note": "V is short for versus, which means against"
+      },
+      {
+       "words": "age",
+       "at": 16,
+       "gives": "ERA",
+       "note": "an era is an age, a long period of history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone disapproves of asking a lady how old she is.",
+     "definitionFit": "It is a female first name, as in the singer Lynn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "age"
+    }
+   }
   },
   {
    "number": 26,
@@ -496,6 +1560,11 @@
    "length": 14,
    "clue": {
     "text": "Germ, art mounted — stirring grand opera"
+   },
+   "solution": "OTTERDAMMERUNG",
+   "annotationWithheld": {
+    "why": "The grid as held is missing the first cell of this light (row 13, column 1, which symmetry says is white). The answer is GOTTERDAMMERUNG, 15 letters: an anagram of GERM ART MOUNTED plus G for grand. The 14 letters filed are not a word.",
+    "clue": "Germ, art mounted — stirring grand opera"
    }
   },
   {
@@ -510,7 +1579,40 @@
     "text": "Pick deity as heroine of Greek drama",
     "enumeration": "7"
    },
-   "solution": "ELECTRA"
+   "solution": "ELECTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heroine of Greek drama",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pick",
+       "at": 0,
+       "gives": "ELECT",
+       "note": "to elect is to pick, especially by voting"
+      },
+      {
+       "words": "deity",
+       "at": 5,
+       "gives": "RA",
+       "note": "Ra is the ancient Egyptian sun god"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A god is cast in the leading female part of a Greek play.",
+     "definitionFit": "Sophocles and Euripides each wrote a tragedy about this daughter of Agamemnon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -530,7 +1632,53 @@
      }
     ]
    },
-   "solution": "TRADEIN"
+   "solution": "TRADEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like some car-deals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 27,
+         "note": "back means in the returning direction, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hurry",
+         "at": 21,
+         "gives": "DART",
+         "note": "to dart is to hurry or move suddenly"
+        }
+       ]
+      },
+      {
+       "words": "one for Volkswagen",
+       "at": 39,
+       "gives": "EIN",
+       "note": "Volkswagen is a German company, and the German for 'one' is EIN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A buyer should rush back to the showroom for a bargain Volkswagen.",
+     "definitionFit": "It describes a purchase where the old vehicle is handed over as part of the payment."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Volkswagen"
+    }
+   }
   }
  ]
 }
