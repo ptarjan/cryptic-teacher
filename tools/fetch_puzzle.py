@@ -77,6 +77,7 @@ from groups import entry_id
 import definitions  # where each definition sits in its clue; see tools/definitions.py
 import enumeration  # a clue's printed letter counts; see tools/enumeration.py
 import boilerplate  # the paper's publishing notes in the preamble; see tools/boilerplate.py
+import small_print  # the page's competition small print in a clue; see tools/small_print.py
 import errata  # a paper's corrections in the preamble; see tools/errata.py
 import quotes  # clue text is stored with straight quotes; see tools/quotes.py
 import punctuation  # the marks no print breaks; see tools/punctuation.py
@@ -1128,6 +1129,8 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     puzzle = mend_printed_counts(puzzle)
     # A clue with the next clue's number and words spliced onto its end loses them.
     puzzle = mend_spliced_clues(puzzle)
+    # The page's competition small print read into a clue goes (tools/small_print.py).
+    small_print.mend(puzzle)
     # A puzzle built fresh from a page names its `series` and `name`; the file
     # stores neither, only the prize/title/label facts display_name needs.
     if "series" in puzzle or "name" in puzzle:

@@ -1617,6 +1617,23 @@ def check_new_spliced(old, new, flags):
                           f"number and clue words; cut to {cut!r} (fetch_puzzle.mend_spliced_clues)")))
 
 
+def check_new_small_print(old, new, flags):
+    """SHAPE: a clue a write brings that holds the page's competition small print
+    (tools/small_print.py: the Chambers reference note, the entry form, the page
+    footer), a scan reader's column read whole into a clue (mephisto-1955 2-down).
+    The write path cuts it first (fetch_puzzle.write_puzzle_file); this refuses a
+    write that reaches disk another way. Only a clue the held file did not already
+    have as it is, so no old file turns a check red."""
+    import small_print
+    was = {entry_id(e): (e.get("clue") or {}).get("text") for e in (old or {}).get("entries") or []
+           if isinstance(e.get("clue"), dict)}
+    for e in new.get("entries") or []:
+        text = (e.get("clue") if isinstance(e.get("clue"), dict) else {}).get("text")
+        if text and was.get(entry_id(e)) != text and (found := small_print.find(text)):
+            flags.append(("SHAPE", new.get("id"), (f"{entry_id(e)}: clue {text!r} holds the page's small print "
+                          f"{found[0]!r}; cut to {small_print.cut(text)!r} (tools/small_print.py)")))
+
+
 def check_new_spaces(old, new, flags):
     """SHAPE: a clue an OCR channel's write brings that holds a run of
     spaces ("Toe  so"), a reader's join the print never has; build the
@@ -1942,6 +1959,7 @@ def refuse_bad_write(puzzle, old=None):
     check_new_bleed(old, puzzle, flags)
     check_new_interleaved(old, puzzle, flags)
     check_new_spliced(old, puzzle, flags)
+    check_new_small_print(old, puzzle, flags)
     check_new_cross_duplicates(old, puzzle, flags)
     check_new_spaces(old, puzzle, flags)
     check_new_punctuation(old, puzzle, flags)
