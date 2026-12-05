@@ -15,8 +15,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "CAMEMBERT",
+   "2-down": "MIDLAND",
+   "3-down": "MICROCHIP",
+   "4-down": "EARTHENWARE",
+   "5-down": "TOO",
+   "6-across": "COSTS",
+   "6-down": "CRYPT",
+   "7-down": "SEPPUKU",
+   "8-down": "STAUNCHLY",
+   "9-across": "SIDECAR",
+   "10-across": "OLYMPIA",
+   "11-across": "ERATO",
+   "12-across": "HEARTBURN",
+   "13-down": "ANTAGONISED",
+   "14-across": "END",
+   "14-down": "EASYCHAIR",
+   "15-across": "HANDTOMOUTH",
+   "16-down": "MORATORIA",
+   "17-across": "STRAPHANGER",
+   "18-down": "ROASTED",
+   "19-across": "ANY",
+   "19-down": "ARCLAMP",
+   "20-across": "CHAMELEON",
+   "21-down": "ERNIE",
+   "22-across": "TACIT",
+   "23-down": "THEFT",
+   "24-across": "ANTONYM",
+   "25-down": "MAR",
+   "26-across": "SURFACE",
+   "27-across": "RIDGE",
+   "28-across": "REDCARPET"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,10 +66,52 @@
    },
    "length": 9,
    "clue": {
-    "text": "A bit'os body in what might be Cheshire cheese",
+    "text": "A bit of body in what might be Cheshire cheese",
     "enumeration": "9"
    },
-   "solution": "CAMEMBERT"
+   "solution": "CAMEMBERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheese",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says one part sits inside another, so something has to be opened up to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what might be Cheshire",
+       "at": 17,
+       "gives": "CAT",
+       "note": "the Cheshire Cat is the grinning animal in Alice's Adventures in Wonderland"
+      },
+      {
+       "words": "bit of body",
+       "at": 2,
+       "gives": "MEMBER",
+       "note": "a member is a limb or other part of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds a piece of a corpse in their Cheshire.",
+     "walkthrough": "'Cheshire cheese' is one thing on the surface, an English cheese, but the two words part company: 'in' puts the body part inside the animal.",
+     "definitionFit": "This soft, creamy variety with a white rind is made in Normandy from cow's milk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cheshire"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +124,40 @@
    "clue": {
     "text": "Throw off English class system",
     "enumeration": "5"
+   },
+   "solution": "CASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "class system",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Throw off",
+       "at": 0,
+       "gives": "CAST",
+       "note": "to cast something, such as a skin or a shoe, is to throw it off"
+      },
+      {
+       "words": "English",
+       "at": 10,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A revolutionary calls for an end to social divisions in England.",
+     "definitionFit": "Hindu society was traditionally divided into hereditary social ranks of this kind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "English"
+    }
    }
   },
   {
@@ -57,7 +172,59 @@
     "text": "Lad confused in opinion that divides the country?",
     "enumeration": "7"
    },
-   "solution": "MIDLAND"
+   "solution": "MIDLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that divides the country?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "opinion",
+       "at": 16,
+       "gives": "MIND",
+       "note": "mind can mean opinion, as in being of the same mind"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 4,
+         "note": "confused means muddled, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lad",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy can't make sense of a view that has split the nation.",
+     "walkthrough": "The division is geographical, not political: 'the country' is England, whose central counties separate north from south.",
+     "definitionFit": "The central part of England lies between the north and the south, separating them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "divides"
+    }
+   }
   },
   {
    "number": 3,
@@ -71,7 +238,11 @@
     "text": "It plays a large part in computing, however",
     "enumeration": "9"
    },
-   "solution": "MICROCHIP"
+   "solution": "MICROCHIP",
+   "annotationWithheld": {
+    "why": "The clue as held is 'It plays a large part in computing, however', which stops after 'however': the word or words that follow (probably about its size) are missing, and there is no scan or reprint to restore them.",
+    "clue": "It plays a large part in computing, however"
+   }
   },
   {
    "number": 4,
@@ -85,7 +256,42 @@
     "text": "Near water, he destructively fired vessels",
     "enumeration": "11"
    },
-   "solution": "EARTHENWARE"
+   "solution": "EARTHENWARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fired vessels",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "destructively",
+       "at": 15,
+       "note": "destructively means in a way that breaks things up, so the letters are broken up and rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Near water, he",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On the shore, an arsonist set ships ablaze.",
+     "walkthrough": "The vessels are pots, not ships, and they are fired in a kiln.",
+     "definitionFit": "Pots and jugs made of baked clay are hardened by heating in a kiln."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "fired"
+    }
+   }
   },
   {
    "number": 5,
@@ -99,7 +305,45 @@
     "text": "Sander, perhaps, not finishing as well",
     "enumeration": "3"
    },
-   "solution": "TOO"
+   "solution": "TOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as well",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not finishing",
+       "at": 17,
+       "note": "not finishing means stopping early, so the last letter is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sander, perhaps",
+       "at": 0,
+       "gives": "TOOL",
+       "note": "a sander is an example of a tool"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone smoothing wood may be leaving the job incomplete too.",
+     "definitionFit": "Both mean also, in addition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "finishing"
+    }
+   }
   },
   {
    "number": 6,
@@ -113,7 +357,55 @@
     "text": "Company's initially to settle legal expenses",
     "enumeration": "5"
    },
-   "solution": "COSTS"
+   "solution": "COSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "legal expenses",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Company's",
+       "at": 0,
+       "gives": "COS",
+       "note": "Co is short for company, and the possessive S is kept"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 10,
+         "note": "initially means at the start, so only opening letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 20
+        },
+        {
+         "words": "settle",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm will begin by paying its lawyers' bills.",
+     "definitionFit": "In court, the losing side is often ordered to pay the winner's lawyers' fees under this name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
+   }
   },
   {
    "number": 6,
@@ -127,7 +419,49 @@
     "text": "Keen on exercise, so vault",
     "enumeration": "5"
    },
-   "solution": "CRYPT"
+   "solution": "CRYPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vault",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "on means on top of, so in a down clue one part stands above the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Keen",
+       "at": 0,
+       "gives": "CRY",
+       "note": "to keen is to wail in grief for the dead"
+      },
+      {
+       "words": "exercise",
+       "at": 8,
+       "gives": "PT",
+       "note": "PT is short for physical training"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gym enthusiast leaps over the apparatus.",
+     "walkthrough": "'Keen' is a verb here, to wail, and 'vault' is a noun, not a jump.",
+     "definitionFit": "Both name an underground chamber, such as a burial place beneath a church."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vault"
+    }
+   }
   },
   {
    "number": 7,
@@ -141,7 +475,34 @@
     "text": "Cutting last act of Madam Butterfly",
     "enumeration": "7"
    },
-   "solution": "SEPPUKU"
+   "solution": "SEPPUKU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cutting last act of Madam Butterfly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cutting last act of Madam Butterfly",
+       "at": 0,
+       "note": "not trimming the end of Puccini's opera, but the final thing its Japanese heroine does, with a knife"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is Japanese ritual suicide with a blade, and the heroine of the opera kills herself with her father's knife."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cutting"
+    }
+   }
   },
   {
    "number": 8,
@@ -155,7 +516,59 @@
     "text": "Steadfastly combat the flow of lady, taking no notice",
     "enumeration": "9"
    },
-   "solution": "STAUNCHLY"
+   "solution": "STAUNCHLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steadfastly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "combat the flow of",
+       "at": 12,
+       "gives": "STAUNCH",
+       "note": "to staunch blood is to stop it flowing"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "taking no",
+         "at": 37,
+         "note": "taking no means going without, so some letters are left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lady",
+         "at": 31,
+         "note": "taken as written, before anything is removed"
+        },
+        {
+         "words": "notice",
+         "at": 47,
+         "gives": "AD",
+         "note": "an ad, or advertisement, is a public notice"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone resolutely pushes against a stream of women and ignores them.",
+     "walkthrough": "'taking no' removes AD from 'lady', leaving LY.",
+     "definitionFit": "Both mean with firm, unwavering loyalty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "notice"
+    }
+   }
   },
   {
    "number": 9,
@@ -169,7 +582,34 @@
     "text": "A drink for the road?",
     "enumeration": "7"
    },
-   "solution": "SIDECAR"
+   "solution": "SIDECAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A drink for the road?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A drink for the road?",
+       "at": 0,
+       "note": "one for the road is a last drink before leaving, but here a cocktail shares its name with something that travels on the road beside a motorbike"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a cocktail of brandy, orange liqueur and lemon juice, and also a passenger's seat attached to a motorbike."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "road"
+    }
+   }
   },
   {
    "number": 10,
@@ -183,7 +623,11 @@
     "text": "Source, of light transmitted by.",
     "enumeration": "7"
    },
-   "solution": "OLYMPIA"
+   "solution": "OLYMPIA",
+   "annotationWithheld": {
+    "why": "The clue as held is 'Source, of light transmitted by.', which stops after 'by': the word or words naming who or what transmits the light (the Olympic flame) are missing, and there is no scan or reprint to restore them.",
+    "clue": "Source, of light transmitted by."
+   }
   },
   {
    "number": 11,
@@ -197,7 +641,40 @@
     "text": "Plenty of time to muse",
     "enumeration": "5"
    },
-   "solution": "ERATO"
+   "solution": "ERATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "muse",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Plenty of time",
+       "at": 0,
+       "gives": "ERA",
+       "note": "an era is a long stretch of time"
+      },
+      {
+       "words": "to",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has hours to spare for quiet reflection.",
+     "walkthrough": "'Muse' looks like a verb, to ponder, but it is a noun: one of the nine Greek goddesses of the arts.",
+     "definitionFit": "She was the Greek goddess who inspired lyric and love poetry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "muse"
+    }
+   }
   },
   {
    "number": 12,
@@ -211,7 +688,57 @@
     "text": "Pain afflicted profitless bargain-hunter",
     "enumeration": "9"
    },
-   "solution": "HEARTBURN"
+   "solution": "HEARTBURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "afflicted",
+       "at": 5,
+       "note": "afflicted means troubled or disturbed, so the letters are put into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "profitless",
+         "at": 15,
+         "note": "profitless means without gain, so those four letters are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bargain-hunter",
+         "at": 26,
+         "note": "taken as written, before anything is removed"
+        },
+        {
+         "gives": "GAIN"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looking for cheap deals came away with nothing but suffering.",
+     "walkthrough": "'profitless' takes GAIN out of 'bargain-hunter', leaving BARHUNTER, and 'afflicted' rearranges that.",
+     "definitionFit": "Acid indigestion causes this burning discomfort in the chest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "afflicted"
+    }
+   }
   },
   {
    "number": 13,
@@ -225,7 +752,60 @@
     "text": "Made an enemy of worker on San Diego building",
     "enumeration": "11"
    },
-   "solution": "ANTAGONISED"
+   "solution": "ANTAGONISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made an enemy of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "on means on top of, so in a down clue one part stands above the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worker",
+       "at": 17,
+       "gives": "ANT",
+       "note": "an ant is a worker in its colony"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "building",
+         "at": 37,
+         "note": "building means constructing, so the letters are put together in a new way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "San Diego",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fell out with a labourer at a Californian construction site.",
+     "walkthrough": "'building' looks like a noun but acts as a verb: it rearranges SAN DIEGO into AGONISED, and 'on' puts the worker above that.",
+     "definitionFit": "Both mean provoked someone into hostility."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "building"
+    }
+   }
   },
   {
    "number": 14,
@@ -236,10 +816,51 @@
    },
    "length": 3,
    "clue": {
-    "text": "Finally, ope can read conclusion",
+    "text": "Finally, one can read conclusion",
     "enumeration": "3"
    },
-   "solution": "END"
+   "solution": "END",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "conclusion",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "Finally",
+       "at": 0,
+       "note": "finally means at the last, so only closing letters are used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 9
+      },
+      {
+       "words": "can",
+       "at": 13
+      },
+      {
+       "words": "read",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader at last reaches the closing part of a book.",
+     "definitionFit": "Both name the point where a story or an event finishes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Finally"
+    }
+   }
   },
   {
    "number": 14,
@@ -259,7 +880,42 @@
      }
     ]
    },
-   "solution": "EASYCHAIR"
+   "solution": "EASYCHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "support for extended sitting",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lenient",
+       "at": 0,
+       "gives": "EASY",
+       "note": "lenient and easy both mean not strict, as in going easy on someone"
+      },
+      {
+       "words": "president's",
+       "at": 8,
+       "gives": "CHAIR",
+       "note": "the chair is the person presiding over a meeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soft-hearted leader backs a longer session of parliament.",
+     "walkthrough": "The sitting is not a session of parliament but the ordinary kind, done on furniture.",
+     "definitionFit": "A comfortable, padded armchair holds you up when you want to stay seated for hours."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "sitting"
+    }
+   }
   },
   {
    "number": 15,
@@ -283,7 +939,42 @@
      }
     ]
    },
-   "solution": "HANDTOMOUTH"
+   "solution": "HANDTOMOUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poor sort of existence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "revealed by",
+       "at": 23,
+       "note": "revealed by says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ruth and Tom out here",
+       "at": 35,
+       "gives": "HANDTOMOUTH",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple living out in the sticks show how hard their life is.",
+     "definitionFit": "It describes living with barely enough money for each day's food, and nothing saved."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "revealed"
+    }
+   }
   },
   {
    "number": 16,
@@ -297,7 +988,63 @@
     "text": "Choral work unfinished in scholar's inactive spells",
     "enumeration": "9"
    },
-   "solution": "MORATORIA"
+   "solution": "MORATORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inactive spells",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scholar's",
+       "at": 26,
+       "gives": "MA",
+       "note": "an MA is a Master of Arts, a person with a degree"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 12,
+         "note": "unfinished means lacking its end, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Choral work",
+         "at": 0,
+         "gives": "ORATORIO",
+         "note": "an oratorio is a large work for choir and orchestra, such as Handel's Messiah"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic composer left a piece for choir incomplete during idle periods.",
+     "definitionFit": "They are agreed periods when some activity, such as whaling or repaying debt, is suspended."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spells"
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +1057,65 @@
    "clue": {
     "text": "Commuter entering carriage in quiet rage"
    },
-   "solution": "STRAPHANGER"
+   "solution": "STRAPHANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commuter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entering",
+         "at": 9,
+         "note": "entering means going inside, so one part is placed within another"
+        },
+        {
+         "text": "in",
+         "at": 27,
+         "note": "in marks the part that is opened up to hold the other one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "quiet",
+         "at": 30,
+         "gives": "SH",
+         "note": "sh! is a call for quiet"
+        },
+        {
+         "words": "carriage",
+         "at": 18,
+         "gives": "TRAP",
+         "note": "a trap is a light two-wheeled carriage drawn by a horse"
+        }
+       ]
+      },
+      {
+       "words": "rage",
+       "at": 36,
+       "gives": "ANGER",
+       "note": "rage is fierce anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silently furious passenger boards a crowded train.",
+     "walkthrough": "'entering' and 'in' work together: the horse-drawn carriage goes inside the call for quiet.",
+     "definitionFit": "Standing passengers on a packed train or bus hold on to loops hung from the ceiling."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "carriage"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +1129,55 @@
     "text": "Got hot in oven (and vice versa!)",
     "enumeration": "7"
    },
-   "solution": "ROASTED"
+   "solution": "ROASTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got hot in oven (and vice versa!)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says one part goes inside another"
+      },
+      {
+       "text": "and vice versa",
+       "at": 17,
+       "note": "and vice versa means the other way round too, so what was inside becomes the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hot",
+       "at": 4,
+       "gives": "RED",
+       "note": "red can mean glowing with heat, as in red-hot"
+      },
+      {
+       "words": "oven",
+       "at": 11,
+       "gives": "OAST",
+       "note": "an oast is a kiln for drying hops, used in making beer"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Dinner heated up in the cooker, and the cooker heated up too.",
+     "walkthrough": "'Got hot in oven' says what the word means; 'and vice versa' swaps that round, so the oven goes inside 'hot'.",
+     "definitionFit": "Meat cooked by dry heat in a cooker has been treated this way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "versa"
+    }
+   }
   },
   {
    "number": 19,
@@ -338,7 +1191,52 @@
     "text": "America's first state? Whichever you want",
     "enumeration": "3"
    },
-   "solution": "ANY"
+   "solution": "ANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whichever you want",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 10,
+         "note": "first picks out the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "America's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "state",
+       "at": 16,
+       "gives": "NY",
+       "note": "NY is the postal abbreviation for New York"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quizmaster asks which US state came first and will accept every reply.",
+     "walkthrough": "'First state' reads as one phrase, the nickname of Delaware, but 'first' belongs with 'America's'.",
+     "definitionFit": "Both leave the choice open, as in 'take one, it doesn't matter which'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +1250,53 @@
     "text": "Artist getting up to fix source of light",
     "enumeration": "7"
    },
-   "solution": "ARCLAMP"
+   "solution": "ARCLAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "source of light",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "getting up",
+         "at": 7,
+         "note": "getting up means rising, so in a down clue the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Artist",
+         "at": 0,
+         "gives": "RA",
+         "note": "an RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      },
+      {
+       "words": "to fix",
+       "at": 18,
+       "gives": "CLAMP",
+       "note": "to clamp something is to fix it firmly in place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter rises to mend a bulb.",
+     "definitionFit": "It shines by means of an electric current leaping between two carbon rods."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "fix"
+    }
+   }
   },
   {
    "number": 20,
@@ -366,7 +1310,81 @@
     "text": "Fickle person arrived around end of March, returned Christmas",
     "enumeration": "9"
    },
-   "solution": "CHAMELEON"
+   "solution": "CHAMELEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fickle person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 22,
+         "note": "around means on both sides of, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "arrived",
+         "at": 14,
+         "gives": "CAME",
+         "note": "arrived and came both mean reached a place"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 29,
+           "note": "end of picks out the closing letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "March",
+           "at": 36
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 43,
+         "note": "returned means gone back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Christmas",
+         "at": 52,
+         "gives": "NOEL",
+         "note": "Noel is another name for Christmas"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who can't settle turned up in spring and was back in December.",
+     "definitionFit": "The lizard that changes colour gives its name to someone whose opinions keep changing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
+   }
   },
   {
    "number": 21,
@@ -380,7 +1398,30 @@
     "text": "Prizegiver's important role diminished",
     "enumeration": "5"
    },
-   "solution": "ERNIE"
+   "solution": "ERNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prizegiver",
+      "at": 0,
+      "meaning": "the machine that picks the winning numbers for Premium Bonds, a British government savings scheme with cash prizes"
+     },
+     {
+      "text": "important role diminished",
+      "at": 13,
+      "meaning": "a pet form of the name in the title of Oscar Wilde's play The Importance of Being Earnest"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'important role' hints at Oscar Wilde's The Importance of Being Earnest, and 'diminished' asks for the affectionate short form of the name.",
+     "definitionFit": "Britain's Premium Bond winners are picked by a machine with this name, which is also a familiar form of Ernest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "important"
+    }
+   }
   },
   {
    "number": 22,
@@ -394,7 +1435,48 @@
     "text": "Implied, classic author's not American",
     "enumeration": "5"
    },
-   "solution": "TACIT"
+   "solution": "TACIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Implied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 26,
+       "note": "not says that something is absent, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "classic author's",
+       "at": 9,
+       "gives": "TACITUS",
+       "note": "Tacitus was a historian of ancient Rome"
+      },
+      {
+       "words": "American",
+       "at": 30,
+       "gives": "US",
+       "note": "US is the abbreviation used for American"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hinted that a great writer came from outside the States.",
+     "definitionFit": "Both describe something understood without being said, such as an unspoken agreement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "American"
+    }
+   }
   },
   {
    "number": 23,
@@ -408,7 +1490,48 @@
     "text": "Article given short measure? It's a crime",
     "enumeration": "5"
    },
-   "solution": "THEFT"
+   "solution": "THEFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a crime",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 8,
+       "note": "given means handed something, so one part has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "THE",
+       "note": "the is the definite article in grammar"
+      },
+      {
+       "words": "short measure",
+       "at": 14,
+       "gives": "FT",
+       "note": "ft is the shortened form of foot, a measure of length"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer sold less than they paid for complains of being robbed.",
+     "definitionFit": "Stealing is against the law."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1545,43 @@
     "text": "One offers sense of opposition, like Brutus M and Cassius G?",
     "enumeration": "7"
    },
-   "solution": "ANTONYM"
+   "solution": "ANTONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One offers sense of opposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like Brutus M and Cassius G",
+       "at": 32,
+       "gives": "ANTONY",
+       "note": "Marcus Brutus and Gaius Cassius are listed surname first, so start with the surname of another Roman in Julius Caesar, the one who loved him"
+      },
+      {
+       "words": "like Brutus M and Cassius G",
+       "at": 32,
+       "gives": "M",
+       "note": "his first name, Mark, is cut to an initial and put last, as theirs are"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody speaks for the rebels, as Caesar's assassins did.",
+     "walkthrough": "The initials are the giveaway: the names are set out as in a register, surname first. All three men are characters in Shakespeare's Julius Caesar.",
+     "definitionFit": "It is a word with the contrary meaning to another, as hot is to cold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "opposition"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1595,52 @@
     "text": "Mother's ruin's beginning damage",
     "enumeration": "3"
    },
-   "solution": "MAR"
+   "solution": "MAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "damage",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mother's",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning",
+         "at": 16,
+         "note": "beginning picks out the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ruin's",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gin is starting to do harm.",
+     "walkthrough": "'Mother's ruin' is an old British nickname for gin, but the two words do separate jobs here.",
+     "definitionFit": "Both mean to spoil something, as a scratch does a polished table."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ruin's"
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1654,37 @@
     "text": "Emerge champion rider of white horses?",
     "enumeration": "7"
    },
-   "solution": "SURFACE"
+   "solution": "SURFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emerge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SURF ACE",
+     "parts": [
+      {
+       "words": "champion rider of white horses",
+       "at": 7,
+       "note": "white horses are foaming waves, so this champion is an expert on a board at sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A top jockey on pale mounts comes into view.",
+     "walkthrough": "The horses are not animals: 'white horses' is a British name for the foamy crests of waves.",
+     "definitionFit": "Both mean to come up into view, as a submarine does from under water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "horses"
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1698,45 @@
     "text": "Mountain range is a cold place if beginner's abandoned",
     "enumeration": "5"
    },
-   "solution": "RIDGE"
+   "solution": "RIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountain range",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "if beginner's abandoned",
+       "at": 31,
+       "note": "the beginner is the opening letter, and abandoned means it is left behind"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cold place",
+       "at": 18,
+       "gives": "FRIDGE",
+       "note": "a fridge is a cold place for storing food"
+      },
+      {
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "High peaks are a chilly spot for a novice climber left alone.",
+     "definitionFit": "A long, narrow line of high ground or hills can be called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beginner's"
+    }
+   }
   },
   {
    "number": 28,
@@ -484,7 +1756,41 @@
      }
     ]
    },
-   "solution": "REDCARPET"
+   "solution": "REDCARPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "warm welcome",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Racecourse",
+       "at": 0,
+       "gives": "REDCAR",
+       "note": "Redcar is a seaside town in the north-east of England with a racecourse"
+      },
+      {
+       "words": "favourite's",
+       "at": 11,
+       "gives": "PET",
+       "note": "a pet is a favourite, as in teacher's pet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The crowd at the races cheers the horse most likely to win.",
+     "definitionFit": "Important visitors are honoured by having one rolled out for them to walk along."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "favourite's"
+    }
+   }
   }
  ]
 }
