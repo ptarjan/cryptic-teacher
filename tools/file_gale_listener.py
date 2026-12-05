@@ -165,6 +165,46 @@ def bars_of(rows):
             for s in "rb" if ch == "+" or ch == s}
 
 
+#: stray_bar() reads a blocked grid's bars as stray when it has at most this many.
+MOST_STRAY = 2
+
+
+def stray_bar(rows):
+    """Why a bar of `rows` is a misread, or None. A blocked grid with one or
+    two bars in all, one of them cutting a lone cell off a run of two or
+    more (listener-550's bar under a cell of its first column, listener-530's
+    under the 15 down's seventh cell), is a bar read where the paper prints
+    none: its half turn has no bar, and the lone cell is in no light on that
+    line. A bar between two runs of two or more (listener-1126's BUMP, TIOUS)
+    and one between two lone cells (a bar shutting a run of two) are the
+    paper's."""
+    bars = bars_of(rows)
+    if not any("#" in row for row in rows) or not 0 < len(bars) <= MOST_STRAY:
+        return None
+    h, w = len(rows), len(rows[0])
+
+    def run(y, x, s, step):
+        # Cells from (y, x) along the line to the bar, `step` -1 back or +1 forward, to a block, edge or other bar.
+        dy, dx = (0, 1) if s == "r" else (1, 0)
+        n = 0
+        while 0 <= y < h and 0 <= x < w and rows[y][x] != "#":
+            n += 1
+            if step > 0 and bars.get((y, x, s)):
+                break
+            if step < 0 and bars.get((y - dy, x - dx, s)):
+                break
+            y, x = y + step * dy, x + step * dx
+        return n
+    for y, x, s in sorted(bars):
+        dy, dx = (0, 1) if s == "r" else (1, 0)
+        before = run(y, x, s, -1)
+        after = run(y + dy, x + dx, s, 1)
+        if min(before, after) == 1 and max(before, after) >= 2:
+            return (f"grid: a bar {s} of ({x}, {y}) cuts a lone cell off a run of "
+                    f"{max(before, after)} in a blocked grid whose only bars are {len(bars)}")
+    return None
+
+
 def light_ids(rows):
     return {f"{n}-{d}" for n, d in rg.light_cells(rows)}
 
@@ -1177,6 +1217,9 @@ def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips
     if blank:
         verdict["blanked"] = blank
         reading = {**reading, "clues": {lid: {**clues[lid], "text": t, "enumeration": e} for lid, (t, e, _) in laid.items()}}
+    if why := stray_bar(rows):
+        verdict["lacks"] = why
+        return None, verdict, None
     puzzle = build(reading, rows)
     found, words, filed = report_join(rows, reports, read_letters, read_probs, reading["number"], read_strips, ask)
     verdict.update(found)

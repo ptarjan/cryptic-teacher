@@ -687,4 +687,10 @@ f.stale_refused, f.rejoin_refused = real_stale, real_rejoin
 # A grid whose box reaches the page's edge is cut by it (No 563's page ends one column short of its grid).
 check("a grid reaching the page's right edge is cut", True, f.cut_off((1328, 1844, 2088, 2620), (3078, 2088)))
 check("a grid inside the page is not", False, f.cut_off((100, 200, 900, 1000), (3078, 2088)))
+# A stray bar in a blocked grid cuts a lone cell off a run (listener-550's, listener-530's); a paper's bar does not.
+check("a bar leaving a lone cell under a run of 4 is stray", True,
+      bool(f.stray_bar(["..#", "..#", "..#", "b.#", "..#"])))
+check("a bar between a run of 2 and a run of 3 is the paper's", None,
+      f.stray_bar(["..#", "b.#", "..#", "..#", "..#"]))
+check("a grid with no block has no stray bar", None, f.stray_bar(["b.", ".."]))
 sys.exit(1 if fails else 0)
