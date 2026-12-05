@@ -1234,9 +1234,10 @@ def spaced_glue(text):
 #: where its count was cut out. Another reading that does print the count gives the clue's words.
 TAIL_SIMILAR = 0.85
 #: The words a page's footer note opens on (tls-317: "The Crossword is now available on the Internet, at
-#: www.the-tls.co.uk/crossword. Entries submitted from the website ..."); no clue holds a web address or the
-#: note's own words, so the clue ends before them where no count marks its end.
-FOOTER_START = re.compile(r"(?i)(?:^|\s)(?=the crossword is now available\b|www\b|\S*the-tls\b|\S+\.co\.uk\b|\S*/crossword\b)")
+#: www.the-tls.co.uk/crossword. Entries submitted from the website ..."; the note ran "is available" without the
+#: "now" on some pages, and its web address is often cut or garbled, so "Entries submitted" opens it too); no clue
+#: holds a web address or the note's own words, so the clue ends before them where no count marks its end.
+FOOTER_START = re.compile(r"(?i)(?:^|\s)(?=the crossword is (?:now )?available\b|entries submitted\b|www\b|\S*the-tls\b|\S+\.co\.uk\b|\S*/crossword\b)")
 
 
 def footer_cut(text):
