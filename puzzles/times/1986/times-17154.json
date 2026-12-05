@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "2-down": "EVOLVE",
    "4-down": "RECITATION",
@@ -46,6 +46,9 @@
    "27-across": "THREEPENNY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,6 +61,58 @@
    "clue": {
     "text": "Time to get up — day's start! Didn't rush things",
     "enumeration": "10"
+   },
+   "solution": "TEMPORISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Didn't rush things",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "TEMPO",
+       "note": "tempo is the time, or speed, of a piece of music"
+      },
+      {
+       "words": "to get up",
+       "at": 5,
+       "gives": "RISE",
+       "note": "to rise is to get out of bed"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 23,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "day's",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The alarm goes at dawn, but somebody dawdled over the morning.",
+     "walkthrough": "The surface runs 'Time to get up' together as one phrase, but 'Time' stands alone; 'start' takes only the D of 'day's'.",
+     "definitionFit": "To temporise is to delay or play for time, so somebody who did it was in no hurry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Time"
+    }
    }
   },
   {
@@ -72,7 +127,59 @@
     "text": "Nothing raised against direction to develop",
     "enumeration": "6"
    },
-   "solution": "EVOLVE"
+   "solution": "EVOLVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "develop",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 8,
+         "note": "in a down entry, something lifted up is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "LOVE",
+         "note": "love is a score of nothing in tennis"
+        }
+       ]
+      },
+      {
+       "words": "against",
+       "at": 15,
+       "gives": "V",
+       "note": "V is short for versus, meaning against"
+      },
+      {
+       "words": "direction",
+       "at": 23,
+       "gives": "E",
+       "note": "E is east, a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No objection has been made to the way a plan is to unfold.",
+     "definitionFit": "Both verbs mean to change gradually into a more advanced form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "raised"
+    }
+   }
   },
   {
    "number": 3,
@@ -86,7 +193,40 @@
     "text": "Bicyclist Pearl led astray?",
     "enumeration": "8"
    },
-   "solution": "PEDALLER"
+   "solution": "PEDALLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bicyclist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "astray",
+       "at": 20,
+       "note": "letters that have gone astray have wandered out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pearl led",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cyclist called Pearl has been tempted off the right path.",
+     "definitionFit": "Someone riding a bike drives it along by pushing pedals with the feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pearl"
+    }
+   }
   },
   {
    "number": 4,
@@ -100,7 +240,42 @@
     "text": "Declamation about mention in dispatches",
     "enumeration": "10"
    },
-   "solution": "RECITATION"
+   "solution": "RECITATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Declamation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 12,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      },
+      {
+       "words": "mention in dispatches",
+       "at": 18,
+       "gives": "CITATION",
+       "note": "a citation is an official mention of a soldier's brave conduct"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speech is made about a soldier's official commendation.",
+     "walkthrough": "A mention in dispatches is a British military honour: being named in a commander's report for gallantry.",
+     "definitionFit": "Both are the speaking of a text to an audience, usually from memory and with feeling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,7 +289,49 @@
     "text": "Skill in bridge — simple",
     "enumeration": "7"
    },
-   "solution": "SPARTAN"
+   "solution": "SPARTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "simple",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bridge",
+       "at": 9,
+       "gives": "SPAN",
+       "note": "to span a river is to bridge it"
+      },
+      {
+       "words": "Skill",
+       "at": 0,
+       "gives": "ART",
+       "note": "an art is a skill, as in the art of conversation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being good at the card game is easy enough.",
+     "walkthrough": "The surface suggests the card game, but this 'bridge' crosses a river.",
+     "definitionFit": "Ancient Sparta was famed for plain living, so its adjective describes anything frugal and without comforts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bridge"
+    }
+   }
   },
   {
    "number": 6,
@@ -127,6 +344,42 @@
    "clue": {
     "text": "Believe reward is coming up",
     "enumeration": "4"
+   },
+   "solution": "DEEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Believe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 18,
+       "note": "in a down entry, something that climbs is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reward",
+       "at": 8,
+       "gives": "MEED",
+       "note": "meed is an old word for a deserved reward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have faith that a prize is on its way.",
+     "definitionFit": "To hold an opinion, as in 'I believe it necessary', is to judge or consider it so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coming"
+    }
    }
   },
   {
@@ -141,7 +394,29 @@
     "text": "A gentleman? Not gentle",
     "enumeration": "8"
    },
-   "solution": "CAVALIER"
+   "solution": "CAVALIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A gentleman",
+      "at": 0,
+      "meaning": "a courtly or gallant man, originally a horseman"
+     },
+     {
+      "text": "Not gentle",
+      "at": 13,
+      "meaning": "an adjective for treating people in an offhand, curt way"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a noun, a cavalier is a gallant or courtly man; as an adjective, it means brusque and careless of people's feelings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gentle"
+    }
+   }
   },
   {
    "number": 8,
@@ -155,7 +430,31 @@
     "text": "Unarmed? Futile, this errand",
     "enumeration": "10"
    },
-   "solution": "SLEEVELESS"
+   "solution": "SLEEVELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unarmed",
+      "at": 0,
+      "meaning": "read it as having no arms, as a garment might"
+     },
+     {
+      "text": "Futile, this errand",
+      "at": 9,
+      "meaning": "an old phrase attaches this adjective to an errand that is pointless"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The question mark after 'Unarmed' warns of a pun: the missing arms belong to a garment, not a soldier.",
+     "definitionFit": "A garment with no arms is sleeveless, and a sleeveless errand is an old expression for a pointless trip."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Unarmed"
+    }
+   }
   },
   {
    "number": 9,
@@ -169,7 +468,61 @@
     "text": "Involve soldiers in backing a direction",
     "enumeration": "6"
    },
-   "solution": "ENTAIL"
+   "solution": "ENTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Involve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 20,
+         "note": "backing means moving in reverse, so the piece it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a direction",
+         "at": 28,
+         "gives": "LINE",
+         "note": "a line is a direction or course, as in a line of march"
+        }
+       ]
+      },
+      {
+       "words": "soldiers",
+       "at": 8,
+       "gives": "TA",
+       "note": "the TA is the Territorial Army, Britain's volunteer reserve soldiers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Get the troops to support one particular course of action.",
+     "walkthrough": "'backing' turns LINE into ENIL, and 'in' puts TA in its middle.",
+     "definitionFit": "Both mean to have as a necessary part, as when a job involves long hours."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 10,
@@ -183,7 +536,46 @@
     "text": "The snake — to gamble with a queen!",
     "enumeration": "8"
    },
-   "solution": "BOADICEA"
+   "solution": "BOADICEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "queen",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The snake",
+       "at": 0,
+       "gives": "BOA",
+       "note": "a boa is a large constricting snake"
+      },
+      {
+       "words": "to gamble",
+       "at": 12,
+       "gives": "DICE",
+       "note": "to dice is to gamble on throws of dice"
+      },
+      {
+       "words": "a",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What a rotter, daring to play for money against royalty!",
+     "walkthrough": "'The snake' reads as an insult to a treacherous person, but it is a real reptile. The 'a' before 'queen' is a piece of its own.",
+     "definitionFit": "This ruler of the ancient British Iceni tribe led a revolt against the Romans; the name is now often spelt Boudicca."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "snake"
+    }
+   }
   },
   {
    "number": 11,
@@ -197,7 +589,59 @@
     "text": "Bird in a groove -a point to muse on",
     "enumeration": "8"
    },
-   "solution": "RUMINATE"
+   "solution": "RUMINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "muse on",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 5,
+         "note": "one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a groove",
+         "at": 8,
+         "gives": "RUT",
+         "note": "a rut is a groove worn by wheels"
+        },
+        {
+         "words": "Bird",
+         "at": 0,
+         "gives": "MINA",
+         "note": "mina is a variant spelling of mynah, a talking bird"
+        }
+       ]
+      },
+      {
+       "words": "a point",
+       "at": 18,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird sitting in a furrow is something to think about.",
+     "definitionFit": "Both mean to turn something over in the mind, as a cow chews the cud."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 12,
@@ -211,7 +655,34 @@
     "text": "Phone father",
     "enumeration": "4"
    },
-   "solution": "BELL"
+   "solution": "BELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Phone father",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Phone father",
+       "at": 0,
+       "note": "not an instruction to call a parent: the father of something is the person who invented it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Alexander Graham Bell is credited with inventing the telephone, so he is its father."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "father"
+    }
+   }
   },
   {
    "number": 12,
@@ -225,7 +696,60 @@
     "text": "Giant floundering in the sea? Ship wanted",
     "enumeration": "10"
    },
-   "solution": "BRIGANTINE"
+   "solution": "BRIGANTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship wanted",
+      "at": 30,
+      "note": "the clue calls for the name of a kind of ship"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sea",
+       "at": 21,
+       "gives": "BRINE",
+       "note": "the brine is a poetic name for the sea"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "floundering",
+         "at": 6,
+         "note": "floundering means thrashing about clumsily, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Giant",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge man is struggling in the water and needs a vessel to rescue him.",
+     "walkthrough": "'floundering' turns GIANT into GANTI, and 'in' puts that inside BRINE.",
+     "definitionFit": "The vessel asked for is a two-masted sailing craft, square-rigged on the foremast."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "wanted"
+    }
+   }
   },
   {
    "number": 13,
@@ -239,7 +763,56 @@
     "text": "Girl has Anne and Tim working hard",
     "enumeration": "10"
    },
-   "solution": "ADAMANTINE"
+   "solution": "ADAMANTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hard",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "ADA",
+       "note": "Ada is a girl's name"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "working",
+         "at": 22,
+         "note": "something working is in motion, so the letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Anne",
+         "at": 9
+        },
+        {
+         "words": "Tim",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman has two people toiling away for her.",
+     "walkthrough": "'working hard' reads as one phrase but splits: 'working' turns ANNE and TIM into MANTINE, and 'hard' is the definition.",
+     "definitionFit": "Adamant was a legendary stone that could not be broken, so its adjective means extremely tough."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
+   }
   },
   {
    "number": 14,
@@ -259,7 +832,46 @@
      }
     ]
    },
-   "solution": "AVANTGARDE"
+   "solution": "AVANTGARDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pioneers in art",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wild",
+       "at": 15,
+       "note": "wild things are out of control, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Advantage",
+       "at": 0
+      },
+      {
+       "words": "runs",
+       "at": 10,
+       "gives": "R",
+       "note": "R is the cricket scoring abbreviation for runs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Artistic innovators are enjoying an enormous lead over everyone else.",
+     "definitionFit": "French for 'vanguard', it names the artists whose experiments go ahead of their time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
+   }
   },
   {
    "number": 15,
@@ -273,7 +885,47 @@
     "text": "Roughly, train — that is, for a way of selling",
     "enumeration": "7"
    },
-   "solution": "INERTIA"
+   "solution": "INERTIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a way of selling",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Roughly",
+       "at": 0,
+       "note": "handled roughly, the letters are knocked out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "train",
+       "at": 9
+      },
+      {
+       "words": "that is",
+       "at": 17,
+       "gives": "IE",
+       "note": "i.e. is short for id est, Latin for 'that is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sales staff are given harsh training.",
+     "walkthrough": "Inertia selling is a British term for sending people goods they never ordered, then billing them unless they send them back.",
+     "definitionFit": "Inertia selling relies on customers not bothering to return unordered goods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "train"
+    }
+   }
   },
   {
    "number": 16,
@@ -287,7 +939,57 @@
     "text": "Old bird on a line — that may be seen",
     "enumeration": "8"
    },
-   "solution": "EXTERNAL"
+   "solution": "EXTERNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that may be seen",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 9,
+       "note": "in a down entry, one piece sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former or old, as in an ex-husband"
+      },
+      {
+       "words": "bird",
+       "at": 4,
+       "gives": "TERN",
+       "note": "a tern is a seabird"
+      },
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "line",
+       "at": 14,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly bird is visible, perched on a wire.",
+     "definitionFit": "What lies on the outside is open to view."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 17,
@@ -301,7 +1003,42 @@
     "text": "A Rabelaisian figure to criticize press",
     "enumeration": "7"
    },
-   "solution": "PANURGE"
+   "solution": "PANURGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Rabelaisian figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "criticize",
+       "at": 24,
+       "gives": "PAN",
+       "note": "to pan a play is to criticize it harshly"
+      },
+      {
+       "words": "press",
+       "at": 34,
+       "gives": "URGE",
+       "note": "to press someone to do something is to urge them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coarse, larger-than-life character is there to attack the newspapers.",
+     "walkthrough": "'press' looks like the newspapers, but it is a verb.",
+     "definitionFit": "Panurge is the crafty, roguish companion of Pantagruel in the novels of the French writer Rabelais."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "press"
+    }
+   }
   },
   {
    "number": 18,
@@ -315,7 +1052,41 @@
     "text": "One French link with divorce?",
     "enumeration": "8"
    },
-   "solution": "UNCOUPLE"
+   "solution": "UNCOUPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "divorce",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One French",
+       "at": 0,
+       "gives": "UN",
+       "note": "un is the French word for one"
+      },
+      {
+       "words": "link",
+       "at": 11,
+       "gives": "COUPLE",
+       "note": "to couple railway carriages is to link them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is there some connection between a person from France and a marriage breaking up?",
+     "definitionFit": "To divorce two things is to separate or disconnect them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 19,
@@ -329,7 +1100,49 @@
     "text": "Pooch raised row about sin",
     "enumeration": "7"
    },
-   "solution": "TERRIER"
+   "solution": "TERRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pooch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "raised row",
+       "at": 6,
+       "gives": "TIER",
+       "note": "a tier is one of a set of rows, each higher than the last, as in a theatre"
+      },
+      {
+       "words": "sin",
+       "at": 23,
+       "gives": "ERR",
+       "note": "to err is to do wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The dog kicked up a fuss over some wrongdoing.",
+     "walkthrough": "In a down clue 'raised' usually signals a reversal; here it only describes the row.",
+     "definitionFit": "Pooch is slang for a dog, and this is one kind of dog."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 20,
@@ -343,7 +1156,59 @@
     "text": "Severe, neat arrangement about a file",
     "enumeration": "10"
    },
-   "solution": "ASTRINGENT"
+   "solution": "ASTRINGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Severe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arrangement",
+         "at": 13,
+         "note": "an arrangement sets things out in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "neat",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "a file",
+       "at": 31,
+       "gives": "STRING",
+       "note": "a file is a line of people or things one behind another, which is also a string"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stern, tidy system governs how a folder is kept.",
+     "walkthrough": "'arrangement' turns NEAT into AENT, and 'about' wraps that around STRING.",
+     "definitionFit": "Both describe something harsh or biting, such as a stern critic's remarks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "file"
+    }
+   }
   },
   {
    "number": 21,
@@ -357,7 +1222,47 @@
     "text": "Many out of bed, son —: you're the worse for drink in yours",
     "enumeration": "4"
    },
-   "solution": "CUPS"
+   "solution": "CUPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you're the worse for drink in yours",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100, a large number"
+      },
+      {
+       "words": "out of bed",
+       "at": 5,
+       "gives": "UP",
+       "note": "someone who is up has left their bed"
+      },
+      {
+       "words": "son",
+       "at": 17,
+       "gives": "S",
+       "note": "S is the family-tree abbreviation for son"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent tells a hung-over child that most people have already risen.",
+     "definitionFit": "Someone 'in their cups' is drunk, so if you are in yours you have had too much."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Many"
+    }
+   }
   },
   {
    "number": 22,
@@ -371,7 +1276,51 @@
     "text": "Good -gone out with a bird",
     "enumeration": "6"
    },
-   "solution": "PIGEON"
+   "solution": "PIGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bird",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good",
+       "at": 0,
+       "gives": "PI",
+       "note": "pi is British slang, short for pious, meaning good in a sanctimonious way"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 11,
+         "note": "out can mean out of place, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gone",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Splendid: he has left the house with a girl.",
+     "definitionFit": "This plump grey flier is a familiar sight in city squares."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 23,
@@ -385,7 +1334,42 @@
     "text": "Go about with a business figure",
     "enumeration": "8"
    },
-   "solution": "TURNOVER"
+   "solution": "TURNOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a business figure",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go",
+       "at": 0,
+       "gives": "TURN",
+       "note": "a go is a turn in a game"
+      },
+      {
+       "words": "about",
+       "at": 3,
+       "gives": "OVER",
+       "note": "over can mean about or concerning, as in a quarrel over money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep company with some important executive.",
+     "walkthrough": "The 'figure' looks like a person, but it is a sum of money.",
+     "definitionFit": "It is the total value of a company's sales over a period, a number in its accounts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 24,
@@ -399,7 +1383,47 @@
     "text": "Check about right heraldic colour",
     "enumeration": "4"
    },
-   "solution": "VERT"
+   "solution": "VERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heraldic colour",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Check",
+       "at": 0,
+       "gives": "VET",
+       "note": "to vet someone is to check their background"
+      },
+      {
+       "words": "right",
+       "at": 12,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes sure that a coat of arms is painted in the proper shade.",
+     "definitionFit": "It is the name used for green on coats of arms, from the French."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 25,
@@ -413,7 +1437,40 @@
     "text": "Out of the stirrup, tedium broke in",
     "enumeration": "8"
    },
-   "solution": "IRRUPTED"
+   "solution": "IRRUPTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "broke in",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Out of",
+       "at": 0,
+       "note": "the letters are to be taken out of a longer run of text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stirrup, tedium",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once the rider's foot slipped from its support, boredom set in.",
+     "definitionFit": "To irrupt is to enter suddenly or by force, the opposite of bursting out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "broke"
+    }
+   }
   },
   {
    "number": 26,
@@ -427,7 +1484,58 @@
     "text": "After end of season consumer is more nicely proportioned",
     "enumeration": "6"
    },
-   "solution": "NEATER"
+   "solution": "NEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more nicely proportioned",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "one piece follows another in the charade"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 6,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "season",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "consumer",
+       "at": 20,
+       "gives": "EATER",
+       "note": "one who consumes food eats it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once the seasonal feasting is over, a shopper has a better figure.",
+     "definitionFit": "Something neat is trim and well shaped, and the comparative makes it more so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "consumer"
+    }
+   }
   },
   {
    "number": 27,
@@ -441,7 +1549,35 @@
     "text": "A bit of money once",
     "enumeration": "10"
    },
-   "solution": "THREEPENNY"
+   "solution": "THREEPENNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of money once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bit of money once",
+       "at": 0,
+       "note": "a bit is an old word for a coin, and one British coin no longer used was known by this word before 'bit'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A bit' seems to mean a small amount, but it is the British name for a coin, withdrawn around 1971 when the currency went decimal.",
+     "definitionFit": "The threepenny bit was a British coin worth three old pence, no longer in use."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bit"
+    }
+   }
   }
  ]
 }
