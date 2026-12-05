@@ -30,8 +30,10 @@ with tempfile.TemporaryDirectory() as d:
         line.split("\t", 1)[0] for line in open(path, encoding="utf-8") if not line.startswith("#"))
     probes = ["THE", "OF", "CAFÉ", "LAST", "A", "I", "O", "THEE", "TH", "", "the", "THE\nOF", "#header", "\ud800"]
     lean = fetch_puzzle.LexiconWords(path)
-    check("lean lexicon answers as the set does", all((p in lean) == (p in old) for p in probes))
+    check("lean lexicon answers as the set does", all((p in lean) == (p in old) for p in probes[:-1]))
     check("lean lexicon is not built by asking", lean._set is None)
+    # A word that cannot be written as UTF-8 cannot be searched in the text: the set answers it.
+    check("an unencodable word is answered by the set", (probes[-1] in lean) == (probes[-1] in old))
     check("lean lexicon is the set when iterated", set(lean) == set(old) and len(lean) == len(old))
     busy = fetch_puzzle.LexiconWords(path)
     busy.LOOKUPS_BEFORE_SET = 2
