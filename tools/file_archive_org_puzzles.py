@@ -8069,7 +8069,27 @@ def tele_numbered_found(words, number, box):
     """[box] of the heading rows "No. N ACROSS" (N `number`) one reader's `words` of the numbered band hold over title box `box` by more
     than its height, a Quick caption standing under them."""
     lines = printed_lines(words)
-    return [b for n, b in tele_numbered_heads(lines, quick_captions(lines)) if n == number and box[1] - b[3] > box[3] - box[1]]
+    quick = quick_captions(lines)
+    found = [b for n, b in tele_numbered_heads(lines, quick) if n == number and box[1] - b[3] > box[3] - box[1]]
+    # The page prints two clue lists, each under its own ACROSS/DOWN pair: with no "No. N ACROSS" row, the cryptic's pair is the
+    # one standing over the Quick's caption and not under one (the 1999-2000 weekday prints "Crossword No N" a row over its pair).
+    return found or [b for b in tele_pair_heads(lines, quick) if box[1] - b[3] > box[3] - box[1]]
+
+
+def tele_pair_heads(lines, quick=()):
+    """[box] of the ACROSS words of printed `lines` that have a DOWN word at about their height to their right (TELEGRAPH_PAIR_Y),
+    a Quick caption in `quick` standing under them and none over: the cryptic's heading pair, the Quick's lying under its caption."""
+    downs = [box_of(ws) for ws in lines if TELEGRAPH_DOWN_LINE.match(" ".join(w[4] for w in ws))]
+    heads = []
+    for ws in lines:
+        text = " ".join(w[4] for w in ws)
+        box = box_of(ws)
+        if len(text) >= TELEGRAPH_HEAD_LEN or not ACROSS_LINE.match(text) or QUICK_CAPTION.search(text) or under_quick(box, quick) \
+                or not quick or any(c[1] < box[1] for c in quick):
+            continue
+        if any(abs(dn[1] - box[1]) <= TELEGRAPH_PAIR_Y and dn[0] > box[0] for dn in downs):
+            heads.append(box)
+    return heads
 
 
 def tele_title_under_quick(d, hit):
@@ -39135,7 +39155,18 @@ def quick_held(puzzle, old, tool=TOOL):
         for e in p["entries"]:
             out.setdefault(e.get("direction"), []).append({"text": (e.get("clue") or {}).get("text") or ""})
         return out
-    return quick_set(clues(old)) and not quick_set(clues(puzzle))
+    return quick_lists(clues(old), old) and not quick_lists(clues(puzzle), puzzle)
+
+
+def quick_lists(parsed, puzzle):
+    """Whether `parsed` clues of `puzzle` are a Quick's: the whole set (quick_set), or for a Telegraph or Sunday Telegraph
+    puzzle (DIRECTION_GUARDED's series) one direction's list (concise_gale: the cryptic's Across laid with the Quickie's Down),
+    so the cryptic's reading replaces that list too, the held one's answers and annotations not carried to the new clues."""
+    if quick_set(parsed):
+        return True
+    papers = {GALE_TELEGRAPH.series: GALE_TELEGRAPH, GALE_SUNDAY_TELEGRAPH.series: GALE_SUNDAY_TELEGRAPH}
+    paper = papers.get(str(puzzle.get("id", "")).rsplit("-", 1)[0])
+    return paper is not None and paper.key in DIRECTION_GUARDED and concise_gale(paper, parsed)
 
 
 def half_turn(grid):
