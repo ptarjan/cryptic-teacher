@@ -123,7 +123,8 @@ def refresh(series):
         with conn:
             conn.executemany("INSERT OR REPLACE INTO files VALUES(?,?,?,?,?)", seen)
             for pat, sig in conn.execute("SELECT pat, sig FROM held WHERE series=?", (series,)).fetchall():
-                sigs.setdefault(pat, sig)
+                if pat in pats:   # a pattern no filed puzzle prints any more goes
+                    sigs.setdefault(pat, sig)
             conn.execute("DELETE FROM held WHERE series=?", (series,))
             conn.executemany("INSERT INTO held VALUES(?,?,?)", [(series, p, s) for p, s in sigs.items() if s])
             conn.execute("INSERT OR REPLACE INTO meta VALUES(?,?)", (series, time.time()))
