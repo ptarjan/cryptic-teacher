@@ -41,6 +41,12 @@ automatically instead of quietly replacing it.
 Usage:
   python3 tools/apply_solution.py 30080 --fill fill.json --model opus
   python3 tools/apply_solution.py 30080 --fill fill.json --check-only
+
+A fill file's `<fill>.patch` beside it ({"8-across": {"definition": "..."}}) is merged
+into it first: a field given replaces it, null removes it, an entry given as null is
+dropped; the fill is written back and the patch deleted. Fixing a few entries is one
+Write of that file and a re-run, never a script (the runs' shell refuses inline
+scripts holding quotes and braces). `--patch FILE` merges any other file the same way.
 """
 import argparse
 import datetime
@@ -621,6 +627,30 @@ def render_grid(puzzle, cells):
     return "\n".join(rows)
 
 
+def merge_patch(fill, patch):
+    """`fill` with `patch` merged in: per entry, a dict patch replaces the fields it names
+    (null removes one), a string patch is the entry's whole answer, null drops the entry."""
+    for eid, fix in patch.items():
+        if fix is None:
+            fill.pop(eid, None)
+        elif isinstance(fix, dict):
+            cur = fill.get(eid)
+            cur = dict(cur) if isinstance(cur, dict) else ({"answer": cur} if cur else {})
+            for k, v in fix.items():
+                if v is None:
+                    cur.pop(k, None)
+                else:
+                    cur[k] = v
+            fill[eid] = cur
+        else:
+            fill[eid] = fix
+    return fill
+
+
+PATCH_HOW = ("To mend entries: Edit the fill file, or Write <fill>.patch beside it "
+             '({"8-across": {"definition": "..."}}) and re-run; it is merged in (no script).')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -632,6 +662,7 @@ def main():
     ap.add_argument("--fill", required=True,
                     help='JSON file mapping entry id -> answer and definition, e.g. '
                          '{"1-across": {"answer": "POPULAR FRONT", "definition": "Left-wing alliance"}}')
+    ap.add_argument("--patch", help="JSON file of entry id -> fields to merge into the fill first (deleted once merged)")
     ap.add_argument("--model", default="unknown", help="which model produced the fill")
     ap.add_argument("--effort", default="", help="the effort it ran at (A/B arm, tools/ab_report.py)")
     ap.add_argument("--check-only", action="store_true",
@@ -644,6 +675,17 @@ def main():
     if not isinstance(fill, dict):
         raise SystemExit('--fill must be a JSON object of entry id -> '
                          '{"answer": ..., "definition": ...}')
+    patches = [Path(x) for x in (args.patch, str(args.fill) + ".patch") if x and Path(x).is_file()]
+    for pf in patches:
+        patch = json.loads(pf.read_text(encoding="utf-8"))
+        if not isinstance(patch, dict):
+            raise SystemExit("a patch must be a JSON object of entry id -> {field: value}")
+        fill = merge_patch(fill, patch)
+    if patches:
+        Path(args.fill).write_text(json.dumps(fill, indent=0, ensure_ascii=False), encoding="utf-8")
+        for pf in patches:
+            pf.unlink()
+        print(f"merged {', '.join(pf.name for pf in patches)} into {Path(args.fill).name}")
     # A filed puzzle wins over a clues-only copy of the same id (a stale reading).
     waiting = (clues_only.read(args.number)
                if "-" in args.number and not puzzle_paths.find(args.number) else None)
@@ -656,6 +698,7 @@ def main():
             print(f"{args.number}: REJECTED, held clues-only, nothing written:")
             for p in problems:
                 print(f"  {p}")
+            print(PATCH_HOW)
             raise SystemExit(1)
         path = puzzle_paths.file_for(puzzle)
         generator = waiting["source"]["acquiredBy"]
@@ -698,6 +741,7 @@ def main():
             print(f"  {p}")
         if len(problems) > 40:
             print(f"  ... and {len(problems) - 40} more")
+        print(PATCH_HOW)
         raise SystemExit(1)
 
     print("all entries answered, all lengths right, every crossing agrees")

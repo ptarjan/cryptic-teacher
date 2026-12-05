@@ -14,7 +14,9 @@ it found sits beside it as <id>.json, so a later run does not read the ledgers
 (~140 MB, once per annotation run) again. Delete the .json after a refile.
 
 Prints why there is no crop (not filed off a scan, the edition or its reading
-no longer cached) and exits 1.
+no longer cached) on stdout and exits 0: "no scan to show" is an answer, and a
+non-zero exit made every annotation session that asked count a failed tool call.
+--help prints this and exits 0.
 """
 import fnmatch
 import hashlib
@@ -247,12 +249,11 @@ def crop(pid, cache=None, crops=None):
 def main(argv):
     if len(argv) != 1 or argv[0].startswith("-"):
         print(__doc__.strip())
-        return 2
+        return 0
     try:
         print(crop(argv[0]))
     except NoCrop as why:
-        print(f"scan_crop: {why}", file=sys.stderr)
-        return 1
+        print(f"scan_crop: no crop, nothing to read off a scan: {why}")
     return 0
 
 

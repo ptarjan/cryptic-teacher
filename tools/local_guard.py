@@ -193,7 +193,9 @@ def _command_verdict(cmd, depth=0):
     if (first not in ALLOWED_PROGRAMS and PUZZLE_SCAN.search(cmd)
             and PUZZLE_WORD.search(cmd) and JSON_WORD.search(cmd)
             and re.search(r"python[\d.]*\s+(-\w*c\b|-\s|-$)|python[\d.]*.*<<", cmd)):
-        return "python scanning every puzzles/**/*.json"
+        return ("python scanning every puzzles/**/*.json. To read ONE puzzle: "
+                "`python3 tools/puzzle_paths.py <id>` prints its file (then Read it), and "
+                "`python3 tools/annotate_check.py --show <id> 6-down ...` prints clues as filed")
     # $(...) and backticks run too: judge their bodies as commands.
     for sub in re.findall(r"\$\(([^()]*)\)|`([^`]*)`", cmd):
         for body in sub:
