@@ -241,20 +241,24 @@ _DISTRIBUTED = (
 
 
 def _distributed_cut(text, cvals, cuts):
-    """Whether the deletion's indicator `text` is a plural or an adverb for each word, the charade has as
-    many pieces as the deletion takes letters, and every piece loses exactly one of them at the place the
-    indicator names (UNCLE+OTHER less E and R, "without bottoms": each word's last; KEEP+LEER less EE,
-    "half-heartedly": each word's heart). Round 23: the indicator acts on each piece, so nothing narrows it
-    to one: the deletion over the charade is the right tree."""
+    """How the deletion's indicator `text` stands to the charade when it is a plural or an adverb for each
+    word, the charade has as many pieces as the deletion takes letters, and every piece loses exactly one of
+    them: "at place" when each loses it where the indicator names (UNCLE+OTHER less E and R, "without
+    bottoms": each word's last; KEEP+LEER less EE, "half-heartedly": each word's heart), "misplaced" when
+    the letters are in the pieces but not at that place (UNCLE+OTHER less U and O: not their bottoms), None
+    when the indicator or the shape is not of this kind. Round 23: the indicator acts on each piece, so
+    nothing narrows it to one: a deletion over the charade is the right tree, but only at the named place."""
     at = [place for rx, place in _DISTRIBUTED if rx.search(text)]
     letters = "".join(v[0] for v in cuts)
     if len(at) != 1 or len(cvals) < 2 or len(letters) != len(cvals):
-        return False
+        return None
+    anywhere = False
     for combo in itertools.product(*cvals):
         for order in set(itertools.permutations(letters)):
             if all(at[0](ch, piece) for ch, piece in zip(order, combo)):
-                return True
-    return False
+                return "at place"
+            anywhere = anywhere or all(ch in piece for ch, piece in zip(order, combo))
+    return "misplaced" if anywhere else None
 
 
 def deletion_inside_node(node, clue, want=None, in_fodder=False):
@@ -279,8 +283,9 @@ def deletion_inside_node(node, clue, want=None, in_fodder=False):
         return False
     if any(not v for v in cvals) or any(not v for v in cuts):
         return False
-    if _distributed_cut(text, cvals, cuts):
-        return False
+    distributed = _distributed_cut(text, cvals, cuts)
+    if distributed:
+        return distributed == "misplaced"
     heart, half = bool(_DEL_HEART.search(text)), bool(_DEL_HALF.search(text))
     named = bool(_DEL_END.search(text) or _DEL_HEAD.search(text) or (_DEL_MIDDLE.search(text) and not heart))
     for reading in ((None, want) if want else (None,)):

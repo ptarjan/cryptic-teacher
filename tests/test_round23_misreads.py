@@ -44,8 +44,9 @@ dele = lambda inds, cut: {"op": "deletion", "indicators": [{"text": t, "at": a} 
                           "parts": [{"words": "cry", "gives": "SQUAWK"}, cut]}
 check("del<cut><short> over one cut letter is one phrase (SQUAW)", 0, v.double_indicators(
     dele([("cut", 5), ("short", 13)], {"gives": "K"})))
-check("del<losing><without> with no joined phrase is still two indicators", 1, v.double_indicators(
-    dele([("losing", 5), ("without", 13)], {"gives": "K"})))
+# both halves must be deletion words on their own ("without" is a container word as often as a deletion one)
+check("del<losing><dropping> with no joined phrase is still two indicators", 1, v.double_indicators(
+    dele([("losing", 5), ("dropping", 13)], {"gives": "K"})))
 check("del<cut><short> taking two cuts is still two", 1, v.double_indicators(
     dele([("cut", 5), ("short", 13)], {"gives": "KW"})))
 
@@ -73,7 +74,8 @@ check("[Youngster losing head]ID is still a folded cut", 1, v.behead_in_leaf(
 
 # upfront is U + front, a word that names its own pick; a plain word is still a bare initial
 check("[upfront]U names its own pick (AUGUR)", 0, v.bare_initials({"op": "charade", "parts": [{"words": "upfront", "gives": "U"}]}))
-check("[upset]U is still a bare initial", 1, v.bare_initials({"op": "charade", "parts": [{"words": "upset", "gives": "U"}]}))
+# (words under BARE_INITIAL_MIN_LETTERS, 6, are never flagged, so the plain word must have 6+ letters)
+check("[upended]U is still a bare initial", 1, v.bare_initials({"op": "charade", "parts": [{"words": "upended", "gives": "U"}]}))
 
 print("FAILED" if fails else "all ok", fails)
 sys.exit(1 if fails else 0)

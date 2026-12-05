@@ -39,7 +39,7 @@ class BareInitialDictionary(unittest.TestCase):
         for w, k in (("humidity", "H"), ("distance", "D"), ("ungraded", "U"), ("southerner", "S"),
                      ("follows", "F"), ("grande", "G"), ("runner", "R"), ("reversed", "R")):
             self.assertEqual(V.bare_initials(leaf_tree(w, k)), 1, (w, k))
-        self.assertEqual(V.bare_initials(leaf_tree("favourite", "F")), 1)
+        self.assertEqual(V.bare_initials(leaf_tree("fastidious", "F")), 1)  # favourite F is the owner's pick (round 23)
         self.assertEqual(V.bare_initials(leaf_tree("damnedest", "D")), 1)
 
 
