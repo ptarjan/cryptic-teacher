@@ -2428,6 +2428,8 @@ for code in (errno.EHOSTDOWN, errno.ENOTCONN, errno.ESTALE, errno.EIO, errno.EAC
     check(f"media_down: {errno.errorcode[code]} on a path under the media root", True,
           downloads.media_down(host_down(on_share + "/filed.jsonl", code)))
 check("media_down: the media root's own folder (pathlib's mkdir stat, 10-23)", True, downloads.media_down(host_down()))
+check("media_down: the Gale crosswords folder beside the root (a Jumbo page, 12-05)", True,
+      downloads.media_down(host_down(str(downloads.GALE_CROSSWORDS / "TimesJumbo" / "Fetched"), errno.EIO)))
 check("mirror: the same errno on a path off the share is no outage", False,
       downloads.media_down(host_down(str(T / "filed.jsonl"))))
 check("mirror: a missing file on the share is no outage", False,

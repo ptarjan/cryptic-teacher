@@ -43,12 +43,13 @@ MEDIA_DOWN_ERRNOS = frozenset({errno.EHOSTDOWN, errno.ENOTCONN, errno.ESTALE, er
 
 
 def on_media(path):
-    """Whether `path` (a str, bytes or Path) is under ROOT or MEDIA_ROOT. Spelled, not
-    resolved: resolving would ask the share that is down."""
+    """Whether `path` (a str, bytes or Path) is under ROOT, MEDIA_ROOT or GALE_CROSSWORDS (beside
+    ROOT: under CT_DOWNLOADS MEDIA_ROOT is ROOT alone, and an outage met on a Jumbo page ended the
+    queue). Spelled, not resolved: resolving would ask the share that is down."""
     if path is None:
         return False
     p = os.path.abspath(os.fsdecode(path))
-    for root in {os.path.abspath(ROOT), os.path.abspath(MEDIA_ROOT)}:
+    for root in {os.path.abspath(ROOT), os.path.abspath(MEDIA_ROOT), os.path.abspath(GALE_CROSSWORDS)}:
         if root != os.sep and (p == root or p.startswith(root.rstrip(os.sep) + os.sep)):
             return True
     return False
