@@ -25,6 +25,7 @@ import json
 import re
 from pathlib import Path
 
+#: Read at each call, so a test that points it at a temp folder never touches the real tables.
 DATA = Path(__file__).resolve().parent / "data"
 #: The ledgers kept as folders.
 SHARDED = ("source_clue_wrong", "blog_disagree")
@@ -47,14 +48,14 @@ def sharded(name):
     return name in SHARDED
 
 
-def folder(name, data=DATA):
-    return Path(data) / name
+def folder(name, data=None):
+    return Path(data or DATA) / name
 
 
-def files(name, data=DATA):
+def files(name, data=None):
     """The files holding table `name`, sorted."""
     if not sharded(name):
-        p = Path(data) / f"{name}.json"
+        p = Path(data or DATA) / f"{name}.json"
         return [p] if p.exists() else []
     d = folder(name, data)
     return sorted(d.glob("*.json")) if d.is_dir() else []
@@ -79,7 +80,7 @@ def _read(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def load(name, data=DATA):
+def load(name, data=None):
     """Table `name` whole: {"puzzle id/entry id": row}."""
     rows = {}
     for p in files(name, data):
@@ -95,11 +96,11 @@ def split(rows):
     return out
 
 
-def save(name, rows, data=DATA):
+def save(name, rows, data=None):
     """Write table `name` as `rows`: a shard whose rows are unchanged is not
     touched, a shard with none left is removed. Returns the paths written."""
     from json_merge import dump_lines, write_atomic
-    data = Path(data)
+    data = Path(data or DATA)
     if not sharded(name):
         p = data / f"{name}.json"
         write_atomic(p, dump_lines(rows))
