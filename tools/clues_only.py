@@ -153,14 +153,16 @@ def write(record, root=None):
     return path
 
 
-def from_book(meta, across, down, generator):
+def from_book(meta, across, down, generator, preamble=None):
     """(record, problems) for a book puzzle whose grid was not found. `meta` is
     file_penguin_puzzle.build's puzzle for it (id, number, name, setter, year,
-    source.url), so the id and title are the ones the grid puzzle will carry."""
+    source.url), so the id and title are the ones the grid puzzle will carry.
+    `preamble` is the setter's instructions the book prints above the clues."""
     clues, problems = lights_from_spec(across, down)
     record = {key: meta[key] for key in ("id", "number", "series", "name", "setter",
                                          "date", "year") if meta.get(key)}
-    record.update({"dimensions": {"cols": 15, "rows": 15},
+    record.update({**({"preamble": preamble} if preamble else {}),
+                   "dimensions": {"cols": 15, "rows": 15},
                    "source": {"url": meta["source"]["url"], "acquiredBy": generator,
                               "acquiredOn": datetime.date.today().isoformat()},
                    "clues": clues})
@@ -349,6 +351,8 @@ def _book_build(record, answers):
                     "puzzle": {"dimensions": {"cols": len(grid[0]), "rows": len(grid)},
                                "entries": entries}},
                    identifier, "unsolved", unsolved=True)
+    if record.get("preamble"):
+        puzzle["preamble"] = record["preamble"]
     return puzzle, []
 
 

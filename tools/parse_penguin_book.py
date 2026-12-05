@@ -422,6 +422,72 @@ def jigsaw_method(lines: list[str]) -> str | None:
     return None
 
 
+# The setter's instructions a leaf prints between its number and its Across
+# heading are prose; what else sits there is the number, a title or byline
+# ("PIECES OF EIGHT III BY SMOKEY"), a dedication, a note of the date the paper
+# ran the puzzle, grid digits and OCR noise, none of it prose.
+TITLE_BY_RE = re.compile(r"\bBY\b", re.IGNORECASE)
+DATE_NOTE_RE = re.compile(r"^Note:.*\bfirst appeared\b", re.IGNORECASE)
+SENTENCE_END_RE = re.compile(r"[.!?)”\"’']$")
+
+
+def _prose_block(block: list[str]) -> bool:
+    """Whether a run of non-blank lines is a sentence or more of English: five
+    words of three letters or more, most of them lower case (OCR noise and
+    titles are not), and no line ending in a clue's enumeration."""
+    words = [w for w in re.findall(r"[A-Za-z][A-Za-z’'\-]*", " ".join(block))
+             if len(w) >= 3]
+    lower = [w for w in words if w[0].islower()]
+    tokens = " ".join(block).split()
+    spelt = [t for t in tokens if re.fullmatch(r"[\w’'\"(),.;:!?*\-–—‘“”&%]+", t)
+             and not re.search(r"[\^|<>{}\[\]~_=]", t)]
+    return (len(words) >= 5 and len(lower) >= 0.6 * len(words)
+            and len(spelt) >= 0.9 * len(tokens)
+            and not any(ENUMERATION_RE.search(line.strip()) for line in block))
+
+
+def instructions(lines: list[str]) -> str | None:
+    """The setter's instructions printed before a leaf's Across heading, as one
+    paragraph run on from the next: the prose blocks of `lines`, their line
+    breaks joined (a hyphen that ends a line closes up), a block cut off from
+    the one after it by a title or a page break (the sentence not yet ended)
+    run on to it, and runs of spaces made one. A title ("... BY SMOKEY"), the
+    leaf's number, grid digits and OCR noise are left out, and a capitalised
+    heading with no "BY" (a list of clues that follows) ends the instructions.
+    None when the leaf prints none. Paragraphs run on in one string, as every
+    filed preamble is."""
+    blocks, block = [], []
+    for line in lines + [""]:
+        if line.strip():
+            block.append(line.strip())
+        elif block:
+            blocks.append(block)
+            block = []
+    paras: list[str] = []
+    joined = False
+    for block in blocks:
+        text = " ".join(block)
+        if _prose_block(block) and not DATE_NOTE_RE.match(text):
+            text = re.sub(r"(?<=\w)-\s+(?=[a-z])", "-", text)
+            text = re.sub(r"\s+", " ", text).strip()
+            if paras and joined:
+                paras[-1] += " " + text
+            else:
+                paras.append(text)
+            joined = not SENTENCE_END_RE.search(text)
+        elif paras and text.upper() == text and not TITLE_BY_RE.search(text) \
+                and re.search(r"[A-Z]{3}", text):
+            if not joined:
+                if SENTENCE_END_RE.search(text):
+                    continue
+                break   # a heading: what follows is not the instructions
+            # capitals closing a sentence the page cut off ("... YES, MY / PAIRED NAMES ARE SPIED.")
+            paras[-1] += " " + re.sub(r"\s+", " ", text)
+            joined = not SENTENCE_END_RE.search(text)
+    paras = [p for p in paras if not p[0].islower()]
+    return " ".join(paras) or None
+
+
 def segment_clues(lines: list[str]) -> list[str]:
     """Join wrapped lines into one raw chunk per clue, boundary-anchored on
     the enumeration (or a "See N" cross-reference) at the END of a clue,
@@ -565,6 +631,9 @@ def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
         if down:
             down += continued_down(down, rest, leaves)
         record["across"], record["down"] = across, down
+        # The setter's instructions, printed above the Across heading.
+        if text := instructions(raw_lines[:content_start - 1]):
+            record["preamble"] = text
     elif mode == "jigsaw":
         record["clues"] = [parse_clue_chunk(c) for c in segment_clues(content_lines)]
         # The "Method:" instruction is the jigsaw's preamble: it is what says

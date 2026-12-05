@@ -13,6 +13,9 @@ triage annotate). The note is in the blog's quotation of it
 ("The preamble told us that ..."), in the paper's printable copy, or in the
 puzzle's own theme clue.
 
+A puzzle still held as its clues alone (tools/clues_only.py) takes the same
+rows: its record's `preamble` is what the grid puzzle built from it carries.
+
 The wording is the setter's, as the source prints it: only the source's own
 interpolations (a blogger's bracketed gloss, an overprint's doubled word) are
 dropped, and `source` says where. A preamble already on the file is replaced
@@ -28,6 +31,7 @@ import argparse
 import json
 import sys
 
+import clues_only
 import puzzle_paths
 from fetch_puzzle import read_puzzle_file, write_puzzle_file
 
@@ -56,15 +60,19 @@ def main(argv=None):
     changed, same, missing = [], [], []
     for pid in args.ids or rows:
         path = puzzle_paths.find(pid)
-        if path is None:
+        held = path is None and clues_only.find(pid)
+        if path is None and not held:
             missing.append(pid)
             continue
-        puzzle, moved = apply(read_puzzle_file(path), rows[pid])
+        puzzle, moved = apply(read_puzzle_file(path) if path else clues_only.read(pid), rows[pid])
         if not moved:
             same.append(pid)
             continue
         if not args.dry_run:
-            write_puzzle_file(path, puzzle)
+            if path:
+                write_puzzle_file(path, puzzle)
+            else:
+                clues_only.write(puzzle)
         changed.append(pid)
     print(f"{'would change' if args.dry_run else 'changed'} {len(changed)}: {' '.join(changed)}")
     if same:

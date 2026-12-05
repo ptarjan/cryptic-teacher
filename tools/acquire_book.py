@@ -424,6 +424,8 @@ def file_unsolved(puzzle_meta, grid, across, down, identifier, out_dir):
                           "entries": entries}}
     try:
         built = build_penguin(record, identifier, "unsolved", unsolved=True)
+        if puzzle_meta.get("preamble"):
+            built["preamble"] = puzzle_meta["preamble"]
     except SystemExit as err:
         # file_penguin_puzzle refuses rather than guesses, which is right; a
         # refusal is this puzzle's problem and not the run's, so it is caught,
@@ -458,7 +460,8 @@ def file_clues_only(puzzle_meta, across, down, identifier, clues_dir):
                              identifier, "unsolved", unsolved=True)
     except SystemExit as err:
         return None, [f"tools/file_penguin_puzzle.py refused it: {err}"]
-    record, problems = clues_only.from_book(meta, across, down, "tools/acquire_book.py")
+    record, problems = clues_only.from_book(meta, across, down, "tools/acquire_book.py",
+                                            preamble=puzzle_meta.get("preamble"))
     if problems:
         return None, problems
     try:
@@ -731,7 +734,8 @@ def screen_puzzles(args, puzzles, quality, rows, clues_dir):
             # clues are re-filed from this reading, so a parser fix reaches them.
             rows[bn]["status"] = "held-clues-only"
             this_read.add_keys(pid, leaf_keys(across, down))
-            path, problems = file_clues_only({"book_number": bn, "setter": p.get("setter")},
+            path, problems = file_clues_only({"book_number": bn, "setter": p.get("setter"),
+                                              "preamble": p.get("preamble")},
                                              across, down, args.identifier, clues_dir)
             rows[bn]["filed"] = str(path) if path else None
             rows[bn]["filing"] = "re-filed clues-only" if path else "refused clues-only"
@@ -740,7 +744,8 @@ def screen_puzzles(args, puzzles, quality, rows, clues_dir):
             clues_filed += 1 if path else 0
         else:
             this_read.add_keys(pid, leaf_keys(across, down))
-            jobs.append({"book_number": bn, "across": across, "down": down})
+            jobs.append({"book_number": bn, "across": across, "down": down,
+                         "preamble": p.get("preamble")})
     print(f"screen: {len(jobs)} to search, {len(puzzles) - len(jobs)} rejected "
           f"or held clues-only")
     return jobs, clues_filed
@@ -752,8 +757,8 @@ def file_row(args, jobs, counts, clues_dir, puzzle_dir, bn, row):
     if not args.file:
         row["filing"] = "not attempted (--file not given)"
         return 0
-    meta = {"book_number": bn, "setter": row["setter"]}
     spec = next(j for j in jobs if j["book_number"] == bn)
+    meta = {"book_number": bn, "setter": row["setter"], "preamble": spec.get("preamble")}
     if row["status"] != "exact-unique":
         # Only the clues are mandatory: a search that did not settle on
         # one grid leaves the answers to settle it.
