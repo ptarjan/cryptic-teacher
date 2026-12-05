@@ -6206,6 +6206,37 @@ def tidied_lines(lines, wins):
     return out if changed else lines
 
 
+#: WIDEN_WINDOW (an alternate window, read-time, no scan key moves): a window under the grid whose right edge runs through a
+#: clue column. The window ends RIGHT_REACH past the grid, and a page whose clue columns stand wider than its grid (1944-06-27:
+#: grid x 3212-4014, four columns of 235 px at pitch 250 from x 3245 to 4240) gives that last column to the window as slivers
+#: ("SO", "3T", "W": CUT or more boxes ending on the edge, crop_window.cut_edge's words test), so every reader's list lacks a
+#: column and refuses "no ACROSS and DOWN lists" (the 2-reader rule needs two readings of one list). The window is widened to the
+#: next column the evenly pitched number columns left of the slivers imply, and every reader reads it. Tried after a poor read,
+#: kept only if _read_best scores it better.
+WIDEN_HEADS = 2
+
+
+def widen_right(words, x1, top, bottom):
+    """The x of the right edge a window cut at `x1` should have, when its `words` (one reading's boxes) show slivers of a clue
+    column on that edge (crop_window.CUT boxes ending at it, started before it) and at least WIDEN_HEADS columns of clue numbers
+    left of the slivers stand evenly pitched: that column's number x plus the pitch past the last full column's number, or None."""
+    edge = crop_window.EDGE
+    cut = [w for w in words if w[2] >= x1 - edge and w[0] < x1 - edge and top <= w[1] <= bottom]
+    if len(cut) < crop_window.CUT:
+        return None
+    start = min(w[0] for w in cut)
+    groups = [g for g in indy_starts(words, 0, start - INDY_COLUMN_SNAP, top, bottom) if len(g) >= INDY_COLUMN_MIN]
+    heads = [g[len(g) // 2] for g in groups]
+    if len(heads) < WIDEN_HEADS or any(b - a < 150 for a, b in zip(heads, heads[1:])):
+        return None
+    pitch = sorted(b - a for a, b in zip(heads, heads[1:]))
+    pitch = pitch[len(pitch) // 2]
+    if any(abs((b - a) - pitch) > 0.25 * pitch for a, b in zip(heads, heads[1:])):
+        return None
+    right = heads[-1] + 2 * pitch - INDY_UNDER_GAP
+    return right if x1 < right <= x1 + pitch else None
+
+
 def unread_numbers(grid, cols):
     """The light numbers of `grid` (a read grid's rows) no reading of `cols` ({reader: [[(y0, y1,
     x0, x1, text)] per column]}, columns()) opens a clue line on, nor reads as a clue's number
@@ -21837,6 +21868,9 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # A 1985-2000 Gale Telegraph grid whose first column the crop under the ACROSS-word title cut off (TELE_LEFT).
     if paper.key == "galetelegraph" and paper.clues_above and gbox is not None:
         gbox = tele_left_grid(img, hit["box"], gbox)
+    if kind == "widen" and gbox is not None and side == "below" and alt_x and alt_x > gbox[2]:
+        # WIDEN_WINDOW: the window under the grid reaches the clue column its right edge cut (widen_right's x).
+        gbox = (gbox[0], gbox[1], int(alt_x), gbox[3])
     # The Gale Telegraph titles read from the page's headings (TELE_OVER, TELE_QUICK_TITLE): the page's own years' are taken
     # as above, a year never gates one, it only ORDERS them: the other years' are tried only where the grid under the
     # title as scanned is not a grid, each accepted by the page's own evidence (the heading found, a shaped grid under it).
@@ -22648,6 +22682,14 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 lines, rapid = moved[0], dict(zip(READERS, moved[1:]))
             elif any(x is not y for x, y in zip(moved, was)):
                 alts.append(("tidied", None))
+        # WIDEN_WINDOW: the window's right edge runs through a clue column (slivers on it, evenly pitched columns left of them).
+        if alts is not None and kind is None and alt_window_paper(paper) and gbox is not None and side == "below" \
+                and not (right or left or above or lead or third or over or wide or sides):
+            edge = min(img.width, gbox[2] + RIGHT_REACH)
+            reach = [x for x in (widen_right([w for ws in rapid[which] for w in ws], edge, gbox[3], gbox[3] + 1.8 * (gbox[2] - gbox[0]))
+                                 for which in READERS if which not in ocr_clues.TESS_MODELS) if x]
+            if reach and ("widen", None) not in alts:
+                alts.append(("widen", max(reach) - RIGHT_REACH))
         # PRINT_BESIDE: the print set across the clue windows' gutters (a banner, a notice) is no reader's clue words.
         main_edges = [e for e in windows(gbox, third, m, above, left, split, lead, right, strip) if len(e) == 4]
         notices = across_notices({"djvu": lines, **{w: rapid[w] for w in READERS}}, [e[1] for e in main_edges[:-1]],
