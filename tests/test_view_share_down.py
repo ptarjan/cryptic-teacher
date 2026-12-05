@@ -30,6 +30,8 @@ def check(name, ok):
     fails += not ok
 
 
+stamp_dir = tempfile.TemporaryDirectory()
+downloads.SHARE_DOWN = Path(stamp_dir.name) / "share-down"   # this test's own, never the machine's
 pid = "azed-9998"
 puzzle = {"id": pid, "source": {"retrievedFrom": "newspaper"}}
 out = AC.TOOLS / f"_scan_{pid}.png"
@@ -60,6 +62,11 @@ scan_crop.crop = crop_must_not_run
 try:
     check("no crop while the share is unreachable", AC.scan_path(puzzle) is None)
     check("a second read does not probe again", AC.scan_path(puzzle) is None and len(stats) == 1)
+    downloads._SHARE_PROBE.clear()
+    check("another process takes this one's word", downloads.share_unreachable() and len(stats) == 1)
+    os.utime(downloads.SHARE_DOWN, (0, 0))
+    downloads._SHARE_PROBE.clear()
+    check("...until it is old, then it probes", downloads.share_unreachable() and len(stats) == 2)
 finally:
     Path.stat = real_stat
     scan_crop.crop = real_crop

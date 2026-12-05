@@ -15,6 +15,7 @@ import errno
 import os
 import shutil
 import sys
+import time
 from pathlib import Path
 
 import local_config
@@ -94,6 +95,12 @@ def disk_missing():
 _SHARE_PROBE = []
 
 
+#: Touched by a process that found the share down: for SHARE_DOWN_STANDS seconds the others
+#: take its word, since one stat of a dead share waits over 40 s (12-05).
+SHARE_DOWN = Path.home() / ".cache" / "cryptic-teacher" / "share-down"
+SHARE_DOWN_STANDS = 300
+
+
 def share_unreachable():
     """Whether the media share does not answer (media_down's errnos on a stat of ROOT's
     marker), probed once per process: a read of reference data that has a fallback asks this
@@ -105,10 +112,22 @@ def share_unreachable():
         return False
     if not _SHARE_PROBE:
         try:
+            if time.time() - SHARE_DOWN.stat().st_mtime < SHARE_DOWN_STANDS:
+                _SHARE_PROBE.append(True)
+                return True
+        except OSError:
+            pass
+        try:
             (ROOT / ".on-media-disk").stat()
             _SHARE_PROBE.append(False)
         except OSError as e:
             _SHARE_PROBE.append(e.errno in MEDIA_DOWN_ERRNOS)
+            if _SHARE_PROBE[0]:
+                try:
+                    SHARE_DOWN.parent.mkdir(parents=True, exist_ok=True)
+                    SHARE_DOWN.touch()
+                except OSError:
+                    pass
     return _SHARE_PROBE[0]
 
 
