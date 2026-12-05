@@ -6,7 +6,7 @@ answers, blanked in a12a68baa2; they are read again, the grid whose heading fits
 Outside scan(), read_solution and solved(): no scan or solution key moves (code_reach keys compared), so the saved solution
 readings stay kept: a kept reading that gives the foreign answers again is refused at foreign_owner, not read afresh.
 Due: a row read before the fix with a verdict of one of IDS."""
-import edition_commit  # noqa: F401  (full_row: the last full read behind an answers-only row)
+import edition_commit
 from fix_reasons import Reason
 
 TEXT = "answers read off another puzzle's solution grid (a misread heading), cleared, read again off the grid that fits"

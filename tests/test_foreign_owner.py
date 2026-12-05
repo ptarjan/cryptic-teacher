@@ -6,7 +6,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-import file_archive_org_puzzles as fa  # noqa: E402
+import file_archive_org_puzzles as fa
 
 fails = 0
 
