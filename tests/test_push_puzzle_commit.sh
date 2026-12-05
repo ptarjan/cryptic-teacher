@@ -345,11 +345,11 @@ before=$(git rev-parse origin/master)
 git fetch -q origin master
 [ "$(git rev-parse origin/master)" = "$before" ] ||
   { echo "FAIL: replaying a copy origin already has changed origin"; cat "$tmp/twice.err"; rc=1; }
-git show origin/master:puzzles/cc/cc-1.json | grep -q Origin2 || { echo "FAIL: origin's annotation of 2-down was lost"; rc=1; }
-git show origin/master:puzzles/cc/cc-1.json | grep -q Burn && { echo "FAIL: the replayed annotation replaced origin's"; rc=1; }
-git show origin/master:tools/data/source_clue_wrong/cc-00.json | grep -q origin-row ||
+git show origin/master:puzzles/cc/cc-1.json | grep Origin2 >/dev/null || { echo "FAIL: origin's annotation of 2-down was lost"; rc=1; }
+git show origin/master:puzzles/cc/cc-1.json | grep Burn >/dev/null && { echo "FAIL: the replayed annotation replaced origin's"; rc=1; }
+git show origin/master:tools/data/source_clue_wrong/cc-00.json | grep origin-row >/dev/null ||
   { echo "FAIL: the replay overwrote origin's source_clue_wrong row"; rc=1; }
-git show origin/master:tools/data/source_clue_wrong/cc-00.json | grep -q burn-row &&
+git show origin/master:tools/data/source_clue_wrong/cc-00.json | grep burn-row >/dev/null &&
   { echo "FAIL: the replayed source_clue_wrong row reached origin"; rc=1; }
 
 [ "$rc" = 0 ] && echo "PASS"

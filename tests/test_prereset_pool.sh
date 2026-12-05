@@ -480,6 +480,7 @@ python3() {
     tools/puzzle_paths.py) mkdir -p "$tree/puzzles/x"; : >>"$tree/puzzles/x/$2.json"; echo "$tree/puzzles/x/$2.json" ;;
     tools/weekly_usage.py) echo 10 ;;
     tools/annotate_check.py) return 1 ;;   # --nothing-due: there is work
+    tools/unit_queue.py) return 1 ;;   # the nightly is annotating none of these
     *) echo "ALERT unexpected python3 $*" >>"$EVENTS"; return 1 ;;
   esac
 }
