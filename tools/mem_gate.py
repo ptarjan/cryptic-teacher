@@ -955,7 +955,6 @@ class CeilingController:
             self.watch_thread = threading.Thread(target=self._watch, daemon=True)
             self.watch_thread.start()
         if (self.thread is None or not self.thread.is_alive()) and (self.last is None or now - self.last >= self.every):
-            import threading
             self.last = now
             self.thread = threading.Thread(target=self._run, daemon=True)
             self.thread.start()
