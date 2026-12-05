@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 29-across",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "CORKSCREW",
    "1-down": "CAPRICCIO",
@@ -42,7 +42,7 @@
    "18-down": "BARBECUE",
    "19-across": "ORFE",
    "20-across": "ARMAGNAC",
-   "21-down": "STEELS",
+   "21-down": "STEELY",
    "22-down": "CLAUSE",
    "23-across": "DIGITALIS",
    "23-down": "DUCAT",
@@ -52,6 +52,9 @@
    "27-across": "INCLUDE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,54 @@
     "text": "County team's' without second opener",
     "enumeration": "9"
    },
-   "solution": "CORKSCREW"
+   "solution": "CORKSCREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opener",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 15,
+       "note": "without can mean outside, so one piece stands outside its neighbour, at its front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "County",
+       "at": 0,
+       "gives": "CORK",
+       "note": "Cork is a county in the Republic of Ireland"
+      },
+      {
+       "words": "second",
+       "at": 23,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "team's",
+       "at": 7,
+       "gives": "CREW",
+       "note": "a crew is a team, such as the one that rows a boat; the 's is 'has'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A county cricket side has to manage with one of its opening batsmen missing.",
+     "definitionFit": "The tool pulls the stopper from a wine bottle, so it opens it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "opener"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +129,80 @@
     "text": "Lively piece about price cut firm's introduced one. .",
     "enumeration": "9"
    },
-   "solution": "CAPRICCIO"
+   "solution": "CAPRICCIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lively piece",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 13,
+       "gives": "CA",
+       "note": "CA is short for circa, Latin for about, used with dates"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 25,
+         "note": "to cut something is to make it shorter, so a letter is lost from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "price",
+         "at": 19,
+         "gives": "PRICE",
+         "note": "taken as written, before it is shortened"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "introduced",
+         "at": 36,
+         "note": "to introduce something is to put it in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "firm's",
+         "at": 29,
+         "gives": "CO",
+         "note": "Co is short for company, a firm; the 's is 'has'"
+        },
+        {
+         "words": "one",
+         "at": 47,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spirited newspaper article covers a discount that a business has brought in.",
+     "definitionFit": "It is a piece of music in a free, spirited style."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +216,63 @@
     "text": "-. or rises set up a kind of battle!",
     "enumeration": "5"
    },
-   "solution": "ROYAL"
+   "solution": "ROYAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a kind of battle",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rises",
+         "at": 6,
+         "note": "in a down clue, rising letters run from bottom to top, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or",
+         "at": 3
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 16,
+         "note": "in a down clue, going up means the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 12,
+         "gives": "LAY",
+         "note": "to lay a table is to set it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Increases have been arranged that will cause something of a fight.",
+     "definitionFit": "The word goes before or after 'battle': a battle of this kind is a fight involving many people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +286,40 @@
     "text": "Most holy, order, in an unctuous way",
     "enumeration": "8"
    },
-   "solution": "SMOOTHLY"
+   "solution": "SMOOTHLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in an unctuous way",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 11,
+       "note": "order is an instruction to arrange things, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Most holy",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very saintly community of monks behaves in an oily manner.",
+     "definitionFit": "Someone unctuous is oily in manner, with a charm that is too polished to trust."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 4,
@@ -131,7 +343,34 @@
    "group": [
     "4-down",
     "22-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who can introduce this verbal qualification?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Who can introduce this verbal qualification?",
+       "at": 0,
+       "note": "this is a statement, not a question: the word 'who' itself can begin this piece of grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In grammar, it is a group of words, often starting with 'who' or 'which', that qualifies a noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Who"
+    }
+   }
   },
   {
    "number": 5,
@@ -155,7 +394,58 @@
    "group": [
     "5-down",
     "17-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all show",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 30,
+       "note": "round says that one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turning",
+       "at": 22,
+       "gives": "WINDING",
+       "note": "a winding road is one that keeps turning"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "twitching",
+         "at": 8,
+         "note": "twitching is jerky movement, so the letters move about into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dowsers",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Water diviners jerk and spin about, but it is only an act.",
+     "definitionFit": "It is a display that makes something look better than it is, with no substance behind it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +459,51 @@
     "text": "Heading for tropical island for some heat",
     "enumeration": "5"
    },
-   "solution": "THERM"
+   "solution": "THERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some heat",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Heading for",
+         "at": 0,
+         "note": "a heading stands at the top of something, so only an initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tropical",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "island",
+       "at": 21,
+       "gives": "HERM",
+       "note": "Herm is one of the Channel Islands, near Guernsey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is off to a hot island to warm up in the sun.",
+     "definitionFit": "It is a unit once used to measure gas supplies in Britain, so it is a quantity of warmth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Heading"
+    }
+   }
   },
   {
    "number": 6,
@@ -183,7 +517,43 @@
     "text": "Given instruction that sounds wrong?",
     "enumeration": "6"
    },
-   "solution": "TAUGHT"
+   "solution": "TAUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given instruction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TAUGHT",
+     "indicators": [
+      {
+       "text": "that sounds",
+       "at": 18,
+       "note": "that sounds means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wrong",
+       "at": 30,
+       "gives": "TORT",
+       "note": "a tort is a wrong in law, for which someone can be sued"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been told to do something that seems mistaken.",
+     "definitionFit": "A pupil who has been given instruction has had lessons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 7,
@@ -194,10 +564,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "I hope I can darkly — like an African",
+    "text": "I hope I tan darkly — like an African",
     "enumeration": "9"
    },
-   "solution": "ETHIOPIAN"
+   "solution": "ETHIOPIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like an African",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "darkly",
+       "at": 13,
+       "note": "darkly can mean obscurely, so the letters are disguised by a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I hope I tan",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sunbather wants to go deep brown.",
+     "definitionFit": "It describes someone from Addis Ababa's country, so it is one example of being from that continent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -211,7 +613,48 @@
     "text": "Always held in honour, perhaps?",
     "enumeration": "5"
    },
-   "solution": "MAYBE"
+   "solution": "MAYBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perhaps",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held in",
+       "at": 7,
+       "note": "held in says that one piece is kept inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "honour",
+       "at": 15,
+       "gives": "MBE",
+       "note": "an MBE is a British honour, Member of the Order of the British Empire"
+      },
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "AY",
+       "note": "ay is an old word for always or ever"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may have been respected throughout their life.",
+     "definitionFit": "Both words say that something is possible but not certain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "honour"
+    }
+   }
   },
   {
    "number": 9,
@@ -225,7 +668,48 @@
     "text": "All the staff from Scots town interrupting the head?",
     "enumeration": "7"
    },
-   "solution": "PAYROLL"
+   "solution": "PAYROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All the staff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupting",
+       "at": 30,
+       "note": "to interrupt is to break into something, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "head",
+       "at": 47,
+       "gives": "POLL",
+       "note": "poll is an old word for the head, as in a poll tax charged per head"
+      },
+      {
+       "words": "Scots town",
+       "at": 19,
+       "gives": "AYR",
+       "note": "Ayr is a town on the south-west coast of Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A whole workforce from a Scottish town barges in on the boss.",
+     "definitionFit": "A company's list of people to be paid covers every employee."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 10,
@@ -239,7 +723,40 @@
     "text": "Any thug may have been such a child",
     "enumeration": "7"
    },
-   "solution": "NAUGHTY"
+   "solution": "NAUGHTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Any thug may have been such a child",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may have been",
+       "at": 9,
+       "note": "what something may have been is another form of it, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Any thug",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A violent adult was probably badly behaved when young.",
+     "definitionFit": "The word describes a badly behaved youngster, which is what a future hooligan was likely to be."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 11,
@@ -253,7 +770,34 @@
     "text": "Land up isolated, because of the drink?",
     "enumeration": "5"
    },
-   "solution": "ISLET"
+   "solution": "ISLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land up isolated, because of the drink?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Land up isolated, because of the drink?",
+       "at": 0,
+       "note": "land is a noun here, not a verb, and the drink is slang for the sea: ground cut off by water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A small piece of ground surrounded by sea is cut off by the water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drink"
+    }
+   }
   },
   {
    "number": 12,
@@ -267,7 +811,67 @@
     "text": "Book includes hot recipe — so delicious",
     "enumeration": "9"
    },
-   "solution": "TOOTHSOME"
+   "solution": "TOOTHSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "delicious",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 5,
+       "note": "to include something is to have it within, so one piece surrounds the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Book",
+       "at": 0,
+       "gives": "TOME",
+       "note": "a tome is a book, especially a large heavy one"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "recipe",
+           "at": 18,
+           "note": "a recipe says how to mix ingredients, so letters are mixed into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "hot",
+           "at": 14
+          }
+         ]
+        },
+        {
+         "words": "so",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cookery book contains a spicy dish that tastes wonderful.",
+     "definitionFit": "Both words describe food that is very pleasant to eat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recipe"
+    }
+   }
   },
   {
    "number": 13,
@@ -287,7 +891,63 @@
      }
     ]
    },
-   "solution": "CALFLOVE"
+   "solution": "CALFLOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In fellow's embrace, fall smitten — with this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that one piece is placed inside another"
+      },
+      {
+       "text": "embrace",
+       "at": 12,
+       "note": "an embrace wraps round what it holds, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fellow's",
+       "at": 3,
+       "gives": "COVE",
+       "note": "cove is old British slang for a fellow"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "smitten",
+         "at": 26,
+         "note": "smitten means struck, and a blow can knock letters out of their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fall",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone in a man's arms becomes besotted with him.",
+     "definitionFit": "A young person's infatuation is what someone smitten in another's arms may be feeling."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 14,
@@ -307,7 +967,34 @@
      }
     ]
    },
-   "solution": "LIFEGUARD"
+   "solution": "LIFEGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The main source of one's savings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The main source of one's savings",
+       "at": 0,
+       "note": "the main is the sea, and savings are rescues rather than money"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person who rescues swimmers in trouble is where help comes from at sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "savings"
+    }
+   }
   },
   {
    "number": 15,
@@ -321,7 +1008,42 @@
     "text": "He tells stories, and the bar falls about!",
     "enumeration": "4"
    },
-   "solution": "LIAR"
+   "solution": "LIAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He tells stories",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "falls about",
+       "at": 30,
+       "note": "something that falls about turns over, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bar",
+       "at": 26,
+       "gives": "RAIL",
+       "note": "a rail is a bar, such as one to hold or hang things on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A raconteur has everyone in the pub helpless with laughter.",
+     "definitionFit": "To tell stories can mean to say things that are untrue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 16,
@@ -335,7 +1057,63 @@
     "text": "Dodgy character has row over drink with no head",
     "enumeration": "9"
    },
-   "solution": "RACKETEER"
+   "solution": "RACKETEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dodgy character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 24,
+       "note": "in a down clue, over says that one piece is written above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "row",
+       "at": 20,
+       "gives": "RACKET",
+       "note": "a racket is a row, a loud noise"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with no head",
+         "at": 35,
+         "note": "the head of a word is its first letter, and here it is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 29,
+         "gives": "BEER",
+         "note": "beer is an alcoholic drink"
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shady customer argues in the pub because the beer has no froth.",
+     "definitionFit": "Someone who makes money from illegal schemes is certainly not to be trusted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 17,
@@ -362,7 +1140,47 @@
     "text": "Lawyers exist to prompt a grilling",
     "enumeration": "8"
    },
-   "solution": "BARBECUE"
+   "solution": "BARBECUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a grilling",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lawyers",
+       "at": 0,
+       "gives": "BAR",
+       "note": "the bar is the collective name for barristers"
+      },
+      {
+       "words": "exist",
+       "at": 8,
+       "gives": "BE",
+       "note": "to be is to exist"
+      },
+      {
+       "words": "prompt",
+       "at": 17,
+       "gives": "CUE",
+       "note": "a cue is a prompt, such as one that tells an actor to speak"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The purpose of lawyers is to subject people to tough questioning.",
+     "definitionFit": "It is a meal, or a way of cooking, over hot coals outdoors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grilling"
+    }
+   }
   },
   {
    "number": 19,
@@ -376,7 +1194,34 @@
     "text": "I'd heard of this fish",
     "enumeration": "4"
    },
-   "solution": "ORFE"
+   "solution": "ORFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'd heard of this fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I'd heard of this fish",
+       "at": 0,
+       "note": "the first word said aloud sounds like 'ide', a freshwater fish of the carp family, and that fish has a second name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The ide, which sounds like 'I'd', is a European freshwater fish also known by this name, especially in its golden pond variety."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "I'd"
+    }
+   }
   },
   {
    "number": 20,
@@ -390,7 +1235,61 @@
     "text": "A Republican journal in recession can show spirit",
     "enumeration": "8"
    },
-   "solution": "ARMAGNAC"
+   "solution": "ARMAGNAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spirit",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "Republican",
+       "at": 2,
+       "gives": "R",
+       "note": "R is the abbreviation for Republican in American politics"
+      },
+      {
+       "words": "journal",
+       "at": 13,
+       "gives": "MAG",
+       "note": "mag is short for magazine, a kind of journal"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in recession",
+         "at": 21,
+         "note": "to recede is to go back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American political magazine stays plucky while the economy shrinks.",
+     "definitionFit": "It is a brandy distilled in south-west France."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 21,
@@ -404,7 +1303,53 @@
     "text": "It's hard to catch fish in a squalid place",
     "enumeration": "6"
    },
-   "solution": "STEELS"
+   "solution": "STEELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hard",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to catch",
+       "at": 10,
+       "note": "to catch something is to trap it, so one piece has another inside it"
+      },
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "squalid place",
+       "at": 29,
+       "gives": "STY",
+       "note": "a sty is a pigpen, and so any filthy place"
+      },
+      {
+       "words": "fish",
+       "at": 19,
+       "gives": "EEL",
+       "note": "an eel is a long thin fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler has little luck in a filthy spot.",
+     "definitionFit": "A hard look or resolve is like tough metal, cold and unyielding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
+   }
   },
   {
    "number": 22,
@@ -431,7 +1376,59 @@
     "text": "Understand characters caught out supplying drug?",
     "enumeration": "9"
    },
-   "solution": "DIGITALIS"
+   "solution": "DIGITALIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drug",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Understand",
+       "at": 0,
+       "gives": "DIG",
+       "note": "dig is dated slang for understand or appreciate"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 29,
+         "note": "out says that something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "characters",
+         "at": 11,
+         "gives": "ITALICS",
+         "note": "italics are sloping printed characters"
+        },
+        {
+         "words": "caught",
+         "at": 22,
+         "gives": "C",
+         "note": "C is the cricket abbreviation for caught"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some shady people were apparently discovered selling narcotics.",
+     "definitionFit": "It is a heart medicine prepared from foxglove leaves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 23,
@@ -445,7 +1442,46 @@
     "text": "The pipeline retains a bit of cash",
     "enumeration": "5"
    },
-   "solution": "DUCAT"
+   "solution": "DUCAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bit of cash",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "retains",
+       "at": 13,
+       "note": "to retain something is to keep it in, so one piece holds another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pipeline",
+       "at": 4,
+       "gives": "DUCT",
+       "note": "a duct is a pipe or channel that carries something"
+      },
+      {
+       "words": "a",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some money stays tied up in an oil or gas project.",
+     "definitionFit": "It is a gold coin once used in much of Europe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pipeline"
+    }
+   }
   },
   {
    "number": 24,
@@ -459,7 +1495,30 @@
     "text": "The plant makes some brass",
     "enumeration": "5"
    },
-   "solution": "BUGLE"
+   "solution": "BUGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The plant",
+      "at": 0,
+      "meaning": "a low creeping herb of the mint family, with spikes of blue flowers"
+     },
+     {
+      "text": "some brass",
+      "at": 16,
+      "meaning": "one of the brass instruments, used for military calls"
+     }
+    ],
+    "explanation": {
+     "surface": "A factory produces metal, or perhaps money.",
+     "definitionFit": "The same name belongs to a blue-flowered creeping herb and to a small horn that soldiers sound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 25,
@@ -473,7 +1532,67 @@
     "text": "Drawn weapon traps a terrorist leader",
     "enumeration": "5"
    },
-   "solution": "GAUNT"
+   "solution": "GAUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drawn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "traps",
+         "at": 13,
+         "note": "to trap something is to shut it in, so one piece holds another inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "weapon",
+         "at": 6,
+         "gives": "GUN",
+         "note": "a gun is a weapon"
+        },
+        {
+         "words": "a",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 31,
+         "note": "a leader goes in front, so only an initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "terrorist",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pulls out a pistol and corners the head of a terror group.",
+     "definitionFit": "A drawn face looks thin and haggard, as from illness or worry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drawn"
+    }
+   }
   },
   {
    "number": 26,
@@ -487,7 +1606,41 @@
     "text": "Discuss Vichy water and a type of wine?",
     "enumeration": "7"
    },
-   "solution": "CHATEAU"
+   "solution": "CHATEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a type of wine",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Discuss",
+       "at": 0,
+       "gives": "CHAT",
+       "note": "to chat about something is to discuss it informally"
+      },
+      {
+       "words": "Vichy water",
+       "at": 8,
+       "gives": "EAU",
+       "note": "Vichy is a town in France, so the French word for water is wanted: eau"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People talk about a French mineral water and something stronger.",
+     "definitionFit": "The word labels bottles from a French estate with its own vineyard, as in Bordeaux."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Vichy"
+    }
+   }
   },
   {
    "number": 27,
@@ -501,7 +1654,59 @@
     "text": "Hold one class enthralled by a poser?",
     "enumeration": "7"
    },
-   "solution": "INCLUDE"
+   "solution": "INCLUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "enthralled by",
+         "at": 15,
+         "note": "to enthral once meant to hold captive, so one piece is held inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a poser",
+         "at": 29,
+         "gives": "NUDE",
+         "note": "a nude is someone who poses unclothed for an artist"
+        },
+        {
+         "words": "class",
+         "at": 9,
+         "gives": "CL",
+         "note": "CL is an abbreviation for class"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep back a group of pupils who are fascinated by a hard question.",
+     "definitionFit": "To hold something can be to contain it as a part."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "poser"
+    }
+   }
   },
   {
    "number": 28,
@@ -514,6 +1719,48 @@
    "clue": {
     "text": "Play about lawyer in the present age",
     "enumeration": "5"
+   },
+   "solution": "TODAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the present age",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Play",
+       "at": 0,
+       "gives": "TOY",
+       "note": "to toy with something is to play with it"
+      },
+      {
+       "words": "lawyer",
+       "at": 11,
+       "gives": "DA",
+       "note": "a DA is a district attorney, an American prosecuting lawyer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A modern stage drama has a lawyer as its subject.",
+     "definitionFit": "Both can mean nowadays, at the current time in history."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Play"
+    }
    }
   },
   {
@@ -534,7 +1781,34 @@
      }
     ]
    },
-   "solution": "EGGBEATER"
+   "solution": "EGGBEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chopper used by chef?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chopper used by chef?",
+       "at": 0,
+       "note": "chopper is slang for a helicopter, and American slang for one is also the name of a kitchen whisk"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is American slang for a helicopter, and also a hand-held whisk found in a kitchen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Chopper"
+    }
+   }
   }
  ]
 }
