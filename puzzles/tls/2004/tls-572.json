@@ -15,8 +15,45 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "HANDSAW",
+   "1-down": "HITECH",
+   "2-down": "NICANOR",
+   "3-down": "SPIRITOSO",
+   "4-down": "WATERYWASTE",
+   "5-down": "GUS",
+   "6-down": "ALLOW",
+   "7-down": "SAMURAI",
+   "8-down": "SHOWDOWN",
+   "9-across": "TACHISTES",
+   "10-across": "LIMBO",
+   "11-across": "CENCI",
+   "12-across": "REALWORLD",
+   "13-down": "ANTITHALIAN",
+   "14-across": "AROOMWITHAVIEW",
+   "15-down": "AESCHYLUS",
+   "16-down": "STOPPARD",
+   "17-across": "THEFORSYTESAGA",
+   "18-down": "EPICENE",
+   "19-down": "GLAMOUR",
+   "20-down": "IDOLUM",
+   "21-across": "PHILOMELA",
+   "22-down": "OWENS",
+   "23-across": "HEARD",
+   "24-across": "ADELE",
+   "25-across": "WHIRLPOOL",
+   "25-down": "WAR",
+   "26-across": "DREISER",
+   "27-across": "NOSTRUM"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +67,29 @@
     "text": "Young heron, possibly — not to be confused with hawk",
     "enumeration": "7"
    },
-   "solution": "HANDSAW"
+   "solution": "HANDSAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young heron, possibly",
+      "at": 0,
+      "meaning": "scholars suggest Hamlet's word is a corruption of 'heronshaw', a young heron"
+     },
+     {
+      "text": "not to be confused with hawk",
+      "at": 24,
+      "meaning": "Hamlet says that when the wind is southerly he can tell a hawk from this"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Hamlet claims to know a hawk from one, and editors suspect the word began as 'heronshaw', a small wading bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hawk"
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +109,74 @@
      }
     ]
    },
-   "solution": "HITECH"
+   "solution": "HITECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "modern interior design",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 33,
+       "note": "to keep something is to hold it, so one part holds another inside itself"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "in short",
+         "at": 23,
+         "note": "in short means abbreviated, so a name loses its ending"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Director of The Birds",
+         "at": 0,
+         "gives": "HITCHCOCK",
+         "note": "Alfred Hitchcock directed the 1963 film The Birds"
+        },
+        {
+         "gives": "COCK"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 39,
+         "note": "first points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "example",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A film director, put briefly, holds on to an early piece of contemporary decor.",
+     "walkthrough": "'in short' cuts the director to HITCH, which 'keeps' the letter picked by 'first'.",
+     "definitionFit": "The style of decor that borrows industrial fittings and materials, fashionable in the 1970s and 1980s, has this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +190,42 @@
     "text": "Syrian king in panic, a normal state for one married to Cleopatra",
     "enumeration": "7"
    },
-   "solution": "NICANOR"
+   "solution": "NICANOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Syrian king in panic, a normal state for one married to Cleopatra",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in says that a run of letters sits inside the words of the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "panic, a normal",
+       "at": 15
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A ruler of Syria is in a flap, as any husband of Cleopatra would be.",
+     "walkthrough": "This Cleopatra is Cleopatra Thea, who married several Syrian kings, not the queen who loved Antony.",
+     "definitionFit": "Demetrius II of Syria, husband of Cleopatra Thea, goes by this name in Corneille's play Rodogune."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Cleopatra"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +239,64 @@
     "text": "Trip I arranged in pretty average surroundings but in an animated way",
     "enumeration": "9"
    },
-   "solution": "SPIRITOSO"
+   "solution": "SPIRITOSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in an animated way",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that one part is placed inside another"
+      },
+      {
+       "text": "surroundings",
+       "at": 34,
+       "note": "surroundings are what lies all about a thing, so one part goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pretty average",
+       "at": 19,
+       "gives": "SOSO",
+       "note": "so-so means middling, neither good nor bad"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranged",
+         "at": 7,
+         "note": "arranged means put into an order, so these letters are set out afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Trip I",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outing I organised was lively despite the unremarkable setting.",
+     "walkthrough": "\"Trip\" suggests a holiday, but it is only letters for 'arranged' to rework; 'in' and 'surroundings' together signal the container.",
+     "definitionFit": "As an Italian direction on a musical score, it tells the player to perform with life and vigour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Trip"
+    }
+   }
   },
   {
    "number": 4,
@@ -98,7 +316,33 @@
      }
     ]
    },
-   "solution": "WATERYWASTE"
+   "solution": "WATERYWASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Green fields of England! Wheresoe'er/ Across this —— we fare\" (Arthur Hugh Clough)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Green fields of England! Wheresoe'er/ Across this —— we fare\" (Arthur Hugh Clough)",
+       "at": 0,
+       "note": "a line of verse with two words blanked out: the speaker is at sea, thinking of home"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Clough's homesick traveller is crossing the ocean, seen as a desolate expanse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fields"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,6 +355,30 @@
    "clue": {
     "text": "Mirrors: said by Round Table member to be a handicap for girls",
     "enumeration": "7"
+   },
+   "solution": "GLASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mirrors",
+      "at": 0,
+      "meaning": "looking-pieces that show your reflection, in an old-fashioned plural"
+     },
+     {
+      "text": "said by Round Table member to be a handicap for girls",
+      "at": 9,
+      "meaning": "Dorothy Parker, of New York's Algonquin Round Table, wrote that men seldom make passes at girls who wear these"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Round Table is not King Arthur's but the Algonquin, a lunch club of New York wits in the 1920s.",
+     "definitionFit": "Looking-pieces reflect a face; spectacles are what Dorothy Parker's couplet says discourage men from making passes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Table"
+    }
    }
   },
   {
@@ -125,7 +393,33 @@
     "text": "His name was really Asparagus",
     "enumeration": "3"
    },
-   "solution": "GUS"
+   "solution": "GUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His name was really Asparagus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His name was really Asparagus",
+       "at": 0,
+       "note": "this describes the Theatre Cat in T. S. Eliot's Old Possum's Book of Practical Cats, known by a shorter name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "T. S. Eliot's Theatre Cat is called this because his full name is too much fuss to pronounce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Asparagus"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,7 +433,49 @@
     "text": "Let Shakespearean justice not start with a request for silence",
     "enumeration": "5"
    },
-   "solution": "ALLOW"
+   "solution": "ALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not start with",
+       "at": 26,
+       "note": "not to start with something means the opening letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shakespearean justice",
+       "at": 4,
+       "gives": "SHALLOW",
+       "note": "Justice Shallow is the elderly country magistrate in Henry IV, Part 2 and The Merry Wives of Windsor"
+      },
+      {
+       "words": "a request for silence",
+       "at": 41,
+       "gives": "SH",
+       "note": "'sh' is what you say to ask for quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Courts in Shakespeare's plays should open without anyone calling for hush.",
+     "walkthrough": "'not start with' removes SH from the front. The justice is a person, not a principle.",
+     "definitionFit": "Both verbs mean to permit: to give someone leave to do something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "justice"
+    }
+   }
   },
   {
    "number": 7,
@@ -154,7 +490,60 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SAMURAI"
+   "solution": "SAMURAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "warrior",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "in a down entry, on means that one part sits above the next"
+      },
+      {
+       "text": "support",
+       "at": 34,
+       "note": "a support holds things up from below, so in a down entry this part comes underneath"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Missile",
+       "at": 0,
+       "gives": "SAM",
+       "note": "SAM is short for surface-to-air missile"
+      },
+      {
+       "words": "old city",
+       "at": 11,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Mesopotamia, in modern Iraq"
+      },
+      {
+       "words": "first-class",
+       "at": 22,
+       "gives": "AI",
+       "note": "A1 means excellent, and the figure 1 is written as the letter I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rocket aimed at an ancient town gives a fighter excellent backing.",
+     "walkthrough": "'on' and 'support' work because this is a down entry: the parts are stacked from top to bottom.",
+     "definitionFit": "This was a member of the military class in feudal Japan, trained to fight with the sword."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
+   }
   },
   {
    "number": 8,
@@ -168,7 +557,33 @@
     "text": "When it comes to a-, women stick to their husbands\" (Alison Lurie, Love and Friendship)",
     "enumeration": "8"
    },
-   "solution": "SHOWDOWN"
+   "solution": "SHOWDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When it comes to a-, women stick to their husbands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When it comes to a-, women stick to their husbands\" (Alison Lurie, Love and Friendship)",
+       "at": 0,
+       "note": "a sentence from the novel with one word blanked out after 'a': a term for a final, decisive confrontation"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lurie's sentence is about the decisive confrontation, when people must finally choose sides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stick"
+    }
+   }
   },
   {
    "number": 9,
@@ -182,7 +597,34 @@
     "text": "Artists, good in spots",
     "enumeration": "9"
    },
-   "solution": "TACHISTES"
+   "solution": "TACHISTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artists, good in spots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Artists, good in spots",
+       "at": 0,
+       "note": "'good in spots' sounds like patchy talent, but these painters work in dabs and blotches of colour"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These French abstract painters of the 1950s took their name from 'tache', a blot or stain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spots"
+    }
+   }
   },
   {
    "number": 10,
@@ -196,7 +638,28 @@
     "text": "Huxley's dance ()",
     "enumeration": "5"
    },
-   "solution": "LIMBO"
+   "solution": "LIMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Huxley's",
+      "at": 0,
+      "meaning": "a book by Aldous Huxley: his first collection of stories, published in 1920"
+     },
+     {
+      "text": "dance",
+      "at": 9,
+      "meaning": "the West Indian one in which people lean back to pass under a low bar"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Aldous Huxley gave his 1920 story collection this title, and it is also the Caribbean party piece under a lowered bar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -210,7 +673,52 @@
     "text": "Many nice changes for Shelley's patricide",
     "enumeration": "5"
    },
-   "solution": "CENCI"
+   "solution": "CENCI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shelley's patricide",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes",
+         "at": 10,
+         "note": "something that changes takes a new form, so these letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nice",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father-killer in Shelley's work benefits from a number of pleasant alterations.",
+     "walkthrough": "'changes' turns NICE into ENCI. Shelley's verse play is about Beatrice, executed in Rome in 1599.",
+     "definitionFit": "Beatrice, who has her father murdered in Shelley's verse tragedy of 1819, bears this family name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
+   }
   },
   {
    "number": 12,
@@ -230,7 +738,30 @@
      }
     ]
    },
-   "solution": "REALWORLD"
+   "solution": "REALWORLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actuality",
+      "at": 0,
+      "meaning": "life as it is, not as it is imagined or theorised"
+     },
+     {
+      "text": "from Robert Herrick",
+      "at": 10,
+      "meaning": "a 1901 novel by the American writer Robert Herrick, not the English poet of the same name"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "\"Robert Herrick\" suggests the 17th-century poet; this one is the American novelist.",
+     "definitionFit": "Life outside theory and daydream is called this, and the American novelist used the phrase as a title in 1901."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Herrick"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,7 +775,34 @@
     "text": "Opposed to a muse, and to being amused",
     "enumeration": "11"
    },
-   "solution": "ANTITHALIAN"
+   "solution": "ANTITHALIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposed to a muse, and to being amused",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opposed to a muse, and to being amused",
+       "at": 0,
+       "note": "the muse is the Greek goddess of comedy, so anyone against her is against fun as well"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The rare adjective means hostile to fun and merriment, the province of the Greek goddess of comedy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "muse"
+    }
+   }
   },
   {
    "number": 14,
@@ -276,7 +834,33 @@
      }
     ]
    },
-   "solution": "AROOMWITHAVIEW"
+   "solution": "AROOMWITHAVIEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accommodation reached by Lucy Honeychurch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Accommodation reached by Lucy Honeychurch",
+       "at": 0,
+       "note": "an accommodation can be a compromise, but here it is the lodging E. M. Forster's heroine gets in Florence"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Forster's heroine swaps lodgings at her Florence pension to overlook the Arno, which gives the novel its title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Accommodation"
+    }
+   }
   },
   {
    "number": 15,
@@ -290,7 +874,34 @@
     "text": "His hero was bound to be released by Shelley",
     "enumeration": "9"
    },
-   "solution": "AESCHYLUS"
+   "solution": "AESCHYLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His hero was bound to be released by Shelley",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His hero was bound to be released by Shelley",
+       "at": 0,
+       "note": "'was bound to be' sounds like 'was certain to be', but the hero is tied up: Prometheus, chained in one play and freed in Shelley's"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Greek tragedian is credited with Prometheus Bound, which Shelley answered with Prometheus Unbound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 16,
@@ -304,7 +915,42 @@
     "text": "Playwright to halt poetic panther",
     "enumeration": "8"
    },
-   "solution": "STOPPARD"
+   "solution": "STOPPARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playwright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "halt",
+       "at": 14,
+       "gives": "STOP",
+       "note": "to halt is to stop"
+      },
+      {
+       "words": "poetic panther",
+       "at": 19,
+       "gives": "PARD",
+       "note": "'pard' is an old literary word for a leopard or panther"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dramatist is going to bring a lyrical big cat to a standstill.",
+     "walkthrough": "Shakespeare uses 'pard' in the line about a soldier 'bearded like the pard'.",
+     "definitionFit": "Sir Tom wrote Rosencrantz and Guildenstern Are Dead and Arcadia for the theatre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "halt"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +974,34 @@
      }
     ]
    },
-   "solution": "THEFORSYTESAGA"
+   "solution": "THEFORSYTESAGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its architect was Bosinney, and it's partly To Let",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its architect was Bosinney, and it's partly To Let",
+       "at": 0,
+       "note": "this sounds like a building with vacant rooms, but To Let is a novel, one part of a series by John Galsworthy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Galsworthy's family chronicle has Philip Bosinney as its architect character, and its third novel is To Let."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Let"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +1015,42 @@
     "text": "Heroic points of silent woman",
     "enumeration": "7"
    },
-   "solution": "EPICENE"
+   "solution": "EPICENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "silent woman",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Heroic",
+       "at": 0,
+       "gives": "EPIC",
+       "note": "epic describes grand poems about heroes and their deeds"
+      },
+      {
+       "words": "points",
+       "at": 7,
+       "gives": "ENE",
+       "note": "ENE is east-north-east, made of points of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman who says nothing has some brave qualities.",
+     "walkthrough": "Ben Jonson's comedy of 1609 has 'The Silent Woman' as its alternative title.",
+     "definitionFit": "Ben Jonson's comedy gives this name to its supposedly quiet bride, and its subtitle describes her."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +1064,29 @@
     "text": "Susan Howatch's powers exhibited this glitz",
     "enumeration": "7"
    },
-   "solution": "GLAMOUR"
+   "solution": "GLAMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Susan Howatch's powers exhibited this",
+      "at": 0,
+      "meaning": "Susan Howatch's novel Glamorous Powers describes its powers with the matching adjective"
+     },
+     {
+      "text": "glitz",
+      "at": 38,
+      "meaning": "showy, sparkling allure, as of film stars"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Showy allure is the quality that the title of Howatch's 1988 Church of England novel gives to its powers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "powers"
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +1100,49 @@
     "text": "It is a fallacy, showing hesitation in support of favourite",
     "enumeration": "6"
    },
-   "solution": "IDOLUM"
+   "solution": "IDOLUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is a fallacy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in support of",
+       "at": 36,
+       "note": "in a down entry, something in support of another thing stands underneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "favourite",
+       "at": 50,
+       "gives": "IDOL",
+       "note": "an idol is a person who is adored"
+      },
+      {
+       "words": "hesitation",
+       "at": 25,
+       "gives": "UM",
+       "note": "'um' is a sound made while pausing for thought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a mistaken belief that reveals wavering in backing the front runner.",
+     "walkthrough": "'in support of' works because this is a down entry. The definition is a term from the philosopher Francis Bacon.",
+     "definitionFit": "Francis Bacon used this Latin term for a false notion that misleads the human mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1156,30 @@
     "text": "Greene's nightingale",
     "enumeration": "9"
    },
-   "solution": "PHILOMELA"
+   "solution": "PHILOMELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greene's",
+      "at": 0,
+      "meaning": "a work by Robert Greene, the Elizabethan writer, published in 1592"
+     },
+     {
+      "text": "nightingale",
+      "at": 9,
+      "meaning": "a poetic name for the bird, from the Greek princess who was turned into one"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "\"Greene\" suggests Graham Greene; this is Robert Greene, a contemporary of Shakespeare.",
+     "definitionFit": "Robert Greene's 1592 romance is named after the princess in Greek myth who became the songbird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Greene's"
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1193,42 @@
     "text": "Tommy in shadow ensemble of O' Casey ()",
     "enumeration": "5"
    },
-   "solution": "OWENS"
+   "solution": "OWENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tommy in shadow ensemble of O' Casey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in says that a run of letters sits inside the words of the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shadow ensemble",
+       "at": 9
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A British soldier belongs to a shadowy troupe run by the Irish dramatist O'Casey.",
+     "walkthrough": "\"Tommy\" suggests a British private soldier; here it is a character's first name.",
+     "definitionFit": "This is the surname of Tommy, a character in Sean O'Casey's play The Shadow of a Gunman."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Tommy"
+    }
+   }
   },
   {
    "number": 23,
@@ -412,7 +1242,33 @@
     "text": "Such melodies are sweet ()",
     "enumeration": "5"
    },
-   "solution": "HEARD"
+   "solution": "HEARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such melodies are sweet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such melodies are sweet",
+       "at": 0,
+       "note": "this is a line of Keats's Ode on a Grecian Urn with its first word replaced by 'Such'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Keats's ode grants that tunes reaching the ear are pleasant, before preferring the silent ones on the urn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Such"
+    }
+   }
   },
   {
    "number": 24,
@@ -425,7 +1281,41 @@
    "clue": {
     "text": "Kavanagh book discovered among some low-grade letters"
    },
-   "solution": "ADELE"
+   "solution": "ADELE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kavanagh book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "discovered among some",
+       "at": 14,
+       "note": "something discovered among others was lying there within them, so a run of letters is found inside the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "low-grade letters",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A volume by Kavanagh turns up in a pile of poor-quality correspondence.",
+     "walkthrough": "The definition is only 'Kavanagh book'; 'discovered among some' is the hidden-word signal. This is Julia Kavanagh, a Victorian novelist, not the poet Patrick.",
+     "definitionFit": "Julia Kavanagh, the Victorian novelist, published a story under this heroine's name in 1858."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1330,29 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "WHIRLPOOL"
+   "solution": "WHIRLPOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It goes round and round",
+      "at": 0,
+      "meaning": "water spinning in a circle and drawing things down"
+     },
+     {
+      "text": "Gissing's prose",
+      "at": 27,
+      "meaning": "a novel by George Gissing, published in 1897"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Spinning water, or a vortex, supplied George Gissing with the title of his 1897 novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 25,
@@ -454,7 +1366,33 @@
     "text": "Eavan Boland's horse",
     "enumeration": "3"
    },
-   "solution": "WAR"
+   "solution": "WAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eavan Boland's horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eavan Boland's horse",
+       "at": 0,
+       "note": "this sounds like a pet, but it is the title animal of a poem by the Irish writer, and the word before 'horse' is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Irish poet's 1975 collection is named after a cavalry mount, and this word describes the animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "horse"
+    }
+   }
   },
   {
    "number": 26,
@@ -468,7 +1406,34 @@
     "text": "His tragedy was America's",
     "enumeration": "7"
    },
-   "solution": "DREISER"
+   "solution": "DREISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His tragedy was America's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His tragedy was America's",
+       "at": 0,
+       "note": "this sounds like a personal disaster shared by a nation, but the tragedy is a novel with 'American' in its title"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Theodore, the novelist, wrote An American Tragedy, published in 1925."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tragedy"
+    }
+   }
   },
   {
    "number": 27,
@@ -482,7 +1447,33 @@
     "text": "\"Containing infallible —s for procuring universal disesteem and hatred\" (Fielding, Tom Jones)",
     "enumeration": "7"
    },
-   "solution": "NOSTRUM"
+   "solution": "NOSTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Containing infallible —s for procuring universal disesteem and hatred",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Containing infallible —s for procuring universal disesteem and hatred\" (Fielding, Tom Jones)",
+       "at": 0,
+       "note": "a chapter heading from the novel with one word blanked out: a term for a quack's patent remedy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fielding's chapter heading offers sure-fire recipes for being disliked, using the word for a quack medicine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "infallible"
+    }
+   }
   }
  ]
 }
