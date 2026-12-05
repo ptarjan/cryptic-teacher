@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 1-down",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "HEROICCOUPLET",
    "2-down": "ROCKY",
@@ -50,6 +50,9 @@
    "28-across": "SILENTPARTNER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,47 @@
     "text": "Brave exploit granted lines in epic verse",
     "enumeration": "13"
    },
-   "solution": "HEROICCOUPLET"
+   "solution": "HEROICCOUPLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lines in epic verse",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brave",
+       "at": 0,
+       "gives": "HEROIC",
+       "note": "brave is an adjective here, meaning showing great courage"
+      },
+      {
+       "words": "exploit",
+       "at": 6,
+       "gives": "COUP",
+       "note": "an exploit is a notable feat, and so is a coup"
+      },
+      {
+       "words": "granted",
+       "at": 14,
+       "gives": "LET",
+       "note": "granted means allowed or permitted, which is let"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A courageous deed is honoured with a few lines in an epic poem.",
+     "definitionFit": "It is a rhyming pair of iambic pentameters, the form Pope and Dryden used for their translations of Homer and Virgil."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "granted"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +126,49 @@
      }
     ]
    },
-   "solution": "HORSELATITUDES"
+   "solution": "HORSELATITUDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "still in this area",
+      "at": 35,
+      "note": "still means without wind, and the phrase describes a region of the sea where that is so"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 8,
+       "note": "among means surrounded by, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arabs, for example",
+       "at": 14,
+       "gives": "HORSES",
+       "note": "Arabs are a breed of horses"
+      },
+      {
+       "words": "Freedom",
+       "at": 0,
+       "gives": "LATITUDE",
+       "note": "latitude is scope to act as one likes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Liberty survives among the people of one part of the Middle East.",
+     "definitionFit": "These are the subtropical belts of ocean known for calms, where sailing ships were left without wind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "still"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +182,48 @@
     "text": "These mountains make one dizzy",
     "enumeration": "5"
    },
-   "solution": "ROCKY"
+   "solution": "ROCKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dizzy",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "make one",
+       "at": 16,
+       "note": "to make several into one is to turn a plural into its singular"
+      }
+     ],
+     "parts": [
+      {
+       "words": "These mountains",
+       "at": 0,
+       "gives": "ROCKIES",
+       "note": "the Rockies are the great range of western North America"
+      },
+      {
+       "gives": "IES"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The heights of a mountain range bring on vertigo.",
+     "definitionFit": "A person who feels unsteady on their feet might use either adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +237,53 @@
     "text": "Unimportant stuff after one gets married",
     "enumeration": "10"
    },
-   "solution": "IMMATERIAL"
+   "solution": "IMMATERIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unimportant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 18,
+       "note": "after says that one part follows the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 24,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "married",
+       "at": 33,
+       "gives": "M"
+      },
+      {
+       "words": "stuff",
+       "at": 12,
+       "gives": "MATERIAL",
+       "note": "stuff is an old word for cloth, or matter in general"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once a person has had their wedding, possessions and trifles no longer matter.",
+     "definitionFit": "Something that makes no difference to a decision is of no consequence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +297,52 @@
     "text": "Moderately revolutionary new play",
     "enumeration": "7"
    },
-   "solution": "CHEAPLY"
+   "solution": "CHEAPLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moderately",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "revolutionary",
+       "at": 11,
+       "gives": "CHE",
+       "note": "Che Guevara was a leader of the Cuban revolution"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 25,
+         "note": "new means in a fresh form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "play",
+         "at": 29,
+         "note": "the letters are used as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fresh stage drama is fairly groundbreaking.",
+     "definitionFit": "Goods that are moderately priced are sold at low cost."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "revolutionary"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +356,66 @@
     "text": "Wild man — due to incomplete evolution",
     "enumeration": "7"
    },
-   "solution": "UNTAMED"
+   "solution": "UNTAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "evolution",
+       "at": 29,
+       "note": "evolution is gradual change into a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 5,
+       "note": "the letters are used as written"
+      },
+      {
+       "words": "due",
+       "at": 11,
+       "note": "the letters are used as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "incomplete",
+         "at": 18,
+         "note": "something incomplete lacks its end, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 15,
+         "note": "the word is used as written before it is shortened"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A savage exists because humans have not finished evolving.",
+     "definitionFit": "An animal that has never been domesticated is in this state."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "evolution"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +429,42 @@
     "text": "Part of fingerprint found — the game's up!",
     "enumeration": "4"
    },
-   "solution": "LOOP"
+   "solution": "LOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of fingerprint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 39,
+       "note": "in a down entry, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the game's",
+       "at": 28,
+       "gives": "POOL",
+       "note": "pool is a game played with cues and balls on a table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A partial print left at the scene means the criminal is caught.",
+     "definitionFit": "It is one of the three main ridge patterns on a fingertip, with the whorl and the arch."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "game's"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +478,56 @@
     "text": "Cutting short tendency to sing",
     "enumeration": "9"
    },
-   "solution": "TRENCHANT"
+   "solution": "TRENCHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cutting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 8,
+         "note": "short means not at full length, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tendency",
+         "at": 14,
+         "gives": "TREND",
+         "note": "a trend is a general tendency"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "sing",
+       "at": 26,
+       "gives": "CHANT",
+       "note": "to chant is to sing, as monks do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is putting a stop to a habit of bursting into song.",
+     "definitionFit": "Sharp, incisive criticism is described by either adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cutting"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +547,41 @@
      }
     ]
    },
-   "solution": "STANDARDBEARER"
+   "solution": "STANDARDBEARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crusade leader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "model",
+       "at": 20,
+       "gives": "STANDARD",
+       "note": "a model is an example to be measured against, as a standard is"
+      },
+      {
+       "words": "servant once",
+       "at": 26,
+       "gives": "BEARER",
+       "note": "in British India a bearer was a household servant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of a holy war used to have an exemplary attendant.",
+     "definitionFit": "It is the person at the front carrying the flag, or the figurehead of a cause."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,10 +592,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Soldiers with a talent for tying",
+    "text": "Soldiers with a talent for lying",
     "enumeration": "9"
    },
-   "solution": "RECUMBENT"
+   "solution": "RECUMBENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lying",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldiers",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "with",
+       "at": 9,
+       "gives": "CUM",
+       "note": "cum is the Latin word for with"
+      },
+      {
+       "words": "a talent",
+       "at": 14,
+       "gives": "BENT",
+       "note": "a bent is a natural aptitude"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some troops are gifted at telling untruths.",
+     "definitionFit": "Someone stretched out flat on a bed is in this position; no untruths are involved."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lying"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +649,52 @@
     "text": "Period of play at start of the Open",
     "enumeration": "5"
    },
-   "solution": "OVERT"
+   "solution": "OVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Open",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Period of play",
+       "at": 0,
+       "gives": "OVER",
+       "note": "in cricket, an over is a spell of six balls from one bowler"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 18,
+         "note": "the start of a word is its opening letter, so only that is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Play gets under way on the first day of a golf championship.",
+     "walkthrough": "The capital on 'Open' suggests the golf championship, but it is a plain adjective. 'start of' takes only the T of 'the'.",
+     "definitionFit": "An unconcealed act, done in plain view, is described by either adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Open"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +708,58 @@
     "text": "In the limit, expect to accept severe discomfort in the country",
     "enumeration": "5"
    },
-   "solution": "EGYPT"
+   "solution": "EGYPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "country",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 21,
+       "note": "to accept something is to take it in, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "In the limit",
+         "at": 0,
+         "note": "a limit is an outer boundary, so only the letters at the extremes are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "expect",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "severe discomfort",
+       "at": 31,
+       "gives": "GYP",
+       "note": "gyp is British slang for bad pain, as in 'my back is giving me gyp'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone pushed to extremes out in the countryside should be ready to suffer.",
+     "definitionFit": "It is a nation in north-east Africa, with Cairo as its capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +773,29 @@
     "text": "Probe cause of inflation",
     "enumeration": "4"
    },
-   "solution": "PUMP"
+   "solution": "PUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Probe",
+      "at": 0,
+      "meaning": "as a verb, to question someone persistently for information"
+     },
+     {
+      "text": "cause of inflation",
+      "at": 6,
+      "meaning": "a device that fills a tyre with air"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Persistent questioning of a person for information is one sense; a cyclist's device for filling tyres with air is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "inflation"
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +809,48 @@
     "text": "Diagnostic aid reveals cold, in school's medical room",
     "enumeration": "4"
    },
-   "solution": "SCAN"
+   "solution": "SCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diagnostic aid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in places one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school's medical room",
+       "at": 32,
+       "gives": "SAN",
+       "note": "san is short for sanatorium, the sickroom at a British boarding school"
+      },
+      {
+       "words": "cold",
+       "at": 23,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A test shows that a pupil in the sickroom has a cold.",
+     "definitionFit": "Doctors use such an image of the body's interior to find out what is wrong."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cold"
+    }
+   }
   },
   {
    "number": 14,
@@ -271,7 +864,49 @@
     "text": "Appropriate point accepted by leader",
     "enumeration": "10"
    },
-   "solution": "COMMANDEER"
+   "solution": "COMMANDEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appropriate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepted by",
+       "at": 18,
+       "note": "something accepted is taken in, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leader",
+       "at": 30,
+       "gives": "COMMANDER",
+       "note": "a commander is the person leading a force"
+      },
+      {
+       "words": "point",
+       "at": 12,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person in charge agrees that a remark is relevant.",
+     "walkthrough": "'Appropriate' looks like an adjective describing the point, but it is a verb. 'accepted by' puts the E inside the other word.",
+     "definitionFit": "Both verbs mean to seize something for one's own use, as an army does with vehicles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Appropriate"
+    }
+   }
   },
   {
    "number": 15,
@@ -282,10 +917,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Off course, horse is in appropriate setting for Stubbs, say'",
+    "text": "Off course, horse is in appropriate setting for Stubbs, say",
     "enumeration": "7"
    },
-   "solution": "ASHTRAY"
+   "solution": "ASHTRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appropriate setting for Stubbs, say",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 18,
+       "note": "is in places one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Off course",
+       "at": 0,
+       "gives": "ASTRAY",
+       "note": "someone off course has gone astray"
+      },
+      {
+       "words": "horse",
+       "at": 12,
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse away from the racetrack is just right for a painting by George Stubbs.",
+     "walkthrough": "George Stubbs was an English painter famous for horses. 'say' asks for the sound of the name: stubs, the ends of cigarettes. 'is in' puts the H inside the other word.",
+     "definitionFit": "Said aloud, Stubbs is 'stubs', and cigarette ends belong in this dish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stubbs"
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +976,53 @@
     "text": "Get note from old doctor to obtain old drink",
     "enumeration": "9"
    },
-   "solution": "HIPPOCRAS"
+   "solution": "HIPPOCRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old drink",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Get",
+       "at": 0,
+       "note": "to get something out of a place is to take it away"
+      },
+      {
+       "text": "from",
+       "at": 9,
+       "note": "from shows that one thing is taken out of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old doctor",
+       "at": 14,
+       "gives": "HIPPOCRATES",
+       "note": "Hippocrates was the physician of ancient Greece behind the Hippocratic oath"
+      },
+      {
+       "words": "note",
+       "at": 4,
+       "gives": "TE",
+       "note": "te is a note of the sol-fa scale, also spelt ti"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient needs an elderly doctor's written permission before buying a vintage tipple.",
+     "definitionFit": "It was a medieval cordial of wine flavoured with spices."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,7 +1036,48 @@
     "text": "Three-dimensional model of satellite put into production",
     "enumeration": "7"
    },
-   "solution": "DIORAMA"
+   "solution": "DIORAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Three-dimensional model",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put into",
+       "at": 37,
+       "note": "put into places one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "production",
+       "at": 46,
+       "gives": "DRAMA",
+       "note": "a production here is a play put on at a theatre"
+      },
+      {
+       "words": "satellite",
+       "at": 27,
+       "gives": "IO",
+       "note": "Io is one of the moons of Jupiter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory starts making a solid replica of a spacecraft.",
+     "definitionFit": "Museums use such a miniature scene, with solid figures against a background, to show a battle or a habitat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "production"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,10 +1088,79 @@
    },
    "length": 7,
    "clue": {
-    "text": "Craft politician discovered in initially inspecting city books",
+    "text": "Graft politician discovered in initially inspecting city books",
     "enumeration": "7"
    },
-   "solution": "IMPLANT"
+   "solution": "IMPLANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Graft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "discovered in",
+       "at": 17,
+       "note": "something discovered in a place is inside it, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 31,
+           "note": "initially points to the opening letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "inspecting",
+           "at": 41
+          }
+         ]
+        },
+        {
+         "words": "city",
+         "at": 52,
+         "gives": "LA",
+         "note": "LA is Los Angeles"
+        },
+        {
+         "words": "books",
+         "at": 57,
+         "gives": "NT",
+         "note": "NT is the New Testament, a collection of books of the Bible"
+        }
+       ]
+      },
+      {
+       "words": "politician",
+       "at": 6,
+       "gives": "MP",
+       "note": "MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician uncovers corruption on a first look through the city's accounts.",
+     "walkthrough": "'Graft' suggests corruption, but it is the surgical kind. 'initially' gives the I of 'inspecting', and 'discovered in' puts MP inside the rest.",
+     "definitionFit": "Each is tissue that a surgeon inserts into the body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Graft"
+    }
+   }
   },
   {
    "number": 19,
@@ -347,7 +1180,52 @@
      }
     ]
    },
-   "solution": "TRIEDON"
+   "solution": "TRIEDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temporarily worn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "going out",
+         "at": 30,
+         "note": "going out means leaving the proper position, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tired",
+         "at": 24,
+         "note": "the letters are used as written"
+        }
+       ]
+      },
+      {
+       "words": "about",
+       "at": 44,
+       "gives": "ON",
+       "note": "about means on the subject of, as in a book on gardening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is exhausted for a while by an active social life.",
+     "definitionFit": "A garment is put on briefly in a shop's changing room to see whether it fits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "worn"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,10 +1236,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Put: down witticism in formal document",
+    "text": "Put down witticism in formal document",
     "enumeration": "7"
    },
-   "solution": "DEMOTED"
+   "solution": "DEMOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in places one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "formal document",
+       "at": 22,
+       "gives": "DEED",
+       "note": "a deed is a signed legal paper, such as one for a house"
+      },
+      {
+       "words": "witticism",
+       "at": 9,
+       "gives": "MOT",
+       "note": "a mot, short for bon mot, is a clever remark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone writes a joke into an official paper.",
+     "definitionFit": "A sergeant moved to a lower rank has been lowered in this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Put"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,7 +1300,41 @@
      }
     ]
    },
-   "solution": "DRESSUP"
+   "solution": "DRESSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "embroider",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Groom",
+       "at": 0,
+       "gives": "DRESS",
+       "note": "to groom a horse is to dress it, brushing its coat"
+      },
+      {
+       "words": "taught",
+       "at": 7,
+       "gives": "UP",
+       "note": "someone who is up on a subject has been well informed about it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridegroom has had lessons in needlework.",
+     "definitionFit": "To make a plain story more attractive with added detail is the sense both share."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Groom"
+    }
+   }
   },
   {
    "number": 21,
@@ -394,6 +1347,42 @@
    "clue": {
     "text": "Take part in coup — once it's over!",
     "enumeration": "4"
+   },
+   "solution": "UPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's over",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Take part in",
+       "at": 0,
+       "note": "to take a part that lies in something is to lift out a run of its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coup — once",
+       "at": 13,
+       "gives": "UPON",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to join a rebellion after the fighting has finished.",
+     "definitionFit": "Both prepositions can place one thing on top of another, as with a cloth covering a table."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -408,7 +1397,47 @@
     "text": "Graves, perhaps English, found after victory",
     "enumeration": "4"
    },
-   "solution": "WINE"
+   "solution": "WINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Graves, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "found after",
+       "at": 25,
+       "note": "found after says that one part follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "victory",
+       "at": 37,
+       "gives": "WIN",
+       "note": "a victory is a win"
+      },
+      {
+       "words": "English",
+       "at": 16,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Burial places, possibly of English soldiers, are discovered once a battle has been won.",
+     "definitionFit": "Graves is a district of Bordeaux, and the bottles produced there carry its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Graves"
+    }
+   }
   },
   {
    "number": 23,
@@ -422,7 +1451,29 @@
     "text": "Encouragement to jog",
     "enumeration": "5"
    },
-   "solution": "NUDGE"
+   "solution": "NUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Encouragement",
+      "at": 0,
+      "meaning": "a gentle prompt that pushes someone towards doing something"
+     },
+     {
+      "text": "jog",
+      "at": 17,
+      "meaning": "to push lightly, as when someone's elbow is knocked"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A gentle prompt towards action is the noun; a light push with the elbow is the verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "jog"
+    }
+   }
   },
   {
    "number": 24,
@@ -436,7 +1487,29 @@
     "text": "Empty watercourse",
     "enumeration": "5"
    },
-   "solution": "DRAIN"
+   "solution": "DRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Empty",
+      "at": 0,
+      "meaning": "as a verb, to let all the liquid out of something"
+     },
+     {
+      "text": "watercourse",
+      "at": 6,
+      "meaning": "a channel or pipe that carries water away"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Letting all the liquid out is the verb; a channel that carries liquid away is the noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Empty"
+    }
+   }
   },
   {
    "number": 25,
@@ -450,7 +1523,48 @@
     "text": "Examination in United States",
     "enumeration": "4"
    },
-   "solution": "ORAL"
+   "solution": "ORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Examination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "United",
+       "at": 15,
+       "note": "united means joined together, so the parts are put side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "States",
+       "at": 22,
+       "gives": "OR",
+       "note": "OR is the postal abbreviation for Oregon"
+      },
+      {
+       "words": "States",
+       "at": 22,
+       "gives": "AL",
+       "note": "AL is the postal abbreviation for Alabama"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student sits a test in America.",
+     "definitionFit": "It is a test in which the candidate speaks the replies, as in a language exam."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "United"
+    }
+   }
   },
   {
    "number": 26,
@@ -464,7 +1578,45 @@
     "text": "Wrong judgment brings execution of troublesome person",
     "enumeration": "5"
    },
-   "solution": "ERROR"
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrong judgment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "execution of",
+       "at": 22,
+       "note": "an execution can be a beheading, so the first letter is cut off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "troublesome person",
+       "at": 35,
+       "gives": "TERROR",
+       "note": "a terror is a person, often a child, who causes trouble"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miscarriage of justice sends a troublemaker to their death.",
+     "definitionFit": "A mistaken decision, such as a referee's bad call, is one of these."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "execution"
+    }
+   }
   },
   {
    "number": 27,
@@ -478,7 +1630,41 @@
     "text": "Rapid rise changes into decay",
     "enumeration": "9"
    },
-   "solution": "DISREPAIR"
+   "solution": "DISREPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decay",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 11,
+       "note": "something that changes takes a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rapid rise",
+       "at": 0,
+       "note": "the letters of both words are used as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fast ascent turns into a decline.",
+     "definitionFit": "A neglected building with a leaking roof has fallen into this condition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 28,
@@ -489,7 +1675,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Mum and wife, perhaps? Not part of Us firm's workforce",
+    "text": "Mum and wife, perhaps? Not part of US firm's workforce",
     "enumeration": "6,7",
     "separators": [
      {
@@ -498,7 +1684,42 @@
      }
     ]
    },
-   "solution": "SILENTPARTNER"
+   "solution": "SILENTPARTNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not part of US firm's workforce",
+      "at": 23,
+      "note": "the phrase describes a person who has a stake in an American business but does no work there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mum",
+       "at": 0,
+       "gives": "SILENT",
+       "note": "mum means saying nothing, as in 'keep mum'"
+      },
+      {
+       "words": "wife, perhaps",
+       "at": 8,
+       "gives": "PARTNER",
+       "note": "a wife is one example of a partner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A married mother has no job with an American company.",
+     "definitionFit": "This American investor puts money into a business but does not work there; the British term is 'sleeping partner'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mum"
+    }
+   }
   }
  ]
 }
