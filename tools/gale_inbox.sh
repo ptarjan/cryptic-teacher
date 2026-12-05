@@ -18,4 +18,14 @@ cd "$(dirname "$0")/.." || exit 1
 # A Listener page's read runs on the desktop (tools/ocr_remote.py) while
 # it is idle; OCR_REMOTE= keeps it here.
 export OCR_REMOTE="${OCR_REMOTE-$(python3 "$(dirname "$0")/desktop_hosts.py" remote)}"
-exec tools/low_cpu.sh python3 tools/gale_inbox.py "$@"
+# A sync tick ends 75 when the media disk is away ("deferred: media disk not
+# mounted", tools/downloads.py): it never began and the next tick retries, so
+# it ends 0 (the line stays in the log) rather than wake the room every minute.
+# Any other status, and any other argument, passes through.
+tick_status() {  # tick_status <args> <status>
+  [ "$1" = sync ] && [ "$2" -eq 75 ] && return 0
+  return "$2"
+}
+tools/low_cpu.sh python3 tools/gale_inbox.py "$@"
+tick_status "$*" $?
+exit $?
