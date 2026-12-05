@@ -422,5 +422,10 @@ finally:
     (archive_coverage.corpus, archive_coverage.scans, archive_coverage.printed_dates,
      archive_coverage.ledger, archive_coverage.failed_fetches) = saved_ac
 check("wanted(): no date after 2014, where Gale's Times archive ends", [D(2014, 12, 31)], late)
+# A Gale page is one big scan: images() reads one past newer pypdf's 75 MB default buffer.
+big = Path(tmp) / "big.pdf"
+Image.new("L", (9000, 9000), 255).save(big, "PDF")
+check("images() reads a page scan past pypdf's default image buffer", [(9000, 9000)],
+      [i.size for i, _ in g.images(big)])
 print("FAILS", fails)
 sys.exit(1 if fails else 0)

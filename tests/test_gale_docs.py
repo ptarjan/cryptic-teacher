@@ -107,6 +107,12 @@ check("the Telegraph's clue heading names its cryptic, not the Quick's", [1, 0, 
       [gd.crossword("TGRH", ["Quick Crossword across", "No. 12,212 across"]),
        gd.crossword("TGRH", ["Crossword / 21,502", "Quick crossword"]),
        gd.crossword("TTDA", ["No. 12,212 across"])])
+# A children's crossword never outranks the main one, whatever order the contents list them in.
+check("1930: the numbered 'Today's Crossword Puzzle' outranks the Children's one", [2, 1, 0],
+      gd.crosswords("TGRH", ["Children's Crossword Puzzle", "Daily Telegraph Crossword", "Today's Crossword Puzzle. No. 1,619"]))
+check("a children's crossword is last for every paper, kept as the fallback", [[1, 0], [1, 0], [0]],
+      [gd.crosswords(p, ["Children's Crossword", "Crossword No. 1,500"]) for p in ("TGRH", "TTDA")]
+      + [gd.crosswords("TGRH", ["Children's Crossword"])])
 check("the Telegraph's puzzle outranks features naming crosswords", [1, 1, 1, 1, 0],
       [gd.crossword("TGRH", ["Big Book of Crosswords", "Crossword 19,222"]),
        gd.crossword("TGRH", ["Crossword nostalgia", "No. 18,000 across"]),

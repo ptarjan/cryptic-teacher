@@ -287,11 +287,19 @@ def images(path):
     reader = pypdf.PdfReader(str(path))
     text = "\n".join(p.extract_text() or "" for p in reader.pages)
     out = []
-    for p in reader.pages:
-        imgs = [i.image for i in p.images]
-        if imgs:
-            out.append((max(imgs, key=lambda i: i.width * i.height).convert("RGB"), text))
+    # A Gale page is one big scan (up to ~100 MB decoded): newer pypdf refuses
+    # an image past 75 MB unless told these (Gale's own) pages are fine.
+    lift = getattr(pypdf, "apply_configuration", None)
+    with lift(image_maximum_buffer_size=PAGE_BUFFER) if lift else contextlib.nullcontext():
+        for p in reader.pages:
+            imgs = [i.image for i in p.images]
+            if imgs:
+                out.append((max(imgs, key=lambda i: i.width * i.height).convert("RGB"), text))
     return out
+
+
+#: The most bytes pypdf may allocate for one page image of a Gale PDF.
+PAGE_BUFFER = 1_000_000_000
 
 
 def square(box):

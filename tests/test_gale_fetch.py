@@ -660,4 +660,20 @@ gf.media_manifest.rows = lambda name: [
     {"edition": "S/1983-12-04", "sources": [{"docId": "FP0000000041", "lattice": True, "prod": "STHA", "matcher": cur}]}]
 assert gf.have_docs() == {"FP0000000020", "FP0000000030", "FP0000000040", "FP0000000041"}, gf.have_docs()
 gf.media_manifest.rows, gf.FETCHED, gale_inbox.SET_ASIDE = saved
+# With no Mac host configured, put() saves through the mounted media share, whole or not at all;
+# with one, it goes over ssh.
+saved_host, saved_ssh = gf.HOST, gf.ssh
+sent = []
+gf.ssh = lambda command, **kw: sent.append(command)
+folder = str(tmp / "mount" / "Mephisto" / "Fetched")
+gf.HOST = ""
+gf.put(b"%PDF-body", "GALE_FP1.pdf", folder)
+assert sent == [] and Path(folder, "GALE_FP1.pdf").read_bytes() == b"%PDF-body"
+assert [p.name for p in Path(folder).iterdir()] == ["GALE_FP1.pdf"], "no .part left behind"
+gf.put(b"%PDF-new", "GALE_FP1.pdf", folder)
+assert Path(folder, "GALE_FP1.pdf").read_bytes() == b"%PDF-new"
+gf.HOST = "someone@mac"
+gf.put(b"x", "GALE_FP2.pdf", folder)
+assert len(sent) == 1 and "GALE_FP2.pdf" in sent[0] and not Path(folder, "GALE_FP2.pdf").exists()
+gf.HOST, gf.ssh = saved_host, saved_ssh
 print("test_gale_fetch: ok")

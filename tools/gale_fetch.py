@@ -660,8 +660,18 @@ def look_up(prod, day, gale, number=None, report=False, kind=None):
 
 
 def put(body, name, folder=FETCHED_DIR):
-    """Write `body` into `folder` on the Mac as `name` (whole or not at all)."""
+    """Write `body` into `folder` on the Mac as `name` (whole or not at all).
+    With no Mac host configured (a host that mounts the media share itself),
+    through that mount: `folder` is a path under the local config's media_root
+    either way."""
     q = shlex.quote
+    if not HOST:
+        os.makedirs(folder, exist_ok=True)
+        tmp = os.path.join(folder, f".{name}.part")
+        with open(tmp, "wb") as f:
+            f.write(body)
+        os.replace(tmp, os.path.join(folder, name))
+        return
     tmp = f"{folder}/.{name}.part"
     ssh(f"mkdir -p {q(folder)} && cat > {q(tmp)} && mv -f {q(tmp)} {q(folder + '/' + name)}", input=body)
 

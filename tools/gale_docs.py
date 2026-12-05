@@ -248,6 +248,10 @@ def crosswords(prod, titles, number=None, sunday=False):
              and not bad.search(t)]
     if sunday and prod in SUNDAY_PAPER:
         cands = [i for i in cands if sunday_numbered(prod, titles[i])]
+    # A children's puzzle never outranks the paper's main one (the 1930 Telegraph
+    # lists "Children's Crossword Puzzle" before "Today's Crossword Puzzle. No. 1,619"):
+    # this is the first sort, so every later sort ranks within it.
+    cands.sort(key=lambda i: bool(CHILDREN.search(titles[i])))
     if prod == "TLSH":
         # The TLS's last solution is indexed under its puzzle's own title
         # ("TLS Crossword 603" beside "TLS Crossword 604"): the newest first.
@@ -287,6 +291,10 @@ def crosswords(prod, titles, number=None, sunday=False):
     return cands
 
 
+#: A children's puzzle ("Children's Crossword Puzzle"), never the main crossword.
+CHILDREN = re.compile(r"\bchild", re.IGNORECASE)
+
+
 #: "Crossword" as Gale's OCR spells it in a Telegraph title (1987's "Prize Crosswod").
 TELEGRAPH_CW = r"[cg]ross?-? ?w[oa]r?d"
 #: The Saturday puzzle of the 1970s-80s, indexed "Prize Competition-No. 17,831" or
@@ -298,7 +306,8 @@ PRIZE_COMPETITION = re.compile(r"prize\s+competition\W*no\.?\W*\d", re.IGNORECAS
 #: "Crossword 19,222" or "Prize Crossword", ranked above articles about the paper's competition
 #: ("How to Crack the Cryptic Crossword and Win £5,000", "Crossword
 #: Competition / 14", "... Answers").
-TELEGRAPH_DAILY = re.compile(rf"^\W*(?:[cg]ross-? ?w[oa]rd\W*(?:/|no\.?)?\W*\d[\d,]{{2,}}|prize\s+{TELEGRAPH_CW})",
+TELEGRAPH_DAILY = re.compile(rf"^\W*(?:[cg]ross-? ?w[oa]rd\W*(?:/|no\.?)?\W*\d[\d,]{{2,}}|prize\s+{TELEGRAPH_CW}"
+                             rf"|today's\s+{TELEGRAPH_CW}(?:\s+puzzle)?\W*no\.?\W*\d)",
                              re.IGNORECASE)
 
 
