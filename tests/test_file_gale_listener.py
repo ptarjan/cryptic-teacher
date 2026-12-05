@@ -682,4 +682,7 @@ check("the unit reads when it rejoined a number", "read", f.rejoin_unit("rejoin:
 f.rejoin_refused = lambda store, inbox, out=None: []
 check("the unit is current when none was stale", "current", f.rejoin_unit("rejoin:refused", rstore, tmp, out=io.StringIO()))
 f.stale_refused, f.rejoin_refused = real_stale, real_rejoin
+# A grid whose box reaches the page's edge is cut by it (No 563's page ends one column short of its grid).
+check("a grid reaching the page's right edge is cut", True, f.cut_off((1328, 1844, 2088, 2620), (3078, 2088)))
+check("a grid inside the page is not", False, f.cut_off((100, 200, 900, 1000), (3078, 2088)))
 sys.exit(1 if fails else 0)

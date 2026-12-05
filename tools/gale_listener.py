@@ -2105,6 +2105,24 @@ def times_block(img, key, cut=None, words=None):
     return crop, ck
 
 
+#: A puzzle whose clues come in a third list, "Through" (No 1177, 1952: five 5x5 squares superimposed, an Across, a Down
+#: and a Through list), is not a grid of across and down lights: the one-grid file cannot hold it, so it is not read.
+THIRD_LIST = "a third clue list headed Through: a puzzle of several squares the one-grid file cannot hold"
+
+
+def third_list(words):
+    """Whether `words` hold a Through heading alone on the line of an ACROSS heading: the heads of three lists side by
+    side. A 'through' inside a sentence has words beside it, and no ACROSS heading stands on its line."""
+    for w in words:
+        if not re.fullmatch(r"\W*Through\W*", w[4], re.IGNORECASE):
+            continue
+        row = [o for o in words if o is not w and abs((o[1] + o[3]) / 2 - (w[1] + w[3]) / 2) < (w[3] - w[1]) / 2]
+        if not any(min(abs(o[0] - w[2]), abs(w[0] - o[2])) < ALONE for o in row) and any(
+                heading(o[4]) == "ACROSS" for o in row):
+            return True
+    return False
+
+
 def read_page(img, key, lengths=None, keep=None):
     """(verdict, {light: (text, enumeration, None)} or None) for one page:
     the whole page read by every ocr_clues.READERS reader band by band, each
@@ -2119,6 +2137,9 @@ def read_page(img, key, lengths=None, keep=None):
         located = WORD_FIX(located)
     if pages := elsewhere(located):
         verdict["seePages"] = pages
+    if third_list(located):
+        verdict["refused"] = THIRD_LIST
+        return verdict, None
     if not any(heading(w[4]) for w in located) and not column_lefts(located):
         verdict["refused"] = "no clue list on the page" + see_pages(pages)
         return verdict, None

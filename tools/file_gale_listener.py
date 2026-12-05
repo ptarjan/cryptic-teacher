@@ -1321,12 +1321,22 @@ def filing_grids(own=None, cache=GRIDS, out=sys.stdout):
     joining the Nos it can move, joins it."""
     def grids_of(path, sha):
         if path.name == own:
-            return page_grids(path, sha, cache)
+            return uncut(page_grids(path, sha, cache), path)
         got = cached_grids(sha, cache)
         if got is None:
             print(f"{path.name}: grids not found yet; joined when its own unit files", file=out)
-        return got
+            return got
+        return uncut(got, path)
     return grids_of
+
+
+def uncut(grids, path):
+    """`grids` (page_grids' result for the saved file `path`) without the grids the page's edge cuts (cut_off): a cache
+    written before grids_here left them out holds No 563's 14 columns of 15, which would be joined all the same."""
+    if not grids:
+        return grids
+    shapes = [(img.height, img.width) for img, _ in gi.images(path)]
+    return [g for g in grids if not cut_off(g["grid"]["box"], shapes[g["grid"].get("page", 0)])]
 
 
 def joined_pages(ledger, where, numbers=None):

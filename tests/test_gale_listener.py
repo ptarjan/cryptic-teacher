@@ -1514,5 +1514,13 @@ try:
 finally:
     g.ocr_clues.tesseract_words = _kept_tw
 
+# A Through heading alone on the line of ACROSS heads a third list (No 1177's five squares): the page is not read.
+three = [(314, 2435, 407, 2470, "Across"), (744, 2435, 832, 2471, "Down"), (1153, 2432, 1272, 2471, "Through"),
+         (300, 2300, 400, 2330, "Clues"), (1211, 2241, 1320, 2274, "Through")]
+check("a Through heading beside ACROSS is a third list", True, g.third_list(three))
+check("two lists are no third list", False, g.third_list(three[:2]))
+check("a through in a sentence is none", False, g.third_list([(10, 100, 90, 140, "going"), (95, 100, 190, 140, "through"),
+                                                              (195, 100, 260, 140, "it"), (314, 2435, 407, 2470, "Across")]))
+
 print(f"FAILS {fails}")
 sys.exit(1 if fails else 0)
