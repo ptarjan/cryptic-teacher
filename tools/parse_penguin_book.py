@@ -726,7 +726,8 @@ def order_lines(lines: list[str]) -> list[str]:
             continue
         if closed and (m := LEAD_GARBAGE_RE.match(line)) and _in_order(int(m["num"]), last, m["junk"]):
             line = line[m.start("num"):]
-        pieces, tail = cut_ordered(line, last if closed else None)
+        own = _opening_number(line) if closed else None
+        pieces, tail = cut_ordered(line, own if own is not None else last if closed else None)
         for k, piece in enumerate(pieces):
             if (closed or k) and (n := _opening_number(piece)) is not None:
                 last = n
