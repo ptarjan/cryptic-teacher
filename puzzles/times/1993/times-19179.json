@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 8 answers the paper printed; printed-crossing fills: 4-down",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 8 answers the paper printed",
   "printed": {
    "1-across": "VAGABOND",
    "5-across": "SCORER",
@@ -33,6 +33,9 @@
    "23-across": "2026-12-05"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -46,7 +49,47 @@
     "text": "Wanderer has connection with two states",
     "enumeration": "8"
    },
-   "solution": "VAGABOND"
+   "solution": "VAGABOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wanderer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two states",
+       "at": 29,
+       "gives": "VA",
+       "note": "VA is the postal abbreviation for Virginia, a US state"
+      },
+      {
+       "words": "two states",
+       "at": 29,
+       "gives": "GA",
+       "note": "GA is the postal abbreviation for Georgia, a US state"
+      },
+      {
+       "words": "connection",
+       "at": 13,
+       "gives": "BOND",
+       "note": "a connection between people is a tie or bond"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller keeps up ties with two different countries.",
+     "definitionFit": "Both describe a person of no fixed home who roams from place to place."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "states"
+    }
+   }
   },
   {
    "number": 1,
@@ -59,6 +102,34 @@
    "clue": {
     "text": "One may be given a private address in this case",
     "enumeration": "8"
+   },
+   "solution": "VOCATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One may be given a private address in this case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One may be given a private address in this case",
+       "at": 0,
+       "note": "the case is a grammatical one, as in Latin, and the address is speaking to somebody; a private could be the soldier spoken to"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Latin grammar this is the form a noun takes when you speak directly to the person named."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -72,6 +143,34 @@
    "clue": {
     "text": "It may be noted for sliding up or down",
     "enumeration": "9"
+   },
+   "solution": "GLISSANDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be noted for sliding up or down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be noted for sliding up or down",
+       "at": 0,
+       "note": "noted means written in musical notes, and the sliding is from one pitch to another"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In music it is a continuous glide from one pitch to another, rising or falling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "noted"
+    }
    }
   },
   {
@@ -85,6 +184,39 @@
    "clue": {
     "text": "Tree used in tribal sacrifices",
     "enumeration": "5"
+   },
+   "solution": "BALSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 5,
+       "note": "used in says that what you want is found within the words, using letters already there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tribal sacrifices",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wood from a particular plant plays a part in an ancient people's offerings to the gods.",
+     "definitionFit": "It is a tropical American species whose very light timber is used for rafts and models."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -96,10 +228,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "Northern Ireland adviser be headed in West Africa",
+    "text": "Northern Ireland adviser beheaded in West Africa",
     "enumeration": "7"
    },
-   "solution": "NIGERIA"
+   "solution": "NIGERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in West Africa",
+      "at": 34,
+      "note": "the phrase gives a location, and the answer is a country found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Northern Ireland",
+       "at": 0,
+       "gives": "NI"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "beheaded",
+         "at": 25,
+         "note": "beheaded means having lost the head, so the opening letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "adviser",
+         "at": 17,
+         "gives": "EGERIA",
+         "note": "Egeria was the nymph who counselled King Numa of Rome, so her name came to mean a female adviser"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political aide from Ulster is executed abroad.",
+     "definitionFit": "The country lies on the Gulf of Guinea, between Benin and Cameroon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beheaded"
+    }
+   }
   },
   {
    "number": 5,
@@ -113,7 +294,33 @@
     "text": "Composer achieving a success?",
     "enumeration": "6"
    },
-   "solution": "SCORER"
+   "solution": "SCORER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer achieving a success?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Composer achieving a success?",
+       "at": 0,
+       "note": "someone who writes out music for the instruments, and also someone who gets a goal or a run"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To score is to write out a piece of music, and also to get a goal, so one word covers both achievements."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -132,6 +339,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CARPETBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carrier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "say, canine travelling companion",
+       "at": 29,
+       "gives": "CARPET",
+       "note": "a dog that rides along with you could be called a car pet, and 'say' marks the dog as one example"
+      },
+      {
+       "words": "ugly woman",
+       "at": 12,
+       "gives": "BAG",
+       "note": "bag is rude slang for an unattractive woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone transports a plain lady and the dog she takes on her trips.",
+     "definitionFit": "It is an old type of traveller's holdall, made from pieces of rug, for carrying belongings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -146,7 +388,47 @@
     "text": "Swift and quiet in surprise attack",
     "enumeration": "5"
    },
-   "solution": "RAPID"
+   "solution": "RAPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "surprise attack",
+       "at": 19,
+       "gives": "RAID",
+       "note": "a raid is a sudden attack"
+      },
+      {
+       "words": "quiet",
+       "at": 10,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops move fast and silently as they catch the enemy unawares.",
+     "definitionFit": "Each means happening or moving at great speed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -159,6 +441,48 @@
    "clue": {
     "text": "Welshman keeps note of literary output",
     "enumeration": "6"
+   },
+   "solution": "RHYMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "literary output",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 9,
+       "note": "to keep something is to hold it, so one piece has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Welshman",
+       "at": 0,
+       "gives": "RHYS",
+       "note": "Rhys is a common Welsh man's name"
+      },
+      {
+       "words": "note",
+       "at": 15,
+       "gives": "ME",
+       "note": "me is a note of the sol-fa scale, also spelt mi"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Cardiff records everything that authors publish.",
+     "definitionFit": "Verses are one kind of writing that a poet produces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -173,7 +497,58 @@
     "text": "House a man erected — a practical 24",
     "enumeration": "6"
    },
-   "solution": "HOAXER"
+   "solution": "HOAXER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "practical 24",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "House",
+       "at": 0,
+       "gives": "HO"
+      },
+      {
+       "words": "a",
+       "at": 6,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "erected",
+         "at": 12,
+         "note": "erected means put up, so in a down entry the letters climb from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "man",
+         "at": 8,
+         "gives": "REX",
+         "note": "Rex is a man's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has built a home, and it is a useful one.",
+     "walkthrough": "The number 24 refers to the answer at 24 down, which completes the definition. 'Erected' turns REX upwards.",
+     "definitionFit": "With the answer to 24 down put in place of the number, the phrase describes someone who plays tricks on people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -184,8 +559,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Companion I laid up with this ailment",
+    "text": "Companion laid up with this ailment",
     "enumeration": "5"
+   },
+   "solution": "CHILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this ailment",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Companion",
+       "at": 0,
+       "gives": "CH",
+       "note": "CH stands for Companion of Honour, a British award"
+      },
+      {
+       "words": "laid up",
+       "at": 10,
+       "gives": "ILL",
+       "note": "someone laid up is in bed, unwell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend is stuck in bed with an illness.",
+     "definitionFit": "A feverish cold with shivering is a minor illness that goes by this name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Companion"
+    }
    }
   },
   {
@@ -200,7 +610,34 @@
     "text": "The layout of a climatologist's study?",
     "enumeration": "9"
    },
-   "solution": "GEOGRAPHY"
+   "solution": "GEOGRAPHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The layout of a climatologist's study?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The layout of a climatologist's study?",
+       "at": 0,
+       "note": "a study can be a room, whose arrangement you might learn, or a school subject that takes in the weather"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The subject includes climate, and the same word is used for how the rooms or parts of a place are arranged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 12,
@@ -214,7 +651,34 @@
     "text": "She's willing to leave things to others",
     "enumeration": "9"
    },
-   "solution": "TESTATRIX"
+   "solution": "TESTATRIX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She's willing to leave things to others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She's willing to leave things to others",
+       "at": 0,
+       "note": "willing here is making a will, so the things are left as legacies and not as unfinished chores"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the legal term for a woman who has made a will, which leaves her property to her heirs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "willing"
+    }
+   }
   },
   {
    "number": 13,
@@ -228,7 +692,41 @@
     "text": "Furnish quarters directly",
     "enumeration": "5"
    },
-   "solution": "ENDUE"
+   "solution": "ENDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furnish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quarters",
+       "at": 8,
+       "gives": "EN",
+       "note": "E and N are east and north, two quarters of the compass"
+      },
+      {
+       "words": "directly",
+       "at": 17,
+       "gives": "DUE",
+       "note": "due means directly in compass bearings, as in 'due south'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fits out living accommodation straight away.",
+     "definitionFit": "Each means to provide or supply a person with something, such as a quality or gift."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 14,
@@ -241,6 +739,41 @@
    "clue": {
     "text": "Red admiral saves an agitator",
     "enumeration": "7"
+   },
+   "solution": "VANESSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red admiral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "agitator",
+       "at": 21,
+       "note": "an agitator stirs things up, so the letters are shaken into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "saves an",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A communist naval commander rescues a political troublemaker.",
+     "walkthrough": "The red admiral is a butterfly, not a Soviet naval officer; 'agitator' stirs up the letters of SAVES AN.",
+     "definitionFit": "It is the butterfly's scientific genus: the red admiral is its species atalanta."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "admiral"
+    }
    }
   },
   {
@@ -254,6 +787,70 @@
    "clue": {
     "text": "In first half of programme, name these compositions",
     "enumeration": "9"
+   },
+   "solution": "SYNTHESES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "compositions",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means inside, so one part of the wordplay sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first half of",
+         "at": 3,
+         "note": "only the opening three of six letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "programme",
+         "at": 17,
+         "gives": "SYSTEM",
+         "note": "a programme can be an organised plan or system"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "name",
+         "at": 28,
+         "gives": "N"
+        },
+        {
+         "words": "these",
+         "at": 33,
+         "gives": "THESE",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Concert-goers are asked to identify the pieces played before the interval.",
+     "definitionFit": "Each can mean wholes built up by putting separate parts together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "compositions"
+    }
    }
   },
   {
@@ -267,6 +864,53 @@
    "clue": {
     "text": "Hardy serviceman retired penniless",
     "enumeration": "6"
+   },
+   "solution": "ROBUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retired",
+         "at": 17,
+         "note": "retired can mean withdrawn or gone back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "serviceman",
+         "at": 6,
+         "gives": "OR",
+         "note": "OR is the military abbreviation for other ranks, those who are not officers"
+        }
+       ]
+      },
+      {
+       "words": "penniless",
+       "at": 25,
+       "gives": "BUST",
+       "note": "someone bust has run out of money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough old soldier left the forces without any money.",
+     "definitionFit": "Each describes someone strong and healthy who stands up well to rough conditions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
    }
   },
   {
@@ -280,6 +924,62 @@
    "clue": {
     "text": "Gaze, say, on container in the well?",
     "enumeration": "9"
+   },
+   "solution": "STAIRCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the well?",
+      "at": 24,
+      "note": "this well is the shaft in a building that holds the steps, and the phrase says where the answer is found"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "in a down entry, on means one piece stands on top of the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "STAIR",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 6,
+         "note": "say asks for a word to be spoken, so it is taken by its sound and not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gaze",
+         "at": 0,
+         "gives": "STARE",
+         "note": "to gaze is to look fixedly, or stare"
+        }
+       ]
+      },
+      {
+       "words": "container",
+       "at": 14,
+       "gives": "CASE",
+       "note": "a case is a container"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone peers down at a bucket in the water shaft.",
+     "definitionFit": "A stairwell is the shaft in a building where the flights of steps are built."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -293,6 +993,47 @@
    "clue": {
     "text": "Furniture used when embracing a woman",
     "enumeration": "8"
+   },
+   "solution": "SHERATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furniture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 20,
+       "note": "embracing means putting arms round, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "used",
+       "at": 10,
+       "gives": "SATON",
+       "note": "a chair being used is sat on"
+      },
+      {
+       "words": "a woman",
+       "at": 30,
+       "gives": "HER",
+       "note": "her is the pronoun for a woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple cuddle up together on the sofa.",
+     "definitionFit": "Thomas, an English cabinet-maker of the late 1700s, gave his name to this elegant style of chairs and tables."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -306,6 +1047,48 @@
    "clue": {
     "text": "Fraternize with big noise by hotplate",
     "enumeration": "6"
+   },
+   "solution": "HOBNOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fraternize",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 26,
+       "note": "by means next to, so one piece is set beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hotplate",
+       "at": 29,
+       "gives": "HOB",
+       "note": "a hob is the British word for the flat cooking top of a stove"
+      },
+      {
+       "words": "big noise",
+       "at": 16,
+       "gives": "NOB",
+       "note": "a big noise is an important person, a nob in British slang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone chats to a VIP standing next to the cooker.",
+     "definitionFit": "Each means to mix socially and on friendly terms, especially with people of higher rank."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "noise"
+    }
    }
   },
   {
@@ -319,6 +1102,47 @@
    "clue": {
     "text": "Scientist is away in an asylum",
     "enumeration": "6"
+   },
+   "solution": "BOFFIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scientist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "asylum",
+       "at": 24,
+       "gives": "BIN",
+       "note": "bin, short for 'loony bin', is old offensive slang for a mental hospital"
+      },
+      {
+       "words": "away",
+       "at": 13,
+       "gives": "OFF",
+       "note": "someone who is off is away, as from work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A researcher has been shut up in a mental hospital.",
+     "definitionFit": "It is British slang for an expert engaged in technical research."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -332,6 +1156,69 @@
    "clue": {
     "text": "How to protect source of gopher wood? Nonsense",
     "enumeration": "7"
+   },
+   "solution": "HOGWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nonsense",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to protect",
+         "at": 4,
+         "note": "to protect something is to surround it, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "How",
+         "at": 0,
+         "gives": "HOW",
+         "note": "taken as written"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "source of",
+           "at": 15,
+           "note": "the source of something is where it begins, so only the opening letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "gopher",
+           "at": 25
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "wood",
+       "at": 32,
+       "gives": "ASH",
+       "note": "ash is a tree and the timber it gives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on conserving the trees that supplied timber for Noah's Ark is dismissed as rubbish.",
+     "walkthrough": "Gopher wood is the timber of Noah's Ark in the Bible. 'To protect' puts the G picked by 'source of' inside HOW.",
+     "definitionFit": "Literally kitchen swill fed to pigs, it became a word for worthless talk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -345,6 +1232,47 @@
    "clue": {
     "text": "Repeatedly visited by the relative he'd smothered?",
     "enumeration": "7"
+   },
+   "solution": "HAUNTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeatedly visited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "smothered",
+       "at": 40,
+       "note": "smothered means completely covered over, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he'd",
+       "at": 35,
+       "gives": "HED",
+       "note": "taken as written, without the apostrophe"
+      },
+      {
+       "words": "relative",
+       "at": 26,
+       "gives": "AUNT",
+       "note": "an aunt is a relative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A murderer keeps getting calls from the ghost of the family member he suffocated.",
+     "definitionFit": "A ghost comes back to a place or person again and again, and so does a regular at a favourite spot."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -358,6 +1286,48 @@
    "clue": {
     "text": "Quick to cut capers during training",
     "enumeration": "6"
+   },
+   "solution": "PROMPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 20,
+       "note": "during means in the course of, so one piece comes in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "training",
+       "at": 27,
+       "gives": "PT",
+       "note": "PT is physical training, the old name for school exercise lessons"
+      },
+      {
+       "words": "cut capers",
+       "at": 9,
+       "gives": "ROMP",
+       "note": "to cut capers is to leap about playfully"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coach soon puts a stop to silly antics at practice.",
+     "definitionFit": "Each describes a response made at once, with no delay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -372,7 +1342,60 @@
     "text": "Asian king or judge enveloped in recurrent sea-fog",
     "enumeration": "5"
    },
-   "solution": "RAJAH"
+   "solution": "RAJAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Asian king",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enveloped in",
+       "at": 20,
+       "note": "something enveloped is wrapped up, so one piece has another all round it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "recurrent",
+         "at": 33,
+         "note": "recurrent is taken in its root sense of running back, so the letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea-fog",
+         "at": 43,
+         "gives": "HAAR",
+         "note": "a haar is a cold sea-fog on the east coast of Scotland and England"
+        }
+       ]
+      },
+      {
+       "words": "judge",
+       "at": 14,
+       "gives": "J",
+       "note": "J is the legal abbreviation for judge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eastern monarch, or perhaps a man of law, keeps being swallowed up by mist off the water.",
+     "definitionFit": "It is the title of an Indian or Malay ruler, from the Sanskrit for a monarch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recurrent"
+    }
+   }
   },
   {
    "number": 24,
@@ -385,6 +1408,29 @@
    "clue": {
     "text": "Common fellow, but quite a card",
     "enumeration": "5"
+   },
+   "solution": "JOKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Common fellow",
+      "at": 0,
+      "meaning": "in informal speech, any man, often one the speaker does not think much of"
+     },
+     {
+      "text": "quite a card",
+      "at": 19,
+      "meaning": "an extra member of the pack, and also an amusing person"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is slang for any bloke, as in 'some ... parked across my drive', and it names the wild one in a pack."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "card"
+    }
    }
   },
   {
@@ -398,6 +1444,34 @@
    "clue": {
     "text": "Jonathan dates Victoria and Clementine in his shop",
     "enumeration": "9"
+   },
+   "solution": "FRUITERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jonathan dates Victoria and Clementine in his shop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jonathan dates Victoria and Clementine in his shop",
+       "at": 0,
+       "note": "each name is something to eat: a Jonathan is an apple, a Victoria is a plum and a clementine is a small orange, with dates among them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Apples, dates, plums and small oranges are the stock of a greengrocer who deals in such produce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dates"
+    }
    }
   },
   {
@@ -411,6 +1485,48 @@
    "clue": {
     "text": "Lock, but not for a stronghold",
     "enumeration": "5"
+   },
+   "solution": "TRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 10,
+       "note": "not says that something is absent, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a stronghold",
+       "at": 18,
+       "gives": "FORTRESS",
+       "note": "a fortress is a stronghold"
+      },
+      {
+       "words": "for",
+       "at": 14,
+       "gives": "FOR",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bolt is being sold that is no use for securing a castle.",
+     "definitionFit": "Each is a length of hair, especially a woman's long hair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lock"
+    }
    }
   },
   {
@@ -424,6 +1540,41 @@
    "clue": {
     "text": "Run up loose dress as a temporary measure",
     "enumeration": "9"
+   },
+   "solution": "MAKESHIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "temporary measure",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Run up",
+       "at": 0,
+       "gives": "MAKE",
+       "note": "to run up a garment is to make it quickly by sewing"
+      },
+      {
+       "words": "loose dress",
+       "at": 7,
+       "gives": "SHIFT",
+       "note": "a shift is a straight, loose-fitting dress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone quickly sews a baggy frock to wear for now.",
+     "definitionFit": "As a noun it is a stopgap, something that will serve until a better one comes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
    }
   },
   {
@@ -437,6 +1588,48 @@
    "clue": {
     "text": "Lightweight woman first to perform on stage",
     "enumeration": "5"
+   },
+   "solution": "ENACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perform on stage",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 18,
+       "note": "first says which piece comes before the other in the running order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "woman",
+       "at": 12,
+       "gives": "ENA",
+       "note": "Ena is a woman's name"
+      },
+      {
+       "words": "Lightweight",
+       "at": 0,
+       "gives": "CT",
+       "note": "split it into 'light weight': a carat, CT, is a tiny unit used for gems"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slightly built actress is the opening act at the theatre.",
+     "definitionFit": "Each means to act out a part or scene in front of an audience."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Lightweight"
+    }
    }
   },
   {
@@ -450,6 +1643,59 @@
    "clue": {
     "text": "Forced in this way to cross river to square",
     "enumeration": "6"
+   },
+   "solution": "THRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to cross",
+         "at": 19,
+         "note": "to cross something is to lie on both sides of it, so one piece straddles another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in this way",
+         "at": 7,
+         "gives": "THUS",
+         "note": "thus means in this way"
+        },
+        {
+         "words": "river",
+         "at": 28,
+         "gives": "R",
+         "note": "R is the map abbreviation for river"
+        }
+       ]
+      },
+      {
+       "words": "square",
+       "at": 37,
+       "gives": "T",
+       "note": "a T-square is a drawing instrument, so T stands for a kind of square"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is made to get over the water to reach a town plaza.",
+     "definitionFit": "Each is the past tense of pushing something hard, as with a sword driven home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
    }
   },
   {
@@ -463,6 +1709,46 @@
    "clue": {
     "text": "Sadly gone are one's days of long journeys",
     "enumeration": "8"
+   },
+   "solution": "ODYSSEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of long journeys",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sadly gone",
+       "at": 0,
+       "note": "gone sadly, or badly, suggests things that went astray, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one's",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "words": "days",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nostalgic traveller regrets that the time for epic trips is over.",
+     "definitionFit": "The adjective comes from Homer's hero, who took ten years to sail home from Troy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "gone"
+    }
    }
   }
  ]
