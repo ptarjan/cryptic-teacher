@@ -1,0 +1,29 @@
+# Measure how many short plain clues one direction of a Gale Jumbo holds against born-digital Jumbos and the
+# Times (tools/jumbo_concise_measure.py): read-only, prints the report and uploads it. Runs when the tool changes.
+name: Jumbo concise measure
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - tools/jumbo_concise_measure.py
+      - .github/workflows/jumbo-concise-measure.yml
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Measure
+        run: python3 tools/jumbo_concise_measure.py --out jumbo_concise.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jumbo-concise
+          path: jumbo_concise.json
