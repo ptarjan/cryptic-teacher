@@ -39471,6 +39471,19 @@ def improves(puzzle, path, tool=TOOL):
     return filled(puzzle) != filled(old)
 
 
+def mend_lights(old, puzzle):
+    """(run-on lights {light: clue}, glued lights, spliced lights) whose held clue the reread `puzzle` replaces as a neighbour's
+    words laid in it (run_on_lights, glue_mended, neighbour_words_dropped), less any whose reread deletes words no other clue of the
+    reread holds (drops_orphans): those words were lost, not moved, so the held clue stays."""
+    swapped, glued, spliced = run_on_lights(old, puzzle), glue_mended(old, puzzle), neighbour_words_dropped(old, puzzle)
+    now = {entry_id(e): e["clue"]["text"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
+    held = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in old.get("entries") or ()}
+
+    def kept(lid):
+        return lid not in now or not drops_orphans(held.get(lid), now[lid], {k: t for k, t in now.items() if k != lid})
+    return {k: v for k, v in swapped.items() if kept(k)}, {k for k in glued if kept(k)}, {k for k in spliced if kept(k)}
+
+
 def keep_held_clues(puzzle, old):
     """[lights] whose held clue of `old` (this tool's, on this grid) `puzzle`
     takes back, in place, as a reading that improves() the file lays itself
@@ -39488,8 +39501,7 @@ def keep_held_clues(puzzle, old):
     was = {entry_id(e): e for e in old["entries"]}
     kept = []
     publisher = (old.get("source") or {}).get("publisher")
-    swapped, glued = run_on_lights(old, puzzle), glue_mended(old, puzzle)
-    spliced = neighbour_words_dropped(old, puzzle)
+    swapped, glued, spliced = mend_lights(old, puzzle)
     for e in puzzle["entries"]:
         lid, h = entry_id(e), was.get(entry_id(e))
         held, now = (h or {}).get("clue") or {}, e.get("clue") or {}
@@ -39846,21 +39858,36 @@ def gains_neighbour(was, now, others):
                for op, _, _, j0, j1 in SequenceMatcher(None, old, new, autojunk=False).get_opcodes())
 
 
+def drops_orphans(was, now, others):
+    """Whether the reread `now` deletes words of the held `was` that stand in no other clue of the reread (`others`, {light: text}):
+    a word that moved to its own clue is a neighbour's, one that stands nowhere is lost. A column mix that two held clues share (the
+    run "want to get game crest?" held by 18 down and by 21 down, times-1162) is dropped from both by each taking the other as its
+    owner, and a clue read short is no better than the held one ("A great help if you", telegraph-2197's "In two ways this",
+    times-1752's "Saintly": 12-05). Only a deletion counts: a replaced word is a misreading mended, and the clue's own words and
+    its notes ("(anag.)") are left out of the comparison."""
+    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(CLUE_NOTE.sub(" ", t or ""))]
+    old, new = toks(was), toks(now)
+    kept = set(new).union(*[content_words(t) for t in others.values()])
+    return any(op == "delete" and any(w not in kept for w in content_words(" ".join(old[i0:i1])))
+               for op, i0, i1, _, _ in SequenceMatcher(None, old, new, autojunk=False).get_opcodes())
+
+
 def foreign_count(text, cells):
     """Whether the clue `text` ends on a printed count that does not fill its `cells`: another clue's line end."""
     m = re.search(r"\((\d{1,2}(?:\s*[,-]\s*\d{1,2})*)\)\W*$", text or "")
     return bool(m and cells and sum(int(n) for n in re.findall(r"\d+", m[1])) != cells)
 
 
-def reread_clean(text, enum, cells, others, printed=()):
+def reread_clean(text, enum, cells, others, printed=(), paired=True):
     """Whether the reread clue `text` passes what the write gate asks of a new clue: ocr_clues.unfit (bleeding, a count that
     fills `cells`, words no lexicon knows, a stray letter), punctuation.faults, not one of `others`' ({light: text}) mixed
-    clues (interleaved_clues), its brackets and double quotes paired, and not ending on a dash, comma or open bracket."""
+    clues (interleaved_clues), its brackets and double quotes paired (unless `paired` is off: a held clue's one stray quote or
+    bracket is a mark the reader left, no sign of a cut end), and not ending on a dash, comma or open bracket."""
     if not (text or "").strip() or unfit_held(text, enum, cells, printed) or punctuation.faults(text) or foreign_count(text, cells) \
             or interleaved_clues({**others, "": text}).get("") or DANGLING_END.search(text.rstrip(" .?!")) \
             or any(" ".join(t.lower().split()) == " ".join(text.lower().split()) for t in others.values()):
         return False
-    return text.count("(") == text.count(")") and len(re.findall(r"[\"\u201c\u201d]", text)) % 2 == 0 \
+    return (not paired or text.count("(") == text.count(")") and len(re.findall(r"[\"\u201c\u201d]", text)) % 2 == 0) \
         and not re.search(r"[-\u2010-\u2014,;:(\[]\s*$", text)
 
 
@@ -40110,7 +40137,8 @@ def glue_mended(old, puzzle, level=None):
         e = lights.get(lid) or {}
         cells = sum((lights.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in lights) or e.get("length")
         return gains_neighbour(held.get(lid), now[lid]["text"], {k: c["text"] for k, c in now.items() if k != lid}) \
-            and reread_clean(held.get(lid), (e.get("clue") or {}).get("enumeration"), cells, {k: t for k, t in held.items() if k != lid})
+            and reread_clean(held.get(lid), (e.get("clue") or {}).get("enumeration"), cells, {k: t for k, t in held.items() if k != lid},
+                             paired=False)
     return {lid for lid in glue_counted(old, puzzle) | crossed_replaced(old, now, level) if not worse(lid)}
 
 
@@ -40730,8 +40758,7 @@ def corrected_clues(puzzle, old, skip=()):
     books = book_clues(reprint_readings(old["number"], series_meta.of(old))) if old.get("number") and series_meta.of(old) else {}
     now = {entry_id(e): e["clue"] for e in puzzle["entries"] if (e.get("clue") or {}).get("text")}
     fixed, lights = {}, {e["number"] for e in old["entries"]}
-    swapped, glued = run_on_lights(old, puzzle), glue_mended(old, puzzle)
-    spliced = neighbour_words_dropped(old, puzzle)
+    swapped, glued, spliced = mend_lights(old, puzzle)
     held_lights, new_entries = by_light(old), by_light(puzzle)
     for e in old["entries"]:
         lid, was = entry_id(e), e.get("clue") or {}
