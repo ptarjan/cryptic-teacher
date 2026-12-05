@@ -1993,7 +1993,27 @@ def read_page(path, store=STORE, asker=None, supplied=False, masked=False):
         verdict["refused"] = CONCISE_REFUSAL
         return verdict, None
     verdict["whole"] = bool(fa.complete(puzzle))
+    if not verdict["whole"]:
+        verdict["unwhole"] = unwhole_why(puzzle, voted, lengths)
     return verdict, puzzle
+
+
+def unwhole_why(puzzle, voted, lengths, cap=8):
+    """What fa.complete met on a page not whole, for its ledger row (a few of each, texts cut): "faults" ({light: why}
+    of fa.faults), "suspects" ({light: text} ocr_clues.suspect refuses), "noClue" (lights with no clue text) and
+    "orphans" ([number, direction, text] of the voted clues that belong to no light of the grid)."""
+    def lid(e):
+        return f"{e.get('number')}-{e.get('direction')}"
+    def text(e):
+        return ((e.get("clue") or {}).get("text") or "").strip()
+    out = {
+        "faults": {k: str(v)[:80] for k, v in fa.faults(puzzle).items()},
+        "suspects": {lid(e): text(e)[:60] for e in puzzle["entries"] if text(e) and fa.suspect(
+            text(e), printed=(e.get("clue") or {}).get("asPrinted") or ())},
+        "noClue": [lid(e) for e in puzzle["entries"] if not text(e)],
+        "orphans": [[*k.split("-", 1), (v[0] or "")[:60]] for k, v in voted.items() if k not in lengths],
+    }
+    return {k: (dict(list(v.items())[:cap]) if isinstance(v, dict) else v[:cap]) for k, v in out.items() if v}
 
 
 def read_unit(rel, saved=SAVED, store=STORE):
