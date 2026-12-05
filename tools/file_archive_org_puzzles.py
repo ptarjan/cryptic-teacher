@@ -22150,11 +22150,29 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         verdict["solution"] = info
         verdict["answers"] = trove_solution_ocr.fill(puzzle, answers)
     elif sol:
-        answers, info = solved(sol, grid, above=paper_of(sol["dir"]).solution_above, enums=telegraph_enums(paper, puzzle))
+        enums_here = telegraph_enums(paper, puzzle)
+        answers, info = solved(sol, grid, above=paper_of(sol["dir"]).solution_above, enums=enums_here)
         info.pop("strips", None)
-        # The answers-only checks (misread_word, uncrossed, settle_held): before 10-25 a full read filed
-        # every answer its grid gave, misreads an answers-only reread of the same grid drops.
-        answers, info = full_read_answers(paper, n, puzzle, sol, grid, answers, info)
+        # A grid read unsure of its blocks whose crop reads whole as another grid (printed_grid) is another
+        # puzzle's, as answers-only judges it: the page's other heading's grid (swapped_heading) or none of
+        # this puzzle's (times-1649 and 1162 filed another grid's INSTANT, PASTIME, GASPARD at their lights).
+        other_grid = None
+        if not info.get("refused") and info.get("blocks", 0) < trove_solution_ocr.SURE_BLOCKS:
+            printed = printed_grid(solution_crop(sol, n), grid)
+            if printed is not None:
+                moved = swapped_heading(sol, n, solutions, printed, grid, filing_series(paper), enums_here)
+                if moved:
+                    sol, answers, info = moved
+                    info.pop("strips", None)
+                else:
+                    answers, other_grid = {}, OTHER_GRID
+                    info = {**info, "refused": OTHER_GRID}
+        if other_grid:
+            verdict["wrongGrid"] = other_grid
+        else:
+            # The answers-only checks (misread_word, uncrossed, settle_held): before 10-25 a full read filed
+            # every answer its grid gave, misreads an answers-only reread of the same grid drops.
+            answers, info = full_read_answers(paper, n, puzzle, sol, grid, answers, info)
         verdict["solutionFrom"] = solution_source(sol)
         verdict["solution"] = info
         verdict["answers"] = trove_solution_ocr.fill(puzzle, answers)
@@ -37779,6 +37797,13 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
     filed numbers, a new file's added. `commit` None writes nothing."""
     hit_number = verdict["number"]
     if puzzle is None:
+        # A refused page whose crop is another puzzle's grid still clears the answers read off it (other_grid_cleared).
+        held_path = path(("held", hit_number), series, puzzles)
+        cleared = other_grid_cleared(verdict, series, hit_number, held_path, before)
+        if cleared is not None:
+            verdict["id"] = cleared["id"]  # the ledger's mark that it was cleared (before's key)
+            if commit is not None:
+                commit(("held", hit_number), cleared, verdict)
         return
     JOINED_HELD.set(bool(verdict.get("joinedRows")))
     CROSS_LEVEL.set(verdict.get("crossLevel"))
@@ -37789,6 +37814,8 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
     held_at = ("held", puzzle["number"])
     held_path = path(held_at, series, puzzles)
     cleared = far_lag_cleared(verdict, puzzle, series, held_path, before)
+    if cleared is None:
+        cleared = other_grid_cleared(verdict, series, puzzle["number"], held_path, before)
     if cleared is None:
         cleared = guessed_cleared(verdict, puzzle, held_path)
     if cleared is not None:
@@ -37949,13 +37976,14 @@ def keep_held_annotations(puzzle, old):
 
 
 def far_lag_cleared(verdict, puzzle, series, held_path, before=None):
-    """The held file of `puzzle` (a SOLUTION_FAR_LAG id: far_lag_ids) with its answers cleared, or None,
-    once, whether or not this reading found a heading that fits (solution_reach): the held answers were read off
+    """The held file of `puzzle` with its answers cleared, or None, once (no list gate: the edition's previous
+    verdict's solutionFrom failing fits_lag is the rule, tools/data/solution_far_lag.json only schedules the
+    reread), whether or not this reading found a heading that fits (solution_reach): the held answers were read off
     another puzzle's grid (ftcryptic-8388 off a 1996 heading), and merge_answers drops no held answer a reading gives
     none for, so the lights the right grid does not read (13d, 20a, 26a) would stay wrong beside the right ones. Cleared (verdict["farLag"] lists the lights): each answer
     of a file this tool filed, but a light read by hand (solutions.hand); a file keyed by a blog's write-up
     (solutions.blog) is left whole, its answers the write-up's."""
-    if puzzle["id"] not in far_lag_ids() or not held_path.exists():
+    if not held_path.exists():
         return None
     # Once: only while the held answers still come from the far source, which the edition's previous ledger verdict
     # of this puzzle (`before`, {id: verdict} of the row being read again) says: its solutionFrom fails fits_lag and
@@ -37965,12 +37993,22 @@ def far_lag_cleared(verdict, puzzle, series, held_path, before=None):
     if not got or prior.get("farLag") or fits_lag(puzzle["number"], _date_in(str(got)), {}, held_dates(series)):
         return None
     old = json.loads(held_path.read_text())
-    if (old.get("source") or {}).get("acquiredBy") != TOOL or "blog" in (old.get("solutions") or {}):
+    changed = clear_unvouched(old, puzzle["id"])
+    if not changed:
         return None
-    # A held answer vouched for beyond the far grid's reading (vouched_held) is not that grid's: it stays, its
-    # annotation with it (times-20778, 10-across CARBON; every annotated light of eight Times files, 12-04).
+    verdict["farLag"] = changed
+    return old
+
+
+def clear_unvouched(old, pid):
+    """The lights of the held file `old` (changed in place) whose answers it blanks, sorted, or [] (nothing changed): each
+    answer of a file this tool filed, but a light read by hand (solutions.hand) or vouched for beyond a grid's reading
+    (vouched_held: an annotation, a corrected source answer: times-20778, 10-across CARBON; every annotated light of eight
+    Times files, 12-04), and a file keyed by a blog's write-up (solutions.blog) is left whole."""
+    if (old.get("source") or {}).get("acquiredBy") != TOOL or "blog" in (old.get("solutions") or {}):
+        return []
     hand = provenance.hand_lights(old)
-    vouched = vouched_held(puzzle["id"], old["entries"])
+    vouched = vouched_held(pid, old["entries"])
     changed = {}
     for e in old["entries"]:
         lid = entry_id(e)
@@ -37978,10 +38016,29 @@ def far_lag_cleared(verdict, puzzle, series, held_path, before=None):
             e["solution"] = None
             e.pop("annotation", None)
             changed[lid] = None
+    if changed:
+        sync_printed(old, changed)
+    return sorted(changed)
+
+
+def other_grid_cleared(verdict, series, number, held_path, before=None):
+    """The held file of puzzle No `number` with its answers cleared (clear_unvouched), or None: the reading found the
+    linked solution picture another puzzle's grid (printed_grid: wrongGrid OTHER_GRID) and the held answers were read
+    off that very page (the edition's previous ledger verdict `before` names the same solutionFrom, and is not itself
+    a clearing). A held answer is no more a grid's than the grid is the puzzle's, and merge_answers drops none a
+    reading gives none for (times-1649's INSTANT for NAIROBI, "I rob Ian in Africa": 15 answers of another grid's, left
+    beside a refusal). verdict["otherGrid"] lists the lights."""
+    if verdict.get("wrongGrid") != OTHER_GRID or not held_path.exists():
+        return None
+    prior = (before or {}).get(f"{series}-{number}") or {}
+    if not prior.get("solutionFrom") or prior["solutionFrom"] != verdict.get("solutionFrom") \
+            or not prior.get("answers") or prior.get("wrongGrid") or prior.get("otherGrid"):
+        return None
+    old = json.loads(held_path.read_text())
+    changed = clear_unvouched(old, old.get("id") or f"{series}-{number}")
     if not changed:
         return None
-    sync_printed(old, changed)
-    verdict["farLag"] = sorted(changed)
+    verdict["otherGrid"] = changed
     return old
 
 
