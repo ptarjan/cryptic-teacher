@@ -1558,9 +1558,46 @@ sync_tree() {
 # in-flight run's puzzle, an untracked file in the way). Those keep the file as
 # it is on disk, over origin's version in the index, so the run's own commit
 # lands on top of origin's. Runs with the index lock held.
+#
+# A held path that is a keyed data file (merge=json-keys in .gitattributes: the
+# shape_reannotate shards, the source-correction tables) is not kept whole: the
+# burn edits those rows locally (a settled row pruned, a row marked tried) and
+# ships them with its puzzle's commit, so they are held at every sync, and
+# keeping the old file whole meant rows origin added never arrived (the redo
+# list, 12-05). They are merged per key from the version HEAD had (the common
+# base): origin's additions, removals and changes arrive, the tree's own edits
+# stay. A row both sides changed keeps the tree's value per field (its run is
+# still writing it); a row either side removed stays removed.
+# merge_held_data <old HEAD> <onto> <held list> <dir>: writes <dir>/paths (one
+# merged path per line) and <dir>/N, the merged text of line N; changes nothing.
+merge_held_data() {
+  local old=$1 onto=$2 hold=$3 out=$4 p n=0
+  mkdir -p "$out" && : >"$out/paths"
+  while IFS= read -r p; do
+    [ -n "$p" ] && [ -f "$p" ] || continue
+    [ "$(git check-attr merge -- "$p" | sed 's/^.*: //')" = json-keys ] || continue
+    git cat-file -e "$onto:$p" 2>/dev/null || continue
+    git show "$old:$p" >"$out/base" 2>/dev/null || : >"$out/base"
+    git show "$onto:$p" >"$out/ours" && cp -- "$p" "$out/theirs" || continue
+    # %A = origin's, %B = the tree's: the tree's value wins a field both changed.
+    python3 tools/json_merge.py "$out/base" "$out/ours" "$out/theirs" 2>/dev/null || continue
+    n=$((n + 1))
+    cp -- "$out/ours" "$out/$n" && printf '%s\n' "$p" >>"$out/paths"
+  done <"$hold"
+}
+# The merged files put over the tree's copies (after the move; the index holds
+# origin's version, so the merge shows as the tree's own edit).
+put_merged_data() {
+  local out=$1 p n=0
+  while IFS= read -r p; do
+    n=$((n + 1))
+    cp -- "$out/$n" "$p"
+  done <"$out/paths"
+}
 sync_tree_around_dirty() {
-  local tmp changed dirty hold gone keep
+  local tmp changed dirty hold gone keep old
   tmp=$(mktemp -d) || return 1
+  old=$(git rev-parse HEAD) || return 1
   changed=$tmp/changed dirty=$tmp/dirty hold=$tmp/hold gone=$tmp/gone keep=$tmp/keep
   local onto=${SYNC_ONTO:-origin/master}
   git diff --name-only HEAD "$onto" | sort >"$changed"
@@ -1572,10 +1609,12 @@ sync_tree_around_dirty() {
   comm -12 "$changed" "$dirty" >"$hold"
   git diff --name-only --diff-filter=D HEAD "$onto" | sort | comm -23 - "$hold" >"$gone"
   comm -23 "$changed" "$hold" | comm -23 - "$gone" >"$keep"
+  merge_held_data "$old" "$onto" "$hold" "$tmp/merge"
   if git reset -q --soft "$onto" &&
     { [ ! -s "$changed" ] || git reset -q "$onto" --pathspec-from-file="$changed"; } &&
     { [ ! -s "$keep" ] || git checkout-index -f -q --stdin <"$keep"; } &&
     { [ ! -s "$gone" ] || xargs rm -f -- <"$gone"; }; then
+    put_merged_data "$tmp/merge"
     echo "sync: moved to origin/master around $(wc -l <"$hold") in-flight path(s) origin also changed: $(head -3 "$hold" | tr '\n' ' ')" >&2
     rm -rf "$tmp"
     return 0
