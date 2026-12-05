@@ -39948,6 +39948,8 @@ DANGLING_END = re.compile(r"\b(?:a|an|the|of|to|in|on|at|by|for|from|with|and|or
 #: one, so it is no neighbour's line.
 CLUE_NOTE = re.compile(r"\(\s*(?:\d{1,2}(?:\s*[,-]\s*\d{1,2})*|(?:two|three|four|five|six|seven|eight)\s+words|anag(?:ram|\.)?|"
                        r"hyphen(?:ed|ated)?)\s*\)", re.I)
+#: A bracketed note with other words read into it ("(anag wick suit three.)"): the print sets only the note there.
+BROKEN_NOTE = re.compile(r"\(\s*(?:anag(?:ram)?|hyphen(?:ed|ated)?)\b[^()]*\)", re.I)
 #: Function words DANGLING_END does not list, since a clue may end on one ("What one goes without").
 FUNCTION_WORDS = {"without", "within", "among", "behind", "beyond", "beside", "beneath", "below", "above", "until", "since", "while"}
 
@@ -39974,8 +39976,8 @@ def drops_orphans(was, now, others):
     run "want to get game crest?" held by 18 down and by 21 down, times-1162) is dropped from both by each taking the other as its
     owner, and a clue read short is no better than the held one ("A great help if you", telegraph-2197's "In two ways this",
     times-1752's "Saintly": 12-05). Only a deletion counts: a replaced word is a misreading mended, and the clue's own words and
-    its notes ("(anag.)") are left out of the comparison."""
-    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(CLUE_NOTE.sub(" ", t or ""))]
+    its notes ("(anag.)", also one a neighbour's words were read into) are left out of the comparison."""
+    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", t or "")))]
     old, new = toks(was), toks(now)
     kept = set(new).union(*[content_words(t) for t in others.values()])
     return any(op == "delete" and any(w not in kept for w in content_words(" ".join(old[i0:i1])))
