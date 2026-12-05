@@ -495,13 +495,54 @@ GROUP_ORDER = {
 }
 
 
+class LexiconWords:
+    """The words of lexicon_words(), a set to every caller: `in`, len(), iteration. Its ~190k words
+    cost ~22 MB as a set of strings, and most processes ask a handful (a write checks one light
+    group; a ligature check one clue), so they are kept as the file's own first column, one text,
+    searched per question (~0.1 ms), until a process asks LOOKUPS_BEFORE_SET of them: that one
+    builds the set, as it always was."""
+    LOOKUPS_BEFORE_SET = 300
+
+    def __init__(self, path, extra=("A", "I", "O")):
+        text = bytearray(b"\n" + "\n".join(extra).encode("utf-8") + b"\n")
+        with open(path, "rb") as f:
+            for line in f:
+                # A header line goes; every other line keeps its first column (what split("\t", 1)[0] gives).
+                if not line.startswith(b"#"):
+                    text += line.partition(b"\t")[0].rstrip(b"\n") + b"\n"
+        self._text = bytes(text)
+        self._set = None
+        self._asked = 0
+
+    def _words(self):
+        if self._set is None:
+            self._set = frozenset(self._text.decode("utf-8").split("\n")[1:-1])
+            self._text = None
+        return self._set
+
+    def __contains__(self, word):
+        if self._set is None:
+            self._asked += 1
+            try:
+                if (self._asked <= self.LOOKUPS_BEFORE_SET and isinstance(word, str) and "\n" not in word
+                        and self._text is not None):
+                    return b"\n" + word.encode("utf-8") + b"\n" in self._text
+            except UnicodeEncodeError:
+                pass
+        return word in self._words()
+
+    def __iter__(self):
+        return iter(self._words())
+
+    def __len__(self):
+        return len(self._words())
+
+
 @functools.lru_cache(maxsize=None)
 def lexicon_words():
     """Every word in tools/data/lexicon.tsv, and the one-letter words it
     leaves out (a grid filler's list has no use for them; a phrase does)."""
-    with LEXICON.open(encoding="utf-8") as f:
-        return frozenset({"A", "I", "O"}).union(
-            line.split("\t", 1)[0] for line in f if not line.startswith("#"))
+    return LexiconWords(LEXICON)
 
 
 def spells_words(counts, letters):
@@ -4510,6 +4551,14 @@ def check_not_become_copy(old, puzzle):
     check_not_copy let in on its first write, reached 24 of 30 as the burn
     solved it (book-23005 = telegraph-19859, five more pairs). A file that
     already matched is left to be repaired by whatever rewrites it."""
+    keys = clue_keys(puzzle)
+    if keys == clue_keys(old):
+        # The same clues were looked up for the held file and are looked up
+        # for this one: the answers are the same, and so is the index's
+        # reading of them (a match returns; no match raises nothing). A solve
+        # or an annotation that leaves the clue text alone never opens the
+        # index (the corpus listing and its store, ~70 MB a process).
+        return
     idx = clue_index()
     if idx.matches(puzzle["id"], clue_keys(old)):
         return

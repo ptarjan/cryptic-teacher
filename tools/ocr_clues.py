@@ -924,6 +924,53 @@ def clue_lm():
     return _LM
 
 
+#: pair_count's answers so far ({key: count or None}), and how many times it has read the file.
+_PAIR_MEMO = {}
+_PAIR_SCANS = 0
+#: After this many reads of the file for single pairs, a caller is asking enough that clue_lm()'s whole table is
+#: the cheaper way (a read of the file is ~40 ms; the table is ~0.6 s and ~70 MB).
+PAIR_SCANS_BEFORE_TABLE = 8
+
+
+def pair_count(key):
+    """clue_lm()[1].get(key): how often the corpus's clues print the two words in a row, None when
+    never. A caller that asks for a few pairs (strays, once a clue doubles a word) reads them off the
+    file without building the ~600k-pair table (~50 MB a process): the file is one pass of
+    decompression, ~40 ms. Once the table is built, or asked for often, it answers instead."""
+    global _PAIR_SCANS
+    if _LM is not None:
+        return _LM[1].get(key)
+    if key in _PAIR_MEMO:
+        return _PAIR_MEMO[key]
+    # A key the table's own reading would file elsewhere or skip (a word, an answer word, a header) is its to answer.
+    if (_PAIR_SCANS >= PAIR_SCANS_BEFORE_TABLE or " " not in key or key[0] in "=#"
+            or "\t" in key or "\n" in key or "\r" in key or not key.isprintable()):
+        return clue_lm()[1].get(key)
+    _PAIR_SCANS += 1
+    want = b"\n" + key.encode("utf-8") + b"\t"
+    found = None
+    buf = b"\n"
+    with gzip.open(TOOLS / "data" / "clue_lm.tsv.gz", "rb") as f:
+        while True:
+            chunk = f.read(1 << 20)
+            if chunk:
+                buf += chunk
+                end = buf.rfind(b"\n")
+                if end < 0:
+                    continue
+                done, tail = buf[:end + 1], buf[end:]   # the cut line's newline opens the next chunk
+            else:
+                done, tail = buf + b"\n", None
+            at = done.rfind(want)
+            if at >= 0:
+                found = int(done[at + len(want):done.index(b"\n", at + 1)])
+            if tail is None:
+                break
+            buf = tail
+    _PAIR_MEMO[key] = found
+    return found
+
+
 #: How often the corpus's clues must print a word the lexicon lacks, or its
 #: answers hold it, for the word to count as one ("Hornblower", "Illyrian").
 CLUE_WORD_FLOOR = 3
@@ -4293,14 +4340,13 @@ def strays(text):
     the vote left in."""
     raw = (text or "").split()
 
-    def pair():
-        return clue_lm()[1]  # loaded only for a clue that asks it (most never do)
+    # Asked only of a clue that doubles a word (most never do), and read off the file, not the table.
     bare = [r.strip(EDGE) for r in raw]
     out = []
     for k in range(1, len(raw)):
         a, b = bare[k - 1], bare[k]
         if a.isalpha() and len(a) > 1 and a.lower() == b.lower() and raw[k - 1] == a and raw[k].startswith(b) \
-                and pair().get(f"{a.lower()} {a.lower()}", 0) < DOUBLE_FLOOR:
+                and (pair_count(f"{a.lower()} {a.lower()}") or 0) < DOUBLE_FLOOR:
             out.append((k, "a word doubled"))
     spaced = {k for i, j, _ in spaced_runs(raw) for k in range(i, j)}
     seen = set()
@@ -4310,7 +4356,7 @@ def strays(text):
                 and raw[k] == w and not raw[k - 1].endswith(OPENS_NEXT) and bare[k - 1].isalpha() \
                 and heads and raw[k + 1][0].islower():
             before, after = bare[k - 1].lower(), heads[0].lower()
-            if not pair().get(f"{w.lower()} {after}") and pair().get(f"{before} {after}"):
+            if not pair_count(f"{w.lower()} {after}") and pair_count(f"{before} {after}"):
                 out.append((k, "an earlier word repeated inside the clue"))
         seen.update(t.lower() for t in tokens(raw[k]))
     for k, s in enumerate(bare):

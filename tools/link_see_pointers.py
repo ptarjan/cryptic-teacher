@@ -145,12 +145,6 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
     `allow` lists pointer ids ("times-5061/26-across") whose leader's clue names them yet which
     are one answer: they are proposed on the same evidence."""
     import fetch_puzzle
-    if breaks is None:
-        breaks, mixed = fetch_puzzle.answer_breaks()
-    if lexicon is None:
-        import wordplay
-        lexicon = wordplay._lexicon_words()
-    mixed = mixed or frozenset()
     entries = puzzle.get("entries") or []
     pointers = _pointers(entries)
     counted = prints_counts(entries)
@@ -166,6 +160,15 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
             if _mentions(c["clue"].get("text"), p["number"]) and f"{pid}/{pid_}" not in allow:
                 continue
             cands.setdefault(entry_id(c), (c, []))[1].append(p)
+    if not cands:
+        # Most puzzles point at no light: the data below (the lexicon's ~20 MB set) is read only for one that does.
+        return []
+    if breaks is None:
+        breaks, mixed = fetch_puzzle.answer_breaks()
+    if lexicon is None:
+        import wordplay
+        lexicon = wordplay._lexicon_words()
+    mixed = mixed or frozenset()
     chosen = {}
     for lid, (lead, ptrs) in cands.items():
         if len(ptrs) > MAX_POINTERS:

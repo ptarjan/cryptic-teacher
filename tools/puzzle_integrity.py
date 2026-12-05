@@ -2232,6 +2232,29 @@ def _git(*args):
     return [x for x in out.decode("utf-8", "surrogateescape").split("\0") if x]
 
 
+def _git_records(*args):
+    """The NUL-separated records of `git -C <repo> <args>`, one at a time as they arrive (_git holds the
+    whole output as bytes, text and a list). Raises CalledProcessError as _git does."""
+    proc = subprocess.Popen(["git", "-C", str(puzzle_paths.PUZZLE_DIR.parent), *args],
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    tail = b""
+    try:
+        while chunk := proc.stdout.read(1 << 20):
+            parts = (tail + chunk).split(b"\0")
+            tail = parts.pop()
+            for part in parts:
+                if part:
+                    yield part.decode("utf-8", "surrogateescape")
+        if tail:
+            yield tail.decode("utf-8", "surrogateescape")
+        err = proc.stderr.read()
+    finally:
+        proc.stdout.close()
+        proc.stderr.close()
+    if proc.wait():
+        raise subprocess.CalledProcessError(proc.returncode, proc.args, stderr=err)
+
+
 def _blob_sha(path):
     data = path.read_bytes()
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
@@ -2251,28 +2274,31 @@ def _read_listing():
     """listing(), read now (four git ls-files and the hash of each edited file)."""
     root = puzzle_paths.PUZZLE_DIR.parent
     try:
-        tracked = {}
-        for rec in _git("ls-files", "-s", "-z", "--", "puzzles"):
+        # Read as git prints it, a record at a time (_git_records), into the one dict this returns: the
+        # listing is ~110k names, and held whole as bytes, text, a list and two dicts it was ~45 MB over
+        # the ~25 MB it is.
+        names = {}
+        for rec in _git_records("ls-files", "-s", "-z", "--", "puzzles"):
             meta, name = rec.split("\t", 1)
-            tracked[name] = meta.split()[1]
-        for name in _git("ls-files", "-d", "-z", "--", "puzzles"):
-            tracked.pop(name, None)
+            if name.endswith(".json"):
+                names[name] = meta.split()[1]
+        for name in _git_records("ls-files", "-d", "-z", "--", "puzzles"):
+            names.pop(name, None)
         specs = puzzle_paths.corpus_pathspecs()
-        dirty = set(_git("ls-files", "-m", "-z", "--", "puzzles")) | set(
-            _git("ls-files", "-o", "--exclude-standard", "-z", "--", *specs) if specs else ())
-        names = {n: (None if n in dirty else tracked.get(n))
-                 for n in set(tracked) | dirty if n.endswith(".json") and n not in ()}
+        dirty = {n for n in _git_records("ls-files", "-m", "-z", "--", "puzzles") if n.endswith(".json")}
+        if specs:
+            dirty.update(n for n in _git_records("ls-files", "-o", "--exclude-standard", "-z", "--", *specs)
+                         if n.endswith(".json"))
+        for n in dirty:
+            names[n] = None
     except (OSError, subprocess.CalledProcessError):
         names = {p.relative_to(root).as_posix(): None for p in puzzle_paths.PUZZLE_DIR.rglob("*.json")}
-    out = {}
-    for n, sha in names.items():
-        if sha is None:
-            try:
-                sha = _blob_sha(root / n)
-            except OSError:
-                continue
-        out[n] = sha
-    return out
+    for n in [n for n, sha in names.items() if sha is None]:
+        try:
+            names[n] = _blob_sha(root / n)
+        except OSError:
+            del names[n]
+    return names
 
 
 PUBLISHED_NAME = re.compile(r"[^/]*-[0-9][^/]*\.json")
