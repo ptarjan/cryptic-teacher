@@ -20,7 +20,8 @@ NUMBER = re.compile(r"\bn[o0]s?\.?\W{0,3}\s*(\d{1,3}(?:[,.]\d{3})+|\d{1,5})(?![\
 #: A citation that names a crossword page at all; the others ("The First Crossword", "No. 10 Downing Street") number nothing.
 CROSSWORD = re.compile(r"cr[o0]ss\s?w[o0]rd|puzz|a\s?cross", re.IGNORECASE)
 #: Citations of other puzzles on the page or of another sequence: the Quick, a Concise, Mephisto, the FT's Financial crossword, a Christmas special.
-OTHER = re.compile(r"quick|concise|mephisto|financial\W{0,3}cross|christmas|jumbo|eliminator", re.IGNORECASE)
+#: The Telegraph Saturday "Children's Crossword Puzzle" (a plain puzzle with its own "Prize Competition No. 91" numbering, 1930-12-06) is one too.
+OTHER = re.compile(r"quick|concise|mephisto|financial\W{0,3}cross|christmas|jumbo|eliminator|child", re.IGNORECASE)
 
 
 def parse(text):

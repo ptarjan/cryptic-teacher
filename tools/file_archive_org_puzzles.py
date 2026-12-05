@@ -21134,7 +21134,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     tidied = kind == "tidied"
     # TITLE_OVER_GRID: the layout the paper's own (clues over the grid, the title heading the lists) is not: the title over the grid, the
     # lists under it. The window is read as that layout, the clue lists of a clues_above paper under the grid like the Times's.
-    titleover = kind == "titleover"
+    titlequarters = kind == "titlequarters"
+    titleover = kind in ("titleover", "titlequarters")
     if centred or tidied or titleover:
         kind = None
     n, leaf = hit["number"], hit["leaf"]
@@ -21180,6 +21181,12 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # its grid, the lists under it) is read as that layout too, first of the other windows, kept only if it reads better.
     if paper.clues_above and kind is None and alts is not None and title_heads_grid(img, hit["box"]):
         alts.insert(0, ("titleover", None))
+        # TITLE_QUARTERS: where the ink under that grid holds the three gutters of four clue columns (quarter_gutters: the 1930s
+        # Telegraph prints its lists as the Times' then, ACROSS over the first two columns, DOWN under them and on in the third and
+        # fourth, with no counts), the lists are read in those four columns first of the other windows, kept only if they read better.
+        under_grid = located_grid(d, leaf, img, hit["box"], False)[0]
+        if under_grid is not None and quarter_gutters(img, under_grid):
+            alts.insert(0, ("titlequarters", None))
     if kind == "latticegrid" and not paper.four:
         # LATTICE_GRID: the located grid read no lattice; the lattice block standing where locate_grid looks for the title's grid is it.
         held = lattice_near_title(img, hit["box"])
@@ -21913,7 +21920,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
              and gbox[2] - gbox[0] >= QUARTER_WIDTH else
              under_gutter(every, gbox, UNDER_FIFTIES if paper.key == "gale" and "1950" <= d.name[:4] <= "1959" and kind != "plainunder" else None)) \
             if above is None and left is None and not right else None
-        quartered = paper.key == "gale" and (quarter_print(paper, d) or quarter_gutters(img, gbox)) \
+        quartered = (paper.key == "gale" and quarter_print(paper, d) or alt_window_paper(paper) and quarter_gutters(img, gbox)) \
             and above is None and left is None and not right and not over and not wide
         if over and paper.key == "galeindependent":
             split = indy_under_columns(every, gbox, split, m)
@@ -21933,7 +21940,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             if kind == "halves" and block_read:
                 split = ink_quarters(img, gbox)
                 verdict["joinedRows"] = True  # four print columns read as four (JOINED_HELD)
-            elif kind in ("quarters", "block") and quartered:
+            elif (kind in ("quarters", "block") or titlequarters) and quartered:
                 split = under_quarters(every, gbox)
                 verdict["joinedRows"] = True
             elif kind == "under":
@@ -22159,9 +22166,10 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # Every other reading votes on the list's words.
     stream = [t for k, t in texts.items() if k != order[0] and t.strip()]
     grid, how = (g, "image") if ok else (None, None)
+    plain_page = plain_print(paper, d) or uncounted_print(parsed)
     if g and not ok:
         verdict["imageDisagrees"] = why
-        plain = plain_print(paper, d)
+        plain = plain_page
         # The scan's grid stands when nearly every clue lies on it: the few
         # that do not are misreads, filed blank, never forced to fit.
         # Each light takes the first reading whose clue lies on it, and is
@@ -22384,11 +22392,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         blank = blank_now
     if blank and vlm_on and vlm.wanted() and not paper.four and not backsolve:
         # SOLO_VLM: a light one reader alone holds, the VLM's reading of its lines the second reader.
-        laid, blank_now = solo_vlm_laid(img, cols, texts, laid, blank, lengths, plain_print(paper, d), verdict)
+        laid, blank_now = solo_vlm_laid(img, cols, texts, laid, blank, lengths, plain_page, verdict)
         if len(blank_now) != len(blank):
             verdict["soloVlm"] = sorted(blank.keys() - blank_now.keys())
         blank = blank_now
-    if blank and not paper.four and not backsolve and (d is None or not plain_print(paper, d)):
+    if blank and not paper.four and not backsolve and (d is None or not plain_page):
         # CROP_LAID: a light of a counted print whose clue line every reader found and numbered but read as punctuation.
         laid, blank_now = crop_laid(img, cols, laid, blank, lengths)
         if len(blank_now) != len(blank):
@@ -22487,6 +22495,14 @@ FIT_SHARE = 0.5
 AGREE_SIMILAR = 0.5
 #: How many numbered clues a reading needs before its share is judged.
 FIT_MIN = 4
+
+
+def uncounted_print(parsed):
+    """Whether the clue lists `parsed` (a reading's parse) are of a print with no counts: more of its clues (a "See" clue aside) name
+    no count at all than name one, where a counted print's name one each bar a few misread. The digit a reader takes for a count
+    beside a clue's number in such a print is a stray (PLAIN_LAID), so lay_loose lays the clue on the light its number names."""
+    clues = [c for v in (parsed or {}).values() for c in v if c.get("see") is None]
+    return bool(clues) and 2 * sum(1 for c in clues if not c.get("enums")) > len(clues)
 
 
 def numbered(parsed):
