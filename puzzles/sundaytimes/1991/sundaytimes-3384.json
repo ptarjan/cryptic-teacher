@@ -15,8 +15,45 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "MARIEANTOINETTE",
+   "1-down": "MOCHA",
+   "2-down": "REALISTIC",
+   "3-down": "ELMS",
+   "4-down": "NANKEEN",
+   "5-down": "OSPREYS",
+   "6-down": "NECTARINE",
+   "7-down": "TREAT",
+   "8-down": "ENSHRINED",
+   "9-across": "CHAPMAN",
+   "10-across": "POCKETS",
+   "11-across": "AXIS",
+   "12-across": "BENEFACTOR",
+   "13-across": "PUTAMEN",
+   "13-down": "POLEMARCH",
+   "14-down": "MONTAIGNE",
+   "15-across": "SWINDON",
+   "16-down": "DISHONEST",
+   "18-down": "ASTORIA",
+   "19-across": "GREASED",
+   "19-down": "GALAHAD",
+   "20-across": "MERCANTILE",
+   "21-down": "RAVEN",
+   "22-across": "TOMB",
+   "23-down": "BASIL",
+   "24-down": "AMUR",
+   "25-across": "RAVAGER",
+   "26-across": "HAMPERS",
+   "27-across": "HANSELANDGRETEL"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +73,11 @@
      }
     ]
    },
-   "solution": "MARIEANTOINETTE"
+   "solution": "MARIEANTOINETTE",
+   "annotationWithheld": {
+    "why": "Held as 'Make irate nation meet booklet, queen'. 'irate nation meet' is the whole 15-letter anagram and 'queen' the definition, but 'booklet,' does no job: it is probably an OCR misread of the anagram indicator, and no scan is held to show the printed word.",
+    "clue": "Make irate nation meet booklet, queen"
+   }
   },
   {
    "number": 1,
@@ -50,7 +91,40 @@
     "text": "Doctor tea or coffee",
     "enumeration": "5"
    },
-   "solution": "MOCHA"
+   "solution": "MOCHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coffee",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MO",
+       "note": "MO stands for Medical Officer, an army doctor"
+      },
+      {
+       "words": "tea",
+       "at": 7,
+       "gives": "CHA",
+       "note": "cha is an informal British word for tea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offers the physician a choice of hot drinks.",
+     "definitionFit": "A fine variety of bean named after a port in Yemen."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +138,58 @@
     "text": "I care awfully about a catalogue being accurate",
     "enumeration": "9"
    },
-   "solution": "REALISTIC"
+   "solution": "REALISTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "accurate",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awfully",
+         "at": 7,
+         "note": "awfully means badly, so the letters are put in a bad order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I care",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a catalogue",
+       "at": 21,
+       "gives": "LIST",
+       "note": "a list is a catalogue of items"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is very anxious that a brochure should contain no mistakes.",
+     "definitionFit": "A portrayal of this kind is true to life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +203,48 @@
     "text": "Trees have a point on the railway",
     "enumeration": "4"
    },
-   "solution": "ELMS"
+   "solution": "ELMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 19,
+       "note": "in a down clue, one piece on another stands directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a point",
+       "at": 11,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a point of the compass"
+      },
+      {
+       "words": "the railway",
+       "at": 22,
+       "gives": "LMS",
+       "note": "LMS is the London, Midland and Scottish, a British railway company from 1923 to 1947"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trackside trees serve some purpose beside the line.",
+     "definitionFit": "Tall broad-leaved examples, many of them killed in Britain by a Dutch-named disease."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 4,
@@ -89,10 +255,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Material which makes 8 woman enthusiastic",
+    "text": "Material which makes a woman enthusiastic",
     "enumeration": "7"
    },
-   "solution": "NANKEEN"
+   "solution": "NANKEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a woman",
+       "at": 21,
+       "gives": "NAN",
+       "note": "Nan is a woman's name, a short form of Anne"
+      },
+      {
+       "words": "enthusiastic",
+       "at": 29,
+       "gives": "KEEN",
+       "note": "keen means eager"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dressmaker is thrilled by a certain cloth.",
+     "definitionFit": "A yellowish cotton cloth, first made in the Chinese city it is named after."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +305,65 @@
     "text": "Birds find their victims in a circle on the ship",
     "enumeration": "7"
    },
-   "solution": "OSPREYS"
+   "solution": "OSPREYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 37,
+       "note": "in a down clue, one piece on another stands directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a circle",
+       "at": 28,
+       "gives": "O",
+       "note": "the letter O is drawn as a circle"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 25,
+         "note": "in shows that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the ship",
+         "at": 40,
+         "gives": "SS",
+         "note": "SS stands for steamship, put before a ship's name"
+        },
+        {
+         "words": "their victims",
+         "at": 11,
+         "gives": "PREY",
+         "note": "prey is what a hunting creature catches"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seabirds spot their next meal in a ring on deck.",
+     "definitionFit": "Large hawks that dive for fish are an example."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +377,58 @@
     "text": "Muses are about to trace rotten fruit",
     "enumeration": "9"
    },
-   "solution": "NECTARINE"
+   "solution": "NECTARINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are about",
+       "at": 6,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Muses",
+       "at": 0,
+       "gives": "NINE",
+       "note": "there were nine Muses, the Greek goddesses of the arts"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rotten",
+         "at": 25,
+         "note": "something rotten has decayed and broken up, so the letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trace",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The goddesses of the arts will soon track down some mouldy produce.",
+     "definitionFit": "A smooth-skinned kind of peach is an example."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +442,39 @@
     "text": "Entertainment in theatre attracts audiences",
     "enumeration": "5"
    },
-   "solution": "TREAT"
+   "solution": "TREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entertainment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in shows that the letters wanted are contained within a run of text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "theatre attracts",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shows on stage bring in the crowds.",
+     "definitionFit": "A pleasure such as an outing or a meal, especially one that somebody else pays for."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +488,40 @@
     "text": "Wayward sinner he'd put in a holy place",
     "enumeration": "9"
    },
-   "solution": "ENSHRINED"
+   "solution": "ENSHRINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put in a holy place",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wayward",
+       "at": 0,
+       "note": "someone wayward strays from the proper path, so the letters stray from their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sinner he'd",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An errant wrongdoer was installed in a church.",
+     "definitionFit": "A saint's relics kept in a sacred casket have had this done to them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wayward"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +535,40 @@
     "text": "Dealer for two people",
     "enumeration": "7"
    },
-   "solution": "CHAPMAN"
+   "solution": "CHAPMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dealer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two people",
+       "at": 11,
+       "gives": "CHAP",
+       "note": "one of the pair of people is a fellow, informally"
+      },
+      {
+       "words": "two people",
+       "at": 11,
+       "gives": "MAN",
+       "note": "the other of the pair is an adult male"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader is acting on behalf of a couple of clients.",
+     "definitionFit": "An old word for a pedlar or merchant, who bought and sold goods for a living."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +582,48 @@
     "text": "Small cavities made by animals round a river",
     "enumeration": "7"
    },
-   "solution": "POCKETS"
+   "solution": "POCKETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small cavities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 31,
+       "note": "one thing that is round another surrounds it, so one piece encloses the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "animals",
+       "at": 23,
+       "gives": "PETS",
+       "note": "pets are animals kept at home"
+      },
+      {
+       "words": "a river",
+       "at": 37,
+       "gives": "OCK",
+       "note": "the Ock is a small river in Oxfordshire, England, that joins the Thames"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Burrowing creatures have dug little holes along a riverbank.",
+     "definitionFit": "Hollows in rock or ground, such as those holding gas or ore, go by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +637,45 @@
     "text": "Team put in as central line",
     "enumeration": "4"
    },
-   "solution": "AXIS"
+   "solution": "AXIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "central line",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 5,
+       "note": "something put in is placed inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as",
+       "at": 12
+      },
+      {
+       "words": "Team",
+       "at": 0,
+       "gives": "XI",
+       "note": "XI is eleven in Roman numerals, the number of players in a cricket or football side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A side is sent on to form the middle row of the formation.",
+     "definitionFit": "A rotating body turns about this imaginary straight line through its middle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +689,71 @@
     "text": "Patron backs restaurant situated between two mountains",
     "enumeration": "10"
    },
-   "solution": "BENEFACTOR"
+   "solution": "BENEFACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patron",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "situated between",
+       "at": 24,
+       "note": "something situated between two others has one on each side of it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "two mountains",
+         "at": 41,
+         "gives": "BEN",
+         "note": "a ben is a Scottish mountain, as in Ben Nevis"
+        },
+        {
+         "words": "two mountains",
+         "at": 41,
+         "gives": "TOR",
+         "note": "a tor is a rocky hill, as on Dartmoor in south-west England"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backs",
+         "at": 7,
+         "note": "to back is to move in the opposite direction, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "restaurant",
+         "at": 13,
+         "gives": "CAFE",
+         "note": "a cafe is a modest place to eat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wealthy supporter puts money into an eating place in a mountain valley.",
+     "definitionFit": "Someone who gives money to support a person or cause."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backs"
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +767,47 @@
     "text": "The fruit-stone is placed with a final word",
     "enumeration": "7"
    },
-   "solution": "PUTAMEN"
+   "solution": "PUTAMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fruit-stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 26,
+       "note": "with means alongside, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "placed",
+       "at": 19,
+       "gives": "PUT",
+       "note": "put is the past participle meaning placed or set down"
+      },
+      {
+       "words": "a final word",
+       "at": 31,
+       "gives": "AMEN",
+       "note": "amen is the last word of a prayer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sets down the pip of a fruit and makes a closing remark.",
+     "definitionFit": "Botanists use this term for the hard shell around the seed of a plum or peach."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -232,7 +821,41 @@
     "text": "An ancient. official has some distance to walk",
     "enumeration": "9"
    },
-   "solution": "POLEMARCH"
+   "solution": "POLEMARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An ancient. official",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "some distance",
+       "at": 25,
+       "gives": "POLE",
+       "note": "a pole is an old British measure of length, five and a half yards"
+      },
+      {
+       "words": "to walk",
+       "at": 39,
+       "gives": "MARCH",
+       "note": "to march is to walk with a regular step, as soldiers do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly bureaucrat faces a long trek on foot.",
+     "definitionFit": "In Athens this magistrate originally commanded the army."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ancient"
+    }
+   }
   },
   {
    "number": 14,
@@ -246,7 +869,39 @@
     "text": "Meaning to' become a writer",
     "enumeration": "9"
    },
-   "solution": "MONTAIGNE"
+   "solution": "MONTAIGNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a writer",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "become",
+       "at": 12,
+       "note": "to become something is to change into it, so the letters change into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meaning to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone intends to take up a literary career.",
+     "definitionFit": "The sixteenth-century Frenchman who made the essay a literary form."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -260,7 +915,35 @@
     "text": "Town which holds victory celebration in its centre",
     "enumeration": "7"
    },
-   "solution": "SWINDON"
+   "solution": "SWINDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Town which holds victory celebration in its centre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Town which holds victory celebration in its centre",
+       "at": 0,
+       "note": "the centre is that of the town's name, not its streets: a short word for a victory and then a short word for a party stand there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town stages a party in its main square after a triumph.",
+     "walkthrough": "The clue describes how the name is spelt. Its first and last letters are not clued separately. The place is a large town in Wiltshire, in south-west England.",
+     "definitionFit": "This Wiltshire town's name has a win and a do, meaning a party, in the middle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "centre"
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +957,54 @@
     "text": "Love to make a home beneath a vessel although it is insincere",
     "enumeration": "9"
    },
-   "solution": "DISHONEST"
+   "solution": "DISHONEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "insincere",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beneath",
+       "at": 20,
+       "note": "in a down clue, what is beneath another piece comes after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a vessel",
+       "at": 28,
+       "gives": "DISH",
+       "note": "a dish is a container for food"
+      },
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as O"
+      },
+      {
+       "words": "make a home",
+       "at": 8,
+       "gives": "NEST",
+       "note": "to nest is to build a home, as birds do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone falsely claims to enjoy living under a boat.",
+     "definitionFit": "Neither kind of person tells you what they truly think."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
+   }
   },
   {
    "number": 17,
@@ -287,6 +1017,40 @@
    "clue": {
     "text": "Distributed coal in a part of Greece",
     "enumeration": "7"
+   },
+   "solution": "LACONIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of Greece",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Distributed",
+       "at": 0,
+       "note": "things distributed are spread about, so the letters are dealt out to new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coal in a",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fuel has been delivered to homes in one Greek region.",
+     "definitionFit": "The region of the southern Peloponnese whose chief city was Sparta."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Distributed"
+    }
    }
   },
   {
@@ -301,7 +1065,47 @@
     "text": "Place in America which is like one mountain in a whole continent",
     "enumeration": "7"
    },
-   "solution": "ASTORIA"
+   "solution": "ASTORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place in America",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 44,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a whole continent",
+       "at": 47,
+       "gives": "ASIA",
+       "note": "Asia is the largest of the continents"
+      },
+      {
+       "words": "one mountain",
+       "at": 31,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, as on Dartmoor in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American spot is as tiny as a single peak in a vast land mass.",
+     "definitionFit": "A port in Oregon and a district of New York both have this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -315,7 +1119,45 @@
     "text": "Oiled as in strong desire",
     "enumeration": "7"
    },
-   "solution": "GREASED"
+   "solution": "GREASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oiled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strong desire",
+       "at": 12,
+       "gives": "GREED",
+       "note": "greed is an excessive wish to have more"
+      },
+      {
+       "words": "as",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is slick with oil, as if overcome by passion.",
+     "definitionFit": "Both describe something smeared with a lubricant so that it moves smoothly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -329,7 +1171,48 @@
     "text": "Knight possessed by a festival",
     "enumeration": "7"
    },
-   "solution": "GALAHAD"
+   "solution": "GALAHAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 17,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a festival",
+       "at": 20,
+       "gives": "GALA",
+       "note": "a gala is a festive occasion"
+      },
+      {
+       "words": "possessed",
+       "at": 7,
+       "gives": "HAD",
+       "note": "had means owned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medieval warrior is bewitched by a celebration.",
+     "definitionFit": "The purest of King Arthur's followers, who found the Holy Grail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "possessed"
+    }
+   }
   },
   {
    "number": 20,
@@ -343,7 +1226,60 @@
     "text": "Commercial could make me cause irritation if there were no inclination",
     "enumeration": "10"
    },
-   "solution": "MERCANTILE"
+   "solution": "MERCANTILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commercial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "me",
+       "at": 22,
+       "gives": "ME",
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "if there were no",
+         "at": 42,
+         "note": "the clue says what would remain if a piece were absent, so in the full word that piece is present inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cause irritation",
+         "at": 25,
+         "gives": "RILE",
+         "note": "to rile is to annoy"
+        },
+        {
+         "words": "inclination",
+         "at": 59,
+         "gives": "CANT",
+         "note": "a cant is a slope or tilt"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A television advert would annoy a viewer who had no interest in it.",
+     "walkthrough": "The clue works backwards: 'if there were no' describes the answer with CANT taken away, which leaves ME RILE.",
+     "definitionFit": "Both describe things to do with trade and merchants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Commercial"
+    }
+   }
   },
   {
    "number": 21,
@@ -357,7 +1293,49 @@
     "text": "The cowardly are caught by this bird",
     "enumeration": "5"
    },
-   "solution": "RAVEN"
+   "solution": "RAVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "by this",
+       "at": 24,
+       "note": "the clue says one piece stands by the word wanted, so taking that piece away leaves the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The cowardly",
+       "at": 0,
+       "gives": "CRAVEN",
+       "note": "craven means cowardly"
+      },
+      {
+       "words": "caught",
+       "at": 17,
+       "gives": "C",
+       "note": "c is the cricket abbreviation for caught, a way for a batsman to be out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fearsome bird of prey snatches the timid.",
+     "walkthrough": "The clue works backwards: C 'by this' bird makes CRAVEN, so the bird is CRAVEN without its C.",
+     "definitionFit": "The large black member of the crow family, kept at the Tower of London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
+   }
   },
   {
    "number": 22,
@@ -371,7 +1349,40 @@
     "text": "Man born for the grave",
     "enumeration": "4"
    },
-   "solution": "TOMB"
+   "solution": "TOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the grave",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Man",
+       "at": 0,
+       "gives": "TOM",
+       "note": "Tom is a man's name"
+      },
+      {
+       "words": "born",
+       "at": 4,
+       "gives": "B",
+       "note": "b is the abbreviation for born, used before a birth date"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From birth, a man is destined to die.",
+     "definitionFit": "Each is a place where a dead body is laid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -385,7 +1396,48 @@
     "text": "Plant comes second in a small piece of wood",
     "enumeration": "5"
    },
-   "solution": "BASIL"
+   "solution": "BASIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a small piece of wood",
+       "at": 22,
+       "gives": "BAIL",
+       "note": "a bail is one of the two short sticks laid across the stumps in cricket"
+      },
+      {
+       "words": "second",
+       "at": 12,
+       "gives": "S",
+       "note": "s is the abbreviation for second, the unit of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shrub is the runner-up in a little copse.",
+     "definitionFit": "A fragrant herb used in pesto is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 24,
@@ -399,7 +1451,53 @@
     "text": "River which makes a strange article turn up",
     "enumeration": "4"
    },
-   "solution": "AMUR"
+   "solution": "AMUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turn up",
+       "at": 36,
+       "note": "in a down clue, to turn upwards is to be read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "strange",
+         "at": 20,
+         "gives": "RUM",
+         "note": "rum is an old-fashioned British word for odd"
+        },
+        {
+         "words": "article",
+         "at": 28,
+         "gives": "A",
+         "note": "a is the indefinite article in grammar"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A curious object is washed ashore by the current.",
+     "definitionFit": "It flows for much of its length along the border between Russia and China."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 25,
@@ -413,7 +1511,58 @@
     "text": "He devastates a grave spoilt by an artist",
     "enumeration": "7"
    },
-   "solution": "RAVAGER"
+   "solution": "RAVAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He devastates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 29,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an artist",
+       "at": 32,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "spoilt",
+         "at": 22,
+         "note": "something spoilt has been damaged, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grave",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vandalising painter has ruined someone's burial place.",
+     "definitionFit": "A person who lays waste to a place, as a plundering invader does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 26,
@@ -424,10 +1573,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Obstructs supply of good-les",
+    "text": "Obstructs supply of goodies",
     "enumeration": "7"
    },
-   "solution": "HAMPERS"
+   "solution": "HAMPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obstructs",
+      "at": 0,
+      "meaning": "gets in the way of someone's progress"
+     },
+     {
+      "text": "supply of goodies",
+      "at": 10,
+      "meaning": "large baskets of food and drink, given as presents or taken on picnics; the clue treats several baskets as one supply"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To get in someone's way is one sense; baskets packed with treats are the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -440,7 +1610,40 @@
    "clue": {
     "text": "Let England share broadcast opera"
    },
-   "solution": "HANSELANDGRETEL"
+   "solution": "HANSELANDGRETEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opera",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broadcast",
+       "at": 18,
+       "note": "to broadcast seed is to scatter it, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let England share",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole country should be able to enjoy a musical drama on the air.",
+     "definitionFit": "Humperdinck's 1893 stage work, sung throughout, tells the fairy tale of the gingerbread house."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
+   }
   }
  ]
 }
