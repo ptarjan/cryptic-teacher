@@ -155,7 +155,9 @@ schedule_flush() {
   # Nothing between here and the flusher may keep fd 9 (the push lock) open,
   # or the flusher waits on it forever.
   ( exec 9>&- 8>&-
-    cd "$common" || exit 1
+    # The main checkout, not its .git: git's safe.directory lists the checkout,
+    # and from inside .git it refuses ("dubious ownership") on this box.
+    cd "$common/.." || exit 1
     "${run[@]}" bash "$here/push_puzzle_commit.sh" --flush >>"$common/push_batch.log" 2>&1 </dev/null & )
 }
 
