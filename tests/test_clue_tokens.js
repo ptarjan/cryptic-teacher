@@ -54,8 +54,17 @@ check(words(B, [at(B, "toto naves"), at(B, "\u2014\u2014 \u2014\u2014")]) === "t
   const kinds = (ann) => { const m = make(ann, clue); return m.placedFragments({}).map((f) => f.kind).join(",") +
     "|" + m.placedPieces({}).length; };
   check(kinds(base) === "def,ind,link|1", "ordinary entry keeps definition, indicator, link and piece: " + kinds(base));
-  const swapped = { ...base, wordplaySource: "6-down", wordplayClue: "Pen in a lake" };
-  check(kinds(swapped) === "def|0", "swapped entry keeps only its definition: " + kinds(swapped));
+  // The shape that ships: `wordplaySource` on the ENTRY, none on the annotation; app-core's annOf
+  // (run here as the app has it) adds wordplayClue from the source entry's printed clue.
+  const aOf = src.indexOf("const annOf = (e) =>"), bOf = src.indexOf("// What the clue itself solves to", aOf);
+  const entryOf = new Function("byId", "holderOf", "blogAnn",
+    src.slice(aOf, bOf) + "\nreturn annOf;");
+  const source = { number: 6, direction: "down", clue: { text: "Pen in a lake" } };
+  const shipped = { number: 1, direction: "across", clue: { text: clue }, wordplaySource: "6-down", annotation: base };
+  const real = entryOf({ "6-down": source }, (e) => e, () => null)(shipped);
+  check(real.wordplayClue === "Pen in a lake" && real.wordplaySource === "6-down",
+    "annOf puts the source clue's text on a swapped entry's annotation: " + JSON.stringify(real.wordplayClue));
+  check(kinds(real) === "def|0", "swapped entry (the shipped shape) keeps only its definition: " + kinds(real));
   // A word the clue prints twice is lit where annotation.view() put it (markAt), not on the first
   // copy a search finds: cryptic-26369 1D, whose wordplay holds the first "of" and whose link is the second.
   const twice = "Either end of a carton of cereal?";

@@ -635,9 +635,17 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
       }
       const anyMarked = new Set([].concat(...Object.values(covered).map((v) => [...v])));
       // A clue whose wordplay is quoted from another clue (wordplaySource: a preamble that
-      // swaps wordplay between clues) has its indicators in THAT clue, and the app lights only
-      // this clue's definition (app-view.js wordplayQuoted). A word of them that this clue
-      // happens to contain ("in" inside "requiring") is not an indicator of this clue.
+      // swaps wordplay between clues) has its indicators, link words and pieces in THAT clue
+      // (app-core.js annOf sets wordplayClue from the entry's wordplaySource; app-view.js
+      // wordplayQuoted). Here only the definition may be lit: a word of the quoted wordplay that
+      // this clue happens to contain ("in" inside "requiring") is not marked. Where the bought
+      // indicator is shown is checked when its rung is taken (below).
+      if (e.wordplaySource) {
+        for (const cls of ["ind", "link", "blk"])
+          assert(!(covered[cls] && covered[cls].size),
+            `${id} ${entryId(e)}: the wordplay is quoted from ${e.wordplaySource}'s clue, but ` +
+            `${cls} marks are lit in this clue: ` + registry["hint-clue"].innerHTML);
+      }
       for (const { text: frag } of e.wordplaySource ? [] : ann.indicators || []) {
         if (!clueText(e).includes(frag)) continue;
         // An indicator is short and specific, so shortest-first guarantees it
@@ -742,7 +750,23 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
             const m = /^\d+ · (.*?)(?: · free)?$/.exec(b.textContent || "");
             if (m && !names.has(m[1])) names.set(m[1], `${id} ${entryId(e)} (${e.annotation.type})`);
           }
-          takeRung(btns[0]);
+          const taken = btns[0];
+          takeRung(taken);
+          // A swapped clue's bought indicator is shown with the source clue's words, and says
+          // which clue that is (app-teach.js srcNote), since this clue does not light them.
+          if (e.wordplaySource && /indicator/i.test(taken.textContent || "")) {
+            const src = (puzzles[id].entries || []).find((x) => entryId(x) === e.wordplaySource);
+            const body = registry["hint-body"].innerHTML;
+            const note = (/<p class="wp-source">([\s\S]*?)<\/p>/.exec(body) || [])[1] || "";
+            const said = note.replace(/<[^>]*>/g, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+              .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+            assert(src && said.includes(src.clue.text),
+              `${id} ${entryId(e)}: the indicators rung does not show the source clue ` +
+              `${e.wordplaySource}'s printed words: ` + body);
+            const marked = (e.annotation.indicators || []).filter((x) => body.includes(`<mark class="ind">`)
+              && body.replace(/<[^>]*>/g, "").includes(x.text));
+            assert(marked.length, `${id} ${entryId(e)}: the indicators rung shows no indicator marked: ` + body);
+          }
         }
         // (A solved clue's shut steps are free tabs, so the loop above opens them too.)
         checkMarks(id, e);
