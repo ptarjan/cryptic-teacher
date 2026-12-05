@@ -24,7 +24,7 @@ class WordBuckets:
             if "\n" in w:
                 continue  # a line's own text never holds one
             b = w.encode("utf-8", "surrogatepass")
-            first = b[:1]
+            first = b[:2]
             held = buckets.get(first)
             if held is None:
                 held = buckets[first] = bytearray(b"\n")
@@ -37,7 +37,7 @@ class WordBuckets:
         if not isinstance(word, str) or "\n" in word:
             return False
         b = word.encode("utf-8", "surrogatepass")
-        held = self._buckets.get(b[:1])
+        held = self._buckets.get(b[:2])
         return held is not None and b"\n" + b + b"\n" in held
 
     def __bool__(self):
@@ -199,3 +199,219 @@ class ShardRows(dict):
     def popitem(self):
         self._all()
         return dict.popitem(self)
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Tables of pairs and of keyed readings, held as text per first letter (see WordBuckets).
+
+import json as _json
+import re as _re
+
+# A row is a key and a value that ends where a value ends (a line opening a nested object, `"a": {`, is not one).
+_ROW = _re.compile(r'"(?:[^"\\]|\\.)*":\s.*[}\]"0-9el]')
+
+
+class Raw(str):
+    """A row's value as the JSON text the file holds, not yet parsed (TextMap stores it as it is)."""
+
+
+_SPLIT = _re.compile(r'"((?:[^"\\]|\\.)*)":\s(.*)')
+
+
+def json_rows(path, raw=False):
+    """(key, value) of the flat JSON object at `path`, a row at a time. The shipped tables keep one
+    row per line (json_merge.dump_lines), so each line is read alone and the whole object (a ~15 MB
+    tree for a 2.6 MB file) is never built; a file of any other shape is read whole, with the same
+    result json.loads gives, and a repeated key keeps the last value as there. `raw`: a line's value
+    is given as its text (a Raw), not parsed."""
+    with open(path, encoding="utf-8") as f:
+        lines = f.read().split("\n")
+    body = [l.strip().rstrip(",") for l in lines if l.strip()]
+    if (len(body) >= 2 and body[0] == "{" and body[-1].strip(",") == "}"
+            and all(_ROW.fullmatch(l) for l in body[1:-1])):
+        for l in body[1:-1]:
+            if raw:
+                m = _SPLIT.fullmatch(l)
+                yield (_json.loads(f'"{m[1]}"') if "\\" in m[1] else m[1]), Raw(m[2])
+            else:
+                (key, value), = _json.loads("{" + l + "}").items()
+                yield key, value
+    else:
+        for key, value in _json.loads("\n".join(lines)).items():
+            yield key, (Raw(_json.dumps(value, ensure_ascii=False)) if raw else value)
+
+
+class PairText:
+    """frozenset-like set of (str, str) pairs, `in` and truth as the set's; iteration, len and `|` read them
+    all (as a set). One text per first letter of the first member, "\\nA\\tB\\n" a pair."""
+
+    def __init__(self, pairs):
+        buckets, odd, n = {}, set(), 0
+        for a, b in pairs:
+            n += 1
+            if "\t" in a or "\n" in a or "\t" in b or "\n" in b:
+                odd.add((a, b))
+                continue
+            ea = a.encode("utf-8", "surrogatepass")
+            held = buckets.get(ea[:2])
+            if held is None:
+                held = buckets[ea[:2]] = bytearray(b"\n")
+            held += ea + b"\t" + b.encode("utf-8", "surrogatepass") + b"\n"
+        self._buckets = {k: bytes(v) for k, v in buckets.items()}
+        self._odd = frozenset(odd)
+        self._n = n
+
+    def __contains__(self, pair):
+        try:
+            a, b = pair
+        except (TypeError, ValueError):
+            return False
+        if not isinstance(a, str) or not isinstance(b, str):
+            return False
+        if "\t" in a or "\n" in a or "\t" in b or "\n" in b:
+            return pair in self._odd
+        ea = a.encode("utf-8", "surrogatepass")
+        held = self._buckets.get(ea[:2])
+        return held is not None and b"\n" + ea + b"\t" + b.encode("utf-8", "surrogatepass") + b"\n" in held
+
+    def __bool__(self):
+        return self._n > 0
+
+    def _all(self):
+        out = set(self._odd)
+        for held in self._buckets.values():
+            for line in held.decode("utf-8", "surrogatepass").split("\n")[1:-1]:
+                a, _, b = line.partition("\t")
+                out.add((a, b))
+        return out
+
+    def __iter__(self):
+        return iter(self._all())
+
+    def __len__(self):
+        return len(self._all())
+
+    def __or__(self, other):
+        return self._all() | set(other)
+
+    def __ror__(self, other):
+        return set(other) | self._all()
+
+
+class TextMap:
+    """Mapping of str keys to JSON values, read by key from text per first letter; a repeated key keeps
+    the last value, as a dict built in order does. `get` and `[]` parse the value afresh (a new dict each
+    time); `keys`, iteration, len and `items` read every row."""
+
+    def __init__(self, rows):
+        buckets, odd = {}, {}
+        for key, value in rows:
+            if isinstance(value, Raw):
+                text = str(value)
+                if "\n" in text:
+                    value, text = _json.loads(text), None
+            else:
+                text = _json.dumps(value, ensure_ascii=False)
+            if "\t" in key or "\n" in key or text is None:
+                odd[key] = _json.loads(text) if isinstance(value, Raw) else value
+                continue
+            ek = key.encode("utf-8", "surrogatepass")
+            held = buckets.get(ek[:2])
+            if held is None:
+                held = buckets[ek[:2]] = bytearray(b"\n")
+            held += ek + b"\t" + text.encode("utf-8", "surrogatepass") + b"\n"
+        self._buckets = {k: bytes(v) for k, v in buckets.items()}
+        self._odd = odd
+
+    _MISSING = object()
+
+    def get(self, key, default=None):
+        if not isinstance(key, str):
+            return default
+        if "\t" in key or "\n" in key:
+            return self._odd.get(key, default)
+        ek = key.encode("utf-8", "surrogatepass")
+        held = self._buckets.get(ek[:2])
+        if held is None:
+            return default
+        want = b"\n" + ek + b"\t"
+        at = held.rfind(want)
+        if at < 0:
+            return default
+        start = at + len(want)
+        return _json.loads(held[start:held.index(b"\n", start)].decode("utf-8", "surrogatepass"))
+
+    def __getitem__(self, key):
+        value = self.get(key, self._MISSING)
+        if value is self._MISSING:
+            raise KeyError(key)
+        return value
+
+    def __contains__(self, key):
+        return self.get(key, self._MISSING) is not self._MISSING
+
+    def __bool__(self):
+        return bool(self._odd) or any(len(h) > 1 for h in self._buckets.values())
+
+    def keys(self):
+        seen = dict.fromkeys(self._odd)
+        for held in self._buckets.values():
+            for line in held.decode("utf-8", "surrogatepass").split("\n")[1:-1]:
+                seen[line.partition("\t")[0]] = None
+        return list(seen)
+
+    def __iter__(self):
+        return iter(self.keys())
+
+    def __len__(self):
+        return len(self.keys())
+
+    def items(self):
+        return [(k, self[k]) for k in self.keys()]
+
+
+# ---------------------------------------------------------------------------------------------------------
+# The built tables, kept between processes.
+
+import hashlib as _hashlib
+import os as _os
+import pickle as _pickle
+import tempfile as _tempfile
+from pathlib import Path as _Path
+
+
+def cache_dir():
+    """$CT_LEAN_CACHE, else ~/.cache/cryptic-lean (read at each call, so a test can point it elsewhere)."""
+    return _Path(_os.environ.get("CT_LEAN_CACHE") or _Path.home() / ".cache" / "cryptic-lean")
+
+
+def cached(name, files, build):
+    """build(), kept in cache_dir()/<name>.pickle keyed on the bytes of `files` (every file the value is
+    computed from, this module and the caller's own file included, so an edited input or reader can never
+    be served a stale table). Reading the lean tables from rows of JSON costs ~0.3-1 s each; a cached one
+    is a few ms. A missing or unreadable or unwritable cache just means building. `build` raising raises."""
+    h = _hashlib.sha256()
+    for f in [*files, _Path(__file__)]:
+        f = _Path(f)
+        h.update(f.name.encode() + b"\0")
+        h.update(f.read_bytes() if f.exists() else b"-")
+        h.update(b"\0")
+    key = h.hexdigest()
+    path = cache_dir() / f"{name}.pickle"
+    try:
+        with open(path, "rb") as fh:
+            held = _pickle.load(fh)
+        if held[0] == key:
+            return held[1]
+    except Exception:  # a torn, foreign or stale file is no reason to stop: build it
+        pass
+    value = build()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = _tempfile.mkstemp(dir=path.parent, suffix=".tmp")
+        with _os.fdopen(fd, "wb") as fh:
+            _pickle.dump((key, value), fh, protocol=_pickle.HIGHEST_PROTOCOL)
+        _os.replace(tmp, path)
+    except OSError:
+        pass
+    return value

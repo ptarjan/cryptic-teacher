@@ -158,6 +158,16 @@ def load_templates(source):
     return out
 
 
+def validator_templates():
+    """load_templates(validator_source()), read one validator file at a time: each file's syntax tree is
+    dropped before the next is parsed (the whole text's tree was ~55 MB at once). load_templates reads
+    top-level functions only, so the files' templates are the joined text's, in the same order."""
+    out = []
+    for p in validator_files():
+        out += load_templates(p.read_text(encoding="utf-8"))
+    return out
+
+
 # A message the validator no longer prints describes a check that has since
 # changed, so its lines are named SUPERSEDED + check and kept out of the
 # ranking: the fix for them has already landed.

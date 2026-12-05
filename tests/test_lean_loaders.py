@@ -103,4 +103,48 @@ with tempfile.TemporaryDirectory() as d:
     finally:
         sharded_table.DATA = saved
 
+# PairText, TextMap, json_rows and cached: the same answers as the set and dict they stand for.
+import json
+with tempfile.TemporaryDirectory() as d:
+    one = os.path.join(d, "one.json")      # one row per line, a repeated key, a key with an escape
+    with open(one, "w", encoding="utf-8") as f:
+        f.write('{\n"AB": {"X": 3, "Y": 1},\n"CD": {"Z": 2},\n"AB": {"X": 9},\n"E\\"F": [1, 2],\n"G": 5\n}\n')
+    whole = os.path.join(d, "whole.json")  # one line, and a pretty file with nested objects
+    with open(whole, "w", encoding="utf-8") as f:
+        f.write('{"AB":{"X":3},"CD":{"Z":2}}')
+    pretty = os.path.join(d, "pretty.json")
+    with open(pretty, "w", encoding="utf-8") as f:
+        f.write('{\n "A": {\n  "n": 1,\n  "m": 2\n },\n "B": {\n  "n": 3\n }\n}\n')
+    for path in (one, whole, pretty):
+        want = json.load(open(path, encoding="utf-8"))
+        check(f"json_rows reads {os.path.basename(path)} as json.load does", dict(lean_tables.json_rows(path)) == want)
+        raw = dict(lean_tables.json_rows(path, raw=True))
+        check(f"raw rows of {os.path.basename(path)} parse to the same", {k: json.loads(v) for k, v in raw.items()} == want)
+        tm = lean_tables.TextMap(lean_tables.json_rows(path, raw=True))
+        check(f"TextMap of {os.path.basename(path)} answers as the dict", all(tm.get(k) == v for k, v in want.items())
+              and tm.get("nothing", 7) == 7 and ("AB" in tm) == ("AB" in want) and bool(tm) and set(tm) == set(want)
+              and dict(tm.items()) == want and tm["G" if "G" in want else "AB"] == want["G" if "G" in want else "AB"])
+    check("TextMap: no rows is false, a key with a tab is kept", not lean_tables.TextMap([])
+          and lean_tables.TextMap([("a\tb", {"x": 1})]).get("a\tb") == {"x": 1})
+    pairs = [("AB", "X"), ("AB", "Y"), ("CD", "Z"), ("", "Q"), ("T\tB", "W")]
+    pt = lean_tables.PairText(pairs)
+    probes = pairs + [("AB", "Z"), ("ABC", "X"), ("", "X"), ("A", "X"), ("T\tB", "V"), "x", None, ("a",)]
+    check("PairText answers as the set", all((p in pt) == (p in set(pairs)) for p in probes) and bool(pt)
+          and not lean_tables.PairText([]) and set(pt) == set(pairs) and len(pt) == 5
+          and (pt | {("N", "N")}) == set(pairs) | {("N", "N")})
+    # cached: built once, served while the inputs stand, rebuilt when one changes
+    os.environ["CT_LEAN_CACHE"] = os.path.join(d, "cache")
+    built = []
+    def build():
+        built.append(1)
+        return lean_tables.PairText(pairs)
+    a = lean_tables.cached("t", [one], build)
+    b = lean_tables.cached("t", [one], build)
+    check("a cached table is built once and answers the same", len(built) == 1 and ("AB", "X") in b and set(a) == set(b))
+    with open(one, "a", encoding="utf-8") as f:
+        f.write(" ")
+    lean_tables.cached("t", [one], build)
+    check("an edited input rebuilds it", len(built) == 2)
+    del os.environ["CT_LEAN_CACHE"]
+
 sys.exit(1 if fails else 0)

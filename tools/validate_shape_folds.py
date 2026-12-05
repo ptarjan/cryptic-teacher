@@ -9,6 +9,8 @@ import itertools
 import json
 import os
 import re
+from pathlib import Path
+
 import lean_tables
 import wordplay
 
@@ -338,9 +340,11 @@ def _lexicon_letters():
     if not path.exists():
         return frozenset()
     # The ~190k words as a text per first letter, not a set of strings (~20 MB): the same answers to `in` and truth.
-    with path.open(encoding="utf-8", errors="ignore") as f:
-        return lean_tables.WordBuckets(re.sub(r"[^a-z]", "", line.split("\t", 1)[0].lower())
-                                       for line in f if line[:1] != "#")
+    def build():
+        with path.open(encoding="utf-8", errors="ignore") as f:
+            return lean_tables.WordBuckets(re.sub(r"[^a-z]", "", line.split("\t", 1)[0].lower())
+                                           for line in f if line[:1] != "#")
+    return lean_tables.cached("lexicon_letters", [path, Path(__file__)], build)
 
 
 def midword_leaves(tree, clue=None):

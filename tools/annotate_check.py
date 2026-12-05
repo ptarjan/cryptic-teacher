@@ -80,7 +80,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from annotate_audit import load_templates, rule_name, validator_source
+from annotate_audit import rule_name, validator_templates
 import annotation
 import answer_typo
 import apply_annotations
@@ -1675,10 +1675,12 @@ def name_checks(report):
 
     Without the name, a run wanting `--explain` guesses one from the message's
     words (`definition-overlap`) and is refused, a turn each time."""
-    templates = load_templates(validator_source())
+    templates = None  # read at the first line that has a check to name
     out = []
     for line in report.splitlines():
         if line.startswith((validate_annotations.ERROR_PREFIX, validate_annotations.WARN_PREFIX)):
+            if templates is None:
+                templates = validator_templates()
             name = rule_name(re.sub(r"^\s*(ERROR|warn):\s*", "", line), templates)
             if name.startswith("check_"):
                 line += f" [{name}]"

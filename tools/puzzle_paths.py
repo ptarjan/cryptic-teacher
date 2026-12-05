@@ -156,8 +156,21 @@ def _folder_listing(series):
     return out
 
 
+#: How many ids of a series find_listed answers with find() (a stat per year folder) before it lists the
+#: series: the listing is every file of the series as a path (~10 MB for a big one), and a process that asks
+#: after a few ids (a run's style lookup) never needed it.
+FINDS_BEFORE_LISTING = 16
+_FINDS = {}
+
+
 def find_listed(pid):
     """find(pid) off folder_listing."""
+    series = series_folder(pid)
+    once = getattr(_ONCE, "seen", None)
+    if series not in _LISTED and not (once is not None and series in once):
+        if _FINDS.get(series, 0) < FINDS_BEFORE_LISTING:
+            _FINDS[series] = _FINDS.get(series, 0) + 1
+            return find(pid)
     got = folder_listing(series_folder(pid)).get(str(pid))
     return got or (find(pid) if str(pid) in folder_listing(series_folder(pid)) else None)
 

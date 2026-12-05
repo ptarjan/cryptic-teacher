@@ -4,9 +4,12 @@ Moved out of validate_annotations.py unchanged; that module re-exports every nam
 """
 
 import functools
+import itertools
 import json
 import re
+from pathlib import Path
 import annotation
+import lean_tables
 import wordplay
 
 from validate_base import ROOT
@@ -50,11 +53,18 @@ def _attested():
     clue words are known to give. Empty when a table is missing, so a rule stands down."""
     try:
         import build_abbreviations as ba
-        pairs = {(ba.letters_of(w), k) for k, ws in ba.table().items() for w in ws}
-        usage = json.loads((ROOT / "tools" / "data" / "lexicons" / "blocks.json").read_text())
+        # Held as text per first letter and read a row at a time (tools/lean_tables.py), not as a set of
+        # tuples and a dict of dicts (~30 MB): `in`, `.get` and truth answer as they did.
+        blocks = ROOT / "tools" / "data" / "lexicons" / "blocks.json"
+
+        def build():
+            return (lean_tables.PairText((ba.letters_of(w), k) for k, ws in ba.table().items() for w in ws),
+                    lean_tables.TextMap((ba.letters_of(w), v) for w, v in lean_tables.json_rows(blocks, raw=True)))
+        # Built once and kept (lean_tables.cached), keyed on every file the table comes from.
+        return lean_tables.cached("attested", [ba.DICTIONARY, ba.LEXICON, ba.CORPUS, Path(ba.__file__), blocks,
+                                               Path(__file__)], build)
     except (OSError, ValueError, ImportError):
         return set(), {}
-    return pairs, {ba.letters_of(w): v for w, v in usage.items()}
 
 
 @functools.lru_cache(maxsize=1)
@@ -65,7 +75,9 @@ def _dictionary_pairs():
     missing there; a rule asking "is this an abbreviation" reads the dictionary, the one source."""
     try:
         import build_abbreviations as ba
-        return {(ba.letters_of(w), k) for w, k in ba.dictionary()}
+        return lean_tables.cached("dictionary_pairs", [ba.DICTIONARY, Path(ba.__file__), Path(__file__)],
+                                  lambda: lean_tables.PairText((ba.letters_of(w), k) for w, ks in
+                                                               lean_tables.json_rows(ba.DICTIONARY) for k in ks))
     except (OSError, ValueError, ImportError):
         return set()
 
@@ -119,19 +131,24 @@ def _frozen_attested():
     rule that reads the live lexicon learns from the hints it judges (bear -> BRUIN, Duke -> WELLINGTON);
     a rule that must not loosen itself reads this. A subset of _attested(), never more. Empty when the
     files are missing, so a rule stands down."""
-    usage = {}
     try:
         import build_abbreviations as ba
-        for f in sorted((ROOT / "tools" / "data" / "lexicons" / "frozen_usage").glob("*.json")):
-            usage.update(json.loads(f.read_text()))
-        if not usage:
-            return set(), {}
-        pairs = {(ba.letters_of(w), k) for name, ms in ba.parsed() if name in ba.SYSTEMATIC for w, k in ms}
-        pairs |= {(ba.letters_of(w), k) for w, k in ba.corpus()}
-        pairs |= {(ba.letters_of(w), k) for w, k in ba.dictionary() if usage.get(ba.letters_of(w), {}).get(k, 0) > 0}
+        shards = sorted((ROOT / "tools" / "data" / "lexicons" / "frozen_usage").glob("*.json"))
+
+        def build():
+            usage = lean_tables.TextMap(row for f in shards for row in lean_tables.json_rows(f, raw=True))
+            if not usage:
+                return set(), {}
+            pairs = lean_tables.PairText(itertools.chain(
+                ((ba.letters_of(w), k) for name, ms in ba.parsed() if name in ba.SYSTEMATIC for w, k in ms),
+                ((ba.letters_of(w), k) for w, k in ba.corpus()),
+                ((ba.letters_of(w), k) for w, ks in lean_tables.json_rows(ba.DICTIONARY) for k in ks
+                 if usage.get(ba.letters_of(w), {}).get(k, 0) > 0)))
+            return pairs, usage
+        return lean_tables.cached("frozen_attested", [ba.DICTIONARY, ba.CORPUS, Path(ba.__file__), *shards,
+                                                      Path(__file__)], build)
     except (OSError, ValueError, ImportError):
         return set(), {}
-    return pairs, usage
 
 
 @functools.lru_cache(maxsize=1)
