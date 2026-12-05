@@ -8,7 +8,7 @@ that read a solution key (solutionFrom)."""
 from fix_reasons import Reason
 
 TEXT = "answers of a published solution key that were a word only through every ending on every WordNet lemma (BULLBATER, a misread of PULLBAKER) blanked and the key read again"
-REREAD = "2026-12-04T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T00:13:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
