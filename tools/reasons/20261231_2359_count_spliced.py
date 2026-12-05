@@ -18,7 +18,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale Times page whose held clue has a neighbouring column's words inside its spelled word count, read again since"
-REREAD = "2026-12-05T03:30:00+00:00"  # PLACEHOLDER: about 25 minutes past the push of this commit
+REREAD = "2026-12-05T02:30:00+00:00"  # past the push, so the new code does the reading
 DATA = Path(__file__).resolve().parent.parent / "data" / "count_spliced_editions.json"
 
 
