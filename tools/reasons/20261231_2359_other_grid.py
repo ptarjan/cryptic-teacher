@@ -11,7 +11,7 @@ read below trove_solution_ocr.SURE_BLOCKS, no wrongGrid, no specific fix due."""
 from fix_reasons import Reason
 
 TEXT = "answers read off a solution picture that may be another puzzle's grid, which a full read never asked (printed_grid), read again"
-REREAD = "2026-12-04T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC); hand-set ~25 min past it
+REREAD = "2026-12-05T02:00:00+00:00"  # past the push, so the new code does the reading
 
 
 def due(row):
