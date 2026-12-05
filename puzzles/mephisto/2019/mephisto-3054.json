@@ -1748,37 +1748,36 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "and",
-       "note": "and joins the end of one word to the start of the next"
-      }
-     ],
      "parts": [
       {
        "op": "last",
        "indicators": [
         {
          "text": "between",
-         "note": "between points to the letters where the two words meet, the end of one and the start of the other"
+         "at": 23,
+         "note": "between points to the place where two neighbouring words meet, so the first of them supplies only its closing letter"
         }
        ],
        "parts": [
         {
          "words": "sublime",
-         "note": "the final letter"
+         "at": 31
         }
        ]
       },
       {
-       "op": "deletion",
+       "op": "first",
+       "indicators": [
+        {
+         "text": "and",
+         "at": 39,
+         "note": "and completes the phrase begun by 'between', so the second word supplies only the letters nearest the join"
+        }
+       ],
        "parts": [
         {
          "words": "peerless",
-         "note": "only its opening letters are kept, those nearest the word before"
-        },
-        {
-         "gives": "RLESS"
+         "at": 43
         }
        ]
       }
@@ -1786,15 +1785,14 @@
     },
     "spelling": "ÉPÉE",
     "explanation": {
-     "surface": "An unmatched fencer's counterattack.",
-     "walkthrough": "The answer straddles the junction of sublime and peerless.",
-     "definitionFit": "The épée is a fencing sword, an alternative to the foil, used to riposte."
+     "surface": "A fencer rates a counterattacking weapon somewhere near perfection.",
+     "walkthrough": "The letters straddle the join of two words once the joining word is ignored: 'between' takes the E that ends one, 'and' the PEE that begins the other.",
+     "definitionFit": "A fencing sword used for a return thrust, loosely called by the name of its lighter relative; the question mark admits the looseness."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": true,
-     "joke": "pun",
-     "misdirectedWord": "Foil"
+     "aptDefinition": false,
+     "misdirectedWord": "between"
     }
    }
   },
