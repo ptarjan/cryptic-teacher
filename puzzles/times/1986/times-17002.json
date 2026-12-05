@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-across": "VERONICA",
+   "1-down": "VINEYARD",
+   "2-down": "RESERVOIR",
+   "3-down": "NOYES",
+   "4-down": "CELSIUS",
+   "6-down": "REDINGOTE",
+   "8-down": "EXHORT",
+   "9-down": "ASLEEP",
+   "10-across": "NASTY",
+   "11-across": "LASTDITCH",
+   "12-across": "YORKSHIRE",
+   "13-across": "NADIR",
+   "14-across": "RIOTOUS",
+   "15-down": "OFFSPRING",
+   "16-across": "PHOEBE",
+   "17-down": "BAGATELLE",
+   "18-down": "DESERTER",
+   "19-across": "PROFIT",
+   "20-down": "TAUGHT",
+   "21-across": "EPERGNE",
+   "21-down": "ECHIDNA",
+   "22-down": "ISSUED",
+   "23-across": "SHARP",
+   "24-down": "AGAVE",
+   "25-across": "USHERETTE",
+   "26-down": "RAISE",
+   "27-across": "UPANISHAD",
+   "28-across": "ISLET",
+   "29-across": "DREDGE",
+   "30-across": "CAMELEER"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +68,30 @@
     "text": "Speed well, in a word, the saint of the bullring",
     "enumeration": "8"
    },
-   "solution": "VERONICA"
+   "solution": "VERONICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speed well, in a word",
+      "at": 0,
+      "meaning": "run the first two words together and you have speedwell, a small blue-flowered plant"
+     },
+     {
+      "text": "the saint of the bullring",
+      "at": 23,
+      "meaning": "a matador's slow sweep of the cape is named after the saint who wiped Christ's face with a cloth"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'In a word' is an instruction to close the gap: 'Speed well' becomes speedwell, the flower.",
+     "definitionFit": "It is the botanical name for speedwell, and also a saint whose cloth gave its name to a bullfighter's cape movement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Speed"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +105,30 @@
     "text": "60% crude wine from this",
     "enumeration": "8"
    },
-   "solution": "VINEYARD"
+   "solution": "VINEYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "60% crude",
+      "at": 0,
+      "meaning": "three of the five letters of 'crude' are CRU, the French term for a wine-growing estate"
+     },
+     {
+      "text": "wine from this",
+      "at": 10,
+      "meaning": "a place where grapes are grown is where wine comes from"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'60%' is three letters out of five: the start of 'crude' is CRU, the word on French labels for a wine-growing estate.",
+     "definitionFit": "A cru is a French wine-growing plot, and wine comes from just such a place."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "crude"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +142,40 @@
     "text": "River rose, diverting this water supply",
     "enumeration": "9"
    },
-   "solution": "RESERVOIR"
+   "solution": "RESERVOIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this water supply",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "diverting",
+       "at": 12,
+       "note": "diverting means turning from the usual course, so the letters are rerouted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "River rose",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river swelled and sent the town's water off course.",
+     "definitionFit": "It is an artificial lake in which water is stored for a town's taps."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "diverting"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +189,42 @@
     "text": "Votes against and for the poet",
     "enumeration": "5"
    },
-   "solution": "NOYES"
+   "solution": "NOYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the poet",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Votes against",
+       "at": 0,
+       "gives": "NO",
+       "note": "someone opposed votes no"
+      },
+      {
+       "words": "for",
+       "at": 18,
+       "gives": "YES",
+       "note": "someone in favour votes yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A divided jury judges a writer of verse.",
+     "walkthrough": "'For' is a vote in favour, not a preposition leading to the poet. Alfred Noyes wrote 'The Highwayman'.",
+     "definitionFit": "Alfred, the English author of 'The Highwayman', was a poet of this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +238,30 @@
     "text": "Swedish astronomer scaled 100 in short",
     "enumeration": "7"
    },
-   "solution": "CELSIUS"
+   "solution": "CELSIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swedish astronomer",
+      "at": 0,
+      "meaning": "Anders, the eighteenth-century scientist from Uppsala"
+     },
+     {
+      "text": "scaled 100 in short",
+      "at": 19,
+      "meaning": "think of a temperature scale, shortened to C, which is also the Roman numeral for 100"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "C is both the Roman 100 and the short form of the temperature scale, which also runs to 100 at boiling point.",
+     "definitionFit": "Anders, the Swedish scientist, devised the hundred-degree temperature scale abbreviated to C."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "scaled"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,8 +272,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "Story of a sower of seed-non-starter if his land weren't this",
+    "text": "Story of a sower of seed — non-starter if his land weren't this",
     "enumeration": "6"
+   },
+   "solution": "ARABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "if his land weren't this",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "non-starter",
+       "at": 27,
+       "note": "a thing with no starter has lost its opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Story of a sower of seed",
+       "at": 0,
+       "gives": "PARABLE",
+       "note": "the sower is one of the best-known stories Jesus told, a parable"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tale of a farmer who could never have begun had the ground been unsuitable.",
+     "walkthrough": "'Non-starter' takes the P off PARABLE. The definition leans on the whole scene: 'this' is what the sower's land has to be.",
+     "definitionFit": "Land fit for ploughing and growing crops is what a sower must have before seed can be sown."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "non-starter"
+    }
    }
   },
   {
@@ -113,7 +328,49 @@
     "text": "Garment for old counsel holding a mass of gold",
     "enumeration": "9"
    },
-   "solution": "REDINGOTE"
+   "solution": "REDINGOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 24,
+       "note": "holding something means having it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old counsel",
+       "at": 12,
+       "gives": "REDE",
+       "note": "rede is an archaic word for advice"
+      },
+      {
+       "words": "a mass of gold",
+       "at": 32,
+       "gives": "INGOT",
+       "note": "an ingot is a cast block of gold or other metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly barrister clutching bullion is given something to wear.",
+     "walkthrough": "'Counsel' looks like a barrister, but it is advice, and 'old' says the word for it is archaic.",
+     "definitionFit": "It is a long double-breasted overcoat, its name a French version of 'riding coat'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "counsel"
+    }
+   }
   },
   {
    "number": 7,
@@ -126,6 +383,43 @@
    "clue": {
     "text": "Restrained as bears were once said to be",
     "enumeration": "5"
+   },
+   "solution": "BATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restrained",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BATED",
+     "indicators": [
+      {
+       "text": "said to be",
+       "at": 30,
+       "note": "something said is spoken, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as bears were once",
+       "at": 11,
+       "gives": "BAITED",
+       "note": "bears were baited, tormented with dogs for sport, in Tudor England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is claimed bears used to be kept on a leash.",
+     "definitionFit": "Breath held back or lessened in suspense is described with this word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
    }
   },
   {
@@ -140,7 +434,65 @@
     "text": "Urge acceptance of gold by the ten perhaps",
     "enumeration": "6"
    },
-   "solution": "EXHORT"
+   "solution": "EXHORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Urge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "acceptance of",
+       "at": 5,
+       "note": "accepting something means taking it in"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 35,
+         "note": "perhaps suggests one possibility among several, so the letters may be ordered differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 27
+        },
+        {
+         "words": "ten",
+         "at": 31,
+         "gives": "X",
+         "note": "X is the Roman numeral for ten"
+        }
+       ]
+      },
+      {
+       "words": "gold",
+       "at": 19,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten people are pressed to take payment in bullion.",
+     "walkthrough": "'Perhaps' rearranges THE and X into EXHT, and 'acceptance of' has that take in OR.",
+     "definitionFit": "To press someone earnestly to do something is to urge them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 9,
@@ -151,10 +503,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"The very houses seem\" (Wordsworth)",
+    "text": "\"The very houses seem -\" (Wordsworth)",
     "enumeration": "6"
    },
-   "solution": "ASLEEP"
+   "solution": "ASLEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The very houses seem -\" (Wordsworth)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The very houses seem -\" (Wordsworth)",
+       "at": 0,
+       "note": "a quotation to complete, from the sonnet 'Composed upon Westminster Bridge', about London at dawn"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Wordsworth's sonnet on London at dawn finds even the buildings slumbering: 'Dear God! the very houses seem' so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -168,7 +545,58 @@
     "text": "What's unpleasant in a way in the Empire State",
     "enumeration": "5"
    },
-   "solution": "NASTY"
+   "solution": "NASTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's unpleasant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "pick": 2,
+       "note": "one thing being in another means it is placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Empire State",
+       "at": 30,
+       "gives": "NY",
+       "note": "the Empire State is the nickname of New York, NY"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 21
+        },
+        {
+         "words": "way",
+         "at": 23,
+         "gives": "ST",
+         "note": "a way is a street, shortened to ST"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor grumbles about something disagreeable in New York.",
+     "definitionFit": "Something disagreeable or offensive, such as a bad smell, is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 11,
@@ -179,7 +607,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Final stand here in french warfare?",
+    "text": "Final stand here in trench warfare?",
     "enumeration": "4,5",
     "separators": [
      {
@@ -188,7 +616,32 @@
      }
     ]
    },
-   "solution": "LASTDITCH"
+   "solution": "LASTDITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Final stand here in trench warfare?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Final stand here in trench warfare?",
+       "at": 0,
+       "note": "soldiers of the First World War fought from trenches dug in the ground; think of the one they would fall back to when all others were lost"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A trench is dug like a ditch, and the one held at the very end is where desperate defenders resist."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -202,7 +655,34 @@
     "text": "Sort of pudding favoured by yeomen of the guard",
     "enumeration": "9"
    },
-   "solution": "YORKSHIRE"
+   "solution": "YORKSHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of pudding favoured by yeomen of the guard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of pudding favoured by yeomen of the guard",
+       "at": 0,
+       "note": "the Tower of London's yeomen are nicknamed Beefeaters, so think of the batter pudding the British serve with roast beef"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Yeomen of the Guard are popularly called Beefeaters; the clue takes that nickname at its word and serves what goes with roast beef.",
+     "definitionFit": "This savoury batter pudding is the traditional partner of roast beef, so Beefeaters ought to like it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -216,7 +696,43 @@
     "text": "Coming from heaven a direction to the lowest point",
     "enumeration": "5"
    },
-   "solution": "NADIR"
+   "solution": "NADIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lowest point",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Coming from",
+       "at": 0,
+       "note": "Coming from says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heaven a direction",
+       "at": 12,
+       "gives": "NADIR",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A divine signpost sends someone down to the very bottom.",
+     "walkthrough": "'To' only links the wordplay to the definition: the answer is a noun, so it cannot be part of it.",
+     "definitionFit": "In astronomy it is the spot directly beneath the observer, opposite the zenith, hence the bottom of anything."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Coming"
+    }
+   }
   },
   {
    "number": 14,
@@ -227,10 +743,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Suitor distressed about love-like Dowson flinging roses?",
+    "text": "Suitor distressed about love — like Dowson flinging roses?",
     "enumeration": "7"
    },
-   "solution": "RIOTOUS"
+   "solution": "RIOTOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like Dowson flinging roses?",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distressed",
+         "at": 7,
+         "note": "to be distressed is to be upset, so the letters are put in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Suitor",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 24,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lovesick admirer scatters flowers like a Victorian poet.",
+     "walkthrough": "'Distressed' rearranges SUITOR and 'about' puts it round O. The poet Ernest Dowson wrote 'Flung roses, roses riotously with the throng'.",
+     "definitionFit": "Dowson's poem 'Cynara' tells how he flung roses with wild abandon amid the throng."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 15,
@@ -244,7 +812,49 @@
     "text": "Children bound to support cricket side",
     "enumeration": "9"
    },
-   "solution": "OFFSPRING"
+   "solution": "OFFSPRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Children",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to support",
+       "at": 15,
+       "note": "to support something in a down clue is to stand beneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cricket side",
+       "at": 26,
+       "gives": "OFF",
+       "note": "in cricket the off side is the half of the field the batter faces"
+      },
+      {
+       "words": "bound",
+       "at": 9,
+       "gives": "SPRING",
+       "note": "to bound is to spring or leap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Youngsters are sure to cheer on their team.",
+     "walkthrough": "'Side' is not a team: the off is one half of a cricket field. 'Bound' is a leap, set below by 'to support'.",
+     "definitionFit": "A person's sons and daughters are collectively called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 16,
@@ -255,10 +865,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Miss Merry! of the Savoy as moon goddess",
+    "text": "Miss Merryl of the Savoy as moon goddess",
     "enumeration": "6"
    },
-   "solution": "PHOEBE"
+   "solution": "PHOEBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Merryl of the Savoy",
+      "at": 0,
+      "meaning": "Gilbert and Sullivan's works are the Savoy operas; Miss Meryll is the sergeant's daughter in The Yeomen of the Guard"
+     },
+     {
+      "text": "moon goddess",
+      "at": 28,
+      "meaning": "a Greek Titaness, whose name was also given to Artemis as deity of the moon"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Sergeant Meryll's daughter in The Yeomen of the Guard shares her name with Artemis in her lunar role."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Savoy"
+    }
+   }
   },
   {
    "number": 17,
@@ -272,7 +904,57 @@
     "text": "Beautiful girl holding a gun? What's the game?",
     "enumeration": "9"
    },
-   "solution": "BAGATELLE"
+   "solution": "BAGATELLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the game?",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 15,
+       "note": "holding something means having it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beautiful girl",
+       "at": 0,
+       "gives": "BELLE",
+       "note": "a belle is a beautiful young woman"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 23
+        },
+        {
+         "words": "gun",
+         "at": 25,
+         "gives": "GAT",
+         "note": "a gat is American gangster slang for a gun"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An alarmed man asks an armed beauty what she is up to.",
+     "definitionFit": "It is a table pastime in which balls are struck past pins into holes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 18,
@@ -286,7 +968,59 @@
     "text": "Rat disturbs rest among other animals",
     "enumeration": "8"
    },
-   "solution": "DESERTER"
+   "solution": "DESERTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 18,
+       "note": "to be among things is to be in the midst of them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "other animals",
+       "at": 24,
+       "gives": "DEER",
+       "note": "deer are animals other than the rat in the clue"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbs",
+         "at": 4,
+         "note": "to disturb things is to put them out of order, here letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rest",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rodent wakes its sleeping fellow creatures.",
+     "walkthrough": "'Disturbs' turns REST into SERT, which goes 'among' DEER. The rat is a human one, though 'other animals' says otherwise.",
+     "definitionFit": "A rat is slang for someone who abandons a cause or comrades."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rat"
+    }
+   }
   },
   {
    "number": 19,
@@ -300,7 +1034,44 @@
     "text": "One knowing the future, say, can make it in speculation",
     "enumeration": "6"
    },
-   "solution": "PROFIT"
+   "solution": "PROFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can make it in speculation",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PROFIT",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 24,
+       "note": "to say something is to speak it, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One knowing the future",
+       "at": 0,
+       "gives": "PROPHET",
+       "note": "a prophet foretells what is to come"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with foresight is bound to succeed on the stock market.",
+     "walkthrough": "The definition's 'it' is the answer: what a person can make by speculating, especially one who knows the future.",
+     "definitionFit": "Gain is the thing a speculator hopes to make, the 'it' of the clue."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 20,
@@ -314,7 +1085,43 @@
     "text": "By no means slack, we hear, under instruction",
     "enumeration": "6"
    },
-   "solution": "TAUGHT"
+   "solution": "TAUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "under instruction",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TAUGHT",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 19,
+       "note": "what we hear is a word as spoken, not as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "By no means slack",
+       "at": 0,
+       "gives": "TAUT",
+       "note": "something not slack is taut, or tight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word is that the trainee is working hard.",
+     "definitionFit": "Pupils under instruction are being given lessons by a teacher."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "slack"
+    }
+   }
   },
   {
    "number": 21,
@@ -328,7 +1135,51 @@
     "text": "Record green arrangement for the centre-piece",
     "enumeration": "7"
    },
-   "solution": "EPERGNE"
+   "solution": "EPERGNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the centre-piece",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Record",
+       "at": 0,
+       "gives": "EP",
+       "note": "an EP is an extended-play record"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arrangement",
+         "at": 13,
+         "note": "an arrangement is a new ordering, here of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "green",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notes down a leafy display for the middle of the table.",
+     "definitionFit": "It is a branched ornamental stand set in the middle of a dining table."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Record"
+    }
+   }
   },
   {
    "number": 21,
@@ -342,7 +1193,40 @@
     "text": "Chained wild animal",
     "enumeration": "7"
    },
-   "solution": "ECHIDNA"
+   "solution": "ECHIDNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wild",
+       "at": 8,
+       "note": "wild means out of control, so the letters run loose"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chained",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A savage beast is kept on a chain.",
+     "definitionFit": "The spiny anteater, an egg-laying mammal of Australia, goes by this name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "wild"
+    }
+   }
   },
   {
    "number": 22,
@@ -356,7 +1240,34 @@
     "text": "Handed out if one's taken to court",
     "enumeration": "6"
    },
-   "solution": "ISSUED"
+   "solution": "ISSUED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handed out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IS SUED",
+     "parts": [
+      {
+       "words": "one's taken to court",
+       "at": 14,
+       "note": "cut the answer in two: it says what happens to a person against whom a lawsuit is brought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writ is what you are given when facing a lawsuit.",
+     "definitionFit": "Supplies given out to people, such as kit to soldiers, are distributed in this way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -370,7 +1281,31 @@
     "text": "Supernaturally acute?",
     "enumeration": "5"
    },
-   "solution": "SHARP"
+   "solution": "SHARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supernaturally",
+      "at": 0,
+      "meaning": "in music, 'super' natural is above the natural note, so raised in pitch"
+     },
+     {
+      "text": "acute?",
+      "at": 15,
+      "meaning": "keen or pointed, as of a mind or an angle"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Break the first word as super-natural-ly: in music a natural is an unaltered note, and 'super' means above.",
+     "definitionFit": "A note played above its natural pitch is so described, and so is anyone with a keen mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Supernaturally"
+    }
+   }
   },
   {
    "number": 24,
@@ -384,7 +1319,43 @@
     "text": "Silver hail cropping up in Mexico",
     "enumeration": "5"
    },
-   "solution": "AGAVE"
+   "solution": "AGAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cropping up in Mexico",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Silver",
+       "at": 0,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      },
+      {
+       "words": "hail",
+       "at": 7,
+       "gives": "AVE",
+       "note": "ave is the Latin greeting meaning hail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Freak silvery weather is occurring in Central America.",
+     "walkthrough": "'Cropping up' looks like 'occurring'; it means coming up as a crop.",
+     "definitionFit": "The plant from which tequila is made is a crop that comes up in Mexican fields."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cropping"
+    }
+   }
   },
   {
    "number": 25,
@@ -398,7 +1369,35 @@
     "text": "One who carries a torch for a star-gazer",
     "enumeration": "9"
    },
-   "solution": "USHERETTE"
+   "solution": "USHERETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who carries a torch for a star-gazer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who carries a torch for a star-gazer",
+       "at": 0,
+       "note": "the stars are on the cinema screen, and the torch (a flashlight) is a real one, used to guide people in the dark"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Carrying a torch suggests unrequited love and star-gazing astronomy; here the torch is a flashlight and the stars are film stars.",
+     "definitionFit": "This cinema worker used a flashlight to show film-goers, who gaze at stars, to their seats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "star-gazer"
+    }
+   }
   },
   {
    "number": 26,
@@ -412,7 +1411,43 @@
     "text": "Put up beams, say",
     "enumeration": "5"
    },
-   "solution": "RAISE"
+   "solution": "RAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RAISE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 14,
+       "note": "to say something is to speak it, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beams",
+       "at": 7,
+       "gives": "RAYS",
+       "note": "beams of light are rays"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Builders hoist roof timbers, for example.",
+     "definitionFit": "To lift or erect something is to put it up."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "beams"
+    }
+   }
   },
   {
    "number": 27,
@@ -426,7 +1461,51 @@
     "text": "High-class deity is possessed by theosophical work in India",
     "enumeration": "9"
    },
-   "solution": "UPANISHAD"
+   "solution": "UPANISHAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "theosophical work in India",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "High-class",
+       "at": 0,
+       "gives": "U",
+       "note": "U is British shorthand for upper-class"
+      },
+      {
+       "words": "deity",
+       "at": 11,
+       "gives": "PAN",
+       "note": "Pan is the Greek god of shepherds and the wild"
+      },
+      {
+       "words": "is",
+       "at": 17
+      },
+      {
+       "words": "possessed",
+       "at": 20,
+       "gives": "HAD",
+       "note": "possessed means had, or owned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A superior god is taken over by mystical activity in India.",
+     "definitionFit": "It is one of the ancient Sanskrit texts on the nature of God and the soul."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "possessed"
+    }
+   }
   },
   {
    "number": 28,
@@ -440,7 +1519,35 @@
     "text": "Little bit of land one might have a row about",
     "enumeration": "5"
    },
-   "solution": "ISLET"
+   "solution": "ISLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little bit of land one might have a row about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Little bit of land one might have a row about",
+       "at": 0,
+       "note": "the row is not a quarrel but a trip with oars, and 'about' means all the way round"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface is a boundary quarrel; 'row' is really a trip in a boat, going 'about' (around) the land.",
+     "definitionFit": "A tiny piece of land surrounded by water is one you could circle in a rowing boat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 29,
@@ -454,7 +1561,42 @@
     "text": "As oyster-catcher a physician has some advantage",
     "enumeration": "6"
    },
-   "solution": "DREDGE"
+   "solution": "DREDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "oyster-catcher",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a physician",
+       "at": 18,
+       "gives": "DR",
+       "note": "a physician is a doctor, DR"
+      },
+      {
+       "words": "some advantage",
+       "at": 34,
+       "gives": "EDGE",
+       "note": "an edge is a slight advantage over rivals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Medical training helps anyone who hunts for shellfish.",
+     "walkthrough": "The oystercatcher is a wading bird, but here the catcher is a piece of fishing gear.",
+     "definitionFit": "It is a net or scoop dragged along the sea bed to gather oysters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "oyster-catcher"
+    }
+   }
   },
   {
    "number": 30,
@@ -468,7 +1610,42 @@
     "text": "One driving with a caravan arrived with a sly look",
     "enumeration": "8"
    },
-   "solution": "CAMELEER"
+   "solution": "CAMELEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One driving with a caravan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "arrived",
+       "at": 27,
+       "gives": "CAME",
+       "note": "arrived means came"
+      },
+      {
+       "words": "a sly look",
+       "at": 40,
+       "gives": "LEER",
+       "note": "a leer is a sly or lecherous glance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holidaymaker towing a trailer turns up looking shifty.",
+     "walkthrough": "To the British a caravan is a holiday trailer towed by a car; here it is the older kind, a train of animals crossing a desert.",
+     "definitionFit": "This person drives the beasts that make up a desert caravan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "caravan"
+    }
+   }
   }
  ]
 }
