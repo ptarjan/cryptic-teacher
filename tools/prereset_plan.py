@@ -1588,12 +1588,13 @@ def self_test():
     bad = (cover_self_test(covers) + width_self_test() + tag_self_test()
            + first_self_test() + backlog_self_test() + small_self_test() + fresh_self_test()
            + reannotate_self_test() + redo_pin_self_test() + best_effort_self_test()
+           + withheld_blank_self_test()
            + anchor_self_test() + away_self_test())
     n = (len(covers) + len(WIDTH_CASES) + len(NEED_CASES) + len(MEM_CASES) + len(MEM_DETAIL_CASES)
          + len(CPU_CASES) + len(LOAD_CASES) + len(METER_CASES) + len(REPLAY_CASES) + 21 + len(TAG_CASES) + 2 + len(FIRST_CASES) + 3 + 4
          + len(BACKLOG_CASES) + 4 + 4 + 3 + len(RUSH_CASES) + len(RUSH_OFF_CASES) + 3 + 6
          + 4 + 5 + len(PLAN_CASES) + 5 + 4 + 4
-         + len(SLEEP_PLAN_CASES) + len(OVERNIGHT_CASES) + len(GUARD_CASES) + 2)
+         + len(SLEEP_PLAN_CASES) + len(OVERNIGHT_CASES) + len(GUARD_CASES) + 2 + 2)
     print(f"prereset plan self-test FAILED: {bad} of {n}" if bad
           else f"prereset plan self-test: {n} cases pass")
     return 1 if bad else 0
@@ -3400,17 +3401,46 @@ def print_backlog(annotate_blocked, solve_blocked):
     return 0
 
 
+def blank_lights_asked_again(puzzle):
+    """Whether a solve may be asked for the puzzle's blank lights. A light a model's solve left
+    blank whose clue is withheld (its definition sits mid-clue) is not asked for again: a retry
+    meets the same wall and withdraws the hints of every other clue; the puzzle is hinted round
+    it. fetch_puzzle.withheld_stands is the one test of a withheld clue."""
+    from fetch_puzzle import withheld_stands
+    blank = [e for e in puzzle["entries"] if not e.get("solution")]
+    if blank and provenance.model_partial(puzzle) and all(withheld_stands(e) for e in blank):
+        return False
+    return bool(blank)
+
+
+def withheld_blank_self_test():
+    """A model's partial solve whose only blank light is withheld is not solved again."""
+    bad = 0
+    clue = {"text": "To purchase chickory new prices", "enumeration": "6"}
+    for withheld, want in ((True, False), (False, True)):
+        held = {"why": "mid-clue", "clue": clue["text"]} if withheld else None
+        puzzle = {"solutions": {"origin": "model", "model": "opus", "partial": ["22-down"]},
+                  "entries": [{"number": 1, "direction": "across", "solution": "ABC",
+                               "clue": {"text": "x", "enumeration": "3"}},
+                              {"number": 22, "direction": "down", "clue": clue,
+                               **({"annotationWithheld": held} if held else {})}]}
+        if blank_lights_asked_again(puzzle) is not want:
+            print(f"FAIL blank_lights_asked_again(withheld={withheld}) is not {want}", file=sys.stderr)
+            bad += 1
+    return bad
+
+
 def unsolved(pid):
     """Whether the puzzle's file lacks an answer to any entry: the burn solves
     it cold before annotating it. A puzzle held clues-only has no answer yet."""
     import clues_only
-    from fetch_puzzle import read_puzzle_file
+    from fetch_puzzle import read_puzzle_file, withheld_stands
     from puzzle_paths import find, resolve_puzzle
     # A filed puzzle wins over a clues-only copy of the same id (a stale reading).
     if not find(pid) and clues_only.find(pid, held_dir()):
         return True
     puzzle = read_puzzle_file(resolve_puzzle(pid))
-    if not all(e.get("solution") for e in puzzle["entries"]):
+    if blank_lights_asked_again(puzzle):
         # A model's partial solve whose retry the solve ledger holds out (tools/failed_inputs.py)
         # is hinted round its blank lights, not solved again: one retry for the same inputs.
         if provenance.model_partial(puzzle):
