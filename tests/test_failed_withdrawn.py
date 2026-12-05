@@ -40,6 +40,8 @@ assert [l.split("\t")[0] for l in lines] == ["a-1", "b-2"], lines
 assert len(classes) == 1 and classes[0].startswith("1\t2020-01-01..2020-01-01\tc 1\tplain failure"), classes
 assert fi.reason_class("times-10000: its clues do not belong to its answers: only 1 of 28 clues") == \
     fi.reason_class("azed-2189: its clues do not belong to its answers: only 0 of 36 clues"), "one class, not one per puzzle"
+assert fi.reason_class("book-10028: clue 5 of down holds a clue number and text: '1 Centigrade be': an OCR misread") == \
+    fi.reason_class("book-9: clue 2 of down holds a clue number and text: '14 Don't go': an OCR misread"), "quoted clue text is no class"
 assert lines[1].split("\t")[1:3] == ["2026-11-03", "retries=2"] and "no clean parse" in lines[1], lines
 
 fi.cmd_clear(SimpleNamespace(kind="annotate", ids=["a-1"], reason=None, all=False))

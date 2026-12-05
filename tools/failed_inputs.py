@@ -503,10 +503,11 @@ def cmd_skipped(args):
 
 def reason_class(reason):
     """What kind of failure a reason describes, with the puzzle, any other id
-    and every number taken out, so "x-1: only 0 of 36 clues ..." and "y-2: only
+    number and quoted clue text taken out, so "x-1: only 0 of 36 clues ..." and "y-2: only
     1 of 28 clues ..." are one class. The first 90 characters decide."""
     text = re.sub(r"^(?:[a-z_0-9]+\.py: )?(?:[a-z][a-z0-9]*-\d+: )?", "", (reason or "").strip())
     text = NAMED_PUZZLE.sub("ID", text)
+    text = re.sub(r"(?<!\w)'.*?'(?!\w)", "'TEXT'", text)
     return re.sub(r"\d+", "N", text)[:90]
 
 
