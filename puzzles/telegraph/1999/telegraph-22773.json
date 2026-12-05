@@ -15,8 +15,42 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-down": "UNMANNED",
+   "2-down": "STEERAGE",
+   "3-down": "GANGWAY",
+   "4-down": "ABDUCT",
+   "6-across": "VENETIANBLIND",
+   "6-down": "VICTORIAFALLS",
+   "7-down": "DENTISTSCHAIR",
+   "8-across": "SCRAPE",
+   "9-across": "GOURMAND",
+   "10-across": "ROW",
+   "11-across": "CORNEA",
+   "12-across": "ASTEROID",
+   "13-down": "ERE",
+   "15-down": "LET",
+   "16-across": "BREADTH",
+   "17-down": "ROUGHCUT",
+   "18-down": "APPARENT",
+   "19-down": "DEFLATE",
+   "20-across": "OFFSTAGE",
+   "21-down": "SAMPAN",
+   "22-down": "APOLLO",
+   "23-across": "UNPACK",
+   "24-across": "FAG",
+   "25-across": "PLIMSOLL",
+   "26-across": "HURRAY",
+   "27-across": "SCARLETRUNNER"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +64,28 @@
     "text": "Dispirited, garrison having left?",
     "enumeration": "8"
    },
-   "solution": "UNMANNED"
+   "solution": "UNMANNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dispirited",
+      "at": 0,
+      "meaning": "having lost courage or nerve"
+     },
+     {
+      "text": "garrison having left",
+      "at": 12,
+      "meaning": "describes a fort whose soldiers have gone, with nobody there to defend it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone robbed of courage has lost heart, and a fort whose soldiers have gone has no one to staff it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +99,40 @@
     "text": "Set eager to arrange cheap passage",
     "enumeration": "8"
    },
-   "solution": "STEERAGE"
+   "solution": "STEERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheap passage",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to arrange",
+       "at": 10,
+       "note": "to arrange things is to put them into a particular order, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Set eager",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group is keen to organise an inexpensive voyage.",
+     "definitionFit": "It was the lowest class of accommodation on a passenger ship, with the lowest fare."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +146,40 @@
     "text": "Criminals have method for access to ship",
     "enumeration": "7"
    },
-   "solution": "GANGWAY"
+   "solution": "GANGWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "access to ship",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Criminals",
+       "at": 0,
+       "gives": "GANG",
+       "note": "a group of criminals who work together"
+      },
+      {
+       "words": "method",
+       "at": 15,
+       "gives": "WAY",
+       "note": "a method is a manner of doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crooks have worked out how to get on board a vessel.",
+     "definitionFit": "Passengers walk along this movable bridge between the quay and the deck."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +193,48 @@
     "text": "Kidnap sailor on tube",
     "enumeration": "6"
    },
-   "solution": "ABDUCT"
+   "solution": "ABDUCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kidnap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "in a down answer, a piece on another sits above it, so it is written first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 7,
+       "gives": "AB",
+       "note": "AB is short for able-bodied seaman, a rank of sailor"
+      },
+      {
+       "words": "tube",
+       "at": 17,
+       "gives": "DUCT",
+       "note": "a tube or channel that carries air, liquid or cables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is to be snatched while riding the London Underground.",
+     "definitionFit": "Both mean to carry a person off by force."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tube"
+    }
+   }
   },
   {
    "number": 5,
@@ -85,6 +247,29 @@
    "clue": {
     "text": "Light regulation for the less intelligent?",
     "enumeration": "6"
+   },
+   "solution": "DIMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light regulation",
+      "at": 0,
+      "meaning": "light is a lamp's glow here, and the regulation is the control that turns its brightness down"
+     },
+     {
+      "text": "less intelligent",
+      "at": 25,
+      "meaning": "a comparative: not so bright in the mind"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The switch that controls a lamp's brightness shares its name with a word for more stupid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Light"
+    }
    }
   },
   {
@@ -105,7 +290,41 @@
      }
     ]
    },
-   "solution": "VENETIANBLIND"
+   "solution": "VENETIANBLIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what's at the window",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doge",
+       "at": 0,
+       "gives": "VENETIAN",
+       "note": "the Doge was the chief magistrate of Venice, so he was a man of that city"
+      },
+      {
+       "words": "unable to see",
+       "at": 5,
+       "gives": "BLIND",
+       "note": "someone unable to see is without sight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruler of old Venice cannot make out something at the window.",
+     "definitionFit": "This slatted screen hangs across a pane to control the light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "window"
+    }
+   }
   },
   {
    "number": 6,
@@ -125,7 +344,41 @@
      }
     ]
    },
-   "solution": "VICTORIAFALLS"
+   "solution": "VICTORIAFALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the wonder of the Zambezi",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Queen",
+       "at": 0,
+       "gives": "VICTORIA",
+       "note": "the British monarch who reigned from 1837 to 1901"
+      },
+      {
+       "words": "is knocked over",
+       "at": 6,
+       "gives": "FALLS",
+       "note": "someone who is knocked over tumbles to the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is overwhelmed by the sight of a marvel on an African river.",
+     "definitionFit": "The huge waterfall on this African river is often listed among the natural wonders of the world."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "knocked"
+    }
+   }
   },
   {
    "number": 7,
@@ -136,7 +389,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Filled with dread, sit ting here?",
+    "text": "Filled with dread, sitting here?",
     "enumeration": "8,5",
     "separators": [
      {
@@ -145,7 +398,35 @@
      }
     ]
    },
-   "solution": "DENTISTSCHAIR"
+   "solution": "DENTISTSCHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Filled with dread, sitting here?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Filled with dread, sitting here?",
+       "at": 0,
+       "note": "filled can also describe a tooth with a cavity repaired, so this is a seat where nervous people have that done"
+      }
+     ]
+    },
+    "spelling": "DENTIST'S CHAIR",
+    "explanation": {
+     "definitionFit": "A nervous patient sits there to have a tooth filled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Filled"
+    }
+   }
   },
   {
    "number": 8,
@@ -159,7 +440,40 @@
     "text": "Abandon English in tricky position",
     "enumeration": "6"
    },
-   "solution": "SCRAPE"
+   "solution": "SCRAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tricky position",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Abandon",
+       "at": 0,
+       "gives": "SCRAP",
+       "note": "to abandon a plan is to throw it out"
+      },
+      {
+       "words": "English",
+       "at": 8,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone deserts English people who are in difficulties.",
+     "definitionFit": "Someone who gets into trouble through their own doing is in an awkward predicament of this kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "English"
+    }
+   }
   },
   {
    "number": 9,
@@ -173,7 +487,41 @@
     "text": "I love food, but am on drug after operation",
     "enumeration": "8"
    },
-   "solution": "GOURMAND"
+   "solution": "GOURMAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I love food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "after operation",
+       "at": 28,
+       "note": "an operation works on something and alters it, so afterwards the letters stand in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "am on drug",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen eater is on medication following surgery.",
+     "walkthrough": "The definition is spoken by the person it describes. 'after operation' is the anagram signal, not a medical event.",
+     "definitionFit": "Someone greedy and fond of eating could say this of themselves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "operation"
+    }
+   }
   },
   {
    "number": 10,
@@ -187,7 +535,29 @@
     "text": "How eight may progress in line",
     "enumeration": "3"
    },
-   "solution": "ROW"
+   "solution": "ROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How eight may progress",
+      "at": 0,
+      "meaning": "an eight is a crew of oarsmen, who move their boat by pulling on oars"
+     },
+     {
+      "text": "line",
+      "at": 26,
+      "meaning": "a line of seats or houses, set side by side"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A racing crew of eight pulls on oars to move forward, and things set side by side form a straight rank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "eight"
+    }
+   }
   },
   {
    "number": 11,
@@ -201,7 +571,33 @@
     "text": "Natural protection for one's looks",
     "enumeration": "6"
    },
-   "solution": "CORNEA"
+   "solution": "CORNEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Natural protection for one's looks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Natural protection for one's looks",
+       "at": 0,
+       "note": "looks are glances rather than beauty, so the protection is for the part of the body that does the looking"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The transparent front layer of the eye shields the parts we see with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "looks"
+    }
+   }
   },
   {
    "number": 12,
@@ -215,7 +611,40 @@
     "text": "Heavenly rock-adore its wildness",
     "enumeration": "8"
    },
-   "solution": "ASTEROID"
+   "solution": "ASTEROID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly rock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wildness",
+       "at": 24,
+       "note": "wildness is a lack of order or control, so the letters run about into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "adore its",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fans are urged to love the untamed spirit of some wonderful rock music.",
+     "definitionFit": "It is a small stony body orbiting the Sun, so it is a rock found in the heavens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rock"
+    }
+   }
   },
   {
    "number": 13,
@@ -229,7 +658,43 @@
     "text": "Air recited before, poetically",
     "enumeration": "3"
    },
-   "solution": "ERE"
+   "solution": "ERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "before, poetically",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ERE",
+     "indicators": [
+      {
+       "text": "recited",
+       "at": 4,
+       "note": "something recited is spoken to listeners, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Air",
+       "at": 0,
+       "gives": "AIR",
+       "note": "taken as the word itself, what we breathe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A song has been performed on an earlier occasion, in a poetic manner.",
+     "definitionFit": "Old verse uses this short word to mean earlier than."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Air"
+    }
+   }
   },
   {
    "number": 14,
@@ -242,6 +707,28 @@
    "clue": {
     "text": "Cheat of a musician?",
     "enumeration": "7"
+   },
+   "solution": "FIDDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheat",
+      "at": 0,
+      "meaning": "a noun here: a swindler, someone who falsifies the accounts"
+     },
+     {
+      "text": "musician",
+      "at": 11,
+      "meaning": "someone who plays the violin, especially for folk tunes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Informally it is a swindler who falsifies the books, and it is also a violin player."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -256,7 +743,29 @@
     "text": "Suffer from bad service",
     "enumeration": "3"
    },
-   "solution": "LET"
+   "solution": "LET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffer",
+      "at": 0,
+      "meaning": "an old sense, to allow, as in the Bible's 'Suffer the little children to come unto me'"
+     },
+     {
+      "text": "bad service",
+      "at": 12,
+      "meaning": "in tennis, a serve that clips the net and has to be played again"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To suffer something once meant to permit it, and a tennis serve that clips the net must be replayed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 16,
@@ -270,7 +779,48 @@
     "text": "Suspicion about daughter's liberality",
     "enumeration": "7"
    },
-   "solution": "BREADTH"
+   "solution": "BREADTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "liberality",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean around, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Suspicion",
+       "at": 0,
+       "gives": "BREATH",
+       "note": "a suspicion of something is a faint trace or hint, as in a whisper of scandal"
+      },
+      {
+       "words": "daughter's",
+       "at": 16,
+       "gives": "D",
+       "note": "D is the family-tree abbreviation for daughter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent has doubts over how generous a daughter is being.",
+     "definitionFit": "Applied to someone's mind or views, it means being tolerant and open rather than narrow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Suspicion"
+    }
+   }
   },
   {
    "number": 17,
@@ -290,7 +840,40 @@
      }
     ]
    },
-   "solution": "ROUGHCUT"
+   "solution": "ROUGHCUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "early version of film",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hooligan",
+       "at": 0,
+       "gives": "ROUGH",
+       "note": "an old noun for a violent, rowdy person"
+      },
+      {
+       "words": "removed",
+       "at": 9,
+       "gives": "CUT",
+       "note": "taken out, as a passage is from a text"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thug was edited out of a movie's first draft.",
+     "definitionFit": "It is the first edit of a movie, with the scenes joined in order but not yet polished."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -304,7 +887,58 @@
     "text": "It's obvious a mother, for example, must keep quiet",
     "enumeration": "8"
    },
-   "solution": "APPARENT"
+   "solution": "APPARENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obvious",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "must keep",
+       "at": 36,
+       "note": "to keep something is to hold it, so one piece is held inside the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 13,
+         "gives": "A"
+        },
+        {
+         "words": "mother, for example",
+         "at": 15,
+         "gives": "PARENT",
+         "note": "a mother is one example, and a father is the other"
+        }
+       ]
+      },
+      {
+       "words": "quiet",
+       "at": 46,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clearly a mum is one of those who should stay silent.",
+     "definitionFit": "Something plain to see is evident to everyone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "keep"
+    }
+   }
   },
   {
    "number": 19,
@@ -318,7 +952,51 @@
     "text": "Fed up with recent collapse",
     "enumeration": "7"
    },
-   "solution": "DEFLATE"
+   "solution": "DEFLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "collapse",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "in a down answer, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fed",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "recent",
+       "at": 12,
+       "gives": "LATE",
+       "note": "recent, as in the latest news or someone's newly ended career"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is tired of hearing about a company's latest failure.",
+     "definitionFit": "A balloon or tyre that loses its gas goes flat and caves in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fed"
+    }
+   }
   },
   {
    "number": 20,
@@ -338,7 +1016,41 @@
      }
     ]
    },
-   "solution": "OFFSTAGE"
+   "solution": "OFFSTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not seen by spectators",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cricket side's",
+       "at": 0,
+       "gives": "OFF",
+       "note": "the off side is the half of a cricket pitch facing the batter's front as they stand to receive the ball"
+      },
+      {
+       "words": "coach",
+       "at": 15,
+       "gives": "STAGE",
+       "note": "a horse-drawn coach that ran a route in sections, carrying passengers and mail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The trainer of a cricket team stays out of the crowd's view.",
+     "definitionFit": "An actor in the wings is hidden from the audience."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coach"
+    }
+   }
   },
   {
    "number": 21,
@@ -352,7 +1064,45 @@
     "text": "Am going through bridge in Oriental boat",
     "enumeration": "6"
    },
-   "solution": "SAMPAN"
+   "solution": "SAMPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oriental boat",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going through",
+       "at": 3,
+       "note": "something going through another thing is in the middle of it, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bridge",
+       "at": 17,
+       "gives": "SPAN",
+       "note": "a bridge, or one arch of it, stretches from one support to the next"
+      },
+      {
+       "words": "Am",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller passes under a bridge aboard an Eastern vessel.",
+     "definitionFit": "It is a small flat-bottomed craft used on rivers and harbours in China and South-East Asia."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -366,7 +1116,52 @@
     "text": "A head, nothing more, of Greek god",
     "enumeration": "6"
    },
-   "solution": "APOLLO"
+   "solution": "APOLLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek god",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "more",
+       "at": 16,
+       "note": "more means something further is added, so another piece follows on the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "head",
+       "at": 2,
+       "gives": "POLL",
+       "note": "an old word for the head, surviving in the tax charged on each person"
+      },
+      {
+       "words": "nothing",
+       "at": 8,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "All that survives of a statue of a Greek deity is its head.",
+     "definitionFit": "He was the deity of music, prophecy and the sun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "more"
+    }
+   }
   },
   {
    "number": 23,
@@ -380,7 +1175,33 @@
     "text": "Withdraw everything one contributed to case",
     "enumeration": "6"
    },
-   "solution": "UNPACK"
+   "solution": "UNPACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Withdraw everything one contributed to case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Withdraw everything one contributed to case",
+       "at": 0,
+       "note": "the case is luggage rather than a legal matter, so what was contributed is clothes and belongings"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "After a journey you take out all the clothes you put in your luggage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 24,
@@ -394,7 +1215,40 @@
     "text": "Puff a good bit of the cigarette",
     "enumeration": "3"
    },
-   "solution": "FAG"
+   "solution": "FAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cigarette",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "bit of",
+       "at": 12,
+       "note": "a bit of something is only a portion, so a run of letters is taken from within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Puff a good",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smoker is told to draw on a decent length of the cigarette.",
+     "definitionFit": "This is everyday British slang for a smoke."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Puff"
+    }
+   }
   },
   {
    "number": 25,
@@ -408,7 +1262,29 @@
     "text": "Line of footwear?",
     "enumeration": "8"
    },
-   "solution": "PLIMSOLL"
+   "solution": "PLIMSOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Line",
+      "at": 0,
+      "meaning": "the mark on a ship's hull showing how deep it may safely sit when loaded, named after a British MP"
+     },
+     {
+      "text": "footwear",
+      "at": 8,
+      "meaning": "a British word for a light rubber-soled canvas shoe, worn for school gym lessons"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It names the loading mark on a ship's hull, and also a rubber-soled canvas gym shoe in Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Line"
+    }
+   }
   },
   {
    "number": 26,
@@ -422,7 +1298,46 @@
     "text": "Be quick to accept a cheer",
     "enumeration": "6"
    },
-   "solution": "HURRAY"
+   "solution": "HURRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheer",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 9,
+       "note": "to accept something is to take it in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Be quick",
+       "at": 0,
+       "gives": "HURRY",
+       "note": "an order to be quick tells someone to rush"
+      },
+      {
+       "words": "a",
+       "at": 19,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is advised to acknowledge the crowd's applause promptly.",
+     "definitionFit": "It is a shout of joy or approval, as a crowd gives for a winner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -442,7 +1357,47 @@
      }
     ]
    },
-   "solution": "SCARLETRUNNER"
+   "solution": "SCARLETRUNNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a productive climber",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cliff",
+       "at": 0,
+       "gives": "SCAR",
+       "note": "a northern English word for a steep bare rock face, seen in Yorkshire place names"
+      },
+      {
+       "words": "rented",
+       "at": 6,
+       "gives": "LET",
+       "note": "rented out to a tenant"
+      },
+      {
+       "words": "smuggler",
+       "at": 16,
+       "gives": "RUNNER",
+       "note": "someone who carries contraband, such as guns or rum, past the authorities"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cliff is leased to a smuggler who is good at scaling it.",
+     "definitionFit": "This red-flowered bean plant scrambles up poles and yields a crop of pods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "climber"
+    }
+   }
   }
  ]
 }
