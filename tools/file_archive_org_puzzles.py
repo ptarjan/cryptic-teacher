@@ -38783,9 +38783,10 @@ def keep_held_clues(puzzle, old):
             continue
         if not slipped and (now.get("text") or "").strip() \
                 and (corrects(held["text"], now["text"], now.get("asPrinted") or ())
-                     or ft_cut_restored(publisher, held["text"], now["text"], now.get("asPrinted") or ())
-                     or ft_fragments_mended(publisher, held["text"], now["text"], now.get("asPrinted") or ())
-                     or glue or runon or lid in spliced):
+                     or not one_gained(held["text"], now["text"])
+                     and (ft_cut_restored(publisher, held["text"], now["text"], now.get("asPrinted") or ())
+                          or ft_fragments_mended(publisher, held["text"], now["text"], now.get("asPrinted") or ())
+                          or glue or runon or lid in spliced)):
             if dropped:
                 e["clue"] = held_count(now, held)
                 kept.append(lid)
@@ -39923,6 +39924,13 @@ def ft_fragments_mended(publisher, was, now, printed=()):
     return runs <= FT_CUT_GAPS and all(ocr_clues.is_word(w) or tok[k].isupper() for k, w in gained)
 
 
+def one_gained(was, now):
+    """Whether the clue text `now` holds a figure 0 or 1 for the letter O or I ("1am", "c0mmand",
+    clue_text.ZERO_ONE) that the held `was` lacks: no route of keep_held_clues or corrected_clues (a run-on, glue or
+    splice mend, an FT cut restored) may take it over a held "I am" (times-2161 26-across, 12-05)."""
+    return clue_text.gains_glitch(was, now, ("h:zero-one",)) is not None
+
+
 def corrected_clues(puzzle, old, skip=()):
     """{light: its clue now} after taking `puzzle`'s reading of each held
     clue of `old` (in place) that corrects() it: a reader's fix to a clue's
@@ -39956,6 +39964,7 @@ def corrected_clues(puzzle, old, skip=()):
         # COLUMN_GLUE_DROPPED: so does one whose neighbours' lines the reread leaves out (glue_mended).
         runon = lid in glued or lid in swapped and not count_slipped(was, now[lid], e.get("solution"))
         if lid in skip or lid not in now or (e.get("annotation") and not runon) or (old.get("id"), lid) in rows \
+                or one_gained(was.get("text"), now[lid]["text"]) \
                 or not (runon or lid in spliced or corrects(was.get("text"), now[lid]["text"], now[lid].get("asPrinted") or ())
                         or ft_cut_restored((old.get("source") or {}).get("publisher"), was.get("text"), now[lid]["text"],
                                            now[lid].get("asPrinted") or ())

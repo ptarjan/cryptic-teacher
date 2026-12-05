@@ -1247,6 +1247,11 @@ check("spaced_runs: a capitalised letter-spaced proper adjective the lexicon lac
       [oc.spaced_runs("T e n n y s o n i a n ephemerae (7)".split()), oc.spaced_runs("S h a k e s p e a r e a n sonnets".split()),
        oc.spaced_runs("K a f k a e s q u e".split()), oc.spaced_runs("T e n n y s o n x i a n ephemerae".split()),
        oc.spaced_runs("T E N N Y S O N I A N ephemerae".split()), oc.spaced_runs("t e n n y s o n i a n ephemerae".split())])
+check("clean: a figure 1 read for 'I' opening a clue or a quotation, joined or spaced ('\"1am monarch', 'said \"1 am'), is the I; "
+      "a time ('at 1am'), an ordinal ('1st'), a unit ('1lb') and a clue number ('1 across') stay",
+      ['"I am monarch', 'He said "I am here', 'I am sure', "at 1am we left", "1st of the month", "weighs 1lb", "1 across, a river"],
+      [oc.clean('"1am monarch'), oc.clean('He said "1 am here'), oc.clean("1am sure"), oc.clean("at 1am we left"),
+       oc.clean("1st of the month"), oc.clean("weighs 1lb"), oc.clean("1 across, a river")])
 check("suspect: a Mc or Mac surname ('McTavish', 'McNeile', 'MacGregor') and 'Messrs.' stand; a name that lost "
       "its accent ('Mnchen'), a Mc before one ('McKrlea') and a word misread as a name ('Murat') do not",
       [[], [], [], [], [("Mnchen", "a letter lost from a name")], [("McKrlea", "a letter lost from a name")],
@@ -1527,6 +1532,10 @@ check("an annotated clue's quoted phrases, definition offsets and hiddenLetter f
       ("Toe so it", "Toe so", 4, 7), (spaced_e["clue"]["text"], spaced_e["annotation"]["definitions"][0]["text"],
                             spaced_e["annotation"]["definitions"][1]["at"],
                             spaced_e["annotation"]["hiddenLetter"]["at"]))
+check("one_gained: a figure 1 for 'I' the held clue lacks bars every held-clue replace route; a held one, or none, does not",
+      [True, False, False],
+      [fa.one_gained('"I am monarch of all I survey" (Cowper)', '"1am monarch of all survey" (Cowper)'),
+       fa.one_gained('"1am monarch"', '"1am monarch of all"'), fa.one_gained("Toe so it", "Toe so it, yes")])
 check("corrects() takes a re-read that only cuts a run of spaces", True, fa.corrects("Toe  so it", "Toe so it"))
 check("mirror: nor one that changes marks besides", False, fa.corrects("Toe  so it", "Toe, so it"))
 import edition_commit as ec

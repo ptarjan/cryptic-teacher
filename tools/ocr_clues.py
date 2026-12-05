@@ -3160,18 +3160,36 @@ def rejoined(text):
     return re.sub(r"\b([A-Z][a-z]{0,2})\.(?=[A-Z][a-z]{2})", r"\1. ", text)
 
 
+#: How often the corpus's clues must print "I" before a word for a figure 1 there to be that "I" ("1am",
+#: "1 am" opening a quotation): "i am", "i have" far outrun it, "1 across", "1lb" never reach it.
+ONE_I_FLOOR = 20
+
+
+def i_before(word):
+    """Whether the corpus's clues print "I" before `word` (ONE_I_FLOOR times): the 1 that opens it is that I."""
+    return clue_lm()[1].get(f"i {word.lower()}", 0) >= ONE_I_FLOOR
+
+
 def one_for_i(m):
     """A "1" standing as a word ("in letter 1 posted") or starting one
     ("1t") the capital I it was printed as, when words go on after it and
-    the result is a word; a clue number before "across" or "down" stays."""
+    the result is a word; a clue number before "across" or "down" stays.
+    A "1" joined to or standing before a word the corpus's clues print "I"
+    before ("1am", `"1 am`), at a clue's start or after an opening mark (a
+    time, "at 1am", is none), is the I too: real figures ("1st", "1lb", "1 across") have no such pair."""
     rest = m.group(1)
+    before = m.string[:m.start()]
+    opening = re.search(r"^\s*$|(?:^|\s)[\"'\u201c\u2018(]+$", before) is not None
     if not rest:
         after = m.string[m.end():]
         if (re.match(r"\s+[a-z]", after) and not LIGHT_WORD.match(after.lstrip())
-                and re.search(r"[A-Za-z][,;:'\"]?\s+$", m.string[:m.start()])):
+                and (re.search(r"[A-Za-z][,;:'\"]?\s+$", before)
+                     or opening and i_before(after.split()[0].strip(".,;:!?\"'")))):
             return "I"
         return m.group(0)
-    return "I" + rest if is_word("i" + rest) else m.group(0)
+    if is_word("i" + rest):
+        return "I" + rest
+    return "I " + rest if opening and is_word(rest) and i_before(rest) else m.group(0)
 
 
 _COMPOUNDS = None
